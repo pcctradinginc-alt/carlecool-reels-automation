@@ -2593,6 +2593,137 @@
      "quality": 0.4874
     }
    ]
+  },
+  {
+   "at": "2026-11-28T19:16:41+00:00",
+   "run_id": 46179321958,
+   "song": "carl e cool - donkey (eah)",
+   "sha256": "78ede6032a1942b824b94812c720aee7ed7fb0e4502737a26a20854d53a9786f",
+   "caption_credits": [
+    "🎬 Footage by Coverr: https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "pnBtBuICKO",
+     "provider": "coverr",
+     "title": "Motorcycle Journey on Open Road",
+     "page": "https://coverr.co/videos/motorcycle-journey-on-open-road",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-28",
+     "motif": "leather jacket",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4744
+    },
+    {
+     "id": "mHVObEmTJh",
+     "provider": "coverr",
+     "title": "Grossglockner Mountain",
+     "page": "https://coverr.co/videos/grossglockner-mountain-mhvobemtjh",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-28",
+     "motif": "monochrome",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.8006
+    },
+    {
+     "id": "fGhce6h9xB",
+     "provider": "coverr",
+     "title": "Amusement park",
+     "page": "https://coverr.co/videos/amusement-park-fghce6h9xb",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-28",
+     "motif": "leather jacket",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4849
+    },
+    {
+     "id": "byoQhU5vd7",
+     "provider": "coverr",
+     "title": "Timelapse from day to night",
+     "page": "https://coverr.co/videos/timelapse-from-day-to-night-byoqhu5vd7",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-28",
+     "motif": "city morning",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.6668
+    },
+    {
+     "id": "cPDN7zGWXt",
+     "provider": "coverr",
+     "title": "Stretching in the park",
+     "page": "https://coverr.co/videos/stretching-in-the-park-cpdn7zgwxt",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-28",
+     "motif": "city morning",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6729
+    },
+    {
+     "id": "hiLGGpXMXZ",
+     "provider": "coverr",
+     "title": "Walking in Shibuya",
+     "page": "https://coverr.co/videos/walking-in-shibuya-hilggpxmxz",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-28",
+     "motif": "women walking",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4617
+    },
+    {
+     "id": "sS432VW1xf",
+     "provider": "coverr",
+     "title": "RV park and gas station",
+     "page": "https://coverr.co/videos/rv-park-and-gas-station",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-28",
+     "motif": "american flag",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.7179
+    },
+    {
+     "id": "rtXiW5V6vx",
+     "provider": "coverr",
+     "title": "A tourist walking into a hotel",
+     "page": "https://coverr.co/videos/a-tourist-walking-into-a-hotel-rtxiw5v6vx",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-28",
+     "motif": "woman hotel",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5167
+    }
+   ]
   }
  ]
 }
