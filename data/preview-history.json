@@ -1210,6 +1210,28 @@
       "theme": "studio",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-11-28T19:16:39+00:00",
+      "kind": "daily",
+      "run_id": 46179321958,
+      "track_id": "2437525059",
+      "video_ids": [
+        "pnBtBuICKO",
+        "mHVObEmTJh",
+        "fGhce6h9xB",
+        "byoQhU5vd7",
+        "cPDN7zGWXt",
+        "hiLGGpXMXZ",
+        "sS432VW1xf",
+        "rtXiW5V6vx"
+      ],
+      "sha256": "78ede6032a1942b824b94812c720aee7ed7fb0e4502737a26a20854d53a9786f",
+      "style": "lana",
+      "theme": "minimal",
+      "trend_bucket": "signature",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
