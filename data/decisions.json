@@ -480,6 +480,171 @@
    "pipeline": "classic",
    "critic": 1.0,
    "coherence": null
+  },
+  {
+   "issue": 95,
+   "decision": "discarded",
+   "video_ids": [
+    "dQxQaBiXjU",
+    "A4PqMvgf6i",
+    "zVmPMjzytC",
+    "ny3vPmHX3Z",
+    "PfrJjupOEd",
+    "189C3zJH1g"
+   ],
+   "motifs": [
+    "baseball",
+    "classic car",
+    "driving night",
+    "night fog",
+    "piano keys",
+    "woman neon"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "dQxQaBiXjU",
+   "pipeline": "cinematic",
+   "critic": 0.884,
+   "coherence": 0.4591
+  },
+  {
+   "issue": 97,
+   "decision": "published",
+   "video_ids": [
+    "r09mPjfXPn",
+    "F7kfBWDOIv",
+    "AMlndjF2M6",
+    "vmmrJoXVtR",
+    "esEZh8SE8X",
+    "1XqzHUOHf3",
+    "eQQP2yYhtp"
+   ],
+   "motifs": [
+    "piano keys",
+    "plaza",
+    "skate",
+    "skateboard road",
+    "women summer"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "street",
+   "opening_clip": "r09mPjfXPn",
+   "pipeline": "cinematic",
+   "critic": 0.748,
+   "coherence": 0.4351
+  },
+  {
+   "issue": 103,
+   "decision": "published",
+   "video_ids": [
+    "wm-da24b2cd8b4f",
+    "RbKzTZs4zg",
+    "0noZ9EcY2Q",
+    "Hb9abJCVol",
+    "0VypHWhwSY",
+    "2Fq1pFdPP8",
+    "w1YUHX62Qd"
+   ],
+   "motifs": [
+    "cassette",
+    "piano",
+    "synthesizer",
+    "tape recorder",
+    "turntable",
+    "vinyl record",
+    "woman horse"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "studio",
+   "opening_clip": "RbKzTZs4zg",
+   "pipeline": "cinematic",
+   "critic": 0.754,
+   "coherence": 0.449
+  },
+  {
+   "issue": 109,
+   "decision": "published",
+   "video_ids": [
+    "Qy4OkwkwSd",
+    "agYtmAUZkh",
+    "IkrFuQUduH",
+    "PZliPz6auZ",
+    "s2Ogofbcfi"
+   ],
+   "motifs": [
+    "brooklyn",
+    "fire escape",
+    "recording studio",
+    "steam street",
+    "woman city night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "projects",
+   "opening_clip": "Qy4OkwkwSd",
+   "pipeline": "cinematic",
+   "critic": 0.908,
+   "coherence": 0.521
+  },
+  {
+   "issue": 110,
+   "decision": "published",
+   "video_ids": [
+    "cwzYWjOb3c",
+    "urEkq8g1f3",
+    "YUUYfT9XZO",
+    "ZLPv55zXTd",
+    "70N5BxZcLx",
+    "SLm8g6opju",
+    "9RRnzBcluw"
+   ],
+   "motifs": [
+    "cassette",
+    "dj mixer",
+    "piano",
+    "synthesizer",
+    "woman piano night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "studio",
+   "opening_clip": "urEkq8g1f3",
+   "pipeline": "cinematic",
+   "critic": 0.739,
+   "coherence": 0.4133
+  },
+  {
+   "issue": 116,
+   "decision": "published",
+   "video_ids": [
+    "huH15EwALp",
+    "0LPZ5fvLnx",
+    "PyMXboUUmL",
+    "t0RVccgJfW",
+    "KWh8Dq2KW6",
+    "wYzoOaRbU0",
+    "BpCX1Shg1r",
+    "FO336RUS29"
+   ],
+   "motifs": [
+    "american flag",
+    "beach house",
+    "pearls",
+    "sand dunes",
+    "white dress",
+    "woman white dress",
+    "women sailing"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "dynasty",
+   "opening_clip": "PyMXboUUmL",
+   "pipeline": "cinematic",
+   "critic": 0.891,
+   "coherence": 0.4772
   }
  ]
 }
