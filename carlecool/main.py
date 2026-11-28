@@ -832,6 +832,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     print("Preview mode: no Instagram API call, no state change")
 
 
+def variant_b_path(output_dir: Path, track_id: str) -> Path:
+    """Must stay inside mailstore.SAFE_OUTPUT, or the e-mail approval refuses it."""
+    return output_dir / "variant_b" / f"carlecool_{track_id}_b.mp4"
+
+
 def render_trend_variant(trend_decision: dict, render_variant, out: Path, output_dir: Path,
                          track_id: str, reel_length: float) -> dict | None:
     """Owner, 28 Nov: "jeweils 2 Videos machen, 1. ohne Trend/Viral 2. mit Trend/Viral".
@@ -848,7 +853,7 @@ def render_trend_variant(trend_decision: dict, render_variant, out: Path, output
         print("Trend variant B: no compatible trend this run — only variant A")
         return None
     edit = (chosen.get("adaptation") or {}).get("edit") or {}
-    target = output_dir / "variant_b" / f"carlecool_{track_id}_b.mp4"
+    target = variant_b_path(output_dir, track_id)
     try:
         from . import critic
         from .quality_gate import inspect_reel

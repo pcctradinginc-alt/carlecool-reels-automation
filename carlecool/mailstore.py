@@ -16,6 +16,9 @@ import re
 import time
 
 
+# The only original paths a mailed metadata file may name: the single Reel / variant A,
+# and trend variant B (owner, 28 Nov — #116 failed because B's path was not allowed).
+SAFE_OUTPUT = re.compile(r'output/carlecool_[0-9]+\.mp4|output/variant_b/carlecool_[0-9]+_b\.mp4')
 MAX_ATTACHMENT_BYTES = 16_000_000  # Gmail's ~25 MB MIME limit includes base64 overhead
 
 
@@ -98,7 +101,7 @@ def _fetch_reel_once(approval: dict, target: Path, *, connection=None) -> tuple[
     if metadata.get('sha256') != approval['sha256'] or str(metadata.get('track_id')) != str(approval['track_id']):
         raise ValueError('Attached metadata disagrees with approval')
     output = str(metadata.get('output', ''))
-    if not re.fullmatch(r'output/carlecool_[0-9]+\.mp4', output):
+    if not SAFE_OUTPUT.fullmatch(output):
         raise ValueError('Metadata contains an unsafe original file path')
     target.mkdir(parents=True, exist_ok=True)
     reel = target / output
