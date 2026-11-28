@@ -179,6 +179,7 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             "mit ausdrücklicher Zustimmung löst die Entscheidung aus.\n"
             "\"Schlechter als das letzte Video\" verwirft den Entwurf und meldet dein Urteil "
             "ans System zurück (es lernt daraus); die E-Mail bleibt im Postfach.\n"
+            "Ohne Entscheidung schließt sich der Entwurf nach 3 Tagen von selbst (kein Urteil).\n"
         )
     elif issue_url:
         actions += "  /reject                       - Schlechter als das letzte Video / nicht veröffentlichen\n"
@@ -322,6 +323,8 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             'Bei „beide“ wird vorab geprüft; bis dahin erfolgt auch kein Instagram-Post. '
             'Der Kommentar für TikTok bestätigt die Prüfung des MP4 und deine ausdrückliche '
             'Einwilligung zur öffentlichen TikTok-Veröffentlichung.</p>'
+            '<p style="font-size:12px;color:#79818e;line-height:1.5">'
+            'Ohne Entscheidung schließt sich der Entwurf nach 3 Tagen von selbst – ohne Urteil.</p>'
             # owner, 26 Nov: the "Überarbeiten / Gefällt mir / Verwerfen" block is gone —
             # the platform choice above is the only decision in the mail
         )
