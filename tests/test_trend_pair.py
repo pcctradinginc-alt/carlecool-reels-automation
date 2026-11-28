@@ -154,10 +154,30 @@ def test_trend_variant_renders_denser_with_text(tmp_path, monkeypatch):
     f = AudioFeatures(76.0, 1.0, 0.0, "cinematic", 12.0, beats=beats, downbeats=beats[::4],
                       beat_energy=tuple(0.5 for _ in beats))
     a = render_reel(audio, clips, f, tmp_path / "a/r.mp4", 12.0, fit_email=False, look=style.look("lana"))
-    b = render_reel(audio, clips, f, tmp_path / "b/r.mp4", 12.0, fit_email=False, look=style.look("lana"),
+    edit = next(t["edit"] for t in json.loads(Path("data/trend_registry.json").read_text(encoding="utf-8"))["trends"]
+                if t["id"] == "nostalgic-memory-edit")
+    b = render_reel(audio, clips, f, tmp_path / "b/r.mp4", 12.0, fit_email=False,
+                    look=dict(style.look("lana"), **tc.safe_look(edit["look"])),
+                    style_grade=tc.safe_grade(edit["grade"]),
                     hook_text="pov: the summer you never really left", cut_density=0.5, grain_extra=2)
     assert abs(b["duration"] - 12.0) < 0.1 and b["hook_text"]
     assert b["scenes"] >= a["scenes"]
+    # the memory look is visible: warmer and less saturated than A
+    def mean_rgb(p):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-vf", "scale=16:16,format=rgb24",
+                              "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+        return np.frombuffer(raw, np.uint8).reshape(-1, 3).astype(float).mean(axis=0)
+    ra, rb = mean_rgb(tmp_path / "a/r.mp4"), mean_rgb(tmp_path / "b/r.mp4")
+    assert (rb[0] - rb[2]) > (ra[0] - ra[2])
+
+
+def test_registry_looks_are_safe_and_kept():
+    data = json.loads(Path("data/trend_registry.json").read_text(encoding="utf-8"))
+    for t in data["trends"]:
+        e = t["edit"]
+        assert tc.safe_look(e["look"]) == e["look"] and tc.safe_grade(e["grade"]) == e["grade"]
+    assert tc.safe_look({"evil": "x", "slowmo": 9}) == {"slowmo": 1.6}
+    assert tc.safe_grade(["eq=saturation=1", "movie=/etc/passwd", "eq=a=1,drawtext=x", 3]) == ["eq=saturation=1"]
 
 
 def test_jogging_is_only_kept_when_it_fits_the_other_pictures():
