@@ -698,7 +698,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         # Owner, 28 Nov ("passen nur teilweise zusammen"): signature shots (flag, car, woman,
         # skater …) must fit the film too — only the analog-instrument close-up is protected.
         protected = {i for role, i in signature_slots.items() if role == "gear"}
-        left_out = coherence.outliers(shot_dna, protected, keep_min=max(4, planned_shots // 3))
+        conditional = [m.lower() for m in (directors.get(directors.current()) or {}).get("conditional_motifs") or []]
+        strict = {i for i, v in enumerate(selected) if (v.query or "").lower() in conditional}
+        left_out = coherence.outliers(shot_dna, protected, keep_min=max(4, planned_shots // 3), strict=strict)
         for i in sorted(left_out):
             print(f"Coherence: left out {selected[i].id} '{selected[i].title[:50]}' (does not fit the other clips)")
         twins = coherence.near_duplicates([None if i in left_out else d for i, d in enumerate(shot_dna)],

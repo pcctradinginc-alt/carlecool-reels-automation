@@ -123,11 +123,10 @@
    "weight": 15,
    "role_queries": {
     "woman": [
-     "woman jogging",
-     "woman running park",
      "woman window",
      "woman mirror",
-     "woman city morning"
+     "woman city morning",
+     "woman jogging"
     ],
     "friends": [
      "women walking",
@@ -623,5 +622,9 @@
    "culture"
   ],
   "rule": "Translate into warm, faded, natural-light Americana / Old Money / 90s street; never app effects, never neon glitch."
- }
+ },
+ "conditional_motifs": [
+  "woman jogging"
+ ],
+ "_about_conditional": "Owner, 28 Nov: running / jogging women only when they fit the other pictures — such clips must fit at least as well as the median clip, otherwise they are left out."
 }
