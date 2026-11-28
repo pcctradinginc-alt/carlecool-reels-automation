@@ -41,6 +41,33 @@ def mode() -> str:
 
 
 PAIR_THRESHOLD = EXPERIMENT_THRESHOLD
+# The registry may only touch these look keys / ffmpeg filters (it is data, not code).
+LOOK_KEYS = {"light_leaks": bool, "leak_every": int, "slowmo": float, "slowmo_below": float,
+             "dissolve": float, "dissolve_below": float, "bw_share": float, "chroma_shift": int,
+             "gate_weave": bool, "home_movie_flicker": bool, "exposure_jitter": float}
+GRADE_FILTERS = ("curves=", "colortemperature=", "eq=", "vignette=", "colorbalance=")
+
+
+def safe_look(look) -> dict:
+    out = {}
+    for k, v in (look or {}).items():
+        kind = LOOK_KEYS.get(k)
+        if kind is None:
+            continue
+        try:
+            out[k] = kind(v)
+        except (TypeError, ValueError):
+            continue
+    if "slowmo" in out:
+        out["slowmo"] = min(1.6, max(1.0, out["slowmo"]))
+    if "dissolve" in out:
+        out["dissolve"] = min(0.8, max(0.0, out["dissolve"]))
+    return out
+
+
+def safe_grade(grade) -> list[str]:
+    return [g for g in (grade or []) if isinstance(g, str) and g.startswith(GRADE_FILTERS)
+            and all(c not in g for c in ";[],")]
 
 
 def pair_choice(decision: dict) -> dict | None:

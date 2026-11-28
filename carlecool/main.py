@@ -719,8 +719,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            analog=profile["analog"], cover=cover,
                            no_bookend=no_bookend, fit_email=not masterstore.configured(),
                            title_card=title_card,
-                           style_grade=style_pkg.grade_filters(style_name, style_variant),
-                           signature_slots=signature_slots, look=style_pkg.look(style_name, style_variant),
+                           style_grade=(style_pkg.grade_filters(style_name, style_variant)
+                                        + list(over.pop("grade_extra", None) or [])),
+                           signature_slots=signature_slots,
+                           look=dict(style_pkg.look(style_name, style_variant), **(over.pop("look_extra", None) or {})),
                            opening_pool=opening_pool, opening_fit=opening_fit,
                            hook_text=over.pop("hook_text", hook_line),
                            ref_world=ref_world, hook_strategy=over.pop("hook_strategy", None) or hook_strategy,
@@ -834,7 +836,9 @@ def render_trend_variant(trend_decision: dict, render_variant, out: Path, output
                          track_id: str, reel_length: float) -> dict | None:
     """Owner, 28 Nov: "jeweils 2 Videos machen, 1. ohne Trend/Viral 2. mit Trend/Viral".
     Variant B uses the SAME footage and song part (no extra API calls) and applies the best
-    compatible trend mechanism: its text line, cut density, grain and opening strategy.
+    compatible trend mechanism: its text line, its own look (grade, leaks, slow motion,
+    dissolves — visible at every tempo, owner 28 Nov "B deutlicher machen"), cut density
+    (slow songs), grain and opening strategy.
     Never fails the run — without a fitting trend, or on any error, only A is delivered."""
     from .trend_compatibility import pair_choice
     if trend_decision.get("mode") != "pair":
@@ -848,10 +852,12 @@ def render_trend_variant(trend_decision: dict, render_variant, out: Path, output
     try:
         from . import critic
         from .quality_gate import inspect_reel
+        from .trend_compatibility import safe_grade, safe_look
         details = render_variant(0, target, hook_text=chosen["adaptation"]["text"],
                                  hook_strategy=edit.get("hook_strategy"),
                                  cut_density=0.5 if edit.get("pace") == "fast" else 1.0,
-                                 grain_extra=int(edit.get("grain_boost") or 0))
+                                 grain_extra=int(edit.get("grain_boost") or 0),
+                                 look_extra=safe_look(edit.get("look")), grade_extra=safe_grade(edit.get("grade")))
         verdict = critic.review(target, details)
         details["critic"] = verdict
         quality = inspect_reel(target, details, reel_length)

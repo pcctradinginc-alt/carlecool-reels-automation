@@ -67,7 +67,7 @@ def plan_look(look: dict | None, features, starts: list[float], durations: list[
         if jitter:
             byte = hashlib.sha256(f"{seed}|{i}".encode()).digest()[0]
             plan[i]["brightness"] = round((byte / 255.0 * 2 - 1) * jitter, 4)
-        if look.get("light_leaks") and i % 3 == 1:
+        if look.get("light_leaks") and i % max(2, int(look.get("leak_every") or 3)) == 1:
             plan[i]["leak"] = True
     # Black and white (owner, 27 Nov: "entweder schwarzweiß oder farbe"): never mixed
     # inside one Reel. The style's B/W share of the reference images becomes the share of
