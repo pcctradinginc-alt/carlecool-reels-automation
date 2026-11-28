@@ -117,6 +117,14 @@ jobs:
           COVERR_PUBLISH_PERMISSION_CONFIRMED: ${{ secrets.COVERR_PUBLISH_PERMISSION_CONFIRMED }}
           AI_VIDEO_PUBLISH_LICENSE_CONFIRMED: ${{ secrets.AI_VIDEO_PUBLISH_LICENSE_CONFIRMED }}
         run: python -m carlecool.approve --issue "$REVIEW_ISSUE" --run "$RUN_ID" --command "$PUBLISH_COMMAND"
+      # Owner, 28 Nov: which variant (A without / B with trend) went to which platform = feedback
+      - name: Record the variant choice (trend pair feedback)
+        if: ${{ steps.publish_media.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_COMMAND: ${{ github.event.comment.body || inputs.command }}
+        run: python -m carlecool.verdicts choice "$REVIEW_ISSUE" "$PUBLISH_COMMAND"
       - name: Send private publication outcome email (never retry posting)
         if: ${{ always() && !cancelled() }}
         env:

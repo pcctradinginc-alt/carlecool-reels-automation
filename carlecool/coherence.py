@@ -282,3 +282,29 @@ def pool_coherence(dna: list[dict | None], used: set[int] | None = None) -> floa
     embs = {i: _emb(dna[i]) for i in idx}
     vals = [transition(dna[a], dna[b], embs.get(a), embs.get(b))["total"] for a in idx for b in idx if a != b]
     return round(sum(vals) / len(vals), 4) if vals else None
+
+
+NEAR_DUPLICATE = 0.93  # CLIP cosine: two clips that show practically the same picture
+
+
+def near_duplicates(dna: list[dict | None], protected: set[int], keep_min: int,
+                    threshold: float = NEAR_DUPLICATE) -> set[int]:
+    """Owner, 28 Nov ("zu viele gleiche Bergvideos"): of two clips that look the same
+    (CLIP embeddings almost identical), only the better one stays in the Reel."""
+    idx = [i for i, d in enumerate(dna) if d and d.get("embedding")]
+    embs = {i: _emb(dna[i]) for i in idx}
+    drop: set[int] = set()
+    for a_pos, a in enumerate(idx):
+        for b in idx[a_pos + 1:]:
+            if a in drop or b in drop or embs[a] is None or embs[b] is None:
+                continue
+            if float((embs[a] * embs[b]).sum()) < threshold:
+                continue
+            qa, qb = float(dna[a].get("quality") or 0), float(dna[b].get("quality") or 0)
+            loser = b if qa >= qb else a
+            if loser in protected:
+                loser = a if loser == b else b
+            if loser in protected or len([i for i in idx if i not in drop]) - 1 < keep_min:
+                continue
+            drop.add(loser)
+    return drop

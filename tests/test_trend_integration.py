@@ -40,5 +40,5 @@ def test_70_20_10_buckets_and_no_trend_is_valid(monkeypatch):
     monkeypatch.delenv("CARLECOOL_TREND_MODE", raising=False)
     d = tc.decide(director="lana", theme="minimal", music_classes={"drive": "sparse"},
                   previews=[{"trend_bucket": "signature"}] * 7, run_key="x", trends=[TREND])
-    assert d["mode"] == "shadow" and d["bucket"] in ("trend", "experiment") and d["chosen"] is None
+    assert d["mode"] == "pair" and d["bucket"] in ("trend", "experiment") and d["chosen"] is None
     assert d["note"] == "no suitable trend (a valid result)"

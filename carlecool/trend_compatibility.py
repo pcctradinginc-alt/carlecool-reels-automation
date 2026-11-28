@@ -8,6 +8,10 @@ exclusions. At most ONE trend mechanism per Reel; "no suitable trend" is a valid
 the artist's music is never replaced. 70 / 20 / 10 across all Reels: signature / trend-
 adapted / experiment. Shadow mode (default): the decision is recorded and shown in the
 review mail but does not change the Reel; CARLECOOL_TREND_MODE=active applies it.
+
+Pair mode (owner, 28 Nov, default): every run renders TWO Reels from the same footage —
+A without any trend, B with the best compatible trend mechanism (`pair_choice`). The owner
+picks per platform in the mail; that choice is the feedback (verdicts.record_choice).
 """
 from __future__ import annotations
 
@@ -32,8 +36,22 @@ PROTOCOL = (
 
 
 def mode() -> str:
-    m = os.getenv("CARLECOOL_TREND_MODE", "shadow").strip().lower()
-    return m if m in ("shadow", "active", "off") else "shadow"
+    m = os.getenv("CARLECOOL_TREND_MODE", "pair").strip().lower()
+    return m if m in ("shadow", "active", "pair", "off") else "pair"
+
+
+PAIR_THRESHOLD = EXPERIMENT_THRESHOLD
+
+
+def pair_choice(decision: dict) -> dict | None:
+    """The trend for variant B: the best non-vetoed mechanism above the experiment
+    threshold that has a translation (text line) for this world. None = no B this run."""
+    for c in decision.get("considered") or []:
+        if c.get("veto") or float(c.get("score") or 0) < PAIR_THRESHOLD:
+            continue
+        if (c.get("adaptation") or {}).get("text"):
+            return c
+    return None
 
 
 def bucket(previews: list[dict], run_key: str) -> str:
@@ -85,7 +103,8 @@ def score(trend: dict, *, director: str | None, theme: str | None, music_classes
              "originality": 0.3 if trend.get("id") in recent_ids else 1.0}
     total = round(100 * sum(WEIGHTS[k] * parts[k] for k in WEIGHTS), 1)
     return {"score": total, "veto": None, "parts": parts,
-            "adaptation": {"text": tr.get("text"), "mechanism": trend.get("mechanism"), "themes": themes_ok}}
+            "adaptation": {"text": tr.get("text"), "mechanism": trend.get("mechanism"), "themes": themes_ok,
+                           "edit": dict(trend.get("edit") or {})}}
 
 
 def decide(*, director: str | None, theme: str | None, music_classes: dict, previews: list[dict],

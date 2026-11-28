@@ -701,24 +701,33 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         left_out = coherence.outliers(shot_dna, protected, keep_min=max(4, planned_shots // 3))
         for i in sorted(left_out):
             print(f"Coherence: left out {selected[i].id} '{selected[i].title[:50]}' (does not fit the other clips)")
+        twins = coherence.near_duplicates([None if i in left_out else d for i, d in enumerate(shot_dna)],
+                                          protected, keep_min=4)
+        for i in sorted(twins):
+            print(f"Coherence: left out {selected[i].id} '{selected[i].title[:50]}' (looks like another clip)")
+        left_out |= twins
         dropped_roles = [role for role, i in signature_slots.items() if i in left_out]
         signature_slots = {role: i for role, i in signature_slots.items() if i not in left_out}
         if dropped_roles:
             print(f"Coherence: signature roles left out: {', '.join(dropped_roles)}")
 
-    def render_variant(rank: int) -> dict:
-        return render_reel(audio, paths, features, out, reel_length,
-                           pace=style_pkg.pace_for(profile["pace"], style_name), analog=profile["analog"], cover=cover,
+    def render_variant(rank: int, target: Path | None = None, **over) -> dict:
+        return render_reel(audio, paths, features, target or out, reel_length,
+                           pace=over.pop("pace", None) or style_pkg.pace_for(profile["pace"], style_name),
+                           analog=profile["analog"], cover=cover,
                            no_bookend=no_bookend, fit_email=not masterstore.configured(),
                            title_card=title_card,
                            style_grade=style_pkg.grade_filters(style_name, style_variant),
                            signature_slots=signature_slots, look=style_pkg.look(style_name, style_variant),
-                           opening_pool=opening_pool, opening_fit=opening_fit, hook_text=hook_line,
-                           ref_world=ref_world, hook_strategy=hook_strategy, dna=shot_dna, variant_rank=rank,
+                           opening_pool=opening_pool, opening_fit=opening_fit,
+                           hook_text=over.pop("hook_text", hook_line),
+                           ref_world=ref_world, hook_strategy=over.pop("hook_strategy", None) or hook_strategy,
+                           dna=shot_dna, variant_rank=rank, **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
                            exclude_sources=left_out,
                            soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pexels")})
     from . import critic
+    pair = None
     try:
         details = render_variant(0)
         verdict = critic.review(out, details)
@@ -740,6 +749,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 verdict["retry"] = verdict["retry"] and again_verdict["retry"]
             verdict["re_edited"] = rounds
         details["critic"] = verdict
+        pair = render_trend_variant(trend_decision, render_variant, out, output_dir, track.id, reel_length)
     finally:
         if cover is not None:
             cover.unlink(missing_ok=True)
@@ -806,12 +816,89 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "trend_signals": trend_signals, "final_quality": quality, "ai_generation": ai_facts,
         "output": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), **details,
     }
+    if pair is not None:
+        metadata["reel_facts"]["trend_variant"] = "A"
+        metadata["reel_facts"]["trend_pair"] = pair["trend"]["id"]
+        write_trend_variant(metadata, pair, selected)
     (output_dir / "reel_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     if details.get("opening_clip") is not None:
         print(f"Opening clip (strongest): {selected[details['opening_clip']].id}"
               f" '{selected[details['opening_clip']].title[:50]}'")
     print(f"Rendered preview: {out} ({details['scenes']} beat-aligned scenes)")
     print("Preview mode: no Instagram API call, no state change")
+
+
+def render_trend_variant(trend_decision: dict, render_variant, out: Path, output_dir: Path,
+                         track_id: str, reel_length: float) -> dict | None:
+    """Owner, 28 Nov: "jeweils 2 Videos machen, 1. ohne Trend/Viral 2. mit Trend/Viral".
+    Variant B uses the SAME footage and song part (no extra API calls) and applies the best
+    compatible trend mechanism: its text line, cut density, grain and opening strategy.
+    Never fails the run — without a fitting trend, or on any error, only A is delivered."""
+    from .trend_compatibility import pair_choice
+    if trend_decision.get("mode") != "pair":
+        return None
+    chosen = pair_choice(trend_decision)
+    if chosen is None:
+        print("Trend variant B: no compatible trend this run — only variant A")
+        return None
+    edit = (chosen.get("adaptation") or {}).get("edit") or {}
+    target = output_dir / "variant_b" / f"carlecool_{track_id}_b.mp4"
+    try:
+        from . import critic
+        from .quality_gate import inspect_reel
+        details = render_variant(0, target, hook_text=chosen["adaptation"]["text"],
+                                 hook_strategy=edit.get("hook_strategy"),
+                                 cut_density=0.5 if edit.get("pace") == "fast" else 1.0,
+                                 grain_extra=int(edit.get("grain_boost") or 0))
+        verdict = critic.review(target, details)
+        details["critic"] = verdict
+        quality = inspect_reel(target, details, reel_length)
+        if quality["errors"]:
+            print("Trend variant B dropped (quality):", "; ".join(quality["errors"]))
+            return None
+        print(f"Trend variant B: {chosen['name']} ({chosen['score']}) — critic {verdict['score']} "
+              f"{verdict['issues'] or 'no issues'}")
+        return {"trend": chosen, "details": details, "output": target, "quality": quality}
+    except Exception as exc:  # B is a bonus: A is always delivered
+        print(f"Trend variant B failed, only variant A: {type(exc).__name__}: {exc}")
+        return None
+
+
+def write_trend_variant(metadata_a: dict, pair: dict, selected: list) -> Path:
+    """reel_metadata.json of variant B next to its MP4 (review.py delivers it as its own
+    review issue + mail)."""
+    import copy
+    details = pair["details"]
+    trend = pair["trend"]
+    out = Path(pair["output"])
+    meta = copy.deepcopy(metadata_a)
+    for key in ("edit_plan", "storyboards", "scenes", "used_sources", "hook_text", "opening_clip",
+                "coherence", "slot_functions", "variant_rank", "loop_sealed", "first_shot_s"):
+        meta.pop(key, None)
+    meta.update(details)
+    used = set(details.get("used_sources") or range(len(selected)))
+    for i, src in enumerate(meta.get("footage_sources") or []):
+        src["used"] = i in used
+    facts = meta["reel_facts"]
+    facts.update({
+        "trend_mode": "pair", "trend_variant": "B", "trend_id": trend["id"], "trend_pair": trend["id"],
+        "trend_bucket": "trend", "trend_score": trend["score"],
+        "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",
+        "scenes": details.get("scenes"), "coherence": details.get("coherence"),
+        "critic": {k: (details.get("critic") or {}).get(k) for k in ("score", "technical", "aesthetic", "re_edited")},
+        "storyboard": details.get("variant_rank"), "first_shot_s": details.get("first_shot_s"),
+    })
+    meta["final_quality"] = pair["quality"]
+    meta["creative_plan"] = dict(meta.get("creative_plan") or {}, trend_variant={
+        "id": trend["id"], "name": trend["name"], "score": trend["score"],
+        "adaptation": trend.get("adaptation")})
+    meta["output"] = str(out)
+    meta["sha256"] = hashlib.sha256(out.read_bytes()).hexdigest()
+    meta["pair_of"] = metadata_a["sha256"]
+    path = out.parent / "reel_metadata.json"
+    path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Rendered trend variant B: {out}")
+    return path
 
 
 def apply_coverr_plan(sleep=None) -> dict:
