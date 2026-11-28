@@ -167,12 +167,13 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             "TESTVORSCHAU – keine Freigabe und keine Veröffentlichung.\n"
             "Bei der echten Freigabe stehen Instagram, TikTok und beide Plattformen zur Wahl.\n"
         )
+    tag = (variant_label(metadata).split(" – ")[0] + " ") if variant_label(metadata) else ""
     if issue_url and direct_links:
         actions = (
             "DEINE VIER SICHEREN FREIGABELINKS (48 Stunden gültig):\n"
-            f"Nur TikTok: {direct_links['tiktok']}\n"
-            f"Nur Instagram: {direct_links['instagram']}\n"
-            f"TikTok & Instagram: {direct_links['both']}\n"
+            f"{tag}auf TikTok: {direct_links['tiktok']}\n"
+            f"{tag}auf Instagram: {direct_links['instagram']}\n"
+            f"{tag}auf TikTok & Instagram: {direct_links['both']}\n"
             f"Schlechter als das letzte Video – nicht veröffentlichen: {direct_links['discard']}\n\n"
             "Jeder Link öffnet eine Bestätigungsseite. Erst ein zweiter Klick "
             "mit ausdrücklicher Zustimmung löst die Entscheidung aus.\n"
@@ -183,7 +184,8 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
         actions += "  /reject                       - Schlechter als das letzte Video / nicht veröffentlichen\n"
     return (
         "CARLECOOL  /  CREATIVE REVIEW\n\n"
-        f"{title}\n{duration} Sekunden · 9:16 Reel · MP4 im Anhang\n\n"
+        + (f"{variant_label(metadata).upper()}\n{_variant_note(metadata)}\n\n" if variant_label(metadata) else "")
+        + f"{title}\n{duration} Sekunden · 9:16 Reel · MP4 im Anhang\n\n"
         "Ein neuer visueller Entwurf ist bereit. Bitte erst das Video ansehen, "
         "dann den nächsten Schritt auswählen.\n\n"
         + actions + "\n"
@@ -218,6 +220,43 @@ def _trend_line(metadata: dict) -> str:
     return f"{head}: kein passender Trend – das ist ein gültiges Ergebnis\n"
 
 
+def variant_label(metadata: dict) -> str:
+    """Owner, 28 Nov: two Reels per run — A without trend, B with trend. '' = single Reel."""
+    facts = metadata.get("reel_facts") or {}
+    v = facts.get("trend_variant")
+    if v == "A":
+        return "Variante A – ohne Trend"
+    if v == "B":
+        name = ((metadata.get("creative_plan") or {}).get("trend_variant") or {}).get("name") or facts.get("trend_id")
+        return f"Variante B – mit Trend ({name})"
+    return ""
+
+
+def _variant_note(metadata: dict) -> str:
+    v = (metadata.get("reel_facts") or {}).get("trend_variant")
+    return _variant_text(v) + _preference_text() if v in ("A", "B") else ""
+
+
+def _preference_text() -> str:
+    from .verdicts import load, trend_preference
+    pref = trend_preference(load())
+    if not pref["with"] and not pref["without"]:
+        return ""
+    return f" Bisher veröffentlicht: {pref['without']}× ohne Trend, {pref['with']}× mit Trend."
+
+
+def _variant_text(v) -> str:
+    if v == "A":
+        return ("Dieser Lauf hat zwei Videos aus demselben Material: A ohne Trend (diese Mail) und "
+                "B mit Trend (eigene Mail). Du kannst pro Plattform wählen, z. B. A auf TikTok und "
+                "B auf Instagram. Deine Wahl wird als Feedback gespeichert (mit oder ohne Trend).")
+    if v == "B":
+        return ("Gleiches Material wie Variante A, aber mit dem Trend-Mechanismus geschnitten "
+                "(Textzeile, Schnittdichte, Körnung, Einstieg). Deine Wahl wird als Feedback "
+                "gespeichert (mit oder ohne Trend).")
+    return ""
+
+
 def _spotify() -> str:
     from .captions import links
     return str(links().get("spotify_artist") or "")
@@ -247,10 +286,11 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
     if url:
         # With a configured Worker each card opens a safe confirmation page.
         # Otherwise preserve the owner-authenticated GitHub issue fallback.
+        tag = variant_label(metadata).split(" – ")[0]
         publication_options = (
-            ("Nur TikTok", "tiktok", "/publish tiktok"),
-            ("Nur Instagram", "instagram", "/publish instagram"),
-            ("TikTok & Instagram", "both", "/publish both"),
+            (f"{tag} auf TikTok" if tag else "Nur TikTok", "tiktok", "/publish tiktok"),
+            (f"{tag} auf Instagram" if tag else "Nur Instagram", "instagram", "/publish instagram"),
+            (f"{tag} auf TikTok & Instagram" if tag else "TikTok & Instagram", "both", "/publish both"),
             ("Schlechter als das letzte Video – nicht veröffentlichen", "discard", "/reject"),
         )
         choice_rows = ''.join(
@@ -301,6 +341,11 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
         'font-weight:800;color:#333c48">CARLECOOL<span style="color:#bb8e72"> / STUDIO</span></p>'
         '<p style="font-size:11px;letter-spacing:2px;color:#aa826c;'
         'font-weight:700;margin:0 0 12px">NEUER VIDEOENTWURF</p>'
+        + (f'<p style="display:inline-block;background:{"#1f2937" if "B" in variant_label(metadata)[:10] else "#f6f3ef"};'
+           f'color:{"#fff" if "B" in variant_label(metadata)[:10] else "#202b36"};border-radius:8px;'
+           f'font-size:13px;font-weight:800;padding:8px 12px;margin:0 0 10px">{h(variant_label(metadata))}</p>'
+           f'<p style="font-size:13px;color:#616c79;line-height:1.6;margin:0 0 18px">{h(_variant_note(metadata))}</p>'
+           if variant_label(metadata) else '') +
         f'<h1 style="font-size:34px;letter-spacing:-1.3px;line-height:1.1;margin:0 0 18px">'
         f'{title}</h1>'
         '<p style="color:#616c79;font-size:15px;line-height:1.7;margin:0 0 20px">'
@@ -366,7 +411,9 @@ def send_review_email(issue_url: str, metadata: dict, original_path: Path | None
     msg['Message-ID'] = message_id
     msg['X-CarleCool-Run-ID'] = str(run_id)
     msg['X-CarleCool-SHA256'] = metadata['sha256']
-    msg['Subject'] = f"CarleCool | Reel zur Freigabe: {metadata.get('song_label') or metadata['title']}"
+    label = variant_label(metadata)
+    msg['Subject'] = (f"CarleCool | {label + ' | ' if label else ''}Reel zur Freigabe: "
+                      f"{metadata.get('song_label') or metadata['title']}")
     direct_links = {}
     if issue_url:
         from .approval_links import approval_links
@@ -400,6 +447,8 @@ def create_review(metadata: dict, *, run_id: int, token: str, repo: str,
                'song_label': metadata.get('song_label'),
                'cover_frame_ms': metadata.get('cover_frame_ms'),
                'reel_facts': metadata.get('reel_facts'),
+               'trend_variant': (metadata.get('reel_facts') or {}).get('trend_variant'),
+               'pair_of': metadata.get('pair_of'),
                'revision_number': metadata.get('creative_profile', {}).get('revision', 0)}
     name = 'carlecool-review'
     try:
@@ -432,7 +481,11 @@ def create_review(metadata: dict, *, run_id: int, token: str, repo: str,
             "**Verwerfen:** `/reject` kommentieren.\n\n"
             "**Achtung:** Die Originaldatei bleibt nur in deinem privaten Gmail-Postfach. "
             "Lösche die gesendete E-Mail erst nach Freigabe/Verwerfen.\n\n" + encode_issue_data(payload))
-    return github_request('POST', 'issues', json_body={'title': f"🎬 Freigabe: {metadata.get('song_label') or metadata['title']}",
+    label = variant_label(metadata)
+    if label:
+        body = f"### {label}\n\n{_variant_note(metadata)}\n\n" + body
+    return github_request('POST', 'issues', json_body={'title': f"🎬 Freigabe{' ' + label.split(' – ')[0] if label else ''}: "
+                                                                 f"{metadata.get('song_label') or metadata['title']}",
                          'body': body, 'labels': [name]},
                           token=token, repo=repo, session=session)
 
@@ -511,6 +564,40 @@ def main():
         journal.complete(journal_date, run_id)
     _remember_sent_preview(metadata, run_id, 'daily')
     print('Private review email delivered; approval issue:', issue['html_url'])
+    deliver_variant_b(Path(args.metadata).parent / 'variant_b' / 'reel_metadata.json', run_id,
+                      pair_issue=issue.get('number'))
+
+
+def deliver_variant_b(path: Path, run_id: int, *, pair_issue=None) -> dict | None:
+    """Trend variant B (owner, 28 Nov): its own review issue and mail, the same gates as A
+    (own SHA-256, own Message-ID, own master in the same cache). Never fails the run —
+    variant A is already delivered."""
+    if not path.is_file():
+        return None
+    issue = None
+    try:
+        metadata = json.loads(path.read_text(encoding='utf-8'))
+        if metadata.get('resolution') != '1080x1920':
+            raise RuntimeError('non-production render')
+        metadata = dict(metadata, pair_issue=pair_issue)
+        metadata = prepare_delivery(metadata, run_id, path)
+        message_id = make_msgid(domain='carlecool.invalid')
+        issue = create_review(metadata, run_id=run_id, token=os.environ['GH_TOKEN'],
+                              repo=os.environ['GITHUB_REPOSITORY'], mail_message_id=message_id)
+        if not send_review_email(issue['html_url'], metadata, Path(metadata['output']),
+                                 message_id=message_id, run_id=run_id):
+            raise RuntimeError('Gmail configuration is missing')
+        print('Trend variant B delivered; approval issue:', issue['html_url'])
+        return issue
+    except Exception as exc:
+        print('Warning: trend variant B not delivered (variant A is):', type(exc).__name__, exc)
+        if issue:
+            try:
+                github_request('PATCH', f"issues/{issue['number']}", json_body={'state': 'closed'},
+                               token=os.environ['GH_TOKEN'], repo=os.environ['GITHUB_REPOSITORY'])
+            except Exception:
+                pass
+        return None
 
 
 if __name__ == '__main__':

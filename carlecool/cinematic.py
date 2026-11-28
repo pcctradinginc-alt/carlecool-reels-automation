@@ -91,7 +91,7 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
                          beat_energy: tuple[float, ...] | list[float], *,
                          pace: str = "medium", hook_at: float = 0.0,
                          min_shot: float = 0.9, kicks: tuple[float, ...] | list[float] = (),
-                         sections: bool = False) -> list[float]:
+                         sections: bool = False, density: float = 1.0) -> list[float]:
     """Bar-based, energy-aware cut plan.
 
     * Cuts land on bar starts (downbeats); a half-bar only in `fast` pace at peaks.
@@ -168,6 +168,8 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
             k > 0 and unit_levels[k] > unit_levels[k - 1]
         if rising:
             u = min(u, 1.0) / (2.0 if rank.get(k + 1, 0) > 0.75 else 1.0)  # the build accelerates
+        if density != 1.0:
+            u = max(0.5, u * density)  # trend variant B: "short glimpses" (density 0.5)
         if t0 + u * unit >= duration - unit + 1e-3:
             u = max(u, (duration - t0) / unit)  # hold the last unit into the loop / drop
         return u
@@ -273,15 +275,44 @@ def build_storyboard(durations: list[float], source_durations: list[float],
     return shots
 
 
-def merge_to_count(intervals: list[float], count: int, max_len: float = 4.5) -> list[float]:
-    """Owner, 28 Nov ("nur 1 Bild doppelt"): with fewer clips than planned shots, merge the
-    shortest neighbouring shots (cuts stay on the beat grid) instead of showing a clip twice.
-    Never longer than `max_len` per shot; the first cut (hook) is kept."""
+def cut_strengths(intervals: list[float], downbeats, kicks=(), hook_at: float = 0.0) -> list[float]:
+    """Musical weight of every inner cut (between shot i and i+1): a cut on a 4-bar phrase
+    start weighs most, then a bar start ("the one"), a kick, the hook. Owner, 28 Nov
+    ("Schnitte passen nicht wirklich zur Musik"): when shots must be merged, the weakest
+    cuts go first, so the remaining cuts sit on the phrases the ear expects."""
+    bars = sorted(float(d) for d in downbeats or ())
+    kick_list = [float(k) for k in kicks or ()]
+    out, t = [], 0.0
+    for d in intervals[:-1]:
+        t += float(d)
+        w = 0.0
+        if bars:
+            k = min(range(len(bars)), key=lambda j: abs(bars[j] - t))
+            if abs(bars[k] - t) <= 0.08:
+                w += 2.0 + (1.5 if k % 4 == 0 else 0.5 if k % 2 == 0 else 0.0)
+        if any(abs(k - t) <= 0.06 for k in kick_list):
+            w += 0.75
+        if hook_at and abs(hook_at - t) <= 0.15:
+            w += 3.0
+        out.append(w)
+    return out
+
+
+def merge_to_count(intervals: list[float], count: int, max_len: float = 4.5,
+                   strengths: list[float] | None = None) -> list[float]:
+    """Owner, 28 Nov ("nur 1 Bild doppelt"): with fewer clips than planned shots, merge
+    neighbouring shots (cuts stay on the beat grid) instead of showing a clip again.
+    Never longer than `max_len` per shot; the first cut (hook) is kept. With `strengths`
+    (cut_strengths) the musically weakest cut is removed first, else the shortest pair."""
     out = list(intervals)
+    weights = list(strengths) if strengths is not None and len(strengths) == len(out) - 1 else None
     while len(out) > max(1, count):
-        pairs = [(out[i] + out[i + 1], i) for i in range(1, len(out) - 1) if out[i] + out[i + 1] <= max_len]
+        pairs = [((weights[i] if weights else 0.0), out[i] + out[i + 1], i)
+                 for i in range(1, len(out) - 1) if out[i] + out[i + 1] <= max_len]
         if not pairs:
             break
-        _, i = min(pairs)
+        _, _, i = min(pairs)
         out[i:i + 2] = [round(out[i] + out[i + 1], 4)]
+        if weights:
+            del weights[i]
     return out

@@ -210,13 +210,14 @@ def shot_match(dna: list, prev_src: int, src: int) -> list[str]:
     return [f"eq=brightness={bright:.4f}", f"colorbalance=rm={rm:.4f}:bm={bm:.4f}"]
 
 
-def plan_intervals(features: AudioFeatures, length: float, pace: str) -> list[float]:
+def plan_intervals(features: AudioFeatures, length: float, pace: str, density: float = 1.0) -> list[float]:
     beats = getattr(features, "beats", ())
     if beats and getattr(features, "beat_energy", ()):
         intervals = plan_cuts_from_beats(length, beats, features.downbeats, features.beat_energy,
                                          pace=pace, hook_at=getattr(features, "hook_at", 0.0),
                                          kicks=getattr(features, "kicks", ()),
-                                         sections=os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic")
+                                         sections=os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic",
+                                         density=density)
     else:
         intervals = plan_cuts(float(length), float(features.bpm), pace=pace,
                               beat_phase=getattr(features, "beat_phase", 0.0))
@@ -236,7 +237,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 hook_strategy: str = "push", dna: list[dict | None] | None = None,
                 hdr_sources: dict[int, str] | None = None,
                 exclude_sources: set[int] | frozenset[int] = frozenset(),
-                variant_rank: int = 0) -> dict:
+                variant_rank: int = 0, cut_density: float = 1.0, grain_extra: int = 0) -> dict:
     if not videos:
         raise ValueError("No licensed videos available")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -252,7 +253,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     # 48 kHz), so the loop point has no freeze and no silent gap.
     total_frames = max(1, int(round(float(length) * FPS)))
     length = total_frames / FPS
-    intervals = plan_intervals(features, length, pace)
+    intervals = plan_intervals(features, length, pace, cut_density)
     source_durations = [probe_duration(path) for path in videos]
     if any(d < 1.0 for d in source_durations):
         raise ValueError("Video too short")
@@ -264,9 +265,19 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     if os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic":
         # fewer, longer shots instead of repeated clips (the loop seam may reuse the opener)
         from .cinematic import merge_to_count
+        from .cinematic import cut_strengths
         available = len(base) + len(reserved) + 1
+        if cut_density < 1.0:
+            available = int(available * 1.5)  # trend B: glimpses may revisit a clip (other moment)
         if len(intervals) > available:
-            merged = merge_to_count(intervals, available)
+            bars = sorted(float(d) for d in (getattr(features, "downbeats", ()) or ()))
+            bar_len = (sorted(b - a for a, b in zip(bars, bars[1:]))[(len(bars) - 2) // 2]
+                       if len(bars) > 2 else 2.0)
+            # slow songs (owner, "donkey" 76 BPM): a two-bar shot is the natural phrase
+            max_len = max(4.5, min(6.6, 2 * bar_len + 0.05))
+            strengths = cut_strengths(intervals, bars, getattr(features, "kicks", ()),
+                                      float(getattr(features, "hook_at", 0.0) or 0.0))
+            merged = merge_to_count(intervals, available, max_len=max_len, strengths=strengths)
             print(f"Shots: {len(intervals)} planned, {len(merged)} after merging (only {available - 1} clips)")
             intervals = merged
     from . import look as look_mod
@@ -370,6 +381,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     grain = int(round(6 * level))
     if look and grain:
         grain += int(look.get("grain_boost") or 0)  # 35 mm texture is part of both style worlds
+    if grain_extra:
+        grain = max(0, grain + int(grain_extra))  # trend variant B recipe (e.g. warm grain)
     card = None
     card_seconds = 0.0
     if title_card is not None:

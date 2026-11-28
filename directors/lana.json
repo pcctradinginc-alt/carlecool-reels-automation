@@ -43,7 +43,8 @@
      "woman sailboat",
      "woman beach house",
      "woman sunglasses",
-     "woman white dress"
+     "woman white dress",
+     "woman jogging"
     ],
     "friends": [
      "women sailing",
@@ -86,7 +87,8 @@
      "woman countryside",
      "woman horse",
      "woman rain boots",
-     "woman manor"
+     "woman manor",
+     "woman jogging"
     ]
    }
   },
@@ -121,8 +123,9 @@
    "weight": 15,
    "role_queries": {
     "woman": [
+     "woman jogging",
+     "woman running park",
      "woman window",
-     "woman hotel",
      "woman mirror",
      "woman city morning"
     ],
@@ -165,7 +168,8 @@
     "woman": [
      "woman skateboard",
      "woman street",
-     "woman concrete"
+     "woman concrete",
+     "woman jogging"
     ],
     "friends": [
      "women skateboarding",
@@ -207,7 +211,8 @@
      "woman headphones",
      "woman vinyl",
      "woman synthesizer",
-     "woman studio"
+     "woman studio",
+     "woman jogging"
     ]
    }
   },
@@ -251,7 +256,8 @@
      "woman white dress",
      "woman beach",
      "woman tennis",
-     "woman dog"
+     "woman dog",
+     "woman jogging"
     ],
     "friends": [
      "women beach",
@@ -602,7 +608,10 @@
   "a person holding a modern smartphone",
   "a modern car from the 2020s",
   "a modern glass office tower",
-  "modern athleisure sportswear and sneakers"
+  "modern athleisure sportswear and sneakers",
+  "a woman pulling a suitcase or luggage",
+  "a tourist arriving at a hotel",
+  "an empty mountain landscape without people"
  ],
  "trend_rules": {
   "allowed_categories": [
