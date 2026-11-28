@@ -158,3 +158,16 @@ def test_trend_variant_renders_denser_with_text(tmp_path, monkeypatch):
                     hook_text="pov: the summer you never really left", cut_density=0.5, grain_extra=2)
     assert abs(b["duration"] - 12.0) < 0.1 and b["hook_text"]
     assert b["scenes"] >= a["scenes"]
+
+
+def test_jogging_is_only_kept_when_it_fits_the_other_pictures():
+    from carlecool import directors
+    from carlecool.coherence import outliers
+    d = directors.get("lana")
+    assert "woman jogging" in d["conditional_motifs"]
+    assert d["themes"]["minimal"]["role_queries"]["woman"][0] != "woman jogging"  # an option, not forced
+    base = [_dna([1, 0.3 * k, 0, 0], 0.6) for k in range(4)]
+    odd = _dna([1, 0.5, 0.8, 0], 0.6)   # slightly below the median fit
+    dna = base + [odd]
+    assert 4 not in outliers(dna, set(), keep_min=3)
+    assert outliers(dna, set(), keep_min=3, strict={4}) == {4}

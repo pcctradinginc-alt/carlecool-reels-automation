@@ -250,7 +250,8 @@ def reel_coherence(shots, dna: list[dict | None]) -> float | None:
 OUTLIER_GAP = 0.06  # 28 Nov: stricter — fewer, better-matching clips (was 0.10)
 
 
-def outliers(dna: list[dict | None], protected: set[int], keep_min: int) -> set[int]:
+def outliers(dna: list[dict | None], protected: set[int], keep_min: int,
+             strict: set[int] | frozenset[int] = frozenset()) -> set[int]:
     """Owner, 28 Nov: "Die Bilder passen nur teilweise zusammen". Clips whose mean
     transition to all other clips is clearly below the median do not belong to this film
     and are left out — never protected ones (signature shots), never below keep_min clips."""
@@ -268,7 +269,9 @@ def outliers(dna: list[dict | None], protected: set[int], keep_min: int) -> set[
     for i in sorted(idx, key=lambda k: mean[k]):
         if len(dna) - len(out) <= keep_min:
             break
-        if i not in protected and mean[i] < med - OUTLIER_GAP:
+        # strict = conditional motifs (owner: jogging only "wenn es mit den anderen Bildern
+        # stimmig ist"): they must fit at least as well as the median clip
+        if i not in protected and mean[i] < med - (0.0 if i in strict else OUTLIER_GAP):
             out.add(i)
     return out
 
