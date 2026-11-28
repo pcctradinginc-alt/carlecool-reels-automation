@@ -126,3 +126,34 @@ def test_invalid_gmail_identity_never_retried(monkeypatch, tmp_path):
     with pytest.raises(ValueError, match='SHA mismatch'):
         mailstore.fetch_reel_from_sent({}, tmp_path)
     assert fetch.call_count == 1
+
+
+def _metadata_with_output(tmp_path, monkeypatch, output):
+    approval, original = make_video_email(tmp_path, monkeypatch)
+    changed = EmailMessage()
+    for k, v in original.items():
+        if k.lower() not in ('mime-version', 'content-type'):
+            changed[k] = v
+    changed.set_content('variant')
+    changed.add_attachment(b'ORIGINAL PRIVATE AUDIO VIDEO FILE', maintype='video', subtype='mp4',
+                           filename='CarleCool-Original.mp4')
+    changed.add_attachment(json.dumps({'sha256': approval['sha256'], 'track_id': '111',
+        'output': output}).encode(), maintype='application', subtype='json', filename='reel_metadata.json')
+    return approval, changed
+
+
+def test_trend_variant_b_path_is_restored(tmp_path, monkeypatch):
+    """Issue #116: variant B lives in output/variant_b/ and must be publishable."""
+    approval, msg = _metadata_with_output(tmp_path, monkeypatch, 'output/variant_b/carlecool_111_b.mp4')
+    _, restored = fetch_reel_from_sent(approval, tmp_path / 'approval', connection=FakeIMAP(msg.as_bytes()))
+    assert restored == tmp_path / 'approval/output/variant_b/carlecool_111_b.mp4'
+    assert restored.read_bytes() == b'ORIGINAL PRIVATE AUDIO VIDEO FILE'
+
+
+@pytest.mark.parametrize('output', ['output/../carlecool_111.mp4', 'output/variant_b/../../x.mp4',
+                                    'output/variant_c/carlecool_111_b.mp4', '/tmp/carlecool_111.mp4',
+                                    'output/variant_b/carlecool_111.mp4'])
+def test_unsafe_output_paths_still_rejected(tmp_path, monkeypatch, output):
+    approval, msg = _metadata_with_output(tmp_path, monkeypatch, output)
+    with pytest.raises(ValueError, match='unsafe'):
+        fetch_reel_from_sent(approval, tmp_path / 'approval', connection=FakeIMAP(msg.as_bytes()))

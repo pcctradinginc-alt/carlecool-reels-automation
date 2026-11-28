@@ -98,7 +98,9 @@ def _fetch_reel_once(approval: dict, target: Path, *, connection=None) -> tuple[
     if metadata.get('sha256') != approval['sha256'] or str(metadata.get('track_id')) != str(approval['track_id']):
         raise ValueError('Attached metadata disagrees with approval')
     output = str(metadata.get('output', ''))
-    if not re.fullmatch(r'output/carlecool_[0-9]+\.mp4', output):
+    # Variant A: output/carlecool_<id>.mp4; trend variant B (28 Nov):
+    # output/variant_b/carlecool_<id>_b.mp4. Nothing else (no traversal, no other dirs).
+    if not re.fullmatch(r'output/(?:carlecool_[0-9]+|variant_b/carlecool_[0-9]+_b)\.mp4', output):
         raise ValueError('Metadata contains an unsafe original file path')
     target.mkdir(parents=True, exist_ok=True)
     reel = target / output
