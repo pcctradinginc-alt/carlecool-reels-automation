@@ -1232,6 +1232,32 @@
       "trend_bucket": "signature",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-11-28T20:26:23+00:00",
+      "kind": "daily",
+      "run_id": 46182582541,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pl-castaoca_000070",
+        "huH15EwALp",
+        "pl-cubanc_000048",
+        "0LPZ5fvLnx",
+        "wm-ac9d17abff9f",
+        "PyMXboUUmL",
+        "sXdpB9hLMZ",
+        "t0RVccgJfW",
+        "KWh8Dq2KW6",
+        "wYzoOaRbU0",
+        "BpCX1Shg1r",
+        "FO336RUS29"
+      ],
+      "sha256": "d34e4a62cfcecf34bc5728399443af18d5eaad4ca1decd8179bde0c43160e3da",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "trend",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
