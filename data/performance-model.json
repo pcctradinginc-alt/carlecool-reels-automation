@@ -1,90 +1,103 @@
 {
-  "observations": 9,
+  "observations": 11,
   "min_posts": 30,
   "min_lift": 0.15,
   "length": {
-    "n_yes": 4,
-    "n_no": 5,
+    "n_yes": 5,
+    "n_no": 6,
     "decided": false,
     "prefer": null
   },
   "roles": {
     "gear": {
       "n_yes": 2,
-      "n_no": 4,
+      "n_no": 6,
       "decided": false
     },
     "friends": {
-      "n_yes": 6,
-      "n_no": 0,
+      "n_yes": 7,
+      "n_no": 1,
       "decided": false
     },
     "flag": {
       "n_yes": 2,
-      "n_no": 4,
+      "n_no": 6,
       "decided": false
     },
     "car": {
-      "n_yes": 2,
-      "n_no": 4,
+      "n_yes": 3,
+      "n_no": 5,
       "decided": false
     },
     "americana": {
       "n_yes": 1,
-      "n_no": 5,
+      "n_no": 7,
       "decided": false
     },
     "skater": {
       "n_yes": 6,
-      "n_no": 0,
+      "n_no": 2,
       "decided": false
     },
     "woman": {
-      "n_yes": 4,
-      "n_no": 2,
+      "n_yes": 5,
+      "n_no": 3,
       "decided": false
     },
     "friends2": {
       "n_yes": 0,
-      "n_no": 6,
+      "n_no": 8,
       "decided": false
     }
   },
   "question": {
     "n_yes": 1,
-    "n_no": 8,
+    "n_no": 10,
     "decided": false
   },
   "text": {
-    "n_yes": 0,
-    "n_no": 8,
+    "n_yes": 1,
+    "n_no": 9,
     "decided": false,
     "prefer": null
   },
   "styles": {
     "lana": {
-      "n": 2,
-      "median_relative": 1.101
+      "n": 3,
+      "median_relative": 1.013
     },
     "rubin": {
       "n": 2,
-      "median_relative": 1.37
+      "median_relative": 1.407
     },
     "night": {
-      "n": 2,
-      "median_relative": 0.938
+      "n": 3,
+      "median_relative": 0.928
     }
   },
-  "report": {},
+  "report": {
+    "theme": {
+      "drive": {
+        "n": 1,
+        "median_relative": 0.821,
+        "enough": false
+      },
+      "family": {
+        "n": 1,
+        "median_relative": 1.001,
+        "enough": false
+      }
+    }
+  },
   "version": 2,
   "platform": "tiktok",
   "platforms": {
     "instagram": {
-      "observations": 1,
+      "observations": 2,
       "min_posts": 30,
       "min_lift": 0.15,
       "length": {
-        "n_yes": 1,
+        "n_yes": 2,
         "n_no": 0,
         "decided": false,
         "prefer": null
@@ -92,143 +105,168 @@
       "roles": {
         "gear": {
           "n_yes": 0,
-          "n_no": 1,
+          "n_no": 2,
           "decided": false
         },
         "friends": {
-          "n_yes": 1,
+          "n_yes": 2,
           "n_no": 0,
           "decided": false
         },
         "flag": {
           "n_yes": 0,
-          "n_no": 1,
+          "n_no": 2,
           "decided": false
         },
         "car": {
-          "n_yes": 0,
+          "n_yes": 1,
           "n_no": 1,
           "decided": false
         },
         "americana": {
           "n_yes": 0,
-          "n_no": 1,
+          "n_no": 2,
           "decided": false
         },
         "skater": {
           "n_yes": 1,
-          "n_no": 0,
+          "n_no": 1,
           "decided": false
         },
         "woman": {
           "n_yes": 0,
-          "n_no": 1,
-          "decided": false
-        },
-        "friends2": {
-          "n_yes": 0,
-          "n_no": 1,
-          "decided": false
-        }
-      },
-      "question": {
-        "n_yes": 1,
-        "n_no": 0,
-        "decided": false
-      },
-      "text": {
-        "n_yes": 0,
-        "n_no": 1,
-        "decided": false,
-        "prefer": null
-      },
-      "styles": {
-        "rubin": {
-          "n": 1,
-          "median_relative": 1.0
-        }
-      },
-      "report": {}
-    },
-    "tiktok": {
-      "observations": 9,
-      "min_posts": 30,
-      "min_lift": 0.15,
-      "length": {
-        "n_yes": 4,
-        "n_no": 5,
-        "decided": false,
-        "prefer": null
-      },
-      "roles": {
-        "gear": {
-          "n_yes": 2,
-          "n_no": 4,
-          "decided": false
-        },
-        "friends": {
-          "n_yes": 6,
-          "n_no": 0,
-          "decided": false
-        },
-        "flag": {
-          "n_yes": 2,
-          "n_no": 4,
-          "decided": false
-        },
-        "car": {
-          "n_yes": 2,
-          "n_no": 4,
-          "decided": false
-        },
-        "americana": {
-          "n_yes": 1,
-          "n_no": 5,
-          "decided": false
-        },
-        "skater": {
-          "n_yes": 6,
-          "n_no": 0,
-          "decided": false
-        },
-        "woman": {
-          "n_yes": 4,
           "n_no": 2,
           "decided": false
         },
         "friends2": {
           "n_yes": 0,
-          "n_no": 6,
+          "n_no": 2,
           "decided": false
         }
       },
       "question": {
         "n_yes": 1,
-        "n_no": 8,
+        "n_no": 1,
         "decided": false
       },
       "text": {
         "n_yes": 0,
-        "n_no": 8,
+        "n_no": 2,
         "decided": false,
         "prefer": null
       },
       "styles": {
         "lana": {
-          "n": 2,
-          "median_relative": 1.101
+          "n": 1,
+          "median_relative": 0.668
+        },
+        "rubin": {
+          "n": 1,
+          "median_relative": 1.332
+        }
+      },
+      "report": {
+        "theme": {
+          "family": {
+            "n": 1,
+            "median_relative": 0.668,
+            "enough": false
+          }
+        }
+      }
+    },
+    "tiktok": {
+      "observations": 11,
+      "min_posts": 30,
+      "min_lift": 0.15,
+      "length": {
+        "n_yes": 5,
+        "n_no": 6,
+        "decided": false,
+        "prefer": null
+      },
+      "roles": {
+        "gear": {
+          "n_yes": 2,
+          "n_no": 6,
+          "decided": false
+        },
+        "friends": {
+          "n_yes": 7,
+          "n_no": 1,
+          "decided": false
+        },
+        "flag": {
+          "n_yes": 2,
+          "n_no": 6,
+          "decided": false
+        },
+        "car": {
+          "n_yes": 3,
+          "n_no": 5,
+          "decided": false
+        },
+        "americana": {
+          "n_yes": 1,
+          "n_no": 7,
+          "decided": false
+        },
+        "skater": {
+          "n_yes": 6,
+          "n_no": 2,
+          "decided": false
+        },
+        "woman": {
+          "n_yes": 5,
+          "n_no": 3,
+          "decided": false
+        },
+        "friends2": {
+          "n_yes": 0,
+          "n_no": 8,
+          "decided": false
+        }
+      },
+      "question": {
+        "n_yes": 1,
+        "n_no": 10,
+        "decided": false
+      },
+      "text": {
+        "n_yes": 1,
+        "n_no": 9,
+        "decided": false,
+        "prefer": null
+      },
+      "styles": {
+        "lana": {
+          "n": 3,
+          "median_relative": 1.013
         },
         "rubin": {
           "n": 2,
-          "median_relative": 1.37
+          "median_relative": 1.407
         },
         "night": {
-          "n": 2,
-          "median_relative": 0.938
+          "n": 3,
+          "median_relative": 0.928
         }
       },
-      "report": {}
+      "report": {
+        "theme": {
+          "drive": {
+            "n": 1,
+            "median_relative": 0.821,
+            "enough": false
+          },
+          "family": {
+            "n": 1,
+            "median_relative": 1.001,
+            "enough": false
+          }
+        }
+      }
     }
   },
-  "observations_all": 10
+  "observations_all": 13
 }
