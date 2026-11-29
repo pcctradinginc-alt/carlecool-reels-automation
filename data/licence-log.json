@@ -3287,6 +3287,122 @@
      "quality": 0.6895
     }
    ]
+  },
+  {
+   "at": "2026-11-29T19:49:59+00:00",
+   "run_id": 46301646973,
+   "song": "carl e cool - see clear",
+   "sha256": "6b1179a267fadb7740e7aae011e55b25c0d0c0ff407d374dfc6890606bc23d67",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "lmzG0rfAWs",
+     "provider": "coverr",
+     "title": "Extreme close-up shot of drill bit accessories",
+     "page": "https://coverr.co/videos/extreme-close-up-shot-of-drill-bit-accessories-lmzg0rfaws",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "pool night",
+     "used": false,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.5385
+    },
+    {
+     "id": "WmaxiczG17",
+     "provider": "coverr",
+     "title": "Girl photographing the sea at night",
+     "page": "https://coverr.co/videos/girl-photographing-the-sea-at-night-wmaxiczg17",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "camera flash",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6588
+    },
+    {
+     "id": "h2zdjKwBH2",
+     "provider": "coverr",
+     "title": "Applying glitter with a makeup brush",
+     "page": "https://coverr.co/videos/applying-glitter-with-a-makeup-brush-h2zdjkwbh2",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "pearls",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6654
+    },
+    {
+     "id": "p9Hin8obua",
+     "provider": "coverr",
+     "title": "Browsing in a fashion store ",
+     "page": "https://coverr.co/videos/browsing-in-a-fashion-store-p9hin8obua",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "black dress",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4972
+    },
+    {
+     "id": "OJFNqxZ5ED",
+     "provider": "coverr",
+     "title": "Woman looking through clothes ",
+     "page": "https://coverr.co/videos/woman-looking-through-clothes-ojfnqxz5ed",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "black dress",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.474
+    },
+    {
+     "id": "4snr7kQdSZ",
+     "provider": "coverr",
+     "title": "Makeup artist applies glitter ",
+     "page": "https://coverr.co/videos/makeup-artist-applies-glitter-4snr7kqdsz",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "pearls",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6335
+    },
+    {
+     "id": "jJVgyA4wiE",
+     "provider": "coverr",
+     "title": "Women waving sparklers around",
+     "page": "https://coverr.co/videos/women-waving-sparklers-around-jjvgya4wie",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "women night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.416
+    }
+   ]
   }
  ]
 }
