@@ -30,37 +30,43 @@ PRELINGER_CLIPS = 2  # public-domain home movies per Reel (4 made the edit a col
 
 
 def caption_for(track, videos, copy: dict | None = None) -> str:
-    """Song line (+ search line / question / niche hashtags from captions.py when `copy`
-    is given), then every licence credit."""
+    """Song line (+ Spotify note / search line / question from captions.py when `copy` is
+    given), hashtags, then ONE compact credits line at the very end (owner, 29 Nov:
+    "Quellen schlichter und kleiner" — below the fold, the text stays readable)."""
     from . import captions
     caption = captions.head(song_label(track.title), copy) if copy else f"🎧 {song_label(track.title)}\n"
     if any(v.source == "ai" for v in videos):
         caption += "✨ Enthält KI-generierte Filmszenen (LTX-2.3)\n"
+    tags = captions.tail(copy) if copy else "#carlecool #instrumental #electronic #rap #producer"
+    credits = footage_credits(videos)
+    return caption.rstrip() + "\n\n" + tags + ("\n\n" + credits if credits else "")
+
+
+def footage_credits(videos) -> str:
+    """All licence credits in one short line, separated by " · "."""
+    def names(source):
+        return list(dict.fromkeys(v.creator_name for v in videos
+                                  if v.source == source and v.creator_name))
+    parts = []
     if any(v.source == "coverr" for v in videos):
-        caption += "🎬 Footage by Coverr: https://coverr.co\n"
-        creators = dict.fromkeys((v.creator_name, v.creator_url) for v in videos
-                                 if v.source == "coverr" and v.creator_name and v.creator_url)
-        for name, url in creators:
-            caption += f"Video by {name} on Coverr: {url}\n"
+        who = names("coverr")
+        parts.append("Footage by Coverr https://coverr.co"
+                     + (" (" + ", ".join(f"Video by {n}" for n in who) + ")" if who else ""))
     if any(v.source == "pexels" for v in videos):
-        caption += "🎬 Videos provided by Pexels: https://www.pexels.com\n"
-        names = dict.fromkeys(v.creator_name for v in videos if v.source == "pexels" and v.creator_name)
-        for name in names:
-            caption += f"Video by {name} on Pexels\n"
+        who = names("pexels")
+        parts.append("Pexels https://www.pexels.com"
+                     + (" (" + ", ".join(f"Video by {n} on Pexels" for n in who) + ")" if who else ""))
     if any(v.source == "nasa" for v in videos):
-        caption += "🎬 Archive footage: NASA (images.nasa.gov)\n"
-    wiki = list(dict.fromkeys(v.creator_name for v in videos if v.source == "wikimedia" and v.creator_name))
-    if wiki:
-        caption += "🎬 " + "; ".join(wiki) + "\n"
+        parts.append("NASA (images.nasa.gov)")
+    parts += names("wikimedia")
     archives_used = list(dict.fromkeys((v.creator_name or "Prelinger Archives (public domain)")
                                        .replace(" (public domain)", "")
                                        for v in videos if v.source == "prelinger"))
     if archives_used:
-        caption += "🎬 Archive footage: " + ", ".join(archives_used) + ", public domain (archive.org)\n"
+        parts.append(", ".join(archives_used) + " (archive.org, public domain)")
     if any(v.source == "nara" for v in videos):
-        caption += "🎬 Archive footage: U.S. National Archives (catalog.archives.gov), public domain\n"
-    tags = captions.tail(copy) if copy else "#carlecool #instrumental #electronic #rap #producer"
-    return caption.rstrip() + "\n\n" + tags
+        parts.append("U.S. National Archives (catalog.archives.gov, public domain)")
+    return ("🎬 " + " · ".join(parts)) if parts else ""
 
 
 MAX_PER_MOTIF = 2

@@ -10,9 +10,9 @@ def test_requested_coverr_caption_and_hashtags():
     track = Track(id="2437525038", title="voco babie", permalink_url="https://soundcloud.com/carlecool/voco-babie")
     clip = SimpleNamespace(source="coverr", creator_name="", creator_url="")
     assert caption_for(track, [clip]) == (
-        "🎧 carl e cool - voco babie\n"
-        "🎬 Footage by Coverr: https://coverr.co\n\n"
-        "#carlecool #instrumental #electronic #rap #producer"
+        "🎧 carl e cool - voco babie\n\n"
+        "#carlecool #instrumental #electronic #rap #producer\n\n"
+        "🎬 Footage by Coverr https://coverr.co"
     )
 
 
@@ -20,9 +20,9 @@ def test_pexels_credits_not_lost_when_switching_hashtags():
     track = Track(id="12", title="voco babie", permalink_url="https://soundcloud.com/carlecool/voco-babie")
     clip = SimpleNamespace(source="pexels", creator_name="Jane", creator_url="")
     caption = caption_for(track, [clip])
-    assert "🎬 Videos provided by Pexels: https://www.pexels.com" in caption
+    assert "Pexels https://www.pexels.com" in caption
     assert "Video by Jane on Pexels" in caption
-    assert caption.endswith("#carlecool #instrumental #electronic #rap #producer")
+    assert "\n#carlecool #instrumental #electronic #rap #producer\n" in caption
 
 
 def test_published_voco_journal_and_duplicate_guard():

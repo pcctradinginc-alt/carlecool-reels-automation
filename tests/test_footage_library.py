@@ -58,5 +58,5 @@ def test_spotify_line_in_caption_and_mail():
     head = captions.head("carl e cool - sleepwell", chosen)
     lines = head.splitlines()
     assert lines[0] == "🎧 carl e cool - sleepwell"
-    assert lines[1] == "🟢 Out now on Spotify: https://open.spotify.com/artist/6qRtXVU6f3xhlmxTgwgoPy"
+    assert lines[1] == "🟢 Neu auf Spotify" and "http" not in head  # captions: links not clickable
     assert review._spotify() == "https://open.spotify.com/artist/6qRtXVU6f3xhlmxTgwgoPy"

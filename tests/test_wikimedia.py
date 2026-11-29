@@ -59,7 +59,7 @@ def test_caption_and_rights_require_wikimedia_credit():
     clips = [Video("wm-1", "wikimedia", creator_name="Jane Doe / Wikimedia Commons (CC BY 3.0)"),
              Video("wm-2", "wikimedia", creator_name="Wikimedia Commons (public domain)")]
     caption = caption_for(track, clips)
-    assert "Jane Doe / Wikimedia Commons (CC BY 3.0); Wikimedia Commons (public domain)" in caption
+    assert "Jane Doe / Wikimedia Commons (CC BY 3.0) · Wikimedia Commons (public domain)" in caption
     validate_footage_rights({"caption": caption, "footage_sources": [{"provider": "wikimedia"}]})
     with pytest.raises(RuntimeError, match="Wikimedia"):
         validate_footage_rights({"caption": "x", "footage_sources": [{"provider": "wikimedia"}]})

@@ -123,4 +123,4 @@ def test_caption_names_each_archive_used():
             Video("pl-b", "prelinger", creator_name="Prelinger Archives (public domain)")]
     from types import SimpleNamespace
     text = caption_for(SimpleNamespace(title="x"), vids)
-    assert "California Revealed, Prelinger Archives, public domain (archive.org)" in text
+    assert "California Revealed, Prelinger Archives (archive.org, public domain)" in text

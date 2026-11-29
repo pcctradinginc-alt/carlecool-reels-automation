@@ -24,6 +24,24 @@ def enabled() -> bool:
     return os.getenv("CARLECOOL_TITLE_CARD", "true").strip().lower() in ("true", "1", "yes", "on")
 
 
+# Owner, 29 Nov: artist and title in the "Twin Peaks" look — the Futura-like font above
+# plus the pale green of the series' title lettering. Override with
+# CARLECOOL_TITLE_COLOR="r,g,b" (e.g. "255,255,255" for the old white).
+TWIN_PEAKS_GREEN = (120, 200, 140)
+
+
+def title_color(alpha: int) -> tuple[int, int, int, int]:
+    import os
+    raw = os.getenv("CARLECOOL_TITLE_COLOR", "").strip()
+    try:
+        rgb = tuple(max(0, min(255, int(x))) for x in raw.split(",")) if raw else TWIN_PEAKS_GREEN
+        if len(rgb) != 3:
+            raise ValueError
+    except ValueError:
+        rgb = TWIN_PEAKS_GREEN
+    return (*rgb, alpha)
+
+
 def _font(size: int):
     from PIL import ImageFont
     custom = os.getenv("CARLECOOL_TITLE_FONT", "").strip()
@@ -78,8 +96,8 @@ def make_title_card(artist: str, title: str, width: int, height: int, destinatio
     shadow = shadow.filter(ImageFilter.GaussianBlur(radius=max(2, width // 180)))
     canvas = Image.alpha_composite(canvas, shadow)
     draw = ImageDraw.Draw(canvas)
-    draw.text(a_xy, spaced, font=artist_font, fill=(255, 255, 255, 215))
-    draw.text(t_xy, title, font=title_font, fill=(255, 255, 255, 245))
+    draw.text(a_xy, spaced, font=artist_font, fill=title_color(215))
+    draw.text(t_xy, title, font=title_font, fill=title_color(245))
     destination.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(destination, "PNG")
     return destination
@@ -130,8 +148,8 @@ def make_cover_card(cover: Path, artist: str, title: str, width: int, height: in
     artist_font = _fit(draw, spaced, int(width * 0.03), max_width)
     title_font = _fit(draw, title, int(width * 0.06), max_width)
     y = top + side + int(height * 0.035)
-    for text, font, fill in ((spaced, artist_font, (255, 255, 255, 210)),
-                             (title, title_font, (255, 255, 255, 245))):
+    for text, font, fill in ((spaced, artist_font, title_color(210)),
+                             (title, title_font, title_color(245))):
         box = draw.textbbox((0, 0), text, font=font)
         x = (width - (box[2] - box[0])) // 2 - box[0]
         draw.text((x, y - box[1]), text, font=font, fill=fill)
