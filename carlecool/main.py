@@ -992,6 +992,12 @@ def retry_theme_after(exc: Exception) -> bool:
         return False
     print(f"Theme '{LAST_THEME}' had too little material ({exc}); one more attempt with another theme")
     os.environ["CARLECOOL_THEME_EXCLUDE"] = LAST_THEME
+    # 29 Nov (runs 46204409547, 46240423202, 46244513010): the retry kept the long
+    # length (17 shots → 11 distinct clips) and failed again. A short Reel needs far
+    # fewer clips and performs better on TikTok, so the retry is short unless forced.
+    if os.getenv("CARLECOOL_LENGTH", "").strip().lower() not in ("short", "long"):
+        os.environ["CARLECOOL_LENGTH"] = "short"
+        print("Retry uses the short length (fewer shots, fewer distinct clips needed)")
     return True
 
 

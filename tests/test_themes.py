@@ -169,3 +169,18 @@ def test_a_theme_without_material_gets_one_retry_with_another(monkeypatch):
     monkeypatch.delenv("CARLECOOL_THEME_EXCLUDE")
     monkeypatch.setenv("CARLECOOL_THEME", "studio")
     assert not m.retry_theme_after(m.QualityTooLow("forced"))      # a forced test theme fails as before
+
+
+def test_theme_retry_switches_to_short_length_unless_forced(monkeypatch):
+    """29 Nov: the retry kept 17 shots (11 distinct clips needed) and failed again."""
+    from carlecool import main as m
+    monkeypatch.delenv("CARLECOOL_THEME", raising=False)
+    monkeypatch.delenv("CARLECOOL_THEME_EXCLUDE", raising=False)
+    monkeypatch.delenv("CARLECOOL_LENGTH", raising=False)
+    monkeypatch.setattr(m, "LAST_THEME", "studio")
+    assert m.retry_theme_after(m.QualityTooLow("4 clips"))
+    assert m.os.environ["CARLECOOL_LENGTH"] == "short"
+    monkeypatch.delenv("CARLECOOL_THEME_EXCLUDE")
+    monkeypatch.setenv("CARLECOOL_LENGTH", "long")
+    assert m.retry_theme_after(m.QualityTooLow("4 clips"))
+    assert m.os.environ["CARLECOOL_LENGTH"] == "long"  # a forced length is kept
