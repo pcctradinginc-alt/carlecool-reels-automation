@@ -1280,6 +1280,35 @@
       "trend_bucket": "signature",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-11-29T15:03:07+00:00",
+      "kind": "daily",
+      "run_id": 46269475322,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pl-tmp_AmateurF",
+        "fKaSECanRM",
+        "HkfxGAIYxD",
+        "yjrBjrqqTr",
+        "pl-DateWith1950_2",
+        "AzkF0gljEf",
+        "nara-137880250",
+        "wm-9f6b3e5b854b",
+        "3LyMrlubcF",
+        "O265qfIUGG",
+        "vFHgyYalTR",
+        "XoXw3WKPwn",
+        "Rpc8xuMsTe",
+        "UvHNySC3Xe",
+        "HruP2FwK9p"
+      ],
+      "sha256": "a4e3ceae4f6e6194d86960ce0616f6967f6760abbde7b09d7dd980d6b05db47b",
+      "style": "lana",
+      "theme": "club",
+      "trend_bucket": "signature",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
