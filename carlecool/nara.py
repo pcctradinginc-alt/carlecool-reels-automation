@@ -193,21 +193,29 @@ def queries_for(director: str | None) -> tuple[str, ...]:
 # ---------------------------------------------------------------- footage
 
 def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_key: str = "",
-               max_clips: int = 2, session=None, budget: int | None = None) -> tuple[list, int]:
-    """(clips, API calls used). Checked 9 s segments of unrestricted NARA films."""
+               max_clips: int = 2, session=None, budget: int | None = None,
+               queries: list[str] | tuple[str, ...] | None = None,
+               positive: list[str] | tuple[str, ...] | None = None) -> tuple[list, int]:
+    """(clips, API calls used). Checked 9 s segments of unrestricted NARA films.
+    `queries` / `positive`: a theme's own archive words and content prompts (owner, 29 Nov:
+    free archive footage for the club-sport theme) instead of the director's defaults."""
     from . import archives
     from .video import Video
     if not api_key() or max_clips <= 0:
         return [], 0
     world = "night" if director == "night" or (director or "").startswith("night") else "lana"
-    archives.POSITIVE.setdefault(f"nara_{world}", POSITIVE[world])
-    archives.NEGATIVE.setdefault(f"nara_{world}", NEGATIVE[world])
+    gate = f"nara_{world}"
+    if positive:
+        import hashlib as _h
+        gate = f"nara_{world}_{_h.sha256('|'.join(positive).encode()).hexdigest()[:8]}"
+    archives.POSITIVE.setdefault(gate, tuple(positive) if positive else POSITIVE[world])
+    archives.NEGATIVE.setdefault(gate, NEGATIVE[world])
     searcher = Searcher(run_budget() if budget is None else budget, session=session)
     if searcher.budget <= 0:
         print("NARA: monthly budget reserved for the remaining days — skipped this run")
         return [], 0
     import hashlib
-    queries = list(queries_for(director))
+    queries = list(queries or queries_for(director))
     start = int.from_bytes(hashlib.sha256(f"{run_key}|nara".encode()).digest()[:1], "big") % len(queries)
     queries = queries[start:] + queries[:start]  # documented A/B-free rotation: other films each run
     found = []
@@ -226,12 +234,12 @@ def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_ke
                 duration, _w, _h = archives.remote_info(item["url"])
                 if duration < archives.SEGMENT_SECONDS + 5:
                     continue
-                at, margin = archives.best_offset(item["url"], duration, f"nara_{world}", f"{run_key}|{item['id']}")
+                at, margin = archives.best_offset(item["url"], duration, gate, f"{run_key}|{item['id']}")
                 if at is None:
                     print(f"NARA clip rejected by content check: {item['id']} ({margin})")
                     continue
                 path = archives.cut_segment(item["url"], at, workdir / f"nara_{len(found):02d}.mp4")
-                if not archives.segment_ok(path, f"nara_{world}"):
+                if not archives.segment_ok(path, gate):
                     print(f"NARA clip rejected after cut (mixed content): {item['id']}")
                     path.unlink(missing_ok=True)
                     continue

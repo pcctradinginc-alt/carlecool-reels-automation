@@ -476,7 +476,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # found with the theme's own words (PD / CC0 / CC BY only), at most 3.
     if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
         from .wikimedia import fetch_theme
-        theme_words = [w for w in (themes.get(style_name, style_variant, theme) or {}).get("words") or []]
+        info_t = themes.get(style_name, style_variant, theme) or {}
+        theme_words = list(info_t.get("archive_words") or []) + [w for w in info_t.get("words") or []]
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent),
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
                                 run_key=edition, max_clips=3)
@@ -486,7 +487,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if nara.api_key() and style_name and nara_max > 0:
         nara_clips, _calls = nara.fetch_nara(directors.current(),
                                              set(recent_video_ids(previews, limit=30)) | set(recent),
-                                             output_dir / "nara", run_key=edition, max_clips=nara_max)
+                                             output_dir / "nara", run_key=edition, max_clips=nara_max,
+                                             queries=(themes.get(style_name, style_variant, theme) or {}).get("archive_words"),
+                                             positive=(themes.get(style_name, style_variant, theme) or {}).get("archive_prompts"))
         archival += nara_clips
     portrait_count = len(paths)
     portrait_paths = set(paths)
