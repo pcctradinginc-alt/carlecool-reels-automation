@@ -833,6 +833,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "trend_signals": trend_signals, "final_quality": quality, "ai_generation": ai_facts,
         "output": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), **details,
     }
+    # Fail at render time, not at publication: a Reel whose sources or credits the
+    # approval step would refuse must never reach the review mail (29 Nov, #129).
+    from .approve import validate_footage_rights
+    validate_footage_rights(metadata)
     if pair is not None:
         metadata["reel_facts"]["trend_variant"] = "A"
         metadata["reel_facts"]["trend_pair"] = pair["trend"]["id"]

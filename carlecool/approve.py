@@ -94,6 +94,22 @@ def verify_artifact(issue: dict, metadata: dict, video: Path, *, run_id: int) ->
     return approval
 
 
+# Every footage provider the renderer can use (licences.DEFAULTS) MUST be listed here
+# with the caption credit it needs; tests/test_provider_rights.py enforces this, so a
+# new source can no longer render a Reel that then fails at publication (29 Nov, #129:
+# National Archives clips were added to rendering but not to this list).
+REQUIRED_CREDITS: dict[str, tuple[str, ...]] = {
+    'coverr': ('Footage by Coverr', 'https://coverr.co'),
+    'pexels': ('https://www.pexels.com',),
+    'nasa': ('NASA',),
+    'prelinger': ('archive.org',),
+    'wikimedia': ('Wikimedia Commons',),
+    'nara': ('U.S. National Archives', 'catalog.archives.gov'),
+    'owned': (),
+    'ai': (),
+}
+
+
 def validate_footage_rights(approval: dict) -> None:
     """Reject unknown sources and require free Coverr API credit in final caption.
 
@@ -105,22 +121,16 @@ def validate_footage_rights(approval: dict) -> None:
         raise RuntimeError('Missing footage provenance; no publication')
     providers = {str(entry.get('provider', '')) for entry in sources
                  if isinstance(entry, dict)}
-    if len(providers) == 0 or len(providers) > 7 or any(
-            name not in ('coverr', 'pexels', 'nasa', 'prelinger', 'wikimedia', 'owned', 'ai')
-            for name in providers):
-        raise RuntimeError('Unknown footage source; no publication')
+    unknown = sorted(name for name in providers if name not in REQUIRED_CREDITS)
+    if not providers or unknown:
+        raise RuntimeError(f'Unknown footage source {unknown}; no publication')
     caption = str(approval.get('caption', ''))
-    if 'coverr' in providers and ('Footage by Coverr' not in caption
-                                 or 'https://coverr.co' not in caption):
-        raise RuntimeError('Coverr free API credit missing from approved caption')
-    if 'pexels' in providers and 'https://www.pexels.com' not in caption:
-        raise RuntimeError('Pexels credit missing from approved caption')
-    if 'nasa' in providers and 'NASA' not in caption:
-        raise RuntimeError('NASA archive credit missing from approved caption')
-    if 'prelinger' in providers and 'archive.org' not in caption:
-        raise RuntimeError('Prelinger credit missing from approved caption')
-    if 'wikimedia' in providers and 'Wikimedia Commons' not in caption:
-        raise RuntimeError('Wikimedia Commons credit missing from approved caption')
+    for name in sorted(providers):
+        missing = [text for text in REQUIRED_CREDITS[name] if text not in caption]
+        if missing:
+            label = {'nasa': 'NASA', 'nara': 'National Archives', 'wikimedia': 'Wikimedia Commons'}.get(
+                name, name.capitalize())
+            raise RuntimeError(f'{label} credit missing from approved caption ({missing})')
 
 
 def publish_via_zernio(issue_number: int, approval: dict, metadata: dict,
