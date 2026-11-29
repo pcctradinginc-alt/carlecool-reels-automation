@@ -23,6 +23,7 @@ RUN_COVERR = 15          # Coverr requests per builder run (Reels keep the rest 
 NEW_PER_RUN = 8          # new library clips per run at most
 MIN_QUALITY = 0.45
 MIN_REF = 0.24
+MAX_WAIT_S = 25 * 60     # first nightly build (29 Nov) skipped Coverr: the evening Reels had used the hour
 
 
 def pick_target(library_data: dict, now: datetime | None = None) -> tuple[str, str]:
@@ -35,6 +36,16 @@ def pick_target(library_data: dict, now: datetime | None = None) -> tuple[str, s
     theme_names = list(themes.THEMES.get(director, {}))
     theme = min(theme_names, key=lambda t: (counts[(director, t)], theme_names.index(t))) if theme_names else None
     return director, theme
+
+
+def coverr_go(plan: dict, sleep=None) -> dict:
+    """Wait for Coverr's hourly window (within the job's time limit) instead of skipping."""
+    if plan.get("action") == "wait" and int(plan.get("wait_s") or 0) <= MAX_WAIT_S:
+        import time
+        print(f"Library build: waiting {int(plan['wait_s']) // 60} min for Coverr's hourly window")
+        (sleep or time.sleep)(int(plan["wait_s"]))
+        return dict(plan, action="go")
+    return plan
 
 
 def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None = None) -> dict:
@@ -68,7 +79,7 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
         from .stylegate import load_neighbors
         refs = load_neighbors(d.get("references") or director)
     key = os.getenv("COVERR_API_KEY", "")
-    plan = providers.coverr_plan() if key else {"action": "skip", "budget": 0}
+    plan = coverr_go(providers.coverr_plan()) if key else {"action": "skip", "budget": 0}
     if key and plan["action"] == "go":
         video_mod.COVERR_REQUESTS = 0
         video_mod.COVERR_MAX_REQUESTS = min(RUN_COVERR, int(plan["budget"]))

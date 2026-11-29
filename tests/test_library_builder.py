@@ -52,3 +52,12 @@ def test_wikimedia_theme_search_only_free_licences(monkeypatch):
     monkeypatch.setattr(wikimedia.time, "sleep", lambda s: None)
     got = wikimedia.search_files("skateboarding", session=S())
     assert sorted(i["license"] for i in got) == ["CC BY 4.0", "Public domain"]  # no SA, no children
+
+
+def test_builder_waits_for_coverr_instead_of_skipping():
+    from carlecool.library_builder import MAX_WAIT_S, coverr_go
+    slept = []
+    plan = coverr_go({"action": "wait", "wait_s": 600, "budget": 30}, sleep=slept.append)
+    assert plan["action"] == "go" and slept == [600]
+    assert coverr_go({"action": "wait", "wait_s": MAX_WAIT_S + 60, "budget": 30}, sleep=slept.append)["action"] == "wait"
+    assert coverr_go({"action": "skip", "budget": 0}, sleep=slept.append)["action"] == "skip" and slept == [600]
