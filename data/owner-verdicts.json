@@ -12,6 +12,13 @@
    "verdict": "worse_than_previous",
    "previous": 92,
    "at": "2026-11-28T09:39:33+00:00"
+  },
+  {
+   "issue": 126,
+   "verdict": "worse_than_previous",
+   "previous": 116,
+   "at": "2026-11-29T14:31:28+00:00",
+   "variant": "A"
   }
  ],
  "trend_choices": [
