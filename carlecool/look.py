@@ -228,15 +228,49 @@ def seal_loop(shots, source_durations: list[float]):
     # The storyboard may have moved the closing shot to another clip (bookend clip used
     # up); the loop needs the opening clip there, unless it would sit next to itself.
     if first.source_index != last.source_index and shots[-2].source_index == first.source_index:
-        return list(shots), False
+        # Reel #112 ("loop jumps at the restart"): move that opener shot earlier instead of
+        # giving up the seamless loop — swap it with an interior shot of another clip.
+        shots = _move_opener_off_penultimate(list(shots), source_durations)
+        if shots[-2].source_index == first.source_index:
+            print("Loop seam: not sealed (the opening clip is needed right before the end)")
+            return list(shots), False
     dur = source_durations[first.source_index]
     if dur < first.duration + last.duration + 0.05:
+        print(f"Loop seam: not sealed (opening clip {dur:.1f}s < {first.duration + last.duration:.1f}s needed)")
         return list(shots), False
     start = min(max(first.source_offset, last.duration), dur - first.duration)
     out = list(shots)
     out[0] = Shot(first.source_index, round(start, 4), first.duration)
     out[-1] = Shot(first.source_index, round(start - last.duration, 4), last.duration)
     return out, True
+
+
+def _move_opener_off_penultimate(shots, source_durations):
+    """Swap the second-to-last shot (opening clip) with the latest interior shot of another
+    clip whose footage fits both lengths, without placing a clip next to itself."""
+    from .cinematic import Shot
+    n = len(shots)
+    opener = shots[0].source_index
+    pen = shots[n - 2]
+    for j in range(n - 3, 1, -1):
+        other = shots[j]
+        if other.source_index == opener:
+            continue
+        a = Shot(opener, pen.source_offset, other.duration)         # opener moves to slot j
+        b = Shot(other.source_index, other.source_offset, pen.duration)  # other moves to n-2
+        if a.source_offset + a.duration > source_durations[opener] + 1e-6:
+            a = Shot(opener, max(0.0, source_durations[opener] - a.duration), a.duration)
+        if b.source_offset + b.duration > source_durations[b.source_index] + 1e-6:
+            b = Shot(b.source_index, max(0.0, source_durations[b.source_index] - b.duration), b.duration)
+        if a.duration > source_durations[opener] or b.duration > source_durations[b.source_index]:
+            continue
+        trial = list(shots)
+        trial[j], trial[n - 2] = a, b
+        idx = [s.source_index for s in trial]
+        if any(x == y for x, y in zip(idx, idx[1:])) or idx[n - 2] == idx[n - 1] and idx[n - 1] == opener:
+            continue
+        return trial
+    return shots
 
 
 def strongest_opening(pool: list[int], motion: list[float], dims: list[tuple[int, int]],

@@ -191,3 +191,17 @@ def test_jogging_is_only_kept_when_it_fits_the_other_pictures():
     dna = base + [odd]
     assert 4 not in outliers(dna, set(), keep_min=3)
     assert outliers(dna, set(), keep_min=3, strict={4}) == {4}
+
+
+def test_loop_is_sealed_even_when_the_opener_sits_before_the_last_shot():
+    """Reel #112: 'loop jumps at the restart' — the opening clip was the penultimate shot."""
+    from carlecool import look
+    from carlecool.cinematic import Shot
+    shots = [Shot(0, 2.0, 1.5), Shot(1, 0.0, 2.0), Shot(2, 0.0, 2.0), Shot(1, 2.0, 2.0),
+             Shot(0, 4.0, 2.0), Shot(2, 2.0, 2.5)]
+    sealed, ok = look.seal_loop(shots, [8.0, 8.0, 8.0])
+    assert ok and sealed[-1].source_index == sealed[0].source_index == 0
+    idx = [s.source_index for s in sealed]
+    assert all(a != b for a, b in zip(idx, idx[1:]))
+    assert [s.duration for s in sealed] == [s.duration for s in shots]   # music timing unchanged
+    assert abs(sealed[-1].source_offset + sealed[-1].duration - sealed[0].source_offset) < 1e-3

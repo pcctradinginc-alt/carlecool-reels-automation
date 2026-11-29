@@ -775,7 +775,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "pipeline": "classic" if classic_pipeline() else "cinematic", "library_clips": len(library_ids),
         "coherence": details.get("coherence"),
         "critic": {k: details.get("critic", {}).get(k) for k in ("score", "technical", "aesthetic", "re_edited")},
-        "storyboard": details.get("variant_rank"),
+        "storyboard": details.get("variant_rank"), "loop_sealed": bool(details.get("loop_sealed")),
         "length_s": round(reel_length, 2), "length_bucket": performance.bucket(reel_length),
         "scenes": details.get("scenes"), "bpm": features.bpm,
         "roles": sorted(r for r, n in (details.get("signature_shots") or {}).items() if n),
