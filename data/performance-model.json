@@ -1,90 +1,100 @@
 {
-  "observations": 11,
+  "observations": 13,
   "min_posts": 30,
   "min_lift": 0.15,
   "length": {
-    "n_yes": 5,
-    "n_no": 6,
+    "n_yes": 6,
+    "n_no": 7,
     "decided": false,
     "prefer": null
   },
   "roles": {
     "gear": {
       "n_yes": 2,
-      "n_no": 6,
+      "n_no": 8,
       "decided": false
     },
     "friends": {
-      "n_yes": 7,
-      "n_no": 1,
+      "n_yes": 8,
+      "n_no": 2,
       "decided": false
     },
     "flag": {
       "n_yes": 2,
-      "n_no": 6,
+      "n_no": 8,
       "decided": false
     },
     "car": {
       "n_yes": 3,
-      "n_no": 5,
+      "n_no": 7,
       "decided": false
     },
     "americana": {
       "n_yes": 1,
-      "n_no": 7,
+      "n_no": 9,
       "decided": false
     },
     "skater": {
       "n_yes": 6,
-      "n_no": 2,
+      "n_no": 4,
       "decided": false
     },
     "woman": {
-      "n_yes": 5,
+      "n_yes": 7,
       "n_no": 3,
       "decided": false
     },
     "friends2": {
       "n_yes": 0,
-      "n_no": 8,
+      "n_no": 10,
       "decided": false
     }
   },
   "question": {
     "n_yes": 1,
-    "n_no": 10,
+    "n_no": 12,
     "decided": false
   },
   "text": {
-    "n_yes": 1,
-    "n_no": 9,
+    "n_yes": 2,
+    "n_no": 10,
     "decided": false,
     "prefer": null
   },
   "styles": {
     "lana": {
-      "n": 3,
-      "median_relative": 1.013
+      "n": 4,
+      "median_relative": 1.116
     },
     "rubin": {
-      "n": 2,
-      "median_relative": 1.407
+      "n": 3,
+      "median_relative": 1.069
     },
     "night": {
       "n": 3,
-      "median_relative": 0.928
+      "median_relative": 0.927
     }
   },
   "report": {
     "theme": {
       "drive": {
         "n": 1,
-        "median_relative": 0.821,
+        "median_relative": 0.82,
         "enough": false
       },
       "family": {
         "n": 1,
-        "median_relative": 1.001,
+        "median_relative": 0.999,
+        "enough": false
+      },
+      "quiet": {
+        "n": 1,
+        "median_relative": 0.9,
+        "enough": false
+      },
+      "hamptons": {
+        "n": 1,
+        "median_relative": 1.512,
         "enough": false
       }
     }
@@ -93,11 +103,11 @@
   "platform": "tiktok",
   "platforms": {
     "instagram": {
-      "observations": 2,
+      "observations": 3,
       "min_posts": 30,
       "min_lift": 0.15,
       "length": {
-        "n_yes": 2,
+        "n_yes": 3,
         "n_no": 0,
         "decided": false,
         "prefer": null
@@ -105,168 +115,183 @@
       "roles": {
         "gear": {
           "n_yes": 0,
-          "n_no": 2,
+          "n_no": 3,
           "decided": false
         },
         "friends": {
-          "n_yes": 2,
+          "n_yes": 3,
           "n_no": 0,
           "decided": false
         },
         "flag": {
           "n_yes": 0,
-          "n_no": 2,
+          "n_no": 3,
           "decided": false
         },
         "car": {
           "n_yes": 1,
-          "n_no": 1,
+          "n_no": 2,
           "decided": false
         },
         "americana": {
           "n_yes": 0,
-          "n_no": 2,
+          "n_no": 3,
           "decided": false
         },
         "skater": {
           "n_yes": 1,
-          "n_no": 1,
+          "n_no": 2,
           "decided": false
         },
         "woman": {
-          "n_yes": 0,
+          "n_yes": 1,
           "n_no": 2,
           "decided": false
         },
         "friends2": {
           "n_yes": 0,
-          "n_no": 2,
+          "n_no": 3,
           "decided": false
         }
       },
       "question": {
         "n_yes": 1,
-        "n_no": 1,
+        "n_no": 2,
         "decided": false
       },
       "text": {
-        "n_yes": 0,
+        "n_yes": 1,
         "n_no": 2,
         "decided": false,
         "prefer": null
       },
       "styles": {
         "lana": {
-          "n": 1,
-          "median_relative": 0.668
+          "n": 2,
+          "median_relative": 1.192
         },
         "rubin": {
           "n": 1,
-          "median_relative": 1.332
+          "median_relative": 1.891
         }
       },
       "report": {
         "theme": {
           "family": {
             "n": 1,
-            "median_relative": 0.668,
+            "median_relative": 0.875,
+            "enough": false
+          },
+          "hamptons": {
+            "n": 1,
+            "median_relative": 1.508,
             "enough": false
           }
         }
       }
     },
     "tiktok": {
-      "observations": 11,
+      "observations": 13,
       "min_posts": 30,
       "min_lift": 0.15,
       "length": {
-        "n_yes": 5,
-        "n_no": 6,
+        "n_yes": 6,
+        "n_no": 7,
         "decided": false,
         "prefer": null
       },
       "roles": {
         "gear": {
           "n_yes": 2,
-          "n_no": 6,
+          "n_no": 8,
           "decided": false
         },
         "friends": {
-          "n_yes": 7,
-          "n_no": 1,
+          "n_yes": 8,
+          "n_no": 2,
           "decided": false
         },
         "flag": {
           "n_yes": 2,
-          "n_no": 6,
+          "n_no": 8,
           "decided": false
         },
         "car": {
           "n_yes": 3,
-          "n_no": 5,
+          "n_no": 7,
           "decided": false
         },
         "americana": {
           "n_yes": 1,
-          "n_no": 7,
+          "n_no": 9,
           "decided": false
         },
         "skater": {
           "n_yes": 6,
-          "n_no": 2,
+          "n_no": 4,
           "decided": false
         },
         "woman": {
-          "n_yes": 5,
+          "n_yes": 7,
           "n_no": 3,
           "decided": false
         },
         "friends2": {
           "n_yes": 0,
-          "n_no": 8,
+          "n_no": 10,
           "decided": false
         }
       },
       "question": {
         "n_yes": 1,
-        "n_no": 10,
+        "n_no": 12,
         "decided": false
       },
       "text": {
-        "n_yes": 1,
-        "n_no": 9,
+        "n_yes": 2,
+        "n_no": 10,
         "decided": false,
         "prefer": null
       },
       "styles": {
         "lana": {
-          "n": 3,
-          "median_relative": 1.013
+          "n": 4,
+          "median_relative": 1.116
         },
         "rubin": {
-          "n": 2,
-          "median_relative": 1.407
+          "n": 3,
+          "median_relative": 1.069
         },
         "night": {
           "n": 3,
-          "median_relative": 0.928
+          "median_relative": 0.927
         }
       },
       "report": {
         "theme": {
           "drive": {
             "n": 1,
-            "median_relative": 0.821,
+            "median_relative": 0.82,
             "enough": false
           },
           "family": {
             "n": 1,
-            "median_relative": 1.001,
+            "median_relative": 0.999,
+            "enough": false
+          },
+          "quiet": {
+            "n": 1,
+            "median_relative": 0.9,
+            "enough": false
+          },
+          "hamptons": {
+            "n": 1,
+            "median_relative": 1.512,
             "enough": false
           }
         }
       }
     }
   },
-  "observations_all": 13
+  "observations_all": 16
 }
