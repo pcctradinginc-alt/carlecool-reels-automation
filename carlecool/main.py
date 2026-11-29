@@ -87,6 +87,7 @@ def motif_of(video) -> str:
     return "" if video.source in ("owned", "ai") or query.startswith("wikimedia:") else query
 
 
+LAST_DIRECTOR: str | None = None  # director of the current attempt (last-resort retry)
 LAST_THEME: str | None = None  # theme of the current attempt (main.main retries once with another)
 
 
@@ -257,7 +258,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # Owner's remembered choice for this song (/revise stil …) beats cover and music.
     from . import songstyle
     style_override = profile.get("style", "auto")
-    if style_override in ("", "auto") and songstyle.for_track(track.id):
+    if (style_override in ("", "auto") and songstyle.for_track(track.id)
+            and not os.getenv("CARLECOOL_DIRECTORS_RETRY")):  # the last-resort retry switches director
         style_override = songstyle.for_track(track.id)
         print(f"Style remembered for this song: {style_override}")
     rotated = None
@@ -288,6 +290,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     director = style_decision.get("director") or directors.for_style(style_name, style_variant)
     directors.use(director)
     style_decision["director"] = directors.current()
+    global LAST_DIRECTOR
+    LAST_DIRECTOR = directors.current()
     ref_world = ((directors.get(director) or {}).get("references")
                  or ("night" if style_variant == "night" else style_name))
     print(f"Style: {style_pkg.label(style_decision)} ({style_decision.get('basis')})"
@@ -995,7 +999,17 @@ def main():
             from . import nara
             record_provider_usage()
             nara.RUN_CALLS = 0
-            process(publish=args.mode == "publish")
+            try:
+                process(publish=args.mode == "publish")
+            except QualityTooLow as again:
+                # 29 Nov (runs 46204409547, 46244513010, 46284427334): Night failed with BOTH
+                # themes — the day got no Reel. Last resort: the other director (Lana has
+                # by far the most material). Owner goal: two proposals every day.
+                if not retry_director_after(again):
+                    raise
+                record_provider_usage()
+                nara.RUN_CALLS = 0
+                process(publish=args.mode == "publish")
     finally:
         record_provider_usage()  # also after a failed run: the next run must know
 
@@ -1014,6 +1028,22 @@ def retry_theme_after(exc: Exception) -> bool:
         print("Retry uses the short length (fewer shots, fewer distinct clips needed)")
     # run 46241194804 hit the job limit: the retry may wait for Coverr at most 20 min
     os.environ.setdefault("CARLECOOL_COVERR_MAX_WAIT_S", str(20 * 60))
+    return True
+
+
+def retry_director_after(exc: Exception) -> bool:
+    """Prepare the last attempt with another active director; False = fail closed."""
+    from . import directors
+    if (os.getenv("CARLECOOL_DIRECTORS_RETRY") or os.getenv("CARLECOOL_THEME", "").strip()
+            or os.getenv("CARLECOOL_STYLE", "auto").strip().lower() not in ("", "auto") or not LAST_DIRECTOR):
+        return False
+    others = [d for d in directors.active() if d != LAST_DIRECTOR]
+    if not others:
+        return False
+    print(f"Director '{LAST_DIRECTOR}' had too little material twice ({exc}); last attempt with {others[0]}")
+    os.environ["CARLECOOL_DIRECTORS"] = ",".join(others)
+    os.environ["CARLECOOL_DIRECTORS_RETRY"] = "1"
+    os.environ.pop("CARLECOOL_THEME_EXCLUDE", None)
     return True
 
 

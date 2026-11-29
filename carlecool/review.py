@@ -235,6 +235,9 @@ def variant_label(metadata: dict) -> str:
 
 def _variant_note(metadata: dict) -> str:
     v = (metadata.get("reel_facts") or {}).get("trend_variant")
+    if v == "B" and metadata.get("single_b"):
+        return ("Mit Trend geschnitten (Textzeile, eigener Look, Einstieg). Die Variante ohne "
+                "Trend wird nicht mehr verschickt.")
     return _variant_text(v) + _preference_text() if v in ("A", "B") else ""
 
 
@@ -524,7 +527,16 @@ def main():
     parser.add_argument('--metadata', default='output/reel_metadata.json')
     parser.add_argument('--dry-run-email', action='store_true', help='Send private test preview, no approval issue')
     args = parser.parse_args()
+    # Owner goal, 29 Nov: "2 x / Tag einen Videovorschlag B per E-Mail" — only the trend
+    # variant B is proposed (its own issue + mail); A only when no trend fits this run.
+    b_path = Path(args.metadata).parent / 'variant_b' / 'reel_metadata.json'
+    only_b = deliver_mode() == 'b' and b_path.is_file()
+    if only_b:
+        args.metadata = str(b_path)
+        print('Delivering variant B only (with trend)')
     metadata = json.loads(Path(args.metadata).read_text(encoding='utf-8'))
+    if only_b:
+        metadata = dict(metadata, single_b=True)
     original = Path(metadata['output'])
     if os.getenv('CARLECOOL_OFFLINE_SMOKE') == '1' or metadata.get('resolution') != '1080x1920':
         raise RuntimeError('Offline or non-production render cannot be delivered')
@@ -567,8 +579,14 @@ def main():
         journal.complete(journal_date, run_id)
     _remember_sent_preview(metadata, run_id, 'daily')
     print('Private review email delivered; approval issue:', issue['html_url'])
-    deliver_variant_b(Path(args.metadata).parent / 'variant_b' / 'reel_metadata.json', run_id,
-                      pair_issue=issue.get('number'))
+    if not only_b:
+        deliver_variant_b(b_path, run_id, pair_issue=issue.get('number'))
+
+
+def deliver_mode() -> str:
+    """'b' (default): only variant B is mailed; 'pair': A and B (CARLECOOL_DELIVER)."""
+    mode = os.getenv('CARLECOOL_DELIVER', 'b').strip().lower()
+    return mode if mode in ('b', 'pair') else 'b'
 
 
 def deliver_variant_b(path: Path, run_id: int, *, pair_issue=None) -> dict | None:
