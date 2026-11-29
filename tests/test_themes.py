@@ -5,7 +5,7 @@ from carlecool.video import Video
 
 def test_theme_words_are_searchable_and_in_style():
     for key, group in themes.THEMES.items():
-        assert 3 <= len(group) <= 6
+        assert 3 <= len(group) <= 7
         for name, info in group.items():
             assert len(info["words"]) >= 8 and info["lines"] and info["label"]
             for w in info["words"]:
@@ -86,7 +86,7 @@ def test_music_first_theme_choice():
 
 def test_unified_creative_director_bible_27_nov():
     """Lana: dynasty, royals, 90s minimalism, street skate, analog music; analog gear in every Reel."""
-    assert set(themes.THEMES["lana"]) == {"dynasty", "royals", "minimal", "street", "studio", "hamptons"}
+    assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "minimal", "street", "studio", "hamptons"}
     assert set(themes.THEMES["night"]) == {"drive", "projects", "stadium", "gilded", "skate", "studio"}
     assert themes.roles("lana", None, "dynasty")[:3] == ("flag", "car", "gear")
     assert themes.roles("lana", "night", "studio").count("gear") == 1
@@ -141,3 +141,17 @@ def test_reel_73_is_the_lana_reference(monkeypatch):
     assert themes.choose("lana", None, [], "r") == "hamptons"
     monkeypatch.setenv("CARLECOOL_LENGTH", "short")
     assert performance.choose_length("t", [], 30, "r")["bucket"] == "short"
+
+
+def test_club_sport_theme_uses_its_own_derived_references():
+    """Owner, 29 Nov: club-sport reference images — only derived values in the repo."""
+    import json
+    from pathlib import Path
+    from carlecool.grading import reference_stats
+    info = themes.THEMES["lana"]["club"]
+    assert info["references"] == "clubsport" and set(info["roles"]) == {"woman", "friends"}
+    doc = json.loads(Path("data/style-refs/clubsport.json").read_text(encoding="utf-8"))
+    assert doc["neighbors"]["shape"] == [doc["count"], 512] and len(doc["embedding"]) == 512
+    assert set(doc) <= {"version", "world", "count", "created", "note", "embedding", "neighbors", "lab_stats", "bw_share"}
+    assert reference_stats("clubsport") is not None
+    assert all(len(w.split()) <= 2 for w in info["words"])
