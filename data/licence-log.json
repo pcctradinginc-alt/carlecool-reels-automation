@@ -2917,6 +2917,137 @@
      "quality": 0.4313
     }
    ]
+  },
+  {
+   "at": "2026-11-29T13:48:55+00:00",
+   "run_id": 46263272515,
+   "song": "carl e cool - sleepwell",
+   "sha256": "8dc06b3c1c234a7578545047848ab222bbf0ba5c7ea9d4df8c2aa2cb0d998a58",
+   "caption_credits": [
+    "🎬 Footage by Coverr: https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "8J7JwQBREF",
+     "provider": "coverr",
+     "title": "Cars driving in the rain at night",
+     "page": "https://coverr.co/videos/cars-driving-in-the-rain-at-night-8j7jwqbref",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "street lamp",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3711
+    },
+    {
+     "id": "QiVJV8154c",
+     "provider": "coverr",
+     "title": "Bikers disputing over something",
+     "page": "https://coverr.co/videos/bikers-disputing-over-something-qivjv8154c",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "harlem",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5635
+    },
+    {
+     "id": "HWWW4ekCVQ",
+     "provider": "coverr",
+     "title": "Cars in the city at night",
+     "page": "https://coverr.co/videos/cars-in-the-city-at-night-hwww4ekcvq",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "street lamp",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4647
+    },
+    {
+     "id": "CXDu0RPFJJ",
+     "provider": "coverr",
+     "title": "A lovely picnic set up on the beach",
+     "page": "https://coverr.co/videos/a-lovely-picnic-set-up-on-the-beach-cxdu0rpfjj",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "basketball",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5614
+    },
+    {
+     "id": "7gd22xxSqJ",
+     "provider": "coverr",
+     "title": "Cooking street food",
+     "page": "https://coverr.co/videos/cooking-street-food-7gd22xxsqj",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "steam street",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5121
+    },
+    {
+     "id": "8UmqzeHgcN",
+     "provider": "coverr",
+     "title": "A motorcyclist putting on a woolen jacket ",
+     "page": "https://coverr.co/videos/a-motorcyclist-putting-on-a-woolen-jacket-8umqzehgcn",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "harlem",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.477
+    },
+    {
+     "id": "qmDVC0BwJD",
+     "provider": "coverr",
+     "title": "Young Woman Sipping Coffee from Tumbler at Twilight",
+     "page": "https://coverr.co/videos/twilight-stroll-with-coffee",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "woman city night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4658
+    },
+    {
+     "id": "jdXnTBjNwC",
+     "provider": "coverr",
+     "title": "Empty street in Buenos Aires",
+     "page": "https://coverr.co/videos/empty-street-in-buenos-aires-jdxntbjnwc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-29",
+     "motif": "street lights",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4909
+    }
+   ]
   }
  ]
 }
