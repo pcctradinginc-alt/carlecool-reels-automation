@@ -1309,6 +1309,28 @@
       "trend_bucket": "signature",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-11-29T19:49:57+00:00",
+      "kind": "daily",
+      "run_id": 46301646973,
+      "track_id": "2437525062",
+      "video_ids": [
+        "lmzG0rfAWs",
+        "WmaxiczG17",
+        "h2zdjKwBH2",
+        "p9Hin8obua",
+        "OJFNqxZ5ED",
+        "4snr7kQdSZ",
+        "jJVgyA4wiE"
+      ],
+      "sha256": "6b1179a267fadb7740e7aae011e55b25c0d0c0ff407d374dfc6890606bc23d67",
+      "style": "night",
+      "theme": "gilded",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
