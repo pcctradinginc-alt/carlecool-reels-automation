@@ -1258,6 +1258,28 @@
       "trend_bucket": "trend",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-11-29T13:48:54+00:00",
+      "kind": "daily",
+      "run_id": 46263272515,
+      "track_id": "2437525053",
+      "video_ids": [
+        "8J7JwQBREF",
+        "QiVJV8154c",
+        "HWWW4ekCVQ",
+        "CXDu0RPFJJ",
+        "7gd22xxSqJ",
+        "8UmqzeHgcN",
+        "qmDVC0BwJD",
+        "jdXnTBjNwC"
+      ],
+      "sha256": "8dc06b3c1c234a7578545047848ab222bbf0ba5c7ea9d4df8c2aa2cb0d998a58",
+      "style": "night",
+      "theme": "projects",
+      "trend_bucket": "signature",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
