@@ -82,6 +82,15 @@ def test_quality_minimum_stops_thin_reels(monkeypatch):
     video.COVERR_BLOCK["status"] = 403
     with pytest.raises(main.QualityTooLow, match="HTTP 403"):
         main.check_quality(["a.mp4"] * 3, 13, {})
+    # cinematic (29 Nov): the minimum follows the length — one clip per ~4 s, at least 5
+    video.COVERR_BLOCK["status"] = None
+    monkeypatch.setenv("CARLECOOL_PIPELINE", "cinematic")
+    main.check_quality([f"c{i}.mp4" for i in range(5)], 11, {}, length=18.0)   # Night run 46284427334: 6 for 11 shots
+    with pytest.raises(main.QualityTooLow):
+        main.check_quality([f"c{i}.mp4" for i in range(4)], 9, {}, length=18.0)
+    with pytest.raises(main.QualityTooLow):
+        main.check_quality([f"c{i}.mp4" for i in range(7)], 17, {}, length=30.0)  # 30 s needs 8
+    main.check_quality([f"c{i}.mp4" for i in range(8)], 17, {}, length=30.0)
     monkeypatch.setenv("CARLECOOL_MIN_QUALITY", "off")
     main.check_quality(["a.mp4"], 13, {})
     video.COVERR_BLOCK["status"] = None

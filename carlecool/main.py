@@ -95,7 +95,10 @@ class QualityTooLow(RuntimeError):
     """Not enough distinct footage: no review mail rather than a thin, repetitive Reel."""
 
 
-def check_quality(paths, planned_shots: int, signature_slots: dict) -> None:
+MAX_SHOT_SECONDS = 4.0  # cinematic: merge_to_count holds a clip up to ~4.5 s (2 bars on slow songs)
+
+
+def check_quality(paths, planned_shots: int, signature_slots: dict, length: float | None = None) -> None:
     """Minimum before rendering: distinct clips for ~75 % of the shots (each repeated clip
     is visible in a 30 s Reel). Reel #37 had 7 clips for 13 shots after Coverr stopped
     answering. CARLECOOL_MIN_QUALITY=off disables the check."""
@@ -108,6 +111,12 @@ def check_quality(paths, planned_shots: int, signature_slots: dict) -> None:
     # reuses its best clips in other windows, so 60 % distinct clips are enough there.
     share = 0.75 if classic_pipeline() else 0.6
     needed = max(6, math.ceil(share * planned_shots))
+    if not classic_pipeline() and length:
+        # 29 Nov (owner: "endlich dauerhaft lösen"): the cinematic renderer merges shots
+        # when clips are few (render.merge_to_count: fewer, longer shots, no repeats), so
+        # the minimum is what THAT edit needs — one clip per ~4 s — not 60 % of the
+        # planned shot count. Night failed four times with 4–6 good clips for 16–18 s.
+        needed = min(needed, max(5, math.ceil(float(length) / MAX_SHOT_SECONDS)))
     if distinct >= needed:
         return
     reason = (f"Coverr refused requests (HTTP {coverr_blocked()}, hourly limit) — try again in about an hour"
@@ -660,7 +669,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                         print(f"Signature skater: {video.id} (Wikimedia)")
                 if role not in signature_slots:
                     print(f"Signature {role}: no suitable clip this time")
-    check_quality(paths, planned_shots, signature_slots)
+    check_quality(paths, planned_shots, signature_slots, length=reel_length)
     # Shot Intelligence (package B): Shot DNA of every clip, cut to its strongest window.
     # Owner verdicts 27 Nov (blind test: old preferred; #82 worse than #73): the "classic"
     # pipeline renders like the #73 code — no Shot DNA windows, no coherence re-order, one
