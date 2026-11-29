@@ -286,6 +286,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # Owner, 26 Nov: ONE theme per Reel (search words, roles, archive share, text line).
     from . import themes
     theme = themes.choose(style_name, style_variant, previews, edition, features) if themes_enabled() else None
+    # a theme may bring its own reference images (owner, 29 Nov: club-sport references)
+    theme_refs = (themes.get(style_name, style_variant, theme) or {}).get("references") if theme else None
+    if theme_refs:
+        ref_world = theme_refs
+        print(f"Theme references: {theme_refs}")
     theme_fit = None
     if theme:
         classes = themes.music_classes(features)

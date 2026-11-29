@@ -263,6 +263,57 @@
      "women tennis"
     ]
    }
+  },
+  "club": {
+   "label": "Club Sport (Polo, Yacht, Ski '70s)",
+   "words": [
+    "polo horse",
+    "polo match",
+    "classic sailboat",
+    "wooden boat",
+    "regatta",
+    "sailboat deck",
+    "fishing boat",
+    "ski chalet",
+    "tennis club",
+    "classic car"
+   ],
+   "roles": [
+    "woman",
+    "friends"
+   ],
+   "archive": 2,
+   "always_roles": [
+    "car"
+   ],
+   "lines": [
+    "crew of '74",
+    "extra beat, extra summer",
+    "property of the summer"
+   ],
+   "music": {
+    "tempo": "mid",
+    "sound": "warm",
+    "drive": "groove"
+   },
+   "weight": 20,
+   "references": "clubsport",
+   "reference": "Owner's club-sport references (29 Nov): numbered polo shirts, collegiate and yacht-crew sweatshirts with arched lettering, classic wooden yachts with red sails and a crew in white, 1970s ski holidays, a classic GT car, fishing from a boat; warm faded Kodachrome or grainy B/W. Celebrities only as aesthetic reference; on screen women only.",
+   "role_queries": {
+    "woman": [
+     "woman sailing",
+     "woman sailboat",
+     "woman polo shirt",
+     "woman sweatshirt",
+     "woman skiing",
+     "woman horse"
+    ],
+    "friends": [
+     "women sailing",
+     "women sailboat",
+     "women skiing"
+    ]
+   }
   }
  },
  "search": [
