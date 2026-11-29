@@ -139,11 +139,15 @@ jobs:
     # no-publish preview-to-Gmail flow were verified with live GitHub Actions.
     # Human issue approval is still mandatory; publish secret stays disabled.
     runs-on: ubuntu-24.04
-    timeout-minutes: 90  # may wait up to 60 min for Coverr's hourly window (providers.py)
+    # may wait up to 60 min for Coverr's hourly window (providers.py), plus one retry with
+    # another theme (main.py) whose wait is capped at 20 min — public repo: minutes are free
+    timeout-minutes: 140
     # Only non-secret configuration here. Secrets are passed to the two steps that
     # use them, never to dependency installation steps.
     env:
       # Owner, 27 Nov (Reel #62): AI clips were visibly AI (garbled text, nude figure) → off.
+      # Run 46241194804 was cancelled at the job limit and its buffered log was lost: live logs
+      PYTHONUNBUFFERED: '1'
       CARLECOOL_AI_VIDEO: ${{ vars.CARLECOOL_AI_VIDEO || 'off' }}
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking

@@ -944,6 +944,10 @@ def apply_coverr_plan(sleep=None) -> dict:
     if os.getenv("CARLECOOL_PROVIDER_MEMORY", "on").strip().lower() in ("off", "false", "0", "no"):
         return {"action": "go"}
     plan = providers.coverr_plan()
+    cap = int(os.getenv("CARLECOOL_COVERR_MAX_WAIT_S", "0") or 0)
+    if plan["action"] == "wait" and cap and plan["wait_s"] > cap:
+        # the retry with another theme (main.main) must finish inside the job limit
+        plan = dict(plan, action="skip", reason=f"{plan['reason']}; wait {plan['wait_s'] // 60} min > retry cap")
     print(f"Coverr plan: {plan['action']} — {plan['reason']}")
     if plan["action"] == "wait":
         print(f"Waiting {plan['wait_s'] // 60} min for Coverr's hourly window instead of failing")
@@ -1008,6 +1012,8 @@ def retry_theme_after(exc: Exception) -> bool:
     if os.getenv("CARLECOOL_LENGTH", "").strip().lower() not in ("short", "long"):
         os.environ["CARLECOOL_LENGTH"] = "short"
         print("Retry uses the short length (fewer shots, fewer distinct clips needed)")
+    # run 46241194804 hit the job limit: the retry may wait for Coverr at most 20 min
+    os.environ.setdefault("CARLECOOL_COVERR_MAX_WAIT_S", str(20 * 60))
     return True
 
 
