@@ -59,3 +59,23 @@ def test_budget_after_waiting_counts_what_is_still_in_the_hour():
     assert plan["action"] == "wait" and plan["budget"] == L - 2         # waits until both are out
     plan = providers.coverr_plan(_data((50, 30, None), (40, 10, None)), NOW)
     assert plan["action"] == "wait" and plan["budget"] == L - 10 - 2
+
+
+def test_retry_never_waits_beyond_its_cap(monkeypatch):
+    """Run 46241194804: two Coverr waits (attempt + theme retry) hit the 90-min job limit."""
+    from carlecool import main, video
+    waited = []
+    monkeypatch.setenv("CARLECOOL_COVERR_MAX_WAIT_S", "1200")
+    monkeypatch.setattr(providers, "coverr_plan", lambda: {"action": "wait", "budget": 30, "wait_s": 2400, "reason": "t"})
+    monkeypatch.setitem(video.COVERR_BLOCK, "status", None)
+    plan = main.apply_coverr_plan(sleep=waited.append)
+    assert waited == [] and plan["action"] == "skip" and video.coverr_blocked() == 429
+    monkeypatch.setitem(video.COVERR_BLOCK, "status", None)
+    monkeypatch.setattr(providers, "coverr_plan", lambda: {"action": "wait", "budget": 30, "wait_s": 600, "reason": "t"})
+    main.apply_coverr_plan(sleep=waited.append)
+    assert waited == [600]
+
+
+def test_reel_job_has_live_logs_and_room_for_the_retry():
+    text = open(".github/workflows/daily-reel.yml", encoding="utf-8").read()
+    assert "PYTHONUNBUFFERED: '1'" in text and "timeout-minutes: 140" in text
