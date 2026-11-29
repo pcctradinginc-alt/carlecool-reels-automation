@@ -32,6 +32,11 @@ def pick_target(library_data: dict, now: datetime | None = None) -> tuple[str, s
     now = now or datetime.now(timezone.utc)
     names = directors.active() or ["lana"]
     director = names[(now.timetuple().tm_yday * 2 + (now.hour >= 12)) % len(names)]
+    forced = os.getenv("CARLECOOL_LIBRARY_TARGET", "").strip()  # "lana/club" (manual start)
+    if "/" in forced:
+        d_name, t_name = forced.split("/", 1)
+        if d_name in names and t_name in themes.THEMES.get(d_name, {}):
+            return d_name, t_name
     counts = Counter((e.get("director"), e.get("theme")) for e in (library_data.get("clips") or {}).values())
     theme_names = list(themes.THEMES.get(director, {}))
     theme = min(theme_names, key=lambda t: (counts[(director, t)], theme_names.index(t))) if theme_names else None
@@ -77,7 +82,7 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     refs = None
     if clip is not None:
         from .stylegate import load_neighbors
-        refs = load_neighbors(d.get("references") or director)
+        refs = load_neighbors(info.get("references") or d.get("references") or director)
     key = os.getenv("COVERR_API_KEY", "")
     plan = coverr_go(providers.coverr_plan()) if key else {"action": "skip", "budget": 0}
     if key and plan["action"] == "go":
@@ -117,7 +122,8 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
         print(f"Library build: Coverr {plan['action']} — skipped this run")
     # Wikimedia Commons (PD / CC0 / CC BY videos) by the theme's own words — free, no budget issue
     from . import wikimedia
-    wm = wikimedia.fetch_theme([w for w in words if w not in ("american flag",)], set(known), out_dir / "wm",
+    archive_words = list(info.get("archive_words") or [])
+    wm = wikimedia.fetch_theme(archive_words + [w for w in words if w not in ("american flag",)], set(known), out_dir / "wm",
                                night=variant == "night", run_key=os.getenv("GITHUB_RUN_ID", "lb"),
                                max_clips=max(0, NEW_PER_RUN - added))
     for v in wm:
@@ -128,7 +134,8 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     archive = int(info.get("archive") or 0)
     if nara.api_key() and archive > 0:
         clips, calls = nara.fetch_nara(director, set(known), out_dir / "nara", run_key=os.getenv("GITHUB_RUN_ID", "lb"),
-                                       max_clips=min(2, archive))
+                                       max_clips=min(2, archive), queries=archive_words or None,
+                                       positive=info.get("archive_prompts"))
         report["nara_calls"] = calls
         nara.record(calls, os.getenv("GITHUB_RUN_ID"))
         for v in clips:

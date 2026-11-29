@@ -9,6 +9,11 @@ on:
     - cron: '11 23 * * *'
       timezone: 'Europe/Berlin'
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'Optional director/theme, e.g. lana/club (empty = least covered theme)'
+        type: string
+        default: ''
 concurrency:
   group: carlecool-library   # never displaces a pending Reel run
   cancel-in-progress: false
@@ -21,6 +26,7 @@ jobs:
     env:
       CARLECOOL_SEMANTIC: 'on'
       CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS || '' }}
+      CARLECOOL_LIBRARY_TARGET: ${{ inputs.target || '' }}
     steps:
       - uses: actions/checkout@v4
         with:

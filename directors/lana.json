@@ -265,7 +265,7 @@
    }
   },
   "club": {
-   "label": "Club Sport (Polo, Yacht, Ski '70s)",
+   "label": "Club Sport (Polo, Yacht, Tennis '70s)",
    "words": [
     "polo horse",
     "polo match",
@@ -274,7 +274,7 @@
     "regatta",
     "sailboat deck",
     "fishing boat",
-    "ski chalet",
+    "polo field",
     "tennis club",
     "classic car"
    ],
@@ -298,22 +298,40 @@
    },
    "weight": 20,
    "references": "clubsport",
-   "reference": "Owner's club-sport references (29 Nov): numbered polo shirts, collegiate and yacht-crew sweatshirts with arched lettering, classic wooden yachts with red sails and a crew in white, 1970s ski holidays, a classic GT car, fishing from a boat; warm faded Kodachrome or grainy B/W. Celebrities only as aesthetic reference; on screen women only.",
+   "reference": "Owner's club-sport references (29 Nov): numbered polo shirts, collegiate and yacht-crew sweatshirts with arched lettering, classic wooden yachts with red sails and a crew in white, a classic GT car, fishing from a boat; warm faded Kodachrome or grainy B/W. Celebrities only as aesthetic reference; on screen women only. Ski / snow images not used: Lana excludes snow and winter (27 Nov).",
    "role_queries": {
     "woman": [
      "woman sailing",
      "woman sailboat",
      "woman polo shirt",
      "woman sweatshirt",
-     "woman skiing",
-     "woman horse"
+     "woman horse",
+     "woman tennis"
     ],
     "friends": [
      "women sailing",
      "women sailboat",
-     "women skiing"
+     "women tennis"
     ]
-   }
+   },
+   "archive_words": [
+    "polo match",
+    "polo pony",
+    "regatta",
+    "sailing race",
+    "yacht race",
+    "sailboat",
+    "horse show",
+    "tennis tournament",
+    "sailing club",
+    "rowing race"
+   ],
+   "archive_prompts": [
+    "an old color film of a polo match with horses on a green field",
+    "a vintage film of classic sailing yachts racing on the sea",
+    "a vintage film of a horse show or a tennis tournament on a summer day",
+    "an old color film of people sailing a small boat on a sunny lake"
+   ]
   }
  },
  "search": [

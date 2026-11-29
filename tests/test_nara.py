@@ -104,3 +104,26 @@ def test_reel_87_filters():
     for t in ("Teenagers skateboarding", "Doctor wearing mask"):
         assert stylegate.blocked_words(Video("x", "coverr", title=t)), t
     assert stylegate.blocked_words(Video("x", "coverr", title="Woman skateboarding at night")) is None
+
+
+def test_theme_archive_words_and_prompts_replace_the_defaults(monkeypatch, tmp_path):
+    """Owner, 29 Nov: free archive footage for the club-sport theme (polo, regatta …)."""
+    from carlecool import archives, directors, themes
+    monkeypatch.setenv("NARA_API_KEY", "test-key")
+    seen = []
+    monkeypatch.setattr(nara.Searcher, "search", lambda self, q, page=1: seen.append(q) or [])
+    club = themes.THEMES["lana"]["club"]
+    clips, calls = nara.fetch_nara("lana", set(), tmp_path, run_key="r", max_clips=1, budget=3,
+                                   queries=club["archive_words"], positive=club["archive_prompts"])
+    assert clips == [] and set(seen) <= set(club["archive_words"]) and seen
+    gate = next(k for k, v in archives.POSITIVE.items() if v == tuple(club["archive_prompts"]))
+    assert gate.startswith("nara_lana_")
+    assert not any("snow" in w or "ski" in w.split() for w in club["archive_words"] + club["words"])
+
+
+def test_library_build_can_target_one_theme(monkeypatch):
+    from carlecool.library_builder import pick_target
+    monkeypatch.setenv("CARLECOOL_LIBRARY_TARGET", "lana/club")
+    assert pick_target({"clips": {}}) == ("lana", "club")
+    monkeypatch.setenv("CARLECOOL_LIBRARY_TARGET", "lana/nope")
+    assert pick_target({"clips": {}})[1] != "nope"
