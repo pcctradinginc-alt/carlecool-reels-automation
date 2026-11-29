@@ -81,6 +81,9 @@ def motif_of(video) -> str:
     return "" if video.source in ("owned", "ai") or query.startswith("wikimedia:") else query
 
 
+LAST_THEME: str | None = None  # theme of the current attempt (main.main retries once with another)
+
+
 class QualityTooLow(RuntimeError):
     """Not enough distinct footage: no review mail rather than a thin, repetitive Reel."""
 
@@ -286,6 +289,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # Owner, 26 Nov: ONE theme per Reel (search words, roles, archive share, text line).
     from . import themes
     theme = themes.choose(style_name, style_variant, previews, edition, features) if themes_enabled() else None
+    global LAST_THEME
+    LAST_THEME = theme
     # a theme may bring its own reference images (owner, 29 Nov: club-sport references)
     theme_refs = (themes.get(style_name, style_variant, theme) or {}).get("references") if theme else None
     if theme_refs:
@@ -963,9 +968,31 @@ def main():
     parser.add_argument("--mode", choices=["preview", "publish"], default="preview")
     args = parser.parse_args()
     try:
-        process(publish=args.mode == "publish")
+        try:
+            process(publish=args.mode == "publish")
+        except QualityTooLow as exc:
+            # Run 46240423202 (29 Nov): Night "Analog Studio" found only 4 usable clips and
+            # the day got no Reel. Too little material for ONE theme → one more attempt with
+            # another theme of the same director (never for a forced test theme).
+            if not retry_theme_after(exc):
+                raise
+            # the first attempt's Coverr / NARA requests count against the hour / month:
+            # write them down now (the retry's plan reads them), then count afresh
+            from . import nara
+            record_provider_usage()
+            nara.RUN_CALLS = 0
+            process(publish=args.mode == "publish")
     finally:
         record_provider_usage()  # also after a failed run: the next run must know
+
+
+def retry_theme_after(exc: Exception) -> bool:
+    """Prepare one retry with another theme; False = give up (fail closed as before)."""
+    if os.getenv("CARLECOOL_THEME", "").strip() or os.getenv("CARLECOOL_THEME_EXCLUDE") or not LAST_THEME:
+        return False
+    print(f"Theme '{LAST_THEME}' had too little material ({exc}); one more attempt with another theme")
+    os.environ["CARLECOOL_THEME_EXCLUDE"] = LAST_THEME
+    return True
 
 
 if __name__ == "__main__":

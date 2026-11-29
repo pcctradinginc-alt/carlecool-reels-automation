@@ -112,7 +112,9 @@ def choose(style: str | None, variant: str | None, previews: list[dict], run_key
     forced = os.getenv("CARLECOOL_THEME", "").strip().lower()
     if forced and forced in THEMES[key]:
         return forced  # manual test run (workflow input `theme`)
-    names = list(THEMES[key])
+    # a theme that just failed for lack of material (main.main retry) is skipped once
+    excluded = {x.strip() for x in os.getenv("CARLECOOL_THEME_EXCLUDE", "").lower().split(",") if x.strip()}
+    names = [n for n in THEMES[key] if n not in excluded] or list(THEMES[key])
     used = {n: 0 for n in names}
     for entry in previews:
         if entry.get("style") == key and entry.get("theme") in used and entry.get("kind", "daily") == "daily":

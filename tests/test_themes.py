@@ -155,3 +155,17 @@ def test_club_sport_theme_uses_its_own_derived_references():
     assert set(doc) <= {"version", "world", "count", "created", "note", "embedding", "neighbors", "lab_stats", "bw_share"}
     assert reference_stats("clubsport") is not None
     assert all(len(w.split()) <= 2 for w in info["words"])
+
+
+def test_a_theme_without_material_gets_one_retry_with_another(monkeypatch):
+    """Run 46240423202: Night 'studio' had 4 usable clips → no Reel that day."""
+    from carlecool import main as m
+    monkeypatch.delenv("CARLECOOL_THEME", raising=False)
+    monkeypatch.delenv("CARLECOOL_THEME_EXCLUDE", raising=False)
+    monkeypatch.setattr(m, "LAST_THEME", "studio")
+    assert m.retry_theme_after(m.QualityTooLow("4 clips"))
+    assert themes.choose("lana", "night", [], "x") != "studio"
+    assert not m.retry_theme_after(m.QualityTooLow("again"))       # only once
+    monkeypatch.delenv("CARLECOOL_THEME_EXCLUDE")
+    monkeypatch.setenv("CARLECOOL_THEME", "studio")
+    assert not m.retry_theme_after(m.QualityTooLow("forced"))      # a forced test theme fails as before
