@@ -645,6 +645,116 @@
    "pipeline": "cinematic",
    "critic": 0.891,
    "coherence": 0.4772
+  },
+  {
+   "issue": 126,
+   "decision": "discarded",
+   "video_ids": [
+    "8J7JwQBREF",
+    "QiVJV8154c",
+    "HWWW4ekCVQ",
+    "8UmqzeHgcN",
+    "qmDVC0BwJD",
+    "jdXnTBjNwC"
+   ],
+   "motifs": [
+    "harlem",
+    "street lamp",
+    "street lights",
+    "woman city night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "projects",
+   "opening_clip": "HWWW4ekCVQ",
+   "pipeline": "cinematic",
+   "critic": 0.897,
+   "coherence": 0.4934
+  },
+  {
+   "issue": 127,
+   "decision": "published",
+   "video_ids": [
+    "8J7JwQBREF",
+    "QiVJV8154c",
+    "HWWW4ekCVQ",
+    "8UmqzeHgcN",
+    "qmDVC0BwJD",
+    "jdXnTBjNwC"
+   ],
+   "motifs": [
+    "harlem",
+    "street lamp",
+    "street lights",
+    "woman city night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "projects",
+   "opening_clip": "HWWW4ekCVQ",
+   "pipeline": "cinematic",
+   "critic": 0.897,
+   "coherence": 0.4934
+  },
+  {
+   "issue": 129,
+   "decision": "published",
+   "video_ids": [
+    "pl-tmp_AmateurF",
+    "fKaSECanRM",
+    "HkfxGAIYxD",
+    "yjrBjrqqTr",
+    "pl-DateWith1950_2",
+    "AzkF0gljEf",
+    "wm-9f6b3e5b854b",
+    "O265qfIUGG",
+    "vFHgyYalTR",
+    "XoXw3WKPwn",
+    "Rpc8xuMsTe",
+    "UvHNySC3Xe",
+    "HruP2FwK9p"
+   ],
+   "motifs": [
+    "classic car",
+    "fishing boat",
+    "highlands",
+    "land rover",
+    "polo field",
+    "vintage americana",
+    "wikimedia:lana",
+    "woman sailboat",
+    "women tennis",
+    "wooden boat"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "club",
+   "opening_clip": "AzkF0gljEf",
+   "pipeline": "cinematic",
+   "critic": 0.75,
+   "coherence": 0.4401
+  },
+  {
+   "issue": 133,
+   "decision": "discarded",
+   "video_ids": [
+    "p9Hin8obua",
+    "OJFNqxZ5ED",
+    "4snr7kQdSZ",
+    "jJVgyA4wiE"
+   ],
+   "motifs": [
+    "black dress",
+    "pearls",
+    "women night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "gilded",
+   "opening_clip": "p9Hin8obua",
+   "pipeline": "cinematic",
+   "critic": 0.895,
+   "coherence": 0.4887
   }
  ]
 }
