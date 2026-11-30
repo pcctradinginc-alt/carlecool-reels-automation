@@ -48,3 +48,9 @@ def test_licence_is_recorded_with_creator_and_link():
 def test_switch_off(monkeypatch, tmp_path):
     monkeypatch.setenv("CARLECOOL_PEERTUBE", "off")
     assert peertube.fetch_peertube(["beach"], set(), tmp_path) == []
+
+
+def test_title_must_contain_every_search_word():
+    assert not peertube.title_matches("Sharing in Nextcloud", "sharing coffee")
+    assert peertube.title_matches("Two friends sharing a coffee at dawn", "sharing coffee")
+    assert peertube.title_matches("Dogs greeting their owners", "dog greeting")

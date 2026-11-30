@@ -68,10 +68,24 @@ def _get(path: str, params: dict, session) -> dict | None:
         except (ValueError, AttributeError):
             reason = str(getattr(r, "text", "") or "")[:200]
         print(f"DVIDS API refused ({r.status_code}): {reason or 'no reason given'}; source skipped for this run")
+        if "format" in reason:
+            print("DVIDS key shape (no value): " + key_shape(api_key()))
         CALLS = MAX_CALLS
         return None
     r.raise_for_status()
     return r.json()
+
+
+def key_shape(key: str) -> str:
+    """What the key looks like WITHOUT revealing it: length, prefix, character classes."""
+    body = key[4:] if key.startswith("key-") else key
+    classes = []
+    for name, pat in (("lowercase", r"[a-z]"), ("uppercase", r"[A-Z]"), ("digits", r"[0-9]"),
+                      ("dashes", r"-"), ("spaces", r"\s"), ("quotes", r"[\"']"), ("other", r"[^A-Za-z0-9\-\s\"']")):
+        if re.search(pat, body):
+            classes.append(name)
+    return (f"length {len(key)}, starts with 'key-': {key.startswith('key-')}, "
+            f"after the prefix: {len(body)} chars of {', '.join(classes) or 'nothing'}")
 
 
 def _words(text: str, words) -> list[str]:

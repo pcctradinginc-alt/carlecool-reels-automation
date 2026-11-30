@@ -51,7 +51,8 @@ EXCLUDE = ("president", "kennedy", "jfk", "onassis", "nixon", "eisenhower", "tru
            # Reel #87: "CD ALERT IN TIMES SQUARE" (Cold-War civil-defence drill)
            "alert", "civil defense", "civil defence", "cd", "air raid", "drill", "emergency", "shelter",
            # 30 Nov: weapon systems / installations, whatever the rest of the title says
-           "nike", "rocket", "launcher", "artillery", "equipment", "installation", "battery", "tank", "tanks")
+           "nike", "rocket", "launcher", "artillery", "equipment", "installation", "battery", "tank", "tanks",
+           "remarks", "address", "campaign", "rally")  # speeches (30 Nov: "Cuts of remarks at a picnic")
 DEFAULT_QUERIES = {
     "lana": ("summer beach", "sailing", "regatta", "boardwalk", "amusement park", "cape cod",
              "tennis", "horse show", "parade", "picnic", "swimming", "yacht"),
