@@ -49,7 +49,9 @@ EXCLUDE = ("president", "kennedy", "jfk", "onassis", "nixon", "eisenhower", "tru
            "propaganda", "crime", "police", "prison", "accident", "disaster", "fire", "riot",
            "funeral", "hospital", "surgery", "disease", "drug", "training film", "lecture",
            # Reel #87: "CD ALERT IN TIMES SQUARE" (Cold-War civil-defence drill)
-           "alert", "civil defense", "civil defence", "cd", "air raid", "drill", "emergency", "shelter")
+           "alert", "civil defense", "civil defence", "cd", "air raid", "drill", "emergency", "shelter",
+           # 30 Nov: weapon systems / installations, whatever the rest of the title says
+           "nike", "rocket", "launcher", "artillery", "equipment", "installation", "battery", "tank", "tanks")
 DEFAULT_QUERIES = {
     "lana": ("summer beach", "sailing", "regatta", "boardwalk", "amusement park", "cape cod",
              "tennis", "horse show", "parade", "picnic", "swimming", "yacht"),
@@ -135,8 +137,11 @@ ALLOWABLE = ("war", "army", "navy", "air force", "marine", "military", "soldier"
 
 # 30 Nov (test run 46482781801): "The Army of Occupation, 1918" got in — military words are
 # allowed ONLY when the title itself is about coming home (owner: "verschärfen").
-HOMECOMING = ("homecoming", "home coming", "return", "returns", "returning", "returned", "welcome",
-              "reunion", "reunited", "arrival", "arrive", "arrives", "arriving", "come home", "comes home")
+# 30 Nov (run 46501769052): "Arrival of equipment and setting of Nike …" (a missile site)
+# passed on "arrival" — only phrases that clearly mean PEOPLE coming home count.
+HOMECOMING = ("homecoming", "home coming", "welcome home", "come home", "comes home", "coming home",
+              "came home", "return home", "returns home", "returning home", "returned home", "back home",
+              "reunion", "reunited", "reunite", "families greet", "family greets")
 
 
 def _blocked_title(title: str, allow: tuple[str, ...] | list[str] = ()) -> bool:

@@ -135,13 +135,17 @@ def test_warm_theme_allows_military_homecoming_but_never_combat():
     allow = themes.THEMES["lana"]["warm"]["archive_allow"]
     assert nara._blocked_title("Navy Homecoming at Norfolk")
     assert not nara._blocked_title("Navy Homecoming at Norfolk", allow)
-    assert not nara._blocked_title("Soldiers return from war, families welcome them", allow)
+    assert not nara._blocked_title("Soldiers return home from war, families welcome them", allow)
     for bad in ("Combat footage", "Atomic bomb test", "Press conference of the President", "Training film"):
         assert nara._blocked_title(bad, allow)
     assert nara._blocked_title("Navy parade", ("navy-not-allowable",))  # only known words can be allowed
     # 30 Nov, owner "verschärfen": military only when the title is about coming home
     assert nara._blocked_title("THE ARMY OF OCCUPATION, DECEMBER 1, 1918 TO SEPTEMBER 1919", allow)
     assert nara._blocked_title("Navy ships at sea", allow)
-    assert not nara._blocked_title("Troops arrive home, welcome at the harbor", allow)
-    assert not nara._blocked_title("Return of the 27th Division", allow)
+    assert not nara._blocked_title("Troops come home, welcome home at the harbor", allow)
+    assert not nara._blocked_title("Navy families reunited at Norfolk", allow)
+    # 30 Nov: "arrival" / "return" alone are not a homecoming; weapon systems never pass
+    assert nara._blocked_title("Arrival of equipment and setting of Nike, Southern", allow)
+    assert nara._blocked_title("Return of the 27th Army Division", allow)
+    assert nara._blocked_title("Nike battery soldiers come home", allow)
     assert not any("children" in w or "kid" in w for w in themes.THEMES["lana"]["warm"]["archive_words"])
