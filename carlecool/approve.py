@@ -105,6 +105,8 @@ REQUIRED_CREDITS: dict[str, tuple[str, ...]] = {
     'prelinger': ('archive.org',),
     'wikimedia': ('Wikimedia Commons',),
     'nara': ('U.S. National Archives', 'catalog.archives.gov'),
+    # DVIDS terms: credit requested; the non-endorsement disclaimer is required
+    'dvids': ('DVIDS', 'does not imply or constitute DoW endorsement'),
     'owned': (),
     'ai': (),
 }
@@ -128,7 +130,7 @@ def validate_footage_rights(approval: dict) -> None:
     for name in sorted(providers):
         missing = [text for text in REQUIRED_CREDITS[name] if text not in caption]
         if missing:
-            label = {'nasa': 'NASA', 'nara': 'National Archives', 'wikimedia': 'Wikimedia Commons'}.get(
+            label = {'nasa': 'NASA', 'nara': 'National Archives', 'wikimedia': 'Wikimedia Commons', 'dvids': 'DVIDS'}.get(
                 name, name.capitalize())
             raise RuntimeError(f'{label} credit missing from approved caption ({missing})')
 

@@ -1,0 +1,55 @@
+"""DVIDS source (owner, 30 Nov): homecoming footage, public domain, strict rules."""
+from pathlib import Path
+
+from carlecool import dvids
+
+
+def test_titles_need_homecoming_and_never_children_or_combat():
+    allow = ("army", "navy", "soldier", "military", "air force", "marine", "veteran", "war")
+    assert dvids.title_ok("Navy sailors return home to Norfolk", allow=allow)
+    assert not dvids.title_ok("Navy sailors at sea", allow=allow)                        # no homecoming
+    assert not dvids.title_ok("Soldier surprises daughter at school homecoming", allow=allow)  # child
+    assert not dvids.title_ok("Combat training range", allow=allow)
+    assert not dvids.title_ok("Homecoming ceremony", allow=allow)                          # ceremony
+
+
+def test_marked_usage_rights_and_courtesy_are_rejected():
+    ok = {"description": "Families welcome the unit home.", "credit": [{"name": "Sgt. A"}]}
+    assert dvids.asset_ok(ok)
+    assert not dvids.asset_ok({"description": "Usage rights: free for editorial use, restricted otherwise"})
+    assert not dvids.asset_ok({"description": "Contains Thomson Reuters library material"})
+    assert not dvids.asset_ok({"description": "ok", "credit": "Courtesy"})
+    assert dvids.credit_of({"credit": [{"name": "Sgt. A"}], "unit_name": "1st Unit"}) == "Sgt. A, 1st Unit"
+
+
+def test_best_file_prefers_hd_within_size():
+    files = [{"type": "video/mp4", "src": "https://cdn.dvidshub.net/a.mp4", "height": 1080, "bitrate": 9000, "size": 10},
+             {"type": "video/mp4", "src": "https://cdn.dvidshub.net/b.mp4", "height": 720, "bitrate": 3000, "size": 5},
+             {"type": "video/mp4", "src": "https://cdn.dvidshub.net/c.mp4", "height": 2160, "bitrate": 30000, "size": 9},
+             {"type": "video/mp4", "src": "http://insecure/d.mp4", "height": 1080, "bitrate": 9999, "size": 5}]
+    assert dvids.best_file({"files": files})["src"].endswith("a.mp4")
+
+
+def test_without_key_nothing_happens(monkeypatch, tmp_path):
+    monkeypatch.delenv("DVIDS_API_KEY", raising=False)
+    assert dvids.fetch_dvids(["homecoming"], set(), tmp_path) == []
+
+
+def test_media_host_is_restricted(tmp_path):
+    import pytest
+    with pytest.raises(ValueError):
+        dvids._download("https://evil.example.com/x.mp4", tmp_path / "x.mp4", session=None)
+
+
+def test_refusal_stops_the_source(monkeypatch, tmp_path):
+    class R:
+        status_code = 403
+    class S:
+        calls = 0
+        def get(self, *a, **k):
+            S.calls += 1
+            return R()
+    monkeypatch.setenv("DVIDS_API_KEY", "k")
+    monkeypatch.setattr(dvids, "CALLS", 0)
+    assert dvids.fetch_dvids(["homecoming", "reunion"], set(), tmp_path, session=S()) == []
+    assert S.calls == 1

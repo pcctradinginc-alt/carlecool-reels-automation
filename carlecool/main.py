@@ -66,6 +66,11 @@ def footage_credits(videos) -> str:
         parts.append(", ".join(archives_used) + " (archive.org, public domain)")
     if any(v.source == "nara" for v in videos):
         parts.append("U.S. National Archives (catalog.archives.gov, public domain)")
+    if any(v.source == "dvids" for v in videos):
+        who = names("dvids")
+        parts.append("DVIDS (dvidshub.net, public domain" + (": " + "; ".join(who) if who else "") + "). "
+                     "The appearance of U.S. Department of War (DoW) visual information does not imply or "
+                     "constitute DoW endorsement")
     return ("🎬 " + " · ".join(parts)) if parts else ""
 
 
@@ -516,6 +521,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                              positive=(themes.get(style_name, style_variant, theme) or {}).get("archive_prompts"),
                                              allow=(themes.get(style_name, style_variant, theme) or {}).get("archive_allow"))
         archival += nara_clips
+    # DVIDS (owner, 30 Nov): real homecoming / reunion footage, only where the theme asks
+    info_dv = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
+    if info_dv.get("dvids_queries") and not classic_pipeline():
+        from . import dvids
+        archival += dvids.fetch_dvids(info_dv["dvids_queries"], set(recent_video_ids(previews, limit=30)) | set(recent),
+                                      output_dir / "dvids", run_key=edition, max_clips=2,
+                                      allow=info_dv.get("archive_allow") or ())
     portrait_count = len(paths)
     portrait_paths = set(paths)
     # Landscape only fills up a thin portrait supply, and always after the portrait clips.
@@ -813,7 +825,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "scenes": details.get("scenes"), "bpm": features.bpm,
         "roles": sorted(r for r, n in (details.get("signature_shots") or {}).items() if n),
         "opening_clip": (selected[details["opening_clip"]].id if details.get("opening_clip") is not None else None),
-        "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia")),
+        "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "nara", "dvids")),
         "question": bool(caption_copy["question"]), "hashtags": caption_copy["hashtags"],
         # hook facts for the learning system (25 Nov)
         "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",

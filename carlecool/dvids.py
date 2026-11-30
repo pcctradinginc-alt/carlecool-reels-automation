@@ -1,0 +1,196 @@
+"""DVIDS (Defense Visual Information Distribution Service) as a footage source.
+
+Owner, 30 Nov: real homecoming / reunion footage for the "Warme Momente" theme, free.
+API (api.dvidshub.net/docs): GET /search?api_key=…&q=…&type=video, GET /asset?id=video:N
+(`files`: MP4s with src / width / height / size). Terms (dvidshub.net/about/copyright):
+DoD visual information is public domain unless marked otherwise; it may not imply
+endorsement — the disclaimer below goes into every caption that uses a DVIDS clip;
+proper credit is requested (creator in the licence record).
+
+Rules here (fail closed, never raises):
+* only assets whose description carries NO usage-rights / restriction / third-party text
+  (e.g. "Usage rights … restricted", Reuters, AP, courtesy) and whose credit is not "Courtesy";
+* titles only when military words come with a homecoming word (nara._blocked_title + allow);
+  never children (owner rule), combat, weapons, briefings, parades;
+* the same CLIP content gate as the archive films (best 9 s window + every frame of the cut);
+* at most MAX_CALLS API calls per run. Without DVIDS_API_KEY the source is skipped.
+"""
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+from pathlib import Path
+from urllib.parse import urlparse
+
+import requests
+
+API = "https://api.dvidshub.net"
+MAX_CALLS = 10
+MAX_BYTES = 150_000_000
+DISCLAIMER = ("The appearance of U.S. Department of War (DoW) visual information does not imply or "
+              "constitute DoW endorsement.")
+LICENCE = "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). " + DISCLAIMER
+LICENCE_URL = "https://www.dvidshub.net/about/copyright"
+RESTRICTED = ("usage rights", "restricted", "restriction", "copyright", "reuters", "associated press",
+              "getty", "courtesy", "not for", "permission", "third-party", "third party", "licensed")
+NO_PEOPLE = ("child", "children", "kid", "kids", "daughter", "daughters", "son", "sons", "baby",
+             "toddler", "student", "students", "school", "funeral", "memorial", "fallen", "killed",
+             "injured", "wounded", "ceremony", "parade", "briefing", "interview", "press")
+POSITIVE = ("people hugging and welcoming someone home at an airport, a harbor or a gym",
+            "a family reunion, people embracing with joy",
+            "a woman hugging someone who just came home")
+NEGATIVE = ("a child or a small kid", "soldiers in combat or with weapons", "a military parade or a formation",
+            "a person talking to the camera", "a title card with large text", "a couple kissing",
+            "a black or blank screen", "an office or a briefing room")
+CALLS = 0
+
+
+def api_key() -> str:
+    return os.getenv("DVIDS_API_KEY", "").strip()
+
+
+def _get(path: str, params: dict, session) -> dict | None:
+    global CALLS
+    if CALLS >= MAX_CALLS or not api_key():
+        return None
+    CALLS += 1
+    r = session.get(f"{API}/{path}", params=dict(params, api_key=api_key()),
+                    headers={"Referer": "https://api.dvidshub.net"}, timeout=30)
+    if r.status_code in (401, 403, 429, 503):
+        print(f"DVIDS API refused ({r.status_code}); source skipped for this run")
+        CALLS = MAX_CALLS
+        return None
+    r.raise_for_status()
+    return r.json()
+
+
+def _words(text: str, words) -> list[str]:
+    t = (text or "").lower()
+    return [w for w in words if re.search(r"\b" + re.escape(w) + r"\b", t)]
+
+
+def title_ok(title: str, short: str = "", allow=()) -> bool:
+    from .nara import _blocked_title
+    text = f"{title} {short}"
+    return bool(title) and not _blocked_title(text, allow) and not _words(text, NO_PEOPLE)
+
+
+def asset_ok(asset: dict) -> bool:
+    """No restriction / third-party text, a creator that is not just "Courtesy"."""
+    text = " ".join(str(asset.get(k) or "") for k in ("description", "short_description", "title"))
+    if _words(text, RESTRICTED):
+        return False
+    credit = asset.get("credit")
+    names = ([str(c.get("name") or "") for c in credit if isinstance(c, dict)] if isinstance(credit, list)
+             else [str(credit or "")])
+    return not any(n.strip().lower() == "courtesy" for n in names)
+
+
+def credit_of(asset: dict) -> str:
+    credit = asset.get("credit")
+    if isinstance(credit, list):
+        names = [str(c.get("name") or "").strip() for c in credit if isinstance(c, dict)]
+        who = ", ".join(n for n in names if n)
+    else:
+        who = str(credit or "").strip()
+    unit = str(asset.get("unit_name") or "").strip()
+    return ", ".join(x for x in (who, unit) if x) or "DVIDS"
+
+
+def best_file(asset: dict) -> dict | None:
+    files = [f for f in asset.get("files") or [] if str(f.get("type") or "").startswith("video/mp4")
+             and str(f.get("src") or "").startswith("https://")
+             and 0 < int(f.get("size") or 0) <= MAX_BYTES]
+    good = [f for f in files if 480 <= int(f.get("height") or 0) <= 1080]
+    pool = good or files
+    return max(pool, key=lambda f: (int(f.get("height") or 0), int(f.get("bitrate") or 0))) if pool else None
+
+
+def _download(url: str, target: Path, session) -> Path:
+    host = (urlparse(url).hostname or "").lower()
+    if urlparse(url).scheme != "https" or not (host.endswith("dvidshub.net") or host.endswith("cloudfront.net")):
+        raise ValueError("DVIDS media host not allowed")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    size = 0
+    with session.get(url, stream=True, timeout=(10, 60), allow_redirects=False) as r:
+        r.raise_for_status()
+        with target.open("wb") as out:
+            for chunk in r.iter_content(1 << 20):
+                size += len(chunk)
+                if size > MAX_BYTES:
+                    raise ValueError("DVIDS file too large")
+                out.write(chunk)
+    return target
+
+
+def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "", max_clips: int = 2,
+                allow=(), session=None) -> list:
+    """Checked 9 s segments of unrestricted DVIDS videos; never raises."""
+    from . import archives
+    from .video import Video
+    if not api_key() or max_clips <= 0:
+        return []
+    session = session or requests.Session()
+    gate = "dvids_warm"
+    archives.POSITIVE.setdefault(gate, POSITIVE)
+    archives.NEGATIVE.setdefault(gate, NEGATIVE)
+    found = []
+    for query in list(queries or [])[:4]:
+        if len(found) >= max_clips:
+            break
+        try:
+            data = _get("search", {"q": query, "type": "video", "max_results": 25, "sort": "score"}, session)
+        except (requests.RequestException, ValueError) as exc:
+            print(f"DVIDS search '{query}' unavailable: {type(exc).__name__}")
+            continue
+        for hit in (data or {}).get("results") or []:
+            if len(found) >= max_clips:
+                break
+            vid = str(hit.get("id") or "")
+            num = vid.split(":", 1)[-1]
+            cid = f"dvids-{num}"
+            if not vid.startswith("video:") or not num.isdigit() or cid in exclude:
+                continue
+            if not title_ok(str(hit.get("title") or ""), str(hit.get("short_description") or ""), allow):
+                continue
+            try:
+                asset = ((_get("asset", {"id": vid}, session) or {}).get("results")) or {}
+                if not asset or not asset_ok(asset):
+                    print(f"DVIDS clip skipped (usage rights / credit): {cid}")
+                    continue
+                if not title_ok(str(asset.get("title") or ""), str(asset.get("description") or ""), allow):
+                    continue
+                f = best_file(asset)
+                if f is None:
+                    continue
+                raw = _download(str(f["src"]), workdir / f"raw_{num}.mp4", session)
+                duration, _w, _h = archives.remote_info(str(raw))
+                if duration < archives.SEGMENT_SECONDS + 2:
+                    raw.unlink(missing_ok=True)
+                    continue
+                at, margin = archives.best_offset(str(raw), duration, gate, f"{run_key}|{cid}")
+                if at is None:
+                    print(f"DVIDS clip rejected by content check: {cid} ({margin})")
+                    raw.unlink(missing_ok=True)
+                    continue
+                path = workdir / f"dvids_{len(found):02d}.mp4"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.2f}", "-i", str(raw),
+                                "-t", f"{archives.SEGMENT_SECONDS:.2f}", "-an", "-c:v", "libx264", "-preset",
+                                "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", str(path)],
+                               check=True, capture_output=True, timeout=180)
+                raw.unlink(missing_ok=True)
+                if not archives.segment_ok(path, gate):
+                    print(f"DVIDS clip rejected after cut (mixed content): {cid}")
+                    path.unlink(missing_ok=True)
+                    continue
+                page = str(asset.get("url") or hit.get("url") or f"https://www.dvidshub.net/video/{num}")
+                found.append(Video(cid, "dvids", path=str(path), title=str(asset.get("title") or "")[:200],
+                                   creator_name=credit_of(asset), creator_url=page, query=query, page_url=page,
+                                   licence=LICENCE, licence_url=LICENCE_URL, duration=archives.SEGMENT_SECONDS))
+                exclude.add(cid)
+                print(f"DVIDS clip: {cid} '{str(asset.get('title') or '')[:50]}' @ {at:.0f}s")
+            except (requests.RequestException, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
+                print(f"DVIDS clip skipped: {cid}: {type(exc).__name__}")
+    print(f"DVIDS: {len(found)} clips, {CALLS} API calls")
+    return found
