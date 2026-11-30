@@ -1290,20 +1290,97 @@
         "trend_variant": "B",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525053",
+      "at": "2026-11-30T19:31:12.513182+00:00",
+      "video_ids": [
+        "pl-castaoca_000164",
+        "nara-366499491",
+        "4DLCikVEJD",
+        "pl-castaoca_000158",
+        "wm-c3ff4ffba326",
+        "6Ip8FMxbbh",
+        "jvLyx2PqdP",
+        "NHGTTrUCNG",
+        "pTPwxUx1s5",
+        "nara-24892",
+        "psqADz0GbU",
+        "pulKMH0KHL",
+        "XiRnPeRFXL",
+        "t0OxqI2pcE",
+        "BJogaVgeBu",
+        "ndLslybmEo",
+        "FCYzhYx4nx"
+      ],
+      "sha256": "cb032a6df5afb5735fcc1196dfe99d8941c86c60167291cd3566971e9ece2fed",
+      "approval_issue": 138,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b0dcf05c56e6b17e57004be",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 3,
+        "bpm": 123.0,
+        "coherence": 0.435,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.748,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 158.92,
+        "first_shot_s": 0.88,
+        "hashtags": [
+          "#carlecool",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive",
+          "#vinyl"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: the summer you never really left",
+        "hook_strategy": "push",
+        "length_bucket": "long",
+        "length_s": 23.41,
+        "library_clips": 4,
+        "loop_sealed": true,
+        "opening_clip": "6Ip8FMxbbh",
+        "opening_motif": "leather jacket",
+        "opening_source": "coverr",
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "flag",
+          "friends",
+          "gear",
+          "woman"
+        ],
+        "scenes": 17,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "warm",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 72.8,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525053",
-    "sha256": "cb032a6df5afb5735fcc1196dfe99d8941c86c60167291cd3566971e9ece2fed",
-    "at": "2026-11-30T19:31:12.513182+00:00",
-    "issue_number": 138,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b0dcf05c56e6b17e57004be",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
