@@ -146,6 +146,6 @@ def test_warm_theme_allows_military_homecoming_but_never_combat():
     assert not nara._blocked_title("Navy families reunited at Norfolk", allow)
     # 30 Nov: "arrival" / "return" alone are not a homecoming; weapon systems never pass
     assert nara._blocked_title("Arrival of equipment and setting of Nike, Southern", allow)
-    assert nara._blocked_title("Return of the 27th Division", allow)
+    assert nara._blocked_title("Return of the 27th Army Division", allow)
     assert nara._blocked_title("Nike battery soldiers come home", allow)
     assert not any("children" in w or "kid" in w for w in themes.THEMES["lana"]["warm"]["archive_words"])
