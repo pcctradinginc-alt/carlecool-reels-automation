@@ -782,5 +782,94 @@
  "conditional_motifs": [
   "woman jogging"
  ],
- "_about_conditional": "Owner, 28 Nov: running / jogging women only when they fit the other pictures — such clips must fit at least as well as the median clip, otherwise they are left out."
+ "_about_conditional": "Owner, 28 Nov: running / jogging women only when they fit the other pictures — such clips must fit at least as well as the median clip, otherwise they are left out.",
+ "storytelling": {
+  "principle": "Die Musik gibt der Szene eine emotionale Bedeutung. Die Szene gibt der Musik eine menschliche Bedeutung. Jedes Reel ist eine kleine Geschichte auf den Song: Hook, Erwartung, emotionaler Höhepunkt auf dem musikalischen Höhepunkt, Nachklang. Konkrete menschliche Handlungen statt abstrakter Gefühle; emotionale Transformation (Sehnsucht → Wiedersehen, Einsamkeit → Verbundenheit).",
+  "arc": {
+   "hook": [
+    0.0,
+    0.13
+   ],
+   "anticipation": [
+    0.13,
+    0.4
+   ],
+   "payoff": [
+    0.4,
+    0.73
+   ],
+   "afterglow": [
+    0.73,
+    1.0
+   ],
+   "note": "Beispiel für ~15 s; der Höhepunkt richtet sich nach dem Song (Hook / Drop). Eine gute emotionale Szene wird gehalten statt zerschnitten."
+  },
+  "hold_payoff_s": 2.4,
+  "transformation": [
+   "Sehnsucht → Wiedersehen",
+   "Einsamkeit → Verbundenheit",
+   "Abschied → Erinnerung",
+   "Alltag → kleine Freiheit"
+  ],
+  "emotion_dna": {
+   "Liebe (Familie, Freundschaft)": [
+    "women hugging at a reunion",
+    "mother and adult daughter embracing",
+    "friends embracing at a train station"
+   ],
+   "Hoffnung": [
+    "woman running at sunrise",
+    "woman looking at the sea at dawn"
+   ],
+   "Menschlichkeit": [
+    "woman helping an elderly woman",
+    "sharing an umbrella with a stranger",
+    "bringing coffee to a friend"
+   ],
+   "Freude": [
+    "women laughing together",
+    "friends jumping into a lake"
+   ],
+   "Sehnsucht": [
+    "woman waiting on a train platform",
+    "woman reading an old letter by a window"
+   ],
+   "Freiheit": [
+    "woman on a bicycle on a coastal road",
+    "hair in the wind in a convertible"
+   ],
+   "Nostalgie": [
+    "1960s home movie of a summer picnic",
+    "faded super 8 of a beach day"
+   ],
+   "Verbundenheit": [
+    "friends sharing a picnic blanket",
+    "women walking arm in arm"
+   ],
+   "Dankbarkeit": [
+    "woman receiving a small gift with surprise"
+   ],
+   "Mitgefühl": [
+    "woman comforting a friend",
+    "woman with a rescue dog"
+   ],
+   "Triumph": [
+    "woman reaching the top of a dune",
+    "woman finishing a swim in the sea"
+   ],
+   "Melancholie": [
+    "empty beach house at the end of summer",
+    "woman alone on a pier at dusk"
+   ]
+  },
+  "payoff_prompts": [
+   "two people hugging with joy at a reunion",
+   "a woman laughing with tears of joy",
+   "friends embracing warmly",
+   "a heartfelt welcome home",
+   "a dog joyfully greeting its owner",
+   "a woman comforting a friend with a hug"
+  ],
+  "rules": "Gilt zusätzlich zu allen bisherigen Regeln (nur Frauen, keine Paare, keine Kinder; Ausnahmen: Skater, Heimkehr-Archiv im Thema 'warm'). Kein Kitsch: ein emotionaler Höhepunkt pro Reel, dokumentarisch, keine gestellten Stock-Lächeln."
+ }
 }

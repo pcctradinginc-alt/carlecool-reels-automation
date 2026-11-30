@@ -1,0 +1,122 @@
+"""Emotional visual storytelling (owner, 30 Nov: "CARL COOL – Emotional Visual Storytelling").
+
+"Die Musik gibt der Szene eine emotionale Bedeutung. Die Szene gibt der Musik eine
+menschliche Bedeutung." Every Reel is a small story on the song, not a row of clips:
+
+  hook (≈0–13 %)  → anticipation (≈13–40 %) → emotional payoff (≈40–73 %) → afterglow
+
+What the code does with it (the rest of the Creative Director stays as it is):
+* every clip gets an EMOTION score: OpenCLIP similarity of its Shot-DNA image embedding to
+  the director's payoff prompts (concrete human actions: a hug, a reunion, laughter …);
+* the most emotional clip is placed on the PAYOFF slot: the shot on the song's hook / drop
+  inside the payoff window (else the loudest shot there);
+* that shot is HELD (no cut inside the moment, min `hold_payoff_s`), because a good
+  emotional scene must not be destroyed by cuts; the last shot is the afterglow (the
+  loop seal and the end card already let it breathe).
+Directors define the prompts and the arc in their "storytelling" block (directors/*.json).
+"""
+from __future__ import annotations
+
+ARC = {"hook": (0.0, 0.13), "anticipation": (0.13, 0.40), "payoff": (0.40, 0.73), "afterglow": (0.73, 1.0)}
+HOLD_S = 2.4
+MIN_LEAD = 0.015  # the payoff clip must stand out from the median clip (CLIP cosine)
+
+
+def config(director: dict | None) -> dict:
+    st = dict((director or {}).get("storytelling") or {})
+    arc = st.get("arc") or {}
+    return {"prompts": tuple(st.get("payoff_prompts") or ()),
+            "payoff": tuple(arc.get("payoff") or ARC["payoff"]),
+            "hold": float(st.get("hold_payoff_s") or HOLD_S)}
+
+
+def emotion_scores(dna: list[dict | None], clip, prompts) -> list[float | None]:
+    """Max cosine of each clip's image embedding to the payoff prompts (None = unknown)."""
+    if clip is None or not prompts or not any(d and d.get("embedding") for d in dna):
+        return [None] * len(dna)
+    try:
+        import numpy as np
+        import torch
+        from .shot_analysis import decode_embedding
+        model, _pre, tokenizer = clip
+        with torch.no_grad():
+            text = torch.nn.functional.normalize(model.encode_text(tokenizer(list(prompts))), dim=-1).numpy()
+        out = []
+        for d in dna:
+            if not d or not d.get("embedding"):
+                out.append(None)
+                continue
+            v = decode_embedding(d["embedding"])
+            v = v / (float(np.linalg.norm(v)) or 1.0)
+            out.append(round(float((text @ v).max()), 4))
+        return out
+    except Exception as exc:  # never blocks a Reel
+        print("Emotion scores unavailable:", type(exc).__name__)
+        return [None] * len(dna)
+
+
+def payoff_index(intervals: list[float], hook_at: float = 0.0, energies: list[float] | None = None,
+                 window=ARC["payoff"]) -> int | None:
+    """Slot of the emotional payoff: the shot that holds the hook / drop inside the payoff
+    window, else the loudest shot there, else the middle of the window."""
+    n = len(intervals)
+    if n < 4:
+        return None
+    total = sum(intervals) or 1.0
+    starts = [sum(intervals[:i]) for i in range(n)]
+    lo, hi = window[0] * total, window[1] * total
+    inside = [i for i in range(1, n - 1) if lo <= starts[i] + intervals[i] / 2 <= hi]
+    if not inside:
+        return None
+    if hook_at and lo <= hook_at <= hi:
+        for i in inside:
+            if starts[i] - 0.05 <= hook_at < starts[i] + intervals[i]:
+                return i
+    if energies and len(energies) == n:
+        return max(inside, key=lambda i: energies[i])
+    return inside[len(inside) // 2]
+
+
+def hold_payoff(intervals: list[float], index: int | None, hold: float = HOLD_S) -> tuple[list[float], int | None]:
+    """Merge the cuts right after the payoff until it lasts `hold` s (never into the last shot)."""
+    if index is None:
+        return list(intervals), None
+    out = list(intervals)
+    while out[index] < hold - 1e-6 and index + 1 < len(out) - 1:
+        out[index:index + 2] = [round(out[index] + out[index + 1], 4)]
+    return out, index
+
+
+def place_payoff(shots, index: int | None, scores: list[float | None], durations: list[float],
+                 locked: set[int] | None = None):
+    """Swap the most emotional clip into the payoff slot (durations stay)."""
+    from .cinematic import Shot
+    if index is None or not shots or index >= len(shots):
+        return list(shots), None
+    known = [s for s in scores if s is not None]
+    if len(known) < 3:
+        return list(shots), None
+    median = sorted(known)[len(known) // 2]
+    used = {s.source_index for s in shots}
+    cands = sorted((i for i in used if i < len(scores) and scores[i] is not None and scores[i] >= median + MIN_LEAD),
+                   key=lambda i: -scores[i])
+    if not cands:
+        return list(shots), None
+    best = cands[0]
+    out = list(shots)
+    if out[index].source_index == best:
+        return out, best
+    j = next((k for k, s in enumerate(out) if s.source_index == best and k not in (locked or set())
+              and k not in (0, len(out) - 1)), None)
+    if j is None:
+        return out, None
+    a, b = out[index], out[j]
+    new_a = Shot(best, min(b.source_offset, max(0.0, durations[best] - a.duration)), a.duration)
+    new_b = Shot(a.source_index, min(a.source_offset, max(0.0, durations[a.source_index] - b.duration)), b.duration)
+    if new_a.duration > durations[best] or new_b.duration > durations[a.source_index]:
+        return out, None
+    out[index], out[j] = new_a, new_b
+    idx = [s.source_index for s in out]
+    if any(x == y for x, y in zip(idx, idx[1:])):
+        return list(shots), None  # never the same clip twice in a row
+    return out, best
