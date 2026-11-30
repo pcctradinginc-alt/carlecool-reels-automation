@@ -127,13 +127,20 @@ def record(requests_used: int, run_id: str | None, path: Path | None = None,
 
 # ---------------------------------------------------------------- search
 
-def _blocked_title(title: str) -> bool:
+# Owner, 30 Nov ("Militärische Heimkehr-Filme NICHT ausschließen"): a theme may allow
+# words for its own searches (warm moments: homecoming films). Combat, weapons, politics,
+# disasters and the like stay excluded for every theme.
+ALLOWABLE = ("war", "army", "navy", "air force", "marine", "military", "soldier", "veteran")
+
+
+def _blocked_title(title: str, allow: tuple[str, ...] | list[str] = ()) -> bool:
     import re
     t = title.lower()
-    return any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in EXCLUDE)
+    allowed = {w for w in allow if w in ALLOWABLE}
+    return any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in EXCLUDE if w not in allowed)
 
 
-def parse_hits(payload: dict) -> list[dict]:
+def parse_hits(payload: dict, allow: tuple[str, ...] | list[str] = ()) -> list[dict]:
     """Usable records of one search response: unrestricted, with an MP4, safe title."""
     body = payload.get("body", payload) if isinstance(payload, dict) else {}
     out = []
@@ -144,7 +151,7 @@ def parse_hits(payload: dict) -> list[dict]:
         if (rec.get("accessRestriction") or {}).get("status") != "Unrestricted":
             continue
         title = str(rec.get("title") or "").strip()
-        if not title or _blocked_title(title):
+        if not title or _blocked_title(title, allow):
             continue
         mp4 = next((o for o in rec.get("digitalObjects") or []
                     if str(o.get("objectFilename") or o.get("objectUrl") or "").lower().endswith(".mp4")
@@ -164,7 +171,8 @@ def parse_hits(payload: dict) -> list[dict]:
 class Searcher:
     """Counts every API call against this run's budget."""
 
-    def __init__(self, budget: int, session=None):
+    def __init__(self, budget: int, session=None, allow: tuple[str, ...] | list[str] = ()):
+        self.allow = tuple(allow)
         self.budget = budget
         self.used = 0
         self.session = session or requests.Session()
@@ -181,7 +189,7 @@ class Searcher:
             self.budget = self.used
             return []
         r.raise_for_status()
-        return parse_hits(r.json())
+        return parse_hits(r.json(), self.allow)
 
 
 def queries_for(director: str | None) -> tuple[str, ...]:
@@ -195,7 +203,8 @@ def queries_for(director: str | None) -> tuple[str, ...]:
 def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_key: str = "",
                max_clips: int = 2, session=None, budget: int | None = None,
                queries: list[str] | tuple[str, ...] | None = None,
-               positive: list[str] | tuple[str, ...] | None = None) -> tuple[list, int]:
+               positive: list[str] | tuple[str, ...] | None = None,
+               allow: list[str] | tuple[str, ...] | None = None) -> tuple[list, int]:
     """(clips, API calls used). Checked 9 s segments of unrestricted NARA films.
     `queries` / `positive`: a theme's own archive words and content prompts (owner, 29 Nov:
     free archive footage for the club-sport theme) instead of the director's defaults."""
@@ -208,9 +217,15 @@ def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_ke
     if positive:
         import hashlib as _h
         gate = f"nara_{world}_{_h.sha256('|'.join(positive).encode()).hexdigest()[:8]}"
+    negative = NEGATIVE[world]
+    if allow and any(w in ALLOWABLE for w in allow):
+        # homecoming films: soldiers may be in the picture, fighting may not
+        gate += "_allow"
+        negative = tuple(n for n in negative if n != "soldiers or military") + (
+            "soldiers in combat or with weapons", "a military parade or tanks", "a couple kissing")
     archives.POSITIVE.setdefault(gate, tuple(positive) if positive else POSITIVE[world])
-    archives.NEGATIVE.setdefault(gate, NEGATIVE[world])
-    searcher = Searcher(run_budget() if budget is None else budget, session=session)
+    archives.NEGATIVE.setdefault(gate, negative)
+    searcher = Searcher(run_budget() if budget is None else budget, session=session, allow=allow or ())
     if searcher.budget <= 0:
         print("NARA: monthly budget reserved for the remaining days — skipped this run")
         return [], 0

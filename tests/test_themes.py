@@ -5,7 +5,7 @@ from carlecool.video import Video
 
 def test_theme_words_are_searchable_and_in_style():
     for key, group in themes.THEMES.items():
-        assert 3 <= len(group) <= 7
+        assert 3 <= len(group) <= 8
         for name, info in group.items():
             assert len(info["words"]) >= 8 and info["lines"] and info["label"]
             for w in info["words"]:
@@ -86,7 +86,7 @@ def test_music_first_theme_choice():
 
 def test_unified_creative_director_bible_27_nov():
     """Lana: dynasty, royals, 90s minimalism, street skate, analog music; analog gear in every Reel."""
-    assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "minimal", "street", "studio", "hamptons"}
+    assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "minimal", "street", "studio", "hamptons", "warm"}
     assert set(themes.THEMES["night"]) == {"drive", "projects", "stadium", "gilded", "skate", "studio"}
     assert themes.roles("lana", None, "dynasty")[:3] == ("flag", "car", "gear")
     assert themes.roles("lana", "night", "studio").count("gear") == 1
@@ -184,3 +184,9 @@ def test_theme_retry_switches_to_short_length_unless_forced(monkeypatch):
     monkeypatch.setenv("CARLECOOL_LENGTH", "long")
     assert m.retry_theme_after(m.QualityTooLow("4 clips"))
     assert m.os.environ["CARLECOOL_LENGTH"] == "long"  # a forced length is kept
+
+
+def test_warm_moments_theme_free_material_women_roles():
+    info = themes.THEMES["lana"]["warm"]
+    assert set(info["roles"]) == {"woman", "friends"} and info["archive"] == 2
+    assert all(len(w.split()) <= 2 for w in info["words"])

@@ -332,6 +332,79 @@
     "a vintage film of a horse show or a tennis tournament on a summer day",
     "an old color film of people sailing a small boat on a sunny lake"
    ]
+  },
+  "warm": {
+   "label": "Warme Momente",
+   "words": [
+    "friends hugging",
+    "women laughing",
+    "sharing coffee",
+    "dog greeting",
+    "train platform",
+    "harbor arrival",
+    "helping hand",
+    "sharing umbrella",
+    "picnic friends",
+    "handwritten letter"
+   ],
+   "roles": [
+    "woman",
+    "friends"
+   ],
+   "archive": 2,
+   "lines": [
+    "some people feel like summer",
+    "for the ones who stayed",
+    "the best part was you"
+   ],
+   "music": {
+    "tempo": "mid",
+    "sound": "warm"
+   },
+   "weight": 15,
+   "reference": "Owner, 30 Nov: emotional, positive moments like 'Mr. Good Vibes Only' — humanity and compassion, surprising kindness, emotional reunions — from FREE material only (no YouTube / TikTok clips). One warm moment per Reel in the calm documentary Lana look; no staged stock smiles. Military homecoming archive films explicitly allowed (owner).",
+   "role_queries": {
+    "woman": [
+     "woman hugging",
+     "woman laughing",
+     "woman gift",
+     "woman dog",
+     "woman reading letter"
+    ],
+    "friends": [
+     "friends hugging",
+     "women laughing",
+     "women picnic",
+     "friends reunion"
+    ]
+   },
+   "archive_words": [
+    "homecoming",
+    "reunion",
+    "family reunion",
+    "welcome home",
+    "returning troops",
+    "ship arrival",
+    "train arrival",
+    "harbor",
+    "picnic",
+    "sailor homecoming"
+   ],
+   "archive_prompts": [
+    "an old film of people hugging and welcoming someone home at a harbor or a train station",
+    "a vintage film of a family reunion, people embracing with joy",
+    "an old color film of friends laughing together on a sunny day"
+   ],
+   "archive_allow": [
+    "war",
+    "army",
+    "navy",
+    "air force",
+    "marine",
+    "military",
+    "soldier",
+    "veteran"
+   ]
   }
  },
  "search": [
@@ -679,7 +752,9 @@
   "modern athleisure sportswear and sneakers",
   "a woman pulling a suitcase or luggage",
   "a tourist arriving at a hotel",
-  "an empty mountain landscape without people"
+  "an empty mountain landscape without people",
+  "a staged stock photo of people smiling at the camera",
+  "an advertisement with a smiling family"
  ],
  "trend_rules": {
   "allowed_categories": [
