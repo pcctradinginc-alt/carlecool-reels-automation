@@ -142,6 +142,14 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
             dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
             if library.add(data, v, Path(v.path), dna, director=director, theme=theme, run_id=os.getenv("GITHUB_RUN_ID")):
                 added += 1
+    if info.get("dvids_queries"):
+        from . import dvids
+        for v in dvids.fetch_dvids(info["dvids_queries"], set(known), out_dir / "dvids",
+                                   run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=2,
+                                   allow=info.get("archive_allow") or ()):
+            dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
+            if library.add(data, v, Path(v.path), dna, director=director, theme=theme, run_id=os.getenv("GITHUB_RUN_ID")):
+                added += 1
     library.save(data)
     report["added"] = added
     print(f"Library build done: {added} new clips for {director}/{theme}; "
