@@ -3624,6 +3624,107 @@
      "quality": 0.5317
     }
    ]
+  },
+  {
+   "at": "2026-11-30T10:07:26+00:00",
+   "run_id": 46395191010,
+   "song": "carl e cool - see clear",
+   "sha256": "786fc3ac5037f8a6e6f08c6922ed96260dff17a39f56bd86ef993264715ccda5",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "MQEdAArl5c",
+     "provider": "coverr",
+     "title": "Close up of a Nissan 300ZX outside in the rain",
+     "page": "https://coverr.co/videos/close-up-of-a-nissan-300zx-outside-in-the-rain-mqedaarl5c",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-30",
+     "motif": "synthesizer",
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.7698
+    },
+    {
+     "id": "WEKimmVDdB",
+     "provider": "coverr",
+     "title": "Outdoor DJ ",
+     "page": "https://coverr.co/videos/outdoor-dj-wekimmvddb",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-30",
+     "motif": "dj mixer",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7876
+    },
+    {
+     "id": "beNcUv6uts",
+     "provider": "coverr",
+     "title": "Car in the rain outside",
+     "page": "https://coverr.co/videos/car-in-the-rain-outside-bencuv6uts",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-30",
+     "motif": "synthesizer",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4849
+    },
+    {
+     "id": "fDrV9WMXdA",
+     "provider": "coverr",
+     "title": "Dog lying on the floor",
+     "page": "https://coverr.co/videos/dog-lying-on-the-floor-fdrv9wmxda",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-30",
+     "motif": "mixing console",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5023
+    },
+    {
+     "id": "dEPKxTfTkB",
+     "provider": "coverr",
+     "title": "Playing piano ",
+     "page": "https://coverr.co/videos/playing-piano-depkxtftkb",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-30",
+     "motif": "synthesizer",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3806
+    },
+    {
+     "id": "i4sGF0Ugeq",
+     "provider": "coverr",
+     "title": "Slow-Mo of Athletic Woman Drinking from a Water Bottle",
+     "page": "https://coverr.co/videos/contemplative-woman-outdoors",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-11-30",
+     "motif": "woman piano night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.772
+    }
+   ]
   }
  ]
 }
