@@ -133,11 +133,20 @@ def record(requests_used: int, run_id: str | None, path: Path | None = None,
 ALLOWABLE = ("war", "army", "navy", "air force", "marine", "military", "soldier", "veteran")
 
 
+# 30 Nov (test run 46482781801): "The Army of Occupation, 1918" got in — military words are
+# allowed ONLY when the title itself is about coming home (owner: "verschärfen").
+HOMECOMING = ("homecoming", "home coming", "return", "returns", "returning", "returned", "welcome",
+              "reunion", "reunited", "arrival", "arrive", "arrives", "arriving", "come home", "comes home")
+
+
 def _blocked_title(title: str, allow: tuple[str, ...] | list[str] = ()) -> bool:
     import re
     t = title.lower()
-    allowed = {w for w in allow if w in ALLOWABLE}
-    return any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in EXCLUDE if w not in allowed)
+
+    def has(w):
+        return re.search(r"\b" + re.escape(w) + r"\b", t) is not None
+    allowed = {w for w in allow if w in ALLOWABLE} if any(has(h) for h in HOMECOMING) else set()
+    return any(has(w) for w in EXCLUDE if w not in allowed)
 
 
 def parse_hits(payload: dict, allow: tuple[str, ...] | list[str] = ()) -> list[dict]:
