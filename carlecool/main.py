@@ -66,6 +66,10 @@ def footage_credits(videos) -> str:
         parts.append(", ".join(archives_used) + " (archive.org, public domain)")
     if any(v.source == "nara" for v in videos):
         parts.append("U.S. National Archives (catalog.archives.gov, public domain)")
+    pt = [v for v in videos if v.source == "peertube"]
+    if pt:
+        parts.append("PeerTube: " + "; ".join(dict.fromkeys(
+            f"{v.creator_name}, {'CC0' if 'CC0' in (v.licence or '') else 'CC BY 4.0'}" for v in pt)))
     if any(v.source == "dvids" for v in videos):
         who = names("dvids")
         parts.append("DVIDS (dvidshub.net, public domain" + (": " + "; ".join(who) if who else "") + "). "
@@ -510,6 +514,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent),
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
                                 run_key=edition, max_clips=3)
+    # PeerTube (owner, 30 Nov): CC BY / CC0 only, one clip at most, when stock is still thin
+    if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
+        from .peertube import fetch_peertube
+        archival += fetch_peertube((themes.get(style_name, style_variant, theme) or {}).get("words") or [],
+                                   set(recent_video_ids(previews, limit=30)) | set(recent),
+                                   output_dir / "peertube", world=style_name, run_key=edition, max_clips=1)
     nara_max = NARA_CLIPS
     if theme:  # owner, 28 Nov (Reel #87): archive films only where the theme wants them
         nara_max = min(NARA_CLIPS, themes.archive_films(style_name, style_variant, theme, NARA_CLIPS))
@@ -827,7 +837,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "scenes": details.get("scenes"), "bpm": features.bpm,
         "roles": sorted(r for r, n in (details.get("signature_shots") or {}).items() if n),
         "opening_clip": (selected[details["opening_clip"]].id if details.get("opening_clip") is not None else None),
-        "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "nara", "dvids")),
+        "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "nara", "dvids", "peertube")),
         "question": bool(caption_copy["question"]), "hashtags": caption_copy["hashtags"],
         # hook facts for the learning system (25 Nov)
         "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",

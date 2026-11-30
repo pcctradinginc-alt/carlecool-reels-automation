@@ -30,6 +30,8 @@ DEFAULTS = {
     "dvids": ("Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance "
               "of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
               "https://www.dvidshub.net/about/copyright"),
+    "peertube": ("CC BY 4.0 or CC0 via PeerTube (licence of the clip recorded per entry)",
+                 "https://creativecommons.org/licenses/by/4.0/"),
     "owned": ("Own footage (CarleCool)", ""),
     "ai": ("AI-generated footage (LTX-2.3); distribution subject to applicable terms", "https://huggingface.co/Lightricks/LTX-2.3/blob/main/LICENSE"),
 }

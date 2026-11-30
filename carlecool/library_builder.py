@@ -131,6 +131,15 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
         if float(dna.get("quality") or 0) >= MIN_QUALITY and library.add(
                 data, v, Path(v.path), dna, director=director, theme=theme, run_id=os.getenv("GITHUB_RUN_ID")):
             added += 1
+    from .peertube import fetch_peertube
+    for v in fetch_peertube(words, set(known), out_dir / "peertube", world=world,
+                            run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=max(0, min(2, NEW_PER_RUN - added))):
+        dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
+        if (float(dna.get("quality") or 0) >= MIN_QUALITY
+                and (dna.get("ref_score") is None or float(dna["ref_score"]) >= MIN_REF)
+                and library.add(data, v, Path(v.path), dna, director=director, theme=theme,
+                                run_id=os.getenv("GITHUB_RUN_ID"))):
+            added += 1
     archive = int(info.get("archive") or 0)
     if nara.api_key() and archive > 0:
         clips, calls = nara.fetch_nara(director, set(known), out_dir / "nara", run_key=os.getenv("GITHUB_RUN_ID", "lb"),

@@ -107,6 +107,7 @@ REQUIRED_CREDITS: dict[str, tuple[str, ...]] = {
     'nara': ('U.S. National Archives', 'catalog.archives.gov'),
     # DVIDS terms: credit requested; the non-endorsement disclaimer is required
     'dvids': ('DVIDS', 'does not imply or constitute DoW endorsement'),
+    'peertube': ('PeerTube',),  # creator + licence per clip (CC BY attribution)
     'owned': (),
     'ai': (),
 }

@@ -21,6 +21,8 @@ def test_build_without_keys_changes_nothing(monkeypatch, tmp_path):
     monkeypatch.delenv("NARA_API_KEY", raising=False)
     monkeypatch.setenv("CARLECOOL_SEMANTIC", "off")
     monkeypatch.setenv("CARLECOOL_WIKIMEDIA", "off")   # no network in tests
+    monkeypatch.setenv("CARLECOOL_PEERTUBE", "off")
+    monkeypatch.delenv("DVIDS_API_KEY", raising=False)
     from carlecool import library
     monkeypatch.setattr(library, "PATH", tmp_path / "lib.json")
     report = library_builder.build(out_dir=tmp_path / "out")
