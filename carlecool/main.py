@@ -769,6 +769,18 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         if dropped_roles:
             print(f"Coherence: signature roles left out: {', '.join(dropped_roles)}")
 
+    # Emotional storytelling (owner, 30 Nov): emotion score per clip from the director's prompts
+    from . import storytelling
+    story_cfg = storytelling.config(directors.get(directors.current()))
+    emotion = None
+    if story_cfg["prompts"] and not classic_pipeline() and any(shot_dna):
+        from .semantic import load_clip, semantic_enabled
+        emotion = storytelling.emotion_scores(shot_dna, load_clip() if semantic_enabled() else None,
+                                              story_cfg["prompts"])
+        if any(e is not None for e in emotion):
+            top = max((i for i, e in enumerate(emotion) if e is not None), key=lambda i: emotion[i])
+            print(f"Emotional payoff candidate: {selected[top].id} '{selected[top].title[:50]}' ({emotion[top]})")
+
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         return render_reel(audio, paths, features, target or out, reel_length,
                            pace=over.pop("pace", None) or style_pkg.pace_for(profile["pace"], style_name),
@@ -782,7 +794,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            opening_pool=opening_pool, opening_fit=opening_fit,
                            hook_text=over.pop("hook_text", hook_line),
                            ref_world=ref_world, hook_strategy=over.pop("hook_strategy", None) or hook_strategy,
-                           dna=shot_dna, variant_rank=rank, **over,
+                           dna=shot_dna, variant_rank=rank, emotion=emotion, story=story_cfg, **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
                            exclude_sources=left_out,
                            soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pexels")})
@@ -833,6 +845,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "coherence": details.get("coherence"),
         "critic": {k: details.get("critic", {}).get(k) for k in ("score", "technical", "aesthetic", "re_edited")},
         "storyboard": details.get("variant_rank"), "loop_sealed": bool(details.get("loop_sealed")),
+        "payoff": details.get("payoff"),
         "length_s": round(reel_length, 2), "length_bucket": performance.bucket(reel_length),
         "scenes": details.get("scenes"), "bpm": features.bpm,
         "roles": sorted(r for r, n in (details.get("signature_shots") or {}).items() if n),

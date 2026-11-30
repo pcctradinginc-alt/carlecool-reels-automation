@@ -237,7 +237,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 hook_strategy: str = "push", dna: list[dict | None] | None = None,
                 hdr_sources: dict[int, str] | None = None,
                 exclude_sources: set[int] | frozenset[int] = frozenset(),
-                variant_rank: int = 0, cut_density: float = 1.0, grain_extra: int = 0) -> dict:
+                variant_rank: int = 0, cut_density: float = 1.0, grain_extra: int = 0,
+                emotion: list[float | None] | None = None, story: dict | None = None) -> dict:
     if not videos:
         raise ValueError("No licensed videos available")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -281,6 +282,17 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             print(f"Shots: {len(intervals)} planned, {len(merged)} after merging (only {available - 1} clips)")
             intervals = merged
     from . import look as look_mod
+    # Emotional storytelling (owner, 30 Nov): the payoff slot on the hook / drop, held
+    payoff_slot = None
+    payoff_info: dict = {}
+    if emotion and story and any(e is not None for e in emotion):
+        from . import storytelling
+        starts_i = [sum(intervals[:i]) for i in range(len(intervals))]
+        energies_i = [look_mod.shot_energy(features, a, d) for a, d in zip(starts_i, intervals)]
+        payoff_slot = storytelling.payoff_index(intervals, float(getattr(features, "hook_at", 0.0) or 0.0),
+                                                energies_i, tuple(story.get("payoff") or storytelling.ARC["payoff"]))
+        intervals, payoff_slot = storytelling.hold_payoff(intervals, payoff_slot,
+                                                          float(story.get("hold") or storytelling.HOLD_S))
     motion: list[float] | None = None
     opening = None
     if opening_pool:
@@ -336,6 +348,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 matched = look_mod.match_motion(board, energies, motion, source_durations, locked)
             matched_any = matched != board
             board = matched
+        if payoff_slot is not None:
+            from . import storytelling
+            board, clip_at_payoff = storytelling.place_payoff(board, payoff_slot, list(emotion or []),
+                                                              source_durations, {0, len(board) - 1})
+            payoff_info.update(slot=payoff_slot, clip=clip_at_payoff,
+                               score=(emotion[clip_at_payoff] if clip_at_payoff is not None else None))
         return board, matched_any
 
     seed0 = str(features.excerpt_start)
@@ -681,6 +699,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "cover_endcard": card is not None and card.name == "cover_card.png",
             "cover_frame_ms": cover_frame_ms,
             "motion_matched": motion_matched, "loop_sealed": loop_sealed, "opening_clip": opening,
+            "payoff": payoff_info or None,
             "seamless_loop": {"audio_crossfade": round(min(LOOP_CROSSFADE, features.excerpt_start, length / 4), 3),
                               "cover_bridge": loop_bridge},
             "smart_cropped_shots": reframed,

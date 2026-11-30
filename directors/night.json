@@ -563,5 +563,65 @@
    "culture"
   ],
   "rule": "Translate into dark, high-contrast, mechanical night: sodium light, floodlights, 993 cockpit; never daylight, never pastel."
+ },
+ "storytelling": {
+  "principle": "Die Musik gibt der Szene eine emotionale Bedeutung. Die Szene gibt der Musik eine menschliche Bedeutung. Jedes Reel ist eine kleine Geschichte auf den Song: Hook, Erwartung, emotionaler Höhepunkt auf dem musikalischen Höhepunkt, Nachklang. Konkrete menschliche Handlungen statt abstrakter Gefühle; emotionale Transformation (Sehnsucht → Wiedersehen, Einsamkeit → Verbundenheit).",
+  "arc": {
+   "hook": [
+    0.0,
+    0.13
+   ],
+   "anticipation": [
+    0.13,
+    0.4
+   ],
+   "payoff": [
+    0.4,
+    0.73
+   ],
+   "afterglow": [
+    0.73,
+    1.0
+   ],
+   "note": "Beispiel für ~15 s; der Höhepunkt richtet sich nach dem Song (Hook / Drop). Eine gute emotionale Szene wird gehalten statt zerschnitten."
+  },
+  "hold_payoff_s": 2.4,
+  "transformation": [
+   "Isolation → Verbundenheit",
+   "Nacht → Ankommen",
+   "Rastlosigkeit → ein Moment Ruhe"
+  ],
+  "emotion_dna": {
+   "Verbundenheit": [
+    "friends laughing under street lights",
+    "women sharing headphones on a night train"
+   ],
+   "Sehnsucht": [
+    "woman looking out of a taxi window at city lights",
+    "woman waiting under a neon sign"
+   ],
+   "Freiheit": [
+    "skater rolling through an empty street at night",
+    "driving over a bridge at night"
+   ],
+   "Freude": [
+    "friends dancing on a rooftop at night"
+   ],
+   "Melancholie": [
+    "empty diner at 3 am",
+    "rain on a window with city lights"
+   ],
+   "Ankommen": [
+    "woman coming home to a lit apartment",
+    "friends hugging outside a club at dawn"
+   ]
+  },
+  "payoff_prompts": [
+   "friends hugging at night under city lights",
+   "women laughing together at night",
+   "a joyful reunion at night",
+   "friends dancing happily at night"
+  ],
+  "rules": "Gilt zusätzlich zu allen bisherigen Night-Regeln; der emotionale Höhepunkt bleibt im Nacht-Look (kein Tageslicht)."
  }
 }
