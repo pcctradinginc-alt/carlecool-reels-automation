@@ -53,3 +53,10 @@ def test_refusal_stops_the_source(monkeypatch, tmp_path):
     monkeypatch.setattr(dvids, "CALLS", 0)
     assert dvids.fetch_dvids(["homecoming", "reunion"], set(), tmp_path, session=S()) == []
     assert S.calls == 1
+
+
+def test_key_shape_never_shows_the_key():
+    shape = dvids.key_shape("key-abc123XYZ")
+    assert "abc" not in shape and "XYZ" not in shape and "length 13" in shape
+    assert "starts with 'key-': True" in shape and "uppercase" in shape and "digits" in shape
+    assert "spaces" in dvids.key_shape("key-ab cd") and "quotes" in dvids.key_shape('"key-ab"')

@@ -27,7 +27,8 @@ LICENCES = {1: ("CC BY 4.0 (PeerTube, Attribution)", "https://creativecommons.or
             7: ("Public domain dedication (CC0, PeerTube)", "https://creativecommons.org/publicdomain/zero/1.0/")}
 MAX_BYTES = 150_000_000
 MAX_DURATION = 900
-NEGATIVE = ("a person talking to the camera", "a screen recording or a video game", "a title card with large text",
+NEGATIVE = ("a person talking to the camera", "a screen recording or a video game",
+            "a computer screen or a software interface", "a title card with large text",
             "a lecture or a presentation", "a black or blank screen", "a man as the main subject of the picture",
             "a couple kissing", "a child or a small kid")
 
@@ -53,6 +54,17 @@ def hit_ok(hit: dict) -> bool:
     return (lic in LICENCES and not hit.get("nsfw") and not hit.get("isLive")
             and 8 <= int(hit.get("duration") or 0) <= MAX_DURATION and bool(_host(hit))
             and re.fullmatch(r"[0-9a-f-]{36}", str(hit.get("uuid") or "")) is not None)
+
+
+STOP = {"a", "an", "the", "of", "in", "on", "at", "and", "with"}
+
+
+def title_matches(title: str, query: str) -> bool:
+    """Every content word of the search phrase must be in the title (PeerTube's search
+    matches any word; a software tutorial matched "sharing coffee")."""
+    t = (title or "").lower()
+    words = [w for w in re.findall(r"[a-z]+", query.lower()) if w not in STOP]
+    return bool(words) and all(re.search(r"\b" + re.escape(w[:-1] if w.endswith("s") else w), t) for w in words)
 
 
 def video_record(hit: dict, session) -> dict | None:
@@ -127,6 +139,8 @@ def fetch_peertube(words, exclude: set[str], workdir: Path, *, world: str | None
             title = str(hit.get("name") or "")[:200]
             if cid in exclude or stylegate.blocked_words(Video(cid, "peertube", title=title)):
                 continue
+            if not title_matches(title, query):
+                continue  # 30 Nov: "Sharing in Nextcloud" came in for "sharing coffee"
             try:
                 rec = video_record(hit, session)
                 f = best_file(rec, host) if rec else None
