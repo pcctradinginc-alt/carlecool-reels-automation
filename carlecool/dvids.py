@@ -55,10 +55,19 @@ def _get(path: str, params: dict, session) -> dict | None:
     if CALLS >= MAX_CALLS or not api_key():
         return None
     CALLS += 1
-    r = session.get(f"{API}/{path}", params=dict(params, api_key=api_key()),
-                    headers={"Referer": "https://api.dvidshub.net"}, timeout=30)
+    # 30 Nov (run 46496149689): 403 with the Referer from the docs example. A key may be
+    # tied to an origin; DVIDS_REFERER overrides it, "none" sends no Referer at all.
+    referer = os.getenv("DVIDS_REFERER", "").strip()
+    headers = {} if referer.lower() == "none" or not referer else {"Referer": referer}
+    r = session.get(f"{API}/{path}", params=dict(params, api_key=api_key()), headers=headers, timeout=30)
     if r.status_code in (401, 403, 429, 503):
-        print(f"DVIDS API refused ({r.status_code}); source skipped for this run")
+        reason = ""
+        try:
+            body = r.json()
+            reason = str(body.get("errors") or body.get("error") or body.get("message") or "")[:200]
+        except (ValueError, AttributeError):
+            reason = str(getattr(r, "text", "") or "")[:200]
+        print(f"DVIDS API refused ({r.status_code}): {reason or 'no reason given'}; source skipped for this run")
         CALLS = MAX_CALLS
         return None
     r.raise_for_status()
