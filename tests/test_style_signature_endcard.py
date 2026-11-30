@@ -160,7 +160,9 @@ def test_friends_and_americana_queries_follow_world_and_night():
     assert "women night" in signature.queries_for("friends", "rubin", "night")
     assert not any("couple" in q for r in ("lana", "rubin", None) for q in signature.queries_for("friends", r))
     assert signature.queries_for("flag", "rubin")[0] == "american flag"
-    assert signature.queries_for("car", "lana")[:3] == ("land rover", "range rover", "porsche")
+    # owner, 30 Nov: G-Klasse "super", Bronco / Wrangler welcome; no plain (modern) "porsche"
+    assert signature.queries_for("car", "lana")[:3] == ("g-class", "ford bronco", "jeep wrangler")
+    assert "porsche" not in signature.queries_for("car", "lana")
     assert "porch" in signature.queries_for("americana", "lana")  # Tough / National Anthem focus
     assert "neon sign" in signature.queries_for("americana", "lana", "night")
 
@@ -297,7 +299,7 @@ def test_more_signature_room_but_bookends_stay():
     assert placed[0].source_index < 2 and placed[-1].source_index < 2
 
 
-def test_cars_alternate_porsche_and_land_rover():
+def test_cars_alternate_g_class_bronco_wrangler():
     firsts = {signature.car_order(signature.queries_for("car", "lana"), str(k))[0] for k in range(30)}
-    assert firsts == {"porsche", "land rover", "range rover"}
+    assert firsts == {"g-class", "ford bronco", "jeep wrangler"}
     assert style.search_ladders(["land rover"])["land rover"][0] == "defender"

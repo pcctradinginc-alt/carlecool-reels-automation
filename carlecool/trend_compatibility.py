@@ -70,6 +70,17 @@ def safe_grade(grade) -> list[str]:
             and all(c not in g for c in ";[],")]
 
 
+def pick_text(text, previews: list[dict] | None = None, run_key: str = "", recent: int = 10) -> str:
+    """One text line from a translation (string or list). Owner, 30 Nov ("immer der gleiche
+    Text – mehr Variation"): never one of the last `recent` lines that went out."""
+    lines = [text] if isinstance(text, str) else [str(t) for t in (text or []) if t]
+    if not lines:
+        return ""
+    used = [p.get("hook_line") for p in (previews or [])[-recent:] if p.get("hook_line")]
+    fresh = [l for l in lines if l not in used] or [l for l in lines if l != (used[-1] if used else None)] or lines
+    return fresh[int.from_bytes(hashlib.sha256(f"{run_key}|trendline".encode()).digest()[:2], "big") % len(fresh)]
+
+
 def pair_choice(decision: dict) -> dict | None:
     """The trend for variant B: the best non-vetoed mechanism above the experiment
     threshold that has a translation (text line) for this world. None = no B this run."""
