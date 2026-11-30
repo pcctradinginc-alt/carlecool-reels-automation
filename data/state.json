@@ -1378,20 +1378,96 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525041",
+      "at": "2026-11-30T19:52:22.961737+00:00",
+      "video_ids": [
+        "nara-67239",
+        "UE3Bz54g9k",
+        "x8sZ7PA3DS",
+        "pl-cahuca_000009",
+        "wm-96ab6839124a",
+        "pl-TexasFar1952",
+        "VYhY2MlRXv",
+        "6vgSuBxv9h",
+        "v0MTyQrsHF",
+        "NFequixHt7",
+        "HmGS6pHYvl",
+        "0YNMbKbUun",
+        "Gjh6Mh9Ajz",
+        "VC1PStUKzq",
+        "6zSr6kCwxy",
+        "OieHsqGTIL",
+        "zP6CdLhwXN",
+        "zWLVK5D3QQ"
+      ],
+      "sha256": "1f7308e27861e53f3854b3931d667049ad5dd98f9e5e718298509713a9927d5e",
+      "approval_issue": 141,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b0dd3fa5778d6aa0485fbdb",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 4,
+        "bpm": 123.0,
+        "coherence": 0.4665,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.887,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 17.6,
+        "first_shot_s": 0.92,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: the summer you never really left",
+        "hook_strategy": "push",
+        "length_bucket": "long",
+        "length_s": 23.41,
+        "library_clips": 4,
+        "loop_sealed": true,
+        "opening_clip": "x8sZ7PA3DS",
+        "opening_motif": "friends hugging",
+        "opening_source": "coverr",
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "car",
+          "flag",
+          "friends",
+          "woman"
+        ],
+        "scenes": 21,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "warm",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 64.3,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525041",
-    "sha256": "1f7308e27861e53f3854b3931d667049ad5dd98f9e5e718298509713a9927d5e",
-    "at": "2026-11-30T19:52:22.961737+00:00",
-    "issue_number": 141,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b0dd3fa5778d6aa0485fbdb",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
