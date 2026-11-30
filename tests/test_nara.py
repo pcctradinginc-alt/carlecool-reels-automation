@@ -127,3 +127,16 @@ def test_library_build_can_target_one_theme(monkeypatch):
     assert pick_target({"clips": {}}) == ("lana", "club")
     monkeypatch.setenv("CARLECOOL_LIBRARY_TARGET", "lana/nope")
     assert pick_target({"clips": {}})[1] != "nope"
+
+
+def test_warm_theme_allows_military_homecoming_but_never_combat():
+    """Owner, 30 Nov: military homecoming films are NOT excluded for the warm theme."""
+    from carlecool import themes
+    allow = themes.THEMES["lana"]["warm"]["archive_allow"]
+    assert nara._blocked_title("Navy Homecoming at Norfolk")
+    assert not nara._blocked_title("Navy Homecoming at Norfolk", allow)
+    assert not nara._blocked_title("Soldiers return from war, families welcome them", allow)
+    for bad in ("Combat footage", "Atomic bomb test", "Press conference of the President", "Training film"):
+        assert nara._blocked_title(bad, allow)
+    assert nara._blocked_title("Navy parade", ("navy-not-allowable",))  # only known words can be allowed
+    assert not any("children" in w or "kid" in w for w in themes.THEMES["lana"]["warm"]["archive_words"])

@@ -513,7 +513,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                              set(recent_video_ids(previews, limit=30)) | set(recent),
                                              output_dir / "nara", run_key=edition, max_clips=nara_max,
                                              queries=(themes.get(style_name, style_variant, theme) or {}).get("archive_words"),
-                                             positive=(themes.get(style_name, style_variant, theme) or {}).get("archive_prompts"))
+                                             positive=(themes.get(style_name, style_variant, theme) or {}).get("archive_prompts"),
+                                             allow=(themes.get(style_name, style_variant, theme) or {}).get("archive_allow"))
         archival += nara_clips
     portrait_count = len(paths)
     portrait_paths = set(paths)

@@ -135,7 +135,7 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     if nara.api_key() and archive > 0:
         clips, calls = nara.fetch_nara(director, set(known), out_dir / "nara", run_key=os.getenv("GITHUB_RUN_ID", "lb"),
                                        max_clips=min(2, archive), queries=archive_words or None,
-                                       positive=info.get("archive_prompts"))
+                                       positive=info.get("archive_prompts"), allow=info.get("archive_allow"))
         report["nara_calls"] = calls
         nara.record(calls, os.getenv("GITHUB_RUN_ID"))
         for v in clips:
