@@ -1465,20 +1465,90 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525050",
+      "at": "2026-11-30T21:16:54.208895+00:00",
+      "video_ids": [
+        "pg9EfqvVl1",
+        "pl-Summersc1941",
+        "nara-4504607",
+        "pl-NewOrlea1941",
+        "Vnigs71I7Y",
+        "CW1jE8xuuk",
+        "nara-27947",
+        "htDYMFiviB",
+        "4e6HKdf1aO",
+        "o3lP6TSVip",
+        "bpgdLQftua",
+        "qirLQ3SKl4",
+        "gdtgxhUcZH",
+        "XPt4tSu8CH"
+      ],
+      "sha256": "360cbf863a4c849b2f5efccafeb8a59cf02c6b52f79580a03c17a844d842b6a8",
+      "approval_issue": 146,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b0de7caaa47cbe145359345",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 4,
+        "bpm": 92.3,
+        "coherence": 0.5195,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.908,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "hook",
+        "excerpt_start": 104.81,
+        "first_shot_s": 1.21,
+        "hashtags": [
+          "#carlecool",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pressed to vinyl, played to death",
+        "hook_strategy": "motion",
+        "length_bucket": "long",
+        "length_s": 20.8,
+        "library_clips": 1,
+        "loop_sealed": true,
+        "opening_clip": "pg9EfqvVl1",
+        "opening_motif": "picnic friends",
+        "opening_source": "coverr",
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": false,
+        "roles": [
+          "car",
+          "woman"
+        ],
+        "scenes": 12,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "warm",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 68.5,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525050",
-    "sha256": "360cbf863a4c849b2f5efccafeb8a59cf02c6b52f79580a03c17a844d842b6a8",
-    "at": "2026-11-30T21:16:54.208895+00:00",
-    "issue_number": 146,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b0de7caaa47cbe145359345",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
