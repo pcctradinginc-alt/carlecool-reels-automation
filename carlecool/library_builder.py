@@ -22,7 +22,7 @@ from pathlib import Path
 RUN_COVERR = 15          # Coverr requests per builder run (Reels keep the rest of the hour)
 NEW_PER_RUN = 8          # new library clips per run at most
 MIN_QUALITY = 0.45
-MIN_REF = 0.24
+MIN_REF = 0.30   # 30 Nov: a coffee machine (0.278) got in at 0.24; on-brief clips scored 0.31–0.40
 MAX_WAIT_S = 25 * 60     # first nightly build (29 Nov) skipped Coverr: the evening Reels had used the hour
 
 
@@ -91,7 +91,7 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
         cands = video_mod.search_coverr(key, "", known, wanted=40, keywords=words, max_lanes=len(words))
         cands = [c for c in cands if c.id not in known and not stylegate.blocked_words(c)
                  and not stylegate.flag_mismatch(c)]
-        ranked, _ = rank_candidates(cands, None, out_dir / "thumbs", keep=NEW_PER_RUN * 2, world=world,
+        ranked, _ = rank_candidates(cands, None, out_dir / "thumbs", keep=NEW_PER_RUN * 2, world=world, strict=True,
                                     ref_world=d.get("references"))
         for v in ranked:
             if added >= NEW_PER_RUN or video_mod.coverr_blocked():
