@@ -61,3 +61,12 @@ def test_builder_waits_for_coverr_instead_of_skipping():
     assert plan["action"] == "go" and slept == [600]
     assert coverr_go({"action": "wait", "wait_s": MAX_WAIT_S + 60, "budget": 30}, sleep=slept.append)["action"] == "wait"
     assert coverr_go({"action": "skip", "budget": 0}, sleep=slept.append)["action"] == "skip" and slept == [600]
+
+
+def test_library_gate_is_stricter_than_the_reel_gate():
+    """30 Nov build: a coffee machine (ref 0.278) and off-motif clips entered the library."""
+    import inspect
+    from carlecool import curation, library_builder
+    assert library_builder.MIN_REF >= 0.30
+    assert "strict" in inspect.signature(curation.rank_candidates).parameters
+    assert "strict=True" in inspect.getsource(library_builder._build)

@@ -211,7 +211,8 @@ def score_thumbnails(cover: Path | None, thumbs: list[Path | None], queries: lis
 
 def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, *,
                     keep: int = 7, session=None, world: str | None = None,
-                    style_fit: dict | None = None, ref_world: str | None = None) -> tuple[list[Video], list[dict]]:
+                    style_fit: dict | None = None, ref_world: str | None = None,
+                    strict: bool = False) -> tuple[list[Video], list[dict]]:
     """Pick the `keep` best candidates before downloading any full video.
 
     Keeps at least one clip per search lane when possible (variety), then fills by score.
@@ -247,7 +248,8 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
         # worst first, and only while enough candidates remain (never starve the Reel)
         off_motif = sorted((i for i in range(len(remote)) if rel[i] is not None and rel[i] < stylegate.RELEVANCE_MARGIN),
                            key=lambda i: rel[i])
-        dropped = set(off_motif[:max(0, len(remote) - keep)])
+        # strict (library build): every off-motif clip goes — the library is not under time pressure
+        dropped = set(off_motif) if strict else set(off_motif[:max(0, len(remote) - keep)])
         keep_idx = []
         for i, verdict in enumerate(verdicts):
             if i in dropped:
