@@ -723,7 +723,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                 run_key=edition, google_topics=google_topics)
         chosen = trend_decision.get("chosen")
         if trend_decision["mode"] == "active" and chosen and hook_line and (chosen.get("adaptation") or {}).get("text"):
-            hook_line = chosen["adaptation"]["text"]
+            from .trend_compatibility import pick_text
+            hook_line = pick_text(chosen["adaptation"]["text"], previews, edition)
         best = next((c for c in trend_decision["considered"] if not c["veto"]), None)
         print(f"Trend scout ({trend_decision['mode']}, bucket {trend_decision['bucket']}): "
               + (f"{chosen['name']} ({chosen['score']})" if chosen else
@@ -798,7 +799,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 verdict["retry"] = verdict["retry"] and again_verdict["retry"]
             verdict["re_edited"] = rounds
         details["critic"] = verdict
-        pair = render_trend_variant(trend_decision, render_variant, out, output_dir, track.id, reel_length)
+        pair = render_trend_variant(trend_decision, render_variant, out, output_dir, track.id, reel_length,
+                                    previews=previews, run_key=edition)
     finally:
         if cover is not None:
             cover.unlink(missing_ok=True)
@@ -887,7 +889,8 @@ def variant_b_path(output_dir: Path, track_id: str) -> Path:
 
 
 def render_trend_variant(trend_decision: dict, render_variant, out: Path, output_dir: Path,
-                         track_id: str, reel_length: float) -> dict | None:
+                         track_id: str, reel_length: float, previews: list[dict] | None = None,
+                         run_key: str = "") -> dict | None:
     """Owner, 28 Nov: "jeweils 2 Videos machen, 1. ohne Trend/Viral 2. mit Trend/Viral".
     Variant B uses the SAME footage and song part (no extra API calls) and applies the best
     compatible trend mechanism: its text line, its own look (grade, leaks, slow motion,
@@ -907,7 +910,8 @@ def render_trend_variant(trend_decision: dict, render_variant, out: Path, output
         from . import critic
         from .quality_gate import inspect_reel
         from .trend_compatibility import safe_grade, safe_look
-        details = render_variant(0, target, hook_text=chosen["adaptation"]["text"],
+        from .trend_compatibility import pick_text
+        details = render_variant(0, target, hook_text=pick_text(chosen["adaptation"]["text"], previews, run_key),
                                  hook_strategy=edit.get("hook_strategy"),
                                  cut_density=0.5 if edit.get("pace") == "fast" else 1.0,
                                  grain_extra=int(edit.get("grain_boost") or 0),

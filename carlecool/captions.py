@@ -51,7 +51,7 @@ def variant(style: str | None, variant_name: str | None, run_key: str) -> dict:
             "hashtags": ["#carlecool", *tags]}
 
 
-SPOTIFY_LINE = "🟢 Neu auf Spotify"
+SPOTIFY_LINE = "🟢 on Spotify"  # owner, 30 Nov: "nur das grüne Symbol, on Spotify, artist - songname"
 
 
 def links() -> dict:
@@ -65,11 +65,13 @@ def links() -> dict:
 
 
 def head(song_label: str, chosen: dict) -> str:
-    text = f"🎧 {song_label}\n"
     if links().get("spotify_artist"):
-        # owner, 29 Nov: links in TikTok / Instagram captions are not clickable, so no
-        # URL — only the note; the clickable Spotify link belongs in the profile bio.
-        text += SPOTIFY_LINE + "\n"
+        # owner, 29 Nov: links in TikTok / Instagram captions are not clickable, so no URL.
+        # Owner, 30 Nov: one line "🟢 on Spotify: artist - song" (replaces the 🎧 line,
+        # so the song name is not shown twice).
+        text = f"{SPOTIFY_LINE}: {song_label}\n"
+    else:
+        text = f"🎧 {song_label}\n"
     text += f"{chosen['search_line']}\n"
     if chosen.get("question"):
         text += chosen["question"] + "\n"

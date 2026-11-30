@@ -148,12 +148,15 @@ PROMPTS = {
          "a flag of another country", "a rainbow flag", "text or a document"),
     ),
     "car": (
-        ("a classic porsche 911 sports car", "a classic land rover defender off-road vehicle",
+        # owner, 30 Nov: "Mercedes G-Klasse ist super", Bronco / Wrangler welcome, no modern Porsche
+        ("a boxy mercedes g-class off-road vehicle", "a classic ford bronco", "a jeep wrangler with the top off",
+         "a classic porsche 911 sports car", "a classic land rover defender off-road vehicle",
          "a range rover on a country road", "a land rover in the british countryside",
          "a restored classic porsche 911 with round headlights on a mountain road",
          "a vintage sports car on an open road",
          "a classic car driving at sunset"),
-        ("a minivan or a small city car", "a car crash or an accident", "a car dealership or showroom",
+        ("a modern low porsche sports car", "a minivan or a small city car", "a car crash or an accident",
+         "a car dealership or showroom",
          "a traffic jam", "a race track with crowds"),
     ),
     "gear": (
@@ -246,7 +249,8 @@ def rank(role: str, candidates: list[Video], workdir: Path, world: str | None = 
     prompts = PROMPTS.get(role)
     keywords = {"skater": ("skate",), "woman": ("woman",), "friends": ("women", "friend"),
                 "friends2": ("women", "friend"), "flag": ("flag",),
-                "car": ("porsche", "land rover", "range rover", "defender"),
+                "car": ("g-class", "mercedes", "bronco", "wrangler", "jeep", "porsche", "land rover",
+                        "range rover", "defender"),
                 "gear": ("turntable", "vinyl", "mixer", "record", "synth", "drum")}.get(role, ("",))
     fallback = sorted(candidates, key=lambda v: (not any(k in " ".join(v.tags + (v.title.lower(),))
                                                          for k in keywords), not v.vertical))

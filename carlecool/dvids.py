@@ -141,6 +141,9 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
     if not api_key() or max_clips <= 0:
         return []
     session = session or requests.Session()
+    if not api_key().startswith("key-"):
+        # the API answers 403 "API key is not in a valid format" — say so without showing the key
+        print("DVIDS_API_KEY does not start with 'key-' (format of DVIDS keys); check the secret")
     gate = "dvids_warm"
     archives.POSITIVE.setdefault(gate, POSITIVE)
     archives.NEGATIVE.setdefault(gate, NEGATIVE)

@@ -340,7 +340,7 @@
     "women laughing",
     "sharing coffee",
     "dog greeting",
-    "train platform",
+    "american train",
     "harbor arrival",
     "helping hand",
     "sharing umbrella",
@@ -429,7 +429,7 @@
   "vintage",
   "land rover",
   "range rover",
-  "porsche",
+  "g-class",
   "classic car",
   "convertible",
   "ocean",
@@ -480,12 +480,13 @@
    "sand dunes"
   ],
   "car": [
+   "g-class",
+   "ford bronco",
+   "jeep wrangler",
    "land rover",
-   "range rover",
-   "porsche",
    "defender",
+   "range rover",
    "classic porsche",
-   "porsche 911",
    "classic car"
   ],
   "flag": [
@@ -660,7 +661,11 @@
   "a reel-to-reel tape recorder in a warm studio",
   "a vinyl record spinning on a turntable in summer light",
   "a woman in tennis whites on a grass tennis court in golden afternoon light",
-  "a tennis court by the sea in the hamptons"
+  "a tennis court by the sea in the hamptons",
+  "a boxy mercedes g-class off-road vehicle",
+  "a classic ford bronco on a dirt road",
+  "a jeep wrangler with the top off by the beach",
+  "an american passenger train with a silver locomotive"
  ],
  "look": {
   "archive_films": 4,
@@ -760,7 +765,8 @@
   "a tourist arriving at a hotel",
   "an empty mountain landscape without people",
   "a staged stock photo of people smiling at the camera",
-  "an advertisement with a smiling family"
+  "an advertisement with a smiling family",
+  "a modern low porsche sports car"
  ],
  "trend_rules": {
   "allowed_categories": [

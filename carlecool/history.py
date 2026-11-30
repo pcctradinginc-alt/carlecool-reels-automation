@@ -92,6 +92,8 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
         new_entry["trend_bucket"] = str(facts["trend_bucket"])  # 70/20/10 rotation
     if facts.get("trend_id"):
         new_entry["trend_id"] = str(facts["trend_id"])
+    if facts.get("hook_line"):
+        new_entry["hook_line"] = str(facts["hook_line"])[:120]  # text variation (owner, 30 Nov)
     if facts.get("excerpt"):
         new_entry["excerpt"] = str(facts["excerpt"])  # song-part A/B/C test (owner, 28 Nov)
     if metadata.get("length_bucket") in ("short", "long"):

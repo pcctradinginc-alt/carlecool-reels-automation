@@ -205,3 +205,17 @@ def test_loop_is_sealed_even_when_the_opener_sits_before_the_last_shot():
     assert all(a != b for a, b in zip(idx, idx[1:]))
     assert [s.duration for s in sealed] == [s.duration for s in shots]   # music timing unchanged
     assert abs(sealed[-1].source_offset + sealed[-1].duration - sealed[0].source_offset) < 1e-3
+
+
+def test_trend_text_varies_and_skips_recent_lines():
+    """Owner, 30 Nov: "immer der gleiche Text – mehr Variation"."""
+    data = json.loads(Path("data/trend_registry.json").read_text(encoding="utf-8"))
+    for t in data["trends"]:
+        for tr in t["translations"].values():
+            assert isinstance(tr["text"], list) and len(tr["text"]) >= 4
+    lines = data["trends"][0]["translations"]["lana"]["text"]
+    seen = {tc.pick_text(lines, [], str(k)) for k in range(40)}
+    assert len(seen) >= 4
+    recent = [{"hook_line": l} for l in lines[:-1]]
+    assert tc.pick_text(lines, recent, "x") == lines[-1]
+    assert tc.pick_text("single line", [], "x") == "single line"

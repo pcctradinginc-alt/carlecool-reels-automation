@@ -155,7 +155,7 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
     pool = list(info["words"])
     start = int.from_bytes(hashlib.sha256(f"{run_key}|themewords".encode()).digest()[:2], "big") % len(pool)
     pool = pool[start:] + pool[:start]
-    cars = ("porsche", "land rover", "range rover", "classic car")
+    cars = ("g-class", "ford bronco", "jeep wrangler", "land rover", "classic car")  # owner, 30 Nov
     car = cars[int.from_bytes(hashlib.sha256(f"{run_key}|themecar".encode()).digest()[:1], "big") % len(cars)]
     if theme_only:
         return pool[:lanes]

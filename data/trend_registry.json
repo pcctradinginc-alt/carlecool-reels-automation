@@ -10,7 +10,7 @@
    "music": {"tempo": "mid", "sound": "warm"}, "momentum": 0.6,
    "evidence": {"type": "craft mechanism (virality unverified)", "source": "owner concept 28 Nov", "verified": false, "noted": "2026-11-28"},
    "expires": "2027-02-28", "rights_ok": true,
-   "translations": {"lana": {"themes": ["hamptons", "dynasty", "homemovie", "club"], "text": "pov: the summer you never really left"}}},
+   "translations": {"lana": {"themes": ["hamptons", "dynasty", "homemovie", "club"], "text": ["pov: the summer you never really left", "some summers never end, they just get quieter", "the last good summer, on repeat", "remember the light that year?", "a summer we keep replaying", "salt in our hair, 1994", "it was always golden hour back then", "we didn't know it was the best part", "postcards we never sent"]}}},
   {"id": "cinematic-escapism", "edit": {"look": {"slowmo": 1.3, "slowmo_below": 0.5, "dissolve": 0.0, "bw_share": 0.0}, "grade": ["eq=contrast=1.10:saturation=1.05", "colorbalance=rs=0.04:bs=-0.05:rh=-0.03:bh=0.05", "vignette=PI/4"], "pace": "medium", "hook_strategy": "push", "why": "the peak lands on the cut to the open road"},
    "name": "Cinematic Escapism", "category": "emotion",
    "mechanism": "a night drive that opens up: the musical peak lands on the cut to the open road",
@@ -18,7 +18,7 @@
    "music": {"tempo": "fast", "drive": "groove"}, "momentum": 0.6,
    "evidence": {"type": "craft mechanism (virality unverified)", "source": "owner concept 28 Nov", "verified": false, "noted": "2026-11-28"},
    "expires": "2027-02-28", "rights_ok": true,
-   "translations": {"night": {"themes": ["drive"], "text": "somewhere between midnight and nowhere"}}},
+   "translations": {"night": {"themes": ["drive"], "text": ["somewhere between midnight and nowhere", "city lights, no destination", "drive until the song ends", "3 am and the road is ours", "headlights and old songs", "leave the city on read"]}}},
   {"id": "satisfying-analog-loop", "edit": {"look": {"dissolve": 0.0, "slowmo": 1.0, "light_leaks": false, "bw_share": 0.0}, "grade": ["eq=contrast=1.06:saturation=1.10", "vignette=PI/5"], "pace": "medium", "hook_strategy": "motion", "why": "repeating hands on the beat, seamless loop"},
    "name": "Satisfying Analog Loop", "category": "editing",
    "mechanism": "hands on turntable, MPC, keys and VU meters repeating with the beat; last frame flows into the first",
@@ -26,8 +26,8 @@
    "music": {"drive": "groove"}, "momentum": 0.55,
    "evidence": {"type": "craft mechanism (virality unverified)", "source": "owner concept 28 Nov", "verified": false, "noted": "2026-11-28"},
    "expires": "2027-02-28", "rights_ok": true,
-   "translations": {"lana": {"themes": ["studio"], "text": "pov: the sample that started it"},
-                    "night": {"themes": ["studio"], "text": "pov: 2 am, one more take"}}},
+   "translations": {"lana": {"themes": ["studio"], "text": ["pov: the sample that started it", "one loop, all summer", "dust on the record, gold in the groove", "the tape remembers everything", "pressed to vinyl, played to death"]},
+                    "night": {"themes": ["studio"], "text": ["pov: 2 am, one more take", "the beat finished itself at 4 am", "one more loop, then sleep", "headphones on, city off"]}}},
   {"id": "retro-youth-culture", "edit": {"look": {"chroma_shift": 3, "gate_weave": true, "light_leaks": true, "leak_every": 2, "dissolve": 0.0, "bw_share": 0.0}, "grade": ["eq=saturation=1.18:contrast=1.05", "colortemperature=temperature=5600:mix=0.2"], "pace": "fast", "grain_boost": 1, "hook_strategy": "motion", "why": "energetic youth edit"},
    "name": "Retro Youth Culture", "category": "aesthetic",
    "mechanism": "90s skate: low camera, concrete, sunlight, real tricks — no app effects",
@@ -35,7 +35,7 @@
    "music": {"tempo": "fast", "drive": "groove"}, "momentum": 0.55,
    "evidence": {"type": "craft mechanism (virality unverified)", "source": "owner concept 28 Nov", "verified": false, "noted": "2026-11-28"},
    "expires": "2027-02-28", "rights_ok": true,
-   "translations": {"lana": {"themes": ["street"], "text": "pov: summer, 1996. the tape's still running"},
-                    "night": {"themes": ["skate"], "text": "pov: 3 am, the garage is ours"}}}
+   "translations": {"lana": {"themes": ["street"], "text": ["pov: summer, 1996. the tape's still running", "borrowed car, borrowed summer", "we were 17 and the radio was loud", "no phones, just the coast"]},
+                    "night": {"themes": ["skate"], "text": ["pov: 3 am, the garage is ours", "concrete, streetlights, nobody home", "skate till the lights go out", "the city was our playground"]}}}
  ]
 }
