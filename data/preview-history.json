@@ -1446,6 +1446,36 @@
       "trend_id": "nostalgic-memory-edit",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-11-30T21:01:45+00:00",
+      "kind": "daily",
+      "run_id": 46501769052,
+      "track_id": "2437525050",
+      "video_ids": [
+        "pg9EfqvVl1",
+        "pl-Summersc1941",
+        "nara-4504607",
+        "pl-NewOrlea1941",
+        "Vnigs71I7Y",
+        "CW1jE8xuuk",
+        "nara-27947",
+        "htDYMFiviB",
+        "4e6HKdf1aO",
+        "o3lP6TSVip",
+        "bpgdLQftua",
+        "qirLQ3SKl4",
+        "gdtgxhUcZH",
+        "XPt4tSu8CH"
+      ],
+      "sha256": "360cbf863a4c849b2f5efccafeb8a59cf02c6b52f79580a03c17a844d842b6a8",
+      "style": "lana",
+      "theme": "warm",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_line": "pressed to vinyl, played to death",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
