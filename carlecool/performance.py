@@ -337,6 +337,18 @@ def _model_for(rows: list[dict]) -> dict:
         if groups:
             report[factor] = {k: {"n": len(v), "median_relative": round(statistics.median(v), 3),
                                   "enough": len(v) >= MIN_POSTS} for k, v in groups.items()}
+    # Only observed, comparable final storyboard facts: missing historical facts are unknown.
+    emotional = {}
+    for r in rows:
+        facts = r["facts"]
+        if "payoff" not in facts:
+            continue
+        payoff = facts.get("payoff") or {}
+        label = "present" if payoff.get("clip") is not None and payoff.get("score") is not None else "absent"
+        emotional.setdefault(label, []).append(r["relative"])
+    if emotional:
+        report["emotional_payoff"] = {k: {"n": len(v), "median_relative": round(statistics.median(v), 3),
+                                         "enough": len(v) >= MIN_POSTS} for k, v in emotional.items()}
     model["report"] = report
     for world in ("lana", "rubin", "night"):  # report only
         vals = [r["relative"] for r in rows

@@ -37,3 +37,27 @@ def test_private_storage(monkeypatch):
     assert not hm.private_master_ready()
     monkeypatch.delenv("CARLECOOL_MASTER_STORE")
     assert hm.private_master_ready()
+
+def test_payoff_respects_locked_signature_slot():
+    from carlecool.storytelling import place_payoff
+    from carlecool.cinematic import Shot
+    board = [Shot(i, 0, 1.5) for i in range(5)]
+    out, picked = place_payoff(board, 2, [.1, .2, .15, .5, .2], [9.] * 5, {0, 2, 4})
+    assert picked is None and out == board
+
+def test_missing_family_clearance_blocks_publish(monkeypatch, tmp_path):
+    import pytest
+    from carlecool.approve import validate_footage_rights
+    monkeypatch.setattr(hm, "PATH", tmp_path / "missing.json")
+    with pytest.raises(RuntimeError, match="clearance"):
+        validate_footage_rights({"footage_sources": [{"provider": "dvids", "id": "dvids-family-42"}],
+                                 "caption": "DVIDS does not imply or constitute DoW endorsement"})
+
+def test_emotional_report_excludes_unknown_history():
+    from carlecool.performance import _model_for
+    rows = [{"relative": 1.5, "facts": {"payoff": {"clip": 0, "score": .3}}},
+            {"relative": 1., "facts": {"payoff": None}},
+            {"relative": .5, "facts": {}}]
+    groups = _model_for(rows)["report"]["emotional_payoff"]
+    assert groups["present"]["n"] == groups["absent"]["n"] == 1
+    assert not groups["present"]["enough"]

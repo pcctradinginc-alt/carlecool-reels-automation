@@ -361,7 +361,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if payoff_slot is not None:
             from . import storytelling
             board, clip_at_payoff = storytelling.place_payoff(board, payoff_slot, list(emotion or []),
-                                                              source_durations, {0, len(board) - 1})
+                                                              source_durations, {0, len(board) - 1} | {i for i, sh in enumerate(board) if sh.source_index in reserved})
             payoff_info.update(slot=payoff_slot, clip=clip_at_payoff,
                                score=(emotion[clip_at_payoff] if clip_at_payoff is not None else None))
         return board, matched_any
@@ -377,10 +377,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # three different edits: other clip rotation + another emphasis of the coherence engine
             board, matched_any = make_board(seed0 + suffix, coherence.VARIANTS[k])
             scored = critic.plan_score(board, dna)
-            boards.append((scored["total"], k, board, matched_any, scored))
+            boards.append((scored["total"], k, board, matched_any, scored, dict(payoff_info), list(slot_plan)))
         boards.sort(key=lambda x: (-x[0], x[1]))
         pick = boards[min(variant_rank, len(boards) - 1)]
         storyboard, motion_matched = pick[2], pick[3]
+        payoff_info, slot_plan = pick[5], pick[6]
         storyboard_scores = [dict(b[4], variant=b[1]) for b in boards]
         print("Storyboards: " + ", ".join(f"#{b[1]} {b[0]:.3f}" for b in boards)
               + f" → rendering #{pick[1]}")
@@ -392,6 +393,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         timelines = {i: look_mod.motion_timeline(p) for i, p in enumerate(videos)}
         kicks = [float(k) for k in (getattr(features, "kicks", ()) or ())]
         locked_now = {0, len(storyboard) - 1} | {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
+        if payoff_info.get("clip") is not None:
+            locked_now.add(payoff_info["slot"])
         storyboard = look_mod.align_motion(storyboard, kicks, timelines, source_durations, locked_now)
     final_coherence = None
     material_coherence = None

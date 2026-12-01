@@ -7,3 +7,5 @@ Empty by default: data/human-moment-clearances.json. A reviewer must independent
 
 ## Scope
 Temporal multi-frame scoring is a heuristic, not verified event recognition. Human review remains mandatory. No new paid APIs. The 25 warm weight and 3-second payoff hold are experimental. Standard CI runs on main pushes; a live preview can be started with daily-reel.yml, mode dry-run, style lana, theme warm, pipeline cinematic. No automatic social posting. DVIDS rights: https://www.dvidshub.net/about/copyright
+
+A narrowly scoped main push to tests/live-human-moments-trigger.json also requests the same private dry-run email, with the emotion hook. Ordinary pushes do not trigger this workflow. The production journal and approval issue creation are bypassed for these tests. Final chosen storyboard payoff is logged accurately and reported descriptively in the performance model; no automatic optimization.

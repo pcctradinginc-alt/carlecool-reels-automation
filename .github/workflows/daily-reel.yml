@@ -8,6 +8,10 @@ name: CarleCool — make and review Reel
 # Security: secrets are scoped to the render and email steps only (not pip installs).
 # Owner-requested review verification with bundled FFmpeg and authorized-audio fallback; no auto-publish.
 on:
+  # Explicit maintainer-requested preview only; ordinary source or data pushes never render.
+  push:
+    branches: [main]
+    paths: ['tests/live-human-moments-trigger.json']
   schedule:
     # GitHub starts every scheduled job of this repo 7-12 h late (19-25 Nov: SoundCloud
     # check 09:45 UTC → 17-21 h, statistics 15:00 → 23-02 h, Reel 08:00 → 19:16) and drops a
@@ -156,15 +160,15 @@ jobs:
       CARLECOOL_AI_VIDEO: ${{ vars.CARLECOOL_AI_VIDEO || 'off' }}
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
-      CARLECOOL_STYLE: ${{ inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
+      CARLECOOL_STYLE: ${{ github.event_name == 'push' && 'lana' || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
       # Which Creative Directors take turns (comma list of directors/*.json); empty = all active
       CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS || '' }}
       CARLECOOL_SONG: ${{ inputs.song || '' }}
-      CARLECOOL_THEME: ${{ inputs.theme || '' }}
+      CARLECOOL_THEME: ${{ github.event_name == 'push' && 'warm' || inputs.theme || '' }}
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
-      CARLECOOL_PIPELINE: ${{ inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
-      CARLECOOL_HOOK: ${{ inputs.hook || '' }}
+      CARLECOOL_PIPELINE: ${{ github.event_name == 'push' && 'cinematic' || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
+      CARLECOOL_HOOK: ${{ github.event_name == 'push' && 'emotion' || inputs.hook || '' }}
       # Song pool override without a commit: repo variable CARLECOOL_SONG_POOL=all (see data/song-pool.json)
       CARLECOOL_SONG_POOL: ${{ vars.CARLECOOL_SONG_POOL || '' }}
       CARLECOOL_SEMANTIC: ${{ vars.CARLECOOL_SEMANTIC == 'off' && 'off' || 'on' }}
@@ -281,7 +285,7 @@ jobs:
           path: footage-cache
           key: footage-${{ github.run_id }}
       - name: Deliver private approval email
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'review' }}
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'review') }}
         env:
           CARLECOOL_PRODUCTION_DATE: ${{ github.event_name == 'schedule' && needs.guard.outputs.date || '' }}
           GH_TOKEN: ${{ github.token }}
@@ -293,7 +297,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: python -m carlecool.review
       - name: Send private test email
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run' }}
+        if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run') }}
         env:
           GH_TOKEN: ${{ github.token }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
