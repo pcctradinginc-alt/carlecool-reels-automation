@@ -1607,6 +1607,35 @@
       "hook_line": "pov: the summer you never really left",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-01T20:50:51+00:00",
+      "kind": "test",
+      "run_id": 46730266799,
+      "track_id": "2437525035",
+      "video_ids": [
+        "pl-Northwest_2",
+        "1xVIx1TpNr",
+        "pl-amateur_northwest",
+        "0YYzRvoYzF",
+        "dvids-145897",
+        "dvids-136882",
+        "pVMiCNBKq4",
+        "cb3VPQGylp",
+        "Hg3gJPCgUQ",
+        "DRX4ikpASU",
+        "d2ZGaruIpn",
+        "vOBc2QzVL8"
+      ],
+      "sha256": "0a977d4751a3ee7de860ecc85dbd91e1157affb503be064ff83addeb7632144c",
+      "style": "lana",
+      "theme": "warm",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "emotion",
+      "hook_line": "dust on the record, gold in the groove",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
