@@ -4845,6 +4845,137 @@
      "quality": 0.4637
     }
    ]
+  },
+  {
+   "at": "2026-12-01T08:57:22+00:00",
+   "run_id": 46609815766,
+   "song": "carl e cool - get there",
+   "sha256": "a707de5506dc35c6af4c1fde90f40d4017b530734235573a717b2885c61df267",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "iHfhxW86cA",
+     "provider": "coverr",
+     "title": "Garage door closing ",
+     "page": "https://coverr.co/videos/garage-door-closing-ihfhxw86ca",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "parking garage",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.606
+    },
+    {
+     "id": "QTeHbzXw4l",
+     "provider": "coverr",
+     "title": "POV crowd at a concert",
+     "page": "https://coverr.co/videos/pov-crowd-at-a-concert-qtehbzxw4l",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "concrete",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5032
+    },
+    {
+     "id": "FHbyqqS1VM",
+     "provider": "coverr",
+     "title": "Live music concert",
+     "page": "https://coverr.co/videos/live-music-concert-fhbyqqs1vm",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "concrete",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.456
+    },
+    {
+     "id": "DMCZqGG337",
+     "provider": "coverr",
+     "title": "Blurry lights at night",
+     "page": "https://coverr.co/videos/blurry-lights-at-night-dmczqgg337",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "street lights",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4913
+    },
+    {
+     "id": "pt-b16caaa1-db30-45de-9aaa-4a6e4d367184",
+     "provider": "peertube",
+     "title": "“ CONCRETE FINISHING ” 1970s CEMENT INDUSTRY TRADE SKILLS EDUCATIONAL FILM    XD97815",
+     "page": "https://peertube.dngr.us/videos/watch/b16caaa1-db30-45de-9aaa-4a6e4d367184",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-01",
+     "motif": "concrete",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4881
+    },
+    {
+     "id": "XWAkWqD0W6",
+     "provider": "coverr",
+     "title": "A girl taking a stroll at a festive fair",
+     "page": "https://coverr.co/videos/a-girl-taking-a-stroll-at-a-festive-fair-xwakwqd0w6",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "street lights",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6424
+    },
+    {
+     "id": "21y0qvD9pf",
+     "provider": "coverr",
+     "title": "Damaged cars in the scrapyard",
+     "page": "https://coverr.co/videos/damaged-cars-in-the-scrapyard-21y0qvd9pf",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "parking garage",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4146
+    },
+    {
+     "id": "H0E5injdBc",
+     "provider": "coverr",
+     "title": "Man doing skateboarding tricks ",
+     "page": "https://coverr.co/videos/man-doing-skateboarding-tricks-h0e5injdbc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "skateboard street",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6146
+    }
+   ]
   }
  ]
 }
