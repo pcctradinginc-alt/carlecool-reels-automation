@@ -1636,6 +1636,29 @@
       "hook_line": "dust on the record, gold in the groove",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-01T23:25:43+00:00",
+      "kind": "daily",
+      "run_id": 46767739121,
+      "track_id": "2437525050",
+      "video_ids": [
+        "pt-b09f8c27-05d9-4e22-be61-a5d07120d17d",
+        "Bg98LE18ON",
+        "faWTmnMnrN",
+        "2FQl41Kv9c",
+        "nFsTOv1qTq",
+        "YoUDHDkmc1"
+      ],
+      "sha256": "adcf76074cd439c51f0fbd4bbd6072ffb77dd7eae240104672262f2f26fd0b06",
+      "style": "night",
+      "theme": "studio",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "music",
+      "hook_line": "pov: 2 am, one more take",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
