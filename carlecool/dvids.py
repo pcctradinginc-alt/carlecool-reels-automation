@@ -11,7 +11,7 @@ Rules here (fail closed, never raises):
 * only assets whose description carries NO usage-rights / restriction / third-party text
   (e.g. "Usage rights … restricted", Reuters, AP, courtesy) and whose credit is not "Courtesy";
 * titles only when military words come with a homecoming word (nara._blocked_title + allow);
-  never children (owner rule), combat, weapons, briefings, parades;
+  children only with explicit per-segment clearance; no combat, weapons, briefings, parades;
 * the same CLIP content gate as the archive films (best 9 s window + every frame of the cut);
 * at most MAX_CALLS API calls per run. Without DVIDS_API_KEY the source is skipped.
 """
@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import os
 import re
+from . import human_moments
 import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
@@ -93,10 +94,19 @@ def _words(text: str, words) -> list[str]:
     return [w for w in words if re.search(r"\b" + re.escape(w) + r"\b", t)]
 
 
-def title_ok(title: str, short: str = "", allow=()) -> bool:
-    from .nara import _blocked_title
+FAMILY_WORDS = ("child", "children", "kid", "kids", "daughter", "daughters", "son", "sons", "baby", "toddler")
+FAMILY_POSITIVE = POSITIVE + ("a child running into the arms of a returning parent",
+                              "a parent and child embracing during a genuine homecoming")
+FAMILY_NEGATIVE = NEGATIVE[1:] + ("a staged advertisement or a school dance",
+                                  "a close-up of military insignia or a weapon",)
+
+def title_ok(title: str, short: str = "", allow=(), *, cleared_family=False) -> bool:
+    from .nara import _blocked_title, HOMECOMING
     text = f"{title} {short}"
-    return bool(title) and not _blocked_title(text, allow) and not _words(text, NO_PEOPLE)
+    blocked = tuple(w for w in NO_PEOPLE if w not in FAMILY_WORDS) if cleared_family else NO_PEOPLE
+    return (bool(title) and bool(_words(text, HOMECOMING))
+            and not _blocked_title(text, allow) and not _words(text, blocked))
+
 
 
 def asset_ok(asset: dict) -> bool:
@@ -148,7 +158,7 @@ def _download(url: str, target: Path, session) -> Path:
 
 
 def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "", max_clips: int = 2,
-                allow=(), session=None) -> list:
+                allow=(), session=None, allow_family=False) -> list:
     """Checked 9 s segments of unrestricted DVIDS videos; never raises."""
     from . import archives
     from .video import Video
@@ -161,6 +171,9 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
     gate = "dvids_warm"
     archives.POSITIVE.setdefault(gate, POSITIVE)
     archives.NEGATIVE.setdefault(gate, NEGATIVE)
+    family_gate = "dvids_family"
+    archives.POSITIVE.setdefault(family_gate, FAMILY_POSITIVE)
+    archives.NEGATIVE.setdefault(family_gate, FAMILY_NEGATIVE)
     found = []
     seen: set[str] = set()
     for query in list(queries or [])[:6]:
@@ -180,12 +193,21 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
             vid = str(hit.get("id") or "")
             num = vid.split(":", 1)[-1]
             cid = f"dvids-{num}"
-            if not vid.startswith("video:") or not num.isdigit() or cid in exclude or cid in seen:
+            family_id = f"dvids-family-{num}"
+            if not vid.startswith("video:") or not num.isdigit() or cid in exclude or family_id in exclude or cid in seen:
                 continue
             seen.add(cid)
             if CALLS >= MAX_CALLS:
                 break
-            if not title_ok(str(hit.get("title") or ""), str(hit.get("short_description") or ""), allow):
+            title = str(hit.get("title") or "")
+            short = str(hit.get("short_description") or "")
+            family = human_moments.clearance(family_id) if allow_family else None
+            if _words(f"{title} {short}", FAMILY_WORDS) and allow_family and not family:
+                print(f"DVIDS family discovery: {family_id} requires documented clearance; no download")
+            if family and not human_moments.private_master_ready():
+                print("DVIDS family: private master storage required; no download")
+                family = None
+            if not title_ok(title, short, allow, cleared_family=bool(family)):
                 continue
             try:
                 asset = ((_get("asset", {"id": vid}, session) or {}).get("results")) or {}
@@ -194,7 +216,11 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                 if not asset_ok(asset):
                     print(f"DVIDS clip skipped (usage rights / credit): {cid}")
                     continue
-                if not title_ok(str(asset.get("title") or ""), str(asset.get("description") or ""), allow):
+                title = str(asset.get("title") or "")
+                desc = str(asset.get("description") or "")
+                if _words(f"{title} {desc}", FAMILY_WORDS) and allow_family and not family:
+                    print(f"DVIDS family discovery: {family_id} requires documented clearance; no download")
+                if not title_ok(title, desc, allow, cleared_family=bool(family)):
                     continue
                 f = best_file(asset)
                 if f is None:
@@ -204,7 +230,22 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                 if duration < archives.SEGMENT_SECONDS + 2:
                     raw.unlink(missing_ok=True)
                     continue
-                at, margin = archives.best_offset(str(raw), duration, gate, f"{run_key}|{cid}")
+                active_gate = family_gate if family else gate
+                if family:
+                    at = float(family["start_s"])
+                    margin = 0.0
+                    if at + archives.SEGMENT_SECONDS > duration:
+                        raw.unlink(missing_ok=True)
+                        continue
+                else:
+                    def score_frame(at):
+                        try:
+                            return archives.frame_margin(archives._remote_frame(str(raw), at), active_gate)
+                        except (OSError, ValueError, subprocess.SubprocessError):
+                            return float("nan")
+                    at, margin = human_moments.event_window(duration, score_frame, length=archives.SEGMENT_SECONDS)
+                    if margin < archives.MIN_MARGIN:
+                        at = None
                 if at is None:
                     print(f"DVIDS clip rejected by content check: {cid} ({margin})")
                     raw.unlink(missing_ok=True)
@@ -215,12 +256,14 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                                 "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", str(path)],
                                check=True, capture_output=True, timeout=180)
                 raw.unlink(missing_ok=True)
-                if not archives.segment_ok(path, gate):
+                if not archives.segment_ok(path, active_gate):
                     print(f"DVIDS clip rejected after cut (mixed content): {cid}")
                     path.unlink(missing_ok=True)
                     continue
                 page = str(asset.get("url") or hit.get("url") or f"https://www.dvidshub.net/video/{num}")
-                found.append(Video(cid, "dvids", path=str(path), title=str(asset.get("title") or "")[:200],
+                if family:
+                    cid = family_id
+                found.append(Video(cid, "dvids", path=str(path), title=("Cleared documentary family reunion" if family else str(asset.get("title") or ""))[:200],
                                    creator_name=credit_of(asset), creator_url=page, query=query, page_url=page,
                                    licence=LICENCE, licence_url=LICENCE_URL, duration=archives.SEGMENT_SECONDS))
                 exclude.add(cid)

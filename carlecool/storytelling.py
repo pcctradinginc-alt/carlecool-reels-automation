@@ -91,7 +91,7 @@ def place_payoff(shots, index: int | None, scores: list[float | None], durations
                  locked: set[int] | None = None):
     """Swap the most emotional clip into the payoff slot (durations stay)."""
     from .cinematic import Shot
-    if index is None or not shots or index >= len(shots):
+    if index is None or not shots or index >= len(shots) or index in (locked or set()):
         return list(shots), None
     known = [s for s in scores if s is not None]
     if len(known) < 3:

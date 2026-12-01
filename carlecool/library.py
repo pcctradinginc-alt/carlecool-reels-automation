@@ -62,7 +62,8 @@ def file_for(clip_id: str) -> Path:
 def add(data: dict, video, path: Path, dna: dict, *, director: str | None, theme: str | None,
         run_id: str | None) -> bool:
     """Catalogue one clip (already cut to its best window) and keep its file in the cache."""
-    if getattr(video, "source", "") in ("owned", "ai") or not dna:
+    from .human_moments import is_family
+    if is_family(video.id) or getattr(video, "source", "") in ("owned", "ai") or not dna:
         return False
     if dna.get("quality") is not None and float(dna["quality"]) < MIN_QUALITY:
         return False

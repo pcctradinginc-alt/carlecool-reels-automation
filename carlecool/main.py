@@ -170,7 +170,8 @@ def analyse_shots(selected, paths: list, output_dir: Path, ref_world: str | None
     for i, path in enumerate(paths):
         try:
             dna = shot_analysis.cached_analyze(Path(path), clip=clip, references=refs)
-            cut = shot_analysis.cut_to_window(Path(path), dna, output_dir / f"window_{i:02d}.mp4")
+            # Retain documentary reunion windows instead of re-trimming them.
+            cut = path if selected[i].source == "dvids" else shot_analysis.cut_to_window(Path(path), dna, output_dir / f"window_{i:02d}.mp4")
             if Path(cut) != Path(path):
                 print(f"Best window of {selected[i].id}: {dna['best_start']:.1f}s + {dna['best_length']:.1f}s"
                       f" (quality {dna.get('quality')}, {dna.get('shot_size') or '?'})")
@@ -550,7 +551,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         from . import dvids
         archival += dvids.fetch_dvids(info_dv["dvids_queries"], set(recent_video_ids(previews, limit=30)) | set(recent),
                                       output_dir / "dvids", run_key=edition, max_clips=2,
-                                      allow=info_dv.get("archive_allow") or ())
+                                      allow=info_dv.get("archive_allow") or (), allow_family=bool(info_dv.get("family_reunions")))
     portrait_count = len(paths)
     portrait_paths = set(paths)
     # Landscape only fills up a thin portrait supply, and always after the portrait clips.
