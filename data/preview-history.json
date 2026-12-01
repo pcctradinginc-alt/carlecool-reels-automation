@@ -1530,6 +1530,30 @@
       "hook_line": "city lights, no destination",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-01T08:57:21+00:00",
+      "kind": "daily",
+      "run_id": 46609815766,
+      "track_id": "2437525056",
+      "video_ids": [
+        "iHfhxW86cA",
+        "QTeHbzXw4l",
+        "FHbyqqS1VM",
+        "DMCZqGG337",
+        "pt-b16caaa1-db30-45de-9aaa-4a6e4d367184",
+        "XWAkWqD0W6",
+        "21y0qvD9pf",
+        "H0E5injdBc"
+      ],
+      "sha256": "a707de5506dc35c6af4c1fde90f40d4017b530734235573a717b2885c61df267",
+      "style": "night",
+      "theme": "skate",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_line": "skate till the lights go out",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
