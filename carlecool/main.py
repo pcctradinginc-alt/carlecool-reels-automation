@@ -66,6 +66,10 @@ def footage_credits(videos) -> str:
         parts.append(", ".join(archives_used) + " (archive.org, public domain)")
     if any(v.source == "nara" for v in videos):
         parts.append("U.S. National Archives (catalog.archives.gov, public domain)")
+    eu = [v for v in videos if v.source == "europeana"]
+    if eu:
+        parts.append("Europeana: " + "; ".join(dict.fromkeys(
+            f"{v.creator_name}, {(v.licence or '').replace(' (Europeana)', '')}" for v in eu)))
     pt = [v for v in videos if v.source == "peertube"]
     if pt:
         parts.append("PeerTube: " + "; ".join(dict.fromkeys(
@@ -520,6 +524,15 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         archival += fetch_peertube((themes.get(style_name, style_variant, theme) or {}).get("words") or [],
                                    set(recent_video_ids(previews, limit=30)) | set(recent),
                                    output_dir / "peertube", world=style_name, run_key=edition, max_clips=1)
+    # Europeana (owner, 1 Dec): PD / CC0 / CC BY archive films, one clip, where the theme wants archive
+    info_eu = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
+    if theme and not classic_pipeline() and int(info_eu.get("archive") or 0) > 0:
+        from .europeana import fetch_europeana
+        archival += fetch_europeana(list(info_eu.get("archive_words") or info_eu.get("words") or []),
+                                    set(recent_video_ids(previews, limit=30)) | set(recent),
+                                    output_dir / "europeana", run_key=edition, max_clips=1,
+                                    allow=info_eu.get("archive_allow") or (),
+                                    positive=info_eu.get("archive_prompts"))
     nara_max = NARA_CLIPS
     if theme:  # owner, 28 Nov (Reel #87): archive films only where the theme wants them
         nara_max = min(NARA_CLIPS, themes.archive_films(style_name, style_variant, theme, NARA_CLIPS))
@@ -852,7 +865,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "scenes": details.get("scenes"), "bpm": features.bpm,
         "roles": sorted(r for r, n in (details.get("signature_shots") or {}).items() if n),
         "opening_clip": (selected[details["opening_clip"]].id if details.get("opening_clip") is not None else None),
-        "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "nara", "dvids", "peertube")),
+        "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "nara", "dvids", "peertube", "europeana")),
         "question": bool(caption_copy["question"]), "hashtags": caption_copy["hashtags"],
         # hook facts for the learning system (25 Nov)
         "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",

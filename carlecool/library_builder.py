@@ -141,6 +141,15 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
                                 run_id=os.getenv("GITHUB_RUN_ID"))):
             added += 1
     archive = int(info.get("archive") or 0)
+    if archive > 0:
+        from .europeana import fetch_europeana
+        for v in fetch_europeana(archive_words or words, set(known), out_dir / "europeana",
+                                 run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=2,
+                                 allow=info.get("archive_allow") or (), positive=info.get("archive_prompts")):
+            dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
+            if library.add(data, v, Path(v.path), dna, director=director, theme=theme,
+                           run_id=os.getenv("GITHUB_RUN_ID")):
+                added += 1
     if nara.api_key() and archive > 0:
         clips, calls = nara.fetch_nara(director, set(known), out_dir / "nara", run_key=os.getenv("GITHUB_RUN_ID", "lb"),
                                        max_clips=min(2, archive), queries=archive_words or None,
