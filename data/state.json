@@ -1546,20 +1546,90 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-01T09:30:39.138660+00:00",
+      "video_ids": [
+        "iHfhxW86cA",
+        "QTeHbzXw4l",
+        "FHbyqqS1VM",
+        "DMCZqGG337",
+        "pt-b16caaa1-db30-45de-9aaa-4a6e4d367184",
+        "XWAkWqD0W6",
+        "21y0qvD9pf",
+        "H0E5injdBc"
+      ],
+      "sha256": "a707de5506dc35c6af4c1fde90f40d4017b530734235573a717b2885c61df267",
+      "approval_issue": 151,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b0e93c489fe5517d1c56ff0",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 136.0,
+        "coherence": 0.3883,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.729,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "second",
+        "excerpt_start": 131.29,
+        "first_shot_s": 0.83,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "skate till the lights go out",
+        "hook_strategy": "motion",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 0,
+        "loop_sealed": true,
+        "opening_clip": "iHfhxW86cA",
+        "opening_motif": "parking garage",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": 2,
+          "score": 0.2765,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "skater"
+        ],
+        "scenes": 9,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": true,
+        "theme": "skate",
+        "trend_bucket": "trend",
+        "trend_id": "retro-youth-culture",
+        "trend_idea": "retro-youth-culture",
+        "trend_mode": "pair",
+        "trend_pair": "retro-youth-culture",
+        "trend_score": 92.9,
+        "trend_variant": "B",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "a707de5506dc35c6af4c1fde90f40d4017b530734235573a717b2885c61df267",
-    "at": "2026-12-01T09:30:39.138660+00:00",
-    "issue_number": 151,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b0e93c489fe5517d1c56ff0",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
