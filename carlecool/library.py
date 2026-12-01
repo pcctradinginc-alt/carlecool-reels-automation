@@ -37,7 +37,8 @@ def enabled() -> bool:
     return os.getenv("CARLECOOL_LIBRARY", "on").strip().lower() not in ("off", "false", "0", "no")
 
 
-def load(path: Path = PATH) -> dict:
+def load(path: Path | None = None) -> dict:
+    path = path or PATH  # resolved at call time (tests / tools may point PATH elsewhere)
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         return data if isinstance(data, dict) and isinstance(data.get("clips"), dict) else {"version": 1, "clips": {}}
@@ -45,7 +46,8 @@ def load(path: Path = PATH) -> dict:
         return {"version": 1, "clips": {}}
 
 
-def save(data: dict, path: Path = PATH) -> None:
+def save(data: dict, path: Path | None = None) -> None:
+    path = path or PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -175,9 +177,17 @@ def main() -> int:
         from .review import github_request
         try:
             item = github_request("GET", f"contents/{PATH.as_posix()}?ref=main")
-            save(merge(json.loads(base64.b64decode(item["content"]).decode("utf-8")), data))
+            remote = json.loads(_contents_bytes(item).decode("utf-8"))
         except Exception as exc:
-            print("Library: no merge with main:", type(exc).__name__)
+            # 1 Dec: an unreadable remote catalogue was treated as empty and main was
+            # overwritten with this run's clips only (198 → 7). Never again: no commit.
+            print("Library: main catalogue unreadable, nothing committed:", type(exc).__name__)
+            return 0
+        merged = merge(remote, data)
+        if len(merged.get("clips", {})) < len((remote or {}).get("clips", {})):
+            print("Library: merge would shrink the catalogue, nothing committed")
+            return 0
+        save(merged)
         commit_json(PATH, "library: catalogue clips of this run [skip ci]")
         print(f"Library recorded: {len(load().get('clips', {}))} clips catalogued")
     except Exception as exc:  # never fail the run for bookkeeping
@@ -187,3 +197,9 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)

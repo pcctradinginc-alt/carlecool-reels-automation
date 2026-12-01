@@ -63,7 +63,7 @@ def record_licence_log(metadata: dict, *, run_id: int, token: str, repo: str, se
         try:
             current = github_request("GET", f"contents/{LOG_PATH}?ref=main", token=token, repo=repo,
                                      session=session)
-            document, sha = json.loads(base64.b64decode(current["content"]).decode("utf-8")), current["sha"]
+            document, sha = json.loads(_contents_bytes(current, token=token, session=session).decode("utf-8")), current["sha"]
         except requests.HTTPError as exc:
             if exc.response is None or exc.response.status_code != 404:
                 raise
@@ -85,3 +85,9 @@ def record_licence_log(metadata: dict, *, run_id: int, token: str, repo: str, se
                 raise
             time.sleep(min(2 ** attempt, 4))
     raise RuntimeError("Licence log update failed after concurrent writes")
+
+
+
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)

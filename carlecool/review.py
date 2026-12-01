@@ -5,6 +5,8 @@ An email link NEVER performs a side effect. The repository owner must post the e
 """
 from __future__ import annotations
 
+import base64
+
 import argparse
 from html import escape as html_escape
 from email.message import EmailMessage
@@ -49,6 +51,29 @@ def github_request(method: str, path: str, *, json_body=None, token=None, repo=N
                                json=json_body, timeout=30)
     response.raise_for_status()
     return response.json() if response.content else {}
+
+
+def contents_bytes(item: dict, *, token=None, session=None) -> bytes:
+    """Bytes of a GitHub contents-API item, also for files over 1 MB.
+
+    1 Dec: data/footage-library.json reached 1,044,213 bytes; for files of 1–100 MB the
+    contents API returns an EMPTY "content" (encoding "none"), which was read as an empty
+    catalogue and the library was overwritten with only the newest clips. Large files are
+    fetched from the item's download_url instead; an unreadable file raises (never "empty")."""
+    content = item.get("content") or ""
+    if content and item.get("encoding", "base64") == "base64":
+        return base64.b64decode(content)
+    if item.get("size", 0) == 0 and not item.get("download_url"):
+        return b""
+    url = str(item.get("download_url") or "")
+    if not url.startswith("https://raw.githubusercontent.com/"):
+        raise ValueError("Large repository file without a raw download URL")
+    token = token or os.environ.get("GH_TOKEN", "")
+    r = (session or requests).get(url, headers={"Authorization": f"Bearer {token}"} if token else {}, timeout=60)
+    r.raise_for_status()
+    if item.get("size") and len(r.content) != int(item["size"]):
+        raise ValueError("Repository file download is incomplete")
+    return r.content
 
 
 def make_preview(video: Path, destination: Path) -> Path | None:

@@ -77,7 +77,7 @@ def commit_state(message: str, *, request=None, retries: int = 4) -> None:
         raise RuntimeError("Journal was not loaded in this run; refusing to write blindly")
     for attempt in range(retries):
         current = request("GET", "contents/data/state.json?ref=main")
-        remote = base64.b64decode(current["content"]).decode("utf-8")
+        remote = _contents_bytes(current).decode("utf-8")
         if remote == desired:
             _synced = desired
             return
@@ -97,3 +97,9 @@ def commit_state(message: str, *, request=None, retries: int = 4) -> None:
                 raise
             time.sleep(min(2 ** attempt, 4))
     raise RuntimeError("Journal write failed after concurrent updates")
+
+
+
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)

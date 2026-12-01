@@ -247,9 +247,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/${GITHUB_REPOSITORY}/contents/data/footage-library.json?ref=main" --jq .content \
-            | base64 -d > /tmp/footage-library.json && mv /tmp/footage-library.json data/footage-library.json \
-            || echo "Footage library: starting a new catalogue"
+          # raw media type: also for files over 1 MB (1 Dec: the catalogue came back empty)
+          gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/data/footage-library.json?ref=main" \
+            > /tmp/footage-library.json \
+            && python -c "import json,sys; json.load(open(sys.argv[1]))" /tmp/footage-library.json \
+            && mv /tmp/footage-library.json data/footage-library.json \
+            || echo "Footage library: keeping the checked-out catalogue"
       - name: Render a balanced random Reel (no Instagram calls)
         env:
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
