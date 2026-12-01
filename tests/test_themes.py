@@ -190,3 +190,16 @@ def test_warm_moments_theme_free_material_women_roles():
     info = themes.THEMES["lana"]["warm"]
     assert set(info["roles"]) == {"woman", "friends"} and info["archive"] == 2
     assert all(len(w.split()) <= 2 for w in info["words"])
+
+
+def test_owner_feedback_1_dec_tennis_jogging_no_obesity():
+    import json
+    from pathlib import Path
+    lana = json.loads(Path("directors/lana.json").read_text(encoding="utf-8"))
+    for t in ("dynasty", "minimal", "warm", "hamptons"):
+        assert "woman tennis" in lana["themes"][t]["role_queries"]["woman"]
+    assert "woman jogging" in lana["themes"]["warm"]["role_queries"]["woman"]
+    assert "woman jogging" in lana["conditional_motifs"]            # still only when it fits
+    for name in ("lana", "night"):
+        d = json.loads(Path(f"directors/{name}.json").read_text(encoding="utf-8"))
+        assert "an overweight or obese person" in d["unwanted"]
