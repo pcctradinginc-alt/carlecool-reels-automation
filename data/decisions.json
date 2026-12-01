@@ -755,6 +755,236 @@
    "pipeline": "cinematic",
    "critic": 0.895,
    "coherence": 0.4887
+  },
+  {
+   "issue": 134,
+   "decision": "discarded",
+   "video_ids": [
+    "Tzvvbw3MCj",
+    "ppURFfx7lL",
+    "wm-844eaf66acd1",
+    "l96llascEB",
+    "8oIHtMiYuf",
+    "HGNt6Nq4BY",
+    "9CDXLkRaNR",
+    "iUbqbPNtpq"
+   ],
+   "motifs": [
+    "empty pool",
+    "land rover",
+    "piano keys",
+    "skate",
+    "skateboard road",
+    "skatepark",
+    "women walking"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "street",
+   "opening_clip": "ppURFfx7lL",
+   "pipeline": "cinematic",
+   "critic": 0.75,
+   "coherence": 0.439
+  },
+  {
+   "issue": 135,
+   "decision": "published",
+   "video_ids": [
+    "MQEdAArl5c",
+    "fDrV9WMXdA",
+    "dEPKxTfTkB",
+    "i4sGF0Ugeq"
+   ],
+   "motifs": [
+    "mixing console",
+    "synthesizer",
+    "woman piano night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "studio",
+   "opening_clip": "fDrV9WMXdA",
+   "pipeline": "cinematic",
+   "critic": 0.882,
+   "coherence": 0.4545
+  },
+  {
+   "issue": 138,
+   "decision": "published",
+   "video_ids": [
+    "pl-castaoca_000164",
+    "nara-366499491",
+    "4DLCikVEJD",
+    "pl-castaoca_000158",
+    "wm-c3ff4ffba326",
+    "6Ip8FMxbbh",
+    "jvLyx2PqdP",
+    "NHGTTrUCNG",
+    "pTPwxUx1s5",
+    "pulKMH0KHL",
+    "t0OxqI2pcE",
+    "BJogaVgeBu",
+    "ndLslybmEo",
+    "FCYzhYx4nx"
+   ],
+   "motifs": [
+    "american flag",
+    "handwritten letter",
+    "highlands",
+    "land rover",
+    "leather jacket",
+    "picnic",
+    "picnic friends",
+    "recording studio",
+    "train platform",
+    "vintage americana",
+    "wikimedia:lana",
+    "woman hugging",
+    "women picnic"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "warm",
+   "opening_clip": "6Ip8FMxbbh",
+   "pipeline": "cinematic",
+   "critic": 0.748,
+   "coherence": 0.435
+  },
+  {
+   "issue": 141,
+   "decision": "published",
+   "video_ids": [
+    "nara-67239",
+    "UE3Bz54g9k",
+    "x8sZ7PA3DS",
+    "pl-cahuca_000009",
+    "wm-96ab6839124a",
+    "pl-TexasFar1952",
+    "6vgSuBxv9h",
+    "v0MTyQrsHF",
+    "NFequixHt7",
+    "HmGS6pHYvl",
+    "0YNMbKbUun",
+    "Gjh6Mh9Ajz",
+    "VC1PStUKzq",
+    "6zSr6kCwxy",
+    "OieHsqGTIL",
+    "zP6CdLhwXN",
+    "zWLVK5D3QQ"
+   ],
+   "motifs": [
+    "american flag",
+    "dog greeting",
+    "estate",
+    "fog",
+    "friends hugging",
+    "land rover",
+    "leather jacket",
+    "reunion",
+    "train platform",
+    "vintage americana",
+    "wikimedia:lana",
+    "window light",
+    "woman laughing"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "warm",
+   "opening_clip": "x8sZ7PA3DS",
+   "pipeline": "cinematic",
+   "critic": 0.887,
+   "coherence": 0.4665
+  },
+  {
+   "issue": 146,
+   "decision": "published",
+   "video_ids": [
+    "pg9EfqvVl1",
+    "pl-Summersc1941",
+    "Vnigs71I7Y",
+    "CW1jE8xuuk",
+    "nara-27947",
+    "htDYMFiviB",
+    "4e6HKdf1aO",
+    "o3lP6TSVip",
+    "gdtgxhUcZH",
+    "XPt4tSu8CH"
+   ],
+   "motifs": [
+    "fog",
+    "ford bronco",
+    "friends hugging",
+    "picnic friends",
+    "ship arrival",
+    "vintage americana",
+    "woman dog",
+    "women laughing"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "warm",
+   "opening_clip": "pg9EfqvVl1",
+   "pipeline": "cinematic",
+   "critic": 0.908,
+   "coherence": 0.5195
+  },
+  {
+   "issue": 149,
+   "decision": "discarded",
+   "video_ids": [
+    "nara-35228",
+    "IUBi2EXgxy",
+    "pl-MemberOfTheF",
+    "qirLQ3SKl4",
+    "BA5vRvQH3E",
+    "z6EGAonBUN",
+    "gdtgxhUcZH",
+    "XPt4tSu8CH"
+   ],
+   "motifs": [
+    "dog greeting",
+    "ford bronco",
+    "friends hugging",
+    "friends reunion",
+    "picnic",
+    "vintage americana",
+    "woman dog"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "warm",
+   "opening_clip": "qirLQ3SKl4",
+   "pipeline": "cinematic",
+   "critic": 0.89,
+   "coherence": 0.4741
+  },
+  {
+   "issue": 150,
+   "decision": "discarded",
+   "video_ids": [
+    "54fLNcRPbR",
+    "paCpjcpTIL",
+    "McVWwBUQV1",
+    "pt-8c04bfe0-140b-4397-8ee9-7ddaf2da9b54",
+    "rBmYZRtK4o",
+    "u6SkrZ68jr",
+    "18TvvoopQD",
+    "g0cR5U9Krw"
+   ],
+   "motifs": [
+    "east river",
+    "light trails",
+    "night drive",
+    "range rover",
+    "rearview mirror"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "drive",
+   "opening_clip": "rBmYZRtK4o",
+   "pipeline": "cinematic",
+   "critic": 0.9,
+   "coherence": 0.5003
   }
  ]
 }
