@@ -4684,6 +4684,167 @@
      "quality": 0.3603
     }
    ]
+  },
+  {
+   "at": "2026-12-01T00:38:15+00:00",
+   "run_id": 46544907294,
+   "song": "carl e cool - hardcorevibes",
+   "sha256": "63e9282d58a04c8b32b025127a0db50c2822de0233aa1bab9f556d211beefc75",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "54fLNcRPbR",
+     "provider": "coverr",
+     "title": "The city roads at night",
+     "page": "https://coverr.co/videos/the-city-roads-at-night-54flncrpbr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "night drive",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6363
+    },
+    {
+     "id": "paCpjcpTIL",
+     "provider": "coverr",
+     "title": "Street from above",
+     "page": "https://coverr.co/videos/street-from-above-pacpjcptil",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "night drive",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5737
+    },
+    {
+     "id": "McVWwBUQV1",
+     "provider": "coverr",
+     "title": "People walking past Seine River",
+     "page": "https://coverr.co/videos/people-walking-past-seine-river-mcvwwbuqv1",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "east river",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4408
+    },
+    {
+     "id": "pt-8c04bfe0-140b-4397-8ee9-7ddaf2da9b54",
+     "provider": "peertube",
+     "title": "1950s NIGHT DRIVING DRIVER EDUCATION FILM   LOS ANGELES POLICE DEPARTMENT 53224",
+     "page": "https://peertube.dngr.us/videos/watch/8c04bfe0-140b-4397-8ee9-7ddaf2da9b54",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-01",
+     "motif": "night drive",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4466
+    },
+    {
+     "id": "rBmYZRtK4o",
+     "provider": "coverr",
+     "title": "View from wing mirror",
+     "page": "https://coverr.co/videos/view-from-wing-mirror-rbmyzrtk4o",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "rearview mirror",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3254
+    },
+    {
+     "id": "u6SkrZ68jr",
+     "provider": "coverr",
+     "title": "One hand on the steering wheel",
+     "page": "https://coverr.co/videos/one-hand-on-the-steering-wheel-u6skrz68jr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "rearview mirror",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3404
+    },
+    {
+     "id": "HCWvtThX0I",
+     "provider": "coverr",
+     "title": "Windshield wipers viewed from the inside of the car",
+     "page": "https://coverr.co/videos/windshield-wipers-viewed-from-the-inside-of-the-car-hcwvtthx0i",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "dashboard",
+     "used": false,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.4838
+    },
+    {
+     "id": "KydHWwqIbn",
+     "provider": "coverr",
+     "title": "Athlete's legs in the gym",
+     "page": "https://coverr.co/videos/athletes-legs-in-the-gym-kydhwwqibn",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "light trails",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4742
+    },
+    {
+     "id": "18TvvoopQD",
+     "provider": "coverr",
+     "title": "Aerial Night Highway with Light Trails and Busy Intersections",
+     "page": "https://coverr.co/videos/aerial-night-highway-with-light-trails-and-busy-intersections",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "light trails",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5331
+    },
+    {
+     "id": "g0cR5U9Krw",
+     "provider": "coverr",
+     "title": "Range rover on the road",
+     "page": "https://coverr.co/videos/range-rover-on-the-road-g0cr5u9krw",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "range rover",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4637
+    }
+   ]
   }
  ]
 }
