@@ -35,6 +35,13 @@
    "variant": "B"
   },
   {
+   "issue": 149,
+   "verdict": "worse_than_previous",
+   "previous": 146,
+   "at": "2026-12-01T04:51:57+00:00",
+   "variant": "B"
+  },
+  {
    "issue": 150,
    "verdict": "worse_than_previous",
    "previous": 149,
