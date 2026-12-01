@@ -26,7 +26,7 @@ from urllib.parse import urlparse
 import requests
 
 API = "https://api.dvidshub.net"
-MAX_CALLS = 10
+MAX_CALLS = 30  # 1 Dec: 10 ran out after ~3 searches + assets ("MCAS Homecoming" never re-checked)
 MAX_BYTES = 150_000_000
 DISCLAIMER = ("The appearance of U.S. Department of War (DoW) visual information does not imply or "
               "constitute DoW endorsement.")
@@ -162,8 +162,12 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
     archives.POSITIVE.setdefault(gate, POSITIVE)
     archives.NEGATIVE.setdefault(gate, NEGATIVE)
     found = []
+    seen: set[str] = set()
     for query in list(queries or [])[:6]:
         if len(found) >= max_clips:
+            break
+        if CALLS >= MAX_CALLS:
+            print("DVIDS: API call budget of this run used up")
             break
         try:
             data = _get("search", {"q": query, "type": "video", "max_results": 25, "sort": "score"}, session)
@@ -176,13 +180,18 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
             vid = str(hit.get("id") or "")
             num = vid.split(":", 1)[-1]
             cid = f"dvids-{num}"
-            if not vid.startswith("video:") or not num.isdigit() or cid in exclude:
+            if not vid.startswith("video:") or not num.isdigit() or cid in exclude or cid in seen:
                 continue
+            seen.add(cid)
+            if CALLS >= MAX_CALLS:
+                break
             if not title_ok(str(hit.get("title") or ""), str(hit.get("short_description") or ""), allow):
                 continue
             try:
                 asset = ((_get("asset", {"id": vid}, session) or {}).get("results")) or {}
-                if not asset or not asset_ok(asset):
+                if not asset:
+                    continue
+                if not asset_ok(asset):
                     print(f"DVIDS clip skipped (usage rights / credit): {cid}")
                     continue
                 if not title_ok(str(asset.get("title") or ""), str(asset.get("description") or ""), allow):
