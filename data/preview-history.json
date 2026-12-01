@@ -1504,6 +1504,32 @@
       "hook_line": "postcards we never sent",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-01T00:38:13+00:00",
+      "kind": "daily",
+      "run_id": 46544907294,
+      "track_id": "2437525044",
+      "video_ids": [
+        "54fLNcRPbR",
+        "paCpjcpTIL",
+        "McVWwBUQV1",
+        "pt-8c04bfe0-140b-4397-8ee9-7ddaf2da9b54",
+        "rBmYZRtK4o",
+        "u6SkrZ68jr",
+        "HCWvtThX0I",
+        "KydHWwqIbn",
+        "18TvvoopQD",
+        "g0cR5U9Krw"
+      ],
+      "sha256": "63e9282d58a04c8b32b025127a0db50c2822de0233aa1bab9f556d211beefc75",
+      "style": "night",
+      "theme": "drive",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_line": "city lights, no destination",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
