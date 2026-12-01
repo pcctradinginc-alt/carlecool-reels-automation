@@ -73,10 +73,10 @@ def coverr_plan(data: dict | None = None, now: datetime | None = None) -> dict:
         if budget >= MIN_FOR_A_REEL:
             wait = t - now
             if wait <= MAX_WAIT:
-                return {"action": "wait", "budget": budget,
+                return {"action": "wait", "budget": budget, "remaining": 0 if blocks else remaining,
                         "wait_s": max(0, int(wait.total_seconds()) + 30), "reason": reason}
             break
-    return {"action": "skip", "budget": 0, "wait_s": 0, "reason": reason}
+    return {"action": "skip", "budget": 0, "wait_s": 0, "reason": reason, "remaining": 0 if blocks else remaining}
 
 
 def record(requests: int, blocked: int | None, run_id: str | None, path: Path = PATH,
