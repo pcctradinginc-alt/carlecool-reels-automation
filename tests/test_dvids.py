@@ -60,3 +60,11 @@ def test_key_shape_never_shows_the_key():
     assert "abc" not in shape and "XYZ" not in shape and "length 13" in shape
     assert "starts with 'key-': True" in shape and "uppercase" in shape and "digits" in shape
     assert "spaces" in dvids.key_shape("key-ab cd") and "quotes" in dvids.key_shape('"key-ab"')
+
+
+def test_warm_theme_searches_emotional_homecomings_first():
+    from carlecool import themes
+    q = themes.THEMES["lana"]["warm"]["dvids_queries"]
+    assert q[0] == "emotional homecomings"
+    assert dvids.title_ok("Emotional homecoming at Fort Hood",
+                          allow=themes.THEMES["lana"]["warm"]["archive_allow"])

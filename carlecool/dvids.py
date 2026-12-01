@@ -162,7 +162,7 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
     archives.POSITIVE.setdefault(gate, POSITIVE)
     archives.NEGATIVE.setdefault(gate, NEGATIVE)
     found = []
-    for query in list(queries or [])[:4]:
+    for query in list(queries or [])[:6]:
         if len(found) >= max_clips:
             break
         try:
