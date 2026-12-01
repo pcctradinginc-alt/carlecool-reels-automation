@@ -32,6 +32,8 @@ DEFAULTS = {
               "https://www.dvidshub.net/about/copyright"),
     "peertube": ("CC BY 4.0 or CC0 via PeerTube (licence of the clip recorded per entry)",
                  "https://creativecommons.org/licenses/by/4.0/"),
+    "europeana": ("Public Domain Mark / CC0 / CC BY via Europeana (licence of the clip recorded per entry)",
+                  "https://www.europeana.eu/en/rights"),
     "owned": ("Own footage (CarleCool)", ""),
     "ai": ("AI-generated footage (LTX-2.3); distribution subject to applicable terms", "https://huggingface.co/Lightricks/LTX-2.3/blob/main/LICENSE"),
 }

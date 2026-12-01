@@ -251,6 +251,7 @@ jobs:
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
           NARA_API_KEY: ${{ secrets.NARA_API_KEY }}
           DVIDS_API_KEY: ${{ secrets.DVIDS_API_KEY }}
+          EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}
           DVIDS_REFERER: ${{ vars.DVIDS_REFERER || '' }}
           WIKIMEDIA_USER_AGENT: ${{ secrets.WIKIMEDIA_USER_AGENT || vars.WIKIMEDIA_USER_AGENT }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
