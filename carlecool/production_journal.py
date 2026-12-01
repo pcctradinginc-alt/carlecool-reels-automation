@@ -44,7 +44,7 @@ def read(date):
         if exc.response is not None and exc.response.status_code == 404:
             return None, None
         raise
-    return json.loads(base64.b64decode(item["content"])), item["sha"]
+    return json.loads(_contents_bytes(item)), item["sha"]
 
 def write(date, record, sha):
     from .review import github_request
@@ -118,3 +118,9 @@ def complete(date, run_id):
         raise RuntimeError("production journal ownership mismatch")
     record["status"] = "EMAIL_SENT"
     write(date, record, sha)
+
+
+
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)

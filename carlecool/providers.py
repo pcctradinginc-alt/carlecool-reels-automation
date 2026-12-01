@@ -125,7 +125,7 @@ def main() -> int:
         from .review import github_request
         try:
             item = github_request("GET", f"contents/{PATH.as_posix()}?ref=main")
-            remote = json.loads(base64.b64decode(item["content"]).decode("utf-8"))
+            remote = json.loads(_contents_bytes(item).decode("utf-8"))
             PATH.write_text(json.dumps(merge(remote, load()), indent=1) + "\n", encoding="utf-8")
         except Exception as exc:  # 404 / network: commit this run's file as it is
             print("Provider usage: no merge with main:", type(exc).__name__)
@@ -138,3 +138,9 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)

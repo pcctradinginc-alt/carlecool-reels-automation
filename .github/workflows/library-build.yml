@@ -57,7 +57,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for f in provider-usage footage-library; do
-            gh api "repos/${GITHUB_REPOSITORY}/contents/data/$f.json?ref=main" --jq .content | base64 -d > "/tmp/$f.json" \
+            # raw media type: also for files over 1 MB (1 Dec: the catalogue came back empty)
+            gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/data/$f.json?ref=main" > "/tmp/$f.json" \
+              && python -c "import json,sys; json.load(open(sys.argv[1]))" "/tmp/$f.json" \
               && mv "/tmp/$f.json" "data/$f.json" || echo "$f: keeping the checked-out file"
           done
       - name: Build

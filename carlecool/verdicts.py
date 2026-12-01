@@ -91,7 +91,7 @@ def _load_main() -> dict:
     import base64
     try:
         item = github_request("GET", f"contents/{PATH.as_posix()}?ref=main")
-        return json.loads(base64.b64decode(item["content"]).decode("utf-8"))
+        return json.loads(_contents_bytes(item).decode("utf-8"))
     except Exception:
         return load()
 
@@ -137,3 +137,9 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))
+
+
+
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)

@@ -476,7 +476,7 @@ def commit_json(path: Path, message: str, *, request=None, retries: int = 4) -> 
         try:
             current = request("GET", f"contents/{path.as_posix()}?ref=main")
             sha = current["sha"]
-            if base64.b64decode(current["content"]).decode("utf-8") == desired:
+            if _contents_bytes(current).decode("utf-8") == desired:
                 return
         except requests.HTTPError as exc:
             if getattr(exc.response, "status_code", None) != 404:
@@ -531,3 +531,9 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)

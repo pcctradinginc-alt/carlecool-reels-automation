@@ -105,7 +105,7 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
     for attempt in range(4):
         current = github_request("GET", "contents/data/preview-history.json?ref=main",
                                  token=token, repo=repo, session=session)
-        document = json.loads(base64.b64decode(current["content"]).decode("utf-8"))
+        document = json.loads(_contents_bytes(current, token=token, session=session).decode("utf-8"))
         entries = _entries(document)
         if any(x.get("run_id") == run_id for x in entries):
             return False
@@ -127,3 +127,9 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
                 raise
             time.sleep(min(2 ** attempt, 4))
     raise RuntimeError("History update failed after concurrent writes")
+
+
+
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)

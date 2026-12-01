@@ -52,7 +52,9 @@ EXCLUDE = ("president", "kennedy", "jfk", "onassis", "nixon", "eisenhower", "tru
            "alert", "civil defense", "civil defence", "cd", "air raid", "drill", "emergency", "shelter",
            # 30 Nov: weapon systems / installations, whatever the rest of the title says
            "nike", "rocket", "launcher", "artillery", "equipment", "installation", "battery", "tank", "tanks",
-           "remarks", "address", "campaign", "rally")  # speeches (30 Nov: "Cuts of remarks at a picnic")
+           "remarks", "address", "campaign", "rally",
+           # 1 Dec (Europeana): "Return of wounded exchange-prisoners" — injury / captivity never
+           "wounded", "injured", "prisoner", "prisoners", "casualty", "casualties", "invalid", "invalids")  # speeches (30 Nov: "Cuts of remarks at a picnic")
 DEFAULT_QUERIES = {
     "lana": ("summer beach", "sailing", "regatta", "boardwalk", "amusement park", "cape cod",
              "tennis", "horse show", "parade", "picnic", "swimming", "yacht"),

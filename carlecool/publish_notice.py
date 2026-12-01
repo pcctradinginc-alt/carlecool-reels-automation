@@ -60,7 +60,7 @@ def main():
     outcomes = {k: os.getenv(k.upper() + "_OUTCOME", "") for k in ("preflight", "source", "restore", "rights", "publish")}
     try:
         item = github_request("GET", "contents/data/state.json?ref=main")
-        state = json.loads(base64.b64decode(item["content"]))
+        state = json.loads(_contents_bytes(item))
     except Exception:
         state = {}
     subject, body = describe(state, issue, target, outcomes, os.getenv("AI_LICENSE_CONFIRMED") != "true")
@@ -79,3 +79,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)
