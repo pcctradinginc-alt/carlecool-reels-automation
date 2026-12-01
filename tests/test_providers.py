@@ -79,3 +79,28 @@ def test_retry_never_waits_beyond_its_cap(monkeypatch):
 def test_reel_job_has_live_logs_and_room_for_the_retry():
     text = open(".github/workflows/daily-reel.yml", encoding="utf-8").read()
     assert "PYTHONUNBUFFERED: '1'" in text and "timeout-minutes: 140" in text
+
+
+def test_retry_uses_what_is_left_of_the_hour(monkeypatch):
+    """1 Dec (run 46587102693): both retries skipped Coverr with 18 requests left → 1 clip."""
+    from carlecool import main, video
+    monkeypatch.setenv("CARLECOOL_COVERR_MAX_WAIT_S", "1200")
+    monkeypatch.setattr(providers, "coverr_plan",
+                        lambda: {"action": "wait", "budget": 38, "wait_s": 3600, "reason": "t", "remaining": 18})
+    monkeypatch.setitem(video.COVERR_BLOCK, "status", 429)
+    monkeypatch.setattr(video, "COVERR_MAX_REQUESTS", 35)
+    plan = main.apply_coverr_plan(sleep=lambda s: None)
+    assert plan["action"] == "go" and plan["budget"] == 16 and video.COVERR_MAX_REQUESTS == 16
+    assert video.coverr_blocked() is None
+    monkeypatch.setattr(providers, "coverr_plan",
+                        lambda: {"action": "skip", "budget": 0, "wait_s": 0, "reason": "t", "remaining": 5})
+    assert main.apply_coverr_plan(sleep=lambda s: None)["action"] == "skip"
+    monkeypatch.setitem(video.COVERR_BLOCK, "status", None)
+
+
+def test_plan_reports_what_is_left():
+    from datetime import datetime, timedelta, timezone
+    now = datetime(2026, 12, 1, 6, 5, tzinfo=timezone.utc)
+    data = {"coverr": {"events": [{"at": (now - timedelta(minutes=3)).isoformat(), "requests": 22}]}}
+    plan = providers.coverr_plan(data, now)
+    assert plan["action"] in ("wait", "skip") and plan["remaining"] == 18

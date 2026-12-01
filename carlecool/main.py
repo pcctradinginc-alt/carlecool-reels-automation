@@ -990,6 +990,9 @@ def write_trend_variant(metadata_a: dict, pair: dict, selected: list) -> Path:
     return path
 
 
+RETRY_MIN_COVERR = 8  # a theme / director retry still searches Coverr with at least this many requests
+
+
 def apply_coverr_plan(sleep=None) -> dict:
     """Respect Coverr's hourly limit ACROSS runs (data/provider-usage.json, 26 Nov)."""
     import time
@@ -998,9 +1001,17 @@ def apply_coverr_plan(sleep=None) -> dict:
         return {"action": "go"}
     plan = providers.coverr_plan()
     cap = int(os.getenv("CARLECOOL_COVERR_MAX_WAIT_S", "0") or 0)
-    if plan["action"] == "wait" and cap and plan["wait_s"] > cap:
-        # the retry with another theme (main.main) must finish inside the job limit
-        plan = dict(plan, action="skip", reason=f"{plan['reason']}; wait {plan['wait_s'] // 60} min > retry cap")
+    if cap and (plan["action"] == "skip" or (plan["action"] == "wait" and plan.get("wait_s", 0) > cap)):
+        # the retry with another theme (main.main) must finish inside the job limit. 1 Dec
+        # (run 46587102693): both retries skipped Coverr although 18 requests were left
+        # and failed with 1 clip — a retry now uses what is left of the hour (≥ 8).
+        left = int(plan.get("remaining") or 0) - 2
+        if left >= RETRY_MIN_COVERR:
+            plan = dict(plan, action="go", budget=left,
+                        reason=f"{plan['reason']}; retry uses the {left} requests left this hour")
+            video_mod.COVERR_BLOCK["status"] = None
+        else:
+            plan = dict(plan, action="skip", reason=f"{plan['reason']}; wait {plan.get('wait_s', 0) // 60} min > retry cap")
     print(f"Coverr plan: {plan['action']} — {plan['reason']}")
     if plan["action"] == "wait":
         print(f"Waiting {plan['wait_s'] // 60} min for Coverr's hourly window instead of failing")
