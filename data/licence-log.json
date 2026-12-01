@@ -5504,6 +5504,107 @@
      "quality": 0.3344
     }
    ]
+  },
+  {
+   "at": "2026-12-01T23:25:45+00:00",
+   "run_id": 46767739121,
+   "song": "carl e cool - ducktales (da da da ddd)",
+   "sha256": "adcf76074cd439c51f0fbd4bbd6072ffb77dd7eae240104672262f2f26fd0b06",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "pt-b09f8c27-05d9-4e22-be61-a5d07120d17d",
+     "provider": "peertube",
+     "title": "\" DRIVING AT NIGHT \"  1967 FORD DRIVER'S EDUCATION FILM 95745",
+     "page": "https://peertube.dngr.us/videos/watch/b09f8c27-05d9-4e22-be61-a5d07120d17d",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-01",
+     "motif": "night drive",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4505
+    },
+    {
+     "id": "Bg98LE18ON",
+     "provider": "coverr",
+     "title": "Nissan 300ZX headlights open up",
+     "page": "https://coverr.co/videos/nissan-300zx-headlights-open-up-bg98le18on",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "synthesizer",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4984
+    },
+    {
+     "id": "faWTmnMnrN",
+     "provider": "coverr",
+     "title": "Underground subway station",
+     "page": "https://coverr.co/videos/underground-subway-station-fawtmnmnrn",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "tunnel",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5476
+    },
+    {
+     "id": "2FQl41Kv9c",
+     "provider": "coverr",
+     "title": "Blurry Brooklyn bridge",
+     "page": "https://coverr.co/videos/blurry-brooklyn-bridge-2fql41kv9c",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "brooklyn bridge",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.364
+    },
+    {
+     "id": "nFsTOv1qTq",
+     "provider": "coverr",
+     "title": "A retro car in the rain",
+     "page": "https://coverr.co/videos/a-retro-car-in-the-rain-nfstov1qtq",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "synthesizer",
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.6308
+    },
+    {
+     "id": "YoUDHDkmc1",
+     "provider": "coverr",
+     "title": "Contemplative Evening Walk in the Park with Headphones",
+     "page": "https://coverr.co/videos/contemplative-stroll-in-twilight-park",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-01",
+     "motif": "woman headphones",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7075
+    }
+   ]
   }
  ]
 }
