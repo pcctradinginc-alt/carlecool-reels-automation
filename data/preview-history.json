@@ -1554,6 +1554,33 @@
       "hook_line": "skate till the lights go out",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-01T18:23:07+00:00",
+      "kind": "daily",
+      "run_id": 46711601181,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pl-parade_in_new_york",
+        "pl-Sagaofth1957",
+        "wm-67cdb51ec4dd",
+        "CIJtwLbsrN",
+        "WoXkad1Vq9",
+        "IkaE4J40ag",
+        "2lWr2NJvmy",
+        "GILyJwszFN",
+        "esf4GcZZbn",
+        "gDzKl3egJI",
+        "VTGpBS2gna"
+      ],
+      "sha256": "b4b91f56891d033f6c2eca4854949493907d18c340d36474bb646f680eb7eedc",
+      "style": "lana",
+      "theme": "warm",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_line": "pov: the sample that started it",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
