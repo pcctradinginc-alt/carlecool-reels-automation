@@ -72,6 +72,11 @@ on:
         type: string
         required: false
         default: ''
+      hook:
+        description: 'Hook test (owner, 1 Dec): motion | emotion | music | unusual; empty = balanced rotation'
+        type: string
+        required: false
+        default: ''
 concurrency:
   group: carlecool-daily-reel
   cancel-in-progress: false
@@ -159,6 +164,7 @@ jobs:
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
       CARLECOOL_PIPELINE: ${{ inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
+      CARLECOOL_HOOK: ${{ inputs.hook || '' }}
       # Song pool override without a commit: repo variable CARLECOOL_SONG_POOL=all (see data/song-pool.json)
       CARLECOOL_SONG_POOL: ${{ vars.CARLECOOL_SONG_POOL || '' }}
       CARLECOOL_SEMANTIC: ${{ vars.CARLECOOL_SEMANTIC == 'off' && 'off' || 'on' }}

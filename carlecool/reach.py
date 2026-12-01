@@ -36,6 +36,13 @@ MIN_DRIFT_SHOT = 0.8   # s: shorter shots don't drift (would read as a jerk)
 # life to footage that stands still; moving footage keeps its own camera.
 STATIC_MOTION = 1.5    # look.motion_score (mean grey-level difference, 6 fps): below = static
 HOOK_STRATEGIES = ("motion", "push")  # motion: the liveliest clip opens as it is; push: push-in on a still opener
+# Hook Intelligence (owner, 1 Dec): four openings tested against each other, ONE factor each —
+# only the first shot changes, everything else of the Reel follows the normal rules.
+#   motion  – the liveliest clip opens (picture factor: movement)
+#   emotion – the most emotional clip opens (storytelling emotion score)
+#   music   – the usual opener, but the first cut lands on the first musical accent
+#   unusual – the most striking clip opens (farthest from the rest of the pool)
+HOOK_TESTS = ("motion", "emotion", "music", "unusual")
 
 
 def hook_strategy(run_key: str, strategies=None) -> str:
@@ -43,6 +50,65 @@ def hook_strategy(run_key: str, strategies=None) -> str:
     import hashlib
     pool = tuple(strategies or HOOK_STRATEGIES)
     return pool[int.from_bytes(hashlib.sha256(f"{run_key}|hookstrategy".encode()).digest()[:2], "big") % len(pool)]
+
+
+def hook_test(previews: list[dict], run_key: str, strategies=None) -> str:
+    """Balanced assignment: the least-used opening in the preview history (ties by run)."""
+    import hashlib
+    pool = tuple(s for s in (strategies or HOOK_TESTS) if s in HOOK_TESTS) or HOOK_TESTS
+    used = {s: 0 for s in pool}
+    for p in previews:
+        if p.get("hook_strategy") in used:
+            used[p["hook_strategy"]] += 1
+    low = min(used.values())
+    tied = [s for s in pool if used[s] == low]
+    return tied[int.from_bytes(hashlib.sha256(f"{run_key}|hooktest".encode()).digest()[:2], "big") % len(tied)]
+
+
+def music_entry_cut(intervals: list[float], kicks, downbeats, lo: float = 0.8, hi: float = 2.2) -> list[float]:
+    """First cut on the first musical accent in [lo, hi] s; the second cut stays where it was."""
+    accents = sorted(float(t) for t in list(kicks) + list(downbeats) if lo <= float(t) <= hi)
+    if not accents or len(intervals) < 3:
+        return list(intervals)
+    t = accents[0] - 1 / 24  # one frame early, like every cut
+    second = intervals[0] + intervals[1]
+    out = list(intervals)
+    if t < second - 0.6:
+        out[0], out[1] = round(t, 4), round(second - t, 4)
+    return out
+
+
+def special_opening(strategy: str, pool: list[int], durations: list[float], *, emotion=None,
+                    dna=None, min_seconds: float = 6.0) -> int | None:
+    """Opener for the emotion / unusual tests (None = the normal strongest-opening rule)."""
+    usable = [i for i in pool if i < len(durations) and durations[i] >= min_seconds] or list(pool)
+    if not usable:
+        return None
+    if strategy == "emotion" and emotion:
+        scored = [i for i in usable if i < len(emotion) and emotion[i] is not None]
+        return max(scored, key=lambda i: emotion[i]) if scored else None
+    if strategy == "unusual" and dna:
+        import numpy as np
+        from .shot_analysis import decode_embedding
+        vecs = {}
+        for i, d in enumerate(dna):
+            if d and d.get("embedding"):
+                v = decode_embedding(d["embedding"])
+                vecs[i] = v / (float(np.linalg.norm(v)) or 1.0)
+        cand = [i for i in usable if i in vecs]
+        if len(vecs) < 3 or not cand:
+            return None
+        quality = sorted(float((dna[i] or {}).get("quality") or 0) for i in cand)
+        floor = quality[len(quality) // 2]
+        cand = [i for i in cand if float((dna[i] or {}).get("quality") or 0) >= floor] or cand
+        centre = np.mean(list(vecs.values()), axis=0)
+        return min(cand, key=lambda i: float(vecs[i] @ centre))
+    return None
+
+
+def picture_strategy(strategy: str) -> str:
+    """What the effect planner should do: only the motion test keeps the opener untouched."""
+    return "motion" if strategy == "motion" else "push"
 
 
 def is_static(motion: float | None) -> bool:

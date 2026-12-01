@@ -102,12 +102,16 @@ def place_payoff(shots, index: int | None, scores: list[float | None], durations
                    key=lambda i: -scores[i])
     if not cands:
         return list(shots), None
-    best = cands[0]
     out = list(shots)
-    if out[index].source_index == best:
-        return out, best
-    j = next((k for k, s in enumerate(out) if s.source_index == best and k not in (locked or set())
-              and k not in (0, len(out) - 1)), None)
+    best, j = None, None
+    for cand in cands:  # the best clip may only sit in a locked slot (e.g. the emotion opener)
+        if out[index].source_index == cand:
+            return out, cand
+        j = next((k for k, s in enumerate(out) if s.source_index == cand and k not in (locked or set())
+                  and k not in (0, len(out) - 1)), None)
+        if j is not None:
+            best = cand
+            break
     if j is None:
         return out, None
     a, b = out[index], out[j]

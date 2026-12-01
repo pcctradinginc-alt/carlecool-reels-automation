@@ -92,6 +92,8 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
         new_entry["trend_bucket"] = str(facts["trend_bucket"])  # 70/20/10 rotation
     if facts.get("trend_id"):
         new_entry["trend_id"] = str(facts["trend_id"])
+    if facts.get("hook_strategy"):
+        new_entry["hook_strategy"] = str(facts["hook_strategy"])  # balanced hook test (owner, 1 Dec)
     if facts.get("hook_line"):
         new_entry["hook_line"] = str(facts["hook_line"])[:120]  # text variation (owner, 30 Nov)
     if facts.get("excerpt"):

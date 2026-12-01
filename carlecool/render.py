@@ -282,6 +282,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             print(f"Shots: {len(intervals)} planned, {len(merged)} after merging (only {available - 1} clips)")
             intervals = merged
     from . import look as look_mod
+    # Hook Intelligence (owner, 1 Dec): "music" moves only the first cut onto the first
+    # musical accent (kick / bar) between 0.8 and 2.2 s — the pictures stay as they are.
+    if hook_strategy == "music" and len(intervals) > 2:
+        from .reach import music_entry_cut
+        intervals = music_entry_cut(intervals, getattr(features, "kicks", ()) or (),
+                                    getattr(features, "downbeats", ()) or ())
     # Emotional storytelling (owner, 30 Nov): the payoff slot on the hook / drop, held
     payoff_slot = None
     payoff_info: dict = {}
@@ -304,9 +310,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 early_dims.append(probe_dimensions(path))
             except (RuntimeError, ValueError, subprocess.SubprocessError):
                 early_dims.append((0, 0))
-        opening = look_mod.strongest_opening(
-            [i for i in base if i in opening_pool], motion, early_dims, source_durations,
-            style_fit=opening_fit, prefer_motion=hook_strategy == "motion")
+        pool_open = [i for i in base if i in opening_pool]
+        from .reach import special_opening
+        opening = special_opening(hook_strategy, pool_open, source_durations, emotion=emotion, dna=dna)
+        if opening is None:
+            opening = look_mod.strongest_opening(
+                pool_open, motion, early_dims, source_durations,
+                style_fit=opening_fit, prefer_motion=hook_strategy == "motion")
         if opening is not None:
             base = [opening] + [i for i in base if i != opening]
             no_bookend = set(no_bookend) - {opening}
@@ -450,7 +460,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     if motion is None:
         motion = [look_mod.motion_score(p) for p in videos]
     reach_fx = reach.plan(ref_world, features, starts, [s.duration for s in storyboard], shot_look,
-                          motion=[motion[s.source_index] for s in storyboard], strategy=hook_strategy)
+                          motion=[motion[s.source_index] for s in storyboard],
+                          strategy=reach.picture_strategy(hook_strategy))
     if loop_sealed and len(storyboard) > 1:
         reach_fx[-1].update(zoom=None, flash=0.0)  # loop seam: last frame = first frame
     from . import hooktext

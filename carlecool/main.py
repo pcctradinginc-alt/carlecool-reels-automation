@@ -715,8 +715,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                 lines=themes.lines(style_name, style_variant, theme) if theme else None)
     print(f"Text hook: {hook_line!r}" if hook_line else "Text hook: none (A/B test)")
     from . import reach
+    # Hook Intelligence (owner, 1 Dec): balanced test of four openings, one factor each
     hook_strategy = ("push" if classic_pipeline()
-                     else reach.hook_strategy(edition, (directors.get(director) or {}).get("hook_strategies")))
+                     else os.getenv("CARLECOOL_HOOK", "").strip().lower() if os.getenv("CARLECOOL_HOOK", "").strip().lower() in reach.HOOK_TESTS
+                     else reach.hook_test(previews, edition))
     print(f"Hook strategy: {hook_strategy}")
     # Viral Intelligence (owner, 28 Nov): trend scout, not a director. Shadow mode by default:
     # the decision is recorded and shown in the mail; only CARLECOOL_TREND_MODE=active applies
@@ -935,7 +937,8 @@ def render_trend_variant(trend_decision: dict, render_variant, out: Path, output
         from .trend_compatibility import safe_grade, safe_look
         from .trend_compatibility import pick_text
         details = render_variant(0, target, hook_text=pick_text(chosen["adaptation"]["text"], previews, run_key),
-                                 hook_strategy=edit.get("hook_strategy"),
+                                 # B keeps A's opening: the hook test changes ONE factor only
+                                 hook_strategy=None,
                                  cut_density=0.5 if edit.get("pace") == "fast" else 1.0,
                                  grain_extra=int(edit.get("grain_boost") or 0),
                                  look_extra=safe_look(edit.get("look")), grade_extra=safe_grade(edit.get("grade")))
