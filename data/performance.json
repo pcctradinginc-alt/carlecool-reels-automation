@@ -611,6 +611,45 @@
             }
           },
           "valid": true
+        },
+        "d7": {
+          "fetched": "2026-12-01T05:19:19+00:00",
+          "age_hours": 177.6,
+          "platforms": {
+            "instagram": {
+              "views": 121.0,
+              "impressions": 121.0,
+              "reach": 108.0,
+              "likes": 3.0,
+              "comments": 0.0,
+              "shares": 0.0,
+              "saves": 1.0,
+              "reposts": 0.0,
+              "igReelsAvgWatchTime": 4004.0,
+              "completionRate": 0.0,
+              "replays": 0.0,
+              "videoDurationSeconds": 12.0,
+              "engagementRate": 3.31,
+              "url": "https://www.instagram.com/reel/DgGKU-Pig1x/"
+            },
+            "tiktok": {
+              "views": 224.0,
+              "impressions": 0.0,
+              "reach": 213.0,
+              "likes": 2.0,
+              "comments": 0.0,
+              "shares": 0.0,
+              "saves": 1.0,
+              "reposts": 0.0,
+              "igReelsAvgWatchTime": 2370.0,
+              "completionRate": 0.0328,
+              "replays": 0.0,
+              "videoDurationSeconds": 12.63,
+              "engagementRate": 1.41,
+              "url": "https://www.tiktok.com/@carl_e_cool/video/7711455347243781408?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+            }
+          },
+          "valid": true
         }
       }
     },
@@ -1319,6 +1358,29 @@
             }
           },
           "valid": true
+        },
+        "d2": {
+          "fetched": "2026-12-01T05:19:19+00:00",
+          "age_hours": 66.4,
+          "platforms": {
+            "tiktok": {
+              "views": 195.0,
+              "impressions": 0.0,
+              "reach": 195.0,
+              "likes": 3.0,
+              "comments": 0.0,
+              "shares": 0.0,
+              "saves": 0.0,
+              "reposts": 0.0,
+              "igReelsAvgWatchTime": 2260.0,
+              "completionRate": 0.0046,
+              "replays": 0.0,
+              "videoDurationSeconds": 20.054,
+              "engagementRate": 1.54,
+              "url": "https://www.tiktok.com/@carl_e_cool/video/7713174841800576295?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+            }
+          },
+          "valid": false
         }
       }
     },
@@ -1393,6 +1455,29 @@
             }
           },
           "valid": true
+        },
+        "d2": {
+          "fetched": "2026-12-01T05:19:20+00:00",
+          "age_hours": 64.2,
+          "platforms": {
+            "tiktok": {
+              "views": 220.0,
+              "impressions": 0.0,
+              "reach": 212.0,
+              "likes": 7.0,
+              "comments": 0.0,
+              "shares": 1.0,
+              "saves": 0.0,
+              "reposts": 0.0,
+              "igReelsAvgWatchTime": 1770.0,
+              "completionRate": 0.0,
+              "replays": 0.0,
+              "videoDurationSeconds": 20.054,
+              "engagementRate": 3.77,
+              "url": "https://www.tiktok.com/@carl_e_cool/video/7713208567112731943?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+            }
+          },
+          "valid": false
         }
       }
     },
@@ -1469,6 +1554,29 @@
             }
           },
           "valid": true
+        },
+        "d2": {
+          "fetched": "2026-12-01T05:19:20+00:00",
+          "age_hours": 61.1,
+          "platforms": {
+            "tiktok": {
+              "views": 190.0,
+              "impressions": 0.0,
+              "reach": 190.0,
+              "likes": 1.0,
+              "comments": 0.0,
+              "shares": 0.0,
+              "saves": 0.0,
+              "reposts": 0.0,
+              "igReelsAvgWatchTime": 2310.0,
+              "completionRate": 0.0192,
+              "replays": 0.0,
+              "videoDurationSeconds": 20.8,
+              "engagementRate": 0.53,
+              "url": "https://www.tiktok.com/@carl_e_cool/video/7713255852869733671?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+            }
+          },
+          "valid": false
         }
       }
     },
@@ -1544,6 +1652,29 @@
             }
           },
           "valid": true
+        },
+        "d2": {
+          "fetched": "2026-12-01T05:19:21+00:00",
+          "age_hours": 61.0,
+          "platforms": {
+            "tiktok": {
+              "views": 220.0,
+              "impressions": 0.0,
+              "reach": 214.0,
+              "likes": 0.0,
+              "comments": 0.0,
+              "shares": 0.0,
+              "saves": 0.0,
+              "reposts": 0.0,
+              "igReelsAvgWatchTime": 1560.0,
+              "completionRate": 0.0041,
+              "replays": 0.0,
+              "videoDurationSeconds": 15.595,
+              "engagementRate": 0.0,
+              "url": "https://www.tiktok.com/@carl_e_cool/video/7713257215368416551?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+            }
+          },
+          "valid": false
         }
       }
     },
@@ -1612,6 +1743,14 @@
             "tiktok": {}
           },
           "valid": true
+        },
+        "d2": {
+          "fetched": "2026-12-01T05:19:21+00:00",
+          "age_hours": 56.3,
+          "platforms": {
+            "tiktok": {}
+          },
+          "valid": true
         }
       }
     },
@@ -1672,7 +1811,31 @@
         "trend_variant": "B",
         "variant": "night"
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "d1": {
+          "fetched": "2026-12-01T05:19:21+00:00",
+          "age_hours": 38.8,
+          "platforms": {
+            "tiktok": {
+              "views": 219.0,
+              "impressions": 0.0,
+              "reach": 214.0,
+              "likes": 1.0,
+              "comments": 0.0,
+              "shares": 0.0,
+              "saves": 0.0,
+              "reposts": 0.0,
+              "igReelsAvgWatchTime": 1510.0,
+              "completionRate": 0.0042,
+              "replays": 0.0,
+              "videoDurationSeconds": 15.595,
+              "engagementRate": 0.47,
+              "url": "https://www.tiktok.com/@carl_e_cool/video/7713600827885194535?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+            }
+          },
+          "valid": false
+        }
+      }
     },
     "6b0c45ef13f80100cf24049f": {
       "track_id": "2437525044",
@@ -1734,10 +1897,276 @@
         "trend_variant": "B",
         "variant": null
       },
+      "checkpoints": {
+        "d1": {
+          "fetched": "2026-12-01T05:19:22+00:00",
+          "age_hours": 37.8,
+          "platforms": {
+            "tiktok": {
+              "views": 207.0,
+              "impressions": 0.0,
+              "reach": 204.0,
+              "likes": 2.0,
+              "comments": 0.0,
+              "shares": 0.0,
+              "saves": 0.0,
+              "reposts": 0.0,
+              "igReelsAvgWatchTime": 2180.0,
+              "completionRate": 0.0127,
+              "replays": 0.0,
+              "videoDurationSeconds": 28.959,
+              "engagementRate": 0.98,
+              "url": "https://www.tiktok.com/@carl_e_cool/video/7713617247251467559?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+            }
+          },
+          "valid": false
+        }
+      }
+    },
+    "6b0d676062998356538c73d1": {
+      "track_id": "2437525062",
+      "at": "2026-11-30T12:08:59.775523+00:00",
+      "target": "tiktok",
+      "facts": {
+        "archival": 0,
+        "bpm": 86.1,
+        "coherence": 0.4545,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.882,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "start",
+        "excerpt_start": 2.55,
+        "first_shot_s": 1.33,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: 2 am, one more take",
+        "hook_strategy": "push",
+        "length_bucket": "long",
+        "length_s": 22.29,
+        "library_clips": 0,
+        "loop_sealed": true,
+        "opening_clip": "fDrV9WMXdA",
+        "opening_motif": "mixing console",
+        "opening_source": "coverr",
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "gear",
+          "woman"
+        ],
+        "scenes": 6,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": true,
+        "theme": "studio",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 89.5,
+        "trend_variant": "B",
+        "variant": "night"
+      },
+      "checkpoints": {}
+    },
+    "6b0dcf05c56e6b17e57004be": {
+      "track_id": "2437525053",
+      "at": "2026-11-30T19:31:12.513182+00:00",
+      "target": "tiktok",
+      "facts": {
+        "archival": 3,
+        "bpm": 123.0,
+        "coherence": 0.435,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.748,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 158.92,
+        "first_shot_s": 0.88,
+        "hashtags": [
+          "#carlecool",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive",
+          "#vinyl"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: the summer you never really left",
+        "hook_strategy": "push",
+        "length_bucket": "long",
+        "length_s": 23.41,
+        "library_clips": 4,
+        "loop_sealed": true,
+        "opening_clip": "6Ip8FMxbbh",
+        "opening_motif": "leather jacket",
+        "opening_source": "coverr",
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "flag",
+          "friends",
+          "gear",
+          "woman"
+        ],
+        "scenes": 17,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "warm",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 72.8,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "checkpoints": {}
+    },
+    "6b0dd3fa5778d6aa0485fbdb": {
+      "track_id": "2437525041",
+      "at": "2026-11-30T19:52:22.961737+00:00",
+      "target": "tiktok",
+      "facts": {
+        "archival": 4,
+        "bpm": 123.0,
+        "coherence": 0.4665,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.887,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 17.6,
+        "first_shot_s": 0.92,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: the summer you never really left",
+        "hook_strategy": "push",
+        "length_bucket": "long",
+        "length_s": 23.41,
+        "library_clips": 4,
+        "loop_sealed": true,
+        "opening_clip": "x8sZ7PA3DS",
+        "opening_motif": "friends hugging",
+        "opening_source": "coverr",
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "car",
+          "flag",
+          "friends",
+          "woman"
+        ],
+        "scenes": 21,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "warm",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 64.3,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "checkpoints": {}
+    },
+    "6b0de7caaa47cbe145359345": {
+      "track_id": "2437525050",
+      "at": "2026-11-30T21:16:54.208895+00:00",
+      "target": "tiktok",
+      "facts": {
+        "archival": 4,
+        "bpm": 92.3,
+        "coherence": 0.5195,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.908,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "hook",
+        "excerpt_start": 104.81,
+        "first_shot_s": 1.21,
+        "hashtags": [
+          "#carlecool",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pressed to vinyl, played to death",
+        "hook_strategy": "motion",
+        "length_bucket": "long",
+        "length_s": 20.8,
+        "library_clips": 1,
+        "loop_sealed": true,
+        "opening_clip": "pg9EfqvVl1",
+        "opening_motif": "picnic friends",
+        "opening_source": "coverr",
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": false,
+        "roles": [
+          "car",
+          "woman"
+        ],
+        "scenes": 12,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "warm",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 68.5,
+        "trend_variant": "B",
+        "variant": null
+      },
       "checkpoints": {}
     }
   },
-  "updated": "2026-11-29T21:58:40+00:00",
+  "updated": "2026-12-01T05:19:22+00:00",
   "migrations": [
     {
       "at": "2026-11-27T23:04:28+00:00",
@@ -1761,6 +2190,20 @@
         "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
         "6b0183de64bcc19e79622762: d2 invalid (age 62.2 h)",
         "6b0497b5fb25be015e55e8a3: d1 invalid (age 51.7 h)"
+      ]
+    },
+    {
+      "at": "2026-12-01T05:19:22+00:00",
+      "checkpoint_fix": [
+        "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
+        "6b0183de64bcc19e79622762: d2 invalid (age 62.2 h)",
+        "6b0497b5fb25be015e55e8a3: d1 invalid (age 51.7 h)",
+        "6b0ab395c21cd7a8a4e1a28b: d2 invalid (age 66.4 h)",
+        "6b0ad24493f9d536ae63e81c: d2 invalid (age 64.2 h)",
+        "6b0afd403c0400ed206c18db: d2 invalid (age 61.1 h)",
+        "6b0afe80c4fad7ded057231a: d2 invalid (age 61.0 h)",
+        "6b0c3704e84b4bf12fc448de: d1 invalid (age 38.8 h)",
+        "6b0c45ef13f80100cf24049f: d1 invalid (age 37.8 h)"
       ]
     }
   ]
