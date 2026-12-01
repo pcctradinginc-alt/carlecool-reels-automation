@@ -1581,6 +1581,32 @@
       "hook_line": "pov: the sample that started it",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-01T19:37:32+00:00",
+      "kind": "daily",
+      "run_id": 46715803142,
+      "track_id": "2437525038",
+      "video_ids": [
+        "pl-castaoca_000162",
+        "pl-6393_HM_Can_10890_San_Francisco_01_08_09_00",
+        "pl-car_000034",
+        "6Q8bIYrdBr",
+        "pl-cahuca_000018",
+        "dvids-648304",
+        "1XqzHUOHf3",
+        "wm-4866c25209dd",
+        "ZfFVO0xiiO",
+        "brg6rl3lXS"
+      ],
+      "sha256": "08d10a40062b9a80c94ac3181964f58c41535bca0a7f867ff68b785bb69e7208",
+      "style": "lana",
+      "theme": "warm",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_line": "pov: the summer you never really left",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
