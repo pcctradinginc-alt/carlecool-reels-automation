@@ -68,3 +68,13 @@ def test_warm_theme_searches_emotional_homecomings_first():
     assert q[0] == "emotional homecomings"
     assert dvids.title_ok("Emotional homecoming at Fort Hood",
                           allow=themes.THEMES["lana"]["warm"]["archive_allow"])
+
+
+def test_budget_end_is_not_reported_as_usage_rights(monkeypatch, tmp_path, capsys):
+    """1 Dec: when the 10 calls ran out, good clips were logged as 'usage rights'."""
+    monkeypatch.setenv("DVIDS_API_KEY", "key-x")
+    monkeypatch.setattr(dvids, "CALLS", dvids.MAX_CALLS)
+    assert dvids.fetch_dvids(["homecoming"], set(), tmp_path, session=object()) == []
+    out = capsys.readouterr().out
+    assert "budget" in out and "usage rights" not in out
+    assert dvids.MAX_CALLS >= 30
