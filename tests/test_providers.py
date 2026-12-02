@@ -104,3 +104,17 @@ def test_plan_reports_what_is_left():
     data = {"coverr": {"events": [{"at": (now - timedelta(minutes=3)).isoformat(), "requests": 22}]}}
     plan = providers.coverr_plan(data, now)
     assert plan["action"] in ("wait", "skip") and plan["remaining"] == 18
+
+
+def test_first_attempt_leaves_a_reserve_for_the_retry(monkeypatch):
+    """2 Dec (run 46934533504): the first attempt used 22 of 29; retries had 7 left."""
+    from carlecool import main, video
+    monkeypatch.delenv("CARLECOOL_COVERR_MAX_WAIT_S", raising=False)
+    monkeypatch.setattr(providers, "coverr_plan", lambda: {"action": "go", "budget": 27, "wait_s": 0, "reason": "t"})
+    monkeypatch.setattr(video, "COVERR_MAX_REQUESTS", 40)
+    main.apply_coverr_plan(sleep=lambda s: None)
+    assert video.COVERR_MAX_REQUESTS == 17
+    monkeypatch.setattr(providers, "coverr_plan", lambda: {"action": "go", "budget": 20, "wait_s": 0, "reason": "t"})
+    monkeypatch.setattr(video, "COVERR_MAX_REQUESTS", 40)
+    main.apply_coverr_plan(sleep=lambda s: None)
+    assert video.COVERR_MAX_REQUESTS == 20        # too little for a reserve: the first attempt gets all

@@ -448,9 +448,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         selected.append(video)
         paths.append(Path(video.path))
         library_ids.add(video.id)
-    if library_ids:
-        print(f"Footage library: {len(library_ids)} proven clips "
-              f"({len(footage_library.get('clips', {}))} catalogued)")
+    # 2 Dec: the library gave no clip although 213 are catalogued — say why every run
+    mine = [cid for cid, e in (footage_library.get("clips") or {}).items() if e.get("director") == directors.current()]
+    with_file = sum(1 for cid in mine if library.file_for(cid).is_file())
+    print(f"Footage library: {len(library_ids)} proven clips used; {len(mine)} catalogued for "
+          f"{directors.current()}, {with_file} with a file in the cache "
+          f"({len(footage_library.get('clips', {}))} catalogued in all)")
     candidates = [v for v in candidates if v.id not in library_ids]
     for video in candidates:
         if len(paths) >= stock_limit:
@@ -1007,6 +1010,8 @@ def write_trend_variant(metadata_a: dict, pair: dict, selected: list) -> Path:
     return path
 
 
+RETRY_RESERVE = 10    # Coverr requests the first attempt leaves for a theme / director retry
+MIN_FIRST = 15        # ... but only when the first attempt still gets at least this many
 RETRY_MIN_COVERR = 8  # a theme / director retry still searches Coverr with at least this many requests
 
 
@@ -1036,7 +1041,12 @@ def apply_coverr_plan(sleep=None) -> dict:
     if plan["action"] == "skip":
         video_mod.COVERR_BLOCK["status"] = 429  # alternatives only; the quality gate decides
     else:
-        video_mod.COVERR_MAX_REQUESTS = max(1, min(video_mod.COVERR_MAX_REQUESTS, plan["budget"]))
+        budget = plan["budget"]
+        if not cap and plan["action"] == "go" and budget > RETRY_RESERVE + MIN_FIRST:
+            # 2 Dec (run 46934533504): the first attempt used 22 of 29 requests, both retries
+            # were left with 7 (< 8) and the run failed. The first attempt keeps a reserve.
+            budget -= RETRY_RESERVE
+        video_mod.COVERR_MAX_REQUESTS = max(1, min(video_mod.COVERR_MAX_REQUESTS, budget))
     return plan
 
 
