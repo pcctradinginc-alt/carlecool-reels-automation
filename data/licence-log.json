@@ -5605,6 +5605,137 @@
      "quality": 0.7075
     }
    ]
+  },
+  {
+   "at": "2026-12-02T06:03:53+00:00",
+   "run_id": 46820765325,
+   "song": "carl e cool - nastro azzuro",
+   "sha256": "d3e18c5f5940260dadee23f9f12484e83cb77154380151aab441006a16f6e50e",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "PsT3MK42MI",
+     "provider": "coverr",
+     "title": "Basketball court in Auckland, New Zealand ",
+     "page": "https://coverr.co/videos/basketball-court-in-auckland-new-zealand-pst3mk42mi",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "basketball",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5864
+    },
+    {
+     "id": "WBHvMStUUf",
+     "provider": "coverr",
+     "title": "The streets at sunset ",
+     "page": "https://coverr.co/videos/the-streets-at-sunset-wbhvmstuuf",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "street lamp",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6363
+    },
+    {
+     "id": "pt-2e91b6b0-abae-4c48-a8fa-eff1a6dbbc42",
+     "provider": "peertube",
+     "title": "\" HARLEM AFTER MIDNIGHT \"  1947 JAZZ VOCALIST BILLY ECKSTINE   AFRICAN AMERICAN BIG BAND XD13524",
+     "page": "https://peertube.dngr.us/videos/watch/2e91b6b0-abae-4c48-a8fa-eff1a6dbbc42",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-02",
+     "motif": "harlem",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4542
+    },
+    {
+     "id": "7u3mjNQOSH",
+     "provider": "coverr",
+     "title": "Blue subway departing ",
+     "page": "https://coverr.co/videos/blue-subway-departing-7u3mjnqosh",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "tunnel",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3967
+    },
+    {
+     "id": "j9ZtGgPrC6",
+     "provider": "coverr",
+     "title": "United States flag in the sky ",
+     "page": "https://coverr.co/videos/united-states-flag-in-the-sky",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "american flag",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6947
+    },
+    {
+     "id": "DDpKqn2rWl",
+     "provider": "coverr",
+     "title": "Woman Crossing the Street During a Contemplative Evening Stroll",
+     "page": "https://coverr.co/videos/contemplative-evening-stroll",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "woman street night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.525
+    },
+    {
+     "id": "UhS3ZlR42g",
+     "provider": "coverr",
+     "title": "Silver Porsche on a Rainy, Winding Forest Road — Scenic Drive",
+     "page": "https://coverr.co/videos/silver-porsche-on-a-rainy-winding-forest-road-scenic-drive",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "porsche",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4232
+    },
+    {
+     "id": "KK342MfQEX",
+     "provider": "coverr",
+     "title": "Moving car on an empty road",
+     "page": "https://coverr.co/videos/moving-car-on-an-empty-road-kk342mfqex",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "driving night",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6809
+    }
+   ]
   }
  ]
 }
