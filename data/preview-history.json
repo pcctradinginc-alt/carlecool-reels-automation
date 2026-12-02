@@ -1683,6 +1683,29 @@
       "hook_line": "pov: brooklyn, 1996, the block is quiet",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-02T18:58:33+00:00",
+      "kind": "daily",
+      "run_id": 46941648260,
+      "track_id": "2437525047",
+      "video_ids": [
+        "W2AUwG77j0",
+        "YGh2RJZLtq",
+        "hi5d328a8z",
+        "F9C1KBdRWo",
+        "EiqlUXqlxT",
+        "T1usAjw76V"
+      ],
+      "sha256": "932a3dd8358afcdcfea47caf408aa5d65a22728b4250b554651a2410312cab5c",
+      "style": "night",
+      "theme": "skate",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "motion",
+      "hook_line": "the city was our playground",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
