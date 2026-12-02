@@ -180,6 +180,7 @@ def main() -> int:
         build()
     except Exception as exc:  # bookkeeping job: never fail loudly
         print("Library build failed:", type(exc).__name__, exc)
+        return 1
     return 0
 
 

@@ -128,19 +128,19 @@ def main() -> int:
             remote = json.loads(_contents_bytes(item).decode("utf-8"))
             PATH.write_text(json.dumps(merge(remote, load()), indent=1) + "\n", encoding="utf-8")
         except Exception as exc:  # 404 / network: commit this run's file as it is
-            print("Provider usage: no merge with main:", type(exc).__name__)
+            print("ERROR: provider usage cannot safely merge:", type(exc).__name__)
+            return 1
         commit_json(PATH, "providers: record Coverr usage of this run [skip ci]")
         print("Provider usage recorded")
     except Exception as exc:  # never fail the run for bookkeeping
-        print("Warning: provider usage not stored:", type(exc).__name__)
+        print("ERROR: provider usage not stored:", type(exc).__name__)
+        return 1
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
-
 
 
 def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
     from .review import contents_bytes
     return contents_bytes(item, **kw)
+
+if __name__ == "__main__":
+    raise SystemExit(main())

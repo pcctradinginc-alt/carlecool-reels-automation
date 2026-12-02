@@ -47,7 +47,7 @@ def test_library_never_commits_a_smaller_catalogue(monkeypatch, tmp_path):
     def boom(*a, **k):
         raise RuntimeError("unreadable")
     monkeypatch.setattr(review, "github_request", boom)
-    assert library.main() == 0 and commits == []                                    # unreadable → no commit
+    assert library.main() == 1 and commits == []                                    # unreadable → no commit
     monkeypatch.setattr(review, "github_request", lambda *a, **k: {
         "content": base64.b64encode(json.dumps({"clips": {"a": {}, "b": {}}}).encode()).decode(),
         "encoding": "base64", "size": 10})

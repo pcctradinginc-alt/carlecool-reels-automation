@@ -135,11 +135,9 @@ def main(argv: list[str]) -> int:
     return 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main(sys.argv))
-
-
-
 def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
     from .review import contents_bytes
     return contents_bytes(item, **kw)
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

@@ -504,8 +504,8 @@ def main() -> int:
     try:
         added = collect(state, data)
     except AnalyticsUnavailable as exc:
-        print(f"Performance collection skipped: {exc}")
-        return 0
+        print(f"Performance collection unavailable: {exc}")
+        return 1
     fixed = normalize_checkpoints(data)
     if fixed:
         print(f"Checkpoint fix: {len(fixed)} snapshots relabelled or marked invalid")
@@ -525,15 +525,14 @@ def main() -> int:
             calibration.PATH.write_text(json.dumps(cal, indent=1) + "\n", encoding="utf-8")
             commit_json(calibration.PATH, f"calibration: critic {cal['status']} [skip ci]")
         except Exception as exc:
-            print("Decisions not refreshed:", type(exc).__name__)
+            print("ERROR: decisions or calibration not refreshed:", type(exc).__name__)
+            return 1
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
-
 
 
 def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
     from .review import contents_bytes
     return contents_bytes(item, **kw)
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -103,41 +103,62 @@ def to_video(entry: dict):
 
 
 def candidates(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
-               limit: int) -> list:
+               limit: int, diagnostics: dict | None = None) -> list:
     """Best library clips for this Reel (file present, not excluded, not blocked / discarded)."""
+    from collections import Counter
+    counts = Counter(total=len(data.get("clips") or {}))
+    def finish(result):
+        counts["selected"] = len(result)
+        if diagnostics is not None:
+            diagnostics.update(counts)
+        print("Library filters: " + json.dumps(dict(counts), sort_keys=True))
+        return result
     if not enabled() or limit <= 0:
-        return []
+        counts["disabled_or_zero_limit"] = counts["total"]
+        return finish([])
     from .stylegate import blocked_words, flag_mismatch
     from . import decisions
-    clip_scores, _ = decisions.scores()
+    clip_scores, motif_scores = decisions.scores()
     pool = []
     for cid, e in (data.get("clips") or {}).items():
-        if cid in exclude or e.get("director") != director or not file_for(cid).is_file():
+        if e.get("director") != director:
+            counts["other_director"] += 1
             continue
-        if clip_scores.get(cid, 0) < 0:
-            continue  # shown in a discarded Reel
+        if cid in exclude:
+            counts["recent_or_history"] += 1
+            continue
+        if not file_for(cid).is_file():
+            counts["missing_cache"] += 1
+            continue
         video = to_video(dict(e, id=cid))
-        if blocked_words(video) or flag_mismatch(video):
+        if blocked_words(video):
+            counts["blocked_content"] += 1
+            continue
+        if flag_mismatch(video):
+            counts["flag_mismatch"] += 1
             continue
         dna = e.get("dna") or {}
         score = float(dna.get("ref_score") or 0) + 0.5 * float(dna.get("quality") or 0)
         score += 0.05 if theme and e.get("theme") == theme else 0.0
-        score += 0.03 * max(0, clip_scores.get(cid, 0))  # published before
+        score += decisions.adjustment(video, clip_scores, motif_scores)
+        if clip_scores.get(cid, 0) < 0:
+            counts["negative_feedback_ranked_not_banned"] += 1
         series = [x for x in (data.get("clips") or {}).values()
                   if e.get("creator_name") and x.get("creator_name") == e.get("creator_name")]
-        score += 0.02 * min(3, len(series) - 1)  # Phase 2: clips of the same producer / series fit together
+        score += 0.02 * max(0, min(3, len(series) - 1))  # Phase 2: clips of the same producer / series fit together
         pool.append((score, video))
     pool.sort(key=lambda x: -x[0])
     # one clip per search motif first (variety), then the rest by score
-    chosen, motifs = [], set()
+    counts["eligible"] = len(pool)
+    chosen, motifs, deferred = [], set(), []
     for score, v in pool:
-        if len(chosen) >= limit:
-            break
         if v.query and v.query in motifs:
+            deferred.append(v)
+            counts["motif_deferred"] += 1
             continue
         chosen.append(v)
         motifs.add(v.query)
-    return chosen
+    return finish((chosen + deferred)[:limit])
 
 
 def prune(data: dict) -> int:
@@ -182,24 +203,23 @@ def main() -> int:
             # 1 Dec: an unreadable remote catalogue was treated as empty and main was
             # overwritten with this run's clips only (198 → 7). Never again: no commit.
             print("Library: main catalogue unreadable, nothing committed:", type(exc).__name__)
-            return 0
+            return 1
         merged = merge(remote, data)
         if len(merged.get("clips", {})) < len((remote or {}).get("clips", {})):
             print("Library: merge would shrink the catalogue, nothing committed")
-            return 0
+            return 1
         save(merged)
         commit_json(PATH, "library: catalogue clips of this run [skip ci]")
         print(f"Library recorded: {len(load().get('clips', {}))} clips catalogued")
     except Exception as exc:  # never fail the run for bookkeeping
-        print("Warning: library not stored:", type(exc).__name__)
+        print("ERROR: library not stored:", type(exc).__name__)
+        return 1
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
-
 
 
 def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
     from .review import contents_bytes
     return contents_bytes(item, **kw)
+
+if __name__ == "__main__":
+    raise SystemExit(main())
