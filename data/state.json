@@ -1712,7 +1712,11 @@
     "at": "2026-12-02T06:34:33.468496+00:00",
     "issue_number": 164,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b0fbbfdd889df92dc060cbd",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
