@@ -1704,20 +1704,85 @@
         "trend_variant": "B",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525041",
+      "at": "2026-12-02T06:34:33.468496+00:00",
+      "video_ids": [
+        "PsT3MK42MI",
+        "WBHvMStUUf",
+        "pt-2e91b6b0-abae-4c48-a8fa-eff1a6dbbc42",
+        "7u3mjNQOSH",
+        "j9ZtGgPrC6",
+        "DDpKqn2rWl",
+        "UhS3ZlR42g",
+        "KK342MfQEX"
+      ],
+      "sha256": "d3e18c5f5940260dadee23f9f12484e83cb77154380151aab441006a16f6e50e",
+      "approval_issue": 164,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b0fbbfdd889df92dc060cbd",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 123.0,
+        "coherence": 0.4517,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.881,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "start",
+        "excerpt_start": 0.07,
+        "first_shot_s": 0.92,
+        "hashtags": [
+          "#carlecool",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: brooklyn, 1996, the block is quiet",
+        "hook_strategy": "unusual",
+        "length_bucket": "short",
+        "length_s": 15.6,
+        "library_clips": 1,
+        "loop_sealed": true,
+        "opening_clip": "PsT3MK42MI",
+        "opening_motif": "basketball",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": 3,
+          "score": 0.2063,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 6,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": true,
+        "theme": "projects",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525041",
-    "sha256": "d3e18c5f5940260dadee23f9f12484e83cb77154380151aab441006a16f6e50e",
-    "at": "2026-12-02T06:34:33.468496+00:00",
-    "issue_number": 164,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b0fbbfdd889df92dc060cbd",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
