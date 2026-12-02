@@ -80,6 +80,9 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     # Provider search can rediscover an evicted ID. It must pass all current gates again.
     known = catalogued - inventory["missing_ids"]
     print("Library inventory:", {k: v for k, v in inventory.items() if k != "missing_ids"})
+    if len(catalogued) >= library.CATALOG_TARGET and not inventory["missing_ids"]:
+        return {"added": 0, "restored": 0, "catalogued": len(catalogued), "resident": len(known),
+                "target": library.CATALOG_TARGET, "status": "target_reached"}
     added = 0
     report = {"director": director, "theme": theme, "added": 0, "coverr_requests": 0, "nara_calls": 0}
     clip = load_clip() if semantic_enabled() else None

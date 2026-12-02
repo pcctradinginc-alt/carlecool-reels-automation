@@ -264,7 +264,7 @@ def observations(data: dict) -> list[dict]:
                 continue
             parts = components(metrics)
             if parts is not None:
-                rows.append({"post": post_id, "platform": platform, "parts": parts,
+                rows.append({"post": post_id, "track_id": entry.get("track_id"), "platform": platform, "parts": parts,
                              "score": post_score(metrics), "facts": entry.get("facts") or {}})
     for platform in {r["platform"] for r in rows}:
         mine = [r for r in rows if r["platform"] == platform]
@@ -286,9 +286,17 @@ def observations(data: dict) -> list[dict]:
 
 
 def _compare(rows, predicate) -> dict | None:
-    yes = [r["relative"] for r in rows if predicate(r["facts"]) is True]
-    no = [r["relative"] for r in rows if predicate(r["facts"]) is False]
-    result = {"n_yes": len(yes), "n_no": len(no)}
+    yes_rows = [r for r in rows if predicate(r["facts"]) is True]
+    no_rows = [r for r in rows if predicate(r["facts"]) is False]
+    # Collapse repeated releases of the same song to avoid pseudo-replication.
+    def per_track(group):
+        clusters = {}
+        for i, row in enumerate(group):
+            key = ("track", str(row["track_id"])) if row.get("track_id") else ("post", str(row.get("post", i)))
+            clusters.setdefault(key, []).append(row["relative"])
+        return [statistics.median(v) for v in clusters.values()]
+    yes, no = per_track(yes_rows), per_track(no_rows)
+    result = {"n_yes": len(yes), "n_no": len(no), "posts_yes": len(yes_rows), "posts_no": len(no_rows)}
     if len(yes) < MIN_POSTS or len(no) < MIN_POSTS:
         return dict(result, decided=False)
     import random

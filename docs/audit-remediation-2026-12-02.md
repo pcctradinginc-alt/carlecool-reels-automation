@@ -8,3 +8,7 @@ Baseline: issue #73 (sleepwell, Lana/Hamptons, 15.6 s). This is a fixed owner pr
 - Blind comparisons use identical input hashes and independent A/B assignment. Record ratings before revealing the key; test multiple songs and both directors. No superiority is claimed until rated.
 - Bootstrap intervals with a multiple-comparison correction are descriptive associations, not causal evidence. Do not equate publication with artistic quality.
 - Human storytelling remains experimental; temporal event classification and personal/privacy rights require validation. Optional unproven components should be disabled through existing switches rather than deleted without ablation evidence.
+
+## Experimental controls
+
+`CARLECOOL_HUMAN_ARC=on` enables same-clip setup/payoff edge scoring; unknown or staged-looking results are not considered. It is an opt-in experimental heuristic and does not establish a real story or authenticity. Automatic critic re-edits default off; `CARLECOOL_EXPERIMENTAL_REEDIT=on` restores at most two retries. The final technical gate remains mandatory. Analytics collapse repeated tracks before estimating uncertainty. Missing track IDs are still treated as distinct posts, so observational results must remain provisional.

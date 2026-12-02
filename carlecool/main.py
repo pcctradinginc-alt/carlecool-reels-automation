@@ -804,8 +804,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     emotion = None
     if story_cfg["prompts"] and not classic_pipeline() and any(shot_dna):
         from .semantic import load_clip, semantic_enabled
-        emotion = storytelling.emotion_scores(shot_dna, load_clip() if semantic_enabled() else None,
-                                              story_cfg["prompts"])
+        semantic_model = load_clip() if semantic_enabled() else None
+        if os.getenv("CARLECOOL_HUMAN_ARC", "off").lower() in ("on", "true", "1"):
+            emotion = storytelling.arc_scores(shot_dna, semantic_model, story_cfg["prompts"])
+            print("Human arc experimental: temporal candidates", sum(e is not None for e in emotion))
+        else:
+            emotion = storytelling.emotion_scores(shot_dna, semantic_model, story_cfg["prompts"])
+        emotion = [None if i in left_out else score for i, score in enumerate(emotion)]
         if any(e is not None for e in emotion):
             top = max((i for i, e in enumerate(emotion) if e is not None), key=lambda i: emotion[i])
             print(f"Emotional payoff candidate: {selected[top].id} '{selected[top].title[:50]}' ({emotion[top]})")
@@ -835,7 +840,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         print(f"Visual critic: {verdict['score']} {verdict['issues'] or 'no issues'}")
         # Phase 4: at most TWO re-edits (next storyboards); the best verdict wins.
         rounds = 0
-        while verdict["retry"] and rounds < min(2, len(details.get("storyboards") or []) - 1):
+        reedit_cap = 2 if os.getenv("CARLECOOL_EXPERIMENTAL_REEDIT", "off").lower() in ("on", "true", "1") else 0
+        while verdict["retry"] and rounds < min(reedit_cap, len(details.get("storyboards") or []) - 1):
             rounds += 1
             best = out.with_name("best_edit.mp4")
             os.replace(out, best)

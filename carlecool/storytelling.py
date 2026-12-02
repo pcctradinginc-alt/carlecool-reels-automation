@@ -55,6 +55,33 @@ def emotion_scores(dna: list[dict | None], clip, prompts) -> list[float | None]:
         return [None] * len(dna)
 
 
+# Same-clip temporal cues; deliberately not an event-recognition claim.
+ANTICIPATION = ("a person waiting for someone", "a person approaching another person",
+                "a glance of recognition", "someone reaching toward another person")
+NEGATIVE = ("a posed commercial advertisement", "people posing for a camera",
+            "a staged glamour photo", "a crowd without a personal interaction")
+
+def arc_scores(dna, clip, prompts):
+    """Reward an observed change within one clip, not unrelated shots or faces.
+    Missing edge embeddings stay unknown. CLIP cannot verify identity or authenticity.
+    """
+    starts = [(d or {}).get("edge_in") for d in dna]
+    ends = [(d or {}).get("edge_out") for d in dna]
+    setup = emotion_scores(starts, clip, ANTICIPATION)
+    start_payoff = emotion_scores(starts, clip, prompts)
+    end_payoff = emotion_scores(ends, clip, prompts)
+    staged = emotion_scores(ends, clip, NEGATIVE)
+    return temporal_scores(setup, start_payoff, end_payoff, staged)
+
+def temporal_scores(setup, start, end, staged):
+    result = []
+    for a, b, c, d in zip(setup, start, end, staged):
+        if any(x is None for x in (a, b, c, d)) or c <= d or c - b < .01:
+            result.append(None)
+        else:
+            result.append(round(.55 * c + .25 * a + .20 * (c - b), 4))
+    return result
+
 def payoff_index(intervals: list[float], hook_at: float = 0.0, energies: list[float] | None = None,
                  window=ARC["payoff"]) -> int | None:
     """Slot of the emotional payoff: the shot that holds the hook / drop inside the payoff

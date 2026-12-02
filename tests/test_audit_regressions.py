@@ -33,3 +33,17 @@ def test_catalogue_and_cache_are_distinct(tmp_path, monkeypatch):
     stats = library.cache_inventory({"clips": {"present": {}, "evicted": {}}})
     assert stats["catalogued"] == 2 and stats["resident"] == 1
     assert stats["missing_ids"] == {"evicted"}
+
+
+def test_temporal_payoff_requires_change_and_beats_staged():
+    from carlecool.storytelling import temporal_scores
+    got = temporal_scores([.3, .3, None, .3], [.1, .3, .1, .1],
+                          [.35, .3, .35, .3], [.1, .1, .1, .4])
+    assert got[0] is not None and got[1:] == [None, None, None]
+
+def test_repeated_track_does_not_inflate_sample_size():
+    from carlecool.performance import _compare
+    rows = [{"track_id": "same", "relative": 2.0, "facts": {"flag": True}} for _ in range(40)]
+    rows += [{"track_id": "other", "relative": 1.0, "facts": {"flag": False}} for _ in range(40)]
+    result = _compare(rows, lambda f: f["flag"])
+    assert result["n_yes"] == result["n_no"] == 1 and not result["decided"]
