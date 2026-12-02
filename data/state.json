@@ -1627,20 +1627,86 @@
         "trend_variant": "B",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525050",
+      "at": "2026-12-02T05:53:31.602815+00:00",
+      "video_ids": [
+        "pt-b09f8c27-05d9-4e22-be61-a5d07120d17d",
+        "Bg98LE18ON",
+        "faWTmnMnrN",
+        "2FQl41Kv9c",
+        "nFsTOv1qTq",
+        "YoUDHDkmc1"
+      ],
+      "sha256": "adcf76074cd439c51f0fbd4bbd6072ffb77dd7eae240104672262f2f26fd0b06",
+      "approval_issue": 163,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b0fb2617fa316a449d7deaf",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 92.3,
+        "coherence": 0.5282,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.911,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "second",
+        "excerpt_start": 15.39,
+        "first_shot_s": 1.88,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: 2 am, one more take",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 20.8,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "faWTmnMnrN",
+        "opening_motif": "tunnel",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 4
+        },
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 6,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": true,
+        "theme": "studio",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 89.4,
+        "trend_variant": "B",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525050",
-    "sha256": "adcf76074cd439c51f0fbd4bbd6072ffb77dd7eae240104672262f2f26fd0b06",
-    "at": "2026-12-02T05:53:31.602815+00:00",
-    "issue_number": 163,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b0fb2617fa316a449d7deaf",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
