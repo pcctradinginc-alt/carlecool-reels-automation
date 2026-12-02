@@ -484,21 +484,28 @@ def summary(model: dict | None) -> str:
 
 # ---------------------------------------------------------------- persistence + CLI
 
-def commit_json(path: Path, message: str, *, request=None, retries: int = 4) -> None:
+def commit_json(path: Path, message: str, *, request=None, retries: int = 4, merge_remote=None) -> None:
     """Write a data file to main via the contents API (re-read + retry on conflicts)."""
     import requests
     if request is None:
         from .review import github_request as request
-    desired = path.read_text(encoding="utf-8")
+    original = path.read_text(encoding="utf-8")
     for attempt in range(retries):
+        desired = original
         sha = None
         try:
             current = request("GET", f"contents/{path.as_posix()}?ref=main")
             sha = current["sha"]
-            if _contents_bytes(current).decode("utf-8") == desired:
+            remote_text = _contents_bytes(current).decode("utf-8")
+            if merge_remote is not None:
+                desired = json.dumps(merge_remote(json.loads(remote_text), json.loads(original)),
+                                     ensure_ascii=False, indent=1) + "\n"
+            if remote_text == desired:
+                if merge_remote is not None:
+                    path.write_text(desired, encoding="utf-8")
                 return
         except requests.HTTPError as exc:
-            if getattr(exc.response, "status_code", None) != 404:
+            if merge_remote is not None or getattr(exc.response, "status_code", None) != 404:
                 raise
         body = {"message": message, "branch": "main",
                 "content": base64.b64encode(desired.encode("utf-8")).decode("ascii")}
@@ -506,6 +513,8 @@ def commit_json(path: Path, message: str, *, request=None, retries: int = 4) -> 
             body["sha"] = sha
         try:
             request("PUT", f"contents/{path.as_posix()}", json_body=body)
+            if merge_remote is not None:
+                path.write_text(desired, encoding="utf-8")
             return
         except requests.HTTPError as exc:
             if getattr(exc.response, "status_code", None) not in (409, 422) or attempt == retries - 1:

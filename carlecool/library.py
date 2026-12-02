@@ -73,6 +73,12 @@ def add(data: dict, video, path: Path, dna: dict, *, director: str | None, theme
     clips = data.setdefault("clips", {})
     entry = clips.get(str(video.id)) or {"added": _now(), "runs": []}
     entry.update({k: getattr(video, k) for k in FIELDS if getattr(video, k, None) not in (None, "")})
+    from .licences import proof
+    evidence = proof(video)
+    entry["licence"] = evidence["licence"]
+    entry["licence_url"] = evidence["licence_url"]
+    entry["page_url"] = evidence["page"]
+    entry["checked_at"] = _now()
     entry.update(director=director, theme=theme,
                  dna={k: v for k, v in dna.items() if k not in ("best_start", "best_length", "duration")},
                  seconds=dna.get("best_length") or dna.get("duration"))
@@ -121,7 +127,9 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     from . import decisions
     clip_scores, motif_scores = decisions.scores()
     pool = []
-    for cid, e in (data.get("clips") or {}).items():
+    entries = data.get("clips") or {}
+    creators = Counter(e.get("creator_name") for e in entries.values() if e.get("creator_name"))
+    for cid, e in entries.items():
         if e.get("director") != director:
             counts["other_director"] += 1
             continue
@@ -144,9 +152,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
         score += decisions.adjustment(video, clip_scores, motif_scores)
         if clip_scores.get(cid, 0) < 0:
             counts["negative_feedback_ranked_not_banned"] += 1
-        series = [x for x in (data.get("clips") or {}).values()
-                  if e.get("creator_name") and x.get("creator_name") == e.get("creator_name")]
-        score += 0.02 * max(0, min(3, len(series) - 1))  # Phase 2: clips of the same producer / series fit together
+        score += 0.02 * max(0, min(3, creators.get(e.get("creator_name"), 0) - 1))  # Phase 2: clips of the same producer / series fit together
         pool.append((score, video))
     pool.sort(key=lambda x: -x[0])
     # one clip per search motif first (variety), then the rest by score
@@ -184,11 +190,14 @@ def prune(data: dict) -> int:
 
 
 def merge(remote: dict, local: dict) -> dict:
-    clips = dict((remote.get("clips") or {}))
+    if not isinstance(remote, dict) or not isinstance(remote.get("clips"), dict):
+        raise ValueError("Invalid remote footage catalogue")
+    clips = dict(remote["clips"])
     for cid, e in (local.get("clips") or {}).items():
         old = clips.get(cid) or {}
         runs = list(dict.fromkeys((old.get("runs") or []) + (e.get("runs") or [])))[-20:]
-        clips[cid] = {**old, **e, "runs": runs}
+        latest = e if str(e.get("last_used") or "") >= str(old.get("last_used") or "") else old
+        clips[cid] = {**old, **e, **latest, "runs": runs}
     return {"version": 1, "clips": clips}
 
 
@@ -218,7 +227,7 @@ def main() -> int:
             print("Library: merge would shrink the catalogue, nothing committed")
             return 1
         save(merged)
-        commit_json(PATH, "library: catalogue clips of this run [skip ci]")
+        commit_json(PATH, "library: catalogue clips of this run [skip ci]", merge_remote=merge)
         print(f"Library recorded: {len(load().get('clips', {}))} clips catalogued")
     except Exception as exc:  # never fail the run for bookkeeping
         print("ERROR: library not stored:", type(exc).__name__)

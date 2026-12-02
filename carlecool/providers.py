@@ -130,7 +130,7 @@ def main() -> int:
         except Exception as exc:  # 404 / network: commit this run's file as it is
             print("ERROR: provider usage cannot safely merge:", type(exc).__name__)
             return 1
-        commit_json(PATH, "providers: record Coverr usage of this run [skip ci]")
+        commit_json(PATH, "providers: record Coverr usage of this run [skip ci]", merge_remote=merge)
         print("Provider usage recorded")
     except Exception as exc:  # never fail the run for bookkeeping
         print("ERROR: provider usage not stored:", type(exc).__name__)

@@ -253,8 +253,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # Length test (≈12 s vs ≈30 s, per song in turn) and what the numbers taught so far.
     from . import performance
     perf_model = performance.load_model()
-    if int(perf_model.get("observations", 0)) < 60:
-        perf_model = {}  # observation only until a meaningful sample exists
+    if (int(perf_model.get("observations", 0)) < 60 or
+            os.getenv("CARLECOOL_PERFORMANCE_APPLY", "off").lower() not in ("on", "true", "1")):
+        perf_model = {}  # observational results must not automatically drive production
     length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model)
     print(f"Reel length: {length_choice['bucket']} (target {length_choice['target']:.0f}s; {length_choice['reason']})")
     excerpt_choice = performance.choose_excerpt(track.id, previews, edition) if fixed_start is None \
@@ -455,6 +456,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         selected.append(video)
         paths.append(Path(video.path))
         library_ids.add(video.id)
+        footage_library["clips"][video.id]["last_used"] = library._now()
     # 2 Dec: the library gave no clip although 213 are catalogued — say why every run
     mine = [cid for cid, e in (footage_library.get("clips") or {}).items() if e.get("director") == directors.current()]
     with_file = sum(1 for cid in mine if library.file_for(cid).is_file())

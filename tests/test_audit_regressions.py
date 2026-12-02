@@ -47,3 +47,29 @@ def test_repeated_track_does_not_inflate_sample_size():
     rows += [{"track_id": "other", "relative": 1.0, "facts": {"flag": False}} for _ in range(40)]
     result = _compare(rows, lambda f: f["flag"])
     assert result["n_yes"] == result["n_no"] == 1 and not result["decided"]
+
+
+def test_catalogue_conflict_remerges_fresh_remote(tmp_path, monkeypatch):
+    import base64
+    import json
+    import requests
+    from types import SimpleNamespace
+    from carlecool import performance
+    monkeypatch.chdir(tmp_path)
+    path = Path("catalogue.json")
+    path.write_text(json.dumps({"clips": {"local": {}}}))
+    remote = {"clips": {"first": {}}}
+    puts = []
+    def request(method, url, json_body=None):
+        if method == "GET":
+            return {"sha": str(len(puts)), "content": base64.b64encode(json.dumps(remote).encode()).decode()}
+        puts.append(json_body)
+        if len(puts) == 1:
+            remote["clips"]["concurrent"] = {}
+            raise requests.HTTPError(response=SimpleNamespace(status_code=409))
+        remote.update(json.loads(base64.b64decode(json_body["content"])))
+        return {}
+    monkeypatch.setattr(performance.time, "sleep", lambda s: None)
+    performance.commit_json(path, "merge", request=request, merge_remote=library.merge)
+    assert set(remote["clips"]) == {"local", "first", "concurrent"}
+    assert set(json.loads(path.read_text())["clips"]) == set(remote["clips"])
