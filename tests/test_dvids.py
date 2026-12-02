@@ -65,7 +65,7 @@ def test_key_shape_never_shows_the_key():
 def test_warm_theme_searches_emotional_homecomings_first():
     from carlecool import themes
     q = themes.THEMES["lana"]["warm"]["dvids_queries"]
-    assert q[0] == "emotional homecomings"
+    assert q[0] == "soldier deployment homecoming embrace"
     assert dvids.title_ok("Emotional homecoming at Fort Hood",
                           allow=themes.THEMES["lana"]["warm"]["archive_allow"])
 
@@ -78,3 +78,61 @@ def test_budget_end_is_not_reported_as_usage_rights(monkeypatch, tmp_path, capsy
     out = capsys.readouterr().out
     assert "budget" in out and "usage rights" not in out
     assert dvids.MAX_CALLS >= 30
+
+
+def test_searches_share_asset_budget(monkeypatch, tmp_path):
+    monkeypatch.setenv("DVIDS_API_KEY", "key-test")
+    monkeypatch.setattr(dvids, "CALLS", 0)
+    monkeypatch.setattr(dvids, "MAX_CALLS", 4)
+    calls = []
+
+    def get(path, params, session):
+        dvids.CALLS += 1
+        calls.append((path, params.get("q") or params["id"]))
+        if path == "search":
+            ids = (1, 2, 3) if params["q"] == "broad" else (4,)
+            return {"results": [
+                {"id": f"video:{asset_id}", "title": "Emotional homecoming"}
+                for asset_id in ids
+            ]}
+        return None
+
+    monkeypatch.setattr(dvids, "_get", get)
+    assert dvids.fetch_dvids(["broad", "specific"], set(), tmp_path) == []
+    assert calls == [
+        ("search", "broad"), ("search", "specific"),
+        ("asset", "video:1"), ("asset", "video:4"),
+    ]
+
+
+def test_family_segment_selected_without_master_store(monkeypatch, tmp_path):
+    from carlecool import archives
+
+    monkeypatch.setenv("DVIDS_API_KEY", "key-test")
+    monkeypatch.delenv("MASTER_S3_BUCKET", raising=False)
+    monkeypatch.delenv("CARLECOOL_MASTER_STORE", raising=False)
+    monkeypatch.setattr(dvids, "CALLS", 0)
+    title = "Soldier welcomes daughter at homecoming"
+    hit = {"id": "video:42", "title": title}
+    asset = {"title": title, "files": [
+        {"type": "video/mp4", "src": "https://cdn.dvidshub.net/42.mp4", "height": 720, "size": 1000},
+    ]}
+    monkeypatch.setattr(dvids, "_get", lambda path, params, session: {
+        "results": [hit] if path == "search" else asset,
+    })
+    monkeypatch.setattr(dvids, "_download", lambda url, path, session: path)
+    monkeypatch.setattr(archives, "remote_info", lambda path: (20, 1280, 720))
+    monkeypatch.setattr(archives, "_remote_frame", lambda path, at: None)
+    monkeypatch.setattr(archives, "frame_margin", lambda frame, gate: 0.3)
+    monkeypatch.setattr(dvids.subprocess, "run", lambda *args, **kwargs: None)
+    monkeypatch.setattr(archives, "segment_ok", lambda path, gate: gate == "dvids_family")
+    kwargs = {"allow_family": True, "allow": ("soldier",), "session": object()}
+    assert [clip.id for clip in dvids.fetch_dvids(["homecoming"], set(), tmp_path, **kwargs)] == [
+        "dvids-family-42",
+    ]
+
+    monkeypatch.setenv("CARLECOOL_MASTER_STORE", "actions-cache")
+    assert [clip.id for clip in dvids.fetch_dvids(["homecoming"], set(), tmp_path, **kwargs)] == [
+        "dvids-family-42",
+    ]
+    assert dvids.fetch_dvids(["homecoming"], set(), tmp_path, **dict(kwargs, allow_family=False)) == []

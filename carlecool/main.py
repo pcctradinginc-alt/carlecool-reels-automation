@@ -722,6 +722,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                         theme=theme, run_id=os.getenv("GITHUB_RUN_ID"))
     library.save(footage_library)
     from . import masterstore
+    from .human_moments import is_family
+    fit_email = not masterstore.configured() or any(is_family(video.id) for video in selected)
     from .naming import artist_name
     from .titlecard import enabled as title_card_enabled
     title_card = (artist_name(), track.title) if title_card_enabled() else None
@@ -804,7 +806,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         return render_reel(audio, paths, features, target or out, reel_length,
                            pace=over.pop("pace", None) or style_pkg.pace_for(profile["pace"], style_name),
                            analog=profile["analog"], cover=cover,
-                           no_bookend=no_bookend, fit_email=not masterstore.configured(),
+                           no_bookend=no_bookend, fit_email=fit_email,
                            title_card=title_card,
                            style_grade=(style_pkg.grade_filters(style_name, style_variant)
                                         + list(over.pop("grade_extra", None) or [])),
