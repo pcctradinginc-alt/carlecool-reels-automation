@@ -35,7 +35,7 @@ from carlecool import style
 names = {f.name for f in dataclasses.fields(AudioFeatures)}
 feat = AudioFeatures(**{k: (tuple(v) if isinstance(v, list) else v) for k, v in spec["features"].items() if k in names})
 clips = [Path(p) for p in spec["clips"]]
-kw = dict(fit_email=False, look=style.look("lana"), style_grade=style.grade_filters("lana", spec.get("variant")),
+kw = dict(fit_email=False, look=style.look("lana", spec.get("variant")), style_grade=style.grade_filters("lana", spec.get("variant")),
           ref_world=spec["ref_world"], opening_pool=set(range(len(clips))))
 dna = None
 if spec["mode"] == "new":
@@ -144,6 +144,7 @@ def main() -> int:
               "excerpt_start": features.excerpt_start, "bpm": features.bpm, "results": results,
               "input_sha256": {"audio": hashlib.sha256(Path(a.audio).read_bytes()).hexdigest(),
                                "clips": [hashlib.sha256(Path(c).read_bytes()).hexdigest() for c in clips]},
+              "protocol": "paired_identical_inputs_v1",
               "blind_key": blind}
     (out / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     rows = ["| measure | old | new |", "|---|---|---|"]
