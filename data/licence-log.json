@@ -5736,6 +5736,107 @@
      "quality": 0.6809
     }
    ]
+  },
+  {
+   "at": "2026-12-02T18:58:35+00:00",
+   "run_id": 46941648260,
+   "song": "carl e cool - do ya",
+   "sha256": "932a3dd8358afcdcfea47caf408aa5d65a22728b4250b554651a2410312cab5c",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "W2AUwG77j0",
+     "provider": "coverr",
+     "title": "Garage door opening",
+     "page": "https://coverr.co/videos/garage-door-opening-w2auwg77j0",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "parking garage",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7085
+    },
+    {
+     "id": "YGh2RJZLtq",
+     "provider": "coverr",
+     "title": "People at a rave",
+     "page": "https://coverr.co/videos/people-at-a-rave-ygh2rjzltq",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "concrete",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5959
+    },
+    {
+     "id": "hi5d328a8z",
+     "provider": "coverr",
+     "title": "City at night",
+     "page": "https://coverr.co/videos/city-at-night-hi5d328a8z",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "street lights",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3432
+    },
+    {
+     "id": "F9C1KBdRWo",
+     "provider": "coverr",
+     "title": "Blurred car lights ",
+     "page": "https://coverr.co/videos/blurred-car-lights-f9c1kbdrwo",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "street lights",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6097
+    },
+    {
+     "id": "EiqlUXqlxT",
+     "provider": "coverr",
+     "title": "Old cars at a scrapyard in the sunset",
+     "page": "https://coverr.co/videos/old-cars-at-a-scrapyard-in-the-sunset-eiqluxqlxt",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "parking garage",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6245
+    },
+    {
+     "id": "T1usAjw76V",
+     "provider": "coverr",
+     "title": "Man rolling his skateboard wheel",
+     "page": "https://coverr.co/videos/man-rolling-his-skateboard-wheel-t1usajw76v",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "skateboard street",
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.5518
+    }
+   ]
   }
  ]
 }
