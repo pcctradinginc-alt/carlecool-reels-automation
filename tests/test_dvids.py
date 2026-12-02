@@ -65,7 +65,7 @@ def test_key_shape_never_shows_the_key():
 def test_warm_theme_searches_emotional_homecomings_first():
     from carlecool import themes
     q = themes.THEMES["lana"]["warm"]["dvids_queries"]
-    assert q[0] == "emotional homecomings"
+    assert q[0] == "soldier deployment homecoming embrace"
     assert dvids.title_ok("Emotional homecoming at Fort Hood",
                           allow=themes.THEMES["lana"]["warm"]["archive_allow"])
 
@@ -78,3 +78,28 @@ def test_budget_end_is_not_reported_as_usage_rights(monkeypatch, tmp_path, capsy
     out = capsys.readouterr().out
     assert "budget" in out and "usage rights" not in out
     assert dvids.MAX_CALLS >= 30
+
+
+def test_searches_share_asset_budget(monkeypatch, tmp_path):
+    monkeypatch.setenv("DVIDS_API_KEY", "key-test")
+    monkeypatch.setattr(dvids, "CALLS", 0)
+    monkeypatch.setattr(dvids, "MAX_CALLS", 4)
+    calls = []
+
+    def get(path, params, session):
+        dvids.CALLS += 1
+        calls.append((path, params.get("q") or params["id"]))
+        if path == "search":
+            ids = (1, 2, 3) if params["q"] == "broad" else (4,)
+            return {"results": [
+                {"id": f"video:{asset_id}", "title": "Emotional homecoming"}
+                for asset_id in ids
+            ]}
+        return None
+
+    monkeypatch.setattr(dvids, "_get", get)
+    assert dvids.fetch_dvids(["broad", "specific"], set(), tmp_path) == []
+    assert calls == [
+        ("search", "broad"), ("search", "specific"),
+        ("asset", "video:1"), ("asset", "video:4"),
+    ]

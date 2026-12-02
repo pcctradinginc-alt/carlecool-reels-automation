@@ -21,6 +21,7 @@ import os
 import re
 from . import human_moments
 import subprocess
+from itertools import zip_longest
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -176,19 +177,24 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
     archives.NEGATIVE.setdefault(family_gate, FAMILY_NEGATIVE)
     found = []
     seen: set[str] = set()
+    batches = []
     for query in list(queries or [])[:6]:
-        if len(found) >= max_clips:
-            break
         if CALLS >= MAX_CALLS:
-            print("DVIDS: API call budget of this run used up")
             break
         try:
             data = _get("search", {"q": query, "type": "video", "max_results": 25, "sort": "score"}, session)
         except (requests.RequestException, ValueError) as exc:
             print(f"DVIDS search '{query}' unavailable: {type(exc).__name__}")
             continue
-        for hit in (data or {}).get("results") or []:
-            if len(found) >= max_clips:
+        hits = (data or {}).get("results") or []
+        batches.append([(query, hit) for hit in hits])
+
+    # Inspect the top-ranked result of each search before going deeper into any one search.
+    for rank in zip_longest(*batches):
+        if len(found) >= max_clips or CALLS >= MAX_CALLS:
+            break
+        for query, hit in (candidate for candidate in rank if candidate is not None):
+            if len(found) >= max_clips or CALLS >= MAX_CALLS:
                 break
             vid = str(hit.get("id") or "")
             num = vid.split(":", 1)[-1]
@@ -270,5 +276,7 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                 print(f"DVIDS clip: {cid} '{str(asset.get('title') or '')[:50]}' @ {at:.0f}s")
             except (requests.RequestException, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 print(f"DVIDS clip skipped: {cid}: {type(exc).__name__}")
+    if CALLS >= MAX_CALLS:
+        print("DVIDS: API call budget of this run used up")
     print(f"DVIDS: {len(found)} clips, {CALLS} API calls")
     return found
