@@ -5837,6 +5837,167 @@
      "quality": 0.5518
     }
    ]
+  },
+  {
+   "at": "2026-12-02T20:09:05+00:00",
+   "run_id": 46957850670,
+   "song": "carl e cool - get there",
+   "sha256": "742a80336c4c2ce5150ec7c574ff3f7e1e821b2e76656deb86714928276d135b",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Orange County Archives, Prelinger Archives (archive.org, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "pl-castaoca_000160",
+     "provider": "prelinger",
+     "title": "Clark Family Home Movies Pig #1 and Pig #2",
+     "page": "https://archive.org/details/castaoca_000160",
+     "creator": "Orange County Archives (public domain)",
+     "licence": "Public domain (Orange County Archives)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-02",
+     "motif": "vintage americana",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.461
+    },
+    {
+     "id": "sS432VW1xf",
+     "provider": "coverr",
+     "title": "RV park and gas station",
+     "page": "https://coverr.co/videos/rv-park-and-gas-station",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "american flag",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.54
+    },
+    {
+     "id": "w1YUHX62Qd",
+     "provider": "coverr",
+     "title": "Woman watching the waves ",
+     "page": "https://coverr.co/videos/woman-watching-the-waves-w1yuhx62qd",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "woman horse",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5949
+    },
+    {
+     "id": "pl-supervisors_picnic",
+     "provider": "prelinger",
+     "title": "Amateur Film - Supervisor's Picnic",
+     "page": "https://archive.org/details/supervisors_picnic",
+     "creator": "Prelinger Archives (public domain)",
+     "licence": "Public domain (Prelinger Archives)",
+     "licence_url": "http://creativecommons.org/licenses/publicdomain/",
+     "used_at": "2026-12-02",
+     "motif": "vintage americana",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5328
+    },
+    {
+     "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_613779",
+     "provider": "europeana",
+     "title": "Dog reunion in the Vondelpark Dogs reunion at the Vondelpark Hondenreunie in het Vondelpark Weeknummer 27-06 Week number 27-06",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_613779?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-02",
+     "motif": "reunion",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3835
+    },
+    {
+     "id": "tUmCmM3jl1",
+     "provider": "coverr",
+     "title": "Texting on the pier",
+     "page": "https://coverr.co/videos/texting-on-the-pier-tumcmm3jl1",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "women laughing",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5182
+    },
+    {
+     "id": "cPDN7zGWXt",
+     "provider": "coverr",
+     "title": "Stretching in the park",
+     "page": "https://coverr.co/videos/stretching-in-the-park-cpdn7zgwxt",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "city morning",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5237
+    },
+    {
+     "id": "LdZwPcUsip",
+     "provider": "coverr",
+     "title": "Woman smiling in the park",
+     "page": "https://coverr.co/videos/woman-smiling-in-the-park-ldzwpcusip",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "women laughing",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3782
+    },
+    {
+     "id": "4I6UaS1Gff",
+     "provider": "coverr",
+     "title": "A woman pouring champagne into glasses at sunset on the beach",
+     "page": "https://coverr.co/videos/a-woman-pouring-champagne-into-glasses-at-sunset-on-the-beach-4i6uas1gff",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "women picnic",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6465
+    },
+    {
+     "id": "Kp3RbwtPYv",
+     "provider": "coverr",
+     "title": "Woman entering the tennis court",
+     "page": "https://coverr.co/videos/woman-entering-the-tennis-court-kp3rbwtpyv",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-02",
+     "motif": "woman tennis",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5009
+    }
+   ]
   }
  ]
 }
