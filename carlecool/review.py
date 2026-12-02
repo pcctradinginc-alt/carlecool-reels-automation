@@ -104,12 +104,18 @@ def make_full_hd_copy(video: Path, destination: Path) -> Path | None:
 
 
 def prepare_delivery(metadata: dict, run_id: int, metadata_path: Path | None = None) -> dict:
-    """Upload the full-quality master privately when MASTER_S3_BUCKET is configured.
-
-    Returns the (possibly updated) metadata. Without storage the legacy Gmail-attached
-    original is used unchanged.
-    """
+    """Store the master when configured, or use the Gmail-attached original."""
     from . import masterstore
+    from .human_moments import is_family
+
+    # Deliver family reels through Gmail even when the Actions cache is configured.
+    if any(is_family(clip_id) for clip_id in metadata.get('video_ids') or []):
+        if 'master_storage' in metadata:
+            metadata = dict(metadata)
+            metadata.pop('master_storage')
+            if metadata_path is not None:
+                metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding='utf-8')
+        return metadata
     if not masterstore.configured():
         return metadata
     location = masterstore.upload_master(Path(metadata['output']), run_id=run_id,
@@ -616,7 +622,7 @@ def deliver_mode() -> str:
 
 def deliver_variant_b(path: Path, run_id: int, *, pair_issue=None) -> dict | None:
     """Trend variant B (owner, 28 Nov): its own review issue and mail, the same gates as A
-    (own SHA-256, own Message-ID, own master in the same cache). Never fails the run —
+    (own SHA-256, own Message-ID, same delivery rules). Never fails the run —
     variant A is already delivered."""
     if not path.is_file():
         return None

@@ -1,14 +1,9 @@
 """Documentary reunion selection."""
 import math
-import os
 
 
 def is_family(clip_id):
     return str(clip_id).startswith("dvids-family-")
-
-def private_master_ready():
-    return bool(os.getenv("MASTER_S3_BUCKET", "").strip()) and (
-        os.getenv("CARLECOOL_MASTER_STORE", "").strip().lower() != "actions-cache")
 
 def event_window(duration, score, *, length=9.0):
     """Rank contiguous windows with three temporal samples, not a single frame.

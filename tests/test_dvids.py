@@ -105,11 +105,11 @@ def test_searches_share_asset_budget(monkeypatch, tmp_path):
     ]
 
 
-def test_family_segment_selected_without_manifest(monkeypatch, tmp_path):
+def test_family_segment_selected_without_master_store(monkeypatch, tmp_path):
     from carlecool import archives
 
     monkeypatch.setenv("DVIDS_API_KEY", "key-test")
-    monkeypatch.setenv("MASTER_S3_BUCKET", "private")
+    monkeypatch.delenv("MASTER_S3_BUCKET", raising=False)
     monkeypatch.delenv("CARLECOOL_MASTER_STORE", raising=False)
     monkeypatch.setattr(dvids, "CALLS", 0)
     title = "Soldier welcomes daughter at homecoming"
@@ -132,4 +132,7 @@ def test_family_segment_selected_without_manifest(monkeypatch, tmp_path):
     ]
 
     monkeypatch.setenv("CARLECOOL_MASTER_STORE", "actions-cache")
-    assert dvids.fetch_dvids(["homecoming"], set(), tmp_path, **kwargs) == []
+    assert [clip.id for clip in dvids.fetch_dvids(["homecoming"], set(), tmp_path, **kwargs)] == [
+        "dvids-family-42",
+    ]
+    assert dvids.fetch_dvids(["homecoming"], set(), tmp_path, **dict(kwargs, allow_family=False)) == []

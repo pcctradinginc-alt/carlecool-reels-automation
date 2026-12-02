@@ -13,14 +13,15 @@ def test_temporal_window_rejects_isolated_peak():
     assert hm.event_window(9, lambda t: .2)[0] == 0
     assert hm.event_window(8, lambda t: .2)[0] is None
 
-def test_private_storage(monkeypatch):
+def test_family_review_uses_gmail_when_master_cache_is_configured(monkeypatch, tmp_path):
+    from carlecool import review
+
     monkeypatch.delenv("MASTER_S3_BUCKET", raising=False)
-    assert not hm.private_master_ready()
-    monkeypatch.setenv("MASTER_S3_BUCKET", "private")
     monkeypatch.setenv("CARLECOOL_MASTER_STORE", "actions-cache")
-    assert not hm.private_master_ready()
-    monkeypatch.delenv("CARLECOOL_MASTER_STORE")
-    assert hm.private_master_ready()
+    metadata = {"video_ids": ["coverr-1", "dvids-family-42"],
+                "output": str(tmp_path / "reel.mp4")}
+    assert review.prepare_delivery(metadata, run_id=7) == metadata
+
 
 def test_payoff_respects_locked_signature_slot():
     from carlecool.storytelling import place_payoff

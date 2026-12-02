@@ -11,7 +11,7 @@ Rules here (fail closed, never raises):
 * only assets whose description carries NO usage-rights / restriction / third-party text
   (e.g. "Usage rights … restricted", Reuters, AP, courtesy) and whose credit is not "Courtesy";
 * titles only when military words come with a homecoming word (nara._blocked_title + allow);
-  children only in the family-reunion theme with private master storage; no combat, weapons, briefings, parades;
+  children only in the family-reunion theme; no combat, weapons, briefings, parades;
 * the same CLIP content gate as the archive films (best 9 s window + every frame of the cut);
 * at most MAX_CALLS API calls per run. Without DVIDS_API_KEY the source is skipped.
 """
@@ -208,10 +208,7 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
             title = str(hit.get("title") or "")
             short = str(hit.get("short_description") or "")
             family = bool(_words(f"{title} {short}", FAMILY_WORDS))
-            family_enabled = allow_family and human_moments.private_master_ready()
-            if family and allow_family and not family_enabled:
-                print("DVIDS family: private master storage required; no download")
-            if not title_ok(title, short, allow, family_reunion=family and family_enabled):
+            if not title_ok(title, short, allow, family_reunion=family and allow_family):
                 continue
             try:
                 asset = ((_get("asset", {"id": vid}, session) or {}).get("results")) or {}
@@ -223,9 +220,7 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                 title = str(asset.get("title") or "")
                 desc = str(asset.get("description") or "")
                 family = family or bool(_words(f"{title} {desc}", FAMILY_WORDS))
-                if family and not family_enabled:
-                    if allow_family:
-                        print("DVIDS family: private master storage required; no download")
+                if family and not allow_family:
                     continue
                 if not title_ok(title, desc, allow, family_reunion=family):
                     continue
