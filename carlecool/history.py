@@ -21,6 +21,11 @@ HISTORY_PATH = Path("data/preview-history.json")
 HISTORY_LIMIT = 600
 
 
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)
+
+
 def _entries(doc: dict) -> list[dict]:
     if not isinstance(doc, dict) or doc.get("version") != 1:
         raise ValueError("Unrecognized preview history version")
@@ -128,8 +133,3 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
             time.sleep(min(2 ** attempt, 4))
     raise RuntimeError("History update failed after concurrent writes")
 
-
-
-def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
-    from .review import contents_bytes
-    return contents_bytes(item, **kw)

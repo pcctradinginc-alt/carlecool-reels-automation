@@ -130,7 +130,8 @@ def main() -> int:
         res["critic"] = critic.review(out / mode / "reel.mp4", dict(res, coherence=res["coherence_neutral"]))
         res.pop("edit_plan", None)
     # blind copies: A/B assignment only in the report
-    rng = random.Random(hashlib.sha256((a.audio + str(a.length)).encode()).hexdigest())
+    # Independent random assignment for each blind comparison; retain key privately.
+    rng = random.SystemRandom()
     order = ["old", "new"]
     rng.shuffle(order)
     blind = {}
@@ -141,6 +142,8 @@ def main() -> int:
         blind[label] = mode
     report = {"song": Path(a.audio).name, "length": a.length, "director": a.director, "pool": len(clips),
               "excerpt_start": features.excerpt_start, "bpm": features.bpm, "results": results,
+              "input_sha256": {"audio": hashlib.sha256(Path(a.audio).read_bytes()).hexdigest(),
+                               "clips": [hashlib.sha256(Path(c).read_bytes()).hexdigest() for c in clips]},
               "blind_key": blind}
     (out / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     rows = ["| measure | old | new |", "|---|---|---|"]

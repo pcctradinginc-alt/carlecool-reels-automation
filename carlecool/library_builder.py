@@ -75,7 +75,11 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     words = [w for w in info.get("words") or []][:6]
     print(f"Library build: {director} / {theme} — {words}")
     out_dir.mkdir(parents=True, exist_ok=True)
-    known = set((data.get("clips") or {}).keys())
+    catalogued = set((data.get("clips") or {}).keys())
+    inventory = library.cache_inventory(data)
+    # Provider search can rediscover an evicted ID. It must pass all current gates again.
+    known = catalogued - inventory["missing_ids"]
+    print("Library inventory:", {k: v for k, v in inventory.items() if k != "missing_ids"})
     added = 0
     report = {"director": director, "theme": theme, "added": 0, "coverr_requests": 0, "nara_calls": 0}
     clip = load_clip() if semantic_enabled() else None
@@ -169,7 +173,13 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
             if library.add(data, v, Path(v.path), dna, director=director, theme=theme, run_id=os.getenv("GITHUB_RUN_ID")):
                 added += 1
     library.save(data)
-    report["added"] = added
+    final = library.cache_inventory(data)
+    report["restored"] = len(inventory["missing_ids"] - final["missing_ids"])
+    report["added"] = len(set(data.get("clips") or {}) - catalogued)
+    report["catalogued"] = final["catalogued"]
+    report["resident"] = final["resident"]
+    report["target"] = final["target"]
+    print("Library progress:", report)
     print(f"Library build done: {added} new clips for {director}/{theme}; "
           f"{len(data.get('clips') or {})} catalogued")
     return report

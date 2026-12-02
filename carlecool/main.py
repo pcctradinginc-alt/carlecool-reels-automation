@@ -435,13 +435,20 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     from . import library
     footage_library = library.load()
     library_ids: set[str] = set()
+    library_diag = {}
     for video in ([] if classic_pipeline() else library.candidates(
             footage_library, director=directors.current(), theme=theme,
-            exclude=set(long_memory) | set(recent), limit=int(stock_limit * library.LIBRARY_SHARE))):
+            # 2 Dec: 67 Night clips with files, 0 used — the library is filled FROM the recent
+            # Reels, so "not in the last 30 Reels" excluded nearly all of it. The library only
+            # avoids the last few Reels (~3 days); fresh stock still avoids the last 30.
+            exclude=set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent),
+            limit=int(stock_limit * library.LIBRARY_SHARE), diagnostics=library_diag)):
         motif = motif_of(video)
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
+            library_diag["post_motif_cap"] = library_diag.get("post_motif_cap", 0) + 1
             continue
         if not unique(video, Path(video.path), keep=True):
+            library_diag["post_visual_duplicate"] = library_diag.get("post_visual_duplicate", 0) + 1
             continue
         if motif:
             motif_count[motif] += 1
@@ -454,6 +461,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     print(f"Footage library: {len(library_ids)} proven clips used; {len(mine)} catalogued for "
           f"{directors.current()}, {with_file} with a file in the cache "
           f"({len(footage_library.get('clips', {}))} catalogued in all)")
+    print("Library final filters:", dict(library_diag, used=len(library_ids), classic=classic_pipeline()))
     candidates = [v for v in candidates if v.id not in library_ids]
     for video in candidates:
         if len(paths) >= stock_limit:

@@ -10,6 +10,11 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import requests
 
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)
+
+
 def day():
     return datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat()
 
@@ -119,8 +124,3 @@ def complete(date, run_id):
     record["status"] = "EMAIL_SENT"
     write(date, record, sha)
 
-
-
-def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
-    from .review import contents_bytes
-    return contents_bytes(item, **kw)

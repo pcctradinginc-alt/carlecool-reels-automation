@@ -13,8 +13,7 @@ was found for:
 
 The next Reels of the same director take their best-matching library clips first: proven
 material, no Coverr request (a reused file is not a new download), so each run can pick
-from a growing pool instead of the ~17 fresh search hits of the day. Clips the owner
-blocked, clips of discarded Reels and clips shown in the last Reels are skipped.
+from a growing pool instead of the ~17 fresh search hits of the day. Explicit owner blocks and recent clips are skipped; whole-Reel feedback only adjusts ranking.
 """
 from __future__ import annotations
 
@@ -27,6 +26,8 @@ import subprocess
 PATH = Path("data/footage-library.json")
 CACHE = Path(os.getenv("CARLECOOL_LIBRARY_DIR", "footage-cache"))
 from .budgets import LIBRARY_FILES as MAX_FILES  # ~10–15 MB each → well inside the free Actions cache
+MEMORY_REELS = 6
+CATALOG_TARGET = 3000
 LIBRARY_SHARE = 0.5        # at most half of a Reel's stock clips come from the library
 MIN_QUALITY = 0.35         # shot_analysis quality of the kept window
 FIELDS = ("id", "source", "title", "query", "page_url", "licence", "licence_url", "creator_name",
@@ -159,6 +160,14 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
         chosen.append(v)
         motifs.add(v.query)
     return finish((chosen + deferred)[:limit])
+
+
+def cache_inventory(data: dict) -> dict:
+    """Catalogue entries and local files are distinct, including after cache eviction."""
+    ids = set(data.get("clips") or {})
+    resident = {cid for cid in ids if file_for(cid).is_file()}
+    return {"catalogued": len(ids), "resident": len(resident), "missing": len(ids - resident),
+            "target": CATALOG_TARGET, "missing_ids": ids - resident}
 
 
 def prune(data: dict) -> int:

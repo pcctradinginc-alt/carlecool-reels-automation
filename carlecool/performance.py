@@ -291,8 +291,19 @@ def _compare(rows, predicate) -> dict | None:
     result = {"n_yes": len(yes), "n_no": len(no)}
     if len(yes) < MIN_POSTS or len(no) < MIN_POSTS:
         return dict(result, decided=False)
-    lift = statistics.median(yes) / max(1e-9, statistics.median(no)) - 1
-    return dict(result, lift=round(lift, 3), decided=abs(lift) >= MIN_LIFT)
+    import random
+    def effect(a, b):
+        return statistics.median(a) / max(1e-9, statistics.median(b)) - 1
+    lift = effect(yes, no)
+    rng = random.Random(20261202)
+    # Conservative percentile interval, family-wise correction for 11 comparisons.
+    # Observational association only; song, style and publication time may confound it.
+    draws = sorted(effect(rng.choices(yes, k=len(yes)), rng.choices(no, k=len(no))) for _ in range(4000))
+    tail = .05 / (2 * 11)
+    lo, hi = draws[int(tail * len(draws))], draws[min(len(draws)-1, int((1-tail)*len(draws)))]
+    decided = lo >= MIN_LIFT or hi <= -MIN_LIFT
+    return dict(result, lift=round(lift, 3), interval=[round(lo, 3), round(hi, 3)],
+                method="bootstrap_bonferroni_11_observational", decided=decided)
 
 
 def build_model(data: dict) -> dict:

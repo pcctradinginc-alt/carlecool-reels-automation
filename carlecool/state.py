@@ -16,6 +16,11 @@ STATE_PATH = Path("data/state.json")
 _synced: str | None = None
 
 
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)
+
+
 def load_state(path: Path = STATE_PATH) -> dict:
     global _synced
     text = path.read_text(encoding="utf-8")
@@ -98,8 +103,3 @@ def commit_state(message: str, *, request=None, retries: int = 4) -> None:
             time.sleep(min(2 ** attempt, 4))
     raise RuntimeError("Journal write failed after concurrent updates")
 
-
-
-def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
-    from .review import contents_bytes
-    return contents_bytes(item, **kw)

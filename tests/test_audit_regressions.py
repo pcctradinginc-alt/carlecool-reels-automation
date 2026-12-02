@@ -25,3 +25,11 @@ def test_negative_reel_feedback_is_not_clip_ban(tmp_path, monkeypatch):
     assert [v.id for v in got] == ["clip"]
     assert diag["negative_feedback_ranked_not_banned"] == 1
     assert diag["missing_cache"] == diag["other_director"] == 1
+
+
+def test_catalogue_and_cache_are_distinct(tmp_path, monkeypatch):
+    monkeypatch.setattr(library, "CACHE", tmp_path)
+    (tmp_path / "present.mp4").touch()
+    stats = library.cache_inventory({"clips": {"present": {}, "evicted": {}}})
+    assert stats["catalogued"] == 2 and stats["resident"] == 1
+    assert stats["missing_ids"] == {"evicted"}
