@@ -12,6 +12,11 @@ from .approve import resolve_publish_target
 from .review import github_request
 
 
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)
+
+
 def _safe_link(value, platform):
     if not isinstance(value, str):
         return None
@@ -80,8 +85,3 @@ def main():
 if __name__ == "__main__":
     main()
 
-
-
-def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
-    from .review import contents_bytes
-    return contents_bytes(item, **kw)

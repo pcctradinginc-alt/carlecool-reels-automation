@@ -49,6 +49,11 @@ METRICS = ("views", "impressions", "reach", "likes", "comments", "shares", "save
 
 # ---------------------------------------------------------------- collecting
 
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)
+
+
 def due_checkpoints(published_at: str, done: dict, now: datetime | None = None) -> list[str]:
     now = now or datetime.now(timezone.utc)
     try:
@@ -532,8 +537,3 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-
-
-def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
-    from .review import contents_bytes
-    return contents_bytes(item, **kw)

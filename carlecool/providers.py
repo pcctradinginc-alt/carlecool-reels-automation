@@ -28,6 +28,11 @@ MAX_WAIT = timedelta(minutes=60)  # public repo: runner minutes are free; job ti
 KEEP = timedelta(days=2)
 
 
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)
+
+
 def _now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -139,8 +144,3 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-
-
-def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
-    from .review import contents_bytes
-    return contents_bytes(item, **kw)

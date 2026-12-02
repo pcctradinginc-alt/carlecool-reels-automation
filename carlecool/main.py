@@ -437,7 +437,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     library_ids: set[str] = set()
     for video in ([] if classic_pipeline() else library.candidates(
             footage_library, director=directors.current(), theme=theme,
-            exclude=set(long_memory) | set(recent), limit=int(stock_limit * library.LIBRARY_SHARE))):
+            # 2 Dec: 67 Night clips with files, 0 used — the library is filled FROM the recent
+            # Reels, so "not in the last 30 Reels" excluded nearly all of it. The library only
+            # avoids the last few Reels (~3 days); fresh stock still avoids the last 30.
+            exclude=set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent),
+            limit=int(stock_limit * library.LIBRARY_SHARE))):
         motif = motif_of(video)
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
             continue

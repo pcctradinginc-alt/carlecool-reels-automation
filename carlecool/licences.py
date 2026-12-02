@@ -39,6 +39,11 @@ DEFAULTS = {
 }
 
 
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)
+
+
 def proof(video, used_at: str | None = None) -> dict:
     """Licence record of one clip (also the issue's footage_sources entry)."""
     licence, licence_url = DEFAULTS.get(video.source, ("unknown", ""))
@@ -86,8 +91,3 @@ def record_licence_log(metadata: dict, *, run_id: int, token: str, repo: str, se
             time.sleep(min(2 ** attempt, 4))
     raise RuntimeError("Licence log update failed after concurrent writes")
 
-
-
-def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
-    from .review import contents_bytes
-    return contents_bytes(item, **kw)
