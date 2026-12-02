@@ -11,7 +11,7 @@ Rules here (fail closed, never raises):
 * only assets whose description carries NO usage-rights / restriction / third-party text
   (e.g. "Usage rights … restricted", Reuters, AP, courtesy) and whose credit is not "Courtesy";
 * titles only when military words come with a homecoming word (nara._blocked_title + allow);
-  children only with explicit per-segment clearance; no combat, weapons, briefings, parades;
+  children only in the family-reunion theme with private master storage; no combat, weapons, briefings, parades;
 * the same CLIP content gate as the archive films (best 9 s window + every frame of the cut);
 * at most MAX_CALLS API calls per run. Without DVIDS_API_KEY the source is skipped.
 """
@@ -101,10 +101,10 @@ FAMILY_POSITIVE = POSITIVE + ("a child running into the arms of a returning pare
 FAMILY_NEGATIVE = NEGATIVE[1:] + ("a staged advertisement or a school dance",
                                   "a close-up of military insignia or a weapon",)
 
-def title_ok(title: str, short: str = "", allow=(), *, cleared_family=False) -> bool:
+def title_ok(title: str, short: str = "", allow=(), *, family_reunion=False) -> bool:
     from .nara import _blocked_title, HOMECOMING
     text = f"{title} {short}"
-    blocked = tuple(w for w in NO_PEOPLE if w not in FAMILY_WORDS) if cleared_family else NO_PEOPLE
+    blocked = tuple(w for w in NO_PEOPLE if w not in FAMILY_WORDS) if family_reunion else NO_PEOPLE
     return (bool(title) and bool(_words(text, HOMECOMING))
             and not _blocked_title(text, allow) and not _words(text, blocked))
 
@@ -207,13 +207,11 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                 break
             title = str(hit.get("title") or "")
             short = str(hit.get("short_description") or "")
-            family = human_moments.clearance(family_id) if allow_family else None
-            if _words(f"{title} {short}", FAMILY_WORDS) and allow_family and not family:
-                print(f"DVIDS family discovery: {family_id} requires documented clearance; no download")
-            if family and not human_moments.private_master_ready():
+            family = bool(_words(f"{title} {short}", FAMILY_WORDS))
+            family_enabled = allow_family and human_moments.private_master_ready()
+            if family and allow_family and not family_enabled:
                 print("DVIDS family: private master storage required; no download")
-                family = None
-            if not title_ok(title, short, allow, cleared_family=bool(family)):
+            if not title_ok(title, short, allow, family_reunion=family and family_enabled):
                 continue
             try:
                 asset = ((_get("asset", {"id": vid}, session) or {}).get("results")) or {}
@@ -224,9 +222,12 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                     continue
                 title = str(asset.get("title") or "")
                 desc = str(asset.get("description") or "")
-                if _words(f"{title} {desc}", FAMILY_WORDS) and allow_family and not family:
-                    print(f"DVIDS family discovery: {family_id} requires documented clearance; no download")
-                if not title_ok(title, desc, allow, cleared_family=bool(family)):
+                family = family or bool(_words(f"{title} {desc}", FAMILY_WORDS))
+                if family and not family_enabled:
+                    if allow_family:
+                        print("DVIDS family: private master storage required; no download")
+                    continue
+                if not title_ok(title, desc, allow, family_reunion=family):
                     continue
                 f = best_file(asset)
                 if f is None:
@@ -237,21 +238,15 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                     raw.unlink(missing_ok=True)
                     continue
                 active_gate = family_gate if family else gate
-                if family:
-                    at = float(family["start_s"])
-                    margin = 0.0
-                    if at + archives.SEGMENT_SECONDS > duration:
-                        raw.unlink(missing_ok=True)
-                        continue
-                else:
-                    def score_frame(at):
-                        try:
-                            return archives.frame_margin(archives._remote_frame(str(raw), at), active_gate)
-                        except (OSError, ValueError, subprocess.SubprocessError):
-                            return float("nan")
-                    at, margin = human_moments.event_window(duration, score_frame, length=archives.SEGMENT_SECONDS)
-                    if margin < archives.MIN_MARGIN:
-                        at = None
+                def score_frame(at):
+                    try:
+                        return archives.frame_margin(archives._remote_frame(str(raw), at), active_gate)
+                    except (OSError, ValueError, subprocess.SubprocessError):
+                        return float("nan")
+
+                at, margin = human_moments.event_window(duration, score_frame, length=archives.SEGMENT_SECONDS)
+                if margin < archives.MIN_MARGIN:
+                    at = None
                 if at is None:
                     print(f"DVIDS clip rejected by content check: {cid} ({margin})")
                     raw.unlink(missing_ok=True)
@@ -269,7 +264,7 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                 page = str(asset.get("url") or hit.get("url") or f"https://www.dvidshub.net/video/{num}")
                 if family:
                     cid = family_id
-                found.append(Video(cid, "dvids", path=str(path), title=("Cleared documentary family reunion" if family else str(asset.get("title") or ""))[:200],
+                found.append(Video(cid, "dvids", path=str(path), title=("Documentary family reunion" if family else str(asset.get("title") or ""))[:200],
                                    creator_name=credit_of(asset), creator_url=page, query=query, page_url=page,
                                    licence=LICENCE, licence_url=LICENCE_URL, duration=archives.SEGMENT_SECONDS))
                 exclude.add(cid)

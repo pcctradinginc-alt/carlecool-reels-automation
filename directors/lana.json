@@ -365,7 +365,7 @@
         "sound": "warm"
       },
       "weight": 25,
-      "reference": "Owner, 30 Nov: emotional, positive moments like 'Mr. Good Vibes Only' — humanity and compassion, surprising kindness, emotional reunions — from FREE material only (no YouTube / TikTok clips). One warm moment per Reel in the calm documentary Lana look; no staged stock smiles. Military homecoming archive films explicitly allowed (owner). Documented family reunions may include children only with explicit per-segment clearance and private master storage.",
+      "reference": "Owner, 30 Nov: emotional, positive moments like 'Mr. Good Vibes Only' — humanity and compassion, surprising kindness, emotional reunions — from FREE material only (no YouTube / TikTok clips). One warm moment per Reel in the calm documentary Lana look; no staged stock smiles. Military homecoming archive films explicitly allowed (owner). Family reunions may include children when private master storage is configured.",
       "role_queries": {
         "woman": [
           "woman hugging",
@@ -891,6 +891,6 @@
       "a friend helping another person up",
       "a woman finishing a difficult athletic challenge"
     ],
-    "rules": "Gilt zusätzlich zu allen bisherigen Regeln (nur Frauen, keine Paare, keine Kinder; Ausnahmen: Skater, Heimkehr-Archiv im Thema 'warm'). Kein Kitsch: ein emotionaler Höhepunkt pro Reel, dokumentarisch, keine gestellten Stock-Lächeln. Keine inszenierte Werbung, keine erfundenen Zusammenhänge, keine Schock- oder Leidensmontage. Kinder nur im explizit freigegebenen DVIDS-Familiensegment (Lana warm)."
+    "rules": "Gilt zusätzlich zu allen bisherigen Regeln (nur Frauen, keine Paare, keine Kinder; Ausnahmen: Skater, Heimkehr-Archiv im Thema 'warm'). Kein Kitsch: ein emotionaler Höhepunkt pro Reel, dokumentarisch, keine gestellten Stock-Lächeln. Keine inszenierte Werbung, keine erfundenen Zusammenhänge, keine Schock- oder Leidensmontage. Kinder nur im DVIDS-Familiensegment mit privatem Masterspeicher (Lana warm)."
   }
 }

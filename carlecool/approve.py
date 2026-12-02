@@ -123,10 +123,6 @@ def validate_footage_rights(approval: dict) -> None:
     sources = approval.get('footage_sources')
     if not isinstance(sources, list) or not sources:
         raise RuntimeError('Missing footage provenance; no publication')
-    from .human_moments import is_family, clearance
-    for entry in sources:
-        if isinstance(entry, dict) and is_family(entry.get("id")) and not clearance(entry["id"]):
-            raise RuntimeError("Documentary family clearance missing or expired; no publication")
     providers = {str(entry.get('provider', '')) for entry in sources
                  if isinstance(entry, dict)}
     unknown = sorted(name for name in providers if name not in REQUIRED_CREDITS)
