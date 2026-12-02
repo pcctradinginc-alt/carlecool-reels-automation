@@ -1659,6 +1659,30 @@
       "hook_line": "pov: 2 am, one more take",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-02T06:03:51+00:00",
+      "kind": "daily",
+      "run_id": 46820765325,
+      "track_id": "2437525041",
+      "video_ids": [
+        "PsT3MK42MI",
+        "WBHvMStUUf",
+        "pt-2e91b6b0-abae-4c48-a8fa-eff1a6dbbc42",
+        "7u3mjNQOSH",
+        "j9ZtGgPrC6",
+        "DDpKqn2rWl",
+        "UhS3ZlR42g",
+        "KK342MfQEX"
+      ],
+      "sha256": "d3e18c5f5940260dadee23f9f12484e83cb77154380151aab441006a16f6e50e",
+      "style": "night",
+      "theme": "projects",
+      "trend_bucket": "signature",
+      "hook_strategy": "unusual",
+      "hook_line": "pov: brooklyn, 1996, the block is quiet",
+      "excerpt": "start",
+      "length_bucket": "short"
     }
   ]
 }
