@@ -1,6 +1,7 @@
 {
-  "requested": "2026-12-01T20:46:00+01:00",
-  "purpose": "Owner-requested repeat private Human Moments test email after cancelled render; no social publication",
+  "requested": "2026-12-02",
+  "purpose": "Owner-requested post-merge production smoke; private test email only, no social publication",
   "theme": "warm",
-  "director": "lana"
+  "director": "lana",
+  "audit_merge": "1c7fde6d8217e8ccdcfedd786fd1cdaaf25baefc"
 }
