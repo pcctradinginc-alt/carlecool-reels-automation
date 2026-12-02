@@ -75,7 +75,21 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     words = [w for w in info.get("words") or []][:6]
     print(f"Library build: {director} / {theme} — {words}")
     out_dir.mkdir(parents=True, exist_ok=True)
-    known = set((data.get("clips") or {}).keys())
+    catalogued = set((data.get("clips") or {}).keys())
+    inventory = library.cache_inventory(data)
+    # Provider search can rediscover an evicted ID. It must pass all current gates again.
+    # Bounded recovery of evicted stock IDs through original provider keywords.
+    recover = [cid for cid, e in (data.get("clips") or {}).items()
+               if cid in inventory["missing_ids"] and e.get("director") == director
+               and e.get("theme") == theme and e.get("source") in ("coverr", "pexels") and e.get("query")]
+    recover.sort(key=lambda cid: str(data["clips"][cid].get("last_used") or ""), reverse=True)
+    recover = recover[:2]
+    known = catalogued - set(recover)
+    words = list(dict.fromkeys([data["clips"][cid]["query"] for cid in recover] + words))[:8]
+    print("Library inventory:", {k: v for k, v in inventory.items() if k != "missing_ids"})
+    if len(catalogued) >= library.CATALOG_TARGET and not recover:
+        return {"added": 0, "restored": 0, "catalogued": len(catalogued), "resident": len(known),
+                "target": library.CATALOG_TARGET, "status": "target_reached"}
     added = 0
     report = {"director": director, "theme": theme, "added": 0, "coverr_requests": 0, "nara_calls": 0}
     clip = load_clip() if semantic_enabled() else None
@@ -83,6 +97,42 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     if clip is not None:
         from .stylegate import load_neighbors
         refs = load_neighbors(info.get("references") or d.get("references") or director)
+    def admit(v, path, dna):
+        nonlocal added
+        from .licences import proof
+        evidence = proof(v)
+        if (added >= NEW_PER_RUN or v.id in known or not evidence["page"]
+                or not evidence["licence_url"] or evidence["licence"] == "unknown"
+                or stylegate.blocked_words(v) or stylegate.flag_mismatch(v)
+                or float(dna.get("quality") or 0) < MIN_QUALITY
+                or dna.get("ref_score") is None or float(dna["ref_score"]) < MIN_REF
+                or (variant == "night" and float(dna.get("luma") or 0) > 0.45)):
+            return False
+        if library.add(data, v, Path(path), dna, director=director, theme=theme,
+                       run_id=os.getenv("GITHUB_RUN_ID")):
+            added += 1
+            known.add(v.id)
+            return True
+        return False
+
+    from .pexels import search_pexels
+    px_key = os.getenv("PEXELS_API_KEY", "").strip()
+    if px_key and clip is not None:
+        candidates = search_pexels(px_key, words[:2], set(known), wanted=12)
+        ranked, _ = rank_candidates(candidates, None, out_dir / "px_thumbs", keep=8,
+                                    world=world, strict=True, ref_world=d.get("references"))
+        for v in ranked:
+            if added >= min(4, NEW_PER_RUN):
+                break
+            try:
+                raw = video_mod.download_video(v.url, out_dir / f"raw_{v.id}.mp4")
+                dna = shot_analysis.analyze(raw, clip=clip, references=refs)
+                cut = shot_analysis.cut_to_window(raw, dna, out_dir / f"win_{v.id}.mp4")
+                admit(v, cut, dna)
+                raw.unlink(missing_ok=True)
+            except Exception as exc:
+                print(f"Library Pexels candidate unavailable: {type(exc).__name__}")
+    report["pexels_added"] = added
     key = os.getenv("COVERR_API_KEY", "")
     plan = coverr_go(providers.coverr_plan()) if key else {"action": "skip", "budget": 0}
     if key and plan["action"] == "go":
@@ -102,14 +152,12 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
                 raw = video_mod.download_video(v.url, out_dir / f"raw_{v.id}.mp4")
                 dna = shot_analysis.analyze(raw, clip=clip, references=refs)
                 ok = (float(dna.get("quality") or 0) >= MIN_QUALITY
-                      and (dna.get("ref_score") is None or float(dna["ref_score"]) >= MIN_REF)
+                      and dna.get("ref_score") is not None and float(dna["ref_score"]) >= MIN_REF
                       and not (variant == "night" and float(dna.get("luma") or 0) > 0.45))
                 if ok:
                     cut = shot_analysis.cut_to_window(raw, dna, out_dir / f"win_{v.id}.mp4")
                     video_mod.record_coverr_download(v.id, key)
-                    if library.add(data, v, Path(cut), dna, director=director, theme=theme,
-                                   run_id=os.getenv("GITHUB_RUN_ID")):
-                        added += 1
+                    if admit(v, cut, dna):
                         print(f"Library: + {v.id} '{v.title[:50]}' (quality {dna.get('quality')}, ref {dna.get('ref_score')})")
                 else:
                     print(f"Library: skipped {v.id} (quality {dna.get('quality')}, ref {dna.get('ref_score')})")
@@ -128,18 +176,12 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
                                max_clips=max(0, NEW_PER_RUN - added))
     for v in wm:
         dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
-        if float(dna.get("quality") or 0) >= MIN_QUALITY and library.add(
-                data, v, Path(v.path), dna, director=director, theme=theme, run_id=os.getenv("GITHUB_RUN_ID")):
-            added += 1
+        admit(v, Path(v.path), dna)
     from .peertube import fetch_peertube
     for v in fetch_peertube(words, set(known), out_dir / "peertube", world=world,
                             run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=max(0, min(2, NEW_PER_RUN - added))):
         dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
-        if (float(dna.get("quality") or 0) >= MIN_QUALITY
-                and (dna.get("ref_score") is None or float(dna["ref_score"]) >= MIN_REF)
-                and library.add(data, v, Path(v.path), dna, director=director, theme=theme,
-                                run_id=os.getenv("GITHUB_RUN_ID"))):
-            added += 1
+        admit(v, Path(v.path), dna)
     archive = int(info.get("archive") or 0)
     if archive > 0:
         from .europeana import fetch_europeana
@@ -147,9 +189,7 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
                                  run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=2,
                                  allow=info.get("archive_allow") or (), positive=info.get("archive_prompts")):
             dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
-            if library.add(data, v, Path(v.path), dna, director=director, theme=theme,
-                           run_id=os.getenv("GITHUB_RUN_ID")):
-                added += 1
+            admit(v, Path(v.path), dna)
     if nara.api_key() and archive > 0:
         clips, calls = nara.fetch_nara(director, set(known), out_dir / "nara", run_key=os.getenv("GITHUB_RUN_ID", "lb"),
                                        max_clips=min(2, archive), queries=archive_words or None,
@@ -158,19 +198,25 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
         nara.record(calls, os.getenv("GITHUB_RUN_ID"))
         for v in clips:
             dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
-            if library.add(data, v, Path(v.path), dna, director=director, theme=theme, run_id=os.getenv("GITHUB_RUN_ID")):
-                added += 1
+            admit(v, Path(v.path), dna)
     if info.get("dvids_queries"):
         from . import dvids
         for v in dvids.fetch_dvids(info["dvids_queries"], set(known), out_dir / "dvids",
                                    run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=2,
                                    allow=info.get("archive_allow") or ()):
             dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
-            if library.add(data, v, Path(v.path), dna, director=director, theme=theme, run_id=os.getenv("GITHUB_RUN_ID")):
-                added += 1
+            admit(v, Path(v.path), dna)
     library.save(data)
-    report["added"] = added
-    print(f"Library build done: {added} new clips for {director}/{theme}; "
+    final = library.cache_inventory(data)
+    report["restored"] = len(inventory["missing_ids"] - final["missing_ids"])
+    report["added"] = len(set(data.get("clips") or {}) - catalogued)
+    report["catalogued"] = final["catalogued"]
+    report["resident"] = final["resident"]
+    report["target"] = final["target"]
+    report["recovery_targets"] = len(recover)
+    report["milestone"] = "1500" if final["catalogued"] < 1500 else "3000"
+    print("Library progress:", report)
+    print(f"Library build done: {report['added']} new, {report['restored']} restored for {director}/{theme}; "
           f"{len(data.get('clips') or {})} catalogued")
     return report
 
@@ -180,6 +226,7 @@ def main() -> int:
         build()
     except Exception as exc:  # bookkeeping job: never fail loudly
         print("Library build failed:", type(exc).__name__, exc)
+        return 1
     return 0
 
 

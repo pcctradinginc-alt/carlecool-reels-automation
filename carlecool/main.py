@@ -253,8 +253,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # Length test (≈12 s vs ≈30 s, per song in turn) and what the numbers taught so far.
     from . import performance
     perf_model = performance.load_model()
-    if int(perf_model.get("observations", 0)) < 60:
-        perf_model = {}  # observation only until a meaningful sample exists
+    if (int(perf_model.get("observations", 0)) < 60 or
+            os.getenv("CARLECOOL_PERFORMANCE_APPLY", "off").lower() not in ("on", "true", "1")):
+        perf_model = {}  # observational results must not automatically drive production
     length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model)
     print(f"Reel length: {length_choice['bucket']} (target {length_choice['target']:.0f}s; {length_choice['reason']})")
     excerpt_choice = performance.choose_excerpt(track.id, previews, edition) if fixed_start is None \
@@ -435,29 +436,34 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     from . import library
     footage_library = library.load()
     library_ids: set[str] = set()
+    library_diag = {}
     for video in ([] if classic_pipeline() else library.candidates(
             footage_library, director=directors.current(), theme=theme,
             # 2 Dec: 67 Night clips with files, 0 used — the library is filled FROM the recent
             # Reels, so "not in the last 30 Reels" excluded nearly all of it. The library only
             # avoids the last few Reels (~3 days); fresh stock still avoids the last 30.
             exclude=set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent),
-            limit=int(stock_limit * library.LIBRARY_SHARE))):
+            limit=int(stock_limit * library.LIBRARY_SHARE), diagnostics=library_diag)):
         motif = motif_of(video)
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
+            library_diag["post_motif_cap"] = library_diag.get("post_motif_cap", 0) + 1
             continue
         if not unique(video, Path(video.path), keep=True):
+            library_diag["post_visual_duplicate"] = library_diag.get("post_visual_duplicate", 0) + 1
             continue
         if motif:
             motif_count[motif] += 1
         selected.append(video)
         paths.append(Path(video.path))
         library_ids.add(video.id)
+        footage_library["clips"][video.id]["last_used"] = library._now()
     # 2 Dec: the library gave no clip although 213 are catalogued — say why every run
     mine = [cid for cid, e in (footage_library.get("clips") or {}).items() if e.get("director") == directors.current()]
     with_file = sum(1 for cid in mine if library.file_for(cid).is_file())
     print(f"Footage library: {len(library_ids)} proven clips used; {len(mine)} catalogued for "
           f"{directors.current()}, {with_file} with a file in the cache "
           f"({len(footage_library.get('clips', {}))} catalogued in all)")
+    print("Library final filters:", dict(library_diag, used=len(library_ids), classic=classic_pipeline()))
     candidates = [v for v in candidates if v.id not in library_ids]
     for video in candidates:
         if len(paths) >= stock_limit:
@@ -800,8 +806,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     emotion = None
     if story_cfg["prompts"] and not classic_pipeline() and any(shot_dna):
         from .semantic import load_clip, semantic_enabled
-        emotion = storytelling.emotion_scores(shot_dna, load_clip() if semantic_enabled() else None,
-                                              story_cfg["prompts"])
+        semantic_model = load_clip() if semantic_enabled() else None
+        if os.getenv("CARLECOOL_HUMAN_ARC", "off").lower() in ("on", "true", "1"):
+            emotion = storytelling.arc_scores(shot_dna, semantic_model, story_cfg["prompts"])
+            print("Human arc experimental: temporal candidates", sum(e is not None for e in emotion))
+        else:
+            emotion = storytelling.emotion_scores(shot_dna, semantic_model, story_cfg["prompts"])
+        emotion = [None if i in left_out else score for i, score in enumerate(emotion)]
         if any(e is not None for e in emotion):
             top = max((i for i, e in enumerate(emotion) if e is not None), key=lambda i: emotion[i])
             print(f"Emotional payoff candidate: {selected[top].id} '{selected[top].title[:50]}' ({emotion[top]})")
@@ -831,7 +842,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         print(f"Visual critic: {verdict['score']} {verdict['issues'] or 'no issues'}")
         # Phase 4: at most TWO re-edits (next storyboards); the best verdict wins.
         rounds = 0
-        while verdict["retry"] and rounds < min(2, len(details.get("storyboards") or []) - 1):
+        reedit_cap = 2 if os.getenv("CARLECOOL_EXPERIMENTAL_REEDIT", "off").lower() in ("on", "true", "1") else 0
+        while verdict["retry"] and rounds < min(reedit_cap, len(details.get("storyboards") or []) - 1):
             rounds += 1
             best = out.with_name("best_edit.mp4")
             os.replace(out, best)

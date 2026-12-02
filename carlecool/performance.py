@@ -49,11 +49,6 @@ METRICS = ("views", "impressions", "reach", "likes", "comments", "shares", "save
 
 # ---------------------------------------------------------------- collecting
 
-def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
-    from .review import contents_bytes
-    return contents_bytes(item, **kw)
-
-
 def due_checkpoints(published_at: str, done: dict, now: datetime | None = None) -> list[str]:
     now = now or datetime.now(timezone.utc)
     try:
@@ -269,7 +264,7 @@ def observations(data: dict) -> list[dict]:
                 continue
             parts = components(metrics)
             if parts is not None:
-                rows.append({"post": post_id, "platform": platform, "parts": parts,
+                rows.append({"post": post_id, "track_id": entry.get("track_id"), "platform": platform, "parts": parts,
                              "score": post_score(metrics), "facts": entry.get("facts") or {}})
     for platform in {r["platform"] for r in rows}:
         mine = [r for r in rows if r["platform"] == platform]
@@ -291,13 +286,32 @@ def observations(data: dict) -> list[dict]:
 
 
 def _compare(rows, predicate) -> dict | None:
-    yes = [r["relative"] for r in rows if predicate(r["facts"]) is True]
-    no = [r["relative"] for r in rows if predicate(r["facts"]) is False]
-    result = {"n_yes": len(yes), "n_no": len(no)}
+    yes_rows = [r for r in rows if predicate(r["facts"]) is True]
+    no_rows = [r for r in rows if predicate(r["facts"]) is False]
+    # Collapse repeated releases of the same song to avoid pseudo-replication.
+    def per_track(group):
+        clusters = {}
+        for i, row in enumerate(group):
+            key = ("track", str(row["track_id"])) if row.get("track_id") else ("post", str(row.get("post", i)))
+            clusters.setdefault(key, []).append(row["relative"])
+        return [statistics.median(v) for v in clusters.values()]
+    yes, no = per_track(yes_rows), per_track(no_rows)
+    result = {"n_yes": len(yes), "n_no": len(no), "posts_yes": len(yes_rows), "posts_no": len(no_rows)}
     if len(yes) < MIN_POSTS or len(no) < MIN_POSTS:
         return dict(result, decided=False)
-    lift = statistics.median(yes) / max(1e-9, statistics.median(no)) - 1
-    return dict(result, lift=round(lift, 3), decided=abs(lift) >= MIN_LIFT)
+    import random
+    def effect(a, b):
+        return statistics.median(a) / max(1e-9, statistics.median(b)) - 1
+    lift = effect(yes, no)
+    rng = random.Random(20261202)
+    # Conservative percentile interval, family-wise correction for 11 comparisons.
+    # Observational association only; song, style and publication time may confound it.
+    draws = sorted(effect(rng.choices(yes, k=len(yes)), rng.choices(no, k=len(no))) for _ in range(4000))
+    tail = .05 / (2 * 11)
+    lo, hi = draws[int(tail * len(draws))], draws[min(len(draws)-1, int((1-tail)*len(draws)))]
+    decided = lo >= MIN_LIFT or hi <= -MIN_LIFT
+    return dict(result, lift=round(lift, 3), interval=[round(lo, 3), round(hi, 3)],
+                method="bootstrap_bonferroni_11_observational", decided=decided)
 
 
 def build_model(data: dict) -> dict:
@@ -470,21 +484,28 @@ def summary(model: dict | None) -> str:
 
 # ---------------------------------------------------------------- persistence + CLI
 
-def commit_json(path: Path, message: str, *, request=None, retries: int = 4) -> None:
+def commit_json(path: Path, message: str, *, request=None, retries: int = 4, merge_remote=None) -> None:
     """Write a data file to main via the contents API (re-read + retry on conflicts)."""
     import requests
     if request is None:
         from .review import github_request as request
-    desired = path.read_text(encoding="utf-8")
+    original = path.read_text(encoding="utf-8")
     for attempt in range(retries):
+        desired = original
         sha = None
         try:
             current = request("GET", f"contents/{path.as_posix()}?ref=main")
             sha = current["sha"]
-            if _contents_bytes(current).decode("utf-8") == desired:
+            remote_text = _contents_bytes(current).decode("utf-8")
+            if merge_remote is not None:
+                desired = json.dumps(merge_remote(json.loads(remote_text), json.loads(original)),
+                                     ensure_ascii=False, indent=1) + "\n"
+            if remote_text == desired:
+                if merge_remote is not None:
+                    path.write_text(desired, encoding="utf-8")
                 return
         except requests.HTTPError as exc:
-            if getattr(exc.response, "status_code", None) != 404:
+            if merge_remote is not None or getattr(exc.response, "status_code", None) != 404:
                 raise
         body = {"message": message, "branch": "main",
                 "content": base64.b64encode(desired.encode("utf-8")).decode("ascii")}
@@ -492,6 +513,8 @@ def commit_json(path: Path, message: str, *, request=None, retries: int = 4) -> 
             body["sha"] = sha
         try:
             request("PUT", f"contents/{path.as_posix()}", json_body=body)
+            if merge_remote is not None:
+                path.write_text(desired, encoding="utf-8")
             return
         except requests.HTTPError as exc:
             if getattr(exc.response, "status_code", None) not in (409, 422) or attempt == retries - 1:
@@ -509,8 +532,8 @@ def main() -> int:
     try:
         added = collect(state, data)
     except AnalyticsUnavailable as exc:
-        print(f"Performance collection skipped: {exc}")
-        return 0
+        print(f"Performance collection unavailable: {exc}")
+        return 1
     fixed = normalize_checkpoints(data)
     if fixed:
         print(f"Checkpoint fix: {len(fixed)} snapshots relabelled or marked invalid")
@@ -530,10 +553,14 @@ def main() -> int:
             calibration.PATH.write_text(json.dumps(cal, indent=1) + "\n", encoding="utf-8")
             commit_json(calibration.PATH, f"calibration: critic {cal['status']} [skip ci]")
         except Exception as exc:
-            print("Decisions not refreshed:", type(exc).__name__)
+            print("ERROR: decisions or calibration not refreshed:", type(exc).__name__)
+            return 1
     return 0
 
 
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)
+
 if __name__ == "__main__":
     raise SystemExit(main())
-

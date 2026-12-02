@@ -20,7 +20,7 @@ on:
       baseline_ref:
         description: 'Baseline commit (old pipeline)'
         type: string
-        default: '6c75a7c'
+        default: 'f0a3e71338c20b80c8872fcfa7cab5d4284d2c13'
       mail:
         description: 'Mail the blind A/B pair to the owner'
         type: boolean

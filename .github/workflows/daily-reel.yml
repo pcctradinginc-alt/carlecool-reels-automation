@@ -158,6 +158,9 @@ jobs:
       # Run 46241194804 was cancelled at the job limit and its buffered log was lost: live logs
       PYTHONUNBUFFERED: '1'
       CARLECOOL_AI_VIDEO: ${{ vars.CARLECOOL_AI_VIDEO || 'off' }}
+      CARLECOOL_HUMAN_ARC: ${{ vars.CARLECOOL_HUMAN_ARC || 'off' }}
+      CARLECOOL_EXPERIMENTAL_REEDIT: ${{ vars.CARLECOOL_EXPERIMENTAL_REEDIT || 'off' }}
+      CARLECOOL_PERFORMANCE_APPLY: ${{ vars.CARLECOOL_PERFORMANCE_APPLY || 'off' }}
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
       CARLECOOL_STYLE: ${{ github.event_name == 'push' && 'lana' || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}

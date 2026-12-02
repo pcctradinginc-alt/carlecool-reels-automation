@@ -32,5 +32,26 @@
    ],
    "note": "owner, 28 Nov: only the jogging / running woman was liked"
   }
- ]
+ ],
+ "reference": {
+  "issue": 73,
+  "song": "sleepwell",
+  "director": "lana",
+  "theme": "hamptons",
+  "duration_seconds": 15.6,
+  "text": "pov: the last warm evening of the year",
+  "principles": [
+   "one coherent visual world",
+   "natural coastal light",
+   "few motifs",
+   "quiet human moments",
+   "music-led cuts"
+  ],
+  "status": "owner_favourite_not_objective_ground_truth",
+  "track_id": "2437525053",
+  "run_id": 46032138235,
+  "source_commit": "f0a3e71338c20b80c8872fcfa7cab5d4284d2c13",
+  "original_sha256": "6bf7da529eb48f37b30b26dd61ec67b1a8f12a92de6e8d7b793261b17cd244c5",
+  "original_location": "private Gmail; no media stored in repository"
+ }
 }

@@ -13,8 +13,7 @@ was found for:
 
 The next Reels of the same director take their best-matching library clips first: proven
 material, no Coverr request (a reused file is not a new download), so each run can pick
-from a growing pool instead of the ~17 fresh search hits of the day. Clips the owner
-blocked, clips of discarded Reels and clips shown in the last Reels are skipped.
+from a growing pool instead of the ~17 fresh search hits of the day. Explicit owner blocks and recent clips are skipped; whole-Reel feedback only adjusts ranking.
 """
 from __future__ import annotations
 
@@ -27,16 +26,12 @@ import subprocess
 PATH = Path("data/footage-library.json")
 CACHE = Path(os.getenv("CARLECOOL_LIBRARY_DIR", "footage-cache"))
 from .budgets import LIBRARY_FILES as MAX_FILES  # ~10–15 MB each → well inside the free Actions cache
+MEMORY_REELS = 6
+CATALOG_TARGET = 3000
 LIBRARY_SHARE = 0.5        # at most half of a Reel's stock clips come from the library
-MEMORY_REELS = 6           # library clips skip only the last 6 Reels (2 Dec: 30 blocked nearly all)
 MIN_QUALITY = 0.35         # shot_analysis quality of the kept window
 FIELDS = ("id", "source", "title", "query", "page_url", "licence", "licence_url", "creator_name",
           "creator_url", "width", "height")
-
-
-def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
-    from .review import contents_bytes
-    return contents_bytes(item, **kw)
 
 
 def enabled() -> bool:
@@ -78,6 +73,12 @@ def add(data: dict, video, path: Path, dna: dict, *, director: str | None, theme
     clips = data.setdefault("clips", {})
     entry = clips.get(str(video.id)) or {"added": _now(), "runs": []}
     entry.update({k: getattr(video, k) for k in FIELDS if getattr(video, k, None) not in (None, "")})
+    from .licences import proof
+    evidence = proof(video)
+    entry["licence"] = evidence["licence"]
+    entry["licence_url"] = evidence["licence_url"]
+    entry["page_url"] = evidence["page"]
+    entry["checked_at"] = _now()
     entry.update(director=director, theme=theme,
                  dna={k: v for k, v in dna.items() if k not in ("best_start", "best_length", "duration")},
                  seconds=dna.get("best_length") or dna.get("duration"))
@@ -109,41 +110,70 @@ def to_video(entry: dict):
 
 
 def candidates(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
-               limit: int) -> list:
+               limit: int, diagnostics: dict | None = None) -> list:
     """Best library clips for this Reel (file present, not excluded, not blocked / discarded)."""
+    from collections import Counter
+    counts = Counter(total=len(data.get("clips") or {}))
+    def finish(result):
+        counts["selected"] = len(result)
+        if diagnostics is not None:
+            diagnostics.update(counts)
+        print("Library filters: " + json.dumps(dict(counts), sort_keys=True))
+        return result
     if not enabled() or limit <= 0:
-        return []
+        counts["disabled_or_zero_limit"] = counts["total"]
+        return finish([])
     from .stylegate import blocked_words, flag_mismatch
     from . import decisions
-    clip_scores, _ = decisions.scores()
+    clip_scores, motif_scores = decisions.scores()
     pool = []
-    for cid, e in (data.get("clips") or {}).items():
-        if cid in exclude or e.get("director") != director or not file_for(cid).is_file():
+    entries = data.get("clips") or {}
+    creators = Counter(e.get("creator_name") for e in entries.values() if e.get("creator_name"))
+    for cid, e in entries.items():
+        if e.get("director") != director:
+            counts["other_director"] += 1
             continue
-        if clip_scores.get(cid, 0) < 0:
-            continue  # shown in a discarded Reel
+        if cid in exclude:
+            counts["recent_or_history"] += 1
+            continue
+        if not file_for(cid).is_file():
+            counts["missing_cache"] += 1
+            continue
         video = to_video(dict(e, id=cid))
-        if blocked_words(video) or flag_mismatch(video):
+        if blocked_words(video):
+            counts["blocked_content"] += 1
+            continue
+        if flag_mismatch(video):
+            counts["flag_mismatch"] += 1
             continue
         dna = e.get("dna") or {}
         score = float(dna.get("ref_score") or 0) + 0.5 * float(dna.get("quality") or 0)
         score += 0.05 if theme and e.get("theme") == theme else 0.0
-        score += 0.03 * max(0, clip_scores.get(cid, 0))  # published before
-        series = [x for x in (data.get("clips") or {}).values()
-                  if e.get("creator_name") and x.get("creator_name") == e.get("creator_name")]
-        score += 0.02 * min(3, len(series) - 1)  # Phase 2: clips of the same producer / series fit together
+        score += decisions.adjustment(video, clip_scores, motif_scores)
+        if clip_scores.get(cid, 0) < 0:
+            counts["negative_feedback_ranked_not_banned"] += 1
+        score += 0.02 * max(0, min(3, creators.get(e.get("creator_name"), 0) - 1))  # Phase 2: clips of the same producer / series fit together
         pool.append((score, video))
     pool.sort(key=lambda x: -x[0])
     # one clip per search motif first (variety), then the rest by score
-    chosen, motifs = [], set()
+    counts["eligible"] = len(pool)
+    chosen, motifs, deferred = [], set(), []
     for score, v in pool:
-        if len(chosen) >= limit:
-            break
         if v.query and v.query in motifs:
+            deferred.append(v)
+            counts["motif_deferred"] += 1
             continue
         chosen.append(v)
         motifs.add(v.query)
-    return chosen
+    return finish((chosen + deferred)[:limit])
+
+
+def cache_inventory(data: dict) -> dict:
+    """Catalogue entries and local files are distinct, including after cache eviction."""
+    ids = set(data.get("clips") or {})
+    resident = {cid for cid in ids if file_for(cid).is_file()}
+    return {"catalogued": len(ids), "resident": len(resident), "missing": len(ids - resident),
+            "target": CATALOG_TARGET, "missing_ids": ids - resident}
 
 
 def prune(data: dict) -> int:
@@ -160,11 +190,14 @@ def prune(data: dict) -> int:
 
 
 def merge(remote: dict, local: dict) -> dict:
-    clips = dict((remote.get("clips") or {}))
+    if not isinstance(remote, dict) or not isinstance(remote.get("clips"), dict):
+        raise ValueError("Invalid remote footage catalogue")
+    clips = dict(remote["clips"])
     for cid, e in (local.get("clips") or {}).items():
         old = clips.get(cid) or {}
         runs = list(dict.fromkeys((old.get("runs") or []) + (e.get("runs") or [])))[-20:]
-        clips[cid] = {**old, **e, "runs": runs}
+        latest = e if str(e.get("last_used") or "") >= str(old.get("last_used") or "") else old
+        clips[cid] = {**old, **e, **latest, "runs": runs}
     return {"version": 1, "clips": clips}
 
 
@@ -188,19 +221,23 @@ def main() -> int:
             # 1 Dec: an unreadable remote catalogue was treated as empty and main was
             # overwritten with this run's clips only (198 → 7). Never again: no commit.
             print("Library: main catalogue unreadable, nothing committed:", type(exc).__name__)
-            return 0
+            return 1
         merged = merge(remote, data)
         if len(merged.get("clips", {})) < len((remote or {}).get("clips", {})):
             print("Library: merge would shrink the catalogue, nothing committed")
-            return 0
+            return 1
         save(merged)
-        commit_json(PATH, "library: catalogue clips of this run [skip ci]")
+        commit_json(PATH, "library: catalogue clips of this run [skip ci]", merge_remote=merge)
         print(f"Library recorded: {len(load().get('clips', {}))} clips catalogued")
     except Exception as exc:  # never fail the run for bookkeeping
-        print("Warning: library not stored:", type(exc).__name__)
+        print("ERROR: library not stored:", type(exc).__name__)
+        return 1
     return 0
 
 
+def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes)
+    from .review import contents_bytes
+    return contents_bytes(item, **kw)
+
 if __name__ == "__main__":
     raise SystemExit(main())
-
