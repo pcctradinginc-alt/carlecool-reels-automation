@@ -1,6 +1,8 @@
 {
- "n_good": 11,
- "n_bad": 7,
+ "n_good": 16,
+ "n_bad": 10,
  "min_verdicts": 20,
- "status": "insufficient"
+ "status": "not predictive",
+ "median_good": 0.8815,
+ "median_bad": 0.8905000000000001
 }
