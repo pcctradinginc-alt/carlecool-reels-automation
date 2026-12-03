@@ -5998,6 +5998,122 @@
      "quality": 0.5009
     }
    ]
+  },
+  {
+   "at": "2026-12-03T04:34:19+00:00",
+   "run_id": 47034826557,
+   "song": "carl e cool - mishabu",
+   "sha256": "3ead28c7b3a608b930fa0d82c046b8b09e52026b0faa310f179fd9b7a145f90c",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · PeerTube: sb (tube.sbcloud.cc), CC BY 4.0"
+   ],
+   "clips": [
+    {
+     "id": "fwwKKUlRGF",
+     "provider": "coverr",
+     "title": "Night city from a moving car",
+     "page": "https://coverr.co/videos/night-city-from-a-moving-car-fwwkkulrgf",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "night drive",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.3844
+    },
+    {
+     "id": "hV3xjiORHB",
+     "provider": "coverr",
+     "title": "American Flag Waving Proudly on a Bright, Sunny Day",
+     "page": "https://coverr.co/videos/american-flag-waving-proudly-on-a-bright-sunny-day",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "american flag",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3924
+    },
+    {
+     "id": "MQEdAArl5c",
+     "provider": "coverr",
+     "title": "Close up of a Nissan 300ZX outside in the rain",
+     "page": "https://coverr.co/videos/close-up-of-a-nissan-300zx-outside-in-the-rain-mqedaarl5c",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "synthesizer",
+     "used": false,
+     "library": true,
+     "shot_size": "detail",
+     "quality": 0.4898
+    },
+    {
+     "id": "pt-1e378688-6519-42ee-8dca-6720eb82fb83",
+     "provider": "peertube",
+     "title": "SLUGMILK - Tunnel Virgin",
+     "page": "https://tube.sbcloud.cc/videos/watch/1e378688-6519-42ee-8dca-6720eb82fb83",
+     "creator": "sb (tube.sbcloud.cc)",
+     "licence": "CC BY 4.0 (PeerTube, Attribution)",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "used_at": "2026-12-03",
+     "motif": "tunnel",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.299
+    },
+    {
+     "id": "mXTfpsXLrd",
+     "provider": "coverr",
+     "title": "Driving near cows on the roadside",
+     "page": "https://coverr.co/videos/driving-near-cows-on-the-roadside-mxtfpsxlrd",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "rearview mirror",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4005
+    },
+    {
+     "id": "aTuwKsIljC",
+     "provider": "coverr",
+     "title": "Parking a white Porsche",
+     "page": "https://coverr.co/videos/parking-a-white-porsche-atuwksiljc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "porsche",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.511
+    },
+    {
+     "id": "hIXgomM7D4",
+     "provider": "coverr",
+     "title": "Las Vegas strip",
+     "page": "https://coverr.co/videos/las-vegas-strip-hixgomm7d4",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "skyline night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5066
+    }
+   ]
   }
  ]
 }
