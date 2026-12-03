@@ -1854,6 +1854,32 @@
       "hook_line": "pressed to vinyl, played to death",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-03T21:38:52+00:00",
+      "kind": "daily",
+      "run_id": 47203565284,
+      "track_id": "2437525059",
+      "video_ids": [
+        "sN4hrpnxxR",
+        "pl-castaoca_000152",
+        "pl-castaoca_000133",
+        "pl-castaoca_000162",
+        "kl18N8cjZG",
+        "pl-castaoca_000135",
+        "BpCX1Shg1r",
+        "WGvpkodDWH",
+        "FCYzhYx4nx"
+      ],
+      "sha256": "862fa8a097b9c4bc9539ea2a22111d00e74dec0697a4246826dbe056274e7b33",
+      "style": "lana",
+      "theme": "yosemite",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "motion",
+      "hook_line": "postcards we never sent",
+      "excerpt": "start",
+      "length_bucket": "short"
     }
   ]
 }
