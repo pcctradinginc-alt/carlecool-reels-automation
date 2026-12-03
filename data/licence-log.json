@@ -6784,6 +6784,152 @@
      "quality": 0.5888
     }
    ]
+  },
+  {
+   "at": "2026-12-03T22:46:17+00:00",
+   "run_id": 47203587803,
+   "song": "carl e cool - donkey (eah)",
+   "sha256": "a1e7047a3c8f62f34ad41fddab32af9567c43605d9791a53c36cd7f51b4f4aad",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Orange County Archives, California Revealed (archive.org, public domain)"
+   ],
+   "clips": [
+    {
+     "id": "pl-castaoca_000152",
+     "provider": "prelinger",
+     "title": "Clark Family Home Movies Arby and Pam Play in Front and Taylor Tot",
+     "page": "https://archive.org/details/castaoca_000152",
+     "creator": "Orange County Archives (public domain)",
+     "licence": "Public domain (Orange County Archives)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-03",
+     "motif": "vintage americana",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.439
+    },
+    {
+     "id": "pl-castaoca_000163",
+     "provider": "prelinger",
+     "title": "Clark Family Home Movies Spreckles and Freckles",
+     "page": "https://archive.org/details/castaoca_000163",
+     "creator": "Orange County Archives (public domain)",
+     "licence": "Public domain (Orange County Archives)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-03",
+     "motif": "vintage americana",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3721
+    },
+    {
+     "id": "sN4hrpnxxR",
+     "provider": "coverr",
+     "title": "Golden beach meeting the deep blue ocean water",
+     "page": "https://coverr.co/videos/golden-beach-meeting-the-deep-blue-ocean-water-sn4hrpnxxr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "water ripples",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7003
+    },
+    {
+     "id": "kl18N8cjZG",
+     "provider": "coverr",
+     "title": "A fisherman putting sunglasses on",
+     "page": "https://coverr.co/videos/a-fisherman-putting-sunglasses-on-kl18n8cjzg",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "fishing rod",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3959
+    },
+    {
+     "id": "pl-cubanc_000044",
+     "provider": "prelinger",
+     "title": "[Home movies. Brower. Family trip to Yosemite & Bodie]",
+     "page": "https://archive.org/details/cubanc_000044",
+     "creator": "California Revealed (public domain)",
+     "licence": "Public domain (California Revealed)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-03",
+     "motif": "vintage americana",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3924
+    },
+    {
+     "id": "pl-castaoca_000135",
+     "provider": "prelinger",
+     "title": "Clark Family Home Movies Dan Plays Football with R.B. and Pam",
+     "page": "https://archive.org/details/castaoca_000135",
+     "creator": "Orange County Archives (public domain)",
+     "licence": "Public domain (Orange County Archives)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-03",
+     "motif": "vintage americana",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5659
+    },
+    {
+     "id": "BpCX1Shg1r",
+     "provider": "coverr",
+     "title": "Brooklyn sunset",
+     "page": "https://coverr.co/videos/brooklyn-sunset-bpcx1shg1r",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "american flag",
+     "used": false,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4663
+    },
+    {
+     "id": "WGvpkodDWH",
+     "provider": "coverr",
+     "title": "Slow-motion rippling water",
+     "page": "https://coverr.co/videos/slow-motion-rippling-water-wgvpkoddwh",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "water ripples",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4207
+    },
+    {
+     "id": "FCYzhYx4nx",
+     "provider": "coverr",
+     "title": "A despondent girl hugging herself while crouched",
+     "page": "https://coverr.co/videos/a-despondent-girl-hugging-herself-while-crouched-fcyzhyx4nx",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "woman hugging",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5888
+    }
+   ]
   }
  ]
 }
