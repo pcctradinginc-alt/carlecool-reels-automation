@@ -1782,6 +1782,28 @@
       "hook_line": "salt in our hair, 1994",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-03T19:13:39+00:00",
+      "kind": "daily",
+      "run_id": 47180878789,
+      "track_id": "2437525053",
+      "video_ids": [
+        "kClC0C5BbS",
+        "eQQP2yYhtp",
+        "ZLPv55zXTd",
+        "cwzYWjOb3c",
+        "1oXhQC3njQ",
+        "i4sGF0Ugeq",
+        "wV5xiLVt8D"
+      ],
+      "sha256": "ed32427148d06655a9f4ed5da83095b04d6228794c7831dd29b3a24946d7ae56",
+      "style": "night",
+      "theme": "studio",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
