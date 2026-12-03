@@ -1943,7 +1943,11 @@
     "at": "2026-12-03T19:22:59.258060+00:00",
     "issue_number": 172,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b11c197505deb1c85335739",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
