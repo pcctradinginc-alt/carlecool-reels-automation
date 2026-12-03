@@ -18,7 +18,10 @@ import time
 
 # The only original paths a mailed metadata file may name: the single Reel / variant A,
 # and trend variant B (owner, 28 Nov — #116 failed because B's path was not allowed).
-SAFE_OUTPUT = re.compile(r'output/carlecool_[0-9]+\.mp4|output/variant_b/carlecool_[0-9]+_b\.mp4')
+SAFE_OUTPUT = re.compile(
+    r'output/(?:carlecool_[0-9]+|variant_b/carlecool_[0-9]+_b'
+    r'|hook_(?:motion|emotion|music)/carlecool_[0-9]+)\.mp4'
+)
 MAX_ATTACHMENT_BYTES = 16_000_000  # Gmail's ~25 MB MIME limit includes base64 overhead
 
 

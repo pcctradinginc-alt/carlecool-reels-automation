@@ -36,3 +36,12 @@ def test_incomplete_or_unfair_batches_cannot_lock_hook():
     data = results()
     del data["posts"]["0-motion"]["checkpoints"]["d2"]["platforms"]["instagram"]
     assert learn(data) == {}
+
+
+def test_hook_masters_can_be_retrieved_by_the_gmail_approval_workflow():
+    from carlecool.mailstore import SAFE_OUTPUT
+
+    for strategy in STRATEGIES:
+        assert SAFE_OUTPUT.fullmatch(f"output/hook_{strategy}/carlecool_123.mp4")
+    assert not SAFE_OUTPUT.fullmatch("output/hook_music/../carlecool_123.mp4")
+    assert not SAFE_OUTPUT.fullmatch("output/hook_other/carlecool_123.mp4")
