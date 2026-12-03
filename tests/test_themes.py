@@ -212,3 +212,19 @@ def test_donkey_scene_uses_its_own_search_and_roles(monkeypatch):
     info = themes.get("lana", None, "yosemite")
     assert "Yosemite" in info["prelinger_titles"]
     assert themes.for_track("0") is None
+
+
+def test_ep_song_motifs_resolve_to_production_themes(monkeypatch):
+    import json
+
+    monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana,night")
+    plans = json.loads(themes.SONG_MOTIFS.read_text(encoding="utf-8"))
+    assert len(plans) == 10
+    assert {plan["reference"] for plan in plans.values()} == {
+        "Video Games", "Ride", "Young and Beautiful", "National Anthem",
+    }
+    for track_id, plan in plans.items():
+        assert themes.for_track(track_id) == (plan["director"], plan["theme"])
+        assert themes.song_motif(track_id) == plan
+    monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana")
+    assert themes.song_motif("2437525056") is None

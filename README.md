@@ -285,3 +285,14 @@ operational decision for organic posts. If the platforms disagree or numbers
 are missing, the track stays in test rotation. The lock is stored in
 `data/performance-model.json` and scheduled production uses it for new footage
 and edits of that song.
+
+### Bildmotive für MPC2000XL/ GHOST NOTES//
+
+Die [Song-Zuordnungen](data/song-motifs.json) verbinden die zehn SoundCloud-IDs
+mit Creative Director, Thema und Schnittidee. Die Cinematic-Pipeline nutzt die
+Zuordnung als Standard bei der Themenwahl und schreibt die Referenz in den
+Creative Plan. Explizite Stil- und Themenwahl sowie ein Ausweichlauf bei zu
+wenig Material haben Vorrang. Die Zeitangaben stammen aus den
+[öffentlichen Hörproben](https://music.apple.com/de/album/mpc2000xl-ghost-notes/6835052942).
+Sie sind redaktionelle Hinweise. Der Render berechnet seine Schnitte anhand
+des ausgewählten Originalausschnitts.

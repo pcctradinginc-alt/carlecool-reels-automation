@@ -320,7 +320,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     scene_name = os.getenv("CARLECOOL_THEME", "").strip().lower() or (
         remembered_scene[1] if remembered_scene else "")
     requested_scene = themes.THEMES.get(requested_director, {}).get(scene_name) or {}
-    style_decision = (directors.decision(requested_director) if requested_scene.get("scene_reject")
+    use_assigned_director = (remembered_scene and requested_director == remembered_scene[0]
+                             and not os.getenv("CARLECOOL_THEME")
+                             and scene_name not in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(","))
+    style_decision = (directors.decision(requested_director) if requested_scene.get("scene_reject") or use_assigned_director
                       else style_pkg.analyze(cover, override=style_override, features=features))
     if rotated:
         if (directors.get(rotated) or {}).get("variant") != "night":
@@ -343,6 +346,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if (remembered_scene and directors.current() == remembered_scene[0] and not os.getenv("CARLECOOL_THEME")
             and remembered_scene[1] not in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",")):
         theme = remembered_scene[1]
+    song_motif = themes.song_motif(track.id) if remembered_scene == (directors.current(), theme) else None
+    if song_motif:
+        print(f"Song motif: {song_motif['reference']} · {song_motif['brief']}")
     scene = (themes.get(style_name, style_variant, theme) or {}) if not classic_pipeline() else {}
     scene_prompts = scene.get("archive_prompts") if scene.get("scene_reject") else None
     global LAST_THEME
@@ -958,6 +964,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "opening_source": (selected[details["opening_clip"]].source if details.get("opening_clip") is not None else None),
         "opening_motif": (selected[details["opening_clip"]].query if details.get("opening_clip") is not None else None),
     }
+    if song_motif:
+        reel_facts["song_motif"] = song_motif["reference"]
     metadata = {
         "track_id": track.id, "title": track.title, "permalink": track.permalink_url,
         "song_label": song_label(track.title),
@@ -971,7 +979,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                             for i, v in enumerate(selected)],
         "caption": caption_for(track, selected, caption_copy), "caption_variant": caption_copy,
         "reel_facts": reel_facts, "length_bucket": reel_facts["length_bucket"],
-        "creative_plan": dict(creative_plan.as_dict(), storyboard=details.get("slot_functions") or []),
+        "creative_plan": dict(creative_plan.as_dict(), storyboard=details.get("slot_functions") or [],
+                              **({"song_motif": song_motif} if song_motif else {})),
         "performance_summary": performance.summary(perf_model),
         "search_keywords": keywords,
         "visual_direction": editorial_brief(features.mood, features.energy, features.bpm),

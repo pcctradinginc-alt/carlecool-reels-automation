@@ -12,6 +12,8 @@ Themes rotate evenly per style (least used in the preview history first).
 from __future__ import annotations
 
 import hashlib
+import json
+from pathlib import Path
 
 # words: Coverr search words (≤ 2 words each, Coverr matches every word)
 # roles: signature roles that fit the scene (flag + car are always added by main.py)
@@ -145,7 +147,23 @@ def get(style: str | None, variant: str | None, theme: str | None) -> dict | Non
     return THEMES.get(key or "", {}).get(theme or "")
 
 
+SONG_MOTIFS = Path(__file__).resolve().parent.parent / "data" / "song-motifs.json"
+
+
+def song_motif(track_id: str) -> dict | None:
+    try:
+        plan = json.loads(SONG_MOTIFS.read_text(encoding="utf-8")).get(str(track_id))
+    except FileNotFoundError:
+        return None
+    if plan and plan["director"] in _directors.active() and plan["theme"] in THEMES.get(plan["director"], {}):
+        return plan
+    return None
+
+
 def for_track(track_id: str) -> tuple[str, str] | None:
+    plan = song_motif(track_id)
+    if plan:
+        return plan["director"], plan["theme"]
     for director in _directors.active():
         for theme, info in THEMES.get(director, {}).items():
             if str(track_id) in info.get("tracks", ()):
