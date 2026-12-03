@@ -317,14 +317,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         style_override = rotated
     from . import directors
     requested_director = style_pkg.mode() if style_override in ("", "auto") else style_override
-    scene_name = os.getenv("CARLECOOL_THEME", "").strip().lower() or (
+    explicit_theme = os.getenv("CARLECOOL_THEME", "").strip().lower()
+    scene_name = explicit_theme or (
         remembered_scene[1] if remembered_scene else "")
     requested_scene = themes.THEMES.get(requested_director, {}).get(scene_name) or {}
     use_assigned_director = (remembered_scene and requested_director == remembered_scene[0]
                              and not os.getenv("CARLECOOL_THEME")
                              and scene_name not in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(","))
-    style_decision = (directors.decision(requested_director) if requested_scene.get("scene_reject") or use_assigned_director
-                      else style_pkg.analyze(cover, override=style_override, features=features))
+    if (explicit_theme and requested_scene and directors.get(requested_director)) or use_assigned_director:
+        style_decision = directors.decision(requested_director)
+    else:
+        style_decision = style_pkg.analyze(cover, override=style_override, features=features)
     if rotated:
         if (directors.get(rotated) or {}).get("variant") != "night":
             style_decision["variant"] = None  # a dark cover no longer turns Lana into Night
