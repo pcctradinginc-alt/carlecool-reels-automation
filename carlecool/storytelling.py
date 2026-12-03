@@ -159,3 +159,43 @@ def place_payoff(shots, index: int | None, scores: list[float | None], durations
     if any(x == y for x, y in zip(idx, idx[1:])):
         return list(shots), None  # never the same clip twice in a row
     return out, best
+
+
+def documentary_scores(videos, excluded: set[int]) -> list[float | None]:
+    """The DVIDS intake has checked the actual contiguous family-reunion segment."""
+    from .human_moments import is_family
+
+    return [1.0 if i not in excluded and video.source == "dvids" and is_family(video.id) else None
+            for i, video in enumerate(videos)]
+
+
+def place_human_moment(shots, index, scores, durations, locked):
+    """Use one verified candidate at most once, preserving the original cut on failure."""
+    from .cinematic import Shot
+
+    if index is None or index in locked or not 1 <= index < len(shots) - 1:
+        return list(shots), None
+    target = shots[index]
+    for candidate in sorted((i for i, score in enumerate(scores) if score is not None),
+                            key=lambda i: -scores[i]):
+        if durations[candidate] < target.duration:
+            continue
+        positions = [i for i, shot in enumerate(shots) if shot.source_index == candidate]
+        if len(positions) > 1 or any(i in locked for i in positions):
+            continue
+        edited = list(shots)
+        offset = 0.0
+        if positions:
+            previous = positions[0]
+            offset = shots[previous].source_offset
+            if previous != index:
+                old_length = shots[previous].duration
+                if old_length > durations[target.source_index]:
+                    continue
+                edited[previous] = Shot(target.source_index, min(
+                    target.source_offset, durations[target.source_index] - old_length), old_length)
+        edited[index] = Shot(candidate, min(offset, durations[candidate] - target.duration), target.duration)
+        indexes = [shot.source_index for shot in edited]
+        if all(a != b for a, b in zip(indexes, indexes[1:])):
+            return edited, candidate
+    return list(shots), None

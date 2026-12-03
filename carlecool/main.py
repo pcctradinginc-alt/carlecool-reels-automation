@@ -378,6 +378,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             # Phase 2: the film idea leads — the theme's dominant motifs are searched first
             from .creative_director import search_order
             dominant = list((themes.get(style_name, style_variant, theme) or {}).get("words") or [])[:4]
+            if song_motif:
+                dominant = list(song_motif.get("gesture_words", ())) + dominant
             keywords = search_order(dominant, keywords, fixed=0)
     else:
         # Without a theme (theme rotation off): profile lanes + cover phrases as before.
@@ -866,6 +868,21 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             top = max((i for i, e in enumerate(emotion) if e is not None), key=lambda i: emotion[i])
             print(f"Emotional payoff candidate: {selected[top].id} '{selected[top].title[:50]}' ({emotion[top]})")
 
+    moment_kind = None
+    if not classic_pipeline() and info_dv.get("family_reunions"):
+        reunion_scores = storytelling.documentary_scores(selected, left_out)
+        emotion = reunion_scores
+        moment_kind = "homecoming"
+    elif song_motif and song_motif.get("gesture_prompts") and not classic_pipeline():
+        from .semantic import load_clip, semantic_enabled
+        gesture_scores = storytelling.arc_scores(
+            shot_dna, load_clip() if semantic_enabled() else None, song_motif["gesture_prompts"])
+        emotion = [None if i in left_out else score for i, score in enumerate(gesture_scores)]
+        moment_kind = "gesture"
+    if moment_kind:
+        story_cfg.update(moment=moment_kind, hold=2.7)
+        print(f"Human moment: {moment_kind}, {sum(score is not None for score in emotion)} candidates")
+
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         return render_reel(audio, paths, features, target or out, reel_length,
                            pace=over.pop("pace", None) or style_pkg.pace_for(profile["pace"], style_name),
@@ -916,7 +933,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 target = output_dir / f"hook_{strategy}" / out.name
                 target.parent.mkdir(exist_ok=True)
                 variant_details = render_variant(0, target, hook_strategy=strategy,
-                                                 hook_base=details["edit_plan"])
+                                                 hook_base=details["edit_plan"],
+                                                 hook_base_payoff=details.get("payoff"))
                 variant_details["critic"] = critic.review(target, variant_details)
                 variant_quality = inspect_reel(target, variant_details, reel_length)
                 if variant_quality["errors"]:
@@ -964,6 +982,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "opening_source": (selected[details["opening_clip"]].source if details.get("opening_clip") is not None else None),
         "opening_motif": (selected[details["opening_clip"]].query if details.get("opening_clip") is not None else None),
     }
+    if moment_kind:
+        reel_facts["human_moment"] = (details.get("payoff") or {}).get("moment")
     if song_motif:
         reel_facts["song_motif"] = song_motif["reference"]
     metadata = {
@@ -1032,6 +1052,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 loop_sealed=bool(variant_details.get("loop_sealed")),
                 coherence=variant_details.get("coherence"), scenes=variant_details.get("scenes"),
                 payoff=variant_details.get("payoff"),
+                human_moment=(variant_details.get("payoff") or {}).get("moment"),
                 critic={key: variant_details["critic"].get(key)
                         for key in ("score", "technical", "aesthetic", "re_edited")})
             used = set(variant_details.get("used_sources") or range(len(selected)))

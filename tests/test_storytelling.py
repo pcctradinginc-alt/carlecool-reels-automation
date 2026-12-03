@@ -69,3 +69,23 @@ def test_scene_rejects_clear_contradictions_but_keeps_unknown_scores(monkeypatch
     scores = iter(([0.27, 0.21, None, 0.23], [0.19, 0.28, 0.30, 0.235]))
     monkeypatch.setattr(st, "emotion_scores", lambda *args: next(scores))
     assert st.scene_outliers([None] * 4, None, ["quiet lake"], ["street flag"]) == {1}
+
+
+def test_one_confirmed_reunion_can_be_placed_without_three_scored_clips():
+    shots = [Shot(i, 0, 3) for i in range(4)]
+    scores = [None, None, None, None, 1.0]
+    edited, clip = st.place_human_moment(shots, 2, scores, [9] * 5, {0, 3})
+    assert clip == 4
+    assert [shot.source_index for shot in edited] == [0, 1, 4, 3]
+    assert sum(shot.duration for shot in edited) == sum(shot.duration for shot in shots)
+    assert st.place_human_moment(shots, 2, scores, [9, 9, 9, 9, 2], {0, 3}) == (shots, None)
+
+
+def test_documentary_candidates_require_checked_family_id_and_source():
+    from types import SimpleNamespace
+
+    clips = [SimpleNamespace(id="dvids-family-1", source="dvids"),
+             SimpleNamespace(id="dvids-family-2", source="dvids"),
+             SimpleNamespace(id="dvids-family-3", source="coverr"),
+             SimpleNamespace(id="dvids-4", source="dvids")]
+    assert st.documentary_scores(clips, {1}) == [1.0, None, None, None]

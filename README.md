@@ -296,3 +296,12 @@ wenig Material haben Vorrang. Die Zeitangaben stammen aus den
 [öffentlichen Hörproben](https://music.apple.com/de/album/mpc2000xl-ghost-notes/6835052942).
 Sie sind redaktionelle Hinweise. Der Render berechnet seine Schnitte anhand
 des ausgewählten Originalausschnitts.
+
+Im Lana-Thema `warm` können geprüfte DVIDS-Familienwiedersehen den musikalischen
+Höhepunkt bilden. Bei „donkey (eah)“, „mishabu“ und „hardcorevibes“ sucht
+CarleCool zusätzlich nach kleinen Gesten, die zur jeweiligen Szene passen.
+Die Bildanalyse prüft Hinweise auf die Handlung innerhalb eines Clips.
+Ein geeigneter Moment erhält einen zusammenhängenden Ausschnitt am
+musikalischen Höhepunkt und bleibt beim Vergleich der Einstiege erhalten.
+Andere Bildideen funktionieren weiterhin mit dem regulären Schnitt, wenn
+kein passender Moment gefunden wird.

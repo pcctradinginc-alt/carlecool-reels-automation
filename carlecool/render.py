@@ -239,7 +239,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 exclude_sources: set[int] | frozenset[int] = frozenset(),
                 variant_rank: int = 0, cut_density: float = 1.0, grain_extra: int = 0,
                 emotion: list[float | None] | None = None, story: dict | None = None,
-                hook_base: list[dict] | None = None) -> dict:
+                hook_base: list[dict] | None = None, hook_base_payoff: dict | None = None) -> dict:
     if not videos:
         raise ValueError("No licensed videos available")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -264,6 +264,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     reserved = set((signature_slots or {}).values())
     base = ([i for i in range(len(videos)) if i not in reserved and i not in exclude_sources]
             or [i for i in range(len(videos)) if i not in reserved] or list(range(len(videos))))
+    moment = (story or {}).get("moment")
+    moment_sources = {i for i, score in enumerate(emotion or []) if score is not None} if moment else set()
+    background = [i for i in base if i not in moment_sources]
+    if moment_sources:
+        if len(background) >= 4:
+            base = background
+        no_bookend = set(no_bookend) | moment_sources
     if os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic":
         # fewer, longer shots instead of repeated clips (the loop seam may reuse the opener)
         from .cinematic import merge_to_count
@@ -311,7 +318,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 early_dims.append(probe_dimensions(path))
             except (RuntimeError, ValueError, subprocess.SubprocessError):
                 early_dims.append((0, 0))
-        pool_open = [i for i in base if i in opening_pool]
+        pool_open = [i for i in base if i in opening_pool and i not in moment_sources]
         from .reach import special_opening
         opening = special_opening(hook_strategy, pool_open, source_durations, emotion=emotion, dna=dna)
         if opening is None:
@@ -361,10 +368,18 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             board = matched
         if payoff_slot is not None:
             from . import storytelling
-            board, clip_at_payoff = storytelling.place_payoff(board, payoff_slot, list(emotion or []),
-                                                              source_durations, {0, len(board) - 1} | {i for i, sh in enumerate(board) if sh.source_index in reserved})
+            locked = {0, len(board) - 1} | {i for i, shot in enumerate(board) if shot.source_index in reserved}
+            place = storytelling.place_human_moment if moment else storytelling.place_payoff
+            board, clip_at_payoff = place(board, payoff_slot, list(emotion or []), source_durations, locked)
+            if moment and clip_at_payoff is not None:
+                shot = board[payoff_slot]
+                room = source_durations[clip_at_payoff] - shot.duration
+                offset = room * (0.75 if moment == "gesture" else 0.5)
+                board[payoff_slot] = Shot(clip_at_payoff, max(0.0, offset), shot.duration)
             payoff_info.update(slot=payoff_slot, clip=clip_at_payoff,
                                score=(emotion[clip_at_payoff] if clip_at_payoff is not None else None))
+            if moment and clip_at_payoff is not None:
+                payoff_info["moment"] = moment
         return board, matched_any
 
     seed0 = str(features.excerpt_start)
@@ -403,7 +418,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         base_board = [Shot(**item) for item in hook_base]
         first, second = base_board[:2]
         opener = storyboard[0]
-        if hook_strategy == "music":
+        if hook_strategy == "music" and (hook_base_payoff or {}).get("slot") != 1:
             from .reach import music_entry_cut
             durations = music_entry_cut(
                 [shot.duration for shot in base_board], getattr(features, "kicks", ()) or (),
@@ -419,6 +434,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 0.0, source_durations[second.source_index] - second_duration)), second_duration),
             *base_board[2:],
         ]
+        payoff_info = dict(hook_base_payoff or {})
         if payoff_info.get("clip") is not None and payoff_info["slot"] < len(storyboard):
             payoff_info["clip"] = storyboard[payoff_info["slot"]].source_index
         opening = opener.source_index

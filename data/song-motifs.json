@@ -1,6 +1,8 @@
 {
   "2437525059": {
     "song": "donkey (eah)", "director": "lana", "theme": "yosemite", "reference": "Video Games",
+    "gesture_words": ["helping fishing", "fishing together"],
+    "gesture_prompts": ["one person helping another untangle a fishing line at a wooded lakeshore", "someone passing a fishing rod to a friend at a lake"],
     "brief": "Angel und Ufer als wiederkehrende Motive. Familienarchiv dazwischen, beim musikalischen Anstieg öffnet sich der Blick auf den See.",
     "alternative": "Ride",
     "preview_cue": "0:13–0:14"
@@ -24,6 +26,8 @@
   },
   "2437525035": {
     "song": "mishabu", "director": "lana", "theme": "minimal", "reference": "Young and Beautiful",
+    "gesture_words": ["serving coffee", "sharing coffee"],
+    "gesture_prompts": ["a person quietly sliding a cup of coffee toward a friend by a hotel window", "a warm unposed reaction to receiving a cup of coffee in a quiet hotel room"],
     "brief": "Eine Spiegelung und eine gehaltene Nahaufnahme im selben Hotelzimmer. Blick oder Licht verändern das Bild."
   },
   "2437525062": {
@@ -38,6 +42,8 @@
   },
   "2437525044": {
     "song": "hardcorevibes", "director": "lana", "theme": "dynasty", "reference": "National Anthem",
+    "gesture_words": ["dinner guests", "terrace dinner"],
+    "gesture_prompts": ["a guest pulling out a chair for another guest at a summer house gathering", "two guests sharing a knowing smile across a terrace table"],
     "brief": "Ankunft am Sommerhaus, ein privater Moment auf der Terrasse und danach dieselbe Terrasse leer.",
     "preview_cue": "0:09–0:10"
   },
