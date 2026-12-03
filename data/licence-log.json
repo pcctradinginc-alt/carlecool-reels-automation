@@ -6507,6 +6507,137 @@
      "quality": 0.4311
     }
    ]
+  },
+  {
+   "at": "2026-12-03T21:27:48+00:00",
+   "run_id": 47195855092,
+   "song": "carl e cool - mishabu",
+   "sha256": "a6b64f734c5f05349eb02f90258e16475cf1c12cbe470583c512366f144c14c6",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Orange County Archives (archive.org, public domain)"
+   ],
+   "clips": [
+    {
+     "id": "pl-castaoca_000162",
+     "provider": "prelinger",
+     "title": "Clark Family Home Movies",
+     "page": "https://archive.org/details/castaoca_000162",
+     "creator": "Orange County Archives (public domain)",
+     "licence": "Public domain (Orange County Archives)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-03",
+     "motif": "vintage americana",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4946
+    },
+    {
+     "id": "h2DAoXGSBh",
+     "provider": "coverr",
+     "title": "Soaring through the clouds ",
+     "page": "https://coverr.co/videos/soaring-through-the-clouds-h2daoxgsbh",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "window light",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.483
+    },
+    {
+     "id": "vuQv0Uds0v",
+     "provider": "coverr",
+     "title": "Street disinfection during COVID-19",
+     "page": "https://coverr.co/videos/street-disinfection-during-covid-19-vuqv0uds0v",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "city morning",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5279
+    },
+    {
+     "id": "6Ip8FMxbbh",
+     "provider": "coverr",
+     "title": "Energetic Woman in Sportswear Warming Up Outdoors",
+     "page": "https://coverr.co/videos/empowered-woman-embracing-the-day",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "leather jacket",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3969
+    },
+    {
+     "id": "BpCX1Shg1r",
+     "provider": "coverr",
+     "title": "Brooklyn sunset",
+     "page": "https://coverr.co/videos/brooklyn-sunset-bpcx1shg1r",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "american flag",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4663
+    },
+    {
+     "id": "tHLihgx1i6",
+     "provider": "coverr",
+     "title": "Hotel room tour",
+     "page": "https://coverr.co/videos/hotel-room-tour-thlihgx1i6",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "hotel room",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3077
+    },
+    {
+     "id": "SQJ8vDJHJ3",
+     "provider": "coverr",
+     "title": "A woman walks on the edge of a hill with a weapon ",
+     "page": "https://coverr.co/videos/a-woman-walks-on-the-edge-of-a-hill-with-a-weapon-sqj8vdjhj3",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "women walking",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3738
+    },
+    {
+     "id": "ptVk05QjA6",
+     "provider": "coverr",
+     "title": "Woman looking out a plane window",
+     "page": "https://coverr.co/videos/woman-looking-out-a-plane-window-ptvk05qja6",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "woman window",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5465
+    }
+   ]
   }
  ]
 }
