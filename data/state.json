@@ -1935,20 +1935,86 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525053",
+      "at": "2026-12-03T19:22:59.258060+00:00",
+      "video_ids": [
+        "kClC0C5BbS",
+        "eQQP2yYhtp",
+        "ZLPv55zXTd",
+        "cwzYWjOb3c",
+        "1oXhQC3njQ",
+        "i4sGF0Ugeq",
+        "wV5xiLVt8D"
+      ],
+      "sha256": "ed32427148d06655a9f4ed5da83095b04d6228794c7831dd29b3a24946d7ae56",
+      "approval_issue": 172,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b11c197505deb1c85335739",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 0,
+        "bpm": 123.0,
+        "coherence": 0.4025,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.735,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "start",
+        "excerpt_start": 1.23,
+        "first_shot_s": 0.88,
+        "hashtags": [
+          "#carlecool",
+          "#americana",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_strategy": "motion",
+        "length_bucket": "long",
+        "length_s": 23.41,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "kClC0C5BbS",
+        "opening_motif": "turntable",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "car"
+        ],
+        "scenes": 7,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": false,
+        "theme": "studio",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525053",
-    "sha256": "ed32427148d06655a9f4ed5da83095b04d6228794c7831dd29b3a24946d7ae56",
-    "at": "2026-12-03T19:22:59.258060+00:00",
-    "issue_number": 172,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b11c197505deb1c85335739",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
