@@ -1804,6 +1804,31 @@
       "hook_strategy": "motion",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-03T20:18:59+00:00",
+      "kind": "daily",
+      "run_id": 47183105611,
+      "track_id": "2437525044",
+      "video_ids": [
+        "8J7JwQBREF",
+        "LibV6Sq8ct",
+        "E3OkwFTO3v",
+        "jHgP6nBpKG",
+        "pt-12bbd491-afdd-4b62-a379-c420e9e4052e",
+        "EkqQNpff93",
+        "I6xPTNSqQ0",
+        "QudmOWscyp",
+        "EOONbGyqkz"
+      ],
+      "sha256": "1d4007db1558ea70850fe8fc638a9413c23ef2945313ff9dc9061a108d3df7c6",
+      "style": "night",
+      "theme": "projects",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "hook_line": "pov: brooklyn, 1996, the block is quiet",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
