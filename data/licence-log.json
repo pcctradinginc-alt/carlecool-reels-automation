@@ -6361,6 +6361,152 @@
      "quality": 0.636
     }
    ]
+  },
+  {
+   "at": "2026-12-03T20:19:01+00:00",
+   "run_id": 47183105611,
+   "song": "carl e cool - hardcorevibes",
+   "sha256": "1d4007db1558ea70850fe8fc638a9413c23ef2945313ff9dc9061a108d3df7c6",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "8J7JwQBREF",
+     "provider": "coverr",
+     "title": "Cars driving in the rain at night",
+     "page": "https://coverr.co/videos/cars-driving-in-the-rain-at-night-8j7jwqbref",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "street lamp",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3742
+    },
+    {
+     "id": "LibV6Sq8ct",
+     "provider": "coverr",
+     "title": "A backyard",
+     "page": "https://coverr.co/videos/a-backyard-libv6sq8ct",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "chain fence",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6481
+    },
+    {
+     "id": "E3OkwFTO3v",
+     "provider": "coverr",
+     "title": "Sneakers near a car",
+     "page": "https://coverr.co/videos/sneakers-near-a-car-e3okwfto3v",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "tunnel",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4637
+    },
+    {
+     "id": "jHgP6nBpKG",
+     "provider": "coverr",
+     "title": "Window covered with branches",
+     "page": "https://coverr.co/videos/window-covered-with-branches-jhgp6nbpkg",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "brick building",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.645
+    },
+    {
+     "id": "pt-12bbd491-afdd-4b62-a379-c420e9e4052e",
+     "provider": "peertube",
+     "title": "\"THE FABULOUS HARLEM GLOBETROTTERS\" 1953 ALL STAR BASKETBALL TEAM EXHIBITION MATCH  XD47734",
+     "page": "https://peertube.dngr.us/videos/watch/12bbd491-afdd-4b62-a379-c420e9e4052e",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-03",
+     "motif": "harlem",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4284
+    },
+    {
+     "id": "EkqQNpff93",
+     "provider": "coverr",
+     "title": "Subway entrance",
+     "page": "https://coverr.co/videos/subway-entrance-ekqqnpff93",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "brooklyn",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4841
+    },
+    {
+     "id": "I6xPTNSqQ0",
+     "provider": "coverr",
+     "title": "Walking near the canal",
+     "page": "https://coverr.co/videos/walking-near-the-canal-i6xptnsqq0",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "steam street",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7177
+    },
+    {
+     "id": "QudmOWscyp",
+     "provider": "coverr",
+     "title": "Empty basketball court",
+     "page": "https://coverr.co/videos/empty-basketball-court-qudmowscyp",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "basketball court",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4686
+    },
+    {
+     "id": "EOONbGyqkz",
+     "provider": "coverr",
+     "title": "Self-serve in Arizona",
+     "page": "https://coverr.co/videos/self-serve-in-arizona-eoonbgyqkz",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "gas station",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.4311
+    }
+   ]
   }
  ]
 }
