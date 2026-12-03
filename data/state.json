@@ -1856,20 +1856,88 @@
         "trend_variant": "B",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525059",
+      "at": "2026-12-03T10:59:57.614063+00:00",
+      "video_ids": [
+        "pl-castaoca_000164",
+        "pl-castaoca_000158",
+        "jcnqRhSiGS",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787116",
+        "IoZXsbfSEU",
+        "pulKMH0KHL",
+        "fwFLI5ojPp",
+        "E71XUQnFs3"
+      ],
+      "sha256": "3919b59212336d53796080f6d0822686058077e2ced7902093eef70195117a94",
+      "approval_issue": 171,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b114bb196d4856a25d44e1e",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 3,
+        "bpm": 76.0,
+        "coherence": 0.4208,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.742,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 1.46,
+        "first_shot_s": 1.54,
+        "hashtags": [
+          "#carlecool",
+          "#producerlife",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "salt in our hair, 1994",
+        "hook_strategy": "music",
+        "length_bucket": "short",
+        "length_s": 18.95,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "IoZXsbfSEU",
+        "opening_motif": "estate",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": 1,
+          "score": 0.275,
+          "slot": 4
+        },
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [],
+        "scenes": 10,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (lana)",
+        "text_hook": true,
+        "theme": "royals",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 67.5,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525059",
-    "sha256": "3919b59212336d53796080f6d0822686058077e2ced7902093eef70195117a94",
-    "at": "2026-12-03T10:59:57.614063+00:00",
-    "issue_number": 171,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b114bb196d4856a25d44e1e",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
