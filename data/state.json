@@ -2012,20 +2012,87 @@
         "trend_mode": "pair",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525044",
+      "at": "2026-12-03T21:10:12.511746+00:00",
+      "video_ids": [
+        "8J7JwQBREF",
+        "LibV6Sq8ct",
+        "E3OkwFTO3v",
+        "jHgP6nBpKG",
+        "pt-12bbd491-afdd-4b62-a379-c420e9e4052e",
+        "EkqQNpff93",
+        "I6xPTNSqQ0",
+        "QudmOWscyp",
+        "EOONbGyqkz"
+      ],
+      "sha256": "1d4007db1558ea70850fe8fc638a9413c23ef2945313ff9dc9061a108d3df7c6",
+      "approval_issue": 173,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b11dab92afc6547481822ee",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 99.4,
+        "coherence": 0.5827,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.933,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "hook",
+        "excerpt_start": 152.07,
+        "first_shot_s": 1.21,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: brooklyn, 1996, the block is quiet",
+        "hook_mode": "test",
+        "hook_strategy": "motion",
+        "length_bucket": "short",
+        "length_s": 19.32,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "jHgP6nBpKG",
+        "opening_motif": "brick building",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 4
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": false,
+        "roles": [
+          "americana"
+        ],
+        "scenes": 6,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": true,
+        "theme": "projects",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "shadow",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525044",
-    "sha256": "1d4007db1558ea70850fe8fc638a9413c23ef2945313ff9dc9061a108d3df7c6",
-    "at": "2026-12-03T21:10:12.511746+00:00",
-    "issue_number": 173,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b11dab92afc6547481822ee",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
