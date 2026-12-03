@@ -6245,6 +6245,122 @@
      "quality": 0.5513
     }
    ]
+  },
+  {
+   "at": "2026-12-03T19:13:40+00:00",
+   "run_id": 47180878789,
+   "song": "carl e cool - sleepwell",
+   "sha256": "ed32427148d06655a9f4ed5da83095b04d6228794c7831dd29b3a24946d7ae56",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "kClC0C5BbS",
+     "provider": "coverr",
+     "title": "Hands leafing through vinyl disc cases",
+     "page": "https://coverr.co/videos/hands-leafing-through-vinyl-disc-cases-kclc0c5bbs",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "turntable",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3074
+    },
+    {
+     "id": "eQQP2yYhtp",
+     "provider": "coverr",
+     "title": "A finger moving over piano keys",
+     "page": "https://coverr.co/videos/a-finger-moving-over-piano-keys-eqqp2yyhtp",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "piano",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3405
+    },
+    {
+     "id": "ZLPv55zXTd",
+     "provider": "coverr",
+     "title": "DJ at a party",
+     "page": "https://coverr.co/videos/dj-at-a-party-zlpv55zxtd",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "dj mixer",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5685
+    },
+    {
+     "id": "cwzYWjOb3c",
+     "provider": "coverr",
+     "title": "Close-up shot of a car in the rain",
+     "page": "https://coverr.co/videos/close-up-shot-of-a-car-in-the-rain-cwzywjob3c",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "synthesizer",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4932
+    },
+    {
+     "id": "1oXhQC3njQ",
+     "provider": "coverr",
+     "title": "Warm Filament Lightbulbs with Tiny Cloud Concept Shot",
+     "page": "https://coverr.co/videos/warm-filament-lightbulbs-with-tiny-cloud-concept-shot",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "studio night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5418
+    },
+    {
+     "id": "i4sGF0Ugeq",
+     "provider": "coverr",
+     "title": "Slow-Mo of Athletic Woman Drinking from a Water Bottle",
+     "page": "https://coverr.co/videos/contemplative-woman-outdoors",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "woman piano night",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5743
+    },
+    {
+     "id": "wV5xiLVt8D",
+     "provider": "coverr",
+     "title": "Sunset over the sea",
+     "page": "https://coverr.co/videos/sunset-over-the-sea-wv5xilvt8d",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "range rover",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.636
+    }
+   ]
   }
  ]
 }
