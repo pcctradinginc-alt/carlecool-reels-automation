@@ -2020,7 +2020,11 @@
     "at": "2026-12-03T21:10:12.511746+00:00",
     "issue_number": 173,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b11dab92afc6547481822ee",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
