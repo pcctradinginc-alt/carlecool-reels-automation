@@ -18,11 +18,11 @@ def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined
 def day():
     return datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat()
 
-DAILY_REELS = 2  # owner, 27 Nov: "lass 2 videos pro tag durch"
+DAILY_REELS = 3
 
 
 def slots(date):
-    """Journal keys of one Berlin day: 2026-11-27 (first Reel), 2026-11-27-2 (second)."""
+    """Journal keys for the daily Berlin delivery slots."""
     return [date] + [f"{date}-{n}" for n in range(2, DAILY_REELS + 1)]
 
 

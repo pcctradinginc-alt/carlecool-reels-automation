@@ -13,15 +13,8 @@ on:
     branches: [main]
     paths: ['tests/live-human-moments-trigger.json']
   schedule:
-    # GitHub starts every scheduled job of this repo 7-12 h late (19-25 Nov: SoundCloud
-    # check 09:45 UTC → 17-21 h, statistics 15:00 → 23-02 h, Reel 08:00 → 19:16) and drops a
-    # queued run when this file changes before it starts (22 + 23 Nov). So the slots are
-    # early (02:17 and 05:47 Berlin, odd minutes — GitHub advises against the full hour):
-    # with the usual delay the mail arrives during the day. The `guard` job allows up to TWO
-    # Reels per Berlin day (owner, 27 Nov). Always REVIEW, never auto-publish.
-    # Owner, 28 Nov: "sicherstellen, dass pro Tag 2 Läufe durchkommen" — six slots spread
-    # over the day; GitHub may delay or drop any of them, the guard stops every slot after
-    # the second delivered Reel (a skipped slot costs ~15 s of free runner time).
+    # Multiple opportunities for delayed GitHub schedules or failed renders.
+    # The Berlin journal caps successful scheduled deliveries at three per day.
     - cron: '17 2 * * *'
       timezone: 'Europe/Berlin'
     - cron: '47 5 * * *'
@@ -81,6 +74,11 @@ on:
         type: string
         required: false
         default: ''
+      hook_experiment:
+        description: 'Run the scheduled hook experiment now (review mode; uses the Berlin daily quota)'
+        type: boolean
+        default: false
+
 concurrency:
   group: carlecool-daily-reel
   cancel-in-progress: false
@@ -96,6 +94,7 @@ jobs:
     outputs:
       skip: ${{ steps.check.outputs.skip }}
       date: ${{ steps.check.outputs.date }}
+      capacity: ${{ steps.check.outputs.capacity }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -107,36 +106,22 @@ jobs:
       - id: check
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
+          HOOK_EXPERIMENT: ${{ github.event_name == 'schedule' || (inputs.mode == 'review' && inputs.hook_experiment == true) }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
           skip=false
           day=$(TZ=Europe/Berlin date +%F)
-          if [ "$EVENT" = "schedule" ]; then
-            # Up to 2 Reels per Berlin day (owner, 27 Nov): journal keys <day> and <day>-2.
-            slot=$(python -c 'import sys; from carlecool.production_journal import free_slot; print(free_slot(sys.argv[1]) or "")' "$day")
-            if [ -z "$slot" ]; then
-              echo "Both daily Reels already delivered"
+          if [ "$HOOK_EXPERIMENT" = "true" ]; then
+            slots=$(python -c 'import sys; from carlecool.production_journal import check, slots; print(" ".join(key for key in slots(sys.argv[1]) if not check(key)))' "$day")
+            n=$(wc -w <<< "$slots")
+            if [ "$n" -eq 0 ]; then
+              echo "All three scheduled reviews already delivered"
               echo "skip=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            echo "date=$slot" >> "$GITHUB_OUTPUT"
-            since=$(date -u -d "$(TZ=Europe/Berlin date +%Y-%m-%d) 00:00 $(TZ=Europe/Berlin date +%z)" +%Y-%m-%dT%H:%M:%SZ)
-            # The concurrency group serializes runs. Queued runs are not deliveries.
-            # Include push-triggered review runs and exclude manual dry runs.
-            # Inspect the actual delivery step rather than the aggregate conclusion.
-            ids=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/workflows/daily-reel.yml/runs?status=completed&created=%3E%3D${since}&per_page=100" \
-              --jq ".workflow_runs[] | select(.id != ${GITHUB_RUN_ID} and .event == \"schedule\") | .id")
-            count=0
-            for id in $ids; do
-              delivered=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/jobs?per_page=100" \
-                --jq '[.jobs[] | select(.name == "reel") | .steps[]? | select(.name == "Deliver private approval email" and .conclusion == "success")] | length')
-              if echo "$delivered" | grep -q '[1-9]'; then
-                count=$((count + 1)); echo "Verified review delivery in run $id"
-              fi
-            done
-            if [ "$count" -ge 2 ]; then skip=true; fi
+            echo "date=$slots" >> "$GITHUB_OUTPUT"
+            echo "capacity=$n" >> "$GITHUB_OUTPUT"
           else
             echo "date=$day" >> "$GITHUB_OUTPUT"
           fi
@@ -170,7 +155,8 @@ jobs:
       CARLECOOL_THEME: ${{ github.event_name == 'push' && 'warm' || inputs.theme || '' }}
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
-      CARLECOOL_PIPELINE: ${{ github.event_name == 'push' && 'cinematic' || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
+      CARLECOOL_PIPELINE: ${{ github.event_name == 'push' && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
+      CARLECOOL_HOOK_BATCH_SIZE: ${{ needs.guard.outputs.capacity }}
       CARLECOOL_HOOK: ${{ github.event_name == 'push' && 'emotion' || inputs.hook || '' }}
       # Song pool override without a commit: repo variable CARLECOOL_SONG_POOL=all (see data/song-pool.json)
       CARLECOOL_SONG_POOL: ${{ vars.CARLECOOL_SONG_POOL || '' }}
@@ -256,6 +242,14 @@ jobs:
             && python -c "import json,sys; json.load(open(sys.argv[1]))" /tmp/footage-library.json \
             && mv /tmp/footage-library.json data/footage-library.json \
             || echo "Footage library: keeping the checked-out catalogue"
+      - name: Read current song hook decisions
+        if: needs.guard.outputs.capacity != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw' "repos/${GITHUB_REPOSITORY}/contents/data/performance-model.json?ref=main" > /tmp/performance-model.json
+          python -m json.tool /tmp/performance-model.json > /dev/null
+          mv /tmp/performance-model.json data/performance-model.json
       - name: Render a balanced random Reel (no Instagram calls)
         env:
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
@@ -293,7 +287,7 @@ jobs:
       - name: Deliver private approval email
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'review') }}
         env:
-          CARLECOOL_PRODUCTION_DATE: ${{ github.event_name == 'schedule' && needs.guard.outputs.date || '' }}
+          CARLECOOL_PRODUCTION_DATE: ${{ needs.guard.outputs.capacity != '' && needs.guard.outputs.date || '' }}
           GH_TOKEN: ${{ github.token }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

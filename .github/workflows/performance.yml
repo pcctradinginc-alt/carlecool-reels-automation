@@ -3,7 +3,7 @@ name: CarleCool — collect performance and learn (read-only on platforms)
 # data/performance.json and the learned data/performance-model.json. Never posts anything.
 on:
   schedule:
-    - cron: '0 15 * * *'   # daily, before the Reel (16:30 UTC) so it uses fresh numbers
+    - cron: '11 0,4,8,12,16,20 * * *'  # compare posts at a similar age, even with schedule delays
   workflow_dispatch:
   push:
     branches: [main]

@@ -261,6 +261,14 @@ def publish(issue_number: int, run_id: int, directory: Path, *, target: str = 'i
     metadata = json.loads((directory / 'output/reel_metadata.json').read_text(encoding='utf-8'))
     video = directory / metadata['output']
     approval = verify_artifact(issue, metadata, video, run_id=run_id)
+    facts = approval.get("reel_facts") or {}
+    if facts.get("hook_mode") == "test":
+        from .performance import load_model
+
+        decision = load_model().get("song_hooks", {}).get(str(approval["track_id"])) or {}
+        winner = decision.get("strategy")
+        if winner and facts.get("hook_strategy") != winner:
+            raise RuntimeError(f"This hook test has ended; the selected opening is {winner}")
     validate_distribution_permissions(approval)
     state = load_state()
     if os.getenv('ZERNIO_PUBLISH_ENABLED') == 'true':

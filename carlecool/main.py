@@ -253,6 +253,14 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # Length test (≈12 s vs ≈30 s, per song in turn) and what the numbers taught so far.
     from . import performance
     perf_model = performance.load_model()
+    from . import hook_experiment
+    batch_capacity = int(os.getenv("CARLECOOL_HOOK_BATCH_SIZE") or 0)
+    winner = (perf_model.get("song_hooks") or {}).get(str(track.id), {}).get("strategy")
+    winner = winner if winner in hook_experiment.STRATEGIES else None
+    hook_batch = batch_capacity > 0 and not classic_pipeline()
+    test_hooks = []
+    if hook_batch and not winner:
+        test_hooks = hook_experiment.STRATEGIES[:batch_capacity]
     if (int(perf_model.get("observations", 0)) < 60 or
             os.getenv("CARLECOOL_PERFORMANCE_APPLY", "off").lower() not in ("on", "true", "1")):
         perf_model = {}  # observational results must not automatically drive production
@@ -748,6 +756,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     hook_strategy = ("push" if classic_pipeline()
                      else os.getenv("CARLECOOL_HOOK", "").strip().lower() if os.getenv("CARLECOOL_HOOK", "").strip().lower() in reach.HOOK_TESTS
                      else reach.hook_test(previews, edition))
+    if hook_batch:
+        hook_strategy = winner or test_hooks[0]
     print(f"Hook strategy: {hook_strategy}")
     # Viral Intelligence (owner, 28 Nov): trend scout, not a director. Shadow mode by default:
     # the decision is recorded and shown in the mail; only CARLECOOL_TREND_MODE=active applies
@@ -762,8 +772,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         trend_decision = decide(director=directors.current(), theme=theme,
                                 music_classes=themes.music_classes(features), previews=previews,
                                 run_key=edition, google_topics=google_topics)
+        if hook_batch:
+            trend_decision = dict(trend_decision, mode="shadow", bucket="signature", chosen=None)
         chosen = trend_decision.get("chosen")
-        if trend_decision["mode"] == "active" and chosen and hook_line and (chosen.get("adaptation") or {}).get("text"):
+        if not hook_batch and trend_decision["mode"] == "active" and chosen and hook_line and (chosen.get("adaptation") or {}).get("text"):
             from .trend_compatibility import pick_text
             hook_line = pick_text(chosen["adaptation"]["text"], previews, edition)
         best = next((c for c in trend_decision["considered"] if not c["veto"]), None)
@@ -836,6 +848,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pexels")})
     from . import critic
     pair = None
+    hook_variants = []
     try:
         details = render_variant(0)
         verdict = critic.review(out, details)
@@ -843,7 +856,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         # Phase 4: at most TWO re-edits (next storyboards); the best verdict wins.
         rounds = 0
         reedit_cap = 2 if os.getenv("CARLECOOL_EXPERIMENTAL_REEDIT", "off").lower() in ("on", "true", "1") else 0
-        while verdict["retry"] and rounds < min(reedit_cap, len(details.get("storyboards") or []) - 1):
+        while not hook_batch and verdict["retry"] and rounds < min(reedit_cap, len(details.get("storyboards") or []) - 1):
             rounds += 1
             best = out.with_name("best_edit.mp4")
             os.replace(out, best)
@@ -858,8 +871,22 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 verdict["retry"] = verdict["retry"] and again_verdict["retry"]
             verdict["re_edited"] = rounds
         details["critic"] = verdict
-        pair = render_trend_variant(trend_decision, render_variant, out, output_dir, track.id, reel_length,
-                                    previews=previews, run_key=edition)
+        if hook_batch:
+            from .quality_gate import inspect_reel
+
+            for strategy in test_hooks[1:]:
+                target = output_dir / f"hook_{strategy}" / out.name
+                target.parent.mkdir(exist_ok=True)
+                variant_details = render_variant(0, target, hook_strategy=strategy,
+                                                 hook_base=details["edit_plan"])
+                variant_details["critic"] = critic.review(target, variant_details)
+                variant_quality = inspect_reel(target, variant_details, reel_length)
+                if variant_quality["errors"]:
+                    raise QualityTooLow("Hook variant: " + "; ".join(variant_quality["errors"]))
+                hook_variants.append((target, strategy, variant_details, variant_quality))
+        else:
+            pair = render_trend_variant(trend_decision, render_variant, out, output_dir, track.id, reel_length,
+                                        previews=previews, run_key=edition)
     finally:
         if cover is not None:
             cover.unlink(missing_ok=True)
@@ -931,6 +958,48 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # approval step would refuse must never reach the review mail (29 Nov, #129).
     from .approve import validate_footage_rights
     validate_footage_rights(metadata)
+    if hook_batch:
+        import copy
+
+        facts = metadata["reel_facts"]
+        facts["hook_mode"] = "winner" if winner else "test"
+        if len(test_hooks) == len(hook_experiment.STRATEGIES):
+            facts["hook_batch"] = edition
+        metadata["hook_variants"] = []
+        first = details["edit_plan"][0]
+        openings = {(first["source_index"], first["duration"])}
+        for path, strategy, variant_details, variant_quality in hook_variants:
+            opening = variant_details.get("opening_clip")
+            opening_id = selected[opening].id if opening is not None else None
+            first = variant_details["edit_plan"][0]
+            signature_key = first["source_index"], first["duration"]
+            if signature_key in openings:
+                print(f"Hook {strategy}: identical opening; excluded from test")
+                continue
+            openings.add(signature_key)
+            variant = copy.deepcopy(metadata)
+            variant.pop("hook_variants")
+            variant.update(variant_details, output=str(path), final_quality=variant_quality,
+                           sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+            variant["creative_plan"]["hook"]["strategy"] = strategy
+            variant["creative_plan"]["storyboard"] = variant_details.get("slot_functions") or []
+            variant["reel_facts"].update(
+                hook_strategy=strategy, opening_clip=opening_id,
+                opening_source=selected[opening].source if opening is not None else None,
+                opening_motif=selected[opening].query if opening is not None else None,
+                first_shot_s=variant_details.get("first_shot_s"),
+                loop_sealed=bool(variant_details.get("loop_sealed")),
+                coherence=variant_details.get("coherence"), scenes=variant_details.get("scenes"),
+                payoff=variant_details.get("payoff"),
+                critic={key: variant_details["critic"].get(key)
+                        for key in ("score", "technical", "aesthetic", "re_edited")})
+            used = set(variant_details.get("used_sources") or range(len(selected)))
+            for index, source in enumerate(variant["footage_sources"]):
+                source["used"] = index in used
+            validate_footage_rights(variant)
+            path = path.parent / "reel_metadata.json"
+            path.write_text(json.dumps(variant, ensure_ascii=False, indent=2), encoding="utf-8")
+            metadata["hook_variants"].append(str(path))
     if pair is not None:
         metadata["reel_facts"]["trend_variant"] = "A"
         metadata["reel_facts"]["trend_pair"] = pair["trend"]["id"]

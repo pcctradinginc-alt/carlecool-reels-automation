@@ -61,8 +61,8 @@ def test_zoom_filter_starts_at_full_frame():
     assert reach.zoom_filters(None, 1, 1080, 1920) == []
 
 
-def test_two_journal_slots_per_day(monkeypatch):
-    assert journal.slots("2026-11-27") == ["2026-11-27", "2026-11-27-2"]
+def test_three_journal_slots_per_day(monkeypatch):
+    assert journal.slots("2026-11-27") == ["2026-11-27", "2026-11-27-2", "2026-11-27-3"]
     assert journal.path_for("2026-11-27-2") == "data/production/2026-11-27-2.json"
     for bad in ("2026-11-27-1", "2026-11-27x2", "2026-11-27-22", "2026-13-01"):
         with pytest.raises(ValueError):
@@ -71,6 +71,8 @@ def test_two_journal_slots_per_day(monkeypatch):
     monkeypatch.setattr(journal, "check", lambda key: key in sent)
     assert journal.free_slot("2026-11-27") == "2026-11-27-2"
     sent.add("2026-11-27-2")
+    assert journal.free_slot("2026-11-27") == "2026-11-27-3"
+    sent.add("2026-11-27-3")
     assert journal.free_slot("2026-11-27") is None
 
 

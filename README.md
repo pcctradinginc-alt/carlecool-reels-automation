@@ -260,3 +260,28 @@ The smoke test synthesizes a tone and visual test pattern, renders a shortened 2
 - [Coverr videos API](https://api.coverr.co/docs/videos/)
 - [Coverr API key usage](https://coverr.co/api/docs/auth/)
 - [Meta Instagram Unified Login](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/)
+
+## Live hook experiments
+
+Scheduled production uses up to three private review emails per Berlin day. An
+unlocked track gets a test with movement, emotion and a beat-timed first cut.
+The variants share the song excerpt, duration, footage pool, text and caption.
+The opening and loop bookend can differ. The renderer excludes duplicate openings
+and validates each export before delivery. A later schedule can fill free slots
+when fewer than three valid variants were available.
+
+Use **TikTok & Instagram** in each test email to publish that variant through
+Zernio. The existing per-video release approval also applies to winner edits.
+The performance workflow polls both platforms and compares actual views of
+each variant at 40–60 hours after posting, with at most eight hours' difference
+within a test. It needs all three variants on both platforms and at least 100
+views for each variant on each platform. Publish comparison variants close
+enough together that their checkpoints are comparable.
+
+After at least three complete rounds for a song, a strategy is locked when it
+beats both alternatives on both platforms in at least 75% of the rounds and
+leads each comparison by a median of at least 15%. These thresholds are an
+operational decision for organic posts. If the platforms disagree or numbers
+are missing, the track stays in test rotation. The lock is stored in
+`data/performance-model.json` and scheduled production uses it for new footage
+and edits of that song.

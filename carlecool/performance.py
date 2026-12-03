@@ -125,7 +125,18 @@ def collect(state: dict, data: dict, *, fetch=fetch_post, now: datetime | None =
                                            "checkpoints": {}})
         if record.get("reel_facts") and not entry.get("facts"):
             entry["facts"] = record["reel_facts"]
-        for name in due_checkpoints(str(record.get("at") or ""), entry["checkpoints"], now):
+        checkpoints = entry["checkpoints"]
+        if (entry.get("facts") or {}).get("hook_batch") and record.get("target") == "both":
+            d2 = checkpoints.get("d2") or {}
+            if not {"instagram", "tiktok"} <= d2.get("platforms", {}).keys():
+                try:
+                    age = ((now or datetime.now(timezone.utc))
+                           - datetime.fromisoformat(record["at"])).total_seconds() / 3600
+                except (KeyError, TypeError, ValueError):
+                    age = 0
+                if 40 <= age <= 60:
+                    checkpoints = {key: value for key, value in checkpoints.items() if key != "d2"}
+        for name in due_checkpoints(str(record.get("at") or ""), checkpoints, now):
             metrics = fetch(post_id)
             if metrics is None:
                 print(f"Analytics for {post_id} not synced yet ({name}); next run retries")
@@ -135,6 +146,9 @@ def collect(state: dict, data: dict, *, fetch=fetch_post, now: datetime | None =
                 age_h = round((fetched - datetime.fromisoformat(str(record.get("at")))).total_seconds() / 3600, 1)
             except (TypeError, ValueError):
                 age_h = None
+            if name == "d2" and checkpoints is not entry["checkpoints"] and (
+                    not {"instagram", "tiktok"} <= metrics.keys()):
+                continue
             entry["checkpoints"][name] = {"fetched": fetched.isoformat(timespec="seconds"),
                                           "age_hours": age_h, "platforms": metrics}
             added += 1
@@ -537,7 +551,10 @@ def main() -> int:
     fixed = normalize_checkpoints(data)
     if fixed:
         print(f"Checkpoint fix: {len(fixed)} snapshots relabelled or marked invalid")
+    from .hook_experiment import learn
+
     model = build_model(data)
+    model["song_hooks"] = learn(data, load_model().get("song_hooks"))
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     MODEL_PATH.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(summary(model))

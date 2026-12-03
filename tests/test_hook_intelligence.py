@@ -60,10 +60,17 @@ def test_real_render_with_each_opening(tmp_path, monkeypatch):
     f = AudioFeatures(120.0, 1.0, 0.0, "cinematic", 12.0, beats=beats, downbeats=beats[::4],
                       beat_energy=tuple(0.5 for _ in beats), kicks=(1.5,))
     emotion = [0.20, 0.21, 0.33, 0.19, 0.20]
-    for strategy in ("emotion", "music"):
+    base = None
+    for strategy in ("motion", "emotion", "music"):
         d = render_reel(audio, clips, f, tmp_path / strategy / "r.mp4", 12.0, fit_email=False,
-                        look=style.look("lana"), opening_pool=set(range(5)), hook_strategy=strategy, emotion=emotion)
+                        look=style.look("lana"), opening_pool=set(range(5)), hook_strategy=strategy,
+                        emotion=emotion, hook_base=base)
         assert abs(d["duration"] - 12.0) < 0.1 and d["hook_strategy"] == strategy
+        if base is None:
+            base = d["edit_plan"]
+            continue
+        assert d["edit_plan"][2:-2] == base[2:-2]
+        assert d["loop_sealed"]
         if strategy == "emotion":
             assert d["opening_clip"] == 2
         else:

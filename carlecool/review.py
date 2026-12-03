@@ -186,10 +186,9 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             f"DEIN FREIGABELINK:\n{issue_url}\n\n"
             "Nach dem Öffnen bei GitHub EXAKT EINEN Kommentar eingeben:\n"
             "  /publish instagram     - nur Instagram\n"
-            "  /publish tiktok        - nur TikTok (API noch nicht aktiv)\n"
-            "  /publish both          - TikTok und Instagram (API noch nicht aktiv)\n\n"
-            "Ein Linkklick allein veröffentlicht nichts. TikTok bleibt gesperrt, bis die\n"
-            "Zernio-Konten verbunden und die Publishing-Gates freigegeben sind.\n"
+            "  /publish tiktok        - nur TikTok\n"
+            "  /publish both          - TikTok und Instagram\n\n"
+            "Vor der Veröffentlichung werden Kontoverbindung und Freigaben geprüft.\n"
             "Mit /publish tiktok oder /publish both bestätigst du ausdrücklich,\n"
             "dass du das MP4 geprüft hast und es öffentlich auf TikTok erscheinen darf.\n"
         )
@@ -255,6 +254,9 @@ def _trend_line(metadata: dict) -> str:
 def variant_label(metadata: dict) -> str:
     """Owner, 28 Nov: two Reels per run — A without trend, B with trend. '' = single Reel."""
     facts = metadata.get("reel_facts") or {}
+    if facts.get("hook_mode") in ("winner", "test"):
+        mode = "Gewählter Einstieg" if facts["hook_mode"] == "winner" else "Einstiegstest"
+        return f"{mode}: {facts['hook_strategy']}"
     v = facts.get("trend_variant")
     if v == "A":
         return "Variante A – ohne Trend"
@@ -353,7 +355,7 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
             + choice_rows + '</table>'
             '<p style="font-size:12px;color:#8a6860;line-height:1.5">'
-            'TikTok ist bis zur Verbindung über Zernio und Aktivierung der Sperren blockiert. '
+            'Vor der Veröffentlichung werden die Kontoverbindungen und Freigaben geprüft. '
             'Bei „beide“ wird vorab geprüft; bis dahin erfolgt auch kein Instagram-Post. '
             'Der Kommentar für TikTok bestätigt die Prüfung des MP4 und deine ausdrückliche '
             'Einwilligung zur öffentlichen TikTok-Veröffentlichung.</p>'
@@ -504,8 +506,8 @@ def create_review(metadata: dict, *, run_id: int, token: str, repo: str,
             f"· Analog `{metadata.get('creative_profile', {}).get('analog', 65)}%`\n\n"
             "**Plattform wählen (als Repository-Eigentümer kommentieren):**\\n"
             "- `/publish instagram` – nur Instagram\\n"
-            "- `/publish tiktok` – nur TikTok (derzeit API-Sperre)\\n"
-            "- `/publish both` – beide Plattformen (derzeit API-Sperre; kein teilweiser Upload)\\n\\n"
+            "- `/publish tiktok` – nur TikTok (Verbindung und Rechte werden geprüft)\\n"
+            "- `/publish both` – Instagram und TikTok (beide Verbindungen werden geprüft)\\n\\n"
             "`/approve` und `/publish` sind alte Kurzformen nur für Instagram. "
             "Die Instagram-Veröffentlichung bleibt zusätzlich gesperrt, "
             "solange `PUBLISH_ENABLED` nicht bewusst aktiviert wurde. "
@@ -558,30 +560,49 @@ def main():
     parser.add_argument('--metadata', default='output/reel_metadata.json')
     parser.add_argument('--dry-run-email', action='store_true', help='Send private test preview, no approval issue')
     args = parser.parse_args()
-    # Owner goal, 29 Nov: "2 x / Tag einen Videovorschlag B per E-Mail" — only the trend
-    # variant B is proposed (its own issue + mail); A only when no trend fits this run.
-    b_path = Path(args.metadata).parent / 'variant_b' / 'reel_metadata.json'
-    only_b = deliver_mode() == 'b' and b_path.is_file()
+    path = Path(args.metadata)
+    journal_dates = os.getenv("CARLECOOL_PRODUCTION_DATE", "").split()
+    if journal_dates:
+        batch = json.loads(path.read_text(encoding="utf-8"))
+        if "hook_variants" in batch:
+            from . import production_journal as journal
+
+            paths = [path, *(Path(item) for item in batch["hook_variants"])]
+            available = [date for date in journal_dates if not journal.check(date)]
+            from hashlib import sha256
+
+            # Vary delivery order across rounds to reduce a fixed time-of-day bias.
+            run_id = os.environ["GITHUB_RUN_ID"]
+            offset = int(sha256(run_id.encode()).hexdigest(), 16) % len(paths)
+            paths = paths[offset:] + paths[:offset]
+            for variant, date in zip(paths, available):
+                deliver(variant, journal_date=date, batch=True)
+            return
+    deliver(path, dry_run_email=args.dry_run_email, journal_date=next(iter(journal_dates), None))
+
+
+def deliver(path: Path, *, dry_run_email=False, journal_date=None, batch=False):
+    b_path = path.parent / 'variant_b' / 'reel_metadata.json'
+    only_b = not batch and deliver_mode() == 'b' and b_path.is_file()
     if only_b:
-        args.metadata = str(b_path)
+        path = b_path
         print('Delivering variant B only (with trend)')
-    metadata = json.loads(Path(args.metadata).read_text(encoding='utf-8'))
+    metadata = json.loads(path.read_text(encoding='utf-8'))
     if only_b:
         metadata = dict(metadata, single_b=True)
     original = Path(metadata['output'])
     if os.getenv('CARLECOOL_OFFLINE_SMOKE') == '1' or metadata.get('resolution') != '1080x1920':
         raise RuntimeError('Offline or non-production render cannot be delivered')
     run_id = int(os.environ['GITHUB_RUN_ID'])
-    metadata = prepare_delivery(metadata, run_id, Path(args.metadata))
+    metadata = prepare_delivery(metadata, run_id, path)
     message_id = make_msgid(domain='carlecool.invalid')
-    if args.dry_run_email:
+    if dry_run_email:
         if not send_review_email('', metadata, original, message_id=message_id, run_id=run_id):
             raise RuntimeError('Gmail configuration is missing; no preview was sent')
         _remember_sent_preview(metadata, run_id, 'test')
         print('Private dry-run email sent; no approval issue, no Instagram call')
         return
     from . import production_journal as journal
-    journal_date = os.getenv("CARLECOOL_PRODUCTION_DATE")
     if journal_date and journal.check(journal_date):
         print("Daily delivery already confirmed; no duplicate email")
         return
@@ -610,7 +631,7 @@ def main():
         journal.complete(journal_date, run_id)
     _remember_sent_preview(metadata, run_id, 'daily')
     print('Private review email delivered; approval issue:', issue['html_url'])
-    if not only_b:
+    if not batch and not only_b:
         deliver_variant_b(b_path, run_id, pair_issue=issue.get('number'))
 
 

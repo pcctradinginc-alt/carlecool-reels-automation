@@ -238,7 +238,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 hdr_sources: dict[int, str] | None = None,
                 exclude_sources: set[int] | frozenset[int] = frozenset(),
                 variant_rank: int = 0, cut_density: float = 1.0, grain_extra: int = 0,
-                emotion: list[float | None] | None = None, story: dict | None = None) -> dict:
+                emotion: list[float | None] | None = None, story: dict | None = None,
+                hook_base: list[dict] | None = None) -> dict:
     if not videos:
         raise ValueError("No licensed videos available")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -396,6 +397,31 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if payoff_info.get("clip") is not None:
             locked_now.add(payoff_info["slot"])
         storyboard = look_mod.align_motion(storyboard, kicks, timelines, source_durations, locked_now)
+    if hook_base:
+        # Keep the middle of the comparison edit fixed. Only the opening,
+        # its leading cut, and the closing shot needed for the loop can change.
+        base_board = [Shot(**item) for item in hook_base]
+        first, second = base_board[:2]
+        opener = storyboard[0]
+        if hook_strategy == "music":
+            from .reach import music_entry_cut
+            durations = music_entry_cut(
+                [shot.duration for shot in base_board], getattr(features, "kicks", ()) or (),
+                getattr(features, "downbeats", ()) or ())
+        else:
+            durations = [first.duration, second.duration]
+        first_duration = round(durations[0] * FPS) / FPS
+        second_duration = first.duration + second.duration - first_duration
+        storyboard = [
+            Shot(opener.source_index, min(opener.source_offset, max(
+                0.0, source_durations[opener.source_index] - first_duration)), first_duration),
+            Shot(second.source_index, min(second.source_offset, max(
+                0.0, source_durations[second.source_index] - second_duration)), second_duration),
+            *base_board[2:],
+        ]
+        if payoff_info.get("clip") is not None and payoff_info["slot"] < len(storyboard):
+            payoff_info["clip"] = storyboard[payoff_info["slot"]].source_index
+        opening = opener.source_index
     final_coherence = None
     material_coherence = None
     if dna and len(dna) == len(videos):
