@@ -1733,6 +1733,30 @@
       "hook_line": "the tape remembers everything",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-03T04:34:18+00:00",
+      "kind": "daily",
+      "run_id": 47034826557,
+      "track_id": "2437525035",
+      "video_ids": [
+        "fwwKKUlRGF",
+        "hV3xjiORHB",
+        "MQEdAArl5c",
+        "pt-1e378688-6519-42ee-8dca-6720eb82fb83",
+        "mXTfpsXLrd",
+        "aTuwKsIljC",
+        "hIXgomM7D4"
+      ],
+      "sha256": "3ead28c7b3a608b930fa0d82c046b8b09e52026b0faa310f179fd9b7a145f90c",
+      "style": "night",
+      "theme": "drive",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "unusual",
+      "hook_line": "3 am and the road is ours",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
