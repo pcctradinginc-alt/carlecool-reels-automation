@@ -55,6 +55,14 @@ def emotion_scores(dna: list[dict | None], clip, prompts) -> list[float | None]:
         return [None] * len(dna)
 
 
+def scene_outliers(dna, clip, positive, negative) -> set[int]:
+    """Reject clear contradictions, keeping shots with uncertain semantic scores."""
+    match = emotion_scores(dna, clip, positive)
+    mismatch = emotion_scores(dna, clip, negative)
+    return {i for i, (fit, off_scene) in enumerate(zip(match, mismatch))
+            if fit is not None and off_scene is not None and off_scene - fit >= MIN_LEAD}
+
+
 # Same-clip temporal cues; deliberately not an event-recognition claim.
 ANTICIPATION = ("a person waiting for someone", "a person approaching another person",
                 "a glance of recognition", "someone reaching toward another person")

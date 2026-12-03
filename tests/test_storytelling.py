@@ -63,3 +63,9 @@ def test_render_with_a_payoff_scene(tmp_path, monkeypatch):
     assert d["payoff"] and d["payoff"]["clip"] == 2
     plan = d["edit_plan"]
     assert plan[d["payoff"]["slot"]]["source_index"] == 2 and plan[d["payoff"]["slot"]]["duration"] >= 2.3
+
+
+def test_scene_rejects_clear_contradictions_but_keeps_unknown_scores(monkeypatch):
+    scores = iter(([0.27, 0.21, None, 0.23], [0.19, 0.28, 0.30, 0.235]))
+    monkeypatch.setattr(st, "emotion_scores", lambda *args: next(scores))
+    assert st.scene_outliers([None] * 4, None, ["quiet lake"], ["street flag"]) == {1}

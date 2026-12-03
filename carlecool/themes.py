@@ -114,7 +114,8 @@ def choose(style: str | None, variant: str | None, previews: list[dict], run_key
         return forced  # manual test run (workflow input `theme`)
     # a theme that just failed for lack of material (main.main retry) is skipped once
     excluded = {x.strip() for x in os.getenv("CARLECOOL_THEME_EXCLUDE", "").lower().split(",") if x.strip()}
-    names = [n for n in THEMES[key] if n not in excluded] or list(THEMES[key])
+    rotation = [name for name, info in THEMES[key].items() if not info.get("tracks")] or list(THEMES[key])
+    names = [name for name in rotation if name not in excluded] or rotation
     used = {n: 0 for n in names}
     for entry in previews:
         if entry.get("style") == key and entry.get("theme") in used and entry.get("kind", "daily") == "daily":
@@ -144,6 +145,14 @@ def get(style: str | None, variant: str | None, theme: str | None) -> dict | Non
     return THEMES.get(key or "", {}).get(theme or "")
 
 
+def for_track(track_id: str) -> tuple[str, str] | None:
+    for director in _directors.active():
+        for theme, info in THEMES.get(director, {}).items():
+            if str(track_id) in info.get("tracks", ()):
+                return director, theme
+    return None
+
+
 def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = False) -> list[str]:
     """`lanes` search words: one classic car + the US flag, the rest from the theme.
     `theme_only` (cinematic, 28 Nov): every lane searches the theme — car and flag come
@@ -169,7 +178,7 @@ def roles(style, variant, theme) -> tuple[str, ...]:
         return ()
     d = _directors.get(key_for(style, variant))
     # a theme may set its own always-roles (the #73 reference theme had no analog gear)
-    always = tuple(info.get("always_roles") or (d or {}).get("always_roles") or ALWAYS_ROLES)
+    always = tuple(info.get("always_roles", (d or {}).get("always_roles") or ALWAYS_ROLES))
     return always + tuple(r for r in info["roles"] if r not in always)
 
 

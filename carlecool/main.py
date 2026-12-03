@@ -288,12 +288,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             cover = candidate_cover
     from . import style as style_pkg
     # Owner's remembered choice for this song (/revise stil …) beats cover and music.
-    from . import songstyle
+    from . import songstyle, themes
+    remembered_scene = themes.for_track(track.id) if themes_enabled() and not classic_pipeline() else None
     style_override = profile.get("style", "auto")
     if (style_override in ("", "auto") and songstyle.for_track(track.id)
             and not os.getenv("CARLECOOL_DIRECTORS_RETRY")):  # the last-resort retry switches director
         style_override = songstyle.for_track(track.id)
         print(f"Style remembered for this song: {style_override}")
+    if (remembered_scene and style_override in ("", "auto") and style_pkg.mode() == "auto"
+            and not os.getenv("CARLECOOL_THEME") and not os.getenv("CARLECOOL_DIRECTORS_RETRY")
+            and remembered_scene[1] not in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",")):
+        style_override = remembered_scene[0]
     rotated = None
     if (style_override in ("", "auto") and style_pkg.mode() == "auto" and style_pkg.rotation_enabled()):
         # Owner, 25 Nov: Lana / Rubin / Night in even rotation instead of cover detection.
@@ -310,8 +315,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 print(f"Director by music: {best} (fit {fits[best]:.2f}) instead of {rotated} ({fits[rotated]:.2f})")
                 rotated = best
         style_override = rotated
-    style_decision = style_pkg.analyze(cover, override=style_override, features=features)
     from . import directors
+    requested_director = style_pkg.mode() if style_override in ("", "auto") else style_override
+    scene_name = os.getenv("CARLECOOL_THEME", "").strip().lower() or (
+        remembered_scene[1] if remembered_scene else "")
+    requested_scene = themes.THEMES.get(requested_director, {}).get(scene_name) or {}
+    style_decision = (directors.decision(requested_director) if requested_scene.get("scene_reject")
+                      else style_pkg.analyze(cover, override=style_override, features=features))
     if rotated:
         if (directors.get(rotated) or {}).get("variant") != "night":
             style_decision["variant"] = None  # a dark cover no longer turns Lana into Night
@@ -329,8 +339,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     print(f"Style: {style_pkg.label(style_decision)} ({style_decision.get('basis')})"
           f" · Creative Director: {directors.current() or 'legacy'}")
     # Owner, 26 Nov: ONE theme per Reel (search words, roles, archive share, text line).
-    from . import themes
     theme = themes.choose(style_name, style_variant, previews, edition, features) if themes_enabled() else None
+    if (remembered_scene and directors.current() == remembered_scene[0] and not os.getenv("CARLECOOL_THEME")
+            and remembered_scene[1] not in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",")):
+        theme = remembered_scene[1]
+    scene = (themes.get(style_name, style_variant, theme) or {}) if not classic_pipeline() else {}
+    scene_prompts = scene.get("archive_prompts") if scene.get("scene_reject") else None
     global LAST_THEME
     LAST_THEME = theme
     # a theme may bring its own reference images (owner, 29 Nov: club-sport references)
@@ -522,10 +536,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         if films:
             archival = fetch_archival(archive_key, set(recent_video_ids(previews, limit=12)) | recent,
                                       output_dir / "archive", run_key=edition, max_clips=films,
-                                      attempts=24)
-            from .wikimedia import fetch_wikimedia
-            archival += fetch_wikimedia(style_name, set(recent_video_ids(previews, limit=30)) | recent,
-                                        output_dir / "wikimedia", run_key=edition, max_clips=1)
+                                      attempts=24, titles=scene.get("prelinger_titles", ()),
+                                      positive=scene_prompts or (), negative=scene.get("scene_reject", ()))
+            if not scene_prompts:
+                from .wikimedia import fetch_wikimedia
+                archival += fetch_wikimedia(style_name, set(recent_video_ids(previews, limit=30)) | recent,
+                                            output_dir / "wikimedia", run_key=edition, max_clips=1)
         else:
             print(f"Theme '{theme}': no archive footage")
     # U.S. National Archives Catalog (owner, 27 Nov): unrestricted public-domain films for
@@ -646,6 +662,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # Strongest clip first: any regular stock clip may open (not archive films, AI or the
     # signature accents added below).
     opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pexels", "owned")}
+    if scene.get("prelinger_titles"):
+        opening_pool.update(i for i, video in enumerate(selected) if video.source == "prelinger")
     opening_fit = {i: style_fit[v.id] for i, v in enumerate(selected) if v.id in style_fit}
     # Neither the AI shot nor a centre-cropped landscape clip may open or close the Reel.
     no_bookend = {i for i, v in enumerate(selected) if v.source == "ai"}
@@ -794,12 +812,22 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     left_out: set[int] = set()
     if not classic_pipeline() and any(shot_dna):
         from . import coherence
+        if scene_prompts:
+            from . import storytelling
+            from .semantic import load_clip, semantic_enabled
+            scene_clip = load_clip() if semantic_enabled() else None
+            left_out = storytelling.scene_outliers(shot_dna, scene_clip, scene_prompts, scene["scene_reject"])
+            if len(paths) - len(left_out) < 5:
+                raise QualityTooLow("Too few clips fit the selected Lana scene")
+            for i in sorted(left_out):
+                print(f"Lana scene: rejected {selected[i].id} ({selected[i].title[:50]})")
         # Owner, 28 Nov ("passen nur teilweise zusammen"): signature shots (flag, car, woman,
         # skater …) must fit the film too — only the analog-instrument close-up is protected.
         protected = {i for role, i in signature_slots.items() if role == "gear"}
         conditional = [m.lower() for m in (directors.get(directors.current()) or {}).get("conditional_motifs") or []]
         strict = {i for i, v in enumerate(selected) if (v.query or "").lower() in conditional}
-        left_out = coherence.outliers(shot_dna, protected, keep_min=max(4, planned_shots // 3), strict=strict)
+        available_dna = [None if i in left_out else dna for i, dna in enumerate(shot_dna)]
+        left_out |= coherence.outliers(available_dna, protected, keep_min=max(4, planned_shots // 3), strict=strict)
         for i in sorted(left_out):
             print(f"Coherence: left out {selected[i].id} '{selected[i].title[:50]}' (does not fit the other clips)")
         twins = coherence.near_duplicates([None if i in left_out else d for i, d in enumerate(shot_dna)],
@@ -814,7 +842,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
 
     # Emotional storytelling (owner, 30 Nov): emotion score per clip from the director's prompts
     from . import storytelling
-    story_cfg = storytelling.config(directors.get(directors.current()))
+    director_config = directors.get(directors.current()) or {}
+    story_cfg = storytelling.config({
+        "storytelling": dict(director_config.get("storytelling", {}), **scene.get("storytelling", {}))
+    })
     emotion = None
     if story_cfg["prompts"] and not classic_pipeline() and any(shot_dna):
         from .semantic import load_clip, semantic_enabled
@@ -838,7 +869,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            style_grade=(style_pkg.grade_filters(style_name, style_variant)
                                         + list(over.pop("grade_extra", None) or [])),
                            signature_slots=signature_slots,
-                           look=dict(style_pkg.look(style_name, style_variant), **(over.pop("look_extra", None) or {})),
+                           look=dict(style_pkg.look(style_name, style_variant)
+                                     | scene.get("look", {}) | (over.pop("look_extra", None) or {})),
                            opening_pool=opening_pool, opening_fit=opening_fit,
                            hook_text=over.pop("hook_text", hook_line),
                            ref_world=ref_world, hook_strategy=over.pop("hook_strategy", None) or hook_strategy,

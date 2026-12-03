@@ -10,6 +10,41 @@
   "references": "lana",
   "pace": "slow",
   "themes": {
+    "yosemite": {
+      "label": "Yosemite am letzten Sommertag",
+      "tracks": ["2437525059"],
+      "weight": 8,
+      "words": [
+        "fly fishing", "fishing rod", "fishing line", "Yosemite river",
+        "lake picnic", "water ripples", "pine lake", "wooded riverbank"
+      ],
+      "always_roles": [],
+      "roles": [],
+      "archive": 3,
+      "prelinger_titles": ["Yosemite", "Clark Family Home Movies"],
+      "archive_words": ["Yosemite fishing", "Yosemite family picnic", "vintage mountain lake fishing"],
+      "archive_prompts": [
+        "amateur color home movie of fishing at a lake in Yosemite",
+        "vintage family picnic by a mountain lake with pine trees",
+        "a close-up of hands preparing or casting a fishing rod",
+        "a quiet riverbank with pine trees in warm summer light"
+      ],
+      "scene_reject": [
+        "a modern pool villa", "an American flag in a city street", "a studio performance",
+        "a hotel room", "a posed luxury advertisement", "a modern car in traffic"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "a close-up of a line cast into a lake as the water ripples",
+          "someone reeling in a fishing line on a wooded riverbank",
+          "friends quietly laughing together by a mountain lake"
+        ],
+        "hold_payoff_s": 3
+      },
+      "look": {"light_leaks": false, "home_movie_flicker": false, "grain_boost": 1, "bw_share": 0},
+      "lines": ["one last cast before we go", "the summer we stayed by the river"],
+      "music": {"tempo": "slow", "sound": "warm", "space": "spacious"}
+    },
     "dynasty": {
       "label": "Kennedy & Onassis",
       "words": [
@@ -24,6 +59,11 @@
         "white dress",
         "cape cod"
       ],
+      "always_roles": [],
+      "scene_reject": ["a skyscraper", "a modern swimming pool", "a street flag", "a skateboard park"],
+      "archive_prompts": ["vintage seaside home movies", "someone sailing near a quiet beach house", "summer friends in soft coastal daylight"],
+      "prelinger_titles": ["beach", "sailing", "Cape Cod"],
+      "storytelling": {"payoff_prompts": ["friends lowering a sail in warm light", "a woman watches a sailboat leave the shore"], "hold_payoff_s": 3},
       "roles": [
         "woman",
         "friends"
@@ -107,6 +147,10 @@
         "bedroom",
         "rooftop"
       ],
+      "always_roles": [],
+      "scene_reject": ["a modern pool villa", "a street flag", "a racetrack", "a crowd at a concert"],
+      "archive_prompts": ["a quiet 1990s hotel room by a window", "a woman by a mirror in diffused morning light", "a quiet city seen through a hotel window"],
+      "storytelling": {"payoff_prompts": ["a woman opening a handwritten letter by a window", "a woman looking out of a hotel room in morning light"], "hold_payoff_s": 3},
       "roles": [
         "woman",
         "friends"

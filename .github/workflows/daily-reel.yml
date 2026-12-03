@@ -81,7 +81,7 @@ on:
 
 concurrency:
   group: carlecool-daily-reel
-  cancel-in-progress: false
+  queue: max
 permissions:
   contents: write
   actions: read

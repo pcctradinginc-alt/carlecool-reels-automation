@@ -5,7 +5,7 @@ from carlecool.video import Video
 
 def test_theme_words_are_searchable_and_in_style():
     for key, group in themes.THEMES.items():
-        assert 3 <= len(group) <= 8
+        assert 3 <= sum(not info.get("tracks") for info in group.values()) <= 8
         for name, info in group.items():
             assert len(info["words"]) >= 8 and info["lines"] and info["label"]
             for w in info["words"]:
@@ -30,11 +30,12 @@ def test_one_theme_per_reel_with_car_and_flag():
 
 def test_themes_rotate_evenly_per_style():
     hist, seen = [], []
-    for k in range(len(themes.THEMES["lana"])):
+    rotation = {name for name, info in themes.THEMES["lana"].items() if not info.get("tracks")}
+    for k in range(len(rotation)):
         t = themes.choose("lana", None, hist, f"r{k}")
         seen.append(t)
         hist.append({"style": "lana", "theme": t})
-    assert sorted(seen) == sorted(themes.THEMES["lana"])
+    assert sorted(seen) == sorted(rotation)
     # other styles' history does not count
     assert themes.choose("rubin", None, [{"style": "lana", "theme": "studio"}] * 3, "x") in themes.THEMES["rubin"]
 
@@ -86,9 +87,9 @@ def test_music_first_theme_choice():
 
 def test_unified_creative_director_bible_27_nov():
     """Lana: dynasty, royals, 90s minimalism, street skate, analog music; analog gear in every Reel."""
-    assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "minimal", "street", "studio", "hamptons", "warm"}
+    assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "minimal", "street", "studio", "hamptons", "warm", "yosemite"}
     assert set(themes.THEMES["night"]) == {"drive", "projects", "stadium", "gilded", "skate", "studio"}
-    assert themes.roles("lana", None, "dynasty")[:3] == ("flag", "car", "gear")
+    assert themes.roles("lana", None, "dynasty") == ("woman", "friends")
     assert themes.roles("lana", "night", "studio").count("gear") == 1
     from carlecool import style
     assert style.look("lana")["chroma_shift"] and style.look("lana")["dissolve_below"] >= 0.7
@@ -203,3 +204,11 @@ def test_owner_feedback_1_dec_tennis_jogging_no_obesity():
     for name in ("lana", "night"):
         d = json.loads(Path(f"directors/{name}.json").read_text(encoding="utf-8"))
         assert "an overweight or obese person" in d["unwanted"]
+
+def test_donkey_scene_uses_its_own_search_and_roles(monkeypatch):
+    monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana,night")
+    assert themes.for_track("2437525059") == ("lana", "yosemite")
+    assert themes.roles("lana", None, "yosemite") == ()
+    info = themes.get("lana", None, "yosemite")
+    assert "Yosemite" in info["prelinger_titles"]
+    assert themes.for_track("0") is None

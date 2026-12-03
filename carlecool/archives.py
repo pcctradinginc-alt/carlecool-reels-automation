@@ -330,15 +330,19 @@ def frame_margin(image, source: str) -> float:
     return round(max(sims[:len(pos)]) - max(sims[len(pos):]), 4)
 
 
-def segment_ok(path: Path, source: str) -> bool:
+def segment_ok(path: Path, source: str, *, positive=(), negative=()) -> bool:
     margins = []
     for at in (0.4, SEGMENT_SECONDS / 2, SEGMENT_SECONDS - 0.6):
         try:
-            margins.append(frame_margin(_remote_frame(str(path), at), source))
+            image = _remote_frame(str(path), at)
+            margins.append(frame_margin(image, source))
+            if positive:
+                margins.append(margin_for(image, positive, negative))
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             print(f"Archive segment frame unavailable: {type(exc).__name__}")
             return False
-    return all(m == m and m > 0.0 for m in margins) and sum(margins) / len(margins) >= MIN_MARGIN
+    base = margins[::2] if positive else margins
+    return all(m > 0.0 for m in margins) and sum(base) / len(base) >= MIN_MARGIN
 
 
 def best_offset(url: str, duration: float, source: str, key: str) -> tuple[float | None, float]:
@@ -365,7 +369,8 @@ def best_offset(url: str, duration: float, source: str, key: str) -> tuple[float
 
 
 def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_key: str = "",
-                   session=None, max_clips: int = MAX_CLIPS, attempts: int = 8) -> list[Video]:
+                   session=None, max_clips: int = MAX_CLIPS, attempts: int = 8,
+                   titles=(), positive=(), negative=()) -> list[Video]:
     """Up to `max_clips` checked archival segments for the style; never raises."""
     if not enabled():
         return []
@@ -377,7 +382,7 @@ def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_k
             start = int.from_bytes(hashlib.sha256(run_key.encode()).digest()[:1], "big") % len(queries)
             items = search_nasa(queries[start:] + queries[:start], exclude, session=session)
         elif style in PRELINGER_QUERIES:
-            items = search_prelinger(PRELINGER_QUERIES[style], exclude, session=session)
+            items = search_prelinger(titles or PRELINGER_QUERIES[style], exclude, session=session)
         else:
             return []
     except (requests.RequestException, ValueError, KeyError) as exc:
@@ -407,7 +412,8 @@ def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_k
             path = cut_segment(url, start, workdir / f"archive_{len(found):02d}.mp4")
             # The segment itself may contain a hard cut (e.g. interview → planet):
             # every sampled frame of the actual clip must pass the content gate.
-            if not segment_ok(path, item["source"]):
+            if not (segment_ok(path, item["source"], positive=positive, negative=negative)
+                    if positive else segment_ok(path, item["source"])):
                 print(f"Archive clip rejected after cut (mixed content): {item['id']}")
                 path.unlink(missing_ok=True)
                 continue
