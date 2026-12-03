@@ -6114,6 +6114,137 @@
      "quality": 0.5066
     }
    ]
+  },
+  {
+   "at": "2026-12-03T10:37:47+00:00",
+   "run_id": 47085427663,
+   "song": "carl e cool - donkey (eah)",
+   "sha256": "3919b59212336d53796080f6d0822686058077e2ced7902093eef70195117a94",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Orange County Archives (archive.org, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "pl-castaoca_000164",
+     "provider": "prelinger",
+     "title": "Clark Family Home Movies Summer of 75, Jeff, Kel, Mike and Doug",
+     "page": "https://archive.org/details/castaoca_000164",
+     "creator": "Orange County Archives (public domain)",
+     "licence": "Public domain (Orange County Archives)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-03",
+     "motif": "vintage americana",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4482
+    },
+    {
+     "id": "pl-castaoca_000158",
+     "provider": "prelinger",
+     "title": "Clark Family Home Movies Dan and Jeff fishing at Yosemite",
+     "page": "https://archive.org/details/castaoca_000158",
+     "creator": "Orange County Archives (public domain)",
+     "licence": "Public domain (Orange County Archives)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-03",
+     "motif": "vintage americana",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4803
+    },
+    {
+     "id": "jcnqRhSiGS",
+     "provider": "coverr",
+     "title": "US Flag near the Chrysler Building",
+     "page": "https://coverr.co/videos/us-flag-near-the-chrysler-building",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "american flag",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5341
+    },
+    {
+     "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787116",
+     "provider": "europeana",
+     "title": "Cross country Cross country Weeknummer 22-14",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_787116?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-03",
+     "motif": "country house",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5294
+    },
+    {
+     "id": "IoZXsbfSEU",
+     "provider": "coverr",
+     "title": "Villa with a swimming pool",
+     "page": "https://coverr.co/videos/villa-with-a-swimming-pool-iozxsbfseu",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "estate",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.3253
+    },
+    {
+     "id": "pulKMH0KHL",
+     "provider": "coverr",
+     "title": "Parked Land Rover on a beach",
+     "page": "https://coverr.co/videos/parked-land-rover-on-a-beach-pulkmh0khl",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "land rover",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.602
+    },
+    {
+     "id": "fwFLI5ojPp",
+     "provider": "coverr",
+     "title": "Sipping Serenity: A Mug in the Forest",
+     "page": "https://coverr.co/videos/sipping-serenity-a-mug-in-the-forest",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "stone wall",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5278
+    },
+    {
+     "id": "E71XUQnFs3",
+     "provider": "coverr",
+     "title": "Woman looking at the countryside",
+     "page": "https://coverr.co/videos/woman-looking-at-the-countryside-e71xuqnfs3",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-03",
+     "motif": "country house",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5513
+    }
+   ]
   }
  ]
 }
