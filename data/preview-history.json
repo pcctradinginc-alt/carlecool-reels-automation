@@ -1880,6 +1880,32 @@
       "hook_line": "postcards we never sent",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-03T22:46:15+00:00",
+      "kind": "daily",
+      "run_id": 47203587803,
+      "track_id": "2437525059",
+      "video_ids": [
+        "pl-castaoca_000152",
+        "pl-castaoca_000163",
+        "sN4hrpnxxR",
+        "kl18N8cjZG",
+        "pl-cubanc_000044",
+        "pl-castaoca_000135",
+        "BpCX1Shg1r",
+        "WGvpkodDWH",
+        "FCYzhYx4nx"
+      ],
+      "sha256": "a1e7047a3c8f62f34ad41fddab32af9567c43605d9791a53c36cd7f51b4f4aad",
+      "style": "lana",
+      "theme": "yosemite",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "motion",
+      "hook_line": "some summers never end, they just get quieter",
+      "excerpt": "second",
+      "length_bucket": "short"
     }
   ]
 }
