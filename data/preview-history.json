@@ -1757,6 +1757,31 @@
       "hook_line": "3 am and the road is ours",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-03T10:37:46+00:00",
+      "kind": "daily",
+      "run_id": 47085427663,
+      "track_id": "2437525059",
+      "video_ids": [
+        "pl-castaoca_000164",
+        "pl-castaoca_000158",
+        "jcnqRhSiGS",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787116",
+        "IoZXsbfSEU",
+        "pulKMH0KHL",
+        "fwFLI5ojPp",
+        "E71XUQnFs3"
+      ],
+      "sha256": "3919b59212336d53796080f6d0822686058077e2ced7902093eef70195117a94",
+      "style": "lana",
+      "theme": "royals",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "salt in our hair, 1994",
+      "excerpt": "start",
+      "length_bucket": "short"
     }
   ]
 }
