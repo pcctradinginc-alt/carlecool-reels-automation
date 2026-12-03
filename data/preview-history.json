@@ -1829,6 +1829,31 @@
       "hook_line": "pov: brooklyn, 1996, the block is quiet",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-03T21:27:47+00:00",
+      "kind": "daily",
+      "run_id": 47195855092,
+      "track_id": "2437525035",
+      "video_ids": [
+        "pl-castaoca_000162",
+        "h2DAoXGSBh",
+        "vuQv0Uds0v",
+        "6Ip8FMxbbh",
+        "BpCX1Shg1r",
+        "tHLihgx1i6",
+        "SQJ8vDJHJ3",
+        "ptVk05QjA6"
+      ],
+      "sha256": "a6b64f734c5f05349eb02f90258e16475cf1c12cbe470583c512366f144c14c6",
+      "style": "lana",
+      "theme": "minimal",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "emotion",
+      "hook_line": "pressed to vinyl, played to death",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
