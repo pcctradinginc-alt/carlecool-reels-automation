@@ -1906,6 +1906,35 @@
       "hook_line": "some summers never end, they just get quieter",
       "excerpt": "second",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-03T23:46:35+00:00",
+      "kind": "daily",
+      "run_id": 47203610104,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pl-castaoca_000162",
+        "pl-cahuca_000046",
+        "BpCX1Shg1r",
+        "AzkF0gljEf",
+        "jp59ZoJwcb",
+        "pl-cahuca_000016",
+        "eu-2051906_data_euscreenXL_https___www_openbeelden_nl_media_885",
+        "nara-364672880",
+        "YKlJkmO6Y1",
+        "VcnCCKamBm",
+        "TcWdXNDOWb",
+        "WJjnXEfytm"
+      ],
+      "sha256": "00a4805e1e29176cd2fb86dbca20ca659c72d2232518097725848653c3b982be",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "emotion",
+      "hook_line": "the last good summer, on repeat",
+      "excerpt": "start",
+      "length_bucket": "short"
     }
   ]
 }
