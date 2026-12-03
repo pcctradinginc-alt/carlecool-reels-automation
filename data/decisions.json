@@ -985,6 +985,218 @@
    "pipeline": "cinematic",
    "critic": 0.9,
    "coherence": 0.5003
+  },
+  {
+   "issue": 151,
+   "decision": "published",
+   "video_ids": [
+    "iHfhxW86cA",
+    "FHbyqqS1VM",
+    "pt-b16caaa1-db30-45de-9aaa-4a6e4d367184",
+    "XWAkWqD0W6",
+    "21y0qvD9pf",
+    "H0E5injdBc"
+   ],
+   "motifs": [
+    "concrete",
+    "parking garage",
+    "skateboard street",
+    "street lights"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "skate",
+   "opening_clip": "iHfhxW86cA",
+   "pipeline": "cinematic",
+   "critic": 0.729,
+   "coherence": 0.3883
+  },
+  {
+   "issue": 154,
+   "decision": "discarded",
+   "video_ids": [
+    "pl-parade_in_new_york",
+    "CIJtwLbsrN",
+    "WoXkad1Vq9",
+    "IkaE4J40ag",
+    "2lWr2NJvmy",
+    "esf4GcZZbn",
+    "gDzKl3egJI"
+   ],
+   "motifs": [
+    "dog greeting",
+    "friends hugging",
+    "picnic friends",
+    "tennis",
+    "vintage americana",
+    "women laughing"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "warm",
+   "opening_clip": "CIJtwLbsrN",
+   "pipeline": "cinematic",
+   "critic": 0.886,
+   "coherence": 0.464
+  },
+  {
+   "issue": 160,
+   "decision": "discarded",
+   "video_ids": [
+    "pl-6393_HM_Can_10890_San_Francisco_01_08_09_00",
+    "pl-car_000034",
+    "6Q8bIYrdBr",
+    "dvids-648304",
+    "1XqzHUOHf3",
+    "wm-4866c25209dd",
+    "ZfFVO0xiiO",
+    "brg6rl3lXS"
+   ],
+   "motifs": [
+    "homecoming",
+    "picnic friends",
+    "tennis",
+    "vintage americana",
+    "welcome home",
+    "woman gift",
+    "women laughing"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "warm",
+   "opening_clip": "6Q8bIYrdBr",
+   "pipeline": "cinematic",
+   "critic": 0.891,
+   "coherence": 0.4785
+  },
+  {
+   "issue": 163,
+   "decision": "published",
+   "video_ids": [
+    "pt-b09f8c27-05d9-4e22-be61-a5d07120d17d",
+    "faWTmnMnrN",
+    "2FQl41Kv9c",
+    "nFsTOv1qTq",
+    "YoUDHDkmc1"
+   ],
+   "motifs": [
+    "brooklyn bridge",
+    "night drive",
+    "synthesizer",
+    "tunnel",
+    "woman headphones"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "studio",
+   "opening_clip": "faWTmnMnrN",
+   "pipeline": "cinematic",
+   "critic": 0.911,
+   "coherence": 0.5282
+  },
+  {
+   "issue": 164,
+   "decision": "published",
+   "video_ids": [
+    "PsT3MK42MI",
+    "WBHvMStUUf",
+    "pt-2e91b6b0-abae-4c48-a8fa-eff1a6dbbc42",
+    "7u3mjNQOSH",
+    "DDpKqn2rWl"
+   ],
+   "motifs": [
+    "basketball",
+    "harlem",
+    "street lamp",
+    "tunnel",
+    "woman street night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "projects",
+   "opening_clip": "PsT3MK42MI",
+   "pipeline": "cinematic",
+   "critic": 0.881,
+   "coherence": 0.4517
+  },
+  {
+   "issue": 166,
+   "decision": "discarded",
+   "video_ids": [
+    "W2AUwG77j0",
+    "YGh2RJZLtq",
+    "hi5d328a8z",
+    "F9C1KBdRWo",
+    "EiqlUXqlxT",
+    "T1usAjw76V"
+   ],
+   "motifs": [
+    "concrete",
+    "parking garage",
+    "skateboard street",
+    "street lights"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "skate",
+   "opening_clip": "F9C1KBdRWo",
+   "pipeline": "cinematic",
+   "critic": 0.752,
+   "coherence": 0.4446
+  },
+  {
+   "issue": 170,
+   "decision": "published",
+   "video_ids": [
+    "fwwKKUlRGF",
+    "pt-1e378688-6519-42ee-8dca-6720eb82fb83",
+    "mXTfpsXLrd",
+    "aTuwKsIljC",
+    "hIXgomM7D4"
+   ],
+   "motifs": [
+    "night drive",
+    "porsche",
+    "rearview mirror",
+    "skyline night",
+    "tunnel"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "drive",
+   "opening_clip": "hIXgomM7D4",
+   "pipeline": "cinematic",
+   "critic": 0.9,
+   "coherence": 0.5001
+  },
+  {
+   "issue": 171,
+   "decision": "published",
+   "video_ids": [
+    "pl-castaoca_000164",
+    "pl-castaoca_000158",
+    "jcnqRhSiGS",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787116",
+    "IoZXsbfSEU",
+    "pulKMH0KHL",
+    "fwFLI5ojPp",
+    "E71XUQnFs3"
+   ],
+   "motifs": [
+    "american flag",
+    "country house",
+    "estate",
+    "land rover",
+    "stone wall",
+    "vintage americana"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "royals",
+   "opening_clip": "IoZXsbfSEU",
+   "pipeline": "cinematic",
+   "critic": 0.742,
+   "coherence": 0.4208
   }
  ]
 }
