@@ -188,7 +188,7 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             "  /publish instagram     - nur Instagram\n"
             "  /publish tiktok        - nur TikTok\n"
             "  /publish both          - TikTok und Instagram\n\n"
-            "Vor der Veröffentlichung werden Kontoverbindung und Freigaben geprüft.\n"
+            "Vor der Veröffentlichung werden Kontoverbindung über Zernio und Freigaben geprüft.\n"
             "Mit /publish tiktok oder /publish both bestätigst du ausdrücklich,\n"
             "dass du das MP4 geprüft hast und es öffentlich auf TikTok erscheinen darf.\n"
         )
@@ -355,7 +355,7 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
             + choice_rows + '</table>'
             '<p style="font-size:12px;color:#8a6860;line-height:1.5">'
-            'Vor der Veröffentlichung werden die Kontoverbindungen und Freigaben geprüft. '
+            'Vor der Veröffentlichung werden die Kontoverbindungen über Zernio und die Freigaben geprüft. '
             'Bei „beide“ wird vorab geprüft; bis dahin erfolgt auch kein Instagram-Post. '
             'Der Kommentar für TikTok bestätigt die Prüfung des MP4 und deine ausdrückliche '
             'Einwilligung zur öffentlichen TikTok-Veröffentlichung.</p>'
