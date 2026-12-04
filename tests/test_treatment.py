@@ -168,10 +168,11 @@ def test_leitmotif_keeps_locked_slots_and_the_loop_seam():
     assert unchanged == shots and none == []
 
 
-def test_feel_good_prompts_follow_the_binding_rules():
+def test_feel_good_prompts_are_warm_moments_without_romance():
     import re
     text = " ".join(treatment.FEEL_GOOD_PROMPTS).lower()
-    assert not re.search(r"\b(couples?|man|men|boys?|child|children|kids?)\b", text)
+    assert not re.search(r"\b(kiss\w*|romantic|romance|wedding|nude|naked)\b", text)
+    assert "a family hugging at a joyful reunion" in treatment.FEEL_GOOD_PROMPTS  # owner, 4 Dec
 
 
 def test_route_stage_per_clip_from_clip_scores():
