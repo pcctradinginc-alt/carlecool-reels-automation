@@ -285,7 +285,8 @@ def phrase_alignment(intervals: list[float], treatment: dict | None, tolerance: 
 MIN_LEAD = 0.015  # a motif clip must stand out from the median (same margin as storytelling)
 
 # Warm, carefree feel-good moments for the climax (added to the director's payoff prompts
-# when the treatment is on). Within the binding rules: women only, no couples, no children.
+# when the treatment is on). Owner, 4 Dec: preferably women; men, couples and children in special
+# feel-good moments like these - never romance, kisses or nudity.
 FEEL_GOOD_PROMPTS = (
     "women friends laughing together in golden sunlight",
     "a woman dancing freely at sunset",
@@ -293,6 +294,8 @@ FEEL_GOOD_PROMPTS = (
     "hair blowing in the wind on a sunny coastal drive",
     "women walking arm in arm and laughing",
     "a woman on a bicycle with arms outstretched",
+    "a family hugging at a joyful reunion",
+    "friends of all ages laughing together at a picnic",
 )
 
 
