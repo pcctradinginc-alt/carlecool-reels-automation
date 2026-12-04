@@ -174,6 +174,59 @@ def test_feel_good_prompts_follow_the_binding_rules():
     assert not re.search(r"\b(couples?|man|men|boys?|child|children|kids?)\b", text)
 
 
+def test_route_stage_per_clip_from_clip_scores():
+    scores = [[0.30, 0.20, 0.20, 0.21], [0.20, 0.31, 0.20, 0.20], [0.20, 0.20, 0.20, 0.32]]
+    assert treatment.route_stages(scores) == [0, 1, None, 2]
+    assert treatment.route_stages([]) == []
+
+
+def test_the_film_travels_street_dunes_harbor():
+    from carlecool.cinematic import Shot
+    t = {"route_stage": [2, 0, None, 1, None, None]}
+    shots = [Shot(s, 0.0, 2.0) for s in (5, 0, 2, 3, 1, 4)]
+    out = treatment.order_route(shots, t, [5.0] * 6)
+    assert [s.source_index for s in out] == [5, 1, 2, 3, 0, 4]
+    assert [s.duration for s in out] == [2.0] * 6
+    assert treatment.order_route(shots, {"route_stage": [2, 0, None, 1, None, None]}, [5.0] * 6,
+                                 locked={1, 3, 4}) == shots
+
+
+def test_reunion_is_one_continuous_take_around_the_turning_point():
+    from carlecool.cinematic import Shot
+    shots = [Shot(s, 0.0, 2.0) for s in (0, 1, 2, 3, 4, 5, 0)]
+    out, slot = treatment.reunion_scene(shots, 3, 6, [5.0] * 6 + [10.0])
+    assert [s.source_index for s in out] == [0, 1, 6, 5, 0]
+    assert slot == 2 and out[2].duration == 6.0 and out[2].source_offset == 3.5
+    assert abs(sum(s.duration for s in out) - 14.0) < 1e-9
+    short, slot2 = treatment.reunion_scene(shots, 3, 6, [5.0] * 6 + [3.0])
+    assert slot2 == 3 and short[3] == Shot(6, 1.0, 2.0) and len(short) == 7
+    kept, slot3 = treatment.reunion_scene(shots, 3, 6, [5.0] * 6 + [10.0], locked={2, 4})
+    assert slot3 == 3 and [s.source_index for s in kept] == [0, 1, 2, 6, 4, 5, 0]
+    same, slot4 = treatment.reunion_scene(shots, None, 6, [5.0] * 7)
+    assert same == shots and slot4 is None
+
+
+def test_theme_route_and_reunion_travel_with_the_treatment():
+    info = {"route": [{"stage": "street", "prompts": ["a quiet street"]}], "reunion": {"lead_s": 2.0}}
+    t = treatment.build_treatment(features(), 32.0, theme_info=info)
+    assert t["route"] == [{"stage": "street", "prompts": ["a quiet street"]}]
+    assert t["reunion"] == {"lead_s": 2.0}
+    assert treatment.build_treatment(features(), 32.0)["route"] == []
+
+
+def test_dynasty_is_a_homecoming_to_the_hamptons_coast():
+    import json
+    from pathlib import Path
+    lana = json.loads((Path(__file__).resolve().parent.parent / "directors" / "lana.json").read_text(encoding="utf-8"))
+    dynasty = lana["themes"]["dynasty"]
+    assert [s["stage"] for s in dynasty["route"]] == ["street", "dunes", "harbor"]
+    assert dynasty["family_reunions"] is True and dynasty["dvids_queries"]
+    assert dynasty["words"][0] == "shingle house street"
+    assert {"pearls", "silk scarf", "classic sailboat"} <= set(dynasty["words"])
+    assert "dynasty" in lana["storytelling"]["rules"]
+    assert lana["themes"]["warm"]["family_reunions"] is True
+
+
 def test_opt_in_only(monkeypatch):
     monkeypatch.delenv("CARLECOOL_TREATMENT", raising=False)
     assert treatment.enabled() is False
