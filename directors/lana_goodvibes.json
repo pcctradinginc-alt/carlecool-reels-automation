@@ -1,0 +1,1004 @@
+{
+  "_about": "Creative Director profile (opt-in, 4 Dec): Lana x Good Vibes. A copy of lana.json with a warm, carefree feel-good climax; every Lana rule, exclusion and search table is kept unchanged. Not in rotation (active: false); use it via repo variable CARLECOOL_DIRECTORS or /revise. Works best with CARLECOOL_TREATMENT=on (colour arc Lana melancholy -> feel-good climax -> warm afterglow).",
+  "name": "lana_goodvibes",
+  "label": "Lana × Good Vibes (melancholisch-warm)",
+  "active": false,
+  "order": 9,
+  "summary": "LANA × GOOD VIBES: Lanas nostalgische Melancholie als Einstieg; auf dem musikalischen Höhepunkt ein warmer, unbeschwerter Feel-good-Moment (Freundinnen, Sonne, Fahrtwind, Lachen), danach ein warmer Nachklang. Alle Lana-Regeln gelten unverändert.",
+  "world": "lana",
+  "variant": null,
+  "references": "lana",
+  "pace": "slow",
+  "themes": {
+    "yosemite": {
+      "label": "Yosemite am letzten Sommertag",
+      "tracks": [
+        "2437525059"
+      ],
+      "weight": 8,
+      "words": [
+        "fly fishing",
+        "fishing rod",
+        "fishing line",
+        "Yosemite river",
+        "lake picnic",
+        "water ripples",
+        "pine lake",
+        "wooded riverbank"
+      ],
+      "always_roles": [],
+      "roles": [],
+      "archive": 3,
+      "prelinger_titles": [
+        "Yosemite",
+        "Clark Family Home Movies"
+      ],
+      "archive_words": [
+        "Yosemite fishing",
+        "Yosemite family picnic",
+        "vintage mountain lake fishing"
+      ],
+      "archive_prompts": [
+        "amateur color home movie of fishing at a lake in Yosemite",
+        "vintage family picnic by a mountain lake with pine trees",
+        "a close-up of hands preparing or casting a fishing rod",
+        "a quiet riverbank with pine trees in warm summer light"
+      ],
+      "scene_reject": [
+        "a modern pool villa",
+        "an American flag in a city street",
+        "a studio performance",
+        "a hotel room",
+        "a posed luxury advertisement",
+        "a modern car in traffic"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "a close-up of a line cast into a lake as the water ripples",
+          "someone reeling in a fishing line on a wooded riverbank",
+          "friends quietly laughing together by a mountain lake"
+        ],
+        "hold_payoff_s": 3
+      },
+      "look": {
+        "light_leaks": false,
+        "home_movie_flicker": false,
+        "grain_boost": 1,
+        "bw_share": 0
+      },
+      "lines": [
+        "one last cast before we go",
+        "the summer we stayed by the river"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "space": "spacious"
+      }
+    },
+    "dynasty": {
+      "label": "Kennedy & Onassis",
+      "words": [
+        "classic sailboat",
+        "beach house",
+        "sand dunes",
+        "pearls",
+        "silk scarf",
+        "tennis",
+        "lighthouse",
+        "riva",
+        "white dress",
+        "cape cod"
+      ],
+      "always_roles": [],
+      "scene_reject": [
+        "a skyscraper",
+        "a modern swimming pool",
+        "a street flag",
+        "a skateboard park"
+      ],
+      "archive_prompts": [
+        "vintage seaside home movies",
+        "someone sailing near a quiet beach house",
+        "summer friends in soft coastal daylight"
+      ],
+      "prelinger_titles": [
+        "beach",
+        "sailing",
+        "Cape Cod"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "friends lowering a sail in warm light",
+          "a woman watches a sailboat leave the shore"
+        ],
+        "hold_payoff_s": 3
+      },
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "archive": 2,
+      "lines": [
+        "pov: the last summer at the beach house",
+        "for the summers you can't get back"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "weight": 15,
+      "role_queries": {
+        "woman": [
+          "woman sailboat",
+          "woman beach house",
+          "woman sunglasses",
+          "woman white dress",
+          "woman jogging",
+          "woman tennis"
+        ],
+        "friends": [
+          "women sailing",
+          "women beach",
+          "women lawn"
+        ]
+      }
+    },
+    "royals": {
+      "label": "Royals & Highlands",
+      "words": [
+        "land rover",
+        "highlands",
+        "country house",
+        "estate",
+        "velvet dress",
+        "fog",
+        "horses",
+        "tweed",
+        "manor",
+        "stone wall"
+      ],
+      "roles": [
+        "woman",
+        "americana"
+      ],
+      "archive": 1,
+      "lines": [
+        "for the nights you can't explain",
+        "pov: the last party at the estate"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "dark",
+        "space": "spacious"
+      },
+      "weight": 10,
+      "role_queries": {
+        "woman": [
+          "woman countryside",
+          "woman horse",
+          "woman rain boots",
+          "woman manor",
+          "woman jogging"
+        ]
+      }
+    },
+    "minimal": {
+      "label": "90s Minimalism",
+      "words": [
+        "silk dress",
+        "leather jacket",
+        "jeans",
+        "hotel room",
+        "window light",
+        "mirror",
+        "monochrome",
+        "city morning",
+        "bedroom",
+        "rooftop"
+      ],
+      "always_roles": [],
+      "scene_reject": [
+        "a modern pool villa",
+        "a street flag",
+        "a racetrack",
+        "a crowd at a concert"
+      ],
+      "archive_prompts": [
+        "a quiet 1990s hotel room by a window",
+        "a woman by a mirror in diffused morning light",
+        "a quiet city seen through a hotel window"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "a woman opening a handwritten letter by a window",
+          "a woman looking out of a hotel room in morning light"
+        ],
+        "hold_payoff_s": 3
+      },
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "archive": 0,
+      "lines": [
+        "pov: the morning after, 1995",
+        "for the quiet hours"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "drive": "sparse"
+      },
+      "weight": 15,
+      "role_queries": {
+        "woman": [
+          "woman window",
+          "woman mirror",
+          "woman city morning",
+          "woman jogging",
+          "woman tennis"
+        ],
+        "friends": [
+          "women walking",
+          "women talking"
+        ]
+      }
+    },
+    "street": {
+      "label": "Street Skate",
+      "words": [
+        "skateboard",
+        "skatepark",
+        "concrete",
+        "empty pool",
+        "boombox",
+        "baggy jeans",
+        "woman skateboard",
+        "plaza",
+        "skate",
+        "curb"
+      ],
+      "roles": [
+        "skater",
+        "woman",
+        "friends"
+      ],
+      "archive": 0,
+      "lines": [
+        "pov: summer, 1996. the tape's still running",
+        "for the summers you can't get back"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove"
+      },
+      "weight": 20,
+      "role_queries": {
+        "woman": [
+          "woman skateboard",
+          "woman street",
+          "woman concrete",
+          "woman jogging"
+        ],
+        "friends": [
+          "women skateboarding",
+          "women walking"
+        ]
+      }
+    },
+    "studio": {
+      "label": "Analog Music",
+      "words": [
+        "synthesizer",
+        "drum machine",
+        "turntable",
+        "vinyl record",
+        "mixing console",
+        "tape recorder",
+        "rhodes",
+        "piano",
+        "cassette",
+        "boombox"
+      ],
+      "roles": [
+        "gear",
+        "woman"
+      ],
+      "archive": 0,
+      "lines": [
+        "pov: the sample that started it",
+        "pov: 2 am, one more take"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      },
+      "weight": 25,
+      "role_queries": {
+        "woman": [
+          "woman piano",
+          "woman headphones",
+          "woman vinyl",
+          "woman synthesizer",
+          "woman studio",
+          "woman jogging"
+        ]
+      }
+    },
+    "hamptons": {
+      "label": "Old Money Hamptons (Referenz #73)",
+      "words": [
+        "beach house",
+        "classic sailboat",
+        "tennis",
+        "tennis court",
+        "country club",
+        "white dress",
+        "lighthouse",
+        "sand dunes",
+        "estate lawn",
+        "polo"
+      ],
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "archive": 2,
+      "always_roles": [
+        "flag",
+        "car"
+      ],
+      "lines": [
+        "pov: the last summer at the beach house",
+        "pov: the last warm evening of the year",
+        "for the summers you can't get back"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "weight": 30,
+      "length": "short",
+      "reference": "Owner's favourite Reel #73 (27 Nov): calm coastal light, women outdoors in nature, few motifs, 15.6 s",
+      "role_queries": {
+        "woman": [
+          "woman white dress",
+          "woman beach",
+          "woman tennis",
+          "woman dog",
+          "woman jogging"
+        ],
+        "friends": [
+          "women beach",
+          "women tennis"
+        ]
+      }
+    },
+    "club": {
+      "label": "Club Sport (Polo, Yacht, Tennis '70s)",
+      "words": [
+        "polo horse",
+        "polo match",
+        "classic sailboat",
+        "wooden boat",
+        "regatta",
+        "sailboat deck",
+        "fishing boat",
+        "polo field",
+        "tennis club",
+        "classic car"
+      ],
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "archive": 2,
+      "always_roles": [
+        "car"
+      ],
+      "lines": [
+        "crew of '74",
+        "extra beat, extra summer",
+        "property of the summer"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "groove"
+      },
+      "weight": 20,
+      "references": "clubsport",
+      "reference": "Owner's club-sport references (29 Nov): numbered polo shirts, collegiate and yacht-crew sweatshirts with arched lettering, classic wooden yachts with red sails and a crew in white, a classic GT car, fishing from a boat; warm faded Kodachrome or grainy B/W. Celebrities only as aesthetic reference; on screen women only. Ski / snow images not used: Lana excludes snow and winter (27 Nov).",
+      "role_queries": {
+        "woman": [
+          "woman sailing",
+          "woman sailboat",
+          "woman polo shirt",
+          "woman sweatshirt",
+          "woman horse",
+          "woman tennis",
+          "woman jogging"
+        ],
+        "friends": [
+          "women sailing",
+          "women sailboat",
+          "women tennis"
+        ]
+      },
+      "archive_words": [
+        "polo match",
+        "polo pony",
+        "regatta",
+        "sailing race",
+        "yacht race",
+        "sailboat",
+        "horse show",
+        "tennis tournament",
+        "sailing club",
+        "rowing race"
+      ],
+      "archive_prompts": [
+        "an old color film of a polo match with horses on a green field",
+        "a vintage film of classic sailing yachts racing on the sea",
+        "a vintage film of a horse show or a tennis tournament on a summer day",
+        "an old color film of people sailing a small boat on a sunny lake"
+      ]
+    },
+    "warm": {
+      "label": "Warme Momente",
+      "words": [
+        "friends hugging",
+        "women laughing",
+        "sharing coffee",
+        "dog greeting",
+        "american train",
+        "harbor arrival",
+        "helping hand",
+        "sharing umbrella",
+        "picnic friends",
+        "handwritten letter"
+      ],
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "archive": 2,
+      "lines": [
+        "some people feel like summer",
+        "for the ones who stayed",
+        "the best part was you"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "weight": 25,
+      "reference": "Owner, 30 Nov: emotional, positive moments like 'Mr. Good Vibes Only' — humanity and compassion, surprising kindness, emotional reunions — from FREE material only (no YouTube / TikTok clips). One warm moment per Reel in the calm documentary Lana look; no staged stock smiles. Military homecoming archive films explicitly allowed (owner). Family reunions may include children in the warm theme.",
+      "role_queries": {
+        "woman": [
+          "woman hugging",
+          "woman laughing",
+          "woman gift",
+          "woman dog",
+          "woman reading letter",
+          "woman tennis",
+          "woman jogging"
+        ],
+        "friends": [
+          "friends hugging",
+          "women laughing",
+          "women picnic",
+          "friends reunion"
+        ]
+      },
+      "archive_words": [
+        "homecoming",
+        "reunion",
+        "family reunion",
+        "welcome home",
+        "returning troops",
+        "ship arrival",
+        "train arrival",
+        "harbor",
+        "picnic",
+        "sailor homecoming"
+      ],
+      "archive_prompts": [
+        "an old film of people hugging and welcoming someone home at a harbor or a train station",
+        "a vintage film of a family reunion, people embracing with joy",
+        "an old color film of friends laughing together on a sunny day"
+      ],
+      "archive_allow": [
+        "war",
+        "army",
+        "navy",
+        "air force",
+        "marine",
+        "military",
+        "soldier",
+        "veteran"
+      ],
+      "dvids_queries": [
+        "soldier deployment homecoming embrace",
+        "returning service member reunites with spouse",
+        "sailor homecoming hugs family",
+        "emotional homecomings",
+        "parent surprises child homecoming",
+        "soldier surprises daughter homecoming"
+      ],
+      "family_reunions": true
+    }
+  },
+  "search": [
+    "american flag",
+    "family picnic",
+    "lawn",
+    "garden party",
+    "classic sailboat",
+    "wooden boat",
+    "porch",
+    "pickup truck",
+    "horse",
+    "picket fence",
+    "beach house",
+    "summer family",
+    "vintage",
+    "land rover",
+    "range rover",
+    "g-class",
+    "classic car",
+    "convertible",
+    "ocean",
+    "white dress",
+    "boardwalk",
+    "sunset beach",
+    "home movie",
+    "canoe",
+    "vintage dress",
+    "beach towel",
+    "sand dunes",
+    "beach umbrella",
+    "lifeguard",
+    "lemonade",
+    "couple car",
+    "polaroid",
+    "mansion",
+    "swing",
+    "hair wind",
+    "white t-shirt",
+    "sunglasses",
+    "hitchhiking",
+    "radio",
+    "leather jacket",
+    "hammock",
+    "lighthouse",
+    "dock",
+    "ranch",
+    "road trip",
+    "drive in",
+    "pier",
+    "stable",
+    "diner",
+    "rain",
+    "denim"
+  ],
+  "roles": {
+    "americana": [
+      "porch",
+      "horse",
+      "pickup truck",
+      "farm",
+      "barn",
+      "lawn",
+      "wooden boat",
+      "picket fence",
+      "beach house",
+      "sand dunes"
+    ],
+    "car": [
+      "g-class",
+      "ford bronco",
+      "jeep wrangler",
+      "land rover",
+      "defender",
+      "range rover",
+      "classic porsche",
+      "classic car"
+    ],
+    "flag": [
+      "american flag",
+      "usa flag",
+      "flag waving"
+    ],
+    "friends": [
+      "women picnic",
+      "women lawn",
+      "women porch",
+      "women sailing",
+      "women countryside",
+      "women summer",
+      "women walking beach"
+    ],
+    "friends2": [
+      "women picnic",
+      "women lawn",
+      "women porch",
+      "women sailing",
+      "women countryside",
+      "women summer",
+      "women walking beach"
+    ],
+    "gear": [
+      "synthesizer",
+      "drum machine",
+      "mixing console",
+      "piano keys",
+      "rhodes",
+      "turntable",
+      "tape recorder",
+      "cassette",
+      "boombox",
+      "recording studio"
+    ],
+    "skater": [
+      "skateboard sunset",
+      "skater silhouette",
+      "skateboard road"
+    ],
+    "woman": [
+      "woman porch",
+      "woman horse",
+      "woman countryside",
+      "woman sunglasses",
+      "woman sailboat",
+      "woman hair wind",
+      "woman field sunset",
+      "woman rain boots"
+    ]
+  },
+  "wanted": [
+    "young friends together outdoors at golden hour",
+    "a neon motel or diner sign at dusk",
+    "an american flag waving",
+    "a classic air-cooled porsche 911 from the 1990s",
+    "a classic land rover defender",
+    "a road trip on an empty american highway",
+    "palm trees and a pale summer sky",
+    "a skateboarder on a street",
+    "a woman in natural light",
+    "a vintage color home movie",
+    "a city street at night with lights",
+    "a sunset over a calm landscape",
+    "a dj turntable with a vinyl record",
+    "a vintage dj mixer or drum machine",
+    "a woman on a sailboat on a sunny day",
+    "white sails against a blue sky and the sea",
+    "a 1960s kodachrome color photo of people on a boat",
+    "a woman with sunglasses and a headscarf",
+    "a convertible car in california sunshine",
+    "a swimming pool with palm trees",
+    "a black and white documentary photo of two women",
+    "a woman on a swing in golden backlight by a white picket fence",
+    "an american flag against a pale teal sky",
+    "a black and white street photo from the 1970s",
+    "a classic black sedan parked on a street",
+    "a backstage mirror with bulbs at night",
+    "an american flag on a pole above sand dunes and a beach fence",
+    "a weathered shingled beach house by the ocean",
+    "a white colonial house with a flag and a lawn",
+    "blue beach umbrellas under a clear blue sky",
+    "a preppy outfit with a sweater over the shoulders",
+    "a 1950s college group photo in black and white",
+    "a woman in a waxed jacket and wellington boots walking on a beach with a dog",
+    "a woman in a waxed field jacket and rubber boots at a muddy festival",
+    "a woman in a field jacket, turtleneck and tweed in the countryside",
+    "a woman on the deck of a classic sailboat by the sea",
+    "friends at a music festival in the mud",
+    "a woman in a white t-shirt and denim with gold jewelry and long wavy hair",
+    "a 1990s black and white portrait of a young woman with slicked-back hair",
+    "a young woman in a tank top and jeans, 1990s documentary photo",
+    "a woman swimming in a calm lake, black and white photo",
+    "bikers on motorcycles on an open desert highway at golden hour",
+    "black and white slow motion of waves on a beach",
+    "a 1960s super 8 home movie of a family on a lawn",
+    "a horse, a pickup truck and a wooden porch in the countryside at sunset",
+    "a woman on a porch swing in warm evening light",
+    "a family picnic on a lawn in a 1960s home movie",
+    "a garden party on a summer lawn with a flag",
+    "horses in a field at golden hour",
+    "a red barn and a farmhouse at sunset",
+    "a neon-lit american diner at blue hour",
+    "a lonely late-night diner seen through a window",
+    "palm trees against a deep blue evening sky",
+    "car light trails on a city freeway at night",
+    "an elevated train viaduct lit at night",
+    "brownstones and lit apartment windows at night",
+    "an american flag at night with city lights",
+    "a starry sky over a beach fence",
+    "the inside of a car driving at night with city lights outside",
+    "a driver's eyes in a rearview mirror at night",
+    "an empty road under sodium street lights",
+    "a night city skyline seen from an apartment window",
+    "a dim garage with a classic car",
+    "a woman in a warm-lit hallway at night",
+    "a woman in a white lace dress in hazy summer light, faded film photo",
+    "a woman in a flowing silk gown by a swimming pool at sunset",
+    "a woman with a 1960s beehive hairstyle and black winged eyeliner",
+    "a woman in cat-eye sunglasses and gold hoop earrings in a convertible",
+    "a woman in denim shorts and a vintage band t-shirt at a desert motel",
+    "a woman in a leather biker jacket by a motorcycle on a desert highway",
+    "a woman with soft hollywood waves and red lipstick, old hollywood glamour",
+    "pearls and a glass of champagne in an old mansion with a chandelier",
+    "an empty swimming pool at a desert motel",
+    "a neon motel sign in the desert at dusk",
+    "an abandoned gas station on a dusty highway",
+    "a palm-lined boulevard in los angeles at sunset",
+    "venice beach or malibu in faded summer light",
+    "a woman floating underwater in a swimming pool",
+    "slow motion of a woman throwing back her hair",
+    "big ocean waves in slow motion",
+    "a coney island amusement park at dusk",
+    "a suburban garden in a faded 1960s home movie",
+    "a classic american convertible on a desert road",
+    "a surfer walking into the sea at sunset",
+    "a grainy super 8 film of a summer day",
+    "a sun-bleached memory of a better summer",
+    "an old money hamptons estate with a manicured lawn and a white shingled house",
+    "a woman in a cable-knit sweater over the shoulders by the sea",
+    "a woman in tennis whites at a country club",
+    "a classic wooden sailboat on a calm bay",
+    "a woman in a linen dress on the porch of a beach house",
+    "a polo match on a summer lawn",
+    "dark brick housing towers in brooklyn at night with a few yellow lit windows",
+    "steam rising from a manhole on a new york street at night",
+    "a chain-link fence around a basketball court at night under a street lamp",
+    "a baseball field under bright stadium floodlights at night with fog and lens flare",
+    "a woman in an oversized vintage baseball jersey over a silk slip dress with pearls",
+    "a black porsche 911 993 driving over a bridge at night with the manhattan skyline",
+    "warm amber glow of round analog gauges in a dark car cockpit at night",
+    "golden light streaks of a tunnel ceiling reflected on a glossy black car",
+    "a woman in a black velvet dress and a pearl choker caught in paparazzi flash at night",
+    "a woman in dark oversized sunglasses and a long fur coat on a city street at night",
+    "a grainy black and white 16mm film of a new york street at night",
+    "a low-angle view up at brick towers against the night sky",
+    "a woman in a bouclé jacket, pearls and oversized tortoiseshell sunglasses on a sailboat deck",
+    "a land rover defender in the misty scottish highlands",
+    "a grand country estate in fog",
+    "a woman in a velvet evening gown in a stately home",
+    "a woman in an oversized college sweatshirt and biker shorts",
+    "a woman in a silk slip dress and a worn leather jacket, 1990s minimalism",
+    "a woman doing a flatground skateboard trick on a concrete plaza",
+    "an empty backyard swimming pool for skating",
+    "a silver 90s boombox on a shoulder",
+    "fingers pressing the rubber pads of an akai mpc sampler in warm window light",
+    "a moog analog synthesizer with warm wood panels and golden reflections",
+    "a close-up of a roland drum machine with colored buttons",
+    "hands on a rhodes electric piano in sunlight",
+    "a reel-to-reel tape recorder in a warm studio",
+    "a vinyl record spinning on a turntable in summer light",
+    "a woman in tennis whites on a grass tennis court in golden afternoon light",
+    "a tennis court by the sea in the hamptons",
+    "a boxy mercedes g-class off-road vehicle",
+    "a classic ford bronco on a dirt road",
+    "a jeep wrangler with the top off by the beach",
+    "an american passenger train with a silver locomotive"
+  ],
+  "look": {
+    "archive_films": 4,
+    "bw_contrast": 1.08,
+    "bw_share": 0.2,
+    "chroma_shift": 2,
+    "dissolve": 0.7,
+    "dissolve_below": 0.75,
+    "exposure_jitter": 0,
+    "gate_weave": true,
+    "grain_boost": 2,
+    "home_movie_flicker": true,
+    "light_leaks": true,
+    "punch_in_above": null,
+    "slowmo": 1.3,
+    "slowmo_below": 0.65
+  },
+  "grade": [
+    "colortemperature=temperature=6000:mix=0.1",
+    "curves=r='0/0.075 0.5/0.62 1/0.97':g='0/0.055 0.5/0.605 1/0.965':b='0/0.085 0.5/0.60 1/0.97'",
+    "eq=saturation=1.28"
+  ],
+  "weights": {
+    "nature": 20,
+    "studio": 5,
+    "americana": 50,
+    "skate": 10,
+    "y2k": 5,
+    "night": 10
+  },
+  "fx": {
+    "drift": 0.04,
+    "flash": 0.14,
+    "flashes": 1,
+    "push": 0.08
+  },
+  "hook_lines": [
+    "pov: summer, 1969. the radio's still on",
+    "for the summers you can't get back",
+    "pov: driving home with the windows down",
+    "for the nights you can't explain",
+    "pov: the last warm evening of the year"
+  ],
+  "always_roles": [
+    "flag",
+    "car",
+    "gear"
+  ],
+  "hook_strategies": [
+    "motion",
+    "push"
+  ],
+  "nara_queries": [
+    "sailing",
+    "regatta",
+    "yacht",
+    "cape cod",
+    "newport",
+    "tennis",
+    "polo",
+    "horse show",
+    "summer beach",
+    "boardwalk",
+    "skateboard",
+    "piano"
+  ],
+  "emotion": "Melancholie → Leichtigkeit, Sehnsucht → Verbundenheit, Freiheit, Wärme, Lebensfreude",
+  "palette": [
+    "cremeweiß",
+    "warmes Gold",
+    "Pastellblau",
+    "verblasstes Rot",
+    "sonniges Honiggelb"
+  ],
+  "light": "Golden Hour und Gegenlicht; der Höhepunkt in warmer Sommersonne",
+  "camera": [
+    "Kodachrome / Super 8 / 16 mm",
+    "Teleobjektiv-Distanz",
+    "intime Nahaufnahmen",
+    "selektive Zeitlupe"
+  ],
+  "exclusions": [
+    "Influencer- und Werbe-Look",
+    "beliebige Natur-/Landschaftsfüller",
+    "falsche Epoche",
+    "Prominente als Personen (nur ästhetische Referenz)",
+    "Paare, Männer als Hauptmotiv, Nacktheit",
+    "KI-Clips",
+    "Markenlogos",
+    "Schnee / Winter"
+  ],
+  "unwanted": [
+    "a person holding a modern smartphone",
+    "a modern car from the 2020s",
+    "a modern glass office tower",
+    "modern athleisure sportswear and sneakers",
+    "a woman pulling a suitcase or luggage",
+    "a tourist arriving at a hotel",
+    "an empty mountain landscape without people",
+    "a staged stock photo of people smiling at the camera",
+    "an advertisement with a smiling family",
+    "a modern low porsche sports car",
+    "an overweight or obese person"
+  ],
+  "trend_rules": {
+    "allowed_categories": [
+      "emotion",
+      "storytelling",
+      "aesthetic",
+      "editing",
+      "hook",
+      "culture"
+    ],
+    "rule": "Translate into warm, faded, natural-light Americana / Old Money / 90s street; never app effects, never neon glitch."
+  },
+  "conditional_motifs": [
+    "woman jogging"
+  ],
+  "_about_conditional": "Owner, 28 Nov: running / jogging women only when they fit the other pictures — such clips must fit at least as well as the median clip, otherwise they are left out.",
+  "storytelling": {
+    "principle": "Die Musik gibt der Szene eine emotionale Bedeutung. Die Szene gibt der Musik eine menschliche Bedeutung. Jedes Reel ist eine kleine Geschichte auf den Song: Hook, Erwartung, emotionaler Höhepunkt auf dem musikalischen Höhepunkt, Nachklang. Konkrete menschliche Handlungen statt abstrakter Gefühle; emotionale Transformation (Sehnsucht → Wiedersehen, Einsamkeit → Verbundenheit). Lana × Good Vibes: der Höhepunkt kippt die Melancholie in einen warmen, unbeschwerten Moment.",
+    "arc": {
+      "hook": [
+        0,
+        0.13
+      ],
+      "anticipation": [
+        0.13,
+        0.4
+      ],
+      "payoff": [
+        0.4,
+        0.73
+      ],
+      "afterglow": [
+        0.73,
+        1
+      ],
+      "note": "Beispiel für ~15 s; der Höhepunkt richtet sich nach dem Song (Hook / Drop). Eine gute emotionale Szene wird gehalten statt zerschnitten."
+    },
+    "hold_payoff_s": 3,
+    "transformation": [
+      "Melancholie → Leichtigkeit",
+      "Sehnsucht → Wiedersehen",
+      "Einsamkeit → Verbundenheit",
+      "Abschied → Erinnerung",
+      "Alltag → kleine Freiheit"
+    ],
+    "emotion_dna": {
+      "Liebe (Familie, Freundschaft)": [
+        "women hugging at a reunion",
+        "mother and adult daughter embracing",
+        "friends embracing at a train station"
+      ],
+      "Hoffnung": [
+        "woman running at sunrise",
+        "woman looking at the sea at dawn"
+      ],
+      "Menschlichkeit": [
+        "woman helping an elderly woman",
+        "sharing an umbrella with a stranger",
+        "bringing coffee to a friend"
+      ],
+      "Freude": [
+        "women laughing together",
+        "friends jumping into a lake"
+      ],
+      "Sehnsucht": [
+        "woman waiting on a train platform",
+        "woman reading an old letter by a window"
+      ],
+      "Freiheit": [
+        "woman on a bicycle on a coastal road",
+        "hair in the wind in a convertible"
+      ],
+      "Nostalgie": [
+        "1960s home movie of a summer picnic",
+        "faded super 8 of a beach day"
+      ],
+      "Verbundenheit": [
+        "friends sharing a picnic blanket",
+        "women walking arm in arm"
+      ],
+      "Dankbarkeit": [
+        "woman receiving a small gift with surprise"
+      ],
+      "Mitgefühl": [
+        "woman comforting a friend",
+        "woman with a rescue dog"
+      ],
+      "Triumph": [
+        "woman reaching the top of a dune",
+        "woman finishing a swim in the sea"
+      ],
+      "Melancholie": [
+        "empty beach house at the end of summer",
+        "woman alone on a pier at dusk"
+      ],
+      "Menschliche Wendepunkte": [
+        "a returning parent being embraced by family",
+        "an unexpected reunion at a railway station",
+        "a dog recognizing its returning owner",
+        "a friend helping another person up",
+        "a woman finishing a difficult athletic challenge"
+      ]
+    },
+    "payoff_prompts": [
+      "women friends laughing together in golden sunlight",
+      "a woman dancing freely at sunset",
+      "friends jumping into a lake on a summer day",
+      "hair in the wind in a convertible on a coastal road",
+      "women walking arm in arm and laughing",
+      "a woman on a bicycle with arms outstretched on a coastal road",
+      "friends sharing a picnic blanket in warm evening light",
+      "a woman laughing with tears of joy"
+    ],
+    "rules": "Gilt zusätzlich zu allen bisherigen Regeln (nur Frauen, keine Paare, keine Kinder; Ausnahmen: Skater, Heimkehr-Archiv im Thema 'warm'). Kein Kitsch: ein emotionaler Höhepunkt pro Reel, dokumentarisch, keine gestellten Stock-Lächeln. Keine inszenierte Werbung, keine erfundenen Zusammenhänge, keine Schock- oder Leidensmontage. Kinder nur im DVIDS-Familiensegment (Lana warm)."
+  }
+}
