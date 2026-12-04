@@ -2250,21 +2250,102 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525041",
+      "at": "2026-12-04T15:24:05.998879+00:00",
+      "video_ids": [
+        "nara-4504607",
+        "w7ZdjFecqV",
+        "pl-cahuca_000019",
+        "pl-cahuca_000009",
+        "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_85033",
+        "HM7pVL1BAT",
+        "pl-cahuca_000018",
+        "GkAzOWXj9j",
+        "QTzxKDjTPu",
+        "PyMXboUUmL",
+        "wYzoOaRbU0",
+        "L8FyCl8aM5",
+        "sUKkOAjAZv"
+      ],
+      "sha256": "0e8afba2bcbcc0d327b1710cb2ed7b01df70c01aa11475fccaee14bcf0588222",
+      "approval_issue": 181,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b12db1aab8bf5cf662616ad",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 5,
+        "bpm": 123.0,
+        "coherence": 0.4188,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.742,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 0.07,
+        "first_shot_s": 0.88,
+        "hashtags": [
+          "#carlecool",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental",
+          "#producerlife"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "remember the light that year?",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 23.41,
+        "library_clips": 4,
+        "loop_sealed": true,
+        "opening_clip": "pl-cahuca_000018",
+        "opening_motif": "vintage americana",
+        "opening_source": "prelinger",
+        "payoff": {
+          "clip": 9,
+          "score": 0.2176,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "friends",
+          "woman"
+        ],
+        "scenes": 12,
+        "song_motif": "National Anthem",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "dynasty",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 84.9,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DgiBUuBI272/",
+        "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7715470105844485415"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525041",
-    "sha256": "0e8afba2bcbcc0d327b1710cb2ed7b01df70c01aa11475fccaee14bcf0588222",
-    "at": "2026-12-04T15:24:05.998879+00:00",
-    "issue_number": 181,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b12db1aab8bf5cf662616ad",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
