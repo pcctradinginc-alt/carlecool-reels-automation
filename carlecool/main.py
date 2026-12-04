@@ -1008,6 +1008,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         reel_facts["treatment"] = {"leitmotif": treatment_plan["leitmotif"]["source"],
                                    "climax_at": treatment_mod.climax_at(treatment_plan),
                                    "phrase_alignment": (details.get("treatment") or {}).get("phrase_alignment")}
+        try:  # report only (owner, 4 Dec): how clearly the opening shows the leitmotif
+            from .semantic import load_clip, semantic_enabled
+            reel_facts["treatment"]["opening_motif"] = treatment_mod.opening_report(
+                treatment_plan, details.get("opening_clip"), shot_dna, load_clip() if semantic_enabled() else None)
+            print(f"Opening leitmotif check (report only): {reel_facts['treatment']['opening_motif']}")
+        except Exception as exc:  # never blocks a Reel
+            print("Opening leitmotif check unavailable:", type(exc).__name__)
     metadata = {
         "track_id": track.id, "title": track.title, "permalink": track.permalink_url,
         "song_label": song_label(track.title),
