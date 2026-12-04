@@ -1197,6 +1197,151 @@
    "pipeline": "cinematic",
    "critic": 0.742,
    "coherence": 0.4208
+  },
+  {
+   "issue": 172,
+   "decision": "published",
+   "video_ids": [
+    "kClC0C5BbS",
+    "eQQP2yYhtp",
+    "ZLPv55zXTd",
+    "1oXhQC3njQ",
+    "wV5xiLVt8D"
+   ],
+   "motifs": [
+    "dj mixer",
+    "piano",
+    "range rover",
+    "studio night",
+    "turntable"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "studio",
+   "opening_clip": "kClC0C5BbS",
+   "pipeline": "cinematic",
+   "critic": 0.735,
+   "coherence": 0.4025
+  },
+  {
+   "issue": 173,
+   "decision": "published",
+   "video_ids": [
+    "LibV6Sq8ct",
+    "jHgP6nBpKG",
+    "EkqQNpff93",
+    "QudmOWscyp",
+    "EOONbGyqkz"
+   ],
+   "motifs": [
+    "basketball court",
+    "brick building",
+    "brooklyn",
+    "chain fence",
+    "gas station"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "projects",
+   "opening_clip": "jHgP6nBpKG",
+   "pipeline": "cinematic",
+   "critic": 0.933,
+   "coherence": 0.5827
+  },
+  {
+   "issue": 174,
+   "decision": "published",
+   "video_ids": [
+    "h2DAoXGSBh",
+    "BpCX1Shg1r",
+    "tHLihgx1i6",
+    "SQJ8vDJHJ3",
+    "ptVk05QjA6"
+   ],
+   "motifs": [
+    "american flag",
+    "hotel room",
+    "window light",
+    "woman window",
+    "women walking"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "minimal",
+   "opening_clip": "h2DAoXGSBh",
+   "pipeline": "cinematic",
+   "critic": 0.726,
+   "coherence": 0.3798
+  },
+  {
+   "issue": 176,
+   "decision": "published",
+   "video_ids": [
+    "pl-castaoca_000152",
+    "pl-castaoca_000163",
+    "sN4hrpnxxR",
+    "kl18N8cjZG",
+    "pl-cubanc_000044",
+    "pl-castaoca_000135",
+    "FCYzhYx4nx"
+   ],
+   "motifs": [
+    "fishing rod",
+    "vintage americana",
+    "water ripples",
+    "woman hugging"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "yosemite",
+   "opening_clip": "pl-castaoca_000163",
+   "pipeline": "cinematic",
+   "critic": 0.899,
+   "coherence": 0.4979
+  },
+  {
+   "issue": 178,
+   "decision": "discarded",
+   "video_ids": [
+    "cPDN7zGWXt",
+    "d8QQYo2KUU",
+    "mxg5BDpnhb"
+   ],
+   "motifs": [
+    "city morning",
+    "woman jogging",
+    "women walking"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "minimal",
+   "opening_clip": "cPDN7zGWXt",
+   "pipeline": "cinematic",
+   "critic": 0.916,
+   "coherence": 0.5396
+  },
+  {
+   "issue": 179,
+   "decision": "discarded",
+   "video_ids": [
+    "w1YUHX62Qd",
+    "cPDN7zGWXt",
+    "d8QQYo2KUU",
+    "mxg5BDpnhb"
+   ],
+   "motifs": [
+    "city morning",
+    "woman horse",
+    "woman jogging",
+    "women walking"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "minimal",
+   "opening_clip": "w1YUHX62Qd",
+   "pipeline": "cinematic",
+   "critic": 0.89,
+   "coherence": 0.4754
   }
  ]
 }
