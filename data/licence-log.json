@@ -7121,6 +7121,107 @@
      "quality": 0.4459
     }
    ]
+  },
+  {
+   "at": "2026-12-04T02:14:56+00:00",
+   "run_id": 47248475157,
+   "song": "carl e cool - see clear",
+   "sha256": "4db1b701524499b379475f09ddcbe4bc26daa06410bb048817a9b37983d39828",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "sS432VW1xf",
+     "provider": "coverr",
+     "title": "RV park and gas station",
+     "page": "https://coverr.co/videos/rv-park-and-gas-station",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "american flag",
+     "used": false,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.54
+    },
+    {
+     "id": "w1YUHX62Qd",
+     "provider": "coverr",
+     "title": "Woman watching the waves ",
+     "page": "https://coverr.co/videos/woman-watching-the-waves-w1yuhx62qd",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "woman horse",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5949
+    },
+    {
+     "id": "IdwZf4tQUk",
+     "provider": "coverr",
+     "title": "Girl chatting on the phone on a terrace",
+     "page": "https://coverr.co/videos/girl-chatting-on-the-phone-on-a-terrace-idwzf4tquk",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "rooftop",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6166
+    },
+    {
+     "id": "cPDN7zGWXt",
+     "provider": "coverr",
+     "title": "Stretching in the park",
+     "page": "https://coverr.co/videos/stretching-in-the-park-cpdn7zgwxt",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "city morning",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5237
+    },
+    {
+     "id": "d8QQYo2KUU",
+     "provider": "coverr",
+     "title": "Woman walking up steps ",
+     "page": "https://coverr.co/videos/woman-walking-up-steps-d8qqyo2kuu",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "women walking",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2968
+    },
+    {
+     "id": "mxg5BDpnhb",
+     "provider": "coverr",
+     "title": "Happy Young Woman in Sportswear Jogging Outdoors",
+     "page": "https://coverr.co/videos/urban-runner-catching-her-breath",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "woman jogging",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4866
+    }
+   ]
   }
  ]
 }
