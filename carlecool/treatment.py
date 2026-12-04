@@ -279,6 +279,23 @@ def phrase_alignment(intervals: list[float], treatment: dict | None, tolerance: 
     return round(hit / len(bounds), 3)
 
 
+def motif_search_words(director: str | None, theme: str | None, path=None) -> list[str]:
+    """Leitmotif words of every song whose brief belongs to this director/theme, so the
+    footage library builder also looks for new material for the songs' own motifs."""
+    import json
+    from pathlib import Path
+    path = Path(path) if path else Path(__file__).resolve().parent.parent / "data" / "song-motifs.json"
+    try:
+        motifs = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    words: list[str] = []
+    for entry in (motifs.values() if isinstance(motifs, dict) else ()):
+        if isinstance(entry, dict) and entry.get("director") == director and entry.get("theme") == theme:
+            words += [str(w) for w in entry.get("gesture_words") or [] if str(w).strip()]
+    return list(dict.fromkeys(words))
+
+
 def summary(treatment: dict | None) -> str:
     if not treatment:
         return "Song treatment: off"
