@@ -15,6 +15,7 @@ def test_contents_helpers_exist_before_cli_entrypoint():
 def test_negative_reel_feedback_is_not_clip_ban(tmp_path, monkeypatch):
     monkeypatch.setattr(library, "CACHE", tmp_path)
     monkeypatch.setattr(decisions, "scores", lambda: ({"clip": -1}, {}))
+    monkeypatch.setenv("CARLECOOL_QUARANTINE", "off")  # ranking only; rights / file checks: test_quarantine.py
     (tmp_path / "clip.mp4").touch()
     data = {"clips": {"clip": {"id": "clip", "source": "coverr", "director": "lana",
                                "title": "Ocean sunset", "query": "sunset", "dna": {"quality": .8}},
