@@ -2343,20 +2343,85 @@
         "instagram": "https://www.instagram.com/reel/DgiBUuBI272/",
         "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7715470105844485415"
       }
+    },
+    {
+      "track_id": "2437525038",
+      "at": "2026-12-04T16:06:42.917310+00:00",
+      "video_ids": [
+        "BJogaVgeBu",
+        "nara-67239",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196928",
+        "UE3Bz54g9k",
+        "wm-d2bb6b7a6e22"
+      ],
+      "sha256": "e02dc723e382b563879bc386495fa533bb8b724a16d8e0852a68df175397a0fd",
+      "approval_issue": 183,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b12e518db674cd42179b4d6",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 3,
+        "bpm": 152.0,
+        "coherence": 0.4275,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.745,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "hook",
+        "excerpt_start": 135.23,
+        "first_shot_s": 1.54,
+        "hashtags": [
+          "#carlecool",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "we didn't know it was the best part",
+        "hook_strategy": "unusual",
+        "length_bucket": "short",
+        "length_s": 18.95,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "BJogaVgeBu",
+        "opening_motif": "american flag",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": 2,
+          "score": 0.2314,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": false,
+        "roles": [],
+        "scenes": 8,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (lana)",
+        "text_hook": true,
+        "theme": "hamptons",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 84.9,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525038",
-    "sha256": "e02dc723e382b563879bc386495fa533bb8b724a16d8e0852a68df175397a0fd",
-    "at": "2026-12-04T16:06:42.917310+00:00",
-    "issue_number": 183,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b12e518db674cd42179b4d6",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
