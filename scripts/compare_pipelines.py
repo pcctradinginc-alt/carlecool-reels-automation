@@ -52,13 +52,18 @@ if spec["mode"] == "new":
         clips[i] = shot_analysis.cut_to_window(c, d, Path(spec["work"]) / f"window_{i:02d}.mp4")
         dna.append(d)
     kw.update(dna=dna, hook_strategy="push")
+    import inspect, os
+    if (os.getenv("CARLECOOL_TREATMENT", "off").strip().lower() in ("on", "true", "1", "yes")
+            and "treatment" in inspect.signature(render_reel).parameters):
+        from carlecool import treatment as tr
+        kw["treatment"] = tr.build_treatment(feat, spec["length"], director=directors.get(spec["director"]))
 t = time.time()
 details = render_reel(Path(spec["audio"]), clips, feat, Path(spec["output"]), spec["length"], **kw)
 details["render_seconds"] = round(time.time() - t, 1)
 rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
 details["max_rss_mb"] = round(rss / 1048576 if sys.platform == "darwin" else rss / 1024, 1)
 print("RESULT " + json.dumps({k: details.get(k) for k in ("duration", "scenes", "edit_plan", "render_seconds",
-      "max_rss_mb", "coherence", "storyboards", "loop_sealed", "dissolves", "moving_shots", "bw_shots")}))
+      "max_rss_mb", "coherence", "storyboards", "loop_sealed", "dissolves", "moving_shots", "bw_shots", "treatment")}))
 '''
 
 
@@ -123,10 +128,13 @@ def main() -> int:
         results[mode] = res
     # one neutral instrument for both: DNA of the ORIGINAL pool clips, the critic on the files
     pool_dna = [shot_analysis.analyze(Path(c)) for c in clips]
+    from carlecool import treatment as tr
+    phrase_plan = tr.build_treatment(features, a.length)  # one phrase grid, the same instrument for both edits
     for mode, res in results.items():
         plan = res.get("edit_plan") or []
         shots = [Shot(int(s["source_index"]), float(s["source_offset"]), float(s["duration"])) for s in plan]
         res["coherence_neutral"] = coherence.reel_coherence(shots, pool_dna)
+        res["phrase_alignment"] = tr.phrase_alignment([s.duration for s in shots], phrase_plan)
         res["critic"] = critic.review(out / mode / "reel.mp4", dict(res, coherence=res["coherence_neutral"]))
         res.pop("edit_plan", None)
     # blind copies: A/B assignment only in the report
@@ -145,11 +153,13 @@ def main() -> int:
               "input_sha256": {"audio": hashlib.sha256(Path(a.audio).read_bytes()).hexdigest(),
                                "clips": [hashlib.sha256(Path(c).read_bytes()).hexdigest() for c in clips]},
               "protocol": "paired_identical_inputs_v1",
+              "song_treatment": {"climax_at": tr.climax_at(phrase_plan), "phrases": len(phrase_plan["phrases"]),
+                                 "new_pipeline": os.getenv("CARLECOOL_TREATMENT", "off")},
               "blind_key": blind}
     (out / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     rows = ["| measure | old | new |", "|---|---|---|"]
     for key in ("duration", "scenes", "render_seconds", "wall_seconds", "max_rss_mb", "size_mb", "integrated_lufs",
-                "true_peak_dbtp", "coherence_neutral"):
+                "true_peak_dbtp", "coherence_neutral", "phrase_alignment"):
         rows.append(f"| {key} | {results['old'].get(key)} | {results['new'].get(key)} |")
     rows.append(f"| critic score | {results['old']['critic']['score']} | {results['new']['critic']['score']} |")
     rows.append(f"| critic issues | {', '.join(results['old']['critic']['issues']) or '–'} | "
