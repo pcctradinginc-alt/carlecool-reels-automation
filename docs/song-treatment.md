@@ -1,6 +1,6 @@
 # Song-Treatment (Musikvideo-Konzept vor der Footage-Suche)
 
-Stand 4. Dezember 2026. Opt-in: `CARLECOOL_TREATMENT=on` (Standard: aus, die Produktion bleibt unverändert).
+Stand 4. Dezember 2026. Opt-in: Repo-Variable `CARLECOOL_TREATMENT=on` (wird von `daily-reel.yml` durchgereicht; Standard: aus, die Produktion bleibt unverändert).
 
 ## Ziel
 
@@ -29,14 +29,16 @@ Schwarz-Weiß bleibt eine Entscheidung für das ganze Reel. Auf S/W-Shots wird d
 
 `baseline-compare.yml` hat den Schalter `treatment`. Die alte Pipeline (Baseline-Commit) und die neue (Branch, Treatment an) rendern mit identischen Inputs. Der Bericht misst für beide Schnitte dasselbe Phrasenraster (`phrase_alignment`: Anteil der Phrasenanfänge mit Schnitt). Dazu kommen die bestehenden Kennzahlen und das Blind-A/B per Mail. Laut Remediation-Dokument gilt keine Überlegenheit vor deiner Bewertung.
 
-## Als Nächstes (nicht in diesem Schritt)
+## Weitere Bausteine (alle opt-in)
 
-- Prüfung „Leitmotiv in den ersten 2 s“ im Critic, nur als Bericht und ohne Gate (vom Owner so gewählt)
-- Director `directors/lana_goodvibes.json` als neue Datei, opt-in, `lana.json` bleibt unverändert (vom Owner so gewählt)
-- Wöchentliche Quellenprüfung: Treatment-Motive aller Songs gegen alle eingebundenen Quellen, nur lizenzkonforme Treffer, Bericht als Issue, keine automatische Verwendung
+| Baustein | Schalter | Wirkung |
+|---|---|---|
+| Prüfung „Leitmotiv im Eröffnungsbild“ | mit `CARLECOOL_TREATMENT=on` | CLIP-Ähnlichkeit des Eröffnungsclips zu den Leitmotiv-Wörtern, gespeichert in `reel_facts.treatment.opening_motif`. **Nur Bericht, blockiert nie** (vom Owner so gewählt). Noch unkalibriert. |
+| Director `directors/lana_goodvibes.json` | Repo-Variable `CARLECOOL_DIRECTORS` oder `/revise` | Kopie von `lana.json` mit warmem, unbeschwertem Feel-good-Höhepunkt (Payoff-Prompts, Emotion, Licht). `active: false`, alle Lana-Regeln unverändert (vom Owner so gewählt). |
+| Quellenprüfung nach Song-Leitmotiven | Repo-Variable `CARLECOOL_LIBRARY_SONG_MOTIFS=on` | Der Bibliotheks-Builder (`library-build.yml`, 4× täglich, alle eingebundenen Quellen) sucht zuerst die Leitmotiv-Wörter der Songs dieses Directors/Themes. Gleiche Lizenz- und Stil-Gates, gleiche Provider-Budgets. |
 
 ## Offene Rückfragen an den Owner (keine Änderung ohne Zustimmung)
 
-1. `directors/lana.json`: „Kinder nur im DVIDS-Familiensegment“ steht neben „keine Kinder“. Welche Regel gilt?
-2. `docs/creative-control.md` beschreibt noch die Rubin-Lane-Anteile (Audit G). Soll das aktualisiert werden?
-3. Sollen Hash-Entscheidungen, die bewusst A/B-Tests sind (Text-Hook, Hook-Strategie, S/W-Anteil), unangetastet bleiben?
+1. `docs/creative-control.md` beschreibt noch die Rubin-Lane-Anteile (Audit G). Soll das aktualisiert werden?
+2. Sollen Hash-Entscheidungen, die bewusst A/B-Tests sind (Text-Hook, Hook-Strategie, S/W-Anteil), unangetastet bleiben?
+3. Soll das Treatment nach deiner Blind-Bewertung im täglichen Reel eingeschaltet werden (`CARLECOOL_TREATMENT=on`)?
