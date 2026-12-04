@@ -73,6 +73,13 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     world, variant = d.get("world"), d.get("variant")
     info = themes.get(world, variant, theme) or {}
     words = [w for w in info.get("words") or []][:6]
+    if os.getenv("CARLECOOL_LIBRARY_SONG_MOTIFS", "off").strip().lower() in ("on", "true", "1", "yes"):
+        # Song treatment (4 Dec, opt-in): new material for the songs' own leitmotifs first,
+        # same gates, same provider budgets.
+        from .treatment import motif_search_words
+        motif = motif_search_words(director, theme)
+        if motif:
+            words = list(dict.fromkeys(motif[:2] + words))[:6]
     print(f"Library build: {director} / {theme} — {words}")
     out_dir.mkdir(parents=True, exist_ok=True)
     catalogued = set((data.get("clips") or {}).keys())
