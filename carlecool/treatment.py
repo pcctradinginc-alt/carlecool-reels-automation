@@ -279,6 +279,30 @@ def phrase_alignment(intervals: list[float], treatment: dict | None, tolerance: 
     return round(hit / len(bounds), 3)
 
 
+def opening_prompts(treatment: dict | None) -> tuple[str, ...]:
+    """CLIP prompts for the leitmotif (motif words; the brief only when there are none)."""
+    motif = (treatment or {}).get("leitmotif") or {}
+    words = [str(w).strip() for w in motif.get("words") or [] if str(w).strip()]
+    if words:
+        return tuple(f"a film still of {w}" for w in words[:4])
+    brief = str(motif.get("brief") or "").strip()
+    return (brief[:120],) if brief else ()
+
+
+def opening_report(treatment: dict | None, opening_clip: int | None, dna: list | None, clip,
+                   scorer=None) -> dict:
+    """Report only (owner, 4 Dec): how clearly the opening clip shows the leitmotif.
+    The score is the CLIP cosine of the clip to the motif prompts; it is not calibrated
+    yet and never blocks a Reel."""
+    prompts = opening_prompts(treatment)
+    if not treatment or opening_clip is None or not prompts or not dna or not 0 <= opening_clip < len(dna):
+        return {"checked": False, "blocking": False}
+    if scorer is None:
+        from .storytelling import emotion_scores as scorer
+    score = scorer([dna[opening_clip]], clip, prompts)[0]
+    return {"checked": score is not None, "score": score, "prompts": list(prompts), "blocking": False}
+
+
 def motif_search_words(director: str | None, theme: str | None, path=None) -> list[str]:
     """Leitmotif words of every song whose brief belongs to this director/theme, so the
     footage library builder also looks for new material for the songs' own motifs."""
