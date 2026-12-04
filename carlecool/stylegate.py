@@ -65,7 +65,8 @@ BLOCK_WORDS = (
     # Reel #54: modern landmark architecture is not timeless-classic
     "the vessel", "vessel new york", "hudson yards", "modern architecture", "glass facade", "glass building",
     "skyscraper construction", "futuristic", "oculus",
-    # owner 27 Nov (Reel #62): no romantic couples; people on screen are women only.
+    # owner 27 Nov (Reel #62): no romantic couples; people on screen preferably women
+    # (owner 4 Dec: men, couples and children only in feel-good moments, see is_feel_good).
     # Whole words (titles are padded), so "man" never matches "woman".
     "couple", "couples", "kissing", "kiss", "kisses", "romantic", "romance", "lovers", "in love",
     "honeymoon", "wedding", "bride", "groom", "boyfriend", "husband",
@@ -205,16 +206,37 @@ def is_skate(title: str) -> bool:
     return any(f" {w} " in t for w in SKATE_WORDS)
 
 
+# Owner, 4 Dec: "bevorzugt Frauen, außer bei besonderen Feel-good-Momenten". Men, couples and
+# children may be in a clip whose title IS a feel-good moment (a hug, a reunion, laughing or
+# dancing together ...). Romance, kisses, weddings and nudity stay out of every clip.
+FEEL_GOOD_WORDS = ("hug", "hugs", "hugging", "embrace", "embraces", "embracing", "reunion", "reunions",
+                   "reunite", "reunites", "reunited", "homecoming", "welcome home", "laughing", "laugh",
+                   "laughs", "celebrating", "celebration", "cheering", "dancing together", "high five",
+                   "playing together", "family picnic", "joy", "joyful")
+PEOPLE_WORDS = MALE_WORDS + ("couple", "couples", "teen", "teens", "teenager", "teenagers",
+                             "kid", "kids", "child", "children")
+PEOPLE_PROMPTS = MALE_PROMPTS + ("a romantic couple kissing or embracing",)
+
+
+def is_feel_good(title: str) -> bool:
+    t = _norm(title)
+    return any(_norm(w) in t for w in FEEL_GOOD_WORDS)
+
+
 def blocked_words(video) -> str | None:
     """The first block word in the title (any list) or in the tags (synthetic looks only).
-    Skaters may be men or women; for every other picture the people rules stay."""
+    Skaters may be men or women; feel-good moments may show men, couples and children
+    (owner, 4 Dec); for every other picture women stay preferred."""
     if str(getattr(video, "id", "") or "") in blocked_clips():
         return "rejected by the owner"
     raw = getattr(video, "title", "") or ""
     title = _norm(raw)
     skate = is_skate(raw)
+    feel_good = is_feel_good(raw)
     for word in BLOCK_WORDS:
         if skate and word in MALE_WORDS:
+            continue
+        if feel_good and word in PEOPLE_WORDS:
             continue
         if _norm(word) in title:
             return word
