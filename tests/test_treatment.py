@@ -221,7 +221,7 @@ def test_dynasty_is_a_homecoming_to_the_hamptons_coast():
     dynasty = lana["themes"]["dynasty"]
     assert [s["stage"] for s in dynasty["route"]] == ["street", "dunes", "harbor"]
     assert dynasty["family_reunions"] is True and dynasty["dvids_queries"]
-    assert dynasty["words"][0] == "shingle house street"
+    assert dynasty["words"][0] == "shingle houses"
     assert {"pearls", "silk scarf", "classic sailboat"} <= set(dynasty["words"])
     assert "dynasty" in lana["storytelling"]["rules"]
     assert lana["themes"]["warm"]["family_reunions"] is True
