@@ -21,7 +21,7 @@ Alles ist deterministisch, läuft offline und kostet nichts: kein Hash, kein Net
 
 ## Regeln, die unverändert bleiben
 
-Es gelten weiter `docs/visual-direction.md` und der Audit-Abschnitt I: keine KI-Clips, nur Frauen im Bild, keine Paare, keine Logos, Analog-Gear in jedem Reel, menschliche Freigabe, Fail-closed-Gate und Lizenznachweis.
+Es gelten weiter `docs/visual-direction.md` und der Audit-Abschnitt I: keine KI-Clips, bevorzugt Frauen im Bild (Männer, Paare und Kinder nur in Feel-good-Momenten, Owner 4. Dez.), keine Romantik- oder Kussszenen, keine Logos, Analog-Gear in jedem Reel, menschliche Freigabe, Fail-closed-Gate und Lizenznachweis.
 
 Schwarz-Weiß bleibt eine Entscheidung für das ganze Reel. Auf S/W-Shots wird der Farbbogen nicht angewendet.
 
@@ -37,7 +37,7 @@ Schwarz-Weiß bleibt eine Entscheidung für das ganze Reel. Auf S/W-Shots wird d
 | Director `directors/lana_goodvibes.json` | Repo-Variable `CARLECOOL_DIRECTORS` oder `/revise` | Kopie von `lana.json` mit warmem, unbeschwertem Feel-good-Höhepunkt (Payoff-Prompts, Emotion, Licht). `active: false`, alle Lana-Regeln unverändert (vom Owner so gewählt). |
 | Quellenprüfung nach Song-Leitmotiven | Repo-Variable `CARLECOOL_LIBRARY_SONG_MOTIFS=on` | Der Bibliotheks-Builder (`library-build.yml`, 4× täglich, alle eingebundenen Quellen) sucht zuerst die Leitmotiv-Wörter der Songs dieses Directors/Themes. Gleiche Lizenz- und Stil-Gates, gleiche Provider-Budgets. |
 | Leitmotiv-Wiederkehr (visueller Reim) | mit `CARLECOOL_TREATMENT=on` | Der Clip, der das Leitmotiv am klarsten zeigt (CLIP), eröffnet den Film. Er kehrt vor dem Höhepunkt und kurz vor dem Ende als anderer Moment derselben Aufnahme wieder. Payoff-, Signatur- und Loop-Slots bleiben unangetastet. |
-| Feel-good-Höhepunkt | mit `CARLECOOL_TREATMENT=on` | Warme, unbeschwerte Payoff-Prompts (Freundinnen lachen in der Sonne, Tanz im Sonnenuntergang, Fahrtwind …) ergänzen die Prompts des Directors für die Wahl des Höhepunkt-Clips. Regeln unverändert: nur Frauen, keine Paare. |
+| Feel-good-Höhepunkt | mit `CARLECOOL_TREATMENT=on` | Warme, unbeschwerte Payoff-Prompts (Freundinnen lachen in der Sonne, Tanz im Sonnenuntergang, Fahrtwind …) ergänzen die Prompts des Directors für die Wahl des Höhepunkt-Clips. Seit 4. Dez. dürfen hier auch Familien, Männer und Kinder vorkommen, nie Romantik. |
 | Quarantäne | Standard **an**, `CARLECOOL_QUARANTINE=off` schaltet ab | Clips ohne Quellseite, ohne Lizenz-URL, mit unbekannter Lizenz oder unbekannter Quelle werden vor dem Download gesperrt. Leere, abgeschnittene oder als Fehlerseite geladene Dateien werden nach dem Download und im Bibliotheks-Cache gesperrt. Die Sperren jedes Laufs stehen in `metadata.quarantine`. |
 
 ## Thema dynasty: Heimkehr an die Hamptons-Küste
