@@ -1,0 +1,289 @@
+"""Song treatment, decided BEFORE the footage search (owner goal, 4 Dec).
+
+Every song gets its own small music-video concept, worked out from the music itself:
+
+* leitmotif  – the one visual idea that returns (song-motifs.json brief, else the theme)
+* opening    – the first musical phrase: the leitmotif, clearly, on the "one"
+* climax     – the phrase with the biggest energy lift inside the payoff window
+* colour arc – Lana's melancholic, nostalgic palette (muted, cool shadows) warming up
+               towards the climax, where it turns into a warm, carefree feel-good moment
+               (golden highlights, fuller colour), then an afterglow that stays warm but faded
+
+Phrases are whole groups of PHRASE_BARS bars on the analysed downbeat grid, so picture,
+colour and cut density change where the music changes.
+
+Deterministic, offline, zero cost: no hash, no network, no new dependency. Opt-in with
+CARLECOOL_TREATMENT=on; with it off nothing in the production Reel changes. The binding
+rules (docs/visual-direction.md) are untouched: a black-and-white Reel stays black and
+white (the colour arc is skipped on B/W shots).
+"""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+import os
+
+TREATMENT_VERSION = 1
+PHRASE_BARS = 4
+PAYOFF_WINDOW = (0.40, 0.73)  # same window as storytelling.ARC["payoff"]
+
+# Colour arc end points (applied after the director grade, small on purpose).
+#   warmth 0 = Lana: slightly teal shadows, a little less colour
+#   warmth 1 = good vibes: golden highlights and midtones, a little more colour
+COOL = {"rs": -0.03, "bs": 0.03, "rm": 0.0, "bm": 0.0, "rh": 0.0, "bh": 0.0, "sat": 0.92}
+WARM = {"rs": 0.0, "bs": 0.0, "rm": 0.03, "bm": -0.03, "rh": 0.06, "bh": -0.05, "sat": 1.10}
+OPENING_WARMTH = 0.0
+BUILD_WARMTH = 0.45   # the phrase right before the climax
+CLIMAX_WARMTH = 1.0
+AFTERGLOW_WARMTH = 0.65
+
+
+def enabled() -> bool:
+    return os.getenv("CARLECOOL_TREATMENT", "off").strip().lower() in ("on", "true", "1", "yes")
+
+
+@dataclass(frozen=True)
+class Phrase:
+    index: int
+    start: float
+    end: float
+    bars: int
+    energy: float
+    lift: float
+
+
+def _median(values: list[float]) -> float:
+    values = sorted(values)
+    if not values:
+        return 0.0
+    mid = len(values) // 2
+    return values[mid] if len(values) % 2 else (values[mid - 1] + values[mid]) / 2
+
+
+def bar_grid(features, length: float) -> list[float]:
+    """Bar starts inside [0, length): analysed downbeats, extended with the median bar."""
+    downs = sorted({round(float(d), 4) for d in (getattr(features, "downbeats", ()) or ())
+                    if 0 <= float(d) < length})
+    beats = sorted(float(b) for b in (getattr(features, "beats", ()) or ()) if 0 <= float(b) < length)
+    if len(downs) >= 2:
+        bar = _median([b - a for a, b in zip(downs, downs[1:])])
+    elif len(beats) >= 8:
+        downs = beats[::4]
+        bar = 4 * _median([b - a for a, b in zip(beats, beats[1:])])
+    else:
+        bpm = float(getattr(features, "bpm", 0) or 120.0)
+        bar = 4 * 60.0 / max(60.0, min(200.0, bpm))
+        downs = [float(getattr(features, "beat_phase", 0.0) or 0.0)]
+    if bar <= 0.2:
+        return downs
+    grid = list(downs)
+    while grid[-1] + bar < length - 1e-3:
+        grid.append(round(grid[-1] + bar, 4))
+    return grid
+
+
+def _energy(features, t0: float, t1: float) -> float:
+    beats = list(getattr(features, "beats", ()) or ())
+    energy = list(getattr(features, "beat_energy", ()) or ())
+    values = [float(e) for b, e in zip(beats, energy) if t0 - 1e-6 <= float(b) < t1]
+    if values:
+        return sum(values) / len(values)
+    return float(getattr(features, "energy", 0.5) or 0.5)
+
+
+def phrases(features, length: float, bars_per_phrase: int = PHRASE_BARS) -> list[Phrase]:
+    """Whole musical phrases over the excerpt; a pickup before the first bar joins phrase 0,
+    a short tail (< 2 bars) joins the last phrase."""
+    length = float(length)
+    grid = bar_grid(features, length)
+    if not grid or length <= 0:
+        return [Phrase(0, 0.0, round(length, 3), 0, round(_energy(features, 0.0, length), 3), 0.0)]
+    starts = grid[::bars_per_phrase]
+    starts[0] = 0.0
+    bounds = starts + [length]
+    spans = []
+    for k, (a, b) in enumerate(zip(bounds, bounds[1:])):
+        bars = sum(1 for g in grid if a - 1e-3 <= g < b - 1e-3) or 1
+        spans.append([a, b, bars])
+    if len(spans) > 1 and spans[-1][2] < 2:
+        tail = spans.pop()
+        spans[-1][1] = tail[1]
+        spans[-1][2] += tail[2]
+    out: list[Phrase] = []
+    previous = None
+    for k, (a, b, bars) in enumerate(spans):
+        level = _energy(features, a, b)
+        lift = 0.0 if previous is None else level - previous
+        out.append(Phrase(k, round(a, 3), round(b, 3), int(bars), round(level, 3), round(lift, 3)))
+        previous = level
+    return out
+
+
+def choose_climax(items: list[Phrase], length: float, hook_at: float = 0.0) -> tuple[int | None, str]:
+    """(phrase index, reason). The emotional climax is never the opening phrase."""
+    if len(items) < 2 or length <= 0:
+        return None, "too few phrases"
+    lo, hi = PAYOFF_WINDOW
+    window = [p for p in items[1:] if lo * length - 1e-3 <= p.start <= hi * length + 1e-3]
+    if window:
+        best = max(window, key=lambda p: (p.lift, p.energy, -p.index))
+        if best.lift > 0:
+            return best.index, "largest energy lift in the payoff window"
+        best = max(window, key=lambda p: (p.energy, -p.index))
+        return best.index, "loudest phrase in the payoff window (no lift)"
+    if hook_at > 0:
+        inside = next((p for p in items[1:] if p.start - 1e-3 <= hook_at < p.end), None)
+        if inside is not None:
+            return inside.index, "phrase of the analysed hook"
+    best = max(items[1:], key=lambda p: (p.energy, -p.index))
+    return best.index, "loudest phrase after the opening"
+
+
+def colour_arc(items: list[Phrase], climax: int | None) -> list[float]:
+    """Warmth 0..1 per phrase: Lana opening → warming build → feel-good climax → afterglow."""
+    n = len(items)
+    if n == 0:
+        return []
+    if climax is None:
+        return [round(BUILD_WARMTH * k / max(1, n - 1), 3) for k in range(n)]
+    arc = []
+    for k in range(n):
+        if k == climax:
+            w = CLIMAX_WARMTH
+        elif k < climax:
+            w = OPENING_WARMTH + (BUILD_WARMTH - OPENING_WARMTH) * (k / max(1, climax - 1)) if climax > 1 \
+                else OPENING_WARMTH
+        else:
+            w = AFTERGLOW_WARMTH
+        arc.append(round(w, 3))
+    return arc
+
+
+def warmth_at(treatment: dict | None, t: float) -> float | None:
+    if not treatment or not treatment.get("phrases"):
+        return None
+    arc = treatment.get("colour_arc") or []
+    for p, w in zip(treatment["phrases"], arc):
+        if p["start"] - 1e-6 <= t < p["end"]:
+            return float(w)
+    return float(arc[-1]) if arc else None
+
+
+def grade_filters(warmth: float | None) -> list[str]:
+    """FFmpeg filters for one warmth value (colorbalance + saturation; both long-standing)."""
+    if warmth is None:
+        return []
+    w = max(0.0, min(1.0, float(warmth)))
+    mix = {k: COOL[k] + (WARM[k] - COOL[k]) * w for k in COOL}
+    balance = ":".join(f"{k}={mix[k]:.4f}" for k in ("rs", "bs", "rm", "bm", "rh", "bh"))
+    return [f"colorbalance={balance}", f"eq=saturation={mix['sat']:.3f}"]
+
+
+def shot_grade(treatment: dict | None, start: float, duration: float, *, bw: bool = False) -> list[str]:
+    """Grade of one shot from the colour arc at its middle. B/W shots keep their grade."""
+    if bw:
+        return []
+    return grade_filters(warmth_at(treatment, float(start) + float(duration) / 2))
+
+
+def _leitmotif(song_motif: dict | None, theme_info: dict | None, director: dict | None) -> dict:
+    if song_motif and song_motif.get("brief"):
+        words = list(song_motif.get("gesture_words") or [])
+        if not words:
+            words = list((theme_info or {}).get("words") or [])[:2]
+        return {"source": "song-motifs.json", "brief": str(song_motif["brief"]),
+                "reference": song_motif.get("reference"), "words": words[:4]}
+    info = theme_info or {}
+    lines = list(info.get("lines") or [])
+    brief = lines[0] if lines else str(info.get("label") or (director or {}).get("summary") or "")
+    return {"source": "theme", "brief": brief[:200], "reference": info.get("reference"),
+            "words": list(info.get("words") or [])[:2]}
+
+
+def build_treatment(features, length: float, *, song_motif: dict | None = None,
+                    theme_info: dict | None = None, director: dict | None = None) -> dict:
+    """The per-song concept as a plain dict (stored in the Creative Plan, drives search,
+    payoff placement and the colour arc)."""
+    length = float(length)
+    items = phrases(features, length)
+    hook_at = float(getattr(features, "hook_at", 0.0) or 0.0)
+    climax, reason = choose_climax(items, length, hook_at)
+    arc = colour_arc(items, climax)
+    motif = _leitmotif(song_motif, theme_info, director)
+    first = items[0]
+    returns = [0.0]
+    if climax is not None and climax - 1 > 0:
+        returns.append(items[climax - 1].start)
+    if len(items) > 1 and items[-1].start not in returns and (climax is None or items[-1].index != climax):
+        returns.append(items[-1].start)
+    return {
+        "version": TREATMENT_VERSION,
+        "leitmotif": motif,
+        "opening": {"phrase": 0, "start": first.start, "end": first.end,
+                    "cue": (song_motif or {}).get("preview_cue"),
+                    "rule": "leitmotif clearly in the first image, one subject, calm camera"},
+        "climax": ({"phrase": climax, "at": items[climax].start, "end": items[climax].end,
+                    "lift": items[climax].lift, "energy": items[climax].energy, "reason": reason}
+                   if climax is not None else {"phrase": None, "reason": reason}),
+        "motif_returns": [round(t, 3) for t in returns],
+        "phrases": [asdict(p) for p in items],
+        "colour_arc": arc,
+        "bars_per_phrase": PHRASE_BARS,
+    }
+
+
+def climax_at(treatment: dict | None) -> float | None:
+    if not treatment:
+        return None
+    value = (treatment.get("climax") or {}).get("at")
+    return float(value) if value is not None else None
+
+
+def cut_on_phrases(intervals: list[float], treatment: dict | None, *, min_shot: float = 0.9,
+                   tolerance: float = 0.12, fps: int = 24) -> list[float]:
+    """Add a cut on every phrase start that has none yet, so a new musical phrase always
+    opens with a new picture. Only where both resulting shots stay >= min_shot; the total
+    length is unchanged and new cuts sit on whole frames."""
+    if not treatment or not intervals:
+        return intervals
+    edges = [0.0]
+    for d in intervals:
+        edges.append(edges[-1] + float(d))
+    total = edges[-1]
+    for start in [p["start"] for p in treatment.get("phrases", [])[1:]]:
+        b = round(float(start) * fps) / fps
+        if not 0 < b < total or any(abs(e - b) <= tolerance for e in edges):
+            continue
+        before = max(e for e in edges if e < b)
+        after = min(e for e in edges if e > b)
+        if b - before >= min_shot and after - b >= min_shot:
+            edges.append(b)
+            edges.sort()
+    out = [round(b - a, 4) for a, b in zip(edges, edges[1:])]
+    out[-1] = round(total - sum(out[:-1]), 4)
+    return out
+
+
+def phrase_alignment(intervals: list[float], treatment: dict | None, tolerance: float = 0.12) -> float | None:
+    """Share of phrase boundaries (after the first) that coincide with a cut — a measure for
+    the before/after comparison (does the picture change where the music changes?)."""
+    if not treatment or not intervals:
+        return None
+    bounds = [p["start"] for p in treatment.get("phrases", [])[1:]]
+    if not bounds:
+        return None
+    cuts, t = [], 0.0
+    for d in intervals[:-1]:
+        t += float(d)
+        cuts.append(t)
+    hit = sum(1 for b in bounds if any(abs(c - b) <= tolerance for c in cuts))
+    return round(hit / len(bounds), 3)
+
+
+def summary(treatment: dict | None) -> str:
+    if not treatment:
+        return "Song treatment: off"
+    climax = treatment.get("climax") or {}
+    at = climax.get("at")
+    return (f"Song treatment v{treatment.get('version')}: leitmotif '{treatment['leitmotif']['brief'][:60]}'"
+            f" ({treatment['leitmotif']['source']}) · {len(treatment.get('phrases') or [])} phrases · "
+            f"climax {'at %.2fs' % at if at is not None else 'none'} ({climax.get('reason')})")
