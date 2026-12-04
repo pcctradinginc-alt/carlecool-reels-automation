@@ -1,0 +1,110 @@
+from types import SimpleNamespace
+
+from carlecool import treatment
+
+
+def features(length=32.0, bpm=120.0, phrase_energy=(0.3, 0.4, 0.9, 0.6), hook_at=0.0, downbeats=True):
+    beat = 60.0 / bpm
+    beats = [round(k * beat, 4) for k in range(int(length / beat))]
+    phrase_len = 4 * 4 * beat
+    energy = [phrase_energy[min(len(phrase_energy) - 1, int(b // phrase_len))] for b in beats]
+    return SimpleNamespace(bpm=bpm, energy=0.5, beat_phase=0.0, hook_at=hook_at,
+                           beats=tuple(beats), beat_energy=tuple(energy),
+                           downbeats=tuple(beats[::4]) if downbeats else ())
+
+
+def test_phrases_follow_the_bar_grid():
+    items = treatment.phrases(features(), 32.0)
+    assert [p.start for p in items] == [0.0, 8.0, 16.0, 24.0]
+    assert items[-1].end == 32.0
+    assert all(p.bars == 4 for p in items)
+    assert items[2].lift > 0.4
+
+
+def test_short_tail_joins_the_last_phrase():
+    items = treatment.phrases(features(length=34.0), 34.0)
+    assert items[-1].end == 34.0
+    assert items[-1].bars == 5
+
+
+def test_grid_without_downbeats_uses_beats():
+    items = treatment.phrases(features(downbeats=False), 32.0)
+    assert [p.start for p in items] == [0.0, 8.0, 16.0, 24.0]
+
+
+def test_climax_is_the_biggest_lift_in_the_payoff_window():
+    t = treatment.build_treatment(features(), 32.0)
+    assert t["climax"]["phrase"] == 2
+    assert t["climax"]["at"] == 16.0
+    assert treatment.climax_at(t) == 16.0
+    assert "lift" in t["climax"]["reason"]
+
+
+def test_climax_is_never_the_opening():
+    t = treatment.build_treatment(features(phrase_energy=(1.0, 0.2, 0.2, 0.2)), 32.0)
+    assert t["climax"]["phrase"] != 0
+
+
+def test_colour_arc_goes_from_lana_to_feel_good_and_afterglow():
+    t = treatment.build_treatment(features(), 32.0)
+    assert t["colour_arc"] == [0.0, 0.45, 1.0, 0.65]
+    cool = treatment.shot_grade(t, 1.0, 2.0)
+    warm = treatment.shot_grade(t, 17.0, 2.0)
+    assert cool[0].startswith("colorbalance=") and "rs=-0.0300" in cool[0]
+    assert "rh=0.0600" in warm[0] and warm[1] == "eq=saturation=1.100"
+
+
+def test_black_and_white_shots_keep_their_grade():
+    t = treatment.build_treatment(features(), 32.0)
+    assert treatment.shot_grade(t, 17.0, 2.0, bw=True) == []
+
+
+def test_no_treatment_means_no_extra_grade():
+    assert treatment.shot_grade(None, 0.0, 2.0) == []
+    assert treatment.climax_at(None) is None
+
+
+def test_leitmotif_prefers_the_song_motif_brief():
+    motif = {"brief": "Angel und Ufer", "gesture_words": ["fishing rod"], "reference": "#73", "preview_cue": "0:13"}
+    t = treatment.build_treatment(features(), 32.0, song_motif=motif, theme_info={"words": ["lake"]})
+    assert t["leitmotif"]["source"] == "song-motifs.json"
+    assert t["leitmotif"]["words"] == ["fishing rod"]
+    assert t["opening"]["cue"] == "0:13"
+    plain = treatment.build_treatment(features(), 32.0, theme_info={"words": ["lake", "pier", "boat"],
+                                                                     "lines": ["summer by the lake"]})
+    assert plain["leitmotif"] == {"source": "theme", "brief": "summer by the lake", "reference": None,
+                                  "words": ["lake", "pier"]}
+
+
+def test_leitmotif_returns_before_the_climax_and_at_the_end():
+    t = treatment.build_treatment(features(), 32.0)
+    assert t["motif_returns"] == [0.0, 8.0, 24.0]
+
+
+def test_phrase_alignment_measures_cuts_on_phrase_starts():
+    t = treatment.build_treatment(features(), 32.0)
+    assert treatment.phrase_alignment([8.0, 8.0, 8.0, 8.0], t) == 1.0
+    assert treatment.phrase_alignment([5.0, 6.0, 21.0], t) == 0.0
+
+
+def test_every_phrase_opens_with_a_new_picture():
+    t = treatment.build_treatment(features(), 32.0)
+    cut = treatment.cut_on_phrases([6.0, 4.0, 10.0, 12.0], t)
+    assert abs(sum(cut) - 32.0) < 1e-6
+    assert treatment.phrase_alignment(cut, t) == 1.0
+    assert cut == [6.0, 2.0, 2.0, 6.0, 4.0, 4.0, 8.0]
+
+
+def test_phrase_cut_never_makes_a_too_short_shot():
+    t = treatment.build_treatment(features(), 32.0)
+    cut = treatment.cut_on_phrases([7.5, 1.0, 23.5], t)
+    assert min(cut) >= 0.9 - 1e-9
+    assert treatment.cut_on_phrases([8.0, 8.0, 8.0, 8.0], t) == [8.0, 8.0, 8.0, 8.0]
+    assert treatment.cut_on_phrases([4.0, 4.0], None) == [4.0, 4.0]
+
+
+def test_opt_in_only(monkeypatch):
+    monkeypatch.delenv("CARLECOOL_TREATMENT", raising=False)
+    assert treatment.enabled() is False
+    monkeypatch.setenv("CARLECOOL_TREATMENT", "on")
+    assert treatment.enabled() is True
