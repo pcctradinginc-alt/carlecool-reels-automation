@@ -279,6 +279,69 @@ def phrase_alignment(intervals: list[float], treatment: dict | None, tolerance: 
     return round(hit / len(bounds), 3)
 
 
+MIN_LEAD = 0.015  # a motif clip must stand out from the median (same margin as storytelling)
+
+# Warm, carefree feel-good moments for the climax (added to the director's payoff prompts
+# when the treatment is on). Within the binding rules: women only, no couples, no children.
+FEEL_GOOD_PROMPTS = (
+    "women friends laughing together in golden sunlight",
+    "a woman dancing freely at sunset",
+    "friends jumping into a lake on a summer day",
+    "hair blowing in the wind on a sunny coastal drive",
+    "women walking arm in arm and laughing",
+    "a woman on a bicycle with arms outstretched",
+)
+
+
+def best_motif_clip(treatment: dict | None, allowed=None) -> int | None:
+    """Index of the clip that shows the leitmotif most clearly (treatment["motif_scores"],
+    CLIP cosines per clip), only when it clearly stands out from the median."""
+    scores = list((treatment or {}).get("motif_scores") or [])
+    known = [s for s in scores if s is not None]
+    pick = [(s, i) for i, s in enumerate(scores) if s is not None and (allowed is None or i in allowed)]
+    if len(known) < 3 or not pick:
+        return None
+    median = sorted(known)[len(known) // 2]
+    score, index = max(pick, key=lambda x: (x[0], -x[1]))
+    return index if score >= median + MIN_LEAD else None
+
+
+def place_leitmotif(shots, treatment: dict | None, durations: list[float], locked=None):
+    """Visual rhyme: the leitmotif clip returns at the motif points (before the climax and
+    before the end) with ANOTHER moment of the same take. Returns (shots, motif slots).
+    The opening, the last shot (loop seam) and locked slots (payoff, signature) stay."""
+    from .cinematic import Shot
+    out = list(shots)
+    best = best_motif_clip(treatment)
+    if best is None or len(out) < 4 or best >= len(durations):
+        return out, []
+    locked = set(locked or ()) | {0, len(out) - 1}
+    starts, t = [], 0.0
+    for shot in out:
+        starts.append(t)
+        t += shot.duration
+    placed = [k for k, s in enumerate(out) if s.source_index == best]
+    for when in list((treatment or {}).get("motif_returns") or [])[1:]:
+        k = min(range(len(out)), key=lambda i: abs(starts[i] - float(when)))
+        if k == len(out) - 1:
+            k -= 1  # the end return goes just before the loop seam
+        if k in locked or k <= 0 or abs(starts[k] - float(when)) > 2.5:
+            continue
+        if out[k].source_index == best:
+            placed.append(k)
+            continue
+        if out[k - 1].source_index == best or (k + 1 < len(out) and out[k + 1].source_index == best):
+            continue  # never the same clip twice in a row
+        room = float(durations[best]) - out[k].duration
+        if room < 0:
+            continue
+        used = [s.source_offset for s in out if s.source_index == best]
+        offset = max((0.0, room / 2, room), key=lambda o: min([abs(o - u) for u in used] or [0.0]))
+        out[k] = Shot(best, round(offset, 3), out[k].duration)
+        placed.append(k)
+    return out, sorted(set(placed))
+
+
 def opening_prompts(treatment: dict | None) -> tuple[str, ...]:
     """CLIP prompts for the leitmotif (motif words; the brief only when there are none)."""
     motif = (treatment or {}).get("leitmotif") or {}
