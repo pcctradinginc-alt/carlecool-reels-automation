@@ -2090,20 +2090,85 @@
         "trend_mode": "shadow",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525059",
+      "at": "2026-12-04T04:52:38.243942+00:00",
+      "video_ids": [
+        "pl-castaoca_000152",
+        "pl-castaoca_000163",
+        "sN4hrpnxxR",
+        "kl18N8cjZG",
+        "pl-cubanc_000044",
+        "pl-castaoca_000135",
+        "BpCX1Shg1r",
+        "WGvpkodDWH",
+        "FCYzhYx4nx"
+      ],
+      "sha256": "a1e7047a3c8f62f34ad41fddab32af9567c43605d9791a53c36cd7f51b4f4aad",
+      "approval_issue": 176,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b1247191483d78f908b9c24",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 4,
+        "bpm": 76.0,
+        "coherence": 0.4979,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.899,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 61.65,
+        "first_shot_s": 1.5,
+        "hashtags": [
+          "#carlecool",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "some summers never end, they just get quieter",
+        "hook_strategy": "motion",
+        "human_moment": null,
+        "length_bucket": "short",
+        "length_s": 18.95,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pl-castaoca_000163",
+        "opening_motif": "vintage americana",
+        "opening_source": "prelinger",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [],
+        "scenes": 10,
+        "song_motif": "Video Games",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "yosemite",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 59.0,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525059",
-    "sha256": "a1e7047a3c8f62f34ad41fddab32af9567c43605d9791a53c36cd7f51b4f4aad",
-    "at": "2026-12-04T04:52:38.243942+00:00",
-    "issue_number": 176,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b1247191483d78f908b9c24",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
