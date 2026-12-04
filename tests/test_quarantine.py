@@ -59,6 +59,31 @@ def test_report_lists_this_runs_blocks(monkeypatch):
     assert quarantine.report() == {}
 
 
+def test_library_never_offers_clips_with_unclear_rights_or_broken_files(tmp_path, monkeypatch):
+    from carlecool import decisions, library
+    monkeypatch.setattr(library, "CACHE", tmp_path)
+    monkeypatch.setattr(decisions, "scores", lambda: ({}, {}))
+    monkeypatch.delenv("CARLECOOL_QUARANTINE", raising=False)
+    quarantine.reset()
+    video = b"\x00\x00\x00\x18ftypisom" + b"\x00" * 30_000
+    (tmp_path / "empty.mp4").touch()
+    (tmp_path / "ok.mp4").write_bytes(video)
+    (tmp_path / "nopage.mp4").write_bytes(video)
+    entry = {"source": "coverr", "director": "lana", "dna": {"quality": 0.8}}
+    data = {"clips": {
+        "empty": dict(entry, id="empty", title="pier", query="pier", page_url="https://coverr.co/videos/pier-1"),
+        "ok": dict(entry, id="ok", title="dunes", query="dunes", page_url="https://coverr.co/videos/dunes-2"),
+        "nopage": dict(entry, id="nopage", title="harbor", query="harbor"),
+    }}
+    diag = {}
+    got = library.candidates(data, director="lana", theme=None, exclude=set(), limit=3, diagnostics=diag)
+    assert [v.id for v in got] == ["ok"]
+    assert diag["quarantined"] == 2
+    assert quarantine.report()["empty"]["reason"] == "file too small (0 bytes)"
+    assert quarantine.report()["nopage"]["reason"] == "no source page"
+    quarantine.reset()
+
+
 def test_switch(monkeypatch):
     monkeypatch.delenv("CARLECOOL_QUARANTINE", raising=False)
     assert quarantine.enabled() is True
