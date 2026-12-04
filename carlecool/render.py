@@ -390,12 +390,28 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                score=(emotion[clip_at_payoff] if clip_at_payoff is not None else None))
             if moment and clip_at_payoff is not None:
                 payoff_info["moment"] = moment
+        if treatment and payoff_info.get("moment") == "homecoming" and payoff_info.get("clip") is not None:
+            # Song treatment: recognition and approach -> embrace ON the turning point -> smile held,
+            # as one continuous take of the reunion clip where its length allows
+            reunion = treatment.get("reunion") or {}
+            board, payoff_info["slot"] = treatment_mod.reunion_scene(
+                board, payoff_info.get("slot"), payoff_info["clip"], source_durations,
+                {i for i, sh in enumerate(board) if sh.source_index in reserved},
+                lead=float(reunion.get("lead_s") or 2.0), after=float(reunion.get("smile_s") or 1.6))
         if treatment and treatment.get("motif_scores"):
             # Song treatment: the leitmotif returns (visual rhyme) before the climax and the end
             keep = {i for i, sh in enumerate(board) if sh.source_index in reserved}
             if payoff_info.get("slot") is not None:
                 keep.add(payoff_info["slot"])
             board, _motif_slots = treatment_mod.place_leitmotif(board, treatment, source_durations, keep)
+        if treatment and treatment.get("route_stage"):
+            # Song treatment: the film travels its route (e.g. street -> dunes -> harbor)
+            keep = {i for i, sh in enumerate(board) if sh.source_index in reserved}
+            if payoff_info.get("slot") is not None:
+                keep.add(payoff_info["slot"])
+            motif_clip = treatment_mod.best_motif_clip(treatment)
+            keep |= {i for i, sh in enumerate(board) if motif_clip is not None and sh.source_index == motif_clip}
+            board = treatment_mod.order_route(board, treatment, source_durations, keep)
         return board, matched_any
 
     seed0 = str(features.excerpt_start)
