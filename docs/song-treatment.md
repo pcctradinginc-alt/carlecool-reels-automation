@@ -36,6 +36,9 @@ Schwarz-Weiß bleibt eine Entscheidung für das ganze Reel. Auf S/W-Shots wird d
 | Prüfung „Leitmotiv im Eröffnungsbild“ | mit `CARLECOOL_TREATMENT=on` | CLIP-Ähnlichkeit des Eröffnungsclips zu den Leitmotiv-Wörtern, gespeichert in `reel_facts.treatment.opening_motif`. **Nur Bericht, blockiert nie** (vom Owner so gewählt). Noch unkalibriert. |
 | Director `directors/lana_goodvibes.json` | Repo-Variable `CARLECOOL_DIRECTORS` oder `/revise` | Kopie von `lana.json` mit warmem, unbeschwertem Feel-good-Höhepunkt (Payoff-Prompts, Emotion, Licht). `active: false`, alle Lana-Regeln unverändert (vom Owner so gewählt). |
 | Quellenprüfung nach Song-Leitmotiven | Repo-Variable `CARLECOOL_LIBRARY_SONG_MOTIFS=on` | Der Bibliotheks-Builder (`library-build.yml`, 4× täglich, alle eingebundenen Quellen) sucht zuerst die Leitmotiv-Wörter der Songs dieses Directors/Themes. Gleiche Lizenz- und Stil-Gates, gleiche Provider-Budgets. |
+| Leitmotiv-Wiederkehr (visueller Reim) | mit `CARLECOOL_TREATMENT=on` | Der Clip, der das Leitmotiv am klarsten zeigt (CLIP), eröffnet den Film. Er kehrt vor dem Höhepunkt und kurz vor dem Ende als anderer Moment derselben Aufnahme wieder. Payoff-, Signatur- und Loop-Slots bleiben unangetastet. |
+| Feel-good-Höhepunkt | mit `CARLECOOL_TREATMENT=on` | Warme, unbeschwerte Payoff-Prompts (Freundinnen lachen in der Sonne, Tanz im Sonnenuntergang, Fahrtwind …) ergänzen die Prompts des Directors für die Wahl des Höhepunkt-Clips. Regeln unverändert: nur Frauen, keine Paare. |
+| Quarantäne | Standard **an**, `CARLECOOL_QUARANTINE=off` schaltet ab | Clips ohne Quellseite, ohne Lizenz-URL, mit unbekannter Lizenz oder unbekannter Quelle werden vor dem Download gesperrt. Leere, abgeschnittene oder als Fehlerseite geladene Dateien werden nach dem Download und im Bibliotheks-Cache gesperrt. Die Sperren jedes Laufs stehen in `metadata.quarantine`. |
 
 ## Offene Rückfragen an den Owner (keine Änderung ohne Zustimmung)
 
