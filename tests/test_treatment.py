@@ -139,6 +139,41 @@ def test_opening_prompts_fall_back_to_the_brief():
     assert treatment.opening_prompts(None) == ()
 
 
+def test_best_motif_clip_must_stand_out():
+    t = {"motif_scores": [0.20, 0.22, 0.30, 0.21]}
+    assert treatment.best_motif_clip(t) == 2
+    assert treatment.best_motif_clip(t, allowed={0, 1}) is None
+    assert treatment.best_motif_clip({"motif_scores": [0.3, None]}) is None
+    assert treatment.best_motif_clip(None) is None
+
+
+def test_leitmotif_returns_as_another_moment_of_the_same_take():
+    from carlecool.cinematic import Shot
+    t = {"motif_scores": [0.20, 0.22, 0.30, 0.21], "motif_returns": [0.0, 4.0, 10.0]}
+    shots = [Shot(s, 0.0, 2.0) for s in (2, 0, 1, 3, 0, 1)]
+    out, slots = treatment.place_leitmotif(shots, t, [5.0, 5.0, 10.0, 5.0])
+    assert [s.source_index for s in out] == [2, 0, 2, 3, 2, 1]
+    assert [s.source_offset for s in out if s.source_index == 2] == [0.0, 8.0, 4.0]
+    assert slots == [0, 2, 4]
+    assert sum(s.duration for s in out) == 12.0
+
+
+def test_leitmotif_keeps_locked_slots_and_the_loop_seam():
+    from carlecool.cinematic import Shot
+    t = {"motif_scores": [0.20, 0.22, 0.30, 0.21], "motif_returns": [0.0, 4.0, 10.0]}
+    shots = [Shot(s, 0.0, 2.0) for s in (2, 0, 1, 3, 0, 1)]
+    out, slots = treatment.place_leitmotif(shots, t, [5.0, 5.0, 10.0, 5.0], locked={2, 4})
+    assert out == shots and slots == [0]
+    unchanged, none = treatment.place_leitmotif(shots, {"motif_scores": [0.2, 0.2, 0.2, 0.2]}, [5.0] * 4)
+    assert unchanged == shots and none == []
+
+
+def test_feel_good_prompts_follow_the_binding_rules():
+    import re
+    text = " ".join(treatment.FEEL_GOOD_PROMPTS).lower()
+    assert not re.search(r"\b(couples?|man|men|boys?|child|children|kids?)\b", text)
+
+
 def test_opt_in_only(monkeypatch):
     monkeypatch.delenv("CARLECOOL_TREATMENT", raising=False)
     assert treatment.enabled() is False
