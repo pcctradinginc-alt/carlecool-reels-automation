@@ -228,6 +228,9 @@ def build_treatment(features, length: float, *, song_motif: dict | None = None,
         "phrases": [asdict(p) for p in items],
         "colour_arc": arc,
         "bars_per_phrase": PHRASE_BARS,
+        # theme-level film plan (e.g. dynasty: homecoming route street -> dunes -> harbor)
+        "route": [dict(stage) for stage in (theme_info or {}).get("route") or [] if isinstance(stage, dict)],
+        "reunion": dict((theme_info or {}).get("reunion") or {}),
     }
 
 
@@ -340,6 +343,97 @@ def place_leitmotif(shots, treatment: dict | None, durations: list[float], locke
         out[k] = Shot(best, round(offset, 3), out[k].duration)
         placed.append(k)
     return out, sorted(set(placed))
+
+
+def route_stages(stage_scores: list[list[float | None]]) -> list[int | None]:
+    """Journey stage per clip (e.g. street -> dunes -> harbor) from per-stage CLIP scores:
+    the stage where the clip stands out most above that stage's median, else None."""
+    if not stage_scores:
+        return []
+    n = max(len(col) for col in stage_scores)
+    medians = []
+    for col in stage_scores:
+        known = sorted(v for v in col if v is not None)
+        medians.append(known[len(known) // 2] if len(known) >= 3 else None)
+    out: list[int | None] = []
+    for i in range(n):
+        best, margin = None, MIN_LEAD
+        for s, col in enumerate(stage_scores):
+            value = col[i] if i < len(col) else None
+            if value is None or medians[s] is None:
+                continue
+            if value - medians[s] >= margin:
+                best, margin = s, value - medians[s]
+        out.append(best)
+    return out
+
+
+def order_route(shots, treatment: dict | None, durations: list[float], locked=None):
+    """The film travels the route: clips with a journey stage are put in stage order
+    (street -> dunes/coast -> harbor) on the free slots; durations stay with the slots,
+    locked slots (opening, loop seam, payoff, leitmotif, signature) stay untouched."""
+    from .cinematic import Shot
+    stages = list((treatment or {}).get("route_stage") or [])
+    out = list(shots)
+    if not stages or len(out) < 4:
+        return out
+    locked = set(locked or ()) | {0, len(out) - 1}
+    pos = [k for k, s in enumerate(out) if k not in locked
+           and s.source_index < len(stages) and stages[s.source_index] is not None]
+    if len(pos) < 2:
+        return out
+    ordered = sorted((out[k] for k in pos), key=lambda s: stages[s.source_index])
+    for k, src in zip(pos, ordered):
+        dur = shots[k].duration
+        if float(durations[src.source_index]) < dur:
+            return list(shots)
+        offset = min(src.source_offset, max(0.0, float(durations[src.source_index]) - dur))
+        out[k] = Shot(src.source_index, round(offset, 3), dur)
+    idx = [s.source_index for s in out]
+    if any(x == y for x, y in zip(idx, idx[1:])):
+        return list(shots)  # never the same clip twice in a row
+    return out
+
+
+def reunion_scene(shots, slot: int | None, clip: int | None, durations: list[float], locked=None, *,
+                  lead: float = 2.0, after: float = 1.6, embrace_at: float = 0.55):
+    """One continuous take for the reunion: recognition and approach before the turning
+    point, the embrace ON it (the payoff slot), the smile held briefly after. The slots
+    around the payoff are merged into one shot of the reunion clip (total length kept),
+    placed so the turning point meets the clip at `embrace_at` of its length.
+    Returns (shots, new payoff slot)."""
+    from .cinematic import Shot
+    out = list(shots)
+    if slot is None or clip is None or not 0 < slot < len(out) - 1 or clip >= len(durations):
+        return out, slot
+    locked = set(locked or ()) - {slot}
+    starts, t = [], 0.0
+    for shot in out:
+        starts.append(t)
+        t += shot.duration
+    end = starts[slot] + out[slot].duration
+    a = slot
+    while a - 1 > 0 and a - 1 not in locked and starts[slot] - starts[a - 1] <= lead + 1e-6:
+        a -= 1
+    b = slot
+    while b + 1 < len(out) - 1 and b + 1 not in locked and starts[b + 1] - end < after - 1e-6:
+        b += 1
+    source = float(durations[clip])
+    total = sum(s.duration for s in out[a:b + 1])
+    while total > source + 1e-6 and a < slot:
+        total -= out[a].duration
+        a += 1
+    while total > source + 1e-6 and b > slot:
+        total -= out[b].duration
+        b -= 1
+    if total > source + 1e-6:
+        return out, slot
+    lead_used = starts[slot] - starts[a]
+    offset = min(max(0.0, source * embrace_at - lead_used), max(0.0, source - total))
+    merged = out[:a] + [Shot(clip, round(offset, 3), round(total, 4))] + out[b + 1:]
+    if (a > 0 and merged[a - 1].source_index == clip) or (a + 1 < len(merged) and merged[a + 1].source_index == clip):
+        return out, slot
+    return merged, a
 
 
 def opening_prompts(treatment: dict | None) -> tuple[str, ...]:
