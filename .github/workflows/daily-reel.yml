@@ -106,7 +106,11 @@ jobs:
       - id: check
         env:
           GH_TOKEN: ${{ github.token }}
-          HOOK_EXPERIMENT: ${{ github.event_name == 'schedule' || (inputs.mode == 'review' && inputs.hook_experiment == true) }}
+          # Owner goal (/goal, 29 Nov): two Variante-B proposals per day. The live hook
+          # experiment (3 Dec) stays available: repo variable CARLECOOL_HOOK_EXPERIMENT=on
+          # puts it back into the schedule, or start it by hand (input hook_experiment).
+          HOOK_EXPERIMENT: ${{ (github.event_name == 'schedule' && vars.CARLECOOL_HOOK_EXPERIMENT == 'on') || (inputs.mode == 'review' && inputs.hook_experiment == true) }}
+          EVENT: ${{ github.event_name }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
@@ -122,6 +126,15 @@ jobs:
             fi
             echo "date=$slots" >> "$GITHUB_OUTPUT"
             echo "capacity=$n" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" = "schedule" ]; then
+            # two Variante-B Reels per Berlin day: journal keys <day> and <day>-2
+            slot=$(python -c 'import sys; from carlecool.production_journal import check, slots; print(next((k for k in slots(sys.argv[1])[:2] if not check(k)), ""))' "$day")
+            if [ -z "$slot" ]; then
+              echo "Both daily Reels already delivered"
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "date=$slot" >> "$GITHUB_OUTPUT"
           else
             echo "date=$day" >> "$GITHUB_OUTPUT"
           fi
@@ -287,7 +300,7 @@ jobs:
       - name: Deliver private approval email
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'review') }}
         env:
-          CARLECOOL_PRODUCTION_DATE: ${{ needs.guard.outputs.capacity != '' && needs.guard.outputs.date || '' }}
+          CARLECOOL_PRODUCTION_DATE: ${{ (needs.guard.outputs.capacity != '' || github.event_name == 'schedule') && needs.guard.outputs.date || '' }}
           GH_TOKEN: ${{ github.token }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
