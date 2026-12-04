@@ -124,7 +124,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
         counts["disabled_or_zero_limit"] = counts["total"]
         return finish([])
     from .stylegate import blocked_words, flag_mismatch
-    from . import decisions
+    from . import decisions, quarantine
     clip_scores, motif_scores = decisions.scores()
     pool = []
     entries = data.get("clips") or {}
@@ -140,6 +140,12 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
             counts["missing_cache"] += 1
             continue
         video = to_video(dict(e, id=cid))
+        # 4 Dec: clips with unclear rights or a broken cached file never reach a Reel
+        issue = (quarantine.rights_issue(video) or quarantine.file_issue(file_for(cid))) if quarantine.enabled() else None
+        if issue:
+            counts["quarantined"] += 1
+            quarantine.note(cid, issue, video.source)
+            continue
         if blocked_words(video):
             counts["blocked_content"] += 1
             continue
