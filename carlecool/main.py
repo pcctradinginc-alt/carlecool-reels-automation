@@ -481,6 +481,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     motif_count: Counter = Counter()  # Reel #46: five boats from one search word
     # Footage Library (package B, 27 Nov): proven clips of this director first — already
     # analysed and cut to their best window, no Coverr request (not a new download).
+    from . import quarantine  # 4 Dec: broken files and unclear rights never reach a Reel
+    quarantine.reset()
     from . import library
     footage_library = library.load()
     library_ids: set[str] = set()
@@ -523,9 +525,21 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         if coverr_blocked() and video.source == "coverr":
             print(f"Coverr {coverr_blocked()} — Coverr candidate skipped; other sources remain eligible")
             continue
+        rights = quarantine.rights_issue(video) if quarantine.enabled() else None
+        if rights:
+            quarantine.note(video.id, rights, video.source)
+            print(f"Clip quarantined (rights unclear: {rights}): {video.id}")
+            continue
         try:
             target = output_dir / f"stock_{len(paths) + len(landscape_reserve):02d}.mp4"
             path = fetch_owned_stock(video, target) if video.source == "owned" else download_video(video.url, target)
+            broken = quarantine.file_issue(path) if quarantine.enabled() else None
+            if broken:
+                quarantine.note(video.id, broken, video.source)
+                print(f"Clip quarantined (broken file: {broken}): {video.id}")
+                if video.source != "owned":
+                    Path(path).unlink(missing_ok=True)
+                continue
             if not unique(video, path):
                 continue
             if motif:
@@ -872,6 +886,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     story_cfg = storytelling.config({
         "storytelling": dict(director_config.get("storytelling", {}), **scene.get("storytelling", {}))
     })
+    if treatment_plan:
+        # Song treatment: targeted feel-good moments for the climax (binding rules unchanged)
+        story_cfg["prompts"] = tuple(dict.fromkeys(tuple(story_cfg["prompts"]) + treatment_mod.FEEL_GOOD_PROMPTS))
     emotion = None
     if story_cfg["prompts"] and not classic_pipeline() and any(shot_dna):
         from .semantic import load_clip, semantic_enabled
@@ -900,6 +917,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if moment_kind:
         story_cfg.update(moment=moment_kind, hold=2.7)
         print(f"Human moment: {moment_kind}, {sum(score is not None for score in emotion)} candidates")
+
+    if treatment_plan and not classic_pipeline() and any(shot_dna):
+        # Song treatment: how clearly each clip shows the leitmotif (opening + visual rhyme)
+        try:
+            from .semantic import load_clip, semantic_enabled
+            motif_scores = storytelling.emotion_scores(
+                shot_dna, load_clip() if semantic_enabled() else None, treatment_mod.opening_prompts(treatment_plan))
+            treatment_plan["motif_scores"] = [None if i in left_out else s for i, s in enumerate(motif_scores)]
+            print("Leitmotif clip:", treatment_mod.best_motif_clip(treatment_plan))
+        except Exception as exc:  # never blocks a Reel
+            print("Leitmotif scores unavailable:", type(exc).__name__)
 
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         return render_reel(audio, paths, features, target or out, reel_length,
@@ -1043,6 +1071,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            "hook_at": features.hook_at, "beats": len(features.beats),
                            "downbeats": len(features.downbeats)},
         "trend_signals": trend_signals, "final_quality": quality, "ai_generation": ai_facts,
+        "quarantine": quarantine.report(),
         "output": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), **details,
     }
     # Fail at render time, not at publication: a Reel whose sources or credits the
