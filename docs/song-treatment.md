@@ -40,6 +40,19 @@ Schwarz-Weiß bleibt eine Entscheidung für das ganze Reel. Auf S/W-Shots wird d
 | Feel-good-Höhepunkt | mit `CARLECOOL_TREATMENT=on` | Warme, unbeschwerte Payoff-Prompts (Freundinnen lachen in der Sonne, Tanz im Sonnenuntergang, Fahrtwind …) ergänzen die Prompts des Directors für die Wahl des Höhepunkt-Clips. Regeln unverändert: nur Frauen, keine Paare. |
 | Quarantäne | Standard **an**, `CARLECOOL_QUARANTINE=off` schaltet ab | Clips ohne Quellseite, ohne Lizenz-URL, mit unbekannter Lizenz oder unbekannter Quelle werden vor dem Download gesperrt. Leere, abgeschnittene oder als Fehlerseite geladene Dateien werden nach dem Download und im Bibliotheks-Cache gesperrt. Die Sperren jedes Laufs stehen in `metadata.quarantine`. |
 
+## Thema dynasty: Heimkehr an die Hamptons-Küste
+
+Owner-Brief vom 4. Dezember: eine filmische Heimkehr. Sie verbindet Lanas melancholische Americana-Stimmung und die elegante Kennedy-Onassis-Ästhetik (nur als Stilreferenz, nie ihr Abbild) mit einem warmen Army-Reunion-Moment.
+
+| Teil | Umsetzung |
+|---|---|
+| Route | `directors/lana.json` → `themes.dynasty.route`: ruhige Straßenzüge mit Schindelhäusern → Dünen und Küstenlandschaft → Hafen mit Holzstegen und Segelbooten im Abendlicht. Die Clips werden per CLIP einer Station zugeordnet (`route_stages`) und im Schnitt in dieser Reihenfolge gezeigt (`order_route`). Die Routen-Wörter stehen in der Suche vorn. |
+| Wiedersehen | Die DVIDS-Heimkehrsuche (Hafen, Pier, Schiffsankunft) und das Heimkehr-Segment wie im Thema `warm`. Erkennen und Annäherung kommen vor dem musikalischen Wendepunkt, die Umarmung liegt **auf** dem Wendepunkt (Treatment-Höhepunkt), das Lächeln steht danach kurz. Wo die Cliplänge reicht, ist alles **eine zusammenhängende Aufnahme** (`reunion_scene`, Einstellungen `themes.dynasty.reunion`). |
+| Quellenprüfung | Der Bibliotheks-Builder füllt `dynasty` wie jedes Theme 4× täglich aus allen eingebundenen Quellen, jetzt einschließlich DVIDS-Heimkehr. Er nutzt dieselben Lizenz- und Inhalts-Gates, dazu die neue Quarantäne. |
+| Regel | Die Ausnahme „Heimkehr-Archiv“ gilt jetzt für `warm` **und** `dynasty` (Owner-Freigabe am 4. Dez., auch im Regeltext von `lana.json` und `lana_goodvibes.json`). Alle anderen Regeln bleiben unverändert. |
+
+Route, Wiedersehen am Stück und Wendepunkt brauchen `CARLECOOL_TREATMENT=on`. Die Theme-Konfiguration selbst (Suchwörter, DVIDS-Heimkehr) gilt nach dem Merge für jedes `dynasty`-Reel.
+
 ## Offene Rückfragen an den Owner (keine Änderung ohne Zustimmung)
 
 1. `docs/creative-control.md` beschreibt noch die Rubin-Lane-Anteile (Audit G). Soll das aktualisiert werden?
