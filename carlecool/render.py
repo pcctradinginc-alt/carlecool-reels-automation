@@ -239,7 +239,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 exclude_sources: set[int] | frozenset[int] = frozenset(),
                 variant_rank: int = 0, cut_density: float = 1.0, grain_extra: int = 0,
                 emotion: list[float | None] | None = None, story: dict | None = None,
-                hook_base: list[dict] | None = None, hook_base_payoff: dict | None = None) -> dict:
+                hook_base: list[dict] | None = None, hook_base_payoff: dict | None = None,
+                treatment: dict | None = None) -> dict:
     if not videos:
         raise ValueError("No licensed videos available")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -256,6 +257,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     total_frames = max(1, int(round(float(length) * FPS)))
     length = total_frames / FPS
     intervals = plan_intervals(features, length, pace, cut_density)
+    from . import treatment as treatment_mod
+    if treatment:
+        # Song treatment (4 Dec, opt-in): every musical phrase opens with a new picture.
+        intervals = treatment_mod.cut_on_phrases(intervals, treatment)
     source_durations = [probe_duration(path) for path in videos]
     if any(d < 1.0 for d in source_durations):
         raise ValueError("Video too short")
@@ -303,7 +308,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         from . import storytelling
         starts_i = [sum(intervals[:i]) for i in range(len(intervals))]
         energies_i = [look_mod.shot_energy(features, a, d) for a, d in zip(starts_i, intervals)]
-        payoff_slot = storytelling.payoff_index(intervals, float(getattr(features, "hook_at", 0.0) or 0.0),
+        story_hook = treatment_mod.climax_at(treatment)  # song treatment: the planned climax
+        payoff_slot = storytelling.payoff_index(intervals, story_hook if story_hook is not None
+                                                else float(getattr(features, "hook_at", 0.0) or 0.0),
                                                 energies_i, tuple(story.get("payoff") or storytelling.ARC["payoff"]))
         intervals, payoff_slot = storytelling.hold_payoff(intervals, payoff_slot,
                                                           float(story.get("hold") or storytelling.HOLD_S))
@@ -607,6 +614,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         chain.append(f"eq=saturation={saturation:.3f}:contrast={contrast:.3f}:gamma=1.015"
                      + (f":brightness={styling['brightness']:.4f}" if styling["brightness"] else ""))
         chain.extend(style_grade or [])
+        if treatment:
+            # Song treatment colour arc: Lana melancholy -> feel-good climax -> warm afterglow
+            chain += treatment_mod.shot_grade(treatment, starts[index], shot.duration, bw=bool(styling.get("bw")))
         if look and look.get("gate_weave") and not (loop_sealed and index in (0, len(storyboard) - 1)):
             # Super 8 gate weave: the frame drifts by a few pixels (crop + rescale).
             ph = index * 2.3
@@ -770,6 +780,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "signature_shots": {role: sum(1 for sh in storyboard if sh.source_index == idx)
                                 for role, idx in (signature_slots or {}).items()},
             "compressed_for_email": compressed_for_email,
+            "treatment": ({"climax_at": treatment_mod.climax_at(treatment),
+                           "phrase_alignment": treatment_mod.phrase_alignment([s.duration for s in storyboard], treatment),
+                           "colour_arc": treatment.get("colour_arc")} if treatment else None),
             "edit_plan": [{"source_index": s.source_index,
                            "source_offset": s.source_offset,
                            "duration": s.duration} for s in storyboard]}
