@@ -18,8 +18,10 @@ search words, image prompts, look, grade, effects, text lines) live in the direc
 - One theme (film idea) per Reel; every scene serves it.
 - Analog music production (MPC, synthesizers, drum machines, Rhodes/piano, mixing desks, tape,
   vinyl, boombox) in every Reel when licensed footage is available (signature role `gear`).
-- No AI clips, no nudity, women only as people on screen, no romantic couples, no brand logos,
-  no generic influencer looks, no nature/landscape filler, the owner's clip blocklist.
+- No AI clips, no nudity, no brand logos, no generic influencer looks, no nature/landscape filler,
+  the owner's clip blocklist.
+- People on screen: preferably women. Men, couples and children only in special feel-good moments
+  (a hug, a reunion, laughing or dancing together; owner, 4 Dec). Never romance, kisses or weddings.
 - Celebrities (Kennedys, Onassis, Lady Di, Kate Moss, Muska, Mullen) are aesthetic references
   only – never their likeness.
 - Zoom only on footage that stands still; no effect for its own sake.
