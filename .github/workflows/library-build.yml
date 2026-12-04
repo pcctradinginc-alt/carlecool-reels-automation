@@ -31,6 +31,8 @@ jobs:
       CARLECOOL_SEMANTIC: 'on'
       CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS || '' }}
       CARLECOOL_LIBRARY_TARGET: ${{ inputs.target || '' }}
+      # Song treatment (4 Dec): also search the songs' own leitmotifs (repo variable, default off)
+      CARLECOOL_LIBRARY_SONG_MOTIFS: ${{ vars.CARLECOOL_LIBRARY_SONG_MOTIFS || 'off' }}
     steps:
       - uses: actions/checkout@v4
         with:
