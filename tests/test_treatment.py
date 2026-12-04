@@ -114,6 +114,31 @@ def test_library_search_words_come_from_matching_song_motifs(tmp_path):
     assert treatment.motif_search_words("lana", "yosemite", tmp_path / "missing.json") == []
 
 
+def test_opening_check_reports_but_never_blocks():
+    motif = {"brief": "Angel und Ufer", "gesture_words": ["fishing rod", "lake shore"]}
+    t = treatment.build_treatment(features(), 32.0, song_motif=motif)
+    seen = {}
+
+    def scorer(dna, clip, prompts):
+        seen["prompts"] = prompts
+        return [0.31]
+
+    report = treatment.opening_report(t, 1, [None, {"embedding": "x"}], object(), scorer=scorer)
+    assert report == {"checked": True, "score": 0.31, "blocking": False,
+                      "prompts": ["a film still of fishing rod", "a film still of lake shore"]}
+    assert seen["prompts"] == ("a film still of fishing rod", "a film still of lake shore")
+    assert treatment.opening_report(t, None, [None], None, scorer=scorer) == {"checked": False, "blocking": False}
+    assert treatment.opening_report(None, 0, [None], None, scorer=scorer) == {"checked": False, "blocking": False}
+    unknown = treatment.opening_report(t, 0, [None], None, scorer=lambda d, c, p: [None])
+    assert unknown["checked"] is False and unknown["blocking"] is False
+
+
+def test_opening_prompts_fall_back_to_the_brief():
+    t = treatment.build_treatment(features(), 32.0, theme_info={"lines": ["summer by the lake"]})
+    assert treatment.opening_prompts(t) == ("summer by the lake",)
+    assert treatment.opening_prompts(None) == ()
+
+
 def test_opt_in_only(monkeypatch):
     monkeypatch.delenv("CARLECOOL_TREATMENT", raising=False)
     assert treatment.enabled() is False
