@@ -928,6 +928,19 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             print("Leitmotif clip:", treatment_mod.best_motif_clip(treatment_plan))
         except Exception as exc:  # never blocks a Reel
             print("Leitmotif scores unavailable:", type(exc).__name__)
+    if treatment_plan and treatment_plan.get("route") and not classic_pipeline() and any(shot_dna):
+        # Song treatment: which clip belongs to which stage of the theme's route
+        # (dynasty: street with shingle houses -> dunes and coast -> harbor at evening)
+        try:
+            from .semantic import load_clip, semantic_enabled
+            route_model = load_clip() if semantic_enabled() else None
+            stage_scores = [storytelling.emotion_scores(shot_dna, route_model, tuple(stage.get("prompts") or ()))
+                            for stage in treatment_plan["route"]]
+            treatment_plan["route_stage"] = [None if i in left_out else s
+                                             for i, s in enumerate(treatment_mod.route_stages(stage_scores))]
+            print("Route stages per clip:", treatment_plan["route_stage"])
+        except Exception as exc:  # never blocks a Reel
+            print("Route stages unavailable:", type(exc).__name__)
 
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         return render_reel(audio, paths, features, target or out, reel_length,
