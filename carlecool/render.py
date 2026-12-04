@@ -332,6 +332,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             opening = look_mod.strongest_opening(
                 pool_open, motion, early_dims, source_durations,
                 style_fit=opening_fit, prefer_motion=hook_strategy == "motion")
+        motif_open = treatment_mod.best_motif_clip(treatment, set(pool_open)) if treatment else None
+        if motif_open is not None:
+            opening = motif_open  # song treatment: the leitmotif opens the film
         if opening is not None:
             base = [opening] + [i for i in base if i != opening]
             no_bookend = set(no_bookend) - {opening}
@@ -387,6 +390,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                score=(emotion[clip_at_payoff] if clip_at_payoff is not None else None))
             if moment and clip_at_payoff is not None:
                 payoff_info["moment"] = moment
+        if treatment and treatment.get("motif_scores"):
+            # Song treatment: the leitmotif returns (visual rhyme) before the climax and the end
+            keep = {i for i, sh in enumerate(board) if sh.source_index in reserved}
+            if payoff_info.get("slot") is not None:
+                keep.add(payoff_info["slot"])
+            board, _motif_slots = treatment_mod.place_leitmotif(board, treatment, source_durations, keep)
         return board, matched_any
 
     seed0 = str(features.excerpt_start)
@@ -782,7 +791,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "compressed_for_email": compressed_for_email,
             "treatment": ({"climax_at": treatment_mod.climax_at(treatment),
                            "phrase_alignment": treatment_mod.phrase_alignment([s.duration for s in storyboard], treatment),
-                           "colour_arc": treatment.get("colour_arc")} if treatment else None),
+                           "colour_arc": treatment.get("colour_arc"),
+                           "motif_clip": treatment_mod.best_motif_clip(treatment),
+                           "motif_slots": [i for i, s in enumerate(storyboard)
+                                           if s.source_index == treatment_mod.best_motif_clip(treatment)]}
+                          if treatment else None),
             "edit_plan": [{"source_index": s.source_index,
                            "source_offset": s.source_offset,
                            "duration": s.duration} for s in storyboard]}
