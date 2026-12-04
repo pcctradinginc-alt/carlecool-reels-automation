@@ -1957,6 +1957,30 @@
       "hook_line": "pov: the morning after, 1995",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-04T05:45:16+00:00",
+      "kind": "daily",
+      "run_id": 47275114741,
+      "track_id": "2437525038",
+      "video_ids": [
+        "54fLNcRPbR",
+        "faWTmnMnrN",
+        "2FQl41Kv9c",
+        "f7eTFXQbvz",
+        "USCw8vqxb2",
+        "IZKB4qwfkp",
+        "QuqR0i6QYr",
+        "ny3vPmHX3Z"
+      ],
+      "sha256": "b2ec52eb50d004a3cae6a7341189ecfc6bc165a358e6ec0020eded43967d6cc9",
+      "style": "night",
+      "theme": "drive",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "hook_line": "pov: 2 am, driving nowhere",
+      "excerpt": "second",
+      "length_bucket": "short"
     }
   ]
 }
