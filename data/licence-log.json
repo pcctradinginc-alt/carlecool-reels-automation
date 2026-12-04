@@ -7222,6 +7222,137 @@
      "quality": 0.4866
     }
    ]
+  },
+  {
+   "at": "2026-12-04T05:45:19+00:00",
+   "run_id": 47275114741,
+   "song": "carl e cool - voco babie",
+   "sha256": "b2ec52eb50d004a3cae6a7341189ecfc6bc165a358e6ec0020eded43967d6cc9",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "54fLNcRPbR",
+     "provider": "coverr",
+     "title": "The city roads at night",
+     "page": "https://coverr.co/videos/the-city-roads-at-night-54flncrpbr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "night drive",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4919
+    },
+    {
+     "id": "faWTmnMnrN",
+     "provider": "coverr",
+     "title": "Underground subway station",
+     "page": "https://coverr.co/videos/underground-subway-station-fawtmnmnrn",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "tunnel",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5476
+    },
+    {
+     "id": "2FQl41Kv9c",
+     "provider": "coverr",
+     "title": "Blurry Brooklyn bridge",
+     "page": "https://coverr.co/videos/blurry-brooklyn-bridge-2fql41kv9c",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "brooklyn bridge",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.364
+    },
+    {
+     "id": "f7eTFXQbvz",
+     "provider": "coverr",
+     "title": "A city at night",
+     "page": "https://coverr.co/videos/a-city-at-night-f7etfxqbvz",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "skyline night",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5416
+    },
+    {
+     "id": "USCw8vqxb2",
+     "provider": "coverr",
+     "title": "Driving behind a van ",
+     "page": "https://coverr.co/videos/driving-behind-a-van-uscw8vqxb2",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "rearview mirror",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4221
+    },
+    {
+     "id": "IZKB4qwfkp",
+     "provider": "coverr",
+     "title": "New York City skyline",
+     "page": "https://coverr.co/videos/new-york-city-skyline-izkb4qwfkp",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "skyline night",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.4028
+    },
+    {
+     "id": "QuqR0i6QYr",
+     "provider": "coverr",
+     "title": "American flag in a town",
+     "page": "https://coverr.co/videos/american-flag-in-a-town",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "american flag",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3881
+    },
+    {
+     "id": "ny3vPmHX3Z",
+     "provider": "coverr",
+     "title": "Pressing on piano keys ",
+     "page": "https://coverr.co/videos/pressing-on-piano-keys-ny3vpmhx3z",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-04",
+     "motif": "piano keys",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5273
+    }
+   ]
   }
  ]
 }
