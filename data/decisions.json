@@ -1342,6 +1342,61 @@
    "pipeline": "cinematic",
    "critic": 0.89,
    "coherence": 0.4754
+  },
+  {
+   "issue": 181,
+   "decision": "published",
+   "video_ids": [
+    "pl-cahuca_000019",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_85033",
+    "HM7pVL1BAT",
+    "pl-cahuca_000018",
+    "PyMXboUUmL",
+    "wYzoOaRbU0",
+    "L8FyCl8aM5",
+    "sUKkOAjAZv"
+   ],
+   "motifs": [
+    "riva",
+    "sand dunes",
+    "vintage americana",
+    "white dress",
+    "woman white dress",
+    "women lawn",
+    "women sailing"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "dynasty",
+   "opening_clip": "pl-cahuca_000018",
+   "pipeline": "cinematic",
+   "critic": 0.742,
+   "coherence": 0.4188
+  },
+  {
+   "issue": 183,
+   "decision": "published",
+   "video_ids": [
+    "BJogaVgeBu",
+    "nara-67239",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196928",
+    "UE3Bz54g9k",
+    "wm-d2bb6b7a6e22"
+   ],
+   "motifs": [
+    "american flag",
+    "beach house",
+    "reunion",
+    "tennis",
+    "train platform"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "hamptons",
+   "opening_clip": "BJogaVgeBu",
+   "pipeline": "cinematic",
+   "critic": 0.745,
+   "coherence": 0.4275
   }
  ]
 }
