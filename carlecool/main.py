@@ -56,6 +56,10 @@ def footage_credits(videos) -> str:
         who = names("pexels")
         parts.append("Pexels https://www.pexels.com"
                      + (" (" + ", ".join(f"Video by {n} on Pexels" for n in who) + ")" if who else ""))
+    if any(v.source == "pixabay" for v in videos):
+        who = names("pixabay")
+        parts.append("Pixabay https://pixabay.com"
+                     + (" (" + ", ".join(f"Video by {n} from Pixabay" for n in who) + ")" if who else ""))
     if any(v.source == "nasa" for v in videos):
         parts.append("NASA (images.nasa.gov)")
     parts += names("wikimedia")
@@ -701,7 +705,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 print("OpenCLIP semantic cover/frame matching applied")
     # Strongest clip first: any regular stock clip may open (not archive films, AI or the
     # signature accents added below).
-    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pexels", "owned")}
+    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pexels", "pixabay", "owned")}
     if scene.get("prelinger_titles"):
         opening_pool.update(i for i, video in enumerate(selected) if video.source == "prelinger")
     opening_fit = {i: style_fit[v.id] for i, v in enumerate(selected) if v.id in style_fit}
@@ -959,7 +963,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            dna=shot_dna, variant_rank=rank, emotion=emotion, story=story_cfg, **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
                            exclude_sources=left_out, treatment=treatment_plan,
-                           soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pexels")})
+                           soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pexels", "pixabay")})
     from . import critic
     pair = None
     hook_variants = []
