@@ -1935,6 +1935,28 @@
       "hook_line": "the last good summer, on repeat",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-04T02:14:55+00:00",
+      "kind": "daily",
+      "run_id": 47248475157,
+      "track_id": "2437525062",
+      "video_ids": [
+        "sS432VW1xf",
+        "w1YUHX62Qd",
+        "IdwZf4tQUk",
+        "cPDN7zGWXt",
+        "d8QQYo2KUU",
+        "mxg5BDpnhb"
+      ],
+      "sha256": "4db1b701524499b379475f09ddcbe4bc26daa06410bb048817a9b37983d39828",
+      "style": "lana",
+      "theme": "minimal",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "hook_line": "pov: the morning after, 1995",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
