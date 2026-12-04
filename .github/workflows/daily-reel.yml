@@ -146,6 +146,7 @@ jobs:
       CARLECOOL_HUMAN_ARC: ${{ vars.CARLECOOL_HUMAN_ARC || 'off' }}
       CARLECOOL_EXPERIMENTAL_REEDIT: ${{ vars.CARLECOOL_EXPERIMENTAL_REEDIT || 'off' }}
       CARLECOOL_PERFORMANCE_APPLY: ${{ vars.CARLECOOL_PERFORMANCE_APPLY || 'off' }}
+      CARLECOOL_TREATMENT: ${{ vars.CARLECOOL_TREATMENT || 'off' }}  # song treatment (4 Dec), opt-in
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
       CARLECOOL_STYLE: ${{ github.event_name == 'push' && 'lana' || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
