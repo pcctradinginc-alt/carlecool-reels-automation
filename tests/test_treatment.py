@@ -103,6 +103,17 @@ def test_phrase_cut_never_makes_a_too_short_shot():
     assert treatment.cut_on_phrases([4.0, 4.0], None) == [4.0, 4.0]
 
 
+def test_library_search_words_come_from_matching_song_motifs(tmp_path):
+    path = tmp_path / "song-motifs.json"
+    path.write_text('{"1": {"director": "lana", "theme": "yosemite", "gesture_words": ["fishing rod", "lake shore"]},'
+                    ' "2": {"director": "lana", "theme": "yosemite", "gesture_words": ["lake shore", "canoe"]},'
+                    ' "3": {"director": "night", "theme": "drive", "gesture_words": ["neon"]},'
+                    ' "4": {"director": "lana", "theme": "yosemite"}}', encoding="utf-8")
+    assert treatment.motif_search_words("lana", "yosemite", path) == ["fishing rod", "lake shore", "canoe"]
+    assert treatment.motif_search_words("lana", "club", path) == []
+    assert treatment.motif_search_words("lana", "yosemite", tmp_path / "missing.json") == []
+
+
 def test_opt_in_only(monkeypatch):
     monkeypatch.delenv("CARLECOOL_TREATMENT", raising=False)
     assert treatment.enabled() is False
