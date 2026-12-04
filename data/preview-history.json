@@ -1981,6 +1981,36 @@
       "hook_line": "pov: 2 am, driving nowhere",
       "excerpt": "second",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-04T15:02:57+00:00",
+      "kind": "daily",
+      "run_id": 47357987416,
+      "track_id": "2437525041",
+      "video_ids": [
+        "nara-4504607",
+        "w7ZdjFecqV",
+        "pl-cahuca_000019",
+        "pl-cahuca_000009",
+        "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_85033",
+        "HM7pVL1BAT",
+        "pl-cahuca_000018",
+        "GkAzOWXj9j",
+        "QTzxKDjTPu",
+        "PyMXboUUmL",
+        "wYzoOaRbU0",
+        "L8FyCl8aM5",
+        "sUKkOAjAZv"
+      ],
+      "sha256": "0e8afba2bcbcc0d327b1710cb2ed7b01df70c01aa11475fccaee14bcf0588222",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "remember the light that year?",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
