@@ -7776,6 +7776,107 @@
      "quality": 0.4874
     }
    ]
+  },
+  {
+   "at": "2026-12-05T11:32:32+00:00",
+   "run_id": 47513738554,
+   "song": "carl e cool - get there",
+   "sha256": "33431ffe1f4ee66a89d6db68d21de10a0ee95c2864e383b20ec65cf162058e1c",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "HWWW4ekCVQ",
+     "provider": "coverr",
+     "title": "Cars in the city at night",
+     "page": "https://coverr.co/videos/cars-in-the-city-at-night-hwww4ekcvq",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "night drive",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5156
+    },
+    {
+     "id": "ZLPv55zXTd",
+     "provider": "coverr",
+     "title": "DJ at a party",
+     "page": "https://coverr.co/videos/dj-at-a-party-zlpv55zxtd",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "dj mixer",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5685
+    },
+    {
+     "id": "PpVgDz3VMM",
+     "provider": "coverr",
+     "title": "Woman driving her car",
+     "page": "https://coverr.co/videos/woman-driving-her-car-ppvgdz3vmm",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "rearview mirror",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4884
+    },
+    {
+     "id": "EkqQNpff93",
+     "provider": "coverr",
+     "title": "Subway entrance",
+     "page": "https://coverr.co/videos/subway-entrance-ekqqnpff93",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "brooklyn",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4841
+    },
+    {
+     "id": "Cv0V0BEl04",
+     "provider": "coverr",
+     "title": "Houston, Texas at night",
+     "page": "https://coverr.co/videos/houston-texas-at-night-cv0v0bel04",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "skyline night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.613
+    },
+    {
+     "id": "CKBym88FeP",
+     "provider": "coverr",
+     "title": "View of the harbor",
+     "page": "https://coverr.co/videos/view-of-the-harbor-ckbym88fep",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "skyline night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5832
+    }
+   ]
   }
  ]
 }
