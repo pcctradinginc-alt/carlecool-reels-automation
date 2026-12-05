@@ -2152,6 +2152,34 @@
       "hook_strategy": "emotion",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-05T20:12:26+00:00",
+      "kind": "daily",
+      "run_id": 47560258017,
+      "track_id": "2437525047",
+      "video_ids": [
+        "7JG0nmBFt0",
+        "Tzvvbw3MCj",
+        "pl-castaoca_000162",
+        "jcnqRhSiGS",
+        "wm-a95f02b191a0",
+        "wm-844eaf66acd1",
+        "wm-98f1ebae92e8",
+        "FCYzhYx4nx",
+        "AMlndjF2M6",
+        "esEZh8SE8X",
+        "hiLGGpXMXZ",
+        "iUbqbPNtpq",
+        "pRJ2W4wQnt"
+      ],
+      "sha256": "c3c705e3fc1b500bd4f54fcf7b26d3f1d30b0fb6fcbcbb789c63e0f10540d842",
+      "style": "lana",
+      "theme": "street",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
