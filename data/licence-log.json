@@ -7645,6 +7645,137 @@
      "quality": 0.5269
     }
    ]
+  },
+  {
+   "at": "2026-12-05T01:39:34+00:00",
+   "run_id": 47461037597,
+   "song": "carl e cool - sleepwell",
+   "sha256": "3e34a56e4194d5441fbe0b811aaef41e57b000b03d2d479eab8aaaaca2b403a7",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Cinematic Mind / Wikimedia Commons (CC BY 3.0)"
+   ],
+   "clips": [
+    {
+     "id": "wm-da24b2cd8b4f",
+     "provider": "wikimedia",
+     "title": "Making EPIC music with Behringer Synths.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Making_EPIC_music_with_Behringer_Synths.webm",
+     "creator": "Cinematic Mind / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-05",
+     "motif": "synthesizer",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4497
+    },
+    {
+     "id": "PZliPz6auZ",
+     "provider": "coverr",
+     "title": "Audio recording studio",
+     "page": "https://coverr.co/videos/audio-recording-studio-pzlipz6auz",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "mixing console",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5282
+    },
+    {
+     "id": "fwwKKUlRGF",
+     "provider": "coverr",
+     "title": "Night city from a moving car",
+     "page": "https://coverr.co/videos/night-city-from-a-moving-car-fwwkkulrgf",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "night drive",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.3844
+    },
+    {
+     "id": "hV3xjiORHB",
+     "provider": "coverr",
+     "title": "American Flag Waving Proudly on a Bright, Sunny Day",
+     "page": "https://coverr.co/videos/american-flag-waving-proudly-on-a-bright-sunny-day",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "american flag",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3924
+    },
+    {
+     "id": "MQEdAArl5c",
+     "provider": "coverr",
+     "title": "Close up of a Nissan 300ZX outside in the rain",
+     "page": "https://coverr.co/videos/close-up-of-a-nissan-300zx-outside-in-the-rain-mqedaarl5c",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "synthesizer",
+     "used": true,
+     "library": true,
+     "shot_size": "detail",
+     "quality": 0.4898
+    },
+    {
+     "id": "0VypHWhwSY",
+     "provider": "coverr",
+     "title": "Fiery Glance: Intense Red Portrait",
+     "page": "https://coverr.co/videos/fiery-glance-intense-red-portrait",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "piano",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5104
+    },
+    {
+     "id": "phRDH4Nsiv",
+     "provider": "coverr",
+     "title": "Cosmic Blue Glitter Makeup Close-up",
+     "page": "https://coverr.co/videos/cosmic-blue-glitter-makeup-close-up",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "piano",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4266
+    },
+    {
+     "id": "9RRnzBcluw",
+     "provider": "coverr",
+     "title": "Girl leaning on a table",
+     "page": "https://coverr.co/videos/girl-leaning-on-a-table-9rrnzbcluw",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "woman piano night",
+     "used": true,
+     "library": false,
+     "shot_size": "close",
+     "quality": 0.4874
+    }
+   ]
   }
  ]
 }
