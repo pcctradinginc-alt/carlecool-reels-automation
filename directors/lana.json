@@ -47,10 +47,15 @@
     },
     "dynasty": {
       "label": "Kennedy & Onassis",
+      "reference": "Owner, 4 Dec: a cinematic homecoming to the Hamptons coast. Lana's melancholic Americana and the elegant Kennedy-Onassis look (aesthetic reference only, never their likeness) lead to ONE warm Army reunion. Route: quiet streets with shingle houses, past dunes and coastal landscape, to a harbor with wooden piers and sailboats in evening light. Recognition and approach build tension, the embrace lands on the musical turning point, the smile is held briefly; the reunion ideally as one continuous take. Homecoming archive (DVIDS family reunions) allowed in this theme like in 'warm' (owner approval, 4 Dec).",
       "words": [
+        "shingle houses",
+        "sand dunes",
+        "coastal road",
+        "wooden dock",
+        "harbor sunset",
         "classic sailboat",
         "beach house",
-        "sand dunes",
         "pearls",
         "silk scarf",
         "tennis",
@@ -59,11 +64,21 @@
         "white dress",
         "cape cod"
       ],
+      "route": [
+        {"stage": "street", "label": "ruhige Straßenzüge mit Schindelhäusern", "prompts": ["a quiet summer street with cedar shingle houses", "a shingled cottage behind a white picket fence", "an empty tree-lined road past old shingle houses"]},
+        {"stage": "dunes", "label": "Dünen und Küstenlandschaft", "prompts": ["sand dunes with beach grass by the sea", "a coastal road along the dunes", "a quiet beach landscape in soft light"]},
+        {"stage": "harbor", "label": "Hafen mit Holzstegen und Segelbooten im Abendlicht", "prompts": ["a wooden dock in a small harbor at sunset", "sailboats moored in a harbor in golden evening light", "a wooden pier with sailboats at dusk"]}
+      ],
+      "reunion": {"lead_s": 2.0, "smile_s": 1.6, "note": "Erkennen und Annäherung vor dem Wendepunkt, Umarmung auf dem Wendepunkt, Lächeln danach kurz stehen lassen; möglichst eine zusammenhängende Aufnahme."},
       "always_roles": [],
       "scene_reject": ["a skyscraper", "a modern swimming pool", "a street flag", "a skateboard park"],
-      "archive_prompts": ["vintage seaside home movies", "someone sailing near a quiet beach house", "summer friends in soft coastal daylight"],
+      "archive_prompts": ["vintage seaside home movies", "someone sailing near a quiet beach house", "summer friends in soft coastal daylight", "an old film of people welcoming someone home at a harbor"],
+      "archive_words": ["homecoming", "welcome home", "sailor homecoming", "harbor", "sailing", "beach"],
+      "archive_allow": ["war", "army", "navy", "air force", "marine", "military", "soldier", "veteran"],
+      "dvids_queries": ["sailor homecoming pier embrace", "navy ship homecoming families pier", "soldier homecoming embrace family", "service member returns home reunites with family", "homecoming hug harbor"],
+      "family_reunions": true,
       "prelinger_titles": ["beach", "sailing", "Cape Cod"],
-      "storytelling": {"payoff_prompts": ["friends lowering a sail in warm light", "a woman watches a sailboat leave the shore"], "hold_payoff_s": 3},
+      "storytelling": {"payoff_prompts": ["friends lowering a sail in warm light", "a woman watches a sailboat leave the shore", "a soldier embracing family on a wooden pier at sunset"], "hold_payoff_s": 3},
       "roles": [
         "woman",
         "friends"
@@ -71,7 +86,8 @@
       "archive": 2,
       "lines": [
         "pov: the last summer at the beach house",
-        "for the summers you can't get back"
+        "for the summers you can't get back",
+        "for the ones who came home"
       ],
       "music": {
         "tempo": "mid",
@@ -935,6 +951,6 @@
       "a friend helping another person up",
       "a woman finishing a difficult athletic challenge"
     ],
-    "rules": "Gilt zusätzlich zu allen bisherigen Regeln (nur Frauen, keine Paare, keine Kinder; Ausnahmen: Skater, Heimkehr-Archiv im Thema 'warm'). Kein Kitsch: ein emotionaler Höhepunkt pro Reel, dokumentarisch, keine gestellten Stock-Lächeln. Keine inszenierte Werbung, keine erfundenen Zusammenhänge, keine Schock- oder Leidensmontage. Kinder nur im DVIDS-Familiensegment (Lana warm)."
+    "rules": "Gilt zusätzlich zu allen bisherigen Regeln (bevorzugt Frauen; Männer, Paare und Kinder in besonderen Feel-good-Momenten wie Umarmung, Wiedersehen, gemeinsamem Lachen (Owner, 4. Dez.), dazu Skater und das Heimkehr-Archiv in den Themen 'warm' und 'dynasty'; nie Romantik-, Kuss- oder Hochzeitsszenen). Kein Kitsch: ein emotionaler Höhepunkt pro Reel, dokumentarisch, keine gestellten Stock-Lächeln. Keine inszenierte Werbung, keine erfundenen Zusammenhänge, keine Schock- oder Leidensmontage. Kinder nur in Feel-good-Momenten (z. B. DVIDS-Familiensegment in warm und dynasty)."
   }
 }

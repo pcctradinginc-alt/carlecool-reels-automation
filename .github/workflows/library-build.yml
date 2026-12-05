@@ -31,6 +31,8 @@ jobs:
       CARLECOOL_SEMANTIC: 'on'
       CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS || '' }}
       CARLECOOL_LIBRARY_TARGET: ${{ inputs.target || '' }}
+      # Song treatment (4 Dec): also search the songs' own leitmotifs (repo variable, default off)
+      CARLECOOL_LIBRARY_SONG_MOTIFS: ${{ vars.CARLECOOL_LIBRARY_SONG_MOTIFS || 'off' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,6 +72,7 @@ jobs:
         env:
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           NARA_API_KEY: ${{ secrets.NARA_API_KEY }}
           DVIDS_API_KEY: ${{ secrets.DVIDS_API_KEY }}
           EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}

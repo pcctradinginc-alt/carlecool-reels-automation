@@ -219,8 +219,8 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
     Candidates without a thumbnail (e.g. owned fallback stock) keep a neutral score and
     stay after the scored stock clips.
     """
-    remote = [c for c in candidates if c.source in ("coverr", "pexels")]
-    others = [c for c in candidates if c.source not in ("coverr", "pexels")]
+    remote = [c for c in candidates if c.source in ("coverr", "pexels", "pixabay")]
+    others = [c for c in candidates if c.source not in ("coverr", "pexels", "pixabay")]
     # Style/content gate first (see stylegate.py): words, then the thumbnail itself.
     from . import stylegate
     kept = []
@@ -258,7 +258,8 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
                     thumbs[i].unlink(missing_ok=True)
                 continue
             if (stylegate.rejected(verdict)
-                    and not (verdict[1] in stylegate.MALE_PROMPTS and stylegate.is_skate(remote[i].title))):
+                    and not (verdict[1] in stylegate.MALE_PROMPTS and stylegate.is_skate(remote[i].title))
+                    and not (verdict[1] in stylegate.PEOPLE_PROMPTS and stylegate.is_feel_good(remote[i].title))):
                 print(f"Clip rejected (looks like {verdict[1]}): {remote[i].id} '{remote[i].title[:50]}'")
                 if thumbs[i] is not None:
                     thumbs[i].unlink(missing_ok=True)

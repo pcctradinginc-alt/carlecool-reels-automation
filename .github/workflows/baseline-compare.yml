@@ -21,6 +21,10 @@ on:
         description: 'Baseline commit (old pipeline)'
         type: string
         default: 'f0a3e71338c20b80c8872fcfa7cab5d4284d2c13'
+      treatment:
+        description: 'New pipeline with the song treatment (CARLECOOL_TREATMENT=on)'
+        type: boolean
+        default: false
       mail:
         description: 'Mail the blind A/B pair to the owner'
         type: boolean
@@ -76,6 +80,8 @@ jobs:
           SC_ALLOW_OFFICIAL_DOWNLOADS: ${{ vars.SC_ALLOW_OFFICIAL_DOWNLOADS }}
         run: python scripts/baseline_inputs.py --song "${{ inputs.song }}" --director "${{ inputs.director }}" --out baseline
       - name: Render both pipelines under identical conditions
+        env:
+          CARLECOOL_TREATMENT: ${{ inputs.treatment && 'on' || 'off' }}
         run: |
           python scripts/compare_pipelines.py --audio baseline/song.mp3 --pool baseline/pool --old ../old --new . \
             --length "${{ inputs.length }}" --director "${{ inputs.director }}" --out compare

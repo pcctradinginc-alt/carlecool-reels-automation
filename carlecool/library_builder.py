@@ -73,6 +73,13 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     world, variant = d.get("world"), d.get("variant")
     info = themes.get(world, variant, theme) or {}
     words = [w for w in info.get("words") or []][:6]
+    if os.getenv("CARLECOOL_LIBRARY_SONG_MOTIFS", "off").strip().lower() in ("on", "true", "1", "yes"):
+        # Song treatment (4 Dec, opt-in): new material for the songs' own leitmotifs first,
+        # same gates, same provider budgets.
+        from .treatment import motif_search_words
+        motif = motif_search_words(director, theme)
+        if motif:
+            words = list(dict.fromkeys(motif[:2] + words))[:6]
     print(f"Library build: {director} / {theme} — {words}")
     out_dir.mkdir(parents=True, exist_ok=True)
     catalogued = set((data.get("clips") or {}).keys())
@@ -133,6 +140,25 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
             except Exception as exc:
                 print(f"Library Pexels candidate unavailable: {type(exc).__name__}")
     report["pexels_added"] = added
+    from .pixabay import search_pixabay
+    pb_key = os.getenv("PIXABAY_API_KEY", "").strip()
+    if pb_key and clip is not None:  # owner, 4 Dec: Pixabay as an additional free source
+        before = added
+        candidates = search_pixabay(pb_key, words[:2], set(known), wanted=12)
+        ranked, _ = rank_candidates(candidates, None, out_dir / "pb_thumbs", keep=8,
+                                    world=world, strict=True, ref_world=d.get("references"))
+        for v in ranked:
+            if added - before >= min(4, NEW_PER_RUN) or added >= NEW_PER_RUN:
+                break
+            try:
+                raw = video_mod.download_video(v.url, out_dir / f"raw_{v.id}.mp4")
+                dna = shot_analysis.analyze(raw, clip=clip, references=refs)
+                cut = shot_analysis.cut_to_window(raw, dna, out_dir / f"win_{v.id}.mp4")
+                admit(v, cut, dna)
+                raw.unlink(missing_ok=True)
+            except Exception as exc:
+                print(f"Library Pixabay candidate unavailable: {type(exc).__name__}")
+        report["pixabay_added"] = added - before
     key = os.getenv("COVERR_API_KEY", "")
     plan = coverr_go(providers.coverr_plan()) if key else {"action": "skip", "budget": 0}
     if key and plan["action"] == "go":

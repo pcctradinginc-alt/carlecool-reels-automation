@@ -101,6 +101,7 @@ def verify_artifact(issue: dict, metadata: dict, video: Path, *, run_id: int) ->
 REQUIRED_CREDITS: dict[str, tuple[str, ...]] = {
     'coverr': ('Footage by Coverr', 'https://coverr.co'),
     'pexels': ('https://www.pexels.com',),
+    'pixabay': ('Pixabay',),  # owner, 4 Dec: Pixabay Content License, source named in the caption
     'nasa': ('NASA',),
     'prelinger': ('archive.org',),
     'wikimedia': ('Wikimedia Commons',),

@@ -20,6 +20,7 @@ LOG_PATH = "data/licence-log.json"
 DEFAULTS = {
     "coverr": ("Coverr License (free for commercial use)", "https://coverr.co/license"),
     "pexels": ("Pexels License (free for commercial use)", "https://www.pexels.com/license/"),
+    "pixabay": ("Pixabay Content License (free for commercial use)", "https://pixabay.com/service/license-summary/"),
     "nasa": ("NASA media usage guidelines (not copyrighted)",
              "https://www.nasa.gov/nasa-brand-center/images-and-media/"),
     "prelinger": ("Public domain (Internet Archive)", "https://creativecommons.org/publicdomain/mark/1.0/"),
