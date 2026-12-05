@@ -2033,6 +2033,30 @@
       "hook_line": "we didn't know it was the best part",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-05T01:39:32+00:00",
+      "kind": "daily",
+      "run_id": 47461037597,
+      "track_id": "2437525053",
+      "video_ids": [
+        "wm-da24b2cd8b4f",
+        "PZliPz6auZ",
+        "fwwKKUlRGF",
+        "hV3xjiORHB",
+        "MQEdAArl5c",
+        "0VypHWhwSY",
+        "phRDH4Nsiv",
+        "9RRnzBcluw"
+      ],
+      "sha256": "3e34a56e4194d5441fbe0b811aaef41e57b000b03d2d479eab8aaaaca2b403a7",
+      "style": "night",
+      "theme": "studio",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "hook_line": "pov: 2 am, one more take",
+      "excerpt": "start",
+      "length_bucket": "short"
     }
   ]
 }
