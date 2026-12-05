@@ -2080,6 +2080,30 @@
       "hook_line": "3 am and the road is ours",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-05T16:48:20+00:00",
+      "kind": "daily",
+      "run_id": 47542932703,
+      "track_id": "2437525062",
+      "video_ids": [
+        "LviCUH3V0W",
+        "E3OkwFTO3v",
+        "cwzYWjOb3c",
+        "sXdpB9hLMZ",
+        "i4sGF0Ugeq",
+        "crT0n3To5N",
+        "bKn7acpkgx"
+      ],
+      "sha256": "67db620635b6fdc97195b256e25e0860fe5f6f5f4154f36a2bd4fcc619c7d329",
+      "style": "night",
+      "theme": "gilded",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "unusual",
+      "hook_line": "headphones on, city off",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
