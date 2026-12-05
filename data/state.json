@@ -2669,20 +2669,90 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/Dgk35q3s54i/"
       }
+    },
+    {
+      "track_id": "2437525050",
+      "at": "2026-12-05T19:15:36.691149+00:00",
+      "video_ids": [
+        "RbKzTZs4zg",
+        "Hb9abJCVol",
+        "urEkq8g1f3",
+        "pl-castaoca_000158",
+        "sS432VW1xf",
+        "2Fq1pFdPP8",
+        "OZfZXy4k4x",
+        "M8tBeymSdj"
+      ],
+      "sha256": "afd9318c4d0bb519d1f13dd051cfb6ca12298822713da80ae9129bc4bce39b55",
+      "approval_issue": 191,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b1462ddaa890dd7ef1e7631",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 92.3,
+        "coherence": 0.4884,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.895,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 0.09,
+        "first_shot_s": 1.25,
+        "hashtags": [
+          "#carlecool",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental",
+          "#producerlife"
+        ],
+        "hook_at": 0.0,
+        "hook_batch": "47548206871",
+        "hook_line": "",
+        "hook_mode": "test",
+        "hook_strategy": "emotion",
+        "human_moment": null,
+        "length_bucket": "long",
+        "length_s": 20.8,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "2Fq1pFdPP8",
+        "opening_motif": "cassette",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "flag",
+          "woman"
+        ],
+        "scenes": 7,
+        "song_motif": "Video Games",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": false,
+        "theme": "studio",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "shadow",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525050",
-    "sha256": "afd9318c4d0bb519d1f13dd051cfb6ca12298822713da80ae9129bc4bce39b55",
-    "at": "2026-12-05T19:15:36.691149+00:00",
-    "issue_number": 191,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b1462ddaa890dd7ef1e7631",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
