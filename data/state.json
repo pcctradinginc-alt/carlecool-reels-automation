@@ -2582,21 +2582,96 @@
         "trend_mode": "shadow",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525050",
+      "at": "2026-12-05T18:00:12.787632+00:00",
+      "video_ids": [
+        "RbKzTZs4zg",
+        "0noZ9EcY2Q",
+        "pl-castaoca_000158",
+        "urEkq8g1f3",
+        "sS432VW1xf",
+        "w1YUHX62Qd",
+        "iYPyDjkeQV",
+        "zuA5gyR3L1"
+      ],
+      "sha256": "e55f0bf0956f038993398da46b47f7519abbf24a9ff5d1fd49aeade646aa7684",
+      "approval_issue": 190,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b1451321a20cc26de86d45b",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 92.3,
+        "coherence": 0.3657,
+        "critic": {
+          "aesthetic": [
+            "incoherent: scenes do not belong together"
+          ],
+          "re_edited": null,
+          "score": 0.72,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 0.09,
+        "first_shot_s": 1.25,
+        "hashtags": [
+          "#carlecool",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive",
+          "#vinyl"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "the tape remembers everything",
+        "hook_strategy": "unusual",
+        "length_bucket": "long",
+        "length_s": 20.8,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "sS432VW1xf",
+        "opening_motif": "american flag",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "flag",
+          "woman"
+        ],
+        "scenes": 7,
+        "song_motif": "Video Games",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "studio",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 89.0,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dgk35q3s54i/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525050",
-    "sha256": "e55f0bf0956f038993398da46b47f7519abbf24a9ff5d1fd49aeade646aa7684",
-    "at": "2026-12-05T18:00:12.787632+00:00",
-    "issue_number": 190,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b1451321a20cc26de86d45b",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
