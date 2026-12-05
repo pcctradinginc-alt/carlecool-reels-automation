@@ -2104,6 +2104,31 @@
       "hook_line": "headphones on, city off",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-05T17:56:15+00:00",
+      "kind": "daily",
+      "run_id": 47544709559,
+      "track_id": "2437525050",
+      "video_ids": [
+        "RbKzTZs4zg",
+        "0noZ9EcY2Q",
+        "pl-castaoca_000158",
+        "urEkq8g1f3",
+        "sS432VW1xf",
+        "w1YUHX62Qd",
+        "iYPyDjkeQV",
+        "zuA5gyR3L1"
+      ],
+      "sha256": "e55f0bf0956f038993398da46b47f7519abbf24a9ff5d1fd49aeade646aa7684",
+      "style": "lana",
+      "theme": "studio",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "unusual",
+      "hook_line": "the tape remembers everything",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
