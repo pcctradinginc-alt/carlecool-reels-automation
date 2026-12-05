@@ -8124,6 +8124,137 @@
      "quality": 0.5301
     }
    ]
+  },
+  {
+   "at": "2026-12-05T19:05:58+00:00",
+   "run_id": 47548206871,
+   "song": "carl e cool - ducktales (da da da ddd)",
+   "sha256": "afd9318c4d0bb519d1f13dd051cfb6ca12298822713da80ae9129bc4bce39b55",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Orange County Archives (archive.org, public domain)"
+   ],
+   "clips": [
+    {
+     "id": "RbKzTZs4zg",
+     "provider": "coverr",
+     "title": "Record player",
+     "page": "https://coverr.co/videos/record-player-rbkztzs4zg",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "vinyl record",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5372
+    },
+    {
+     "id": "Hb9abJCVol",
+     "provider": "coverr",
+     "title": "Hands opening a record player",
+     "page": "https://coverr.co/videos/hands-opening-a-record-player-hb9abjcvol",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "turntable",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.408
+    },
+    {
+     "id": "urEkq8g1f3",
+     "provider": "coverr",
+     "title": "A woman driving a retro car in the rain",
+     "page": "https://coverr.co/videos/a-woman-driving-a-retro-car-in-the-rain-urekq8g1f3",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "synthesizer",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5076
+    },
+    {
+     "id": "pl-castaoca_000158",
+     "provider": "prelinger",
+     "title": "Clark Family Home Movies Dan and Jeff fishing at Yosemite",
+     "page": "https://archive.org/details/castaoca_000158",
+     "creator": "Orange County Archives (public domain)",
+     "licence": "Public domain (Orange County Archives)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-05",
+     "motif": "vintage americana",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4803
+    },
+    {
+     "id": "sS432VW1xf",
+     "provider": "coverr",
+     "title": "RV park and gas station",
+     "page": "https://coverr.co/videos/rv-park-and-gas-station",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "american flag",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.54
+    },
+    {
+     "id": "2Fq1pFdPP8",
+     "provider": "coverr",
+     "title": "Photographer in mountains",
+     "page": "https://coverr.co/videos/photographer-in-mountains-2fq1pfdpp8",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "cassette",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5625
+    },
+    {
+     "id": "OZfZXy4k4x",
+     "provider": "coverr",
+     "title": "Ripped USA flag",
+     "page": "https://coverr.co/videos/ripped-usa-flag-ozfzxy4k4x",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "american flag",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4139
+    },
+    {
+     "id": "M8tBeymSdj",
+     "provider": "coverr",
+     "title": "Young Woman on a Pleasant Morning Run at the Waterfront",
+     "page": "https://coverr.co/videos/seaside-morning-run",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "woman headphones",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4222
+    }
+   ]
   }
  ]
 }
