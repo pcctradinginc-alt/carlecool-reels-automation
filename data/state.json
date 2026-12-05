@@ -2500,20 +2500,91 @@
         "trend_mode": "shadow",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525053",
+      "at": "2026-12-05T06:18:50.100323+00:00",
+      "video_ids": [
+        "wm-da24b2cd8b4f",
+        "PZliPz6auZ",
+        "fwwKKUlRGF",
+        "hV3xjiORHB",
+        "MQEdAArl5c",
+        "0VypHWhwSY",
+        "phRDH4Nsiv",
+        "9RRnzBcluw"
+      ],
+      "sha256": "54fdf767823d8ed13bdb0de1968139acb85b61bfd36996640ac06d3e0032cc4a",
+      "approval_issue": 186,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b13accdfd6a17c67fc4c676",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 123.0,
+        "coherence": 0.4413,
+        "critic": {
+          "aesthetic": [
+            "the same clip twice in a row",
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.625,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "start",
+        "excerpt_start": 1.23,
+        "first_shot_s": 0.88,
+        "hashtags": [
+          "#carlecool",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental"
+        ],
+        "hook_at": 0.0,
+        "hook_batch": "47461037597",
+        "hook_line": "pov: 2 am, one more take",
+        "hook_mode": "test",
+        "hook_strategy": "emotion",
+        "human_moment": null,
+        "length_bucket": "short",
+        "length_s": 15.6,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "fwwKKUlRGF",
+        "opening_motif": "night drive",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 4
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 6,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": true,
+        "theme": "studio",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "shadow",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525053",
-    "sha256": "54fdf767823d8ed13bdb0de1968139acb85b61bfd36996640ac06d3e0032cc4a",
-    "at": "2026-12-05T06:18:50.100323+00:00",
-    "issue_number": 186,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b13accdfd6a17c67fc4c676",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
