@@ -18670,6 +18670,72 @@
    "theme": "minimal",
    "title": "Sailing between islands",
    "width": 1920
+  },
+  "kClC0C5BbS": {
+   "added": "2026-12-05T03:40:27+00:00",
+   "checked_at": "2026-12-05T03:40:27+00:00",
+   "director": "lana",
+   "dna": {
+    "blockiness": 1.016,
+    "camera_direction": -108.6,
+    "camera_motion": 1.363,
+    "contrast": 0.316,
+    "edge_in": {
+     "embedding": "HKdany0tqawxn4WoOSrxKG4m66janXep1iXdokApOyskLu8cgKsVKlwk4KZkJB4UqyRULHmZh5VxK2EkuiYpLBartCnjKDgmVyVkJSIh9qR9JxWjhqZ3KeEoAaS9JhGX9SgMHj6h7CaPJ7Gm16m0n2SpzxAJICMrFK2ApVYqAaOioFwk2SILqIAnDiZArYoPoCrBI30lLi4cKvUnkRnLpdgnLRi2JX8lWCMVKakUcCzXKAKirBgWKN4m9ZmvKEMWjSUNF1iuECedJWUZQKI7KAQo8KKEI5qrpyEUIJGoxxvKrL4oXBnQLIqlI5rXplYr8ClrnZQoGaJlDsIrN6xKo2KpthrPnzsli6adJ0ssCzBVJryntKsgGjgYVSZkpU8k0B6SqX2qHaiCHfAnWKEbJ0s2SaqJojIhrCKTpZ6VxCVtF9OrNCHeICgnDC0PJk6pNam8oLEodSZAp5IpGxwGIecjuyTtJzwiXaLcJFygIyc4o/4k4yx5rIQiOShdJ3AoWqoQqEqkSKqxHQ+plagTpTGpmCotJ1Sl6aUDIGQma6iNIoElYaQonBmrLqnkLE4eWinSpXIeMC8fJmcjNaCJql8siCEBno+YJqOxITgoSiECqHqcnieJIzmn9SR0pMedbSnvsPykOymMm68j96a6LTKpdadPsH0YdCFBrQGltCcYLMkGUyIomFmqLajUG6ajB6wBKBgh8BgfIHie762+JjgozyCKpKCsEagGKAKptatIJ0QhEyqhom4oa6QNKT8ov6U6JRWnRiO4JBWoVh44JeQj9idqqK8rOq1yosegvapDqj+myZhSthWezB7MJUMhgCEKJJsoMCz6IuwjU5IoK20k4STnnLCnXStjqS4fl6lDHBSocyqupPCnuCveHQiqxSnopJSljKBcJpSo+iU7qcylhCSlnTkoMy35KCmdxSg8ntyjDKwnIOqlGyOxJSInV6B1kyoiKhnIFmko4CeOjpeuQSglKaiaDiTPqWmn1yShIsIYPhYCqwOlCye1oFipXyM1LnqqzCZGJj+cWZ3KJlqnuye0KdEnw6ZZKYokfCmELEIiaChAqQCaySdwkCIrzqSDJo6lhpe9paSfLqN/nT2hGKkYK4AgU6EUIsWS2qlWKQyp1KU1rhqUJ6W7HyYtuqGfIrqrfZx0qJkoDCQGISYo5CnPrH6nuBwsoaWsTB+boFeaLipOGjaosxGIpcyqAihEoeUlmCmyFA4pfyJXIO0i/iXTId6nHanjJh4hsilNEz0QKKwHKm+gL6noJtShZi6HpdmmPCkLKtOn1KhvrMymuiUrLMgqPCSUmBUhdi3Kk0YmChCOpbqKPpvzF86jr6XJJEOsw6VAJmOp+ZyFow==",
+     "lab": [
+      39.89,
+      8.18,
+      5.06
+     ],
+     "luma": 0.3753250539302826
+    },
+    "edge_out": {
+     "embedding": "mB9+KIIvi6enpsSs+Sf3KQEl6qjjqIKmQCc1IbsgGibMJyen+qyGJj4lzZ2VIuejB6guIkmmMaRRKlQiHC1TLOms/y1aKmUoQ6PMJt0p4ZwjKNKnuausIVsrtal1KjEkVixtKE0iiyiAHVijGShVpLergSwnK10qe7AJoNglqZiVp/goax90LOcraSSRrBuiIiyWI6KZ/S0uKzYrnqhopu0lkCQbJZgoJCQmKMWg/ypXKCOnvB2EGVkmWajBJXCoDKVmlYWrCCtUKT0m1hJKKFwlSp27Jw6pl6XOpIYFeiDDqosl1R/AJdWpkyg1pk0rRSjVJJwmvRIXJ3EpOag5IAmeTiT5qcWde6UwJnIqtCdkmXmoQ6qXJtmnfh+Ro+wo4qQxrKqqzaqOKc4hU6iRJ6M1VagHqWqVeSPHpg4qyJYvJRWsEyILJKErEC/0KNclKiXapwsnRSgfKvUnpaZkpzkhqKXMq7iZE6Iko5Kl/JvtqJ4hoy5npekimCseIC0h+akoqfcbWKr0JsGkbaeuHZOpKjD1pweiIKmXIVMoRqp0G6MrGRLaIjOsQKzILMwZ1Ck6peASqChtJI4jvx/vqO0qwaScIwScHaiyoJ0kxJpop2OY4xyWIUqmJIp2Hfifni1qrTIcio8UH06hsg4/Lj8iPCasqbGoAR6RrMybeJwxKoymWa1EqBqagazKKDgY56kSKXMgc6IwE2WmaK38JiAfASiCpVunBKG5JPKokqDCLOuo4CYymTYoVqavKHoiF6QpJ32okxjjJh6osaRmnjCZiqRVoDwrwKwDI8em2KqJqGGmJayqtaYm5ylyJ9AsKipVouIpaR8jGAcikqNxKxEjMyriISOm8ygPpnub5hnDp82kaisdqHyi7yw4KrKlbCq6pSqpfiAbHT+asyB5nNepgh3NDVYp/iqoJUqQMiKGqaOomKpAKEOiJiZwJISbaiXiJqMmryIaI3spHCwOIxKvLyiCKSysvyWbo26nECzppewlHiASpa0eVyiZm6Gk0CNaMC6m/CqCIyAifKQjpO2gjyXBKpwiSqzGJPmVMSZtK0wkMihDqJKgMaqVi/8tlhxkHSSfMyTfq6Egyqc2oPiiKqlaKVsbl6bxnWshLaUqK3enpah+rMAjfiStFXws155DqOqkt57SEi8raygNkown3SKSnNiqvqa2omWq/pihouOiCiwTI2qo56nZIHyrHyQtpc8o1iRzoH0pOigEI5klcykPIVkcfazxJjulFicrDEIkwaw7JQqYKat0KDKnFS4vpiCklCQoITyqxqzdrJGhLCrqLusmpqYwIWogEy6/JzUpFiNYKFImzh2YoFqqSKslHW+n4STBJFqoiKd4kg==",
+     "lab": [
+      42.13,
+      1.3,
+      1.69
+     ],
+     "luma": 0.39330580830574036
+    },
+    "embedding": "hKdhKxUvIq36pVGrKijqKcUlbalqp86p7yVmnQEmEStWKxigjqrJK4YjxaRuJ+6XrqS7KJykRB3xKNkjlimELF6tcyxbKVgo6Jt0IColB6MTJ82n26tVKJUoKai4KaQhHSxJIPyEpCkTItWlX5XbpSOpIShbJEwrwa9epuklxxXhp9cmEZ9rKT8qKg5vrWWRTStVHlIgYS/yK+gpWaako7oiNh0NIkcolSKCKTekYCt0Kiqhlo3pJCwodab5JLOhsBkXm12sHyjwJ6Mf4KE1J4knRaJ/IsishpkGl36g1JR2qkAlWw0eJ6yp7h9dpp0tKCt6m98plR8hpEYsS6lCmwimBCDlpNEdk6cfJpUrdy2lJKyliKo6JPSkAiBSnD4m4xuwqfCptKLDKA4iU6JcIiM2aaktqAOgSyODp94ohBpSIeqq0h8kIJMppy1hJEyKjCJGqG8psCcuIYQrdaUsJ2GiaiGmE0uh0BFNor+glCQ2p8QmAC78qWEdpyqiIBAk3Ks3qesQQKp+H2qozaYRo22slC5RpLOjzanCmmIodKaxI+EmIaPjJdirCKq3LY4cryiNpN8c9SuMJtIjjpHGqicsExxnJTshX6a1EVcmAo2AqQkgFiUxJSSoLicSnQmQNCu3r2ekWx9cH/+cCqAfLvSfc6V9rEanWqRvrUyh0hqiKG6kOKatpcCmHKyBKeyl1KkcKbOVEhqwI9ylea7gH0ocNhqdo6un2J/EIfKoPqUsLFOjZigomH0mUKS8Jn8lJxmZI1SjhhmdJjKo/ZiFHSsfthtqogkra62KpYOkeqwsq8aoMKottgckLikIIg8pNCUWJVcq/iVRGE8ZYqgzK10oERyCnA6pjCmUpqag+6TqpOecqSySqDWoGS1PKLOopygmpSKqzhzCICafQCQ/paakSKBIoc8qEyzKKOuOICfQpUKkgqmMJU2owZbLILUfEB0fJX4dg6ReGKAo5ih0JUqvwCWPKW+mZxp9qLCmsCwgpA8UuBAYp0ggWye+nEqnECRfMP+oOihUJdCg8JkboAakqydnK+4ku6uPJRse0yjoKUMkVyYUpooOJqb1nAAtkJmeIYCZnCA9qaYW8KenoVCheKuTKeofu6a7H/8hQag3Kf+oKqglriucWKXzJSkrIZ9spgeoBqUYHbYsYymAE0olvyiDqDypKBhrpk2sPR2hoOyiMStOIcem+aXGmAOoNiifowMm1ChDHMMo3ibYJdwi9iYFnQKn3akQKb2fVSjVpX8lcazHKf+Z0KlPKLenZy70paCkECWSKfWnnKxWrPukESkJL1wh8pghI/MeSy6CJn4pWSKQHRYlWSAencqeoKriifOouKW0J5yqUpyloQ==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     42.62,
+     3.19,
+     2.63
+    ],
+    "luma": 0.3991,
+    "motion": 20.9297,
+    "noise": 7.663,
+    "quality": 0.47,
+    "ref_score": 0.3276,
+    "samples": 15,
+    "sharpness": 1460.9027,
+    "shot_size": "medium",
+    "subject_motion": 2.804,
+    "subject_x": 0.454,
+    "subject_y": 0.509,
+    "version": 2,
+    "warmth": 1.99,
+    "width": 1920
+   },
+   "height": 2160,
+   "id": "kClC0C5BbS",
+   "last_used": "2026-12-05T03:40:27+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/hands-leafing-through-vinyl-disc-cases-kclc0c5bbs",
+   "query": "turntable",
+   "runs": [
+    "47474288816"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "theme": "studio",
+   "title": "Hands leafing through vinyl disc cases",
+   "width": 3840
   }
  }
 }
