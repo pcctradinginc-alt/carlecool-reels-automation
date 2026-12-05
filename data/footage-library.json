@@ -727,17 +727,21 @@
    },
    "height": 2160,
    "id": "2Fq1pFdPP8",
-   "last_used": "2026-11-28T11:56:51+00:00",
+   "last_used": "2026-12-05T18:57:10+00:00",
    "page_url": "https://coverr.co/videos/photographer-in-mountains-2fq1pfdpp8",
    "query": "cassette",
    "runs": [
-    "46140265382"
+    "46140265382",
+    "47548206871"
    ],
    "seconds": 8.0,
    "source": "coverr",
    "theme": "studio",
    "title": "Photographer in mountains",
-   "width": 3840
+   "width": 3840,
+   "checked_at": "2026-12-05T18:57:10+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license"
   },
   "2ShBQXOjRg": {
    "added": "2026-11-30T22:02:48+00:00",
@@ -3321,17 +3325,21 @@
    },
    "height": 2160,
    "id": "Hb9abJCVol",
-   "last_used": "2026-11-28T11:56:34+00:00",
+   "last_used": "2026-12-05T18:57:01+00:00",
    "page_url": "https://coverr.co/videos/hands-opening-a-record-player-hb9abjcvol",
    "query": "turntable",
    "runs": [
-    "46140265382"
+    "46140265382",
+    "47548206871"
    ],
    "seconds": 8.0,
    "source": "coverr",
    "theme": "studio",
    "title": "Hands opening a record player",
-   "width": 3840
+   "width": 3840,
+   "checked_at": "2026-12-05T18:57:01+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license"
   },
   "Hg3gJPCgUQ": {
    "added": "2026-12-01T10:52:11+00:00",
@@ -4510,8 +4518,30 @@
    "added": "2026-11-27T20:18:37+00:00",
    "director": "lana",
    "dna": {
+    "blockiness": 0.909,
+    "camera_direction": 20.3,
+    "camera_motion": 0.064,
     "contrast": 0.5389,
+    "edge_in": {
+     "embedding": "NaOmKJkmnRTPrB8l9io4KOocpSVsIPycOKqaqMoUNph8rGassaakI4gkzZeupVQlW60lq02pdaPUnq0sAazEJemouSoCJH2nvKh9JYYnDixPI2mqoyxUHhoo76l3LFkrHyDIojaZZCl1q6en/6y9Je2soR8eqMwn1rHOqeClRSZ8q5Ql7JJmnCWchqgOpmgd1ifOpU4pRi0JLDAs/aRTImSoI6EJpkoqzSVIoXSoUieILd8mGSSYqa2glqfIqQkmqRzgqQcrh6PXqKctiZ71I9cfOyN6MECiiqmjqGeqSyWZpngXlCWWKsmeryRcqEisTiXJpm0hOShRoJkjuCgKJSCosB7/FQQeEq33EZUphy7XpxAdtJ/nI20kQogwoiYjXqAvqAYmNqy0nKwg06BSI7I0Wii3qCslCh4upt8jJiU+Khkl+6CHpy+jeSTJJmSihphdoMqivqRaJDgmn5d2KT8kRySQLBeL5qrkHIeo+qIcrVmZDSHaHBAg9R5eomYkWqLPqHePgSRWqXIZeKT6nrGhpivLqaGjDSkQlNqbOSCYo56miCTTrCUVfigaIgqdByyirEGlI6u9KNep0ZQLHAYgc6IUI/yZAqVOmGQvG5zCndcnSyshqv+szyCuotCk2CWWKi0m/6d4J6OgOaYzLCkqlSjqJJ4luaEPpjCoJSm3q8klsaKdLfWhoaYXLomsTyW2Hmon8qQIK+qsSCkZHFwqASyAqaAkyxqTqGKf9RmdKEqmeaGslOIg56bCp8Yb7CVfqkgq2KAOqeektByipLmnnh5jI9QoGKyIi0sgpCWYIxepg6+5tHwnxyY1JXei0CzgJssoR6s+qtgkT6NQJH2k+SuTqPWnILF3KYWfyR74qumoyyYlIwAo/Zp4JiumEahqoX+sAyloJgamMydLnXil1alCK5gmYi9UK/Eldh3qH6gn9aieKBejsCi9ITGbKaahIpikOiZgqeYhKyhFI6wdvCXnJiiqoah2LEwdkipPqb8plZ3GqMMo3SV0JaIkfJ6pLmciNyo+o2+ptajoqc+giic2poksM5yzJwAofSYOnEIWKSp4IZ4kYJ/lGoAl/p+IJfQfhqLGq9AsCJwbDJOrmyRuLK8m0CUUK+MqgKedpAsckZ2+rWugJppIqwGssyhtrPApA6Wkqtwuh6U9pZAr85jpKh6qOKscrSCtnqSApZ6jXizOKtagrqT0KD8iLScXpHoiZSZaqHEtoCZBJwWmhKYQqMwlCaSjnHqnmSEQqtCiOanVrn4oGKUohzGoQxhzqFmRDCM7LeYbJKgAreWs/6iyLzqhJ6tnnmelyC3MozAmYZ3boA8qFp2DLZKskBh9Ji+stCn3JGkp/aREqg==",
+     "lab": [
+      55.34,
+      -0.94,
+      -1.35
+     ],
+     "luma": 0.5226849317550659
+    },
+    "edge_out": {
+     "embedding": "ZiZSKQ4lGKVOrR4mbiyzJs0hNSiyIZ0fYqlcpt6kAyLFrX6paKH3JdgmsKXpplIo46skqi2pdaY4nuMs1qjTJOapGiyCIGCo6KrHodkl6Sx4JwGqaywsJggf8qnyLGcsACEnpeEYESjNqsCpX62aI1urlSjFpoUoMrL9pwypTyWVqg8kEKRIJQYgCqjIqOYlTBpynnkm2Sh5Kpcrf6ZPIOeo5KKCpkUosSbMovyqGiU3LSKUIyS9pgCZGKrXqLMliR2JqPsnhaD3qB4sAaR0KV2XsCE0Ly8kRad/n6ms1iKUqsuf6BnGJ2ac6x0doxubFRZ6pOmhyiQsppIQjCi2JhCouSgWlV+doa28FIwj7y2DqFccDpqHHb0n7JFgpvUkTh8yoJ8nZKuqHtYYW6eVIOo0NyScqEwo8CMWqGoOSCXNKecbhpvdpPyffCihJ2EicJkgoFGUQKjqJdwnliRvKe0VSaFNLDGjqqY5laCjjKXUrB+lOhjXIf0h1yBynP6UgqNGqnwecCJnpSMl+6jImDGlGi1WqjmljCmZogKaDSEFonynqCDarFihmCn/GBqgbSw/raykMqvDKLKpPKPyIgGhB6lRJcoewafgncMuyhSgnuIjZCsKqKmroCGopPOi9yaiK+gpsaYFkg4gPqRvLXkq0yZMj0kiXJrHqKGpeyPdqIgkFag4LXQb66FnLeWpiiTJmjImJahqKMWtfSgZHeAlHSr5qL8kTiFNqDwj1SBwKD+c0p/9IRSj1qaypjKcYClmqh0pUJCBqbgexh22qI+nbJFNHx4nRaAslGYXwiDyG1Knj7DwtLUlCygsJtIfaCzsJcAnKqaqqY8kcaQ3omyovyS+qfqjGbGdJH0RACHkqjiorBqyEdggox0cJPulb6gEFOKrlyfjIpCodya/nLCq+6rCK6UWrDCUKzgofaB+JH4o6qk7KEghHiguoEGkwKXCIiem1SEEqRWcgiPNHaQfLSjAJp6odaVbKYYhJi3Nq1wqT5plp0EdiSJdGNedZ6CaMDqM0Sj3nqenuqREqHEitSFjqUcqsZwvJsklmyb5HhggziU4GoQaViGCIaggCSM4FxMlEqWSrrgsNplCmJiqMCRALBMldyUIJkMs8Kdgp1cbB6GyrWOpkyTfqBKuXSjsrGsoRqFFqGwu9qGJpREsWKC3Kh6n2awiqzmtNqbSJpKgIC15KIugu6JzKuwkxSMYoKQktihRqKgtICiWGGanr5zOqO8j7aPwFVaoJ6GYq4+nQKisrBosaZ03pUmkU6cSqGOmQCZJLf8dX6SprWSsTaluMBmnYq00nnCcpi4YoQYpQZwboagoGCUyLDWo+xxcKuyqeStiIXEpNqlSqA==",
+     "lab": [
+      58.09,
+      -2.56,
+      -2.59
+     ],
+     "luma": 0.5473727583885193
+    },
     "embedding": "DR5cKqcng6RaraIjBivpJkUgNCTjH5Kc0qjvpx+jDhzwrQusKqcKJD8lFaRgp4EoBK1xqt+pmKM6nMIsK6rOJDOppyotI6Cl66c5nYwmLSz/IuirHSxBJBMlYqoqLXcrriP6oI4g7ChPq9ql+6zZJNergiYRpZ0o0bJuqeWn2iUIq50kq6NtJWchRKjup6cihCMzpj0oTiwbK5krMKSgIVOoMKGgppwo2CUUpR2p/SSiLUIg+RjrqeqaB6nXqAcmW5h6qRAqGKSKqPYsvZ10KC4YUSQMMJmfCKmnpHOsRCaAqMOaTZhvKFqawx1WpxWrLiB3pl2Y/SYJo4kgZifvJImnUSVoFIMgY62MGHYoVy4YqBkcFhz2IYskGhhZpLokkZUHpRAkyKuSH9oeeqTaG4o0ZieyqNMn9yMbpoAf6yStKgcfeJ15pDKhVSXYJ82foqLfnKeZPKNgJgwoFiQaKBMln5zPLSwOx6ohmpSl9aPorKqjoKDhILsetyAJFPQkGaTyqO8cciXaprIZKKgioXmlXyxxqiuf0yidoD6bRCLto1ymrh14rJmXnyjTIHqfKyxYrTimKKrgKCCpIhUxHjYhWaZlJbQaY6TGnbAvJCAro+Umeiudp4esFCThowKmriMcKpYmjqgyJGAiDqcpLBws4SWII1glGqHtp3Co6yXPqssl1agkLXSh86SGLsOqmibrDwAokKZiKXKthCrrFtYpkSutqWAlrx7wp4EgAZkQKDSkypyDGKsU+qa1pQieGintqoQqU6YjqvCiOBmfpTqo5Bt6Iu0oJqyVkU0jbiX2JBapZbCPtAgo5SfRJW4VYSy8JkAoE6k4qaoiGaOMHl6mXintpzalQbFVKL4XdxXLqnapfSSqGYwk3B4eJWmlD6k+nKWs7CjiJGGmnybmHAamAqtaLHkkgTBHLAcp6pq9H8clV6mRJtKcNCjllh2cSKU3JC2mBCYRqSGfTCg4Hb0kzib1KKOoB6X3KmAfiyrSqQcqKJ9dqLUmZCZOJLgjfqTgLwCXHSlhoxCpoqfGqFYYPSQrqPErMZ+VKI8osibQmlAgkyf4GrUkSAQKIaMkj5+4IFEiuaEPrRAt6J3SHJ2rcCRaLA0kfyU+KcQrp6XGpWAcraHTrY6lSCNkqVGsXijjrNMp3KGCqs8uPqbPo0QsTqGsKmendKzTqyStX6VjHWKl6SwtKcOkFaSGKcoa8yTupA4lHylgqKktnyg9JJSnoaCtp1smtKb8nK+njp1Eq0Om9ag6rrUqf6JvonSmjaKLqMOjVifaLTUex6UFrQOtsqkAMC6kZaypoNSkaS4RogUo2Jz3omgpoCFKLZepGR2eKDerGCrJJawpraYlqg==",
+    "hdr": false,
     "height": 1080,
     "lab": [
      57.44,
@@ -4520,27 +4550,36 @@
     ],
     "luma": 0.5419,
     "motion": 14.1044,
+    "noise": 7.035,
     "quality": 0.4139,
     "ref_score": 0.5578,
     "samples": 11,
     "sharpness": 993.1131,
     "shot_size": "medium",
+    "subject_motion": 1.543,
+    "subject_x": 0.618,
+    "subject_y": 0.589,
+    "version": 2,
     "warmth": -2.94,
     "width": 1920
    },
-   "height": 1080,
+   "height": 0,
    "id": "OZfZXy4k4x",
-   "last_used": "2026-11-27T20:18:37+00:00",
+   "last_used": "2026-12-05T18:57:16+00:00",
    "page_url": "https://coverr.co/videos/ripped-usa-flag-ozfzxy4k4x",
    "query": "american flag",
    "runs": [
-    "46062134646"
+    "46062134646",
+    "47548206871"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "hamptons",
+   "theme": "studio",
    "title": "Ripped USA flag",
-   "width": 1920
+   "width": 0,
+   "checked_at": "2026-12-05T18:57:16+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license"
   },
   "ObawmzmnXB": {
    "added": "2026-11-28T08:11:07+00:00",
@@ -5168,19 +5207,20 @@
    },
    "height": 1080,
    "id": "RbKzTZs4zg",
-   "last_used": "2026-12-05T17:49:32+00:00",
+   "last_used": "2026-12-05T18:57:01+00:00",
    "page_url": "https://coverr.co/videos/record-player-rbkztzs4zg",
    "query": "vinyl record",
    "runs": [
     "46140265382",
-    "47544709559"
+    "47544709559",
+    "47548206871"
    ],
    "seconds": 8.0,
    "source": "coverr",
    "theme": "studio",
    "title": "Record player",
    "width": 1920,
-   "checked_at": "2026-12-05T17:49:32+00:00",
+   "checked_at": "2026-12-05T18:57:01+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license"
   },
@@ -10705,7 +10745,7 @@
    },
    "height": 0,
    "id": "pl-castaoca_000158",
-   "last_used": "2026-12-05T17:48:20+00:00",
+   "last_used": "2026-12-05T18:56:00+00:00",
    "licence": "Public domain (Orange County Archives)",
    "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://archive.org/details/castaoca_000158",
@@ -11783,7 +11823,7 @@
    },
    "height": 0,
    "id": "sS432VW1xf",
-   "last_used": "2026-12-05T17:48:20+00:00",
+   "last_used": "2026-12-05T18:55:58+00:00",
    "page_url": "https://coverr.co/videos/rv-park-and-gas-station",
    "query": "american flag",
    "runs": [
@@ -12039,7 +12079,7 @@
    },
    "height": 1080,
    "id": "urEkq8g1f3",
-   "last_used": "2026-12-05T17:49:50+00:00",
+   "last_used": "2026-12-05T18:55:59+00:00",
    "page_url": "https://coverr.co/videos/a-woman-driving-a-retro-car-in-the-rain-urekq8g1f3",
    "query": "synthesizer",
    "runs": [
@@ -19322,6 +19362,72 @@
    "source": "coverr",
    "theme": "gilded",
    "title": "Two Women Enjoying their Evening by the Glamorous Pool",
+   "width": 0
+  },
+  "M8tBeymSdj": {
+   "added": "2026-12-05T18:57:23+00:00",
+   "checked_at": "2026-12-05T18:57:23+00:00",
+   "director": "lana",
+   "dna": {
+    "blockiness": 0.972,
+    "camera_direction": 128.4,
+    "camera_motion": 0.847,
+    "contrast": 0.3932,
+    "edge_in": {
+     "embedding": "uSV2MI8w7qiaqairTaUzKMMhOqh9pSaiZSNfISOqcSdipFSoUZvYq4mnZCBZGukeWaNaItOpSyKhJNUkLJxQJamoISrynLUhi6dzLKkmzZz9D+6naSnUpxOkpSQ1K2MoXylDnguluIZTpuAmlq12KIIbDSVVpMYm3q1RHXql1qg8pMadCB1bL04ngazqqlOgARwcnnSj/CqiJN0omKTcnlUca6k2J/gouaUDKDKWPSTYJIqpmxT5pEeqZx+jJCokESIxHOWmxaIkKK2o+xxKoeAsaphzKNKw2if7o42rP6hanvgiSyMQKMKguKXYnN4rIqk5pBUp0iJEHg6ZoqPnGUgmRaipoKulIaZoKnMa7iEEHbenexyBHnMcM6M8JWoqRSV+KwGnjqjsIpCp2pyuoJQ0t6ERlcYgYCbOJ3McH4U4LYIkCyoOKSsdMCzCKRMtLKQaHsyQDyFWlj4mmKgXLpUn2iYRKqahWynjqoapKigKpaClxy2BnYGoXp9oqSstnKU+p4efp6TfGgUhZyGtBLGlzCdfKvMhiSjRqAsml6N7JHMlHaPMpC6nryQZLSYn5CoMqtymnS1/KlkfR5zqJZQtE6RJINInN6THnUsxHalUnKkl4isVJYepc6OyoQ0l/SZ9qv0qzSR9KFaiXY5QsGAiJCEJpg0fdijrqgwpq6nqqc6pU7D/pRknTiAYKYemkCd3LF0jW5JoKGyijzCyqIuWsSVHpFusmyVLqriksC2hJ1StoCJPLLoekqCDn5chYyKNJcMjWai1KkalAJ72nIqeAqjcJqEouLLgo4ikKaDLqpapAK+YtMCjhqR9G1+qcClpGdYpeq57pG+pzCg0JvwgmaGKKGMsQ6hWHC2ooZ4brHQnLSITJsGnByqVJpirz6JJoecdbScwnWooQSOmKVklIawZKBQny65LKhSkYyg5INCfpanOJ0ic2hyfoA0kZqQnqLEo0aRdpqiZWSYkJBOrJCp6Ix4gL6iBJ6+pFigfH+Yj8ZnFGbwkLCsYq6Wo8Kb0LcQsJ5yWnZcdYSJjqfwoJB9srqopdaqNJF2ceCUfKLocM6n/ofgkvaoQJyimWhC+JAUew6PHKRgjaCOepLmsTCMXJDUoXyQUKzMkCKZvKFGiUB8bqwijeB+vDT4wJpyRpF0glav2p6YrzilCIKqVJqSfJtGhR6fTp32mKytVpB8YNCtYp/mb5ChPIwsUYycQHDglBphUIB0sfq4jLTSeV6joqiQbFac9JgaojabZpiSYvaguJ68keSQCoRWpCZ/4pCihNCN+Kl8d2KwWjUOsi6eyL+GJliauH9qfxCrXJWGepKLXJGahSCTiJRqupa13JSElSiohptymmqFPHg==",
+     "lab": [
+      45.98,
+      2.51,
+      3.72
+     ],
+     "luma": 0.4299866259098053
+    },
+    "edge_out": {
+     "embedding": "2ikhMAYvgaw1q22roxaeKNcbYZ2NqAEm/B0XJTWcniBDqPKds52MrP6p6Zk1oq2gzKT6FN6mniODIrInE6QUoCCojCluJR6cAqvdKj8qqyczpjKosy2SoRUMHiZ0KmEkAynhpd8i9CN/qBwiULDtoUKcMijuI1Yq77AJJQKkm6j3pDokNiXmKE+TsKtMqlycdqRGqDEkvSmJnwIqMJ0UqYUYsKknJDopNqI1KrqcCir9Jo6sNRRtIAiooRm1oJQqQyNmJCGqC5XDHV+pvBZbqBom05zKJouwUyQBpRSt8Z2hCrwmEaFpojGhrSXansocG6eRpt0oEiLPmJ2kSKZoIcArJCCroGinWKTrJxMgx6UsmXicLCljkQ4gNqAbIXYqlI6zKJ+gBK17IeqqvKZrpFE0wKI5ltQnJqHyKLqfDSScKgkXGxgAKq8iwByfpPIqfKcTpLIlzZZBnM0Lx6dZMGIYrh6xKJ6lciVRqzyoFiLYIoqiTi/YE2QVSyR/mDcrNaX9qWchQqX0pU0iARQKH3woTim2LHCEISZwoM2hZqBnJHsdhJo6qPWlDyW5KvsgTyi2qYmkSiRWJ/8lwqHzKEMs9ql6KWUq66lHEXQx/6gtppQo0ikfJtWm8Z1qnfyfQiZ3qiouIShdIeMh/qA+r+wn0Q8aqXei9yVNqlAeRKXNqVSsuLBXJkMqwaGnLIWndylQIR8ejihUJVqp9TBmGJCgLSiTFyqtLSqYq8ylaSzmH7itrSV5KoGYKqIcpMYpPaGNJH6X9KpPKlGpi6RJG8SaIKmOKsga87G+pz8c2aXUIg+qIKxStJ8cupbPIdqpSigmJSAswqropJuqmifHIb0mjaYdKc8ubaV3GdqhdaeNqukfHqQaKDyp4CspKP8LPRkAJDGkiypQIuqiaqEjKTYoS6mrJA0o57BHKqqpASnFpyKmsKYkKJMg3iRDJN2cIapNqR8m7KbBpQ+hHiSEKI2meCkKJK+l2wqUIvCpqiy0JpEqiJ/dGv0omixSqbuWm6I9MAsqmCLwpdSIZyUwIMso6xY9rf0p6KBIKqUccB9yJS6blaoXFd4o8aeNm38jRiYlGKQigJc2KiKoPqUKoc2qViaHj82e+Rx/LD8lyak8Jx4iXaadquihmieGpCYwPJ+Kps4lR6rhqTks2yq2pgakyaUFKd2kI6w4qCukZx6vmF+nISQJIOKqTx0OJfCl3CdsKAQj/hPVJlImMKv3LcCh7p3trBOm96ePJX2pv6WZpm2gfapCqUIkXia5Ie2sW6NLIZWgUirIKH0S5q29It6rIKoOKQgj+qWboQalgi1GJa8gjqWzKByk4BprnH+tFayooowoXCpRp9OaU6g/qA==",
+     "lab": [
+      44.53,
+      3.25,
+      1.79
+     ],
+     "luma": 0.41698527336120605
+    },
+    "embedding": "8iQkK4ktsarQp2qp46ZNJp0meKKHqAmlZiK+JeqmHCXIo5WnWqOirESlQaOwG32UyBksnGOpBJ5VJwYpkJN7EnGkmCihIZmi7aseLKsnmxl6pA+oFiycqMIe/iT2K14jNiVIokclVhmVqbIj0a6hKIwhVCfTnlIkK7BaJS+g06lQp2miUyiKLjggOaxKquQbKSPhp3aheSxMJsUm0KfYoAYfZapPKIYon6ClKYafUSWxKpisE6LQncGpBiJOH0gl/56DJZqr+KF7IpCoTiSFoUgqHCbiKAewaydrpTmoH6h4Dw4omiVqH/yiQSAcob4jW6eepgQrWCKgnpuYSqSDojAlHKfOIZqnNqhLKRoYliUcIe2pqR7lHtwfdqdNIC8q054kJwodzqpbJT+pKaSepjA1qKFKn4coNB/8KZ+eD5jxLcMkyyjUKiIihSGGKGEmLaD0oPskiB6AFUYntKelLOwivSY7LEydESl2prapXin0FbkeazBsI8WmTCXaqIUjzKRcpYqh/B6mon4lRhvNIGmqtCuRLYehviLnp3aY46NLKFCWNZ0KHfylcCkNLcQmjyjjqpCnECl4KRmcbx11JAcsu6anJ68niKEWoDExT6k/qU0nKynLJfWoNaHqoBMgQaNRqiUsBigXI72gKJ/YrowkxiAGp4on3SRLqiYomaj/qEyqkq/CoO8npYwFK1qlMh4eKZMlT6HpJoGlhTG0pHkD8SS7kPKrGSbSq2Gnui1JIvCr8yZxK+kghqIIo8UhlhWZHaUiQqk4KT+oE6X/mEYk96hOKDgkR7O7oICkU6V7qhGpcq4ztSQYECBOJr6i6ikXHWwr46z2pSeoLSisJCgnt6EnJngscqM1l7yiKRYdrXQgYCQjJGilCCoXKtqny54PJI6cCCrloIMc6xkYKK8ozqsRIy0oYq+wLECnEimDprimQqpgJfyaDRMpJK8VBqcnp/Umd6kLqJSkqSayIayfvirSJWKd/KVHJL+q+BzvIzYpL6BEGskjUSwlqCyoGKhKLt8qRSQRpGShKiEcpWwoSp1oryQpFqmhkwYgICarIaGaLasZp9ckHaWYKBghWx+8IhcjypxKKc+a8BhdpgarqSLzJtMjsx8AJ7qSUaFAJA+hkSQ8qqik0Se7pJYtmqQcox0isqtZqCMthiuami2W5KSIJrGgnahgpm2nBSkiqLim0yrlpJakYicdG2Mjfyu6J1EiDZOLJhAsGqzPLA+W1ab9quGkZKj7IR6r86alpAqZaqdjorUkDyUwGUWq+SGfoLOkYStdLAShd631pgCt76kNL5scTioHm+edmi30IkYjv6EhJN2fUQxLGjut1avTJPEmUSrDqLOm1aAMow==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     44.23,
+     3.09,
+     2.76
+    ],
+    "luma": 0.4136,
+    "motion": 23.1621,
+    "noise": 6.394,
+    "quality": 0.4222,
+    "ref_score": 0.387,
+    "samples": 15,
+    "sharpness": 843.5847,
+    "shot_size": "medium",
+    "subject_motion": 3.592,
+    "subject_x": 0.484,
+    "subject_y": 0.481,
+    "version": 2,
+    "warmth": 2.14,
+    "width": 1920
+   },
+   "height": 0,
+   "id": "M8tBeymSdj",
+   "last_used": "2026-12-05T18:57:23+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/seaside-morning-run",
+   "query": "woman headphones",
+   "runs": [
+    "47548206871"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "theme": "studio",
+   "title": "Young Woman on a Pleasant Morning Run at the Waterfront",
    "width": 0
   }
  }
