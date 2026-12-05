@@ -7877,6 +7877,122 @@
      "quality": 0.5832
     }
    ]
+  },
+  {
+   "at": "2026-12-05T16:48:21+00:00",
+   "run_id": 47542932703,
+   "song": "carl e cool - see clear",
+   "sha256": "67db620635b6fdc97195b256e25e0860fe5f6f5f4154f36a2bd4fcc619c7d329",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "LviCUH3V0W",
+     "provider": "coverr",
+     "title": "Silhouette of a girl dancing",
+     "page": "https://coverr.co/videos/silhouette-of-a-girl-dancing-lvicuh3v0w",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "pool night",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6047
+    },
+    {
+     "id": "E3OkwFTO3v",
+     "provider": "coverr",
+     "title": "Sneakers near a car",
+     "page": "https://coverr.co/videos/sneakers-near-a-car-e3okwfto3v",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "tunnel",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4637
+    },
+    {
+     "id": "cwzYWjOb3c",
+     "provider": "coverr",
+     "title": "Close-up shot of a car in the rain",
+     "page": "https://coverr.co/videos/close-up-shot-of-a-car-in-the-rain-cwzywjob3c",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "synthesizer",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4932
+    },
+    {
+     "id": "sXdpB9hLMZ",
+     "provider": "coverr",
+     "title": "Applying festive makeup",
+     "page": "https://coverr.co/videos/applying-festive-makeup-sxdpb9hlmz",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "pearls",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4315
+    },
+    {
+     "id": "i4sGF0Ugeq",
+     "provider": "coverr",
+     "title": "Slow-Mo of Athletic Woman Drinking from a Water Bottle",
+     "page": "https://coverr.co/videos/contemplative-woman-outdoors",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "woman piano night",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5743
+    },
+    {
+     "id": "crT0n3To5N",
+     "provider": "coverr",
+     "title": "Two Women Enjoying their Evening by the Glamorous Pool",
+     "page": "https://coverr.co/videos/two-women-enjoying-their-evening-by-the-glamorous-pool",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "women party",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3872
+    },
+    {
+     "id": "bKn7acpkgx",
+     "provider": "coverr",
+     "title": "Woman holding a dress up",
+     "page": "https://coverr.co/videos/woman-holding-a-dress-up-bkn7acpkgx",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-05",
+     "motif": "woman black dress",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5731
+    }
+   ]
   }
  ]
 }
