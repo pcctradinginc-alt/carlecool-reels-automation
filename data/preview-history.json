@@ -2129,6 +2129,29 @@
       "hook_line": "the tape remembers everything",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-05T19:05:56+00:00",
+      "kind": "daily",
+      "run_id": 47548206871,
+      "track_id": "2437525050",
+      "video_ids": [
+        "RbKzTZs4zg",
+        "Hb9abJCVol",
+        "urEkq8g1f3",
+        "pl-castaoca_000158",
+        "sS432VW1xf",
+        "2Fq1pFdPP8",
+        "OZfZXy4k4x",
+        "M8tBeymSdj"
+      ],
+      "sha256": "afd9318c4d0bb519d1f13dd051cfb6ca12298822713da80ae9129bc4bce39b55",
+      "style": "lana",
+      "theme": "studio",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
