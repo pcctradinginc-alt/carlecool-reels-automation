@@ -1445,6 +1445,57 @@
    "pipeline": "cinematic",
    "critic": 0.747,
    "coherence": 0.4334
+  },
+  {
+   "issue": 188,
+   "decision": "discarded",
+   "video_ids": [
+    "HWWW4ekCVQ",
+    "ZLPv55zXTd",
+    "PpVgDz3VMM",
+    "EkqQNpff93",
+    "Cv0V0BEl04",
+    "CKBym88FeP"
+   ],
+   "motifs": [
+    "brooklyn",
+    "dj mixer",
+    "night drive",
+    "rearview mirror",
+    "skyline night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "drive",
+   "opening_clip": "PpVgDz3VMM",
+   "pipeline": "cinematic",
+   "critic": 0.723,
+   "coherence": 0.3733
+  },
+  {
+   "issue": 189,
+   "decision": "discarded",
+   "video_ids": [
+    "E3OkwFTO3v",
+    "cwzYWjOb3c",
+    "i4sGF0Ugeq",
+    "crT0n3To5N",
+    "bKn7acpkgx"
+   ],
+   "motifs": [
+    "synthesizer",
+    "tunnel",
+    "woman black dress",
+    "woman piano night",
+    "women party"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "gilded",
+   "opening_clip": "i4sGF0Ugeq",
+   "pipeline": "cinematic",
+   "critic": 0.741,
+   "coherence": 0.4165
   }
  ]
 }
