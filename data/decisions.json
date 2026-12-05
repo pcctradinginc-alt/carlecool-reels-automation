@@ -1397,6 +1397,54 @@
    "pipeline": "cinematic",
    "critic": 0.745,
    "coherence": 0.4275
+  },
+  {
+   "issue": 186,
+   "decision": "published",
+   "video_ids": [
+    "fwwKKUlRGF",
+    "MQEdAArl5c",
+    "phRDH4Nsiv",
+    "9RRnzBcluw"
+   ],
+   "motifs": [
+    "night drive",
+    "piano",
+    "synthesizer",
+    "woman piano night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "studio",
+   "opening_clip": "fwwKKUlRGF",
+   "pipeline": "cinematic",
+   "critic": 0.625,
+   "coherence": 0.4413
+  },
+  {
+   "issue": 187,
+   "decision": "published",
+   "video_ids": [
+    "PZliPz6auZ",
+    "fwwKKUlRGF",
+    "MQEdAArl5c",
+    "phRDH4Nsiv",
+    "9RRnzBcluw"
+   ],
+   "motifs": [
+    "mixing console",
+    "night drive",
+    "piano",
+    "synthesizer",
+    "woman piano night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "studio",
+   "opening_clip": "PZliPz6auZ",
+   "pipeline": "cinematic",
+   "critic": 0.747,
+   "coherence": 0.4334
   }
  ]
 }
