@@ -2057,6 +2057,29 @@
       "hook_line": "pov: 2 am, one more take",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-05T11:32:31+00:00",
+      "kind": "daily",
+      "run_id": 47513738554,
+      "track_id": "2437525056",
+      "video_ids": [
+        "HWWW4ekCVQ",
+        "ZLPv55zXTd",
+        "PpVgDz3VMM",
+        "EkqQNpff93",
+        "Cv0V0BEl04",
+        "CKBym88FeP"
+      ],
+      "sha256": "33431ffe1f4ee66a89d6db68d21de10a0ee95c2864e383b20ec65cf162058e1c",
+      "style": "night",
+      "theme": "drive",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "music",
+      "hook_line": "3 am and the road is ours",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
