@@ -80,6 +80,13 @@
    "verdict": "worse_than_previous",
    "previous": 178,
    "at": "2026-12-04T04:50:12+00:00"
+  },
+  {
+   "issue": 188,
+   "verdict": "worse_than_previous",
+   "previous": 187,
+   "at": "2026-12-05T11:57:19+00:00",
+   "variant": "B"
   }
  ],
  "trend_choices": [
