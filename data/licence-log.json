@@ -12213,6 +12213,167 @@
      "quality": 0.4249
     }
    ]
+  },
+  {
+   "at": "2026-12-06T23:10:59+00:00",
+   "run_id": 47707737136,
+   "song": "carl e cool - ducktales (da da da ddd)",
+   "sha256": "05b60eba55631ec0c8c93e8cf5e024520133602686cc65e06a563b17bccf8c00",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Kanenori, Video by xBriantcx, Video by AHAHase, Video by Marsel_beijing) · CrescentBeachProd / Wikimedia Commons (CC BY 4.0) · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "pt-5b7b68ee-7990-4edb-a8a5-b4a784b45c9f",
+     "provider": "peertube",
+     "title": "WYOMING & GRAND TETON NATIONAL PARK 1960s TRAVELOGUE  76344",
+     "page": "https://peertube.dngr.us/videos/watch/5b7b68ee-7990-4edb-a8a5-b4a784b45c9f",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-06",
+     "motif": "Wyoming",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5375
+    },
+    {
+     "id": "w1YUHX62Qd",
+     "provider": "coverr",
+     "title": "Woman watching the waves ",
+     "page": "https://coverr.co/videos/woman-watching-the-waves-w1yuhx62qd",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman horse",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5949
+    },
+    {
+     "id": "UE3Bz54g9k",
+     "provider": "coverr",
+     "title": "Train arriving",
+     "page": "https://coverr.co/videos/train-arriving-ue3bz54g9k",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "train platform",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.532
+    },
+    {
+     "id": "sUKkOAjAZv",
+     "provider": "coverr",
+     "title": "POV of holding a woman's hand",
+     "page": "https://coverr.co/videos/pov-of-holding-a-womans-hand-sukkoajazv",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman white dress",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4034
+    },
+    {
+     "id": "pxb-283431",
+     "provider": "pixabay",
+     "title": "night view, yamada's rice fields, rice farming, rice terraces, starry sky, milky way, reflection on the water surface, japan",
+     "page": "https://pixabay.com/videos/id-283431/",
+     "creator": "Kanenori",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "cowgirl drinking coffee on ranch porch",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5555
+    },
+    {
+     "id": "pxb-236256",
+     "provider": "pixabay",
+     "title": "coffee, cup, cafe, caffeine, colombia, drink, smell, breakfast, clock, hot, cappuccino, magazine, roast, beans, process",
+     "page": "https://pixabay.com/videos/id-236256/",
+     "creator": "xBriantcx",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "cowgirl drinking coffee on ranch porch",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4276
+    },
+    {
+     "id": "wm-d2bb6b7a6e22",
+     "provider": "wikimedia",
+     "title": "Hewlett House.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Hewlett_House.webm",
+     "creator": "CrescentBeachProd / Wikimedia Commons (CC BY 4.0)",
+     "licence": "CC BY 4.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0",
+     "used_at": "2026-12-06",
+     "motif": "beach house",
+     "used": false,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4823
+    },
+    {
+     "id": "pxb-58820",
+     "provider": "pixabay",
+     "title": "cows, cattle, pasture, agriculture, animal husbandry",
+     "page": "https://pixabay.com/videos/id-58820/",
+     "creator": "AHAHase",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "woman on horseback moving cattle across pasture",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4303
+    },
+    {
+     "id": "pxb-159066",
+     "provider": "pixabay",
+     "title": "young woman, boat, lake, mountains, water, morning, nature",
+     "page": "https://pixabay.com/videos/id-159066/",
+     "creator": "Marsel_beijing",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "woman leading horse from barn into morning light",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3976
+    },
+    {
+     "id": "t1lRGumUGA",
+     "provider": "coverr",
+     "title": "Woman leaving house with suitcase",
+     "page": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman horse",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7167
+    }
+   ]
   }
  ]
 }
