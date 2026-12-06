@@ -142,6 +142,7 @@ ALLOWABLE = ("war", "army", "navy", "air force", "marine", "military", "soldier"
 # Owner, 6 Dec: real persons unlocked for archive footage — a theme with "persons" in its
 # archive_allow may find films whose title names the Kennedys or the President.
 PERSON_ALLOW = ("kennedy", "jfk", "onassis", "president", "white house")
+# Owner, 6 Dec: theme "Kennedy & Onassis" (lana/dynasty) carries archive_allow ["persons"].
 
 
 # 30 Nov (test run 46482781801): "The Army of Occupation, 1918" got in — military words are
