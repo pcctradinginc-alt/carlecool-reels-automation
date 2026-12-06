@@ -2672,6 +2672,32 @@
       "hook_line": "we didn't know it was the best part",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T20:24:13+00:00",
+      "kind": "daily",
+      "run_id": 47691948395,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pt-011e1a81-2b15-4a90-8c3f-792df6378bc0",
+        "nara-33923",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1230125",
+        "pl-cahuca_000020",
+        "wm-265d30a43420",
+        "pxb-206294",
+        "pxb-240659",
+        "pxb-273298",
+        "Xp4ixP33yb"
+      ],
+      "sha256": "ed14a5617a435815e871900d1963f23f460d47b2c1f01124dce459aa6662e3f5",
+      "style": "lana",
+      "theme": "ranch",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "music",
+      "hook_line": "pov: the sample that started it",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
