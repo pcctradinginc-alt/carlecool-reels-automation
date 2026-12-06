@@ -198,14 +198,16 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
         for v in fetch_europeana(_terms.source_queries(info, "europeana", lb_key, archive_words or words),
                                  set(known), out_dir / "europeana",
                                  run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=2,
-                                 allow=info.get("archive_allow") or (), positive=info.get("archive_prompts")):
+                                 allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"),
+                                 years=info.get("years") or ()):
             dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
             admit(v, Path(v.path), dna)
     if nara.api_key() and archive > 0:
         clips, calls = nara.fetch_nara(director, set(known), out_dir / "nara", run_key=os.getenv("GITHUB_RUN_ID", "lb"),
                                        max_clips=min(2, archive),
                                        queries=_terms.source_queries(info, "nara", "", archive_words) or None,
-                                       positive=info.get("archive_prompts"), allow=info.get("archive_allow"))
+                                       positive=info.get("archive_prompts"), allow=info.get("archive_allow"),
+                                       years=info.get("years") or ())
         report["nara_calls"] = calls
         nara.record(calls, os.getenv("GITHUB_RUN_ID"))
         for v in clips:
@@ -302,13 +304,16 @@ def build_persons(*, out_dir: Path, clock=None) -> dict:
                                            run_key=run_key, max_clips=2)
         from .archives import fetch_archival
         found += fetch_archival("newsreels", known, out_dir / f"newsreels_{theme}", run_key=run_key, max_clips=2,
-                                attempts=6, titles=_terms.source_queries(info, "newsreels", run_key))
+                                attempts=6, titles=_terms.source_queries(info, "newsreels", run_key),
+                                years=info.get("years") or ())
         found += fetch_europeana(words, known, out_dir / f"eu_{theme}", run_key=run_key, max_clips=2,
-                                 allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"))
+                                 allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"),
+                                 years=info.get("years") or ())
         if nara.api_key():
             clips, calls = nara.fetch_nara("lana", known, out_dir / f"nara_{theme}", run_key=run_key,
                                            max_clips=PERSONS_PER_THEME, queries=words[:PERSONS_NARA_QUERIES],
-                                           positive=info.get("archive_prompts"), allow=info.get("archive_allow"))
+                                           positive=info.get("archive_prompts"), allow=info.get("archive_allow"),
+                                           years=info.get("years") or ())
             report["nara_calls"] += calls
             found += clips
         added = 0

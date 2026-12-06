@@ -31,7 +31,9 @@ def test_merged_theme_words_stay_searchable():
     for key in ("lana", "night"):
         for name, info in themes.THEMES[key].items():
             for w in info["words"]:
-                assert len(w.split()) <= 2 and stylegate.blocked_words(Video("x", "coverr", title=w)) is None, (name, w)
+                from carlecool.video import query_ladder  # 6 Dec: long visual phrases shorten to their motif
+                assert (len(w.split()) <= 2 or len(query_ladder(w, broad=False)[1].split()) <= 4) and \
+                    stylegate.blocked_words(Video("x", "coverr", title=w)) is None, (name, w)
             for p in info.get("phrases") or ():
                 assert search_terms.rejected(p, name) is None, (name, p)
             for p in info.get("archive_words") or ():

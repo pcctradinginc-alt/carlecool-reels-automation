@@ -210,6 +210,27 @@ def short_query(editorial_phrase: str) -> str:
     return " ".join(words[:2]) or editorial_phrase
 
 
+_PREPOSITIONS = {"on", "in", "at", "into", "onto", "through", "across", "along", "before", "after", "beside",
+                 "behind", "from", "with", "under", "by", "toward", "towards", "against", "overlooking",
+                 "outside", "inside", "beyond", "past", "near", "during", "over", "off", "of"}
+
+
+def core_query(editorial_phrase: str) -> str | None:
+    """The phrase's motif in 2–4 words (owner, 6 Dec: "bei wenigen Treffern auf zwei bis vier
+    Wörter mit demselben Motiv kürzen, etwa surfer waxing longboard"): the words before the
+    first preposition, else the first four of a long phrase. None = nothing between the
+    full phrase and the 2-word short query."""
+    words = editorial_phrase.lower().split()
+    cut = next((i for i, w in enumerate(words) if w in _PREPOSITIONS and i >= 2), None)
+    if cut is not None:
+        core = words[:min(cut, 4)]
+    elif len(words) > 5:
+        core = words[:4]
+    else:
+        return None
+    return " ".join(core) if 2 <= len(core) < len(words) else None
+
+
 def query_ladder(editorial_phrase: str, *, broad: bool = True) -> list[str]:
     """Specific → core → broad, without duplicates.
     The broad Coverr category is only added when the phrase really names that category
@@ -217,7 +238,7 @@ def query_ladder(editorial_phrase: str, *, broad: bool = True) -> list[str]:
     never for the big catalogues (Pixabay, Pexels: `broad=False`)."""
     ladder = []
     category = _coverr_search_phrase(editorial_phrase, default="") if broad else ""
-    for query in (editorial_phrase, short_query(editorial_phrase), category):
+    for query in (editorial_phrase, core_query(editorial_phrase), short_query(editorial_phrase), category):
         if query and query.lower() not in [q.lower() for q in ladder]:
             ladder.append(query)
     return ladder

@@ -122,7 +122,9 @@ def merge_into(themes: dict[str, dict[str, dict]]) -> None:
             if info is None:
                 continue
             for term in _clean(row.get("terms"), name):
-                key = "words" if len(term.split()) <= 2 and theme else "phrases"
+                # "as": "words" (owner, 6 Dec, dynasty): visual phrases for a strict-scene theme,
+                # which searches only its own words (no lane mix); the query ladder shortens them
+                key = "words" if (len(term.split()) <= 2 or row.get("as") == "words") and theme else "phrases"
                 bucket = list(info.get(key) or ())
                 if term not in bucket and term not in (info.get("words") or ()):
                     bucket.append(term)

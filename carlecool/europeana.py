@@ -101,7 +101,7 @@ def _download(url: str, target: Path, session) -> Path:
 
 
 def fetch_europeana(words, exclude: set[str], workdir: Path, *, run_key: str = "", max_clips: int = 1,
-                    allow=(), positive=None, session=None) -> list:
+                    allow=(), positive=None, session=None, years=()) -> list:
     """Checked 9 s segments of PD / CC0 / CC BY Europeana films; never raises."""
     if not api_key() or max_clips <= 0:
         return []
@@ -113,7 +113,8 @@ def fetch_europeana(words, exclude: set[str], workdir: Path, *, run_key: str = "
         if len(found) >= max_clips:
             break
         try:
-            items = [i for i in search(query, session) if item_ok(i, allow)]
+            items = [i for i in search(query, session) if item_ok(i, allow)
+                     and archives.in_years(i.get("year"), years)]
         except (requests.RequestException, ValueError) as exc:
             print(f"Europeana search '{query}' unavailable: {type(exc).__name__}")
             continue

@@ -9,7 +9,9 @@ def test_theme_words_are_searchable_and_in_style():
         for name, info in group.items():
             assert len(info["words"]) >= 8 and info["lines"] and info["label"]
             for w in info["words"]:
-                assert len(w.split()) <= 2, w
+                # 6 Dec: visual phrases are allowed when the ladder shortens them to the motif
+                from carlecool.video import query_ladder
+                assert len(w.split()) <= 2 or len(query_ladder(w, broad=False)[1].split()) <= 4, w
                 assert stylegate.blocked_words(Video("x", "coverr", title=w)) is None, (name, w)
             for role in info["roles"]:
                 assert role in signature.DEFAULT_PRIORITY, role
@@ -88,7 +90,8 @@ def test_music_first_theme_choice():
 def test_unified_creative_director_bible_27_nov():
     """Lana: dynasty, royals, 90s minimalism, street skate, analog music; analog gear in every Reel."""
     assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "minimal", "street", "studio", "hamptons", "warm", "yosemite",
-                                          "summer", "california", "roadtrip", "riviera", "hollywood", "newengland"}
+                                          "summer", "california", "roadtrip", "riviera", "hollywood", "newengland",
+                                          "hamptons_modern", "ranch"}  # owner, 6 Dec: modern pools
     assert set(themes.THEMES["night"]) == {"drive", "projects", "stadium", "gilded", "skate", "studio",
                                            "miami", "neon", "diner", "isolation"}
     assert themes.roles("lana", None, "dynasty") == ("woman", "friends")
