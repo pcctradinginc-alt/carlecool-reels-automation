@@ -3173,21 +3173,90 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/DgmpAeQqMIb/"
       }
+    },
+    {
+      "track_id": "2437525062",
+      "at": "2026-12-06T13:13:05.021049+00:00",
+      "video_ids": [
+        "pxb-266435",
+        "NsSGdKtfmT",
+        "pxb-131330",
+        "pxb-5628",
+        "pxb-223253",
+        "wm-3e117defde1d",
+        "yf5VQssW3N",
+        "dCuawzNAPc"
+      ],
+      "sha256": "7bcd1c714477ca08417c28d78ef84e312f94ad449a530e575ca569ed5e289596",
+      "approval_issue": 209,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b155f64597ab7884c799ab2",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 86.1,
+        "coherence": 0.5038,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.902,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 2.55,
+        "first_shot_s": 1.0,
+        "hashtags": [
+          "#carlecool",
+          "#producerlife",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: the sample that started it",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 22.29,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-266435",
+        "opening_motif": "1990s fashion",
+        "opening_source": "pixabay",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "friends",
+          "woman"
+        ],
+        "scenes": 8,
+        "song_motif": "Young and Beautiful",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (lana)",
+        "text_hook": true,
+        "theme": "minimal",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 67.9,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dgm72MrhTFf/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525062",
-    "sha256": "7bcd1c714477ca08417c28d78ef84e312f94ad449a530e575ca569ed5e289596",
-    "at": "2026-12-06T13:13:05.021049+00:00",
-    "issue_number": 209,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b155f64597ab7884c799ab2",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
