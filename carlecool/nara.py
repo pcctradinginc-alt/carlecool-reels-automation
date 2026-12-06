@@ -54,7 +54,10 @@ EXCLUDE = ("president", "kennedy", "jfk", "onassis", "nixon", "eisenhower", "tru
            "nike", "rocket", "launcher", "artillery", "equipment", "installation", "battery", "tank", "tanks",
            "remarks", "address", "campaign", "rally",
            # 1 Dec (Europeana): "Return of wounded exchange-prisoners" — injury / captivity never
-           "wounded", "injured", "prisoner", "prisoners", "casualty", "casualties", "invalid", "invalids")  # speeches (30 Nov: "Cuts of remarks at a picnic")
+           "wounded", "injured", "prisoner", "prisoners", "casualty", "casualties", "invalid", "invalids",
+           # 6 Dec (persons unlocked for the archive): never the assassination / mourning / politics
+           "assassination", "dallas", "motorcade", "burial", "arlington", "eternal flame", "inaugural", "inauguration",
+           "mourning", "lying in state", "cabinet", "election", "debate")  # speeches (30 Nov: "Cuts of remarks at a picnic")
 DEFAULT_QUERIES = {
     "lana": ("summer beach", "sailing", "regatta", "boardwalk", "amusement park", "cape cod",
              "tennis", "horse show", "parade", "picnic", "swimming", "yacht"),
@@ -136,6 +139,9 @@ def record(requests_used: int, run_id: str | None, path: Path | None = None,
 # words for its own searches (warm moments: homecoming films). Combat, weapons, politics,
 # disasters and the like stay excluded for every theme.
 ALLOWABLE = ("war", "army", "navy", "air force", "marine", "military", "soldier", "veteran")
+# Owner, 6 Dec: real persons unlocked for archive footage — a theme with "persons" in its
+# archive_allow may find films whose title names the Kennedys or the President.
+PERSON_ALLOW = ("kennedy", "jfk", "onassis", "president", "white house")
 
 
 # 30 Nov (test run 46482781801): "The Army of Occupation, 1918" got in — military words are
@@ -154,6 +160,8 @@ def _blocked_title(title: str, allow: tuple[str, ...] | list[str] = ()) -> bool:
     def has(w):
         return re.search(r"\b" + re.escape(w) + r"\b", t) is not None
     allowed = {w for w in allow if w in ALLOWABLE} if any(has(h) for h in HOMECOMING) else set()
+    if "persons" in allow:
+        allowed |= set(PERSON_ALLOW)
     return any(has(w) for w in EXCLUDE if w not in allowed)
 
 

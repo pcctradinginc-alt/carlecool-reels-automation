@@ -56,6 +56,8 @@ def coverr_go(plan: dict, sleep=None) -> dict:
 def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None = None) -> dict:
     from . import directors
     try:
+        if os.getenv("CARLECOOL_LIBRARY_TARGET", "").strip().lower() == "persons":
+            return build_persons(out_dir=out_dir)
         return _build(out_dir=out_dir, now=now)
     finally:
         directors.use(None)  # the director in use is process state: never leak it
@@ -218,6 +220,91 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     print("Library progress:", report)
     print(f"Library build done: {report['added']} new, {report['restored']} restored for {director}/{theme}; "
           f"{len(data.get('clips') or {})} catalogued")
+    return report
+
+
+# Owner, 6 Dec: "schalte frei für Archivmaterial: Personen (Kennedy, Grace Kelly, Royals) …
+# lade alles vorhandene Material". Target "persons" (library-build input) collects the
+# person archive films theme by theme — NARA (incl. the JFK Library's holdings, use status
+# "Unrestricted" only), Wikimedia Commons (PD / CC0 / CC BY) and Europeana — through the
+# same quality / style / licence gates as every library clip. Every run continues where
+# the last one stopped (catalogued clips are skipped, the search words rotate per run).
+PERSON_THEMES = ("dynasty", "riviera", "royals", "hollywood", "hamptons", "club", "newengland", "summer")
+PERSONS_PER_THEME = 6
+PERSONS_TIME_S = 35 * 60   # the job has 45 min
+
+
+def person_words(info: dict, run_key: str) -> list[str]:
+    from .search_terms import PERSON_NAMES, PRESIDENCY, _has
+    words = [w for w in info.get("archive_words") or () if any(_has(w, n) for n in PERSON_NAMES + PRESIDENCY)]
+    if not words:
+        return []
+    import hashlib
+    start = int.from_bytes(hashlib.sha256(f"{run_key}|persons".encode()).digest()[:2], "big") % len(words)
+    return words[start:] + words[:start]
+
+
+def build_persons(*, out_dir: Path, clock=None) -> dict:
+    import time
+    from . import directors, library, nara, shot_analysis, stylegate, themes, wikimedia
+    from .europeana import fetch_europeana
+    from .licences import proof
+    from .semantic import load_clip, semantic_enabled
+    clock = clock or time.monotonic
+    started = clock()
+    run_key = os.getenv("GITHUB_RUN_ID", "lb")
+    directors.use("lana")
+    d = directors.get("lana") or {}
+    data = library.load()
+    known = set((data.get("clips") or {}).keys())
+    clip = load_clip() if semantic_enabled() else None
+    report = {"target": "persons", "added": 0, "nara_calls": 0, "themes": {}}
+    for theme in PERSON_THEMES:
+        if clock() - started > PERSONS_TIME_S:
+            print("Library persons: time budget used — the next run continues")
+            break
+        info = themes.get("lana", None, theme) or {}
+        words = person_words(info, run_key)
+        if not words:
+            continue
+        refs = stylegate.load_neighbors(info.get("references") or d.get("references") or "lana") if clip else None
+        print(f"Library persons: {theme} — {words[:6]}")
+        found = []
+        for chunk in range(3):  # Commons searches 4 words per call
+            found += wikimedia.fetch_theme(words[chunk * 4:(chunk + 1) * 4], known, out_dir / f"wm_{theme}_{chunk}",
+                                           run_key=run_key, max_clips=2)
+        found += fetch_europeana(words, known, out_dir / f"eu_{theme}", run_key=run_key, max_clips=2,
+                                 allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"))
+        if nara.api_key():
+            clips, calls = nara.fetch_nara("lana", known, out_dir / f"nara_{theme}", run_key=run_key,
+                                           max_clips=PERSONS_PER_THEME, queries=words,
+                                           positive=info.get("archive_prompts"), allow=info.get("archive_allow"))
+            report["nara_calls"] += calls
+            found += clips
+        added = 0
+        for v in found:
+            if added >= PERSONS_PER_THEME or v.id in known:
+                continue
+            try:
+                dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
+                evidence = proof(v)
+                if (not evidence["page"] or evidence["licence"] == "unknown" or stylegate.blocked_words(v)
+                        or float(dna.get("quality") or 0) < MIN_QUALITY
+                        or dna.get("ref_score") is None or float(dna["ref_score"]) < MIN_REF):
+                    print(f"Library persons: skipped {v.id} (quality {dna.get('quality')}, ref {dna.get('ref_score')})")
+                    continue
+                if library.add(data, v, Path(v.path), dna, director="lana", theme=theme, run_id=run_key):
+                    known.add(v.id)
+                    added += 1
+                    print(f"Library persons: + {v.id} '{v.title[:60]}' ({v.source})")
+            except Exception as exc:  # one bad clip never stops the build
+                print(f"Library persons: {v.id} unavailable: {type(exc).__name__}")
+        report["themes"][theme] = added
+        report["added"] += added
+    if report["nara_calls"]:
+        nara.record(report["nara_calls"], os.getenv("GITHUB_RUN_ID"))
+    library.save(data)
+    print("Library persons done:", report)
     return report
 
 

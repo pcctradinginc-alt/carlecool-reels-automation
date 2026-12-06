@@ -38,14 +38,16 @@ RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
                               "cheerleader", "graduation", "summer camp", "playground")),
     ("no smoking", ("cigarette", "smoke", "smoky", "smoking")),
     ("no nudity", ("swimsuit", "bikini", "sunbathing", "unmade bed")),
-    ("women only", ("cowboy", "tuxedo", "bellhop", "attendant", "conductor", "harbor master", "pilot",
+    ("women only", ("tuxedo", "bellhop", "attendant", "conductor", "harbor master", "pilot",
                     "lonely man", "grandfather", "father", "necktie", "sound engineer", "drummer")),
     ("no brands / logos", ("coca cola", "pan am", "twa", "greyhound")),
     ("outside the world (owner block list)", ("tokyo", "shibuya", "shinjuku", "japanese", "izakaya",
                                               "hong kong", "kowloon", "victoria harbour")),
-    ("no politics / real persons", ("president", "presidential", "white house", "kennedy", "jfk", "marine one",
-                                    "air force one", "inauguration", "motorcade")),
+    ("no political scenes", ("inauguration", "motorcade", "speech", "press conference", "campaign",
+                             "funeral", "assassination", "state dinner")),
 )
+# real persons and the presidency: archive sources only (owner, 6 Dec), never stock lanes
+PRESIDENCY = ("president", "presidential", "white house", "marine one", "air force one", "camp david")
 MILITARY = ("military", "soldier", "soldiers", "troops", "navy", "sailor", "sailors", "deployment",
             "coast guard", "aircraft carrier")
 NIGHT_WORDS = ("night", "neon", "midnight", "dark", "after dark", "moon", "late", "dusk", "blue hour", "rain")
@@ -76,12 +78,12 @@ PERSON_NAMES = ("kennedy", "jfk", "rfk", "jackie", "jacqueline", "onassis", "gra
                 "robert knudsen", "jacques lowe", "mark shaw")
 
 
-def _persons() -> tuple[str, ...]:
-    return () if (load().get("persons") or {}).get("enabled") else PERSON_NAMES
+def persons_enabled() -> bool:
+    return bool((load().get("persons") or {}).get("enabled"))
 
 
-def rejected(term: str, theme: str | None = None) -> str | None:
-    """Why a term may not be searched (None = allowed)."""
+def rejected(term: str, theme: str | None = None, archive: bool = False) -> str | None:
+    """Why a term may not be searched (None = allowed). `archive`: NARA / Commons / Europeana."""
     t = " ".join(str(term).lower().split())
     if not t:
         return "empty"
@@ -90,19 +92,19 @@ def rejected(term: str, theme: str | None = None) -> str | None:
             return reason
     if theme != "warm" and any(_has(t, w) for w in MILITARY):
         return "military only for homecoming (theme warm)"
-    if any(_has(t, name) for name in _persons()):
-        return "real person (persons.enabled is false)"
+    if any(_has(t, name) for name in PERSON_NAMES + PRESIDENCY) and not (archive and persons_enabled()):
+        return "real person / presidency (archive sources only, persons.enabled)"
     from .stylegate import blocked_words
     from .video import Video
     word = blocked_words(Video("search-term", "coverr", title=t))
     return f"style block word '{word}'" if word else None
 
 
-def _clean(terms, theme: str | None = None) -> list[str]:
+def _clean(terms, theme: str | None = None, archive: bool = False) -> list[str]:
     out = []
     for term in terms or ():
         t = " ".join(str(term).lower().split())
-        if t and t not in out and rejected(t, theme) is None:
+        if t and t not in out and rejected(t, theme, archive) is None:
             out.append(t)
     return out
 
@@ -131,8 +133,21 @@ def merge_into(themes: dict[str, dict[str, dict]]) -> None:
             if info is None:
                 continue
             words = list(info.get("archive_words") or ())
-            words += [t for t in _clean(row.get("terms"), name) if t not in words]
+            words += [t for t in _clean(row.get("terms"), name, archive=True) if t not in words]
             info["archive_words"] = words
+    persons = doc.get("persons") or {}
+    if persons.get("enabled"):
+        for section, names in (persons.get("themes") or {}).items():
+            for name in names:
+                info = themes.get("lana", {}).get(name)
+                if info is None:
+                    continue
+                words = list(info.get("archive_words") or ())
+                words += [t for t in _clean((persons.get("sections") or {}).get(section), name, archive=True)
+                          if t not in words]
+                info["archive_words"] = words  # NARA / Europeana / Commons only, never stock lanes
+                allow = list(info.get("archive_allow") or ())
+                info["archive_allow"] = allow + ["persons"] if "persons" not in allow else allow
 
 
 def pool(kind: str, world: str, theme: str | None = None) -> list[str]:
@@ -205,12 +220,15 @@ def report() -> dict:
     doc = load()
     dropped: dict[str, list[str]] = {}
     kept = 0
-    rows = [(r.get("section"), r.get("theme"), r.get("terms")) for r in doc.get("motifs") or ()]
-    rows += [(r.get("section"), (r.get("themes") or [None])[0], r.get("terms")) for r in doc.get("archive") or ()]
-    rows += [(r.get("section"), None, r.get("terms")) for k in ("emotion", "broll") for r in doc.get(k) or ()]
-    for section, theme, terms in rows:
+    persons = doc.get("persons") or {}
+    rows = [(r.get("section"), r.get("theme"), r.get("terms"), False) for r in doc.get("motifs") or ()]
+    rows += [(r.get("section"), (r.get("themes") or [None])[0], r.get("terms"), True) for r in doc.get("archive") or ()]
+    rows += [(r.get("section"), None, r.get("terms"), False) for k in ("emotion", "broll") for r in doc.get(k) or ()]
+    rows += [(s, ((persons.get("themes") or {}).get(s) or [None])[0], t, True)
+             for s, t in (persons.get("sections") or {}).items()]
+    for section, theme, terms, archive in rows:
         for term in terms or ():
-            why = rejected(term, theme)
+            why = rejected(term, theme, archive)
             if why:
                 dropped.setdefault(why, []).append(f"{term} ({section})")
             else:

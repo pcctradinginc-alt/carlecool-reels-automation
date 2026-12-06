@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'Optional director/theme, e.g. lana/club (empty = least covered theme)'
+        description: 'Optional director/theme, e.g. lana/club; "persons" = person archive films (Kennedy, Grace Kelly, royals …); empty = least covered theme'
         type: string
         default: ''
 concurrency:
