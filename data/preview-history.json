@@ -2228,6 +2228,36 @@
       "hook_line": "for the quiet hours",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T10:16:37+00:00",
+      "kind": "daily",
+      "run_id": 47636561086,
+      "track_id": "2437525041",
+      "video_ids": [
+        "VamDXy95mm",
+        "pl-cahuca_000030",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_703722",
+        "nara-32370",
+        "pt-1486588a-84e5-4bcf-968e-a58fd90c631d",
+        "nara-35073",
+        "7wH9lEBVTv",
+        "pl-cahuca_000025",
+        "pxb-266436",
+        "pxb-385352",
+        "pxb-223999",
+        "OqOCfNTALa",
+        "EJ0uITorcq"
+      ],
+      "sha256": "9b7b77a599381f24943841f0abaa4fa7e9d633ba7bafd2262d3943209682f493",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "salt in our hair, 1994",
+      "excerpt": "second",
+      "length_bucket": "short"
     }
   ]
 }
