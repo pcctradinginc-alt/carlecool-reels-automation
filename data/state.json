@@ -2840,7 +2840,11 @@
     "at": "2026-12-06T05:46:39.645382+00:00",
     "issue_number": 194,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b14f6c4f2c878bff5d1ffab",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
