@@ -12,17 +12,42 @@
   "themes": {
     "yosemite": {
       "label": "Yosemite am letzten Sommertag",
-      "tracks": ["2437525059"],
+      "tracks": [
+        "2437525059"
+      ],
       "weight": 8,
       "words": [
-        "fly fishing", "fishing rod", "fishing line", "Yosemite river",
-        "lake picnic", "water ripples", "pine lake", "wooded riverbank"
+        "fly fishing",
+        "fishing rod",
+        "fishing line",
+        "Yosemite river",
+        "lake picnic",
+        "water ripples",
+        "pine lake",
+        "wooded riverbank",
+        "mountain stream",
+        "river rocks",
+        "campfire",
+        "wooden cabin",
+        "canoe lake",
+        "lake dock",
+        "forest trail",
+        "morning mist",
+        "granite cliff",
+        "waterfall"
       ],
       "always_roles": [],
       "roles": [],
       "archive": 3,
-      "prelinger_titles": ["Yosemite", "Clark Family Home Movies"],
-      "archive_words": ["Yosemite fishing", "Yosemite family picnic", "vintage mountain lake fishing"],
+      "prelinger_titles": [
+        "Yosemite",
+        "Clark Family Home Movies"
+      ],
+      "archive_words": [
+        "Yosemite fishing",
+        "Yosemite family picnic",
+        "vintage mountain lake fishing"
+      ],
       "archive_prompts": [
         "amateur color home movie of fishing at a lake in Yosemite",
         "vintage family picnic by a mountain lake with pine trees",
@@ -30,8 +55,12 @@
         "a quiet riverbank with pine trees in warm summer light"
       ],
       "scene_reject": [
-        "a modern pool villa", "an American flag in a city street", "a studio performance",
-        "a hotel room", "a posed luxury advertisement", "a modern car in traffic"
+        "a modern pool villa",
+        "an American flag in a city street",
+        "a studio performance",
+        "a hotel room",
+        "a posed luxury advertisement",
+        "a modern car in traffic"
       ],
       "storytelling": {
         "payoff_prompts": [
@@ -41,9 +70,30 @@
         ],
         "hold_payoff_s": 3
       },
-      "look": {"light_leaks": false, "home_movie_flicker": false, "grain_boost": 1, "bw_share": 0},
-      "lines": ["one last cast before we go", "the summer we stayed by the river"],
-      "music": {"tempo": "slow", "sound": "warm", "space": "spacious"}
+      "look": {
+        "light_leaks": false,
+        "home_movie_flicker": false,
+        "grain_boost": 1,
+        "bw_share": 0
+      },
+      "lines": [
+        "one last cast before we go",
+        "the summer we stayed by the river"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "space": "spacious"
+      },
+      "role_queries": {
+        "woman": [
+          "woman hiking",
+          "woman lake",
+          "woman canoe",
+          "woman campfire",
+          "woman forest"
+        ]
+      }
     },
     "dynasty": {
       "label": "Kennedy & Onassis",
@@ -57,13 +107,42 @@
         "lighthouse",
         "riva",
         "white dress",
-        "cape cod"
+        "cape cod",
+        "harbor town",
+        "seaside cottage",
+        "beach walk",
+        "straw hat",
+        "shingle house",
+        "ocean breeze",
+        "summer porch",
+        "wooden dock",
+        "sailing rope",
+        "sailboat bow"
       ],
       "always_roles": [],
-      "scene_reject": ["a skyscraper", "a modern swimming pool", "a street flag", "a skateboard park"],
-      "archive_prompts": ["vintage seaside home movies", "someone sailing near a quiet beach house", "summer friends in soft coastal daylight"],
-      "prelinger_titles": ["beach", "sailing", "Cape Cod"],
-      "storytelling": {"payoff_prompts": ["friends lowering a sail in warm light", "a woman watches a sailboat leave the shore"], "hold_payoff_s": 3},
+      "scene_reject": [
+        "a skyscraper",
+        "a modern swimming pool",
+        "a street flag",
+        "a skateboard park"
+      ],
+      "archive_prompts": [
+        "vintage seaside home movies",
+        "someone sailing near a quiet beach house",
+        "summer friends in soft coastal daylight"
+      ],
+      "prelinger_titles": [
+        "beach",
+        "sailing",
+        "Cape Cod"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "friends lowering a sail in warm light",
+          "a woman watches a sailboat leave the shore"
+        ],
+        "hold_payoff_s": 3
+      },
       "roles": [
         "woman",
         "friends"
@@ -85,7 +164,10 @@
           "woman sunglasses",
           "woman white dress",
           "woman jogging",
-          "woman tennis"
+          "woman tennis",
+          "woman straw hat",
+          "woman beach walk",
+          "woman seaside"
         ],
         "friends": [
           "women sailing",
@@ -106,7 +188,17 @@
         "horses",
         "tweed",
         "manor",
-        "stone wall"
+        "stone wall",
+        "castle",
+        "country lane",
+        "misty hills",
+        "horse riding",
+        "fireplace",
+        "garden estate",
+        "hunting lodge",
+        "moorland",
+        "rainy window",
+        "english garden"
       ],
       "roles": [
         "woman",
@@ -129,7 +221,11 @@
           "woman horse",
           "woman rain boots",
           "woman manor",
-          "woman jogging"
+          "woman jogging",
+          "woman fireplace",
+          "woman garden",
+          "woman horse riding",
+          "woman fog"
         ]
       }
     },
@@ -145,12 +241,37 @@
         "monochrome",
         "city morning",
         "bedroom",
-        "rooftop"
+        "rooftop",
+        "white shirt",
+        "city window",
+        "coffee cup",
+        "empty street",
+        "staircase",
+        "concrete wall",
+        "taxi window",
+        "laundry",
+        "morning light",
+        "city rooftop"
       ],
       "always_roles": [],
-      "scene_reject": ["a modern pool villa", "a street flag", "a racetrack", "a crowd at a concert"],
-      "archive_prompts": ["a quiet 1990s hotel room by a window", "a woman by a mirror in diffused morning light", "a quiet city seen through a hotel window"],
-      "storytelling": {"payoff_prompts": ["a woman opening a handwritten letter by a window", "a woman looking out of a hotel room in morning light"], "hold_payoff_s": 3},
+      "scene_reject": [
+        "a modern pool villa",
+        "a street flag",
+        "a racetrack",
+        "a crowd at a concert"
+      ],
+      "archive_prompts": [
+        "a quiet 1990s hotel room by a window",
+        "a woman by a mirror in diffused morning light",
+        "a quiet city seen through a hotel window"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "a woman opening a handwritten letter by a window",
+          "a woman looking out of a hotel room in morning light"
+        ],
+        "hold_payoff_s": 3
+      },
       "roles": [
         "woman",
         "friends"
@@ -172,7 +293,10 @@
           "woman mirror",
           "woman city morning",
           "woman jogging",
-          "woman tennis"
+          "woman tennis",
+          "woman coffee",
+          "woman staircase",
+          "woman white shirt"
         ],
         "friends": [
           "women walking",
@@ -192,7 +316,17 @@
         "woman skateboard",
         "plaza",
         "skate",
-        "curb"
+        "curb",
+        "skate ramp",
+        "halfpipe",
+        "graffiti wall",
+        "street corner",
+        "bmx",
+        "basketball court",
+        "ollie",
+        "kickflip",
+        "skate shop",
+        "sneakers"
       ],
       "roles": [
         "skater",
@@ -214,7 +348,10 @@
           "woman skateboard",
           "woman street",
           "woman concrete",
-          "woman jogging"
+          "woman jogging",
+          "woman sneakers",
+          "woman graffiti",
+          "woman skate ramp"
         ],
         "friends": [
           "women skateboarding",
@@ -234,7 +371,17 @@
         "rhodes",
         "piano",
         "cassette",
-        "boombox"
+        "boombox",
+        "headphones",
+        "microphone",
+        "guitar amp",
+        "reel tape",
+        "record store",
+        "piano keys",
+        "studio lights",
+        "bass guitar",
+        "jukebox",
+        "radio dial"
       ],
       "roles": [
         "gear",
@@ -257,7 +404,11 @@
           "woman vinyl",
           "woman synthesizer",
           "woman studio",
-          "woman jogging"
+          "woman jogging",
+          "woman microphone",
+          "woman guitar",
+          "woman record store",
+          "woman radio"
         ]
       }
     },
@@ -273,7 +424,17 @@
         "lighthouse",
         "sand dunes",
         "estate lawn",
-        "polo"
+        "polo",
+        "golf course",
+        "hydrangea",
+        "white fence",
+        "beach club",
+        "garden table",
+        "croquet",
+        "convertible",
+        "seaside lawn",
+        "linen dress",
+        "harbor boats"
       ],
       "roles": [
         "woman",
@@ -302,7 +463,11 @@
           "woman beach",
           "woman tennis",
           "woman dog",
-          "woman jogging"
+          "woman jogging",
+          "woman linen dress",
+          "woman golf",
+          "woman garden table",
+          "woman convertible"
         ],
         "friends": [
           "women beach",
@@ -322,7 +487,17 @@
         "fishing boat",
         "polo field",
         "tennis club",
-        "classic car"
+        "classic car",
+        "rowing boat",
+        "tennis racket",
+        "polo pony",
+        "boat harbor",
+        "golf swing",
+        "sailing crew",
+        "club house",
+        "marina",
+        "sailing dinghy",
+        "boat club"
       ],
       "roles": [
         "woman",
@@ -353,7 +528,10 @@
           "woman sweatshirt",
           "woman horse",
           "woman tennis",
-          "woman jogging"
+          "woman jogging",
+          "woman rowing",
+          "woman tennis racket",
+          "woman marina"
         ],
         "friends": [
           "women sailing",
@@ -392,7 +570,17 @@
         "helping hand",
         "sharing umbrella",
         "picnic friends",
-        "handwritten letter"
+        "handwritten letter",
+        "train station",
+        "airport arrival",
+        "welcome home",
+        "women hugging",
+        "sharing food",
+        "porch talk",
+        "dog walk",
+        "garden help",
+        "bike ride",
+        "laughing friends"
       ],
       "roles": [
         "woman",
@@ -418,7 +606,12 @@
           "woman dog",
           "woman reading letter",
           "woman tennis",
-          "woman jogging"
+          "woman jogging",
+          "woman welcome",
+          "woman cooking",
+          "woman bike",
+          "woman arrival",
+          "woman smiling"
         ],
         "friends": [
           "friends hugging",

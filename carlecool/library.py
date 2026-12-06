@@ -168,6 +168,23 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     return finish((chosen + deferred)[:limit])
 
 
+def candidates_fresh_first(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
+                           locked: set[str], used_at: dict[str, str], limit: int,
+                           diagnostics: dict | None = None) -> list:
+    """Owner, 6 Dec (too many repeats): library clips from the locked days only fill up
+    what unlocked clips cannot, and then the clip used longest ago comes first."""
+    from .history import oldest_first
+    fresh = candidates(data, director=director, theme=theme, exclude=set(exclude) | set(locked),
+                       limit=limit, diagnostics=diagnostics)
+    if len(fresh) >= limit or not locked:
+        return fresh
+    reserve = candidates(data, director=director, theme=theme,
+                         exclude=set(exclude) | {v.id for v in fresh}, limit=max(limit * 4, 20))
+    picked = oldest_first(reserve, used_at)[:limit - len(fresh)]
+    print(f"Library clip lock: {len(fresh)} unlocked clips, {len(picked)} locked ones as reserve (oldest use first)")
+    return fresh + picked
+
+
 def cache_inventory(data: dict) -> dict:
     """Catalogue entries and local files are distinct, including after cache eviction."""
     ids = set(data.get("clips") or {})

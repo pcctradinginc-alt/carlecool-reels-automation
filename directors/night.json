@@ -31,7 +31,17 @@
         "dashboard",
         "rearview mirror",
         "wet road",
-        "skyline night"
+        "skyline night",
+        "classic car",
+        "highway night",
+        "neon road",
+        "car headlights",
+        "city tunnel",
+        "bridge lights",
+        "gas station",
+        "windshield rain",
+        "night traffic",
+        "rooftop parking"
       ],
       "music": {
         "drive": "groove",
@@ -41,9 +51,17 @@
       "role_queries": {
         "woman": [
           "woman car night",
-          "woman driving night"
+          "woman driving night",
+          "woman passenger",
+          "woman highway night",
+          "woman headlights"
         ]
-      }
+      },
+      "archive_words": [
+        "night traffic",
+        "highway night",
+        "new york night"
+      ]
     },
     "gilded": {
       "archive": 0,
@@ -66,7 +84,17 @@
         "black dress",
         "limousine",
         "city lights",
-        "rooftop"
+        "rooftop",
+        "ballroom",
+        "grand staircase",
+        "champagne glass",
+        "hotel lobby",
+        "piano bar",
+        "evening gown",
+        "silk gloves",
+        "marble hall",
+        "candle light",
+        "jazz club"
       ],
       "music": {
         "sound": "warm",
@@ -78,16 +106,25 @@
         "woman": [
           "woman black dress",
           "woman pool night",
-          "woman pearls"
+          "woman pearls",
+          "woman evening gown",
+          "woman staircase",
+          "woman hotel lobby",
+          "woman candle"
         ],
         "friends": [
           "women night",
           "women party"
         ]
-      }
+      },
+      "archive_words": [
+        "ballroom dance",
+        "hotel lobby",
+        "new york night"
+      ]
     },
     "projects": {
-      "archive": 0,
+      "archive": 1,
       "label": "Brooklyn & Harlem bei Nacht",
       "lines": [
         "for the city at 3 am",
@@ -107,7 +144,17 @@
         "steam street",
         "street lamp",
         "basketball court",
-        "chain fence"
+        "chain fence",
+        "subway train",
+        "elevated train",
+        "bodega",
+        "stoop",
+        "rooftop night",
+        "street corner",
+        "laundromat",
+        "graffiti",
+        "water tower",
+        "corner store"
       ],
       "music": {
         "drive": "groove",
@@ -118,12 +165,22 @@
       "role_queries": {
         "woman": [
           "woman city night",
-          "woman street night"
+          "woman street night",
+          "woman subway",
+          "woman stoop",
+          "woman rooftop night"
         ]
-      }
+      },
+      "archive_words": [
+        "harlem",
+        "brooklyn street",
+        "subway",
+        "times square",
+        "coney island"
+      ]
     },
     "stadium": {
-      "archive": 0,
+      "archive": 1,
       "label": "Baseball & Basketball unter Flutlicht",
       "lines": [
         "pov: the lights are still on at the ballpark",
@@ -143,7 +200,17 @@
         "baseball",
         "bleachers",
         "night fog",
-        "empty stadium"
+        "empty stadium",
+        "ballpark",
+        "scoreboard",
+        "pitcher mound",
+        "home plate",
+        "baseball bat",
+        "dugout",
+        "night game",
+        "stadium crowd",
+        "hoop net",
+        "running track"
       ],
       "music": {
         "sound": "bright",
@@ -154,9 +221,18 @@
       "role_queries": {
         "woman": [
           "woman basketball",
-          "woman night street"
+          "woman night street",
+          "woman ballpark",
+          "woman bleachers",
+          "woman running track"
         ]
-      }
+      },
+      "archive_words": [
+        "baseball game",
+        "yankee stadium",
+        "ballpark",
+        "basketball game"
+      ]
     },
     "skate": {
       "label": "Nocturnal Street Skate",
@@ -170,7 +246,17 @@
         "skatepark",
         "tunnel",
         "curb",
-        "woman skateboard"
+        "woman skateboard",
+        "skate ramp",
+        "halfpipe",
+        "bridge underpass",
+        "empty plaza",
+        "street lamp",
+        "night city",
+        "graffiti wall",
+        "rooftop skate",
+        "stairs rail",
+        "skate wheels"
       ],
       "roles": [
         "skater",
@@ -189,9 +275,16 @@
       "role_queries": {
         "woman": [
           "woman skateboard night",
-          "woman parking garage"
+          "woman parking garage",
+          "woman night city",
+          "woman street lamp",
+          "woman underpass"
         ]
-      }
+      },
+      "archive_words": [
+        "skateboard",
+        "skateboarding"
+      ]
     },
     "studio": {
       "label": "Underground Analog Studio",
@@ -205,7 +298,17 @@
         "piano",
         "turntable",
         "studio night",
-        "cassette"
+        "cassette",
+        "microphone",
+        "headphones",
+        "reel tape",
+        "studio lights",
+        "synth keys",
+        "record player",
+        "neon studio",
+        "guitar amp",
+        "jukebox",
+        "radio dial"
       ],
       "roles": [
         "gear",
@@ -226,9 +329,17 @@
         "woman": [
           "woman headphones",
           "woman piano night",
-          "woman studio night"
+          "woman studio night",
+          "woman microphone",
+          "woman record player",
+          "woman synth"
         ]
-      }
+      },
+      "archive_words": [
+        "recording studio",
+        "jazz musicians",
+        "piano"
+      ]
     }
   },
   "search": [
