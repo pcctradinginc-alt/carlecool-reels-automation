@@ -2727,6 +2727,32 @@
       "hook_line": "we didn't know it was the best part",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T21:42:21+00:00",
+      "kind": "revision",
+      "run_id": 47697875456,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pxb-216500",
+        "pxb-298103",
+        "wm-265d30a43420",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1230125",
+        "pt-011e1a81-2b15-4a90-8c3f-792df6378bc0",
+        "pxb-285663",
+        "h4DM8jsz3T",
+        "T0Ug9xVKEc",
+        "STJ6Sn5XUK"
+      ],
+      "sha256": "630680a3bc9ff5028539a58a3ff8e17a6e31a180f2358cde50086aa291b63a67",
+      "style": "lana",
+      "theme": "ranch",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "emotion",
+      "hook_line": "we were 17 and the radio was loud",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
