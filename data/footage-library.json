@@ -1240,7 +1240,7 @@
    },
    "height": 2160,
    "id": "6Ip8FMxbbh",
-   "last_used": "2026-12-06T00:37:53+00:00",
+   "last_used": "2026-12-06T08:59:30+00:00",
    "page_url": "https://coverr.co/videos/empowered-woman-embracing-the-day",
    "query": "leather jacket",
    "runs": [
@@ -2322,7 +2322,7 @@
    },
    "height": 0,
    "id": "BpCX1Shg1r",
-   "last_used": "2026-12-06T00:37:50+00:00",
+   "last_used": "2026-12-06T08:59:28+00:00",
    "page_url": "https://coverr.co/videos/brooklyn-sunset-bpcx1shg1r",
    "query": "american flag",
    "runs": [
@@ -3526,17 +3526,21 @@
    },
    "height": 1080,
    "id": "HmGS6pHYvl",
-   "last_used": "2026-11-30T04:32:15+00:00",
+   "last_used": "2026-12-06T09:00:54+00:00",
    "page_url": "https://coverr.co/videos/nights-in-the-city-hmgs6phyvl",
-   "query": "window light",
+   "query": "rooftop",
    "runs": [
-    "46353480721"
+    "46353480721",
+    "47630477204"
    ],
    "seconds": 8.0,
    "source": "coverr",
    "theme": "minimal",
    "title": "Nights in the city ",
-   "width": 1920
+   "width": 1920,
+   "checked_at": "2026-12-06T09:00:54+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license"
   },
   "HruP2FwK9p": {
    "added": "2026-11-29T14:53:01+00:00",
@@ -9508,7 +9512,7 @@
    },
    "height": 0,
    "id": "nara-67239",
-   "last_used": "2026-12-04T15:31:55+00:00",
+   "last_used": "2026-12-06T08:59:26+00:00",
    "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
    "licence_url": "https://catalog.archives.gov/id/67239",
    "page_url": "https://catalog.archives.gov/id/67239",
@@ -11107,20 +11111,21 @@
    },
    "height": 720,
    "id": "pnBtBuICKO",
-   "last_used": "2026-12-05T16:40:48+00:00",
+   "last_used": "2026-12-06T09:00:47+00:00",
    "page_url": "https://coverr.co/videos/motorcycle-journey-on-open-road",
    "query": "leather jacket",
    "runs": [
     "46179321958",
     "47364427211",
-    "47542932703"
+    "47542932703",
+    "47630477204"
    ],
    "seconds": 7.22,
    "source": "coverr",
    "theme": "minimal",
    "title": "Motorcycle Journey on Open Road",
    "width": 1280,
-   "checked_at": "2026-12-05T16:40:48+00:00",
+   "checked_at": "2026-12-06T09:00:47+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license"
   },
@@ -15711,7 +15716,7 @@
    },
    "height": 0,
    "id": "pl-castaoca_000135",
-   "last_used": "2026-12-06T00:37:48+00:00",
+   "last_used": "2026-12-06T08:59:25+00:00",
    "licence": "Public domain (Orange County Archives)",
    "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://archive.org/details/castaoca_000135",
@@ -19135,7 +19140,7 @@
   },
   "9cfC4qODSN": {
    "added": "2026-12-05T16:40:48+00:00",
-   "checked_at": "2026-12-05T16:40:48+00:00",
+   "checked_at": "2026-12-06T09:00:47+00:00",
    "director": "lana",
    "dna": {
     "blockiness": 0.905,
@@ -19185,13 +19190,14 @@
    },
    "height": 2160,
    "id": "9cfC4qODSN",
-   "last_used": "2026-12-05T16:40:48+00:00",
+   "last_used": "2026-12-06T09:00:47+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/view-of-a-city-from-plane-window-9cfc4qodsn",
    "query": "window light",
    "runs": [
-    "47542932703"
+    "47542932703",
+    "47630477204"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -19729,7 +19735,7 @@
   },
   "GLUB2H6j3K": {
    "added": "2026-12-06T00:39:26+00:00",
-   "checked_at": "2026-12-06T00:39:26+00:00",
+   "checked_at": "2026-12-06T09:01:00+00:00",
    "director": "lana",
    "dna": {
     "blockiness": 0.967,
@@ -19779,13 +19785,14 @@
    },
    "height": 0,
    "id": "GLUB2H6j3K",
-   "last_used": "2026-12-06T00:39:26+00:00",
+   "last_used": "2026-12-06T09:01:00+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/graffiti-in-the-city-glub2h6j3k",
    "query": "women walking",
    "runs": [
-    "47588503856"
+    "47588503856",
+    "47630477204"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -20390,6 +20397,138 @@
    "theme": "yosemite",
    "title": "A young fisherman fishing in the sea",
    "width": 3840
+  },
+  "XSb0Zj5iaD": {
+   "added": "2026-12-06T09:01:00+00:00",
+   "checked_at": "2026-12-06T09:01:00+00:00",
+   "director": "lana",
+   "dna": {
+    "blockiness": 0.984,
+    "camera_direction": 17.7,
+    "camera_motion": 1.212,
+    "contrast": 0.7161,
+    "edge_in": {
+     "embedding": "/SteKGIvDinxqxeswCOZLA0l/KnyqD6eVaU6K2usZ6VqrMUlZqONKWUl6iQEoqai2qdDrqwaTKaiqywffaxcJbOouCyhHbsptq11KiYkH6UCLFalHJ+CJJcqDChlKT0dESpkJJ0gcyz2oKkgBbCiJKIkdiiYJ5IkkqsOG6IgmSSuqc0kQaVWLTop2KjMq4gsZiiEKKcjZSEXJ6wsw6vBJuArnqnUpFQrpSh5KN+lj6XgJZMplilzqfEgGCqBG8EVVCc4po0ogyeXKSwo0Z7/nbEgsSRPJRCkSyi2ohupsaUAJkEnqKjiJiyodSQXoyInyhoWp0CmwRHdEDMnOB9JJDed+iElpYuoGqhEKA4kHanHnekelqggnLUkZisgHO+YySZFrKQj9qyxpDSpCp+fo1kzJJ6jqmQdGikCnQInpqX+qGyq7SGZHTgtdCTyJKMsCCWKm60swypRITefHqhLHiWqAinOKUwn6yzvKJ6owawwrC+hyRzaFoojSCnkKSgqz6kRoPKjRiWIJpooDqmpqF0qHCNlmQGqlacenRgoexuWJXsTdKr9I3yp4Se9LfkdRywnnSig3ip+JGOpqRxpEe0nC6gFImslyqVgKuAlMqTmrXGqsSe3ohGmTKfuIeQUWyjMqc0mW5qWqDkpqCh0KqWpIShOrqeojR3Lq44g76rbq6OkM6CVJ3MlGSe+HCcjAaArI3ksiqlYKNGkLaesExYo36jeKMCk0SRPonEir617I+khpSj8nryWAaQsGEMoIRxbHTaoPaYVKhesNqHDIQmtxJjGKfGl2rL1GkCiryRxM5OqIqpXs8cnb6PvqRos/qq9I8opNqjiq3WViySdnOkki6ciKE+o5q0sKDwp+ymhqSebQ6Vlq2ekECwIJByr9RjKpQ2oEylrqMomZCcDKgekRKt9Kgsk8yXOKLOqnChLpiWodZQqJQal6qZnrMOqgqSHKOacxKRaodOn9yw9KRytAixbInQjaCTGJ0CoBDC2l8mkKyh7FgiqAB5HpTQlS6SIMzKlrR8Rpt8pxyDlJ74mIindIBOnc6wfqniZuSTnpeio4yO4JfudPaSyo0Qk8hCxohwpqivIJ4SgKaarHsQmFyutIyMkSKTfKSusIa0GmkeXCCi5qeupDh0jpagw1qx/mbajxp4cJ8cpaReRovQlWCcvopOhtB8pqz+oS6FEr/enyCqOpFGrOKsmJwWuDKPsJNGZnSZaH4SjxqtBpzAiVR21qB2oHalAKRyl+aoHnTgqlifXpI0oIaivIK0i1ySOJs4hKqD1KM6g461qh82ijCfuKn0pHyHkIG8pIi08n+UoiqOLJeajMSb7oGuZhqRXokmfU6UOqvAkHqdNqQ==",
+     "lab": [
+      46.21,
+      7.11,
+      11.92
+     ],
+     "luma": 0.4472455084323883
+    },
+    "edge_out": {
+     "embedding": "CC5KK6EuN5j2q42ouZ3SJWsqFaeTpgEoE6gwLtOqUKkgqi2XDKixomschCWyplAcvKsorKGYqCGTqoQkvaX6KIiowijZKFgoJathKnocCaPqKTQgaKUCqkknFSBZKCooNSv8KAEaTigFIREifa5sIDEhNStXKgYpU60oIASluBgDq4kn/x9rKOIsnaEHrMEiniYSI0QWUiZYpiEqBqkSlWYphqs/pZcr5CxfKBEbFyTGKKgmcSSHpQcn1ivXo7Un0BwFnCEltaS0LH8o4aQnmmopdpk1JA+m4iSFogio8aifKgAkv5V5KKCjoiUGogkrUxwTpAKjECKMohKhoSwRKKgk9SA5qs6gNBt1Knqd76O6oMkiV6etpoCgdi25KVUisitCrQIoGajjp0yo8qQOFks0lKXKqJwmMCxhpIAo76XYpVinwSgdmq4kvKPvKUwrWqN7mSgtdiepo8WZnKrmFeOmRyluo1wRkyxPKeanOapvrjuh4yzZJtAPURY6I1UlHKvzqCapqChcHTeeq6cgqDQtMimOpMeoXp8jG6uUYKi7p18cTKXTpHSpHyvdKHgmsyy4p8SY8SEgJEmkUSMXBkMp0iL2HfWgBKc/LIqcdaqLrT6hWCnAoe2oLCDOJuGmKyiHrI4oQ6OZq1ckhRg7KOSoBigdrkOnZqkHrIEhWak5qSuj9ylvI9IgZRmUngAnQBzFpkgsD6ibIOKgPJhcKn0lpafwKnak8yiNo70k/Kh5JXsoECaAqpKYFyYnIRymjBnlIuEe+ab4LTOlKZ2HpoCpTKPWKZWlDrIAqKCo9CCBM1upuqtJtH8iEahkqxwkJqc4GR0r7KdKpzobGScaJnEg7qklJJkksawULm4pNSf0pughmqanqx2nKSoCKkOkrCPiqC+gESVlpkaiupPUJTymQ6fGK0oovCYvJ06sohwQqKejhamNF2ahz6bwqTCmFqIVLDGitJ1XqM6kTSz3KAasFiEaLI+e4KFDKJyohjCWKGwdXCcgoNEALyYSqIkiFp1cMyqduZunpy8rJiVIKT6iPiK1KTcZQax+oYEnqCBvpyGkByI9JXSoN6YRo7EotJ7Soisp9if1I2OgZKFioGMrjIhIJTYpb6mELJep2afunLGkmhcPrZ6kvZmTEkQxOKwgoZcTbCLgKd8lFiOkG3MeMSJ7lBSqpCkuq5OnJaKcrEKfEyq6ER6sU6fDKb+toyhgJN2jYCfDKI6m76h+mrsqYqXJn8egZ6F9KAkksac7G4El1SBBq+IgTazlLCAoy59kIksozqIspqiocqyNm6+kJiXPJScb/KWYHzMlISwQKGAsNhrjIIirLClCqG+mzKx7qIqgcKKCqDMY+atCqQ==",
+     "lab": [
+      45.15,
+      8.11,
+      13.08
+     ],
+     "luma": 0.4349365234375
+    },
+    "embedding": "7iyZLGUwl6Nsq2qspRBdKtYfLakIpV0kvKFPK6+r3aKqqzcgAqixJPciQiJCqKWb2KY4rE0dGZQyqm8fN6rzKtWqbiuIH+QoM6wTK38kY6lJKkmfAKQiI1UpFSQxKpwkByh7KQMiPixSpPIhL6+zIMAc/ykYKDkn6awUHSyiGZb6qTAoHqF9LiEsHqdsq3kolCUzKDKbHijnIK8rRKndIi0qx6nDqLUrCCr3J9+jSpyVJoEl/CiRqU4mGSmimo4omiUHpPgoayVMLGcouJpin5wo9yDZI8OqACcigfaoraUFKcEib6TwJdqmgCcSpFEnxB9MpJacFxwLqTMepCekJkUl7ydOqMymnqd1KY4ddqhmBqcjN6jtnaEicizoF66inij6rIIkPasHFqmpFoaeIno0RCEkrG4k5ik9ICAoB6d6pfiojyZrJPQpoJgMIt4rySNJGmQtACslnswe3aruHMGpxSntmu0gGypqJzGpGK27rEKm8CicGkgeVikPJ6cpHajpph2fbB9lIVMlkKnlqCYqtCionZmpuqe0n/YjuBM4oUgn56ofnuuodiaTK2QdGSv6nF6hUCgsIR+oxR8ioJopYaSHKAihcKi/KdMokalereql+CqNlF2m+KOxJJyf9yvyqiEopyKXqQ8lMiQsKdimHxvArPWqDhxrq3ia7KbpqmKYEp5EJzkmByPFppgm2x8SJG0qJKkQJ9aWsaSHJlYiu6gYKKSl6igbn7wltKykJ1glPigspPGk56H0JKMkuBm4FNSkPKQXK+WrbqFuG5SrKaSzJ3mlzLP3ptClHSU9M2Oo9at6tL4n6KLuq8Yn7KnzJoIq0qLCplSYuyXKF+MkZJ+NJ/akfq7hKnkryCmFqvEYC6ezq2KnTiyBKE+kqyKZpHOlsSYspZMaIxQ6KKKpvaldK5IozyCNF5OsESQZqJqmGSGkJbalPaQirIenRKfZKDmZoxvRnmymsCx0KNep5CeqKB+lXiCIKF6pkTDiJheewScdmi6kuCb7pCgkeqFrM7ulmaKbpfwpbSfdJmYi/ygDKP+kca3apjAgtiD/pHioLyKZJyof46n/pLwlAKSjodAhICaOJGIfcaUSn20o1ii5JGEompEKK1apmqxoI4gQuxwDrcaoxSQRnKcxJ6ySomUkaaQEJyEbIwFkmmwnQCjbHCikLCVpqvuodx0MrV6m4SdrozWsoafrKvStRiC5HAMjfynsIHakvansoA8enYAjp/OhtKiOJjehx6kcpHsnCScrpPMlkqjxKP8lJ6VNJN8g3p3mIYygDK2jmCagMSadKQcnb6i1JQwoVCwUIlMqzKHLIU6oNBz/BNqcSamEp6IYUaARqCMje6kCqQ==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     47.83,
+     7.69,
+     12.34
+    ],
+    "luma": 0.4625,
+    "motion": 29.8377,
+    "noise": 8.563,
+    "quality": 0.4199,
+    "ref_score": 0.3768,
+    "samples": 21,
+    "sharpness": 1583.4179,
+    "shot_size": "medium",
+    "subject_motion": 3.151,
+    "subject_x": 0.521,
+    "subject_y": 0.549,
+    "version": 2,
+    "warmth": 10.8,
+    "width": 1920
+   },
+   "height": 0,
+   "id": "XSb0Zj5iaD",
+   "last_used": "2026-12-06T09:01:00+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/applying-makeup-in-front-of-mirror-xsb0zj5iad",
+   "query": "woman mirror",
+   "runs": [
+    "47630477204"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "theme": "minimal",
+   "title": "Applying makeup in front of mirror",
+   "width": 0
+  },
+  "xtT83so1Qh": {
+   "added": "2026-12-06T09:00:47+00:00",
+   "checked_at": "2026-12-06T09:00:47+00:00",
+   "director": "lana",
+   "dna": {
+    "blockiness": 1.032,
+    "camera_direction": -91.4,
+    "camera_motion": 1.076,
+    "contrast": 0.2864,
+    "edge_in": {
+     "embedding": "G58BpPcsQacup6md/JpVoBgdM6gKpHqh1yWXqPclXybPKAupkykuo/0oAypWJRmYI6UKrjujDSRonTIoMaq8KXYf8SmOKDYqo6XKrRQkLClypcWpZZg6KAotpqQaJgojPyYMpRIgQSgjqAcg8qjhpQmlOKNvKaokHqhNHWKoOQxAkmelzSSrqjsgwRtbrMMtfB7FoCEmGSnzLCEhLap6mjwmjyCvpT6oiSTCmw6mmZ/BJtGq6KPPJ3UgUSYUJTUsrZhVmBoi1xXsIZUo5yIBqAwqFiVuHBCtfab/pFYwaaYgoe2lkKT3JikkDyh1qywq2SmrFTQm0hyloM8gtKbhHlihFCnjIRKY2SPvmMEsPKLPqYmmgKifJG6k/w2LKxkcEinqp0SlParMIVIroxG1pXI2cSgDpl8lMBthKDwnMqW3nMWo4BmeJTMpAS59EMcgSybrmBmjMCgOKUUknB0jLpOmPihbKHojR6gjH3KpaaMnq8kodK59pyUsZpnKqY2p+ZhMowQmhCJdl86d6aqbpBEq0S4jJC+gViE0ql0pIRSJlguhESebJySoMqAZKhuk2BSCHhYjQq/mJsKcfx9XqUuIEaGCI+MjUR1nIHifqqorq2mol6uEHkCjDiqPpQsWIKc3rpUpgaksIFcnvJgyKHmkLyWFpcGkHKJbrAOnm5VTKaGm5qVMKMSnCavkKNepiSJBjwkkMybzKoGgValRHZofeZofp0gkQia/piaamaXMIKmaMSmrqX2tFxnUDSgXdI16pX0ie6E5pB6qFyhMKF6mtqednwmlxCgGpWaXjpsHLb6neyh1tj6k9yTkKV4qpapdJn4mfqYIJPyiHJeqJQIX8qGSmraqcRoxpzYoq50+IjcqRShmqxOjmiygpcokdaiinYerfSciHdqlOyXlqSgnB6zUKKkkzKilKSskZalJqYcf6g4PJk+oMaiao3MotSo/pwEel6rTqBkidKJUKKWsIyRwJhSrIaFbIuqkIDAcI6KgASAUnIUooCiQp7KoN6QiLAuoQqLaIfoXaih8o2SeqaKfsYip/a86pnMhqaFqFGsiWqg4LAkni6QxHfOSMhvUIv8hi6CnLHUoQph2qbAji5+8KIckx6MuJwkgPKXeKMylEByAq2qoZ6FDnwos0SJsoh8ocaXgpmwqGSRIJzwj/CbIqSIXOqgkqUGtVyUCpV6cSpJ2KdaewKFnKfQb/qGoqvUnLikaGxqqESrNJsUnBajAnRAh7aiXKCGuWaaurYUoaSKCq24sfqiqLM0liiSsJQ4oN6TTJ/iXRKi0qoGmBSSZInisvCpTI3kj0y3PJl4WzZUxJgAqI6oCKNAgC6gTLcKoRKn2KVUm9yamqQ==",
+     "lab": [
+      10.12,
+      1.22,
+      5.54
+     ],
+     "luma": 0.10236131399869919
+    },
+    "edge_out": {
+     "embedding": "FihtIUYuMJwJqpemBJzdIkCg756kpBkVSiinqX0rwignJr2ppSlTqCYlFyWHJGmg9aRErVaoF6LLHxAmmBp6KBaqIioDJUscXZsNr3Ok6SfEpFunpygeKUsn7x27HnqkSCidIQEr9yeLo3Yauap9qauomiLopjklFqgcpzuocaRtp2UanaEXpawpSqwtrZct1B2EIQEhVyycKn4qK6k6o0QTTyLhpWeiA6QlqCGs0qEDLcapN6VDnK+gEiU5oHQrjqWklRCeuSQfIGykiKUyqe8bzaDJqKWsBqIXkZQoEKfJoWgeOqHMqLKhXSnzp3ott5gCpn6pSKjKqCkkRRdNIHMOBSs1J7+QvJYUKFcpkqDjpp8X/anBJIOaDB+SknudIaI0p4moRKqUKD0sXaesoWU1GSaOqNybe6jWIJYrgZvGqGuqQB7cIGgqPSzyoY+m9yYTpmyj1RpCKfQghaUJMM+rBis0KjmpQCbBIeSnIapDrPkogahpqkUkeqGcou2UiiW7jX4jDSASqCWsn6lencagUjA5LF6j/xZFqHMdWKhpJ+waO6o8JoqjNKMcLVmjNaQ1ouSaXLCVKPCdYaISrfqqiiLrJ/4lJiOdpZqjA6rFr0qo2ahhIaIh4CfirD0lsipesOcmjKgmoVafdiQxJ1gtCKqSJUahN6YsreurjycqnsulBB0pJSejPq2BLJes8p4EpJYnGKIcLOmiMymGoCwpI54untQmnyiAqXyi/SdElPuiMyhHIkissKIMIwobQSJAGj0pjaLCIZaiyCNRKHqk0ahZn4qkBKyYqUChmpiyILKlpqNstdAmsSmmm14sdKjJJhAppqGlJUagBSI0LMCkF6Yjp9KulS2QprCgZyB4mTYqQiaEqtCnayudomwiUKNiG9mriSSqDNCrPqQ8qjskAqifK8gnP5DPpYaoCqBzq4cfjqHRKXWksSI1JaQj2iomFk4kB6pxqi8eAaWIJEStsSOkJcaqbqTRJDijfS5QKSGbVSbWKHIoZyggpuOobKYxLTadEqgqpnwlcyVDo30fXqGksP+pgq4pKridGhprKHQjlakHLaYom6uIKIkiSqgqnUwovaIiHW4sy6HRnmmiWaCVKjaYvKCoHPmkQ6bPJNOmWCe2qcqrzakEoksuJCKzqFsnEqVzm3Ao6B2DJwEoXiRdo96glZS0qR2topPAqJut8JBCKJunA6tEJ96pXyVrqmAmjiQ/JoueAywhLDwnHaYOqsMj2qcSKOKoxpy0rVQqV6nqrDoqU5q7LDainaYvJTce+hmhKeKmTaUjq06omaSRIhGqCB2eJacg9S6RJQYaohhsJXEpTKqAJzwo+KwnKUGo36qnJ+yi9iFlqQ==",
+     "lab": [
+      12.07,
+      1.69,
+      5.88
+     ],
+     "luma": 0.12033610790967941
+    },
+    "embedding": "rBdJKM0tTqXSqLugLpRWExmjr6eOp9kcSyb6qFEp8SVoJ66otSmBodoo8ycHKLKjXqbnrZSoRhdkHb0o5amSKfeh/ydiJ3QooqF4rf8fBid6o0GpVyQXKYosTJueIruetiYxoD8mOyqTpXCcT6pOol6psRqcJ2sitqqUCvmmx53PpCqh2BkdqIQnk6d9rDUtHCAhmUknGi3iLJQknqmCg2EkXB9FqBmjeh5hoLao0qAXK7uqpKAwJF6h6ynFJPAqq6FqHRGYyyXuCRAbWKF2psUljSXMjxatM5sfot0tFp/co3Gks6P/F7khyihrqCEs/SXunJSikqQBmGwUG6XRmoCfXCtHHz8ccBxLISUtBZWzp5mlNqjtKIqkcSAEKHoWbChCpgWpNKqGI+ArP5pmpFQ2niHQpbcZW6DHJEwqT5xepsmojB3XIq4oTy2KH4Ig9yUmo+4ZYiWkKuYllxvHLtCo1ymrLAskHZ/CJgaohakeqsgqUqwVqd0ow5+5qJ6ntpWIB3InFyZnodijD6tyor8l0y4bKu2lviCUqTYn3aBiIdIfmaHPJZGmJKS1K9ei9xsMk/2iJa/9JfGeZBwLrXqk3J9cJIslJRrhodigV6kcrZ+p16glIZWjHColqVIg3CJIr6Qq3Kk5ISQnFh9ZKPMgbJ9kpx+m6qN9rEaoRSMTJ6mpX6OaKQKm1KsfK6CqmqIsIgkm/CbaK/ycJKP8mDwkXaT+pBQlKCI+p7GgLajBF5+eWSqSnoitbSBeJ4scMZyWnmgdb6V6oQGrWiYjKLOobaghn9ujUKpKpj4f65wiK+ql+CRZtk2h9CjwIwYs9agKIxEoKJ8GJrGmdpAgKCAkwqMmnwarARQIpoAksiDTHoopxiVjrEWlMip3oPchN6heIUyreyaJHTihiBsuqEkp86qRKPEi4KjtHaaZU59wqKUkWCKkJb6oJJ0/mq4kKyuDmB0j+KrSqEYfH6X1Jnar1iV0J8urj6WZJhehFi/QKDmiASb0HscqSioNqIKp+aFQLQSlv6AEogsZPSg2pPsd9aLgsf2pGLDPGmCbrZhWnWUgx6eGKrwlPqq9IBsk16KjIQIo3Jy8KkApuaC/pfYgaRmiKt0gkqc9Jgiioqk5KDiorCQarD2qQKdZqB0vFx+ho/Upu6dGpAwpUSSvJHYn2yTjqM6iqqenqOetQRz7qeKqAh8QKeOloahXJHimCBw6qagmNiiRnCummCxYKMEokahoo5Ijn6jHKVGtbqVXrYAqiBrjqwIsGKXIK4UkuCLyJnEhnZsTKjui4anlq7md3hhEHWWrdSszmRYg0C3lJ9Og2RrPKDoqC6vXJlIkualrLHWrBKqOKVwoMShvqA==",
+    "hdr": false,
+    "height": 1012,
+    "lab": [
+     10.97,
+     1.33,
+     5.85
+    ],
+    "luma": 0.1101,
+    "motion": 13.5837,
+    "noise": 3.091,
+    "quality": 0.3588,
+    "ref_score": 0.3395,
+    "samples": 6,
+    "sharpness": 193.8589,
+    "shot_size": "medium",
+    "subject_motion": 2.654,
+    "subject_x": 0.495,
+    "subject_y": 0.447,
+    "version": 2,
+    "warmth": 5.58,
+    "width": 1920
+   },
+   "height": 2160,
+   "id": "xtT83so1Qh",
+   "last_used": "2026-12-06T09:00:47+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/hand-holding-coffee-beans-xtt83so1qh",
+   "query": "jeans",
+   "runs": [
+    "47630477204"
+   ],
+   "seconds": 6.92,
+   "source": "coverr",
+   "theme": "minimal",
+   "title": "Hand holding coffee beans",
+   "width": 4096
   }
  }
 }
