@@ -2911,21 +2911,98 @@
         "trend_mode": "shadow",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525053",
+      "at": "2026-12-06T09:21:09.690892+00:00",
+      "video_ids": [
+        "pnBtBuICKO",
+        "9cfC4qODSN",
+        "nara-67239",
+        "xtT83so1Qh",
+        "pl-castaoca_000135",
+        "6Ip8FMxbbh",
+        "BpCX1Shg1r",
+        "HmGS6pHYvl",
+        "GLUB2H6j3K",
+        "XSb0Zj5iaD"
+      ],
+      "sha256": "a8e86bbd9037517b9f7ac42f8e3128e6d7435df5b021a2f39fd58dec2f13ba71",
+      "approval_issue": 198,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b152909b0d4551435f8a3ca",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 2,
+        "bpm": 123.0,
+        "coherence": 0.4472,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.753,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 158.92,
+        "first_shot_s": 1.46,
+        "hashtags": [
+          "#carlecool",
+          "#producerlife",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive"
+        ],
+        "hook_at": 0.0,
+        "hook_batch": "47630477204",
+        "hook_line": "for the quiet hours",
+        "hook_mode": "test",
+        "hook_strategy": "music",
+        "human_moment": null,
+        "length_bucket": "long",
+        "length_s": 23.41,
+        "library_clips": 4,
+        "loop_sealed": true,
+        "opening_clip": "6Ip8FMxbbh",
+        "opening_motif": "leather jacket",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 6
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 9,
+        "song_motif": "Young and Beautiful",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "minimal",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "shadow",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DgmhSz1MQbI/",
+        "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7716118730031385895"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525053",
-    "sha256": "a8e86bbd9037517b9f7ac42f8e3128e6d7435df5b021a2f39fd58dec2f13ba71",
-    "at": "2026-12-06T09:21:09.690892+00:00",
-    "issue_number": 198,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b152909b0d4551435f8a3ca",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
