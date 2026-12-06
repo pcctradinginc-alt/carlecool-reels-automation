@@ -52,3 +52,23 @@ def test_modern_pools_are_strict_women_only_and_without_archive():
             assert st.rejected(w, name) is None, w
             assert not w.startswith(("rancher", "ranch hands", "surfer ")), w
         assert "yellowstone" not in " ".join(info["words"]).lower()
+
+
+def test_retro_cowgirl_theme():
+    info = themes.get("lana", None, "cowgirl")
+    assert info["years"] == [1960, 1983] and info["archive"] > 0
+    for w in info["words"]:
+        assert st.rejected(w, "cowgirl") is None, w
+        assert not any(x in w for x in ("two step", "rancher", "ranch hands", " band ")), w
+    for source in ("nara", "prelinger_titles", "wikimedia", "europeana"):
+        queries = st.source_queries(info, source, "r", info.get("archive_words"))
+        assert queries and not any(q.lower().strip() == "yellowstone" for q in queries), source
+
+
+def test_commons_refuses_political_person_footage():
+    from carlecool.archives import _blocked
+    from carlecool.wikimedia import SENSITIVE
+    for title in ("President Biden delivers a eulogy for Ethel Kennedy.webm", "Fifth Session Opening Ceremony- The Queen's speech",
+                  "Prime Minister Trudeau pays tribute to Her Majesty Queen Elizabeth"):
+        assert _blocked(title.lower(), SENSITIVE), title
+    assert blocked_words(Video("wm-d3f8e7656e82", "wikimedia", title="x")) == "rejected by the owner"

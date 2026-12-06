@@ -17,6 +17,7 @@ from __future__ import annotations
 from collections import Counter
 from datetime import datetime, timezone
 import os
+import re
 from pathlib import Path
 
 RUN_COVERR = 15          # Coverr requests per builder run (Reels keep the rest of the hour)
@@ -316,9 +317,16 @@ def build_persons(*, out_dir: Path, clock=None) -> dict:
                                            years=info.get("years") or ())
             report["nara_calls"] += calls
             found += clips
-        added = 0
+        added, tried = 0, set()
         for v in found:
-            if added >= PERSONS_PER_THEME or v.id in known:
+            # 6 Dec: the same Commons file came twice (two search chunks) — skipped once, then added
+            if added >= PERSONS_PER_THEME or v.id in known or v.id in tried:
+                continue
+            tried.add(v.id)
+            # persons are period footage only: no political title, no film from 1990 on
+            if nara._blocked_title(v.title or "", ("persons",)) or re.search(r"(?<![0-9])(199[0-9]|20[0-9]{2})(?![0-9])",
+                                                                          v.title or ""):
+                print(f"Library persons: refused {v.id} '{(v.title or '')[:60]}' (political / not period)")
                 continue
             try:
                 dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)

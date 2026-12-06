@@ -649,6 +649,148 @@
         ]
       }
     },
+    "cowgirl": {
+      "label": "Retro Cowgirl (American West 1960–83)",
+      "reference": "Owner, 6 Dec: Montana ranch world (the TV series Yellowstone only as a reference for places and work, never searched), look of the American West 1960s to early 1980s: ranch life, horses, dusty rodeos, small western towns, quiet warm 8 mm summer pictures. Women only.",
+      "years": [
+        1960,
+        1983
+      ],
+      "search_mix": false,
+      "archive": 2,
+      "weight": 10,
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "always_roles": [
+        "flag",
+        "car"
+      ],
+      "words": [
+        "woman in faded denim riding horse through tall grass",
+        "palomino horse in golden meadow",
+        "hands buckling worn leather saddle",
+        "old pickup parked outside small town diner",
+        "faded indigo denim western shirt",
+        "dust drifting in backlit barn doorway",
+        "woman on horseback crossing shallow creek",
+        "chestnut horse in dusty corral",
+        "cowgirl tightening saddle cinch",
+        "woman in cowboy boots stepping out of pickup",
+        "pearl snap shirt rolled sleeves",
+        "horse tail flicking in warm evening light",
+        "cowgirl riding along fence line at sunrise",
+        "horses running behind rustic fence sunset",
+        "woman braiding horse mane in morning light",
+        "neon motel sign at dusk desert highway",
+        "cream felt cowboy hat sun faded brim",
+        "rope swinging against wooden gate",
+        "woman leading chestnut horse through wooden gate",
+        "barn door opening into warm morning light",
+        "hands brushing dust from horse coat",
+        "cowgirl looking out pickup passenger window",
+        "scuffed brown leather cowboy boots",
+        "hands pulling on worn leather gloves",
+        "cowgirl seen from behind riding toward mountains",
+        "sunbeams through dust inside horse barn",
+        "worn cowboy boot sliding into stirrup",
+        "coffee steam on ranch porch at dawn",
+        "red bandana tucked into denim collar",
+        "boots stepping down from pickup running board",
+        "woman in cream cowboy hat walking beside horse",
+        "cowgirl silhouette against summer thunderclouds",
+        "boots and spurs walking through dusty corral",
+        "enamel coffee mug on wooden fence post",
+        "turquoise ring holding leather reins",
+        "wind through tall dry grass",
+        "cowgirl riding bareback through summer meadow",
+        "mountain valley with open range fence",
+        "rope coiling beside saddle on fence post",
+        "county fair lights beyond empty arena",
+        "embroidered western shirt in warm sunlight",
+        "truck mirror reflecting mountain road",
+        "two women riding horses along dusty trail",
+        "sagebrush blowing in warm evening light",
+        "sunlight on silver belt buckle",
+        "cowgirl waiting behind rodeo gate at dusk",
+        "suede fringe jacket in afternoon wind",
+        "wet denim cuff after creek crossing",
+        "cowgirl dismounting beside weathered barn",
+        "cottonwood trees beside shallow ranch creek",
+        "faded denim cuff against saddle leather",
+        "country dance hall wooden floor boots",
+        "faded bootcut jeans and cowboy boots",
+        "arena dust drifting across empty bleachers",
+        "woman resting on saddle overlooking valley",
+        "hay bales in wide field below mountains",
+        "hands opening weathered wooden ranch gate",
+        "cowgirl leaning on fence at blue hour",
+        "worn leather belt and silver buckle",
+        "shadow of rider moving across pasture",
+        "cowgirl running barrels in dusty arena",
+        "weathered ranch house with screen door",
+        "felt cowboy hat hanging from pickup dashboard",
+        "horse trailer tail lights on dusty road",
+        "cotton prairie dress on ranch porch",
+        "water dripping from horse muzzle",
+        "young woman walking horse past rodeo bleachers",
+        "old pickup crossing cattle guard",
+        "wind lifting red bandana on horseback",
+        "rain on pickup windshield at rural gas station",
+        "white tank top and denim beside horse stall",
+        "screen door swinging shut on ranch porch",
+        "dust trail behind pickup on gravel road",
+        "horse ears against mountain horizon",
+        "distant rider crossing ridge at blue hour",
+        "horse hooves crossing shallow water",
+        "saddle blanket drying on wooden fence"
+      ],
+      "scene_reject": [
+        "a beach or the sea",
+        "a city skyline",
+        "a palm tree",
+        "a modern glass building"
+      ],
+      "archive_prompts": [
+        "a vintage film of a woman riding a horse on a ranch",
+        "an old color film of a small town rodeo",
+        "a vintage film of horses on an open range below mountains"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "a woman galloping across a meadow at golden hour",
+          "a cowgirl laughing on horseback"
+        ],
+        "hold_payoff_s": 3
+      },
+      "lines": [
+        "pov: summer on the ranch, 1971",
+        "for the dusty roads home"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "space": "spacious"
+      },
+      "role_queries": {
+        "woman": [
+          "cowgirl",
+          "cowgirl horse",
+          "woman horseback",
+          "barrel racing",
+          "cowgirl boots",
+          "woman cowboy hat",
+          "woman horse ranch",
+          "woman denim horse"
+        ],
+        "friends": [
+          "women horseback",
+          "women ranch",
+          "women rodeo"
+        ]
+      }
+    },
     "hamptons": {
       "label": "Old Money Hamptons (Referenz #73)",
       "words": [
