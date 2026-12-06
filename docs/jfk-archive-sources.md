@@ -14,3 +14,7 @@ Use these catalog records to identify footage for editorial review. The WSB-TV r
 | Kennedy–Onassis wedding and Christina at night, 1968 | British Pathé 2075.1 | [British Pathé preview](https://www.youtube.com/watch?v=E3P7UbpG0Bc) |
 
 Keep approved media in the project's private footage storage. A catalog entry or playable preview does not establish reuse rights. This reference is for manual review and is not an ingestion manifest.
+
+## Pipeline import
+
+Run the footage-library workflow with target `imports`. It can fetch the two registered JFK films (JFKPPP-34 and JFKPPP-19) directly from their official archive download links. Only segments passing the existing content and quality checks enter the Lana / dynasty footage library.
