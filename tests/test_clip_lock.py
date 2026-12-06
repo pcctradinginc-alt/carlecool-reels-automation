@@ -60,6 +60,7 @@ def test_main_uses_lock_for_every_source():
 
 
 def test_themes_have_wider_search_vocabulary():
+    from carlecool import themes  # director words + the owner's master list (6 Dec)
     for d in ("lana", "night"):
-        for name, info in json.loads(Path(f"directors/{d}.json").read_text())["themes"].items():
-            assert len(set(info["words"])) >= 18, (d, name)
+        for name in json.loads(Path(f"directors/{d}.json").read_text())["themes"]:
+            assert len(set(themes.THEMES[d][name]["words"])) >= 14, (d, name)

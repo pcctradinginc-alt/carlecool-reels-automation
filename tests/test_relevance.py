@@ -22,8 +22,9 @@ def test_basketball_streetball_night_and_tennis_hamptons():
         assert stylegate.blocked_words(Video("x", "coverr", title=w)) is None
 
 
-def test_cinematic_search_lanes_are_all_theme_words():
+def test_cinematic_search_lanes_are_all_theme_words(monkeypatch):
     from carlecool import themes
+    monkeypatch.setenv("CARLECOOL_SEARCH_MIX", "off")  # mixed lanes: tests/test_search_terms.py
     w = themes.words("lana", None, "hamptons", "r1", 7, theme_only=True)
     assert len(w) == 7 and "american flag" not in w and all(x in themes.THEMES["lana"]["hamptons"]["words"] for x in w)
     classic = themes.words("lana", None, "hamptons", "r1", 7)
