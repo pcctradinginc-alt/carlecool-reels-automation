@@ -2202,6 +2202,32 @@
       "hook_strategy": "motion",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T09:10:21+00:00",
+      "kind": "daily",
+      "run_id": 47630477204,
+      "track_id": "2437525053",
+      "video_ids": [
+        "pnBtBuICKO",
+        "9cfC4qODSN",
+        "nara-67239",
+        "xtT83so1Qh",
+        "pl-castaoca_000135",
+        "6Ip8FMxbbh",
+        "BpCX1Shg1r",
+        "HmGS6pHYvl",
+        "GLUB2H6j3K",
+        "XSb0Zj5iaD"
+      ],
+      "sha256": "70a1ea9fb05151418a44fdb20d441be92eb6b022ac37e00c33d2a5f5c8c43cfa",
+      "style": "lana",
+      "theme": "minimal",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "hook_line": "for the quiet hours",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
