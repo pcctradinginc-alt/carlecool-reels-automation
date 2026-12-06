@@ -108,6 +108,13 @@
    "at": "2026-12-06T14:40:14+00:00"
   },
   {
+   "issue": 221,
+   "verdict": "worse_than_previous",
+   "previous": 217,
+   "at": "2026-12-06T19:24:55+00:00",
+   "variant": "B"
+  },
+  {
    "issue": 222,
    "verdict": "worse_than_previous",
    "previous": 221,
