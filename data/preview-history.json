@@ -2509,6 +2509,36 @@
       "hook_line": "pov: summer, 1996. the tape's still running",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T16:11:30+00:00",
+      "kind": "daily",
+      "run_id": 47662647335,
+      "track_id": "2437525059",
+      "video_ids": [
+        "pxb-59225",
+        "nara-137878946",
+        "pl-cahuca_000042",
+        "nara-137879996",
+        "pxb-139650",
+        "pl-cahuca_000026",
+        "9ULVAJbfoT",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1237071",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1129855",
+        "pxb-178078",
+        "pxb-281828",
+        "GR4I9ZK9Ri",
+        "saDe0TN6BS"
+      ],
+      "sha256": "a1ad506f4c3dfcea25809d03d232dfea85221be0345fec755085e7c2a6bb455d",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "some summers never end, they just get quieter",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
