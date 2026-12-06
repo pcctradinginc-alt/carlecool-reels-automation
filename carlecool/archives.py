@@ -210,20 +210,33 @@ def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60
         "fl[]": ["identifier", "title", "description", "licenseurl"], "rows": rows, "output": "json"})
     r.raise_for_status()
     items = []
-    for doc in r.json().get("response", {}).get("docs", []):
+    docs = r.json().get("response", {}).get("docs", [])
+    dropped = {"id/used": 0, "licence": 0, "no leisure": 0, "politics": 0, "excluded": 0}
+    for doc in docs:
         ident = str(doc.get("identifier") or "")
         title = str(doc.get("title") or "")
         first = _clean(doc.get("description")).split("(2)")[0]
         story = (title + " " + first).lower()
-        if (not re.fullmatch(r"[A-Za-z0-9._-]{3,120}", ident) or f"pl-{ident}" in exclude
-                or "publicdomain" not in _clean(doc.get("licenseurl"))
-                or not any(w in story for w in NEWSREEL_LEISURE)
-                or any(re.search(r"(?<![a-z])" + re.escape(w), story) for w in NEWSREEL_POLITICS)
-                or _blocked(story, PRELINGER_EXCLUDE)):
+        if not re.fullmatch(r"[A-Za-z0-9._-]{3,120}", ident) or f"pl-{ident}" in exclude:
+            reason = "id/used"
+        elif "publicdomain" not in _clean(doc.get("licenseurl")):
+            reason = "licence"
+        elif not any(w in story for w in NEWSREEL_LEISURE):
+            reason = "no leisure"
+        elif any(re.search(r"(?<![a-z])" + re.escape(w), story) for w in NEWSREEL_POLITICS):
+            reason = "politics"
+        elif _blocked(story, PRELINGER_EXCLUDE):
+            reason = "excluded"
+        else:
+            reason = None
+        if reason:
+            dropped[reason] += 1
             continue
         items.append({"id": f"pl-{ident}", "source": "prelinger", "gate": "newsreel", "identifier": ident,
                       "archive": "Universal Newsreels", "title": title[:120], "query": "newsreel",
                       "window": NEWSREEL_WINDOW})
+    # Diagnostics (owner, 6 Dec: newsreels found nothing silently)
+    print(f"Newsreels {words}: {len(docs)} hits, {len(items)} usable, dropped {dropped}")
     return items
 
 
