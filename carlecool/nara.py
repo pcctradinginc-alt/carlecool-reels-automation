@@ -66,7 +66,11 @@ EXCLUDE = ("president", "kennedy", "jfk", "onassis", "nixon", "eisenhower", "tru
            "salute", "summit", "heads of state", "heads of government", "head of state", "conference",
            "talks", "treaty", "diplomat", "diplomatic", "ambassador", "ambassadeur", "embassy",
            "minister", "chancellor", "premier", "prime minister", "delegation", "negotiations",
-           "state visit", "staatsbezoek", "official visit")  # speeches (30 Nov: "Cuts of remarks at a picnic")
+           "state visit", "staatsbezoek", "official visit",
+           # 6 Dec (Hamptons runs): "2ND INFANTRY DIVISION", NSB (Dutch Nazi party) summer feast,
+           # "TET CELEBRATION" (Vietnam-war reel), "Photo Op Week" (presidential tape)
+           "infantry", "division", "regiment", "battalion", "brigade", "platoon", "corps", "troopers",
+           "nsb", "ss", "wehrmacht", "fascist", "tet", "photo op")  # speeches (30 Nov: "Cuts of remarks at a picnic")
 DEFAULT_QUERIES = {
     "lana": ("summer beach", "sailing", "regatta", "boardwalk", "amusement park", "cape cod",
              "tennis", "horse show", "parade", "picnic", "swimming", "yacht"),

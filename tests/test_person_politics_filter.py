@@ -12,3 +12,11 @@ def test_unlocked_persons_still_skip_troops_summits_and_diplomacy():
                   "Trip to California. Arrival at Los Angeles airport",
                   "Jacqueline Kennedy Onassis at Skorpios"):
         assert not nara._blocked_title(title, allow), title
+
+
+def test_units_and_extremist_parties_are_blocked_everywhere():
+    for title in ("2ND INFANTRY DIVISION", "Zomerfeest in het kleuterhuis van de NSB Summer party",
+                  "TET CELEBRATION (NEW YEAR)", "Photo Op Week 1-7 October 1990 Tape #3"):
+        assert nara._blocked_title(title), title
+        assert nara._blocked_title(title, ["persons"]), title
+    assert not nara._blocked_title("Drukte aan het strand")
