@@ -2698,6 +2698,35 @@
       "hook_line": "pov: the sample that started it",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T21:34:40+00:00",
+      "kind": "daily",
+      "run_id": 47691962041,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pl-cahuca_000182",
+        "nara-33923",
+        "pxb-352213",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1230125",
+        "pl-cahuca_000020",
+        "pxb-125961",
+        "pl-cahuca_000024",
+        "nara-35387",
+        "nara-647290269",
+        "pxb-11405",
+        "aZViNzKlpk",
+        "6Rr8arqImd"
+      ],
+      "sha256": "38c2acf1248e76cdaaa98c3a4357b314bdaebc64740c9c9827107deb7ac590ef",
+      "style": "lana",
+      "theme": "hamptons",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "we didn't know it was the best part",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
