@@ -135,6 +135,17 @@ def merge_into(themes: dict[str, dict[str, dict]]) -> None:
             words = list(info.get("archive_words") or ())
             words += [t for t in _clean(row.get("terms"), name, archive=True) if t not in words]
             info["archive_words"] = words
+    for source, worlds in (doc.get("archive_sources") or {}).items():
+        if source.startswith("_"):
+            continue
+        for world, rows in (worlds or {}).items():
+            for name, terms in (rows or {}).items():
+                info = themes.get(world, {}).get(name)
+                if info is None:
+                    continue
+                # peertube is a community site, not an archive: no real persons there
+                clean = [t for t in terms if rejected(t, name, archive=source != "peertube") is None]
+                info.setdefault("source_queries", {})[source] = clean
     persons = doc.get("persons") or {}
     if persons.get("enabled"):
         for section, names in (persons.get("themes") or {}).items():
@@ -150,11 +161,45 @@ def merge_into(themes: dict[str, dict[str, dict]]) -> None:
                 info["archive_allow"] = allow + ["persons"] if "persons" not in allow else allow
 
 
+ARCHIVE_SOURCES = ("nara", "europeana", "prelinger_titles", "peertube", "dvids", "wikimedia")
+# words that describe the medium, not the picture: archive catalogues do not use them
+MEDIUM_WORDS = ("vintage", "archival", "archive", "retro", "footage", "cinematic", "aesthetic", "old",
+                "historic", "historical", "classic", "film", "films")
+
+
+def shaped(term: str, source: str) -> str | None:
+    """A theme term the way an archive catalogue would title it (None = not useful there).
+    nara / europeana / wikimedia: without medium words, at most 3 words; peertube: 1–2 words."""
+    words = [w for w in str(term).split() if w.lower() not in MEDIUM_WORDS]
+    if not words:
+        return None
+    if source == "peertube":
+        return " ".join(words) if len(words) <= 2 else None
+    return " ".join(words[:3]) if len(words) <= 4 else None
+
+
+def source_queries(info: dict, source: str, run_key: str = "", fallback=()) -> list[str]:
+    """Search terms for one archive source: the owner's per-source list for this theme first,
+    then the theme's archive / stock words shaped for that source; rotated per run so that
+    sources that only try the first few terms (Europeana 3, PeerTube 3, Commons 4) still
+    get through the whole list over the days."""
+    curated = list((info.get("source_queries") or {}).get(source) or ())
+    rest = []
+    for term in fallback or ():
+        t = shaped(term, source) if source != "dvids" else str(term)
+        if t and t.lower() not in (c.lower() for c in curated + rest):
+            rest.append(t)
+    head = _rotated(curated, f"{run_key}|{source}") if run_key else curated
+    return head + (_rotated(rest, f"{run_key}|{source}|rest") if run_key else rest)
+
+
 def pool(kind: str, world: str, theme: str | None = None) -> list[str]:
     """Emotion or B-roll terms for a world (night terms get a night cue)."""
     out: list[str] = []
     for row in load().get(kind) or ():
         if world not in (row.get("worlds") or ()):
+            continue
+        if row.get("themes") and theme not in row["themes"]:  # e.g. studio hand details
             continue
         for term in _clean(row.get("terms"), theme):
             if world == "night" and kind == "emotion" and not any(w in term for w in NIGHT_WORDS):

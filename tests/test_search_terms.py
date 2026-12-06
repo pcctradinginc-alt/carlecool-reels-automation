@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from carlecool import search_terms, stylegate, themes
+from carlecool import search_terms as st
 from carlecool.video import Video
 
 DOC = json.loads(Path("data/search-taxonomy.json").read_text(encoding="utf-8"))
@@ -117,3 +118,45 @@ def test_persons_library_target(tmp_path, monkeypatch):
     assert report["target"] == "persons" and report["added"] >= 3
     assert any("kennedy" in w for w in seen) and any("grace kelly" in w or "princess grace" in w for w in seen)
     assert all(e["theme"] in library_builder.PERSON_THEMES for e in saved["clips"].values())
+
+
+def test_archive_source_queries_are_short_and_rotate():
+    from carlecool import themes
+    from carlecool import search_terms as st
+    info = themes.THEMES["lana"]["riviera"]
+    a = st.source_queries(info, "europeana", "run-1", info.get("archive_words"))
+    b = st.source_queries(info, "europeana", "run-2", info.get("archive_words"))
+    curated = info["source_queries"]["europeana"]
+    assert set(a[:len(curated)]) == set(curated) and a != b  # owner's list first, rotated per run
+    assert st.shaped("archival traffic footage", "nara") == "traffic"
+    assert st.shaped("vintage new york traffic at night", "peertube") is None
+    pt = st.source_queries(themes.THEMES["night"]["studio"], "peertube", "r", ["vintage analog synthesizer close up"])
+    assert all(len(q.split()) <= 2 for q in pt)
+    assert "synthesizer" in pt
+
+
+def test_peertube_queries_never_name_real_persons():
+    from carlecool import themes
+    for world in themes.THEMES.values():
+        for info in world.values():
+            for q in (info.get("source_queries") or {}).get("peertube") or ():
+                assert st.rejected(q, None, archive=False) is None
+
+
+def test_studio_terms_and_device_models():
+    from carlecool import themes
+    lana, night = themes.THEMES["lana"]["studio"], themes.THEMES["night"]["studio"]
+    assert {"drum machine", "mixing console", "reel to reel"} <= set(lana["words"]) | set(lana.get("phrases") or [])
+    assert "tape machine" in night["words"]
+    assert "roland tr-808" in lana["archive_words"] and "akai mpc" in lana["archive_words"]
+    assert "roland tr-808" not in lana["words"]  # model names: archive sources only
+    assert "spinning tape reels" in st.pool("broll", "lana", "studio")
+    assert "spinning tape reels" not in st.pool("broll", "lana", "summer")
+    assert "sound engineer hands" not in st.pool("broll", "night", "studio")  # women only
+
+
+def test_person_words_prefer_short_catalogue_terms():
+    from carlecool import library_builder as lb, themes
+    words = lb.person_words(themes.get("lana", None, "dynasty") or {}, "x")
+    short = [w for w in words if len(w.split()) <= 2]
+    assert words[:len(short)] == short and "Kennedy" in words

@@ -2,7 +2,7 @@
 // GET: presentation only. POST: owner authorisation via GitHub token, D1 atomic reservation.
 const commands = {instagram:"/publish instagram",tiktok:"/publish tiktok",both:"/publish both",discard:"/reject"};
 const names = {instagram:"Nur Instagram",tiktok:"Nur TikTok",both:"TikTok & Instagram",discard:"Schlechter als das letzte Video – nicht veröffentlichen"};
-const route = /^\/review\/([1-9]\d*)\/([1-9]\d*)\/([0-9a-f]{64})\/(instagram|tiktok|both|discard)\/(\d{10})\/([0-9a-f]{64})$/;
+const route = /^\/review\/([1-9]\d*)\/([1-9]\d*)\/([0-9a-f]{64})\/(instagram|tiktok|both|discard|replace-(?:[0-9]|[1-3][0-9]))\/(\d{10})\/([0-9a-f]{64})$/;
 const headers = {"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store, private","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
 function page(title,body,status=200){return new Response('<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' – CarleCool</title><style>body{font:16px system-ui,sans-serif;background:#f6f4f1;color:#202b36;padding:25px}main{max-width:480px;margin:7vh auto;padding:34px;border-radius:16px;background:white}p{line-height:1.5}button{width:100%;background:#202b36;color:white;border:0;border-radius:10px;padding:17px;font-size:16px;margin-top:22px}label{display:flex;gap:12px}</style><main><small>CARLECOOL / STUDIO</small><h1>'+esc(title)+'</h1>'+body+'</main></html>',{status,headers});}
@@ -31,6 +31,21 @@ async function github(env,path,init={}){
   }catch(_error){throw Error("github-network")}
   if(!r.ok)throw Error("github-http-"+r.status);
   try{return await r.json()}catch(_error){throw Error("github-response-json")}
+}
+// Clip replacement (owner, 6 Dec): the mail lists every clip of the Reel; one signed link per
+// clip opens this page with all clips as check boxes. After explicit consent the worker posts
+// "/revise replace n,m" as the owner; revise.py re-renders the same song without those clips.
+// The draft is then finished (D1 action "discard": the old issue is superseded by the new one).
+function usedClips(approved){
+  return (approved.footage_sources||[]).map((c,n)=>({n,c})).filter(x=>x.c&&x.c.used!==false&&x.c.id).slice(0,40);
+}
+function replacePage(url,confirmation,clips,clicked){
+  const rows=clips.map((x,i)=>"<label style='margin:10px 0'><input type='checkbox' name='clip' value='"+x.n+"'"+(x.n===clicked?" checked":"")+"> <span>"+
+    esc((i+1)+". "+(x.c.title||x.c.motif||x.c.id))+"<br><small>"+esc(x.c.provider||"")+"</small></span></label>").join("");
+  return page("Bilder ersetzen","<p>Das Video wird mit demselben Song und Thema neu gemacht. Die markierten Bilder werden ersetzt und künftig nicht mehr verwendet; die übrigen bleiben möglichst erhalten.</p>"+
+    "<form action='"+esc(url.pathname)+"' method='POST'><input type='hidden' name='confirmation' value='"+confirmation+"'>"+rows+
+    "<hr><label><input type='checkbox' name='consent' value='yes' required> Ich möchte dieses Video ohne die markierten Bilder neu erstellen lassen.</label>"+
+    "<button type='submit'>Video neu machen</button></form><p><small>Ein Link-Aufruf allein löst nichts aus. Der jetzige Entwurf wird durch den neuen ersetzt.</small></p>");
 }
 function issuePayload(body){
   const start="<!-- CARLECOOL_APPROVAL_JSON\n",end="\nEND_CARLECOOL_APPROVAL_JSON -->";
@@ -65,10 +80,16 @@ export default {async fetch(request,env){
     const approved=issuePayload(item.body);
     if(Number(approved.run_id)!==Number(run)||approved.sha256!==sha)
       return page("Falsches Video","<p>Die Videoidentität stimmt nicht überein.</p>",409);
+    const replacing=choice.startsWith("replace-");
     const deleting=choice==="discard";
     const payload="review/"+issue+"/"+run+"/"+sha+"/"+choice+"/"+expiry;
     const confirmation=await confirmationToken(env,payload);
+    const clips=replacing?usedClips(approved):[];
+    const clicked=replacing?Number(choice.slice(8)):-1;
+    if(replacing&&!clips.some(x=>x.n===clicked))
+      return page("Bild nicht gefunden","<p>Dieses Bild gehört nicht (mehr) zu diesem Video.</p>",409);
     if(request.method==="GET"){
+      if(replacing)return replacePage(url,confirmation,clips,clicked);
       const detail=deleting?"Der Entwurf wird verworfen und die Freigabe geschlossen. Die E-Mail-Kopie bleibt in deinem Postfach.":
         "Das geprüfte Reel wird nach Bestätigung zur ausgewählten Plattform weitergeleitet.";
       const consent=deleting?"Ich möchte diesen Entwurf verwerfen.":
@@ -92,13 +113,24 @@ export default {async fetch(request,env){
     if(!(await verify(env,"form-confirm/v1/"+payload,supplied)))
       return page("Ungültige Anfrage","<p>Bitte die Bestätigungsseite erneut öffnen.</p>",403);
     if(form.get("consent")!=="yes")return page("Zustimmung fehlt","<p>Bitte zustimmen.</p>",400);
+    let comment=commands[choice];
+    if(replacing){
+      const allowed=new Set(clips.map(x=>x.n));
+      const chosen=[...new Set(form.getAll("clip").map(String))];
+      if(!chosen.length||chosen.length>10||!chosen.every(v=>/^[0-9]{1,2}$/.test(v)&&allowed.has(Number(v))))
+        return page("Auswahl ungültig","<p>Bitte mindestens ein Bild dieses Videos auswählen.</p>",400);
+      if(chosen.length>=clips.length)
+        return page("Zu viele Bilder","<p>Mindestens ein Bild muss bleiben – sonst bitte „Schlechter als das letzte Video“ wählen.</p>",400);
+      comment="/revise replace "+chosen.map(Number).sort((a,b)=>a-b).join(",");
+    }
     // Atomic first-writer-wins. No retry after uncertain GitHub response.
     phase="d1-reserve";
     const reserved=await env.DB.prepare("INSERT OR IGNORE INTO used_approvals(issue,run_id,sha256,action,created_at) VALUES(?,?,?,?,?)")
-      .bind(Number(issue),Number(run),sha,choice,now).run();
+      .bind(Number(issue),Number(run),sha,replacing?"discard":choice,now).run();
     if(reserved.meta?.changes!==1)return page("Bereits entschieden","<p>Dieser Entwurf wurde bereits bearbeitet.</p>",409);
     phase="github-comment-post";
-    await github(env,"issues/"+issue+"/comments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({body:commands[choice]})});
+    await github(env,"issues/"+issue+"/comments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({body:comment})});
+    if(replacing)return page("Wird neu gemacht","<p>Der Auftrag wurde an GitHub weitergegeben. Das neue Video kommt in etwa 10–20 Minuten als neue Freigabe-Mail.</p>");
     return page("Entscheidung übermittelt","<p>"+esc(names[choice])+" wurde an GitHub weitergegeben.</p><p>"+
       (deleting?"Der Freigabeentwurf wird verworfen; die E-Mail-Kopie bleibt erhalten.":
       "Der Veröffentlichungsworkflow verarbeitet deine Entscheidung. Bitte den tatsächlichen Plattformstatus prüfen.")+"</p>");

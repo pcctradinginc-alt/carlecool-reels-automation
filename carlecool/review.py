@@ -174,7 +174,8 @@ def quality_summary(metadata):
             + "; Hinweise: " + (", ".join(q["warnings"]) or "keine"))
 
 
-def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | None = None) -> str:
+def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | None = None,
+                      clip_text: str = "") -> str:
     """Copy-friendly alternatives to HTML mail, never publish on link open."""
     title = str(metadata.get("song_label") or metadata.get("title", "Neuer Track"))
     profile = metadata.get("creative_profile") or {}
@@ -220,7 +221,8 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
         "Ein neuer visueller Entwurf ist bereit. Bitte erst das Video ansehen, "
         "dann den nächsten Schritt auswählen.\n\n"
         + actions + "\n"
-        f"FOOTAGE: {footage_label}\n"
+        + (clip_text + "\n" if clip_text else "")
+        + f"FOOTAGE: {footage_label}\n"
         f"QUALITÄT: {quality_summary(metadata)}\n"
         f"STIL: {_style_line(metadata)}\n"
         f"LOOK: {profile.get('preset', 'Rubin / Analog / Americana / Skate')}\n"
@@ -299,7 +301,8 @@ def _spotify() -> str:
     return str(links().get("spotify_artist") or "")
 
 
-def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = None) -> str:
+def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = None,
+                clip_html: str = "") -> str:
     """Responsive Gmail-safe, Apple-clean email; all text escaped, no tracking."""
     h = lambda v: html_escape(str(v), quote=True)
     trend_html = (f'<br><b>TREND</b> {h(_trend_line(metadata).strip())}' if _trend_line(metadata) else '')
@@ -405,7 +408,7 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
         '</td></tr></table>'
         '<p style="font-size:13px;color:#79818e;margin:22px 0 20px">'
         '▶ Dein Video liegt als <b>CarleCool-Original.mp4</b> im Anhang.</p>'
-        + action_area +
+        + action_area + clip_html +
         f'<p style="margin:28px 0 0;font-size:12px;color:#87909a">{song}</p>'
         '<p style="border-top:1px solid #eeeae4;margin:26px 0 0;padding-top:20px;'
         'font-size:11px;line-height:1.6;color:#9499a2">'
@@ -413,6 +416,23 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
         'Verlinkungen enthalten keine eingebetteten Trackingbilder.</p>'
         '</td></tr></table></body></html>'
     )
+
+
+def _clip_list(issue_url: str, metadata: dict, run_id: int, video: Path) -> tuple[str, str, list]:
+    """Clip list with stills and replace links (owner, 6 Dec); never blocks the mail."""
+    try:
+        from . import clip_review
+        items = clip_review.shots(metadata)
+        if not items:
+            return "", "", []
+        links = clip_review.replace_links(issue_url, metadata, run_id, items) if issue_url else {}
+        images = clip_review.stills(video, items, video.with_name("clip_stills"))
+        cids = {n: f"clip{n}.{str(metadata.get('sha256', ''))[:12]}@carlecool" for n in images}
+        return (clip_review.html_section(items, links, cids), clip_review.text_section(items, links),
+                [(cids[n], data) for n, data in images.items()])
+    except Exception as exc:  # the review mail itself matters more than the list
+        print("Clip list unavailable:", type(exc).__name__, exc)
+        return "", "", []
 
 
 def send_review_email(issue_url: str, metadata: dict, original_path: Path | None = None,
@@ -457,8 +477,13 @@ def send_review_email(issue_url: str, metadata: dict, original_path: Path | None
     if issue_url:
         from .approval_links import approval_links
         direct_links = approval_links(issue_url, metadata, run_id)
-    msg.set_content(review_plain_text(issue_url, metadata, direct_links=direct_links))
-    msg.add_alternative(review_html(issue_url, metadata, direct_links=direct_links), subtype="html")
+    clip_html, clip_text, stills = _clip_list(issue_url, metadata, run_id, original_path)
+    msg.set_content(review_plain_text(issue_url, metadata, direct_links=direct_links, clip_text=clip_text))
+    msg.add_alternative(review_html(issue_url, metadata, direct_links=direct_links, clip_html=clip_html),
+                        subtype="html")
+    html_part = msg.get_payload()[-1]
+    for cid, data in stills:  # inline previews of the clip list (cid:…)
+        html_part.add_related(data, maintype="image", subtype="jpeg", cid=f"<{cid}>")
     msg.add_attachment(video_bytes, maintype='video', subtype='mp4', filename=video_name)
     meta_bytes = json.dumps(metadata, ensure_ascii=False, sort_keys=True).encode('utf-8')
     msg.add_attachment(meta_bytes, maintype='application', subtype='json', filename='reel_metadata.json')
