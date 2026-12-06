@@ -9899,6 +9899,137 @@
      "quality": 0.4662
     }
    ]
+  },
+  {
+   "at": "2026-12-06T13:25:14+00:00",
+   "run_id": 47653418555,
+   "song": "carl e cool - get there",
+   "sha256": "d872da5fef366bf6fb69cda0bca677186da2e16f7660b0888e2b7cf6bbb5af45",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Acatroxen, Video by antonlukin) · California Revealed (archive.org, public domain)"
+   ],
+   "clips": [
+    {
+     "id": "xYngxQJw5E",
+     "provider": "coverr",
+     "title": "Bird walking on the beach",
+     "page": "https://coverr.co/videos/bird-walking-on-the-beach-xyngxqjw5e",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "beach walk",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5741
+    },
+    {
+     "id": "p2Zn6OVcvD",
+     "provider": "coverr",
+     "title": "Woman Walking Knee-Deep in the Ocean at the Beach",
+     "page": "https://coverr.co/videos/woman-walking-knee-deep-in-the-ocean-at-the-beach",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "beach walk",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5061
+    },
+    {
+     "id": "KgAGVNkfLz",
+     "provider": "coverr",
+     "title": "Woman holding a Polaroid camera",
+     "page": "https://coverr.co/videos/woman-holding-a-polaroid-camera-kgagvnkflz",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman sunglasses",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4443
+    },
+    {
+     "id": "pxb-178472",
+     "provider": "pixabay",
+     "title": "woman, model, face, eyes, look, hat, fashion, style, natural look",
+     "page": "https://pixabay.com/videos/id-178472/",
+     "creator": "Acatroxen",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "straw hat",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4237
+    },
+    {
+     "id": "pxb-284576",
+     "provider": "pixabay",
+     "title": "boat, ship, swakopmund, namibia, sea, nature, ocean, pier, coast, water, africa, drone, beach, sailboat",
+     "page": "https://pixabay.com/videos/id-284576/",
+     "creator": "antonlukin",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "classic sailboat",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.5499
+    },
+    {
+     "id": "pl-cahuca_000017",
+     "provider": "prelinger",
+     "title": "Bicentennial \"Almost Anything Goes Olympics\", Huntington Beach, 1976",
+     "page": "https://archive.org/details/cahuca_000017",
+     "creator": "California Revealed (public domain)",
+     "licence": "Public domain (California Revealed)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-06",
+     "motif": "vintage americana",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4607
+    },
+    {
+     "id": "sLM86vc0yO",
+     "provider": "coverr",
+     "title": "Women at the beach",
+     "page": "https://coverr.co/videos/women-at-the-beach-slm86vc0yo",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "women beach",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5138
+    },
+    {
+     "id": "zVPqtNhBUp",
+     "provider": "coverr",
+     "title": "A woman serving in tennis",
+     "page": "https://coverr.co/videos/a-woman-serving-in-tennis-zvpqtnhbup",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman tennis",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4639
+    }
+   ]
   }
  ]
 }
