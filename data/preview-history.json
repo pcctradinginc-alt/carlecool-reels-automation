@@ -2783,6 +2783,33 @@
       "hook_line": "postcards we never sent",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T23:10:57+00:00",
+      "kind": "daily",
+      "run_id": 47707737136,
+      "track_id": "2437525050",
+      "video_ids": [
+        "pt-5b7b68ee-7990-4edb-a8a5-b4a784b45c9f",
+        "w1YUHX62Qd",
+        "UE3Bz54g9k",
+        "sUKkOAjAZv",
+        "pxb-283431",
+        "pxb-236256",
+        "wm-d2bb6b7a6e22",
+        "pxb-58820",
+        "pxb-159066",
+        "t1lRGumUGA"
+      ],
+      "sha256": "05b60eba55631ec0c8c93e8cf5e024520133602686cc65e06a563b17bccf8c00",
+      "style": "lana",
+      "theme": "ranch",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "unusual",
+      "hook_line": "dust on the record, gold in the groove",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
