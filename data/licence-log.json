@@ -9371,6 +9371,137 @@
      "quality": 0.4301
     }
    ]
+  },
+  {
+   "at": "2026-12-06T12:06:35+00:00",
+   "run_id": 47644975832,
+   "song": "carl e cool - see clear",
+   "sha256": "7bcd1c714477ca08417c28d78ef84e312f94ad449a530e575ca569ed5e289596",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Paashuu, Video by samirsmier, Video by Coverr-Free-Footage, Video by NickyPe) · Wikimedia Commons (public domain)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-266435",
+     "provider": "pixabay",
+     "title": "woman, dress, style, modeling, model, fashion model, fashion",
+     "page": "https://pixabay.com/videos/id-266435/",
+     "creator": "Paashuu",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "1990s fashion",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4317
+    },
+    {
+     "id": "NsSGdKtfmT",
+     "provider": "coverr",
+     "title": "Close-up of Young Woman with Ponytail Jogging on the Sidewalk",
+     "page": "https://coverr.co/videos/contemplative-woman-by-modern-building",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman jogging",
+     "used": false,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4941
+    },
+    {
+     "id": "pxb-131330",
+     "provider": "pixabay",
+     "title": "home, wind, furniture, interior, lifestyle, door, curtain, window, plant",
+     "page": "https://pixabay.com/videos/id-131330/",
+     "creator": "samirsmier",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "antique furniture",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.6603
+    },
+    {
+     "id": "pxb-5628",
+     "provider": "pixabay",
+     "title": "baggage claim, luggage belt, airport, travel, carousel, luggage, welcome, suitcase, baggage, arrival, transportation, belt, claim, conveyor, journey, passenger, terminal, bag, tourism",
+     "page": "https://pixabay.com/videos/id-5628/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "leather luggage",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4745
+    },
+    {
+     "id": "pxb-223253",
+     "provider": "pixabay",
+     "title": "stork, bird, plumage, beak, bird watching, white stork, wildlife",
+     "page": "https://pixabay.com/videos/id-223253/",
+     "creator": "NickyPe",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "vintage watch",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5467
+    },
+    {
+     "id": "wm-3e117defde1d",
+     "provider": "wikimedia",
+     "title": "Rear Window (1954) - Trailer.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Rear_Window_(1954)_-_Trailer.webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Rear_Window_(1954)_-_Trailer.webm",
+     "used_at": "2026-12-06",
+     "motif": "window light",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4686
+    },
+    {
+     "id": "yf5VQssW3N",
+     "provider": "coverr",
+     "title": "Walking on a ledge",
+     "page": "https://coverr.co/videos/walking-on-a-ledge-yf5vqssw3n",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "women walking",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4087
+    },
+    {
+     "id": "dCuawzNAPc",
+     "provider": "coverr",
+     "title": "Woman jogging",
+     "page": "https://coverr.co/videos/woman-jogging-dcuawznapc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman jogging",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.424
+    }
+   ]
   }
  ]
 }
