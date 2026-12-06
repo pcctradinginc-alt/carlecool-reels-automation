@@ -1773,6 +1773,186 @@
    "pipeline": "cinematic",
    "critic": 0.931,
    "coherence": 0.5774
+  },
+  {
+   "issue": 212,
+   "decision": "published",
+   "video_ids": [
+    "xYngxQJw5E",
+    "p2Zn6OVcvD",
+    "KgAGVNkfLz",
+    "pxb-284576",
+    "pl-cahuca_000017",
+    "sLM86vc0yO"
+   ],
+   "motifs": [
+    "beach walk",
+    "classic sailboat",
+    "vintage americana",
+    "woman sunglasses",
+    "women beach"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "dynasty",
+   "opening_clip": "pl-cahuca_000017",
+   "pipeline": "cinematic",
+   "critic": 0.92,
+   "coherence": 0.5498
+  },
+  {
+   "issue": 213,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-38388",
+    "pxb-9005",
+    "Re4Oy37YnP",
+    "KGlm0yZAD1",
+    "18oZkp9RSF",
+    "pxb-248417"
+   ],
+   "motifs": [
+    "bridge lights",
+    "cassette spinning",
+    "city tunnel",
+    "driving night",
+    "mansion night"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "drive",
+   "opening_clip": "pxb-9005",
+   "pipeline": "cinematic",
+   "critic": 0.887,
+   "coherence": 0.4666
+  },
+  {
+   "issue": 216,
+   "decision": "published",
+   "video_ids": [
+    "0InmtSNJyr",
+    "pxb-134548",
+    "wAUkeEat3f",
+    "0HKg4vnrb9",
+    "CUCnsHL9eR",
+    "e7tw4gtksn"
+   ],
+   "motifs": [
+    "abandoned swimming pool",
+    "castle",
+    "recording studio",
+    "usa flag",
+    "woman field sunset",
+    "woman manor"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "royals",
+   "opening_clip": "wAUkeEat3f",
+   "pipeline": "cinematic",
+   "critic": 0.916,
+   "coherence": 0.5409
+  },
+  {
+   "issue": 217,
+   "decision": "published",
+   "video_ids": [
+    "saDe0TN6BS",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1129855",
+    "pxb-153717",
+    "nara-137878946",
+    "wkjEXfVadS",
+    "xTEbBQ10ju"
+   ],
+   "motifs": [
+    "presidential helicopter",
+    "woman beach walk",
+    "woman seaside",
+    "women sailing",
+    "wooden dock",
+    "zeilen"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "dynasty",
+   "opening_clip": "saDe0TN6BS",
+   "pipeline": "cinematic",
+   "critic": 0.921,
+   "coherence": 0.552
+  },
+  {
+   "issue": 221,
+   "decision": "discarded",
+   "video_ids": [
+    "ptVk05QjA6",
+    "pxb-20457",
+    "pxb-86867",
+    "3FVkvPVZxC",
+    "dFfyQr1WmR"
+   ],
+   "motifs": [
+    "hotel room",
+    "jeans",
+    "woman coffee",
+    "woman window",
+    "women talking"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "minimal",
+   "opening_clip": "pxb-86867",
+   "pipeline": "cinematic",
+   "critic": 0.744,
+   "coherence": 0.4246
+  },
+  {
+   "issue": 222,
+   "decision": "discarded",
+   "video_ids": [
+    "dFfyQr1WmR",
+    "pxb-86867",
+    "pxb-846",
+    "HJ10BLIZw8"
+   ],
+   "motifs": [
+    "hotel room",
+    "private library",
+    "woman coffee"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "minimal",
+   "opening_clip": "pxb-86867",
+   "pipeline": "cinematic",
+   "critic": 0.746,
+   "coherence": 0.4305
+  },
+  {
+   "issue": 223,
+   "decision": "revision",
+   "video_ids": [
+    "sN4hrpnxxR",
+    "nara-33923",
+    "pxb-309847",
+    "pxb-119799",
+    "aH8NwrwUK3",
+    "6Rr8arqImd"
+   ],
+   "motifs": [
+    "football game",
+    "friends hugging",
+    "sunlight through trees",
+    "water ripples",
+    "woman dog",
+    "women tennis"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "hamptons",
+   "opening_clip": "pxb-309847",
+   "pipeline": "cinematic",
+   "critic": 0.727,
+   "coherence": 0.3818
   }
  ]
 }
