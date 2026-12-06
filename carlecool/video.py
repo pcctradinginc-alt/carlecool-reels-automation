@@ -210,16 +210,20 @@ def short_query(editorial_phrase: str) -> str:
     return " ".join(words[:2]) or editorial_phrase
 
 
-def query_ladder(editorial_phrase: str) -> list[str]:
-    """Specific → core → broad, without duplicates."""
+def query_ladder(editorial_phrase: str, *, broad: bool = True) -> list[str]:
+    """Specific → core → broad, without duplicates.
+    The broad Coverr category is only added when the phrase really names that category
+    (6 Dec: "riva" fell back to "nature" and brought forest clips into a Riviera Reel), and
+    never for the big catalogues (Pixabay, Pexels: `broad=False`)."""
     ladder = []
-    for query in (editorial_phrase, short_query(editorial_phrase), _coverr_search_phrase(editorial_phrase)):
-        if query.lower() not in [q.lower() for q in ladder]:
+    category = _coverr_search_phrase(editorial_phrase, default="") if broad else ""
+    for query in (editorial_phrase, short_query(editorial_phrase), category):
+        if query and query.lower() not in [q.lower() for q in ladder]:
             ladder.append(query)
     return ladder
 
 
-def _coverr_search_phrase(editorial_phrase: str) -> str:
+def _coverr_search_phrase(editorial_phrase: str, default: str = "nature") -> str:
     """Map a detailed art-direction shot to Coverr's short search vocabulary."""
     term = editorial_phrase.lower()
     if "skate" in term or "bmx" in term:
@@ -240,7 +244,7 @@ def _coverr_search_phrase(editorial_phrase: str) -> str:
         return "sunset"
     if any(x in term for x in ("urban", "night", "neon", "city", "street", "rooftop")):
         return "city"
-    return "nature"
+    return default
 
 
 def portrait_only() -> bool:

@@ -72,6 +72,8 @@ def footage_credits(videos) -> str:
         parts.append(", ".join(archives_used) + " (archive.org, public domain)")
     if any(v.source == "nara" for v in videos):
         parts.append("U.S. National Archives (catalog.archives.gov, public domain)")
+    if any(v.source == "jfklibrary" for v in videos):
+        parts.append("John F. Kennedy Presidential Library and Museum (jfklibrary.org, public domain)")
     eu = [v for v in videos if v.source == "europeana"]
     if eu:
         parts.append("Europeana: " + "; ".join(dict.fromkeys(
@@ -577,6 +579,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                             output_dir / "wikimedia", run_key=edition, max_clips=1)
         else:
             print(f"Theme '{theme}': no archive footage")
+    # Universal Newsreels (owner, 6 Dec: JFK-era footage by a legal route): person themes only,
+    # one checked segment of a leisure story at most
+    if (theme and not classic_pipeline() and "persons" in (scene.get("archive_allow") or ())
+            and int(scene.get("archive") or 0) > 0):
+        archival += fetch_archival("newsreels", set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
+                                   output_dir / "newsreels", run_key=edition, max_clips=1, attempts=4,
+                                   titles=_terms.source_queries(scene, "newsreels", edition))
     # U.S. National Archives Catalog (owner, 27 Nov): unrestricted public-domain films for
     # both directors, within the monthly API budget (nara.py).
     from . import nara
@@ -1007,7 +1016,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "scenes": details.get("scenes"), "bpm": features.bpm,
         "roles": sorted(r for r, n in (details.get("signature_shots") or {}).items() if n),
         "opening_clip": (selected[details["opening_clip"]].id if details.get("opening_clip") is not None else None),
-        "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "nara", "dvids", "peertube", "europeana")),
+        "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "nara", "dvids", "peertube", "europeana", "jfklibrary")),
         "question": bool(caption_copy["question"]), "hashtags": caption_copy["hashtags"],
         # hook facts for the learning system (25 Nov)
         "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",

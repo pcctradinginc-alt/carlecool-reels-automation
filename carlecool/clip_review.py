@@ -94,7 +94,8 @@ def replace_links(issue_url: str, metadata: dict, run_id: int, items: list[dict]
 
 PROVIDER = {"coverr": "Coverr", "pexels": "Pexels", "pixabay": "Pixabay", "prelinger": "Internet Archive",
             "nara": "U.S. National Archives", "wikimedia": "Wikimedia Commons", "europeana": "Europeana",
-            "peertube": "PeerTube", "dvids": "DVIDS", "nasa": "NASA"}
+            "peertube": "PeerTube", "dvids": "DVIDS", "nasa": "NASA",
+            "jfklibrary": "JFK Library"}
 
 
 def html_section(items: list[dict], links: dict[int, str], cids: dict[int, str]) -> str:

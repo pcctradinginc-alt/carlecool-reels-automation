@@ -174,6 +174,58 @@ def search_prelinger(queries, exclude: set[str], *, session=None, rows: int = 15
     return items
 
 
+# Universal Newsreels (archive.org collection "universal_newsreels", dedicated to the public
+# domain; owner, 6 Dec — a legal route to Kennedy-era leisure footage such as "First Lady At
+# Play. She Joins Glenn At Water Skiing", 1962). A reel holds several stories; only the FIRST
+# one is the story of its title, so the segment is cut from that part (window) and the title
+# must name a leisure scene, never politics, war or disaster.
+NEWSREEL_COLLECTION = "universal_newsreels"
+NEWSREEL_WINDOW = (0.03, 0.24)
+NEWSREEL_LEISURE = ("at play", "vacation", "holiday", "sail", "ski", "swim", "golf", "horse", "riding",
+                    "fashion", "beach", "resort", "tennis", "polo", "regatta", "cruise", "garden", "picnic",
+                    "boat", "surf", "summer", "festival", "rodeo", "riviera", "monaco", "hyannis", "newport",
+                    "palm beach", "fair", "dance", "style", "hat")
+NEWSREEL_POLITICS = ("inaugurat", "sworn", "elect", "vote", "congress", "senate", "summit", "talks", "treaty",
+                     "crisis", "tax", "budget", "strike", "union", "red", "soviet", "russia", "cuba", "berlin",
+                     "laos", "viet", "korea", "nuclear", "atom", "h-bomb", "missile", "rocket", "space",
+                     "inspects", "tour", "speech", "conference", "campaign", "rally", "funeral", "dies", "death",
+                     "assassin", "dallas", "mourn", "troops", "navy", "army", "war", "battle", "nazi", "allies")
+POSITIVE["newsreel"] = ("an old black and white film of people at leisure by the sea",
+                        "an old film of a woman on a boat or water skiing",
+                        "a vintage film of an elegant outdoor social event")
+NEGATIVE["newsreel"] = ("a man giving a speech", "a press conference or politicians at a table",
+                        "soldiers, weapons, tanks or war", "a funeral or a coffin", "a rocket or a missile",
+                        "a title card with large text", "a map or a document", "a black or blank screen")
+
+
+def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60) -> list[dict]:
+    session = session or requests.Session()
+    words = [str(q).strip() for q in queries or () if str(q).strip()][:8]
+    if not words:
+        return []
+    terms = " OR ".join(f'title:"{q}" OR description:"{q}"' for q in words)
+    r = session.get(IA_SEARCH, timeout=25, params={
+        "q": f"collection:{NEWSREEL_COLLECTION} AND mediatype:movies AND licenseurl:*publicdomain* AND ({terms})",
+        "fl[]": ["identifier", "title", "description", "licenseurl"], "rows": rows, "output": "json"})
+    r.raise_for_status()
+    items = []
+    for doc in r.json().get("response", {}).get("docs", []):
+        ident = str(doc.get("identifier") or "")
+        title = str(doc.get("title") or "")
+        first = _clean(doc.get("description")).split("(2)")[0]
+        story = (title + " " + first).lower()
+        if (not re.fullmatch(r"[A-Za-z0-9._-]{3,120}", ident) or f"pl-{ident}" in exclude
+                or "publicdomain" not in _clean(doc.get("licenseurl"))
+                or not any(w in story for w in NEWSREEL_LEISURE)
+                or any(re.search(r"(?<![a-z])" + re.escape(w), story) for w in NEWSREEL_POLITICS)
+                or _blocked(story, PRELINGER_EXCLUDE)):
+            continue
+        items.append({"id": f"pl-{ident}", "source": "prelinger", "gate": "newsreel", "identifier": ident,
+                      "archive": "Universal Newsreels", "title": title[:120], "query": "newsreel",
+                      "window": NEWSREEL_WINDOW})
+    return items
+
+
 def prelinger_media(item: dict, *, session=None) -> tuple[str, float]:
     session = session or requests.Session()
     r = session.get(IA_META + item["identifier"], timeout=25)
@@ -345,14 +397,20 @@ def segment_ok(path: Path, source: str, *, positive=(), negative=()) -> bool:
     return all(m > 0.0 for m in margins) and sum(base) / len(base) >= MIN_MARGIN
 
 
-def best_offset(url: str, duration: float, source: str, key: str) -> tuple[float | None, float]:
-    """Sample 3 spots in the film's middle; return the best one passing the content gate.
+def best_offset(url: str, duration: float, source: str, key: str,
+                window: tuple[float, float] | None = None) -> tuple[float | None, float]:
+    """Sample 3 spots in the film's middle (or in `window`, fractions of the film); return
+    the best one passing the content gate.
 
     Without OpenCLIP nothing passes: archive footage is never used unchecked.
     """
-    base = segment_start(duration, key)
-    spots = sorted({max(0.0, min(duration - SEGMENT_SECONDS - 1, base + d))
-                    for d in (0.0, duration * 0.17, -duration * 0.17)})
+    if window:  # e.g. a newsreel: only its first story is the one its title names
+        lo, hi = duration * window[0], max(duration * window[0], duration * window[1] - SEGMENT_SECONDS)
+        spots = sorted({round(lo + (hi - lo) * f, 2) for f in (0.15, 0.5, 0.85)})
+    else:
+        base = segment_start(duration, key)
+        spots = sorted({max(0.0, min(duration - SEGMENT_SECONDS - 1, base + d))
+                        for d in (0.0, duration * 0.17, -duration * 0.17)})
     best = (None, -1.0)
     for at in spots:
         try:
@@ -381,6 +439,8 @@ def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_k
             queries = NASA_QUERIES[style]
             start = int.from_bytes(hashlib.sha256(run_key.encode()).digest()[:1], "big") % len(queries)
             items = search_nasa(queries[start:] + queries[:start], exclude, session=session)
+        elif style == "newsreels":
+            items = search_newsreels(titles, exclude, session=session)
         elif style in PRELINGER_QUERIES:
             items = search_prelinger(titles or PRELINGER_QUERIES[style], exclude, session=session)
         else:
@@ -405,15 +465,17 @@ def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_k
                 page = f"https://archive.org/details/{item['identifier']}"
             if duration < SEGMENT_SECONDS + 5:
                 continue
-            start, margin = best_offset(url, duration, item["source"], f"{run_key}|{item['id']}")
+            start, margin = best_offset(url, duration, item.get("gate") or item["source"], f"{run_key}|{item['id']}",
+                                        window=item.get("window"))
             if start is None:
                 print(f"Archive clip rejected by content check: {item['id']} ({margin})")
                 continue
             path = cut_segment(url, start, workdir / f"archive_{len(found):02d}.mp4")
             # The segment itself may contain a hard cut (e.g. interview → planet):
             # every sampled frame of the actual clip must pass the content gate.
-            if not (segment_ok(path, item["source"], positive=positive, negative=negative)
-                    if positive else segment_ok(path, item["source"])):
+            gate = item.get("gate") or item["source"]
+            if not (segment_ok(path, gate, positive=positive, negative=negative)
+                    if positive else segment_ok(path, gate)):
                 print(f"Archive clip rejected after cut (mixed content): {item['id']}")
                 path.unlink(missing_ok=True)
                 continue

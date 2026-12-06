@@ -188,7 +188,10 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
     cars = ("g-class", "ford bronco", "jeep wrangler", "land rover", "classic car")  # owner, 30 Nov
     car = cars[int.from_bytes(hashlib.sha256(f"{run_key}|themecar".encode()).digest()[:1], "big") % len(cars)]
     if theme_only:
-        if _search_terms.enabled():  # owner, 6 Dec: theme + emotion + B-roll + experiment lanes
+        # owner, 6 Dec: theme + emotion + B-roll + experiment lanes. Not for themes with a strict
+        # scene (scene_reject, e.g. 90s minimalism): run 47640394322 searched "running on beach"
+        # and "hotel room key" for a minimal Reel and the critic called it incoherent.
+        if _search_terms.enabled() and info.get("search_mix", not info.get("scene_reject")):
             world = "night" if variant == "night" or style == "night" else (key_for(style, variant) or "lana")
             return _search_terms.mix(world, theme, info, pool, run_key, lanes)
         return pool[:lanes]

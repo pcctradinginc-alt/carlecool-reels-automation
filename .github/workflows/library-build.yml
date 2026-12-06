@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'Optional director/theme, e.g. lana/club; "persons" = person archive films (Kennedy, Grace Kelly, royals …); empty = least covered theme'
+        description: 'Optional director/theme, e.g. lana/club; "persons" = person archive films (Kennedy, Grace Kelly, royals …); "imports" = films attached to the release archive-imports (JFK Library downloads, data/archive-imports.json); empty = least covered theme'
         type: string
         default: ''
 concurrency:
@@ -66,6 +66,15 @@ jobs:
               && python -c "import json,sys; json.load(open(sys.argv[1]))" "/tmp/$f.json" \
               && mv "/tmp/$f.json" "data/$f.json" || echo "$f: keeping the checked-out file"
           done
+      - name: Owner's archive imports (release archive-imports)
+        if: ${{ inputs.target == 'imports' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p imports
+          gh release download archive-imports --repo "$GITHUB_REPOSITORY" --dir imports --skip-existing \
+            || echo "Release archive-imports not found or empty"
+          ls -la imports
       - name: Build
         env:
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
