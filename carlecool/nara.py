@@ -230,7 +230,7 @@ def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_ke
                max_clips: int = 2, session=None, budget: int | None = None,
                queries: list[str] | tuple[str, ...] | None = None,
                positive: list[str] | tuple[str, ...] | None = None,
-               allow: list[str] | tuple[str, ...] | None = None) -> tuple[list, int]:
+               allow: list[str] | tuple[str, ...] | None = None, years=()) -> tuple[list, int]:
     """(clips, API calls used). Checked 9 s segments of unrestricted NARA films.
     `queries` / `positive`: a theme's own archive words and content prompts (owner, 29 Nov:
     free archive footage for the club-sport theme) instead of the director's defaults."""
@@ -272,9 +272,11 @@ def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_ke
         if len(found) >= max_clips or searcher.used >= searcher.budget:
             break
         try:
-            items = [i for i in searcher.search(query) if i["id"] not in exclude]
+            items = [i for i in searcher.search(query) if i["id"] not in exclude
+                     and archives.in_years(i.get("year"), years)]
             if not items and searcher.used < searcher.budget:  # 6 Dec: page 1 used up / filtered
-                items = [i for i in searcher.search(query, page=2) if i["id"] not in exclude]
+                items = [i for i in searcher.search(query, page=2) if i["id"] not in exclude
+                         and archives.in_years(i.get("year"), years)]
         except (requests.RequestException, ValueError) as exc:
             print(f"NARA search '{query}' unavailable: {type(exc).__name__}")
             continue

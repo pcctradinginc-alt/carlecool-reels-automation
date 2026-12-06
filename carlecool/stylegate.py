@@ -212,11 +212,13 @@ def blocked_words(video) -> str | None:
         return "rejected by the owner"
     raw = getattr(video, "title", "") or ""
     title = _norm(raw)
+    # owner, 6 Dec: water skiing (Jackie at Hyannis Port) is summer — "skiing" / "ski " mean snow
+    summer = re.sub(r" water ?(ski|skis|skiing|skier|skiers) ", " water sport ", title)
     skate = is_skate(raw)
     for word in BLOCK_WORDS:
         if skate and word in MALE_WORDS:
             continue
-        if _norm(word) in title:
+        if _norm(word) in (summer if word in ("skiing", "ski ") else title):
             return word
     tags = _norm(" ".join(getattr(video, "tags", ()) or ()))
     return next((w for w in TAG_BLOCK if _norm(w) in tags), None)

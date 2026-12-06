@@ -17,6 +17,7 @@ from __future__ import annotations
 from collections import Counter
 from datetime import datetime, timezone
 import os
+import re
 from pathlib import Path
 
 RUN_COVERR = 15          # Coverr requests per builder run (Reels keep the rest of the hour)
@@ -198,14 +199,16 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
         for v in fetch_europeana(_terms.source_queries(info, "europeana", lb_key, archive_words or words),
                                  set(known), out_dir / "europeana",
                                  run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=2,
-                                 allow=info.get("archive_allow") or (), positive=info.get("archive_prompts")):
+                                 allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"),
+                                 years=info.get("years") or ()):
             dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
             admit(v, Path(v.path), dna)
     if nara.api_key() and archive > 0:
         clips, calls = nara.fetch_nara(director, set(known), out_dir / "nara", run_key=os.getenv("GITHUB_RUN_ID", "lb"),
                                        max_clips=min(2, archive),
                                        queries=_terms.source_queries(info, "nara", "", archive_words) or None,
-                                       positive=info.get("archive_prompts"), allow=info.get("archive_allow"))
+                                       positive=info.get("archive_prompts"), allow=info.get("archive_allow"),
+                                       years=info.get("years") or ())
         report["nara_calls"] = calls
         nara.record(calls, os.getenv("GITHUB_RUN_ID"))
         for v in clips:
@@ -302,18 +305,28 @@ def build_persons(*, out_dir: Path, clock=None) -> dict:
                                            run_key=run_key, max_clips=2)
         from .archives import fetch_archival
         found += fetch_archival("newsreels", known, out_dir / f"newsreels_{theme}", run_key=run_key, max_clips=2,
-                                attempts=6, titles=_terms.source_queries(info, "newsreels", run_key))
+                                attempts=6, titles=_terms.source_queries(info, "newsreels", run_key),
+                                years=info.get("years") or ())
         found += fetch_europeana(words, known, out_dir / f"eu_{theme}", run_key=run_key, max_clips=2,
-                                 allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"))
+                                 allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"),
+                                 years=info.get("years") or ())
         if nara.api_key():
             clips, calls = nara.fetch_nara("lana", known, out_dir / f"nara_{theme}", run_key=run_key,
                                            max_clips=PERSONS_PER_THEME, queries=words[:PERSONS_NARA_QUERIES],
-                                           positive=info.get("archive_prompts"), allow=info.get("archive_allow"))
+                                           positive=info.get("archive_prompts"), allow=info.get("archive_allow"),
+                                           years=info.get("years") or ())
             report["nara_calls"] += calls
             found += clips
-        added = 0
+        added, tried = 0, set()
         for v in found:
-            if added >= PERSONS_PER_THEME or v.id in known:
+            # 6 Dec: the same Commons file came twice (two search chunks) — skipped once, then added
+            if added >= PERSONS_PER_THEME or v.id in known or v.id in tried:
+                continue
+            tried.add(v.id)
+            # persons are period footage only: no political title, no film from 1990 on
+            if nara._blocked_title(v.title or "", ("persons",)) or re.search(r"(?<![0-9])(199[0-9]|20[0-9]{2})(?![0-9])",
+                                                                          v.title or ""):
+                print(f"Library persons: refused {v.id} '{(v.title or '')[:60]}' (political / not period)")
                 continue
             try:
                 dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)

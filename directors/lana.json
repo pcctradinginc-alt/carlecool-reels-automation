@@ -97,6 +97,7 @@
     },
     "dynasty": {
       "label": "Kennedy & Onassis",
+      "years": [1958, 1975],
       "archive_allow": ["persons"],
       "words": [
         "classic sailboat",
@@ -426,6 +427,372 @@
         "an old film of hands playing a piano",
         "a vintage film of a record player or a radio"
       ]
+    },
+    "hamptons_modern": {
+      "rotation": "when_ready",
+      "label": "Hamptons Summer (modern, ungestellt)",
+      "reference": "Owner, 6 Dec: modern Hamptons — observed everyday scenes (surf checks, tennis, farm stands, terrace dinners), no posing; action as often as houses, clothes and landscape.",
+      "search_mix": false,
+      "prelinger": false,
+      "archive": 0,
+      "weight": 10,
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "always_roles": [
+        "car"
+      ],
+      "words": [
+        "woman surf check at dawn on Montauk beach",
+        "hydrangeas beside outdoor shower",
+        "woman waxing longboard on tailgate",
+        "farm stand with fresh corn and tomatoes",
+        "woman carrying longboard down beach path",
+        "dinner on terrace overlooking dunes",
+        "woman paddling out on longboard small wave",
+        "oyster shells on outdoor dinner table",
+        "women playing tennis on outdoor hard court",
+        "linen tablecloth lifting in sea breeze",
+        "tennis ball rolling across painted court line",
+        "women setting long table on terrace at sunset",
+        "woman serving tennis ball in afternoon sun",
+        "ferry wake in late afternoon light",
+        "woman riding bicycle past shingle cottage",
+        "dune path to the ocean at golden hour",
+        "bicycle wheel passing shingle cottage",
+        "woman in white linen shirt on beach",
+        "woman buying peaches at farm stand",
+        "shingle house with white outdoor shower",
+        "woman carrying basket from farm stand",
+        "jeep parked on sandy beach road",
+        "sailboat rope sliding through wet hands",
+        "pool house at dusk with string lights",
+        "woman jumping off wooden dock into bay",
+        "woman outdoor shower after beach"
+      ],
+      "scene_reject": [
+        "a desert or a canyon",
+        "a city skyline",
+        "snowy mountains",
+        "a vintage home movie with heavy grain"
+      ],
+      "archive_prompts": [
+        "a woman surfing or carrying a surfboard on an east coast beach",
+        "a woman playing tennis outdoors in summer",
+        "a summer dinner on a terrace by the sea"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "a woman laughing after a surf session",
+          "friends at a long table on a terrace at sunset"
+        ],
+        "hold_payoff_s": 3
+      },
+      "look": {
+        "light_leaks": false,
+        "home_movie_flicker": false,
+        "gate_weave": false,
+        "chroma_shift": 0,
+        "grain_boost": 0,
+        "bw_share": 0
+      },
+      "lines": [
+        "pov: surf check before anyone's awake",
+        "summer people, slow evenings"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "bright",
+        "drive": "groove"
+      },
+      "role_queries": {
+        "woman": [
+          "woman surfboard",
+          "woman longboard",
+          "woman tennis",
+          "woman bicycle beach",
+          "woman farm stand",
+          "woman linen shirt",
+          "woman outdoor shower",
+          "woman dock"
+        ],
+        "friends": [
+          "women tennis",
+          "women beach",
+          "women dinner terrace"
+        ]
+      }
+    },
+    "ranch": {
+      "rotation": "when_ready",
+      "label": "Modern Mountain West Ranch",
+      "reference": "Owner, 6 Dec: today's ranch life (horse work, pasture fences, pickups, rodeo nights), the TV series Yellowstone only as a reference for places and work — never searched by its title. Women only (cowgirls, riders, ranch women).",
+      "search_mix": false,
+      "prelinger": false,
+      "archive": 0,
+      "weight": 10,
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "always_roles": [
+        "flag",
+        "car"
+      ],
+      "words": [
+        "woman saddling horse before sunrise",
+        "modern timber ranch house with mountain view",
+        "woman checking horses in pasture",
+        "black steel windows overlooking horse pasture",
+        "cowgirl riding fence line through tall grass",
+        "cowgirl drinking coffee on ranch porch",
+        "woman on horseback moving cattle across pasture",
+        "coffee steam against cold ranch morning",
+        "woman leading horse from barn into morning light",
+        "muddy work boots beside mudroom bench",
+        "cowgirl loading horse into stock trailer",
+        "canvas ranch jacket and worn leather gloves",
+        "woman tightening saddle cinch close up",
+        "canvas work jacket brushing past fence post",
+        "woman opening pasture gate from horseback",
+        "sunlight through barn doorway",
+        "women riding horses across open range",
+        "women setting outdoor table at ranch house",
+        "woman horse trainer working in round pen",
+        "dinner on timber porch overlooking valley",
+        "woman repairing fence with fencing pliers",
+        "horse silhouettes beyond ranch house windows",
+        "cowgirl opening steel corral gate",
+        "wood stove glow inside mountain ranch house",
+        "woman moving hay bale with tractor",
+        "ranch porch after summer thunderstorm",
+        "cowgirls sorting cattle in corral",
+        "fire pit under rocky mountain sky",
+        "woman carrying feed bucket through barn",
+        "outdoor rodeo arena at dusk",
+        "women barrel racing outdoor rodeo arena",
+        "boots walking through parking lot at rodeo",
+        "barrel racer waiting at arena gate",
+        "woman stepping out of pickup at county fair",
+        "horse and rider turning barrel in flying dust",
+        "western main street at blue hour",
+        "horse hooves crossing shallow creek",
+        "women drinking coffee in small town diner",
+        "hands pulling leather cinch tight",
+        "pickup parked outside feed store",
+        "steel gate latch closing in gloved hand",
+        "neon sign outside roadside motel",
+        "pickup hauling stock trailer on gravel road",
+        "women at rodeo food truck",
+        "dust trail behind pickup on gravel road",
+        "stock trailer lights disappearing at dusk",
+        "side by side driving across ranch pasture",
+        "pickup crossing cattle guard at dusk",
+        "ranch dog riding in pickup bed",
+        "woman filling trough from water tank",
+        "hands latching aluminum horse trailer",
+        "woman checking water trough in dry pasture",
+        "cowgirl unloading tack from pickup",
+        "woman brushing horse inside ranch barn",
+        "cowgirl riding along creek below mountains",
+        "cowgirl riding away from camera into valley"
+      ],
+      "scene_reject": [
+        "a beach or the sea",
+        "a city skyline",
+        "a palm tree",
+        "a skateboard park"
+      ],
+      "archive_prompts": [
+        "a woman riding a horse on a ranch in the mountains",
+        "a cowgirl working with horses or cattle",
+        "a pickup truck on a gravel ranch road"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "a woman riding a horse across open range at golden hour",
+          "a cowgirl leaning on a fence watching horses"
+        ],
+        "hold_payoff_s": 3
+      },
+      "look": {
+        "light_leaks": false,
+        "home_movie_flicker": false,
+        "gate_weave": false,
+        "chroma_shift": 0,
+        "grain_boost": 0,
+        "bw_share": 0
+      },
+      "lines": [
+        "pov: up before the horses",
+        "for the long drives home after the rodeo"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "space": "spacious"
+      },
+      "role_queries": {
+        "woman": [
+          "cowgirl",
+          "woman horse",
+          "woman horseback",
+          "cowgirl boots",
+          "woman ranch",
+          "barrel racing",
+          "woman pickup truck",
+          "woman barn"
+        ],
+        "friends": [
+          "women horseback",
+          "women ranch",
+          "women rodeo"
+        ]
+      }
+    },
+    "cowgirl": {
+      "rotation": "when_ready",
+      "label": "Retro Cowgirl (American West 1960–83)",
+      "reference": "Owner, 6 Dec: Montana ranch world (the TV series Yellowstone only as a reference for places and work, never searched), look of the American West 1960s to early 1980s: ranch life, horses, dusty rodeos, small western towns, quiet warm 8 mm summer pictures. Women only.",
+      "years": [
+        1960,
+        1983
+      ],
+      "search_mix": false,
+      "archive": 2,
+      "weight": 10,
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "always_roles": [
+        "flag",
+        "car"
+      ],
+      "words": [
+        "woman in faded denim riding horse through tall grass",
+        "palomino horse in golden meadow",
+        "hands buckling worn leather saddle",
+        "old pickup parked outside small town diner",
+        "faded indigo denim western shirt",
+        "dust drifting in backlit barn doorway",
+        "woman on horseback crossing shallow creek",
+        "chestnut horse in dusty corral",
+        "cowgirl tightening saddle cinch",
+        "woman in cowboy boots stepping out of pickup",
+        "pearl snap shirt rolled sleeves",
+        "horse tail flicking in warm evening light",
+        "cowgirl riding along fence line at sunrise",
+        "horses running behind rustic fence sunset",
+        "woman braiding horse mane in morning light",
+        "neon motel sign at dusk desert highway",
+        "cream felt cowboy hat sun faded brim",
+        "rope swinging against wooden gate",
+        "woman leading chestnut horse through wooden gate",
+        "barn door opening into warm morning light",
+        "hands brushing dust from horse coat",
+        "cowgirl looking out pickup passenger window",
+        "scuffed brown leather cowboy boots",
+        "hands pulling on worn leather gloves",
+        "cowgirl seen from behind riding toward mountains",
+        "sunbeams through dust inside horse barn",
+        "worn cowboy boot sliding into stirrup",
+        "coffee steam on ranch porch at dawn",
+        "red bandana tucked into denim collar",
+        "boots stepping down from pickup running board",
+        "woman in cream cowboy hat walking beside horse",
+        "cowgirl silhouette against summer thunderclouds",
+        "boots and spurs walking through dusty corral",
+        "enamel coffee mug on wooden fence post",
+        "turquoise ring holding leather reins",
+        "wind through tall dry grass",
+        "cowgirl riding bareback through summer meadow",
+        "mountain valley with open range fence",
+        "rope coiling beside saddle on fence post",
+        "county fair lights beyond empty arena",
+        "embroidered western shirt in warm sunlight",
+        "truck mirror reflecting mountain road",
+        "two women riding horses along dusty trail",
+        "sagebrush blowing in warm evening light",
+        "sunlight on silver belt buckle",
+        "cowgirl waiting behind rodeo gate at dusk",
+        "suede fringe jacket in afternoon wind",
+        "wet denim cuff after creek crossing",
+        "cowgirl dismounting beside weathered barn",
+        "cottonwood trees beside shallow ranch creek",
+        "faded denim cuff against saddle leather",
+        "country dance hall wooden floor boots",
+        "faded bootcut jeans and cowboy boots",
+        "arena dust drifting across empty bleachers",
+        "woman resting on saddle overlooking valley",
+        "hay bales in wide field below mountains",
+        "hands opening weathered wooden ranch gate",
+        "cowgirl leaning on fence at blue hour",
+        "worn leather belt and silver buckle",
+        "shadow of rider moving across pasture",
+        "cowgirl running barrels in dusty arena",
+        "weathered ranch house with screen door",
+        "felt cowboy hat hanging from pickup dashboard",
+        "horse trailer tail lights on dusty road",
+        "cotton prairie dress on ranch porch",
+        "water dripping from horse muzzle",
+        "young woman walking horse past rodeo bleachers",
+        "old pickup crossing cattle guard",
+        "wind lifting red bandana on horseback",
+        "rain on pickup windshield at rural gas station",
+        "white tank top and denim beside horse stall",
+        "screen door swinging shut on ranch porch",
+        "dust trail behind pickup on gravel road",
+        "horse ears against mountain horizon",
+        "distant rider crossing ridge at blue hour",
+        "horse hooves crossing shallow water",
+        "saddle blanket drying on wooden fence"
+      ],
+      "scene_reject": [
+        "a beach or the sea",
+        "a city skyline",
+        "a palm tree",
+        "a modern glass building"
+      ],
+      "archive_prompts": [
+        "a vintage film of a woman riding a horse on a ranch",
+        "an old color film of a small town rodeo",
+        "a vintage film of horses on an open range below mountains"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "a woman galloping across a meadow at golden hour",
+          "a cowgirl laughing on horseback"
+        ],
+        "hold_payoff_s": 3
+      },
+      "lines": [
+        "pov: summer on the ranch, 1971",
+        "for the dusty roads home"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "space": "spacious"
+      },
+      "role_queries": {
+        "woman": [
+          "cowgirl",
+          "cowgirl horse",
+          "woman horseback",
+          "barrel racing",
+          "cowgirl boots",
+          "woman cowboy hat",
+          "woman horse ranch",
+          "woman denim horse"
+        ],
+        "friends": [
+          "women horseback",
+          "women ranch",
+          "women rodeo"
+        ]
+      }
     },
     "hamptons": {
       "label": "Old Money Hamptons (Referenz #73)",

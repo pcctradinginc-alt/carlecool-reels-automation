@@ -5,11 +5,13 @@ from carlecool.video import Video
 
 def test_theme_words_are_searchable_and_in_style():
     for key, group in themes.THEMES.items():
-        assert 3 <= sum(not info.get("tracks") for info in group.values()) <= 16  # 6 Dec: master list themes
+        assert 3 <= sum(not info.get("tracks") for info in group.values()) <= 18  # 6 Dec: master list themes (+ modern Hamptons, ranch, retro cowgirl)
         for name, info in group.items():
             assert len(info["words"]) >= 8 and info["lines"] and info["label"]
             for w in info["words"]:
-                assert len(w.split()) <= 2, w
+                # 6 Dec: visual phrases are allowed when the ladder shortens them to the motif
+                from carlecool.video import query_ladder
+                assert len(w.split()) <= 2 or len(query_ladder(w, broad=False)[1].split()) <= 4, w
                 assert stylegate.blocked_words(Video("x", "coverr", title=w)) is None, (name, w)
             for role in info["roles"]:
                 assert role in signature.DEFAULT_PRIORITY, role
@@ -30,7 +32,8 @@ def test_one_theme_per_reel_with_car_and_flag():
 
 def test_themes_rotate_evenly_per_style():
     hist, seen = [], []
-    rotation = {name for name, info in themes.THEMES["lana"].items() if not info.get("tracks")}
+    rotation = {name for name, info in themes.THEMES["lana"].items()
+                if not info.get("tracks") and info.get("rotation") != "when_ready"}  # 6 Dec: new themes wait for stock
     for k in range(len(rotation)):
         t = themes.choose("lana", None, hist, f"r{k}")
         seen.append(t)
@@ -88,7 +91,8 @@ def test_music_first_theme_choice():
 def test_unified_creative_director_bible_27_nov():
     """Lana: dynasty, royals, 90s minimalism, street skate, analog music; analog gear in every Reel."""
     assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "minimal", "street", "studio", "hamptons", "warm", "yosemite",
-                                          "summer", "california", "roadtrip", "riviera", "hollywood", "newengland"}
+                                          "summer", "california", "roadtrip", "riviera", "hollywood", "newengland",
+                                          "hamptons_modern", "ranch", "cowgirl"}  # owner, 6 Dec: modern pools, retro cowgirl
     assert set(themes.THEMES["night"]) == {"drive", "projects", "stadium", "gilded", "skate", "studio",
                                            "miami", "neon", "diner", "isolation"}
     assert themes.roles("lana", None, "dynasty") == ("woman", "friends")

@@ -120,6 +120,18 @@ def choose(style: str | None, variant: str | None, previews: list[dict], run_key
     # a theme that just failed for lack of material (main.main retry) is skipped once
     excluded = {x.strip() for x in os.getenv("CARLECOOL_THEME_EXCLUDE", "").lower().split(",") if x.strip()}
     rotation = [name for name, info in THEMES[key].items() if not info.get("tracks")] or list(THEMES[key])
+    # owner plan, 6 Dec: a new theme ("rotation": "when_ready") joins only with usable stock;
+    # until then it runs only as a manual test (CARLECOOL_THEME above)
+    waiting = [n for n in rotation if THEMES[key][n].get("rotation") == "when_ready"]
+    if waiting:
+        from . import library
+        data = library.load()
+        for n in waiting:
+            stock = library.theme_stock(data, key, n)
+            if not stock["ready"]:
+                print(f"Theme '{n}' not in rotation yet: {stock}")
+                rotation.remove(n)
+        rotation = rotation or [n for n in THEMES[key] if n not in waiting] or list(THEMES[key])
     names = [name for name in rotation if name not in excluded] or rotation
     used = {n: 0 for n in names}
     for entry in previews:

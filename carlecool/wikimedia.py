@@ -57,6 +57,11 @@ POSITIVE = {
 SENSITIVE = ("how ", "explained", " vs ", " vs. ", "lost to", "review", "tutorial", "unboxing", "trailer",  # explainers / ads (6 Dec: "How Sony's Betamax lost to JVC's VHS")
              "assassinat", "motorcade", "dallas", "slave", "lynch", "klan", "segregat", "internment", "camp", "relief client",
              "borrower", "sharecropper", "migrant", "poverty", "destitute", "jail", "funeral",
+             # 6 Dec (persons build 47685447969): Biden's eulogy for Ethel Kennedy, the Queen's
+             # speech, Trudeau's tribute, a presidential portrait, a First Lady state visit
+             "eulogy", "tribute", "memorial", "minister", "parliament", "ceremony", "speech", "remarks",
+             "president", "curator", "portrait", "senate", "congress", "state visit", "visit to",
+             "biden", "obama", "trump", "trudeau", "ambassador", "embassy",
              # real, identifiable people of the 1940s in a promotional Reel: no children,
              # no strip/burlesque shows, no ethnic labels from period captions
              "girlie", "burlesque", "strip", "nude", "child", "children", "boy", "girl",
