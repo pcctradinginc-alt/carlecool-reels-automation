@@ -59,6 +59,9 @@ NASA_EXCLUDE = ("briefing", "conference", "interview", "news", "media", "talk", 
                 "inspiration", "highlights", "expo", "air show", "defenders", "welcome", "how ",
                 "why ", "what ", "science live", "ask nasa", "asknasa", "anniversary", "student")
 PRELINGER_EXCLUDE = ("oil spill", "spill", "clean up", "cleanup", "pollution",  # 6 Dec: run 47641928789
+                     # 6 Dec (run 47690019415): the Clark family films are about small kids;
+                     # photo ops are political; off-duty recreation films are military
+                     "clark family", "photo op", "off-duty", "off duty", "wrestl",
                      "crash", "accident", "signal 30", "war", "atomic", "bomb", "murder",
                      "death", "dead", "safety", "drug", "venereal", "disease", "crime",
                      "delinquen", "prison", "hospital", "surgery", "military", "army", "navy",
