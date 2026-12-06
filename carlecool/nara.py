@@ -57,7 +57,14 @@ EXCLUDE = ("president", "kennedy", "jfk", "onassis", "nixon", "eisenhower", "tru
            "wounded", "injured", "prisoner", "prisoners", "casualty", "casualties", "invalid", "invalids",
            # 6 Dec (persons unlocked for the archive): never the assassination / mourning / politics
            "assassination", "dallas", "motorcade", "burial", "arlington", "eternal flame", "inaugural", "inauguration",
-           "mourning", "lying in state", "cabinet", "election", "debate")  # speeches (30 Nov: "Cuts of remarks at a picnic")
+           "mourning", "lying in state", "cabinet", "election", "debate",
+           # 6 Dec (runs 47662635443/47662647335): troop review, summit and diplomacy also when a
+           # person or royal title is unlocked ("King George VI ... review troops", "Tokyo Summit")
+           "troops", "troop", "review", "reviews", "reviewing", "parade", "honor guard", "honour guard",
+           "salute", "summit", "heads of state", "heads of government", "head of state", "conference",
+           "talks", "treaty", "diplomat", "diplomatic", "ambassador", "ambassadeur", "embassy",
+           "minister", "chancellor", "premier", "prime minister", "delegation", "negotiations",
+           "state visit", "staatsbezoek", "official visit")  # speeches (30 Nov: "Cuts of remarks at a picnic")
 DEFAULT_QUERIES = {
     "lana": ("summer beach", "sailing", "regatta", "boardwalk", "amusement park", "cape cod",
              "tennis", "horse show", "parade", "picnic", "swimming", "yacht"),
@@ -161,6 +168,8 @@ def _blocked_title(title: str, allow: tuple[str, ...] | list[str] = ()) -> bool:
     def has(w):
         return re.search(r"\b" + re.escape(w) + r"\b", t) is not None
     allowed = {w for w in allow if w in ALLOWABLE} if any(has(h) for h in HOMECOMING) else set()
+    if allowed:  # a homecoming of soldiers may name the troops (warm theme)
+        allowed |= {"troops", "troop"}
     if "persons" in allow:
         allowed |= set(PERSON_ALLOW)
     return any(has(w) for w in EXCLUDE if w not in allowed)

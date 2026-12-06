@@ -216,7 +216,8 @@ NEWSREEL_POLITICS = ("inaugurat", "sworn", "elect", "vote", "congress", "senate"
                      "crisis", "tax", "budget", "strike", "union", "red", "soviet", "russia", "cuba", "berlin",
                      "laos", "viet", "korea", "nuclear", "atom", "h-bomb", "missile", "rocket", "space",
                      "inspects", "tour", "speech", "conference", "campaign", "rally", "funeral", "dies", "death",
-                     "assassin", "dallas", "mourn", "troops", "navy", "army", "war", "battle", "nazi", "allies")
+                     "assassin", "dallas", "mourn", "troops", "review", "parade", "salute", "ambassador", "diplomat",
+                     "minister", "premier", "delegation", "heads of", "navy", "army", "war", "battle", "nazi", "allies")
 POSITIVE["newsreel"] = ("an old black and white film of people at leisure by the sea",
                         "an old film of a woman on a boat or water skiing",
                         "a vintage film of an elegant outdoor social event")
