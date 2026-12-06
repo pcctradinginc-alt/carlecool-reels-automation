@@ -3083,21 +3083,99 @@
         "trend_mode": "shadow",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525041",
+      "at": "2026-12-06T10:28:35.270455+00:00",
+      "video_ids": [
+        "VamDXy95mm",
+        "pl-cahuca_000030",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_703722",
+        "nara-32370",
+        "pt-1486588a-84e5-4bcf-968e-a58fd90c631d",
+        "nara-35073",
+        "7wH9lEBVTv",
+        "pl-cahuca_000025",
+        "pxb-266436",
+        "pxb-385352",
+        "pxb-223999",
+        "OqOCfNTALa",
+        "EJ0uITorcq"
+      ],
+      "sha256": "9b7b77a599381f24943841f0abaa4fa7e9d633ba7bafd2262d3943209682f493",
+      "approval_issue": 202,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b1538d7c9d5e160e54df450",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 6,
+        "bpm": 123.0,
+        "coherence": 0.4622,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.885,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 80.04,
+        "first_shot_s": 0.92,
+        "hashtags": [
+          "#carlecool",
+          "#producerlife",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "salt in our hair, 1994",
+        "hook_strategy": "music",
+        "length_bucket": "short",
+        "length_s": 15.6,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pl-cahuca_000030",
+        "opening_motif": "vintage americana",
+        "opening_source": "prelinger",
+        "payoff": {
+          "clip": 10,
+          "score": 0.1874,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "friends",
+          "woman"
+        ],
+        "scenes": 10,
+        "song_motif": "National Anthem",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "dynasty",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 88.1,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DgmpAeQqMIb/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525041",
-    "sha256": "9b7b77a599381f24943841f0abaa4fa7e9d633ba7bafd2262d3943209682f493",
-    "at": "2026-12-06T10:28:35.270455+00:00",
-    "issue_number": 202,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b1538d7c9d5e160e54df450",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
