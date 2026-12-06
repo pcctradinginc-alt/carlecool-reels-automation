@@ -2458,6 +2458,28 @@
       "hook_line": "remember the light that year?",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T14:08:45+00:00",
+      "kind": "daily",
+      "run_id": 47658086973,
+      "track_id": "2437525038",
+      "video_ids": [
+        "pxb-38388",
+        "pxb-9005",
+        "Re4Oy37YnP",
+        "KGlm0yZAD1",
+        "18oZkp9RSF",
+        "pxb-233390",
+        "pxb-248417"
+      ],
+      "sha256": "ccdcb416b85afd27d4da2377ae7fba5aeef5135401f403e384a6c8feca364865",
+      "style": "night",
+      "theme": "drive",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
