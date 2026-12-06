@@ -2810,6 +2810,33 @@
       "hook_line": "dust on the record, gold in the groove",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T23:25:59+00:00",
+      "kind": "daily",
+      "run_id": 47710200809,
+      "track_id": "2437525050",
+      "video_ids": [
+        "pxb-7382",
+        "pxb-255813",
+        "pt-5b7b68ee-7990-4edb-a8a5-b4a784b45c9f",
+        "t1lRGumUGA",
+        "pxb-202770",
+        "pxb-283431",
+        "pxb-59640",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_794724",
+        "pxb-159066",
+        "pxb-3415",
+        "7Kn908Pj4N"
+      ],
+      "sha256": "6c289bae1dd3161457cf6941c2f121f9e7992d17723b361b5deb13f96fe7e54d",
+      "style": "lana",
+      "theme": "studio",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "hook_line": "pov: the sample that started it",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
