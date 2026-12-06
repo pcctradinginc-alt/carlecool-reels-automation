@@ -2428,6 +2428,36 @@
       "hook_line": "pov: the summer you never really left",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T13:43:50+00:00",
+      "kind": "test",
+      "run_id": 47655054677,
+      "track_id": "2437525047",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_788096",
+        "kzmn5eVwGC",
+        "eqqMadu1fb",
+        "DxcdeGxmPq",
+        "pxb-218061",
+        "pl-cahuca_000032",
+        "nara-78530",
+        "nara-28130",
+        "MQEej14qEO",
+        "pl-cahuca_000035",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_786958",
+        "RqSY8Y43GF",
+        "Hlty0TGEBF"
+      ],
+      "sha256": "191c2f973995cb4165ba5f8abf6163914d1b9fea831de4c7b83106e19766d4f0",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "remember the light that year?",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
