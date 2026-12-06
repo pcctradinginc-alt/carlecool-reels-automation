@@ -10925,6 +10925,137 @@
      "quality": 0.5842
     }
    ]
+  },
+  {
+   "at": "2026-12-06T17:06:52+00:00",
+   "run_id": 47673306618,
+   "song": "carl e cool - donkey (eah)",
+   "sha256": "734b11e2687fe07d136cca7c4645d830e0e7e85b0f662cfdeb1e76f02db95c6d",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Engin_Akyurt, Video by Kaspar-Hauser, Video by raihanrafi) · U.S. National Archives (catalog.archives.gov, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "saDe0TN6BS",
+     "provider": "coverr",
+     "title": "Close-up of a girl walking on the beach",
+     "page": "https://coverr.co/videos/close-up-of-a-girl-walking-on-the-beach-sade0tn6bs",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman beach walk",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4637
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1129855",
+     "provider": "europeana",
+     "title": "Zeilen Spiegel der beweging nr. 32, item 1",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1129855?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-06",
+     "motif": "zeilen",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4772
+    },
+    {
+     "id": "pxb-153717",
+     "provider": "pixabay",
+     "title": "boats, sea, port, retro, old, wooden, dock, marine, tourism, daytime, trip, transportation, fishery, city, town, ship, holiday",
+     "page": "https://pixabay.com/videos/id-153717/",
+     "creator": "Engin_Akyurt",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "wooden dock",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.6474
+    },
+    {
+     "id": "pxb-211231",
+     "provider": "pixabay",
+     "title": "lake, water, sailing, boat, reflection, italy, landscape, nature",
+     "page": "https://pixabay.com/videos/id-211231/",
+     "creator": "Kaspar-Hauser",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "sailboat",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.6192
+    },
+    {
+     "id": "pxb-153559",
+     "provider": "pixabay",
+     "title": "boat, sea, moon, sky, moon light, moon magic, clouds, night",
+     "page": "https://pixabay.com/videos/id-153559/",
+     "creator": "raihanrafi",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "riva boat",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4649
+    },
+    {
+     "id": "nara-137878946",
+     "provider": "nara",
+     "title": "Trip to California. Arrival at Los Angeles airport, aerial views from Helicopter and then arrival at Century Plaza Hotel",
+     "page": "https://catalog.archives.gov/id/137878946",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/137878946",
+     "used_at": "2026-12-06",
+     "motif": "presidential helicopter",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.467
+    },
+    {
+     "id": "wkjEXfVadS",
+     "provider": "coverr",
+     "title": "Friends on a canoe expedition",
+     "page": "https://coverr.co/videos/friends-on-a-canoe-expedition-wkjexfvads",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "women sailing",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4626
+    },
+    {
+     "id": "xTEbBQ10ju",
+     "provider": "coverr",
+     "title": "Preparing for a Cozy Reading Session on the Beach",
+     "page": "https://coverr.co/videos/relaxed-beach-day-preparation",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman seaside",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5743
+    }
+   ]
   }
  ]
 }
