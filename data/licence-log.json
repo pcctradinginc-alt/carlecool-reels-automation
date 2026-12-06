@@ -11056,6 +11056,137 @@
      "quality": 0.5743
     }
    ]
+  },
+  {
+   "at": "2026-12-06T19:01:43+00:00",
+   "run_id": 47687943015,
+   "song": "carl e cool - see clear",
+   "sha256": "2d5c983fc3ff71e816394e1eacb401c20070070d1942d6b56098f5459df59f37",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by julianmolina, Video by atiqurrahman0047) · Wikimedia Commons (public domain)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-20456",
+     "provider": "pixabay",
+     "title": "jeans, laser, jean, pant, dial",
+     "page": "https://pixabay.com/videos/id-20456/",
+     "creator": "julianmolina",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "jeans",
+     "used": false,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.4835
+    },
+    {
+     "id": "ptVk05QjA6",
+     "provider": "coverr",
+     "title": "Woman looking out a plane window",
+     "page": "https://coverr.co/videos/woman-looking-out-a-plane-window-ptvk05qja6",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman window",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4813
+    },
+    {
+     "id": "pxb-20457",
+     "provider": "pixabay",
+     "title": "jean, painting, cloth, jeans, pant",
+     "page": "https://pixabay.com/videos/id-20457/",
+     "creator": "julianmolina",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "jeans",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4089
+    },
+    {
+     "id": "wm-0665c34ec602",
+     "provider": "wikimedia",
+     "title": "AFN Naples TV Spot - Cardboard Regatta (1013278).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:AFN_Naples_TV_Spot_-_Cardboard_Regatta_(1013278).webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:AFN_Naples_TV_Spot_-_Cardboard_Regatta_(1013278).webm",
+     "used_at": "2026-12-06",
+     "motif": "regatta",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4877
+    },
+    {
+     "id": "pxb-86867",
+     "provider": "pixabay",
+     "title": "woman, coffe, tea, drink, room, comfortable, working, business",
+     "page": "https://pixabay.com/videos/id-86867/",
+     "creator": "atiqurrahman0047",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "hotel room",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.552
+    },
+    {
+     "id": "pulKMH0KHL",
+     "provider": "coverr",
+     "title": "Parked Land Rover on a beach",
+     "page": "https://coverr.co/videos/parked-land-rover-on-a-beach-pulkmh0khl",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "land rover",
+     "used": false,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.602
+    },
+    {
+     "id": "3FVkvPVZxC",
+     "provider": "coverr",
+     "title": "Talking on the phone on the street",
+     "page": "https://coverr.co/videos/talking-on-the-phone-on-the-street-3fvkvpvzxc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "women talking",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5855
+    },
+    {
+     "id": "dFfyQr1WmR",
+     "provider": "coverr",
+     "title": "A woman drinking coffee from a mug",
+     "page": "https://coverr.co/videos/a-woman-drinking-coffee-from-a-mug-dffyqr1wmr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman coffee",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.445
+    }
+   ]
   }
  ]
 }
