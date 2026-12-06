@@ -4,14 +4,20 @@ from datetime import datetime, timezone
 from carlecool import library_builder, themes
 
 
-def test_target_alternates_directors_and_picks_the_least_covered_theme(monkeypatch):
+def test_target_alternates_directors_and_picks_the_least_covered_theme(monkeypatch, tmp_path):
     monkeypatch.delenv("CARLECOOL_DIRECTORS", raising=False)
+    from carlecool import library
+    monkeypatch.setattr(library, "CACHE", tmp_path)
     day = datetime(2026, 11, 28, 1, tzinfo=timezone.utc)
     night = datetime(2026, 11, 28, 23, tzinfo=timezone.utc)
     d1, _ = library_builder.pick_target({"clips": {}}, day)
     d2, _ = library_builder.pick_target({"clips": {}}, night)
     assert {d1, d2} == {"lana", "night"}
-    full = {f"c{i}": {"director": d1, "theme": t} for i, t in enumerate(list(themes.THEMES[d1])[:-1])}
+    # 6 Dec: usable stock counts (file in the cache, licence known), not catalogue entries
+    full = {f"c{i}": {"director": d1, "theme": t, "licence": "x", "title": "x", "source": "coverr"}
+            for i, t in enumerate(list(themes.THEMES[d1])[:-1])}
+    for cid in full:
+        (tmp_path / f"{cid}.mp4").write_bytes(b"x")
     _, theme = library_builder.pick_target({"clips": full}, day)
     assert theme == list(themes.THEMES[d1])[-1]
 
