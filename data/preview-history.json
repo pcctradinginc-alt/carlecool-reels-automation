@@ -2539,6 +2539,34 @@
       "hook_line": "some summers never end, they just get quieter",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T16:52:05+00:00",
+      "kind": "revision",
+      "run_id": 47673162293,
+      "track_id": "2437525035",
+      "video_ids": [
+        "0InmtSNJyr",
+        "pxb-134548",
+        "4ba3iLxoox",
+        "Fa1GhUWb97",
+        "wAUkeEat3f",
+        "pxb-386929",
+        "0HKg4vnrb9",
+        "CUCnsHL9eR",
+        "e7tw4gtksn",
+        "Jw7BRtbI3c",
+        "FNSeQgZvJz"
+      ],
+      "sha256": "c87eed5240eae37b528973c926e359d2671b4490c30568823d2666c766ea3e36",
+      "style": "lana",
+      "theme": "royals",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "emotion",
+      "hook_line": "the tape remembers everything",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
