@@ -49,8 +49,8 @@ def _director_terms(key, name):
 def test_lanes_follow_the_owner_weights():
     assert search_terms.lane_counts(7) == {"theme": 3, "emotion": 2, "broll": 1, "experimental": 1}
     assert search_terms.lane_counts(3)["theme"] >= 2
-    w = themes.words("lana", None, "dynasty", "run-a", 7, theme_only=True)
-    info = themes.THEMES["lana"]["dynasty"]
+    w = themes.words("lana", None, "summer", "run-a", 7, theme_only=True)
+    info = themes.THEMES["lana"]["summer"]
     assert len(w) == 7 and len(set(w)) == 7
     assert sum(x in info["words"] for x in w) >= 3
     emotion = search_terms.pool("emotion", "lana")
@@ -160,3 +160,10 @@ def test_person_words_prefer_short_catalogue_terms():
     words = lb.person_words(themes.get("lana", None, "dynasty") or {}, "x")
     short = [w for w in words if len(w.split()) <= 2]
     assert words[:len(short)] == short and "Kennedy" in words
+
+
+def test_strict_scene_themes_search_only_their_own_words():
+    for theme in ("minimal", "dynasty", "yosemite"):
+        info = themes.THEMES["lana"][theme]
+        w = themes.words("lana", None, theme, "r", 7, theme_only=True)
+        assert w and all(x in info["words"] for x in w), theme
