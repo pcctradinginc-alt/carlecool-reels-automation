@@ -58,7 +58,8 @@ NASA_EXCLUDE = ("briefing", "conference", "interview", "news", "media", "talk", 
                 "expert", "asked", "trailer", "countdown", "inside ksc", "candid", "mission video",
                 "inspiration", "highlights", "expo", "air show", "defenders", "welcome", "how ",
                 "why ", "what ", "science live", "ask nasa", "asknasa", "anniversary", "student")
-PRELINGER_EXCLUDE = ("crash", "accident", "signal 30", "war", "atomic", "bomb", "murder",
+PRELINGER_EXCLUDE = ("oil spill", "spill", "clean up", "cleanup", "pollution",  # 6 Dec: run 47641928789
+                     "crash", "accident", "signal 30", "war", "atomic", "bomb", "murder",
                      "death", "dead", "safety", "drug", "venereal", "disease", "crime",
                      "delinquen", "prison", "hospital", "surgery", "military", "army", "navy",
                      "nazi", "communis", "propaganda", "alcohol", "drunk", "gun", "weapon",
