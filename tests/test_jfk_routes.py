@@ -65,12 +65,11 @@ def test_newsreels_keep_only_leisure_first_stories():
         {"identifier": "1961-01-23_Inauguration", "title": "Inauguration. Kennedy Sworn In", "licenseurl": pd},
         {"identifier": "1962-12-10_President_Tours", "title": "President Tours. Kennedy Inspects Nuclear Bases",
          "licenseurl": pd},
-        {"identifier": "x_play", "title": "Kennedy at play", "licenseurl": "http://creativecommons.org/licenses/by-nc/3.0/"},
-        {"identifier": "y_play", "title": "Kennedy at play on the beach", "licenseurl": None},
+        {"identifier": "x_play", "title": "Kennedy at play", "licenseurl": None},
     ]
     s = _Session(docs)
     items = archives.search_newsreels(["Kennedy"], set(), session=s)
-    assert [i["identifier"] for i in items] == ["1962-07-23_First_Lady_At_Play", "y_play"]
+    assert [i["identifier"] for i in items] == ["1962-07-23_First_Lady_At_Play"]
     assert items[0]["window"] == archives.NEWSREEL_WINDOW and items[0]["gate"] == "newsreel"
     assert "universal_newsreels" in s.params["q"]
 

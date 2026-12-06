@@ -185,7 +185,13 @@ NEWSREEL_WINDOW = (0.03, 0.24)
 NEWSREEL_LEISURE = ("at play", "vacation", "holiday", "sail", "ski", "swim", "golf", "horse", "riding",
                     "fashion", "beach", "resort", "tennis", "polo", "regatta", "cruise", "garden", "picnic",
                     "boat", "surf", "summer", "festival", "rodeo", "riviera", "monaco", "hyannis", "newport",
-                    "palm beach", "fair", "dance", "style", "hat")
+                    "palm beach", "fair", "dance", "style", "hat",
+                    # owner, 6 Dec: royals and society (weddings, royal visits, galas)
+                    "wedding", "bride", "royal family", "royal couple", "king and queen", "princess",
+                    "gala", "honeymoon", "christening")
+# Royal and society stories may be a "tour" or "visit"; these words then do not count as politics.
+NEWSREEL_SOCIETY = ("queen", "princess", "prince", "king", "royal", "first lady", "grace kelly", "rainier")
+NEWSREEL_TRAVEL = ("tour", "inspects")
 NEWSREEL_POLITICS = ("inaugurat", "sworn", "elect", "vote", "congress", "senate", "summit", "talks", "treaty",
                      "crisis", "tax", "budget", "strike", "union", "red", "soviet", "russia", "cuba", "berlin",
                      "laos", "viet", "korea", "nuclear", "atom", "h-bomb", "missile", "rocket", "space",
@@ -199,14 +205,6 @@ NEGATIVE["newsreel"] = ("a man giving a speech", "a press conference or politici
                         "a title card with large text", "a map or a document", "a black or blank screen")
 
 
-def newsreel_public_domain(licenseurl) -> bool:
-    """Universal Newsreels: the collection was dedicated to the public domain by Universal
-    (owner, 6 Dec), but most items carry no licenseurl. Empty → public domain; a stated
-    licence must still be a public-domain one (anything else, e.g. CC BY-NC, is refused)."""
-    url = _clean(licenseurl)
-    return not url or "publicdomain" in url
-
-
 def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60) -> list[dict]:
     session = session or requests.Session()
     words = [str(q).strip() for q in queries or () if str(q).strip()][:8]
@@ -214,7 +212,7 @@ def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60
         return []
     terms = " OR ".join(f'title:"{q}" OR description:"{q}"' for q in words)
     r = session.get(IA_SEARCH, timeout=25, params={
-        "q": f"collection:{NEWSREEL_COLLECTION} AND mediatype:movies AND ({terms})",
+        "q": f"collection:{NEWSREEL_COLLECTION} AND mediatype:movies AND licenseurl:*publicdomain* AND ({terms})",
         "fl[]": ["identifier", "title", "description", "licenseurl"], "rows": rows, "output": "json"})
     r.raise_for_status()
     items = []
@@ -227,11 +225,12 @@ def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60
         story = (title + " " + first).lower()
         if not re.fullmatch(r"[A-Za-z0-9._-]{3,120}", ident) or f"pl-{ident}" in exclude:
             reason = "id/used"
-        elif not newsreel_public_domain(doc.get("licenseurl")):
+        elif "publicdomain" not in _clean(doc.get("licenseurl")):
             reason = "licence"
         elif not any(w in story for w in NEWSREEL_LEISURE):
             reason = "no leisure"
-        elif any(re.search(r"(?<![a-z])" + re.escape(w), story) for w in NEWSREEL_POLITICS):
+        elif any(re.search(r"(?<![a-z])" + re.escape(w), story) for w in NEWSREEL_POLITICS
+                 if not (w in NEWSREEL_TRAVEL and any(p in story for p in NEWSREEL_SOCIETY))):
             reason = "politics"
         elif _blocked(story, PRELINGER_EXCLUDE):
             reason = "excluded"
@@ -253,16 +252,9 @@ def prelinger_media(item: dict, *, session=None) -> tuple[str, float]:
     r = session.get(IA_META + item["identifier"], timeout=25)
     r.raise_for_status()
     data = r.json()
-    meta = data.get("metadata") or {}
-    collections = meta.get("collection") or []
-    collections = [collections] if isinstance(collections, str) else list(collections)
-    if item.get("gate") == "newsreel":
-        if NEWSREEL_COLLECTION not in collections or not newsreel_public_domain(meta.get("licenseurl")):
-            raise ValueError("Item is not a public-domain Universal Newsreel")
-    elif "publicdomain" not in _clean(meta.get("licenseurl")):
+    if "publicdomain" not in _clean((data.get("metadata") or {}).get("licenseurl")):
         raise ValueError("Item is not marked public domain")
-    item["licence_url"] = str(meta.get("licenseurl") or "")[:200] or (
-        "https://archive.org/details/universal_newsreels" if item.get("gate") == "newsreel" else "")
+    item["licence_url"] = str((data.get("metadata") or {}).get("licenseurl") or "")[:200]
     best = None
     for f in data.get("files", []):
         name = str(f.get("name") or "")
