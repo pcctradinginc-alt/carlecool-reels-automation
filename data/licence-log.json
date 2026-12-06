@@ -10236,6 +10236,122 @@
      "quality": 0.678
     }
    ]
+  },
+  {
+   "at": "2026-12-06T14:08:47+00:00",
+   "run_id": 47658086973,
+   "song": "carl e cool - voco babie",
+   "sha256": "ccdcb416b85afd27d4da2377ae7fba5aeef5135401f403e384a6c8feca364865",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Matthias_Groeneveld, Video by tiburi, Video by Yasir1120, Video by ZT_OSCAR)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-38388",
+     "provider": "pixabay",
+     "title": "record, record player, vinyl, turntable, retro, spinning, disco, playing, equipment, black",
+     "page": "https://pixabay.com/videos/id-38388/",
+     "creator": "Matthias_Groeneveld",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "cassette spinning",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6212
+    },
+    {
+     "id": "pxb-9005",
+     "provider": "pixabay",
+     "title": "tube, metro, subway, underground, transport, transportation, urban, city, train, public, travel, railway, station, railroad, tunnel, traffic, speed, fast, rail",
+     "page": "https://pixabay.com/videos/id-9005/",
+     "creator": "tiburi",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "city tunnel",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3773
+    },
+    {
+     "id": "Re4Oy37YnP",
+     "provider": "coverr",
+     "title": "Blurred car lights at night",
+     "page": "https://coverr.co/videos/blurred-car-lights-at-night-re4oy37ynp",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "driving night",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.2487
+    },
+    {
+     "id": "KGlm0yZAD1",
+     "provider": "coverr",
+     "title": "Gloomy city at night",
+     "page": "https://coverr.co/videos/gloomy-city-at-night-kglm0yzad1",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "mansion night",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4811
+    },
+    {
+     "id": "18oZkp9RSF",
+     "provider": "coverr",
+     "title": "Night life in Vegas",
+     "page": "https://coverr.co/videos/night-life-in-vegas-18ozkp9rsf",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "driving night",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.481
+    },
+    {
+     "id": "pxb-233390",
+     "provider": "pixabay",
+     "title": "woman, female, room, phone, candle, pose, modeling, bed, tired, relax, resting, night",
+     "page": "https://pixabay.com/videos/id-233390/",
+     "creator": "Yasir1120",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "solitary woman night",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7342
+    },
+    {
+     "id": "pxb-248417",
+     "provider": "pixabay",
+     "title": "cars, architecture, bosphorus, bosphorus bridge, evening rush, horizon, urban, urban landscape, cityscape, traffic, landmark, europe, link, engineering, continents, red lights, metropolis, cultural cr",
+     "page": "https://pixabay.com/videos/id-248417/",
+     "creator": "ZT_OSCAR",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "bridge lights",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5723
+    }
+   ]
   }
  ]
 }
