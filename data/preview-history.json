@@ -2617,6 +2617,31 @@
       "hook_line": "one loop, all summer",
       "excerpt": "second",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-06T19:11:22+00:00",
+      "kind": "daily",
+      "run_id": 47688742672,
+      "track_id": "2437525062",
+      "video_ids": [
+        "pxb-37162",
+        "dFfyQr1WmR",
+        "3FVkvPVZxC",
+        "pxb-86867",
+        "pxb-846",
+        "pxb-21120",
+        "THQlC54QQj",
+        "HJ10BLIZw8"
+      ],
+      "sha256": "4261bd50966ba1453ecfce0078a2fdf3ecd1d50f0fb1d21c268fd3d0f444eccb",
+      "style": "lana",
+      "theme": "minimal",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "unusual",
+      "hook_line": "pressed to vinyl, played to death",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
