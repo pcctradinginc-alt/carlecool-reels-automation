@@ -3254,20 +3254,84 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/Dgm72MrhTFf/"
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-06T13:37:53.893598+00:00",
+      "video_ids": [
+        "xYngxQJw5E",
+        "p2Zn6OVcvD",
+        "KgAGVNkfLz",
+        "pxb-178472",
+        "pxb-284576",
+        "pl-cahuca_000017",
+        "sLM86vc0yO",
+        "zVPqtNhBUp"
+      ],
+      "sha256": "d872da5fef366bf6fb69cda0bca677186da2e16f7660b0888e2b7cf6bbb5af45",
+      "approval_issue": 212,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b15653752798d179b380d02",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 136.0,
+        "coherence": 0.5498,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.92,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 1.07,
+        "first_shot_s": 0.79,
+        "hashtags": [
+          "#carlecool",
+          "#beatmaker",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: the summer you never really left",
+        "hook_strategy": "emotion",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pl-cahuca_000017",
+        "opening_motif": "vintage americana",
+        "opening_source": "prelinger",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "friends"
+        ],
+        "scenes": 9,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (lana)",
+        "text_hook": true,
+        "theme": "dynasty",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 79.6,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "d872da5fef366bf6fb69cda0bca677186da2e16f7660b0888e2b7cf6bbb5af45",
-    "at": "2026-12-06T13:37:53.893598+00:00",
-    "issue_number": 212,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b15653752798d179b380d02",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
