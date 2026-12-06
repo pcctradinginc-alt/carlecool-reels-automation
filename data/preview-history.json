@@ -2373,6 +2373,36 @@
       "hook_line": "postcards we never sent",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T12:44:34+00:00",
+      "kind": "daily",
+      "run_id": 47647433880,
+      "track_id": "2437525056",
+      "video_ids": [
+        "zu1HATHkPo",
+        "pl-castaoca_000134",
+        "pl-cahuca_000017",
+        "pxb-284576",
+        "4niYJ0hk0z",
+        "nara-79010",
+        "pt-727f5928-4630-410d-b27f-a8d1c6a95df6",
+        "pxb-143635",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_976257",
+        "pxb-221922",
+        "nara-137880510",
+        "JyPjWKTflI",
+        "KgAGVNkfLz"
+      ],
+      "sha256": "21ca1dc188617d6d6f9124fc835eee34b0b7caa4ef4359e0dc4b5e1fd5726c82",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "unusual",
+      "hook_line": "it was always golden hour back then",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
