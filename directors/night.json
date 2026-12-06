@@ -350,6 +350,160 @@
         "jazz musicians",
         "piano"
       ]
+    },
+    "miami": {
+      "label": "Miami & L.A. bei Nacht",
+      "weight": 10,
+      "archive": 0,
+      "roles": [
+        "woman",
+        "car"
+      ],
+      "words": [
+        "art deco",
+        "ocean drive",
+        "palm silhouette",
+        "neon hotel",
+        "marina night",
+        "miami skyline",
+        "los angeles",
+        "sunset boulevard",
+        "freeway night",
+        "moonlit ocean",
+        "harbor lights",
+        "blue hour"
+      ],
+      "lines": [
+        "pov: ocean drive, 1986",
+        "for the city that never sleeps"
+      ],
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove"
+      },
+      "role_queries": {
+        "woman": [
+          "woman neon night",
+          "woman palm trees night",
+          "woman convertible night"
+        ]
+      }
+    },
+    "neon": {
+      "label": "Rain & Neon",
+      "weight": 10,
+      "archive": 0,
+      "roles": [
+        "woman"
+      ],
+      "words": [
+        "neon reflection",
+        "wet pavement",
+        "neon puddle",
+        "rainy street",
+        "umbrella night",
+        "city rain",
+        "las vegas",
+        "neon casino",
+        "street steam",
+        "foggy street",
+        "wet asphalt",
+        "neon alley"
+      ],
+      "lines": [
+        "pov: neon in the rain",
+        "for the city at 3 am"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "groove"
+      },
+      "role_queries": {
+        "woman": [
+          "woman umbrella night",
+          "woman neon rain",
+          "woman city rain"
+        ]
+      }
+    },
+    "diner": {
+      "label": "Diner, Motel & Tankstelle",
+      "weight": 10,
+      "archive": 0,
+      "roles": [
+        "woman",
+        "americana"
+      ],
+      "words": [
+        "diner booth",
+        "coffee pouring",
+        "neon open",
+        "empty diner",
+        "chrome counter",
+        "gas pump",
+        "motel sign",
+        "motel pool",
+        "motel corridor",
+        "laundromat",
+        "vending machine",
+        "rest stop"
+      ],
+      "lines": [
+        "pov: 3 am at the diner",
+        "for the motel nights"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "dark",
+        "space": "spacious"
+      },
+      "role_queries": {
+        "woman": [
+          "woman diner night",
+          "woman motel",
+          "woman coffee night"
+        ]
+      }
+    },
+    "isolation": {
+      "label": "Urban Isolation",
+      "weight": 10,
+      "archive": 0,
+      "roles": [
+        "woman"
+      ],
+      "words": [
+        "empty platform",
+        "bus stop",
+        "subway carriage",
+        "train window",
+        "apartment window",
+        "desk lamp",
+        "television glow",
+        "empty street",
+        "night bus",
+        "airport terminal",
+        "city view",
+        "elevator night"
+      ],
+      "lines": [
+        "for the quiet hours",
+        "pov: the last train home"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "dark",
+        "drive": "sparse"
+      },
+      "role_queries": {
+        "woman": [
+          "woman train window",
+          "woman apartment night",
+          "woman bus stop night"
+        ]
+      }
     }
   },
   "search": [

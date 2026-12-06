@@ -667,9 +667,270 @@
         "sailor homecoming hugs family",
         "emotional homecomings",
         "parent surprises child homecoming",
-        "soldier surprises daughter homecoming"
+        "soldier surprises daughter homecoming",
+        "navy homecoming",
+        "sailors returning home",
+        "aircraft carrier homecoming",
+        "coast guard homecoming",
+        "military family reunion",
+        "troops returning home",
+        "deployment homecoming",
+        "surprise military reunion"
       ],
       "family_reunions": true
+    },
+    "summer": {
+      "label": "American Summer (Super 8)",
+      "weight": 10,
+      "archive": 2,
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "words": [
+        "county fair",
+        "ferris wheel",
+        "lemonade stand",
+        "garden sprinkler",
+        "picket fence",
+        "front porch",
+        "boardwalk",
+        "lake house",
+        "bicycle ride",
+        "drive in",
+        "jukebox",
+        "main street"
+      ],
+      "lines": [
+        "pov: the last week of summer",
+        "for the summers you can't get back"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "groove"
+      },
+      "role_queries": {
+        "woman": [
+          "woman bicycle",
+          "woman porch",
+          "woman summer",
+          "woman fair"
+        ],
+        "friends": [
+          "women summer",
+          "women picnic"
+        ]
+      }
+    },
+    "california": {
+      "label": "California Dreaming",
+      "weight": 10,
+      "archive": 1,
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "words": [
+        "malibu beach",
+        "coastal highway",
+        "palm trees",
+        "surfboard",
+        "big sur",
+        "pacific coast",
+        "venice beach",
+        "beach bungalow",
+        "california sunset",
+        "oceanfront house"
+      ],
+      "lines": [
+        "pov: pacific coast highway, windows down",
+        "for the summers in california"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "bright",
+        "space": "spacious"
+      },
+      "role_queries": {
+        "woman": [
+          "woman surfboard",
+          "woman palm trees",
+          "woman beach sunset",
+          "woman convertible"
+        ],
+        "friends": [
+          "women beach",
+          "women surfing"
+        ]
+      }
+    },
+    "roadtrip": {
+      "label": "Desert & Road Trip",
+      "weight": 10,
+      "archive": 1,
+      "roles": [
+        "woman"
+      ],
+      "words": [
+        "desert highway",
+        "route 66",
+        "joshua tree",
+        "mojave desert",
+        "desert motel",
+        "empty highway",
+        "dusty road",
+        "monument valley",
+        "horse ranch",
+        "wooden barn",
+        "wild horses",
+        "open prairie"
+      ],
+      "lines": [
+        "pov: route 66, no plan",
+        "for the roads that never end"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove",
+        "space": "spacious"
+      },
+      "role_queries": {
+        "woman": [
+          "woman desert road",
+          "woman road trip",
+          "woman horse ranch",
+          "woman car window"
+        ]
+      }
+    },
+    "riviera": {
+      "label": "Riviera (Italien & Frankreich)",
+      "weight": 10,
+      "archive": 1,
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "words": [
+        "vintage vespa",
+        "coastal villa",
+        "lemon grove",
+        "seaside cafe",
+        "italian harbor",
+        "lake como",
+        "portofino",
+        "amalfi coast",
+        "striped parasol",
+        "riva boat",
+        "beach cabana",
+        "espresso cup"
+      ],
+      "lines": [
+        "pov: lake como, 1962",
+        "for the summer on the riviera"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "space": "spacious"
+      },
+      "role_queries": {
+        "woman": [
+          "woman vespa",
+          "woman seaside cafe",
+          "woman sun hat",
+          "woman terrace"
+        ],
+        "friends": [
+          "women cafe",
+          "women boat"
+        ]
+      }
+    },
+    "hollywood": {
+      "label": "Old Hollywood & Motorsport",
+      "weight": 8,
+      "archive": 1,
+      "roles": [
+        "woman",
+        "car"
+      ],
+      "words": [
+        "film camera",
+        "velvet curtain",
+        "old cinema",
+        "film projector",
+        "theater marquee",
+        "red lipstick",
+        "satin gloves",
+        "dressing table",
+        "classic racecar",
+        "pit lane",
+        "racing helmet",
+        "vintage airplane"
+      ],
+      "lines": [
+        "pov: the premiere, 1958",
+        "for the last reel of the night"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "groove"
+      },
+      "role_queries": {
+        "woman": [
+          "woman red lipstick",
+          "woman mirror vintage",
+          "woman satin dress",
+          "woman cinema"
+        ]
+      }
+    },
+    "newengland": {
+      "label": "New England (Küste & Herbst)",
+      "weight": 10,
+      "archive": 1,
+      "roles": [
+        "woman",
+        "friends"
+      ],
+      "words": [
+        "maine lighthouse",
+        "lobster boat",
+        "nantucket harbor",
+        "rocky coastline",
+        "beach grass",
+        "fishing village",
+        "autumn foliage",
+        "covered bridge",
+        "wool sweater",
+        "old bookshop",
+        "university library",
+        "fountain pen"
+      ],
+      "lines": [
+        "pov: the first cold morning on the coast",
+        "for the autumns you remember"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "space": "spacious"
+      },
+      "role_queries": {
+        "woman": [
+          "woman wool sweater",
+          "woman bookshop",
+          "woman autumn leaves",
+          "woman lighthouse"
+        ],
+        "friends": [
+          "women autumn",
+          "women campus"
+        ]
+      }
     }
   },
   "search": [

@@ -1,0 +1,3073 @@
+{
+ "_about": "Owner's master search list (6 Dec 2026). Single source of every search term beyond the director files. carlecool/search_terms.py merges it at load time: motif terms into the matching theme (short terms → search words, longer ones → phrases), archive terms into the theme's archive words, emotion / B-roll terms into their own search lanes. Every term passes the owner's standing rules at load (women only, no couples / romance, no children, no smoking, military only for homecoming, no synthetic looks, no blocked places or brands); dropped terms are listed by `python -m carlecool.search_terms`. Terms stay in this file even when a rule drops them.",
+ "weights": {
+  "theme": 35,
+  "emotion": 20,
+  "archive": 20,
+  "broll": 15,
+  "experimental": 10
+ },
+ "_about_weights": "Share of the stock-search lanes per Reel (archive goes to the archive sources, not the stock lanes).",
+ "motifs": [
+  {
+   "section": "Yosemite & Wilderness",
+   "world": "lana",
+   "theme": "yosemite",
+   "terms": [
+    "Yosemite",
+    "fly fishing",
+    "fishing rod",
+    "trout fishing",
+    "lake picnic",
+    "pine lake",
+    "wooded riverbank",
+    "wooden canoe",
+    "mountain cabin",
+    "forest road",
+    "campfire",
+    "misty lake",
+    "national park",
+    "fishing boat",
+    "wooden dock",
+    "mountain creek",
+    "binoculars",
+    "hammock",
+    "alpine meadow",
+    "lakeside cabin",
+    "pine forest",
+    "camping lantern"
+   ]
+  },
+  {
+   "section": "Kennedy & Onassis",
+   "world": "lana",
+   "theme": "dynasty",
+   "terms": [
+    "sailboat",
+    "beach house",
+    "pearls",
+    "silk scarf",
+    "tennis",
+    "lighthouse",
+    "Riva boat",
+    "Cape Cod",
+    "vintage sailboat",
+    "sailing yacht",
+    "yacht club",
+    "wooden speedboat",
+    "silk headscarf",
+    "pearl necklace",
+    "convertible car",
+    "vintage sunglasses",
+    "coastal mansion",
+    "hydrangea garden",
+    "striped umbrella",
+    "wicker furniture",
+    "sailing rope",
+    "seaside veranda",
+    "vintage luggage"
+   ]
+  },
+  {
+   "section": "Royals & Highlands",
+   "world": "lana",
+   "theme": "royals",
+   "terms": [
+    "Land Rover",
+    "Range Rover Classic",
+    "Scottish Highlands",
+    "manor",
+    "fog",
+    "horses",
+    "tweed",
+    "stone wall",
+    "country estate",
+    "foxhound",
+    "horse stable",
+    "horseback riding",
+    "foggy moorland",
+    "Scottish castle",
+    "English countryside",
+    "shooting estate",
+    "wax jacket",
+    "riding boots",
+    "manor fireplace",
+    "stone cottage",
+    "hunting dog",
+    "country lane",
+    "horse paddock",
+    "antique library"
+   ]
+  },
+  {
+   "section": "90s Minimalism",
+   "world": "lana",
+   "theme": "minimal",
+   "terms": [
+    "silk dress",
+    "leather jacket",
+    "hotel room",
+    "window light",
+    "mirror",
+    "bedroom",
+    "rooftop",
+    "satin slip dress",
+    "white tank top",
+    "black blazer",
+    "hotel corridor",
+    "linen curtains",
+    "unmade bed",
+    "vintage apartment",
+    "bathroom mirror",
+    "cigarette smoke",
+    "morning sunlight",
+    "elevator mirror",
+    "empty restaurant",
+    "sheer curtains",
+    "hotel balcony",
+    "leather sofa",
+    "monochrome outfit"
+   ]
+  },
+  {
+   "section": "Street Skate",
+   "world": "lana",
+   "theme": "street",
+   "terms": [
+    "skateboard",
+    "skatepark",
+    "empty pool",
+    "boombox",
+    "plaza",
+    "curb",
+    "skateboard wheels",
+    "skateboard tricks",
+    "fisheye skateboarding",
+    "empty swimming pool",
+    "concrete bowl",
+    "urban plaza",
+    "street skating",
+    "skate shoes",
+    "baggy jeans",
+    "graffiti wall",
+    "VHS skateboarding",
+    "basketball court",
+    "abandoned warehouse",
+    "suburban sidewalk"
+   ]
+  },
+  {
+   "section": "Analog Music",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "synthesizer",
+    "drum machine",
+    "turntable",
+    "vinyl",
+    "tape recorder",
+    "Rhodes piano",
+    "piano",
+    "reel to reel",
+    "cassette player",
+    "recording studio",
+    "vintage microphone",
+    "analog console",
+    "record store",
+    "vinyl collection",
+    "guitar amplifier",
+    "headphones",
+    "tape machine",
+    "electric piano",
+    "jazz drummer",
+    "acoustic guitar",
+    "radio tuner",
+    "record needle",
+    "synthesizer keys",
+    "mixing desk"
+   ]
+  },
+  {
+   "section": "Hamptons",
+   "world": "lana",
+   "theme": "hamptons",
+   "terms": [
+    "tennis court",
+    "country club",
+    "estate lawn",
+    "polo",
+    "beach cruiser bicycle",
+    "white wooden house",
+    "garden party",
+    "striped beach chair",
+    "coastal garden",
+    "swimming pool",
+    "grass tennis court",
+    "vintage station wagon",
+    "outdoor lunch",
+    "lemonade glass",
+    "beach fence",
+    "summer cottage",
+    "white linen",
+    "country club terrace"
+   ]
+  },
+  {
+   "section": "Club Sport",
+   "world": "lana",
+   "theme": "club",
+   "terms": [
+    "polo match",
+    "regatta",
+    "sailboat deck",
+    "tennis club",
+    "rowing race",
+    "horse polo",
+    "polo mallet",
+    "polo pony",
+    "rowing club",
+    "rowing oars",
+    "sailing race",
+    "yacht regatta",
+    "tennis racket",
+    "clay tennis court",
+    "squash court",
+    "golf clubhouse",
+    "golf cart",
+    "cricket match",
+    "croquet lawn",
+    "equestrian competition",
+    "fencing practice"
+   ]
+  },
+  {
+   "section": "Warme Momente",
+   "world": "lana",
+   "theme": "warm",
+   "terms": [
+    "friends hugging",
+    "women laughing",
+    "dog greeting",
+    "American train",
+    "harbor arrival",
+    "family reunion",
+    "airport reunion",
+    "train station reunion",
+    "homecoming embrace",
+    "friends dancing",
+    "friends road trip",
+    "laughing together",
+    "couple holding hands",
+    "family dinner",
+    "backyard party",
+    "children running",
+    "dog running toward owner",
+    "grandparents hugging",
+    "summer gathering",
+    "friends swimming",
+    "birthday candles"
+   ]
+  },
+  {
+   "section": "Vintage Americana",
+   "world": "lana",
+   "theme": "summer",
+   "terms": [
+    "American flag",
+    "vintage Cadillac",
+    "roadside motel",
+    "classic diner",
+    "gas station attendant",
+    "jukebox",
+    "drive in cinema",
+    "roadside billboard",
+    "vintage pickup truck",
+    "americana roadside",
+    "classic car radio",
+    "main street",
+    "small town America",
+    "vintage Coca Cola sign",
+    "American newspaper",
+    "payphone"
+   ]
+  },
+  {
+   "section": "California Dreaming",
+   "world": "lana",
+   "theme": "california",
+   "terms": [
+    "Malibu beach",
+    "Pacific Coast Highway",
+    "palm tree boulevard",
+    "California sunset",
+    "coastal highway",
+    "Hollywood Hills",
+    "Laurel Canyon",
+    "beach parking lot",
+    "oceanfront house",
+    "surfboard",
+    "vintage Mustang",
+    "desert palm trees",
+    "Santa Monica",
+    "Big Sur",
+    "Venice Beach",
+    "California bungalow",
+    "Los Angeles 1960s"
+   ]
+  },
+  {
+   "section": "Desert & Road Trip",
+   "world": "lana",
+   "theme": "roadtrip",
+   "terms": [
+    "desert highway",
+    "Joshua tree",
+    "Mojave desert",
+    "abandoned gas station",
+    "desert motel",
+    "roadside telephone",
+    "Route 66",
+    "empty highway",
+    "convertible road trip",
+    "car window landscape",
+    "desert sunset",
+    "roadside diner",
+    "dusty road",
+    "Arizona desert",
+    "Monument Valley",
+    "roadside attraction"
+   ]
+  },
+  {
+   "section": "American Summer",
+   "world": "lana",
+   "theme": "summer",
+   "terms": [
+    "backyard barbecue",
+    "garden sprinkler",
+    "swimming lake",
+    "summer camp",
+    "ice cream truck",
+    "outdoor cinema",
+    "county fair",
+    "ferris wheel",
+    "lemonade stand",
+    "waterfront picnic",
+    "bicycle ride",
+    "summer storm",
+    "barefoot grass",
+    "summer fair",
+    "boardwalk",
+    "lake house",
+    "Fourth of July fireworks"
+   ]
+  },
+  {
+   "section": "Italian Riviera",
+   "world": "lana",
+   "theme": "riviera",
+   "terms": [
+    "Italian speedboat",
+    "vintage Vespa",
+    "coastal villa",
+    "striped parasol",
+    "Mediterranean terrace",
+    "seaside cafe",
+    "lemon grove",
+    "Italian harbor",
+    "vintage Fiat",
+    "stone staircase",
+    "wooden yacht",
+    "espresso cup",
+    "cliffside hotel",
+    "Portofino",
+    "Lake Como",
+    "Amalfi Coast",
+    "Italian summer",
+    "Riva Aquarama"
+   ]
+  },
+  {
+   "section": "French Riviera",
+   "world": "lana",
+   "theme": "riviera",
+   "terms": [
+    "vintage convertible",
+    "Riviera beach club",
+    "hotel swimming pool",
+    "Mediterranean yacht",
+    "Cannes promenade",
+    "French cafe terrace",
+    "beach cabana",
+    "luxury hotel balcony",
+    "red swimsuit",
+    "coastal railway",
+    "sunbathing terrace",
+    "Saint Tropez",
+    "Cap Ferrat",
+    "Monaco harbor",
+    "French Riviera 1960s"
+   ]
+  },
+  {
+   "section": "Old Hollywood",
+   "world": "lana",
+   "theme": "hollywood",
+   "terms": [
+    "vintage film camera",
+    "dressing room mirror",
+    "Hollywood premiere",
+    "velvet curtain",
+    "old cinema",
+    "red lipstick",
+    "film projector",
+    "vintage limousine",
+    "hotel entrance",
+    "movie theater marquee",
+    "satin gloves",
+    "backstage mirror",
+    "vintage Hollywood",
+    "classic film studio",
+    "actress dressing room"
+   ]
+  },
+  {
+   "section": "Romantic Melancholy",
+   "world": "lana",
+   "theme": "minimal",
+   "terms": [
+    "rain on window",
+    "empty hotel room",
+    "woman looking out window",
+    "lonely beach",
+    "empty swimming pool",
+    "wilting flowers",
+    "handwritten letter",
+    "empty chair",
+    "abandoned house",
+    "wind blowing curtains",
+    "empty train compartment",
+    "rainy coastline"
+   ]
+  },
+  {
+   "section": "Quiet Luxury",
+   "world": "lana",
+   "theme": "minimal",
+   "terms": [
+    "cashmere sweater",
+    "vintage watch",
+    "leather luggage",
+    "antique furniture",
+    "marble bathroom",
+    "silver cutlery",
+    "white tablecloth",
+    "private library",
+    "crystal glass",
+    "linen shirt",
+    "wooden staircase",
+    "elegant breakfast",
+    "hotel stationery",
+    "leather armchair",
+    "antique silverware",
+    "vintage perfume bottle"
+   ]
+  },
+  {
+   "section": "American College",
+   "world": "lana",
+   "theme": "newengland",
+   "terms": [
+    "Ivy League campus",
+    "university library",
+    "college football",
+    "vintage college sweatshirt",
+    "campus bicycle",
+    "autumn campus",
+    "brick university building",
+    "university rowing",
+    "lecture hall",
+    "college dormitory",
+    "campus bookstore",
+    "Harvard campus",
+    "Yale campus",
+    "Princeton campus"
+   ]
+  },
+  {
+   "section": "Ranch & Western",
+   "world": "lana",
+   "theme": "roadtrip",
+   "terms": [
+    "horse ranch",
+    "cowboy boots",
+    "vintage rodeo",
+    "horse trailer",
+    "desert horseback riding",
+    "denim jacket",
+    "wooden barn",
+    "western saddle",
+    "ranch house",
+    "wild horses",
+    "cowboy hat",
+    "open prairie",
+    "Montana ranch",
+    "Wyoming landscape",
+    "American ranch"
+   ]
+  },
+  {
+   "section": "Summer Nostalgia",
+   "world": "lana",
+   "theme": "summer",
+   "terms": [
+    "Super 8 summer",
+    "vintage home movie",
+    "childhood summer",
+    "holiday memories",
+    "disposable camera",
+    "picnic blanket",
+    "summer vacation",
+    "beach bonfire",
+    "lake swimming",
+    "summer romance",
+    "vintage family footage",
+    "1960s summer",
+    "1970s vacation",
+    "1980s summer",
+    "1990s summer"
+   ]
+  },
+  {
+   "section": "American Suburbia",
+   "world": "lana",
+   "theme": "summer",
+   "terms": [
+    "suburban street",
+    "white picket fence",
+    "front porch",
+    "lawn sprinkler",
+    "basketball driveway",
+    "newspaper delivery",
+    "suburban garage",
+    "mailbox",
+    "neighborhood sunset",
+    "backyard pool",
+    "bicycle on sidewalk",
+    "suburban America",
+    "American neighborhood",
+    "vintage suburban house"
+   ]
+  },
+  {
+   "section": "Coastal New England",
+   "world": "lana",
+   "theme": "newengland",
+   "terms": [
+    "Maine lighthouse",
+    "lobster boat",
+    "Nantucket harbor",
+    "Cape Cod cottage",
+    "coastal boardwalk",
+    "sailboat mooring",
+    "rocky coastline",
+    "weathered wooden house",
+    "harbor fog",
+    "beach grass",
+    "fishing village",
+    "coastal cycling",
+    "Martha's Vineyard",
+    "Newport Rhode Island"
+   ]
+  },
+  {
+   "section": "Hotel Life",
+   "world": "lana",
+   "theme": "minimal",
+   "terms": [
+    "hotel key",
+    "room service",
+    "hotel breakfast",
+    "vintage hotel lobby",
+    "revolving door",
+    "luggage trolley",
+    "hotel swimming pool",
+    "hotel curtains",
+    "hotel telephone",
+    "hotel bar",
+    "bellhop",
+    "hotel window view",
+    "hotel elevator",
+    "grand hotel",
+    "vintage hotel reception"
+   ]
+  },
+  {
+   "section": "Motorsport Heritage",
+   "world": "lana",
+   "theme": "hollywood",
+   "terms": [
+    "vintage Porsche",
+    "classic race car",
+    "vintage formula racing",
+    "Le Mans",
+    "pit lane",
+    "leather driving gloves",
+    "classic dashboard",
+    "racing helmet",
+    "vintage car workshop",
+    "mountain road driving",
+    "vintage motorsport",
+    "Porsche 356",
+    "Porsche 911",
+    "Ferrari 250",
+    "Jaguar E Type",
+    "vintage Monaco Grand Prix"
+   ]
+  },
+  {
+   "section": "Autumn in New England",
+   "world": "lana",
+   "theme": "newengland",
+   "terms": [
+    "autumn foliage",
+    "covered bridge",
+    "rainy college campus",
+    "autumn forest road",
+    "pumpkin farm",
+    "countryside inn",
+    "foggy morning",
+    "wool sweater",
+    "fireplace",
+    "fallen leaves",
+    "lakeside autumn",
+    "old bookshop"
+   ]
+  },
+  {
+   "section": "Pacific Northwest",
+   "world": "lana",
+   "theme": "yosemite",
+   "terms": [
+    "Oregon coast",
+    "Washington coast",
+    "coastal fog",
+    "redwood forest",
+    "forest cabin",
+    "mountain lake",
+    "misty woodland",
+    "evergreen forest",
+    "rocky beach",
+    "rain forest",
+    "wooden pier"
+   ]
+  },
+  {
+   "section": "Sailing & Maritime",
+   "world": "lana",
+   "theme": "club",
+   "terms": [
+    "sailboat cockpit",
+    "sailboat rigging",
+    "yacht deck",
+    "sailing knots",
+    "wooden sailboat",
+    "ocean sailing",
+    "sailing crew",
+    "billowing sails",
+    "marina sunrise",
+    "harbor master",
+    "boatyard",
+    "yacht varnish",
+    "sailboat helm",
+    "sailing gloves"
+   ]
+  },
+  {
+   "section": "Vintage Aviation",
+   "world": "lana",
+   "theme": "hollywood",
+   "terms": [
+    "vintage airplane",
+    "propeller aircraft",
+    "private airfield",
+    "vintage airport",
+    "airplane stairs",
+    "pilot sunglasses",
+    "aircraft hangar",
+    "Pan Am",
+    "TWA",
+    "vintage airline travel",
+    "airplane cabin 1960s"
+   ]
+  },
+  {
+   "section": "Equestrian Life",
+   "world": "lana",
+   "theme": "royals",
+   "terms": [
+    "horse grooming",
+    "horse riding",
+    "equestrian estate",
+    "horse saddle",
+    "riding helmet",
+    "horse pasture",
+    "stable door",
+    "dressage",
+    "riding gloves",
+    "horses running",
+    "countryside horse riding"
+   ]
+  },
+  {
+   "section": "American Prom",
+   "world": "lana",
+   "theme": "summer",
+   "terms": [
+    "high school dance",
+    "vintage prom",
+    "school gym dance",
+    "slow dancing",
+    "prom dress",
+    "vintage yearbook",
+    "graduation day",
+    "graduation party",
+    "high school football",
+    "American cheerleader"
+   ]
+  },
+  {
+   "section": "Beauty & Fashion",
+   "world": "lana",
+   "theme": "minimal",
+   "terms": [
+    "perfume bottle",
+    "applying lipstick",
+    "brushing hair",
+    "vintage makeup",
+    "silk stockings",
+    "leather handbag",
+    "fashion editorial",
+    "vintage fashion",
+    "1960s fashion",
+    "1990s fashion",
+    "vintage jewelry",
+    "dressing table"
+   ]
+  },
+  {
+   "section": "Books & Intellectual Life",
+   "world": "lana",
+   "theme": "newengland",
+   "terms": [
+    "reading newspaper",
+    "antique bookstore",
+    "handwritten notes",
+    "reading by window",
+    "fountain pen",
+    "typewriter",
+    "leather bound books",
+    "library reading room",
+    "writing desk",
+    "vintage magazine"
+   ]
+  },
+  {
+   "section": "Classic American Transport",
+   "world": "lana",
+   "theme": "warm",
+   "terms": [
+    "Amtrak train",
+    "American railroad",
+    "vintage train station",
+    "passenger train",
+    "railway platform",
+    "train conductor",
+    "classic Greyhound bus",
+    "American ferry",
+    "vintage station wagon",
+    "classic American convertible"
+   ]
+  },
+  {
+   "section": "Night allgemein",
+   "world": "night",
+   "theme": null,
+   "terms": [
+    "neon sign",
+    "diner night",
+    "light trails",
+    "freeway night",
+    "elevated train",
+    "brownstone",
+    "gas station",
+    "motel",
+    "parking garage",
+    "subway",
+    "taxi",
+    "jazz club",
+    "rooftop",
+    "skyline",
+    "streetlights",
+    "city at midnight",
+    "city after dark",
+    "empty streets",
+    "night traffic",
+    "urban landscape night"
+   ]
+  },
+  {
+   "section": "993 Nachtfahrt",
+   "world": "night",
+   "theme": "drive",
+   "terms": [
+    "Porsche",
+    "Porsche 993",
+    "Porsche 964",
+    "Porsche 930",
+    "air cooled Porsche",
+    "classic Porsche 911",
+    "tunnel",
+    "Brooklyn Bridge",
+    "dashboard",
+    "wet road",
+    "car dashboard night",
+    "nighttime POV driving",
+    "tunnel lights",
+    "highway overpass",
+    "windshield rain",
+    "windshield wipers",
+    "rearview mirror",
+    "taillights",
+    "speedometer",
+    "empty freeway",
+    "traffic lights rain",
+    "car interior night",
+    "night mountain road"
+   ]
+  },
+  {
+   "section": "Old Money bei Nacht",
+   "world": "night",
+   "theme": "gilded",
+   "terms": [
+    "pool night",
+    "chandelier",
+    "camera flash",
+    "limousine",
+    "luxury hotel entrance",
+    "valet parking",
+    "illuminated mansion",
+    "candlelight dinner",
+    "crystal chandelier",
+    "champagne glasses",
+    "black limousine",
+    "tuxedo",
+    "evening gown",
+    "private club",
+    "grand staircase",
+    "hotel bar",
+    "midnight swimming pool",
+    "vintage camera flash"
+   ]
+  },
+  {
+   "section": "Brooklyn & Harlem",
+   "world": "night",
+   "theme": "projects",
+   "terms": [
+    "streetball",
+    "fire escape",
+    "steam street",
+    "chain fence",
+    "brownstone stairs",
+    "fire escape at night",
+    "New York steam",
+    "corner store",
+    "bodega",
+    "street basketball",
+    "elevated subway",
+    "graffiti train",
+    "brick alley",
+    "subway entrance",
+    "laundromat night",
+    "rooftop water tower",
+    "empty playground"
+   ]
+  },
+  {
+   "section": "Stadion",
+   "world": "night",
+   "theme": "stadium",
+   "terms": [
+    "baseball field",
+    "floodlights",
+    "bleachers",
+    "empty stadium",
+    "stadium tunnel",
+    "stadium lights",
+    "baseball dugout",
+    "baseball scoreboard",
+    "football field night",
+    "running track night",
+    "stadium parking lot",
+    "empty grandstand",
+    "basketball arena",
+    "stadium entrance",
+    "floodlit field"
+   ]
+  },
+  {
+   "section": "Skate",
+   "world": "night",
+   "theme": "skate",
+   "terms": [
+    "parking garage",
+    "underpass",
+    "night skate",
+    "underground parking",
+    "fluorescent parking garage",
+    "nighttime skateboarding",
+    "concrete underpass",
+    "street skating night",
+    "empty skatepark",
+    "skateboard silhouette",
+    "abandoned industrial building",
+    "urban tunnel",
+    "stair rail skating"
+   ]
+  },
+  {
+   "section": "Studio",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "VU meter",
+    "DJ mixer",
+    "cassette",
+    "analog mixing console",
+    "illuminated synthesizer",
+    "recording booth",
+    "studio headphones",
+    "cassette deck",
+    "spinning vinyl",
+    "turntable close up",
+    "audio spectrum",
+    "guitar amplifier lights",
+    "sound engineer",
+    "studio monitor",
+    "reel to reel tape",
+    "radio studio night"
+   ]
+  },
+  {
+   "section": "Night Drive",
+   "world": "night",
+   "theme": "drive",
+   "terms": [
+    "freeway interchange",
+    "highway lights",
+    "highway at midnight",
+    "city driving POV",
+    "dashboard glow",
+    "tunnel POV",
+    "rainy windshield",
+    "overhead highway signs",
+    "urban expressway",
+    "night road reflections",
+    "highway traffic bokeh",
+    "empty toll road"
+   ]
+  },
+  {
+   "section": "Tokyo Night",
+   "world": "night",
+   "theme": "neon",
+   "terms": [
+    "Tokyo alley",
+    "Japanese vending machine",
+    "neon alleyway",
+    "Tokyo expressway",
+    "Shibuya rain",
+    "Japanese taxi",
+    "convenience store night",
+    "Tokyo railway",
+    "empty Japanese street",
+    "izakaya exterior",
+    "Tokyo skyline",
+    "Tokyo 1980s",
+    "Tokyo 1990s",
+    "Shinjuku neon"
+   ]
+  },
+  {
+   "section": "Los Angeles Night",
+   "world": "night",
+   "theme": "miami",
+   "terms": [
+    "Los Angeles freeway",
+    "downtown LA night",
+    "palm trees at night",
+    "Hollywood Boulevard night",
+    "Mulholland Drive night",
+    "LA skyline",
+    "Sunset Boulevard",
+    "Los Angeles streetlights",
+    "empty LA parking lot",
+    "Los Angeles 1980s night",
+    "Los Angeles 1990s night"
+   ]
+  },
+  {
+   "section": "New York After Hours",
+   "world": "night",
+   "theme": "projects",
+   "terms": [
+    "Manhattan taxi",
+    "subway platform night",
+    "Brooklyn Bridge night",
+    "Manhattan skyline rain",
+    "New York diner",
+    "empty Wall Street",
+    "night ferry",
+    "New York rooftop",
+    "underground subway",
+    "Times Square rain",
+    "Queensboro Bridge night",
+    "New York 1980s night",
+    "New York 1990s night"
+   ]
+  },
+  {
+   "section": "Midnight Diner",
+   "world": "night",
+   "theme": "diner",
+   "terms": [
+    "diner booth",
+    "coffee pouring",
+    "neon open sign",
+    "waitress night",
+    "diner window rain",
+    "empty diner",
+    "coffee steam",
+    "chrome counter",
+    "jukebox lights",
+    "late night restaurant",
+    "diner exterior",
+    "American diner midnight"
+   ]
+  },
+  {
+   "section": "Gas Station",
+   "world": "night",
+   "theme": "diner",
+   "terms": [
+    "deserted gas station",
+    "illuminated gas pump",
+    "gas station rain",
+    "fluorescent canopy",
+    "roadside convenience store",
+    "highway rest stop",
+    "petrol station night",
+    "abandoned petrol station",
+    "isolated gas station"
+   ]
+  },
+  {
+   "section": "Motel Noir",
+   "world": "night",
+   "theme": "diner",
+   "terms": [
+    "motel vacancy sign",
+    "motel swimming pool night",
+    "motel corridor",
+    "motel room lamp",
+    "motel parking lot",
+    "motel door",
+    "roadside motel rain",
+    "vintage motel sign",
+    "empty motel balcony",
+    "motel room television",
+    "motel neon sign"
+   ]
+  },
+  {
+   "section": "Jazz & Nightlife",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "jazz saxophone",
+    "jazz club interior",
+    "smoky bar",
+    "cocktail glass",
+    "piano bar",
+    "nightclub entrance",
+    "velvet booth",
+    "nightclub silhouette",
+    "jazz drummer",
+    "nightclub lights",
+    "disco ball",
+    "jazz trumpet",
+    "upright bass",
+    "empty nightclub",
+    "late night jazz"
+   ]
+  },
+  {
+   "section": "Urban Isolation",
+   "world": "night",
+   "theme": "isolation",
+   "terms": [
+    "lonely pedestrian",
+    "empty city street",
+    "solitary silhouette",
+    "deserted bus stop",
+    "empty platform",
+    "apartment window night",
+    "lonely taxi passenger",
+    "empty office building",
+    "deserted intersection",
+    "solitary driver",
+    "lone pedestrian rain"
+   ]
+  },
+  {
+   "section": "Rain & Neon",
+   "world": "night",
+   "theme": "neon",
+   "terms": [
+    "neon reflection",
+    "wet pavement",
+    "rain soaked street",
+    "raindrops on glass",
+    "neon puddle reflection",
+    "umbrella silhouette",
+    "rain against window",
+    "rainy pedestrian crossing",
+    "city rain bokeh",
+    "rain on car hood",
+    "neon reflection windshield"
+   ]
+  },
+  {
+   "section": "Industrial Night",
+   "world": "night",
+   "theme": "skate",
+   "terms": [
+    "shipping container terminal",
+    "industrial harbor",
+    "refinery lights",
+    "factory exterior",
+    "railway yard",
+    "freight train night",
+    "warehouse lights",
+    "power plant night",
+    "industrial chimney",
+    "cargo cranes",
+    "industrial waterfront",
+    "oil refinery night"
+   ]
+  },
+  {
+   "section": "Night Transit",
+   "world": "night",
+   "theme": "isolation",
+   "terms": [
+    "empty subway carriage",
+    "train window reflection",
+    "nighttime train journey",
+    "airport runway lights",
+    "airplane window night",
+    "airport terminal night",
+    "night bus",
+    "taxi interior",
+    "railway crossing night",
+    "empty airport terminal",
+    "subway arriving"
+   ]
+  },
+  {
+   "section": "Rooftop",
+   "world": "night",
+   "theme": "gilded",
+   "terms": [
+    "rooftop silhouette",
+    "rooftop party",
+    "city skyline night",
+    "rooftop swimming pool",
+    "rooftop water tank",
+    "rooftop antenna",
+    "skyscraper windows",
+    "city overlook",
+    "rooftop sunset",
+    "rooftop helicopter landing pad"
+   ]
+  },
+  {
+   "section": "Analog Night",
+   "world": "night",
+   "theme": "projects",
+   "terms": [
+    "VHS night footage",
+    "camcorder night footage",
+    "vintage night street",
+    "1980s city night",
+    "1990s New York night",
+    "film grain street",
+    "analog neon",
+    "vintage taxi footage",
+    "archival city footage",
+    "Super 8 night",
+    "16mm night footage"
+   ]
+  },
+  {
+   "section": "Late Night Apartment",
+   "world": "night",
+   "theme": "isolation",
+   "terms": [
+    "city view apartment",
+    "apartment window rain",
+    "bedside lamp",
+    "television glow",
+    "neon bedroom",
+    "balcony night",
+    "dark kitchen",
+    "night window reflection",
+    "silhouette curtains",
+    "apartment skyline",
+    "midnight apartment"
+   ]
+  },
+  {
+   "section": "Miami Vice",
+   "world": "night",
+   "theme": "miami",
+   "terms": [
+    "Miami night skyline",
+    "art deco neon",
+    "Ocean Drive night",
+    "palm tree silhouette",
+    "coastal boulevard night",
+    "neon hotel",
+    "waterfront mansion night",
+    "marina night",
+    "vintage sports car",
+    "Miami 1980s",
+    "South Beach neon",
+    "Biscayne Bay night",
+    "Ferrari Testarossa"
+   ]
+  },
+  {
+   "section": "Night Ocean",
+   "world": "night",
+   "theme": "miami",
+   "terms": [
+    "moonlit ocean",
+    "lighthouse beam",
+    "dark coastline",
+    "harbor lights",
+    "nighttime ferry",
+    "illuminated yacht",
+    "moon reflection water",
+    "night beach",
+    "dark waves",
+    "coastal highway night"
+   ]
+  },
+  {
+   "section": "Brutalism",
+   "world": "night",
+   "theme": "skate",
+   "terms": [
+    "concrete architecture night",
+    "brutalist building",
+    "concrete stairwell",
+    "underground passage",
+    "fluorescent corridor",
+    "empty concrete plaza",
+    "modernist tower",
+    "concrete tunnel",
+    "concrete parking structure",
+    "brutalist office building"
+   ]
+  },
+  {
+   "section": "Night Sports",
+   "world": "night",
+   "theme": "stadium",
+   "terms": [
+    "boxing gym night",
+    "punching bag",
+    "empty tennis court night",
+    "basketball court floodlights",
+    "night running",
+    "swimming pool underwater",
+    "boxing ring",
+    "gym mirror",
+    "outdoor court night",
+    "basketball hoop night",
+    "empty boxing gym"
+   ]
+  },
+  {
+   "section": "Financial District",
+   "world": "night",
+   "theme": "isolation",
+   "terms": [
+    "Wall Street night",
+    "empty office tower",
+    "illuminated skyscraper",
+    "trading floor",
+    "corporate lobby",
+    "office desk night",
+    "glass skyscraper",
+    "financial district night",
+    "elevator night",
+    "empty boardroom"
+   ]
+  },
+  {
+   "section": "Hong Kong Night",
+   "world": "night",
+   "theme": "neon",
+   "terms": [
+    "Hong Kong neon",
+    "Hong Kong skyline",
+    "Hong Kong taxi",
+    "Hong Kong tram",
+    "Hong Kong ferry",
+    "Hong Kong 1980s",
+    "Hong Kong 1990s",
+    "Kowloon neon",
+    "Victoria Harbour night",
+    "Hong Kong street rain"
+   ]
+  },
+  {
+   "section": "Chicago Night",
+   "world": "night",
+   "theme": "projects",
+   "terms": [
+    "Chicago elevated train",
+    "Chicago downtown night",
+    "Chicago river night",
+    "Chicago bridge",
+    "Chicago train platform",
+    "Chicago skyline",
+    "Chicago street rain",
+    "Chicago 1990s"
+   ]
+  },
+  {
+   "section": "Las Vegas Night",
+   "world": "night",
+   "theme": "neon",
+   "terms": [
+    "Las Vegas neon",
+    "vintage casino",
+    "casino entrance",
+    "Las Vegas 1970s",
+    "Las Vegas 1980s",
+    "casino marquee",
+    "empty casino",
+    "desert highway night",
+    "neon casino sign"
+   ]
+  },
+  {
+   "section": "American Night Suburbia",
+   "world": "night",
+   "theme": "isolation",
+   "terms": [
+    "suburban street night",
+    "porch light",
+    "empty playground night",
+    "suburban house night",
+    "basketball driveway night",
+    "school parking lot night",
+    "neighborhood streetlights",
+    "empty shopping mall"
+   ]
+  },
+  {
+   "section": "Laundromat",
+   "world": "night",
+   "theme": "diner",
+   "terms": [
+    "laundromat night",
+    "washing machine spinning",
+    "empty laundromat",
+    "fluorescent laundromat",
+    "vending machine lights",
+    "laundromat window rain",
+    "laundromat exterior"
+   ]
+  },
+  {
+   "section": "Surveillance & Analog Technology",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "CRT monitor",
+    "VHS recorder",
+    "security monitor",
+    "analog telephone",
+    "pager",
+    "rotary phone",
+    "vintage computer",
+    "floppy disk",
+    "radio scanner",
+    "computer terminal",
+    "analog oscilloscope",
+    "television static"
+   ]
+  },
+  {
+   "section": "Late Night Office",
+   "world": "night",
+   "theme": "isolation",
+   "terms": [
+    "empty office corridor",
+    "desk lamp",
+    "office window skyline",
+    "fluorescent office",
+    "office elevator",
+    "late night desk",
+    "paperwork",
+    "empty reception",
+    "office clock",
+    "abandoned office"
+   ]
+  },
+  {
+   "section": "Vintage Night Cars",
+   "world": "night",
+   "theme": "drive",
+   "terms": [
+    "Ferrari Testarossa",
+    "Ferrari 308",
+    "Lamborghini Countach",
+    "Lamborghini Diablo",
+    "BMW E30",
+    "BMW E31",
+    "Mercedes 190E",
+    "Mercedes 560 SEC",
+    "Acura NSX",
+    "Honda NSX",
+    "Toyota Supra",
+    "Nissan Skyline R32",
+    "Porsche 928",
+    "Chevrolet Corvette C4"
+   ]
+  },
+  {
+   "section": "Cinematic Infrastructure",
+   "world": "night",
+   "theme": "drive",
+   "terms": [
+    "suspension bridge night",
+    "bridge cables",
+    "tunnel entrance",
+    "highway interchange",
+    "toll booth night",
+    "electrical substation",
+    "power lines night",
+    "railway signal",
+    "airport control tower",
+    "illuminated crane"
+   ]
+  },
+  {
+   "section": "Blue Hour",
+   "world": "night",
+   "theme": "miami",
+   "terms": [
+    "blue hour skyline",
+    "dusk highway",
+    "twilight city",
+    "blue hour waterfront",
+    "twilight palm trees",
+    "dusk apartment",
+    "blue hour airport",
+    "twilight bridge",
+    "dusk mountain road"
+   ]
+  },
+  {
+   "section": "Night Weather",
+   "world": "night",
+   "theme": "neon",
+   "terms": [
+    "thunderstorm city",
+    "lightning skyline",
+    "foggy street",
+    "street steam",
+    "night snowfall",
+    "snow covered car night",
+    "foggy highway",
+    "rainstorm night",
+    "wet asphalt",
+    "storm clouds at dusk"
+   ]
+  },
+  {
+   "section": "Night Swimming",
+   "world": "night",
+   "theme": "gilded",
+   "terms": [
+    "underwater pool lights",
+    "swimming pool reflection night",
+    "night swimming",
+    "empty pool night",
+    "indoor swimming pool night",
+    "swimming lane",
+    "swimmer silhouette",
+    "pool ladder",
+    "pool water ripples"
+   ]
+  },
+  {
+   "section": "Night Photography",
+   "world": "night",
+   "theme": "gilded",
+   "terms": [
+    "camera flash",
+    "paparazzi flash",
+    "vintage camera night",
+    "nightclub photography",
+    "flash photography",
+    "nighttime street photography",
+    "disposable camera flash",
+    "analog night portrait"
+   ]
+  },
+  {
+   "section": "Night Romance",
+   "world": "night",
+   "theme": "isolation",
+   "terms": [
+    "couple walking at night",
+    "couple dancing at night",
+    "kiss in rain",
+    "couple in taxi",
+    "couple on rooftop",
+    "late night conversation",
+    "couple driving at night",
+    "empty restaurant couple"
+   ]
+  }
+ ],
+ "archive": [
+  {
+   "section": "American Life 1950s",
+   "world": "lana",
+   "themes": [
+    "summer",
+    "hamptons",
+    "dynasty"
+   ],
+   "terms": [
+    "1950s American life",
+    "1950s suburbia",
+    "1950s family",
+    "1950s vacation",
+    "1950s automobile",
+    "1950s beach",
+    "1950s home movie"
+   ]
+  },
+  {
+   "section": "American Life 1960s",
+   "world": "lana",
+   "themes": [
+    "summer",
+    "california",
+    "dynasty",
+    "riviera"
+   ],
+   "terms": [
+    "1960s American life",
+    "1960s street scenes",
+    "1960s California",
+    "1960s New York",
+    "1960s American family",
+    "1960s vacation",
+    "1960s fashion"
+   ]
+  },
+  {
+   "section": "American Life 1970s",
+   "world": "lana",
+   "themes": [
+    "roadtrip",
+    "california",
+    "street"
+   ],
+   "terms": [
+    "1970s American life",
+    "1970s road trip",
+    "1970s New York",
+    "1970s California",
+    "1970s downtown",
+    "1970s beach vacation",
+    "1970s family film"
+   ]
+  },
+  {
+   "section": "American Life 1980s",
+   "world": "night",
+   "themes": [
+    "miami",
+    "projects",
+    "neon"
+   ],
+   "terms": [
+    "1980s American life",
+    "1980s nightlife",
+    "1980s Miami",
+    "1980s Los Angeles",
+    "1980s New York",
+    "1980s automobiles",
+    "1980s shopping mall"
+   ]
+  },
+  {
+   "section": "American Life 1990s",
+   "world": "night",
+   "themes": [
+    "projects",
+    "skate"
+   ],
+   "terms": [
+    "1990s American life",
+    "1990s New York",
+    "1990s Los Angeles",
+    "1990s skateboard",
+    "1990s fashion",
+    "1990s nightlife",
+    "1990s home video"
+   ]
+  },
+  {
+   "section": "Historischer Straßenverkehr",
+   "world": "night",
+   "themes": [
+    "drive",
+    "isolation"
+   ],
+   "terms": [
+    "vintage street scenes",
+    "archival traffic footage",
+    "historic highways",
+    "historical automobile footage",
+    "vintage New York traffic",
+    "vintage California highway",
+    "vintage city driving"
+   ]
+  },
+  {
+   "section": "Historische Reisen",
+   "world": "lana",
+   "themes": [
+    "riviera",
+    "hollywood",
+    "warm"
+   ],
+   "terms": [
+    "vintage travel film",
+    "travelogue",
+    "archival vacation footage",
+    "vintage tourism film",
+    "historical airline travel",
+    "vintage train travel",
+    "vintage cruise ship"
+   ]
+  },
+  {
+   "section": "Historisches Familienleben",
+   "world": "lana",
+   "themes": [
+    "summer",
+    "yosemite",
+    "warm"
+   ],
+   "terms": [
+    "family home movies",
+    "archival family picnic",
+    "vintage family reunion",
+    "vintage childhood",
+    "historical family footage",
+    "family vacation film",
+    "amateur home movie"
+   ]
+  },
+  {
+   "section": "Historischer Sport",
+   "world": "lana",
+   "themes": [
+    "club",
+    "hamptons"
+   ],
+   "terms": [
+    "archival baseball footage",
+    "vintage tennis match",
+    "vintage polo match",
+    "archival rowing race",
+    "historical sailing regatta",
+    "vintage basketball footage",
+    "vintage football game"
+   ]
+  },
+  {
+   "section": "Historisches New York",
+   "world": "night",
+   "themes": [
+    "projects",
+    "stadium"
+   ],
+   "terms": [
+    "New York archival footage",
+    "Manhattan 1950s",
+    "Manhattan 1960s",
+    "Manhattan 1970s",
+    "Manhattan 1980s",
+    "Brooklyn archival footage",
+    "Harlem archival footage",
+    "New York subway archive"
+   ]
+  },
+  {
+   "section": "Historisches Kalifornien",
+   "world": "lana",
+   "themes": [
+    "california",
+    "hollywood"
+   ],
+   "terms": [
+    "California archival footage",
+    "Los Angeles archival footage",
+    "Hollywood archival footage",
+    "Malibu 1960s",
+    "Santa Monica 1970s",
+    "California highway historical footage"
+   ]
+  },
+  {
+   "section": "Presidential Libraries",
+   "world": "lana",
+   "themes": [],
+   "terms": [
+    "presidential home movies",
+    "presidential vacation",
+    "presidential family photographs",
+    "White House photographs",
+    "White House motion pictures",
+    "presidential travel footage"
+   ]
+  },
+  {
+   "section": "US Navy",
+   "world": "lana",
+   "themes": [
+    "warm"
+   ],
+   "terms": [
+    "Navy homecoming",
+    "sailors returning home",
+    "aircraft carrier homecoming",
+    "sailor family reunion",
+    "Navy port arrival",
+    "Navy ship arrival",
+    "sailor embracing family"
+   ]
+  },
+  {
+   "section": "US Military Homecoming",
+   "world": "lana",
+   "themes": [
+    "warm"
+   ],
+   "terms": [
+    "military homecoming",
+    "surprise military reunion",
+    "soldier returning home",
+    "military family reunion",
+    "military father reunion",
+    "military mother reunion",
+    "deployment homecoming",
+    "troops returning home"
+   ]
+  },
+  {
+   "section": "US Coast Guard",
+   "world": "lana",
+   "themes": [
+    "warm"
+   ],
+   "terms": [
+    "Coast Guard homecoming",
+    "Coast Guard rescue",
+    "Coast Guard harbor",
+    "Coast Guard lighthouse",
+    "Coast Guard ship",
+    "historic Coast Guard footage"
+   ]
+  },
+  {
+   "section": "NASA",
+   "world": "lana",
+   "themes": [],
+   "terms": [
+    "Apollo astronauts",
+    "Apollo recovery",
+    "astronaut family",
+    "NASA mission control",
+    "Apollo launch",
+    "space shuttle landing",
+    "astronaut homecoming",
+    "vintage NASA footage",
+    "Kennedy Space Center 1960s"
+   ]
+  },
+  {
+   "section": "Historische Filmformate",
+   "world": "lana",
+   "themes": [
+    "summer",
+    "yosemite"
+   ],
+   "terms": [
+    "archival footage",
+    "historical footage",
+    "government film",
+    "public domain footage",
+    "stock footage archive",
+    "8mm home movie",
+    "Super 8 home movie",
+    "16mm archival film",
+    "35mm archival film",
+    "Kodachrome footage",
+    "historical color film"
+   ]
+  }
+ ],
+ "emotion": [
+  {
+   "section": "Sehnsucht",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "looking into distance",
+    "watching sunset alone",
+    "waiting at station",
+    "looking out window",
+    "watching ocean",
+    "waiting for someone",
+    "distant gaze"
+   ]
+  },
+  {
+   "section": "Freiheit",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "arms out car window",
+    "driving convertible",
+    "running on beach",
+    "open road",
+    "jumping into lake",
+    "sailing into sunset",
+    "running through field",
+    "riding bicycle downhill"
+   ]
+  },
+  {
+   "section": "Nostalgie",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "childhood memories",
+    "vintage family film",
+    "old home movies",
+    "summer memories",
+    "old photographs",
+    "looking through photo album",
+    "childhood home"
+   ]
+  },
+  {
+   "section": "Verliebtheit",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "couple dancing",
+    "forehead kiss",
+    "holding hands",
+    "slow dancing",
+    "couple laughing",
+    "romantic road trip",
+    "couple embracing",
+    "couple watching sunset"
+   ]
+  },
+  {
+   "section": "Freundschaft",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "friends laughing in car",
+    "friends beach bonfire",
+    "friends dancing outdoors",
+    "group road trip",
+    "friends at dinner",
+    "friends hugging",
+    "women laughing together"
+   ]
+  },
+  {
+   "section": "Einsamkeit",
+   "worlds": [
+    "night",
+    "lana"
+   ],
+   "terms": [
+    "lonely man walking",
+    "solitary woman",
+    "empty restaurant",
+    "lone driver",
+    "deserted beach",
+    "sitting alone",
+    "solitary figure",
+    "lone traveler"
+   ]
+  },
+  {
+   "section": "Geborgenheit",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "family breakfast",
+    "dog sleeping",
+    "fireplace evening",
+    "warm kitchen",
+    "family embrace",
+    "reading by window",
+    "sleeping child",
+    "dog beside owner"
+   ]
+  },
+  {
+   "section": "Abschied",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "train departure",
+    "waving goodbye",
+    "airport farewell",
+    "departing ship",
+    "leaving home",
+    "goodbye hug",
+    "waving from train",
+    "farewell embrace"
+   ]
+  },
+  {
+   "section": "Wiedersehen",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "military homecoming",
+    "surprise reunion",
+    "airport embrace",
+    "family homecoming",
+    "soldier returning home",
+    "emotional reunion",
+    "running into arms",
+    "reunion tears"
+   ]
+  },
+  {
+   "section": "Vergänglichkeit",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "abandoned swimming pool",
+    "empty amusement park",
+    "decaying mansion",
+    "faded photographs",
+    "autumn leaves",
+    "closed cinema",
+    "abandoned hotel",
+    "empty childhood home"
+   ]
+  },
+  {
+   "section": "Lebensfreude",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "laughing in sunlight",
+    "dancing in rain",
+    "jumping into water",
+    "friends celebrating",
+    "spontaneous dancing",
+    "carefree summer",
+    "women laughing",
+    "children playing"
+   ]
+  },
+  {
+   "section": "Nachdenklichkeit",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "thoughtful portrait",
+    "looking through glass",
+    "solitary walk",
+    "sitting on bench",
+    "quiet morning",
+    "watching passing trains",
+    "looking at photographs"
+   ]
+  },
+  {
+   "section": "Zärtlichkeit",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "touching hands",
+    "embracing partner",
+    "brushing hair",
+    "holding child",
+    "gentle kiss",
+    "sleeping couple",
+    "comforting hug"
+   ]
+  },
+  {
+   "section": "Mensch & Hund",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "dog greeting owner",
+    "dog running on beach",
+    "dog in car",
+    "dog waiting at door",
+    "dog sleeping beside owner",
+    "dog walking in countryside",
+    "dog family reunion"
+   ]
+  },
+  {
+   "section": "Vater & Kind",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "father daughter reunion",
+    "father son fishing",
+    "father teaching child bicycle",
+    "father carrying child",
+    "father hugging daughter"
+   ]
+  },
+  {
+   "section": "Mutter & Kind",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "mother hugging child",
+    "mother daughter laughing",
+    "mother child beach",
+    "mother child reunion",
+    "mother reading to child"
+   ]
+  },
+  {
+   "section": "Generationen",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "grandparents hugging grandchildren",
+    "grandfather fishing",
+    "grandmother cooking",
+    "elderly couple walking",
+    "elderly couple dancing",
+    "family gathering"
+   ]
+  }
+ ],
+ "broll": [
+  {
+   "section": "Licht & Schatten",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "window shadows",
+    "sun flare",
+    "lens flare",
+    "light leak",
+    "golden sunlight",
+    "dancing shadows",
+    "reflected sunlight",
+    "morning haze",
+    "sunlight through trees",
+    "sunlight through blinds",
+    "moving shadows",
+    "dappled light"
+   ]
+  },
+  {
+   "section": "Spiegelungen",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "rearview mirror",
+    "window reflection",
+    "water reflection",
+    "side mirror",
+    "puddle reflection",
+    "mirror silhouette",
+    "glass reflection",
+    "reflection in sunglasses",
+    "reflection in car window"
+   ]
+  },
+  {
+   "section": "Hände & Gesten",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "hands touching",
+    "hands driving",
+    "hands playing piano",
+    "hands holding coffee",
+    "hands writing letter",
+    "hands holding flowers",
+    "hands turning pages",
+    "hands adjusting radio",
+    "hands on steering wheel"
+   ]
+  },
+  {
+   "section": "Wind & Bewegung",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "wind blowing hair",
+    "flowing curtains",
+    "waving grass",
+    "fluttering flag",
+    "wind blowing leaves",
+    "moving fabric",
+    "ocean breeze",
+    "wind blowing dress",
+    "moving palm trees"
+   ]
+  },
+  {
+   "section": "Erinnerungen",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "old photographs",
+    "handwritten postcard",
+    "photo album",
+    "vintage camera",
+    "Polaroid",
+    "film negatives",
+    "handwritten journal",
+    "antique clock",
+    "photographic slides",
+    "old letters"
+   ]
+  },
+  {
+   "section": "Unterwegs",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "train window view",
+    "car window view",
+    "airplane window",
+    "passing landscape",
+    "road markings",
+    "passing trees",
+    "train tracks",
+    "ferry wake",
+    "roadside scenery"
+   ]
+  },
+  {
+   "section": "Wasser",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "water ripples",
+    "ocean waves",
+    "swimming pool ripples",
+    "water droplets",
+    "sunlight on water",
+    "underwater sunlight",
+    "boat wake",
+    "water reflections",
+    "waves against shore"
+   ]
+  },
+  {
+   "section": "Kaffee & Alltag",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "coffee steam",
+    "pouring coffee",
+    "espresso machine",
+    "coffee cup",
+    "breakfast table",
+    "turning newspaper pages",
+    "morning newspaper",
+    "kitchen window",
+    "diner coffee"
+   ]
+  },
+  {
+   "section": "Automobil-Details",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "ignition key",
+    "gear shift",
+    "leather steering wheel",
+    "speedometer needle",
+    "tachometer",
+    "car headlights",
+    "car taillights",
+    "rotating car wheel",
+    "chrome bumper",
+    "vintage car emblem"
+   ]
+  },
+  {
+   "section": "Musik-Details",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "vinyl spinning",
+    "record needle dropping",
+    "cassette inserting",
+    "cassette spinning",
+    "piano keys",
+    "guitar strings",
+    "synthesizer knobs",
+    "VU meter moving",
+    "tape reels spinning"
+   ]
+  },
+  {
+   "section": "Segel-Details",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "sailing rope",
+    "wooden deck",
+    "boat cleat",
+    "sail blowing",
+    "yacht steering wheel",
+    "water against boat",
+    "mast silhouette",
+    "sailing winch"
+   ]
+  },
+  {
+   "section": "Kleidung",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "silk fabric",
+    "linen fabric",
+    "leather jacket close up",
+    "tying necktie",
+    "buttoning shirt",
+    "putting on sunglasses",
+    "fastening watch",
+    "pearl necklace close up"
+   ]
+  },
+  {
+   "section": "Architektur",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "marble staircase",
+    "brass door handle",
+    "wooden shutters",
+    "hotel elevator doors",
+    "revolving door",
+    "Venetian blinds",
+    "balcony railing",
+    "ornate ceiling"
+   ]
+  },
+  {
+   "section": "Film & Fotografie",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "film reel",
+    "film projector",
+    "loading film camera",
+    "photographic negative",
+    "slide projector",
+    "film countdown",
+    "camera lens",
+    "darkroom",
+    "contact sheet"
+   ]
+  },
+  {
+   "section": "Natur-Details",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "pine needles",
+    "dew on grass",
+    "wildflowers",
+    "swaying branches",
+    "falling leaves",
+    "autumn foliage",
+    "insects in sunlight",
+    "birds flying",
+    "clouds moving"
+   ]
+  },
+  {
+   "section": "Nacht-Details",
+   "worlds": [
+    "night"
+   ],
+   "terms": [
+    "flickering neon",
+    "blinking traffic light",
+    "elevator numbers",
+    "illuminated clock",
+    "cigarette smoke",
+    "glowing cigarette",
+    "television static",
+    "fluorescent light flicker"
+   ]
+  },
+  {
+   "section": "Regen-Details",
+   "worlds": [
+    "night",
+    "lana"
+   ],
+   "terms": [
+    "rain droplets",
+    "rain on windshield",
+    "rain on glass",
+    "dripping umbrella",
+    "water running down window",
+    "wet street",
+    "raindrops in puddle",
+    "windshield wipers"
+   ]
+  },
+  {
+   "section": "Zeit & Vergänglichkeit",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "ticking clock",
+    "moving clock hands",
+    "burning candle",
+    "melting ice",
+    "wilting roses",
+    "falling petals",
+    "faded newspaper",
+    "dusty furniture"
+   ]
+  },
+  {
+   "section": "Sport-Details",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "tennis ball bouncing",
+    "tennis racket strings",
+    "basketball bouncing",
+    "basketball net",
+    "baseball glove",
+    "baseball hitting bat",
+    "rowing oar",
+    "boxing gloves",
+    "skateboard wheels"
+   ]
+  },
+  {
+   "section": "Reise-Details",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "passport",
+    "boarding pass",
+    "luggage tag",
+    "vintage suitcase",
+    "train ticket",
+    "hotel room key",
+    "arrival board",
+    "departure board",
+    "airport baggage carousel"
+   ]
+  },
+  {
+   "section": "Silhouetten",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "silhouette against sunset",
+    "silhouette through curtain",
+    "silhouette in doorway",
+    "silhouette walking",
+    "silhouette driving",
+    "silhouette on beach",
+    "silhouette against city lights"
+   ]
+  },
+  {
+   "section": "Himmel",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "moving clouds",
+    "pink sky",
+    "purple sky",
+    "sunset clouds",
+    "twilight sky",
+    "moonrise",
+    "moonlit clouds",
+    "dramatic sky",
+    "cloud timelapse"
+   ]
+  },
+  {
+   "section": "Küste",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "ocean horizon",
+    "coastal cliffs",
+    "crashing waves",
+    "sea mist",
+    "empty beach",
+    "deserted coastline",
+    "coastal road",
+    "rocky shore",
+    "beach sunset"
+   ]
+  },
+  {
+   "section": "Berge",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "mountain silhouette",
+    "alpine lake",
+    "foggy mountain",
+    "mountain sunrise",
+    "mountain road",
+    "forested mountain",
+    "snowy mountain peak"
+   ]
+  },
+  {
+   "section": "Wald",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "forest sunlight",
+    "forest fog",
+    "pine forest",
+    "forest trail",
+    "autumn woodland",
+    "redwood trees",
+    "woodland stream",
+    "forest canopy"
+   ]
+  },
+  {
+   "section": "Landstraße",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "country road",
+    "tree lined road",
+    "empty rural road",
+    "winding road",
+    "countryside sunset",
+    "gravel road",
+    "rural landscape",
+    "road through forest"
+   ]
+  },
+  {
+   "section": "Wüste",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "desert horizon",
+    "desert sunset",
+    "desert road",
+    "desert mountains",
+    "sand dunes",
+    "desert wind",
+    "desert silhouette",
+    "desert twilight"
+   ]
+  },
+  {
+   "section": "Hafen",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "harbor sunrise",
+    "harbor sunset",
+    "fishing boats",
+    "empty marina",
+    "harbor fog",
+    "marina reflections",
+    "boats at dusk",
+    "harbor entrance"
+   ]
+  },
+  {
+   "section": "Großstadt",
+   "worlds": [
+    "night"
+   ],
+   "terms": [
+    "city sunrise",
+    "city sunset",
+    "city skyline",
+    "city aerial",
+    "skyscraper silhouette",
+    "urban horizon",
+    "city lights turning on"
+   ]
+  },
+  {
+   "section": "Jahreszeiten",
+   "worlds": [
+    "lana"
+   ],
+   "terms": [
+    "early spring",
+    "spring blossom",
+    "late summer",
+    "autumn fog",
+    "winter sunlight",
+    "first snowfall",
+    "summer rain",
+    "seasonal transition"
+   ]
+  },
+  {
+   "section": "Luftaufnahmen",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "terms": [
+    "aerial coastline",
+    "aerial forest",
+    "aerial highway",
+    "aerial city",
+    "aerial harbor",
+    "aerial sailboat",
+    "aerial countryside",
+    "aerial mountain road"
+   ]
+  }
+ ],
+ "modifiers": {
+  "format": [
+   "35mm film",
+   "16mm film",
+   "8mm film",
+   "Super 8",
+   "VHS",
+   "Hi8",
+   "MiniDV",
+   "Kodachrome",
+   "Ektachrome",
+   "analog film",
+   "analog photography",
+   "film grain",
+   "faded colors",
+   "vintage footage",
+   "archival footage",
+   "cinematic",
+   "cinematic realism",
+   "natural film grain"
+  ],
+  "light": [
+   "golden hour",
+   "blue hour",
+   "magic hour",
+   "twilight",
+   "dusk",
+   "dawn",
+   "sunset",
+   "sunrise",
+   "soft sunlight",
+   "natural light",
+   "window light",
+   "candlelight",
+   "moonlight",
+   "overcast",
+   "backlit",
+   "low light",
+   "neon light",
+   "tungsten light",
+   "fluorescent light"
+  ],
+  "camera": [
+   "POV",
+   "first person view",
+   "close up",
+   "extreme close up",
+   "medium shot",
+   "wide shot",
+   "establishing shot",
+   "overhead shot",
+   "aerial shot",
+   "low angle",
+   "high angle",
+   "over the shoulder",
+   "silhouette",
+   "macro",
+   "point of view"
+  ],
+  "movement": [
+   "tracking shot",
+   "dolly shot",
+   "slow pan",
+   "camera pan",
+   "handheld",
+   "static shot",
+   "slow motion",
+   "driving POV",
+   "walking POV",
+   "crane shot",
+   "long take",
+   "lateral tracking",
+   "slow zoom",
+   "camera push in"
+  ],
+  "color": [
+   "muted colors",
+   "desaturated colors",
+   "warm tones",
+   "cool tones",
+   "pastel colors",
+   "faded colors",
+   "soft contrast",
+   "high contrast",
+   "monochrome",
+   "black and white",
+   "warm highlights",
+   "blue shadows",
+   "amber light",
+   "teal and orange"
+  ],
+  "mood": [
+   "nostalgic",
+   "melancholic",
+   "romantic",
+   "intimate",
+   "dreamy",
+   "peaceful",
+   "atmospheric",
+   "moody",
+   "timeless",
+   "elegant",
+   "mysterious",
+   "quiet",
+   "lonely",
+   "carefree",
+   "documentary",
+   "candid",
+   "authentic",
+   "understated"
+  ]
+ },
+ "experimental_modifiers": {
+  "lana": [
+   "golden hour",
+   "soft sunlight",
+   "window light",
+   "sunset",
+   "dawn",
+   "backlit",
+   "super 8",
+   "film grain",
+   "slow motion",
+   "close up",
+   "aerial shot",
+   "silhouette"
+  ],
+  "night": [
+   "blue hour",
+   "neon light",
+   "moonlight",
+   "low light",
+   "fluorescent light",
+   "rain",
+   "slow motion",
+   "close up",
+   "driving pov",
+   "silhouette",
+   "vhs",
+   "film grain"
+  ]
+ },
+ "persons": {
+  "enabled": false,
+  "reason": "Real people (Kennedy family, royals, Hollywood icons) in a music promotion can read as endorsement; publicity rights are separate from the footage licence. Kept for the owner's decision — not searched.",
+  "sections": {
+   "Kennedy-Familie": [
+    "Kennedy family",
+    "JFK",
+    "John F Kennedy",
+    "Jacqueline Kennedy",
+    "Jackie Kennedy",
+    "Robert F Kennedy",
+    "RFK",
+    "Caroline Kennedy",
+    "John F Kennedy Jr",
+    "Edward Kennedy",
+    "Ted Kennedy",
+    "Rose Kennedy",
+    "Joseph Kennedy",
+    "Ethel Kennedy"
+   ],
+   "Kennedy & Onassis": [
+    "Jacqueline Kennedy Onassis",
+    "Jackie Onassis",
+    "Aristotle Onassis",
+    "Christina yacht",
+    "Christina O",
+    "Skorpios island",
+    "Onassis family",
+    "Onassis yacht",
+    "Jackie Kennedy Greece"
+   ],
+   "Privates Familienleben": [
+    "Kennedy family vacation",
+    "Kennedy home movies",
+    "Kennedy family sailing",
+    "Kennedy children",
+    "Kennedy family picnic",
+    "Kennedy family photographs",
+    "Kennedy family gathering",
+    "Kennedy family summer",
+    "Kennedy family leisure"
+   ],
+   "Hyannis Port": [
+    "Hyannis Port",
+    "Kennedy Compound",
+    "Cape Cod",
+    "Kennedy sailing",
+    "Nantucket Sound",
+    "Kennedy summer home",
+    "Kennedy Hyannis Port",
+    "Kennedy Cape Cod vacation",
+    "Cruising on Lewis Bay"
+   ],
+   "Segeln & Boote": [
+    "JFK sailboat",
+    "Kennedy yacht",
+    "Honey Fitz",
+    "Manitou sailboat",
+    "presidential yacht",
+    "Kennedy sailing Manitou",
+    "Kennedy family cruising",
+    "JFK sailing",
+    "Jacqueline Kennedy sailing",
+    "Kennedy boat trip"
+   ],
+   "Sport & Freizeit": [
+    "JFK golfing",
+    "Kennedy playing tennis",
+    "Kennedy horseback riding",
+    "Kennedy swimming",
+    "Kennedy beach",
+    "Kennedy playing golf",
+    "Kennedy relaxing",
+    "Kennedy playing with children",
+    "Kennedy walking on beach"
+   ],
+   "Jackie Kennedy": [
+    "Jackie Kennedy fashion",
+    "Jacqueline Kennedy garden",
+    "Jackie Kennedy White House",
+    "Jackie Kennedy vacation",
+    "Jackie Kennedy sunglasses",
+    "Jackie Kennedy headscarf",
+    "Jackie Kennedy horse riding",
+    "Jacqueline Kennedy traveling",
+    "Jackie Kennedy photographs"
+   ],
+   "Weitere Orte": [
+    "Kennedy Newport Rhode Island",
+    "Kennedy Palm Beach",
+    "Kennedy Hammersmith Farm",
+    "Kennedy Martha's Vineyard",
+    "Kennedy Georgetown",
+    "Kennedy Hickory Hill",
+    "Kennedy Glen Ora",
+    "Kennedy Camp David"
+   ],
+   "Präsidiale Ästhetik": [
+    "Kennedy motorcade",
+    "Air Force One 1960s",
+    "presidential limousine",
+    "White House garden",
+    "presidential helicopter",
+    "Kennedy inauguration",
+    "Marine One",
+    "White House reception",
+    "White House state dinner",
+    "Kennedy presidential travel"
+   ],
+   "Historisches Amerika": [
+    "1960s American summer",
+    "1960s Washington DC",
+    "American family 1960s",
+    "presidential vacation",
+    "1960s East Coast",
+    "Kennedy era",
+    "Camelot era",
+    "American life 1960s"
+   ],
+   "Archivmaterial": [
+    "Kennedy archival footage",
+    "JFK home movies",
+    "Kennedy family photographs",
+    "White House film footage",
+    "presidential archival film",
+    "Kennedy Family Collection",
+    "JFK White House Film and Video Collection",
+    "JFK White House Photograph Collection"
+   ],
+   "Fotografen & Filmemacher": [
+    "Cecil Stoughton",
+    "Robert Knudsen",
+    "Jacques Lowe",
+    "Mark Shaw",
+    "White House photographer",
+    "Kennedy family photographer"
+   ],
+   "Zeitliche Suche": [
+    "Kennedy family 1950s",
+    "Kennedy family 1960",
+    "Kennedy family 1961",
+    "Kennedy family 1962",
+    "Kennedy family 1963",
+    "Jacqueline Kennedy 1960s",
+    "Kennedy summer vacation 1962",
+    "Kennedy summer vacation 1963"
+   ],
+   "Grace Kelly & Monaco": [
+    "Grace Kelly",
+    "Princess Grace",
+    "Prince Rainier",
+    "Monaco royal family",
+    "Grace Kelly wedding",
+    "Princess Grace vacation",
+    "Monaco 1950s",
+    "Monaco 1960s",
+    "Monte Carlo vintage"
+   ],
+   "Europäische Royals": [
+    "Queen Elizabeth II",
+    "Prince Philip",
+    "Princess Margaret",
+    "Princess Diana",
+    "British royal family",
+    "royal family vacation",
+    "Balmoral Castle",
+    "royal yacht Britannia",
+    "royal family home movies",
+    "royal family horseback riding"
+   ],
+   "Hollywood-Ikonen": [
+    "Audrey Hepburn",
+    "Cary Grant",
+    "Paul Newman",
+    "Steve McQueen",
+    "James Dean",
+    "Elizabeth Taylor",
+    "Marilyn Monroe",
+    "Sophia Loren",
+    "Brigitte Bardot",
+    "Alain Delon"
+   ],
+   "Historische Gesellschaft": [
+    "Vanderbilt family",
+    "Rockefeller family",
+    "American high society",
+    "Newport society",
+    "Palm Beach society",
+    "European aristocracy",
+    "American aristocracy",
+    "debutante ball",
+    "vintage society wedding"
+   ],
+   "Historischer Motorsport": [
+    "Steve McQueen racing",
+    "Paul Newman racing",
+    "Stirling Moss",
+    "Juan Manuel Fangio",
+    "Carroll Shelby",
+    "vintage Le Mans",
+    "vintage Sebring",
+    "vintage Monaco Grand Prix"
+   ]
+  }
+ },
+ "sources": [
+  {
+   "name": "US National Archives",
+   "status": "active",
+   "module": "nara"
+  },
+  {
+   "name": "JFK Presidential Library",
+   "status": "not integrated",
+   "reason": "person-related collections; publicity rights of the Kennedy family (see persons.enabled)"
+  },
+  {
+   "name": "DVIDS",
+   "status": "active",
+   "module": "dvids",
+   "note": "military only for homecoming (theme warm)"
+  },
+  {
+   "name": "Internet Archive / Prelinger",
+   "status": "active",
+   "module": "archives"
+  },
+  {
+   "name": "Library of Congress",
+   "status": "not integrated",
+   "reason": "API answers with a bot challenge; not bypassed"
+  },
+  {
+   "name": "Wikimedia Commons",
+   "status": "active",
+   "module": "wikimedia (incl. photos with Ken Burns move)"
+  },
+  {
+   "name": "NASA Image and Video Library",
+   "status": "active only for the rubin world",
+   "module": "archives"
+  },
+  {
+   "name": "Pexels",
+   "status": "ready, needs the free PEXELS_API_KEY secret",
+   "module": "pexels"
+  },
+  {
+   "name": "Pixabay",
+   "status": "active",
+   "module": "pixabay"
+  },
+  {
+   "name": "Coverr",
+   "status": "active",
+   "module": "video"
+  },
+  {
+   "name": "Europeana",
+   "status": "active",
+   "module": "europeana"
+  },
+  {
+   "name": "PeerTube",
+   "status": "active",
+   "module": "peertube"
+  },
+  {
+   "name": "Mixkit",
+   "status": "not integrated",
+   "reason": "no API; scraping not allowed"
+  },
+  {
+   "name": "British Pathé / Imperial War Museums / BFI",
+   "status": "not integrated",
+   "reason": "licence-dependent / paid, no free automated licence"
+  }
+ ]
+}

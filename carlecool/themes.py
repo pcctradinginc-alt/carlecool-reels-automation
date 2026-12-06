@@ -47,6 +47,9 @@ THEMES: dict[str, dict[str, dict]] = {
 from . import directors as _directors  # noqa: E402
 for _name, _themes in _directors.table("themes").items():
     THEMES[_name] = {t: {k: v for k, v in info.items() if k != "music"} for t, info in _themes.items()}
+# Owner's master search list (6 Dec): extra motif / archive terms per theme, rule-checked
+from . import search_terms as _search_terms  # noqa: E402
+_search_terms.merge_into(THEMES)
 ALWAYS_ROLES = ("flag", "car")  # owner: US flag and a classic car in every Reel
 
 # Music first (26 Nov): which kind of song suits a theme. Classes from analysis.py:
@@ -185,6 +188,9 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
     cars = ("g-class", "ford bronco", "jeep wrangler", "land rover", "classic car")  # owner, 30 Nov
     car = cars[int.from_bytes(hashlib.sha256(f"{run_key}|themecar".encode()).digest()[:1], "big") % len(cars)]
     if theme_only:
+        if _search_terms.enabled():  # owner, 6 Dec: theme + emotion + B-roll + experiment lanes
+            world = "night" if variant == "night" or style == "night" else (key_for(style, variant) or "lana")
+            return _search_terms.mix(world, theme, info, pool, run_key, lanes)
         return pool[:lanes]
     return [car, "american flag"] + pool[:max(0, lanes - 2)]
 

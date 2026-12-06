@@ -38,8 +38,12 @@ def _effective(name, variant, use):
 def _from_file(name):
     d = json.loads((Path("directors") / f"{name}.json").read_text(encoding="utf-8"))
     prof = {k: 50 for k in d["weights"]}
+    file_themes = {t: {k: v for k, v in i.items() if k != "music"} for t, i in d["themes"].items()}
+    from carlecool import search_terms  # 6 Dec: the owner's master list is merged at load
+    merged = {name: file_themes}
+    search_terms.merge_into(merged)
     return {"label": d["label"],
-            "themes": {t: {k: v for k, v in i.items() if k != "music"} for t, i in d["themes"].items()},
+            "themes": merged[name],
             "music": {t: i["music"] for t, i in d["themes"].items()}, "wanted": d["wanted"], "look": d["look"],
             "grade": d["grade"], "weights": {k: int(round(0.5 * 50 + 0.5 * v)) for k, v in d["weights"].items()},
             "search": d["search"], "roles": {r: d["roles"][r] for r in ROLES}, "hook_lines": d["hook_lines"],
