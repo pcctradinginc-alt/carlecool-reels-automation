@@ -11187,6 +11187,137 @@
      "quality": 0.445
     }
    ]
+  },
+  {
+   "at": "2026-12-06T19:11:24+00:00",
+   "run_id": 47688742672,
+   "song": "carl e cool - see clear",
+   "sha256": "4261bd50966ba1453ecfce0078a2fdf3ecd1d50f0fb1d21c268fd3d0f444eccb",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by lueleng, Video by atiqurrahman0047, Video by klimkin, Video by RafterJr72)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-37162",
+     "provider": "pixabay",
+     "title": "crystal water, clean, cool, splash, nature, relax, clear, glass, wet",
+     "page": "https://pixabay.com/videos/id-37162/",
+     "creator": "lueleng",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "crystal glass",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4735
+    },
+    {
+     "id": "dFfyQr1WmR",
+     "provider": "coverr",
+     "title": "A woman drinking coffee from a mug",
+     "page": "https://coverr.co/videos/a-woman-drinking-coffee-from-a-mug-dffyqr1wmr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman coffee",
+     "used": true,
+     "library": true,
+     "shot_size": "close",
+     "quality": 0.3729
+    },
+    {
+     "id": "3FVkvPVZxC",
+     "provider": "coverr",
+     "title": "Talking on the phone on the street",
+     "page": "https://coverr.co/videos/talking-on-the-phone-on-the-street-3fvkvpvzxc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "women talking",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4847
+    },
+    {
+     "id": "pxb-86867",
+     "provider": "pixabay",
+     "title": "woman, coffe, tea, drink, room, comfortable, working, business",
+     "page": "https://pixabay.com/videos/id-86867/",
+     "creator": "atiqurrahman0047",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "hotel room",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4986
+    },
+    {
+     "id": "pxb-846",
+     "provider": "pixabay",
+     "title": "library, books, the corridor, window, rack, the culture, reading, classic, new items, reading room, society, shelves, education, studies, school",
+     "page": "https://pixabay.com/videos/id-846/",
+     "creator": "klimkin",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "private library",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.3734
+    },
+    {
+     "id": "pxb-21120",
+     "provider": "pixabay",
+     "title": "hawaii, oahu, hotel, street",
+     "page": "https://pixabay.com/videos/id-21120/",
+     "creator": "RafterJr72",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "hotel stationery",
+     "used": false,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.5228
+    },
+    {
+     "id": "THQlC54QQj",
+     "provider": "coverr",
+     "title": "Woman walking down a footpath",
+     "page": "https://coverr.co/videos/woman-walking-down-a-footpath-thqlc54qqj",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "women walking",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4172
+    },
+    {
+     "id": "HJ10BLIZw8",
+     "provider": "coverr",
+     "title": "Pensive Woman Walking in the City and Drinking Coffee",
+     "page": "https://coverr.co/videos/pensive-woman-walking-in-the-city",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "woman coffee",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5119
+    }
+   ]
   }
  ]
 }
