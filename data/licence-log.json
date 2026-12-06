@@ -11524,6 +11524,152 @@
      "quality": 0.5207
     }
    ]
+  },
+  {
+   "at": "2026-12-06T20:24:15+00:00",
+   "run_id": 47691948395,
+   "song": "carl e cool - do ya",
+   "sha256": "ed14a5617a435815e871900d1963f23f460d47b2c1f01124dce459aa6662e3f5",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Shravan1991, Video by u_bz9cn6vat4, Video by MustaKor) · Wikimedia Commons (public domain) · California Revealed (archive.org, public domain) · U.S. National Archives (catalog.archives.gov, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "pt-011e1a81-2b15-4a90-8c3f-792df6378bc0",
+     "provider": "peertube",
+     "title": "WYOMING   CASPAR & CHEYENNE 1947 EDUCATIONAL FILM  \"THIS LAND OF OURS\"  76574z",
+     "page": "https://peertube.dngr.us/videos/watch/011e1a81-2b15-4a90-8c3f-792df6378bc0",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-06",
+     "motif": "Wyoming",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5843
+    },
+    {
+     "id": "nara-33923",
+     "provider": "nara",
+     "title": "OFF-DUTY RECREATION",
+     "page": "https://catalog.archives.gov/id/33923",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/33923",
+     "used_at": "2026-12-06",
+     "motif": "football game",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5116
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1230125",
+     "provider": "europeana",
+     "title": "Drukte aan het strand",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1230125?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-06",
+     "motif": "strand",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5325
+    },
+    {
+     "id": "pl-cahuca_000020",
+     "provider": "prelinger",
+     "title": "Fourth of July Parade, Huntington Beach, 1973",
+     "page": "https://archive.org/details/cahuca_000020",
+     "creator": "California Revealed (public domain)",
+     "licence": "Public domain (California Revealed)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-06",
+     "motif": "vintage americana",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3653
+    },
+    {
+     "id": "wm-265d30a43420",
+     "provider": "wikimedia",
+     "title": "Prescribed Burn in North Derby Gulch Area, CGNF (53229395208).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Prescribed_Burn_in_North_Derby_Gulch_Area,_CGNF_(53229395208).webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Prescribed_Burn_in_North_Derby_Gulch_Area,_CGNF_(53229395208).webm",
+     "used_at": "2026-12-06",
+     "motif": "Big Timber Montana",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.6315
+    },
+    {
+     "id": "pxb-206294",
+     "provider": "pixabay",
+     "title": "horses, animals, wildlife, running, ice, nature",
+     "page": "https://pixabay.com/videos/id-206294/",
+     "creator": "Shravan1991",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "cowgirl loading horse into stock trailer",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3669
+    },
+    {
+     "id": "pxb-240659",
+     "provider": "pixabay",
+     "title": "woman, exploration, nature, outdoors",
+     "page": "https://pixabay.com/videos/id-240659/",
+     "creator": "u_bz9cn6vat4",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "woman tightening saddle cinch close up",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.543
+    },
+    {
+     "id": "pxb-273298",
+     "provider": "pixabay",
+     "title": "horse, nature, animal, equine, portrait, mammal, mane, equestrian",
+     "page": "https://pixabay.com/videos/id-273298/",
+     "creator": "MustaKor",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-06",
+     "motif": "cowgirl loading horse into stock trailer",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6877
+    },
+    {
+     "id": "Xp4ixP33yb",
+     "provider": "coverr",
+     "title": "Desert Cowgirl Fashion: Fringe Poncho & Cow-Print Pants",
+     "page": "https://coverr.co/videos/desert-cowgirl-fashion-fringe-poncho-and-cow-print-pants",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "cowgirl boots",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3944
+    }
+   ]
   }
  ]
 }
