@@ -22,7 +22,8 @@ from .keywords import select_keywords
 from .render import render_reel
 from .soundcloud import fetch_tracks
 from .state import load_state
-from .history import load_preview_history, pick_preview_track, recent_video_ids
+from .history import (last_used, load_preview_history, locked_video_ids, oldest_first,
+                      pick_preview_track, recent_video_ids)
 from .video import download_video, gather_videos, fetch_owned_stock, record_coverr_download
 
 MEMORY_REELS = 30  # clips shown in the last 30 preview mails are avoided (fresh ones first)
@@ -276,6 +277,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
           f"energy={features.energy}, analyzer={features.analyzer}, length={reel_length:.2f}s, "
           f"hook at {features.hook_at:.2f}s")
     recent = recent_video_ids(previews)
+    # Owner, 6 Dec: clips of the last CLIP_LOCK_DAYS days are locked (every source); thin
+    # material falls back to the clip used longest ago, never to yesterday's.
+    locked = locked_video_ids(previews)
+    used_at = last_used(previews)
+    print(f"Clip lock: {len(locked)} clips from the last days are locked")
     recent.update(video_id for record in state.get("published", [])[-6:]
                   for video_id in record.get("video_ids", []))
     # The album cover comes FIRST: it picks the style package, what we search for,
@@ -409,14 +415,14 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                max_lanes=len(keywords), exact=style_pkg.search_ladders(style_words))
     # Across Reels: clips from the last MEMORY_REELS previews are only used when there are
     # not enough fresh ones (no extra Coverr requests: same search, re-ordered).
-    long_memory = recent_video_ids(previews, limit=MEMORY_REELS)
+    long_memory = recent_video_ids(previews, limit=MEMORY_REELS) | locked
     fresh = [v for v in candidates if v.id not in long_memory]
     if len(fresh) >= 16:
         candidates = fresh
     else:
-        candidates = fresh + [v for v in candidates if v.id in long_memory]
+        candidates = fresh + oldest_first([v for v in candidates if v.id in long_memory], used_at)
     print(f"Clip memory: {len(fresh)} fresh candidates, "
-          f"{len(candidates) - len(fresh)} seen in the last {MEMORY_REELS} Reels kept as reserve")
+          f"{len(candidates) - len(fresh)} seen in the last {MEMORY_REELS} Reels or locked days kept as reserve (oldest use first)")
     from .curation import rank_candidates
     style_fit: dict[str, float] = {}
     candidates, prerank = rank_candidates(candidates, cover, output_dir / "thumbs", keep=18,
@@ -424,7 +430,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                           ref_world=ref_world)
     if len(fresh) < 16:  # ranking must not pull stale clips in front of fresh ones
         candidates = ([v for v in candidates if v.id not in long_memory]
-                      + [v for v in candidates if v.id in long_memory])
+                      + oldest_first([v for v in candidates if v.id in long_memory], used_at))
     if prerank:
         print(f"Pre-download ranking kept {len(prerank)} of the candidate clips")
     from .render import is_portrait
@@ -470,8 +476,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     footage_library = library.load()
     library_ids: set[str] = set()
     library_diag = {}
-    for video in ([] if classic_pipeline() else library.candidates(
-            footage_library, director=directors.current(), theme=theme,
+    for video in ([] if classic_pipeline() else library.candidates_fresh_first(
+            footage_library, director=directors.current(), theme=theme, locked=locked, used_at=used_at,
             # 2 Dec: 67 Night clips with files, 0 used — the library is filled FROM the recent
             # Reels, so "not in the last 30 Reels" excluded nearly all of it. The library only
             # avoids the last few Reels (~3 days); fresh stock still avoids the last 30.
@@ -545,13 +551,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             films += ARCHIVE_BONUS
             print(f"Few portrait stock clips ({len(paths)}): up to {films} archive films")
         if films:
-            archival = fetch_archival(archive_key, set(recent_video_ids(previews, limit=12)) | recent,
+            archival = fetch_archival(archive_key, set(recent_video_ids(previews, limit=12)) | recent | locked,
                                       output_dir / "archive", run_key=edition, max_clips=films,
                                       attempts=24, titles=scene.get("prelinger_titles", ()),
                                       positive=scene_prompts or (), negative=scene.get("scene_reject", ()))
             if not scene_prompts:
                 from .wikimedia import fetch_wikimedia
-                archival += fetch_wikimedia(style_name, set(recent_video_ids(previews, limit=30)) | recent,
+                archival += fetch_wikimedia(style_name, set(recent_video_ids(previews, limit=30)) | recent | locked,
                                             output_dir / "wikimedia", run_key=edition, max_clips=1)
         else:
             print(f"Theme '{theme}': no archive footage")
@@ -564,21 +570,21 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         from .wikimedia import fetch_theme
         info_t = themes.get(style_name, style_variant, theme) or {}
         theme_words = list(info_t.get("archive_words") or []) + [w for w in info_t.get("words") or []]
-        archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent),
+        archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
                                 run_key=edition, max_clips=3)
     # PeerTube (owner, 30 Nov): CC BY / CC0 only, one clip at most, when stock is still thin
     if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
         from .peertube import fetch_peertube
         archival += fetch_peertube((themes.get(style_name, style_variant, theme) or {}).get("words") or [],
-                                   set(recent_video_ids(previews, limit=30)) | set(recent),
+                                   set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                    output_dir / "peertube", world=style_name, run_key=edition, max_clips=1)
     # Europeana (owner, 1 Dec): PD / CC0 / CC BY archive films, one clip, where the theme wants archive
     info_eu = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
     if theme and not classic_pipeline() and int(info_eu.get("archive") or 0) > 0:
         from .europeana import fetch_europeana
         archival += fetch_europeana(list(info_eu.get("archive_words") or info_eu.get("words") or []),
-                                    set(recent_video_ids(previews, limit=30)) | set(recent),
+                                    set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                     output_dir / "europeana", run_key=edition, max_clips=1,
                                     allow=info_eu.get("archive_allow") or (),
                                     positive=info_eu.get("archive_prompts"))
@@ -587,7 +593,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         nara_max = min(NARA_CLIPS, themes.archive_films(style_name, style_variant, theme, NARA_CLIPS))
     if nara.api_key() and style_name and nara_max > 0:
         nara_clips, _calls = nara.fetch_nara(directors.current(),
-                                             set(recent_video_ids(previews, limit=30)) | set(recent),
+                                             set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                              output_dir / "nara", run_key=edition, max_clips=nara_max,
                                              queries=(themes.get(style_name, style_variant, theme) or {}).get("archive_words"),
                                              positive=(themes.get(style_name, style_variant, theme) or {}).get("archive_prompts"),
@@ -597,7 +603,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     info_dv = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
     if info_dv.get("dvids_queries") and not classic_pipeline():
         from . import dvids
-        archival += dvids.fetch_dvids(info_dv["dvids_queries"], set(recent_video_ids(previews, limit=30)) | set(recent),
+        archival += dvids.fetch_dvids(info_dv["dvids_queries"], set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                       output_dir / "dvids", run_key=edition, max_clips=2,
                                       allow=info_dv.get("archive_allow") or (), allow_family=bool(info_dv.get("family_reunions")))
     portrait_count = len(paths)
@@ -686,7 +692,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     from . import pexels
     if signature.enabled() and (config.coverr_key or pexels.configured()):
         memory = recent_video_ids(previews, limit=signature.MEMORY_REELS)
-        exclude = set(memory) | set(recent) | {v.id for v in selected}
+        exclude = set(memory) | set(recent) | locked | {v.id for v in selected}
         # Friends/couples, flag, car and Americana belong to BOTH worlds (owner: also in Rubin); priority order, and the
         # search stops once enough roles are filled (Coverr allows ~50 requests/hour).
         # Learned from platform numbers: roles that clearly help come first (also for the

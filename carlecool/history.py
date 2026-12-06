@@ -65,6 +65,63 @@ def recent_video_ids(previews: list[dict], *, limit: int = 6) -> set[str]:
             if isinstance(v, str) and not v.startswith("hf-ltx23-")}
 
 
+# Owner, 6 Dec: "Es kommen zu oft die selben Bilder / Videos." The memory above counts
+# MAILS; with 3–6 review mails a day, six mails lasted barely two days. A clip that was in
+# any review mail is now locked for CLIP_LOCK_DAYS calendar days (all sources). When the
+# material is too thin, the clip used LONGEST AGO is taken first (see oldest_first).
+CLIP_LOCK_DAYS = 10
+
+
+def clip_lock_days() -> int:
+    import os
+    try:
+        return max(0, int(os.getenv("CARLECOOL_CLIP_LOCK_DAYS", "") or CLIP_LOCK_DAYS))
+    except ValueError:
+        return CLIP_LOCK_DAYS
+
+
+def _when(entry: dict) -> datetime | None:
+    try:
+        at = datetime.fromisoformat(str(entry.get("at") or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return at if at.tzinfo else at.replace(tzinfo=timezone.utc)
+
+
+def locked_video_ids(previews: list[dict], *, days: int | None = None,
+                     now: datetime | None = None) -> set[str]:
+    """Stock clips from review mails of the last `days` days (default CLIP_LOCK_DAYS)."""
+    days = clip_lock_days() if days is None else days
+    if days <= 0:
+        return set()
+    now = now or datetime.now(timezone.utc)
+    out: set[str] = set()
+    for entry in previews:
+        at = _when(entry)
+        if at is None or (now - at).total_seconds() > days * 86400:
+            continue
+        out.update(str(v) for v in entry.get("video_ids", [])
+                   if isinstance(v, str) and not v.startswith("hf-ltx23-"))
+    return out
+
+
+def last_used(previews: list[dict]) -> dict[str, str]:
+    """Clip id → ISO time of its latest review mail (sortable)."""
+    out: dict[str, str] = {}
+    for entry in previews:
+        at = _when(entry)
+        stamp = at.astimezone(timezone.utc).isoformat() if at else ""
+        for v in entry.get("video_ids", []):
+            if isinstance(v, str) and stamp >= out.get(v, ""):
+                out[v] = stamp
+    return out
+
+
+def oldest_first(videos: list, used: dict[str, str]) -> list:
+    """Never-used clips first, then the clip whose last use lies furthest back (stable)."""
+    return sorted(videos, key=lambda v: used.get(getattr(v, "id", v), ""))
+
+
 def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
                             token: str, repo: str, session=None) -> bool:
     """Optimistically append once to GitHub after SMTP delivery succeeds.
