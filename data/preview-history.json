@@ -2180,6 +2180,28 @@
       "hook_strategy": "motion",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T00:52:33+00:00",
+      "kind": "daily",
+      "run_id": 47588503856,
+      "track_id": "2437525035",
+      "video_ids": [
+        "8J7JwQBREF",
+        "ObawmzmnXB",
+        "54fLNcRPbR",
+        "faWTmnMnrN",
+        "0Pab3nR95c",
+        "UqE3HwdCj7",
+        "ga5IBovtvQ"
+      ],
+      "sha256": "dd8be80fca1829bfc030a7106596abbb8165c3ec0a4198ced15c625213dfc407",
+      "style": "night",
+      "theme": "skate",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
