@@ -2567,6 +2567,31 @@
       "hook_line": "the tape remembers everything",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T17:06:50+00:00",
+      "kind": "revision",
+      "run_id": 47673306618,
+      "track_id": "2437525059",
+      "video_ids": [
+        "saDe0TN6BS",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1129855",
+        "pxb-153717",
+        "pxb-211231",
+        "pxb-153559",
+        "nara-137878946",
+        "wkjEXfVadS",
+        "xTEbBQ10ju"
+      ],
+      "sha256": "734b11e2687fe07d136cca7c4645d830e0e7e85b0f662cfdeb1e76f02db95c6d",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "the last good summer, on repeat",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
