@@ -81,7 +81,7 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     # Bounded recovery of evicted stock IDs through original provider keywords.
     recover = [cid for cid, e in (data.get("clips") or {}).items()
                if cid in inventory["missing_ids"] and e.get("director") == director
-               and e.get("theme") == theme and e.get("source") in ("coverr", "pexels") and e.get("query")]
+               and e.get("theme") == theme and e.get("source") in ("coverr", "pexels", "pixabay") and e.get("query")]
     recover.sort(key=lambda cid: str(data["clips"][cid].get("last_used") or ""), reverse=True)
     recover = recover[:2]
     known = catalogued - set(recover)

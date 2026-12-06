@@ -47,7 +47,7 @@ def _check_host(url: str) -> None:
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError("Video download must use a safe HTTPS URL")
     host = parsed.hostname.lower()
-    permitted = os.getenv("VIDEO_ALLOWED_HOSTS", "coverr.co,*.coverr.co,*.cloudfront.net,videos.pexels.com,images.pexels.com").split(",")
+    permitted = os.getenv("VIDEO_ALLOWED_HOSTS", "coverr.co,*.coverr.co,*.cloudfront.net,videos.pexels.com,images.pexels.com,cdn.pixabay.com").split(",")
     permitted = [h.lower().strip() for h in permitted if h.strip()]
     if not any(host == h or (h.startswith("*.") and host.endswith(h[1:])) for h in permitted):
         raise ValueError(f"Video URL host is not approved: {host}. Check domain, then extend VIDEO_ALLOWED_HOSTS.")
@@ -403,6 +403,13 @@ def gather_videos(key: str, mood: str, recent: set[str], wanted=8, *, keywords=N
                                              wanted=wanted)
         except (requests.RequestException, RuntimeError, ValueError) as exc:
             print(f"Pexels unavailable; continuing with Coverr: {type(exc).__name__}")
+    from . import pixabay
+    if pixabay.configured():  # owner, 6 Dec: second free stock catalogue next to Coverr
+        try:
+            selected += pixabay.search_pixabay(os.getenv("PIXABAY_API_KEY", "").strip(), phrases, recent,
+                                               wanted=max(8, wanted // 2))
+        except (requests.RequestException, RuntimeError, ValueError) as exc:
+            print(f"Pixabay unavailable; continuing with Coverr: {type(exc).__name__}")
     try:
         if not coverr_blocked():
             selected += search_coverr(key, mood, recent, wanted=wanted, keywords=phrases,

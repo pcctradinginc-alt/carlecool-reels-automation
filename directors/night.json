@@ -177,6 +177,11 @@
         "subway",
         "times square",
         "coney island"
+      ],
+      "archive_prompts": [
+        "an old film of a new york street at night with lights",
+        "a vintage film of an elevated train or a subway in the city",
+        "an old film of a brooklyn or harlem street corner"
       ]
     },
     "stadium": {
@@ -232,6 +237,11 @@
         "yankee stadium",
         "ballpark",
         "basketball game"
+      ],
+      "archive_prompts": [
+        "an old film of a baseball game in a stadium under lights",
+        "a vintage film of a crowd in ballpark bleachers",
+        "an old film of a basketball game"
       ]
     },
     "skate": {

@@ -57,6 +57,10 @@ def footage_credits(videos) -> str:
         who = names("pexels")
         parts.append("Pexels https://www.pexels.com"
                      + (" (" + ", ".join(f"Video by {n} on Pexels" for n in who) + ")" if who else ""))
+    if any(v.source == "pixabay" for v in videos):
+        who = names("pixabay")
+        parts.append("Pixabay https://pixabay.com"
+                     + (" (" + ", ".join(f"Video by {n}" for n in who) + ")" if who else ""))
     if any(v.source == "nasa" for v in videos):
         parts.append("NASA (images.nasa.gov)")
     parts += names("wikimedia")
@@ -547,6 +551,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         films = int((style_pkg.look(style_name, style_variant) or {}).get("archive_films") or PRELINGER_CLIPS)
         if theme:  # sunny 1940s–70s home movies only where the theme is that kind of scene
             films = themes.archive_films(style_name, style_variant, theme, films)
+            # 6 Dec: Night themes and themes marked "prelinger": false take archive footage
+            # from NARA / Europeana only — never the sunny Prelinger home movies.
+            if style_variant == "night" or scene.get("prelinger") is False:
+                films = 0
         if films and len(paths) < MIN_PORTRAIT_CLIPS:
             films += ARCHIVE_BONUS
             print(f"Few portrait stock clips ({len(paths)}): up to {films} archive films")
@@ -678,7 +686,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 print("OpenCLIP semantic cover/frame matching applied")
     # Strongest clip first: any regular stock clip may open (not archive films, AI or the
     # signature accents added below).
-    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pexels", "owned")}
+    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pexels", "pixabay", "owned")}
     if scene.get("prelinger_titles"):
         opening_pool.update(i for i, video in enumerate(selected) if video.source == "prelinger")
     opening_fit = {i: style_fit[v.id] for i, v in enumerate(selected) if v.id in style_fit}
@@ -689,8 +697,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     signature_slots: dict[str, int] = {}
     signature_info: dict[str, dict] = {}
     from . import signature
-    from . import pexels
-    if signature.enabled() and (config.coverr_key or pexels.configured()):
+    from . import pexels, pixabay
+    if signature.enabled() and (config.coverr_key or pexels.configured() or pixabay.configured()):
         memory = recent_video_ids(previews, limit=signature.MEMORY_REELS)
         exclude = set(memory) | set(recent) | locked | {v.id for v in selected}
         # Friends/couples, flag, car and Americana belong to BOTH worlds (owner: also in Rubin); priority order, and the
@@ -716,6 +724,14 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             if len(pool) < 4 and pexels.configured():
                 from .stylegate import blocked_words, flag_mismatch
                 alternatives = pexels.search_pexels(os.getenv("PEXELS_API_KEY", ""), ordered, exclude, wanted=8)
+                pool.extend(v for v in alternatives if not blocked_words(v) and not flag_mismatch(v))
+            if len(pool) < 4 and pixabay.configured():  # owner, 6 Dec: Pixabay as well
+                from .stylegate import blocked_words, flag_mismatch
+                try:
+                    alternatives = pixabay.search_pixabay(os.getenv("PIXABAY_API_KEY", ""), ordered[:3], exclude, wanted=8)
+                except Exception as exc:  # a stock search never blocks a Reel
+                    print(f"Pixabay role search unavailable: {type(exc).__name__}")
+                    alternatives = []
                 pool.extend(v for v in alternatives if not blocked_words(v) and not flag_mismatch(v))
             found = signature.rank(role, pool, output_dir / "thumbs",
                                     world="night" if style_variant == "night" else style_name)
@@ -909,7 +925,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            dna=shot_dna, variant_rank=rank, emotion=emotion, story=story_cfg, **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
                            exclude_sources=left_out,
-                           soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pexels")})
+                           soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pexels", "pixabay")})
     from . import critic
     pair = None
     hook_variants = []
