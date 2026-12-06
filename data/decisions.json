@@ -1599,6 +1599,180 @@
    "pipeline": "cinematic",
    "critic": 0.883,
    "coherence": 0.4565
+  },
+  {
+   "issue": 194,
+   "decision": "published",
+   "video_ids": [
+    "8J7JwQBREF",
+    "ObawmzmnXB",
+    "54fLNcRPbR",
+    "0Pab3nR95c",
+    "ga5IBovtvQ"
+   ],
+   "motifs": [
+    "night drive",
+    "skateboard street",
+    "skatepark",
+    "street lamp",
+    "tunnel"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "skate",
+   "opening_clip": "0Pab3nR95c",
+   "pipeline": "cinematic",
+   "critic": 0.751,
+   "coherence": 0.4423
+  },
+  {
+   "issue": 196,
+   "decision": "published",
+   "video_ids": [
+    "9cfC4qODSN",
+    "nara-67239",
+    "pl-castaoca_000135",
+    "6Ip8FMxbbh",
+    "BpCX1Shg1r",
+    "HmGS6pHYvl",
+    "XSb0Zj5iaD"
+   ],
+   "motifs": [
+    "american flag",
+    "leather jacket",
+    "reunion",
+    "rooftop",
+    "vintage americana",
+    "window light",
+    "woman mirror"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "minimal",
+   "opening_clip": "6Ip8FMxbbh",
+   "pipeline": "cinematic",
+   "critic": 0.753,
+   "coherence": 0.4472
+  },
+  {
+   "issue": 198,
+   "decision": "published",
+   "video_ids": [
+    "9cfC4qODSN",
+    "nara-67239",
+    "pl-castaoca_000135",
+    "6Ip8FMxbbh",
+    "BpCX1Shg1r",
+    "HmGS6pHYvl",
+    "XSb0Zj5iaD"
+   ],
+   "motifs": [
+    "american flag",
+    "leather jacket",
+    "reunion",
+    "rooftop",
+    "vintage americana",
+    "window light",
+    "woman mirror"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "minimal",
+   "opening_clip": "6Ip8FMxbbh",
+   "pipeline": "cinematic",
+   "critic": 0.753,
+   "coherence": 0.4472
+  },
+  {
+   "issue": 202,
+   "decision": "published",
+   "video_ids": [
+    "VamDXy95mm",
+    "pl-cahuca_000030",
+    "pxb-266436",
+    "pxb-385352",
+    "pxb-223999",
+    "OqOCfNTALa",
+    "EJ0uITorcq"
+   ],
+   "motifs": [
+    "harbor town",
+    "seaside cottage",
+    "vintage americana",
+    "water ripples",
+    "white dress",
+    "woman white dress",
+    "women sailing"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "dynasty",
+   "opening_clip": "pl-cahuca_000030",
+   "pipeline": "cinematic",
+   "critic": 0.885,
+   "coherence": 0.4622
+  },
+  {
+   "issue": 209,
+   "decision": "published",
+   "video_ids": [
+    "pxb-266435",
+    "pxb-131330",
+    "pxb-223253",
+    "wm-3e117defde1d",
+    "yf5VQssW3N",
+    "dCuawzNAPc"
+   ],
+   "motifs": [
+    "1990s fashion",
+    "antique furniture",
+    "vintage watch",
+    "window light",
+    "woman jogging",
+    "women walking"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "minimal",
+   "opening_clip": "pxb-266435",
+   "pipeline": "cinematic",
+   "critic": 0.902,
+   "coherence": 0.5038
+  },
+  {
+   "issue": 210,
+   "decision": "revision",
+   "video_ids": [
+    "vXVEMTvRqj",
+    "tYnFwpaYF9",
+    "pBPCIANgCf",
+    "qPNolhjf5S",
+    "pxb-153723",
+    "pxb-250845",
+    "pxb-284576",
+    "pxb-218678",
+    "pxb-153718",
+    "wiqTc8Lq2O",
+    "8Im4mhlRgm"
+   ],
+   "motifs": [
+    "classic sailboat",
+    "fishing rod",
+    "sailboat",
+    "sailboat bow",
+    "sailing rope",
+    "woman white dress",
+    "women lawn",
+    "women sailing",
+    "wooden dock"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "dynasty",
+   "opening_clip": "qPNolhjf5S",
+   "pipeline": "cinematic",
+   "critic": 0.931,
+   "coherence": 0.5774
   }
  ]
 }
