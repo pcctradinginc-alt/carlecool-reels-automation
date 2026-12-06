@@ -58,6 +58,8 @@ EXCLUDE = ("president", "kennedy", "jfk", "onassis", "nixon", "eisenhower", "tru
            # 6 Dec (persons unlocked for the archive): never the assassination / mourning / politics
            "assassination", "dallas", "motorcade", "burial", "arlington", "eternal flame", "inaugural", "inauguration",
            "mourning", "lying in state", "cabinet", "election", "debate",
+           # 6 Dec (run 47690019415): "Photo Op Week …" tapes, "Off-Duty Recreation" (military)
+           "photo op", "off-duty", "off duty",
            # 6 Dec (runs 47662635443/47662647335): troop review, summit and diplomacy also when a
            # person or royal title is unlocked ("King George VI ... review troops", "Tokyo Summit")
            "troops", "troop", "review", "reviews", "reviewing", "parade", "honor guard", "honour guard",

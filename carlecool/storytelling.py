@@ -35,7 +35,7 @@ def config(director: dict | None) -> dict:
             "anchor": bool(st.get("anchor"))}
 
 
-def anchor_moment(board, source_durations, locked, payoff_slot=None, payoff_clip=None):
+def anchor_moment(board, source_durations, locked, payoff_slot=None, payoff_clip=None, emotion=None):
     """Scene Reel: the opening clip (the anchor — same figure, clothes, light) returns once
     inside the Reel at a clearly later moment of its footage, before the payoff. Only when
     the source is long enough for a different moment and no neighbour repeats it."""
@@ -44,6 +44,12 @@ def anchor_moment(board, source_durations, locked, payoff_slot=None, payoff_clip
     if n < 5:
         return list(board), None
     anchor = board[0].source_index
+    # run 47690019415: the anchor was "sunlight through trees" — the anchor is a FIGURE, so
+    # the opener must score at least the median on the director's people prompts
+    known = sorted(e for e in (emotion or []) if e is not None)
+    if (emotion is not None and (anchor >= len(emotion) or emotion[anchor] is None
+                                 or not known or emotion[anchor] < known[len(known) // 2])):
+        return list(board), None
     uses = [i for i, s in enumerate(board) if s.source_index == anchor]
     if len(uses) >= 3:
         return list(board), None

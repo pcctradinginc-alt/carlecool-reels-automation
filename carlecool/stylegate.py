@@ -51,6 +51,8 @@ BLOCK_WORDS = (
     "pride flag", "rainbow flag", "pride parade", "lgbt flag", "lgbtq flag",
     # selfie / phone-filming looks (Reel #44: "Taking selfies at night")
     "selfie", "selfies",
+    # 6 Dec (run 47690019415): "Holding hands and running" — no couples / romance
+    "holding hands", "hand in hand",
     # Reel #46: modern water toys instead of classic sailing; snow / winter dates a Reel
     "speedboat", "speed boat", "motorboat", "motor boat", "jet ski", "jetski", "jet-ski",
     "jetskiing", "wakeboard", "powerboat", "cruising boat", "cruising in the ocean", "yacht",

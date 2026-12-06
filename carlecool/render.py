@@ -396,7 +396,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             from . import storytelling
             locked = {0, len(board) - 1} | {i for i, shot in enumerate(board) if shot.source_index in reserved}
             board, anchor_slot = storytelling.anchor_moment(board, source_durations, locked, payoff_slot,
-                                                            payoff_info.get("clip"))
+                                                            payoff_info.get("clip"), emotion=emotion)
             if anchor_slot is not None:
                 payoff_info["anchor_slot"] = anchor_slot
         return board, matched_any

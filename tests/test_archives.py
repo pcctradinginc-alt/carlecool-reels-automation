@@ -99,7 +99,7 @@ def test_more_curated_home_movie_collections_public_domain_only_with_credit():
     docs = [
         {"identifier": "cahuca_000008", "title": "Main Street Festival, Huntington Beach, 1975",
          "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/", "collection": ["californiarevealed"]},
-        {"identifier": "ocaclark01", "title": "Clark Family Home Movies",
+        {"identifier": "ocaclark01", "title": "Orange County Summer Home Movies",
          "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/", "collection": ["orangecountyarchives"]},
         {"identifier": "disney01", "title": "Disneyland Main Street Electrical Parade",
          "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/", "collection": ["orangecountyarchives"]},
