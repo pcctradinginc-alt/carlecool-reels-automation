@@ -1496,6 +1496,109 @@
    "pipeline": "cinematic",
    "critic": 0.741,
    "coherence": 0.4165
+  },
+  {
+   "issue": 190,
+   "decision": "published",
+   "video_ids": [
+    "RbKzTZs4zg",
+    "pl-castaoca_000158",
+    "sS432VW1xf",
+    "iYPyDjkeQV",
+    "zuA5gyR3L1"
+   ],
+   "motifs": [
+    "american flag",
+    "vintage americana",
+    "vinyl record",
+    "woman jogging"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "studio",
+   "opening_clip": "sS432VW1xf",
+   "pipeline": "cinematic",
+   "critic": 0.72,
+   "coherence": 0.3657
+  },
+  {
+   "issue": 191,
+   "decision": "published",
+   "video_ids": [
+    "RbKzTZs4zg",
+    "Hb9abJCVol",
+    "sS432VW1xf",
+    "2Fq1pFdPP8",
+    "OZfZXy4k4x",
+    "M8tBeymSdj"
+   ],
+   "motifs": [
+    "american flag",
+    "cassette",
+    "turntable",
+    "vinyl record",
+    "woman headphones"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "studio",
+   "opening_clip": "2Fq1pFdPP8",
+   "pipeline": "cinematic",
+   "critic": 0.895,
+   "coherence": 0.4884
+  },
+  {
+   "issue": 192,
+   "decision": "published",
+   "video_ids": [
+    "RbKzTZs4zg",
+    "Hb9abJCVol",
+    "sS432VW1xf",
+    "OZfZXy4k4x",
+    "M8tBeymSdj"
+   ],
+   "motifs": [
+    "american flag",
+    "turntable",
+    "vinyl record",
+    "woman headphones"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "studio",
+   "opening_clip": "Hb9abJCVol",
+   "pipeline": "cinematic",
+   "critic": 0.747,
+   "coherence": 0.4321
+  },
+  {
+   "issue": 193,
+   "decision": "discarded",
+   "video_ids": [
+    "7JG0nmBFt0",
+    "Tzvvbw3MCj",
+    "FCYzhYx4nx",
+    "AMlndjF2M6",
+    "esEZh8SE8X",
+    "hiLGGpXMXZ",
+    "iUbqbPNtpq"
+   ],
+   "motifs": [
+    "concrete",
+    "piano keys",
+    "skateboard",
+    "skateboard road",
+    "skatepark",
+    "woman hugging",
+    "women walking"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "street",
+   "opening_clip": "7JG0nmBFt0",
+   "pipeline": "cinematic",
+   "critic": 0.883,
+   "coherence": 0.4565
   }
  ]
 }
