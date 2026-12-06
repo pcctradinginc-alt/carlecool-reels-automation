@@ -2480,6 +2480,35 @@
       "hook_strategy": "motion",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-06T14:59:00+00:00",
+      "kind": "daily",
+      "run_id": 47662635443,
+      "track_id": "2437525035",
+      "video_ids": [
+        "Fa1GhUWb97",
+        "Rzrvorn4is",
+        "pxb-386929",
+        "nara-78928",
+        "wAUkeEat3f",
+        "pl-TheFair",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1237071",
+        "pxb-343653",
+        "wm-fa25188b0fd0",
+        "wm-fc530354b567",
+        "pxb-178078",
+        "9ULVAJbfoT"
+      ],
+      "sha256": "45d41fe31b6cebee9d868ebdf5a6a7dea67b0bc2a7ca84ca6b25618d5ea9e516",
+      "style": "lana",
+      "theme": "royals",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "emotion",
+      "hook_line": "pov: summer, 1996. the tape's still running",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
