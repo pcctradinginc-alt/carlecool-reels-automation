@@ -513,7 +513,16 @@
     "open prairie",
     "Montana ranch",
     "Wyoming landscape",
-    "American ranch"
+    "American ranch",
+    "cowgirl",
+    "cowgirl hat",
+    "cowgirl boots",
+    "woman cowboy hat",
+    "barrel racing",
+    "barrel racer",
+    "rodeo cowgirl",
+    "cowgirl horseback",
+    "woman ranch horse"
    ]
   },
   {
@@ -2793,8 +2802,8 @@
   ]
  },
  "persons": {
-  "enabled": false,
-  "reason": "Real people (Kennedy family, royals, Hollywood icons) in a music promotion can read as endorsement; publicity rights are separate from the footage licence. Kept for the owner's decision — not searched.",
+  "enabled": true,
+  "reason": "Owner, 6 Dec: unlocked for ARCHIVE sources only (NARA incl. the JFK Library's holdings, Wikimedia Commons, Europeana) — never for stock searches. Political scenes (speeches, inauguration, motorcade, funeral) and children stay excluded; NARA keeps its 'Unrestricted' use check.",
   "sections": {
    "Kennedy-Familie": [
     "Kennedy family",
@@ -2995,6 +3004,70 @@
     "vintage Sebring",
     "vintage Monaco Grand Prix"
    ]
+  },
+  "scope": "archive",
+  "themes": {
+   "Kennedy-Familie": [
+    "dynasty"
+   ],
+   "Kennedy & Onassis": [
+    "dynasty",
+    "riviera"
+   ],
+   "Privates Familienleben": [
+    "dynasty"
+   ],
+   "Hyannis Port": [
+    "dynasty",
+    "newengland"
+   ],
+   "Segeln & Boote": [
+    "dynasty",
+    "club"
+   ],
+   "Sport & Freizeit": [
+    "dynasty",
+    "hamptons"
+   ],
+   "Jackie Kennedy": [
+    "dynasty"
+   ],
+   "Weitere Orte": [
+    "dynasty",
+    "hamptons"
+   ],
+   "Präsidiale Ästhetik": [
+    "dynasty"
+   ],
+   "Historisches Amerika": [
+    "summer",
+    "dynasty"
+   ],
+   "Archivmaterial": [
+    "dynasty"
+   ],
+   "Fotografen & Filmemacher": [
+    "dynasty"
+   ],
+   "Zeitliche Suche": [
+    "dynasty"
+   ],
+   "Grace Kelly & Monaco": [
+    "riviera"
+   ],
+   "Europäische Royals": [
+    "royals"
+   ],
+   "Hollywood-Ikonen": [
+    "hollywood"
+   ],
+   "Historische Gesellschaft": [
+    "hamptons",
+    "club"
+   ],
+   "Historischer Motorsport": [
+    "hollywood"
+   ]
   }
  },
  "sources": [
@@ -3005,8 +3078,8 @@
   },
   {
    "name": "JFK Presidential Library",
-   "status": "not integrated",
-   "reason": "person-related collections; publicity rights of the Kennedy family (see persons.enabled)"
+   "status": "via NARA",
+   "reason": "jfklibrary.org answers automated requests with a Cloudflare challenge and its robots.txt blocks AI agents (checked 6 Dec) — not bypassed. The library is part of the National Archives: its digitised films are searched through the NARA Catalog API (and Wikimedia Commons copies of public-domain films)."
   },
   {
    "name": "DVIDS",

@@ -54,7 +54,7 @@ POSITIVE = {
     "skater": ("a skateboarder riding a skateboard, face not visible",
                "feet on a skateboard on asphalt"),
 }
-SENSITIVE = ("slave", "lynch", "klan", "segregat", "internment", "camp", "relief client",
+SENSITIVE = ("assassinat", "motorcade", "dallas", "slave", "lynch", "klan", "segregat", "internment", "camp", "relief client",
              "borrower", "sharecropper", "migrant", "poverty", "destitute", "jail", "funeral",
              # real, identifiable people of the 1940s in a promotional Reel: no children,
              # no strip/burlesque shows, no ethnic labels from period captions
