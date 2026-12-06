@@ -199,6 +199,14 @@ NEGATIVE["newsreel"] = ("a man giving a speech", "a press conference or politici
                         "a title card with large text", "a map or a document", "a black or blank screen")
 
 
+def newsreel_public_domain(licenseurl) -> bool:
+    """Universal Newsreels: the collection was dedicated to the public domain by Universal
+    (owner, 6 Dec), but most items carry no licenseurl. Empty → public domain; a stated
+    licence must still be a public-domain one (anything else, e.g. CC BY-NC, is refused)."""
+    url = _clean(licenseurl)
+    return not url or "publicdomain" in url
+
+
 def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60) -> list[dict]:
     session = session or requests.Session()
     words = [str(q).strip() for q in queries or () if str(q).strip()][:8]
@@ -206,7 +214,7 @@ def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60
         return []
     terms = " OR ".join(f'title:"{q}" OR description:"{q}"' for q in words)
     r = session.get(IA_SEARCH, timeout=25, params={
-        "q": f"collection:{NEWSREEL_COLLECTION} AND mediatype:movies AND licenseurl:*publicdomain* AND ({terms})",
+        "q": f"collection:{NEWSREEL_COLLECTION} AND mediatype:movies AND ({terms})",
         "fl[]": ["identifier", "title", "description", "licenseurl"], "rows": rows, "output": "json"})
     r.raise_for_status()
     items = []
@@ -219,7 +227,7 @@ def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60
         story = (title + " " + first).lower()
         if not re.fullmatch(r"[A-Za-z0-9._-]{3,120}", ident) or f"pl-{ident}" in exclude:
             reason = "id/used"
-        elif "publicdomain" not in _clean(doc.get("licenseurl")):
+        elif not newsreel_public_domain(doc.get("licenseurl")):
             reason = "licence"
         elif not any(w in story for w in NEWSREEL_LEISURE):
             reason = "no leisure"
@@ -245,9 +253,16 @@ def prelinger_media(item: dict, *, session=None) -> tuple[str, float]:
     r = session.get(IA_META + item["identifier"], timeout=25)
     r.raise_for_status()
     data = r.json()
-    if "publicdomain" not in _clean((data.get("metadata") or {}).get("licenseurl")):
+    meta = data.get("metadata") or {}
+    collections = meta.get("collection") or []
+    collections = [collections] if isinstance(collections, str) else list(collections)
+    if item.get("gate") == "newsreel":
+        if NEWSREEL_COLLECTION not in collections or not newsreel_public_domain(meta.get("licenseurl")):
+            raise ValueError("Item is not a public-domain Universal Newsreel")
+    elif "publicdomain" not in _clean(meta.get("licenseurl")):
         raise ValueError("Item is not marked public domain")
-    item["licence_url"] = str((data.get("metadata") or {}).get("licenseurl") or "")[:200]
+    item["licence_url"] = str(meta.get("licenseurl") or "")[:200] or (
+        "https://archive.org/details/universal_newsreels" if item.get("gate") == "newsreel" else "")
     best = None
     for f in data.get("files", []):
         name = str(f.get("name") or "")
