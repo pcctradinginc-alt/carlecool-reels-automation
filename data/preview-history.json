@@ -2284,6 +2284,41 @@
       "hook_line": "one loop, all summer",
       "excerpt": "second",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-06T11:31:12+00:00",
+      "kind": "daily",
+      "run_id": 47641928789,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pl-cahuca_000151",
+        "WTi8voysdM",
+        "pxb-227600",
+        "pl-cahuca_000066",
+        "pxb-136783",
+        "wm-d124a442aedc",
+        "wm-3c9d9bb9fd85",
+        "pl-1962-07-23_First_Lady_At_Play",
+        "vXVEMTvRqj",
+        "pxb-374656",
+        "qPNolhjf5S",
+        "pxb-360429",
+        "eu-_91660_SMVK_EM_video_3256521",
+        "pxb-280180",
+        "pxb-153718",
+        "0icY1nc5tZ",
+        "pBPCIANgCf",
+        "eMX4l6r4TN"
+      ],
+      "sha256": "8342eccebf079c9a8953b6d8a73aa928ddc677df57a1068c856c5cf1b8092a90",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "emotion",
+      "hook_line": "a summer we keep replaying",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
