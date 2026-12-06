@@ -3329,20 +3329,85 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525059",
+      "at": "2026-12-06T17:54:05.233880+00:00",
+      "video_ids": [
+        "saDe0TN6BS",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1129855",
+        "pxb-153717",
+        "pxb-211231",
+        "pxb-153559",
+        "nara-137878946",
+        "wkjEXfVadS",
+        "xTEbBQ10ju"
+      ],
+      "sha256": "734b11e2687fe07d136cca7c4645d830e0e7e85b0f662cfdeb1e76f02db95c6d",
+      "approval_issue": 217,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b15a1414a17ae643e4b3c73",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 2,
+        "bpm": 76.0,
+        "coherence": 0.552,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.921,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 1.46,
+        "first_shot_s": 1.54,
+        "hashtags": [
+          "#carlecool",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental",
+          "#producerlife"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "the last good summer, on repeat",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 25.26,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "saDe0TN6BS",
+        "opening_motif": "woman beach walk",
+        "opening_source": "coverr",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "friends",
+          "woman"
+        ],
+        "scenes": 8,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (lana)",
+        "text_hook": true,
+        "theme": "dynasty",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 84.6,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525059",
-    "sha256": "734b11e2687fe07d136cca7c4645d830e0e7e85b0f662cfdeb1e76f02db95c6d",
-    "at": "2026-12-06T17:54:05.233880+00:00",
-    "issue_number": 217,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b15a1414a17ae643e4b3c73",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
