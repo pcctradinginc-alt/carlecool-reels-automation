@@ -1566,6 +1566,352 @@
     "couple driving at night",
     "empty restaurant couple"
    ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Drumcomputer",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "drum machine",
+    "vintage drum machine",
+    "analog drum machine",
+    "rhythm machine",
+    "beat machine",
+    "drum sequencer",
+    "drum pads"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Drumcomputer",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "drum machine",
+    "vintage drum machine",
+    "analog drum machine",
+    "rhythm machine",
+    "beat machine",
+    "drum sequencer",
+    "drum pads"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Sampler",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "sampler",
+    "hardware sampler",
+    "vintage sampler",
+    "sampling workstation",
+    "sample pads",
+    "groovebox",
+    "sampling vinyl"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Sampler",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "sampler",
+    "hardware sampler",
+    "vintage sampler",
+    "sampling workstation",
+    "sample pads",
+    "groovebox",
+    "sampling vinyl"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Mischpulte",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "mixing console",
+    "mixing desk",
+    "soundboard",
+    "analog mixer",
+    "studio mixer",
+    "audio console",
+    "recording console",
+    "mixing board"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Mischpulte",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "mixing console",
+    "mixing desk",
+    "soundboard",
+    "analog mixer",
+    "studio mixer",
+    "audio console",
+    "recording console",
+    "mixing board"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Synthesizer",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "analog synthesizer",
+    "vintage synthesizer",
+    "modular synthesizer",
+    "synthesizer keyboard",
+    "polyphonic synthesizer",
+    "monophonic synthesizer"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Synthesizer",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "analog synthesizer",
+    "vintage synthesizer",
+    "modular synthesizer",
+    "synthesizer keyboard",
+    "polyphonic synthesizer",
+    "monophonic synthesizer"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Bandmaschinen",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "reel to reel",
+    "reel to reel tape recorder",
+    "tape machine",
+    "magnetic tape",
+    "multitrack recorder",
+    "analog tape recording",
+    "tape deck"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Bandmaschinen",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "reel to reel",
+    "reel to reel tape recorder",
+    "tape machine",
+    "magnetic tape",
+    "multitrack recorder",
+    "analog tape recording",
+    "tape deck"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Vinyl",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "turntable",
+    "record player",
+    "vinyl record",
+    "spinning vinyl",
+    "record needle",
+    "record grooves",
+    "vinyl collection",
+    "record crate"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Vinyl",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "turntable",
+    "record player",
+    "vinyl record",
+    "spinning vinyl",
+    "record needle",
+    "record grooves",
+    "vinyl collection",
+    "record crate"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Effektgeräte",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "analog compressor",
+    "rack compressor",
+    "equalizer",
+    "spring reverb",
+    "plate reverb",
+    "tape delay",
+    "analog delay",
+    "outboard gear",
+    "effects rack"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Effektgeräte",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "analog compressor",
+    "rack compressor",
+    "equalizer",
+    "spring reverb",
+    "plate reverb",
+    "tape delay",
+    "analog delay",
+    "outboard gear",
+    "effects rack"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Studiotechnik",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "recording equipment",
+    "audio equipment",
+    "studio rack",
+    "patch bay",
+    "patch cables",
+    "VU meter",
+    "level meter",
+    "oscilloscope",
+    "analog electronics"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Studiotechnik",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "recording equipment",
+    "audio equipment",
+    "studio rack",
+    "patch bay",
+    "patch cables",
+    "VU meter",
+    "level meter",
+    "oscilloscope",
+    "analog electronics"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Mikrofone",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "vintage microphone",
+    "ribbon microphone",
+    "condenser microphone",
+    "studio microphone",
+    "vocal booth",
+    "microphone stand"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Mikrofone",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "vintage microphone",
+    "ribbon microphone",
+    "condenser microphone",
+    "studio microphone",
+    "vocal booth",
+    "microphone stand"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Tasteninstrumente",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "electric piano",
+    "Rhodes piano",
+    "Wurlitzer piano",
+    "clavinet",
+    "Hammond organ",
+    "upright piano",
+    "Mellotron"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Tasteninstrumente",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "electric piano",
+    "Rhodes piano",
+    "Wurlitzer piano",
+    "clavinet",
+    "Hammond organ",
+    "upright piano",
+    "Mellotron"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Gitarren",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "electric guitar",
+    "bass guitar",
+    "jazz guitar",
+    "hollow body guitar",
+    "guitar amplifier",
+    "tube amplifier",
+    "guitar pedals"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Gitarren",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "electric guitar",
+    "bass guitar",
+    "jazz guitar",
+    "hollow body guitar",
+    "guitar amplifier",
+    "tube amplifier",
+    "guitar pedals"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Schlagzeug",
+   "world": "lana",
+   "theme": "studio",
+   "terms": [
+    "vintage drum kit",
+    "jazz drums",
+    "drum sticks",
+    "snare drum",
+    "cymbal",
+    "hi-hat",
+    "brushed drums",
+    "percussion"
+   ]
+  },
+  {
+   "section": "Instrumente & Studiotechnik – Schlagzeug",
+   "world": "night",
+   "theme": "studio",
+   "terms": [
+    "vintage drum kit",
+    "jazz drums",
+    "drum sticks",
+    "snare drum",
+    "cymbal",
+    "hi-hat",
+    "brushed drums",
+    "percussion"
+   ]
   }
  ],
  "archive": [
@@ -1859,6 +2205,260 @@
     "35mm archival film",
     "Kodachrome footage",
     "historical color film"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Akai MPC",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Akai MPC",
+    "MPC 60",
+    "MPC 60 II",
+    "MPC 2000",
+    "MPC2000XL",
+    "MPC 3000",
+    "MPC 4000"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Akai Sampler",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Akai S900",
+    "Akai S950",
+    "Akai S1000",
+    "Akai S3000"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Roland Drum Machines",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Roland TR-808",
+    "Roland TR-909",
+    "Roland TR-606",
+    "Roland TR-707",
+    "Roland TR-727",
+    "Roland CR-78"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Weitere Drumcomputer",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "E-mu SP-1200",
+    "E-mu SP-12",
+    "LinnDrum",
+    "Linn LM-1",
+    "Linn 9000",
+    "Oberheim DMX",
+    "Oberheim DX",
+    "Korg DDD-1",
+    "Alesis HR-16"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Roland Synthesizer",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Roland Juno-60",
+    "Roland Juno-106",
+    "Roland Jupiter-8",
+    "Roland Jupiter-6",
+    "Roland SH-101",
+    "Roland TB-303",
+    "Roland JX-3P",
+    "Roland D-50"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Moog",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Minimoog",
+    "Moog Model D",
+    "Moog Modular",
+    "Moog Rogue",
+    "Moog Prodigy"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Korg",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Korg MS-20",
+    "Korg Polysix",
+    "Korg Mono Poly",
+    "Korg M1",
+    "Korg Wavestation"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Weitere Synthesizer",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Sequential Prophet-5",
+    "Prophet-600",
+    "Yamaha DX7",
+    "Yamaha CS-80",
+    "Oberheim OB-X",
+    "Oberheim OB-Xa",
+    "ARP 2600",
+    "ARP Odyssey",
+    "EMS Synthi",
+    "Buchla synthesizer"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Weitere Sampler",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "E-mu Emulator",
+    "Ensoniq ASR-10",
+    "Ensoniq EPS",
+    "Roland SP-404",
+    "Boss SP-303"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Mischpulte",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Neve 8028",
+    "Neve 8078",
+    "SSL 4000",
+    "SSL 9000",
+    "API 1604",
+    "Trident A Range",
+    "Trident 80B",
+    "EMI REDD",
+    "Helios console",
+    "Mackie mixer"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Bandmaschinen",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Studer A80",
+    "Studer A800",
+    "Studer A827",
+    "Revox B77",
+    "Tascam 388",
+    "Tascam Portastudio",
+    "Otari MTR-90",
+    "Ampex tape machine",
+    "Teac tape recorder"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Effektgeräte",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Roland Space Echo",
+    "Roland RE-201",
+    "Echoplex",
+    "Binson Echorec",
+    "Lexicon 224",
+    "Eventide H3000",
+    "Fairchild 670",
+    "Urei 1176",
+    "Teletronix LA-2A",
+    "Pultec EQ"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – DJ-Equipment",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Technics SL-1200",
+    "Technics SL-1210",
+    "Vestax mixer",
+    "Rane mixer",
+    "Numark mixer"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Mikrofone",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Neumann U47",
+    "Neumann U67",
+    "Neumann U87",
+    "AKG C12",
+    "Shure SM57",
+    "RCA 44 microphone",
+    "RCA 77 microphone"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Lautsprecher",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Yamaha NS-10",
+    "JBL studio monitors",
+    "Auratone speakers",
+    "vintage studio monitors"
+   ]
+  },
+  {
+   "section": "Legendäre Studiogeräte – Tasteninstrumente",
+   "world": "lana",
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "Fender Rhodes",
+    "Rhodes Mark I",
+    "Wurlitzer 200A",
+    "Hohner Clavinet D6",
+    "Hammond B3",
+    "Leslie speaker"
    ]
   }
  ],
@@ -2657,6 +3257,158 @@
     "aerial countryside",
     "aerial mountain road"
    ]
+  },
+  {
+   "section": "Studio-Bewegungen – Mischpult bedienen",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "hands on mixing console",
+    "adjusting faders",
+    "turning knobs",
+    "moving sliders",
+    "sound engineer hands"
+   ]
+  },
+  {
+   "section": "Studio-Bewegungen – MPC bedienen",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "finger drumming",
+    "tapping drum pads",
+    "MPC beat making",
+    "sampler performance",
+    "programming drums"
+   ]
+  },
+  {
+   "section": "Studio-Bewegungen – Synthesizer spielen",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "hands playing synthesizer",
+    "synthesizer close up",
+    "adjusting synthesizer knobs",
+    "modular synth patching"
+   ]
+  },
+  {
+   "section": "Studio-Bewegungen – Bandmaschine",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "spinning tape reels",
+    "recording tape spinning",
+    "threading tape",
+    "rewinding tape",
+    "tape machine close up"
+   ]
+  },
+  {
+   "section": "Studio-Bewegungen – Vinyl",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "needle dropping on vinyl",
+    "spinning record close up",
+    "vinyl scratching",
+    "sampling records",
+    "crate digging"
+   ]
+  },
+  {
+   "section": "Studio-Bewegungen – Anzeigen",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "moving VU meter",
+    "illuminated VU meters",
+    "blinking LEDs",
+    "audio levels",
+    "analog meter close up"
+   ]
+  },
+  {
+   "section": "Studio-Bewegungen – Verkabelung",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "plugging audio cables",
+    "connecting patch cables",
+    "patching synthesizer",
+    "tangled audio cables"
+   ]
+  },
+  {
+   "section": "Studio-Bewegungen – Mechanische Details",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "pressing buttons",
+    "mechanical switches",
+    "rotating knobs",
+    "tactile controls",
+    "cassette insertion",
+    "floppy disk insertion"
+   ]
+  },
+  {
+   "section": "Studio-Bewegungen – Musizieren",
+   "worlds": [
+    "lana",
+    "night"
+   ],
+   "themes": [
+    "studio"
+   ],
+   "terms": [
+    "hands playing Rhodes",
+    "jazz piano hands",
+    "bass guitar fingers",
+    "guitar strings close up",
+    "drummer close up"
+   ]
   }
  ],
  "modifiers": {
@@ -3142,5 +3894,492 @@
    "status": "not integrated",
    "reason": "licence-dependent / paid, no free automated licence"
   }
- ]
+ ],
+ "_about_studio": "Owner, 6 Dec: instruments and studio gear are studio motifs (lana + night); legendary device models are archive terms (Wikimedia Commons / Internet Archive / NARA / Europeana photos and films; model names are rarely tagged on stock sites); hand and detail movements are B-roll for the studio theme only (broll rows with 'themes').",
+ "archive_sources": {
+  "_about": "Owner, 6 Dec: archive search terms in the style of the Reel, phrased the way each archive catalogues its films. nara: short catalogue nouns, places and events (NARA titles: 'Home Movies', 'Travelogue', 'Yacht Race'); europeana: English plus Dutch / French catalogue words (most free films are Dutch newsreels and French / Italian travel films); prelinger_titles: words that occur in the TITLES of the curated Internet Archive home movies and travel films (title search); peertube: one or two plain words (title / tag search of community videos); dvids: how DVIDS titles homecomings. Each run rotates the list (run key), so every term gets its turn; the theme's other archive words follow after these.",
+  "nara": {
+   "lana": {
+    "summer": [
+     "home movies",
+     "beach",
+     "summer vacation",
+     "picnic",
+     "lake",
+     "boating",
+     "sailboat",
+     "county fair",
+     "amusement park"
+    ],
+    "california": [
+     "California",
+     "Los Angeles",
+     "Palm Springs",
+     "orange groves",
+     "Pacific coast",
+     "highway",
+     "beach"
+    ],
+    "roadtrip": [
+     "highway",
+     "Route 66",
+     "automobile",
+     "motor trip",
+     "national park",
+     "desert",
+     "gas station",
+     "motel"
+    ],
+    "riviera": [
+     "travelogue",
+     "France",
+     "Italy",
+     "Monaco",
+     "Mediterranean",
+     "cruise ship",
+     "Venice"
+    ],
+    "hollywood": [
+     "Hollywood",
+     "Los Angeles",
+     "movie premiere",
+     "film studio",
+     "Beverly Hills"
+    ],
+    "newengland": [
+     "Kennedy family",
+     "Kennedy",
+     "Cape Cod",
+     "Hyannis Port",
+     "Massachusetts",
+     "Maine",
+     "Nantucket",
+     "sailing",
+     "autumn"
+    ],
+    "dynasty": [
+     "Kennedy",
+     "Jacqueline Kennedy",
+     "Hyannis Port",
+     "Kennedy family",
+     "sailing",
+     "Newport",
+     "Cape Cod",
+     "home movies"
+    ],
+    "hamptons": [
+     "Long Island",
+     "Newport",
+     "tennis",
+     "sailing",
+     "beach",
+     "garden party",
+     "Kennedy"
+    ],
+    "club": [
+     "polo",
+     "regatta",
+     "yacht race",
+     "horse show",
+     "tennis match",
+     "golf",
+     "country club",
+     "Kennedy sailing"
+    ],
+    "royals": [
+     "Queen Elizabeth",
+     "royal visit",
+     "Buckingham Palace",
+     "Prince Philip",
+     "Grace Kelly",
+     "Monaco"
+    ],
+    "studio": [
+     "jazz",
+     "orchestra",
+     "recording",
+     "phonograph",
+     "radio broadcast",
+     "piano",
+     "dance band",
+     "synthesizer",
+     "electronic music"
+    ],
+    "warm": [
+     "homecoming",
+     "reunion",
+     "welcome home",
+     "returning troops",
+     "family"
+    ],
+    "yosemite": [
+     "Yosemite",
+     "national park",
+     "fishing",
+     "mountain lake",
+     "camping"
+    ],
+    "street": [
+     "New York City",
+     "street scenes",
+     "downtown",
+     "traffic",
+     "storefronts"
+    ]
+   },
+   "night": {
+    "projects": [
+     "Harlem",
+     "Brooklyn",
+     "subway",
+     "Times Square",
+     "Coney Island",
+     "New York City"
+    ],
+    "stadium": [
+     "baseball",
+     "Yankee Stadium",
+     "Ebbets Field",
+     "basketball",
+     "ballpark"
+    ]
+   }
+  },
+  "europeana": {
+   "lana": {
+    "summer": [
+     "beach",
+     "strand",
+     "zomer",
+     "sailing",
+     "zeilen",
+     "holiday",
+     "vakantie",
+     "picnic"
+    ],
+    "california": [
+     "California",
+     "Hollywood",
+     "palm trees",
+     "highway"
+    ],
+    "roadtrip": [
+     "road",
+     "highway",
+     "automobile",
+     "motor car",
+     "autorit",
+     "caravan"
+    ],
+    "riviera": [
+     "Riviera",
+     "Côte d'Azur",
+     "Monaco",
+     "Cannes",
+     "Nice",
+     "Venice",
+     "Capri",
+     "Portofino"
+    ],
+    "hollywood": [
+     "Hollywood",
+     "film star",
+     "filmster",
+     "premiere",
+     "Cannes festival"
+    ],
+    "newengland": [
+     "sailing",
+     "regatta",
+     "lighthouse",
+     "vuurtoren",
+     "harbour",
+     "autumn"
+    ],
+    "dynasty": [
+     "Kennedy",
+     "sailing",
+     "regatta",
+     "yacht",
+     "zeilen"
+    ],
+    "hamptons": [
+     "tennis",
+     "garden party",
+     "sailing",
+     "beach",
+     "strand"
+    ],
+    "club": [
+     "polo",
+     "regatta",
+     "tennis",
+     "golf",
+     "horse race",
+     "paardenrennen",
+     "concours hippique"
+    ],
+    "royals": [
+     "royal visit",
+     "Queen Elizabeth",
+     "koningin",
+     "Princess Grace",
+     "Monaco",
+     "koninklijk bezoek"
+    ],
+    "studio": [
+     "jazz",
+     "jazzband",
+     "gramophone",
+     "grammofoon",
+     "radio studio",
+     "piano",
+     "orchestra",
+     "synthesizer",
+     "elektronische muziek"
+    ],
+    "warm": [
+     "homecoming",
+     "reunion",
+     "welcome home",
+     "terugkeer"
+    ],
+    "yosemite": [
+     "mountains",
+     "mountain lake",
+     "alpine",
+     "fishing",
+     "camping"
+    ],
+    "street": [
+     "street scene",
+     "straatbeeld",
+     "traffic",
+     "verkeer",
+     "city life"
+    ]
+   },
+   "night": {
+    "projects": [
+     "New York",
+     "Harlem",
+     "subway"
+    ],
+    "stadium": [
+     "stadium",
+     "baseball",
+     "basketball",
+     "floodlights"
+    ]
+   }
+  },
+  "prelinger_titles": {
+   "lana": {
+    "summer": [
+     "Vacation",
+     "Holiday",
+     "Beach",
+     "Summer",
+     "Picnic",
+     "Florida",
+     "Lake"
+    ],
+    "california": [
+     "California",
+     "Los Angeles",
+     "Palm Springs",
+     "Highway",
+     "Pacific"
+    ],
+    "roadtrip": [
+     "Highway",
+     "Road",
+     "Motor",
+     "Trip",
+     "Auto",
+     "Route",
+     "Desert"
+    ],
+    "riviera": [
+     "Riviera",
+     "Europe",
+     "Travel",
+     "Cruise",
+     "Holiday",
+     "Italy",
+     "France"
+    ],
+    "hollywood": [
+     "Hollywood",
+     "Los Angeles",
+     "Premiere"
+    ],
+    "newengland": [
+     "New England",
+     "Cape Cod",
+     "Maine",
+     "Nantucket",
+     "Autumn",
+     "Vermont"
+    ],
+    "hamptons": [
+     "Long Island",
+     "Beach",
+     "Tennis",
+     "Sailing",
+     "Garden"
+    ],
+    "club": [
+     "Polo",
+     "Regatta",
+     "Tennis",
+     "Golf",
+     "Horse Show",
+     "Yacht"
+    ],
+    "studio": [
+     "Jazz",
+     "Music",
+     "Phonograph",
+     "Record",
+     "Radio",
+     "Piano",
+     "Band"
+    ],
+    "warm": [
+     "Family",
+     "Home Movies",
+     "Reunion"
+    ]
+   }
+  },
+  "peertube": {
+   "lana": {
+    "summer": [
+     "beach",
+     "sailing",
+     "summer",
+     "lake",
+     "sunset"
+    ],
+    "california": [
+     "california",
+     "palm trees",
+     "pacific coast",
+     "highway"
+    ],
+    "roadtrip": [
+     "road trip",
+     "desert road",
+     "highway",
+     "horse riding"
+    ],
+    "riviera": [
+     "riviera",
+     "mediterranean",
+     "harbour",
+     "italy coast"
+    ],
+    "hollywood": [
+     "hollywood",
+     "los angeles",
+     "palm trees"
+    ],
+    "newengland": [
+     "lighthouse",
+     "autumn leaves",
+     "harbour",
+     "sailing"
+    ],
+    "studio": [
+     "synthesizer",
+     "drum machine",
+     "modular synth",
+     "tape machine",
+     "turntable",
+     "mixing console",
+     "rhodes piano",
+     "vinyl"
+    ],
+    "club": [
+     "polo",
+     "regatta",
+     "tennis",
+     "horse"
+    ],
+    "yosemite": [
+     "yosemite",
+     "mountain lake",
+     "forest",
+     "waterfall"
+    ]
+   },
+   "night": {
+    "drive": [
+     "night drive",
+     "highway night",
+     "city lights",
+     "tunnel"
+    ],
+    "neon": [
+     "neon",
+     "neon sign",
+     "night city",
+     "arcade"
+    ],
+    "miami": [
+     "miami",
+     "palm trees night",
+     "ocean night",
+     "neon"
+    ],
+    "skate": [
+     "skateboarding",
+     "skatepark",
+     "skate"
+    ],
+    "studio": [
+     "synthesizer",
+     "modular synth",
+     "drum machine",
+     "turntable",
+     "vu meter",
+     "mixing console"
+    ],
+    "diner": [
+     "diner",
+     "jukebox",
+     "neon diner"
+    ],
+    "isolation": [
+     "empty street",
+     "night rain",
+     "parking lot"
+    ],
+    "projects": [
+     "brooklyn",
+     "subway",
+     "new york night"
+    ],
+    "stadium": [
+     "stadium lights",
+     "basketball court"
+    ]
+   }
+  },
+  "dvids": {
+   "lana": {
+    "warm": [
+     "homecoming",
+     "welcome home ceremony",
+     "returns home",
+     "reunites with family",
+     "deployment homecoming",
+     "ship homecoming pier",
+     "coast guard homecoming",
+     "families welcome"
+    ]
+   }
+  }
+ }
 }

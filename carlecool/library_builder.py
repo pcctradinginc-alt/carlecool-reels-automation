@@ -173,28 +173,34 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     # Wikimedia Commons (PD / CC0 / CC BY videos) by the theme's own words — free, no budget issue
     from . import wikimedia
     archive_words = list(info.get("archive_words") or [])
-    wm = wikimedia.fetch_theme(archive_words + [w for w in words if w not in ("american flag",)], set(known), out_dir / "wm",
+    from . import search_terms as _terms
+    lb_key = os.getenv("GITHUB_RUN_ID", "lb")
+    wm = wikimedia.fetch_theme(_terms.source_queries(info, "wikimedia", lb_key,
+                                                     archive_words + [w for w in words if w not in ("american flag",)]),
+                               set(known), out_dir / "wm",
                                night=variant == "night", run_key=os.getenv("GITHUB_RUN_ID", "lb"),
                                max_clips=max(0, NEW_PER_RUN - added))
     for v in wm:
         dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
         admit(v, Path(v.path), dna)
     from .peertube import fetch_peertube
-    for v in fetch_peertube(words, set(known), out_dir / "peertube", world=world,
+    for v in fetch_peertube(_terms.source_queries(info, "peertube", lb_key, words), set(known), out_dir / "peertube", world=world,
                             run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=max(0, min(2, NEW_PER_RUN - added))):
         dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
         admit(v, Path(v.path), dna)
     archive = int(info.get("archive") or 0)
     if archive > 0:
         from .europeana import fetch_europeana
-        for v in fetch_europeana(archive_words or words, set(known), out_dir / "europeana",
+        for v in fetch_europeana(_terms.source_queries(info, "europeana", lb_key, archive_words or words),
+                                 set(known), out_dir / "europeana",
                                  run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=2,
                                  allow=info.get("archive_allow") or (), positive=info.get("archive_prompts")):
             dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
             admit(v, Path(v.path), dna)
     if nara.api_key() and archive > 0:
         clips, calls = nara.fetch_nara(director, set(known), out_dir / "nara", run_key=os.getenv("GITHUB_RUN_ID", "lb"),
-                                       max_clips=min(2, archive), queries=archive_words or None,
+                                       max_clips=min(2, archive),
+                                       queries=_terms.source_queries(info, "nara", "", archive_words) or None,
                                        positive=info.get("archive_prompts"), allow=info.get("archive_allow"))
         report["nara_calls"] = calls
         nara.record(calls, os.getenv("GITHUB_RUN_ID"))
@@ -234,14 +240,30 @@ PERSONS_PER_THEME = 6
 PERSONS_TIME_S = 35 * 60   # the job has 45 min
 
 
+PERSONS_NARA_QUERIES = 6
+
+
 def person_words(info: dict, run_key: str) -> list[str]:
+    """Person search terms, short first: archive catalogues title films "Kennedy family" or
+    "Hyannis Port", not "kennedy sailing manitou" (run 47639024525: 162 NARA calls, 0 clips)."""
     from .search_terms import PERSON_NAMES, PRESIDENCY, _has
-    words = [w for w in info.get("archive_words") or () if any(_has(w, n) for n in PERSON_NAMES + PRESIDENCY)]
+    pool = list((info.get("source_queries") or {}).get("nara") or ()) + list(info.get("archive_words") or ())
+    words = []
+    for w in pool:
+        if any(_has(w.lower(), n) for n in PERSON_NAMES + PRESIDENCY) and w.lower() not in (x.lower() for x in words):
+            words.append(w)
+    words.sort(key=lambda w: len(w.split()) > 2)  # stable: short catalogue terms first
     if not words:
         return []
     import hashlib
-    start = int.from_bytes(hashlib.sha256(f"{run_key}|persons".encode()).digest()[:2], "big") % len(words)
-    return words[start:] + words[:start]
+    short = [w for w in words if len(w.split()) <= 2]
+    long_ = [w for w in words if len(w.split()) > 2]
+    def rot(items, tag):
+        if not items:
+            return []
+        start = int.from_bytes(hashlib.sha256(f"{run_key}|{tag}".encode()).digest()[:2], "big") % len(items)
+        return items[start:] + items[:start]
+    return rot(short, "persons") + rot(long_, "persons-long")
 
 
 def build_persons(*, out_dir: Path, clock=None) -> dict:
@@ -277,7 +299,7 @@ def build_persons(*, out_dir: Path, clock=None) -> dict:
                                  allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"))
         if nara.api_key():
             clips, calls = nara.fetch_nara("lana", known, out_dir / f"nara_{theme}", run_key=run_key,
-                                           max_clips=PERSONS_PER_THEME, queries=words,
+                                           max_clips=PERSONS_PER_THEME, queries=words[:PERSONS_NARA_QUERIES],
                                            positive=info.get("archive_prompts"), allow=info.get("archive_allow"))
             report["nara_calls"] += calls
             found += clips

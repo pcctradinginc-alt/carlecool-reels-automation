@@ -22,6 +22,7 @@ from .keywords import select_keywords
 from .render import render_reel
 from .soundcloud import fetch_tracks
 from .state import load_state
+from . import search_terms as _terms
 from .history import (last_used, load_preview_history, locked_video_ids, oldest_first,
                       pick_preview_track, recent_video_ids)
 from .video import download_video, gather_videos, fetch_owned_stock, record_coverr_download
@@ -286,8 +287,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     locked = locked_video_ids(previews)
     used_at = last_used(previews)
     print(f"Clip lock: {len(locked)} clips from the last days are locked")
+    keep = prefer_clips()
+    if keep:  # "replace" revision: the clips the owner kept may be used again
+        locked -= keep
+        print(f"Replace revision: {len(keep)} kept clips exempt from the lock")
     recent.update(video_id for record in state.get("published", [])[-6:]
                   for video_id in record.get("video_ids", []))
+    recent -= keep
     # The album cover comes FIRST: it picks the style package, what we search for,
     # how candidates are ranked before download and how every clip is graded.
     cover = None
@@ -419,7 +425,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                max_lanes=len(keywords), exact=style_pkg.search_ladders(style_words))
     # Across Reels: clips from the last MEMORY_REELS previews are only used when there are
     # not enough fresh ones (no extra Coverr requests: same search, re-ordered).
-    long_memory = recent_video_ids(previews, limit=MEMORY_REELS) | locked
+    long_memory = (recent_video_ids(previews, limit=MEMORY_REELS) | locked) - keep
     fresh = [v for v in candidates if v.id not in long_memory]
     if len(fresh) >= 16:
         candidates = fresh
@@ -482,10 +488,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     library_diag = {}
     for video in ([] if classic_pipeline() else library.candidates_fresh_first(
             footage_library, director=directors.current(), theme=theme, locked=locked, used_at=used_at,
+            prefer=keep,
             # 2 Dec: 67 Night clips with files, 0 used — the library is filled FROM the recent
             # Reels, so "not in the last 30 Reels" excluded nearly all of it. The library only
             # avoids the last few Reels (~3 days); fresh stock still avoids the last 30.
-            exclude=set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent),
+            exclude=(set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent)) - keep,
             limit=int(stock_limit * library.LIBRARY_SHARE), diagnostics=library_diag)):
         motif = motif_of(video)
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
@@ -561,7 +568,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         if films:
             archival = fetch_archival(archive_key, set(recent_video_ids(previews, limit=12)) | recent | locked,
                                       output_dir / "archive", run_key=edition, max_clips=films,
-                                      attempts=24, titles=scene.get("prelinger_titles", ()),
+                                      attempts=24, titles=_terms.source_queries(scene, "prelinger_titles", edition,
+                                                                                scene.get("prelinger_titles", ())),
                                       positive=scene_prompts or (), negative=scene.get("scene_reject", ()))
             if not scene_prompts:
                 from .wikimedia import fetch_wikimedia
@@ -577,21 +585,24 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
         from .wikimedia import fetch_theme
         info_t = themes.get(style_name, style_variant, theme) or {}
-        theme_words = list(info_t.get("archive_words") or []) + [w for w in info_t.get("words") or []]
+        theme_words = _terms.source_queries(info_t, "wikimedia", edition,
+                                            list(info_t.get("archive_words") or []) + list(info_t.get("words") or []))
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
                                 run_key=edition, max_clips=3)
     # PeerTube (owner, 30 Nov): CC BY / CC0 only, one clip at most, when stock is still thin
     if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
         from .peertube import fetch_peertube
-        archival += fetch_peertube((themes.get(style_name, style_variant, theme) or {}).get("words") or [],
+        info_pt = themes.get(style_name, style_variant, theme) or {}
+        archival += fetch_peertube(_terms.source_queries(info_pt, "peertube", edition, info_pt.get("words") or []),
                                    set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                    output_dir / "peertube", world=style_name, run_key=edition, max_clips=1)
     # Europeana (owner, 1 Dec): PD / CC0 / CC BY archive films, one clip, where the theme wants archive
     info_eu = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
     if theme and not classic_pipeline() and int(info_eu.get("archive") or 0) > 0:
         from .europeana import fetch_europeana
-        archival += fetch_europeana(list(info_eu.get("archive_words") or info_eu.get("words") or []),
+        archival += fetch_europeana(_terms.source_queries(info_eu, "europeana", edition,
+                                                          info_eu.get("archive_words") or info_eu.get("words") or []),
                                     set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                     output_dir / "europeana", run_key=edition, max_clips=1,
                                     allow=info_eu.get("archive_allow") or (),
@@ -603,7 +614,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         nara_clips, _calls = nara.fetch_nara(directors.current(),
                                              set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                              output_dir / "nara", run_key=edition, max_clips=nara_max,
-                                             queries=(themes.get(style_name, style_variant, theme) or {}).get("archive_words"),
+                                             queries=_terms.source_queries(themes.get(style_name, style_variant, theme) or {},
+                                                                           "nara", "", (themes.get(style_name, style_variant, theme) or {}).get("archive_words")) or None,
                                              positive=(themes.get(style_name, style_variant, theme) or {}).get("archive_prompts"),
                                              allow=(themes.get(style_name, style_variant, theme) or {}).get("archive_allow"))
         archival += nara_clips
@@ -611,7 +623,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     info_dv = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
     if info_dv.get("dvids_queries") and not classic_pipeline():
         from . import dvids
-        archival += dvids.fetch_dvids(info_dv["dvids_queries"], set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
+        archival += dvids.fetch_dvids(_terms.source_queries(info_dv, "dvids", edition, info_dv["dvids_queries"]), set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                       output_dir / "dvids", run_key=edition, max_clips=2,
                                       allow=info_dv.get("archive_allow") or (), allow_family=bool(info_dv.get("family_reunions")))
     portrait_count = len(paths)
@@ -1145,6 +1157,11 @@ def render_trend_variant(trend_decision: dict, render_variant, out: Path, output
     except Exception as exc:  # B is a bonus: A is always delivered
         print(f"Trend variant B failed, only variant A: {type(exc).__name__}: {exc}")
         return None
+
+
+def prefer_clips() -> set[str]:
+    """Clips the owner kept in a "replace" revision (CARLECOOL_PREFER_CLIPS, comma list)."""
+    return {c.strip() for c in os.getenv("CARLECOOL_PREFER_CLIPS", "").split(",") if c.strip()}
 
 
 def write_trend_variant(metadata_a: dict, pair: dict, selected: list) -> Path:

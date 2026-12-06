@@ -15,10 +15,50 @@ from .creative import (
     PROFILE_PATH, apply_commands, interpret_revision, load_profile,
     validate_profile,
 )
+from .clip_review import parse_replace
 from .main import process
 from .review import (
     create_review, decode_issue_data, github_request, prepare_delivery, send_review_email,
 )
+
+
+BLOCKED_PATH = Path(__file__).resolve().parent.parent / "data" / "blocked-clips.json"
+
+
+def block_clips(ids: list[str], old: dict, issue_number: int) -> None:
+    """Clips the owner replaced are rejected for good (data/blocked-clips.json)."""
+    from datetime import date
+    from . import stylegate
+    doc = json.loads(BLOCKED_PATH.read_text(encoding="utf-8")) if BLOCKED_PATH.is_file() else {}
+    clips = doc.setdefault("clips", {})
+    titles = {str(s.get("id")): str(s.get("title") or s.get("motif") or "")[:60]
+              for s in old.get("footage_sources") or []}
+    for cid in ids:
+        clips.setdefault(cid, f"Review #{issue_number}: replaced by the owner via mail "
+                              f"({titles.get(cid) or 'clip'}, {date.today().isoformat()})")
+    BLOCKED_PATH.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    stylegate._BLOCKED_CLIPS = None  # reload for this run
+
+
+def prepare_replacement(old: dict, ids: list[str], issue_number: int) -> Path:
+    """`/revise replace n,m`: same song, director and theme; the chosen clips are blocked,
+    the other clips of the Reel are preferred. Returns the metadata file to deliver
+    (variant B stays variant B)."""
+    block_clips(ids, old, issue_number)
+    facts = old.get("reel_facts") or {}
+    kept = [str(s.get("id")) for s in old.get("footage_sources") or []
+            if s.get("used", True) and s.get("id") and str(s.get("id")) not in ids]
+    os.environ["CARLECOOL_PREFER_CLIPS"] = ",".join(kept)
+    if facts.get("director"):
+        os.environ["CARLECOOL_DIRECTORS"] = str(facts["director"])
+    if facts.get("theme"):
+        os.environ["CARLECOOL_THEME"] = str(facts["theme"])
+    print(f"Replace revision: {len(ids)} clips blocked, {len(kept)} kept; "
+          f"director {facts.get('director')}, theme {facts.get('theme')}")
+    if (facts.get("trend_variant") or old.get("trend_variant")) == "B":
+        os.environ["CARLECOOL_TRENDS"] = "true"  # render the trend version again
+        return Path("output/variant_b/reel_metadata.json")
+    return Path("output/reel_metadata.json")
 
 
 def require_owner():
@@ -33,7 +73,8 @@ def revise(issue_number: int, command: str) -> str:
     require_owner()
     if not 0 < issue_number < 1_000_000_000:
         raise ValueError("Invalid review issue number")
-    instructions = interpret_revision(command)
+    replacing = command.strip().startswith("/revise replace ")
+    instructions = [] if replacing else interpret_revision(command)
     issue = github_request("GET", f"issues/{issue_number}")
     if issue.get("state") != "open":
         raise ValueError("Review issue is already closed")
@@ -41,6 +82,7 @@ def revise(issue_number: int, command: str) -> str:
     if "carlecool-review" not in labels:
         raise ValueError("This is not a current CarleCool review issue")
     old = decode_issue_data(issue.get("body", ""))
+    rejected_ids = parse_replace(command, old) if replacing else []
     revision = int(old.get("revision_number", 0)) + 1
     if revision > 5:
         raise ValueError("Maximum five revisions per original proposal; use /reject")
@@ -55,11 +97,19 @@ def revise(issue_number: int, command: str) -> str:
     new_issue = None
     delivered = False
     try:
+        meta_path = Path("output/reel_metadata.json")
+        if replacing:
+            meta_path = prepare_replacement(old, rejected_ids, issue_number)
         # Reuse the identical track, but pick new clips and render with revised intent.
         process(publish=False, track_id=str(old["track_id"]), creative_profile=profile)
-        metadata = json.loads(Path("output/reel_metadata.json").read_text(encoding="utf-8"))
-        metadata = prepare_delivery(metadata, int(os.environ["GITHUB_RUN_ID"]),
-                                    Path("output/reel_metadata.json"))
+        if replacing and not meta_path.is_file():
+            meta_path = Path("output/reel_metadata.json")
+        metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+        if replacing:
+            left = sorted(set(rejected_ids) & set(metadata.get("video_ids") or []))
+            if left:
+                raise RuntimeError(f"Rejected clips are still in the new Reel: {left}")
+        metadata = prepare_delivery(metadata, int(os.environ["GITHUB_RUN_ID"]), meta_path)
         message_id = make_msgid(domain="carlecool.invalid")
         new_issue = create_review(
             metadata, run_id=int(os.environ["GITHUB_RUN_ID"]),
@@ -75,7 +125,8 @@ def revise(issue_number: int, command: str) -> str:
         github_request("PATCH", f"issues/{issue_number}",
                        json_body={"state": "closed"})
         github_request("POST", f"issues/{issue_number}/comments", json_body={
-            "body": "🎬 Überarbeitung erstellt: " + new_issue["html_url"]
+            "body": ("🎬 Neu gemacht ohne die ausgewählten Bilder: " if replacing else "🎬 Überarbeitung erstellt: ")
+                    + new_issue["html_url"]
                     + "\nDie alte Freigabe wurde deaktiviert."
         })
     except Exception:
@@ -137,11 +188,13 @@ def revise(issue_number: int, command: str) -> str:
         to_add = [str(PROFILE_PATH), str(LEARN_PATH)]
         if songstyle.PATH.is_file():
             to_add.append(str(songstyle.PATH))
+        if rejected_ids:
+            to_add.append(str(BLOCKED_PATH))
         subprocess.run(["git", "add", *to_add], check=True)
         changes = subprocess.run(["git", "diff", "--cached", "--quiet"])
         if changes.returncode:
             subprocess.run(["git", "commit", "-m",
-                            "creative: remember owner feedback for future Reels"], check=True)
+                            "creative: remember owner feedback for future Reels [skip ci]"], check=True)
             # Other commits (preview history) may have landed meanwhile.
             subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True)
             subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)

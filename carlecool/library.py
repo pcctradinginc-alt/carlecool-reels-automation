@@ -170,10 +170,20 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
 
 def candidates_fresh_first(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
                            locked: set[str], used_at: dict[str, str], limit: int,
-                           diagnostics: dict | None = None) -> list:
+                           diagnostics: dict | None = None, prefer: set[str] = frozenset()) -> list:
     """Owner, 6 Dec (too many repeats): library clips from the locked days only fill up
-    what unlocked clips cannot, and then the clip used longest ago comes first."""
+    what unlocked clips cannot, and then the clip used longest ago comes first.
+    `prefer`: clips the owner kept in a "replace" revision come first (lock does not apply)."""
     from .history import oldest_first
+    if prefer:
+        pool = candidates(data, director=director, theme=theme, exclude=set(exclude) - set(prefer),
+                          limit=max(limit * 4, 40))
+        kept = [v for v in pool if v.id in prefer][:limit]
+        print(f"Library: {len(kept)} of {len(prefer)} kept clips of the previous version available")
+        rest = candidates_fresh_first(data, director=director, theme=theme,
+                                      exclude=set(exclude) | {v.id for v in kept}, locked=locked,
+                                      used_at=used_at, limit=limit - len(kept), diagnostics=diagnostics)
+        return kept + rest
     fresh = candidates(data, director=director, theme=theme, exclude=set(exclude) | set(locked),
                        limit=limit, diagnostics=diagnostics)
     if len(fresh) >= limit or not locked:

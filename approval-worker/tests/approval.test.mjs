@@ -12,7 +12,7 @@ function link(choice) {
   const mac = createHmac("sha256", key).update(path).digest("hex");
   return base + "/" + path + "/" + mac;
 }
-function harness({deleted=false}={}) {
+function harness({deleted=false,sources=undefined}={}) {
   let used = null, posted = [];
   const env = {
     APPROVAL_LINK_SECRET: key,
@@ -42,7 +42,7 @@ function harness({deleted=false}={}) {
       return { ok: true, json: async () => ({
         state: "open", labels: [{name:"carlecool-review"}],
         body: "<!-- CARLECOOL_APPROVAL_JSON\n" +
-          JSON.stringify({run_id:990,sha256:sha}) +
+          JSON.stringify({run_id:990,sha256:sha,...(sources?{footage_sources:sources}:{})}) +
           "\nEND_CARLECOOL_APPROVAL_JSON -->",
       }) };
     }
@@ -159,5 +159,49 @@ test("tokenized cross-origin form succeeds only because of explicit signed confi
     // whose visible origin differs from the Worker URL.
     assert.equal((await worker.fetch(post(url,"https://privacy-browser.invalid",{confirmation:true}),h.env)).status,200);
     assert.deepEqual(h.posted,["/publish tiktok"]);
+  }finally{h.restore();}
+});
+
+const clips=[{id:"a",title:"Pool at dusk",provider:"coverr",used:true},{id:"b",title:"Unused",provider:"pexels",used:false},
+  {id:"c",title:"Convertible",provider:"nara",used:true},{id:"d",title:"Neon diner",provider:"pixabay",used:true}];
+function postClips(url,values,consent=true){
+  const parsed=new URL(url);
+  const payload=parsed.pathname.slice(1).split("/").slice(0,-1).join("/");
+  const mac=createHmac("sha256",key).update("form-confirm/v1/"+payload).digest("hex");
+  const body=values.map(v=>"clip="+v).concat(consent?["consent=yes"]:[],["confirmation="+mac]).join("&");
+  return new Request(url,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Origin:base},body});
+}
+test("replace link: GET lists the used clips with the clicked one ticked, posts nothing",async()=>{
+  const h=harness({sources:clips});
+  try{
+    const r=await worker.fetch(new Request(link("replace-2")),h.env);
+    assert.equal(r.status,200);
+    const html=await r.text();
+    assert.match(html,/value='2' checked/);
+    assert.match(html,/Neon diner/);
+    assert.doesNotMatch(html,/Unused/);
+    assert.deepEqual(h.posted,[]);
+  }finally{h.restore();}
+});
+test("replace POST posts /revise replace with the ticked clips once",async()=>{
+  const h=harness({sources:clips});
+  try{
+    const r=await worker.fetch(postClips(link("replace-2"),["3","2"]),h.env);
+    assert.equal(r.status,200);
+    assert.deepEqual(h.posted,["/revise replace 2,3"]);
+    const again=await worker.fetch(postClips(link("replace-0"),["0"]),h.env);
+    assert.equal(again.status,409);
+    assert.deepEqual(h.posted,["/revise replace 2,3"]);
+  }finally{h.restore();}
+});
+test("replace POST rejects unused, foreign, all or no clips and missing consent",async()=>{
+  const h=harness({sources:clips});
+  try{
+    for(const values of [[],["1"],["7"],["0","2","3"],["2;x"]])
+      assert.equal((await worker.fetch(postClips(link("replace-2"),values),h.env)).status,400);
+    assert.equal((await worker.fetch(postClips(link("replace-2"),["2"],false),h.env)).status,400);
+    assert.equal((await worker.fetch(new Request(link("replace-1")),h.env)).status,409);
+    assert.equal((await worker.fetch(new Request(link("replace-99")),h.env)).status,404);
+    assert.deepEqual(h.posted,[]);
   }finally{h.restore();}
 });

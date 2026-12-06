@@ -44,6 +44,22 @@ jobs:
           python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
           python scripts/setup_ffmpeg.py
           python -m pip install --disable-pip-version-check --retries 2 --timeout 30 'gradio_client>=1.13,<3'
+      - name: Restore the footage library files
+        # "Ersetzen" links in the mail (6 Dec): the clips the owner keeps come from this cache
+        uses: actions/cache/restore@v4
+        with:
+          path: footage-cache
+          key: footage-${{ github.run_id }}
+          restore-keys: footage-
+      - name: Use the latest footage catalogue from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/data/footage-library.json?ref=main" \
+            > /tmp/footage-library.json \
+            && python -c "import json,sys; json.load(open(sys.argv[1]))" /tmp/footage-library.json \
+            && mv /tmp/footage-library.json data/footage-library.json \
+            || echo "Footage library: keeping the checked-out catalogue"
       - name: Create new private preview and new approval link
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,6 +69,8 @@ jobs:
           WIKIMEDIA_USER_AGENT: ${{ secrets.WIKIMEDIA_USER_AGENT || vars.WIKIMEDIA_USER_AGENT }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          NARA_API_KEY: ${{ secrets.NARA_API_KEY }}
+          EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
