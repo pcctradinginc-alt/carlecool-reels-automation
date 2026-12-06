@@ -8461,6 +8461,122 @@
      "quality": 0.6608
     }
    ]
+  },
+  {
+   "at": "2026-12-06T00:52:35+00:00",
+   "run_id": 47588503856,
+   "song": "carl e cool - mishabu",
+   "sha256": "dd8be80fca1829bfc030a7106596abbb8165c3ec0a4198ced15c625213dfc407",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "8J7JwQBREF",
+     "provider": "coverr",
+     "title": "Cars driving in the rain at night",
+     "page": "https://coverr.co/videos/cars-driving-in-the-rain-at-night-8j7jwqbref",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "street lamp",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3742
+    },
+    {
+     "id": "ObawmzmnXB",
+     "provider": "coverr",
+     "title": "Underground skate park",
+     "page": "https://coverr.co/videos/underground-skate-park-obawmzmnxb",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "skatepark",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5292
+    },
+    {
+     "id": "54fLNcRPbR",
+     "provider": "coverr",
+     "title": "The city roads at night",
+     "page": "https://coverr.co/videos/the-city-roads-at-night-54flncrpbr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "night drive",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4919
+    },
+    {
+     "id": "faWTmnMnrN",
+     "provider": "coverr",
+     "title": "Underground subway station",
+     "page": "https://coverr.co/videos/underground-subway-station-fawtmnmnrn",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "tunnel",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5476
+    },
+    {
+     "id": "0Pab3nR95c",
+     "provider": "coverr",
+     "title": "Underground subway arrival",
+     "page": "https://coverr.co/videos/underground-subway-arrival-0pab3nr95c",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "tunnel",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4322
+    },
+    {
+     "id": "UqE3HwdCj7",
+     "provider": "coverr",
+     "title": "A family of swans swims in the water",
+     "page": "https://coverr.co/videos/a-family-of-swans-swims-in-the-water-uqe3hwdcj7",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "curb",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6298
+    },
+    {
+     "id": "ga5IBovtvQ",
+     "provider": "coverr",
+     "title": "Skater running up the steps",
+     "page": "https://coverr.co/videos/skater-running-up-the-steps-ga5ibovtvq",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-06",
+     "motif": "skateboard street",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5812
+    }
+   ]
   }
  ]
 }
