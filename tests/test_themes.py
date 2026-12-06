@@ -32,7 +32,8 @@ def test_one_theme_per_reel_with_car_and_flag():
 
 def test_themes_rotate_evenly_per_style():
     hist, seen = [], []
-    rotation = {name for name, info in themes.THEMES["lana"].items() if not info.get("tracks")}
+    rotation = {name for name, info in themes.THEMES["lana"].items()
+                if not info.get("tracks") and info.get("rotation") != "when_ready"}  # 6 Dec: new themes wait for stock
     for k in range(len(rotation)):
         t = themes.choose("lana", None, hist, f"r{k}")
         seen.append(t)
