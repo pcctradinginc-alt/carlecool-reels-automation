@@ -256,8 +256,16 @@ def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_ke
         return [], 0
     import hashlib
     queries = list(queries or queries_for(director))
-    start = int.from_bytes(hashlib.sha256(f"{run_key}|nara".encode()).digest()[:1], "big") % len(queries)
-    queries = queries[start:] + queries[:start]  # documented A/B-free rotation: other films each run
+    # 6 Dec (run 47641928789: 40 calls, 0 films): NARA titles films with short catalogue
+    # words, so 1–2-word queries go first; each group still rotates per run.
+    short = [q for q in queries if len(str(q).split()) <= 2]
+    long_ = [q for q in queries if len(str(q).split()) > 2]
+    def rotate(items, tag):
+        if not items:
+            return []
+        start = int.from_bytes(hashlib.sha256(f"{run_key}|{tag}".encode()).digest()[:1], "big") % len(items)
+        return items[start:] + items[:start]
+    queries = rotate(short, "nara") + rotate(long_, "nara-long")
     found = []
     for query in queries:
         if len(found) >= max_clips or searcher.used >= searcher.budget:

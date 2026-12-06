@@ -85,3 +85,13 @@ def test_archive_queries_skip_style_block_words():
     from carlecool import search_terms as st
     q = st.source_queries({}, "nara", "", ["yacht", "sailing"])
     assert q == ["sailing"]
+
+
+def test_run_207_off_brief_titles_are_blocked():
+    from carlecool import stylegate, wikimedia
+    from carlecool.video import Video
+    assert archives._blocked("h.b. oil spill beach clean up, birds etc.", archives.PRELINGER_EXCLUDE)
+    assert archives._blocked("how sony's betamax lost to jvc's vhs cassette recorder.webm",
+                              archives.PRELINGER_EXCLUDE + wikimedia.SENSITIVE)
+    assert not archives._blocked("a show at the beach", wikimedia.SENSITIVE)
+    assert stylegate.blocked_words(Video("x", "pixabay", title="ship, sailing ship, nippon maru"))

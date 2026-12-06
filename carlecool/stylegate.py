@@ -27,7 +27,7 @@ BLOCK_WORDS = (
     "lamborghini", "ferrari", "mclaren", "bugatti", "electric car", "ev charging",
     # places outside the European-city × Americana world
     "mexico", "volcano", "jungle", "safari", "temple", "pagoda", "mosque", "dubai", "bali",
-    "thailand", "india", "sweden", "iceland", "tokyo",
+    "thailand", "india", "sweden", "iceland", "tokyo", "nippon",  # 6 Dec: "nippon maru" in a Kennedy Reel
     # signage with words, office/ad looks
     "hi there", "welcome sign", "office", "business meeting", "advertisement", "product shot",
     # gear: analog only — no kitchen mixers, no laptop/controller DJ setups
