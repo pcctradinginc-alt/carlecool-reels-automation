@@ -2036,6 +2036,14 @@
             "tiktok": {}
           },
           "valid": true
+        },
+        "d7": {
+          "fetched": "2026-12-06T01:41:02+00:00",
+          "age_hours": 172.6,
+          "platforms": {
+            "tiktok": {}
+          },
+          "valid": true
         }
       }
     },
@@ -3222,6 +3230,29 @@
             }
           },
           "valid": true
+        },
+        "d2": {
+          "fetched": "2026-12-06T01:41:02+00:00",
+          "age_hours": 54.3,
+          "platforms": {
+            "tiktok": {
+              "views": 443.0,
+              "impressions": 0.0,
+              "reach": 436.0,
+              "likes": 3.0,
+              "comments": 0.0,
+              "shares": 0.0,
+              "saves": 0.0,
+              "reposts": 0.0,
+              "igReelsAvgWatchTime": 1440.0,
+              "completionRate": 0.0,
+              "replays": 0.0,
+              "videoDurationSeconds": 23.375,
+              "engagementRate": 0.69,
+              "url": "https://www.tiktok.com/@carl_e_cool/video/7715160587470196001?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+            }
+          },
+          "valid": true
         }
       }
     },
@@ -3303,6 +3334,29 @@
               "replays": 0.0,
               "videoDurationSeconds": 19.35,
               "engagementRate": 0.53,
+              "url": "https://www.tiktok.com/@carl_e_cool/video/7715188226683686177?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+            }
+          },
+          "valid": true
+        },
+        "d2": {
+          "fetched": "2026-12-06T01:41:04+00:00",
+          "age_hours": 52.5,
+          "platforms": {
+            "tiktok": {
+              "views": 385.0,
+              "impressions": 0.0,
+              "reach": 379.0,
+              "likes": 1.0,
+              "comments": 0.0,
+              "shares": 0.0,
+              "saves": 0.0,
+              "reposts": 0.0,
+              "igReelsAvgWatchTime": 1190.0,
+              "completionRate": 0.0,
+              "replays": 0.0,
+              "videoDurationSeconds": 19.35,
+              "engagementRate": 0.26,
               "url": "https://www.tiktok.com/@carl_e_cool/video/7715188226683686177?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
             }
           },
@@ -3809,9 +3863,207 @@
         "variant": "night"
       },
       "checkpoints": {}
+    },
+    "6b1451321a20cc26de86d45b": {
+      "track_id": "2437525050",
+      "at": "2026-12-05T18:00:12.787632+00:00",
+      "target": "both",
+      "facts": {
+        "archival": 1,
+        "bpm": 92.3,
+        "coherence": 0.3657,
+        "critic": {
+          "aesthetic": [
+            "incoherent: scenes do not belong together"
+          ],
+          "re_edited": null,
+          "score": 0.72,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 0.09,
+        "first_shot_s": 1.25,
+        "hashtags": [
+          "#carlecool",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive",
+          "#vinyl"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "the tape remembers everything",
+        "hook_strategy": "unusual",
+        "length_bucket": "long",
+        "length_s": 20.8,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "sS432VW1xf",
+        "opening_motif": "american flag",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "flag",
+          "woman"
+        ],
+        "scenes": 7,
+        "song_motif": "Video Games",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "studio",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 89.0,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "checkpoints": {}
+    },
+    "6b1462ddaa890dd7ef1e7631": {
+      "track_id": "2437525050",
+      "at": "2026-12-05T19:15:36.691149+00:00",
+      "target": "tiktok",
+      "facts": {
+        "archival": 1,
+        "bpm": 92.3,
+        "coherence": 0.4884,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.895,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 0.09,
+        "first_shot_s": 1.25,
+        "hashtags": [
+          "#carlecool",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental",
+          "#producerlife"
+        ],
+        "hook_at": 0.0,
+        "hook_batch": "47548206871",
+        "hook_line": "",
+        "hook_mode": "test",
+        "hook_strategy": "emotion",
+        "human_moment": null,
+        "length_bucket": "long",
+        "length_s": 20.8,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "2Fq1pFdPP8",
+        "opening_motif": "cassette",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "flag",
+          "woman"
+        ],
+        "scenes": 7,
+        "song_motif": "Video Games",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": false,
+        "theme": "studio",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "shadow",
+        "variant": null
+      },
+      "checkpoints": {}
+    },
+    "6b14637658c6adc632e472f3": {
+      "track_id": "2437525050",
+      "at": "2026-12-05T19:18:09.364166+00:00",
+      "target": "tiktok",
+      "facts": {
+        "archival": 1,
+        "bpm": 92.3,
+        "coherence": 0.4321,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.747,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 0.09,
+        "first_shot_s": 1.25,
+        "hashtags": [
+          "#carlecool",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental",
+          "#producerlife"
+        ],
+        "hook_at": 0.0,
+        "hook_batch": "47548206871",
+        "hook_line": "",
+        "hook_mode": "test",
+        "hook_strategy": "motion",
+        "length_bucket": "long",
+        "length_s": 20.8,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "Hb9abJCVol",
+        "opening_motif": "turntable",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "flag",
+          "woman"
+        ],
+        "scenes": 7,
+        "song_motif": "Video Games",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": false,
+        "theme": "studio",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "shadow",
+        "variant": null
+      },
+      "checkpoints": {}
     }
   },
-  "updated": "2026-12-05T17:12:19+00:00",
+  "updated": "2026-12-06T01:41:04+00:00",
   "migrations": [
     {
       "at": "2026-11-27T23:04:28+00:00",
@@ -3973,6 +4225,30 @@
     },
     {
       "at": "2026-12-05T17:12:19+00:00",
+      "checkpoint_fix": [
+        "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
+        "6b0183de64bcc19e79622762: d2 invalid (age 62.2 h)",
+        "6b0497b5fb25be015e55e8a3: d1 invalid (age 51.7 h)",
+        "6b05def5dc51748fc788e9d0: d7 invalid (age 213.9 h)",
+        "6b05e3e85ce5573158c81c34: d7 invalid (age 213.6 h)",
+        "6b070dbba050ad974cf36aba: d7 invalid (age 192.4 h)",
+        "6b0ab395c21cd7a8a4e1a28b: d2 invalid (age 66.4 h)",
+        "6b0ad24493f9d536ae63e81c: d2 invalid (age 64.2 h)",
+        "6b0afd403c0400ed206c18db: d2 invalid (age 61.1 h)",
+        "6b0afe80c4fad7ded057231a: d2 invalid (age 61.0 h)",
+        "6b0c3704e84b4bf12fc448de: d1 invalid (age 38.8 h)",
+        "6b0c3704e84b4bf12fc448de: d2 invalid (age 98.5 h)",
+        "6b0c45ef13f80100cf24049f: d1 invalid (age 37.8 h)",
+        "6b0c45ef13f80100cf24049f: d2 invalid (age 97.4 h)",
+        "6b0d676062998356538c73d1: d2 invalid (age 76.8 h)",
+        "6b0dcf05c56e6b17e57004be: d2 invalid (age 69.4 h)",
+        "6b0dd3fa5778d6aa0485fbdb: d2 invalid (age 69.1 h)",
+        "6b0de7caaa47cbe145359345: d2 invalid (age 67.7 h)",
+        "6b0e93c489fe5517d1c56ff0: d1 invalid (age 55.5 h)"
+      ]
+    },
+    {
+      "at": "2026-12-06T01:41:04+00:00",
       "checkpoint_fix": [
         "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
         "6b0183de64bcc19e79622762: d2 invalid (age 62.2 h)",
