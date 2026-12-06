@@ -27,7 +27,42 @@ def config(director: dict | None) -> dict:
     arc = st.get("arc") or {}
     return {"prompts": tuple(st.get("payoff_prompts") or ()),
             "payoff": tuple(arc.get("payoff") or ARC["payoff"]),
-            "hold": float(st.get("hold_payoff_s") or HOLD_S)}
+            "hold": float(st.get("hold_payoff_s") or HOLD_S),
+            # scene Reels (owner, 6 Dec: "das Reel um eine kleine Szene bauen"): few, long
+            # shots and one figure / place seen in two or three moments of the same film
+            "max_shots": int(st.get("max_shots") or 0),
+            "max_shot_s": float(st.get("max_shot_s") or 5.0),
+            "anchor": bool(st.get("anchor"))}
+
+
+def anchor_moment(board, source_durations, locked, payoff_slot=None, payoff_clip=None):
+    """Scene Reel: the opening clip (the anchor — same figure, clothes, light) returns once
+    inside the Reel at a clearly later moment of its footage, before the payoff. Only when
+    the source is long enough for a different moment and no neighbour repeats it."""
+    from .cinematic import Shot
+    n = len(board)
+    if n < 5:
+        return list(board), None
+    anchor = board[0].source_index
+    uses = [i for i, s in enumerate(board) if s.source_index == anchor]
+    if len(uses) >= 3:
+        return list(board), None
+    target = payoff_slot - 1 if payoff_slot is not None and payoff_slot - 1 >= 2 else round(n * 0.5)
+    if (target in locked or target in uses or any(abs(target - u) <= 1 for u in uses)
+            or board[target].source_index == payoff_clip):
+        return list(board), None
+    length = board[target].duration
+    total = source_durations[anchor]
+    first_end = board[0].source_offset + board[0].duration
+    offset = max(first_end + 1.0, total * 0.45)
+    if offset + length > total:
+        return list(board), None
+    out = list(board)
+    out[target] = Shot(anchor, round(offset, 3), length)
+    idx = [s.source_index for s in out]
+    if any(a == b for a, b in zip(idx, idx[1:])):
+        return list(board), None
+    return out, target
 
 
 def emotion_scores(dna: list[dict | None], clip, prompts) -> list[float | None]:

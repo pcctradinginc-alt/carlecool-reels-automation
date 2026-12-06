@@ -289,6 +289,18 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             merged = merge_to_count(intervals, available, max_len=max_len, strengths=strengths)
             print(f"Shots: {len(intervals)} planned, {len(merged)} after merging (only {available - 1} clips)")
             intervals = merged
+    # Scene Reels (owner, 6 Dec): 4–6 shots over ~15 s instead of a stock collage; the
+    # musically weakest cuts go first, the hook cut stays
+    max_shots = int((story or {}).get("max_shots") or 0)
+    if max_shots and len(intervals) > max_shots:
+        from .cinematic import cut_strengths, merge_to_count
+        bars = sorted(float(d) for d in (getattr(features, "downbeats", ()) or ()))
+        strengths = cut_strengths(intervals, bars, getattr(features, "kicks", ()),
+                                  float(getattr(features, "hook_at", 0.0) or 0.0))
+        merged = merge_to_count(intervals, max_shots, max_len=float((story or {}).get("max_shot_s") or 5.0),
+                                strengths=strengths)
+        print(f"Scene Reel: {len(intervals)} cuts → {len(merged)} shots")
+        intervals = merged
     from . import look as look_mod
     # Hook Intelligence (owner, 1 Dec): "music" moves only the first cut onto the first
     # musical accent (kick / bar) between 0.8 and 2.2 s — the pictures stay as they are.
@@ -380,6 +392,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                score=(emotion[clip_at_payoff] if clip_at_payoff is not None else None))
             if moment and clip_at_payoff is not None:
                 payoff_info["moment"] = moment
+        if (story or {}).get("anchor"):
+            from . import storytelling
+            locked = {0, len(board) - 1} | {i for i, shot in enumerate(board) if shot.source_index in reserved}
+            board, anchor_slot = storytelling.anchor_moment(board, source_durations, locked, payoff_slot,
+                                                            payoff_info.get("clip"))
+            if anchor_slot is not None:
+                payoff_info["anchor_slot"] = anchor_slot
         return board, matched_any
 
     seed0 = str(features.excerpt_start)

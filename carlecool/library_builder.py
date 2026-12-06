@@ -38,10 +38,28 @@ def pick_target(library_data: dict, now: datetime | None = None) -> tuple[str, s
         d_name, t_name = forced.split("/", 1)
         if d_name in names and t_name in themes.THEMES.get(d_name, {}):
             return d_name, t_name
-    counts = Counter((e.get("director"), e.get("theme")) for e in (library_data.get("clips") or {}).values())
+    # owner plan, 6 Dec: measure what is really available (file in cache, passes the filters),
+    # not catalogue entries — and fill the theme that lacks it most
+    from . import library
     theme_names = list(themes.THEMES.get(director, {}))
-    theme = min(theme_names, key=lambda t: (counts[(director, t)], theme_names.index(t))) if theme_names else None
+    usable = {t: library.theme_stock(library_data, director, t)["usable"] for t in theme_names}
+    theme = min(theme_names, key=lambda t: (usable[t], theme_names.index(t))) if theme_names else None
     return director, theme
+
+
+def gap_words(library_data: dict, director: str, theme: str, words: list[str], run_key: str, n: int = 6) -> list[str]:
+    """The theme's search motifs with the fewest usable clips first (owner plan, 6 Dec: "wenn
+    Hamptons schon fünf Dünenclips hat und Tennis fehlt, soll der nächste Build Tennis suchen");
+    ties rotate per run so every motif gets its turn."""
+    import hashlib
+    from . import library
+    have = Counter()
+    for cid, e in (library_data.get("clips") or {}).items():
+        if e.get("director") == director and e.get("theme") == theme and library.file_for(cid).is_file():
+            have[str(e.get("query") or "").lower()] += 1
+    def tie(w):
+        return hashlib.sha256(f"{run_key}|gap|{w}".encode()).hexdigest()
+    return sorted(dict.fromkeys(words), key=lambda w: (have[w.lower()], tie(w)))[:n]
 
 
 def coverr_go(plan: dict, sleep=None) -> dict:
@@ -79,8 +97,9 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     d = directors.get(director) or {}
     world, variant = d.get("world"), d.get("variant")
     info = themes.get(world, variant, theme) or {}
-    words = [w for w in info.get("words") or []][:6]
-    print(f"Library build: {director} / {theme} — {words}")
+    words = gap_words(data, director, theme, list(info.get("words") or []), os.getenv("GITHUB_RUN_ID", "lb"))
+    print(f"Library build: {director} / {theme} — gap motifs {words}")
+    print("Library theme stock:", library.theme_stock(data, director, theme))
     out_dir.mkdir(parents=True, exist_ok=True)
     catalogued = set((data.get("clips") or {}).keys())
     inventory = library.cache_inventory(data)
@@ -104,48 +123,104 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     if clip is not None:
         from .stylegate import load_neighbors
         refs = load_neighbors(info.get("references") or d.get("references") or director)
+    # owner plan, 6 Dec: why a motif yields nothing — no hits, download failed, licence,
+    # content (block words / flag), quality, reference look — per search motif
+    outcomes: dict[str, Counter] = {}
+    def note(motif, reason):
+        outcomes.setdefault(str(motif or "?"), Counter())[reason] += 1
     def admit(v, path, dna):
         nonlocal added
         from .licences import proof
         evidence = proof(v)
-        if (added >= NEW_PER_RUN or v.id in known or not evidence["page"]
-                or not evidence["licence_url"] or evidence["licence"] == "unknown"
-                or stylegate.blocked_words(v) or stylegate.flag_mismatch(v)
-                or float(dna.get("quality") or 0) < MIN_QUALITY
-                or dna.get("ref_score") is None or float(dna["ref_score"]) < MIN_REF
-                or (variant == "night" and float(dna.get("luma") or 0) > 0.45)):
+        if added >= NEW_PER_RUN or v.id in known:
+            return False
+        if not evidence["page"] or not evidence["licence_url"] or evidence["licence"] == "unknown":
+            reason = "licence unclear"
+        elif stylegate.blocked_words(v) or stylegate.flag_mismatch(v):
+            reason = "content rejected"
+        elif float(dna.get("quality") or 0) < MIN_QUALITY:
+            reason = "quality too low"
+        elif dna.get("ref_score") is None or float(dna["ref_score"]) < MIN_REF:
+            reason = "off the reference look"
+        elif variant == "night" and float(dna.get("luma") or 0) > 0.45:
+            reason = "too bright for night"
+        else:
+            reason = None
+        if reason:
+            note(v.query, reason)
             return False
         if library.add(data, v, Path(path), dna, director=director, theme=theme,
                        run_id=os.getenv("GITHUB_RUN_ID")):
             added += 1
             known.add(v.id)
+            note(v.query, "added")
+            if not library.file_for(v.id).is_file():
+                note(v.query, "file not cached")
             return True
         return False
+
+    def fetch_and_admit(v, tag):
+        try:
+            raw = video_mod.download_video(v.url, out_dir / f"raw_{v.id}.mp4")
+        except Exception as exc:
+            note(v.query, "download failed")
+            print(f"Library {tag} candidate unavailable: {type(exc).__name__}")
+            return False
+        try:
+            dna = shot_analysis.analyze(raw, clip=clip, references=refs)
+            cut = shot_analysis.cut_to_window(raw, dna, out_dir / f"win_{v.id}.mp4")
+            ok = admit(v, cut, dna)
+            if ok:
+                print(f"Library: + {v.id} '{(v.title or '')[:50]}' ({tag}, motif '{v.query}')")
+            return ok
+        except Exception as exc:
+            note(v.query, "analysis failed")
+            print(f"Library {tag} candidate unavailable: {type(exc).__name__}")
+            return False
+        finally:
+            raw.unlink(missing_ok=True)
+
+    def note_hits(candidates, motifs):
+        found = Counter(str(c.query or "").lower() for c in candidates)
+        for m in motifs:
+            if not found[m.lower()]:
+                note(m, "no hits")
 
     from .pexels import search_pexels
     px_key = os.getenv("PEXELS_API_KEY", "").strip()
     if px_key and clip is not None:
         candidates = search_pexels(px_key, words[:2], set(known), wanted=12)
+        note_hits(candidates, words[:2])
         ranked, _ = rank_candidates(candidates, None, out_dir / "px_thumbs", keep=8,
                                     world=world, strict=True, ref_world=d.get("references"))
         for v in ranked:
             if added >= min(4, NEW_PER_RUN):
                 break
-            try:
-                raw = video_mod.download_video(v.url, out_dir / f"raw_{v.id}.mp4")
-                dna = shot_analysis.analyze(raw, clip=clip, references=refs)
-                cut = shot_analysis.cut_to_window(raw, dna, out_dir / f"win_{v.id}.mp4")
-                admit(v, cut, dna)
-                raw.unlink(missing_ok=True)
-            except Exception as exc:
-                print(f"Library Pexels candidate unavailable: {type(exc).__name__}")
+            fetch_and_admit(v, "Pexels")
     report["pexels_added"] = added
+    # Pixabay (free API, key already in the workflow; owner plan 6 Dec: themes without stock,
+    # e.g. the ranch, need more than Coverr's small catalogue). Phrase first, then its motif.
+    from .pixabay import search_pixabay
+    pxb_key = os.getenv("PIXABAY_API_KEY", "").strip()
+    if pxb_key and clip is not None:
+        candidates = [c for c in search_pixabay(pxb_key, words, set(known), wanted=24, per_lane_minimum=3)
+                      if not stylegate.blocked_words(c) and not stylegate.flag_mismatch(c)]
+        note_hits(candidates, words)
+        ranked, _ = rank_candidates(candidates, None, out_dir / "pxb_thumbs", keep=10,
+                                    world=world, strict=True, ref_world=d.get("references"))
+        before = added
+        for v in ranked:
+            if added - before >= 4 or added >= NEW_PER_RUN:
+                break
+            fetch_and_admit(v, "Pixabay")
+        report["pixabay_added"] = added - before
     key = os.getenv("COVERR_API_KEY", "")
     plan = coverr_go(providers.coverr_plan()) if key else {"action": "skip", "budget": 0}
     if key and plan["action"] == "go":
         video_mod.COVERR_REQUESTS = 0
         video_mod.COVERR_MAX_REQUESTS = min(RUN_COVERR, int(plan["budget"]))
         cands = video_mod.search_coverr(key, "", known, wanted=40, keywords=words, max_lanes=len(words))
+        note_hits(cands, words)
         cands = [c for c in cands if c.id not in known and not stylegate.blocked_words(c)
                  and not stylegate.flag_mismatch(c)]
         ranked, _ = rank_candidates(cands, None, out_dir / "thumbs", keep=NEW_PER_RUN * 2, world=world, strict=True,
@@ -167,6 +242,9 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
                     if admit(v, cut, dna):
                         print(f"Library: + {v.id} '{v.title[:50]}' (quality {dna.get('quality')}, ref {dna.get('ref_score')})")
                 else:
+                    note(v.query, "quality too low" if float(dna.get("quality") or 0) < MIN_QUALITY
+                         else "too bright for night" if variant == "night" and float(dna.get("luma") or 0) > 0.45
+                         else "off the reference look")
                     print(f"Library: skipped {v.id} (quality {dna.get('quality')}, ref {dna.get('ref_score')})")
                 raw.unlink(missing_ok=True)
             except Exception as exc:  # one bad clip never stops the build
@@ -214,6 +292,18 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
         for v in clips:
             dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
             admit(v, Path(v.path), dna)
+    # Prelinger / Internet Archive home movies by the theme's own titles (owner plan, 6 Dec:
+    # the retro cowgirl needs dude-ranch and rodeo home movies), within the theme's period
+    if archive > 0 and info.get("prelinger") is not False and variant != "night" and added < NEW_PER_RUN:
+        from .archives import fetch_archival
+        titles = _terms.source_queries(info, "prelinger_titles", lb_key, info.get("prelinger_titles") or [])
+        if titles:
+            for v in fetch_archival("lana", set(known), out_dir / "prelinger", run_key=lb_key,
+                                    max_clips=min(2, NEW_PER_RUN - added), attempts=8, titles=titles,
+                                    positive=info.get("archive_prompts") or (), negative=info.get("scene_reject") or (),
+                                    years=info.get("years") or ()):
+                dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
+                admit(v, Path(v.path), dna)
     if info.get("dvids_queries"):
         from . import dvids
         for v in dvids.fetch_dvids(info["dvids_queries"], set(known), out_dir / "dvids",
@@ -230,6 +320,10 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     report["target"] = final["target"]
     report["recovery_targets"] = len(recover)
     report["milestone"] = "1500" if final["catalogued"] < 1500 else "3000"
+    report["motifs"] = {m: dict(c) for m, c in outcomes.items()}
+    report["theme_stock"] = library.theme_stock(data, director, theme)
+    for m, c in report["motifs"].items():
+        print(f"Library motif '{m}': {dict(c)}")
     print("Library progress:", report)
     print(f"Library build done: {report['added']} new, {report['restored']} restored for {director}/{theme}; "
           f"{len(data.get('clips') or {})} catalogued")

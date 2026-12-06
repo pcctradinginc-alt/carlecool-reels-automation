@@ -91,3 +91,20 @@ def test_new_themes_wait_for_stock(monkeypatch, tmp_path):
         assert themes.choose("lana", None, [], run) not in ("ranch", "cowgirl", "hamptons_modern")
     monkeypatch.setenv("CARLECOOL_THEME", "ranch")
     assert themes.choose("lana", None, [], "a") == "ranch"  # manual test run
+
+
+def test_builder_targets_missing_motifs_and_usable_stock(monkeypatch, tmp_path):
+    from carlecool import library, library_builder
+    monkeypatch.setattr(library, "CACHE", tmp_path)
+    clips = {}
+    for i in range(5):
+        (tmp_path / f"d{i}.mp4").write_bytes(b"x")
+        clips[f"d{i}"] = {"director": "lana", "theme": "hamptons", "query": "sand dunes", "licence": "x",
+                          "page_url": f"https://e.org/{i}", "source": "coverr", "title": "dunes"}
+    data = {"clips": clips}
+    words = library_builder.gap_words(data, "lana", "hamptons", ["sand dunes", "tennis", "ferry"], "r1", n=3)
+    assert words[-1] == "sand dunes" and set(words[:2]) == {"tennis", "ferry"}
+    monkeypatch.delenv("CARLECOOL_LIBRARY_TARGET", raising=False)
+    from datetime import datetime, timezone
+    director, theme = library_builder.pick_target(data, datetime(2026, 12, 6, 1, tzinfo=timezone.utc))
+    assert theme != "hamptons" or director != "lana"
