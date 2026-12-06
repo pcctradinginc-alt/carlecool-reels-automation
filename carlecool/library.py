@@ -195,6 +195,36 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
     return fresh + picked
 
 
+# A new theme joins the daily rotation only with usable stock (owner plan, 6 Dec):
+# 12 selectable clips from at least 6 original videos, spread over at least 4 motifs.
+READY = {"usable": 12, "origins": 6, "motifs": 4}
+
+
+def theme_stock(data: dict, director: str | None, theme: str | None) -> dict:
+    """What a theme really has: catalogued, file in the cache, passing the block / licence
+    filters ("usable"), from how many original videos and search motifs."""
+    from .stylegate import blocked_words
+    out = {"catalogued": 0, "missing_cache": 0, "blocked": 0, "licence_unknown": 0, "usable": 0}
+    origins, motifs = set(), set()
+    for cid, e in (data.get("clips") or {}).items():
+        if e.get("director") != director or e.get("theme") != theme:
+            continue
+        out["catalogued"] += 1
+        if not file_for(cid).is_file():
+            out["missing_cache"] += 1
+        elif blocked_words(to_video(dict(e, id=cid))):
+            out["blocked"] += 1
+        elif str(e.get("licence") or "unknown") == "unknown":
+            out["licence_unknown"] += 1
+        else:
+            out["usable"] += 1
+            origins.add(str(e.get("page_url") or e.get("creator_name") or cid).split("#")[0])
+            motifs.add(str(e.get("query") or "").lower())
+    out["origins"], out["motifs"] = len(origins), len(motifs - {""})
+    out["ready"] = all(out[k] >= v for k, v in READY.items())
+    return out
+
+
 def cache_inventory(data: dict) -> dict:
     """Catalogue entries and local files are distinct, including after cache eviction."""
     ids = set(data.get("clips") or {})

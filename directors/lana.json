@@ -429,6 +429,7 @@
       ]
     },
     "hamptons_modern": {
+      "rotation": "when_ready",
       "label": "Hamptons Summer (modern, ungestellt)",
       "reference": "Owner, 6 Dec: modern Hamptons — observed everyday scenes (surf checks, tennis, farm stands, terrace dinners), no posing; action as often as houses, clothes and landscape.",
       "search_mix": false,
@@ -524,6 +525,7 @@
       }
     },
     "ranch": {
+      "rotation": "when_ready",
       "label": "Modern Mountain West Ranch",
       "reference": "Owner, 6 Dec: today's ranch life (horse work, pasture fences, pickups, rodeo nights), the TV series Yellowstone only as a reference for places and work — never searched by its title. Women only (cowgirls, riders, ranch women).",
       "search_mix": false,
@@ -650,6 +652,7 @@
       }
     },
     "cowgirl": {
+      "rotation": "when_ready",
       "label": "Retro Cowgirl (American West 1960–83)",
       "reference": "Owner, 6 Dec: Montana ranch world (the TV series Yellowstone only as a reference for places and work, never searched), look of the American West 1960s to early 1980s: ranch life, horses, dusty rodeos, small western towns, quiet warm 8 mm summer pictures. Women only.",
       "years": [

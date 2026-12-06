@@ -72,3 +72,22 @@ def test_commons_refuses_political_person_footage():
                   "Prime Minister Trudeau pays tribute to Her Majesty Queen Elizabeth"):
         assert _blocked(title.lower(), SENSITIVE), title
     assert blocked_words(Video("wm-d3f8e7656e82", "wikimedia", title="x")) == "rejected by the owner"
+
+
+def test_new_themes_wait_for_stock(monkeypatch, tmp_path):
+    from carlecool import library
+    monkeypatch.setattr(library, "CACHE", tmp_path)
+    monkeypatch.delenv("CARLECOOL_THEME", raising=False)
+    clips = {}
+    for i in range(12):
+        cid = f"c{i}"
+        (tmp_path / f"{cid}.mp4").write_bytes(b"x")
+        clips[cid] = {"director": "lana", "theme": "ranch", "source": "coverr", "title": "horse",
+                      "licence": "Coverr licence", "page_url": f"https://example.org/v{i % 6}", "query": f"m{i % 4}"}
+    stock = library.theme_stock({"clips": clips}, "lana", "ranch")
+    assert stock["ready"] and stock["origins"] == 6 and stock["motifs"] == 4
+    monkeypatch.setattr(library, "load", lambda path=None: {"clips": {}})
+    for run in ("a", "b", "c", "d"):
+        assert themes.choose("lana", None, [], run) not in ("ranch", "cowgirl", "hamptons_modern")
+    monkeypatch.setenv("CARLECOOL_THEME", "ranch")
+    assert themes.choose("lana", None, [], "a") == "ranch"  # manual test run
