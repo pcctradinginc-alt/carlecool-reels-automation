@@ -59,7 +59,7 @@ def search_pexels(key: str, keywords: list[str], recent: set[str], *, session=No
         if stopped:
             break
         lane: list[Video] = []
-        for attempt, (query, orientation) in enumerate([(q, "portrait") for q in query_ladder(editorial)[:2]] + ([(query_ladder(editorial)[0], "landscape")] if allow_landscape() else [])):
+        for attempt, (query, orientation) in enumerate([(q, "portrait") for q in query_ladder(editorial, broad=False)[:2]] + ([(editorial, "landscape")] if allow_landscape() else [])):
             if attempt and orientation == "portrait" and len(lane) >= per_lane_minimum:
                 continue
             try:

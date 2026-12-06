@@ -56,8 +56,12 @@ def coverr_go(plan: dict, sleep=None) -> dict:
 def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None = None) -> dict:
     from . import directors
     try:
-        if os.getenv("CARLECOOL_LIBRARY_TARGET", "").strip().lower() == "persons":
+        target = os.getenv("CARLECOOL_LIBRARY_TARGET", "").strip().lower()
+        if target == "persons":
             return build_persons(out_dir=out_dir)
+        if target == "imports":  # owner's JFK Library downloads (imports.py)
+            from .imports import build_imports
+            return build_imports(out_dir=out_dir)
         return _build(out_dir=out_dir, now=now)
     finally:
         directors.use(None)  # the director in use is process state: never leak it
@@ -270,6 +274,7 @@ def build_persons(*, out_dir: Path, clock=None) -> dict:
     import time
     from . import directors, library, nara, shot_analysis, stylegate, themes, wikimedia
     from .europeana import fetch_europeana
+    from . import search_terms as _terms
     from .licences import proof
     from .semantic import load_clip, semantic_enabled
     clock = clock or time.monotonic
@@ -295,6 +300,9 @@ def build_persons(*, out_dir: Path, clock=None) -> dict:
         for chunk in range(3):  # Commons searches 4 words per call
             found += wikimedia.fetch_theme(words[chunk * 4:(chunk + 1) * 4], known, out_dir / f"wm_{theme}_{chunk}",
                                            run_key=run_key, max_clips=2)
+        from .archives import fetch_archival
+        found += fetch_archival("newsreels", known, out_dir / f"newsreels_{theme}", run_key=run_key, max_clips=2,
+                                attempts=6, titles=_terms.source_queries(info, "newsreels", run_key))
         found += fetch_europeana(words, known, out_dir / f"eu_{theme}", run_key=run_key, max_clips=2,
                                  allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"))
         if nara.api_key():

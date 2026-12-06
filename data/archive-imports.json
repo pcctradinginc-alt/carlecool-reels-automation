@@ -1,0 +1,12 @@
+{
+ "note": "Owner-supplied archive films (carlecool/imports.py). Download a film from jfklibrary.org in your browser, attach the MP4 to the GitHub release 'archive-imports' and add an entry below; then run the library build with target 'imports'. Only public-domain U.S. government films ('rights': 'us-government-work': White House / Naval Photographic Center / Army Signal Corps / USIA films). Kennedy family home movies are usually copyrighted by the donor and are refused. Political scenes (speeches, campaigns, funerals, motorcades) are refused by title.",
+ "example": {
+  "file": "JFKWHF-123-sailing.mp4",
+  "title": "President and Mrs. Kennedy sailing off Hyannis Port",
+  "page": "https://www.jfklibrary.org/asset-viewer/archives/...",
+  "rights": "us-government-work",
+  "theme": "dynasty",
+  "segments": 4
+ },
+ "items": []
+}

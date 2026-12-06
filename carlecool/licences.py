@@ -35,6 +35,8 @@ DEFAULTS = {
                  "https://creativecommons.org/licenses/by/4.0/"),
     "europeana": ("Public Domain Mark / CC0 / CC BY via Europeana (licence of the clip recorded per entry)",
                   "https://www.europeana.eu/en/rights"),
+    "jfklibrary": ("Public domain – U.S. government work (John F. Kennedy Presidential Library and Museum, "
+                   "National Archives)", "https://www.jfklibrary.org"),
     "owned": ("Own footage (CarleCool)", ""),
     "ai": ("AI-generated footage (LTX-2.3); distribution subject to applicable terms", "https://huggingface.co/Lightricks/LTX-2.3/blob/main/LICENSE"),
 }

@@ -110,6 +110,7 @@ REQUIRED_CREDITS: dict[str, tuple[str, ...]] = {
     'dvids': ('DVIDS', 'does not imply or constitute DoW endorsement'),
     'europeana': ('Europeana',),  # providing institution + licence per clip
     'peertube': ('PeerTube',),  # creator + licence per clip (CC BY attribution)
+    'jfklibrary': ('John F. Kennedy Presidential Library',),  # owner imports (imports.py)
     'owned': (),
     'ai': (),
 }

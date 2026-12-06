@@ -161,7 +161,7 @@ def merge_into(themes: dict[str, dict[str, dict]]) -> None:
                 info["archive_allow"] = allow + ["persons"] if "persons" not in allow else allow
 
 
-ARCHIVE_SOURCES = ("nara", "europeana", "prelinger_titles", "peertube", "dvids", "wikimedia")
+ARCHIVE_SOURCES = ("nara", "europeana", "prelinger_titles", "peertube", "dvids", "wikimedia", "newsreels")
 # words that describe the medium, not the picture: archive catalogues do not use them
 MEDIUM_WORDS = ("vintage", "archival", "archive", "retro", "footage", "cinematic", "aesthetic", "old",
                 "historic", "historical", "classic", "film", "films")
@@ -183,10 +183,15 @@ def source_queries(info: dict, source: str, run_key: str = "", fallback=()) -> l
     then the theme's archive / stock words shaped for that source; rotated per run so that
     sources that only try the first few terms (Europeana 3, PeerTube 3, Commons 4) still
     get through the whole list over the days."""
+    from .stylegate import blocked_words
+    from .video import Video
     curated = list((info.get("source_queries") or {}).get(source) or ())
     rest = []
     for term in fallback or ():
         t = shaped(term, source) if source != "dvids" else str(term)
+        # 6 Dec: NARA searched "yacht" from a director file although "yacht" is a style block word
+        if t and blocked_words(Video("search-term", "coverr", title=t.lower())):
+            continue
         if t and t.lower() not in (c.lower() for c in curated + rest):
             rest.append(t)
     head = _rotated(curated, f"{run_key}|{source}") if run_key else curated

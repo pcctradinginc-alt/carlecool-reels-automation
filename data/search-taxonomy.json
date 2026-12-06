@@ -1912,6 +1912,177 @@
     "brushed drums",
     "percussion"
    ]
+  },
+  {
+   "section": "Ergänzung 6 Dec – california",
+   "world": "lana",
+   "theme": "california",
+   "terms": [
+    "convertible car",
+    "swimming pool",
+    "palm springs",
+    "laguna beach",
+    "woman surfer",
+    "beach cruiser",
+    "orange grove",
+    "golden hour beach",
+    "coastal cliffs",
+    "pier sunset",
+    "roller skating",
+    "mid century house",
+    "cactus garden",
+    "desert pool",
+    "beach waves",
+    "lifeguard tower",
+    "sun hat",
+    "ocean breeze",
+    "beach bonfire",
+    "vintage station wagon"
+   ]
+  },
+  {
+   "section": "Ergänzung 6 Dec – riviera",
+   "world": "lana",
+   "theme": "riviera",
+   "terms": [
+    "mediterranean sea",
+    "terracotta roof",
+    "olive trees",
+    "bougainvillea",
+    "linen dress",
+    "espresso cafe",
+    "cliffside village",
+    "piazza",
+    "stone steps",
+    "boat deck",
+    "sun hat",
+    "harbor boats",
+    "seaside promenade",
+    "lemon tree",
+    "white villa",
+    "wooden speedboat",
+    "beach club",
+    "striped towel"
+   ]
+  },
+  {
+   "section": "Ergänzung 6 Dec – royals",
+   "world": "lana",
+   "theme": "royals",
+   "terms": [
+    "castle",
+    "palace garden",
+    "country estate",
+    "riding boots",
+    "pearl necklace",
+    "afternoon tea",
+    "rose garden",
+    "greenhouse",
+    "library room",
+    "grand staircase",
+    "horse stable",
+    "garden party",
+    "hunting lodge",
+    "silk headscarf",
+    "croquet"
+   ]
+  },
+  {
+   "section": "Ergänzung 6 Dec – street",
+   "world": "lana",
+   "theme": "street",
+   "terms": [
+    "roller skates",
+    "basketball hoop",
+    "graffiti wall",
+    "subway stairs",
+    "newsstand",
+    "vintage sneakers",
+    "bike messenger",
+    "laundromat",
+    "phone booth",
+    "record store"
+   ]
+  },
+  {
+   "section": "Ergänzung 6 Dec – neon",
+   "world": "night",
+   "theme": "neon",
+   "terms": [
+    "neon sign",
+    "neon lights",
+    "arcade lights",
+    "pink neon",
+    "blue neon",
+    "jukebox",
+    "bowling alley",
+    "roller rink",
+    "pinball",
+    "drive in theater",
+    "motel neon",
+    "city reflection",
+    "rain window",
+    "taxi night"
+   ]
+  },
+  {
+   "section": "Ergänzung 6 Dec – diner",
+   "world": "night",
+   "theme": "diner",
+   "terms": [
+    "milkshake",
+    "jukebox",
+    "pie counter",
+    "vinyl booth",
+    "late night coffee",
+    "highway diner",
+    "chrome stool",
+    "pay phone",
+    "diner window",
+    "neon diner",
+    "waitress",
+    "cherry pie",
+    "truck stop",
+    "vending machine"
+   ]
+  },
+  {
+   "section": "Ergänzung 6 Dec – miami",
+   "world": "night",
+   "theme": "miami",
+   "terms": [
+    "palm trees night",
+    "pink sunset",
+    "pastel building",
+    "beach night",
+    "speedboat",
+    "hotel pool night",
+    "ocean waves night",
+    "convertible night",
+    "flamingo",
+    "lifeguard tower",
+    "neon palm",
+    "art deco hotel",
+    "boardwalk night",
+    "pool lights"
+   ]
+  },
+  {
+   "section": "Ergänzung 6 Dec – isolation",
+   "world": "night",
+   "theme": "isolation",
+   "terms": [
+    "empty parking lot",
+    "rain window",
+    "late train",
+    "streetlight",
+    "empty laundromat",
+    "night window",
+    "motel room",
+    "quiet highway",
+    "gas station night",
+    "phone booth night"
+   ]
   }
  ],
  "archive": [
@@ -3830,8 +4001,8 @@
   },
   {
    "name": "JFK Presidential Library",
-   "status": "via NARA",
-   "reason": "jfklibrary.org answers automated requests with a Cloudflare challenge and its robots.txt blocks AI agents (checked 6 Dec) — not bypassed. The library is part of the National Archives: its digitised films are searched through the NARA Catalog API (and Wikimedia Commons copies of public-domain films)."
+   "status": "via NARA, Universal Newsreels and owner imports",
+   "reason": "jfklibrary.org answers automated requests with a Cloudflare challenge and its robots.txt blocks automated agents (checked 6 Dec) — never bypassed. Legal routes: (1) NARA Catalog API (the library is part of the National Archives; short queries), (2) Universal Newsreels on archive.org (public domain, leisure stories such as 'First Lady At Play' 1962), (3) films the owner downloads in his browser and attaches to the release 'archive-imports' (data/archive-imports.json, library build target 'imports', public-domain U.S. government films only)."
   },
   {
    "name": "DVIDS",
@@ -3897,7 +4068,7 @@
  ],
  "_about_studio": "Owner, 6 Dec: instruments and studio gear are studio motifs (lana + night); legendary device models are archive terms (Wikimedia Commons / Internet Archive / NARA / Europeana photos and films; model names are rarely tagged on stock sites); hand and detail movements are B-roll for the studio theme only (broll rows with 'themes').",
  "archive_sources": {
-  "_about": "Owner, 6 Dec: archive search terms in the style of the Reel, phrased the way each archive catalogues its films. nara: short catalogue nouns, places and events (NARA titles: 'Home Movies', 'Travelogue', 'Yacht Race'); europeana: English plus Dutch / French catalogue words (most free films are Dutch newsreels and French / Italian travel films); prelinger_titles: words that occur in the TITLES of the curated Internet Archive home movies and travel films (title search); peertube: one or two plain words (title / tag search of community videos); dvids: how DVIDS titles homecomings. Each run rotates the list (run key), so every term gets its turn; the theme's other archive words follow after these.",
+  "_about": "Owner, 6 Dec: archive search terms in the style of the Reel, phrased the way each archive catalogues its films. nara: short catalogue nouns, places and events (NARA titles: 'Home Movies', 'Travelogue', 'Yacht Race'); europeana: English plus Dutch / French catalogue words (most free films are Dutch newsreels and French / Italian travel films); prelinger_titles: words that occur in the TITLES of the curated Internet Archive home movies and travel films (title search); peertube: one or two plain words (title / tag search of community videos); dvids: how DVIDS titles homecomings. Each run rotates the list (run key), so every term gets its turn; the theme's other archive words follow after these. newsreels: Universal Newsreels on archive.org (public domain), person themes only; only leisure stories, never politics.",
   "nara": {
    "lana": {
     "summer": [
@@ -4378,6 +4549,69 @@
      "ship homecoming pier",
      "coast guard homecoming",
      "families welcome"
+    ]
+   }
+  },
+  "newsreels": {
+   "lana": {
+    "dynasty": [
+     "Kennedy",
+     "First Lady",
+     "Hyannis",
+     "Jackie",
+     "Caroline Kennedy"
+    ],
+    "newengland": [
+     "Kennedy",
+     "First Lady",
+     "Hyannis",
+     "Jackie",
+     "Caroline Kennedy"
+    ],
+    "hamptons": [
+     "Kennedy",
+     "First Lady",
+     "Hyannis",
+     "Jackie",
+     "Caroline Kennedy",
+     "Newport"
+    ],
+    "club": [
+     "Kennedy",
+     "First Lady",
+     "Hyannis",
+     "Jackie",
+     "Caroline Kennedy",
+     "Newport",
+     "regatta"
+    ],
+    "summer": [
+     "Kennedy",
+     "First Lady",
+     "Hyannis",
+     "Jackie",
+     "Caroline Kennedy",
+     "Palm Beach"
+    ],
+    "riviera": [
+     "Princess Grace",
+     "Grace Kelly",
+     "Monaco",
+     "Riviera",
+     "Cannes"
+    ],
+    "royals": [
+     "Queen Elizabeth",
+     "royal",
+     "Princess Margaret",
+     "Princess Grace",
+     "Monaco"
+    ],
+    "hollywood": [
+     "Hollywood",
+     "Grace Kelly",
+     "film star",
+     "premiere"
     ]
    }
   }
