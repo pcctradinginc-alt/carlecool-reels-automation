@@ -572,7 +572,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                       output_dir / "archive", run_key=edition, max_clips=films,
                                       attempts=24, titles=_terms.source_queries(scene, "prelinger_titles", edition,
                                                                                 scene.get("prelinger_titles", ())),
-                                      positive=scene_prompts or (), negative=scene.get("scene_reject", ()))
+                                      positive=scene_prompts or (), negative=scene.get("scene_reject", ()),
+                                      years=scene.get("years") or ())
             if not scene_prompts:
                 from .wikimedia import fetch_wikimedia
                 archival += fetch_wikimedia(style_name, set(recent_video_ids(previews, limit=30)) | recent | locked,
@@ -585,7 +586,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             and int(scene.get("archive") or 0) > 0):
         archival += fetch_archival("newsreels", set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                    output_dir / "newsreels", run_key=edition, max_clips=1, attempts=4,
-                                   titles=_terms.source_queries(scene, "newsreels", edition))
+                                   titles=_terms.source_queries(scene, "newsreels", edition),
+                                   years=scene.get("years") or ())
     # U.S. National Archives Catalog (owner, 27 Nov): unrestricted public-domain films for
     # both directors, within the monthly API budget (nara.py).
     from . import nara
@@ -615,7 +617,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                     set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                     output_dir / "europeana", run_key=edition, max_clips=1,
                                     allow=info_eu.get("archive_allow") or (),
-                                    positive=info_eu.get("archive_prompts"))
+                                    positive=info_eu.get("archive_prompts"), years=info_eu.get("years") or ())
     nara_max = NARA_CLIPS
     if theme:  # owner, 28 Nov (Reel #87): archive films only where the theme wants them
         nara_max = min(NARA_CLIPS, themes.archive_films(style_name, style_variant, theme, NARA_CLIPS))
@@ -626,7 +628,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                              queries=_terms.source_queries(themes.get(style_name, style_variant, theme) or {},
                                                                            "nara", "", (themes.get(style_name, style_variant, theme) or {}).get("archive_words")) or None,
                                              positive=(themes.get(style_name, style_variant, theme) or {}).get("archive_prompts"),
-                                             allow=(themes.get(style_name, style_variant, theme) or {}).get("archive_allow"))
+                                             allow=(themes.get(style_name, style_variant, theme) or {}).get("archive_allow"),
+                                             years=(themes.get(style_name, style_variant, theme) or {}).get("years") or ())
         archival += nara_clips
     # DVIDS (owner, 30 Nov): real homecoming / reunion footage, only where the theme asks
     info_dv = (themes.get(style_name, style_variant, theme) or {}) if theme else {}

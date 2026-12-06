@@ -151,13 +151,30 @@ def nasa_media_url(item: dict, *, session=None) -> str:
     raise ValueError("No usable NASA video rendition")
 
 
-def search_prelinger(queries, exclude: set[str], *, session=None, rows: int = 150) -> list[dict]:
+def year_of(value) -> int | None:
+    """First plausible year (1890–2029) in a catalogue date field (str, int or list)."""
+    if isinstance(value, (list, tuple)):
+        return next((y for y in (year_of(v) for v in value) if y), None)
+    m = re.search(r"(?<![0-9])(1[89][0-9]{2}|20[0-2][0-9])(?![0-9])", str(value or ""))
+    return int(m.group(1)) if m else None
+
+
+def in_years(value, years) -> bool:
+    """A theme's period (e.g. dynasty 1958–1975, owner 6 Dec). Unknown dates pass — many
+    home movies carry none — only films dated outside the period are skipped."""
+    if not years:
+        return True
+    year = year_of(value)
+    return year is None or int(years[0]) <= year <= int(years[-1])
+
+
+def search_prelinger(queries, exclude: set[str], *, session=None, rows: int = 150, years=()) -> list[dict]:
     session = session or requests.Session()
     terms = " OR ".join(f'title:"{q}"' for q in queries)
     cols = " OR ".join(f"collection:{c}" for c in ARCHIVE_COLLECTIONS)
     r = session.get(IA_SEARCH, timeout=25, params={
         "q": f"({cols}) AND mediatype:movies AND licenseurl:*publicdomain* AND ({terms})",
-        "fl[]": ["identifier", "title", "licenseurl", "subject", "collection"], "rows": rows,
+        "fl[]": ["identifier", "title", "licenseurl", "subject", "collection", "year"], "rows": rows,
         "output": "json", "sort[]": "downloads desc"})
     r.raise_for_status()
     items = []
@@ -165,7 +182,8 @@ def search_prelinger(queries, exclude: set[str], *, session=None, rows: int = 15
         ident = str(doc.get("identifier") or "")
         text = _clean(doc.get("title")) + " " + _clean(doc.get("subject"))
         if (not re.fullmatch(r"[A-Za-z0-9._-]{3,120}", ident) or f"pl-{ident}" in exclude
-                or "publicdomain" not in _clean(doc.get("licenseurl")) or _blocked(text, PRELINGER_EXCLUDE)):
+                or "publicdomain" not in _clean(doc.get("licenseurl")) or _blocked(text, PRELINGER_EXCLUDE)
+                or not in_years(doc.get("year"), years)):
             continue
         cols = doc.get("collection") or []
         cols = cols if isinstance(cols, list) else [cols]
@@ -186,6 +204,8 @@ NEWSREEL_LEISURE = ("at play", "vacation", "holiday", "sail", "ski", "swim", "go
                     "fashion", "beach", "resort", "tennis", "polo", "regatta", "cruise", "garden", "picnic",
                     "boat", "surf", "summer", "festival", "rodeo", "riviera", "monaco", "hyannis", "newport",
                     "palm beach", "fair", "dance", "style", "hat",
+                    # owner, 6 Dec: East Coast summer (America's Cup, the islands)
+                    "america's cup", "cup race", "nantucket", "cape cod", "vineyard",
                     # owner, 6 Dec: royals and society (weddings, royal visits, galas)
                     "wedding", "bride", "royal family", "royal couple", "king and queen", "princess",
                     "gala", "honeymoon", "christening")
@@ -205,7 +225,7 @@ NEGATIVE["newsreel"] = ("a man giving a speech", "a press conference or politici
                         "a title card with large text", "a map or a document", "a black or blank screen")
 
 
-def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60) -> list[dict]:
+def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60, years=()) -> list[dict]:
     session = session or requests.Session()
     words = [str(q).strip() for q in queries or () if str(q).strip()][:8]
     if not words:
@@ -213,11 +233,11 @@ def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60
     terms = " OR ".join(f'title:"{q}" OR description:"{q}"' for q in words)
     r = session.get(IA_SEARCH, timeout=25, params={
         "q": f"collection:{NEWSREEL_COLLECTION} AND mediatype:movies AND licenseurl:*publicdomain* AND ({terms})",
-        "fl[]": ["identifier", "title", "description", "licenseurl"], "rows": rows, "output": "json"})
+        "fl[]": ["identifier", "title", "description", "licenseurl", "year"], "rows": rows, "output": "json"})
     r.raise_for_status()
     items = []
     docs = r.json().get("response", {}).get("docs", [])
-    dropped = {"id/used": 0, "licence": 0, "no leisure": 0, "politics": 0, "excluded": 0}
+    dropped = {"id/used": 0, "licence": 0, "no leisure": 0, "politics": 0, "excluded": 0, "period": 0}
     for doc in docs:
         ident = str(doc.get("identifier") or "")
         title = str(doc.get("title") or "")
@@ -227,6 +247,8 @@ def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60
             reason = "id/used"
         elif "publicdomain" not in _clean(doc.get("licenseurl")):
             reason = "licence"
+        elif not in_years(doc.get("year"), years):
+            reason = "period"
         elif not any(w in story for w in NEWSREEL_LEISURE):
             reason = "no leisure"
         elif any(re.search(r"(?<![a-z])" + re.escape(w), story) for w in NEWSREEL_POLITICS
@@ -449,7 +471,7 @@ def best_offset(url: str, duration: float, source: str, key: str,
 
 def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_key: str = "",
                    session=None, max_clips: int = MAX_CLIPS, attempts: int = 8,
-                   titles=(), positive=(), negative=()) -> list[Video]:
+                   titles=(), positive=(), negative=(), years=()) -> list[Video]:
     """Up to `max_clips` checked archival segments for the style; never raises."""
     if not enabled():
         return []
@@ -461,9 +483,9 @@ def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_k
             start = int.from_bytes(hashlib.sha256(run_key.encode()).digest()[:1], "big") % len(queries)
             items = search_nasa(queries[start:] + queries[:start], exclude, session=session)
         elif style == "newsreels":
-            items = search_newsreels(titles, exclude, session=session)
+            items = search_newsreels(titles, exclude, session=session, years=years)
         elif style in PRELINGER_QUERIES:
-            items = search_prelinger(titles or PRELINGER_QUERIES[style], exclude, session=session)
+            items = search_prelinger(titles or PRELINGER_QUERIES[style], exclude, session=session, years=years)
         else:
             return []
     except (requests.RequestException, ValueError, KeyError) as exc:
