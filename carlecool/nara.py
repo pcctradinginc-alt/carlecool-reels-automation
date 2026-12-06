@@ -256,10 +256,13 @@ def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_ke
             break
         try:
             items = [i for i in searcher.search(query) if i["id"] not in exclude]
+            if not items and searcher.used < searcher.budget:  # 6 Dec: page 1 used up / filtered
+                items = [i for i in searcher.search(query, page=2) if i["id"] not in exclude]
         except (requests.RequestException, ValueError) as exc:
             print(f"NARA search '{query}' unavailable: {type(exc).__name__}")
             continue
-        for item in items[:4]:
+        print(f"NARA '{query}': {len(items)} usable films")
+        for item in items[:6]:
             if len(found) >= max_clips:
                 break
             try:

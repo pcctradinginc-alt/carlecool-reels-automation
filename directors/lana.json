@@ -387,7 +387,7 @@
         "gear",
         "woman"
       ],
-      "archive": 0,
+      "archive": 1,
       "lines": [
         "pov: the sample that started it",
         "pov: 2 am, one more take"
@@ -410,7 +410,21 @@
           "woman record store",
           "woman radio"
         ]
-      }
+      },
+      "prelinger": false,
+      "archive_words": [
+        "jazz band",
+        "piano player",
+        "recording session",
+        "dance band",
+        "jazz club",
+        "record player"
+      ],
+      "archive_prompts": [
+        "a vintage film of musicians playing in a studio or a jazz club",
+        "an old film of hands playing a piano",
+        "a vintage film of a record player or a radio"
+      ]
     },
     "hamptons": {
       "label": "Old Money Hamptons (Referenz #73)",
