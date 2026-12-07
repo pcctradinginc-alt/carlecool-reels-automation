@@ -92,7 +92,7 @@ def test_unified_creative_director_bible_27_nov():
     """Lana: dynasty, royals, 90s minimalism, street skate, analog music; analog gear in every Reel."""
     assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "minimal", "street", "studio", "hamptons", "warm", "yosemite",
                                           "summer", "california", "roadtrip", "riviera", "hollywood", "newengland",
-                                          "hamptons_modern", "ranch", "cowgirl"}  # owner, 6 Dec: modern pools, retro cowgirl
+                                          "hamptons_modern", "ranch", "cowgirl", "cabin"}  # owner, 6 Dec: modern pools, retro cowgirl
     assert set(themes.THEMES["night"]) == {"drive", "projects", "stadium", "gilded", "skate", "studio",
                                            "miami", "neon", "diner", "isolation"}
     assert themes.roles("lana", None, "dynasty") == ("woman", "friends")
