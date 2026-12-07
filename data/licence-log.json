@@ -12726,6 +12726,122 @@
      "quality": 0.4604
     }
    ]
+  },
+  {
+   "at": "2026-12-07T10:03:47+00:00",
+   "run_id": 47794687169,
+   "song": "carl e cool - get there",
+   "sha256": "eaea742964c2625ddf909cf77fbe53e7e274bbc820b5df31b52754f8217dcb3c",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by L_VE_AGAIN, Video by paulmaunders, Video by voic)"
+   ],
+   "clips": [
+    {
+     "id": "8J7JwQBREF",
+     "provider": "coverr",
+     "title": "Cars driving in the rain at night",
+     "page": "https://coverr.co/videos/cars-driving-in-the-rain-at-night-8j7jwqbref",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-07",
+     "motif": "street lamp",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3742
+    },
+    {
+     "id": "pxb-390566",
+     "provider": "pixabay",
+     "title": "night, rainy, driving, rain, wet, water, street, city, urban, road, traffic",
+     "page": "https://pixabay.com/videos/id-390566/",
+     "creator": "L_VE_AGAIN",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-07",
+     "motif": "wet road",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6127
+    },
+    {
+     "id": "54fLNcRPbR",
+     "provider": "coverr",
+     "title": "The city roads at night",
+     "page": "https://coverr.co/videos/the-city-roads-at-night-54flncrpbr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-07",
+     "motif": "night drive",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4919
+    },
+    {
+     "id": "faWTmnMnrN",
+     "provider": "coverr",
+     "title": "Underground subway station",
+     "page": "https://coverr.co/videos/underground-subway-station-fawtmnmnrn",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-07",
+     "motif": "tunnel",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5476
+    },
+    {
+     "id": "pxb-18082",
+     "provider": "pixabay",
+     "title": "motorway, transport, cars, night, transportation, road, trip, twilight, traffic, timelapse, hyperlapse",
+     "page": "https://pixabay.com/videos/id-18082/",
+     "creator": "paulmaunders",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-07",
+     "motif": "group road trip night",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.4127
+    },
+    {
+     "id": "pxb-204326",
+     "provider": "pixabay",
+     "title": "city, village, night, lights, roads, travel, urban, cityscape, buildings, street, architecture, skyline, tourism, sky, mountains, austria, drone",
+     "page": "https://pixabay.com/videos/id-204326/",
+     "creator": "voic",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-07",
+     "motif": "skyline night",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.5382
+    },
+    {
+     "id": "oHuARmsaMe",
+     "provider": "coverr",
+     "title": "Women on a train",
+     "page": "https://coverr.co/videos/women-on-a-train-ohuarmsame",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-07",
+     "motif": "woman passenger",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4354
+    }
+   ]
   }
  ]
 }
