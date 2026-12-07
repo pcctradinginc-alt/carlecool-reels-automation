@@ -2974,6 +2974,30 @@
       "hook_line": "remember the light that year?",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-07T23:38:31+00:00",
+      "kind": "daily",
+      "run_id": 47937272610,
+      "track_id": "2437525038",
+      "video_ids": [
+        "pxb-252279",
+        "pl-AmateurFilmFriendsAppleHarvestFestival1948",
+        "pxb-380201",
+        "pxb-162880",
+        "pxb-156928",
+        "pxb-198939",
+        "wm-20773c723c0f"
+      ],
+      "sha256": "53d1e5df5daa20c47ef225d7fb178a862e24d6d1994056579a6847d8fb8d9ce8",
+      "style": "lana",
+      "theme": "cabin",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "unusual",
+      "hook_line": "some summers never end, they just get quieter",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
