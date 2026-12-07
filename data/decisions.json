@@ -1953,6 +1953,81 @@
    "pipeline": "cinematic",
    "critic": 0.727,
    "coherence": 0.3818
+  },
+  {
+   "issue": 226,
+   "decision": "published",
+   "video_ids": [
+    "pxb-352213",
+    "pxb-125961",
+    "nara-35387",
+    "pxb-11405",
+    "aZViNzKlpk",
+    "6Rr8arqImd"
+   ],
+   "motifs": [
+    "beach fence",
+    "summer cottage",
+    "tennis",
+    "woman dog",
+    "women beach"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "hamptons",
+   "opening_clip": "pxb-352213",
+   "pipeline": "cinematic",
+   "critic": 0.746,
+   "coherence": 0.429
+  },
+  {
+   "issue": 227,
+   "decision": "revision",
+   "video_ids": [
+    "pxb-216500",
+    "pxb-298103",
+    "wm-265d30a43420",
+    "pt-011e1a81-2b15-4a90-8c3f-792df6378bc0",
+    "T0Ug9xVKEc",
+    "STJ6Sn5XUK"
+   ],
+   "motifs": [
+    "big timber montana",
+    "cowgirls sorting cattle in corral",
+    "ranch porch after summer thunderstorm",
+    "usa flag",
+    "woman barn",
+    "wyoming"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "ranch",
+   "opening_clip": "pxb-216500",
+   "pipeline": "cinematic",
+   "critic": 0.919,
+   "coherence": 0.5473
+  },
+  {
+   "issue": 229,
+   "decision": "revision",
+   "video_ids": [
+    "w1YUHX62Qd",
+    "pxb-283431",
+    "pxb-159066",
+    "t1lRGumUGA"
+   ],
+   "motifs": [
+    "cowgirl drinking coffee on ranch porch",
+    "woman horse",
+    "woman leading horse from barn into morning light"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "ranch",
+   "opening_clip": "pxb-283431",
+   "pipeline": "cinematic",
+   "critic": 0.719,
+   "coherence": 0.3616
   }
  ]
 }
