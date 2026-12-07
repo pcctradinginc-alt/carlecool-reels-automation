@@ -3490,20 +3490,95 @@
         "instagram": "https://www.instagram.com/reel/DgncMf3KIPx/",
         "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7716251370675899681"
       }
+    },
+    {
+      "track_id": "2437525047",
+      "at": "2026-12-07T04:58:20.159448+00:00",
+      "video_ids": [
+        "pl-cahuca_000182",
+        "nara-33923",
+        "pxb-352213",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1230125",
+        "pl-cahuca_000020",
+        "pxb-125961",
+        "pl-cahuca_000024",
+        "nara-35387",
+        "nara-647290269",
+        "pxb-11405",
+        "aZViNzKlpk",
+        "6Rr8arqImd"
+      ],
+      "sha256": "38c2acf1248e76cdaaa98c3a4357b314bdaebc64740c9c9827107deb7ac590ef",
+      "approval_issue": 226,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b163cf0b0790072a01fa6a6",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 7,
+        "bpm": 143.6,
+        "coherence": 0.429,
+        "critic": {
+          "aesthetic": [
+            "incoherent: scenes do not belong together"
+          ],
+          "re_edited": null,
+          "score": 0.746,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 1.3,
+        "first_shot_s": 0.79,
+        "hashtags": [
+          "#carlecool",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive",
+          "#vinyl"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "we didn't know it was the best part",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 20.06,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-352213",
+        "opening_motif": "beach fence",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": 9,
+          "score": 0.1765,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "friends",
+          "woman"
+        ],
+        "scenes": 7,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "hamptons",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 84.6,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525047",
-    "sha256": "38c2acf1248e76cdaaa98c3a4357b314bdaebc64740c9c9827107deb7ac590ef",
-    "at": "2026-12-07T04:58:20.159448+00:00",
-    "issue_number": 226,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b163cf0b0790072a01fa6a6",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
