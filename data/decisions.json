@@ -2028,6 +2028,56 @@
    "pipeline": "cinematic",
    "critic": 0.719,
    "coherence": 0.3616
+  },
+  {
+   "issue": 235,
+   "decision": "published",
+   "video_ids": [
+    "8J7JwQBREF",
+    "pxb-390566",
+    "54fLNcRPbR",
+    "faWTmnMnrN",
+    "pxb-18082",
+    "pxb-204326"
+   ],
+   "motifs": [
+    "group road trip night",
+    "night drive",
+    "skyline night",
+    "street lamp",
+    "tunnel",
+    "wet road"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "drive",
+   "opening_clip": "54fLNcRPbR",
+   "pipeline": "cinematic",
+   "critic": 0.763,
+   "coherence": 0.4716
+  },
+  {
+   "issue": 236,
+   "decision": "published",
+   "video_ids": [
+    "pxb-1101",
+    "pxb-110426",
+    "pxb-135797",
+    "LTWwtem9Gp"
+   ],
+   "motifs": [
+    "golf course",
+    "group road trip",
+    "rain on pickup windshield at rural gas station",
+    "women beach"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "hamptons",
+   "opening_clip": "pxb-135797",
+   "pipeline": "cinematic",
+   "critic": 0.881,
+   "coherence": 0.4516
   }
  ]
 }
