@@ -3653,21 +3653,96 @@
         "trend_mode": "shadow",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525044",
+      "at": "2026-12-07T20:30:01.978671+00:00",
+      "video_ids": [
+        "pl-cahuca_000012",
+        "pt-7a44fb7e-5544-4896-871b-47f184b2fc60",
+        "QOvPtfgQgj",
+        "pxb-236273",
+        "pl-cahuca_000002",
+        "eu-051906_data_euscreenXL_https___www_openbeelden_nl_media_2839",
+        "pxb-1101",
+        "pxb-110426",
+        "pxb-135797",
+        "pxb-313611",
+        "LTWwtem9Gp",
+        "3azwlb8vSR"
+      ],
+      "sha256": "e8e7290c723decf7b58b20853736b4da9ad936189bd35c011e445e1740c21bff",
+      "approval_issue": 236,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b17174e967809ec85104f8b",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 4,
+        "bpm": 99.4,
+        "coherence": 0.4516,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.881,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 59.0,
+        "first_shot_s": 1.21,
+        "hashtags": [
+          "#carlecool",
+          "#americana",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "salt in our hair, 1994",
+        "hook_strategy": "unusual",
+        "length_bucket": "short",
+        "length_s": 19.32,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-135797",
+        "opening_motif": "golf course",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "friends"
+        ],
+        "scenes": 5,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "hamptons",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 84.5,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DgqSoxONxqr/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525044",
-    "sha256": "e8e7290c723decf7b58b20853736b4da9ad936189bd35c011e445e1740c21bff",
-    "at": "2026-12-07T20:30:01.978671+00:00",
-    "issue_number": 236,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b17174e967809ec85104f8b",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
