@@ -2864,6 +2864,29 @@
       "hook_line": "pov: the last summer at the beach house",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-07T10:03:44+00:00",
+      "kind": "daily",
+      "run_id": 47794687169,
+      "track_id": "2437525056",
+      "video_ids": [
+        "8J7JwQBREF",
+        "pxb-390566",
+        "54fLNcRPbR",
+        "faWTmnMnrN",
+        "pxb-18082",
+        "pxb-204326",
+        "oHuARmsaMe"
+      ],
+      "sha256": "eaea742964c2625ddf909cf77fbe53e7e274bbc820b5df31b52754f8217dcb3c",
+      "style": "night",
+      "theme": "drive",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "hook_line": "the drive home you don't want to end",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
