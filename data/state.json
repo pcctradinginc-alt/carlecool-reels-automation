@@ -3576,20 +3576,86 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-07T12:30:40.401674+00:00",
+      "video_ids": [
+        "8J7JwQBREF",
+        "pxb-390566",
+        "54fLNcRPbR",
+        "faWTmnMnrN",
+        "pxb-18082",
+        "pxb-204326",
+        "oHuARmsaMe"
+      ],
+      "sha256": "eaea742964c2625ddf909cf77fbe53e7e274bbc820b5df31b52754f8217dcb3c",
+      "approval_issue": 235,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b16a6f5dd6ee2dbc7144a80",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 0,
+        "bpm": 136.0,
+        "coherence": 0.4716,
+        "critic": {
+          "aesthetic": [
+            "over-processed: crushed blacks / blown highlights"
+          ],
+          "re_edited": null,
+          "score": 0.763,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "start",
+        "excerpt_start": 1.07,
+        "first_shot_s": 0.79,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "the drive home you don't want to end",
+        "hook_mode": "test",
+        "hook_strategy": "motion",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "54fLNcRPbR",
+        "opening_motif": "night drive",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": 0,
+          "score": 0.2564,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [],
+        "scenes": 8,
+        "song_motif": "Ride",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "drive",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": "cinematic-escapism",
+        "trend_mode": "shadow",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "eaea742964c2625ddf909cf77fbe53e7e274bbc820b5df31b52754f8217dcb3c",
-    "at": "2026-12-07T12:30:40.401674+00:00",
-    "issue_number": 235,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b16a6f5dd6ee2dbc7144a80",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
