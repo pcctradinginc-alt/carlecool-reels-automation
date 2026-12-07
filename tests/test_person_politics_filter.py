@@ -20,3 +20,9 @@ def test_units_and_extremist_parties_are_blocked_everywhere():
         assert nara._blocked_title(title), title
         assert nara._blocked_title(title, ["persons"]), title
     assert not nara._blocked_title("Drukte aan het strand")
+
+
+def test_wwii_pacific_and_civic_action_titles_are_blocked():
+    from carlecool import nara
+    for title in ("Iwo beach scenes, OS2U landing, landing craft on water", "MICRONESIA CIVIC ACTION"):
+        assert nara._blocked_title(title), title
