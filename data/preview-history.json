@@ -2837,6 +2837,33 @@
       "hook_line": "pov: the sample that started it",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-07T00:53:15+00:00",
+      "kind": "daily",
+      "run_id": 47723908703,
+      "track_id": "2437525041",
+      "video_ids": [
+        "urEkq8g1f3",
+        "pl-cahuca_000006",
+        "sS432VW1xf",
+        "pxb-182082",
+        "nara-124450705",
+        "pl-DatelineLong_2",
+        "zuA5gyR3L1",
+        "nara-124450695",
+        "pxb-132932",
+        "pxb-153722",
+        "tCh3vq7GGN"
+      ],
+      "sha256": "dc66aaa2e776926f3eaf3f09c7f8bb5605ce8933c96fd7ea0478598a2cdd16cc",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "pov: the last summer at the beach house",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
