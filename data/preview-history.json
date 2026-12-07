@@ -2946,6 +2946,34 @@
       "hook_line": "it was always golden hour back then",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-07T21:37:17+00:00",
+      "kind": "daily",
+      "run_id": 47917715330,
+      "track_id": "2437525053",
+      "video_ids": [
+        "pl-GardenWiseB",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246281",
+        "pl-casdc_000006",
+        "pxb-136462",
+        "nara-34704",
+        "pxb-218091",
+        "nara-78706",
+        "pxb-2165",
+        "pl-car_000071",
+        "vaqSMJI4XD",
+        "6A7b7FBpGE"
+      ],
+      "sha256": "324de67e7641da215d6d625d3af79063fc17e9e38993e72112101c9eb559f981",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "emotion",
+      "hook_line": "remember the light that year?",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
