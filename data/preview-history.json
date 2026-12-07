@@ -2887,6 +2887,35 @@
       "hook_line": "the drive home you don't want to end",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-07T19:46:26+00:00",
+      "kind": "daily",
+      "run_id": 47900768172,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pl-cahuca_000012",
+        "pt-7a44fb7e-5544-4896-871b-47f184b2fc60",
+        "QOvPtfgQgj",
+        "pxb-236273",
+        "pl-cahuca_000002",
+        "eu-051906_data_euscreenXL_https___www_openbeelden_nl_media_2839",
+        "pxb-1101",
+        "pxb-110426",
+        "pxb-135797",
+        "pxb-313611",
+        "LTWwtem9Gp",
+        "3azwlb8vSR"
+      ],
+      "sha256": "e8e7290c723decf7b58b20853736b4da9ad936189bd35c011e445e1740c21bff",
+      "style": "lana",
+      "theme": "hamptons",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "unusual",
+      "hook_line": "salt in our hair, 1994",
+      "excerpt": "second",
+      "length_bucket": "short"
     }
   ]
 }
