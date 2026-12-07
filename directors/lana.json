@@ -823,7 +823,8 @@
         "convertible",
         "seaside lawn",
         "linen dress",
-        "harbor boats"
+        "harbor boats",
+        "wooden dock", "shingle cottage", "beach umbrella", "striped towel", "picnic basket", "bicycle basket", "rose garden", "porch", "beach bonfire", "sunset sea", "boardwalk"
       ],
       "roles": [
         "woman",
@@ -856,11 +857,13 @@
           "woman linen dress",
           "woman golf",
           "woman garden table",
-          "woman convertible"
+          "woman convertible",
+          "woman sailing", "woman bicycle beach", "woman sunhat", "woman dock sunset"
         ],
         "friends": [
           "women beach",
-          "women tennis"
+          "women tennis",
+          "friends picnic beach", "friends sailing", "friends garden party"
         ]
       }
     },

@@ -58,7 +58,9 @@ NASA_EXCLUDE = ("briefing", "conference", "interview", "news", "media", "talk", 
                 "expert", "asked", "trailer", "countdown", "inside ksc", "candid", "mission video",
                 "inspiration", "highlights", "expo", "air show", "defenders", "welcome", "how ",
                 "why ", "what ", "science live", "ask nasa", "asknasa", "anniversary", "student")
-PRELINGER_EXCLUDE = ("oil spill", "spill", "clean up", "cleanup", "pollution",  # 6 Dec: run 47641928789
+PRELINGER_EXCLUDE = (# 7 Dec (#236): civic films matched "Beach"
+                     "dedication", "city hall", "meeting", "commission", "council",
+                     "civic center", "groundbreaking", "ribbon cutting", "oil spill", "spill", "clean up", "cleanup", "pollution",  # 6 Dec: run 47641928789
                      # 6 Dec (run 47690019415): the Clark family films are about small kids;
                      # photo ops are political; off-duty recreation films are military
                      "clark family", "photo op", "off-duty", "off duty", "wrestl",
