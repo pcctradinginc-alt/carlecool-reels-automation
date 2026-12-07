@@ -11,7 +11,8 @@ DOC = json.loads(Path("data/search-taxonomy.json").read_text(encoding="utf-8"))
 
 def test_every_section_maps_to_an_existing_theme():
     for row in DOC["motifs"]:
-        assert row["theme"] is None or row["theme"] in themes.THEMES[row["world"]], row["section"]
+        names = [row["theme"]] if row.get("theme") else row.get("themes") or []
+        assert all(t in themes.THEMES[row["world"]] for t in names), row["section"]
     for row in DOC["archive"]:
         assert all(t in themes.THEMES[row["world"]] for t in row["themes"]), row["section"]
     assert set(DOC["weights"]) == {"theme", "emotion", "archive", "broll", "experimental"}
@@ -169,3 +170,13 @@ def test_strict_scene_themes_search_only_their_own_words():
         info = themes.THEMES["lana"][theme]
         w = themes.words("lana", None, theme, "r", 7, theme_only=True)
         assert w and all(x in info["words"] for x in w), theme
+
+
+def test_shared_aesthetic_block_reaches_every_listed_theme():
+    """Owner, 7 Dec: one Americana-preppy block (Ralph Lauren look, no brand) for several themes."""
+    row = next(r for r in DOC["motifs"] if r["section"].startswith("Americana"))
+    for name in row["themes"]:
+        info = themes.THEMES["lana"][name]
+        assert "stone stable" in info["words"], name
+        assert "woman riding boots stable" in (info.get("phrases") or []), name
+    assert not any("ralph" in t.lower() or "lauren" in t.lower() for t in row["terms"])

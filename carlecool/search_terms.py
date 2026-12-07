@@ -116,7 +116,9 @@ def merge_into(themes: dict[str, dict[str, dict]]) -> None:
         return
     for row in doc.get("motifs") or ():
         world, theme = row.get("world"), row.get("theme")
-        targets = [theme] if theme else list(themes.get(world, {}))  # general rows: every theme
+        # "themes": one shared aesthetic block for several themes (owner, 7 Dec: americana preppy)
+        targets = ([theme] if theme else list(row.get("themes") or ())) or list(themes.get(world, {}))
+        theme = theme or (row.get("themes") and targets[0])  # theme-specific row: short terms → words
         for name in targets:
             info = themes.get(world, {}).get(name)
             if info is None:
