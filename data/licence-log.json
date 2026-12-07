@@ -13415,6 +13415,122 @@
      "quality": 0.2728
     }
    ]
+  },
+  {
+   "at": "2026-12-07T23:38:33+00:00",
+   "run_id": 47937272610,
+   "song": "carl e cool - voco babie",
+   "sha256": "53d1e5df5daa20c47ef225d7fb178a862e24d6d1994056579a6847d8fb8d9ce8",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by Matthias_Groeneveld, Video by mostafa_meraji, Video by BINGIL, Video by Hid111) · Robin Owain / Wikimedia Commons (CC BY 3.0) · Internet Archive Home Movies (archive.org, public domain)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-252279",
+     "provider": "pixabay",
+     "title": "kefalonia, greece, island, abandoned, light, window, sky, sun",
+     "page": "https://pixabay.com/videos/id-252279/",
+     "creator": "Matthias_Groeneveld",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-07",
+     "motif": "window light",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4982
+    },
+    {
+     "id": "pl-AmateurFilmFriendsAppleHarvestFestival1948",
+     "provider": "prelinger",
+     "title": "[Amateur Film - Friends Apple Harvest Festival 1948]",
+     "page": "https://archive.org/details/AmateurFilmFriendsAppleHarvestFestival1948",
+     "creator": "Internet Archive Home Movies (public domain)",
+     "licence": "Public domain (Internet Archive Home Movies)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-07",
+     "motif": "vintage americana",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.354
+    },
+    {
+     "id": "pxb-380201",
+     "provider": "pixabay",
+     "title": "keyboard, synthesizer, piano, rock music, post rock, progressive rock, depressive rock, instrumental rock, instrumental music, instrumental, musician, playing, performance, live performance, rehearsal",
+     "page": "https://pixabay.com/videos/id-380201/",
+     "creator": "mostafa_meraji",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-07",
+     "motif": "record player",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4907
+    },
+    {
+     "id": "pxb-162880",
+     "provider": "pixabay",
+     "title": "rain, bed, room, lightning, sky, cabin",
+     "page": "https://pixabay.com/videos/id-162880/",
+     "creator": "BINGIL",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-07",
+     "motif": "cabin porch",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5086
+    },
+    {
+     "id": "pxb-156928",
+     "provider": "pixabay",
+     "title": "sheep, lamb, wool, animal, livestock, walking, flock, cute, nature",
+     "page": "https://pixabay.com/videos/id-156928/",
+     "creator": "Matthias_Groeneveld",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-07",
+     "motif": "wool blanket",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6791
+    },
+    {
+     "id": "pxb-198939",
+     "provider": "pixabay",
+     "title": "mountains, cabin, hut, trees, woods, forest, morning, nature",
+     "page": "https://pixabay.com/videos/id-198939/",
+     "creator": "Hid111",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-07",
+     "motif": "wood cabin",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.4336
+    },
+    {
+     "id": "wm-20773c723c0f",
+     "provider": "wikimedia",
+     "title": "Plasty Bryn Bella, Tremirchion country house, Cymru (Wales).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Plasty_Bryn_Bella,_Tremirchion_country_house,_Cymru_(Wales).webm",
+     "creator": "Robin Owain / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-07",
+     "motif": "country house",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.493
+    }
+   ]
   }
  ]
 }
