@@ -2998,6 +2998,34 @@
       "hook_line": "some summers never end, they just get quieter",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-08T01:07:00+00:00",
+      "kind": "daily",
+      "run_id": 47957213518,
+      "track_id": "2437525041",
+      "video_ids": [
+        "nara-368999105",
+        "pxb-244544",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_785883",
+        "pxb-147560",
+        "pxb-145286",
+        "pl-DatelineLong",
+        "pxb-21531",
+        "nara-33689",
+        "pxb-84878",
+        "pxb-225057",
+        "pxb-279105",
+        "pxb-389194",
+        "TA1swWAEKu"
+      ],
+      "sha256": "ddc3375791ae643ae00c175ab2b9169370ab3a79c58df0f89a6439400bf4407b",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
