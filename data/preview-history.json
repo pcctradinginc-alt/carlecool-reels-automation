@@ -3270,6 +3270,32 @@
       "hook_line": "drive until the song ends",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-08T21:04:57+00:00",
+      "kind": "daily",
+      "run_id": 48158759702,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-211313",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_669160",
+        "54fLNcRPbR",
+        "pxb-14037",
+        "nara-39085",
+        "pxb-258037",
+        "pxb-250395",
+        "pxb-117953",
+        "2ShBQXOjRg"
+      ],
+      "sha256": "21c358d008b2fba180ca04ec8761d6cd48d889b004f26bc1caad48e749a1edc5",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "music",
+      "hook_line": "concrete, streetlights, nobody home",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
