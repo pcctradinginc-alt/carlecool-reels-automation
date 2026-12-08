@@ -41,7 +41,11 @@ RUN_CALLS = 0             # API calls of this process (recorded by main.record_p
 ATTRIBUTION = ("This product uses the National Archives Catalog API but is not endorsed or "
                "certified by the National Archives and Records Administration.")
 LICENCE = "Public domain – U.S. National Archives (use restriction: Unrestricted)"
-EXCLUDE = (# 8 Dec (run 48064641617): elections and party politics, even for person themes
+EXCLUDE = (# 8 Dec (runs 48141019877, 48141033782, 48158759702): warships, presidential trips, Vietnam roads
+           "postwar", "prewar", "wartime", "aircraft carrier", "carrier", "warship", "battleship",
+           "destroyer", "submarine", "cruiser", "fleet", "reporters", "en route", "kennebunkport",
+           "presidential", "ql1", "ql4", "ql13", "ql14", "ql19", "ql20", "saigon", "da nang", "mekong",
+           # 8 Dec (run 48064641617): elections and party politics, even for person themes
            "nomination", "nominations", "nominee", "convention", "campaign", "election", "elections",
            "primary", "ballot", "inauguration", "inaugural", "pact", "neutrality", # 7 Dec (run 47917678531): WWII Pacific and military aid films
            "iwo", "okinawa", "guadalcanal", "saipan", "landing craft", "amphibious", "beachhead",

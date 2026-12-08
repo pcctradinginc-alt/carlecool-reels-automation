@@ -33,3 +33,12 @@ def test_elections_and_pacts_are_blocked_even_with_persons():
     persons = ("kennedy", "jfk", "onassis", "president", "white house")
     for title in ("Presidential Nominations, USA", "LAOS NEUTRALITY PACT; ETC", "Kennedy Campaign Rally"):
         assert nara._blocked_title(title, persons), title
+
+
+def test_warships_presidential_trips_and_vietnam_roads_8_dec():
+    from carlecool import nara
+    for title in ("FIRST POSTWAR AIRCRAFT CARRIER IS LAUNCHED [ETC.]", "PAVING OF HIGHWAY QL14",
+                  "Exchange with Reporters En Route to the Opening Day",
+                  "Trip to Kennebunkport: Saint Anne's Church; Golf"):
+        assert nara._blocked_title(title), title
+    assert not nara._blocked_title("Baseball game at night")
