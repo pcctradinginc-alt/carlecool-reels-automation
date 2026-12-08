@@ -13898,6 +13898,122 @@
      "quality": 0.1923
     }
    ]
+  },
+  {
+   "at": "2026-12-08T06:24:43+00:00",
+   "run_id": 48000820412,
+   "song": "carl e cool - mishabu",
+   "sha256": "ec690b003c0a915610fa984aedb418799d921e5478653f55971465c5932538be",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Elcin_Qarayev, Video by u_naye0gyczy, Video by klimkin, Video by Skylent, Video by Mehul_photography_15)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-122355",
+     "provider": "pixabay",
+     "title": "curtain, wind, silence, silent, museum",
+     "page": "https://pixabay.com/videos/id-122355/",
+     "creator": "Elcin_Qarayev",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "sheer curtains",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5112
+    },
+    {
+     "id": "pxb-231685",
+     "provider": "pixabay",
+     "title": "curtain, fabric, breeze, wind, material",
+     "page": "https://pixabay.com/videos/id-231685/",
+     "creator": "u_naye0gyczy",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "sheer curtains",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4575
+    },
+    {
+     "id": "pxb-11186",
+     "provider": "pixabay",
+     "title": "lamp, kerosene, flashlight, fire, old, antiques",
+     "page": "https://pixabay.com/videos/id-11186/",
+     "creator": "klimkin",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "antique silverware",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4551
+    },
+    {
+     "id": "pxb-3735",
+     "provider": "pixabay",
+     "title": "elevator, glass elevator, atrium, architecture, interior, upward view, motion, vertical, golden light, gold, amber, illuminated ceiling, marble, luxury, modern, building, perspective, high-rise, geome",
+     "page": "https://pixabay.com/videos/id-3735/",
+     "creator": "Skylent",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "elevator mirror",
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.6587
+    },
+    {
+     "id": "pxb-172185",
+     "provider": "pixabay",
+     "title": "horses, forest, wildlife, animals, sky, sunset, nature, landscape",
+     "page": "https://pixabay.com/videos/id-172185/",
+     "creator": "Mehul_photography_15",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "horses running behind rustic fence sunset",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4934
+    },
+    {
+     "id": "1q83nbqnHG",
+     "provider": "coverr",
+     "title": "Madame Tussauds and a food stand",
+     "page": "https://coverr.co/videos/madame-tussauds-and-a-food-stand-1q83nbqnhg",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "phone booth",
+     "used": false,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.5507
+    },
+    {
+     "id": "UpkUzetSXe",
+     "provider": "coverr",
+     "title": "Woman looking in mirror at the gym",
+     "page": "https://coverr.co/videos/woman-looking-in-mirror-at-the-gym-upkuzetsxe",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "woman mirror",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4928
+    }
+   ]
   }
  ]
 }
