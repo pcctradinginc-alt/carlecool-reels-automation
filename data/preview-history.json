@@ -3026,6 +3026,31 @@
       "hook_strategy": "music",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-08T04:55:00+00:00",
+      "kind": "daily",
+      "run_id": 47987516763,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pxb-378925",
+        "pxb-233621",
+        "pxb-20459",
+        "pxb-233620",
+        "pxb-201308",
+        "nara-11761",
+        "2X5YtVApPD",
+        "pxb-59483",
+        "nkgpzw9r7A",
+        "0h7T5X5vxa"
+      ],
+      "sha256": "0610d35235f30ba5fa5a86e3bee309ceaa378d25ce5f154e9beb125044adbdfb",
+      "style": "lana",
+      "theme": "dynasty",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
