@@ -1581,7 +1581,7 @@
     "dissolve_below": 0.75,
     "exposure_jitter": 0,
     "gate_weave": true,
-    "film_gate_share": 0.33,
+    "film_gate_share": 1,
     "grain_boost": 2,
     "home_movie_flicker": true,
     "light_leaks": true,
