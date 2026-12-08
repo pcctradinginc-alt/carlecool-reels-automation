@@ -539,6 +539,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     leak = None
     if any(item["leak"] for item in shot_look):
         leak = look_mod.make_light_leak(width, height, work / "light_leak.png")
+    gate = None
+    if look_mod.film_gate_on(look, f"{features.excerpt_start}|{os.getenv('GITHUB_RUN_ID', '')}"):
+        gate = look_mod.make_film_gate(width, height, work / "film_gate.png")
+        print("Look: Super 8 film gate")
     fps_cache: dict[int, float] = {}
     slowed = 0
     bw_shots = 0
@@ -673,6 +677,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                              f"format=rgba,{flip}fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st=0.45:d=0.5:alpha=1",
                              "overlay=0:0"))
             leaks += 1
+        if gate is not None:
+            # Super 8 film gate (owner, 8 Dec): the picture sits in a rounded, vignetted
+            # window on black; hook text and cover card stay full size above it.
+            overlays.append((["-loop", "1", "-framerate", str(FPS), "-i", str(gate)], "format=rgba", "overlay=0:0"))
         if index == 0 and loop_bridge:
             # Seamless loop: the Reel ends on the cover card and opens on it too, dissolving
             # into the first shot — the repeat on TikTok/Instagram shows no jump or gap.
@@ -779,7 +787,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                               "cover_bridge": loop_bridge},
             "smart_cropped_shots": reframed,
             "dissolves": sum(1 for d in dissolves if d > 0), "slowmo_shots": slowed,
-            "light_leaks": leaks, "punch_ins": punched, "moving_shots": zoomed, "hook_strategy": hook_strategy,
+            "light_leaks": leaks, "film_gate": gate is not None, "punch_ins": punched, "moving_shots": zoomed, "hook_strategy": hook_strategy,
             "coherence": final_coherence, "material_coherence": material_coherence,
             "storyboards": storyboard_scores, "variant_rank": variant_rank,
             "slot_functions": list(slot_plan), "flash_cuts": flashes, "bw_shots": bw_shots,

@@ -130,6 +130,42 @@ def make_light_leak(width: int, height: int, dest: Path) -> Path | None:
     return dest
 
 
+def film_gate_on(look: dict | None, seed: str) -> bool:
+    """Owner, 8 Dec (Lana demo reel): Super 8 film-gate frame on about `film_gate_share` of Reels."""
+    share = float((look or {}).get("film_gate_share") or 0)
+    if share <= 0:
+        return False
+    import hashlib
+    return int(hashlib.sha1(f"gate|{seed}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF < share
+
+
+def make_film_gate(width: int, height: int, dest: Path) -> Path | None:
+    """Black projector-gate mask: a rounded, soft-edged window with a gentle inner vignette
+    (alpha 0 in the middle, 255 outside the window). Pillow + numpy; None if missing."""
+    try:
+        from PIL import Image
+        import numpy as np
+    except ImportError:
+        return None
+    w, h = max(8, width // 2), max(8, height // 2)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    mx, my = w * 0.06, h * 0.075          # black margin around the window
+    r = w * 0.07                          # corner radius
+    hw, hh = w / 2 - mx - r, h / 2 - my - r
+    qx = np.maximum(np.abs(xx - w / 2) - hw, 0)
+    qy = np.maximum(np.abs(yy - h / 2) - hh, 0)
+    dist = np.sqrt(qx ** 2 + qy ** 2) - r  # < 0 inside the rounded window
+    soft = w * 0.018
+    edge = np.clip((dist + soft) / (2 * soft), 0, 1)          # soft gate edge
+    nx, ny = (xx - w / 2) / (w / 2), (yy - h / 2) / (h / 2)
+    vignette = np.clip((nx ** 2 + ny ** 2 - 0.45) / 1.2, 0, 1) * 0.45
+    alpha = np.maximum(edge, vignette)
+    rgba = np.dstack([np.zeros((h, w, 3), np.float32), alpha[..., None] * 255]).astype(np.uint8)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(rgba, "RGBA").resize((width, height), Image.BICUBIC).save(dest)
+    return dest
+
+
 def join_graph(durations: list[float], dissolves: list[float]) -> tuple[str, str]:
     """filter_complex joining N parts: xfade where dissolves[i] > 0 (into part i), else concat.
 

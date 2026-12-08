@@ -44,7 +44,7 @@ PAIR_THRESHOLD = EXPERIMENT_THRESHOLD
 # The registry may only touch these look keys / ffmpeg filters (it is data, not code).
 LOOK_KEYS = {"light_leaks": bool, "leak_every": int, "slowmo": float, "slowmo_below": float,
              "dissolve": float, "dissolve_below": float, "bw_share": float, "chroma_shift": int,
-             "gate_weave": bool, "home_movie_flicker": bool, "exposure_jitter": float}
+             "gate_weave": bool, "home_movie_flicker": bool, "exposure_jitter": float, "film_gate_share": float}
 GRADE_FILTERS = ("curves=", "colortemperature=", "eq=", "vignette=", "colorbalance=")
 
 
