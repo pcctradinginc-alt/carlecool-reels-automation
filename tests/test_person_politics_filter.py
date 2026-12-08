@@ -26,3 +26,10 @@ def test_wwii_pacific_and_civic_action_titles_are_blocked():
     from carlecool import nara
     for title in ("Iwo beach scenes, OS2U landing, landing craft on water", "MICRONESIA CIVIC ACTION"):
         assert nara._blocked_title(title), title
+
+
+def test_elections_and_pacts_are_blocked_even_with_persons():
+    from carlecool import nara
+    persons = ("kennedy", "jfk", "onassis", "president", "white house")
+    for title in ("Presidential Nominations, USA", "LAOS NEUTRALITY PACT; ETC", "Kennedy Campaign Rally"):
+        assert nara._blocked_title(title, persons), title

@@ -41,7 +41,9 @@ RUN_CALLS = 0             # API calls of this process (recorded by main.record_p
 ATTRIBUTION = ("This product uses the National Archives Catalog API but is not endorsed or "
                "certified by the National Archives and Records Administration.")
 LICENCE = "Public domain – U.S. National Archives (use restriction: Unrestricted)"
-EXCLUDE = (# 7 Dec (run 47917678531): WWII Pacific and military aid films
+EXCLUDE = (# 8 Dec (run 48064641617): elections and party politics, even for person themes
+           "nomination", "nominations", "nominee", "convention", "campaign", "election", "elections",
+           "primary", "ballot", "inauguration", "inaugural", "pact", "neutrality", # 7 Dec (run 47917678531): WWII Pacific and military aid films
            "iwo", "okinawa", "guadalcanal", "saipan", "landing craft", "amphibious", "beachhead",
            "invasion", "civic action", "os2u", "seabees", "president", "kennedy", "jfk", "onassis", "nixon", "eisenhower", "truman", "roosevelt",
            "reagan", "johnson", "carter", "ford", "bush", "clinton", "senator", "congress",
