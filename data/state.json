@@ -3818,20 +3818,81 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525035",
+      "at": "2026-12-08T06:29:43.987180+00:00",
+      "video_ids": [
+        "pxb-122355",
+        "pxb-231685",
+        "pxb-11186",
+        "pxb-3735",
+        "pxb-172185",
+        "1q83nbqnHG",
+        "UpkUzetSXe"
+      ],
+      "sha256": "ec690b003c0a915610fa984aedb418799d921e5478653f55971465c5932538be",
+      "approval_issue": 245,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b17a3dc60e42ca6529ef4e9",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 0,
+        "bpm": 143.6,
+        "coherence": 0.4757,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.89,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 6.41,
+        "first_shot_s": 1.67,
+        "hashtags": [
+          "#carlecool",
+          "#americana",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_mode": "test",
+        "hook_strategy": "motion",
+        "human_moment": null,
+        "length_bucket": "long",
+        "length_s": 20.06,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-122355",
+        "opening_motif": "sheer curtains",
+        "opening_source": "pixabay",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [],
+        "scenes": 7,
+        "song_motif": "Young and Beautiful",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": false,
+        "theme": "minimal",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "shadow",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525035",
-    "sha256": "ec690b003c0a915610fa984aedb418799d921e5478653f55971465c5932538be",
-    "at": "2026-12-08T06:29:43.987180+00:00",
-    "issue_number": 245,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b17a3dc60e42ca6529ef4e9",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
