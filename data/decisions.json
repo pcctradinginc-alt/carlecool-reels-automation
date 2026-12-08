@@ -2281,6 +2281,170 @@
    "pipeline": "cinematic",
    "critic": 0.751,
    "coherence": 0.4415
+  },
+  {
+   "issue": 249,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-7350",
+    "pxb-256249",
+    "nara-353746857",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1248223",
+    "bJ7KveC5oR",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_662805"
+   ],
+   "motifs": [
+    "jazz",
+    "presidential",
+    "recording equipment",
+    "sheer curtains",
+    "waiting for someone",
+    "wasserski"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "studio",
+   "opening_clip": "pxb-256249",
+   "pipeline": "cinematic",
+   "critic": 0.892,
+   "coherence": 0.4812
+  },
+  {
+   "issue": 250,
+   "decision": "published",
+   "video_ids": [
+    "pxb-365514",
+    "pxb-379087",
+    "pxb-380213",
+    "Dg3sdTadUY",
+    "pxb-3755"
+   ],
+   "motifs": [
+    "american flag",
+    "cardigan",
+    "electric piano",
+    "patching synthesizer",
+    "sheer curtains"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "studio",
+   "opening_clip": "pxb-380213",
+   "pipeline": "cinematic",
+   "critic": 0.88,
+   "coherence": 0.4505
+  },
+  {
+   "issue": 251,
+   "decision": "published",
+   "video_ids": [
+    "pxb-365514",
+    "pxb-1003",
+    "pxb-232681",
+    "pxb-90933",
+    "pxb-234045",
+    "6k2UXPd3nn",
+    "XQhE17h0i3"
+   ],
+   "motifs": [
+    "beach umbrella",
+    "monochrome outfit",
+    "princeton campus",
+    "sheer curtains",
+    "waiting for someone",
+    "woman farm stand",
+    "women autumn"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "hamptons",
+   "opening_clip": "pxb-232681",
+   "pipeline": "cinematic",
+   "critic": 0.752,
+   "coherence": 0.4456
+  },
+  {
+   "issue": 252,
+   "decision": "discarded",
+   "video_ids": [
+    "nara-33588",
+    "pxb-232702",
+    "pxb-77504",
+    "pxb-77624",
+    "PHHyGtc7L7"
+   ],
+   "motifs": [
+    "beach umbrella",
+    "friends dancing outdoors",
+    "highway",
+    "woman horse"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "ranch",
+   "opening_clip": "pxb-77624",
+   "pipeline": "cinematic",
+   "critic": 0.887,
+   "coherence": 0.4665
+  },
+  {
+   "issue": 253,
+   "decision": "published",
+   "video_ids": [
+    "se6A6GqTIm",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+    "L0EGeLZhOj",
+    "nara-485327469",
+    "pxb-118868",
+    "pxb-7260",
+    "pxb-27057",
+    "wm-d3d5507eeac1"
+   ],
+   "motifs": [
+    "baseball",
+    "brick alley",
+    "brooklyn",
+    "elevated subway",
+    "night ferry",
+    "punching bag",
+    "tunnel"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "projects",
+   "opening_clip": "se6A6GqTIm",
+   "pipeline": "cinematic",
+   "critic": 0.769,
+   "coherence": 0.4874
+  },
+  {
+   "issue": 254,
+   "decision": "published",
+   "video_ids": [
+    "pxb-211313",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_669160",
+    "54fLNcRPbR",
+    "pxb-14037",
+    "pxb-250395",
+    "pxb-117953",
+    "2ShBQXOjRg"
+   ],
+   "motifs": [
+    "brooklyn",
+    "elevated subway",
+    "guitar strings",
+    "looking through glass night",
+    "night drive",
+    "stadium",
+    "woman basketball"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "pxb-211313",
+   "pipeline": "cinematic",
+   "critic": 0.898,
+   "coherence": 0.4955
   }
  ]
 }
