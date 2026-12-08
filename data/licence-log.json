@@ -13737,6 +13737,167 @@
      "quality": 0.5042
     }
    ]
+  },
+  {
+   "at": "2026-12-08T04:55:02+00:00",
+   "run_id": 47987516763,
+   "song": "carl e cool - hardcorevibes",
+   "sha256": "0610d35235f30ba5fa5a86e3bee309ceaa378d25ce5f154e9beb125044adbdfb",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by mostafa_meraji, Video by Matthias_Groeneveld, Video by SerajKaram, Video by orko46) · U.S. National Archives (catalog.archives.gov, public domain)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-378925",
+     "provider": "pixabay",
+     "title": "piano, piano player, hand closeup, piano keys, music performance, instrumental rock, post rock, depressive rock, ambient rock, electric piano, piano technique, red lighting, moody lighting, dark backg",
+     "page": "https://pixabay.com/videos/id-378925/",
+     "creator": "mostafa_meraji",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "piano keys",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5036
+    },
+    {
+     "id": "pxb-233621",
+     "provider": "pixabay",
+     "title": "boats, dock, foggy, mist, morning, sunrise, clouds, water, eerie, nature, belgium, ter hills, centerparcs",
+     "page": "https://pixabay.com/videos/id-233621/",
+     "creator": "Matthias_Groeneveld",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "wooden dock",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7111
+    },
+    {
+     "id": "pxb-20459",
+     "provider": "pixabay",
+     "title": "door, lock, old",
+     "page": "https://pixabay.com/videos/id-20459/",
+     "creator": "Matthias_Groeneveld",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "revolving door",
+     "used": true,
+     "library": true,
+     "shot_size": "detail",
+     "quality": 0.4356
+    },
+    {
+     "id": "pxb-233620",
+     "provider": "pixabay",
+     "title": "boats, dock, foggy, mist, morning, sunrise, clouds, water, eerie, nature, belgium, ter hills, centerparcs",
+     "page": "https://pixabay.com/videos/id-233620/",
+     "creator": "Matthias_Groeneveld",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "wooden dock",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.6366
+    },
+    {
+     "id": "pxb-201308",
+     "provider": "pixabay",
+     "title": "beach, ocean, sunset, sea, nature, sky, sun, sunrise, summer, outdoors",
+     "page": "https://pixabay.com/videos/id-201308/",
+     "creator": "SerajKaram",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "summer porch",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.8232
+    },
+    {
+     "id": "nara-11761",
+     "provider": "nara",
+     "title": "Children of the city",
+     "page": "https://catalog.archives.gov/id/11761",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/11761",
+     "used_at": "2026-12-08",
+     "motif": "country club",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4822
+    },
+    {
+     "id": "2X5YtVApPD",
+     "provider": "coverr",
+     "title": "Woman jogging in the park",
+     "page": "https://coverr.co/videos/woman-jogging-in-the-park-2x5ytvappd",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "woman jogging",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4596
+    },
+    {
+     "id": "pxb-59483",
+     "provider": "pixabay",
+     "title": "sunflowers, bees, field, bloom, summer, nature, live wallpaper",
+     "page": "https://pixabay.com/videos/id-59483/",
+     "creator": "orko46",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "summer porch",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.571
+    },
+    {
+     "id": "nkgpzw9r7A",
+     "provider": "coverr",
+     "title": "Close-Up of a Young Woman Stretching at the Park",
+     "page": "https://coverr.co/videos/contemplative-woman-in-park",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "women lawn",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4938
+    },
+    {
+     "id": "0h7T5X5vxa",
+     "provider": "coverr",
+     "title": "A woman wearing sunglasses",
+     "page": "https://coverr.co/videos/a-woman-wearing-sunglasses-0h7t5x5vxa",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "woman sunglasses",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.1923
+    }
+   ]
   }
  ]
 }
