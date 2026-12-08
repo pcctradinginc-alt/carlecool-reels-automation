@@ -16,7 +16,7 @@ def test_outlier_selection_is_stricter_now():
 def test_basketball_streetball_night_and_tennis_hamptons():
     from carlecool import directors
     night = directors.get("night")["themes"]
-    assert {"basketball", "streetball"} <= set(night["stadium"]["words"]) and "streetball" in night["projects"]["words"]
+    assert "basketball" in night["stadium"]["words"] and "streetball" not in night["projects"]["words"]  # streetball: 0 clips in 3 searches (8 Dec)
     assert {"tennis", "tennis court"} <= set(directors.get("lana")["themes"]["hamptons"]["words"])
     for w in ("basketball", "streetball", "tennis court"):
         assert stylegate.blocked_words(Video("x", "coverr", title=w)) is None

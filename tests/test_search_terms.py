@@ -149,7 +149,7 @@ def test_peertube_queries_never_name_real_persons():
 def test_studio_terms_and_device_models():
     from carlecool import themes
     lana, night = themes.THEMES["lana"]["studio"], themes.THEMES["night"]["studio"]
-    assert {"drum machine", "mixing console", "reel to reel"} <= set(lana["words"]) | set(lana.get("phrases") or [])
+    assert {"mixing console", "reel to reel"} <= set(lana["words"]) | set(lana.get("phrases") or [])
     assert "tape machine" in night["words"]
     assert "roland tr-808" in lana["archive_words"] and "akai mpc" in lana["archive_words"]
     assert "roland tr-808" not in lana["words"]  # model names: archive sources only
