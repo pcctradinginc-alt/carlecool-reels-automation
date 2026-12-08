@@ -15523,6 +15523,152 @@
      "quality": 0.5241
     }
    ]
+  },
+  {
+   "at": "2026-12-08T22:55:47+00:00",
+   "run_id": 48164410698,
+   "song": "carl e cool - get there",
+   "sha256": "55330e9d07590561408cbe6e3720ca6c1aa5d74f2881311224cd3db478162187",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by adege, Video by Danishsiddiqui, Video by Abdul_basit07, Video by Nature-Stock-Footage, Video by Trek_Jason, Video by jcax2) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+     "provider": "europeana",
+     "title": "The stadium game in preparation ''Who wins the pot'' Het stadionspel in voorbereiding ''Wie wint de pot'' Weeknummer 49-15",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_684902?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-08",
+     "motif": "stadium",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4963
+    },
+    {
+     "id": "pxb-242060",
+     "provider": "pixabay",
+     "title": "night sky, starry sky, fogging, fog, night shot, ratzeburg, nature",
+     "page": "https://pixabay.com/videos/id-242060/",
+     "creator": "adege",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "night fog",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4868
+    },
+    {
+     "id": "pxb-149927",
+     "provider": "pixabay",
+     "title": "rain, path, street, night",
+     "page": "https://pixabay.com/videos/id-149927/",
+     "creator": "Danishsiddiqui",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "decaying mansion night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.536
+    },
+    {
+     "id": "pxb-157352",
+     "provider": "pixabay",
+     "title": "moon, trees, stars, night",
+     "page": "https://pixabay.com/videos/id-157352/",
+     "creator": "Abdul_basit07",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "decaying mansion night",
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.5597
+    },
+    {
+     "id": "pxb-18386",
+     "provider": "pixabay",
+     "title": "ferris wheel, architecture, cityscape, downtown, dusk, evening, landmark, tourism, travel, square, night, illumination, amusement ride, historic building, city, european city, urban, light, wheel, eve",
+     "page": "https://pixabay.com/videos/id-18386/",
+     "creator": "Nature-Stock-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "empty amusement park night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5199
+    },
+    {
+     "id": "pxb-133206",
+     "provider": "pixabay",
+     "title": "baseball, field, stadium, bleachers, sports",
+     "page": "https://pixabay.com/videos/id-133206/",
+     "creator": "Trek_Jason",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "bleachers",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5188
+    },
+    {
+     "id": "pxb-1343",
+     "provider": "pixabay",
+     "title": "indoor swimming pool, water, lane, lane divider, swimming, aquatic sport, competition, training, empty, indoor, bleacher, grandstand, pennant, arched roof, reflection, blue, red, symmetry, wide-angle,",
+     "page": "https://pixabay.com/videos/id-1343/",
+     "creator": "jcax2",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "bleachers",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5574
+    },
+    {
+     "id": "0UU9hKUos1",
+     "provider": "coverr",
+     "title": "Woman having a drink at a picnic",
+     "page": "https://coverr.co/videos/woman-having-a-drink-at-a-picnic-0uu9hkuos1",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "woman basketball",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2946
+    },
+    {
+     "id": "aHgwiHJPug",
+     "provider": "coverr",
+     "title": "Bar neon sign",
+     "page": "https://coverr.co/videos/bar-neon-sign-ahgwihjpug",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "neon sign",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.5119
+    }
+   ]
   }
  ]
 }
