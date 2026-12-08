@@ -15261,6 +15261,152 @@
      "quality": 0.5769
     }
    ]
+  },
+  {
+   "at": "2026-12-08T21:04:58+00:00",
+   "run_id": 48158759702,
+   "song": "carl e cool - get there",
+   "sha256": "21c358d008b2fba180ca04ec8761d6cd48d889b004f26bc1caad48e749a1edc5",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by 43413641, Video by run2cross, Video by STEVENOLETO, Video by Kanenori, Video by Sarowar2222) · U.S. National Archives (catalog.archives.gov, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "pxb-211313",
+     "provider": "pixabay",
+     "title": "guitar, strings, instrument, music, musician, musical, classic, sound, melody, vintage, song, play, playing",
+     "page": "https://pixabay.com/videos/id-211313/",
+     "creator": "43413641",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "guitar strings",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5518
+    },
+    {
+     "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_669160",
+     "provider": "europeana",
+     "title": "Autogiro plane lands at the stadium Autogiro vliegtuig landt in het stadion Weeknummer 34-41",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_669160?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-08",
+     "motif": "stadium",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4505
+    },
+    {
+     "id": "54fLNcRPbR",
+     "provider": "coverr",
+     "title": "The city roads at night",
+     "page": "https://coverr.co/videos/the-city-roads-at-night-54flncrpbr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "night drive",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4919
+    },
+    {
+     "id": "pxb-14037",
+     "provider": "pixabay",
+     "title": "subway, seoul, tunnel, travel, drive, time-lapse, timelapse",
+     "page": "https://pixabay.com/videos/id-14037/",
+     "creator": "run2cross",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "elevated subway",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4622
+    },
+    {
+     "id": "nara-39085",
+     "provider": "nara",
+     "title": "FIRST POSTWAR AIRCRAFT CARRIER IS LAUNCHED [ETC.]",
+     "page": "https://catalog.archives.gov/id/39085",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/39085",
+     "used_at": "2026-12-08",
+     "motif": "brooklyn",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3916
+    },
+    {
+     "id": "pxb-258037",
+     "provider": "pixabay",
+     "title": "termites, insects, animals, wood, rotten, tree, pest, timber, environment, mound, cologne, colony, arthropod, invertebrate, biology, tiny, wildlife, nature",
+     "page": "https://pixabay.com/videos/id-258037/",
+     "creator": "STEVENOLETO",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "pitcher mound",
+     "used": false,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.4664
+    },
+    {
+     "id": "pxb-250395",
+     "provider": "pixabay",
+     "title": "building, castle, japanese castle, osaka castle, crescent moon, night view",
+     "page": "https://pixabay.com/videos/id-250395/",
+     "creator": "Kanenori",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "looking through glass night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5484
+    },
+    {
+     "id": "pxb-117953",
+     "provider": "pixabay",
+     "title": "bridge, brooklyn bridge, brooklyn, river, buildings, skyline",
+     "page": "https://pixabay.com/videos/id-117953/",
+     "creator": "Sarowar2222",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "brooklyn",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4826
+    },
+    {
+     "id": "2ShBQXOjRg",
+     "provider": "coverr",
+     "title": "Woman enjoying a picnic",
+     "page": "https://coverr.co/videos/woman-enjoying-a-picnic-2shbqxojrg",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "woman basketball",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5241
+    }
+   ]
   }
  ]
 }
