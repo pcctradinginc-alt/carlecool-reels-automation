@@ -14471,6 +14471,137 @@
      "quality": 0.4576
     }
    ]
+  },
+  {
+   "at": "2026-12-08T14:18:14+00:00",
+   "run_id": 48067838443,
+   "song": "carl e cool - ducktales (da da da ddd)",
+   "sha256": "4df5e62b394a4e2c0e690af72672db4cc76d61214a9e903dae04cde17f1daa69",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by monateliervideo, Video by Matthias_Groeneveld) · U.S. National Archives (catalog.archives.gov, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "pxb-7350",
+     "provider": "pixabay",
+     "title": "vinyl record, turntable, record player, phonograph, tonearm, stylus, record groove, spinning, analog audio, music playback, audio equipment, close-up, macro, retro, vintage, black, yellow, low light, ",
+     "page": "https://pixabay.com/videos/id-7350/",
+     "creator": "monateliervideo",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "recording equipment",
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.7402
+    },
+    {
+     "id": "pxb-256249",
+     "provider": "pixabay",
+     "title": "curtain, sunset, kefalonia, greece, holiday, summer, island, sea",
+     "page": "https://pixabay.com/videos/id-256249/",
+     "creator": "Matthias_Groeneveld",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "sheer curtains",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5197
+    },
+    {
+     "id": "pxb-65390",
+     "provider": "pixabay",
+     "title": "record, record player, vinyl, turntable, retro, spinning, disco, playing, equipment, play, old, live wallpaper",
+     "page": "https://pixabay.com/videos/id-65390/",
+     "creator": "Matthias_Groeneveld",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "recording equipment",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5996
+    },
+    {
+     "id": "nara-353746857",
+     "provider": "nara",
+     "title": "Presidential Nominations, USA",
+     "page": "https://catalog.archives.gov/id/353746857",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/353746857",
+     "used_at": "2026-12-08",
+     "motif": "presidential",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4403
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1248223",
+     "provider": "europeana",
+     "title": "Tenor saxophonist Coleman Hawkins",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1248223?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-08",
+     "motif": "jazz",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4477
+    },
+    {
+     "id": "bJ7KveC5oR",
+     "provider": "coverr",
+     "title": "A productive morning ",
+     "page": "https://coverr.co/videos/a-productive-morning-bj7kvec5or",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "waiting for someone",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5104
+    },
+    {
+     "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_662805",
+     "provider": "europeana",
+     "title": "Rescue demonstration Reddingsdemonstratie Weeknummer 28-16",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_662805?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-08",
+     "motif": "Wasserski",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3579
+    },
+    {
+     "id": "x4SzxuQReY",
+     "provider": "coverr",
+     "title": "Taking off pink lipstick ",
+     "page": "https://coverr.co/videos/taking-off-pink-lipstick-x4szxuqrey",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "woman guitar",
+     "used": false,
+     "library": false,
+     "shot_size": "close",
+     "quality": 0.536
+    }
+   ]
   }
  ]
 }
