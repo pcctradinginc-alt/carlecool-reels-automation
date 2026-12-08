@@ -3136,6 +3136,31 @@
       "hook_line": "we didn't know it was the best part",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-08T14:18:12+00:00",
+      "kind": "daily",
+      "run_id": 48067838443,
+      "track_id": "2437525050",
+      "video_ids": [
+        "pxb-7350",
+        "pxb-256249",
+        "pxb-65390",
+        "nara-353746857",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1248223",
+        "bJ7KveC5oR",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_662805",
+        "x4SzxuQReY"
+      ],
+      "sha256": "4df5e62b394a4e2c0e690af72672db4cc76d61214a9e903dae04cde17f1daa69",
+      "style": "lana",
+      "theme": "studio",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "motion",
+      "hook_line": "pressed to vinyl, played to death",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
