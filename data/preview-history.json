@@ -3296,6 +3296,30 @@
       "hook_line": "concrete, streetlights, nobody home",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-08T21:47:05+00:00",
+      "kind": "daily",
+      "run_id": 48159812669,
+      "track_id": "2437525056",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_669160",
+        "pxb-14037",
+        "pxb-242060",
+        "pxb-250395",
+        "pxb-1343",
+        "pxb-133206",
+        "2ShBQXOjRg"
+      ],
+      "sha256": "6b9a5c94fbdd3469ff68e3349b3fae48823b17a7246e47fa67416acf9df655fb",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "music",
+      "hook_line": "concrete, streetlights, nobody home",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
