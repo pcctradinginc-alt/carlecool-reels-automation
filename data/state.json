@@ -3981,7 +3981,12 @@
     "at": "2026-12-08T19:18:33.401050+00:00",
     "issue_number": 250,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b18580ece89248dae66a94f",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
