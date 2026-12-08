@@ -12,7 +12,11 @@
   "themes": {
     "drive": {
       "archive": 0,
-      "label": "Nachtfahrt (993, Miami, Neon)", "merge": ["miami", "neon"],
+      "label": "Nachtfahrt (993, Miami, Neon)",
+      "merge": [
+        "miami",
+        "neon"
+      ],
       "lines": [
         "pov: 2 am, driving nowhere",
         "the drive home you don't want to end",
@@ -65,7 +69,10 @@
     },
     "gilded": {
       "archive": 0,
-      "label": "Old Money & Isolation bei Nacht", "merge": ["isolation"],
+      "label": "Old Money & Isolation bei Nacht",
+      "merge": [
+        "isolation"
+      ],
       "lines": [
         "pov: the last party at the mansion",
         "for the nights you can't explain"
@@ -125,7 +132,11 @@
     },
     "projects": {
       "archive": 1,
-      "label": "Street bei Nacht (Brooklyn, Court, Skate)", "merge": ["stadium", "skate"],
+      "label": "Street bei Nacht (Brooklyn, Court, Skate)",
+      "merge": [
+        "stadium",
+        "skate"
+      ],
       "lines": [
         "for the city at 3 am",
         "pov: brooklyn, 1996, the block is quiet"
@@ -185,7 +196,7 @@
     },
     "stadium": {
       "archive": 1,
-      "label": "Baseball & Basketball unter Flutlicht",
+      "label": "Sports unter Flutlicht (Baseball, Basketball, Boxing, Fans)",
       "lines": [
         "pov: the lights are still on at the ballpark",
         "for the city at 3 am"
@@ -213,7 +224,29 @@
         "night game",
         "stadium crowd",
         "hoop net",
-        "running track"
+        "running track",
+        "boxing gym",
+        "boxing ring",
+        "punching bag",
+        "boxing gloves",
+        "shadow boxing",
+        "heavy bag",
+        "street basketball",
+        "basketball night",
+        "streetball court",
+        "floodlit field",
+        "stadium floodlights",
+        "night baseball",
+        "batting cage",
+        "baseball diamond",
+        "baseball glove",
+        "sports fans",
+        "fans cheering",
+        "cheering crowd",
+        "stadium flag",
+        "locker room",
+        "football field",
+        "sports bar"
       ],
       "music": {
         "sound": "bright",
@@ -227,7 +260,11 @@
           "woman night street",
           "woman ballpark",
           "woman bleachers",
-          "woman running track"
+          "woman running track",
+          "woman boxing gym",
+          "woman basketball court night",
+          "woman baseball cap stadium",
+          "woman sports fan flag"
         ]
       },
       "archive_words": [
@@ -240,6 +277,20 @@
         "an old film of a baseball game in a stadium under lights",
         "a vintage film of a crowd in ballpark bleachers",
         "an old film of a basketball game"
+      ],
+      "phrases": [
+        "american flag stadium",
+        "american flag over stadium",
+        "fans with american flag",
+        "flag waving crowd",
+        "friday night lights",
+        "boxing ring lights",
+        "neon sports bar",
+        "woman boxing gym",
+        "woman basketball court night",
+        "woman baseball cap stadium",
+        "women fans stadium",
+        "tennis court night"
       ]
     },
     "skate": {
