@@ -3973,21 +3973,93 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/DgrXhdtuAzh/"
       }
+    },
+    {
+      "track_id": "2437525053",
+      "at": "2026-12-08T19:18:33.401050+00:00",
+      "video_ids": [
+        "pxb-365514",
+        "pxb-379087",
+        "pxb-380213",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252714",
+        "pxb-1003",
+        "Dg3sdTadUY",
+        "pt-49d1a501-597d-4b5b-9ca6-a255b433044d",
+        "pxb-3755",
+        "Bk5gczCIeT"
+      ],
+      "sha256": "2c40c928bed423c2a50c698855925b135ea1e1554355d1ddc02bd9a5169ff47b",
+      "approval_issue": 250,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b18580ece89248dae66a94f",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 2,
+        "bpm": 123.0,
+        "coherence": 0.4505,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.88,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 158.92,
+        "first_shot_s": 0.88,
+        "hashtags": [
+          "#carlecool",
+          "#producerlife",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "dust on the record, gold in the groove",
+        "hook_strategy": "unusual",
+        "length_bucket": "short",
+        "length_s": 15.6,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-380213",
+        "opening_motif": "patching synthesizer",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "flag"
+        ],
+        "scenes": 6,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "studio",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 88.7,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DgsvP3_uLll/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525053",
-    "sha256": "2c40c928bed423c2a50c698855925b135ea1e1554355d1ddc02bd9a5169ff47b",
-    "at": "2026-12-08T19:18:33.401050+00:00",
-    "issue_number": 250,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b18580ece89248dae66a94f",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
