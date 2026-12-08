@@ -4143,21 +4143,94 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-08T20:53:08.261225+00:00",
+      "video_ids": [
+        "se6A6GqTIm",
+        "wm-0dadc2449bcd",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+        "L0EGeLZhOj",
+        "nara-485327469",
+        "pxb-118868",
+        "pxb-7260",
+        "pxb-27057",
+        "pxb-220753",
+        "wm-d3d5507eeac1"
+      ],
+      "sha256": "a6ef6b31cdfb308fd1efe6eade46a47af8b33f6acc90f49f38cb9d47ff359471",
+      "approval_issue": 253,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b186e38dac4c299e142431d",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 4,
+        "bpm": 136.0,
+        "coherence": 0.4874,
+        "critic": {
+          "aesthetic": [
+            "over-processed: oversaturated"
+          ],
+          "re_edited": null,
+          "score": 0.769,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "second",
+        "excerpt_start": 131.29,
+        "first_shot_s": 0.83,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "drive until the song ends",
+        "hook_strategy": "motion",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "se6A6GqTIm",
+        "opening_motif": "brick alley",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": 2,
+          "score": 0.2646,
+          "slot": 4
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [],
+        "scenes": 9,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "projects",
+        "trend_bucket": "trend",
+        "trend_id": "cinematic-escapism",
+        "trend_idea": "cinematic-escapism",
+        "trend_mode": "pair",
+        "trend_pair": "cinematic-escapism",
+        "trend_score": 71.9,
+        "trend_variant": "B",
+        "variant": "night"
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dgs6E2JpEtL/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "a6ef6b31cdfb308fd1efe6eade46a47af8b33f6acc90f49f38cb9d47ff359471",
-    "at": "2026-12-08T20:53:08.261225+00:00",
-    "issue_number": 253,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b186e38dac4c299e142431d",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
