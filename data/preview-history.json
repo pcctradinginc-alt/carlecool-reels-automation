@@ -3243,6 +3243,33 @@
       "hook_line": "a summer we keep replaying",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-08T20:36:36+00:00",
+      "kind": "daily",
+      "run_id": 48141033782,
+      "track_id": "2437525056",
+      "video_ids": [
+        "se6A6GqTIm",
+        "wm-0dadc2449bcd",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+        "L0EGeLZhOj",
+        "nara-485327469",
+        "pxb-118868",
+        "pxb-7260",
+        "pxb-27057",
+        "pxb-220753",
+        "wm-d3d5507eeac1"
+      ],
+      "sha256": "a6ef6b31cdfb308fd1efe6eade46a47af8b33f6acc90f49f38cb9d47ff359471",
+      "style": "night",
+      "theme": "projects",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "motion",
+      "hook_line": "drive until the song ends",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
