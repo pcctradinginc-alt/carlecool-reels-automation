@@ -3073,6 +3073,37 @@
       "hook_strategy": "motion",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-08T07:25:14+00:00",
+      "kind": "daily",
+      "run_id": 48008058307,
+      "track_id": "2437525059",
+      "video_ids": [
+        "pxb-378830",
+        "pxb-308106",
+        "nara-29550",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_682347",
+        "pl-cfcpl_000017",
+        "pt-e05efcc9-10dc-4ac1-b6d1-740fb0032ca1",
+        "J6Hvqlo7iX",
+        "nH1DUsuM2Q",
+        "wm-0938dbc9cd32",
+        "pxb-277900",
+        "pxb-230060",
+        "9QfCp54ZGd",
+        "pxb-160217",
+        "1dcVHCGMna"
+      ],
+      "sha256": "36c344c0efd33bb5d077a03c9e8ada002ff5a19a1d64648582bd7d3410510455",
+      "style": "lana",
+      "theme": "california",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "unusual",
+      "hook_line": "postcards we never sent",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
