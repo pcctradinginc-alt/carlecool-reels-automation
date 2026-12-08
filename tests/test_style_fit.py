@@ -163,7 +163,9 @@ def test_lana_reference_profile_is_stored_without_images():
     import json
     from pathlib import Path
     doc = json.loads(Path("data/style-refs/lana.json").read_text())
-    assert doc["count"] == 54 and len(doc["embedding"]) == 512
+    # 54 reference images + 16 frames of the owner's top reference reel (8 Dec)
+    assert doc["count"] == 70 == doc["neighbors"]["shape"][0] and len(doc["embedding"]) == 512
+    assert doc["top_reference"]["rows"] == [54, 70]
     assert doc["palette_target"]["shadow_a"] > 3           # softly rose shadows
     assert not list(Path("data/style-refs").glob("*.jpg")) and not list(Path("data/style-refs").glob("*.png"))
     assert stylegate.load_reference("lana") is not None and stylegate.load_reference("nope") is None
