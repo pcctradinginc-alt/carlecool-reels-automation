@@ -15100,6 +15100,167 @@
      "quality": 0.5751
     }
    ]
+  },
+  {
+   "at": "2026-12-08T20:36:38+00:00",
+   "run_id": 48141033782,
+   "song": "carl e cool - get there",
+   "sha256": "a6ef6b31cdfb308fd1efe6eade46a47af8b33f6acc90f49f38cb9d47ff359471",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Sarowar2222, Video by Coverr-Free-Footage, Video by Engin_Akyurt, Video by emoblack) · G. Edward Johnson / Wikimedia Commons (CC BY 3.0) · HistoryReviewerYT / Wikimedia Commons (CC BY 4.0) · U.S. National Archives (catalog.archives.gov, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "se6A6GqTIm",
+     "provider": "coverr",
+     "title": "People at a bowling alley",
+     "page": "https://coverr.co/videos/people-at-a-bowling-alley-se6a6gqtim",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "brick alley",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4307
+    },
+    {
+     "id": "wm-0dadc2449bcd",
+     "provider": "wikimedia",
+     "title": "Wsmr train tunnel 20161009 150847.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Wsmr_train_tunnel_20161009_150847.webm",
+     "creator": "G. Edward Johnson / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-08",
+     "motif": "tunnel",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4025
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+     "provider": "europeana",
+     "title": "Honkbalwedstrijd Nederland-België",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1246995?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-08",
+     "motif": "baseball",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4706
+    },
+    {
+     "id": "L0EGeLZhOj",
+     "provider": "coverr",
+     "title": "Boxing at the gym",
+     "page": "https://coverr.co/videos/boxing-at-the-gym-l0egelzhoj",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "punching bag",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3792
+    },
+    {
+     "id": "nara-485327469",
+     "provider": "nara",
+     "title": "Exchange with Reporters En Route to the Opening Day Baseball Game and Ceremonial First Pitch in Baltimore",
+     "page": "https://catalog.archives.gov/id/485327469",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/485327469",
+     "used_at": "2026-12-08",
+     "motif": "baseball",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3737
+    },
+    {
+     "id": "pxb-118868",
+     "provider": "pixabay",
+     "title": "subway, nyc subway, new york city subway, new york subway, ny subway, subway nyc, subway station, subway new york city, subway new york",
+     "page": "https://pixabay.com/videos/id-118868/",
+     "creator": "Sarowar2222",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "elevated subway",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5689
+    },
+    {
+     "id": "pxb-7260",
+     "provider": "pixabay",
+     "title": "new york city, nigh, brooklyn bridge, bridge, suspension bridge, city, buildings, downtown, manhattan, nyc, tourism, architecture",
+     "page": "https://pixabay.com/videos/id-7260/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "brooklyn",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4714
+    },
+    {
+     "id": "pxb-27057",
+     "provider": "pixabay",
+     "title": "ferris wheel, amusement park, night, illumination, colorful, rotation, light show, carnival, attraction, ride, neon, castle, tourism, entertainment, dark sky, festival, two, spectacle, architecture, m",
+     "page": "https://pixabay.com/videos/id-27057/",
+     "creator": "Engin_Akyurt",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "night ferry",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2753
+    },
+    {
+     "id": "pxb-220753",
+     "provider": "pixabay",
+     "title": "boat, ship, ocean, sea, mediterranean, moon, cruise, cruise ship, night, sail, dusk, clouds, sunset, sunrise, water, sailing ship, ferry, thunderstorm, vacations",
+     "page": "https://pixabay.com/videos/id-220753/",
+     "creator": "emoblack",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "night ferry",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4879
+    },
+    {
+     "id": "wm-d3d5507eeac1",
+     "provider": "wikimedia",
+     "title": "Kehlsteinhaus entrance tunnel, Berchtesgaden (2026-09-25).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Kehlsteinhaus_entrance_tunnel,_Berchtesgaden_(2026-09-25).webm",
+     "creator": "HistoryReviewerYT / Wikimedia Commons (CC BY 4.0)",
+     "licence": "CC BY 4.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0",
+     "used_at": "2026-12-08",
+     "motif": "tunnel",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5769
+    }
+   ]
   }
  ]
 }
