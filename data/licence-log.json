@@ -14602,6 +14602,152 @@
      "quality": 0.536
     }
    ]
+  },
+  {
+   "at": "2026-12-08T18:22:54+00:00",
+   "run_id": 48127105595,
+   "song": "carl e cool - sleepwell",
+   "sha256": "2c40c928bed423c2a50c698855925b135ea1e1554355d1ddc02bd9a5169ff47b",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Engin_Akyurt, Video by mostafa_meraji, Video by Coverr-Free-Footage, Video by dfbailey) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "pxb-365514",
+     "provider": "pixabay",
+     "title": "building, curtain, cinematic, dramatic, wind, wall, brick, structure, architectural, fabric, swing, fly, pessimistic, dark, mystic, concrete, unemployed, abandoned, atmosphere, stale, ruined, loneline",
+     "page": "https://pixabay.com/videos/id-365514/",
+     "creator": "Engin_Akyurt",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "sheer curtains",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.43
+    },
+    {
+     "id": "pxb-379087",
+     "provider": "pixabay",
+     "title": "piano, piano player, hand closeup, piano keys, music performance, instrumental rock, post rock, depressive rock, ambient rock, electric piano, piano technique, red lighting, blue lighting, moody light",
+     "page": "https://pixabay.com/videos/id-379087/",
+     "creator": "mostafa_meraji",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "electric piano",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6157
+    },
+    {
+     "id": "pxb-380213",
+     "provider": "pixabay",
+     "title": "keyboard, synthesizer, midi controller, drum pad, music production, rock music, post rock, progressive rock, depressive rock, instrumental rock, instrumental music, playing, musician, keyboard player,",
+     "page": "https://pixabay.com/videos/id-380213/",
+     "creator": "mostafa_meraji",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "patching synthesizer",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6575
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252714",
+     "provider": "europeana",
+     "title": "Vacantie in Nederland",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1252714?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-08",
+     "motif": "grammofoon",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2992
+    },
+    {
+     "id": "pxb-1003",
+     "provider": "pixabay",
+     "title": "subway, metro, train, station, platform, railway, transit, urban, underground, motion blur, black-and-white, monochrome, passing, transportation, public transport, bench, empty, city, travel, railcar",
+     "page": "https://pixabay.com/videos/id-1003/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "monochrome outfit",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3688
+    },
+    {
+     "id": "Dg3sdTadUY",
+     "provider": "coverr",
+     "title": "Filmmaker holding a gimbal",
+     "page": "https://coverr.co/videos/filmmaker-holding-a-gimbal-dg3sdtaduy",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "cardigan",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4428
+    },
+    {
+     "id": "pt-49d1a501-597d-4b5b-9ca6-a255b433044d",
+     "provider": "peertube",
+     "title": "AMERICA'S CUP RACE 1930  THOMAS LIPTON  NEWPORT, RHODE ISLAND  45924",
+     "page": "https://peertube.dngr.us/videos/watch/49d1a501-597d-4b5b-9ca6-a255b433044d",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-08",
+     "motif": "Newport",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4414
+    },
+    {
+     "id": "pxb-3755",
+     "provider": "pixabay",
+     "title": "american flag, united states, flag, flagpole, wind, waving, patriotism, freedom, independence day, national symbol, red, white, blue, star, stripe, sky, cloud, grass, meadow, countryside",
+     "page": "https://pixabay.com/videos/id-3755/",
+     "creator": "dfbailey",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "american flag",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.783
+    },
+    {
+     "id": "Bk5gczCIeT",
+     "provider": "coverr",
+     "title": "Women playing paddle ball on the beach",
+     "page": "https://coverr.co/videos/women-playing-paddle-ball-on-the-beach-bk5gczciet",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "woman tennis",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4595
+    }
+   ]
   }
  ]
 }
