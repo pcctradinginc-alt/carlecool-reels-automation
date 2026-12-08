@@ -122,6 +122,12 @@
    "variant": "B"
   },
   {
+   "issue": 241,
+   "verdict": "worse_than_previous",
+   "previous": 240,
+   "at": "2026-12-08T04:45:33+00:00"
+  },
+  {
    "issue": 242,
    "verdict": "worse_than_previous",
    "previous": 241,
