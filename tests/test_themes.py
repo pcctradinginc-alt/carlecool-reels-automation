@@ -5,7 +5,7 @@ from carlecool.video import Video
 
 def test_theme_words_are_searchable_and_in_style():
     for key, group in themes.THEMES.items():
-        assert 3 <= sum(not info.get("tracks") for info in group.values()) <= 19  # 6 Dec: master list themes (+ modern Hamptons, ranch, retro cowgirl); 7-8 Dec: cabin, seadream
+        assert 3 <= sum(not info.get("tracks") for info in group.values()) <= 20  # 8 Dec: yosemite without song binding; 6 Dec: master list themes (+ modern Hamptons, ranch, retro cowgirl); 7-8 Dec: cabin, seadream
         for name, info in group.items():
             assert len(info["words"]) >= 8 and info["lines"] and info["label"]
             for w in info["words"]:
@@ -214,7 +214,8 @@ def test_owner_feedback_1_dec_tennis_jogging_no_obesity():
 
 def test_donkey_scene_uses_its_own_search_and_roles(monkeypatch):
     monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana,night")
-    assert themes.for_track("2437525059") == ("lana", "yosemite")
+    monkeypatch.setattr(themes, "SONG_BINDING", True)  # off since 8 Dec; the data stays usable
+    assert themes.for_track("2437525059") == ("lana", "yosemite")  # via data/song-motifs.json
     assert themes.roles("lana", None, "yosemite") == ()
     info = themes.get("lana", None, "yosemite")
     assert "Yosemite" in info["prelinger_titles"]
@@ -226,6 +227,8 @@ def test_ep_song_motifs_resolve_to_production_themes(monkeypatch):
 
     monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana,night")
     plans = json.loads(themes.SONG_MOTIFS.read_text(encoding="utf-8"))
+    assert all(themes.for_track(t) is None for t in plans)  # owner, 8 Dec: song binding off
+    monkeypatch.setattr(themes, "SONG_BINDING", True)
     assert len(plans) == 10
     assert {plan["reference"] for plan in plans.values()} == {
         "Video Games", "Ride", "Young and Beautiful", "National Anthem",

@@ -226,7 +226,14 @@ def song_motif(track_id: str) -> dict | None:
     return None
 
 
+# Owner, 8 Dec: no song decides the theme any more (10 EP songs were bound to one theme
+# each, three of them to the thin 90s minimalism). Every song goes through the rotation.
+SONG_BINDING = False
+
+
 def for_track(track_id: str) -> tuple[str, str] | None:
+    if not SONG_BINDING:
+        return None
     plan = song_motif(track_id)
     if plan:
         return plan["director"], plan["theme"]
