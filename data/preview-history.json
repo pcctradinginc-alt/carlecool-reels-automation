@@ -3216,6 +3216,33 @@
       "hook_line": "pov: the summer you never really left",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-08T19:41:51+00:00",
+      "kind": "daily",
+      "run_id": 48141019877,
+      "track_id": "2437525038",
+      "video_ids": [
+        "nara-33588",
+        "pt-2d16990f-57b0-4ff8-ab83-783771640f47",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_686076",
+        "pxb-146516",
+        "nara-647290225",
+        "pxb-232702",
+        "pxb-77504",
+        "pxb-77624",
+        "pxb-173254",
+        "PHHyGtc7L7"
+      ],
+      "sha256": "9ffe3373c49739bca9d6196cc1d154cb647f75fbbaa6f9c72349b7efceb63c5b",
+      "style": "lana",
+      "theme": "ranch",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "emotion",
+      "hook_line": "a summer we keep replaying",
+      "excerpt": "start",
+      "length_bucket": "short"
     }
   ]
 }
