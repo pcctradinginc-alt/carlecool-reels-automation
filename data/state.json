@@ -4228,20 +4228,89 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/Dgs6E2JpEtL/"
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-08T21:20:31.607169+00:00",
+      "video_ids": [
+        "pxb-211313",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_669160",
+        "54fLNcRPbR",
+        "pxb-14037",
+        "nara-39085",
+        "pxb-258037",
+        "pxb-250395",
+        "pxb-117953",
+        "2ShBQXOjRg"
+      ],
+      "sha256": "21c358d008b2fba180ca04ec8761d6cd48d889b004f26bc1caad48e749a1edc5",
+      "approval_issue": 254,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b1874a3de2756f638cebead",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 2,
+        "bpm": 136.0,
+        "coherence": 0.4955,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.898,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "second",
+        "excerpt_start": 131.29,
+        "first_shot_s": 0.83,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "concrete, streetlights, nobody home",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-211313",
+        "opening_motif": "guitar strings",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": 2,
+          "score": 0.2475,
+          "slot": 4
+        },
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 9,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "stadium",
+        "trend_bucket": "trend",
+        "trend_id": "retro-youth-culture",
+        "trend_idea": "retro-youth-culture",
+        "trend_mode": "pair",
+        "trend_pair": "retro-youth-culture",
+        "trend_score": 71.2,
+        "trend_variant": "B",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "21c358d008b2fba180ca04ec8761d6cd48d889b004f26bc1caad48e749a1edc5",
-    "at": "2026-12-08T21:20:31.607169+00:00",
-    "issue_number": 254,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b1874a3de2756f638cebead",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
