@@ -15934,7 +15934,7 @@
   },
   "KGlm0yZAD1": {
    "added": "2026-12-03T22:36:06+00:00",
-   "checked_at": "2026-12-04T22:01:58+00:00",
+   "checked_at": "2026-12-08T18:12:46+00:00",
    "director": "night",
    "dna": {
     "blockiness": 0.964,
@@ -15984,14 +15984,15 @@
    },
    "height": 2160,
    "id": "KGlm0yZAD1",
-   "last_used": "2026-12-06T14:02:01+00:00",
+   "last_used": "2026-12-08T18:12:46+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/gloomy-city-at-night-kglm0yzad1",
    "query": "mansion night",
    "runs": [
     "47215718486",
-    "47433746943"
+    "47433746943",
+    "48126647321"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -39256,6 +39257,208 @@
    "theme": "studio",
    "title": "Taking off pink lipstick ",
    "width": 0
+  },
+  "pxb-250395": {
+   "added": "2026-12-08T18:11:59+00:00",
+   "checked_at": "2026-12-08T18:11:59+00:00",
+   "creator_name": "Kanenori",
+   "creator_url": "https://pixabay.com/videos/id-250395/",
+   "director": "night",
+   "dna": {
+    "blockiness": 1.127,
+    "camera_direction": -5.4,
+    "camera_motion": 0.0,
+    "contrast": 0.286,
+    "edge_in": {
+     "embedding": "NyjxL26rEaRyrLup4B0SKlAlEqICmmCosKZXqL8bUSVPqwEgMafxHaiU8CXppEwoNaijrgGoXJ+HqW4sLSbrIlynnizcKY+eEZfFIgsnDSEipfSobR9MJ8GrpaOmKWSo3izzqAIk1yufniYtLp2kmjYok6jIH5aq5a2FqC4jnhtGHKEgHqxvLTQiZ6jBqMScGSEFplKkGSmxLdku5iWGp6ElOaDtqUygzSBGp22mLioQIY2rYCEkqUUiyKmpIlwhKqFGJR4emCR3ImclRKo0KOcmNyd8HVSwVSO2Jpot9qFCmjSnziR7qaypoiwUJDosVydZrLemgKg7ps+cMqVoKMCjcyFMpkIoPqzEoM2q6Jn6JWOmZimPnjGm+SlZJXMnuK3KJmupb6sDJnSk+aVVGcg0EKLzqC4kmpHUqJwvThwzm4elLKYUocwtaixbncUiOazUJ3GqmSG8JV0keKk9LP2mN58wMQSqjBxLrf2dYCTtKbWosKgIp6Kpu6LZKZmpB6idp9ce4aU6rqioQSMDJGmspSFfEjWnAyjAHEwkhyxXnTato6evqysa8yWsh7+qz5T4pjKjWST5KwKl3SLgpamjW6dwIq8c6aOiJ6som6QmsB8k7yUwoVqsWCjDHu6r0qiDHHstHSqOKXQrSiDVLVMrcKkqMP+oe6a/qJmbfKYhFe0nFKiWJnChQyi8KHysUCJWJUip36bVLACowSzRpQkg/ibunaOLqyj+orIfuybzpT+oWqZ6KtegISWvJykq9Stjpc2lXp0THr4U3wyNJUiiPSLrJaYiip8yq/yhlCXKql2iDKzQtFKlVqLqpwUoGyV2KholbqQPp3WooKZyJAoYfyWUKE+wE63NKFCsbydpqI4lDCbYo8khLyYBKomnRiK6qNogXCNtrFMpxCn2lxGsHKHAISqliLCirL4oShrWpaEjFKhTIDIkGSvrqIkiuiBjLziko6WUoWuoYBjMIXmoip3wEQGolyqJISqoiiuDqfilIqKBll+n4igPJGmpBCVpMJqkr5winugpUKBtl8cknCwLozimNqVaJbCmoalqnDUgqCI/KhEpfB6cJu8kBKjcp2gnti1gqxMtYhZFommi+KNPJh8lgqk6oQcpr6I4qEkkJpVUnCClsKo3KoOmTaBepccsDKbBBQYcxpnqKDQkFSERKUspLShbpuenYZSPLMUgXyS2IOmdtieqKgcpf6jUpLcZ/CbHIhSchScNKM2lICETqculzSYMqdSpsCsXo4ko1qvrpNAnCajMJyEniaWNJV2ho6yOLCeivJxCp6SpCqcBpMAlk6qqLL0ffCoEGmwqZhxcoQIq4yS6KBolRpoJoEuh2SlkLAKMlyYXHg==",
+     "lab": [
+      9.76,
+      -1.62,
+      1.29
+     ],
+     "luma": 0.09909527748823166
+    },
+    "edge_out": {
+     "embedding": "ZyRqMBKpw6JSqcGomRzVKpAleZuWHaCjnaIXpcGgpSUbqjoPCaREmH+nLCPMpPIm4qUsrnWoBRf3pUkslSeTJCwbJixMK8kkhJnZpZon9yB3qHio2CTNIYKpSKb0JjClwi1+qUCjpyg9lKcrJJ5QIUsoxaakI5aqFq5dpOmZDaGBGqwi3KsvLYyjX6fqqLyhSycsoeyghShGLJsusiR0qU4obp0jqV0lv5fHpGej6SZZIE2tTCFjpzWfJaS1HD6kYSDjJfwiOyboG+YkZqd2Jr8oQih6oYOwsR0rJuMtuKU7oCmjfShrqEmnmCwUIXwqtShYrESmvqQXptUlXaVUKIahXh/LpX0le6rfkUyp0R6wJaam8yhIob+nrif0IdQoDaxOK8qrOarUI3KlC6c4Ji810KZlIUwlQ52cn/4sNhmxHRaml6WxqDQuHyzHG6cf3K0QHGOo9YsLKLkkEamGKj+loaGnMAGseZ1nrIKm7CVVKuqrSaibFY6oTKGOKaeoIag4qTYbpqWlriWrtiW/ILir4aKeHiqoeiipoMgdHyv5oZatV6MqrGck6idiJQ2qxSUUqZylOyZvLDykQyWQp3+fsqNRKMmdWJ+0JHYobZ1SsAImCiFPoyeswygzpfyqy6yMICIq9CeeKf4pNyhsLjIsTKzeLu6lPKjoqBsgganrooonY6naHlWhgSldHFisTpn5kZGkH6fJLY2nWiuco1YZHSdoooog/iFupDeiMyDoqMmlXKn4K5gVuyPMJW4oNyvaoxGe9qR3l6QfoSEhJZsZSSTNJ4gd56MprUOmtCT9qhqnP6o4tcqiSp/YoMUkuSSuK04GCKIKpKqmlJ4knsIkxSC+KdWwkay1JeSs2SaVqsMhkyT/psImQRu7K5ik8ZqTqRogDSUKrKkpLijDodGpsqDOJO2lza/Vq9csQqKiodAlpauEGasnvSx+qP4feYrgLg6jqaHxp3Okk6WVHHGqw5xoHWifMSsOoyep5ylvrAWo8KRcGlyq9SxpHAyn+CA4L1gea6QjHYIsLKEipI0m0iq7mzehlaivK5Ojwaf1H9+bGyXBKsIohRlsJKYj+ajso4onSS18qo0qhKN4o0idAKjaKWMpnqZBoOkqZaH+ER4jaiC0I00VBqxkKlisfZbCqNcs7qQRJm4jE5tzIwsgF6GHJYEmsCjVm+en3ZieLJIbVymPI94hvyhZJT4k/qmTnj0f5CjZIFCh1RydJeOoPBoVqFup4SGZphaoMy12pLskA6zap3gjL6mLK6QgqKcJJE2lwKxwK1+kSSM4pmGoIaropIUkSqiJLOwenCkcqPgpvZ4NJBYmMibJIoUmOh79pfymoCpdK0ChXyTPpA==",
+     "lab": [
+      9.79,
+      -1.6,
+      1.36
+     ],
+     "luma": 0.0991850420832634
+    },
+    "embedding": "CCfrLmasf6Z3q1ColyUdKcgoc6AYnSelxqdjqLKcKShTrDcgaagDH4OhtibdnFMnYqgbr0un2RnhqWUr5iNkHEakwizIKiAfj5UEHNkoappxphioWR1XJsyrhqLmKJOmYS3RqWcdEisPoeAsIqFQIFkoPKjJInqoca0QqBIifZ4lIr8hiKy9LIwfeam4qB0djSXSo4uiTiQvLWEvDyQHqBIo2aHtqRiXAR7npTSk2ShEHtyrMCF9p1EkqqeQIWIkKKPyIi4eXiQ9I34lk6lSJnYn3iZgIcGvRh8gKD4tyqRwoAKnDyUzqKqpAizGItQsfSWQrHajQ6YvqFUbKqTzKLmk6CONprMo4KuknySrSgaqJOWlSyqoncKjoCmZJgEmzKzeKeup5apfJuKgAKhtIwM1k6WuqG0itZ4NqUMuC5yhFQeng6Z5pCIu9CzKn9wmrqyUKESqdyCWIiYodaoKLOCkgaGwMf+pChaarC2k+CbNKjKpTKcWpvuolqZQKbuqRaVOqJIeoqYsrh2piCNRJEqseCIrnDSniyjsIfEepiw7ofOs7aX5qxCZNSVnH5WpkSBvpiCl6yRkLHyn/ySfozSgiqZBIu6dT6DgI3EoJJ2ar8Qf1yX1onGskClHmISrzqp2JwEt7SjxKBYqGSRNLkUrMKgcL6OoaaW2qIcRyackH68lDKsKKAMVLCmdJomsXh+cHnOo/aWnLFGn/Sydp6gixyVLjvmSNCfDpCAeDygQqDCnJKbDKV6h0iVBJa8oXCtzpsGkRZvqHtYjOyBBIr6URB1cJC0hVBxkrMWiryjbqlqlSqsKtcSlXKNXo/InnicRKiAgbKRkplGnQKXKH2kbgSRzKSuw2Kz9KNSsrCgDqpIjMyXqpZslKB5MKjSp9x5/qB8gkCCfrAgpKyloEWeqGgklI7Kni7CRrDQpqaIIoG0hzqkxIjAkiCsIqYkidSQsL1ykKKYypCWoDZvmHXWoj5wSlF+lvysKIDaobSxuqyim0qGeoMeo0Sr+IE2plyc2MKCk6JETFicqLRpQn08mPix9pqaigqgzKK+mzKhNHBiJ6CUHKTEpOiNNJpEgQKjRpR8o4y1Bq7UsPB2EpNeixqbzKDEn36gCGkUonKWEpMcjDh2IHX+k1alvKjWqlp/upXUsqaS9nqKSDqKEJ/gmuB2JKNMnhii9pQWlRY3zLLwhlSV9HNiTqCgyKUIpOqmUpemYHChNIm2jLChEJzioRyDZqKiloyUBp0eoYCxPobwoI6tLp6Am2agOKEcm+aUlJ6ehyqxLLJuiC5QDpbaqnqc/o5MmwqvaLNsjmCkroXEpEBivnDQpSyZZJ9EnyJjjoruhPykHLN0ZRCWPoA==",
+    "hdr": false,
+    "height": 2560,
+    "lab": [
+     9.75,
+     -1.61,
+     1.35
+    ],
+    "luma": 0.0989,
+    "motion": 0.5265,
+    "noise": 8.426,
+    "quality": 0.5484,
+    "ref_score": 0.3957,
+    "samples": 24,
+    "sharpness": 1619.6811,
+    "shot_size": "medium",
+    "subject_motion": 0.11,
+    "subject_x": 0.482,
+    "subject_y": 0.735,
+    "version": 2,
+    "warmth": 1.03,
+    "width": 1440
+   },
+   "height": 2560,
+   "id": "pxb-250395",
+   "last_used": "2026-12-08T18:11:59+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-250395/",
+   "query": "mansion night",
+   "runs": [
+    "48126647321"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "theme": "gilded",
+   "title": "building, castle, japanese castle, osaka castle, crescent moon, night view",
+   "width": 1440
+  },
+  "pxb-3261": {
+   "added": "2026-12-08T18:12:15+00:00",
+   "checked_at": "2026-12-08T18:12:15+00:00",
+   "creator_name": "chrisjmit",
+   "creator_url": "https://pixabay.com/videos/id-3261/",
+   "director": "night",
+   "dna": {
+    "blockiness": 0.886,
+    "camera_direction": 60.7,
+    "camera_motion": 0.509,
+    "contrast": 0.9553,
+    "edge_in": {
+     "embedding": "sCFuIdGkaCqtIREhFg47JOqkvSxBKVYMBh4hmjCgzJ74JwAgriHHJGCes6dZpUmlYyo2qCWnAytbLMUdxad4KGKmzyqjHdifpqMSrCsocazeKbeZLallKg0rfKiwKgqZmyJtGREp1xuMJGgog6XZLTKppBoJHVSk162crmIctKmPqMMlsyWIqTUiZCEcrEEgfyTcocii3Ss1KQkolaFKI4UksyRoJbikP59gHEAm3pAxKnQocKSbJTygpySVIYSXxZN1n9WlfCioKWUmOSVJpSihpyYYpoqsaqzrHPOlfCW0JjOeL6tOoMegPSSXJWQlX6capEIkeahDq46pfJ7hnL+nkKFWpEcgcaNEKIcpGi1Fo6ehNaDcpPMaDKl0qY6g9ip1qk+j26+anlKZN6d0qH81WqISoLUfDahxlX4qQyILrbcngyQRrFEaRS4AIFkmZ6v0JRisaySZqFalc6pZLrWkGSNbM4+Rp6fCKfEhsirMoLOc7pU0qrskciklJDkcJRzRqCamTKWnHMSj2yS6oqQlJiusJNakNJmDJyWoJiSFpFihzCeCpnSqESwNqDOnBajSqpgrOCg7JdOj1J/epfoaQKVaFhEp1xInp0UkrKdprhOlUg2HplcmxSD1HtUaqimUr0whE6pWKa8g6qS+oQQm25sSJJWdaCQcrHCoaqUtJvwhDLEGKcca26bvpv8araTdJxQtLaNVK+yYyiE2Hw4p6SZtpbYgh6I8qIchfayqI2sl0ylzrGYZ5icaJFiiwJlXKV2pyCeuJfmiEyjRINem3xoDKswi9SpUpamojCU0rQikOjCEtTyfiCXJJ/Go9qnmo12nmKKvnVikRJ2koSSimyiVqPkpwSiSGhEllKsRqgicvyg8nIqlQqLyqLsWKqp9o0Qg3pgeo/wmVirEKUMn+aqRJT6kpqzzlaOtbyCapT8XtK65KOQhIKXBqY6jcSpKJrolDxvsJgggBqcHnVusBCVhJEKo8KvxBQym+qJ1J4AiJCrRKG2ptCJspEejsaXOKUmoyid+Jqan1akiqv4roqIGryksNx90mbInhSFqpWim9CmJo08hFyhrKBgg/x44k9wl+il6rQWeeClGH76jih+gKoIpZKc4K82mbJxSKvalLiJPrP4mNKdxJv4joZj9oc6oLCaFF5CLUiRTIVgojyrdqlCjeKI8qgioUqv7q62ov5memlCXMqExqQWbjic0KtkjBprOnJgg9qB1kGQkdKaPJzYjbCeZIvSmz6mHJ34eYqZWsHgksZqpkoyUhyOTqDSpxCo0Kr0nPBULpS2pBSj3LqAoyiViKI8p8zCvqQCqFapAJqwtzqLRnKKu1Kq8pgym5qgxnIoqLKbxqQ==",
+     "lab": [
+      39.24,
+      1.24,
+      0.58
+     ],
+     "luma": 0.37890467047691345
+    },
+    "edge_out": {
+     "embedding": "5iUAJa0ieSXfKGubhiXgoz+mNyxAK1skTyZyn8CiK6myKjKZqpplIhOoEKCvpN2f0Cg8qwmnziVpLbwcaiF2JVyqwCwIB7Qhdp+ZrTYmGKl1KmIeTqeTKYIrr6aeLMujf6c1pLQm/Sa1IusnY6sSLqCpDSSnoFykAqw/rpSf7qZ5qbYmWiHqqUofHB8yrBOhASi0n0MSMysOKm0m36b4IUYhySKzIwmokp/4IZSkTiBPLF0nSaGqJjomnygGndYinySpIKGqURcUKVYqvSn2pu8dCSmeo52ps6y3Jbyqrx5cJtymaqmZFGaofimxnNMoN6jHoUAhwacHrKieiqB/o1+qbQV1FzQh7KfeKL0rbCw9n7SZOaaBnAsih6r3qS8lnRHXqIemMbCZot0eCqNAqOg13Ragni0g2KTenREqMiaWqsQmCJOfrBYmUiwBmiMoKKrsHrasEyXGEF6lnqi8Lben1iOzMuoc26gmJVihKCkVGbAhKBVupXUmUStWH8mlHKcPqQ6lyqeQJk8aT5rPpc4mjCuYKP6pvqM7KnmpMyYwoJQg9iEEHhGq/ykLqH6jiKKEq7orcCh+HZsigh5/ppWd1KZAJzUpjqE/qSMiw6KortqlriNJqTAg1CGTIAmdByldsOseGakjKv8IF6irKBUkwpEBJeqhNiMzrBCqO6AEJ7YgsrBMoVaaC6iipuEpf6S4JcsrB5s/KreSSiIEmQgpKCRooAqgQKJSp+ud+6xylIQlJyosqg6fIykAInUVdBi1KXioTCUwIEyhbyjGIIiqUiUTKeElwSJglcmoiBVCqWGoHC7ttUGlQyoVKKygLKg5pJWiZqRdIJukmqEII9Alzyj2oBUljynqpGWcqqu6qcKhqiu1orKoO6TIqKufKKovovQg9KFcpvMlPCoFKO0oZqb3JEknqSBoKMmrPhsqmr0PZK//KBGhqKcmqOuosSguIg0lpRxxJ0oo/aB8qCisxCXFJUCg36hCpl2c1Z9HKD0nGyvnJUaoJSbDoWuJTqa1KfyobSynJUSoJqTDpnUqEqldsEErGiiVJ5AqvSTuFiClKysoo8iiICgTIBAowJqTHvsnfil+qYqkIx08He2eAqQKKzMlTqmmJ4CpHCXAJuGk/CRcrsAo3aUAKpUpgp9tpJaj6CT4pLYceyFgpEkoECsZpvsmLaBjpqCqNagjqTqpdJUopeign6BSouymGClDKF8olKHeH8kkLhzToZ8l5aR0JaUiGaClJvOkaahmJv4mOakcsUQjs5mwJgecKSjWqi2ozil5KnEk1KT1ot2mkSo8KAgqxSlcJkwjdjB5qYKnGKYnJ5oqKqXop5itgKsmoymo/6HJnr8rn6K4qA==",
+     "lab": [
+      40.53,
+      1.42,
+      1.92
+     ],
+     "luma": 0.3909597396850586
+    },
+    "embedding": "kR3AKAyhOym/JLcePCK/G1qlgCzIKe8hJiPooFKlqaZqKZCQQhbHJCOlJ6UKpFyl4ylprAioFimeLHgYYaF0J/WomSt7HxIZ3KIPrUAoLaqxKbagI6n9KWcsf6aIK7aiyRADnLsn7iVdID0pnqk2LgapAR/mD5ijaa2FrjqWDKhdqZklSyTkpt8i2CFMrPEddCYHGV2eTyunKPEmT6NBJMYksSM1JHGmfZzXIt8cvhakKhMoSqK5JygViSW5GQ4d1CDFnpaoIiYPKesozChCp8SegCixpiOs36tiIYuociBcJauk06lbmRilrCa+I08nf6h9oG0jM6jBqnyoA6EAou6poJzmnnojXqWnKCErPi0anSKaIaIRpD8j8agAqqIY6yiRqrClHLBqoHKMkqQSqe01XqDMoBshAaUDldsqtSSxrEsoDyI1rFoiMS0olKco0qsOJNCsSCXupISm/Kl6LRmnnSacMhKPAKZ8KZcKXCn2n+ULPJxyqdsnASrAIYCd36J5qH2mL6bUINiZ0yADpNImfStKJoWoOaEGKVKnBCcqpGIY3iYxpHqqEyqbpwqmjKXvqgEryyieHkqe3KAApi2WmaXiIhEpS57CpwYmuqP9rVSlNwzpqE0kch9TIKUccycKsCMg/6gBKfocJKZXIIInQB/qJ8SfWCNMrB2pDZ5zJmscCrFeJV8gw6b6pJYl7qANJussf59xKlGYFSTqGfcoLyaNoUAaDaTjpqAZFa5tIrokyymeqpChyijNJECjGB7QKTGqlyUYJO6gICdEIaOp0SR6KZ4k+Cj6nyGpUSMCrM2mNC/xtUGk0ShFKCCk9Kh/o+um7aGCmfuk6KAWldQfhCh7pH0oeSg0o48cE6oiqdmgOyobpKyl7qAoqYUQV6r8m+8gypR8pvInISpMKV0pOqmJJBKVU6qqJpKtDR5NnreOZK8XKnwfsKdLqT2mtynRJOUihp1HJkAjdaQQpP6rBSj/Ismk+6kFnm+i1aAyKXUjuSmDJlCoXCSxpAGd86Q7K9GoviqvJY+meqjDqI8qUKVZr3AsryAfJPYoHyQHpLGmZSrio/QUZigJJi4i5RwvHign2SnsrFWfviM/HX6eaxtWK44nkKi3KFKpORylKHWlGyP6rH8nVaeeJiUj0qBFouCoQCZOpJ0XaCRrmoIp3yrcqqEgJ6HLqKSp2KnKq96oHiPdkpkUbJ0MqNigbihWKXomIaDxnJ4gXJmAoIMleKgGJrAkOSH/JaaoT6m3JrYkf6b0sF4kGaCOHG0ZjyX5qPSoAymQKi0obqCzoMSmoijFLHIo1yUdJh0o/DBQqWOovKeDJNcsaKEHpAuuk6pppDKo5qN4n7EqMqKiqQ==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     39.5,
+     1.42,
+     1.38
+    ],
+    "luma": 0.3816,
+    "motion": 9.3442,
+    "noise": 10.849,
+    "quality": 0.5473,
+    "ref_score": 0.4069,
+    "samples": 13,
+    "sharpness": 2151.1897,
+    "shot_size": "medium",
+    "subject_motion": 0.485,
+    "subject_x": 0.475,
+    "subject_y": 0.384,
+    "version": 2,
+    "warmth": 1.1,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-3261",
+   "last_used": "2026-12-08T18:12:15+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-3261/",
+   "query": "champagne glasses",
+   "runs": [
+    "48126647321"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "theme": "gilded",
+   "title": "champagne, sparkling wine, champagne flute, wineglass, bubble, condensation, drink, beverage, restaurant, cafe, dining, table, window, interior, close-up, celebration, luxury, sunlight, person, glassw",
+   "width": 1280
+  },
+  "qyN4t16l9K": {
+   "added": "2026-12-08T18:12:59+00:00",
+   "checked_at": "2026-12-08T18:12:59+00:00",
+   "director": "night",
+   "dna": {
+    "blockiness": 1.106,
+    "camera_direction": -86.9,
+    "camera_motion": 0.003,
+    "contrast": 0.8687,
+    "edge_in": {
+     "embedding": "f6ndKjEm8yaTrIyn9CbtnrkX0qtzleIcsCZZp1ypI6fmqmmmwiGxKsUlMaxnqe0gy6hJrKEiQ5gAlScp36p2H5isAS/qHwoo46U6pyIm0ClErWeofyFjI7ynb6pBKb4MTh8WnGcmzSa5Jk4os6diKb6kdqB/m8wqs7BZJJuk9ag4pP2eWKfaJ4ElVZnKp7Geji2RrFQndy6iMFskD6QxqBMop5h1ovgqcxZwpUErKqVHKo6o06O1JTefWJmiqqorAqj9IhejZydkK78kIaYYoOst8SgLIuUnU6hvpG+ocCFrJVmgxRimKqErryhDImosg6lmrEotRStVJWyc5igJKskd/ivJqYWosabPoSsljyIKIbIZpiVRJ0yiTh3MJxSmpKQNKXWmRaQFG0iuZBlgKwE1yCBqqLsiQidTJsEnTym9Jgkgcp0elY0cMy4wK54bKp6rpnEh4Cf6IlonX6kIr3mnviJWLREUaqlzme2kOSlBqz6pRSiMpBWemaEgHrel26fvkVkjJiG5qAukoKqYKVQpJSkzpUmo9CLDKNEsgiV/pTWiSqTnqd+kgRIbJ72crh2Fq8yoHCDAozAhmSFXIIWmPJ/cK64li6azpS4tpJ18pOWZuC0UpiaspSFBJiOh3ClzJh8osapiIhIWrSg9K80pDSJhpjAn56TJp0umfaFXIfadW62zIL6kDaGvK9+pEagQqS+dhiS6K9mrWyG0qGwpVxROo2cokSJJqmGmMimqIYSn+ic6pbwdUKxEpcCm2R+QpIKq6qsrKP4fJKZtIWCogavGKEOgzrC2KwiYDirHqXOmpq8EtXYb2yeBJ7KsZSPhIPElZqVwpdajb55tFEYoopeKK9ut7a+xpMmoE6bYoySiLyakqaqqARMlKbQniawmpB+V7SV9p92jIZ77oeqm5qhiKGYoJSr8JhQnFSbAHBciN52wJbkhmCYQFqcotihRJxUgdql8JwOrxCnHJgKUWiyzKNwkgyAWJV+lqC5FohwthCb/o6QlkSp5I5gkeajqL4ygZyRKpaikvigVqLqn5SSXqmksxKdLnx+oVB/SJ6up4SUZoHGkY6knoscgI6QaJn0ccSdRrqAkkiILqicmD6tKK5iccCS3IiImUKpvqe8Vk6ULqKqngCV4KJqvSCrxquwh+6pNrCAte6mTKc0pzKAWLHuiRyk1qqopoJOGrb+kEC8GrK2lMqZKJOyUnyzGpJ4FZCbglfwqSSiwK8kR5iEcqrMkVqk9pVqE8aKpqoMm9x5oq10qjicqJmqmgia7JmqqgRxgLZ4c8agKqdiZi54/K9KcParzKayoCxi/nlYgMx6KIeYl+BuVJgOmgattpT+o0iBpIroj+qPFqg==",
+     "lab": [
+      47.4,
+      -7.01,
+      4.39
+     ],
+     "luma": 0.4576866030693054
+    },
+    "edge_out": {
+     "embedding": "X6gfKx0pTSS5rEmi6iTrpMilW6r8GKMfhyV+o1CrK6j3q8KoHiIbKvElxazSqC0h5KeurG0iCqWyHokq7alWHSys7y6cIQgo6KWhoQQlpin7raqnrRsdJEipRKsUJPUepB/EnKslHSflJxYooadlJqSfppkbo2YrurFqJ6KjBKhAA12cWqkLJkMkMCFMqAAgPy3sqk0nfyw/MFYiXZwPpLYm1p5lpjspdCIZpWsreqYRKfyo26X/Ifif+B61qqMqgaG9JHIb1CgrKKcnN6aspqEulikSH44nc6iSoRunNyJiJpmd0iO8LXYsWSjmGTEpMKqBqiAtuCrvGwIYWCd3KbUgzyzyqYWoLqMooxQkfB5qIg0Y+CPOIMieVZg2KyWko6edKh6ieJShoNutoR08Keg02B32pyMkJyjiIzEmLioYKXIZl4mCo1AkSCqIKQEjyp5Rp2wg0SVwJQsoxausr0Go7yRALf2hw6fQoqylECnVrBKpKyE/pneVlZsYIFSmwqgmo/kgQiQMq+uhU6taKqss4yVup2qqAx+wKDotjiespLOkfqLqqWCkPR5YJlmd5SHOqpOo8CUGnWkhxCXaI12m4qP/KqwkSaX9pr0sg5tNqFYgxC4KpE6sbR1KKJaiCyofKDsnyKzMIHaQ2yX3KIspIhospdcoG5xMqNyinyAXI0OmXaw0Ifek3KDPKouqmKYgqKMbjCTbK0mpaySSqaYp8KFCpQ4h9B6pqFOnjCVKIMSmvighpmIkHavVouKmlJmMqAeoL6yjJ3sm8KhLJcCpWqsKKcGi8a+XKxsdFym3pTumZ7DotD4NGiiUJd+qGyK6H+Ioap80qgWm8x7toSYjVJwYK9atd7DtpT+mFKY3pWWkgSAOpx+pP6UnKhwpFqvzoxoWEiY9qMGh+qH7kjSquKWNJx4kOizjJbMpqB0QD64kTiSbJn0fpCfjnqcmGSV6Gjgf8KZ1JHqsDymrI+kl5iphJrEephhmJGWkkS38pRYubCiZqHGa8ymzIBYh7ac+MIOjLSSfpJmm3yj1p3ahfSXLqb8spKSFpUOp8hmBKAuqUSVWpBOmZqqygVMgcJ8RKVmf7iiJrcwmhCM2qCYlaKuQLPydfSh1mnYno6hKqNseEaTOqOyoaigVKeKvACl/q1IoxajarGUs5KeyKAIpYaR6KtClCSjqqIkqeaQmrT6dWC4mrOikZ6RvJMoomSxlnSOfZSIoklorvijFKdIkAiMSqkcl/6jWpgAa5qTmqUgkCqQzrbApMymhJzaojCmSHdyo+ZSLLe8hf6Yeqp6jl5lnLhcbUqwAK66oaCLgpDwhEyK9Ik8leYC5KAimg6sdpEyo3CHEGTko3Z54qg==",
+     "lab": [
+      43.98,
+      -1.32,
+      6.15
+     ],
+     "luma": 0.4350299835205078
+    },
+    "embedding": "vahTK6onXSWgrASmzCXtoN2hBau1Fmsg3CbjpWWqV6e0q8WniCGBKjsleKwtqUUfOaiirBIjt6JWHykq9KpEHV6sQC/uITwnPKZ3pKQm+imzrbuo5RxZJFeoEaubJukbnyDznNolkyfFJ2YoXaiyKF6kN5ycocEqbbHBJTeiMahqoEuc5ag7J2wkuhmPp0waYC0LrBAnrC12ML0kUKErphwowZZupHUqjyDTpCIruab7KQ2pfaUOJX6gHgtmqvkql6Y9I0udZSgnKqAlF6aGpE4uNCloIpYmEKhSo76nUSKQJeSgEyB7LAwswSgmHSkrsKnoq1AtJytgIvGYNihSKqoeVywSqlyohqWvoSYkih9WIiYZBiTGJBmgKIKiKbikAaZXKaCl1qCKlP6tXBuxKvo0kR+tp9ciiChaJT0ouikKKGcX0JYZmqwh1yxVKkYhKpPTpnIivSb7JLonlqpQr7in2SQjLa2d06gAn82lsymxq0CpHSeXpCyX55zzHvimBaigneIhrSInqqWjDqsIKt4qgScip/io+SBSKAottSbMpJqjEKQaqu6k3BrYJ2KgNx8bqzapgCHloKogJySdIS2no6NYK2kkRqaIpbgsNZtNp6OZMy5XpWWsUxxAJxik7ylbKLMnjas/IScV/ybMKWspVRxSpZMoraKPp72k7p5lI5qjF60VI7ak2J4kK3WqxKeoqH8BjyQyK3GreyJWqbMpAZvBpBklpB0QqQum3SdwIQqoxSjvpPcg8auXpMKlnRmnpnepA6zTJ4MkDKgkJCWpS6u/KIihVbCLK1aTuimtqEynJLD8tN4bOSioJbOrAiIKImwmPqInqPqk/xtOoIImIJrGK6KtVrA/pVGoFqZfpBeiyiTgqOap5qCmKaooCayWpDIK+SZjqPmhJp43nRSpJqgyKNomFypXJv8o8SOvgb8jGx14JUQh0CbFmLUn7SZkI3kiTqhVJfir/inCJfoh4yuPJ8kioh7tJO2kCi4XpaUthyfipukhTSocITMiJKgEMMCgHiRWpoClvChMqGulHyUUqpgsTaagoSupzxxKKPapWibbo8Glbao2nwsfr6EoKM6WQijfrRAmjyJYqeUl36oBLD6fAyfdHjUo2Kk9qZYXJKV1qIqocif3KBCwtSm0qxImO6qKrAUto6ggKT0pWKNnK6qjCymuqQUq6556rfCivy7bq9CmMabxJKgkjSw8o5aNziQ0lkErkCjoKtEhdSJJqjAkRqk2p1AZSaPjqZIl1Z6prDcqmiiTJqemjShaJNKphJd4LSMgS6h9qZ+gGp4FLbcX/6o9K76odCFroqAg6yD4IvAjXxjfJ5mlRqtWpbinsiIGIjolaKKwqg==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     45.98,
+     -4.36,
+     6.58
+    ],
+    "luma": 0.4489,
+    "motion": 2.1745,
+    "noise": 7.278,
+    "quality": 0.6105,
+    "ref_score": 0.5029,
+    "samples": 15,
+    "sharpness": 1043.6077,
+    "shot_size": "wide",
+    "subject_motion": 0.097,
+    "subject_x": 0.515,
+    "subject_y": 0.576,
+    "version": 2,
+    "warmth": 5.71,
+    "width": 1920
+   },
+   "height": 1080,
+   "id": "qyN4t16l9K",
+   "last_used": "2026-12-08T18:12:59+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/timelapse-of-manhattan-at-sunset-qyn4t16l9k",
+   "query": "rooftop sunset",
+   "runs": [
+    "48126647321"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "theme": "gilded",
+   "title": "Timelapse of Manhattan at sunset ",
+   "width": 1920
   }
  }
 }
