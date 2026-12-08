@@ -15407,6 +15407,122 @@
      "quality": 0.5241
     }
    ]
+  },
+  {
+   "at": "2026-12-08T21:47:06+00:00",
+   "run_id": 48159812669,
+   "song": "carl e cool - get there",
+   "sha256": "6b9a5c94fbdd3469ff68e3349b3fae48823b17a7246e47fa67416acf9df655fb",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by run2cross, Video by adege, Video by Kanenori, Video by jcax2, Video by Trek_Jason) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_669160",
+     "provider": "europeana",
+     "title": "Autogiro plane lands at the stadium Autogiro vliegtuig landt in het stadion Weeknummer 34-41",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_669160?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-08",
+     "motif": "stadium",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3922
+    },
+    {
+     "id": "pxb-14037",
+     "provider": "pixabay",
+     "title": "subway, seoul, tunnel, travel, drive, time-lapse, timelapse",
+     "page": "https://pixabay.com/videos/id-14037/",
+     "creator": "run2cross",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "elevated subway",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4622
+    },
+    {
+     "id": "pxb-242060",
+     "provider": "pixabay",
+     "title": "night sky, starry sky, fogging, fog, night shot, ratzeburg, nature",
+     "page": "https://pixabay.com/videos/id-242060/",
+     "creator": "adege",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "night fog",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6478
+    },
+    {
+     "id": "pxb-250395",
+     "provider": "pixabay",
+     "title": "building, castle, japanese castle, osaka castle, crescent moon, night view",
+     "page": "https://pixabay.com/videos/id-250395/",
+     "creator": "Kanenori",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "looking through glass night",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3117
+    },
+    {
+     "id": "pxb-1343",
+     "provider": "pixabay",
+     "title": "indoor swimming pool, water, lane, lane divider, swimming, aquatic sport, competition, training, empty, indoor, bleacher, grandstand, pennant, arched roof, reflection, blue, red, symmetry, wide-angle,",
+     "page": "https://pixabay.com/videos/id-1343/",
+     "creator": "jcax2",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "bleachers",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.507
+    },
+    {
+     "id": "pxb-133206",
+     "provider": "pixabay",
+     "title": "baseball, field, stadium, bleachers, sports",
+     "page": "https://pixabay.com/videos/id-133206/",
+     "creator": "Trek_Jason",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "bleachers",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6273
+    },
+    {
+     "id": "2ShBQXOjRg",
+     "provider": "coverr",
+     "title": "Woman enjoying a picnic",
+     "page": "https://coverr.co/videos/woman-enjoying-a-picnic-2shbqxojrg",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "woman basketball",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5241
+    }
+   ]
   }
  ]
 }
