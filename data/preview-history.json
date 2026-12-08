@@ -3104,6 +3104,38 @@
       "hook_line": "postcards we never sent",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-08T12:58:05+00:00",
+      "kind": "daily",
+      "run_id": 48060727680,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pl-WathenCo48",
+        "pxb-1366",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_786977",
+        "pxb-37471",
+        "pxb-214801",
+        "pxb-223461",
+        "1wQLhFj34D",
+        "pxb-157990",
+        "pxb-153914",
+        "vnKBzKerEb",
+        "pxb-216102",
+        "pxb-217028",
+        "pxb-182187",
+        "pxb-214768",
+        "tPeZVFE5bc"
+      ],
+      "sha256": "c313a24e6a70fce38b7075b9f836dfd8667b88209506420d4ea877af3ae1ba1b",
+      "style": "lana",
+      "theme": "seadream",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "emotion",
+      "hook_line": "we didn't know it was the best part",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
