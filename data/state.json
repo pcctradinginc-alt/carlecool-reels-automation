@@ -3890,21 +3890,92 @@
         "trend_mode": "shadow",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525044",
+      "at": "2026-12-08T06:31:56.564368+00:00",
+      "video_ids": [
+        "pxb-378925",
+        "pxb-233621",
+        "pxb-20459",
+        "pxb-233620",
+        "pxb-201308",
+        "nara-11761",
+        "2X5YtVApPD",
+        "pxb-59483",
+        "nkgpzw9r7A",
+        "0h7T5X5vxa"
+      ],
+      "sha256": "6b1bd64ed5f85801f6f244578d69048bbecc3a1e53d3a722f4d869341f13e675",
+      "approval_issue": 244,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b17a46518a7c7c95e14bc21",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 99.4,
+        "coherence": 0.4687,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.887,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "hook",
+        "excerpt_start": 152.07,
+        "first_shot_s": 1.21,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_batch": "47987516763",
+        "hook_line": "",
+        "hook_mode": "test",
+        "hook_strategy": "motion",
+        "human_moment": null,
+        "length_bucket": "short",
+        "length_s": 19.32,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-59483",
+        "opening_motif": "summer porch",
+        "opening_source": "pixabay",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "friends",
+          "woman"
+        ],
+        "scenes": 8,
+        "song_motif": "National Anthem",
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": false,
+        "theme": "dynasty",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "shadow",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DgrXhdtuAzh/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525044",
-    "sha256": "6b1bd64ed5f85801f6f244578d69048bbecc3a1e53d3a722f4d869341f13e675",
-    "at": "2026-12-08T06:31:56.564368+00:00",
-    "issue_number": 244,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b17a46518a7c7c95e14bc21",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
