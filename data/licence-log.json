@@ -14939,6 +14939,167 @@
      "quality": 0.4824
     }
    ]
+  },
+  {
+   "at": "2026-12-08T19:41:53+00:00",
+   "run_id": 48141019877,
+   "song": "carl e cool - voco babie",
+   "sha256": "9ffe3373c49739bca9d6196cc1d154cb647f75fbbaa6f9c72349b7efceb63c5b",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by PabloMay, Video by Engin_Akyurt, Video by mds524680, Video by gammeholton84, Video by timlueking) · U.S. National Archives (catalog.archives.gov, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "nara-33588",
+     "provider": "nara",
+     "title": "PAVING OF HIGHWAY QL14",
+     "page": "https://catalog.archives.gov/id/33588",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/33588",
+     "used_at": "2026-12-08",
+     "motif": "highway",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.5758
+    },
+    {
+     "id": "pt-2d16990f-57b0-4ff8-ab83-783771640f47",
+     "provider": "peertube",
+     "title": "1944 U.S. NAVY FILM  LIGHTHOUSES & LIGHTSHIPS  AIDS TO NAVIGATION 63274",
+     "page": "https://peertube.dngr.us/videos/watch/2d16990f-57b0-4ff8-ab83-783771640f47",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-08",
+     "motif": "lighthouse",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4081
+    },
+    {
+     "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_686076",
+     "provider": "europeana",
+     "title": "Gomets battling Gomets battelen Weeknummer 24-09",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_686076?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-08",
+     "motif": "caravan",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5265
+    },
+    {
+     "id": "pxb-146516",
+     "provider": "pixabay",
+     "title": "bridge, speed, quick, high, mirror",
+     "page": "https://pixabay.com/videos/id-146516/",
+     "creator": "PabloMay",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "elevator mirror",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4438
+    },
+    {
+     "id": "nara-647290225",
+     "provider": "nara",
+     "title": "Trip to Kennebunkport: Saint Anne's Church; Golf",
+     "page": "https://catalog.archives.gov/id/647290225",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/647290225",
+     "used_at": "2026-12-08",
+     "motif": "country club",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4212
+    },
+    {
+     "id": "pxb-232702",
+     "provider": "pixabay",
+     "title": "beach, umbrella, sea, waves, coast, nature, holiday, tourism, tropical, sunbed, trip, relax, calm, peaceful, wind, gravel, tourist, island, background",
+     "page": "https://pixabay.com/videos/id-232702/",
+     "creator": "Engin_Akyurt",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "beach umbrella",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4142
+    },
+    {
+     "id": "pxb-77504",
+     "provider": "pixabay",
+     "title": "dog, lake, swim, puppy, pet, animal, canine, friend, playing, playful, outdoors",
+     "page": "https://pixabay.com/videos/id-77504/",
+     "creator": "mds524680",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "friends dancing outdoors",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4044
+    },
+    {
+     "id": "pxb-77624",
+     "provider": "pixabay",
+     "title": "dog, puppy, friend, pet, playing, running, field, animal, playful, nature, outdoors",
+     "page": "https://pixabay.com/videos/id-77624/",
+     "creator": "gammeholton84",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "friends dancing outdoors",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5041
+    },
+    {
+     "id": "pxb-173254",
+     "provider": "pixabay",
+     "title": "waterfall, trees, forest, woods, yellowstone, montana, wyoming, nature, landscape",
+     "page": "https://pixabay.com/videos/id-173254/",
+     "creator": "timlueking",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-08",
+     "motif": "montana ranch",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5355
+    },
+    {
+     "id": "PHHyGtc7L7",
+     "provider": "coverr",
+     "title": "Woman with her dog",
+     "page": "https://coverr.co/videos/woman-with-her-dog-phhygtc7l7",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-08",
+     "motif": "woman horse",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5751
+    }
+   ]
   }
  ]
 }
