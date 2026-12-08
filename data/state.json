@@ -3826,7 +3826,11 @@
     "at": "2026-12-08T06:29:43.987180+00:00",
     "issue_number": 245,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b17a3dc60e42ca6529ef4e9",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
