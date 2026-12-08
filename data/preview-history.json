@@ -3187,6 +3187,35 @@
       "hook_line": "dust on the record, gold in the groove",
       "excerpt": "second",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-08T19:26:46+00:00",
+      "kind": "daily",
+      "run_id": 48127229045,
+      "track_id": "2437525053",
+      "video_ids": [
+        "pxb-365514",
+        "pxb-379087",
+        "pt-2d16990f-57b0-4ff8-ab83-783771640f47",
+        "pxb-1003",
+        "pxb-3755",
+        "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_85090",
+        "pxb-232702",
+        "pxb-232681",
+        "pxb-90933",
+        "pxb-234045",
+        "6k2UXPd3nn",
+        "XQhE17h0i3"
+      ],
+      "sha256": "8bde3cac86b235e5891ee94f89ac1030c06fabd3718ecf516fdcc01cd87a8411",
+      "style": "lana",
+      "theme": "hamptons",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "unusual",
+      "hook_line": "pov: the summer you never really left",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
