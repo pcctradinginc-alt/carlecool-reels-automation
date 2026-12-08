@@ -2078,6 +2078,209 @@
    "pipeline": "cinematic",
    "critic": 0.881,
    "coherence": 0.4516
+  },
+  {
+   "issue": 239,
+   "decision": "published",
+   "video_ids": [
+    "pl-AmateurFilmFriendsAppleHarvestFestival1948",
+    "pxb-380201",
+    "pxb-198939",
+    "wm-20773c723c0f"
+   ],
+   "motifs": [
+    "country house",
+    "record player",
+    "vintage americana",
+    "wood cabin"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "cabin",
+   "opening_clip": "pxb-380201",
+   "pipeline": "cinematic",
+   "critic": 0.725,
+   "coherence": 0.3782
+  },
+  {
+   "issue": 240,
+   "decision": "discarded",
+   "video_ids": [
+    "nara-368999105",
+    "pxb-244544",
+    "pxb-145286",
+    "pl-DatelineLong",
+    "nara-33689",
+    "pxb-84878",
+    "pxb-279105",
+    "pxb-389194",
+    "TA1swWAEKu"
+   ],
+   "motifs": [
+    "boston",
+    "colonial house",
+    "country club",
+    "country house",
+    "golf club",
+    "log cabin",
+    "vintage americana",
+    "water dripping from horse muzzle",
+    "woman seaside"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "dynasty",
+   "opening_clip": "pxb-145286",
+   "pipeline": "cinematic",
+   "critic": 0.892,
+   "coherence": 0.481
+  },
+  {
+   "issue": 241,
+   "decision": "discarded",
+   "video_ids": [
+    "nara-368999105",
+    "pxb-244544",
+    "pxb-145286",
+    "pl-DatelineLong",
+    "nara-33689",
+    "pxb-84878",
+    "pxb-279105",
+    "pxb-389194",
+    "TA1swWAEKu"
+   ],
+   "motifs": [
+    "boston",
+    "colonial house",
+    "country club",
+    "country house",
+    "golf club",
+    "log cabin",
+    "vintage americana",
+    "water dripping from horse muzzle",
+    "woman seaside"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "dynasty",
+   "opening_clip": "pxb-145286",
+   "pipeline": "cinematic",
+   "critic": 0.892,
+   "coherence": 0.481
+  },
+  {
+   "issue": 242,
+   "decision": "discarded",
+   "video_ids": [
+    "nara-368999105",
+    "pxb-244544",
+    "pl-DatelineLong",
+    "nara-33689",
+    "pxb-84878",
+    "pxb-279105",
+    "pxb-389194",
+    "TA1swWAEKu"
+   ],
+   "motifs": [
+    "boston",
+    "colonial house",
+    "country club",
+    "country house",
+    "golf club",
+    "log cabin",
+    "vintage americana",
+    "woman seaside"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "dynasty",
+   "opening_clip": "pxb-244544",
+   "pipeline": "cinematic",
+   "critic": 0.894,
+   "coherence": 0.4839
+  },
+  {
+   "issue": 244,
+   "decision": "published",
+   "video_ids": [
+    "pxb-233621",
+    "pxb-20459",
+    "pxb-233620",
+    "pxb-59483",
+    "nkgpzw9r7A",
+    "0h7T5X5vxa"
+   ],
+   "motifs": [
+    "revolving door",
+    "summer porch",
+    "woman sunglasses",
+    "women lawn",
+    "wooden dock"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "dynasty",
+   "opening_clip": "pxb-59483",
+   "pipeline": "cinematic",
+   "critic": 0.887,
+   "coherence": 0.4687
+  },
+  {
+   "issue": 245,
+   "decision": "published",
+   "video_ids": [
+    "pxb-122355",
+    "pxb-231685",
+    "pxb-11186",
+    "pxb-3735"
+   ],
+   "motifs": [
+    "antique silverware",
+    "elevator mirror",
+    "sheer curtains"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "minimal",
+   "opening_clip": "pxb-122355",
+   "pipeline": "cinematic",
+   "critic": 0.89,
+   "coherence": 0.4757
+  },
+  {
+   "issue": 246,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-378830",
+    "pxb-308106",
+    "nara-29550",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_682347",
+    "pt-e05efcc9-10dc-4ac1-b6d1-740fb0032ca1",
+    "J6Hvqlo7iX",
+    "nH1DUsuM2Q",
+    "wm-0938dbc9cd32",
+    "pxb-277900",
+    "pxb-230060",
+    "9QfCp54ZGd"
+   ],
+   "motifs": [
+    "boxing gloves",
+    "highway",
+    "hollywood",
+    "hollywood hills",
+    "oceanfront house",
+    "piano keys",
+    "pine forest",
+    "record player",
+    "women surfing"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "california",
+   "opening_clip": "pxb-230060",
+   "pipeline": "cinematic",
+   "critic": 0.751,
+   "coherence": 0.4415
   }
  ]
 }
