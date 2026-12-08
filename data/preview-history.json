@@ -3320,6 +3320,32 @@
       "hook_line": "concrete, streetlights, nobody home",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-08T22:55:45+00:00",
+      "kind": "daily",
+      "run_id": 48164410698,
+      "track_id": "2437525056",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+        "pxb-242060",
+        "pxb-149927",
+        "pxb-157352",
+        "pxb-18386",
+        "pxb-133206",
+        "pxb-1343",
+        "0UU9hKUos1",
+        "aHgwiHJPug"
+      ],
+      "sha256": "55330e9d07590561408cbe6e3720ca6c1aa5d74f2881311224cd3db478162187",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "motion",
+      "hook_line": "somewhere between midnight and nowhere",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
