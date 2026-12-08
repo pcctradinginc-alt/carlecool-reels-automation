@@ -12,7 +12,7 @@
   "themes": {
     "drive": {
       "archive": 0,
-      "label": "993 Nachtfahrt",
+      "label": "Nachtfahrt (993, Miami, Neon)", "merge": ["miami", "neon"],
       "lines": [
         "pov: 2 am, driving nowhere",
         "the drive home you don't want to end",
@@ -65,7 +65,7 @@
     },
     "gilded": {
       "archive": 0,
-      "label": "Old Money bei Nacht",
+      "label": "Old Money & Isolation bei Nacht", "merge": ["isolation"],
       "lines": [
         "pov: the last party at the mansion",
         "for the nights you can't explain"
@@ -125,7 +125,7 @@
     },
     "projects": {
       "archive": 1,
-      "label": "Brooklyn & Harlem bei Nacht",
+      "label": "Street bei Nacht (Brooklyn, Court, Skate)", "merge": ["stadium", "skate"],
       "lines": [
         "for the city at 3 am",
         "pov: brooklyn, 1996, the block is quiet"

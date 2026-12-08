@@ -42,6 +42,7 @@ def _from_file(name):
     from carlecool import search_terms  # 6 Dec: the owner's master list is merged at load
     merged = {name: file_themes}
     search_terms.merge_into(merged)
+    themes.merge_themes(merged)  # 8 Dec: merged themes
     return {"label": d["label"],
             "themes": merged[name],
             "music": {t: i["music"] for t, i in d["themes"].items()}, "wanted": d["wanted"], "look": d["look"],

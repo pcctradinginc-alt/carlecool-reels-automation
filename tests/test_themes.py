@@ -33,7 +33,8 @@ def test_one_theme_per_reel_with_car_and_flag():
 def test_themes_rotate_evenly_per_style():
     hist, seen = [], []
     rotation = {name for name, info in themes.THEMES["lana"].items()
-                if not info.get("tracks") and info.get("rotation") != "when_ready"}  # 6 Dec: new themes wait for stock
+                if not info.get("tracks") and info.get("rotation") != "when_ready"
+                and not info.get("merged_into")}  # 6 Dec: new themes wait for stock; 8 Dec: merged themes
     for k in range(len(rotation)):
         t = themes.choose("lana", None, hist, f"r{k}")
         seen.append(t)
@@ -79,7 +80,7 @@ def test_music_first_theme_choice():
     assert themes.music_classes(quiet) == {"tempo": "slow", "sound": "dark", "drive": "sparse", "space": "spacious"}
     # fresh history: the song decides
     assert themes.choose("rubin", None, [], "r", quiet) == "quiet"
-    assert themes.choose("lana", None, [], "r", groove) == "street"
+    assert themes.choose("lana", None, [], "r", groove) == "studio"  # 8 Dec: street is merged into california
     assert themes.choose("lana", "night", [], "r", groove) == "drive"
     # rotation still wins over time: a theme never gets 2 Reels ahead of the least used
     hist = [{"style": "rubin", "theme": "quiet"}] * 2
@@ -234,3 +235,25 @@ def test_ep_song_motifs_resolve_to_production_themes(monkeypatch):
         assert themes.song_motif(track_id) == plan
     monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana")
     assert themes.song_motif("2437525056") is None
+
+
+def test_merged_themes_8_dec():
+    """Owner, 8 Dec: thin themes merged; the parts leave the rotation, their stock joins the parent."""
+    lana, night = themes.THEMES["lana"], themes.THEMES["night"]
+    assert themes.ALIASES["lana"] == {"hamptons_modern": "hamptons", "newengland": "hamptons", "club": "hamptons",
+                                      "cowgirl": "ranch", "roadtrip": "ranch", "royals": "cabin",
+                                      "minimal": "studio", "summer": "california", "street": "california"}
+    assert themes.ALIASES["night"] == {"stadium": "projects", "skate": "projects", "miami": "drive",
+                                       "neon": "drive", "isolation": "gilded"}
+    assert set(lana["studio"]["words"]) >= set(lana["minimal"]["words"]) and "scene_reject" not in lana["studio"]
+    assert lana["hamptons"]["weight"] == 70 and "rotation" not in lana["ranch"]
+    picks = set()
+    hist = []
+    for k in range(120):  # weights 8 (hollywood) .. 70 (hamptons)
+        t = themes.choose("lana", None, hist, f"m{k}")
+        picks.add(t)
+        hist.append({"style": "lana", "theme": t})
+    assert picks.isdisjoint(themes.ALIASES["lana"]) and len(picks) >= 9  # 10 in rotation
+    # old history entries count toward the merged theme
+    old = [{"style": "lana", "theme": "club"}] * 5
+    assert themes.choose("lana", None, old, "x") != "hamptons"

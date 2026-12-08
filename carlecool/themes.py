@@ -50,6 +50,55 @@ for _name, _themes in _directors.table("themes").items():
 # Owner's master search list (6 Dec): extra motif / archive terms per theme, rule-checked
 from . import search_terms as _search_terms  # noqa: E402
 _search_terms.merge_into(THEMES)
+
+# Merged themes (owner, 8 Dec): 30 themes found too little free portrait stock each (street,
+# studio, minimal, cabin ... 5-6 clips per Reel). A theme with "merge": [...] takes over the
+# search words, archive queries, prompts and text lines of the listed themes; those leave the
+# rotation (still callable as a manual test run) and count toward the merged theme (ALIASES).
+_LIST_KEYS = ("phrases", "archive_words", "archive_prompts", "lines", "prelinger_titles",
+              "archive_allow", "dvids_queries")
+ALIASES: dict[str, dict[str, str]] = {}
+
+
+def _interleave(lists) -> list:
+    out = []
+    for i in range(max((len(x) for x in lists), default=0)):
+        out += [x[i] for x in lists if i < len(x) and x[i] not in out]
+    return out
+
+
+def merge_themes(all_themes: dict[str, dict[str, dict]]) -> None:
+    """Apply the directors' "merge" lists (in place, after search_terms.merge_into)."""
+    for key, table in all_themes.items():
+        for parent, info in list(table.items()):
+            kids = [k for k in info.get("merge") or () if k in table and k != parent]
+            if not kids:
+                continue
+            parts = [info] + [table[k] for k in kids]
+            words = _interleave([list(x.get("words") or ()) for x in parts])  # rotation sees every part
+            info["words"] = tuple(words) if isinstance(info.get("words"), tuple) else words
+            for k in _LIST_KEYS:
+                merged = _interleave([list(x.get(k) or ()) for x in parts])
+                if merged:
+                    info[k] = merged
+            for k in ("role_queries", "source_queries"):
+                merged = {}
+                for x in parts:
+                    for sub, terms in (x.get(k) or {}).items():
+                        merged[sub] = _interleave([merged.get(sub, []), list(terms)])
+                if merged:
+                    info[k] = merged
+            info["archive"] = max(int(x.get("archive") or 0) for x in parts)
+            info["weight"] = sum(float(x.get("weight") or 1.0) for x in parts)
+            # one strict scene would reject the other parts' pictures: merged themes run open
+            for k in ("scene_reject", "rotation", "search_mix", "years"):
+                info.pop(k, None)
+            for k in kids:
+                table[k]["merged_into"] = parent
+                ALIASES.setdefault(key, {})[k] = parent
+
+
+merge_themes(THEMES)
 ALWAYS_ROLES = ("flag", "car")  # owner: US flag and a classic car in every Reel
 
 # Music first (26 Nov): which kind of song suits a theme. Classes from analysis.py:
@@ -119,7 +168,8 @@ def choose(style: str | None, variant: str | None, previews: list[dict], run_key
         return forced  # manual test run (workflow input `theme`)
     # a theme that just failed for lack of material (main.main retry) is skipped once
     excluded = {x.strip() for x in os.getenv("CARLECOOL_THEME_EXCLUDE", "").lower().split(",") if x.strip()}
-    rotation = [name for name, info in THEMES[key].items() if not info.get("tracks")] or list(THEMES[key])
+    rotation = [name for name, info in THEMES[key].items()
+                if not info.get("tracks") and not info.get("merged_into")] or list(THEMES[key])
     # owner plan, 6 Dec: a new theme ("rotation": "when_ready") joins only with usable stock;
     # until then it runs only as a manual test (CARLECOOL_THEME above)
     waiting = [n for n in rotation if THEMES[key][n].get("rotation") == "when_ready"]
@@ -135,8 +185,9 @@ def choose(style: str | None, variant: str | None, previews: list[dict], run_key
     names = [name for name in rotation if name not in excluded] or rotation
     used = {n: 0 for n in names}
     for entry in previews:
-        if entry.get("style") == key and entry.get("theme") in used and entry.get("kind", "daily") == "daily":
-            used[entry["theme"]] += 1
+        name = ALIASES.get(key, {}).get(entry.get("theme"), entry.get("theme"))
+        if entry.get("style") == key and name in used and entry.get("kind", "daily") == "daily":
+            used[name] += 1
     # Motif weights of the director (unified bible, 27 Nov: e.g. analog music 25 %, Royals
     # 10 %): a theme's use is counted relative to its weight. Equal weights = plain rotation.
     weight = {n: float(THEMES[key][n].get("weight") or 1.0) for n in names}

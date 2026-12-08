@@ -38,7 +38,9 @@ def test_merged_theme_words_stay_searchable():
             for p in info.get("phrases") or ():
                 assert search_terms.rejected(p, name) is None, (name, p)
             for p in info.get("archive_words") or ():
-                assert search_terms.rejected(p, name, archive=True) is None or p in _director_terms(key, name), (name, p)
+                assert search_terms.rejected(p, name, archive=True) is None or p in _director_terms(key, name) \
+                    or any(p in _director_terms(key, k) or search_terms.rejected(p, k, archive=True) is None
+                           for k, parent in themes.ALIASES.get(key, {}).items() if parent == name), (name, p)
     assert "mountain creek" in themes.THEMES["lana"]["yosemite"]["words"]
     assert "air cooled porsche" in themes.THEMES["night"]["drive"]["phrases"]
     assert "military homecoming" in themes.THEMES["lana"]["warm"]["archive_words"]
