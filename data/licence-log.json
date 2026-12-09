@@ -16425,6 +16425,167 @@
      "quality": 0.6989
     }
    ]
+  },
+  {
+   "at": "2026-12-09T18:18:16+00:00",
+   "run_id": 48366748553,
+   "song": "carl e cool - get there",
+   "sha256": "a06cf02d58bdfd5ba70a983dd941923c4af0a10e74a6a7d12d354ee3af1312b7",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Coverr-Free-Footage, Video by jullianworkout, Video by Mario_Krimer, Video by Peter_Hanzo) · [1] / Wikimedia Commons (CC BY 2.0) · California Revealed (archive.org, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "pl-cubanc_000042",
+     "provider": "prelinger",
+     "title": "[Home movies. Brower. Family trip to Big Sur]",
+     "page": "https://archive.org/details/cubanc_000042",
+     "creator": "California Revealed (public domain)",
+     "licence": "Public domain (California Revealed)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-09",
+     "motif": "vintage americana",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3941
+    },
+    {
+     "id": "pxb-7270",
+     "provider": "pixabay",
+     "title": "aerial view, drone, wooden bridge, pier, jetty, wooden walkway, turquoise water, lagoon, mangrove, coastline, tropical, island, shallow water, sea, nature, landscape, overwater, stilt, scenic, travel",
+     "page": "https://pixabay.com/videos/id-7270/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "wooden pier",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5797
+    },
+    {
+     "id": "pxb-254197",
+     "provider": "pixabay",
+     "title": "gym, exercise, workout, sport, musculation, cinematic, bodybuilding",
+     "page": "https://pixabay.com/videos/id-254197/",
+     "creator": "jullianworkout",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "gym workout",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5961
+    },
+    {
+     "id": "42WeHILXUu",
+     "provider": "coverr",
+     "title": "Punching bag swaying",
+     "page": "https://coverr.co/videos/punching-bag-swaying-42wehilxuu",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "gym workout",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2787
+    },
+    {
+     "id": "pxb-183960",
+     "provider": "pixabay",
+     "title": "ocean, beach, sunset, waves, dawn, dusk, foam, reflection, ripple, sand, sea, seascape, seashore, splash, summer, travel, tropical, water, landscape",
+     "page": "https://pixabay.com/videos/id-183960/",
+     "creator": "Mario_Krimer",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "water ripples",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.569
+    },
+    {
+     "id": "J5zLeITypw",
+     "provider": "coverr",
+     "title": "Friends playing golf",
+     "page": "https://coverr.co/videos/friends-playing-golf-j5zleitypw",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "golf course",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6904
+    },
+    {
+     "id": "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+     "provider": "europeana",
+     "title": "Nationale tenniskampioenschappen National tennis championships Weeknummer 42-30 Week number 42-30",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_73769?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-09",
+     "motif": "tennis match",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5344
+    },
+    {
+     "id": "pxb-214814",
+     "provider": "pixabay",
+     "title": "horses, grazing, pasture, nature, wildlife, countryside, rural, equine, livestock, animal themes, tranquility, outdoors, farm animals, grassland",
+     "page": "https://pixabay.com/videos/id-214814/",
+     "creator": "Peter_Hanzo",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "horse pasture",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.6266
+    },
+    {
+     "id": "wm-69fbb21b1374",
+     "provider": "wikimedia",
+     "title": "Boston Red Sox v. Chicago Cubs - 4.29.17.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Boston_Red_Sox_v._Chicago_Cubs_-_4.29.17.webm",
+     "creator": "[1] / Wikimedia Commons (CC BY 2.0)",
+     "licence": "CC BY 2.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0",
+     "used_at": "2026-12-09",
+     "motif": "ballpark",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.452
+    },
+    {
+     "id": "MTRzSkGXuv",
+     "provider": "coverr",
+     "title": "Walking outside on a sunny day",
+     "page": "https://coverr.co/videos/walking-outside-on-a-sunny-day-mtrzskgxuv",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "woman cycling",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5467
+    }
+   ]
   }
  ]
 }
