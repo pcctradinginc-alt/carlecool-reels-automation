@@ -16047,6 +16047,122 @@
      "quality": 0.5168
     }
    ]
+  },
+  {
+   "at": "2026-12-09T04:03:27+00:00",
+   "run_id": 48224552612,
+   "song": "carl e cool - mishabu",
+   "sha256": "9471dc6142622cc13abb1f1431b15f5fc597d3c53ee8d061c7c7564fa2c556ac",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Vimeo-Free-Videos, Video by Nerd_Nonsense, Video by 3632036, Video by paulmaunders, Video by voic)"
+   ],
+   "clips": [
+    {
+     "id": "oHuARmsaMe",
+     "provider": "coverr",
+     "title": "Women on a train",
+     "page": "https://coverr.co/videos/women-on-a-train-ohuarmsame",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "woman passenger",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4638
+    },
+    {
+     "id": "pxb-569",
+     "provider": "pixabay",
+     "title": "motorbike, bike, chrome, engine, chopper, vehicle, biker, motorcycle, motor-bike, driving, 111354301",
+     "page": "https://pixabay.com/videos/id-569/",
+     "creator": "Vimeo-Free-Videos",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "chrome counter",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4825
+    },
+    {
+     "id": "pxb-210933",
+     "provider": "pixabay",
+     "title": "nebula, universe, space, astronomy, science, cosmos, gas, stars",
+     "page": "https://pixabay.com/videos/id-210933/",
+     "creator": "Nerd_Nonsense",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "gas pump",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.704
+    },
+    {
+     "id": "pxb-31140",
+     "provider": "pixabay",
+     "title": "hot rod, ford, chevrolet, custom, automobile, car, vehicle, vintage, classic, retro, chrome, power, american, engine, drive, transportation, auto, 1950s",
+     "page": "https://pixabay.com/videos/id-31140/",
+     "creator": "3632036",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "chrome counter",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3564
+    },
+    {
+     "id": "pxb-18082",
+     "provider": "pixabay",
+     "title": "motorway, transport, cars, night, transportation, road, trip, twilight, traffic, timelapse, hyperlapse",
+     "page": "https://pixabay.com/videos/id-18082/",
+     "creator": "paulmaunders",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "group road trip night",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4712
+    },
+    {
+     "id": "pxb-204326",
+     "provider": "pixabay",
+     "title": "city, village, night, lights, roads, travel, urban, cityscape, buildings, street, architecture, skyline, tourism, sky, mountains, austria, drone",
+     "page": "https://pixabay.com/videos/id-204326/",
+     "creator": "voic",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "skyline night",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4647
+    },
+    {
+     "id": "rtXiW5V6vx",
+     "provider": "coverr",
+     "title": "A tourist walking into a hotel",
+     "page": "https://coverr.co/videos/a-tourist-walking-into-a-hotel-rtxiw5v6vx",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "woman motel",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5167
+    }
+   ]
   }
  ]
 }
