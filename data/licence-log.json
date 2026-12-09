@@ -17211,6 +17211,122 @@
      "quality": 0.4706
     }
    ]
+  },
+  {
+   "at": "2026-12-09T23:42:06+00:00",
+   "run_id": 48431285141,
+   "song": "carl e cool - donkey (eah)",
+   "sha256": "b58bd34d80f4904b3a7f810809265fe5ef3db3cd9e124cbe5c94b86ef7215639",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by FreeCreativeStuff, Video by L_VE_AGAIN, Video by fernanfazio, Video by FITAHOLICLIFE, Video by Amorn_mimi) · Sounds of Changes / Työväenmuseo Werstas / Sound recorder, video recorder, photo / Wikimedia Commons (CC BY 3.0) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "wm-926b2e397196",
+     "provider": "wikimedia",
+     "title": "Videocassette Recorder.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Videocassette_Recorder.webm",
+     "creator": "Sounds of Changes / Työväenmuseo Werstas / Sound recorder, video recorder, photo / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-09",
+     "motif": "1990s home video",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5316
+    },
+    {
+     "id": "pxb-28860",
+     "provider": "pixabay",
+     "title": "night, city, urban, traffic, car, headlight, taillight, bokeh, blur, chain-link fence, fence, light, road, red, yellow, white, dark, abstract, defocus, foreground, cinematic",
+     "page": "https://pixabay.com/videos/id-28860/",
+     "creator": "FreeCreativeStuff",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "boxing cinematic",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2881
+    },
+    {
+     "id": "pxb-390566",
+     "provider": "pixabay",
+     "title": "night, rainy, driving, rain, wet, water, street, city, urban, road, traffic",
+     "page": "https://pixabay.com/videos/id-390566/",
+     "creator": "L_VE_AGAIN",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "wet road",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4258
+    },
+    {
+     "id": "pxb-52943",
+     "provider": "pixabay",
+     "title": "road, car, street, city, vehicle, driving, curb, sidewalk, asphalt, traffic, urban, autumn, leaf, tree, fence, low-angle, perspective, approach, road-marking, sedan, daylight, tire",
+     "page": "https://pixabay.com/videos/id-52943/",
+     "creator": "fernanfazio",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "curb",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.6244
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191945",
+     "provider": "europeana",
+     "title": "TURNDEMONSTRATIE IN DE APOLLOHAL",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1191945?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-09",
+     "motif": "basketball",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4765
+    },
+    {
+     "id": "pxb-52101",
+     "provider": "pixabay",
+     "title": "boxer, boxing, boxing glove, punch, shadowboxing, training, athlete, fitness, combat sport, tattoo, muscular, man, black background, dramatic lighting, low-key lighting, focus, strength, workout, stud",
+     "page": "https://pixabay.com/videos/id-52101/",
+     "creator": "FITAHOLICLIFE",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "boxing broadcast",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4085
+    },
+    {
+     "id": "pxb-189730",
+     "provider": "pixabay",
+     "title": "workout, athlete, sports training, active lifestyle, close-up, foot, leisure, close up, training, sport, healthy, fitness, exercise, lifestyle, fit, runner, athletic, active, sportswear, female, activ",
+     "page": "https://pixabay.com/videos/id-189730/",
+     "creator": "Amorn_mimi",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "athlete close up",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4464
+    }
+   ]
   }
  ]
 }
