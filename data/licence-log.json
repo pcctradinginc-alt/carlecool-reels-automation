@@ -16586,6 +16586,122 @@
      "quality": 0.5467
     }
    ]
+  },
+  {
+   "at": "2026-12-09T19:56:06+00:00",
+   "run_id": 48389559170,
+   "song": "carl e cool - get there",
+   "sha256": "7c4b84ca860258430b402283d31c650d7348f33d9b82f301a1ceb4389b4ab396",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by serrats_ana, Video by missdeena, Video by Coverr-Free-Footage)"
+   ],
+   "clips": [
+    {
+     "id": "OKDRxTaMqY",
+     "provider": "coverr",
+     "title": "Woman doing a handstand",
+     "page": "https://coverr.co/videos/woman-doing-a-handstand-okdrxtamqy",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "gym workout",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4666
+    },
+    {
+     "id": "A6pfXvzzcK",
+     "provider": "coverr",
+     "title": "Canoe expedition ",
+     "page": "https://coverr.co/videos/canoe-expedition-a6pfxvzzck",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "rowing",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4737
+    },
+    {
+     "id": "pxb-22597",
+     "provider": "pixabay",
+     "title": "woman, adult, sitting, woven-bag, dress, patterned, sofa, living-room, window, curtain, sunlight, indoors, home, relaxed, lifestyle, fashion, plant, vase, interior, natural, candid, woman-with-bag",
+     "page": "https://pixabay.com/videos/id-22597/",
+     "creator": "serrats_ana",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "punching bag",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4733
+    },
+    {
+     "id": "pxb-65562",
+     "provider": "pixabay",
+     "title": "ocean, wave, sea, seawater, turquoise, foam, surf, aerial, overhead, seascape, water, current, ripple, movement, blue, white, nature, texture, open-water, natural-pattern, turquoise-water",
+     "page": "https://pixabay.com/videos/id-65562/",
+     "creator": "missdeena",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "water ripples",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4366
+    },
+    {
+     "id": "pxb-7270",
+     "provider": "pixabay",
+     "title": "aerial view, drone, wooden bridge, pier, jetty, wooden walkway, turquoise water, lagoon, mangrove, coastline, tropical, island, shallow water, sea, nature, landscape, overwater, stilt, scenic, travel",
+     "page": "https://pixabay.com/videos/id-7270/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "wooden pier",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.5881
+    },
+    {
+     "id": "J5zLeITypw",
+     "provider": "coverr",
+     "title": "Friends playing golf",
+     "page": "https://coverr.co/videos/friends-playing-golf-j5zleitypw",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "golf course",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4991
+    },
+    {
+     "id": "lUmB4sahRR",
+     "provider": "coverr",
+     "title": "Woman kicking and punching a bag ",
+     "page": "https://coverr.co/videos/woman-kicking-and-punching-a-bag-lumb4sahrr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "woman boxing gym",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4986
+    }
+   ]
   }
  ]
 }
