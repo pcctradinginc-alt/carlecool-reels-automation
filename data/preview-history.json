@@ -3464,6 +3464,30 @@
       "hook_line": "one more loop, then sleep",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-09T18:05:55+00:00",
+      "kind": "daily",
+      "run_id": 48366731026,
+      "track_id": "2437525056",
+      "video_ids": [
+        "dQxQaBiXjU",
+        "42WeHILXUu",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191356",
+        "pxb-202104",
+        "pxb-50109",
+        "pxb-83054",
+        "pxb-219542"
+      ],
+      "sha256": "ec26fb3e4bbb171b9fc8e380ab48d793ad91edba91664062084fcf3b82868659",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "emotion",
+      "hook_line": "the city was our playground",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
