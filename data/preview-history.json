@@ -3438,6 +3438,32 @@
       "hook_strategy": "motion",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-09T16:50:10+00:00",
+      "kind": "daily",
+      "run_id": 48350648826,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pt-dd81eabd-fc33-4130-9c31-49b2f7319896",
+        "pxb-254465",
+        "pxb-38115",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1251463",
+        "pxb-10024",
+        "pxb-208637",
+        "pxb-364731",
+        "pxb-2402",
+        "jdXnTBjNwC"
+      ],
+      "sha256": "eaf70df1ab38c408f610d324575559b60e2b869cc306d2d7ce4c8685ab943c26",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "unusual",
+      "hook_line": "one more loop, then sleep",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
