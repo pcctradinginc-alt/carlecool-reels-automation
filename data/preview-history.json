@@ -3563,6 +3563,33 @@
       "hook_line": "city lights, no destination",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-09T20:40:21+00:00",
+      "kind": "daily",
+      "run_id": 48397412645,
+      "track_id": "2437525056",
+      "video_ids": [
+        "8J7JwQBREF",
+        "pxb-254154",
+        "pxb-20118",
+        "pxb-20104",
+        "faWTmnMnrN",
+        "pxb-45261",
+        "wm-f6878e6dfcb8",
+        "wm-0384683ef86d",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1215711",
+        "wkygZO8Ekd"
+      ],
+      "sha256": "64a3d3780f54c311d676bfedf5a91506c099a13b988d12eab4c47d319a1c204a",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "emotion",
+      "hook_line": "drive until the song ends",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
