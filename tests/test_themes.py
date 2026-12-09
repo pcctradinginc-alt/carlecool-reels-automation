@@ -288,3 +288,11 @@ def test_sports_themes_allow_men_9_dec(monkeypatch):
     assert stylegate.blocked_words(clip) is None
     assert stylegate.blocked_words(Video("y", "coverr", title="Couple kissing")) is not None  # other rules stay
     assert "nfl" not in " ".join(themes.THEMES["night"]["stadium"]["words"])  # no brand names
+
+
+def test_sports_priority_words_in_every_run_9_dec():
+    pri = set(themes.THEMES["night"]["stadium"]["priority_words"])
+    assert len(pri) == 15 and "scoreboard animation" not in pri  # style rule: no animations
+    for k in range(5):
+        got = themes.words("lana", "night", "stadium", f"run{k}", 7, theme_only=True)
+        assert len(got) == 7 and len(pri & set(got)) == 2

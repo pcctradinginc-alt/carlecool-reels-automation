@@ -276,6 +276,13 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
         if _search_terms.enabled() and info.get("search_mix", not info.get("scene_reject")):
             world = "night" if variant == "night" or style == "night" else (key_for(style, variant) or "lana")
             return _search_terms.mix(world, theme, info, pool, run_key, lanes)
+        # owner, 9 Dec (sports): "priority_words" are searched in every Reel, two per run
+        must = list(info.get("priority_words") or ())
+        if must:
+            k = int.from_bytes(hashlib.sha256(f"{run_key}|priority".encode()).digest()[:2], "big") % len(must)
+            every = set(must)
+            must = (must[k:] + must[:k])[:min(2, lanes)]
+            return must + [w for w in pool if w not in every][:lanes - len(must)]
         return pool[:lanes]
     return [car, "american flag"] + pool[:max(0, lanes - 2)]
 
