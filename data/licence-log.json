@@ -16163,6 +16163,152 @@
      "quality": 0.5167
     }
    ]
+  },
+  {
+   "at": "2026-12-09T16:50:11+00:00",
+   "run_id": 48350648826,
+   "song": "carl e cool - get there",
+   "sha256": "eaf70df1ab38c408f610d324575559b60e2b869cc306d2d7ce4c8685ab943c26",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Benn087, Video by Engin_Akyurt, Video by Alessandro89, Video by adege, Video by tmeier1964) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "pt-dd81eabd-fc33-4130-9c31-49b2f7319896",
+     "provider": "peertube",
+     "title": "\" BATTING FUNDAMENTALS \"  1946 BASEBALL TRAINING INSTRUCTIONAL FILM   WRIGLEY FIELD 98084",
+     "page": "https://peertube.dngr.us/videos/watch/dd81eabd-fc33-4130-9c31-49b2f7319896",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-09",
+     "motif": "baseball bat",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5221
+    },
+    {
+     "id": "pxb-254465",
+     "provider": "pixabay",
+     "title": "booth, city, cars, highway, drone, travel",
+     "page": "https://pixabay.com/videos/id-254465/",
+     "creator": "Benn087",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "ticket booth",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4002
+    },
+    {
+     "id": "pxb-38115",
+     "provider": "pixabay",
+     "title": "handwashing, hand, soap, water, foam, sink, faucet, hygiene, cleanliness, rinsing, finger, palm, wrist, sanitation, health, germ, infection-prevention, household, running-water, close-up, personal-car",
+     "page": "https://pixabay.com/videos/id-38115/",
+     "creator": "Engin_Akyurt",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "foam finger",
+     "used": true,
+     "library": false,
+     "shot_size": "close",
+     "quality": 0.4774
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1251463",
+     "provider": "europeana",
+     "title": "Honkbalwedstrijd Nederland-België",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1251463?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-09",
+     "motif": "baseball",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4331
+    },
+    {
+     "id": "pxb-10024",
+     "provider": "pixabay",
+     "title": "table football, foosball, game, arcade, entertainment, competition, player, hand, ball, red, blue, indoor, leisure, tabletop game, spinning, soccer, rod, blue light, arcade machine, amusement venue, v",
+     "page": "https://pixabay.com/videos/id-10024/",
+     "creator": "Alessandro89",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "retro arcade",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4517
+    },
+    {
+     "id": "pxb-208637",
+     "provider": "pixabay",
+     "title": "dandelion, seed stand, seeds, flying seeds, faded",
+     "page": "https://pixabay.com/videos/id-208637/",
+     "creator": "adege",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "concession stand",
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.4636
+    },
+    {
+     "id": "pxb-364731",
+     "provider": "pixabay",
+     "title": "wiesen-pippau, faded, flying seeds, wither, seed stand, nature, plant",
+     "page": "https://pixabay.com/videos/id-364731/",
+     "creator": "adege",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "concession stand",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5994
+    },
+    {
+     "id": "pxb-2402",
+     "provider": "pixabay",
+     "title": "fairground, amusement-park, carnival, crowd, visitor, ride, amusement-ride, entertainment, exhibition-hall, indoor, walking, elevated-view, booth, tent, light, colorful, festival, family, aisle, movem",
+     "page": "https://pixabay.com/videos/id-2402/",
+     "creator": "tmeier1964",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "ticket booth",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7573
+    },
+    {
+     "id": "jdXnTBjNwC",
+     "provider": "coverr",
+     "title": "Empty street in Buenos Aires",
+     "page": "https://coverr.co/videos/empty-street-in-buenos-aires-jdxntbjnwc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "street lights",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4909
+    }
+   ]
   }
  ]
 }
