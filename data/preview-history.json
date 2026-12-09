@@ -3416,6 +3416,28 @@
       "hook_strategy": "motion",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-09T04:03:25+00:00",
+      "kind": "daily",
+      "run_id": 48224552612,
+      "track_id": "2437525035",
+      "video_ids": [
+        "oHuARmsaMe",
+        "pxb-569",
+        "pxb-210933",
+        "pxb-31140",
+        "pxb-18082",
+        "pxb-204326",
+        "rtXiW5V6vx"
+      ],
+      "sha256": "9471dc6142622cc13abb1f1431b15f5fc597d3c53ee8d061c7c7564fa2c556ac",
+      "style": "night",
+      "theme": "diner",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
