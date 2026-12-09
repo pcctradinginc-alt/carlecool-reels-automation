@@ -3370,6 +3370,29 @@
       "hook_line": "somewhere between midnight and nowhere",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-09T00:17:32+00:00",
+      "kind": "daily",
+      "run_id": 48178683485,
+      "track_id": "2437525041",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+        "pxb-37417",
+        "pxb-149927",
+        "pt-6ca2b340-1e96-4966-a483-068bbf6e6a93",
+        "s2Ogofbcfi",
+        "uE8Iwg6U3c",
+        "MdZZ6KlF1E",
+        "A26qM5bcrg"
+      ],
+      "sha256": "9818b19d755403bf3dea778b40c06dede04508fba1988eeeea054f5cd2349ff0",
+      "style": "night",
+      "theme": "diner",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "second",
+      "length_bucket": "short"
     }
   ]
 }
