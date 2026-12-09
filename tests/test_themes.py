@@ -260,3 +260,16 @@ def test_merged_themes_8_dec():
     # old history entries count toward the merged theme
     old = [{"style": "lana", "theme": "club"}] * 5
     assert themes.choose("lana", None, old, "x") != "hamptons"
+
+
+def test_no_theme_twice_a_day_9_dec():
+    """Owner, 9 Dec: three Reels a day, three different themes."""
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc).isoformat()
+    seen = []
+    for k in range(3):
+        hist = [{"style": "lana", "theme": t, "at": now} for t in seen]
+        seen.append(themes.choose("lana", None, hist, f"d{k}"))
+    assert len(set(seen)) == 3
+    # an old Reel of a merged part blocks its merged theme for the day
+    assert themes.choose("lana", None, [{"style": "lana", "theme": "club", "at": now}], "x") != "hamptons"

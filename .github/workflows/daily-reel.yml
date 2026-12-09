@@ -109,7 +109,9 @@ jobs:
           # Owner goal (/goal, 29 Nov): two Variante-B proposals per day. The live hook
           # experiment (3 Dec) stays available: repo variable CARLECOOL_HOOK_EXPERIMENT=on
           # puts it back into the schedule, or start it by hand (input hook_experiment).
-          HOOK_EXPERIMENT: ${{ (github.event_name == 'schedule' && vars.CARLECOOL_HOOK_EXPERIMENT == 'on') || (inputs.mode == 'review' && inputs.hook_experiment == true) }}
+          # Owner, 9 Dec: three Reels a day with three different themes, not one song with
+          # three openings: the scheduled hook experiment is off (manual input only).
+          HOOK_EXPERIMENT: ${{ inputs.mode == 'review' && inputs.hook_experiment == true }}
           EVENT: ${{ github.event_name }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -127,10 +129,11 @@ jobs:
             echo "date=$slots" >> "$GITHUB_OUTPUT"
             echo "capacity=$n" >> "$GITHUB_OUTPUT"
           elif [ "$EVENT" = "schedule" ]; then
-            # two Variante-B Reels per Berlin day: journal keys <day> and <day>-2
-            slot=$(python -c 'import sys; from carlecool.production_journal import check, slots; print(next((k for k in slots(sys.argv[1])[:2] if not check(k)), ""))' "$day")
+            # three Variante-B Reels per Berlin day (owner, 9 Dec), each its own run and theme:
+            # journal keys <day>, <day>-2, <day>-3
+            slot=$(python -c 'import sys; from carlecool.production_journal import check, slots; print(next((k for k in slots(sys.argv[1])[:3] if not check(k)), ""))' "$day")
             if [ -z "$slot" ]; then
-              echo "Both daily Reels already delivered"
+              echo "All three daily Reels already delivered"
               echo "skip=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi

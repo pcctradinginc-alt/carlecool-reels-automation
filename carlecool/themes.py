@@ -182,6 +182,18 @@ def choose(style: str | None, variant: str | None, previews: list[dict], run_key
                 print(f"Theme '{n}' not in rotation yet: {stock}")
                 rotation.remove(n)
         rotation = rotation or [n for n in THEMES[key] if n not in waiting] or list(THEMES[key])
+    # owner, 9 Dec: three Reels a day with three different themes, never the same theme twice a day
+    from datetime import datetime, timedelta, timezone
+    since = datetime.now(timezone.utc) - timedelta(hours=20)
+    today = set()
+    for entry in previews:
+        try:
+            at = datetime.fromisoformat(str(entry.get("at") or "").replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if entry.get("style") == key and at.tzinfo and at >= since:
+            today.add(ALIASES.get(key, {}).get(entry.get("theme"), entry.get("theme")))
+    excluded |= today
     names = [name for name in rotation if name not in excluded] or rotation
     used = {n: 0 for n in names}
     for entry in previews:

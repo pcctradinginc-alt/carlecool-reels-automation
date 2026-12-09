@@ -31,10 +31,11 @@ def test_workflow_has_no_duplicate_keys(path):
     yaml.load(path.read_text(encoding="utf-8"), Loader=StrictLoader)
 
 
-def test_schedule_sends_two_variant_b_reels_a_day_unless_the_hook_experiment_is_switched_on():
-    """Owner goal (/goal): two Variante-B proposals per day; the 3 Dec live hook experiment
-    stays available via the repo variable CARLECOOL_HOOK_EXPERIMENT=on or by hand."""
+def test_schedule_sends_three_reels_with_three_themes_a_day():
+    """Owner, 9 Dec: three single Reels a day (own run, own theme); the hook experiment
+    (one song, three openings) runs only by hand."""
     text = Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8")
-    assert "vars.CARLECOOL_HOOK_EXPERIMENT == 'on'" in text
-    assert "slots(sys.argv[1])[:2]" in text and "Both daily Reels already delivered" in text
+    assert "vars.CARLECOOL_HOOK_EXPERIMENT" not in text
+    assert "HOOK_EXPERIMENT: ${{ inputs.mode == 'review' && inputs.hook_experiment == true }}" in text
+    assert "slots(sys.argv[1])[:3]" in text and "All three daily Reels already delivered" in text
     assert "github.event_name == 'schedule') && needs.guard.outputs.date" in text
