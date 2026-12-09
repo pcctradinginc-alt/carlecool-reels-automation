@@ -16309,6 +16309,122 @@
      "quality": 0.4909
     }
    ]
+  },
+  {
+   "at": "2026-12-09T18:05:58+00:00",
+   "run_id": 48366731026,
+   "song": "carl e cool - get there",
+   "sha256": "ec26fb3e4bbb171b9fc8e380ab48d793ad91edba91664062084fcf3b82868659",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Natures_Embrace, Video by xat-ch, Video by rgareyvmi, Video by GbeastK) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "dQxQaBiXjU",
+     "provider": "coverr",
+     "title": "Slow-mo basketball hoop",
+     "page": "https://coverr.co/videos/slow-mo-basketball-hoop-dqxqabixju",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "basketball",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5059
+    },
+    {
+     "id": "42WeHILXUu",
+     "provider": "coverr",
+     "title": "Punching bag swaying",
+     "page": "https://coverr.co/videos/punching-bag-swaying-42wehilxuu",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "boxing",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2787
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191356",
+     "provider": "europeana",
+     "title": "TURNDEMONSTRATIE IN DE APOLLOHAL",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1191356?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-09",
+     "motif": "basketball",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3382
+    },
+    {
+     "id": "pxb-202104",
+     "provider": "pixabay",
+     "title": "stadium, net, sport, play ball, cloudy landscape, hobby, playing, basketball, game, athletic, ball",
+     "page": "https://pixabay.com/videos/id-202104/",
+     "creator": "Natures_Embrace",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "basketball",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3666
+    },
+    {
+     "id": "pxb-50109",
+     "provider": "pixabay",
+     "title": "tennis, tennis player, tennis racket, tennis ball, clay court, aerial view, drone shot, tennis match, rally, tennis net, court line, red clay, outdoor sport, athlete, competition, training, overhead v",
+     "page": "https://pixabay.com/videos/id-50109/",
+     "creator": "xat-ch",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "streetball court",
+     "used": false,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.7133
+    },
+    {
+     "id": "pxb-83054",
+     "provider": "pixabay",
+     "title": "baseball stadium, baseball field, baseball diamond, aerial view, drone, flyover, empty stadium, grandstand, seat, infield, outfield, green grass, sports venue, urban, cityscape, downtown, road, daylig",
+     "page": "https://pixabay.com/videos/id-83054/",
+     "creator": "rgareyvmi",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "baseball dugout",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.623
+    },
+    {
+     "id": "pxb-219542",
+     "provider": "pixabay",
+     "title": "baseball, park, forest, trees, outdoors, field, nature",
+     "page": "https://pixabay.com/videos/id-219542/",
+     "creator": "GbeastK",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "baseball dugout",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.6989
+    }
+   ]
   }
  ]
 }
