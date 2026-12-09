@@ -3590,6 +3590,29 @@
       "hook_line": "drive until the song ends",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-09T20:52:57+00:00",
+      "kind": "revision",
+      "run_id": 48397832836,
+      "track_id": "2437525056",
+      "video_ids": [
+        "wm-3cd16f1f938a",
+        "pxb-385408",
+        "pxb-7270",
+        "J5zLeITypw",
+        "pxb-181786",
+        "pxb-283533"
+      ],
+      "sha256": "1e15555cc8297dd02d41b66f5bb21bb38763dca623213767df69adbeaf232671",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "music",
+      "hook_line": "dust on the record, gold in the groove",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
