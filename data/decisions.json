@@ -2445,6 +2445,136 @@
    "pipeline": "cinematic",
    "critic": 0.898,
    "coherence": 0.4955
+  },
+  {
+   "issue": 256,
+   "decision": "published",
+   "video_ids": [
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+    "pxb-242060",
+    "pxb-149927",
+    "pxb-157352",
+    "pxb-18386",
+    "pxb-133206",
+    "aHgwiHJPug"
+   ],
+   "motifs": [
+    "bleachers",
+    "decaying mansion night",
+    "empty amusement park night",
+    "neon sign",
+    "night fog",
+    "stadium"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "pxb-242060",
+   "pipeline": "cinematic",
+   "critic": 0.904,
+   "coherence": 0.5096
+  },
+  {
+   "issue": 258,
+   "decision": "published",
+   "video_ids": [
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+    "pxb-37417",
+    "pxb-149927",
+    "pt-6ca2b340-1e96-4966-a483-068bbf6e6a93",
+    "uE8Iwg6U3c",
+    "A26qM5bcrg"
+   ],
+   "motifs": [
+    "decaying mansion night",
+    "empty laundromat",
+    "jukebox",
+    "pouring coffee",
+    "stadium",
+    "woman motel"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "diner",
+   "opening_clip": "pxb-37417",
+   "pipeline": "cinematic",
+   "critic": 0.754,
+   "coherence": 0.4491
+  },
+  {
+   "issue": 259,
+   "decision": "published",
+   "video_ids": [
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+    "pxb-149927",
+    "pt-6ca2b340-1e96-4966-a483-068bbf6e6a93",
+    "s2Ogofbcfi",
+    "uE8Iwg6U3c",
+    "A26qM5bcrg"
+   ],
+   "motifs": [
+    "decaying mansion night",
+    "jukebox",
+    "pouring coffee",
+    "stadium",
+    "woman motel",
+    "woman night street"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "diner",
+   "opening_clip": "s2Ogofbcfi",
+   "pipeline": "cinematic",
+   "critic": 0.886,
+   "coherence": 0.4639
+  },
+  {
+   "issue": 261,
+   "decision": "discarded",
+   "video_ids": [
+    "8J7JwQBREF",
+    "pxb-390566",
+    "pxb-244304",
+    "oITnud457F"
+   ],
+   "motifs": [
+    "grand staircase",
+    "street lamp",
+    "wet road",
+    "woman evening gown"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "gilded",
+   "opening_clip": "8J7JwQBREF",
+   "pipeline": "cinematic",
+   "critic": 0.897,
+   "coherence": 0.4913
+  },
+  {
+   "issue": 262,
+   "decision": "discarded",
+   "video_ids": [
+    "8J7JwQBREF",
+    "pxb-390566",
+    "pxb-244304",
+    "PiBfpdhVOX",
+    "oITnud457F"
+   ],
+   "motifs": [
+    "city view",
+    "grand staircase",
+    "street lamp",
+    "wet road",
+    "woman evening gown"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "gilded",
+   "opening_clip": "PiBfpdhVOX",
+   "pipeline": "cinematic",
+   "critic": 0.886,
+   "coherence": 0.4643
   }
  ]
 }
