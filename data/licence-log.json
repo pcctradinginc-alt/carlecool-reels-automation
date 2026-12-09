@@ -15785,6 +15785,137 @@
      "quality": 0.5546
     }
    ]
+  },
+  {
+   "at": "2026-12-09T00:17:34+00:00",
+   "run_id": 48178683485,
+   "song": "carl e cool - nastro azzuro",
+   "sha256": "9818b19d755403bf3dea778b40c06dede04508fba1988eeeea054f5cd2349ff0",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Josh_Malic, Video by Danishsiddiqui) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark · PeerTube: roca_fabien (tube-enseignement-professionnel.apps.education.fr), CC BY 4.0"
+   ],
+   "clips": [
+    {
+     "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+     "provider": "europeana",
+     "title": "The stadium game in preparation ''Who wins the pot'' Het stadionspel in voorbereiding ''Wie wint de pot'' Weeknummer 49-15",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_684902?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-09",
+     "motif": "stadium",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4841
+    },
+    {
+     "id": "pxb-37417",
+     "provider": "pixabay",
+     "title": "swing, empty, playground, lonely, abandoned, rocking chair, emotional, rest, quiet",
+     "page": "https://pixabay.com/videos/id-37417/",
+     "creator": "Josh_Malic",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "empty laundromat",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5473
+    },
+    {
+     "id": "pxb-149927",
+     "provider": "pixabay",
+     "title": "rain, path, street, night",
+     "page": "https://pixabay.com/videos/id-149927/",
+     "creator": "Danishsiddiqui",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "decaying mansion night",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.478
+    },
+    {
+     "id": "pt-6ca2b340-1e96-4966-a483-068bbf6e6a93",
+     "provider": "peertube",
+     "title": "JukeBox 2.0 - FabLab Maillol",
+     "page": "https://tube-enseignement-professionnel.apps.education.fr/videos/watch/6ca2b340-1e96-4966-a483-068bbf6e6a93",
+     "creator": "roca_fabien (tube-enseignement-professionnel.apps.education.fr)",
+     "licence": "CC BY 4.0 (PeerTube, Attribution)",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "used_at": "2026-12-09",
+     "motif": "jukebox",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4195
+    },
+    {
+     "id": "s2Ogofbcfi",
+     "provider": "coverr",
+     "title": "Young Woman Crossing Street at Evening Crosswalk",
+     "page": "https://coverr.co/videos/evening-crosswalk-contemplation",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "woman night street",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4607
+    },
+    {
+     "id": "uE8Iwg6U3c",
+     "provider": "coverr",
+     "title": "A spoon of sugar being stirred into a drink",
+     "page": "https://coverr.co/videos/a-spoon-of-sugar-being-stirred-into-a-drink-ue8iwg6u3c",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "pouring coffee",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6831
+    },
+    {
+     "id": "MdZZ6KlF1E",
+     "provider": "coverr",
+     "title": "Pouring coffee in a mug",
+     "page": "https://coverr.co/videos/pouring-coffee-in-a-mug-mdzz6klf1e",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "pouring coffee",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5178
+    },
+    {
+     "id": "A26qM5bcrg",
+     "provider": "coverr",
+     "title": "Photographing a model",
+     "page": "https://coverr.co/videos/photographing-a-model-a26qm5bcrg",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "woman motel",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7133
+    }
+   ]
   }
  ]
 }
