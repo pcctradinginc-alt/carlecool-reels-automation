@@ -4392,20 +4392,89 @@
         "instagram": "https://www.instagram.com/reel/Dgtw5UuiiQR/",
         "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7717162267955055911"
       }
+    },
+    {
+      "track_id": "2437525041",
+      "at": "2026-12-09T04:55:08.076941+00:00",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+        "pxb-37417",
+        "pxb-149927",
+        "pt-6ca2b340-1e96-4966-a483-068bbf6e6a93",
+        "s2Ogofbcfi",
+        "uE8Iwg6U3c",
+        "MdZZ6KlF1E",
+        "A26qM5bcrg"
+      ],
+      "sha256": "9818b19d755403bf3dea778b40c06dede04508fba1988eeeea054f5cd2349ff0",
+      "approval_issue": 258,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b18df2fdd933b10347d853b",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 2,
+        "bpm": 123.0,
+        "coherence": 0.4491,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.754,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "second",
+        "excerpt_start": 80.04,
+        "first_shot_s": 0.92,
+        "hashtags": [
+          "#carlecool",
+          "#americana",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_batch": "48178683485",
+        "hook_line": "",
+        "hook_mode": "test",
+        "hook_strategy": "motion",
+        "length_bucket": "short",
+        "length_s": 15.6,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-37417",
+        "opening_motif": "empty laundromat",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 7,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": false,
+        "theme": "diner",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "shadow",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525041",
-    "sha256": "9818b19d755403bf3dea778b40c06dede04508fba1988eeeea054f5cd2349ff0",
-    "at": "2026-12-09T04:55:08.076941+00:00",
-    "issue_number": 258,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b18df2fdd933b10347d853b",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
