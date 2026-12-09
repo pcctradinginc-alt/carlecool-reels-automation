@@ -16818,6 +16818,167 @@
      "quality": 0.4522
     }
    ]
+  },
+  {
+   "at": "2026-12-09T20:40:23+00:00",
+   "run_id": 48397412645,
+   "song": "carl e cool - get there",
+   "sha256": "64a3d3780f54c311d676bfedf5a91506c099a13b988d12eab4c47d319a1c204a",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by jullianworkout, Video by serrats_ana, Video by jcesardelapaz) · Wikimedia Commons (public domain) · Clube Naval do Funchal / Wikimedia Commons (CC BY 3.0) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "8J7JwQBREF",
+     "provider": "coverr",
+     "title": "Cars driving in the rain at night",
+     "page": "https://coverr.co/videos/cars-driving-in-the-rain-at-night-8j7jwqbref",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "street lamp",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3742
+    },
+    {
+     "id": "pxb-254154",
+     "provider": "pixabay",
+     "title": "gym, sport, exercise, workout, musculation, bodybuilding",
+     "page": "https://pixabay.com/videos/id-254154/",
+     "creator": "jullianworkout",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "boxing gym",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3453
+    },
+    {
+     "id": "pxb-20118",
+     "provider": "pixabay",
+     "title": "boxing, woman, athlete, boxing-glove, punch, shadowboxing, training, workout, fitness, sport, combat-sport, exercise, strength, focus, determination, close-up, black-background, movement, sweat, femal",
+     "page": "https://pixabay.com/videos/id-20118/",
+     "creator": "serrats_ana",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "boxing gloves",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3507
+    },
+    {
+     "id": "pxb-20104",
+     "provider": "pixabay",
+     "title": "boxing, woman, athlete, fitness, workout, training, boxing-glove, punch, exercise, sportswear, sports-bra, torso, arm, strength, combat-sport, shadow, darkness, low-key-lighting, movement, black-backg",
+     "page": "https://pixabay.com/videos/id-20104/",
+     "creator": "serrats_ana",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "boxing gloves",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5438
+    },
+    {
+     "id": "faWTmnMnrN",
+     "provider": "coverr",
+     "title": "Underground subway station",
+     "page": "https://coverr.co/videos/underground-subway-station-fawtmnmnrn",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "tunnel",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5476
+    },
+    {
+     "id": "pxb-45261",
+     "provider": "pixabay",
+     "title": "baseball, stadium, ballpark, playing-field, grass, grandstand, roof, sport, outdoor, empty, panorama, camera-pan, daytime, sky, cloud, green, blue, architecture, floodlight, sports-venue, park, turf",
+     "page": "https://pixabay.com/videos/id-45261/",
+     "creator": "jcesardelapaz",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "empty grandstand",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4711
+    },
+    {
+     "id": "wm-f6878e6dfcb8",
+     "provider": "wikimedia",
+     "title": "250814 SDB GYM NEWSINFOCUS (974435).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:250814_SDB_GYM_NEWSINFOCUS_(974435).webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:250814_SDB_GYM_NEWSINFOCUS_(974435).webm",
+     "used_at": "2026-12-09",
+     "motif": "gym workout",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4704
+    },
+    {
+     "id": "wm-0384683ef86d",
+     "provider": "wikimedia",
+     "title": "Espaço Funcional Naval Viva Mais.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Espa%C3%A7o_Funcional_Naval_Viva_Mais.webm",
+     "creator": "Clube Naval do Funchal / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-09",
+     "motif": "gym workout",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4688
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1215711",
+     "provider": "europeana",
+     "title": "Nederland wint de honkbalwedstrijd van Belgie",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1215711?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-09",
+     "motif": "baseball",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4387
+    },
+    {
+     "id": "wkygZO8Ekd",
+     "provider": "coverr",
+     "title": "Woman leaving the park",
+     "page": "https://coverr.co/videos/woman-leaving-the-park-wkygzo8ekd",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "woman gym workout",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4829
+    }
+   ]
   }
  ]
 }
