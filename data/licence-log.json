@@ -16979,6 +16979,107 @@
      "quality": 0.4829
     }
    ]
+  },
+  {
+   "at": "2026-12-09T20:52:59+00:00",
+   "run_id": 48397832836,
+   "song": "carl e cool - get there",
+   "sha256": "1e15555cc8297dd02d41b66f5bb21bb38763dca623213767df69adbeaf232671",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by vjgalaxy, Video by Coverr-Free-Footage, Video by NickyPe, Video by BlenderTimer) · Wikimedia Commons (public domain)"
+   ],
+   "clips": [
+    {
+     "id": "wm-3cd16f1f938a",
+     "provider": "wikimedia",
+     "title": "Chopaka Lake (28054947691).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(28054947691).webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(28054947691).webm",
+     "used_at": "2026-12-09",
+     "motif": "mountain lake fishing",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4645
+    },
+    {
+     "id": "pxb-385408",
+     "provider": "pixabay",
+     "title": "ezaro waterfall, ezaro, waterfall, galicia, xallas river, dumbría, costa da morte, galicia waterfall, galician nature, 4k, 4k video, falling water, 4k waterfall, galician landscape, nature 4k, river, ",
+     "page": "https://pixabay.com/videos/id-385408/",
+     "creator": "vjgalaxy",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "sports crowd 4k",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5614
+    },
+    {
+     "id": "pxb-7270",
+     "provider": "pixabay",
+     "title": "aerial view, drone, wooden bridge, pier, jetty, wooden walkway, turquoise water, lagoon, mangrove, coastline, tropical, island, shallow water, sea, nature, landscape, overwater, stilt, scenic, travel",
+     "page": "https://pixabay.com/videos/id-7270/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "wooden pier",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.5881
+    },
+    {
+     "id": "J5zLeITypw",
+     "provider": "coverr",
+     "title": "Friends playing golf",
+     "page": "https://coverr.co/videos/friends-playing-golf-j5zleitypw",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "golf course",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4991
+    },
+    {
+     "id": "pxb-181786",
+     "provider": "pixabay",
+     "title": "waterfall, rock, stones, water, landscape, slow motion, mountains, nature",
+     "page": "https://pixabay.com/videos/id-181786/",
+     "creator": "NickyPe",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "crowd reaction slow motion",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.6208
+    },
+    {
+     "id": "pxb-283533",
+     "provider": "pixabay",
+     "title": "wave, breaking, sea, ocean, water, coast, slow motion, slowmo",
+     "page": "https://pixabay.com/videos/id-283533/",
+     "creator": "BlenderTimer",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "crowd reaction slow motion",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5226
+    }
+   ]
   }
  ]
 }
