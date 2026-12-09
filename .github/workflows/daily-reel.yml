@@ -95,6 +95,7 @@ jobs:
       skip: ${{ steps.check.outputs.skip }}
       date: ${{ steps.check.outputs.date }}
       capacity: ${{ steps.check.outputs.capacity }}
+      sports: ${{ steps.check.outputs.sports }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -138,6 +139,8 @@ jobs:
               exit 0
             fi
             echo "date=$slot" >> "$GITHUB_OUTPUT"
+            # owner, 9 Dec: the first Reel of every day is the night sports theme
+            if [ "$slot" = "$day" ]; then echo "sports=true" >> "$GITHUB_OUTPUT"; fi
           else
             echo "date=$day" >> "$GITHUB_OUTPUT"
           fi
@@ -164,11 +167,11 @@ jobs:
       CARLECOOL_PERFORMANCE_APPLY: ${{ vars.CARLECOOL_PERFORMANCE_APPLY || 'off' }}
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
-      CARLECOOL_STYLE: ${{ github.event_name == 'push' && 'lana' || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
+      CARLECOOL_STYLE: ${{ github.event_name == 'push' && 'lana' || needs.guard.outputs.sports == 'true' && 'night' || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
       # Which Creative Directors take turns (comma list of directors/*.json); empty = all active
       CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS || '' }}
       CARLECOOL_SONG: ${{ inputs.song || '' }}
-      CARLECOOL_THEME: ${{ github.event_name == 'push' && 'warm' || inputs.theme || '' }}
+      CARLECOOL_THEME: ${{ github.event_name == 'push' && 'warm' || needs.guard.outputs.sports == 'true' && 'stadium' || inputs.theme || '' }}
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
       CARLECOOL_PIPELINE: ${{ github.event_name == 'push' && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}

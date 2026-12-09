@@ -246,7 +246,7 @@ def test_merged_themes_8_dec():
     assert themes.ALIASES["lana"] == {"hamptons_modern": "hamptons", "newengland": "hamptons", "club": "hamptons",
                                       "cowgirl": "ranch", "roadtrip": "ranch", "royals": "cabin",
                                       "minimal": "studio", "summer": "california", "street": "california"}
-    assert themes.ALIASES["night"] == {"stadium": "projects", "skate": "projects", "miami": "drive",
+    assert themes.ALIASES["night"] == {"skate": "projects", "miami": "drive",  # 9 Dec: stadium own daily theme
                                        "neon": "drive", "isolation": "gilded"}
     assert set(lana["studio"]["words"]) >= set(lana["minimal"]["words"]) and "scene_reject" not in lana["studio"]
     assert lana["hamptons"]["weight"] == 70 and "rotation" not in lana["ranch"]

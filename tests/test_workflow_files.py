@@ -39,3 +39,11 @@ def test_schedule_sends_three_reels_with_three_themes_a_day():
     assert "HOOK_EXPERIMENT: ${{ inputs.mode == 'review' && inputs.hook_experiment == true }}" in text
     assert "slots(sys.argv[1])[:3]" in text and "All three daily Reels already delivered" in text
     assert "github.event_name == 'schedule') && needs.guard.outputs.date" in text
+
+
+def test_first_reel_of_the_day_is_night_sports():
+    """Owner, 9 Dec: one sports Reel every day (the first daily slot)."""
+    text = Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8")
+    assert 'if [ "$slot" = "$day" ]; then echo "sports=true"' in text
+    assert "needs.guard.outputs.sports == 'true' && 'night'" in text
+    assert "needs.guard.outputs.sports == 'true' && 'stadium'" in text
