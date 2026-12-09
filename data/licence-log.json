@@ -17080,6 +17080,137 @@
      "quality": 0.5226
     }
    ]
+  },
+  {
+   "at": "2026-12-09T21:56:52+00:00",
+   "run_id": 48400458776,
+   "song": "carl e cool - get there",
+   "sha256": "88ef6dbe395dcc75a0b94d8c700424013fc5a74886109452cf41f6ff26bd0d59",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by 43413641, Video by Trek_Jason, Video by tacofleur) · Wikimedia Commons (public domain) · Prelinger Archives (archive.org, public domain)"
+   ],
+   "clips": [
+    {
+     "id": "k0vqAoJ3Si",
+     "provider": "coverr",
+     "title": "Surfing through the ocean waves",
+     "page": "https://coverr.co/videos/surfing-through-the-ocean-waves-k0vqaoj3si",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "extreme sports",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4484
+    },
+    {
+     "id": "pl-Paradeof1941",
+     "provider": "prelinger",
+     "title": "[Amateur film: Parade of Krewe of Rex, New Orleans, February 25, 1941]",
+     "page": "https://archive.org/details/Paradeof1941",
+     "creator": "Prelinger Archives (public domain)",
+     "licence": "Public domain (Prelinger Archives)",
+     "licence_url": "http://creativecommons.org/licenses/publicdomain/",
+     "used_at": "2026-12-09",
+     "motif": "vintage americana",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.515
+    },
+    {
+     "id": "pxb-213622",
+     "provider": "pixabay",
+     "title": "motocross, motorcycle, motorsport, sport, action, motorbike, rally, enduro, speed, offroad, biker, competition, race, bike, dirt, rider, jump, cinematic, motor, wheel, stunt, extreme",
+     "page": "https://pixabay.com/videos/id-213622/",
+     "creator": "43413641",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "sport action",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4241
+    },
+    {
+     "id": "wm-3cd16f1f938a",
+     "provider": "wikimedia",
+     "title": "Chopaka Lake (28054947691).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(28054947691).webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(28054947691).webm",
+     "used_at": "2026-12-09",
+     "motif": "mountain lake fishing",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.478
+    },
+    {
+     "id": "pxb-236123",
+     "provider": "pixabay",
+     "title": "pier, fishing, wooden, ocean, waves, beach, rustic, sand",
+     "page": "https://pixabay.com/videos/id-236123/",
+     "creator": "Trek_Jason",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "wooden pier",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5539
+    },
+    {
+     "id": "WE8XW7zMd9",
+     "provider": "coverr",
+     "title": "People hiking ",
+     "page": "https://coverr.co/videos/people-hiking-we8xw7zmd9",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "moorland",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.552
+    },
+    {
+     "id": "pxb-13696",
+     "provider": "pixabay",
+     "title": "kettlebell, workout, strength-training, overhead-hold, man, athlete, gym, training, barefoot, weight, weightlifting, arm, muscle, fitness, boxing-gym, punching-bag, blue-shirt, orange, sport, movement",
+     "page": "https://pixabay.com/videos/id-13696/",
+     "creator": "tacofleur",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "boxing workout",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6506
+    },
+    {
+     "id": "NfYrLuwUi4",
+     "provider": "coverr",
+     "title": "Woman running down steps",
+     "page": "https://coverr.co/videos/woman-running-down-steps-nfyrluwui4",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "woman gym workout",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4706
+    }
+   ]
   }
  ]
 }
