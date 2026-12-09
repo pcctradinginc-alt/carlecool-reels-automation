@@ -15916,6 +15916,137 @@
      "quality": 0.7133
     }
    ]
+  },
+  {
+   "at": "2026-12-09T01:41:24+00:00",
+   "run_id": 48204623367,
+   "song": "carl e cool - see clear",
+   "sha256": "b56e68b2076c07881939d971c772ed989a8baef9df5095f1c0e8383e03f77889",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by L_VE_AGAIN, Video by helamangile, Video by u_g0anzkkvlg) · LiceuOperaBarcelona / Wikimedia Commons (CC BY 3.0)"
+   ],
+   "clips": [
+    {
+     "id": "8J7JwQBREF",
+     "provider": "coverr",
+     "title": "Cars driving in the rain at night",
+     "page": "https://coverr.co/videos/cars-driving-in-the-rain-at-night-8j7jwqbref",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "street lamp",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3742
+    },
+    {
+     "id": "pxb-390566",
+     "provider": "pixabay",
+     "title": "night, rainy, driving, rain, wet, water, street, city, urban, road, traffic",
+     "page": "https://pixabay.com/videos/id-390566/",
+     "creator": "L_VE_AGAIN",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "wet road",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4258
+    },
+    {
+     "id": "pxb-244304",
+     "provider": "pixabay",
+     "title": "stairs, 4k, vertical, escalator, moving stairway, moving staircase, people mover, side angle view",
+     "page": "https://pixabay.com/videos/id-244304/",
+     "creator": "helamangile",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "grand staircase",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6512
+    },
+    {
+     "id": "faWTmnMnrN",
+     "provider": "coverr",
+     "title": "Underground subway station",
+     "page": "https://coverr.co/videos/underground-subway-station-fawtmnmnrn",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "tunnel",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5476
+    },
+    {
+     "id": "pxb-170617",
+     "provider": "pixabay",
+     "title": "cat, piano, keys, musical instrument, pet, model, animal",
+     "page": "https://pixabay.com/videos/id-170617/",
+     "creator": "u_g0anzkkvlg",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "piano keys",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4743
+    },
+    {
+     "id": "PiBfpdhVOX",
+     "provider": "coverr",
+     "title": "Castle on the mountain",
+     "page": "https://coverr.co/videos/castle-on-the-mountain-pibfpdhvox",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "city view",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.4634
+    },
+    {
+     "id": "wm-1f129a5d41ac",
+     "provider": "wikimedia",
+     "title": "57è Concurs Viñas - Natalia Kutateladze.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:57%C3%A8_Concurs_Vi%C3%B1as_-_Natalia_Kutateladze.webm",
+     "creator": "LiceuOperaBarcelona / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-09",
+     "motif": "black dress",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4921
+    },
+    {
+     "id": "oITnud457F",
+     "provider": "coverr",
+     "title": "Woman Strolling on a Quiet Suburban Street in the Evening",
+     "page": "https://coverr.co/videos/evening-stroll-on-suburban-street",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "woman evening gown",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5168
+    }
+   ]
   }
  ]
 }
