@@ -273,3 +273,18 @@ def test_no_theme_twice_a_day_9_dec():
     assert len(set(seen)) == 3
     # an old Reel of a merged part blocks its merged theme for the day
     assert themes.choose("lana", None, [{"style": "lana", "theme": "club", "at": now}], "x") != "hamptons"
+
+
+def test_sports_themes_allow_men_9_dec(monkeypatch):
+    """Owner, 9 Dec: the women-only rule is lifted for sports."""
+    from carlecool import stylegate
+    from carlecool.video import Video
+    assert themes.THEMES["night"]["stadium"]["people"] == "all" == themes.THEMES["lana"]["sportsday"]["people"]
+    assert "people" not in themes.THEMES["lana"]["hamptons"]
+    clip = Video("x", "coverr", title="Man shooting a basketball")
+    monkeypatch.setattr(stylegate, "PEOPLE_ALL", False)
+    assert stylegate.blocked_words(clip) == "man"
+    monkeypatch.setattr(stylegate, "PEOPLE_ALL", True)
+    assert stylegate.blocked_words(clip) is None
+    assert stylegate.blocked_words(Video("y", "coverr", title="Couple kissing")) is not None  # other rules stay
+    assert "nfl" not in " ".join(themes.THEMES["night"]["stadium"]["words"])  # no brand names

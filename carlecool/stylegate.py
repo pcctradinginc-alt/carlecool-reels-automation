@@ -207,6 +207,15 @@ def is_skate(title: str) -> bool:
     return any(f" {w} " in t for w in SKATE_WORDS)
 
 
+# Owner, 9 Dec: "Die Regel nur Frauen ist für Sport aufgehoben" — a theme with
+# "people": "all" (the sports themes) lets men be the main subject, like skaters.
+PEOPLE_ALL = False
+
+
+def men_allowed(title: str = "") -> bool:
+    return PEOPLE_ALL or is_skate(title)
+
+
 def blocked_words(video) -> str | None:
     """The first block word in the title (any list) or in the tags (synthetic looks only).
     Skaters may be men or women; for every other picture the people rules stay."""
@@ -216,7 +225,7 @@ def blocked_words(video) -> str | None:
     title = _norm(raw)
     # owner, 6 Dec: water skiing (Jackie at Hyannis Port) is summer — "skiing" / "ski " mean snow
     summer = re.sub(r" water ?(ski|skis|skiing|skier|skiers) ", " water sport ", title)
-    skate = is_skate(raw)
+    skate = men_allowed(raw)
     for word in BLOCK_WORDS:
         if skate and word in MALE_WORDS:
             continue

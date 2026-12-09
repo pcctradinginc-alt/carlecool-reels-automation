@@ -367,6 +367,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if (remembered_scene and directors.current() == remembered_scene[0] and not os.getenv("CARLECOOL_THEME")
             and remembered_scene[1] not in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",")):
         theme = remembered_scene[1]
+    from . import stylegate as _people_gate  # owner, 9 Dec: sports themes allow men as main subject
+    _people_gate.PEOPLE_ALL = (themes.get(style_name, style_variant, theme) or {}).get("people") == "all"
+    if _people_gate.PEOPLE_ALL:
+        print("People: men and women allowed (sports theme)")
     song_motif = themes.song_motif(track.id) if remembered_scene == (directors.current(), theme) else None
     if song_motif:
         print(f"Song motif: {song_motif['reference']} · {song_motif['brief']}")
