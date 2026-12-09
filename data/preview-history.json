@@ -3638,6 +3638,29 @@
       "hook_line": "dust on the record, gold in the groove",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-09T23:42:04+00:00",
+      "kind": "daily",
+      "run_id": 48431285141,
+      "track_id": "2437525059",
+      "video_ids": [
+        "wm-926b2e397196",
+        "pxb-28860",
+        "pxb-390566",
+        "pxb-52943",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191945",
+        "pxb-52101",
+        "pxb-189730"
+      ],
+      "sha256": "b58bd34d80f4904b3a7f810809265fe5ef3db3cd9e124cbe5c94b86ef7215639",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "signature",
+      "hook_strategy": "unusual",
+      "hook_line": "pov: the lights are still on at the ballpark",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
