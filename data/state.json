@@ -4308,21 +4308,93 @@
         "trend_variant": "B",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525041",
+      "at": "2026-12-09T04:51:59.889639+00:00",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+        "pxb-37417",
+        "pxb-149927",
+        "pt-6ca2b340-1e96-4966-a483-068bbf6e6a93",
+        "s2Ogofbcfi",
+        "uE8Iwg6U3c",
+        "MdZZ6KlF1E",
+        "A26qM5bcrg"
+      ],
+      "sha256": "fb835711a0c5188946015cf78778e287ab215fdf9bec6e911388f04527a70d67",
+      "approval_issue": 259,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b18de730d1d1aade95dc882",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 2,
+        "bpm": 123.0,
+        "coherence": 0.4639,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.886,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "second",
+        "excerpt_start": 80.04,
+        "first_shot_s": 0.92,
+        "hashtags": [
+          "#carlecool",
+          "#americana",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_batch": "48178683485",
+        "hook_line": "",
+        "hook_mode": "test",
+        "hook_strategy": "emotion",
+        "human_moment": null,
+        "length_bucket": "short",
+        "length_s": 15.6,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "s2Ogofbcfi",
+        "opening_motif": "woman night street",
+        "opening_source": "coverr",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 7,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": false,
+        "theme": "diner",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "shadow",
+        "variant": "night"
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dgtw5UuiiQR/",
+        "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7717162267955055911"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525041",
-    "sha256": "fb835711a0c5188946015cf78778e287ab215fdf9bec6e911388f04527a70d67",
-    "at": "2026-12-09T04:51:59.889639+00:00",
-    "issue_number": 259,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b18de730d1d1aade95dc882",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
