@@ -3393,6 +3393,29 @@
       "hook_strategy": "motion",
       "excerpt": "second",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-09T01:41:22+00:00",
+      "kind": "daily",
+      "run_id": 48204623367,
+      "track_id": "2437525062",
+      "video_ids": [
+        "8J7JwQBREF",
+        "pxb-390566",
+        "pxb-244304",
+        "faWTmnMnrN",
+        "pxb-170617",
+        "PiBfpdhVOX",
+        "wm-1f129a5d41ac",
+        "oITnud457F"
+      ],
+      "sha256": "b56e68b2076c07881939d971c772ed989a8baef9df5095f1c0e8383e03f77889",
+      "style": "night",
+      "theme": "gilded",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "start",
+      "length_bucket": "short"
     }
   ]
 }
