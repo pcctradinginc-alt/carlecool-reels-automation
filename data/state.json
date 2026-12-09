@@ -4472,21 +4472,94 @@
         "trend_mode": "shadow",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-09T04:57:14.185865+00:00",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+        "pxb-242060",
+        "pxb-149927",
+        "pxb-157352",
+        "pxb-18386",
+        "pxb-133206",
+        "pxb-1343",
+        "0UU9hKUos1",
+        "aHgwiHJPug"
+      ],
+      "sha256": "55330e9d07590561408cbe6e3720ca6c1aa5d74f2881311224cd3db478162187",
+      "approval_issue": 256,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b18dfafe1843565e28ea4e5",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 136.0,
+        "coherence": 0.5096,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.904,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "hook",
+        "excerpt_start": 40.87,
+        "first_shot_s": 0.83,
+        "hashtags": [
+          "#carlecool",
+          "#producerlife",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "somewhere between midnight and nowhere",
+        "hook_strategy": "motion",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-242060",
+        "opening_motif": "night fog",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "americana"
+        ],
+        "scenes": 8,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "stadium",
+        "trend_bucket": "trend",
+        "trend_id": "cinematic-escapism",
+        "trend_idea": "cinematic-escapism",
+        "trend_mode": "pair",
+        "trend_pair": "cinematic-escapism",
+        "trend_score": 68.4,
+        "trend_variant": "B",
+        "variant": "night"
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DgtxeGOOV5S/",
+        "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7717163671310306599"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "55330e9d07590561408cbe6e3720ca6c1aa5d74f2881311224cd3db478162187",
-    "at": "2026-12-09T04:57:14.185865+00:00",
-    "issue_number": 256,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b18dfafe1843565e28ea4e5",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
