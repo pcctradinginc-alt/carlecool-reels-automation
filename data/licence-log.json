@@ -16702,6 +16702,122 @@
      "quality": 0.4986
     }
    ]
+  },
+  {
+   "at": "2026-12-09T20:05:50+00:00",
+   "run_id": 48389713181,
+   "song": "carl e cool - get there",
+   "sha256": "f19545b932a34ea8cdd7c7b166ba609f635674963ac4fd5b70f33aae4fdf5ac1",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by ahrr_791, Video by rgareyvmi, Video by JosephSenior, Video by UreñaFilms, Video by ThomaLutfpv, Video by u_mv4esujzr4)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-103462",
+     "provider": "pixabay",
+     "title": "soccer, football, match, stadium, sport, player, team, ball, pitch, goal, goalkeeper, crowd, fan, spectator, night, floodlight, live, competition, action, wide-shot",
+     "page": "https://pixabay.com/videos/id-103462/",
+     "creator": "ahrr_791",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "stadium floodlights",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4834
+    },
+    {
+     "id": "dQxQaBiXjU",
+     "provider": "coverr",
+     "title": "Slow-mo basketball hoop",
+     "page": "https://coverr.co/videos/slow-mo-basketball-hoop-dqxqabixju",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-09",
+     "motif": "basketball",
+     "used": false,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4988
+    },
+    {
+     "id": "pxb-83054",
+     "provider": "pixabay",
+     "title": "baseball stadium, baseball field, baseball diamond, aerial view, drone, flyover, empty stadium, grandstand, seat, infield, outfield, green grass, sports venue, urban, cityscape, downtown, road, daylig",
+     "page": "https://pixabay.com/videos/id-83054/",
+     "creator": "rgareyvmi",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "baseball dugout",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.473
+    },
+    {
+     "id": "pxb-110945",
+     "provider": "pixabay",
+     "title": "aerial view, drone, stadium, cricket, sports venue, melbourne, australia, cityscape, urban, architecture, oval, playing field, grass, grandstand, floodlight, park, railway, daylight, panoramic, aerial",
+     "page": "https://pixabay.com/videos/id-110945/",
+     "creator": "JosephSenior",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "stadium floodlights",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4996
+    },
+    {
+     "id": "pxb-136554",
+     "provider": "pixabay",
+     "title": "cars, street, traffic, city, entertainment",
+     "page": "https://pixabay.com/videos/id-136554/",
+     "creator": "UreñaFilms",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "street basketball",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5352
+    },
+    {
+     "id": "pxb-208387",
+     "provider": "pixabay",
+     "title": "soccer field, stadium, aerial view, drone, football, football game, sport, outdoor sport, football stadium",
+     "page": "https://pixabay.com/videos/id-208387/",
+     "creator": "ThomaLutfpv",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "stadium entrance",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4236
+    },
+    {
+     "id": "pxb-215088",
+     "provider": "pixabay",
+     "title": "woman, gym, workout, fitness",
+     "page": "https://pixabay.com/videos/id-215088/",
+     "creator": "u_mv4esujzr4",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-09",
+     "motif": "woman boxing gym",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4522
+    }
+   ]
   }
  ]
 }
