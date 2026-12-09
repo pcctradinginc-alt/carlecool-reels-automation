@@ -3346,6 +3346,30 @@
       "hook_line": "somewhere between midnight and nowhere",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-09T00:04:21+00:00",
+      "kind": "daily",
+      "run_id": 48165342187,
+      "track_id": "2437525056",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+        "pxb-242060",
+        "pxb-149927",
+        "pxb-45261",
+        "pxb-208387",
+        "pxb-1343",
+        "s2Ogofbcfi"
+      ],
+      "sha256": "9ab04190bd0f6a6462a4370c335b289009ef333027b76c173f2d9bb7dbd6cc41",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "motion",
+      "hook_line": "somewhere between midnight and nowhere",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
