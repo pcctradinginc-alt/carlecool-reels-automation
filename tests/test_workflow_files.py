@@ -31,19 +31,25 @@ def test_workflow_has_no_duplicate_keys(path):
     yaml.load(path.read_text(encoding="utf-8"), Loader=StrictLoader)
 
 
-def test_schedule_sends_three_reels_with_three_themes_a_day():
-    """Owner, 9 Dec: three single Reels a day (own run, own theme); the hook experiment
+def test_schedule_sends_four_reels_a_day():
+    """Owner, 10 Dec: four single Reels a day (own run each); the hook experiment
     (one song, three openings) runs only by hand."""
     text = Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8")
     assert "vars.CARLECOOL_HOOK_EXPERIMENT" not in text
     assert "HOOK_EXPERIMENT: ${{ inputs.mode == 'review' && inputs.hook_experiment == true }}" in text
-    assert "slots(sys.argv[1])[:3]" in text and "All three daily Reels already delivered" in text
+    assert "slots(sys.argv[1])[:4]" in text and "All four daily Reels already delivered" in text
     assert "github.event_name == 'schedule') && needs.guard.outputs.date" in text
 
 
-def test_first_reel_of_the_day_is_night_sports():
-    """Owner, 9 Dec: one sports Reel every day (the first daily slot)."""
+def test_daily_lineup_lana_sport_lana_night_goodvibes():
+    """Owner, 10 Dec: LANA + Sport, LANA (no sport), NIGHT, LANA GOODVIBES (no sport), odd times."""
+    import re
     text = Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8")
-    assert 'if [ "$slot" = "$day" ]; then echo "sports=true"' in text
-    assert "needs.guard.outputs.sports == 'true' && 'night'" in text
-    assert "needs.guard.outputs.sports == 'true' && 'stadium'" in text
+    assert '"$day") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme=sportsday"' in text
+    assert '"$day-2") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday"' in text
+    assert '"$day-3") echo "style=night"' in text and 'echo "style=lana_goodvibes"' in text
+    assert "needs.guard.outputs.style || inputs.style" in text
+    assert "needs.guard.outputs.theme || inputs.theme" in text
+    assert "CARLECOOL_THEME_SKIP: ${{ needs.guard.outputs.theme_skip || '' }}" in text
+    times = [(int(m), int(h)) for m, h in re.findall(r"cron: '(\d+) (\d+) \* \* \*'", text)]
+    assert len(times) >= 5 and all(m % 2 and h % 2 for m, h in times), times
