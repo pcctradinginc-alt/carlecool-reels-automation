@@ -4935,21 +4935,96 @@
         "trend_mode": "pair",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-10T15:06:10.608105+00:00",
+      "video_ids": [
+        "ytXsRJrICv",
+        "pxb-138500",
+        "11HBktj6GE",
+        "pxb-3149",
+        "66yIyw5v0j",
+        "pxb-390213",
+        "pxb-72541",
+        "pxb-24166",
+        "pxb-170258"
+      ],
+      "sha256": "df5a0403134ba29f6a2e3c96e404aacfa44eaf259ee4ab802fdd7be0cdfd103d",
+      "approval_issue": 292,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b1abfe68d69df236a58876c",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 0,
+        "bpm": 136.0,
+        "coherence": 0.3575,
+        "critic": {
+          "aesthetic": [
+            "incoherent: scenes do not belong together"
+          ],
+          "re_edited": null,
+          "score": 0.717,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "hook",
+        "excerpt_start": 40.87,
+        "first_shot_s": 0.83,
+        "hashtags": [
+          "#carlecool",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental",
+          "#producerlife"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pressed to vinyl, played to death",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 4,
+        "loop_sealed": true,
+        "opening_clip": "pxb-3149",
+        "opening_motif": "tennis cinematic",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 7,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "sportsday",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 71.0,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dgxb9bMB0Fw/",
+        "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7717691964585430305"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "df5a0403134ba29f6a2e3c96e404aacfa44eaf259ee4ab802fdd7be0cdfd103d",
-    "at": "2026-12-10T15:06:10.608105+00:00",
-    "issue_number": 292,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b1abfe68d69df236a58876c",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
