@@ -139,6 +139,8 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     from .stylegate import blocked_words, flag_mismatch
     from . import decisions, quarantine
     clip_scores, motif_scores = decisions.scores()
+    from . import replaced
+    floors = replaced.learned_floors()
     pool = []
     entries = data.get("clips") or {}
     creators = Counter(e.get("creator_name") for e in entries.values() if e.get("creator_name"))
@@ -172,6 +174,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
         score = float(dna.get("ref_score") or 0) + 0.5 * float(dna.get("quality") or 0)
         score += 0.05 if theme and e.get("theme") == theme else 0.0
         score += decisions.adjustment(video, clip_scores, motif_scores)
+        score -= replaced.trait_penalty(dna, floors)  # owner, 10 Dec: weaknesses of replaced clips
         if clip_scores.get(cid, 0) < 0:
             counts["negative_feedback_ranked_not_banned"] += 1
         score += 0.02 * max(0, min(3, creators.get(e.get("creator_name"), 0) - 1))  # Phase 2: clips of the same producer / series fit together

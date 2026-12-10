@@ -178,6 +178,13 @@ def analyse_shots(selected, paths: list, output_dir: Path, ref_world: str | None
     for i, path in enumerate(paths):
         try:
             dna = shot_analysis.cached_analyze(Path(path), clip=clip, references=refs)
+            try:  # owner, 10 Dec: a weakness that made the owner replace clips counts against this one
+                from .replaced import trait_penalty
+                pen = trait_penalty(dna)
+                if pen and dna.get("quality") is not None:
+                    dna = {**dna, "quality": round(float(dna["quality"]) - pen, 4)}
+            except Exception:
+                pass
             # Retain documentary reunion windows instead of re-trimming them.
             cut = path if selected[i].source == "dvids" else shot_analysis.cut_to_window(Path(path), dna, output_dir / f"window_{i:02d}.mp4")
             if Path(cut) != Path(path):
