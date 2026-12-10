@@ -326,7 +326,7 @@ SPORT_TITLE_WORDS = ("sport", "athlet", "stadium", "arena", "court", "field", "m
                      "rowing", "cycling", "cyclist", "golf", "volleyball", "rugby", "hockey", "lacrosse",
                      "skate", "surf", "climb", "yoga", "pilates", "stretch", "race", "racing", "olymp",
                      "league", "score", "medal", "trophy", "ball ", "shadowbox", "kickbox", "football",
-                     "basketball", "softball", "streetball", "dribbl", "floodlit", "floodlight")
+                     "basketball", "softball", "honkbal", "voetbal", "wedstrijd", "wettkampf", "turnier", "streetball", "dribbl", "floodlit", "floodlight")
 
 
 def is_sport_title(title: str) -> bool:

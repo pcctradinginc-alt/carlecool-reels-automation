@@ -934,7 +934,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             scene_clip = load_clip() if semantic_enabled() else None
             # Owner, 10 Dec: in sports themes EVERY shot (stock, library, archive, signature)
             # must look like sport and name a sport in its title or search query.
-            strict_scene = set(range(len(selected))) if _people_gate.PEOPLE_ALL else set()
+            # Run 48568749956: strict CLIP on every shot also dropped a real boxing close-up,
+            # so stock / library shots need a sports title + the normal check; archive
+            # shots (no reliable title) keep the strict check.
+            archive_ids = {v.id for v in archival}
+            strict_scene = ({i for i, v in enumerate(selected) if v.id in archive_ids}
+                            if _people_gate.PEOPLE_ALL else set())
             left_out = storytelling.scene_outliers(shot_dna, scene_clip, scene_prompts, scene["scene_reject"],
                                                    strict=strict_scene)
             if _people_gate.PEOPLE_ALL:
