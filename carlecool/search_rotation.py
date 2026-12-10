@@ -100,7 +100,8 @@ def _value(entry: dict, term: str = "") -> float:
     if m["duplicate_rate"] is not None:
         value += 0.3 * (1 - m["duplicate_rate"])
     if q.get("quality") is not None:
-        value += 0.4 * q["quality"] + 1.0 * (q["relevance"] or 0)
+        # centred on a typical library clip (quality ~0.55, reference relevance ~0.30)
+        value += 0.4 * (q["quality"] - 0.55) + 1.0 * ((q["relevance"] or 0) - 0.30)
     value += 0.15 * max(-3, min(3, q.get("published") or 0))
     return value
 
