@@ -96,7 +96,7 @@ def emotion_scores(dna: list[dict | None], clip, prompts) -> list[float | None]:
         return [None] * len(dna)
 
 
-def scene_outliers(dna, clip, positive, negative, strict=frozenset()) -> set[int]:
+def scene_outliers(dna, clip, positive, negative, strict=frozenset(), lenient=frozenset()) -> set[int]:
     """Reject clear contradictions, keeping shots with uncertain semantic scores.
     `strict` shots (owner, 10 Dec: archive clips in sports themes, #271 brought a 1941
     carnival parade) must fit the scene better than the off-scene prompts, and an
@@ -108,7 +108,10 @@ def scene_outliers(dna, clip, positive, negative, strict=frozenset()) -> set[int
         if i in strict:
             if fit is None or off_scene is None or off_scene >= fit:
                 out.add(i)
-        elif fit is not None and off_scene is not None and off_scene - fit >= MIN_LEAD:
+        elif fit is not None and off_scene is not None and \
+                off_scene - fit >= (3 * MIN_LEAD if i in lenient else MIN_LEAD):
+            # lenient (owner, 10 Dec): a stock clip whose own title names a sport is only
+            # dropped when it clearly shows something else (#48586890273 lost a boxing close-up)
             out.add(i)
     return out
 
