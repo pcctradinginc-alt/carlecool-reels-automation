@@ -4783,21 +4783,89 @@
         "trend_variant": "B",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-10T07:27:03.429077+00:00",
+      "video_ids": [
+        "pxb-189731",
+        "pxb-28376",
+        "rmRKvi2mws",
+        "Nc8PltcJzQ",
+        "pxb-189729",
+        "wm-25bb235bdb12",
+        "wm-3821e66079e8",
+        "ttKBPDAVzH",
+        "IAWVwQQGbC"
+      ],
+      "sha256": "889e7957bd57a096637868eff283d94e1dcb6db81bf3a0bd39416ad446d05afe",
+      "approval_issue": 278,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b1a544b4d9d51b4d4c80b15",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 2,
+        "bpm": 136.0,
+        "coherence": 0.5983,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.939,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 131.29,
+        "first_shot_s": 0.83,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "one loop, all summer",
+        "hook_strategy": "emotion",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 4,
+        "loop_sealed": true,
+        "opening_clip": "pxb-189731",
+        "opening_motif": "athlete close up",
+        "opening_source": "pixabay",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 10,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (lana)",
+        "text_hook": true,
+        "theme": "sportsday",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 71.0,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DgwnaVNC2SR/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "889e7957bd57a096637868eff283d94e1dcb6db81bf3a0bd39416ad446d05afe",
-    "at": "2026-12-10T07:27:03.429077+00:00",
-    "issue_number": 278,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b1a544b4d9d51b4d4c80b15",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
