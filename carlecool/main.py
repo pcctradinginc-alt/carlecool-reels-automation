@@ -665,6 +665,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         nara_clips, _calls = nara.fetch_nara(directors.current(),
                                              set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                              output_dir / "nara", run_key=edition, max_clips=nara_max,
+                                             priority=reunion_words[:3],
                                              queries=(reunion_words[:2] + list(_terms.source_queries(themes.get(style_name, style_variant, theme) or {},
                                                                            "nara", "", (themes.get(style_name, style_variant, theme) or {}).get("archive_words")) or [])) or None,
                                              positive=(themes.get(style_name, style_variant, theme) or {}).get("archive_prompts"),

@@ -253,7 +253,8 @@ def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_ke
                max_clips: int = 2, session=None, budget: int | None = None,
                queries: list[str] | tuple[str, ...] | None = None,
                positive: list[str] | tuple[str, ...] | None = None,
-               allow: list[str] | tuple[str, ...] | None = None, years=()) -> tuple[list, int]:
+               allow: list[str] | tuple[str, ...] | None = None, years=(),
+               priority: list[str] | tuple[str, ...] | None = None) -> tuple[list, int]:
     """(clips, API calls used). Checked 9 s segments of unrestricted NARA films.
     `queries` / `positive`: a theme's own archive words and content prompts (owner, 29 Nov:
     free archive footage for the club-sport theme) instead of the director's defaults."""
@@ -290,6 +291,10 @@ def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_ke
         start = int.from_bytes(hashlib.sha256(f"{run_key}|{tag}".encode()).digest()[:1], "big") % len(items)
         return items[start:] + items[:start]
     queries = rotate(short, "nara") + rotate(long_, "nara-long")
+    # owner, 10 Dec (run 48520282056: the 40-call budget ran out before "homecoming"): the song
+    # treatment's reunion words are searched first, before the rotating theme words
+    first = [str(q) for q in (priority or ()) if str(q).strip()]
+    queries = first + [q for q in queries if q not in first]
     found = []
     for query in queries:
         if len(found) >= max_clips or searcher.used >= searcher.budget:
