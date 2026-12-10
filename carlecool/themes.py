@@ -316,6 +316,9 @@ def _one_per_sport(must: list[str], rest: list[str], lanes: int) -> list[str]:
     decides which word), then the rest of the pool if lanes are left."""
     out = list(must)
     used = {sport_of(w) for w in must if sport_of(w) in SPORTS}
+    # owner, 10 Dec (#275/#276): action before broadcast/crowd/graphics within a sport
+    calm = ("broadcast", "crowd", "fans", "graphics", "screen", "scoreboard", "camera", "presentation")
+    rest = sorted(rest, key=lambda w: any(c in w.lower() for c in calm))
     for w in rest:
         if len(out) >= lanes:
             return out
