@@ -3790,6 +3790,32 @@
       "hook_line": "headlights and old songs",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T06:57:24+00:00",
+      "kind": "revision",
+      "run_id": 48490137916,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-189731",
+        "pxb-28376",
+        "rmRKvi2mws",
+        "Nc8PltcJzQ",
+        "pxb-189729",
+        "wm-25bb235bdb12",
+        "wm-3821e66079e8",
+        "ttKBPDAVzH",
+        "IAWVwQQGbC"
+      ],
+      "sha256": "889e7957bd57a096637868eff283d94e1dcb6db81bf3a0bd39416ad446d05afe",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "emotion",
+      "hook_line": "one loop, all summer",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
