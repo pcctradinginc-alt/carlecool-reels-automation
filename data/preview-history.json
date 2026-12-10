@@ -4029,6 +4029,33 @@
       "hook_line": "pressed to vinyl, played to death",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T15:56:12+00:00",
+      "kind": "daily",
+      "run_id": 48568755320,
+      "track_id": "2437525056",
+      "video_ids": [
+        "ytXsRJrICv",
+        "pxb-138500",
+        "11HBktj6GE",
+        "pxb-153186",
+        "pxb-120450",
+        "pxb-170258",
+        "NgP4iLT2E4",
+        "z3oxjpNkXb",
+        "66yIyw5v0j",
+        "pxb-24166"
+      ],
+      "sha256": "6519574a957b1346d9b6816bc56016768220829109ca3d9eb86e0123b689aabf",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "motion",
+      "hook_line": "dust on the record, gold in the groove",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
