@@ -4056,6 +4056,36 @@
       "hook_line": "dust on the record, gold in the groove",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T18:18:24+00:00",
+      "kind": "daily",
+      "run_id": 48592411590,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-181916",
+        "pxb-6787",
+        "pxb-20106",
+        "ANF2csKkeH",
+        "pxb-27539",
+        "pxb-15759",
+        "pxb-236221",
+        "pxb-207800",
+        "aJRQ9LS112",
+        "pxb-152382",
+        "pxb-12963",
+        "pxb-158953",
+        "pxb-215093"
+      ],
+      "sha256": "a156e553f25288dc72866b263ce7d6341806da5d4fc5407588ad076d682bdc69",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "emotion",
+      "hook_line": "skate till the lights go out",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
