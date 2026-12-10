@@ -33,3 +33,19 @@ def test_mail_names_style_and_theme():
     assert review.variant_label(b).startswith("Video – ") and "Variante" not in review.variant_label(b)
     text = review.review_plain_text("", b)
     assert "STIL | THEMA: LANA | Sport" in text
+
+
+def test_mail_facts_block_is_short():
+    """Owner, 10 Dec: "gestalte übersichtlicher" — one short line per point, no LOOK / ANALOG."""
+    md = {"reel_facts": {"director": "lana", "theme": "sportsday", "trend_id": "satisfying-analog-loop"},
+          "duration": 22, "signature": {"woman": 1},
+          "footage_sources": [{"provider": "pixabay"}] * 5 + [{"provider": "coverr"}] * 2,
+          "final_quality": {"errors": [], "distinct_sources": 5, "shots": 7,
+                            "warnings": ["actual montage has repeated sources"]}}
+    rows = dict(review.facts_rows(md))
+    assert rows["STIL"] == "LANA" and rows["THEMA"] == "Sport" and rows["IM BILD"] == "Frau"
+    assert rows["BILDER"] == "Pixabay 5 · Coverr 2" and rows["TREND"] == "Satisfying Analog Loop"
+    assert rows["QUALITÄT"] == "Technik ✓ · 5 verschiedene Clips in 7 Einstellungen · Hinweis: Clips wiederholen sich"
+    assert "LOOK" not in rows and "ANALOG" not in rows
+    md.update(title="x", song_label="x", caption="c", sha256="a" * 64, track_id="1")
+    assert "Pixabay 5" in review.review_html("", md) and "ANALOG" not in review.review_html("", md)
