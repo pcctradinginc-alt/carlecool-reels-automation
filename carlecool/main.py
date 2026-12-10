@@ -712,6 +712,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     for video in archival:
         selected.append(video)
         paths.append(Path(video.path))
+    search_rotation.note_selected(selected)  # adaptive search: which terms brought Reel clips
+    search_rotation.save()
     print(f"Footage: {portrait_count} portrait + {len(paths) - portrait_count - len(archival)} landscape fill-in"
           f" + {len(archival)} archival clips")
     # Optional AI shot: appended LAST and excluded from the opening/closing shot,
@@ -949,7 +951,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                                    strict=strict_scene)
             if _people_gate.PEOPLE_ALL:
                 for i, v in enumerate(selected):
-                    if not themes.is_sport_title(v.title or v.query or ""):  # query only when untitled
+                    if not themes.sports_title_ok(v.title, v.query or ""):  # query only when untitled
                         left_out.add(i)
             for i in sorted(left_out):
                 print(f"Lana scene: rejected {selected[i].id} ({selected[i].title[:50]})")

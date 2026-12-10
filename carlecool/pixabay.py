@@ -103,7 +103,8 @@ def search_pixabay(key: str, keywords: list[str], recent: set[str], *, session=N
                 lanes.append(lane)
                 return _interleave(lanes, wanted)
             from . import search_rotation
-            search_rotation.note_hits(editorial, len(hits))
+            search_rotation.note_hits(editorial, len(hits), "pixabay",
+                                      sum(1 for h in hits if f"pxb-{h.get('id')}" not in recent))
             print(f"Pixabay '{query}': {len(hits)} hits")
             for item in hits:
                 vid = f"pxb-{item.get('id')}"

@@ -354,7 +354,9 @@ def search_coverr(key: str, mood: str, recent: set[str], session=None, wanted=8,
                 stop = True
                 break
             from . import search_rotation
-            search_rotation.note_hits(editorial, sum(1 for h in hits if _is_portrait(h)))
+            portrait = [h for h in hits if _is_portrait(h)]
+            search_rotation.note_hits(editorial, len(portrait), "coverr",
+                                      sum(1 for h in portrait if str(h.get("id", "")) not in recent))
             print(f"Coverr '{query}': {len(hits)} hits, "
                   f"{sum(1 for h in hits if _is_portrait(h))} portrait")
             for item in hits:

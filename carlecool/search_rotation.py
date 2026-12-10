@@ -1,9 +1,16 @@
-"""Search-term rotation (owner, 10 Dec): each run searches the terms of its theme that
-were searched longest ago; terms that brought no hits three runs in a row go to the back.
+"""Adaptive search-term rotation (owner, 10 Dec).
 
-data/search-rotation.json: {"version": 1, "terms": {"<theme>|<term>": {"last": iso, "zero": n}}}
-Active only with CARLECOOL_SEARCH_ROTATION=on (the daily-reel render step); without it
-the order stays the run-key rotation (tests, local runs).
+Each run prefers terms that were searched longest ago (exploration) and, among those,
+the terms that brought the most new usable material (exploitation). Terms with no hits
+three runs in a row go to the back. Per term and provider the file records:
+
+  searches, total_results, unique_results (not seen in recent Reels), selected (clips that
+  made it into the Reel), last_searched; derived: duplicate_rate, selection_rate,
+  search_yield (selected clips per request).
+
+data/search-rotation.json: {"version": 2, "terms": {"<theme>|<term>": {"last": iso, "zero": n,
+  "providers": {"coverr": {...}, "pixabay": {...}}}}}
+Active only with CARLECOOL_SEARCH_ROTATION=on (the daily-reel render step).
 """
 from __future__ import annotations
 
@@ -14,9 +21,11 @@ from pathlib import Path
 
 PATH = Path(__file__).resolve().parent.parent / "data" / "search-rotation.json"
 ZERO_STREAK = 3
-_SEARCHED: dict[str, str] = {}   # term -> theme key, this run
-_HITS: dict[str, int] = {}       # term -> hits over all providers, this run
-THEME_KEY = ""                   # "<director>/<theme>" of this run (set by main)
+THEME_KEY = ""                                 # "<director>/<theme>" of this run (set by main)
+_RUN: dict[str, dict[str, dict[str, int]]] = {}  # term -> provider -> counters, this run
+_SELECTED: dict[str, int] = {}                  # term -> clips of this term in the Reel
+_BASE: dict | None = None
+COUNTERS = ("searches", "total_results", "unique_results", "selected")
 
 
 def enabled() -> bool:
@@ -26,14 +35,32 @@ def enabled() -> bool:
 def load() -> dict:
     try:
         data = json.loads(PATH.read_text(encoding="utf-8"))
-        return data if isinstance(data.get("terms"), dict) else {"version": 1, "terms": {}}
+        return data if isinstance(data.get("terms"), dict) else {"version": 2, "terms": {}}
     except (FileNotFoundError, ValueError, AttributeError):
-        return {"version": 1, "terms": {}}
+        return {"version": 2, "terms": {}}
+
+
+def metrics(entry: dict) -> dict:
+    """Summed over providers + derived rates."""
+    s = {c: 0 for c in COUNTERS}
+    for p in (entry.get("providers") or {}).values():
+        for c in COUNTERS:
+            s[c] += int(p.get(c) or 0)
+    s["duplicate_rate"] = round(1 - s["unique_results"] / s["total_results"], 3) if s["total_results"] else None
+    s["selection_rate"] = round(s["selected"] / s["unique_results"], 3) if s["unique_results"] else None
+    s["search_yield"] = round(s["selected"] / s["searches"], 3) if s["searches"] else None
+    return s
+
+
+def _value(entry: dict) -> float:
+    m = metrics(entry)
+    if not m["searches"]:
+        return 0.5  # unknown: neutral
+    return (m["selected"] + 0.1 * m["unique_results"] / 10) / m["searches"]
 
 
 def order(theme_key: str, words: list[str]) -> list[str]:
-    """Never searched first, then oldest search; dead terms (zero streak) last. Stable, so
-    the incoming (run-key rotated) order breaks ties."""
+    """Never searched first, then oldest search; dead terms (zero streak) last. Stable."""
     if not enabled():
         return list(words)
     terms = load()["terms"]
@@ -44,24 +71,56 @@ def order(theme_key: str, words: list[str]) -> list[str]:
     return sorted(words, key=key)
 
 
-def note_hits(term: str, hits: int) -> None:
+def pick(theme_key: str, words: list[str], n: int) -> list[str]:
+    """n terms: the 2n longest-unsearched, of which the n with the best yield."""
+    if n <= 0:
+        return []
+    aged = order(theme_key, words)
+    if not enabled():
+        return aged[:n]
+    terms = load()["terms"]
+    window = aged[:2 * n]
+    best = sorted(window, key=lambda w: -_value(terms.get(f"{theme_key}|{w}") or {}))[:n]
+    return [w for w in window if w in best]  # keep the mixed (round-robin) order
+
+
+def note_hits(term: str, hits: int, provider: str = "coverr", unique: int | None = None) -> None:
     """A provider really searched `term` (terms a provider never reached stay unmarked)."""
     if not THEME_KEY:
         return
-    _SEARCHED[term] = THEME_KEY
-    _HITS[term] = _HITS.get(term, 0) + int(hits)
+    c = _RUN.setdefault(term, {}).setdefault(provider, {k: 0 for k in COUNTERS})
+    c["searches"] += 1
+    c["total_results"] += int(hits)
+    c["unique_results"] += int(hits if unique is None else unique)
+
+
+def note_selected(videos) -> None:
+    """Clips that made it into the Reel, credited to the search term that found them."""
+    for v in videos:
+        q = getattr(v, "query", "") or ""
+        if q in _RUN:
+            _SELECTED[q] = _SELECTED.get(q, 0) + 1
+            prov = getattr(v, "source", "") if getattr(v, "source", "") in _RUN[q] else next(iter(_RUN[q]))
+            _RUN[q][prov]["selected_run"] = _RUN[q][prov].get("selected_run", 0) + 1
 
 
 def updated(data: dict, now: str | None = None) -> dict:
     now = now or datetime.now(timezone.utc).isoformat(timespec="seconds")
-    terms = dict(data.get("terms") or {})
-    for w, theme_key in _SEARCHED.items():
-        k = f"{theme_key}|{w}"
-        e = dict(terms.get(k) or {})
+    terms = json.loads(json.dumps(data.get("terms") or {}))
+    for w, provs in _RUN.items():
+        k = f"{THEME_KEY}|{w}"
+        e = terms.setdefault(k, {})
         e["last"] = now
-        e["zero"] = (int(e.get("zero") or 0) + 1) if _HITS.get(w, 0) == 0 else 0
-        terms[k] = e
-    return {"version": 1, "terms": terms}
+        hits = sum(p["total_results"] for p in provs.values())
+        e["zero"] = (int(e.get("zero") or 0) + 1) if hits == 0 else 0
+        store = e.setdefault("providers", {})
+        for prov, c in provs.items():
+            s = store.setdefault(prov, {x: 0 for x in COUNTERS})
+            for x in ("searches", "total_results", "unique_results"):
+                s[x] = int(s.get(x) or 0) + c[x]
+            s["selected"] = int(s.get("selected") or 0) + int(c.get("selected_run") or 0)
+            s["last_searched"] = now
+    return {"version": 2, "terms": terms}
 
 
 def merge(remote: dict, local: dict) -> dict:
@@ -70,13 +129,22 @@ def merge(remote: dict, local: dict) -> dict:
     for k, e in ((local or {}).get("terms") or {}).items():
         if str(e.get("last") or "") >= str((terms.get(k) or {}).get("last") or ""):
             terms[k] = e
-    return {"version": 1, "terms": terms}
+    return {"version": 2, "terms": terms}
 
 
 def save() -> None:
-    if not enabled() or not _SEARCHED:
+    """Idempotent within a run: always applied to the file as it was at the first save."""
+    global _BASE
+    if not enabled() or not _RUN:
         return
-    PATH.write_text(json.dumps(updated(load()), indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    if _BASE is None:
+        _BASE = load()
+    PATH.write_text(json.dumps(updated(_BASE), indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def report(theme_key: str | None = None, top: int = 20) -> list[tuple[str, dict]]:
+    rows = [(k, metrics(e)) for k, e in load()["terms"].items() if not theme_key or k.startswith(theme_key + "|")]
+    return sorted(rows, key=lambda r: -(r[1]["search_yield"] or 0))[:top]
 
 
 def main() -> int:

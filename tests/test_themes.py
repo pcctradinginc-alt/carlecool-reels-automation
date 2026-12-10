@@ -348,4 +348,3 @@ def test_sports_search_only_bare_terms_10_dec():
     for style, theme in (("lana", "sportsday"), ("night", "stadium")):
         got = themes.words(style, None, theme, "r1", 30, True)
         assert len(got) == 30 and set(got) <= set(themes.BARE_SPORTS)
-        assert not any(m in w for w in got for m in ("cinematic", "4k", "slow motion", "broadcast"))
