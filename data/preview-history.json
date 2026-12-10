@@ -3687,6 +3687,33 @@
       "hook_line": "somewhere between midnight and nowhere",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T05:02:22+00:00",
+      "kind": "revision",
+      "run_id": 48475058342,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pxb-28039",
+        "RenAuyxQFO",
+        "pTkCtby7ko",
+        "uFCKJjtrH0",
+        "pxb-159306",
+        "ppURFfx7lL",
+        "MLXh1amZaw",
+        "yT0BFuSIlQ",
+        "EiCnUH4Twz",
+        "lSMeNMYcxF"
+      ],
+      "sha256": "4101d768df2937a3baa46c86fb695994e5a91ebe93560e2838d6f64ac2a1ef68",
+      "style": "night",
+      "theme": "drive",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "emotion",
+      "hook_line": "leave the city on read",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
