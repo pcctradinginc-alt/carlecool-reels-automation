@@ -101,7 +101,7 @@ def test_mail_names_the_variant_on_every_button():
     assert "Nostalgic Memory Edit" in variant_label(b)
     assert variant_label(META) == ""
     html_b = review_html(URL, b)
-    assert "Variante B auf TikTok" in html_b and "Variante B auf Instagram" in html_b
+    assert "Video auf TikTok" in html_b and "Video auf Instagram" in html_b  # 10 Dec: "Video", not "Variante B"
     assert "Variante A auf TikTok" in review_html(URL, a)
     assert "VARIANTE A – OHNE TREND" in review_plain_text(URL, a)
     assert "Nur TikTok" in review_html(URL, META)            # single Reels unchanged
