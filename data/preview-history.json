@@ -3766,6 +3766,30 @@
       "hook_line": "pov: summer, 1996. the tape's still running",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T06:26:11+00:00",
+      "kind": "revision",
+      "run_id": 48483652141,
+      "track_id": "2437525047",
+      "video_ids": [
+        "97yo03d6FB",
+        "fYDIqxXBpu",
+        "xNiTxd3LN7",
+        "pxb-28039",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+        "wm-0dadc2449bcd",
+        "HA8MaFUo2F"
+      ],
+      "sha256": "779f1784eff39810021e635ca0bfcae700c573ae3594c15305648857c10d9f96",
+      "style": "night",
+      "theme": "drive",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "music",
+      "hook_line": "headlights and old songs",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
