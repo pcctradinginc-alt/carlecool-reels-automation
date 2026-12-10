@@ -4943,7 +4943,12 @@
     "at": "2026-12-10T15:06:10.608105+00:00",
     "issue_number": 292,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b1abfe68d69df236a58876c",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
