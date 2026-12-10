@@ -4863,20 +4863,81 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/DgwnaVNC2SR/"
       }
+    },
+    {
+      "track_id": "2437525041",
+      "at": "2026-12-10T10:57:58.795290+00:00",
+      "video_ids": [
+        "pxb-290118",
+        "pxb-308104",
+        "pxb-122785",
+        "L0EGeLZhOj",
+        "pxb-7558",
+        "pxb-379070",
+        "z9GuFjpUfA",
+        "gwer0DW4s6"
+      ],
+      "sha256": "11b248a3f901cc211d3ae0c5d2f714e423194a135449a2e848a10e48aa39b18e",
+      "approval_issue": 284,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b1a85badde3c5c9aac243ee",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 0,
+        "bpm": 123.0,
+        "coherence": 0.5228,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.909,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "start",
+        "excerpt_start": 0.07,
+        "first_shot_s": 0.88,
+        "hashtags": [
+          "#carlecool",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental",
+          "#producerlife"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_strategy": "motion",
+        "length_bucket": "short",
+        "length_s": 15.6,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-290118",
+        "opening_motif": "lone traveler night",
+        "opening_source": "pixabay",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "flag"
+        ],
+        "scenes": 7,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": false,
+        "theme": "studio",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525041",
-    "sha256": "11b248a3f901cc211d3ae0c5d2f714e423194a135449a2e848a10e48aa39b18e",
-    "at": "2026-12-10T10:57:58.795290+00:00",
-    "issue_number": 284,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b1a85badde3c5c9aac243ee",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
