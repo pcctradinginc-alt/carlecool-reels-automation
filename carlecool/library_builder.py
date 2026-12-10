@@ -81,7 +81,14 @@ def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None 
         if target == "imports":  # owner's JFK Library downloads (imports.py)
             from .imports import build_imports
             return build_imports(out_dir=out_dir)
-        return _build(out_dir=out_dir, now=now)
+        report = _build(out_dir=out_dir, now=now)
+        # Owner, 10 Dec: every library run also looks for reunion clips (homecoming / Army
+        # reunion) for the themes whose song treatment has one — hamptons today
+        try:
+            report["reunion"] = build_reunion(out_dir=out_dir / "reunion")
+        except Exception as exc:  # one source never stops the build
+            print("Library reunion pass failed:", type(exc).__name__, exc)
+        return report
     finally:
         directors.use(None)  # the director in use is process state: never leak it
 
@@ -442,6 +449,103 @@ def build_persons(*, out_dir: Path, clock=None) -> dict:
         nara.record(report["nara_calls"], os.getenv("GITHUB_RUN_ID"))
     library.save(data)
     print("Library persons done:", report)
+    return report
+
+
+REUNION_PER_RUN = 3          # new reunion clips per theme and run at most
+REUNION_NARA_QUERIES = 4     # NARA searches per theme and run (two calls each at most)
+REUNION_PROMPTS = ("a family hugging at a joyful reunion", "soldiers greeting their families at a homecoming",
+                   "a woman embracing a returning sailor on a pier")
+
+
+def reunion_targets() -> list[tuple[str, str, dict]]:
+    """(director, theme, reunion config) for every theme whose song treatment has a reunion."""
+    from . import directors, themes
+    out = []
+    for name, doc in directors.load_all().items():
+        if doc.get("extends"):  # variants share the base director's shelf
+            continue
+        for theme in (doc.get("themes") or {}):
+            info = themes.get(doc.get("world"), doc.get("variant"), theme) or {}
+            cfg = info.get("reunion") or {}
+            if cfg.get("archive_queries") or cfg.get("dvids_queries"):
+                out.append((name, theme, cfg))
+    return out
+
+
+def _rotated(items: list[str], key: str) -> list[str]:
+    import hashlib
+    if not items:
+        return []
+    start = int.from_bytes(hashlib.sha256(key.encode()).digest()[:2], "big") % len(items)
+    return items[start:] + items[:start]
+
+
+def build_reunion(*, out_dir: Path) -> dict:
+    """Owner, 10 Dec ("gezielt nach Wiedersehens-Clips für hamptons"): NARA and DVIDS searched
+    with the reunion words of each such theme; clips pass the same licence, content, quality
+    and look gates as every library clip and go to that theme's shelf."""
+    from . import directors, dvids, library, nara, shot_analysis, stylegate, themes
+    from .licences import proof
+    from .semantic import load_clip, semantic_enabled
+    run_key = os.getenv("GITHUB_RUN_ID", "lb")
+    targets = reunion_targets()
+    report = {"added": 0, "nara_calls": 0, "themes": {}}
+    if not targets:
+        return report
+    data = library.load()
+    known = set((data.get("clips") or {}).keys())
+    clip = None
+    for director, theme, cfg in targets:
+        directors.use(director)
+        d = directors.get(director) or {}
+        info = themes.get(d.get("world"), d.get("variant"), theme) or {}
+        allow = list(info.get("archive_allow") or ()) + list(cfg.get("archive_allow") or ())
+        words = _rotated([str(w) for w in cfg.get("archive_queries") or ()], f"{run_key}|reunion")
+        print(f"Library reunion: {director}/{theme} — {words[:REUNION_NARA_QUERIES]}")
+        found = []
+        if nara.api_key() and words:
+            clips, calls = nara.fetch_nara(director, known, out_dir / f"nara_{theme}", run_key=run_key,
+                                           max_clips=REUNION_PER_RUN, queries=words[:REUNION_NARA_QUERIES],
+                                           priority=words[:REUNION_NARA_QUERIES], positive=REUNION_PROMPTS,
+                                           allow=allow)
+            report["nara_calls"] += calls
+            found += clips
+        if cfg.get("dvids_queries"):
+            found += dvids.fetch_dvids(list(cfg["dvids_queries"]), known, out_dir / f"dvids_{theme}",
+                                       run_key=run_key, max_clips=REUNION_PER_RUN, allow=allow, allow_family=True)
+        added = 0
+        if found and clip is None and semantic_enabled():  # the model only loads when there is a clip
+            clip = load_clip()
+        refs = stylegate.load_neighbors(info.get("references") or d.get("references") or director) if (found and clip) else None
+        for v in found:
+            if added >= REUNION_PER_RUN or v.id in known:
+                continue
+            try:
+                dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
+                evidence = proof(v)
+                why = ("licence unclear" if not evidence["page"] or evidence["licence"] == "unknown"
+                       else stylegate.blocked_words(v) or None)
+                if why is None and float(dna.get("quality") or 0) < MIN_QUALITY:
+                    why = "quality too low"
+                if why is None and (dna.get("ref_score") is None or float(dna["ref_score"]) < MIN_REF):
+                    why = "off the reference look"
+                if why:
+                    print(f"Library reunion: skipped {v.id} '{(v.title or '')[:50]}' ({why})")
+                    continue
+                if library.add(data, v, Path(v.path), dna, director=director, theme=theme, run_id=run_key):
+                    known.add(v.id)
+                    added += 1
+                    print(f"Library reunion: + {v.id} '{(v.title or '')[:60]}' ({v.source})")
+            except Exception as exc:  # one bad clip never stops the build
+                print(f"Library reunion: {v.id} unavailable: {type(exc).__name__}")
+        report["themes"][f"{director}/{theme}"] = added
+        report["added"] += added
+    if report["nara_calls"]:
+        nara.record(report["nara_calls"], os.getenv("GITHUB_RUN_ID"))
+    if report["added"]:
+        library.save(data)
+    print("Library reunion done:", report)
     return report
 
 
