@@ -3661,6 +3661,32 @@
       "hook_line": "pov: the lights are still on at the ballpark",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T01:59:59+00:00",
+      "kind": "daily",
+      "run_id": 48451195558,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pxb-244304",
+        "pxb-238449",
+        "pxb-159306",
+        "PiBfpdhVOX",
+        "pt-d013bcc2-15b9-4185-bfc7-2b1a0e6ce7a5",
+        "pxb-28039",
+        "wm-1f129a5d41ac",
+        "XTN1lFg8L5",
+        "ppURFfx7lL"
+      ],
+      "sha256": "c611390c0b354df425849ea1aa960bdfd4cf5a2c926a9af68abf95fa8bd1a564",
+      "style": "night",
+      "theme": "drive",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "music",
+      "hook_line": "somewhere between midnight and nowhere",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
