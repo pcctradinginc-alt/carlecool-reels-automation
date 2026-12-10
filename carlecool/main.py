@@ -374,6 +374,19 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     song_motif = themes.song_motif(track.id) if remembered_scene == (directors.current(), theme) else None
     if song_motif:
         print(f"Song motif: {song_motif['reference']} · {song_motif['brief']}")
+    # Song treatment (owner goal, 4 Dec; opt-in CARLECOOL_TREATMENT=on): leitmotif, opening and
+    # emotional climax are decided from the music BEFORE the footage search.
+    from . import treatment as treatment_mod
+    treatment_plan = None
+    if treatment_mod.enabled() and not classic_pipeline():
+        motif_entry = song_motif or themes.song_motif(track.id)
+        if motif_entry and (motif_entry.get("director"), motif_entry.get("theme")) != (directors.current(), theme):
+            motif_entry = None  # a brief written for another world does not lead this one
+        treatment_plan = treatment_mod.build_treatment(
+            features, reel_length, song_motif=motif_entry,
+            theme_info=themes.get(style_name, style_variant, theme) if theme else None,
+            director=directors.get(directors.current()))
+        print(treatment_mod.summary(treatment_plan))
     scene = (themes.get(style_name, style_variant, theme) or {}) if not classic_pipeline() else {}
     scene_prompts = scene.get("archive_prompts") if scene.get("scene_reject") else None
     global LAST_THEME
@@ -405,6 +418,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             dominant = list((themes.get(style_name, style_variant, theme) or {}).get("words") or [])[:4]
             if song_motif:
                 dominant = list(song_motif.get("gesture_words", ())) + dominant
+            if treatment_plan:  # the song's leitmotif is searched first
+                dominant = [w for w in treatment_plan["leitmotif"]["words"] if w not in dominant] + dominant
             keywords = search_order(dominant, keywords, fixed=0)
     else:
         # Without a theme (theme rotation off): profile lanes + cover phrases as before.
@@ -490,6 +505,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     motif_count: Counter = Counter()  # Reel #46: five boats from one search word
     # Footage Library (package B, 27 Nov): proven clips of this director first — already
     # analysed and cut to their best window, no Coverr request (not a new download).
+    from . import quarantine  # 4 Dec: broken files and unclear rights never reach a Reel
+    quarantine.reset()
     from . import library
     footage_library = library.load()
     library_ids: set[str] = set()
@@ -533,9 +550,21 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         if coverr_blocked() and video.source == "coverr":
             print(f"Coverr {coverr_blocked()} — Coverr candidate skipped; other sources remain eligible")
             continue
+        rights = quarantine.rights_issue(video) if quarantine.enabled() else None
+        if rights:
+            quarantine.note(video.id, rights, video.source)
+            print(f"Clip quarantined (rights unclear: {rights}): {video.id}")
+            continue
         try:
             target = output_dir / f"stock_{len(paths) + len(landscape_reserve):02d}.mp4"
             path = fetch_owned_stock(video, target) if video.source == "owned" else download_video(video.url, target)
+            broken = quarantine.file_issue(path) if quarantine.enabled() else None
+            if broken:
+                quarantine.note(video.id, broken, video.source)
+                print(f"Clip quarantined (broken file: {broken}): {video.id}")
+                if video.source != "owned":
+                    Path(path).unlink(missing_ok=True)
+                continue
             if not unique(video, path):
                 continue
             if motif:
@@ -639,6 +668,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         archival += nara_clips
     # DVIDS (owner, 30 Nov): real homecoming / reunion footage, only where the theme asks
     info_dv = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
+    if treatment_plan and (treatment_plan.get("reunion") or {}).get("dvids_queries"):
+        # Song treatment (owner, 4 Dec: dynasty homecoming, part of hamptons since 10 Dec): the Army
+        # reunion archive joins only when the treatment is on; otherwise the theme's rules stay as they are
+        reunion_cfg = treatment_plan["reunion"]
+        info_dv = dict(info_dv, dvids_queries=list(reunion_cfg["dvids_queries"]), family_reunions=True,
+                       archive_allow=list(info_dv.get("archive_allow") or ()) + list(reunion_cfg.get("archive_allow") or ()))
     if info_dv.get("dvids_queries") and not classic_pipeline():
         from . import dvids
         archival += dvids.fetch_dvids(_terms.source_queries(info_dv, "dvids", edition, info_dv["dvids_queries"]), set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
@@ -913,6 +948,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     story_cfg = storytelling.config({
         "storytelling": dict(director_config.get("storytelling", {}), **scene.get("storytelling", {}))
     })
+    if treatment_plan:
+        # Song treatment: targeted feel-good moments for the climax (binding rules unchanged)
+        story_cfg["prompts"] = tuple(dict.fromkeys(tuple(story_cfg["prompts"]) + treatment_mod.FEEL_GOOD_PROMPTS))
     emotion = None
     if story_cfg["prompts"] and not classic_pipeline() and any(shot_dna):
         from .semantic import load_clip, semantic_enabled
@@ -942,6 +980,30 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         story_cfg.update(moment=moment_kind, hold=2.7)
         print(f"Human moment: {moment_kind}, {sum(score is not None for score in emotion)} candidates")
 
+    if treatment_plan and not classic_pipeline() and any(shot_dna):
+        # Song treatment: how clearly each clip shows the leitmotif (opening + visual rhyme)
+        try:
+            from .semantic import load_clip, semantic_enabled
+            motif_scores = storytelling.emotion_scores(
+                shot_dna, load_clip() if semantic_enabled() else None, treatment_mod.opening_prompts(treatment_plan))
+            treatment_plan["motif_scores"] = [None if i in left_out else s for i, s in enumerate(motif_scores)]
+            print("Leitmotif clip:", treatment_mod.best_motif_clip(treatment_plan))
+        except Exception as exc:  # never blocks a Reel
+            print("Leitmotif scores unavailable:", type(exc).__name__)
+    if treatment_plan and treatment_plan.get("route") and not classic_pipeline() and any(shot_dna):
+        # Song treatment: which clip belongs to which stage of the theme's route
+        # (dynasty: street with shingle houses -> dunes and coast -> harbor at evening)
+        try:
+            from .semantic import load_clip, semantic_enabled
+            route_model = load_clip() if semantic_enabled() else None
+            stage_scores = [storytelling.emotion_scores(shot_dna, route_model, tuple(stage.get("prompts") or ()))
+                            for stage in treatment_plan["route"]]
+            treatment_plan["route_stage"] = [None if i in left_out else s
+                                             for i, s in enumerate(treatment_mod.route_stages(stage_scores))]
+            print("Route stages per clip:", treatment_plan["route_stage"])
+        except Exception as exc:  # never blocks a Reel
+            print("Route stages unavailable:", type(exc).__name__)
+
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         return render_reel(audio, paths, features, target or out, reel_length,
                            pace=over.pop("pace", None) or style_pkg.pace_for(profile["pace"], style_name),
@@ -958,7 +1020,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            ref_world=ref_world, hook_strategy=over.pop("hook_strategy", None) or hook_strategy,
                            dna=shot_dna, variant_rank=rank, emotion=emotion, story=story_cfg, **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
-                           exclude_sources=left_out,
+                           exclude_sources=left_out, treatment=treatment_plan,
                            soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pexels", "pixabay")})
     from . import critic
     pair = None
@@ -1045,6 +1107,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         reel_facts["human_moment"] = (details.get("payoff") or {}).get("moment")
     if song_motif:
         reel_facts["song_motif"] = song_motif["reference"]
+    if treatment_plan:
+        reel_facts["treatment"] = {"leitmotif": treatment_plan["leitmotif"]["source"],
+                                   "climax_at": treatment_mod.climax_at(treatment_plan),
+                                   "phrase_alignment": (details.get("treatment") or {}).get("phrase_alignment")}
+        try:  # report only (owner, 4 Dec): how clearly the opening shows the leitmotif
+            from .semantic import load_clip, semantic_enabled
+            reel_facts["treatment"]["opening_motif"] = treatment_mod.opening_report(
+                treatment_plan, details.get("opening_clip"), shot_dna, load_clip() if semantic_enabled() else None)
+            print(f"Opening leitmotif check (report only): {reel_facts['treatment']['opening_motif']}")
+        except Exception as exc:  # never blocks a Reel
+            print("Opening leitmotif check unavailable:", type(exc).__name__)
     metadata = {
         "track_id": track.id, "title": track.title, "permalink": track.permalink_url,
         "song_label": song_label(track.title),
@@ -1059,7 +1132,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "caption": caption_for(track, selected, caption_copy), "caption_variant": caption_copy,
         "reel_facts": reel_facts, "length_bucket": reel_facts["length_bucket"],
         "creative_plan": dict(creative_plan.as_dict(), storyboard=details.get("slot_functions") or [],
-                              **({"song_motif": song_motif} if song_motif else {})),
+                              **({"song_motif": song_motif} if song_motif else {}),
+                              **({"treatment": treatment_plan} if treatment_plan else {})),
         "performance_summary": performance.summary(perf_model),
         "search_keywords": keywords,
         "visual_direction": editorial_brief(features.mood, features.energy, features.bpm),
@@ -1072,6 +1146,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            "hook_at": features.hook_at, "beats": len(features.beats),
                            "downbeats": len(features.downbeats)},
         "trend_signals": trend_signals, "final_quality": quality, "ai_generation": ai_facts,
+        "quarantine": quarantine.report(),
         "output": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), **details,
     }
     # Fail at render time, not at publication: a Reel whose sources or credits the
