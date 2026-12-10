@@ -4628,20 +4628,92 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-10T04:58:55.698433+00:00",
+      "video_ids": [
+        "8J7JwQBREF",
+        "pxb-254154",
+        "pxb-20118",
+        "pxb-20104",
+        "faWTmnMnrN",
+        "pxb-45261",
+        "wm-f6878e6dfcb8",
+        "wm-0384683ef86d",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1215711",
+        "wkygZO8Ekd"
+      ],
+      "sha256": "64a3d3780f54c311d676bfedf5a91506c099a13b988d12eab4c47d319a1c204a",
+      "approval_issue": 269,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b1a319325f0eeac94365cfc",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 3,
+        "bpm": 136.0,
+        "coherence": 0.3698,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.722,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "second",
+        "excerpt_start": 131.29,
+        "first_shot_s": 0.83,
+        "hashtags": [
+          "#carlecool",
+          "#americana",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "drive until the song ends",
+        "hook_strategy": "emotion",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-20118",
+        "opening_motif": "boxing gloves",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": 3,
+          "score": 0.2554,
+          "slot": 4
+        },
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": false,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 8,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "stadium",
+        "trend_bucket": "trend",
+        "trend_id": "cinematic-escapism",
+        "trend_idea": "cinematic-escapism",
+        "trend_mode": "pair",
+        "trend_pair": "cinematic-escapism",
+        "trend_score": 68.3,
+        "trend_variant": "B",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "64a3d3780f54c311d676bfedf5a91506c099a13b988d12eab4c47d319a1c204a",
-    "at": "2026-12-10T04:58:55.698433+00:00",
-    "issue_number": 269,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b1a319325f0eeac94365cfc",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
