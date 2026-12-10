@@ -1120,6 +1120,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "coherence": details.get("coherence"),
         "critic": {k: details.get("critic", {}).get(k) for k in ("score", "technical", "aesthetic", "re_edited")},
         "storyboard": details.get("variant_rank"), "loop_sealed": bool(details.get("loop_sealed")),
+        "plan": _rendered_plan(details),
         "payoff": details.get("payoff"),
         "length_s": round(reel_length, 2), "length_bucket": performance.bucket(reel_length),
         "scenes": details.get("scenes"), "bpm": features.bpm,
@@ -1318,6 +1319,7 @@ def write_trend_variant(metadata_a: dict, pair: dict, selected: list) -> Path:
         "scenes": details.get("scenes"), "coherence": details.get("coherence"),
         "critic": {k: (details.get("critic") or {}).get(k) for k in ("score", "technical", "aesthetic", "re_edited")},
         "storyboard": details.get("variant_rank"), "first_shot_s": details.get("first_shot_s"),
+        "plan": _rendered_plan(details),
     })
     meta["final_quality"] = pair["quality"]
     meta["creative_plan"] = dict(meta.get("creative_plan") or {}, trend_variant={
@@ -1335,6 +1337,15 @@ def write_trend_variant(metadata_a: dict, pair: dict, selected: list) -> Path:
 RETRY_RESERVE = 10    # Coverr requests the first attempt leaves for a theme / director retry
 MIN_FIRST = 15        # ... but only when the first attempt still gets at least this many
 RETRY_MIN_COVERR = 8  # a theme / director retry still searches Coverr with at least this many requests
+
+
+def _rendered_plan(details: dict) -> dict | None:
+    """Storyboard parts of the edit that was rendered (owner, 10 Dec: critic calibration per part)."""
+    boards = sorted(details.get("storyboards") or [], key=lambda b: -float(b.get("total") or 0))
+    if not boards:
+        return None
+    pick = boards[min(int(details.get("variant_rank") or 0), len(boards) - 1)]
+    return {k: (round(float(v), 4) if isinstance(v, (int, float)) else v) for k, v in pick.items()}
 
 
 def apply_coverr_plan(sleep=None) -> dict:

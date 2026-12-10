@@ -139,6 +139,10 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
             if unit < bar_len else bar_grid)
     half = sorted(set(grid + [g + unit / 2 for g in grid if g + unit / 2 < duration]))
     hook = min(grid, key=lambda g: abs(g - hook_at)) if hook_at > 0 else None
+    # 4-bar phrases counted from the hook's downbeat (or the first bar)
+    anchor = hook if hook is not None else bar_grid[0]
+    idx = min(range(len(bar_grid)), key=lambda i: abs(bar_grid[i] - anchor))
+    phrases = sorted(g for i, g in enumerate(bar_grid) if (i - idx) % 4 == 0 and g > 0)
     boundaries = [0.0]
     t = grid[0] if grid[0] >= min_shot else next((g for g in grid if g >= min_shot), duration)
     if grid[0] > 1e-3 and grid[0] < min_shot:
@@ -195,6 +199,11 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
         nxt = min((g for g in pool if g >= target - 1e-3), default=duration)
         if hook is not None and t + 1e-3 < hook < nxt - 1e-3 and hook - t >= min_shot * 0.9:
             nxt = hook  # always change picture on the hook
+        # Owner, 10 Dec ("Schnitte an musikalischen Phrasen ausrichten"): a shot does not run
+        # across the start of a 4-bar phrase — the picture turns where the music turns.
+        crossing = [p for p in phrases if t + min_shot * 0.9 <= p < nxt - 1e-3]
+        if crossing:
+            nxt = crossing[0]
         if nxt - t < min_shot - 1e-6:
             nxt = min((g for g in grid if g - t >= min_shot - 1e-6), default=duration)
         t = nxt

@@ -26,6 +26,22 @@ RETRY_BELOW = 0.55          # starting value; calibration.retry_threshold() repl
 SIZES = ("wide", "medium", "close", "detail")
 
 
+PLAN_WEIGHTS = {"coherence": 0.35, "quality": 0.2, "opening": 0.15, "variety": 0.15, "distinct": 0.05, "fresh": 0.1}
+
+
+def motif_freshness(shots, dna) -> float:
+    """1.0 = every pair of different clips shows a different motif; each pair of clips
+    with the same motif (CLIP cosine ≥ coherence.SAME_MOTIF) anywhere in the Reel costs."""
+    from .coherence import SAME_MOTIF, _emb
+    srcs = sorted({s.source_index for s in shots if s.source_index < len(dna)})
+    embs = [(i, _emb(dna[i])) for i in srcs]
+    embs = [(i, e) for i, e in embs if e is not None]
+    if len(embs) < 2:
+        return 0.5
+    same = sum(1 for k, (_, a) in enumerate(embs) for _, b in embs[k + 1:] if float((a * b).sum()) >= SAME_MOTIF)
+    return max(0.0, 1.0 - same / max(1, len(embs) - 1))
+
+
 def plan_score(shots, dna: list[dict | None]) -> dict:
     """Score of a storyboard before rendering (0..1, higher = better) with its parts."""
     from .coherence import reel_coherence
@@ -47,9 +63,15 @@ def plan_score(shots, dna: list[dict | None]) -> dict:
     distinct = len({s.source_index for s in shots}) / n
     coh = reel_coherence(shots, dna)
     parts = {"coherence": coh if coh is not None else 0.5, "quality": q_mean,
-             "opening": opener if opener is not None else 0.5, "variety": variety, "distinct": distinct}
-    weights = {"coherence": 0.4, "quality": 0.2, "opening": 0.15, "variety": 0.15, "distinct": 0.1}
-    parts["total"] = round(sum(weights[k] * parts[k] for k in weights), 4)
+             "opening": opener if opener is not None else 0.5, "variety": variety, "distinct": distinct,
+             "fresh": motif_freshness(shots, dna)}
+    weights = dict(PLAN_WEIGHTS)
+    from .calibration import plan_multipliers
+    for k, m in plan_multipliers().items():  # learned from the owner's verdicts (calibration.py)
+        if k in weights:
+            weights[k] *= m
+    norm = sum(weights.values()) or 1.0
+    parts["total"] = round(sum(weights[k] * parts[k] for k in weights) / norm, 4)
     parts["seconds"] = round(total_len, 2)
     return parts
 

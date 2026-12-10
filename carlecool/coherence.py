@@ -27,6 +27,9 @@ BEAM = 12
 SIZE_ORDER = {"wide": 0, "medium": 1, "close": 2, "detail": 3}
 
 
+SAME_MOTIF = 0.88  # CLIP cosine: same motif / near-identical framing (dedupe drops ≥ 0.95)
+
+
 def _emb(dna):
     if not dna or not dna.get("embedding"):
         return None
@@ -59,7 +62,8 @@ def _edge(dna: dict, side: str) -> dict:
     return e if e.get("lab") else {}
 
 
-def transition(a: dict | None, b: dict | None, ea=None, eb=None, weights: dict | None = None) -> dict:
+def transition(a: dict | None, b: dict | None, ea=None, eb=None, weights: dict | None = None,
+               repeat_penalty: bool = False) -> dict:
     """Component scores (0..1) and the weighted total for cutting from clip a to clip b.
     Colour, light and the semantic link are judged on the real cut frames (end of a,
     start of b) when the Shot DNA carries them, else on the window averages."""
@@ -79,6 +83,10 @@ def transition(a: dict | None, b: dict | None, ea=None, eb=None, weights: dict |
         sim = float((ea * eb).sum())  # CLIP image-image cosine: ~0.5 unrelated … ~0.9 same subject
         # a shared look / form (match cut) already counts; contrast is carried by the other parts
         parts["semantic"] = min(1.0, max(0.0, (sim - 0.5) / 0.35))
+        if repeat_penalty and sim >= SAME_MOTIF:
+            # Owner, 10 Dec ("visuell ähnliche Motive erkennen"): a link is good, the same
+            # motif again (two punching bags, two hoops) is repetition, not a match cut.
+            parts["semantic"] = max(0.0, 0.5 - (sim - SAME_MOTIF) / 0.07 * 0.5)
     else:
         parts["semantic"] = 0.5
     la, lb = a.get("lab"), b.get("lab")
@@ -187,7 +195,8 @@ def sequence(shots, energies: list[float], dna: list[dict | None], source_durati
         if x == y:
             return -1.0  # the same clip twice in a row
         if (x, y) not in cache:
-            cache[(x, y)] = transition(dna[x], dna[y], embs.get(x), embs.get(y), weights)["total"]
+            cache[(x, y)] = transition(dna[x], dna[y], embs.get(x), embs.get(y), weights,
+                                       repeat_penalty=True)["total"]
         return cache[(x, y)]
 
     pool = [shots[i].source_index for i in free]
@@ -242,7 +251,7 @@ def reel_coherence(shots, dna: list[dict | None]) -> float | None:
         return None
     embs = {k: _emb(d) for k, d in enumerate(dna)}
     vals = [transition(dna[a.source_index], dna[b.source_index], embs.get(a.source_index),
-                       embs.get(b.source_index))["total"] for a, b in zip(shots, shots[1:])
+                       embs.get(b.source_index), repeat_penalty=True)["total"] for a, b in zip(shots, shots[1:])
             if a.source_index != b.source_index]
     return round(sum(vals) / len(vals), 4) if vals else None
 

@@ -58,7 +58,12 @@ def collect(issues: list[dict], published_issues: set[int], comments_of) -> dict
                     "motifs": motifs, "style": facts.get("style"), "variant": facts.get("variant"),
                     "theme": facts.get("theme"), "opening_clip": facts.get("opening_clip"),
                     "pipeline": facts.get("pipeline"), "critic": (facts.get("critic") or {}).get("score"),
-                    "coherence": facts.get("coherence")})
+                    "coherence": facts.get("coherence"),
+                    # owner, 10 Dec: the parts, so calibration can learn which ones match the verdicts
+                    "critic_parts": {k: (facts.get("critic") or {}).get(k) for k in ("technical", "aesthetic")},
+                    "plan": facts.get("plan"), "archival": facts.get("archival"),
+                    "hook_strategy": facts.get("hook_strategy"), "scenes": facts.get("scenes"),
+                    "length_s": facts.get("length_s")})
     return {"version": 1, "decisions": sorted(out, key=lambda d: d["issue"])}
 
 
