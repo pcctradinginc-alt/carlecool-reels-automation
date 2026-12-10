@@ -963,7 +963,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         conditional = [m.lower() for m in (directors.get(directors.current()) or {}).get("conditional_motifs") or []]
         strict = {i for i, v in enumerate(selected) if (v.query or "").lower() in conditional}
         available_dna = [None if i in left_out else dna for i, dna in enumerate(shot_dna)]
-        left_out |= coherence.outliers(available_dna, protected, keep_min=max(4, planned_shots // 3), strict=strict)
+        # Owner, 10 Dec: archive films get a head start against the coherence cut (not in
+        # sports themes, where archive clips must pass the strict sports check instead)
+        archive_ids = {v.id for v in archival}
+        bonus = ({} if _people_gate.PEOPLE_ALL else
+                 {i: coherence.ARCHIVE_BONUS for i, v in enumerate(selected) if v.id in archive_ids})
+        left_out |= coherence.outliers(available_dna, protected, keep_min=max(4, planned_shots // 3), strict=strict,
+                                       bonus=bonus)
         for i in sorted(left_out):
             print(f"Coherence: left out {selected[i].id} '{selected[i].title[:50]}' (does not fit the other clips)")
         twins = coherence.near_duplicates([None if i in left_out else d for i, d in enumerate(shot_dna)],

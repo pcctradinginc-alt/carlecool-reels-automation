@@ -40,3 +40,11 @@ def test_cuts_turn_with_the_phrase():
         cuts.append(round(t + 1 / 24, 2))
     for phrase in (8.0, 16.0, 24.0):
         assert any(abs(c - phrase) < 0.05 for c in cuts), (phrase, cuts)
+
+
+def test_archive_bonus_keeps_a_borderline_archive_clip():
+    base = [_dna([1, 0.3 * k, 0, 0]) for k in range(5)]
+    odd = _dna([0.2, 0.2, 1, 0])
+    dna = base + [odd]
+    assert 5 in coherence.outliers(dna, set(), keep_min=3)
+    assert 5 not in coherence.outliers(dna, set(), keep_min=3, bonus={5: 1.0})

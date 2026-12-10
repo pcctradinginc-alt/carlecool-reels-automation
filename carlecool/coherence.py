@@ -256,11 +256,12 @@ def reel_coherence(shots, dna: list[dict | None]) -> float | None:
     return round(sum(vals) / len(vals), 4) if vals else None
 
 
+ARCHIVE_BONUS = 0.04  # owner, 10 Dec: archive clips ~10 points more often published (50 vs 42 Reels)
 OUTLIER_GAP = 0.06  # 28 Nov: stricter — fewer, better-matching clips (was 0.10)
 
 
 def outliers(dna: list[dict | None], protected: set[int], keep_min: int,
-             strict: set[int] | frozenset[int] = frozenset()) -> set[int]:
+             strict: set[int] | frozenset[int] = frozenset(), bonus: dict[int, float] | None = None) -> set[int]:
     """Owner, 28 Nov: "Die Bilder passen nur teilweise zusammen". Clips whose mean
     transition to all other clips is clearly below the median do not belong to this film
     and are left out — never protected ones (signature shots), never below keep_min clips."""
@@ -273,7 +274,12 @@ def outliers(dna: list[dict | None], protected: set[int], keep_min: int,
         vals = [transition(dna[i], dna[j], embs.get(i), embs.get(j))["total"] for j in idx if j != i]
         mean[i] = sum(vals) / len(vals) if vals else 0.5
     import statistics
-    med = statistics.median(mean.values())
+    med0 = statistics.median(mean.values())
+    for i, b in (bonus or {}).items():  # e.g. archive films (owner, 10 Dec): a head start, no free pass
+        if i in mean:
+            mean[i] += b
+    mean_med = med0
+    med = mean_med  # the bonus must not move the bar for the other clips
     out = set()
     for i in sorted(idx, key=lambda k: mean[k]):
         if len(dna) - len(out) <= keep_min:
