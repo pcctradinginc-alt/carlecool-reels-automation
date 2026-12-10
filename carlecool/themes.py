@@ -99,6 +99,13 @@ def merge_themes(all_themes: dict[str, dict[str, dict]]) -> None:
 
 
 merge_themes(THEMES)
+# owner, 10 Dec: a variant director (LANA GOODVIBES, "extends": "lana") searches exactly like its
+# base, including the master search list and the merged themes above
+import copy as _copy  # noqa: E402
+for _name, _doc in _directors.load_all().items():
+    if _doc.get("extends") in THEMES and _name != _doc.get("extends"):
+        THEMES[_name] = _copy.deepcopy(THEMES[_doc["extends"]])
+        ALIASES[_name] = dict(ALIASES.get(_doc["extends"], {}))
 ALWAYS_ROLES = ("flag", "car")  # owner: US flag and a classic car in every Reel
 
 # Music first (26 Nov): which kind of song suits a theme. Classes from analysis.py:
@@ -168,8 +175,11 @@ def choose(style: str | None, variant: str | None, previews: list[dict], run_key
         return forced  # manual test run (workflow input `theme`)
     # a theme that just failed for lack of material (main.main retry) is skipped once
     excluded = {x.strip() for x in os.getenv("CARLECOOL_THEME_EXCLUDE", "").lower().split(",") if x.strip()}
+    # owner, 10 Dec: daily line-up — the second Lana Reel and LANA GOODVIBES never pick sport
+    excluded |= {x.strip() for x in os.getenv("CARLECOOL_THEME_SKIP", "").lower().split(",") if x.strip()}
     rotation = [name for name, info in THEMES[key].items()
-                if not info.get("tracks") and not info.get("merged_into")] or list(THEMES[key])
+                if not info.get("tracks") and not info.get("merged_into")
+                and info.get("rotation") != "off"] or list(THEMES[key])  # owner, 10 Dec: "off" = out
     # owner plan, 6 Dec: a new theme ("rotation": "when_ready") joins only with usable stock;
     # until then it runs only as a manual test (CARLECOOL_THEME above)
     waiting = [n for n in rotation if THEMES[key][n].get("rotation") == "when_ready"]
