@@ -216,6 +216,7 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
         actions += "  /reject                       - Schlechter als das letzte Video / nicht veröffentlichen\n"
     return (
         "CARLECOOL  /  CREATIVE REVIEW\n\n"
+        + (f"STIL | THEMA: {lineup(metadata)}\n\n" if lineup(metadata) else "")
         + (f"{variant_label(metadata).upper()}\n{_variant_note(metadata)}\n\n" if variant_label(metadata) else "")
         + f"{title}\n{duration} Sekunden · 9:16 Reel · MP4 im Anhang\n\n"
         "Ein neuer visueller Entwurf ist bereit. Bitte erst das Video ansehen, "
@@ -264,8 +265,28 @@ def variant_label(metadata: dict) -> str:
         return "Variante A – ohne Trend"
     if v == "B":
         name = ((metadata.get("creative_plan") or {}).get("trend_variant") or {}).get("name") or facts.get("trend_id")
-        return f"Variante B – mit Trend ({name})"
+        return f"Video – mit Trend ({name})"  # owner, 10 Dec: "Video" instead of "Variante B"
     return ""
+
+
+STYLE_NAMES = {"lana": "LANA", "night": "NIGHT", "lana_goodvibes": "LANA GOODVIBES"}
+
+
+def lineup(metadata: dict) -> str:
+    """Owner, 10 Dec: style and theme in every mail ("LANA | Sport") so results can be compared."""
+    facts = metadata.get("reel_facts") or {}
+    director, theme = facts.get("director"), facts.get("theme")
+    if not director:
+        return ""
+    name = STYLE_NAMES.get(director, str(director).upper())
+    if not theme:
+        return name
+    try:
+        from . import themes
+        label = str((themes.THEMES.get(director, {}).get(theme) or {}).get("label") or theme)
+    except Exception:
+        label = str(theme)
+    return f"{name} | {label.split(' (')[0]}"
 
 
 def _variant_note(metadata: dict) -> str:
@@ -383,8 +404,10 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
         'font-weight:800;color:#333c48">CARLECOOL<span style="color:#bb8e72"> / STUDIO</span></p>'
         '<p style="font-size:11px;letter-spacing:2px;color:#aa826c;'
         'font-weight:700;margin:0 0 12px">NEUER VIDEOENTWURF</p>'
-        + (f'<p style="display:inline-block;background:{"#1f2937" if "B" in variant_label(metadata)[:10] else "#f6f3ef"};'
-           f'color:{"#fff" if "B" in variant_label(metadata)[:10] else "#202b36"};border-radius:8px;'
+        + (f'<p style="font-size:15px;font-weight:800;letter-spacing:1px;color:#202b36;margin:0 0 12px">'
+           f'{h(lineup(metadata))}</p>' if lineup(metadata) else '')
+        + (f'<p style="display:inline-block;background:{"#1f2937" if variant_label(metadata).startswith("Video") else "#f6f3ef"};'
+           f'color:{"#fff" if variant_label(metadata).startswith("Video") else "#202b36"};border-radius:8px;'
            f'font-size:13px;font-weight:800;padding:8px 12px;margin:0 0 10px">{h(variant_label(metadata))}</p>'
            f'<p style="font-size:13px;color:#616c79;line-height:1.6;margin:0 0 18px">{h(_variant_note(metadata))}</p>'
            if variant_label(metadata) else '') +
@@ -471,7 +494,8 @@ def send_review_email(issue_url: str, metadata: dict, original_path: Path | None
     msg['X-CarleCool-Run-ID'] = str(run_id)
     msg['X-CarleCool-SHA256'] = metadata['sha256']
     label = variant_label(metadata)
-    msg['Subject'] = (f"CarleCool | {label + ' | ' if label else ''}Reel zur Freigabe: "
+    line = lineup(metadata)
+    msg['Subject'] = (f"CarleCool | {line + ' | ' if line else ''}Video zur Freigabe: "
                       f"{metadata.get('song_label') or metadata['title']}")
     direct_links = {}
     if issue_url:
@@ -548,7 +572,7 @@ def create_review(metadata: dict, *, run_id: int, token: str, repo: str,
     label = variant_label(metadata)
     if label:
         body = f"### {label}\n\n{_variant_note(metadata)}\n\n" + body
-    return github_request('POST', 'issues', json_body={'title': f"🎬 Freigabe{' ' + label.split(' – ')[0] if label else ''}: "
+    return github_request('POST', 'issues', json_body={'title': f"🎬 Freigabe{' ' + lineup(metadata) if lineup(metadata) else ''}: "
                                                                  f"{metadata.get('song_label') or metadata['title']}",
                          'body': body, 'labels': [name]},
                           token=token, repo=repo, session=session)
