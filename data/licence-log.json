@@ -17634,6 +17634,137 @@
      "quality": 0.446
     }
    ]
+  },
+  {
+   "at": "2026-12-10T05:18:42+00:00",
+   "run_id": 48476693575,
+   "song": "carl e cool - get there",
+   "sha256": "956149b5591b55d6448186701289ce0b614dcf93e62b550c5ea8a2e285a64a9f",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by cipnt, Video by RainMeditateHub, Video by Sarowar2222, Video by asifsharif, Video by Coverr-Free-Footage) · HistoryReviewerYT / Wikimedia Commons (CC BY 4.0)"
+   ],
+   "clips": [
+    {
+     "id": "se6A6GqTIm",
+     "provider": "coverr",
+     "title": "People at a bowling alley",
+     "page": "https://coverr.co/videos/people-at-a-bowling-alley-se6a6gqtim",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "brick alley",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4307
+    },
+    {
+     "id": "pxb-14900",
+     "provider": "pixabay",
+     "title": "network, ethernet cable, network switch, data center, server rack, internet, data, connection, hardware, port, led, indicator light, blue light, close-up, network infrastructure, communication, digita",
+     "page": "https://pixabay.com/videos/id-14900/",
+     "creator": "cipnt",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "led stadium screens",
+     "used": false,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.5004
+    },
+    {
+     "id": "EcpZmeNDD3",
+     "provider": "coverr",
+     "title": "Close-Up of Woman Doing Dumbbell Shrugs at the Park",
+     "page": "https://coverr.co/videos/ready-for-fitness-outdoors",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "training sessions",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.526
+    },
+    {
+     "id": "pxb-293079",
+     "provider": "pixabay",
+     "title": "women, workout, gym training, sit ups, fitness motivation, athletic women, core exercise, gym session, strong women, exercise routine, female athletes, health and fitness, abs workout, gym lifestyle, ",
+     "page": "https://pixabay.com/videos/id-293079/",
+     "creator": "RainMeditateHub",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "training sessions",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4215
+    },
+    {
+     "id": "pxb-118868",
+     "provider": "pixabay",
+     "title": "subway, nyc subway, new york city subway, new york subway, ny subway, subway nyc, subway station, subway new york city, subway new york",
+     "page": "https://pixabay.com/videos/id-118868/",
+     "creator": "Sarowar2222",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "elevated subway",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5689
+    },
+    {
+     "id": "pxb-326081",
+     "provider": "pixabay",
+     "title": "nature, autumn, river, water, stream, forest, landscape, fall, leaves, rocks, flowing, peaceful, relaxing, beautiful wallpaper, background, wallpaper, scenic, outdoors, wild, fresh, clean, 4k, environ",
+     "page": "https://pixabay.com/videos/id-326081/",
+     "creator": "asifsharif",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "sports crowd 4k",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4015
+    },
+    {
+     "id": "pxb-7260",
+     "provider": "pixabay",
+     "title": "new york city, nigh, brooklyn bridge, bridge, suspension bridge, city, buildings, downtown, manhattan, nyc, tourism, architecture",
+     "page": "https://pixabay.com/videos/id-7260/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "brooklyn",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4714
+    },
+    {
+     "id": "wm-d3d5507eeac1",
+     "provider": "wikimedia",
+     "title": "Kehlsteinhaus entrance tunnel, Berchtesgaden (2026-09-25).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Kehlsteinhaus_entrance_tunnel,_Berchtesgaden_(2026-09-25).webm",
+     "creator": "HistoryReviewerYT / Wikimedia Commons (CC BY 4.0)",
+     "licence": "CC BY 4.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0",
+     "used_at": "2026-12-10",
+     "motif": "tunnel",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5734
+    }
+   ]
   }
  ]
 }
