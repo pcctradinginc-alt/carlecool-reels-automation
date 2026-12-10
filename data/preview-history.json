@@ -3978,6 +3978,31 @@
       "hook_line": "remember the light that year?",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T13:23:18+00:00",
+      "kind": "daily",
+      "run_id": 48553204490,
+      "track_id": "2437525056",
+      "video_ids": [
+        "1ridxEnp7d",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_669160",
+        "pxb-379085",
+        "pxb-211313",
+        "s2Ogofbcfi",
+        "YDGCVTYIwp",
+        "pxb-250395",
+        "dDqKSmMMAB"
+      ],
+      "sha256": "90a5858656a83fcadc28933365f9b5c6d7c5e7ee9a115c1a1919f356a8e5a609",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "unusual",
+      "hook_line": "3 am and the road is ours",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
