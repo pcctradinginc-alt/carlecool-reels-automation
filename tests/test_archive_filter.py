@@ -33,3 +33,26 @@ def test_reunion_searches_every_archive():
     assert "reunion_words[:2] + list(_terms.source_queries(" in main   # NARA and Europeana
     assert "reunion_words[:1] + list(_terms.source_queries(" in main   # Wikimedia
     assert "archive_unwanted(v)" in main
+
+
+def test_nara_searches_reunion_words_first(tmp_path, monkeypatch):
+    from carlecool import nara
+    asked = []
+
+    class FakeSearcher:
+        def __init__(self, budget, session=None, allow=()):
+            self.budget, self.used = 3, 0
+
+        def search(self, query, *a, **k):
+            asked.append(query)
+            self.used += 1
+            return []
+
+    monkeypatch.setattr(nara, "api_key", lambda: "k")
+    monkeypatch.setattr(nara, "run_budget", lambda: 3)
+    monkeypatch.setattr(nara, "Searcher", FakeSearcher)
+    nara.fetch_nara("lana", set(), tmp_path, run_key="r", max_clips=1,
+                    queries=["boston", "yale", "seashore", "harvard"], priority=["homecoming", "welcome home"])
+    assert list(dict.fromkeys(asked))[:2] == ["homecoming", "welcome home"]
+    main = Path("carlecool/main.py").read_text(encoding="utf-8")
+    assert "priority=reunion_words[:3]" in main
