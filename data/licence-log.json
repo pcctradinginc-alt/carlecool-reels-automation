@@ -19843,6 +19843,167 @@
      "quality": 0.5776
     }
    ]
+  },
+  {
+   "at": "2026-12-10T19:32:41+00:00",
+   "run_id": 48626101518,
+   "song": "carl e cool - get there",
+   "sha256": "1405fabfe28f9b35f7874bba22906c11939a29701526ebd5e556d91256ef914b",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by jullianworkout, Video by Ambient_Nature_Atmosphere, Video by Simplyart4794, Video by HarryenNell, Video by mootlak, Video by movadspro) · [1] / Wikimedia Commons (CC BY 2.0) · California Revealed (archive.org, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "pxb-254197",
+     "provider": "pixabay",
+     "title": "gym, exercise, workout, sport, musculation, cinematic, bodybuilding",
+     "page": "https://pixabay.com/videos/id-254197/",
+     "creator": "jullianworkout",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "gym workout",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4126
+    },
+    {
+     "id": "pl-cubanc_000042",
+     "provider": "prelinger",
+     "title": "[Home movies. Brower. Family trip to Big Sur]",
+     "page": "https://archive.org/details/cubanc_000042",
+     "creator": "California Revealed (public domain)",
+     "licence": "Public domain (California Revealed)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-10",
+     "motif": "vintage americana",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4793
+    },
+    {
+     "id": "pxb-57502",
+     "provider": "pixabay",
+     "title": "man, athlete, fitness, exercise, workout, urban, graffiti, wall, red-hoodie, black-pants, movement, running, sprint, bodyweight-training, outdoor, concrete, street, dynamic, agility, sportswear, stren",
+     "page": "https://pixabay.com/videos/id-57502/",
+     "creator": "Ambient_Nature_Atmosphere",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "sprint drills",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6671
+    },
+    {
+     "id": "MTRzSkGXuv",
+     "provider": "coverr",
+     "title": "Walking outside on a sunny day",
+     "page": "https://coverr.co/videos/walking-outside-on-a-sunny-day-mtrzskgxuv",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "woman cycling",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3939
+    },
+    {
+     "id": "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+     "provider": "europeana",
+     "title": "Nationale tenniskampioenschappen National tennis championships Weeknummer 42-30 Week number 42-30",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_73769?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-10",
+     "motif": "tennis match",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.549
+    },
+    {
+     "id": "pxb-103372",
+     "provider": "pixabay",
+     "title": "aerial, drone, bird's-eye-view, rocky-island, coastline, sea, ocean, football-pitch, soccer-field, sports-field, island, rock, water, landscape, scandinavia, norway, outdoor, travel, aerial-photograph",
+     "page": "https://pixabay.com/videos/id-103372/",
+     "creator": "Simplyart4794",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "football pitch",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4582
+    },
+    {
+     "id": "pxb-18080",
+     "provider": "pixabay",
+     "title": "golf, putting, golfer, golf ball, golf hole, flagstick, golf green, golf course, putter, shot, aiming, sport, outdoor, grass, sunshine, summer, tree, blue sky, low angle, precision, recreation",
+     "page": "https://pixabay.com/videos/id-18080/",
+     "creator": "HarryenNell",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "golf",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5653
+    },
+    {
+     "id": "pxb-43594",
+     "provider": "pixabay",
+     "title": "basketball, man, player, dribbling, basketball-hoop, backboard, basketball-court, outdoor, running, shooting, ball, exercise, sport, recreation, fence, tree, summer, low-angle, motion, casual-clothing",
+     "page": "https://pixabay.com/videos/id-43594/",
+     "creator": "mootlak",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "crossover dribble",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2112
+    },
+    {
+     "id": "wm-69fbb21b1374",
+     "provider": "wikimedia",
+     "title": "Boston Red Sox v. Chicago Cubs - 4.29.17.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Boston_Red_Sox_v._Chicago_Cubs_-_4.29.17.webm",
+     "creator": "[1] / Wikimedia Commons (CC BY 2.0)",
+     "licence": "CC BY 2.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0",
+     "used_at": "2026-12-10",
+     "motif": "ballpark",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4307
+    },
+    {
+     "id": "pxb-39183",
+     "provider": "pixabay",
+     "title": "cyclist, man, bicycle, helmet, cycling, sport, fitness, outdoor, night, darkness, portrait, profile, side view, safety, cycling jersey, athlete, road, low light, streetlight, endurance",
+     "page": "https://pixabay.com/videos/id-39183/",
+     "creator": "movadspro",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "woman cycling",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4949
+    }
+   ]
   }
  ]
 }
