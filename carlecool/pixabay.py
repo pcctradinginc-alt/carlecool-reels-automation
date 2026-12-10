@@ -21,7 +21,8 @@ import requests
 from .video import Video, query_ladder
 
 API = "https://pixabay.com/api/videos/"
-MAX_REQUESTS = 8
+MAX_REQUESTS = 60  # 30 lanes × 2 ladder steps (API: 100 requests / 60 s)
+CATEGORY = ""  # "sports" for the sports themes (owner, 10 Dec)
 MAX_BYTES = 120_000_000
 AI_TAGS = ("ai", "ai generated", "ai-generated", "generated", "artificial intelligence", "midjourney",
            "stable diffusion", "sora", "runway", "3d", "3d render", "render", "rendering", "cgi",
@@ -63,14 +64,15 @@ def best_file(item: dict, *, landscape: bool = False) -> dict | None:
 
 def _search(key: str, query: str, session) -> list[dict]:
     global REQUESTS
-    cache_key = (query,)
+    cache_key = (query, CATEGORY)
     if cache_key in _CACHE:
         return _CACHE[cache_key]
     if REQUESTS >= MAX_REQUESTS:
         return []
     REQUESTS += 1
     r = session.get(API, timeout=30, params={"key": key, "q": query[:100], "video_type": "film",
-                                             "safesearch": "true", "per_page": 50, "order": "popular"})
+                                             "safesearch": "true", "per_page": 50, "order": "popular",
+                                             **({"category": CATEGORY} if CATEGORY else {})})
     if r.status_code == 429:
         raise RuntimeError("Pixabay rate limit")
     r.raise_for_status()
@@ -88,7 +90,7 @@ def search_pixabay(key: str, keywords: list[str], recent: set[str], *, session=N
     session = session or requests.Session()
     seen: set[str] = set()
     lanes: list[list[Video]] = []
-    for editorial in keywords[:6]:
+    for editorial in keywords[:30]:
         lane: list[Video] = []
         reserve: list[Video] = []
         for attempt, query in enumerate(query_ladder(editorial, broad=False)[:2]):

@@ -369,8 +369,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         theme = remembered_scene[1]
     from . import stylegate as _people_gate  # owner, 9 Dec: sports themes allow men as main subject
     _people_gate.PEOPLE_ALL = (themes.get(style_name, style_variant, theme) or {}).get("people") == "all"
+    from . import pixabay as _pixabay_cat
+    _pixabay_cat.CATEGORY = "sports" if _people_gate.PEOPLE_ALL else ""
     if _people_gate.PEOPLE_ALL:
-        print("People: men and women allowed (sports theme)")
+        print("People: men and women allowed (sports theme); Pixabay category: sports")
     song_motif = themes.song_motif(track.id) if remembered_scene == (directors.current(), theme) else None
     if song_motif:
         print(f"Song motif: {song_motif['reference']} · {song_motif['brief']}")
@@ -442,7 +444,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     print(f"Video search phrases: {keywords}")
     if config.coverr_key:
         apply_coverr_plan()
-    candidates = gather_videos(config.coverr_key, features.mood, recent, wanted=32, keywords=keywords,
+    candidates = gather_videos(config.coverr_key, features.mood, recent, wanted=60, keywords=keywords,
                                max_lanes=len(keywords), exact=style_pkg.search_ladders(style_words))
     # Across Reels: clips from the last MEMORY_REELS previews are only used when there are
     # not enough fresh ones (no extra Coverr requests: same search, re-ordered).

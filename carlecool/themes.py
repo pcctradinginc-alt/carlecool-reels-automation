@@ -286,6 +286,11 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
         if _search_terms.enabled() and info.get("search_mix", not info.get("scene_reject")):
             world = "night" if variant == "night" or style == "night" else (key_for(style, variant) or "lana")
             return _search_terms.mix(world, theme, info, pool, run_key, lanes)
+        # owner, 10 Dec: sports themes search only bare sport terms (no cinematic / 4k /
+        # broadcast modifiers: Coverr found 0–2 clips per modified term)
+        if info.get("people") == "all":
+            k = int.from_bytes(hashlib.sha256(f"{run_key}|bare".encode()).digest()[:2], "big") % len(BARE_SPORTS)
+            return (BARE_SPORTS[k:] + BARE_SPORTS[:k])[:lanes]
         # owner, 9 Dec (sports): "priority_words" are searched in every Reel, two per run
         must = list(info.get("priority_words") or ())
         if must:
@@ -298,6 +303,9 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
             return must + rest[:lanes - len(must)]
         return pool[:lanes]
     return [car, "american flag"] + pool[:max(0, lanes - 2)]
+
+
+BARE_SPORTS = ["baseball", "basketball", "tennis", "running", "jogging", "boxing", "football", "college football", "college basketball", "college baseball", "college sports", "soccer", "volleyball", "beach volleyball", "softball", "track and field", "sprinting", "marathon", "gym", "workout", "weightlifting", "fitness", "kickboxing", "streetball", "rowing", "cycling", "golf", "hockey", "rugby", "lacrosse", "stadium", "athlete"]
 
 
 # Owner, 10 Dec (#271: three boxing searches, no tennis/baseball): one search per sport.

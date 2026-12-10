@@ -439,7 +439,9 @@ def too_bright_for_night(image) -> float | None:
     except Exception:
         return None
     mean, median = float(px.mean()), float(np.median(px))
-    return round(mean, 3) if mean > NIGHT_MAX_MEAN and median > NIGHT_MAX_MEDIAN else None
+    # owner, 10 Dec: sports by night lets brighter dusk / floodlight scenes through
+    lo_mean, lo_med = (0.52, 0.45) if PEOPLE_ALL else (NIGHT_MAX_MEAN, NIGHT_MAX_MEDIAN)
+    return round(mean, 3) if mean > lo_mean and median > lo_med else None
 
 
 # Owner, 28 Nov ("es muss besser werden"): Reel #92 showed basketball hoops for "baseball",

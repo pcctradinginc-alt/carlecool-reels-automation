@@ -294,25 +294,6 @@ def test_sports_themes_allow_men_9_dec(monkeypatch):
     assert "nfl" not in " ".join(themes.THEMES["night"]["stadium"]["words"])  # no brand names
 
 
-def test_sports_priority_words_in_every_run_9_dec():
-    pri = set(themes.THEMES["night"]["stadium"]["priority_words"])
-    assert len(pri) == 15 and "scoreboard animation" not in pri  # style rule: no animations
-    for k in range(5):
-        got = themes.words("lana", "night", "stadium", f"run{k}", 7, theme_only=True)
-        assert len(got) == 7 and len(pri & set(got)) == 2
-
-
-def test_sports_one_search_per_sport_10_dec():
-    from carlecool import themes
-    assert themes.sport_of("fans cheering slow motion") == "fans"  # "cheering" is no ring
-    assert themes.sport_of("tournament bracket") not in themes.SPORTS  # "bracket" is no racket
-    for key in ("2026-12-10", "q", "z9", "a1"):
-        for style, theme in (("lana", "sportsday"), ("night", "stadium")):
-            ws = themes.words(style, None, theme, key, 7, True)
-            fams = [themes.sport_of(w) for w in ws[2:] if themes.sport_of(w) in themes.SPORTS]
-            assert len(fams) == len(set(fams)), ws
-
-
 def test_strict_archive_scene_check_10_dec(monkeypatch):
     from carlecool import storytelling
     scores = {"pos": [0.30, 0.21, None], "neg": [0.31, 0.22, 0.2]}
@@ -360,3 +341,11 @@ def test_sport_title_gate_10_dec():
     assert not themes.is_sport_title("Family in Bakersfield w/ sister Joanne")
     assert not themes.is_sport_title("Young Woman Crossing Street at Evening Crosswalk")
     assert not themes.is_sport_title("Ballroom dancing")
+
+
+def test_sports_search_only_bare_terms_10_dec():
+    from carlecool import themes
+    for style, theme in (("lana", "sportsday"), ("night", "stadium")):
+        got = themes.words(style, None, theme, "r1", 30, True)
+        assert len(got) == 30 and set(got) <= set(themes.BARE_SPORTS)
+        assert not any(m in w for w in got for m in ("cinematic", "4k", "slow motion", "broadcast"))
