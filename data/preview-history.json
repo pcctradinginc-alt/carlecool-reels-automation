@@ -3951,6 +3951,33 @@
       "hook_line": "pov: the summer you never really left",
       "excerpt": "second",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-10T10:41:21+00:00",
+      "kind": "daily",
+      "run_id": 48523969229,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pl-cubanc_000043",
+        "JhEJJujsMc",
+        "nara-39067",
+        "dHga4oxShX",
+        "L01CaAU3ar",
+        "pxb-123463",
+        "pxb-10808",
+        "pxb-147595",
+        "nara-24614",
+        "by9nchKLB4"
+      ],
+      "sha256": "498b79410630e0bc2e1279450d7ebff4d2a83cddac859eef6d98e335910a77d9",
+      "style": "lana",
+      "theme": "hamptons",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "remember the light that year?",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
