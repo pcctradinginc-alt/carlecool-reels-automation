@@ -3842,6 +3842,31 @@
       "hook_line": "the tape remembers everything",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T08:13:50+00:00",
+      "kind": "daily",
+      "run_id": 48499839688,
+      "track_id": "2437525041",
+      "video_ids": [
+        "pxb-27594",
+        "pxb-7558",
+        "54fLNcRPbR",
+        "pxb-9369",
+        "pxb-379068",
+        "pxb-379070",
+        "L0EGeLZhOj",
+        "pxb-220753",
+        "pxb-117953"
+      ],
+      "sha256": "233594b432ebcec5e207f1b4720a04f7c7e535b16121eccd44de91d46333428c",
+      "style": "night",
+      "theme": "studio",
+      "trend_bucket": "signature",
+      "hook_strategy": "unusual",
+      "hook_line": "pov: 2 am, one more take",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
