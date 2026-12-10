@@ -623,6 +623,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                    output_dir / "newsreels", run_key=edition, max_clips=1, attempts=4,
                                    titles=_terms.source_queries(scene, "newsreels", edition),
                                    years=scene.get("years") or ())
+    # Song treatment reunion (owner, 10 Dec: "alle" Archive): the homecoming is searched in every
+    # archive — NARA, Europeana, Wikimedia — not only DVIDS; licence checks stay as they are
+    reunion_cfg = (treatment_plan or {}).get("reunion") or {}
+    reunion_words = list(reunion_cfg.get("archive_queries") or ())
+    reunion_allow = list(reunion_cfg.get("archive_allow") or ()) if reunion_words else []
     # U.S. National Archives Catalog (owner, 27 Nov): unrestricted public-domain films for
     # both directors, within the monthly API budget (nara.py).
     from . import nara
@@ -631,8 +636,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
         from .wikimedia import fetch_theme
         info_t = themes.get(style_name, style_variant, theme) or {}
-        theme_words = _terms.source_queries(info_t, "wikimedia", edition,
-                                            list(info_t.get("archive_words") or []) + list(info_t.get("words") or []))
+        theme_words = reunion_words[:1] + list(_terms.source_queries(info_t, "wikimedia", edition,
+                                            list(info_t.get("archive_words") or []) + list(info_t.get("words") or [])))
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
                                 run_key=edition, max_clips=3)
@@ -647,11 +652,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     info_eu = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
     if theme and not classic_pipeline() and int(info_eu.get("archive") or 0) > 0:
         from .europeana import fetch_europeana
-        archival += fetch_europeana(_terms.source_queries(info_eu, "europeana", edition,
-                                                          info_eu.get("archive_words") or info_eu.get("words") or []),
+        archival += fetch_europeana(reunion_words[:2] + list(_terms.source_queries(info_eu, "europeana", edition,
+                                                          info_eu.get("archive_words") or info_eu.get("words") or [])),
                                     set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                     output_dir / "europeana", run_key=edition, max_clips=1,
-                                    allow=info_eu.get("archive_allow") or (),
+                                    allow=list(info_eu.get("archive_allow") or ()) + reunion_allow,
                                     positive=info_eu.get("archive_prompts"), years=info_eu.get("years") or ())
     nara_max = NARA_CLIPS
     if theme:  # owner, 28 Nov (Reel #87): archive films only where the theme wants them
@@ -660,10 +665,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         nara_clips, _calls = nara.fetch_nara(directors.current(),
                                              set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                              output_dir / "nara", run_key=edition, max_clips=nara_max,
-                                             queries=_terms.source_queries(themes.get(style_name, style_variant, theme) or {},
-                                                                           "nara", "", (themes.get(style_name, style_variant, theme) or {}).get("archive_words")) or None,
+                                             queries=(reunion_words[:2] + list(_terms.source_queries(themes.get(style_name, style_variant, theme) or {},
+                                                                           "nara", "", (themes.get(style_name, style_variant, theme) or {}).get("archive_words")) or [])) or None,
                                              positive=(themes.get(style_name, style_variant, theme) or {}).get("archive_prompts"),
-                                             allow=(themes.get(style_name, style_variant, theme) or {}).get("archive_allow"),
+                                             allow=list((themes.get(style_name, style_variant, theme) or {}).get("archive_allow") or ()) + reunion_allow,
                                              years=(themes.get(style_name, style_variant, theme) or {}).get("years") or ())
         archival += nara_clips
     # DVIDS (owner, 30 Nov): real homecoming / reunion footage, only where the theme asks
@@ -688,7 +693,15 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     for video, path in landscape_reserve:
         if path not in paths and video.source != "owned":
             path.unlink(missing_ok=True)
-    archival = [v for v in archival if unique(v, Path(v.path))]
+    from .stylegate import archive_unwanted
+    kept_archival = []
+    for v in archival:  # owner, 10 Dec (#285): no unrest, police or military technology from archives
+        why = archive_unwanted(v)
+        if why:
+            print(f"Archive clip rejected ('{why}'): {v.id} '{(getattr(v, 'title', '') or '')[:50]}'")
+            continue
+        kept_archival.append(v)
+    archival = [v for v in kept_archival if unique(v, Path(v.path))]
     for video in archival:
         selected.append(video)
         paths.append(Path(video.path))
