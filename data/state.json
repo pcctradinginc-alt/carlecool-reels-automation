@@ -4711,20 +4711,81 @@
         "trend_variant": "B",
         "variant": "night"
       }
+    },
+    {
+      "track_id": "2437525047",
+      "at": "2026-12-10T06:47:37.899545+00:00",
+      "video_ids": [
+        "97yo03d6FB",
+        "fYDIqxXBpu",
+        "xNiTxd3LN7",
+        "pxb-28039",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+        "wm-0dadc2449bcd",
+        "HA8MaFUo2F"
+      ],
+      "sha256": "779f1784eff39810021e635ca0bfcae700c573ae3594c15305648857c10d9f96",
+      "approval_issue": 277,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b1a4b0d198e4e959c4f161b",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 2,
+        "bpm": 143.6,
+        "coherence": 0.5726,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.929,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "hook",
+        "excerpt_start": 84.13,
+        "first_shot_s": 0.83,
+        "hashtags": [
+          "#carlecool",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive",
+          "#vinyl"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "headlights and old songs",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 20.06,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "fYDIqxXBpu",
+        "opening_motif": "blue hour",
+        "opening_source": "coverr",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "question": true,
+        "reach_fx": true,
+        "roles": [],
+        "scenes": 10,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (night)",
+        "text_hook": true,
+        "theme": "drive",
+        "trend_bucket": "trend",
+        "trend_id": "cinematic-escapism",
+        "trend_idea": "cinematic-escapism",
+        "trend_mode": "pair",
+        "trend_pair": "cinematic-escapism",
+        "trend_score": 89.2,
+        "trend_variant": "B",
+        "variant": "night"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525047",
-    "sha256": "779f1784eff39810021e635ca0bfcae700c573ae3594c15305648857c10d9f96",
-    "at": "2026-12-10T06:47:37.899545+00:00",
-    "issue_number": 277,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b1a4b0d198e4e959c4f161b",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
