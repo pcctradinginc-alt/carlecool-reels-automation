@@ -4145,6 +4145,37 @@
       "hook_line": "the tape remembers everything",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T21:04:50+00:00",
+      "kind": "daily",
+      "run_id": 48638477208,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pl-cbas_00008",
+        "k0vqAoJ3Si",
+        "pxb-8294",
+        "pxb-36611",
+        "NfYrLuwUi4",
+        "pxb-213622",
+        "pl-Paradeof1941",
+        "pxb-46449",
+        "eu-051906_data_euscreenXL_https___www_openbeelden_nl_media_1703",
+        "pxb-41471",
+        "pxb-387993",
+        "pxb-205193",
+        "pxb-13696",
+        "pxb-275498"
+      ],
+      "sha256": "3602e910cc0de3e5f1068333f3d5fcbf1d846a6052533e78aa7e83ff32cf626b",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "emotion",
+      "hook_line": "pov: the sample that started it",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
