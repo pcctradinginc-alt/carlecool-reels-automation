@@ -75,6 +75,26 @@ def load(path: Path = PATH) -> dict:
         return {}
 
 
+def published_targets() -> dict[int, str]:
+    """Issue → where it was published (tiktok / instagram / both), from data/state.json."""
+    try:
+        state = json.loads(Path("data/state.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for p in state.get("published") or []:
+        if p.get("approval_issue"):
+            out[int(p["approval_issue"])] = str(p.get("target") or "")
+    return out
+
+
+def strength(issue: int, targets: dict[int, str] | None = None) -> int:
+    """Owner, 10 Dec (internal rating only): a Reel published on TikTok AND Instagram is
+    stronger than one published on a single platform (TikTok only is the weakest yes)."""
+    t = (published_targets() if targets is None else targets).get(int(issue), "")
+    return 2 if t == "both" else 1
+
+
 def scores(data: dict | None = None) -> tuple[dict[str, int], dict[str, int]]:
     """(clip id → net score, motif → net score); +1 per publication, −1 per discard."""
     clips: dict[str, int] = {}
@@ -84,8 +104,23 @@ def scores(data: dict | None = None) -> tuple[dict[str, int], dict[str, int]]:
             clips[str(vid)] = clips.get(str(vid), 0) + FAVOURITE_WEIGHT
         for m in fav.get("motifs") or []:
             motifs[str(m).lower()] = motifs.get(str(m).lower(), 0) + FAVOURITE_WEIGHT
+    # Owner, 10 Dec: the reason on the reject button says WHAT was bad. "Bild und Ton passen
+    # nicht" blames the edit, not the clips (no clip / motif penalty); "Bildmaterial / Thema"
+    # blames the pictures (double penalty).
+    try:
+        from .verdicts import load as _verdicts
+        reasons = {int(v["issue"]): v.get("reason") for v in _verdicts().get("verdicts") or [] if v.get("reason")}
+    except Exception:
+        reasons = {}
+    targets = published_targets()
     for d in (load() if data is None else data).get("decisions") or []:
-        sign = 1 if d.get("decision") == "published" else -1 if d.get("decision") == "discarded" else 0
+        sign = strength(d.get("issue") or 0, targets) if d.get("decision") == "published" else \
+            -1 if d.get("decision") == "discarded" else 0
+        reason = reasons.get(int(d.get("issue") or 0))
+        if sign < 0 and reason == "picture_and_sound":
+            sign = 0
+        elif sign < 0 and reason == "footage_or_theme":
+            sign = -2
         for vid in d.get("video_ids") or []:
             clips[str(vid)] = clips.get(str(vid), 0) + sign
         for m in d.get("motifs") or []:

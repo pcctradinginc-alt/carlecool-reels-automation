@@ -15,6 +15,9 @@ from urllib.parse import urlsplit
 
 
 CHOICES = ("instagram", "tiktok", "both", "discard")
+# Owner, 10 Dec: reasons on the reject button. Signed only once the redeployed Worker knows
+# them (APPROVAL_REASON_LINKS=on); before that the mail links them to the GitHub comment.
+REASON_CHOICES = ("discard-sync", "discard-footage")
 MAX_TTL = 48 * 60 * 60
 ISSUE_URL = re.compile(
     r"https://github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/issues/([1-9][0-9]*)\Z"
@@ -50,7 +53,8 @@ def approval_links(issue_url: str, metadata: dict, run_id: int,
     expiry = (int(datetime.now(timezone.utc).timestamp()) if now is None else now) + MAX_TTL
     prefix = f"review/{int(match.group(1))}/{run_id}/{sha}"
     links = {}
-    for choice in CHOICES:
+    choices = CHOICES + (REASON_CHOICES if os.getenv("APPROVAL_REASON_LINKS", "").strip().lower() in ("on", "true", "1") else ())
+    for choice in choices:
         payload = f"{prefix}/{choice}/{expiry}"
         digest = hmac.new(secret.encode("utf-8"), payload.encode("ascii"),
                           hashlib.sha256).hexdigest()

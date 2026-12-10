@@ -217,7 +217,8 @@ def plan_intervals(features: AudioFeatures, length: float, pace: str, density: f
                                          pace=pace, hook_at=getattr(features, "hook_at", 0.0),
                                          kicks=getattr(features, "kicks", ()),
                                          sections=os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic",
-                                         density=density)
+                                         density=density,
+                                         turns=getattr(features, "structure_events", ()) or ())
     else:
         intervals = plan_cuts(float(length), float(features.bpm), pace=pace,
                               beat_phase=getattr(features, "beat_phase", 0.0))

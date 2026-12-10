@@ -48,3 +48,50 @@ def test_archive_bonus_keeps_a_borderline_archive_clip():
     dna = base + [odd]
     assert 5 in coherence.outliers(dna, set(), keep_min=3)
     assert 5 not in coherence.outliers(dna, set(), keep_min=3, bonus={5: 1.0})
+
+
+def test_cuts_follow_detected_turning_points():
+    beats = [i * 0.5 for i in range(80)]
+    downs = [i * 2.0 for i in range(20)]
+    out = plan_cuts_from_beats(30.0, beats, downs, [0.2] * len(beats), pace="slow", turns=(10.1, 21.9))
+    t, cuts = 0.0, []
+    for d in out[:-1]:
+        t += d
+        cuts.append(round(t + 1 / 24, 2))
+    assert any(abs(c - 10.0) < 0.05 for c in cuts) and any(abs(c - 22.0) < 0.05 for c in cuts), cuts
+
+
+def test_published_is_not_automatically_good(tmp_path, monkeypatch):
+    decisions = {"decisions": [{"issue": 1, "decision": "published"}, {"issue": 2, "decision": "published"},
+                               {"issue": 3, "decision": "revision"}]}
+    verdicts = {"verdicts": [{"issue": 2, "verdict": "worse_than_previous", "previous": 1}]}
+    rows = {d["issue"]: (lab, w) for d, lab, w in calibration.labelled(decisions, verdicts)}
+    assert rows[1] == (1, 2) and rows[2] == (0, 1) and 3 not in rows
+
+
+def test_window_prefers_the_moment():
+    from carlecool import shot_analysis as sa
+    stats = [{"sharp": 1.0, "motion": 4.0, "luma": 0.45} for _ in range(6)]
+    plain = sa.frame_scores(stats, [0.3] * 6)
+    moment = sa.frame_scores(stats, [0.3] * 6, [0.0, 0.0, 0.0, 0.05, 0.05, 0.0])
+    assert plain[3] == plain[0] and moment[3] > moment[0]
+
+
+def test_reject_reasons_in_mail_and_learning(monkeypatch):
+    from carlecool import approval_links, decisions
+    monkeypatch.setenv("APPROVAL_REASON_LINKS", "on")
+    links = approval_links.approval_links("https://github.com/o/r/issues/5", {"sha256": "a" * 64}, 7,
+                                          base_url="https://w.example.dev", secret="s" * 40)
+    assert {"discard-sync", "discard-footage"} <= set(links)
+    monkeypatch.setattr("carlecool.verdicts.load", lambda *a, **k: {"verdicts": [
+        {"issue": 1, "reason": "picture_and_sound"}, {"issue": 2, "reason": "footage_or_theme"}]})
+    monkeypatch.setattr(decisions, "_favourites", lambda: [])
+    clips, _ = decisions.scores({"decisions": [{"issue": 1, "decision": "discarded", "video_ids": ["a"]},
+                                               {"issue": 2, "decision": "discarded", "video_ids": ["b"]}]})
+    assert clips.get("a", 0) == 0 and clips["b"] == -2
+
+
+def test_both_platforms_count_more_than_tiktok_only():
+    from carlecool import decisions
+    t = {1: "tiktok", 2: "both", 3: "instagram"}
+    assert decisions.strength(2, t) > decisions.strength(1, t) and decisions.strength(3, t) == 1

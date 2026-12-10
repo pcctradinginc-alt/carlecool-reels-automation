@@ -240,7 +240,9 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             f"{tag}auf TikTok: {direct_links['tiktok']}\n"
             f"{tag}auf Instagram: {direct_links['instagram']}\n"
             f"{tag}auf TikTok & Instagram: {direct_links['both']}\n"
-            f"Schlechter als das letzte Video – nicht veröffentlichen: {direct_links['discard']}\n\n"
+            f"Schlechter als das letzte Video – nicht veröffentlichen: {direct_links['discard']}\n"
+            f"Schlechter – Bild und Ton passen nicht gut: {direct_links.get('discard-sync') or issue_url + ' (Kommentar /reject sync)'}\n"
+            f"Schlechter – Bildmaterial / Thema teilweise nicht gut: {direct_links.get('discard-footage') or issue_url + ' (Kommentar /reject footage)'}\n\n"
             "Jeder Link öffnet eine Bestätigungsseite. Erst ein zweiter Klick "
             "mit ausdrücklicher Zustimmung löst die Entscheidung aus.\n"
             "\"Schlechter als das letzte Video\" verwirft den Entwurf und meldet dein Urteil "
@@ -248,7 +250,9 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             "Ohne Entscheidung schließt sich der Entwurf nach 3 Tagen von selbst (kein Urteil).\n"
         )
     elif issue_url:
-        actions += "  /reject                       - Schlechter als das letzte Video / nicht veröffentlichen\n"
+        actions += ("  /reject                       - Schlechter als das letzte Video / nicht veröffentlichen\n"
+                    "  /reject sync                  - Schlechter: Bild und Ton passen nicht gut\n"
+                    "  /reject footage               - Schlechter: Bildmaterial / Thema teilweise nicht gut\n")
     return (
         "CARLECOOL  /  CREATIVE REVIEW\n\n"
         + (f"STIL | THEMA: {lineup(metadata)}\n\n" if lineup(metadata) else "")
@@ -383,14 +387,16 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             (f"{tag} auf Instagram" if tag else "Nur Instagram", "instagram", "/publish instagram"),
             (f"{tag} auf TikTok & Instagram" if tag else "TikTok & Instagram", "both", "/publish both"),
             ("Schlechter als das letzte Video – nicht veröffentlichen", "discard", "/reject"),
+            ("Schlechter: Bild und Ton passen nicht gut", "discard-sync", "/reject sync"),
+            ("Schlechter: Bildmaterial / Thema der Bilder teilweise nicht gut", "discard-footage", "/reject footage"),
         )
         choice_rows = ''.join(
             '<tr><td style="padding:7px 0">'
-            f'<a href="{h(direct_links[choice] if direct_links else url)}" style="display:inline-block;background:#f6f3ef;'
+            f'<a href="{h((direct_links or {}).get(choice) or url)}" style="display:inline-block;background:#f6f3ef;'
             'border:1px solid #e4ded7;border-radius:9px;color:#202b36;'
             f'font-size:14px;font-weight:700;padding:12px 14px;text-decoration:none">{h(name)}</a>'
             f'<span style="padding-left:12px;font-size:12px;color:#5d6774">'
-            f'{("Bestätigungsseite öffnen" if direct_links else "Kommentar: " + command)}</span>'
+            f'{("Bestätigungsseite öffnen" if (direct_links or {}).get(choice) else "Kommentar: " + command)}</span>'
             '</td></tr>' for name, choice, command in publication_options
         )
         action_area = (

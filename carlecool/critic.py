@@ -26,7 +26,20 @@ RETRY_BELOW = 0.55          # starting value; calibration.retry_threshold() repl
 SIZES = ("wide", "medium", "close", "detail")
 
 
-PLAN_WEIGHTS = {"coherence": 0.35, "quality": 0.2, "opening": 0.15, "variety": 0.15, "distinct": 0.05, "fresh": 0.1}
+PLAN_WEIGHTS = {"coherence": 0.3, "quality": 0.2, "opening": 0.15, "variety": 0.15, "distinct": 0.05, "fresh": 0.1,
+                "moment": 0.05}
+WORLD = ""  # the Reel's director world (lana / night / rubin): calibration per world (main sets it)
+
+
+def human_moment(shots, dna) -> float:
+    """Screen-time weighted 'candid human / cinematic moment' of the used windows (Shot DNA
+    `moment`, a CLIP contrast against generic stock), mapped to 0..1; 0.5 = unknown."""
+    vals = [((dna[s.source_index] or {}).get("moment"), s.duration) for s in shots if s.source_index < len(dna)]
+    vals = [(m, d) for m, d in vals if m is not None]
+    if not vals:
+        return 0.5
+    m = sum(m * d for m, d in vals) / sum(d for _, d in vals)
+    return round(min(1.0, max(0.0, 0.5 + m * 10)), 4)  # cosine contrasts are small (±0.05)
 
 
 def motif_freshness(shots, dna) -> float:
@@ -64,10 +77,10 @@ def plan_score(shots, dna: list[dict | None]) -> dict:
     coh = reel_coherence(shots, dna)
     parts = {"coherence": coh if coh is not None else 0.5, "quality": q_mean,
              "opening": opener if opener is not None else 0.5, "variety": variety, "distinct": distinct,
-             "fresh": motif_freshness(shots, dna)}
+             "fresh": motif_freshness(shots, dna), "moment": human_moment(shots, dna)}
     weights = dict(PLAN_WEIGHTS)
     from .calibration import plan_multipliers
-    for k, m in plan_multipliers().items():  # learned from the owner's verdicts (calibration.py)
+    for k, m in plan_multipliers(WORLD).items():  # learned from the owner's verdicts (calibration.py)
         if k in weights:
             weights[k] *= m
     norm = sum(weights.values()) or 1.0

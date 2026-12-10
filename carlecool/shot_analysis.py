@@ -135,9 +135,48 @@ def _norm(values: list[float]) -> list[float]:
     return [0.5 if hi - lo < 1e-9 else (v - lo) / (hi - lo) for v in values]
 
 
-def frame_scores(stats: list[dict], ref: list[float | None]) -> list[float]:
+# Owner, 10 Dec ("die filmisch stärksten Sekunden", "authentische menschliche Momente"):
+# per sample, how much the frame reads as a candid, cinematic human moment rather than
+# generic stock — a CLIP contrast, a semantic proxy, not proof of emotion.
+MOMENT_PROMPTS = ("a candid emotional moment of a real person, cinematic film still",
+                  "a person in the middle of an action, decisive moment, film still",
+                  "a quiet intimate human moment, natural light, 35mm film")
+STOCK_PROMPTS = ("generic stock footage", "a posed commercial advertisement",
+                 "an empty static shot with nothing happening")
+_PROMPT_CACHE: dict = {}
+
+
+def moment_scores(vecs, clip) -> list[float] | None:
+    """Moment minus stock cosine per embedded frame (None without the model)."""
+    try:
+        import torch
+        model, _pre, tokenizer = clip
+        key = id(model)
+        if key not in _PROMPT_CACHE:
+            with torch.no_grad():
+                enc = lambda ps: torch.nn.functional.normalize(model.encode_text(tokenizer(list(ps))), dim=-1)
+                _PROMPT_CACHE[key] = (enc(MOMENT_PROMPTS), enc(STOCK_PROMPTS))
+        pos, neg = _PROMPT_CACHE[key]
+        v = vecs.float()
+        return [float(a - b) for a, b in zip((v @ pos.T).max(dim=1).values, (v @ neg.T).max(dim=1).values)]
+    except Exception:
+        return None
+
+
+def peak_scores(stats: list[dict]) -> list[float]:
+    """1 where something happens (subject motion clearly above the clip's own median: the
+    swing, the jump, the turn of a head), 0 in the clip's quiet stretches."""
+    vals = [s["motion"] for s in stats if s.get("motion") is not None]
+    if len(vals) < 3:
+        return [0.5] * len(stats)
+    med = sorted(vals)[len(vals) // 2] or 1e-6
+    return [min(1.0, max(0.0, ((s["motion"] or med) / med - 1.0))) for s in stats]
+
+
+def frame_scores(stats: list[dict], ref: list[float | None], moment: list[float | None] | None = None) -> list[float]:
     """Quality of each sample: closeness to the references, sharpness, lively but not shaky,
-    well exposed. Hard cuts inside a clip are penalised later per window."""
+    well exposed, plus (10 Dec) a human / cinematic moment and a motion peak inside the clip.
+    Hard cuts inside a clip are penalised later per window."""
     if not stats:
         return []
     sharp = _norm([s["sharp"] ** 0.5 for s in stats])
@@ -147,7 +186,13 @@ def frame_scores(stats: list[dict], ref: list[float | None]) -> list[float]:
     exposure = [1.0 - min(1.0, abs(s["luma"] - 0.45) / 0.45) for s in stats]
     known = [r for r in ref if r is not None]
     refn = _norm([r if r is not None else (min(known) if known else 0.0) for r in ref]) if known else [0.5] * len(stats)
-    return [0.45 * r + 0.2 * sh + 0.2 * lv + 0.15 * ex for r, sh, lv, ex in zip(refn, sharp, lively, exposure)]
+    known_m = [m for m in (moment or []) if m is not None]
+    if not known_m:
+        return [0.45 * r + 0.2 * sh + 0.2 * lv + 0.15 * ex for r, sh, lv, ex in zip(refn, sharp, lively, exposure)]
+    mom = _norm([m if m is not None else min(known_m) for m in moment])
+    peak = peak_scores(stats)
+    return [0.35 * r + 0.15 * sh + 0.1 * lv + 0.1 * ex + 0.2 * mo + 0.1 * pk
+            for r, sh, lv, ex, mo, pk in zip(refn, sharp, lively, exposure, mom, peak)]
 
 
 def best_window(times: list[float], scores: list[float], stats: list[dict], duration: float,
@@ -273,6 +318,7 @@ def analyze(path: Path, *, clip=None, references=None) -> dict:
     times, frames = sample_frames(Path(path), duration, n)
     stats = pixel_stats(frames)
     ref: list[float | None] = [None] * len(stats)
+    moment: list[float | None] = [None] * len(stats)
     emb_mean = None
     size = None
     if len(stats):
@@ -288,11 +334,18 @@ def analyze(path: Path, *, clip=None, references=None) -> dict:
                 for i in range(len(ref)):
                     if ref[i] is None:
                         ref[i] = ref[min(idx, key=lambda j: abs(j - i))]
+            ms = moment_scores(vecs, clip)
+            if ms is not None:
+                for i, m in zip(idx, ms):
+                    moment[i] = m
+                for i in range(len(moment)):
+                    if moment[i] is None:
+                        moment[i] = moment[min(idx, key=lambda j: abs(j - i))]
             import torch
             mean = torch.nn.functional.normalize(vecs.mean(dim=0), dim=-1)
             emb_mean = mean.tolist()
             size = shot_size(mean, clip)
-    scores = frame_scores(stats, ref)
+    scores = frame_scores(stats, ref, moment)
     start, length = best_window(times, scores, stats, duration)
     inside = [i for i, t in enumerate(times) if start <= t <= start + length] or list(range(len(stats)))
     extra = {}
@@ -320,6 +373,9 @@ def analyze(path: Path, *, clip=None, references=None) -> dict:
         "luma": avg("luma"), "contrast": avg("contrast"), "sharpness": avg("sharp"), "motion": avg("motion"),
         "lab": lab, "warmth": (round(lab[2] - abs(lab[1]) * 0.2, 2) if lab else None),
         "ref_score": round(sum(refs) / len(refs), 4) if refs else None,
+        "moment": (round(sum(moment[i] for i in inside if moment[i] is not None)
+                         / max(1, sum(1 for i in inside if moment[i] is not None)), 4)
+                   if any(moment[i] is not None for i in inside) else None),
         "quality": round(sum(scores[i] for i in inside) / len(inside), 4) if scores and inside else None,
         "shot_size": size, "embedding": _b64(emb_mean) if emb_mean is not None else None,
         "samples": len(stats), **extra,

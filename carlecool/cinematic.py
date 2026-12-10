@@ -91,7 +91,8 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
                          beat_energy: tuple[float, ...] | list[float], *,
                          pace: str = "medium", hook_at: float = 0.0,
                          min_shot: float = 0.9, kicks: tuple[float, ...] | list[float] = (),
-                         sections: bool = False, density: float = 1.0) -> list[float]:
+                         sections: bool = False, density: float = 1.0,
+                         turns: tuple[float, ...] | list[float] = ()) -> list[float]:
     """Bar-based, energy-aware cut plan.
 
     * Cuts land on bar starts (downbeats); a half-bar only in `fast` pace at peaks.
@@ -139,10 +140,18 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
             if unit < bar_len else bar_grid)
     half = sorted(set(grid + [g + unit / 2 for g in grid if g + unit / 2 < duration]))
     hook = min(grid, key=lambda g: abs(g - hook_at)) if hook_at > 0 else None
-    # 4-bar phrases counted from the hook's downbeat (or the first bar)
-    anchor = hook if hook is not None else bar_grid[0]
-    idx = min(range(len(bar_grid)), key=lambda i: abs(bar_grid[i] - anchor))
-    phrases = sorted(g for i, g in enumerate(bar_grid) if (i - idx) % 4 == 0 and g > 0)
+    # Owner, 10 Dec: musical turning points — where the song's energy really changes
+    # (analysis: structure events), snapped to the nearest bar line; only without detected
+    # turns the 4-bar phrase is assumed (counted from the hook's downbeat).
+    snapped_turns = sorted({min(bar_grid, key=lambda g: abs(g - float(e))) for e in turns
+                            if 0 < float(e) < duration
+                            and min(abs(g - float(e)) for g in bar_grid) <= 0.35 * bar_len})
+    if snapped_turns:
+        phrases = [p for p in snapped_turns if p > 0]
+    else:
+        anchor = hook if hook is not None else bar_grid[0]
+        idx = min(range(len(bar_grid)), key=lambda i: abs(bar_grid[i] - anchor))
+        phrases = sorted(g for i, g in enumerate(bar_grid) if (i - idx) % 4 == 0 and g > 0)
     boundaries = [0.0]
     t = grid[0] if grid[0] >= min_shot else next((g for g in grid if g >= min_shot), duration)
     if grid[0] > 1e-3 and grid[0] < min_shot:

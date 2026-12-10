@@ -1,8 +1,8 @@
 // CarleCool free Cloudflare Worker: 48-hour signed, single-use review decisions.
 // GET: presentation only. POST: owner authorisation via GitHub token, D1 atomic reservation.
-const commands = {instagram:"/publish instagram",tiktok:"/publish tiktok",both:"/publish both",discard:"/reject"};
-const names = {instagram:"Nur Instagram",tiktok:"Nur TikTok",both:"TikTok & Instagram",discard:"Schlechter als das letzte Video – nicht veröffentlichen"};
-const route = /^\/review\/([1-9]\d*)\/([1-9]\d*)\/([0-9a-f]{64})\/(instagram|tiktok|both|discard|replace-(?:[0-9]|[1-3][0-9]))\/(\d{10})\/([0-9a-f]{64})$/;
+const commands = {instagram:"/publish instagram",tiktok:"/publish tiktok",both:"/publish both",discard:"/reject","discard-sync":"/reject sync","discard-footage":"/reject footage"};
+const names = {instagram:"Nur Instagram",tiktok:"Nur TikTok",both:"TikTok & Instagram",discard:"Schlechter als das letzte Video – nicht veröffentlichen","discard-sync":"Schlechter: Bild und Ton passen nicht gut","discard-footage":"Schlechter: Bildmaterial / Thema der Bilder teilweise nicht gut"};
+const route = /^\/review\/([1-9]\d*)\/([1-9]\d*)\/([0-9a-f]{64})\/(instagram|tiktok|both|discard|discard-sync|discard-footage|replace-(?:[0-9]|[1-3][0-9]))\/(\d{10})\/([0-9a-f]{64})$/;
 const headers = {"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store, private","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
 function page(title,body,status=200){return new Response('<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' – CarleCool</title><style>body{font:16px system-ui,sans-serif;background:#f6f4f1;color:#202b36;padding:25px}main{max-width:480px;margin:7vh auto;padding:34px;border-radius:16px;background:white}p{line-height:1.5}button{width:100%;background:#202b36;color:white;border:0;border-radius:10px;padding:17px;font-size:16px;margin-top:22px}label{display:flex;gap:12px}</style><main><small>CARLECOOL / STUDIO</small><h1>'+esc(title)+'</h1>'+body+'</main></html>',{status,headers});}
@@ -81,7 +81,7 @@ export default {async fetch(request,env){
     if(Number(approved.run_id)!==Number(run)||approved.sha256!==sha)
       return page("Falsches Video","<p>Die Videoidentität stimmt nicht überein.</p>",409);
     const replacing=choice.startsWith("replace-");
-    const deleting=choice==="discard";
+    const deleting=choice.startsWith("discard");
     const payload="review/"+issue+"/"+run+"/"+sha+"/"+choice+"/"+expiry;
     const confirmation=await confirmationToken(env,payload);
     const clips=replacing?usedClips(approved):[];
@@ -126,7 +126,7 @@ export default {async fetch(request,env){
     // Atomic first-writer-wins. No retry after uncertain GitHub response.
     phase="d1-reserve";
     const reserved=await env.DB.prepare("INSERT OR IGNORE INTO used_approvals(issue,run_id,sha256,action,created_at) VALUES(?,?,?,?,?)")
-      .bind(Number(issue),Number(run),sha,replacing?"discard":choice,now).run();
+      .bind(Number(issue),Number(run),sha,(replacing||deleting)?"discard":choice,now).run();
     if(reserved.meta?.changes!==1)return page("Bereits entschieden","<p>Dieser Entwurf wurde bereits bearbeitet.</p>",409);
     phase="github-comment-post";
     await github(env,"issues/"+issue+"/comments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({body:comment})});

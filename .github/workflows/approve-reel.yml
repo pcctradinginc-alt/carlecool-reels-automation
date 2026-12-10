@@ -144,7 +144,7 @@ jobs:
     if: >-
       github.event.issue.pull_request == null &&
       github.event.comment.user.login == github.repository_owner &&
-      github.event.comment.body == '/reject' &&
+      (github.event.comment.body == '/reject' || github.event.comment.body == '/reject sync' || github.event.comment.body == '/reject footage') &&
       contains(github.event.issue.labels.*.name, 'carlecool-review')
     runs-on: ubuntu-24.04
     permissions:
@@ -153,8 +153,15 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REVIEW_ISSUE: ${{ github.event.issue.number }}
+      REJECT_COMMAND: ${{ github.event.comment.body }}
     steps:
-      - run: gh issue close "$REVIEW_ISSUE" -R "$GITHUB_REPOSITORY" --comment '❌ Reel verworfen, keine Veröffentlichung. Urteil – schlechter als das letzte Video.'
+      - run: |
+          case "$REJECT_COMMAND" in
+            "/reject sync") why=' Grund – Bild und Ton passen nicht gut.' ;;
+            "/reject footage") why=' Grund – Bildmaterial / Thema der Bilder teilweise nicht gut.' ;;
+            *) why='' ;;
+          esac
+          gh issue close "$REVIEW_ISSUE" -R "$GITHUB_REPOSITORY" --comment "❌ Reel verworfen, keine Veröffentlichung. Urteil – schlechter als das letzte Video.$why"
       # Owner, 27 Nov: the verdict goes back into the repository (data/owner-verdicts.json).
       - uses: actions/checkout@v4
         with:
@@ -165,4 +172,9 @@ jobs:
       - run: python -m pip install --disable-pip-version-check requests
       - name: Record "worse than the previous Reel"
         continue-on-error: true
-        run: python -m carlecool.verdicts worse "$REVIEW_ISSUE"
+        run: |
+          case "$REJECT_COMMAND" in
+            "/reject sync") python -m carlecool.verdicts worse "$REVIEW_ISSUE" sync ;;
+            "/reject footage") python -m carlecool.verdicts worse "$REVIEW_ISSUE" footage ;;
+            *) python -m carlecool.verdicts worse "$REVIEW_ISSUE" ;;
+          esac

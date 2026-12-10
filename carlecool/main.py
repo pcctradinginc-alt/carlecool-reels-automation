@@ -369,6 +369,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         theme = remembered_scene[1]
     from . import stylegate as _people_gate  # owner, 9 Dec: sports themes allow men as main subject
     _people_gate.PEOPLE_ALL = (themes.get(style_name, style_variant, theme) or {}).get("people") == "all"
+    from . import critic as _critic_world  # owner, 10 Dec: storyboard calibration per world
+    _critic_world.WORLD = "night" if style_variant == "night" or style_name == "night" else (style_name or "")
     from . import pixabay as _pixabay_cat
     _pixabay_cat.CATEGORY = "sports" if _people_gate.PEOPLE_ALL else ""
     if _people_gate.PEOPLE_ALL:

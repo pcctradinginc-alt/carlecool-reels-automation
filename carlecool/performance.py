@@ -566,8 +566,7 @@ def main() -> int:
             data_d = decisions.refresh()
             commit_json(decisions.PATH, "decisions: owner's publish / discard decisions [skip ci]")
             from . import calibration, verdicts  # Phase 5: critic vs the owner's verdicts
-            cal = calibration.calibrate(data_d, verdicts.load())
-            cal["plan_parts"] = calibration.plan_calibration(data_d, verdicts.load())
+            cal = calibration.calibrate_all(data_d, verdicts.load())
             calibration.PATH.write_text(json.dumps(cal, indent=1) + "\n", encoding="utf-8")
             commit_json(calibration.PATH, f"calibration: critic {cal['status']} [skip ci]")
         except Exception as exc:

@@ -22,6 +22,7 @@ import sys
 
 PATH = Path("data/owner-verdicts.json")
 VERDICTS = ("worse_than_previous",)
+REASONS = {"sync": "picture_and_sound", "footage": "footage_or_theme"}  # owner, 10 Dec
 
 
 def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
@@ -124,11 +125,14 @@ def main(argv: list[str]) -> int:
               f"({'with' if last['with_trend'] else 'without'} trend) on {platform}; "
               f"so far {trend_preference(data)}")
         return 0
-    if len(argv) != 3 or argv[1] != "worse" or not argv[2].isdigit():
-        print("usage: python -m carlecool.verdicts worse <issue> | choice <issue> <command>")
+    if len(argv) not in (3, 4) or argv[1] != "worse" or not argv[2].isdigit():
+        print("usage: python -m carlecool.verdicts worse <issue> [sync|footage] | choice <issue> <command>")
         return 2
     issue = int(argv[2])
+    reason = REASONS.get(argv[3].strip().lower()) if len(argv) == 4 else None
     data = add(_load_main(), issue, "worse_than_previous", previous_issue(issue))
+    if reason:
+        data["verdicts"] = [dict(v, reason=reason) if v["issue"] == issue else v for v in data["verdicts"]]
     variant = ((_issue_payload(issue).get("reel_facts") or {}).get("trend_variant"))
     if variant:
         data["verdicts"] = [dict(v, variant=variant) if v["issue"] == issue else v for v in data["verdicts"]]
