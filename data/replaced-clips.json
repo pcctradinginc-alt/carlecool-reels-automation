@@ -2,21 +2,144 @@
  "version": 1,
  "clips": [
   {
-   "id": "nara-1",
-   "issue": 202,
-   "motif": "",
-   "title": "Convertible 1962",
-   "theme": "dynasty",
+   "id": "pxb-103372",
+   "issue": 295,
+   "motif": "football pitch",
+   "title": "aerial, drone, bird's-eye-view, rocky-island, coastline, sea, ocean, football-pi",
+   "theme": "sportsday",
    "director": "lana",
-   "at": "2026-12-10T19:19:20+00:00",
-   "embedding": null
+   "at": "2026-12-10T21:05:56+00:00",
+   "embedding": "ei3cLH2qyJ1aHtypkqmtKTQpehtvI7wp5wf/pFGoCCVlofgiPB6NqY4uv6GUqEGm/iKPnMekK6MlJV0rNSfAJ02srZrJIY+gJKqVpGmmqqrhpcypwCjcIT2f/6brJ7EiLZvbpNimoRduIbQmiKzpoRiqHCPDK6WoWq9wKUshKahaKGemDR86K/QosKvtqgYpLqKqLA4jqyB1o9sp8KQjoMQsACEToFUmxSF+pIwjSiT9KQaoEKXcqdUfgST+IZmRLao4IoCpNxznJkQn6yTwJ8AoTSeXKdohOCjuoT4ksx2IkTwjTyLcI+4lICtcIiEfzCkEpcEqNycOk12hkqLCJWcefSVBJbSqRqolLMyojy3jqQ8pG6ADnZ8gNKUqH8Es4So2KWYnZ6N1KPSo/6pQm7M0UqqNrAwm1Cato+0nWiKAJW4leaQdJx0eejEEELkpd6r9rNsgkyiLqkmoHaRKLb6pdSJbMi+gHKt/FJGh76XjpgAkI66SIv0mVCiXJbIYb6cxmfkiVyJipLugpqKJi4Sp3ChXKgQcl52eJbsrZ6p9oBUoxZgrqoOlrCnWJRcolh6NqAGpkSm0IDCeBSQKrN8g1xwdG0UnYxpdplopY6cBq+WiOyTwJfMoPSZdnV6XsR+Oq5YwfqjypRojASb7qeQsECX6qlam7SjrqvSpZZ0/nk+oRqeOmSqn0CjEoA2tFKSJpwojYCiXLmOppCz9Hw8rihyKIVapNyE7rTKpMDG0JCIcQCFmmNUo+aH5qpyg8yqoDxipD6LkK3QqvKOTkyas1qhUJ4UigC+Kqz0iz6PfqtAVeSS2tCWlv5tkIzakSx7mJmagoqs2qIKorqVOo1SlDR9VJJmfprChpRMsn6qsrCYfWaMgJTOga6jLGKAolKX7k9engSe/HQWqAKjNJDilEqTHlGWmOSIcHxakwSkrql4ouCi1pZ6oniTensYmJZ4ZJz2jKKkLiYOrqxEVpCisDCPfJDwfMqjhKo+naigtLNUsQio5KhWm5pVNo8Gq3qYyLioYhqgdJsYmEaRVp1ygaqKyqNqliyl4I1SXZyLsJSMqhJxborkl3CQzpTmjLR96KTMqF6Pnq7IlLyTTKZQT9iAPLJQoRiUcLR8xhqt4KP2lVyUHrSOi7KJ4qKqsf59mJQMmGKiKrBEnliRXqJ8rLixjpOei3RZiGkqnWhitKi6kvCoZohgQ9arSmH4svqRzKOYkZSgcqFMoq6wJLNOiHiRjpS2Yc6ZmpGqnYaxipJgZwKNkrikZsiKYIS6leKgqKaMLXB8GqKQpX6YkqXilr6fmLT0aPqjOJw6hcy3dKU8iw6SPIl6fZigiLsWiCyCUrCmpyiVtrM2f8KfGGQ==",
+   "kept_ids": [
+    "pxb-254197",
+    "pl-cubanc_000042",
+    "pxb-57502",
+    "MTRzSkGXuv",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+    "pxb-43594",
+    "wm-69fbb21b1374"
+   ],
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "weak",
+     "label": "technisch / filmisch schwach",
+     "z": -1.74,
+     "value": 0.4223
+    }
+   ]
+  },
+  {
+   "id": "pxb-18080",
+   "issue": 295,
+   "motif": "golf",
+   "title": "golf, putting, golfer, golf ball, golf hole, flagstick, golf green, golf course,",
+   "theme": "sportsday",
+   "director": "lana",
+   "at": "2026-12-10T21:05:56+00:00",
+   "embedding": "byEhqFksfql0q+cgACy4KySciix8qvqIpCEPKm+q/CcJqO0ptR9wKVWZ+CbFHw+pM6g3qeuU/xcroK0fwJ4SKP6b9ShYIf4k4qUxrDQlpaVupUWo/qXnLNSoE6jMpYwl3CppnCsgfCp6owUfFq6Pof6p9ZhPqXOm16yaqmAoqCC8InckXxldMDkl7qtNqVYrCizPpS4r+SiInCUkjRxVqa8rK59xGNsjMSY5LJCliqRSmaomFqRDpvQkN6kMJyoiEiamJzYdoJiRKxsilyHwJNWcT5iVK2kw1h0rk8alOCImq/IkpY2mKyWnRCrzJRCt6B/Xoz4ruio4pSkiGyOILAukaiUpqNoZMahHJ5AndChKKYEZg6klppigyiVRIK+k2iaEKCknB6vfKdMqABUbpFY1gxrdpZekCSGQp5UpvqdYK4ogkSAVKGWaB6SwmmuqbSemnDgj66cdoM4khByGLqyt4yYkpwSmLSjeJjqoVRc2IJoekSd2Jjor1ylvqhKuVytmmHOeR6DFKKmqmaornMOxxSmbocum0qb5JmYWlqFyI8IkWaYoIK6anQicIcUlbys8Jo0gr6mrKIAhbaNNIQgnNSAyoi+qbKaBJp8rQaqXpqKkoSx+JPilKSZsKXgjZC8amdwrm6SdJQKRNKX3oZeal5mRKfggYadNqZMd1CArIo0lObJIqRwoAahzJrwceqFZJWqkA6X/GLmWCZqfIeAsfynDpnipjyCwomomIR1PIEkoVyjhJ9GkJpteqs6lFxAkoj2lziCWIlEg/iNKlo+oExW9IwqNSy3QpZOodKlZrJiku6pTtWop1YvkndEL+CSRnNUo0hs/pwGrK6jmpoeiaKQPHCcu+incnIWrnCiSqtMh5KmIpLoZIipdnwwesyB3Ge4m0aS0Hp4cB6aiIbOgl67JKEcpzjJoKjKkECQtqB+oBq7gHbcndiLzox6nxJofLHwNPiZBmwQlDKPUKHiqgioCLNcWRCRYKXOhyaGgGfMp5yRCnpSZE6R2iPqqFyUpML6l0iPXJcEeBChFI7QrdymcrxsoB6x0qUUkkqgtoNGiGyA6KAsmzyfzpEycpRxOklkn7isoqXYlySOVI78iKKRuKricgJqhK6WLpalVqL4mG6SboGOoM6dxJW2pnKWzqzMiDJ7sJ4clkpjgJJQmVqKEJFGfT6y7poenqiI6pK6fqCaeJCanNpyIKTakAR2tqeGaESOjonAlwqnNIbQkgqUnnN0WYx1Fq6QkxqXvJbIrQiiOpYMmbKgFLKul0adoJp+qZCg+LJel4Kg5qOSkgCcOMtehoSqAJ7iq0Cgap90kkaSEo2spgqQVK5sAfqSzJV+bJxx4n3qgQ6cUqA==",
+   "kept_ids": [
+    "pxb-254197",
+    "pl-cubanc_000042",
+    "pxb-57502",
+    "MTRzSkGXuv",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+    "pxb-43594",
+    "wm-69fbb21b1374"
+   ],
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 2.46,
+     "value": 17.93
+    },
+    {
+     "trait": "off_look",
+     "label": "passt nicht zum Look der Referenzbilder",
+     "z": -1.29,
+     "value": 0.4306
+    },
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.12,
+     "value": 10.006
+    }
+   ]
+  },
+  {
+   "id": "pxb-39183",
+   "issue": 295,
+   "motif": "woman cycling",
+   "title": "cyclist, man, bicycle, helmet, cycling, sport, fitness, outdoor, night, darkness",
+   "theme": "sportsday",
+   "director": "lana",
+   "at": "2026-12-10T21:05:56+00:00",
+   "embedding": "/aiHrdssdKxNpeSkIKNPKcIpVylXrNolmSQ2nw2euKPdJIekciAWHOgiVBwRo52geRcCph6lSCdSLOAnfCH4KGuY0xrQIysqSyR+Jusf6KInnJ6sjBkxKGOfDagwIMAijitvnuUkPyzmpQee0qyPKCGkc6ejoYig6K9XpDAga5y2nXalOiKRLL8mOaiRrGAbQyIcp2IORy4iLoEmeKi/prcp1yDiH7CguiDwoCmlgx4PLIqr6xhCAXumhg62IUslPCJDGlmoxKPNKB0aYJ/LIMAh7qfCqPSpJ6kCmlcoQaisoP0lUKbfqFsbm6SBp/KiH5tmp7wYwCCcolknuSWQKUeVh6Xyo/0ogan3n5glIC+snAmaXigaKO8dKSoSlgkkLi2fqCiqyKnRIT2h1yShGJw2uqfpIQIlAR++H4ulGCS9I1imPCWYKQclmR6VI3qsZKniILwcqSVBj48kI6nqKqMi1inmMiKs4aZNIHiiWyC5m/kmpKoYJComtirJosGqNKYhpGwfDSh8o60gk6UKIaSqqik8Jr6C+CYvna8aIKaanL4W0p8LqD8NAidJK6Wn7Sndq1Ko8CnHHRMliKCqqOkp1SLIKGOodSTdJLYszqpwrfAon6hpHrGnGSREnY6o2Kx2sbEkR5s4Ib8kgaY6LN8nWSsNqzikWyKRrNEbSyBJpoYdwKVRLJGkQKiJKBebW5wgoHshTqRZJJyl4SVDmJWkSia4oSmifSMwpNckKpmKoq0bSiQlIH2ln6ggKHaaOByWIiwpWqQ7pKGq/yGmKEWkYaZ9KU4U56bgIIshoqUkmXGrVxCeti2eDSfLIcgk4aJkqXEnR6SRpyKnuyHELGEhvRn/IZgd1KbQpqcsCiSXpYigryhmn/Mk0iesoT4jNat5qHWX3ybaIXqmMiY6nRgrEK0+KwgjEyFQmSmuOqcgqQyfoa5mKJ4d46gnpgunwKFWH6Mkvp28ptSoCSHnoqUiQSixplMjS6N/JD0bWiUwpWWiRqNvJYQjzysXpoOnAaSrLG+nc5sfJQUUDCpzn4omuSpHsJcj4K7HJn8pYp2FpU0Qyp1RqYcpjadSGzYo/BwKJVAhGyBBqYeli6VcGLYgZqqnKNckTihTJN8hf6b7HpSdE6lHrSAmoZojoeorBRu0ojGn06nElmEoeCh2m68pjBxEJLMpDppsKtmrvp5/p44UpytSEwas1KBomQuZOyUqnnMbviSoJiMlkB8SKQuXYqfqp+EcvxyuJ+SjOKf3pagpoaiwrlUoNKmQqBanyCWoKDygRCWfKsKgwKKfq+wU1icCqNqr5KE0oZidkzAGoGYo1Cd6IAIpTSkUJX6rdqWvHf6lXSGaJpkdTx/BKA==",
+   "kept_ids": [
+    "pxb-254197",
+    "pl-cubanc_000042",
+    "pxb-57502",
+    "MTRzSkGXuv",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+    "pxb-43594",
+    "wm-69fbb21b1374"
+   ],
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "brightness",
+     "label": "Helligkeit fällt aus dem Reel",
+     "z": -1.71,
+     "value": 0.1506
+    },
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 1.5,
+     "value": 8.34
+    },
+    {
+     "trait": "weak",
+     "label": "technisch / filmisch schwach",
+     "z": -1.01,
+     "value": 0.4949
+    }
+   ]
   }
  ],
  "kept": [
   {
-   "id": "c1",
-   "issue": 202,
-   "motif": ""
+   "id": "pxb-254197",
+   "issue": 295,
+   "motif": "gym workout"
+  },
+  {
+   "id": "pxb-57502",
+   "issue": 295,
+   "motif": "sprint drills"
+  },
+  {
+   "id": "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+   "issue": 295,
+   "motif": "tennis match"
   }
  ]
 }

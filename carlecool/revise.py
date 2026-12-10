@@ -204,7 +204,7 @@ def revise(issue_number: int, command: str) -> str:
             subprocess.run(["git", "commit", "-m",
                             "creative: remember owner feedback for future Reels [skip ci]"], check=True)
             # Other commits (preview history) may have landed meanwhile.
-            subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True)
+            subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], check=True)
             subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
     except subprocess.SubprocessError:
         print("Warning: New review email succeeded, but style memory was not persisted")
