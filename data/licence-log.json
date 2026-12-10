@@ -18188,6 +18188,152 @@
      "quality": 0.6532
     }
    ]
+  },
+  {
+   "at": "2026-12-10T08:02:22+00:00",
+   "run_id": 48498274150,
+   "song": "carl e cool - see clear",
+   "sha256": "0c01495ccad47f3acb66168f3458c2e32f412ad3b6aa0ec25ac9cbee5309f3bd",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by u_94x6zmmrck, Video by lumosajans, Video by baranova_n, Video by papynoun) · Wikimedia Commons (public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "pxb-139533",
+     "provider": "pixabay",
+     "title": "basketball, player, basketball-shot, jump-shot, basketball-hoop, ball, outdoor-sport, exercise, training, fitness, athlete, recreation, court, grass, blue-sky, daylight, residential-area, physical-act",
+     "page": "https://pixabay.com/videos/id-139533/",
+     "creator": "u_94x6zmmrck",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "basketball cinematic",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4155
+    },
+    {
+     "id": "pxb-74670",
+     "provider": "pixabay",
+     "title": "tennis, sport, tennis-ball, tennis-racket, woman, athlete, player, tennis-court, outdoor, practice, bounce, green-ball, fence, chain-link-fence, skirt, sneaker, movement, recreation, exercise, sportsw",
+     "page": "https://pixabay.com/videos/id-74670/",
+     "creator": "lumosajans",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "tennis cinematic",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5946
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1186124",
+     "provider": "europeana",
+     "title": "CONCOURS HIPPIQUE",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1186124?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-10",
+     "motif": "concours hippique",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4555
+    },
+    {
+     "id": "pxb-385056",
+     "provider": "pixabay",
+     "title": "mountains, forest, trees, leaves, autumn, landscape, nature, horses, animals, pasture",
+     "page": "https://pixabay.com/videos/id-385056/",
+     "creator": "baranova_n",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "horse pasture",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5192
+    },
+    {
+     "id": "wm-a29f33fc7440",
+     "provider": "wikimedia",
+     "title": "Chopaka Lake (28054970381).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(28054970381).webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(28054970381).webm",
+     "used_at": "2026-12-10",
+     "motif": "mountain lake fishing",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5218
+    },
+    {
+     "id": "pxb-333538",
+     "provider": "pixabay",
+     "title": "rooster, chicken, chicken coop, poultry, breeding, nature, animals, confidence, relationship animal man, farmer, tenderness, candy, peaceful moment, casserole, bird, feathers, complicity, field, authe",
+     "page": "https://pixabay.com/videos/id-333538/",
+     "creator": "papynoun",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "instant replay",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5341
+    },
+    {
+     "id": "pxb-337187",
+     "provider": "pixabay",
+     "title": "chicken, chicken coop, poultry, breeding, nature, animals, animal, confidence, rooster, perch, farmer, tenderness, candy, peaceful moment, casserole, bird, feathers, complicity, field, authenticity, f",
+     "page": "https://pixabay.com/videos/id-337187/",
+     "creator": "papynoun",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "instant replay",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5699
+    },
+    {
+     "id": "LHWFECatQZ",
+     "provider": "coverr",
+     "title": "Looking in the mirror",
+     "page": "https://coverr.co/videos/looking-in-the-mirror-lhwfecatqz",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "woman mirror",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5135
+    },
+    {
+     "id": "oQxoKsDnvG",
+     "provider": "coverr",
+     "title": "Woman doing a pre-workout stretch",
+     "page": "https://coverr.co/videos/woman-doing-a-pre-workout-stretch-oqxoksdnvg",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "woman gym workout",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3544
+    }
+   ]
   }
  ]
 }
