@@ -5,7 +5,7 @@ from carlecool.video import Video
 
 def test_theme_words_are_searchable_and_in_style():
     for key, group in themes.THEMES.items():
-        assert 3 <= sum(not info.get("tracks") for info in group.values()) <= 21  # 9 Dec: sportsday; 8 Dec: yosemite without song binding; 6 Dec: master list themes (+ modern Hamptons, ranch, retro cowgirl); 7-8 Dec: cabin, seadream
+        assert 3 <= sum(not info.get("tracks") for info in group.values()) <= 22  # 10 Dec: nature (yosemite + minimal); 9 Dec: sportsday; 8 Dec: yosemite without song binding; 6 Dec: master list themes (+ modern Hamptons, ranch, retro cowgirl); 7-8 Dec: cabin, seadream
         for name, info in group.items():
             assert len(info["words"]) >= 8 and info["lines"] and info["label"]
             for w in info["words"]:
@@ -93,7 +93,7 @@ def test_unified_creative_director_bible_27_nov():
     """Lana: dynasty, royals, 90s minimalism, street skate, analog music; analog gear in every Reel."""
     assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "minimal", "street", "studio", "hamptons", "warm", "yosemite",
                                           "summer", "california", "roadtrip", "riviera", "hollywood", "newengland",
-                                          "hamptons_modern", "ranch", "cowgirl", "cabin", "seadream", "sportsday"}  # owner, 6 Dec: modern pools, retro cowgirl
+                                          "hamptons_modern", "ranch", "cowgirl", "cabin", "seadream", "sportsday", "nature"}  # owner, 6 Dec: modern pools, retro cowgirl
     assert set(themes.THEMES["night"]) == {"drive", "projects", "stadium", "gilded", "skate", "studio",
                                            "miami", "neon", "diner", "isolation"}
     assert themes.roles("lana", None, "dynasty") == ("woman", "friends")
@@ -243,16 +243,19 @@ def test_ep_song_motifs_resolve_to_production_themes(monkeypatch):
 def test_merged_themes_8_dec():
     """Owner, 8 Dec: thin themes merged; the parts leave the rotation, their stock joins the parent."""
     lana, night = themes.THEMES["lana"], themes.THEMES["night"]
+    # owner, 10 Dec: dynasty, royals and seadream join hamptons; yosemite + minimal become nature
     assert themes.ALIASES["lana"] == {"hamptons_modern": "hamptons", "newengland": "hamptons", "club": "hamptons",
-                                      "cowgirl": "ranch", "roadtrip": "ranch", "royals": "cabin",
-                                      "minimal": "studio", "summer": "california", "street": "california"}
+                                      "dynasty": "hamptons", "royals": "hamptons", "seadream": "hamptons",
+                                      "cowgirl": "ranch", "roadtrip": "ranch", "yosemite": "nature",
+                                      "minimal": "nature", "summer": "california", "street": "california"}
     assert themes.ALIASES["night"] == {"skate": "projects", "miami": "drive",  # 9 Dec: stadium own daily theme
                                        "neon": "drive", "isolation": "gilded"}
-    assert set(lana["studio"]["words"]) >= set(lana["minimal"]["words"]) and "scene_reject" not in lana["studio"]
-    assert lana["hamptons"]["weight"] == 70 and "rotation" not in lana["ranch"]
+    assert set(lana["nature"]["words"]) >= set(lana["minimal"]["words"]) | set(lana["yosemite"]["words"])
+    assert "scene_reject" not in lana["nature"] and "merge" not in (lana["studio"] or {})
+    assert lana["hamptons"]["weight"] == 115 and "rotation" not in lana["ranch"]
     picks = set()
     hist = []
-    for k in range(120):  # weights 8 (hollywood) .. 70 (hamptons)
+    for k in range(120):  # weights 8 (hollywood) .. 115 (hamptons)
         t = themes.choose("lana", None, hist, f"m{k}")
         picks.add(t)
         hist.append({"style": "lana", "theme": t})
