@@ -19038,6 +19038,167 @@
      "quality": 0.6363
     }
    ]
+  },
+  {
+   "at": "2026-12-10T10:41:23+00:00",
+   "run_id": 48523969229,
+   "song": "carl e cool - do ya",
+   "sha256": "498b79410630e0bc2e1279450d7ebff4d2a83cddac859eef6d98e335910a77d9",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by ZacharyCrespin, Video by Coverr-Free-Footage, Video by RaniRamli) · California Revealed (archive.org, public domain) · U.S. National Archives (catalog.archives.gov, public domain)"
+   ],
+   "clips": [
+    {
+     "id": "pl-cubanc_000043",
+     "provider": "prelinger",
+     "title": "[Home movies. Brower. Beach at Carmel 1955]",
+     "page": "https://archive.org/details/cubanc_000043",
+     "creator": "California Revealed (public domain)",
+     "licence": "Public domain (California Revealed)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-10",
+     "motif": "vintage americana",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3908
+    },
+    {
+     "id": "JhEJJujsMc",
+     "provider": "coverr",
+     "title": "Ducks on the lake ",
+     "page": "https://coverr.co/videos/ducks-on-the-lake-jhejjujsmc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "lake swimming",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5728
+    },
+    {
+     "id": "nara-39067",
+     "provider": "nara",
+     "title": "NORWAY RETURNS TO FREEDOM [ETC.]",
+     "page": "https://catalog.archives.gov/id/39067",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/39067",
+     "used_at": "2026-12-10",
+     "motif": "soldiers return home",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.537
+    },
+    {
+     "id": "dHga4oxShX",
+     "provider": "coverr",
+     "title": "Road through the forest",
+     "page": "https://coverr.co/videos/road-through-the-forest-dhga4oxshx",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "aerial countryside",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.419
+    },
+    {
+     "id": "L01CaAU3ar",
+     "provider": "coverr",
+     "title": "Contemplative Young Woman Looking Around in the Park",
+     "page": "https://coverr.co/videos/contemplative-young-woman-in-park",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "thoughtful portrait",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3683
+    },
+    {
+     "id": "pxb-123463",
+     "provider": "pixabay",
+     "title": "tramway, tram, palm springs, palm springs aerial tramway, chino canyon, san jacinto",
+     "page": "https://pixabay.com/videos/id-123463/",
+     "creator": "ZacharyCrespin",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "chinos",
+     "used": false,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4187
+    },
+    {
+     "id": "pxb-10808",
+     "provider": "pixabay",
+     "title": "woman, viewpoint, mountain, valley, landscape, countryside, overlook, wind, skirt, curly-hair, back-view, standing, travel, freedom, summer, sky, cloud, village, nature, panorama, scenic, joy, hilly, ",
+     "page": "https://pixabay.com/videos/id-10808/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "pleated skirt",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5406
+    },
+    {
+     "id": "pxb-147595",
+     "provider": "pixabay",
+     "title": "highway, road, car, forest, mountain, drone, aerial, landscape, cloud, mist, valley, countryside, nature, travel, transportation, asphalt, green, overcast, curve, traffic",
+     "page": "https://pixabay.com/videos/id-147595/",
+     "creator": "RaniRamli",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "aerial countryside",
+     "used": false,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.7664
+    },
+    {
+     "id": "nara-24614",
+     "provider": "nara",
+     "title": "Draft and Mobilization Activities",
+     "page": "https://catalog.archives.gov/id/24614",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/24614",
+     "used_at": "2026-12-10",
+     "motif": "soldiers return home",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4174
+    },
+    {
+     "id": "by9nchKLB4",
+     "provider": "coverr",
+     "title": "Woman on an outdoor terrace ",
+     "page": "https://coverr.co/videos/woman-on-an-outdoor-terrace-by9nchklb4",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "woman horse",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5187
+    }
+   ]
   }
  ]
 }
