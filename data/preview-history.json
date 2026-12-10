@@ -3921,6 +3921,36 @@
       "hook_line": "a summer we keep replaying",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-10T10:16:27+00:00",
+      "kind": "daily",
+      "run_id": 48520282056,
+      "track_id": "2437525038",
+      "video_ids": [
+        "pl-1946-02-21_New_Airliner",
+        "wm-ac9d17abff9f",
+        "pl-cahuca_000023",
+        "pxb-264963",
+        "pl-cahuca_000004",
+        "pxb-264197",
+        "yQxHFcCr1q",
+        "pxb-131824",
+        "pxb-362228",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195371",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_974582",
+        "Rpc8xuMsTe",
+        "2CBo9cMNJn"
+      ],
+      "sha256": "655f23cd207eabefdc9101b4a652c2974e57c38c013a11521a77d8b455aef572",
+      "style": "lana",
+      "theme": "hamptons",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "emotion",
+      "hook_line": "pov: the summer you never really left",
+      "excerpt": "second",
+      "length_bucket": "short"
     }
   ]
 }
