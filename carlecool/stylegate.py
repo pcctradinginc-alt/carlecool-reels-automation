@@ -413,7 +413,10 @@ def reference_similarity(images, world: str | None, clip) -> list[float | None]:
                 with Image.open(image) as img:
                     v = torch.nn.functional.normalize(
                         model.encode_image(preprocess(img.convert("RGB")).unsqueeze(0)), dim=-1)[0]
-                out.append(neighbor_score(v, neighbors) if neighbors is not None else float(v @ ref_t))
+                score = neighbor_score(v, neighbors) if neighbors is not None else float(v @ ref_t)
+                # owner, 10 Dec: looks like a clip the owner replaced → lower (replaced.py)
+                from .replaced import look_alike_penalty
+                out.append(score - look_alike_penalty(v))
         return out
     except Exception as exc:
         print("Reference similarity unavailable:", type(exc).__name__)

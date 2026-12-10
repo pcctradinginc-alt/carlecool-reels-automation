@@ -307,6 +307,12 @@ def main() -> int:
             return 1
         save(merged)
         commit_json(PATH, "library: catalogue clips of this run [skip ci]", merge_remote=merge)
+        try:  # fingerprints of replaced clips that were catalogued only now (replaced.py)
+            from . import replaced
+            if replaced.backfill():
+                commit_json(replaced.PATH, "replaced: fingerprints of replaced clips [skip ci]")
+        except Exception as exc:
+            print("Replaced clips: backfill skipped:", type(exc).__name__)
         print(f"Library recorded: {len(load().get('clips', {}))} clips catalogued")
     except Exception as exc:  # never fail the run for bookkeeping
         print("ERROR: library not stored:", type(exc).__name__)

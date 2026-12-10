@@ -45,6 +45,11 @@ def prepare_replacement(old: dict, ids: list[str], issue_number: int) -> Path:
     the other clips of the Reel are preferred. Returns the metadata file to deliver
     (variant B stays variant B)."""
     block_clips(ids, old, issue_number)
+    try:  # owner, 10 Dec: learn from the replaced clips (look-alikes, motifs)
+        from . import replaced
+        replaced.record(old, ids, issue_number)
+    except Exception as exc:
+        print("Replaced clips not recorded:", type(exc).__name__)
     facts = old.get("reel_facts") or {}
     kept = [str(s.get("id")) for s in old.get("footage_sources") or []
             if s.get("used", True) and s.get("id") and str(s.get("id")) not in ids]
@@ -190,6 +195,9 @@ def revise(issue_number: int, command: str) -> str:
             to_add.append(str(songstyle.PATH))
         if rejected_ids:
             to_add.append(str(BLOCKED_PATH))
+            from . import replaced
+            if replaced.PATH.is_file():
+                to_add.append(str(replaced.PATH))
         subprocess.run(["git", "add", *to_add], check=True)
         changes = subprocess.run(["git", "diff", "--cached", "--quiet"])
         if changes.returncode:

@@ -125,6 +125,12 @@ def scores(data: dict | None = None) -> tuple[dict[str, int], dict[str, int]]:
             clips[str(vid)] = clips.get(str(vid), 0) + sign
         for m in d.get("motifs") or []:
             motifs[m] = motifs.get(m, 0) + sign
+    try:  # owner, 10 Dec: replaced scenes are the most precise verdict (replaced.py)
+        from .replaced import motif_scores as _replaced_motifs
+        for m, v in _replaced_motifs().items():
+            motifs[m] = motifs.get(m, 0) + v
+    except Exception:
+        pass
     return clips, motifs
 
 
