@@ -234,12 +234,38 @@ def is_feel_good(title: str) -> bool:
     return any(_norm(w) in t for w in FEEL_GOOD_WORDS)
 
 
+# Owner, 10 Dec (#285: "Mississippi riots" and "Airborne Radar Testing" in a Hamptons Reel):
+# archive clips never show unrest, police or military technology. Homecoming / reunion films
+# (soldiers greeting their families) stay allowed — "soldier", "army", "navy" are not listed.
+ARCHIVE_UNWANTED = (
+    "riot", "riots", "rioting", "rioters", "unrest", "uprising", "protest", "protests", "protesters",
+    "protestors", "demonstration", "demonstrations", "demonstrators", "looting", "police", "policeman",
+    "policemen", "cop", "cops", "sheriff", "arrest", "arrests", "tear gas", "radar", "missile", "missiles",
+    "rocket", "rockets", "bomb", "bombs", "bomber", "bombers", "bombing", "artillery", "tank", "tanks",
+    "weapon", "weapons", "rifle", "rifles", "gun", "guns", "gunfire", "ammunition", "warhead", "nuclear",
+    "atomic", "fighter jet", "fighter jets", "combat", "warfare", "explosion", "explosions", "battle",
+    "invasion",
+)
+STOCK_SOURCES = ("coverr", "pexels", "pixabay", "owned", "ai")
+
+
+def archive_unwanted(video) -> str | None:
+    """The first unwanted word in an archive clip's title (stock clips are not checked here)."""
+    if str(getattr(video, "source", "") or "").lower() in STOCK_SOURCES:
+        return None
+    title = _norm(getattr(video, "title", "") or "")
+    return next((w for w in ARCHIVE_UNWANTED if _norm(w) in title), None)
+
+
 def blocked_words(video) -> str | None:
     """The first block word in the title (any list) or in the tags (synthetic looks only).
     Skaters may be men or women; feel-good moments may show men, couples and children
     (owner, 4 Dec); for every other picture women stay preferred."""
     if str(getattr(video, "id", "") or "") in blocked_clips():
         return "rejected by the owner"
+    unwanted = archive_unwanted(video)
+    if unwanted:
+        return unwanted
     raw = getattr(video, "title", "") or ""
     title = _norm(raw)
     # owner, 6 Dec: water skiing (Jackie at Hyannis Port) is summer — "skiing" / "ski " mean snow
