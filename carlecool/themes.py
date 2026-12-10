@@ -321,6 +321,22 @@ def sport_of(word: str) -> str:
     return w.strip()  # unknown sport: the word is its own family (generic terms included)
 
 
+SPORT_TITLE_WORDS = ("sport", "athlet", "stadium", "arena", "court", "field", "match", "game", "tournament",
+                     "championship", "fitness", "workout", "exercis", "player", "team", "coach", "referee",
+                     "rowing", "cycling", "cyclist", "golf", "volleyball", "rugby", "hockey", "lacrosse",
+                     "skate", "surf", "climb", "yoga", "pilates", "stretch", "race", "racing", "olymp",
+                     "league", "score", "medal", "trophy", "ball ", "shadowbox", "kickbox", "football",
+                     "basketball", "softball", "streetball", "dribbl", "floodlit", "floodlight")
+
+
+def is_sport_title(title: str) -> bool:
+    """Owner, 10 Dec ("bei Sports nur Sport-Bilder und -Videos"): the clip's own title or
+    search query must name a sport, an athlete or a sports place."""
+    t = f" {(title or '').lower()} "
+    t = " " + "".join(c if c.isalnum() else " " for c in t) + " "
+    return sport_of(t) in SPORTS or any(f" {w}" in t for w in SPORT_TITLE_WORDS)
+
+
 def _one_per_sport(must: list[str], rest: list[str], lanes: int) -> list[str]:
     """The priority words, then one word for each sport not yet covered (the rotated pool
     decides which word), then the rest of the pool if lanes are left."""

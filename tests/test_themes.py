@@ -351,3 +351,12 @@ def test_theme_skip_keeps_sport_out(monkeypatch):
         t = themes.choose("lana", None, hist, f"s{k}")
         assert t not in ("sportsday", "cabin")
         hist.append({"style": "lana", "theme": t})
+
+
+def test_sport_title_gate_10_dec():
+    from carlecool import themes
+    assert themes.is_sport_title("Woman Shadowboxing in Neon Gym")
+    assert themes.is_sport_title("European Championships rowing on the Amstel")
+    assert not themes.is_sport_title("Family in Bakersfield w/ sister Joanne")
+    assert not themes.is_sport_title("Young Woman Crossing Street at Evening Crosswalk")
+    assert not themes.is_sport_title("Ballroom dancing")

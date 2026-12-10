@@ -477,7 +477,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         planned_shots = 14
     stock_limit = max(6, min(14, planned_shots - 5))  # + signature shots, 2 Prelinger, 1 Wikimedia
     if _people_gate.PEOPLE_ALL:  # owner, 10 Dec: sports Reels want more cuts (#268/#271 had 6)
-        stock_limit = max(8, stock_limit)
+        stock_limit = max(10, stock_limit)  # headroom: the strict sports check drops off-topic clips
     print(f"Planned shots: {planned_shots}; fetching up to {stock_limit} stock clips")
     landscape_reserve = []  # downloaded landscape clips, used only to fill up
     from .dedupe import Library
@@ -717,6 +717,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         print("AI footage skipped: production distribution permission is not confirmed")
         ai_facts.append({"status": "skipped", "reason": "distribution_permission_unconfirmed"})
         ai_mode = "off"
+    if _people_gate.PEOPLE_ALL and ai_mode != "off":
+        print("AI footage skipped: sports themes use real sports footage only")
+        ai_mode = "off"
     if profile["ai_video"] and ai_mode in ("one", "multi"):
         from .ai_video import generate_one, AIUnavailable
         from .quality_gate import clip_metrics, ai_usable
@@ -929,11 +932,15 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             from . import storytelling
             from .semantic import load_clip, semantic_enabled
             scene_clip = load_clip() if semantic_enabled() else None
-            archive_ids = {v.id for v in archival}
-            strict_scene = ({i for i, v in enumerate(selected) if v.id in archive_ids}
-                            if _people_gate.PEOPLE_ALL else set())
+            # Owner, 10 Dec: in sports themes EVERY shot (stock, library, archive, signature)
+            # must look like sport and name a sport in its title or search query.
+            strict_scene = set(range(len(selected))) if _people_gate.PEOPLE_ALL else set()
             left_out = storytelling.scene_outliers(shot_dna, scene_clip, scene_prompts, scene["scene_reject"],
                                                    strict=strict_scene)
+            if _people_gate.PEOPLE_ALL:
+                for i, v in enumerate(selected):
+                    if not themes.is_sport_title(v.title or v.query or ""):  # query only when untitled
+                        left_out.add(i)
             for i in sorted(left_out):
                 print(f"Lana scene: rejected {selected[i].id} ({selected[i].title[:50]})")
             if len(paths) - len(left_out) < 5:
