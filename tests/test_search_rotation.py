@@ -62,3 +62,21 @@ def test_sports_dimensions_and_rules():
     assert not any("sunset" in w or "sunrise" in w for w in night)
     assert themes.sports_title_ok("Woman tying her shoelaces", "tying shoelaces")
     assert not themes.sports_title_ok("Woman on a street", "tying shoelaces")
+
+
+def test_theme_profiles_and_provider_queries():
+    from carlecool import themes
+    from carlecool.video import provider_query
+    night = themes.words("night", None, "stadium", "r2", 45, True)
+    day = themes.words("lana", None, "sportsday", "r2", 45, True)
+    assert not any(x in w for w in night for x in ("golden hour", "sunset", "sail", "country club"))
+    assert not any("neon" in w for w in day)
+    assert provider_query("boxing slow motion", "coverr") == "boxing"
+    assert provider_query("vintage tennis", "pexels") == "vintage tennis"
+    assert provider_query("boxing gym", "coverr") == "boxing gym"
+
+
+def test_value_uses_library_quality_and_verdicts(monkeypatch):
+    monkeypatch.setattr(rot, "_QUALITY", {"good": {"clips": 3, "quality": 0.8, "relevance": 0.35, "published": 2},
+                                          "bad": {"clips": 3, "quality": 0.3, "relevance": 0.2, "published": -2}})
+    assert rot._value({}, "good") > rot._value({}, "new") > rot._value({}, "bad")

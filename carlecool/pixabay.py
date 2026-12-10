@@ -93,7 +93,8 @@ def search_pixabay(key: str, keywords: list[str], recent: set[str], *, session=N
     for editorial in keywords[:45]:
         lane: list[Video] = []
         reserve: list[Video] = []
-        for attempt, query in enumerate(query_ladder(editorial, broad=False)[:2]):
+        from .video import provider_query
+        for attempt, query in enumerate(query_ladder(provider_query(editorial, "pixabay"), broad=False)[:2]):
             if attempt and len(lane) >= per_lane_minimum:
                 break
             try:

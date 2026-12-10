@@ -293,7 +293,7 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
         # owner, 10 Dec: sports themes search only bare sport terms (no cinematic / 4k /
         # broadcast modifiers: Coverr found 0–2 clips per modified term)
         if info.get("people") == "all":
-            return sports_words(rot_key, run_key, lanes, variant == "night" or style == "night")
+            return sports_words(rot_key, run_key, lanes, theme)
         # owner, 9 Dec (sports): "priority_words" are searched in every Reel, two per run
         must = list(info.get("priority_words") or ())
         if must:
@@ -315,25 +315,33 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
 # combinations — data/sports-search.json. Terms are filtered for the owner rules.
 SPORTS_SEARCH = json.loads((Path(__file__).resolve().parent.parent / "data" / "sports-search.json")
                            .read_text(encoding="utf-8"))
-DAY_ONLY = tuple(SPORTS_SEARCH.get("night_skip") or ())
 
 
-def sports_pools() -> dict[str, list[str]]:
-    pools = {d: list(ws) for d, ws in SPORTS_SEARCH["dims"].items()}
-    for d, templates in (SPORTS_SEARCH.get("combos") or {}).items():
-        for sport in SPORTS_SEARCH.get("combo_sports") or ():
-            for t in templates:
+def _profile(theme: str) -> dict:
+    return (SPORTS_SEARCH.get("themes") or {}).get(theme) or (SPORTS_SEARCH.get("themes") or {}).get("sportsday") or {}
+
+
+def sports_pools(theme: str = "sportsday") -> dict[str, list[str]]:
+    """The shared dimensions plus the theme's own SPORT + modifier combinations, without
+    the terms that do not fit the theme's look (daylight / country club at night, neon by day)."""
+    prof = _profile(theme)
+    skip = tuple(prof.get("skip") or ())
+    pools = {d: [w for w in ws if not any(x in w for x in skip)] for d, ws in SPORTS_SEARCH["dims"].items()}
+    for d, templates in (prof.get("combos") or {}).items():
+        for t in templates:
+            for sport in prof.get("combo_sports") or ():
                 w = t.format(s=sport)
                 if w not in pools.setdefault(d, []):
                     pools[d].append(w)
     return pools
 
 
-BARE_SPORTS = list(dict.fromkeys(w for ws in sports_pools().values() for w in ws))
+BARE_SPORTS = list(dict.fromkeys(w for t in (SPORTS_SEARCH.get("themes") or {"sportsday": 0})
+                                 for ws in sports_pools(t).values() for w in ws))
 
 
-def _shares(lanes: int) -> dict[str, int]:
-    shares = SPORTS_SEARCH["shares"]
+def _shares(lanes: int, theme: str = "sportsday") -> dict[str, int]:
+    shares = _profile(theme).get("shares") or {}
     exact = {d: lanes * float(v) for d, v in shares.items()}
     counts = {d: int(v) for d, v in exact.items()}
     for d in sorted(exact, key=lambda d: -(exact[d] - counts[d]))[:lanes - sum(counts.values())]:
@@ -341,19 +349,35 @@ def _shares(lanes: int) -> dict[str, int]:
     return counts
 
 
-def sports_words(rot_key: str, run_key: str, lanes: int, night: bool) -> list[str]:
-    """Per dimension its share of the lanes; inside a dimension the sports are mixed
-    (round-robin) and the adaptive rotation picks (longest unsearched, best yield)."""
+def _sport_stock(director_key: str, theme: str) -> dict[str, int]:
+    """Usable library clips per sport family of this theme (gap-driven search: the sports
+    with the fewest clips are searched first)."""
+    try:
+        from . import library
+        data = library.load()
+    except Exception:
+        return {}
+    have: dict[str, int] = {}
+    for cid, e in (data.get("clips") or {}).items():
+        if e.get("theme") == theme:
+            fam = sport_of(str(e.get("query") or ""))
+            have[fam] = have.get(fam, 0) + 1
+    return have
+
+
+def sports_words(rot_key: str, run_key: str, lanes: int, theme: str = "sportsday") -> list[str]:
+    """Per dimension its share of the lanes; inside a dimension the sports alternate,
+    the sports with the fewest library clips first, and the adaptive rotation picks
+    (longest unsearched, then best measured yield)."""
     from . import search_rotation as _rotation
+    stock = _sport_stock(rot_key.split("/")[0], theme)
     out: list[str] = []
-    for d, n in _shares(lanes).items():
-        pool = sports_pools().get(d) or []
-        if night:
-            pool = [w for w in pool if not any(x in w for x in DAY_ONLY)]
+    for d, n in _shares(lanes, theme).items():
+        pool = sports_pools(theme).get(d) or []
         if not pool:
             continue
         k = int.from_bytes(hashlib.sha256(f"{run_key}|{d}".encode()).digest()[:2], "big") % len(pool)
-        pool = _mix_sports(pool[k:] + pool[:k])
+        pool = _mix_sports(pool[k:] + pool[:k], stock)
         out += [w for w in _rotation.pick(rot_key, pool, n) if w not in out]
     return out[:lanes]
 
@@ -445,14 +469,15 @@ def sports_title_ok(title: str, query: str) -> bool:
     return bool(want & have)
 
 
-def _mix_sports(words: list[str]) -> list[str]:
+def _mix_sports(words: list[str], stock: dict[str, int] | None = None) -> list[str]:
     """Round-robin over the sports (baseball, tennis, boxing, …) so any 45 consecutive
     terms cover many sports, not 45 basketball terms in a row."""
     groups: dict[str, list[str]] = {}
     for w in words:
         fam = sport_of(w)
         groups.setdefault(fam if fam in SPORTS else "other", []).append(w)
-    out, lists = [], list(groups.values())
+    order = sorted(groups, key=lambda f: (stock or {}).get(f, 0))  # thin sports first (stable)
+    out, lists = [], [groups[f] for f in order]
     while any(lists):
         for g in lists:
             if g:

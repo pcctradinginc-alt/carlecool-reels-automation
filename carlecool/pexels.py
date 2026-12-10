@@ -16,6 +16,7 @@ import requests
 from .video import Video, query_ladder
 
 API = "https://api.pexels.com/v1/videos/search"
+MAX_REQUESTS = 60  # per run (owner, 10 Dec: 45 terms); the API allows 200 per hour
 
 
 def configured() -> bool:
@@ -55,13 +56,17 @@ def search_pexels(key: str, keywords: list[str], recent: set[str], *, session=No
     lanes: list[list[Video]] = []
     stopped = False
     from .video import allow_landscape
-    for editorial in keywords[:6]:
-        if stopped:
+    requests_made = 0
+    for editorial in keywords[:45]:
+        if stopped or requests_made >= MAX_REQUESTS:
             break
         lane: list[Video] = []
         for attempt, (query, orientation) in enumerate([(q, "portrait") for q in query_ladder(editorial, broad=False)[:2]] + ([(editorial, "landscape")] if allow_landscape() else [])):
             if attempt and orientation == "portrait" and len(lane) >= per_lane_minimum:
                 continue
+            if requests_made >= MAX_REQUESTS:
+                break
+            requests_made += 1
             try:
                 r = session.get(API, headers={"Authorization": key}, timeout=30,
                                 params={"query": query, "orientation": orientation, "size": "medium",
@@ -72,6 +77,9 @@ def search_pexels(key: str, keywords: list[str], recent: set[str], *, session=No
                 print(f"Pexels unavailable ({type(exc).__name__}); retaining earlier candidates")
                 stopped = True
                 break
+            from . import search_rotation
+            search_rotation.note_hits(editorial, len(videos), "pexels",
+                                      sum(1 for v in videos if f"px-{v.get('id')}" not in recent))
             print(f"Pexels '{query}': {len(videos)} {orientation} hits")
             for item in videos:
                 vid = f"px-{item.get('id')}"

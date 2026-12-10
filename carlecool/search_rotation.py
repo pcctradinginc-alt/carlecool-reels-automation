@@ -52,11 +52,57 @@ def metrics(entry: dict) -> dict:
     return s
 
 
-def _value(entry: dict) -> float:
+_QUALITY: dict[str, dict] | None = None
+
+
+def term_quality() -> dict[str, dict]:
+    """Per search term (lower case), from data already kept elsewhere — no second store:
+    the footage library (Shot DNA: relevance to the owner's references `ref_score`, image
+    `quality`) and the owner's decisions (published +1 / discarded −1 per motif)."""
+    global _QUALITY
+    if _QUALITY is not None:
+        return _QUALITY
+    out: dict[str, dict] = {}
+    try:
+        from . import library
+        for e in (library.load().get("clips") or {}).values():
+            q = str(e.get("query") or "").lower()
+            dna = e.get("dna") or {}
+            if not q or dna.get("quality") is None:
+                continue
+            r = out.setdefault(q, {"clips": 0, "quality": 0.0, "relevance": 0.0, "published": 0})
+            r["clips"] += 1
+            r["quality"] += float(dna.get("quality") or 0)
+            r["relevance"] += float(dna.get("ref_score") or 0)
+    except Exception:
+        pass
+    for r in out.values():
+        r["quality"] = round(r["quality"] / r["clips"], 3)
+        r["relevance"] = round(r["relevance"] / r["clips"], 3)
+    try:
+        from . import decisions
+        for motif, score in decisions.scores()[1].items():
+            out.setdefault(motif, {"clips": 0, "quality": None, "relevance": None, "published": 0})["published"] = score
+    except Exception:
+        pass
+    _QUALITY = out
+    return out
+
+
+def _value(entry: dict, term: str = "") -> float:
+    """Expected worth of searching the term again (higher = better):
+    usable yield (Reel clips per request), novelty (1 − duplicate rate), the look of its
+    library clips (Shot DNA quality and reference relevance) and the owner's verdict on
+    Reels that used it. Unknown parts stay neutral, so new terms keep getting explored."""
     m = metrics(entry)
-    if not m["searches"]:
-        return 0.5  # unknown: neutral
-    return (m["selected"] + 0.1 * m["unique_results"] / 10) / m["searches"]
+    q = term_quality().get(term.lower()) or {}
+    value = 0.5 if not m["searches"] else min(1.0, m["search_yield"] or 0.0)
+    if m["duplicate_rate"] is not None:
+        value += 0.3 * (1 - m["duplicate_rate"])
+    if q.get("quality") is not None:
+        value += 0.4 * q["quality"] + 1.0 * (q["relevance"] or 0)
+    value += 0.15 * max(-3, min(3, q.get("published") or 0))
+    return value
 
 
 def order(theme_key: str, words: list[str]) -> list[str]:
@@ -80,7 +126,7 @@ def pick(theme_key: str, words: list[str], n: int) -> list[str]:
         return aged[:n]
     terms = load()["terms"]
     window = aged[:2 * n]
-    best = sorted(window, key=lambda w: -_value(terms.get(f"{theme_key}|{w}") or {}))[:n]
+    best = sorted(window, key=lambda w: -_value(terms.get(f"{theme_key}|{w}") or {}, w))[:n]
     return [w for w in window if w in best]  # keep the mixed (round-robin) order
 
 
@@ -143,8 +189,14 @@ def save() -> None:
 
 
 def report(theme_key: str | None = None, top: int = 20) -> list[tuple[str, dict]]:
-    rows = [(k, metrics(e)) for k, e in load()["terms"].items() if not theme_key or k.startswith(theme_key + "|")]
-    return sorted(rows, key=lambda r: -(r[1]["search_yield"] or 0))[:top]
+    """Best terms with all measures (yield, duplicate rate, library quality / relevance, verdicts)."""
+    rows = []
+    for k, e in load()["terms"].items():
+        if theme_key and not k.startswith(theme_key + "|"):
+            continue
+        term = k.split("|", 1)[1]
+        rows.append((k, dict(metrics(e), **(term_quality().get(term.lower()) or {}), value=round(_value(e, term), 3))))
+    return sorted(rows, key=lambda r: -r[1]["value"])[:top]
 
 
 def main() -> int:

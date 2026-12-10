@@ -1,14 +1,5 @@
 {
  "_comment": "Owner, 10 Dec: sports search in seven dimensions with shares; combos = SPORT + modifier (generated in themes.py). Terms filtered for the owner rules.",
- "shares": {
-  "sport": 0.2,
-  "action": 0.25,
-  "detail": 0.15,
-  "location": 0.15,
-  "aesthetic": 0.1,
-  "emotion": 0.05,
-  "lifestyle": 0.1
- },
  "dims": {
   "sport": [
    "baseball",
@@ -270,7 +261,68 @@
    "softball pitching",
    "polo match",
    "polo player",
-   "polo horses"
+   "polo horses",
+   "batting practice",
+   "pitching mound",
+   "bullpen pitcher",
+   "stolen base",
+   "slide into base",
+   "double play",
+   "fly ball catch",
+   "crossover dribble",
+   "fadeaway jumper",
+   "alley oop",
+   "rebound",
+   "fast break",
+   "no look pass",
+   "post up",
+   "serve and volley",
+   "drop shot",
+   "overhead smash",
+   "baseline rally",
+   "jab cross",
+   "uppercut",
+   "combination punches",
+   "sparring session",
+   "slip and counter",
+   "sprint drills",
+   "interval running",
+   "cool down jog",
+   "hill repeats",
+   "tempo run",
+   "relay baton handoff",
+   "hurdle drill",
+   "hammer throw",
+   "rowing eight",
+   "coxswain",
+   "rowing stroke",
+   "spinnaker sailing",
+   "tacking sailboat",
+   "golf chip shot",
+   "bunker shot",
+   "tee shot",
+   "putt",
+   "polo chukka",
+   "dressage",
+   "horse jumping",
+   "surf wave riding",
+   "skateboard kickflip",
+   "climbing ascent",
+   "fencing duel",
+   "archery draw",
+   "penalty save",
+   "bicycle kick",
+   "header goal",
+   "corner kick",
+   "scrum half pass",
+   "lineout throw",
+   "lacrosse shot",
+   "field hockey dribble",
+   "rope skipping",
+   "shadow sparring",
+   "farmers walk",
+   "clean and jerk",
+   "snatch lift"
   ],
   "detail": [
    "baseball glove",
@@ -345,7 +397,25 @@
    "tennis ball bouncing",
    "baseball glove close up",
    "racket strings",
-   "sports close up"
+   "sports close up",
+   "chalk on hands",
+   "laces tight",
+   "cleats in grass",
+   "bat on shoulder",
+   "ball in glove",
+   "net swish",
+   "racket grip",
+   "sweat on forehead",
+   "mouthguard",
+   "boxing gloves laced",
+   "shoe sole on track",
+   "starting line",
+   "finish line tape",
+   "stopwatch click",
+   "golf tee in grass",
+   "sail rope",
+   "oar in water",
+   "whistle in mouth"
   ],
   "location": [
    "bench press",
@@ -424,7 +494,25 @@
    "grass court tennis",
    "golf clubhouse",
    "tennis clubhouse",
-   "rowing clubhouse"
+   "rowing clubhouse",
+   "minor league ballpark",
+   "neighborhood ballpark",
+   "rooftop basketball court",
+   "cage basketball court",
+   "public tennis court",
+   "indoor tennis hall",
+   "boxing club",
+   "basement gym",
+   "warehouse gym",
+   "dockside rowing",
+   "harbor regatta",
+   "links golf course",
+   "polo field",
+   "equestrian arena",
+   "velodrome",
+   "climbing gym",
+   "athletics stadium",
+   "floodlit pitch"
   ],
   "aesthetic": [
    "football floodlights",
@@ -554,7 +642,18 @@
    "solitary training",
    "training in rain",
    "late night training",
-   "training alone"
+   "training alone",
+   "final whistle",
+   "last second shot",
+   "photo finish",
+   "walk off home run",
+   "knockout celebration",
+   "quiet locker room",
+   "athlete after defeat",
+   "athlete looking up",
+   "before the race",
+   "team embrace",
+   "fans celebrating goal"
   ],
   "lifestyle": [
    "college sweatshirt",
@@ -640,51 +739,200 @@
    "european tennis club",
    "mediterranean tennis court",
    "elegant sportswear",
-   "linen sportswear"
+   "linen sportswear",
+   "varsity letter",
+   "rowing blazer",
+   "tennis sweater",
+   "cable knit sweater sport",
+   "club regatta",
+   "country club pool deck tennis",
+   "streetball culture",
+   "sneaker culture",
+   "boxing gym culture",
+   "night league basketball",
+   "urban running club",
+   "college game day"
   ]
  },
- "combo_sports": [
-  "baseball",
-  "basketball",
-  "tennis",
-  "running",
-  "boxing",
-  "american football",
-  "soccer",
-  "rowing",
-  "golf",
-  "sailing",
-  "track and field",
-  "streetball"
- ],
- "combos": {
-  "aesthetic": [
-   "{s} slow motion",
-   "{s} silhouette",
-   "{s} at night",
-   "{s} sunset",
-   "vintage {s}",
-   "1980s {s}"
-  ],
-  "emotion": [
-   "exhausted {s} athlete",
-   "focused {s} athlete",
-   "{s} celebration"
-  ],
-  "lifestyle": [
-   "college {s}"
-  ]
+ "themes": {
+  "stadium": {
+   "_comment": "Sports by Night: floodlight, urban, underground \u2014 no daylight",
+   "shares": {
+    "sport": 0.15,
+    "action": 0.25,
+    "detail": 0.15,
+    "location": 0.15,
+    "aesthetic": 0.15,
+    "emotion": 0.05,
+    "lifestyle": 0.1
+   },
+   "combos": {
+    "aesthetic": [
+     "{s} at night",
+     "{s} floodlights",
+     "{s} silhouette",
+     "{s} slow motion",
+     "{s} neon",
+     "{s} in rain",
+     "black and white {s}"
+    ],
+    "emotion": [
+     "exhausted {s} athlete",
+     "{s} celebration"
+    ],
+    "lifestyle": [
+     "night {s}"
+    ]
+   },
+   "combo_sports": [
+    "baseball",
+    "basketball",
+    "streetball",
+    "boxing",
+    "running",
+    "american football",
+    "soccer",
+    "tennis",
+    "weightlifting",
+    "track and field"
+   ],
+   "skip": [
+    "sunrise",
+    "sunset",
+    "morning",
+    "summer",
+    "aerial",
+    "beach",
+    "clay",
+    "grass court",
+    "golden hour",
+    "daylight",
+    "sailing",
+    "regatta",
+    "polo",
+    "golf",
+    "croquet",
+    "country club",
+    "yacht",
+    "equestrian",
+    "rowing",
+    "surf",
+    "scull",
+    "oar",
+    "sail",
+    "paddle",
+    "horse",
+    "clubhouse",
+    "kayak",
+    "canoe",
+    "wakeboard",
+    "water ski",
+    "windsurf",
+    "kitesurf",
+    "coxswain",
+    "dressage",
+    "bunker shot",
+    "tee shot",
+    "putt",
+    "chukka",
+    "ivy league",
+    "preppy",
+    "sweater",
+    "blazer",
+    "pool deck",
+    "bleachers sunset"
+   ]
+  },
+  "sportsday": {
+   "_comment": "Sport (Lana): golden hour, vintage, Americana, country club / college",
+   "shares": {
+    "sport": 0.15,
+    "action": 0.25,
+    "detail": 0.15,
+    "location": 0.15,
+    "aesthetic": 0.15,
+    "emotion": 0.05,
+    "lifestyle": 0.1
+   },
+   "combos": {
+    "aesthetic": [
+     "{s} golden hour",
+     "{s} slow motion",
+     "vintage {s}",
+     "{s} analog film",
+     "{s} silhouette",
+     "{s} close up",
+     "1970s {s}",
+     "{s} summer"
+    ],
+    "emotion": [
+     "focused {s} athlete",
+     "{s} celebration"
+    ],
+    "lifestyle": [
+     "college {s}",
+     "{s} club",
+     "classic {s}"
+    ]
+   },
+   "combo_sports": [
+    "tennis",
+    "baseball",
+    "rowing",
+    "sailing",
+    "golf",
+    "polo",
+    "running",
+    "basketball",
+    "boxing",
+    "track and field",
+    "american football"
+   ],
+   "skip": [
+    "neon",
+    "underground",
+    "at night",
+    "floodlit",
+    "night league",
+    "night baseball",
+    "night game",
+    "floodlights",
+    "stadium at night",
+    "late night"
+   ]
+  }
  },
- "night_skip": [
-  "sunrise",
-  "sunset",
-  "morning",
-  "summer",
-  "aerial",
-  "beach",
-  "clay",
-  "grass",
-  "golden hour",
-  "daylight"
- ]
+ "provider_strip": {
+  "_comment": "aesthetic words dropped for title / tag search (Coverr, Pixabay); Pexels searches the full phrase (semantic)",
+  "coverr": [
+   "cinematic",
+   "slow motion",
+   "golden hour",
+   "analog film",
+   "vintage",
+   "retro",
+   "1970s",
+   "1980s",
+   "1990s",
+   "silhouette",
+   "close up",
+   "at night",
+   "in rain",
+   "black and white",
+   "summer",
+   "classic",
+   "neon",
+   "floodlights",
+   "underground"
+  ],
+  "pixabay": [
+   "cinematic",
+   "analog film",
+   "1970s",
+   "1980s",
+   "1990s",
+   "classic",
+   "underground"
+  ]
+ }
 }

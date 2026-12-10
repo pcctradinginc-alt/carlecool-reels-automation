@@ -231,6 +231,23 @@ def core_query(editorial_phrase: str) -> str | None:
     return " ".join(core) if 2 <= len(core) < len(words) else None
 
 
+def provider_query(term: str, provider: str) -> str:
+    """Owner, 10 Dec: provider-aware sports queries. Coverr (title words) and Pixabay (tags)
+    find little for aesthetic words ("boxing cinematic": 1 hit), so they search the motif;
+    the look is judged afterwards (reference images, grade). Pexels searches the full phrase."""
+    try:
+        from . import themes
+        if term not in themes.BARE_SPORTS:
+            return term
+        strip = (themes.SPORTS_SEARCH.get("provider_strip") or {}).get(provider) or ()
+    except Exception:
+        return term
+    out = " " + term.lower() + " "
+    for w in sorted(strip, key=len, reverse=True):
+        out = out.replace(f" {w} ", " ")
+    return " ".join(out.split()) or term
+
+
 def query_ladder(editorial_phrase: str, *, broad: bool = True) -> list[str]:
     """Specific → core → broad, without duplicates.
     The broad Coverr category is only added when the phrase really names that category
@@ -301,7 +318,13 @@ def _is_portrait(item: dict) -> bool:
         return False
 
 
+_COVERR_CACHE: dict[tuple[str, int], list] = {}  # one request per query and run (sports motifs repeat)
+
+
 def _coverr_request(session, key: str, query: str, page_size: int):
+    cached = _COVERR_CACHE.get((query.lower(), page_size))
+    if cached is not None:
+        return cached
     if coverr_blocked():
         raise RuntimeError(f"Coverr {coverr_blocked()}: blocked earlier in this run; request skipped")
     reserve_coverr_request()
@@ -315,7 +338,9 @@ def _coverr_request(session, key: str, query: str, page_size: int):
         COVERR_BLOCK["status"] = r.status_code
         raise RuntimeError(f"Coverr {r.status_code}: request limit reached; try again later")
     r.raise_for_status()
-    return r.json().get("hits", [])
+    hits = r.json().get("hits", [])
+    _COVERR_CACHE[(query.lower(), page_size)] = hits
+    return hits
 
 
 def search_coverr(key: str, mood: str, recent: set[str], session=None, wanted=8, *,
@@ -340,6 +365,9 @@ def search_coverr(key: str, mood: str, recent: set[str], session=None, wanted=8,
         # Style search terms are already Coverr words: no broad fallback ("motel" must not
         # turn into generic "road" clips).
         ladder = [editorial, *exact[editorial]] if exact and editorial in exact else query_ladder(editorial)
+        motif = provider_query(editorial, "coverr")
+        if motif != editorial:  # aesthetic modifiers find nothing in Coverr titles
+            ladder = list(dict.fromkeys([motif] + [q for q in ladder if q != editorial]))
         for attempt, query in enumerate(ladder):
             # Stop descending once this lane has enough on-style material.
             if attempt and (sum(1 for v in lane if v.vertical) >= per_lane_minimum

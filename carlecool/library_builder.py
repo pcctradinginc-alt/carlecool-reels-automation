@@ -104,7 +104,17 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     d = directors.get(director) or {}
     world, variant = d.get("world"), d.get("variant")
     info = themes.get(world, variant, theme) or {}
-    words = gap_words(data, director, theme, list(info.get("words") or []), os.getenv("GITHUB_RUN_ID", "lb"))
+    base_words = list(info.get("words") or [])
+    sports = info.get("people") == "all"
+    if sports:  # owner, 10 Dec: sports themes build from the adaptive sports search (gap-first)
+        from . import pixabay, search_rotation
+        stylegate.PEOPLE_ALL = True
+        pixabay.CATEGORY = "sports"
+        rot_key = f"{themes.key_for(world, variant)}/{theme}"
+        search_rotation.THEME_KEY = rot_key
+        base_words = themes.sports_words(rot_key, os.getenv("GITHUB_RUN_ID", "lb"), 24, theme)
+    words = gap_words(data, director, theme, base_words, os.getenv("GITHUB_RUN_ID", "lb"),
+                      n=12 if sports else 6)
     print(f"Library build: {director} / {theme} — gap motifs {words}")
     print("Library theme stock:", library.theme_stock(data, director, theme))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -334,6 +344,8 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     print("Library progress:", report)
     print(f"Library build done: {report['added']} new, {report['restored']} restored for {director}/{theme}; "
           f"{len(data.get('clips') or {})} catalogued")
+    from . import search_rotation as _rot
+    _rot.save()  # what the build searched feeds the adaptive term ranking
     return report
 
 

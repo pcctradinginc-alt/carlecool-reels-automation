@@ -31,6 +31,7 @@ jobs:
       CARLECOOL_SEMANTIC: 'on'
       CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS || '' }}
       CARLECOOL_LIBRARY_TARGET: ${{ inputs.target || '' }}
+      CARLECOOL_SEARCH_ROTATION: 'on'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,6 +87,11 @@ jobs:
           DVIDS_REFERER: ${{ vars.DVIDS_REFERER || '' }}
           WIKIMEDIA_USER_AGENT: ${{ secrets.WIKIMEDIA_USER_AGENT || vars.WIKIMEDIA_USER_AGENT }}
         run: python -m carlecool.library_builder
+      - name: Remember searched terms (adaptive search)
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m carlecool.search_rotation
       - name: Record provider usage
         if: ${{ always() }}
         env:
