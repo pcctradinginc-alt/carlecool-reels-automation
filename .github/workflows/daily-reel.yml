@@ -75,6 +75,10 @@ on:
         type: string
         required: false
         default: ''
+      treatment:
+        description: 'Song treatment (leitmotif, phrase cuts, colour arc; hamptons: homecoming route and reunion)'
+        type: boolean
+        default: false
       hook_experiment:
         description: 'Run the scheduled hook experiment now (review mode; uses the Berlin daily quota)'
         type: boolean
@@ -174,6 +178,8 @@ jobs:
       CARLECOOL_HUMAN_ARC: ${{ vars.CARLECOOL_HUMAN_ARC || 'off' }}
       CARLECOOL_EXPERIMENTAL_REEDIT: ${{ vars.CARLECOOL_EXPERIMENTAL_REEDIT || 'off' }}
       CARLECOOL_PERFORMANCE_APPLY: ${{ vars.CARLECOOL_PERFORMANCE_APPLY || 'off' }}
+      # Song treatment (owner goal, 4 Dec), opt-in: repo variable CARLECOOL_TREATMENT=on or the run input
+      CARLECOOL_TREATMENT: ${{ inputs.treatment == true && 'on' || vars.CARLECOOL_TREATMENT || 'off' }}
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
       CARLECOOL_STYLE: ${{ github.event_name == 'push' && 'lana' || needs.guard.outputs.style || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
