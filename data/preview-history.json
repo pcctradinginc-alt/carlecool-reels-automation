@@ -3739,6 +3739,33 @@
       "hook_line": "concrete, streetlights, nobody home",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T06:16:59+00:00",
+      "kind": "daily",
+      "run_id": 48476696877,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-20112",
+        "pl-cbas_00008",
+        "nara-28316",
+        "pxb-208442",
+        "ttKBPDAVzH",
+        "eu-051906_data_euscreenXL_https___www_openbeelden_nl_media_1703",
+        "pxb-6387",
+        "wm-25bb235bdb12",
+        "pxb-189731",
+        "zj3ptQ4AoX"
+      ],
+      "sha256": "3c1847bc29d24e5dc4d569f6e8ad720057b29ddb5150171689c7f00c4262d37f",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "emotion",
+      "hook_line": "pov: summer, 1996. the tape's still running",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
