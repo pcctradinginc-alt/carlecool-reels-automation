@@ -25,7 +25,7 @@ def test_gmail_contains_clear_hero_label_and_designed_approval():
     assert 'href="' + URL + '"' in email
     assert "Freigabe auf GitHub öffnen" in email
     assert "CarleCool-Original.mp4" in email
-    assert "65%" in email
+    assert "SCHNITT" in email and "Ruhig" in email  # 10 Dec: the short fact block has no analog share
     assert "/revise mehr natur" not in email and "Gefällt mir" not in email and "DEINE OPTIONEN" not in email
     assert "/approve" not in email
     assert "/reject" in email

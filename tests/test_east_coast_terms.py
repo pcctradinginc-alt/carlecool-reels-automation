@@ -88,7 +88,8 @@ def test_new_themes_wait_for_stock(monkeypatch, tmp_path):
     assert stock["ready"] and stock["origins"] == 6 and stock["motifs"] == 4
     monkeypatch.setattr(library, "load", lambda path=None: {"clips": {}})
     for run in ("a", "b", "c", "d"):
-        assert themes.choose("lana", None, [], run) not in ("ranch", "cowgirl", "hamptons_modern")
+        # 8 Dec: ranch merged cowgirl + roadtrip and joined the rotation; 10 Dec: cabin is out
+        assert themes.choose("lana", None, [], run) not in ("cowgirl", "hamptons_modern", "cabin")
     monkeypatch.setenv("CARLECOOL_THEME", "ranch")
     assert themes.choose("lana", None, [], "a") == "ranch"  # manual test run
 

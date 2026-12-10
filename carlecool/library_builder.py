@@ -41,7 +41,7 @@ def pick_target(library_data: dict, now: datetime | None = None) -> tuple[str, s
     # owner plan, 6 Dec: measure what is really available (file in cache, passes the filters),
     # not catalogue entries — and fill the theme that lacks it most
     from . import library
-    theme_names = list(themes.THEMES.get(director, {}))
+    theme_names = [t for t, i in themes.THEMES.get(director, {}).items() if i.get("rotation") != "off"]
     usable = {t: library.theme_stock(library_data, director, t)["usable"] for t in theme_names}
     theme = min(theme_names, key=lambda t: (usable[t], theme_names.index(t))) if theme_names else None
     return director, theme

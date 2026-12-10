@@ -1,0 +1,118 @@
+{
+  "_about": "Creative Director (owner, 10 Dec: daily Reel 'LANA GOODVIBES'). Extends lana.json: same themes, search tables, rules and look; only label, mood and the storytelling climax differ. Shares Lana's footage library. Scheduled as its own daily slot (daily-reel.yml), not in the auto rotation.",
+  "name": "lana_goodvibes",
+  "extends": "lana",
+  "library": "lana",
+  "label": "Lana × Good Vibes (melancholisch-warm)",
+  "active": false,
+  "order": 3,
+  "summary": "LANA × GOOD VIBES: Lanas nostalgische Melancholie als Einstieg; auf dem musikalischen Höhepunkt ein warmer, unbeschwerter Feel-good-Moment (Freundinnen, Sonne, Fahrtwind, Lachen), danach ein warmer Nachklang. Alle Lana-Regeln gelten unverändert.",
+  "emotion": "Melancholie → Leichtigkeit, Sehnsucht → Verbundenheit, Freiheit, Wärme, Lebensfreude",
+  "light": "Golden Hour und Gegenlicht; der Höhepunkt in warmer Sommersonne",
+  "palette": [
+    "cremeweiß",
+    "warmes Gold",
+    "Pastellblau",
+    "verblasstes Rot",
+    "sonniges Honiggelb"
+  ],
+  "storytelling": {
+    "principle": "Die Musik gibt der Szene eine emotionale Bedeutung. Die Szene gibt der Musik eine menschliche Bedeutung. Jedes Reel ist eine kleine Geschichte auf den Song: Hook, Erwartung, emotionaler Höhepunkt auf dem musikalischen Höhepunkt, Nachklang. Konkrete menschliche Handlungen statt abstrakter Gefühle; emotionale Transformation (Sehnsucht → Wiedersehen, Einsamkeit → Verbundenheit). Lana × Good Vibes: der Höhepunkt kippt die Melancholie in einen warmen, unbeschwerten Moment.",
+    "arc": {
+      "hook": [
+        0,
+        0.13
+      ],
+      "anticipation": [
+        0.13,
+        0.4
+      ],
+      "payoff": [
+        0.4,
+        0.73
+      ],
+      "afterglow": [
+        0.73,
+        1
+      ],
+      "note": "Beispiel für ~15 s; der Höhepunkt richtet sich nach dem Song (Hook / Drop). Eine gute emotionale Szene wird gehalten statt zerschnitten."
+    },
+    "hold_payoff_s": 3,
+    "transformation": [
+      "Melancholie → Leichtigkeit",
+      "Sehnsucht → Wiedersehen",
+      "Einsamkeit → Verbundenheit",
+      "Abschied → Erinnerung",
+      "Alltag → kleine Freiheit"
+    ],
+    "emotion_dna": {
+      "Liebe (Familie, Freundschaft)": [
+        "women hugging at a reunion",
+        "mother and adult daughter embracing",
+        "friends embracing at a train station"
+      ],
+      "Hoffnung": [
+        "woman running at sunrise",
+        "woman looking at the sea at dawn"
+      ],
+      "Menschlichkeit": [
+        "woman helping an elderly woman",
+        "sharing an umbrella with a stranger",
+        "bringing coffee to a friend"
+      ],
+      "Freude": [
+        "women laughing together",
+        "friends jumping into a lake"
+      ],
+      "Sehnsucht": [
+        "woman waiting on a train platform",
+        "woman reading an old letter by a window"
+      ],
+      "Freiheit": [
+        "woman on a bicycle on a coastal road",
+        "hair in the wind in a convertible"
+      ],
+      "Nostalgie": [
+        "1960s home movie of a summer picnic",
+        "faded super 8 of a beach day"
+      ],
+      "Verbundenheit": [
+        "friends sharing a picnic blanket",
+        "women walking arm in arm"
+      ],
+      "Dankbarkeit": [
+        "woman receiving a small gift with surprise"
+      ],
+      "Mitgefühl": [
+        "woman comforting a friend",
+        "woman with a rescue dog"
+      ],
+      "Triumph": [
+        "woman reaching the top of a dune",
+        "woman finishing a swim in the sea"
+      ],
+      "Melancholie": [
+        "empty beach house at the end of summer",
+        "woman alone on a pier at dusk"
+      ],
+      "Menschliche Wendepunkte": [
+        "a returning parent being embraced by family",
+        "an unexpected reunion at a railway station",
+        "a dog recognizing its returning owner",
+        "a friend helping another person up",
+        "a woman finishing a difficult athletic challenge"
+      ]
+    },
+    "payoff_prompts": [
+      "women friends laughing together in golden sunlight",
+      "a woman dancing freely at sunset",
+      "friends jumping into a lake on a summer day",
+      "hair in the wind in a convertible on a coastal road",
+      "women walking arm in arm and laughing",
+      "a woman on a bicycle with arms outstretched on a coastal road",
+      "friends sharing a picnic blanket in warm evening light",
+      "a woman laughing with tears of joy"
+    ],
+    "rules": "Gilt zusätzlich zu allen bisherigen Regeln (nur Frauen, keine Paare, keine Kinder; Ausnahmen: Skater, Heimkehr-Archiv im Thema 'warm'). Kein Kitsch: ein emotionaler Höhepunkt pro Reel, dokumentarisch, keine gestellten Stock-Lächeln. Keine inszenierte Werbung, keine erfundenen Zusammenhänge, keine Schock- oder Leidensmontage. Kinder nur im DVIDS-Familiensegment (Lana warm)."
+  }
+}

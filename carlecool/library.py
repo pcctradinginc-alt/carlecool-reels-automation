@@ -57,6 +57,13 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def shelf(director: str | None) -> str | None:
+    """Library shelf of a director: a variant (\"library\": \"lana\", e.g. LANA GOODVIBES) shares
+    its parent's stock instead of starting empty."""
+    from . import directors
+    return (directors.get(director) or {}).get("library") or director
+
+
 def file_for(clip_id: str) -> Path:
     safe = "".join(ch for ch in str(clip_id) if ch.isalnum() or ch in "-_.")[:120]
     return CACHE / f"{safe}.mp4"
@@ -79,7 +86,7 @@ def add(data: dict, video, path: Path, dna: dict, *, director: str | None, theme
     entry["licence_url"] = evidence["licence_url"]
     entry["page_url"] = evidence["page"]
     entry["checked_at"] = _now()
-    entry.update(director=director, theme=theme,
+    entry.update(director=shelf(director), theme=theme,
                  dna={k: v for k, v in dna.items() if k not in ("best_start", "best_length", "duration")},
                  seconds=dna.get("best_length") or dna.get("duration"))
     if run_id and run_id not in entry["runs"]:
@@ -130,7 +137,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     entries = data.get("clips") or {}
     creators = Counter(e.get("creator_name") for e in entries.values() if e.get("creator_name"))
     for cid, e in entries.items():
-        if e.get("director") != director:
+        if e.get("director") != shelf(director):
             counts["other_director"] += 1
             continue
         if cid in exclude:
@@ -207,7 +214,7 @@ def theme_stock(data: dict, director: str | None, theme: str | None) -> dict:
     out = {"catalogued": 0, "missing_cache": 0, "blocked": 0, "licence_unknown": 0, "usable": 0}
     origins, motifs = set(), set()
     for cid, e in (data.get("clips") or {}).items():
-        if e.get("director") != director or e.get("theme") != theme:
+        if e.get("director") != shelf(director) or e.get("theme") != theme:
             continue
         out["catalogued"] += 1
         if not file_for(cid).is_file():

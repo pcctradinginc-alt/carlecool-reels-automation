@@ -14,18 +14,19 @@ on:
     paths: ['tests/live-human-moments-trigger.json']
   schedule:
     # Multiple opportunities for delayed GitHub schedules or failed renders.
-    # The Berlin journal caps successful scheduled deliveries at three per day.
-    - cron: '17 2 * * *'
+    # The Berlin journal caps successful scheduled deliveries at four per day.
+    # Owner, 10 Dec: odd hours and odd minutes; the last two runs are reserves.
+    - cron: '13 5 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '47 5 * * *'
+    - cron: '37 9 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '23 9 * * *'
+    - cron: '19 13 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '53 12 * * *'
+    - cron: '43 17 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '29 16 * * *'
+    - cron: '7 21 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '41 19 * * *'
+    - cron: '29 23 * * *'
       timezone: 'Europe/Berlin'
   # One-off, opt-in test run: editing this workflow starts a REAL approval email,
   # never a social publication. The rendered video still needs owner approval.
@@ -95,7 +96,9 @@ jobs:
       skip: ${{ steps.check.outputs.skip }}
       date: ${{ steps.check.outputs.date }}
       capacity: ${{ steps.check.outputs.capacity }}
-      sports: ${{ steps.check.outputs.sports }}
+      style: ${{ steps.check.outputs.style }}
+      theme: ${{ steps.check.outputs.theme }}
+      theme_skip: ${{ steps.check.outputs.theme_skip }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -130,17 +133,23 @@ jobs:
             echo "date=$slots" >> "$GITHUB_OUTPUT"
             echo "capacity=$n" >> "$GITHUB_OUTPUT"
           elif [ "$EVENT" = "schedule" ]; then
-            # three Variante-B Reels per Berlin day (owner, 9 Dec), each its own run and theme:
+            # four Reels per Berlin day (owner, 10 Dec), each its own run, style and theme:
             # journal keys <day>, <day>-2, <day>-3
-            slot=$(python -c 'import sys; from carlecool.production_journal import check, slots; print(next((k for k in slots(sys.argv[1])[:3] if not check(k)), ""))' "$day")
+            slot=$(python -c 'import sys; from carlecool.production_journal import check, slots; print(next((k for k in slots(sys.argv[1])[:4] if not check(k)), ""))' "$day")
             if [ -z "$slot" ]; then
-              echo "All three daily Reels already delivered"
+              echo "All four daily Reels already delivered"
               echo "skip=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "date=$slot" >> "$GITHUB_OUTPUT"
-            # owner, 9 Dec: the first Reel of every day is the night sports theme
-            if [ "$slot" = "$day" ]; then echo "sports=true" >> "$GITHUB_OUTPUT"; fi
+            # owner, 10 Dec: four Reels a day — LANA + Sport, LANA (any theme but sport), NIGHT,
+            # LANA GOODVIBES (any theme but sport); journal keys <day>, <day>-2, <day>-3, <day>-4
+            case "$slot" in
+              "$day") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme=sportsday" >> "$GITHUB_OUTPUT" ;;
+              "$day-2") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday" >> "$GITHUB_OUTPUT" ;;
+              "$day-3") echo "style=night" >> "$GITHUB_OUTPUT" ;;
+              *) echo "style=lana_goodvibes" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday" >> "$GITHUB_OUTPUT" ;;
+            esac
           else
             echo "date=$day" >> "$GITHUB_OUTPUT"
           fi
@@ -167,11 +176,13 @@ jobs:
       CARLECOOL_PERFORMANCE_APPLY: ${{ vars.CARLECOOL_PERFORMANCE_APPLY || 'off' }}
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
-      CARLECOOL_STYLE: ${{ github.event_name == 'push' && 'lana' || needs.guard.outputs.sports == 'true' && 'night' || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
+      CARLECOOL_STYLE: ${{ github.event_name == 'push' && 'lana' || needs.guard.outputs.style || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
       # Which Creative Directors take turns (comma list of directors/*.json); empty = all active
       CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS || '' }}
       CARLECOOL_SONG: ${{ inputs.song || '' }}
-      CARLECOOL_THEME: ${{ github.event_name == 'push' && 'warm' || needs.guard.outputs.sports == 'true' && 'stadium' || inputs.theme || '' }}
+      CARLECOOL_THEME: ${{ github.event_name == 'push' && 'warm' || needs.guard.outputs.theme || inputs.theme || '' }}
+      # owner, 10 Dec: themes this slot never picks (the second Lana Reel and LANA GOODVIBES: no sport)
+      CARLECOOL_THEME_SKIP: ${{ needs.guard.outputs.theme_skip || '' }}
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
       CARLECOOL_PIPELINE: ${{ github.event_name == 'push' && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}

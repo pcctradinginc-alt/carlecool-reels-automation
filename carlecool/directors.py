@@ -42,6 +42,12 @@ def load_all() -> dict[str, dict]:
                 continue
             name = str(doc.get("name") or path.stem)
             out[name] = doc
+        # owner, 10 Dec: a variant director ("extends": "lana") takes every field of its base and
+        # overrides only its own, so LANA GOODVIBES keeps Lana's themes and rules in sync
+        for name, doc in list(out.items()):
+            base = out.get(str(doc.get("extends") or ""))
+            if base is not None and not base.get("extends"):
+                out[name] = json.loads(json.dumps({**base, **doc}))
         _CACHE = dict(sorted(out.items(), key=lambda kv: (int(kv[1].get("order") or 99), kv[0])))
     return _CACHE
 
