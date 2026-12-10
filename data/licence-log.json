@@ -17327,6 +17327,152 @@
      "quality": 0.4464
     }
    ]
+  },
+  {
+   "at": "2026-12-10T02:00:00+00:00",
+   "run_id": 48451195558,
+   "song": "carl e cool - do ya",
+   "sha256": "c611390c0b354df425849ea1aa960bdfd4cf5a2c926a9af68abf95fa8bd1a564",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by helamangile, Video by Nils_Vega, Video by Drjhony, Video by wowfactorfilms) · LiceuOperaBarcelona / Wikimedia Commons (CC BY 3.0) · PeerTube: Celmiro Zanoni (peertube.zanoni.top), CC0"
+   ],
+   "clips": [
+    {
+     "id": "pxb-244304",
+     "provider": "pixabay",
+     "title": "stairs, 4k, vertical, escalator, moving stairway, moving staircase, people mover, side angle view",
+     "page": "https://pixabay.com/videos/id-244304/",
+     "creator": "helamangile",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "grand staircase",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4793
+    },
+    {
+     "id": "pxb-238449",
+     "provider": "pixabay",
+     "title": "rain on glass, city lights at night, rainy cityscape, skyscrapers in rain, urban skyline at night, reflections on glass, city lights reflections, tall buildings in fog, nighttime rain, wet glass aesth",
+     "page": "https://pixabay.com/videos/id-238449/",
+     "creator": "Nils_Vega",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "rainstorm night",
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.7179
+    },
+    {
+     "id": "pxb-159306",
+     "provider": "pixabay",
+     "title": "moon, window, relax, night",
+     "page": "https://pixabay.com/videos/id-159306/",
+     "creator": "Drjhony",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "waiting for someone night",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.444
+    },
+    {
+     "id": "PiBfpdhVOX",
+     "provider": "coverr",
+     "title": "Castle on the mountain",
+     "page": "https://coverr.co/videos/castle-on-the-mountain-pibfpdhvox",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "city view",
+     "used": false,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4507
+    },
+    {
+     "id": "pt-d013bcc2-15b9-4185-bfc7-2b1a0e6ce7a5",
+     "provider": "peertube",
+     "title": "Arcade Classics v2 Video opening Cinematic",
+     "page": "https://peertube.zanoni.top/videos/watch/d013bcc2-15b9-4185-bfc7-2b1a0e6ce7a5",
+     "creator": "Celmiro Zanoni (peertube.zanoni.top)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-10",
+     "motif": "arcade",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4986
+    },
+    {
+     "id": "pxb-28039",
+     "provider": "pixabay",
+     "title": "porsche spyder, vintage porsche, porsche, classic, car",
+     "page": "https://pixabay.com/videos/id-28039/",
+     "creator": "wowfactorfilms",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "porsche 930",
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.7174
+    },
+    {
+     "id": "wm-1f129a5d41ac",
+     "provider": "wikimedia",
+     "title": "57è Concurs Viñas - Natalia Kutateladze.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:57%C3%A8_Concurs_Vi%C3%B1as_-_Natalia_Kutateladze.webm",
+     "creator": "LiceuOperaBarcelona / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-10",
+     "motif": "black dress",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4976
+    },
+    {
+     "id": "XTN1lFg8L5",
+     "provider": "coverr",
+     "title": "Woman waiting for the subway",
+     "page": "https://coverr.co/videos/woman-waiting-for-the-subway-xtn1lfg8l5",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "woman passenger",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2662
+    },
+    {
+     "id": "ppURFfx7lL",
+     "provider": "coverr",
+     "title": "Hands on a Land Rover steering wheel",
+     "page": "https://coverr.co/videos/hands-on-a-land-rover-steering-wheel-ppurffx7ll",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "land rover",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4106
+    }
+   ]
   }
  ]
 }
