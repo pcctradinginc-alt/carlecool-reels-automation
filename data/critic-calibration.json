@@ -1,8 +1,158 @@
 {
- "n_good": 48,
- "n_bad": 27,
+ "n_good": 82,
+ "n_bad": 30,
  "min_verdicts": 20,
  "status": "not predictive",
- "median_good": 0.8245,
- "median_bad": 0.887
+ "median_good": 0.881,
+ "median_bad": 0.887,
+ "plan_parts": {
+  "coherence": {
+   "status": "insufficient",
+   "n": 0,
+   "multiplier": 1.0
+  },
+  "quality": {
+   "status": "insufficient",
+   "n": 0,
+   "multiplier": 1.0
+  },
+  "opening": {
+   "status": "insufficient",
+   "n": 0,
+   "multiplier": 1.0
+  },
+  "variety": {
+   "status": "insufficient",
+   "n": 0,
+   "multiplier": 1.0
+  },
+  "distinct": {
+   "status": "insufficient",
+   "n": 0,
+   "multiplier": 1.0
+  },
+  "fresh": {
+   "status": "insufficient",
+   "n": 0,
+   "multiplier": 1.0
+  },
+  "moment": {
+   "status": "insufficient",
+   "n": 0,
+   "multiplier": 1.0
+  }
+ },
+ "plan_parts_by_world": {
+  "lana": {
+   "coherence": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "quality": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "opening": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "variety": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "distinct": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "fresh": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "moment": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   }
+  },
+  "night": {
+   "coherence": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "quality": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "opening": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "variety": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "distinct": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "fresh": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "moment": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   }
+  },
+  "rubin": {
+   "coherence": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "quality": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "opening": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "variety": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "distinct": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "fresh": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   },
+   "moment": {
+    "status": "insufficient",
+    "n": 0,
+    "multiplier": 1.0
+   }
+  }
+ }
 }
