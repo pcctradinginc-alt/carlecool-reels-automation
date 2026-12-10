@@ -3714,6 +3714,31 @@
       "hook_line": "leave the city on read",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T05:18:39+00:00",
+      "kind": "daily",
+      "run_id": 48476693575,
+      "track_id": "2437525056",
+      "video_ids": [
+        "se6A6GqTIm",
+        "pxb-14900",
+        "EcpZmeNDD3",
+        "pxb-293079",
+        "pxb-118868",
+        "pxb-326081",
+        "pxb-7260",
+        "wm-d3d5507eeac1"
+      ],
+      "sha256": "956149b5591b55d6448186701289ce0b614dcf93e62b550c5ea8a2e285a64a9f",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "unusual",
+      "hook_line": "concrete, streetlights, nobody home",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
