@@ -38,6 +38,7 @@ def test_oldest_use_first():
 def test_library_fills_with_oldest_locked(tmp_path, monkeypatch):
     monkeypatch.setattr(library, "file_for", lambda cid: tmp_path / f"{cid}.mp4")
     monkeypatch.setattr(library, "enabled", lambda: True)
+    monkeypatch.setenv("CARLECOOL_QUARANTINE", "off")  # fixture clips carry no licence proof
     clips = {}
     for cid in ("free", "lock_new", "lock_old", "short"):
         (tmp_path / f"{cid}.mp4").write_bytes(b"x")
