@@ -3890,6 +3890,37 @@
       "hook_strategy": "motion",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-10T09:24:48+00:00",
+      "kind": "daily",
+      "run_id": 48511423490,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pl-copl_000213",
+        "nara-369316557",
+        "pxb-177315",
+        "pxb-136459",
+        "pl-cahuca_000008",
+        "nara-28880",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1249713",
+        "wm-9f6b3e5b854b",
+        "pxb-385056",
+        "lx2zSYAd0N",
+        "wm-a29f33fc7440",
+        "pxb-367164",
+        "LHWFECatQZ",
+        "EtjmEJbklo"
+      ],
+      "sha256": "b974064c4552cc2d85b8b17c513645195199c453bad76618967d595dbdd745d9",
+      "style": "lana",
+      "theme": "hamptons",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "motion",
+      "hook_line": "a summer we keep replaying",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
