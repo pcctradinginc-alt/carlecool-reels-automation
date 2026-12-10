@@ -509,6 +509,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     quarantine.reset()
     from . import library
     footage_library = library.load()
+    library.SAME_THEME_ONLY = _people_gate.PEOPLE_ALL
     library_ids: set[str] = set()
     library_diag = {}
     for video in ([] if classic_pipeline() else library.candidates_fresh_first(
@@ -933,10 +934,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                             if _people_gate.PEOPLE_ALL else set())
             left_out = storytelling.scene_outliers(shot_dna, scene_clip, scene_prompts, scene["scene_reject"],
                                                    strict=strict_scene)
-            if len(paths) - len(left_out) < 5:
-                raise QualityTooLow("Too few clips fit the selected Lana scene")
             for i in sorted(left_out):
                 print(f"Lana scene: rejected {selected[i].id} ({selected[i].title[:50]})")
+            if len(paths) - len(left_out) < 5:
+                raise QualityTooLow("Too few clips fit the selected Lana scene")
         # Owner, 28 Nov ("passen nur teilweise zusammen"): signature shots (flag, car, woman,
         # skater …) must fit the film too — only the analog-instrument close-up is protected.
         protected = {i for role, i in signature_slots.items() if role == "gear"}

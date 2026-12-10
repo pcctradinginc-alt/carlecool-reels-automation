@@ -116,6 +116,12 @@ def to_video(entry: dict):
                  vertical=height > width > 0, duration=float(entry.get("seconds") or 0), **kw)
 
 
+# Owner, 10 Dec (run 48553209896): sports themes take only library clips catalogued
+# under the same theme — clips of other themes failed the sports scene check and the
+# Reel fell below five usable clips.
+SAME_THEME_ONLY = False
+
+
 def candidates(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
                limit: int, diagnostics: dict | None = None) -> list:
     """Best library clips for this Reel (file present, not excluded, not blocked / discarded)."""
@@ -139,6 +145,9 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     for cid, e in entries.items():
         if e.get("director") != shelf(director):
             counts["other_director"] += 1
+            continue
+        if SAME_THEME_ONLY and theme and e.get("theme") != theme:
+            counts["other_theme"] += 1
             continue
         if cid in exclude:
             counts["recent_or_history"] += 1
