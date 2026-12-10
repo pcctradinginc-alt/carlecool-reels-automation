@@ -2575,6 +2575,59 @@
    "pipeline": "cinematic",
    "critic": 0.886,
    "coherence": 0.4643
+  },
+  {
+   "issue": 264,
+   "decision": "discarded",
+   "video_ids": [
+    "pt-dd81eabd-fc33-4130-9c31-49b2f7319896",
+    "pxb-254465",
+    "pxb-38115",
+    "pxb-10024",
+    "pxb-208637",
+    "pxb-364731",
+    "pxb-2402",
+    "jdXnTBjNwC"
+   ],
+   "motifs": [
+    "baseball bat",
+    "concession stand",
+    "foam finger",
+    "retro arcade",
+    "street lights",
+    "ticket booth"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "pxb-2402",
+   "pipeline": "cinematic",
+   "critic": 0.753,
+   "coherence": 0.4463
+  },
+  {
+   "issue": 268,
+   "decision": "revision",
+   "video_ids": [
+    "pxb-103462",
+    "pxb-83054",
+    "pxb-110945",
+    "pxb-136554",
+    "pxb-208387"
+   ],
+   "motifs": [
+    "baseball dugout",
+    "stadium entrance",
+    "stadium floodlights",
+    "street basketball"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "pxb-103462",
+   "pipeline": "cinematic",
+   "critic": 0.929,
+   "coherence": 0.573
   }
  ]
 }
