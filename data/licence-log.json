@@ -18334,6 +18334,152 @@
      "quality": 0.3544
     }
    ]
+  },
+  {
+   "at": "2026-12-10T08:13:52+00:00",
+   "run_id": 48499839688,
+   "song": "carl e cool - nastro azzuro",
+   "sha256": "233594b432ebcec5e207f1b4720a04f7c7e535b16121eccd44de91d46333428c",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Danil_Shostak, Video by B_A, Video by tortugamediaservices, Video by mostafa_meraji, Video by emoblack, Video by Sarowar2222)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-27594",
+     "provider": "pixabay",
+     "title": "camera, lens, camera lens, optical glass, reflection, lens flare, light, blue, macro, close-up, photography, optics, equipment, circular, glossy, black background, focus, movement, studio lighting, ci",
+     "page": "https://pixabay.com/videos/id-27594/",
+     "creator": "Danil_Shostak",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "studio lights",
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.3096
+    },
+    {
+     "id": "pxb-7558",
+     "provider": "pixabay",
+     "title": "soap bubble, freezing, frost, ice, cold, bubble film, sphere, translucent, macro, close-up, black background, darkness, rupture, burst, collapse, liquid, surface, experiment, studio lighting, studio v",
+     "page": "https://pixabay.com/videos/id-7558/",
+     "creator": "B_A",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "studio lights",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7102
+    },
+    {
+     "id": "54fLNcRPbR",
+     "provider": "coverr",
+     "title": "The city roads at night",
+     "page": "https://coverr.co/videos/the-city-roads-at-night-54flncrpbr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "night drive",
+     "used": true,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4919
+    },
+    {
+     "id": "pxb-9369",
+     "provider": "pixabay",
+     "title": "sunset, dusk, twilight, sun, sky, silhouette, tree, branch, grille, horizon, evening, blue-hour, red, pink, landscape, nature, outdoor, shadow, tranquil, sunset-through-grille, tree-silhouette",
+     "page": "https://pixabay.com/videos/id-9369/",
+     "creator": "tortugamediaservices",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "silhouette through curtain",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3583
+    },
+    {
+     "id": "pxb-379068",
+     "provider": "pixabay",
+     "title": "synthesizer, synth player, hand closeup, synth keys, music performance, instrumental rock, post rock, depressive rock, ambient rock, electric synth, synth technique, red lighting, blue lighting, moody",
+     "page": "https://pixabay.com/videos/id-379068/",
+     "creator": "mostafa_meraji",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "synth keys",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6564
+    },
+    {
+     "id": "pxb-379070",
+     "provider": "pixabay",
+     "title": "synthesizer, synth player, hand closeup, synth keys, music performance, instrumental rock, post rock, depressive rock, ambient rock, electric synth, synth technique, red lighting, blue lighting, moody",
+     "page": "https://pixabay.com/videos/id-379070/",
+     "creator": "mostafa_meraji",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "synth keys",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.7183
+    },
+    {
+     "id": "L0EGeLZhOj",
+     "provider": "coverr",
+     "title": "Boxing at the gym",
+     "page": "https://coverr.co/videos/boxing-at-the-gym-l0egelzhoj",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "punching bag",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3444
+    },
+    {
+     "id": "pxb-220753",
+     "provider": "pixabay",
+     "title": "boat, ship, ocean, sea, mediterranean, moon, cruise, cruise ship, night, sail, dusk, clouds, sunset, sunrise, water, sailing ship, ferry, thunderstorm, vacations",
+     "page": "https://pixabay.com/videos/id-220753/",
+     "creator": "emoblack",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "night ferry",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.439
+    },
+    {
+     "id": "pxb-117953",
+     "provider": "pixabay",
+     "title": "bridge, brooklyn bridge, brooklyn, river, buildings, skyline",
+     "page": "https://pixabay.com/videos/id-117953/",
+     "creator": "Sarowar2222",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "brooklyn",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4826
+    }
+   ]
   }
  ]
 }
