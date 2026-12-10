@@ -277,6 +277,10 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
     pool = list(info["words"])
     start = int.from_bytes(hashlib.sha256(f"{run_key}|themewords".encode()).digest()[:2], "big") % len(pool)
     pool = pool[start:] + pool[:start]
+    # owner, 10 Dec: longest-unsearched terms first, dead terms last (data/search-rotation.json)
+    from . import search_rotation as _rotation
+    rot_key = f"{key_for(style, variant)}/{theme}"
+    pool = _rotation.order(rot_key, pool)
     cars = ("g-class", "ford bronco", "jeep wrangler", "land rover", "classic car")  # owner, 30 Nov
     car = cars[int.from_bytes(hashlib.sha256(f"{run_key}|themecar".encode()).digest()[:1], "big") % len(cars)]
     if theme_only:
@@ -290,7 +294,7 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
         # broadcast modifiers: Coverr found 0–2 clips per modified term)
         if info.get("people") == "all":
             k = int.from_bytes(hashlib.sha256(f"{run_key}|bare".encode()).digest()[:2], "big") % len(BARE_SPORTS)
-            return (BARE_SPORTS[k:] + BARE_SPORTS[:k])[:lanes]
+            return _rotation.order(rot_key, BARE_SPORTS[k:] + BARE_SPORTS[:k])[:lanes]
         # owner, 9 Dec (sports): "priority_words" are searched in every Reel, two per run
         must = list(info.get("priority_words") or ())
         if must:

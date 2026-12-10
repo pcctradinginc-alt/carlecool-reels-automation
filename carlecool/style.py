@@ -342,7 +342,7 @@ NIGHT_QUERIES = {
               "freeway", "diner", "city lights", "neon sign", "rain", "jazz club", "piano bar",
               "skyline", "subway", "rooftop", "blue hour"),
 }
-SEARCH_LANES = 30  # owner, 10 Dec: 30 search terms per run for more material (was 7). 25 Nov: more material per run (was 5); ~50 Coverr requests/h allow it
+SEARCH_LANES = 45  # owner, 10 Dec: 45 search terms per run for more material (was 7). 25 Nov: more material per run (was 5); ~50 Coverr requests/h allow it
 # Fallback when a style word finds nothing on Coverr (style words never broaden into
 # generic lane words such as "road" or "nature").
 SEARCH_FALLBACK = {"porsche": ("classic car", "vintage car"), "classic car": ("vintage car",),

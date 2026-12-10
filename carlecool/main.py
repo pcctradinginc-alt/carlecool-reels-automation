@@ -441,11 +441,14 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             keywords = apply_trend(keywords, trend_signals)
         if style_words:
             keywords = style_words + [k for k in keywords if k not in style_words][:1]
-    print(f"Video search phrases: {keywords}")
+    print(f"Video search phrases ({len(keywords)}): {keywords}")
+    from . import search_rotation
+    search_rotation.THEME_KEY = f"{themes.key_for(style_name, style_variant)}/{theme}" if theme else ""
     if config.coverr_key:
         apply_coverr_plan()
     candidates = gather_videos(config.coverr_key, features.mood, recent, wanted=60, keywords=keywords,
                                max_lanes=len(keywords), exact=style_pkg.search_ladders(style_words))
+    search_rotation.save()  # before any filter can fail the run
     # Across Reels: clips from the last MEMORY_REELS previews are only used when there are
     # not enough fresh ones (no extra Coverr requests: same search, re-ordered).
     long_memory = (recent_video_ids(previews, limit=MEMORY_REELS) | locked) - keep

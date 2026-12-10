@@ -21,7 +21,7 @@ import requests
 from .video import Video, query_ladder
 
 API = "https://pixabay.com/api/videos/"
-MAX_REQUESTS = 60  # 30 lanes × 2 ladder steps (API: 100 requests / 60 s)
+MAX_REQUESTS = 90  # 45 lanes × 2 ladder steps (API: 100 requests / 60 s)
 CATEGORY = ""  # "sports" for the sports themes (owner, 10 Dec)
 MAX_BYTES = 120_000_000
 AI_TAGS = ("ai", "ai generated", "ai-generated", "generated", "artificial intelligence", "midjourney",
@@ -90,7 +90,7 @@ def search_pixabay(key: str, keywords: list[str], recent: set[str], *, session=N
     session = session or requests.Session()
     seen: set[str] = set()
     lanes: list[list[Video]] = []
-    for editorial in keywords[:30]:
+    for editorial in keywords[:45]:
         lane: list[Video] = []
         reserve: list[Video] = []
         for attempt, query in enumerate(query_ladder(editorial, broad=False)[:2]):
@@ -102,6 +102,8 @@ def search_pixabay(key: str, keywords: list[str], recent: set[str], *, session=N
                 print(f"Pixabay unavailable ({type(exc).__name__}); retaining earlier candidates")
                 lanes.append(lane)
                 return _interleave(lanes, wanted)
+            from . import search_rotation
+            search_rotation.note_hits(editorial, len(hits))
             print(f"Pixabay '{query}': {len(hits)} hits")
             for item in hits:
                 vid = f"pxb-{item.get('id')}"
