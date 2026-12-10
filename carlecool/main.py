@@ -538,6 +538,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
             library_diag["post_motif_cap"] = library_diag.get("post_motif_cap", 0) + 1
             continue
+        if _people_gate.PEOPLE_ALL and not themes.sports_title_ok(video.title, video.query or ""):
+            print(f"Clip skipped (no sport in title): {video.id} {(video.title or '')[:40]!r}")
+            continue  # owner, 10 Dec: checked before download, the slot goes to a sport clip
         if not unique(video, Path(video.path), keep=True):
             library_diag["post_visual_duplicate"] = library_diag.get("post_visual_duplicate", 0) + 1
             continue
@@ -562,6 +565,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
             print(f"Clip skipped (already {MAX_PER_MOTIF} clips of '{motif}'): {video.id}")
             continue
+        if _people_gate.PEOPLE_ALL and not themes.sports_title_ok(video.title, video.query or ""):
+            print(f"Clip skipped (no sport in title): {video.id} {(video.title or '')[:40]!r}")
+            continue  # owner, 10 Dec: checked before download, the slot goes to a sport clip
         if coverr_blocked() and video.source == "coverr":
             print(f"Coverr {coverr_blocked()} — Coverr candidate skipped; other sources remain eligible")
             continue
