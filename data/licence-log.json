@@ -18480,6 +18480,137 @@
      "quality": 0.4826
     }
    ]
+  },
+  {
+   "at": "2026-12-10T09:05:39+00:00",
+   "run_id": 48505846026,
+   "song": "carl e cool - nastro azzuro",
+   "sha256": "11b248a3f901cc211d3ae0c5d2f714e423194a135449a2e848a10e48aa39b18e",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by WhiteHatDesigner, Video by Eugen-Ol, Video by blackmarketmusic, Video by B_A, Video by mostafa_meraji)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-290118",
+     "provider": "pixabay",
+     "title": "road, desert, nature, sand, landscape, camel, africa, lonely, vacuum, namibia, dry, sky, hot, wild, sunny, tunisia, sahara, tourism, travel, asia",
+     "page": "https://pixabay.com/videos/id-290118/",
+     "creator": "WhiteHatDesigner",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "lone traveler night",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5826
+    },
+    {
+     "id": "pxb-308104",
+     "provider": "pixabay",
+     "title": "music, turntable, record, vinyl, vintage, technology, retro, player, phonograph, electronics, design, nostalgia, equipment, analog",
+     "page": "https://pixabay.com/videos/id-308104/",
+     "creator": "Eugen-Ol",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "analog electronics",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4572
+    },
+    {
+     "id": "pxb-122785",
+     "provider": "pixabay",
+     "title": "sound recording, microphone, studio recording, mastering, djing, sound recording studio",
+     "page": "https://pixabay.com/videos/id-122785/",
+     "creator": "blackmarketmusic",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "vintage microphone",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.3033
+    },
+    {
+     "id": "L0EGeLZhOj",
+     "provider": "coverr",
+     "title": "Boxing at the gym",
+     "page": "https://coverr.co/videos/boxing-at-the-gym-l0egelzhoj",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "punching bag",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.36
+    },
+    {
+     "id": "pxb-7558",
+     "provider": "pixabay",
+     "title": "soap bubble, freezing, frost, ice, cold, bubble film, sphere, translucent, macro, close-up, black background, darkness, rupture, burst, collapse, liquid, surface, experiment, studio lighting, studio v",
+     "page": "https://pixabay.com/videos/id-7558/",
+     "creator": "B_A",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "studio lights",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.3844
+    },
+    {
+     "id": "pxb-379070",
+     "provider": "pixabay",
+     "title": "synthesizer, synth player, hand closeup, synth keys, music performance, instrumental rock, post rock, depressive rock, ambient rock, electric synth, synth technique, red lighting, blue lighting, moody",
+     "page": "https://pixabay.com/videos/id-379070/",
+     "creator": "mostafa_meraji",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "synth keys",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4505
+    },
+    {
+     "id": "z9GuFjpUfA",
+     "provider": "coverr",
+     "title": "POV walking towards a building ",
+     "page": "https://coverr.co/videos/pov-walking-towards-a-building-z9gufjpufa",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "flag night",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5997
+    },
+    {
+     "id": "gwer0DW4s6",
+     "provider": "coverr",
+     "title": "Confident Mature Woman in Tailored Beige Belted Coat",
+     "page": "https://coverr.co/videos/confident-mature-woman-in-tailored-beige-belted-coat",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "woman studio night",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4154
+    }
+   ]
   }
  ]
 }
