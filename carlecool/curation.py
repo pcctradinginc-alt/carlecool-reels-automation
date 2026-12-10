@@ -258,7 +258,8 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
                     thumbs[i].unlink(missing_ok=True)
                 continue
             if (stylegate.rejected(verdict)
-                    and not (verdict[1] in stylegate.MALE_PROMPTS and stylegate.men_allowed(remote[i].title))):
+                    and not (verdict[1] in stylegate.MALE_PROMPTS and stylegate.men_allowed(remote[i].title))
+                    and not (verdict[1] in stylegate.PEOPLE_PROMPTS and stylegate.is_feel_good(remote[i].title))):
                 print(f"Clip rejected (looks like {verdict[1]}): {remote[i].id} '{remote[i].title[:50]}'")
                 if thumbs[i] is not None:
                     thumbs[i].unlink(missing_ok=True)
