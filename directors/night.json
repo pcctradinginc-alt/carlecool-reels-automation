@@ -13,10 +13,6 @@
     "drive": {
       "archive": 0,
       "label": "Nachtfahrt (993, Miami, Neon)",
-      "merge": [
-        "miami",
-        "neon"
-      ],
       "lines": [
         "pov: 2 am, driving nowhere",
         "the drive home you don't want to end",
@@ -70,9 +66,7 @@
     "gilded": {
       "archive": 0,
       "label": "Old Money & Isolation bei Nacht",
-      "merge": [
-        "isolation"
-      ],
+      "rotation": "off",
       "lines": [
         "pov: the last party at the mansion",
         "for the nights you can't explain"
@@ -132,10 +126,14 @@
     },
     "projects": {
       "archive": 1,
-      "label": "Street bei Nacht (Brooklyn, Skate)",
+      "label": "Harlem / Brooklyn by Night / Ghetto (Street, Skate, Drive, Miami, Neon)",
       "merge": [
-        "skate"
+        "skate",
+        "drive",
+        "miami",
+        "neon"
       ],
+      "reference": "Owner, 10 Dec: Night has two themes, Sport / Stadium by Night and Harlem / Brooklyn by Night with Drive (merged parts leave the rotation, their stock joins this theme).",
       "lines": [
         "for the city at 3 am",
         "pov: brooklyn, 1996, the block is quiet"
@@ -195,7 +193,7 @@
     },
     "stadium": {
       "archive": 1,
-      "label": "Sports by Night (Flutlicht, Gym, Tennis, Baseball, Streetball, Laufen, Boxen)",
+      "label": "Sport / Stadium by Night (Flutlicht, Gym, Tennis, Baseball, Streetball, Laufen, Boxen)",
       "lines": [
         "pov: the lights are still on at the ballpark",
         "for the city at 3 am"
@@ -516,7 +514,7 @@
         "space": "spacious",
         "tempo": "mid"
       },
-      "weight": 10,
+      "weight": 70,
       "role_queries": {
         "woman": [
           "woman basketball court night",
@@ -643,6 +641,7 @@
     },
     "studio": {
       "label": "Underground Analog Studio",
+      "rotation": "off",
       "words": [
         "synthesizer",
         "mixing console",
@@ -773,6 +772,7 @@
     },
     "diner": {
       "label": "Diner, Motel & Tankstelle",
+      "rotation": "off",
       "weight": 10,
       "archive": 0,
       "roles": [
@@ -812,6 +812,7 @@
     },
     "isolation": {
       "label": "Urban Isolation",
+      "rotation": "off",
       "weight": 10,
       "archive": 0,
       "roles": [
