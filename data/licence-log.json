@@ -19199,6 +19199,137 @@
      "quality": 0.5187
     }
    ]
+  },
+  {
+   "at": "2026-12-10T13:23:21+00:00",
+   "run_id": 48553204490,
+   "song": "carl e cool - get there",
+   "sha256": "90a5858656a83fcadc28933365f9b5c6d7c5e7ee9a115c1a1919f356a8e5a609",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by mostafa_meraji, Video by 43413641, Video by Kanenori) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "1ridxEnp7d",
+     "provider": "coverr",
+     "title": "Athlete doing a tire flip exercise",
+     "page": "https://coverr.co/videos/athlete-doing-a-tire-flip-exercise-1ridxenp7d",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "training sessions",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2978
+    },
+    {
+     "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_669160",
+     "provider": "europeana",
+     "title": "Autogiro plane lands at the stadium Autogiro vliegtuig landt in het stadion Weeknummer 34-41",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_669160?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-10",
+     "motif": "stadium",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3922
+    },
+    {
+     "id": "pxb-379085",
+     "provider": "pixabay",
+     "title": "black box, headphone musician, music focus, red lighting, purple lighting, dark environment, 4k video, stock footage, free footage, music performance, instrumental rock, post rock, depressive rock, am",
+     "page": "https://pixabay.com/videos/id-379085/",
+     "creator": "mostafa_meraji",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "boxing cinematic",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5348
+    },
+    {
+     "id": "pxb-211313",
+     "provider": "pixabay",
+     "title": "guitar, strings, instrument, music, musician, musical, classic, sound, melody, vintage, song, play, playing",
+     "page": "https://pixabay.com/videos/id-211313/",
+     "creator": "43413641",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "guitar strings",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4453
+    },
+    {
+     "id": "s2Ogofbcfi",
+     "provider": "coverr",
+     "title": "Young Woman Crossing Street at Evening Crosswalk",
+     "page": "https://coverr.co/videos/evening-crosswalk-contemplation",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "woman night street",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4607
+    },
+    {
+     "id": "YDGCVTYIwp",
+     "provider": "coverr",
+     "title": "Basketball hoop",
+     "page": "https://coverr.co/videos/basketball-hoop-ydgcvtyiwp",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "basketball cinematic",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3996
+    },
+    {
+     "id": "pxb-250395",
+     "provider": "pixabay",
+     "title": "building, castle, japanese castle, osaka castle, crescent moon, night view",
+     "page": "https://pixabay.com/videos/id-250395/",
+     "creator": "Kanenori",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "looking through glass night",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3117
+    },
+    {
+     "id": "dDqKSmMMAB",
+     "provider": "coverr",
+     "title": "Yoga session in the park ",
+     "page": "https://coverr.co/videos/yoga-session-in-the-park-ddqksmmmab",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "training sessions",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5503
+    }
+   ]
   }
  ]
 }
