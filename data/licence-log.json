@@ -17765,6 +17765,167 @@
      "quality": 0.5734
     }
    ]
+  },
+  {
+   "at": "2026-12-10T06:17:01+00:00",
+   "run_id": 48476696877,
+   "song": "carl e cool - get there",
+   "sha256": "3c1847bc29d24e5dc4d569f6e8ad720057b29ddb5150171689c7f00c4262d37f",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by serrats_ana, Video by JoshuaWoroniecki, Video by Coverr-Free-Footage, Video by Amorn_mimi) · Wikimedia Commons (public domain) · California Revealed (archive.org, public domain) · U.S. National Archives (catalog.archives.gov, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "pxb-20112",
+     "provider": "pixabay",
+     "title": "woman, athlete, boxer, boxing, training, fitness, gym, workout, strength, muscle, portrait, close-up, breathing, sweat, determined, sportswear, blonde, ponytail, dramatic-lighting, indoor",
+     "page": "https://pixabay.com/videos/id-20112/",
+     "creator": "serrats_ana",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "athlete close up",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2842
+    },
+    {
+     "id": "pl-cbas_00008",
+     "provider": "prelinger",
+     "title": "Family in Bakersfield w/ sister Joanne, Mother, Sean (about 8)",
+     "page": "https://archive.org/details/cbas_00008",
+     "creator": "California Revealed (public domain)",
+     "licence": "Public domain (California Revealed)",
+     "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-10",
+     "motif": "vintage americana",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5052
+    },
+    {
+     "id": "nara-28316",
+     "provider": "nara",
+     "title": "USAREUR screen digest NR 6-1959.: Rememberance Day 1959, Ettelbruck, Luxembourg ; Schramberg flood, Germany ; Americans train Ethiopian pilots, Ethiopia ; Return to Normandy, France ; Schutzenfest, Heidelberg, Germany ; Kaiserslautern post golf tournament, Ramstein AFB, Germany",
+     "page": "https://catalog.archives.gov/id/28316",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/28316",
+     "used_at": "2026-12-10",
+     "motif": "golf",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5503
+    },
+    {
+     "id": "pxb-208442",
+     "provider": "pixabay",
+     "title": "basketball, hoop, net, urban, street, outdoors, sports, city",
+     "page": "https://pixabay.com/videos/id-208442/",
+     "creator": "JoshuaWoroniecki",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "basketball crowd",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3649
+    },
+    {
+     "id": "ttKBPDAVzH",
+     "provider": "coverr",
+     "title": "Swimming pool in a backyard",
+     "page": "https://coverr.co/videos/swimming-pool-in-a-backyard-ttkbpdavzh",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "garden estate",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.446
+    },
+    {
+     "id": "eu-051906_data_euscreenXL_https___www_openbeelden_nl_media_1703",
+     "provider": "europeana",
+     "title": "European Championships rowing on the Amstel European championships rowing on the Amstel Europese kampioenschappen roeien op de Amstel Weeknummer 21-05 Week number 21-05",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1703?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-10",
+     "motif": "rowing race",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5563
+    },
+    {
+     "id": "pxb-6387",
+     "provider": "pixabay",
+     "title": "person, crowd, pedestrian, walking, public hall, interior, overhead view, high angle, black and white, monochrome, tiled floor, public space, foot traffic, commuting, business, briefcase, group, urban",
+     "page": "https://pixabay.com/videos/id-6387/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "monochrome outfit",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3299
+    },
+    {
+     "id": "wm-25bb235bdb12",
+     "provider": "wikimedia",
+     "title": "Chopaka Lake (28098666826).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(28098666826).webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(28098666826).webm",
+     "used_at": "2026-12-10",
+     "motif": "mountain lake fishing",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.6238
+    },
+    {
+     "id": "pxb-189731",
+     "provider": "pixabay",
+     "title": "workout, athlete, sports training, active lifestyle, close-up, foot, leisure, close up, training, sport, healthy, fitness, exercise, lifestyle, fit, runner, athletic, active, sportswear, female, activ",
+     "page": "https://pixabay.com/videos/id-189731/",
+     "creator": "Amorn_mimi",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "athlete close up",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4172
+    },
+    {
+     "id": "zj3ptQ4AoX",
+     "provider": "coverr",
+     "title": "Woman running",
+     "page": "https://coverr.co/videos/woman-running-zj3ptq4aox",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "woman gym workout",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3343
+    }
+   ]
   }
  ]
 }
