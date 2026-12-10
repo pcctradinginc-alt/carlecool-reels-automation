@@ -4557,20 +4557,80 @@
         "instagram": "https://www.instagram.com/reel/DgtxeGOOV5S/",
         "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7717163671310306599"
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-10T04:56:31.974652+00:00",
+      "video_ids": [
+        "wm-3cd16f1f938a",
+        "pxb-385408",
+        "pxb-7270",
+        "J5zLeITypw",
+        "pxb-181786",
+        "pxb-283533"
+      ],
+      "sha256": "1e15555cc8297dd02d41b66f5bb21bb38763dca623213767df69adbeaf232671",
+      "approval_issue": 270,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b1a3103b70f548d10fbc782",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 136.0,
+        "coherence": 0.5561,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.922,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 1.07,
+        "first_shot_s": 0.79,
+        "hashtags": [
+          "#carlecool",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "dust on the record, gold in the groove",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-385408",
+        "opening_motif": "sports crowd 4k",
+        "opening_source": "pixabay",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "question": false,
+        "reach_fx": true,
+        "roles": [],
+        "scenes": 9,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (lana)",
+        "text_hook": true,
+        "theme": "sportsday",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 67.5,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "1e15555cc8297dd02d41b66f5bb21bb38763dca623213767df69adbeaf232671",
-    "at": "2026-12-10T04:56:31.974652+00:00",
-    "issue_number": 270,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b1a3103b70f548d10fbc782",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
