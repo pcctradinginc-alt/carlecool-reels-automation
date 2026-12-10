@@ -18042,6 +18042,152 @@
      "quality": 0.4276
     }
    ]
+  },
+  {
+   "at": "2026-12-10T06:57:25+00:00",
+   "run_id": 48490137916,
+   "song": "carl e cool - get there",
+   "sha256": "889e7957bd57a096637868eff283d94e1dcb6db81bf3a0bd39416ad446d05afe",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Amorn_mimi, Video by ubert) · Wikimedia Commons (public domain)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-189731",
+     "provider": "pixabay",
+     "title": "workout, athlete, sports training, active lifestyle, close-up, foot, leisure, close up, training, sport, healthy, fitness, exercise, lifestyle, fit, runner, athletic, active, sportswear, female, activ",
+     "page": "https://pixabay.com/videos/id-189731/",
+     "creator": "Amorn_mimi",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "athlete close up",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4832
+    },
+    {
+     "id": "pxb-28376",
+     "provider": "pixabay",
+     "title": "table-football, foosball, table-soccer, soccer, game, sport, miniature, player-figure, yellow-team, green-team, football-table, metal-rod, rotation, action, competition, recreation, indoor, close-up, ",
+     "page": "https://pixabay.com/videos/id-28376/",
+     "creator": "ubert",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "football game",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.3912
+    },
+    {
+     "id": "rmRKvi2mws",
+     "provider": "coverr",
+     "title": "Soccer on a beach",
+     "page": "https://coverr.co/videos/soccer-on-a-beach-rmrkvi2mws",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "football game",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4236
+    },
+    {
+     "id": "Nc8PltcJzQ",
+     "provider": "coverr",
+     "title": "Spinning on the beach",
+     "page": "https://coverr.co/videos/spinning-on-the-beach-nc8pltcjzq",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "woman sunglasses",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4251
+    },
+    {
+     "id": "pxb-189729",
+     "provider": "pixabay",
+     "title": "workout, athlete, sports training, active lifestyle, close-up, foot, leisure, close up, training, sport, healthy, fitness, exercise, lifestyle, fit, runner, athletic, active, sportswear, female, activ",
+     "page": "https://pixabay.com/videos/id-189729/",
+     "creator": "Amorn_mimi",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-10",
+     "motif": "athlete close up",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4165
+    },
+    {
+     "id": "wm-25bb235bdb12",
+     "provider": "wikimedia",
+     "title": "Chopaka Lake (28098666826).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(28098666826).webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(28098666826).webm",
+     "used_at": "2026-12-10",
+     "motif": "mountain lake fishing",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.5604
+    },
+    {
+     "id": "wm-3821e66079e8",
+     "provider": "wikimedia",
+     "title": "Chopaka Lake (27852261710).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(27852261710).webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Chopaka_Lake_(27852261710).webm",
+     "used_at": "2026-12-10",
+     "motif": "mountain lake fishing",
+     "used": false,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.5163
+    },
+    {
+     "id": "ttKBPDAVzH",
+     "provider": "coverr",
+     "title": "Swimming pool in a backyard",
+     "page": "https://coverr.co/videos/swimming-pool-in-a-backyard-ttkbpdavzh",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "garden estate",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4152
+    },
+    {
+     "id": "IAWVwQQGbC",
+     "provider": "coverr",
+     "title": "Cycling in Rue Dupetit-Thouars in Paris ",
+     "page": "https://coverr.co/videos/cycling-in-rue-dupetit-thouars-in-paris-iawvwqqgbc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-10",
+     "motif": "woman cycling",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.6532
+    }
+   ]
   }
  ]
 }
