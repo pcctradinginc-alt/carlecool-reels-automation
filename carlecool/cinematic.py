@@ -122,8 +122,15 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
         vals = [e for b, e in zip(beats, energy) if t0 - 1e-6 <= b < t1]
         return sum(vals) / len(vals) if vals else 0.5
 
-    bar_grid = sorted(set(bars + [bars[-1] + k * bar_len for k in range(1, 64)
-                                   if bars[-1] + k * bar_len < duration]))
+    # Owner, 10 Dec ("Schnitte passen manchmal nicht zur Musik"): past the last detected
+    # downbeat the grid used to be extrapolated with one median bar length, which drifts
+    # off the beat when the tempo breathes. Continue on the tracked beats instead (every
+    # 4th beat after the last "one"), and extrapolate only past the last tracked beat.
+    after = [b for b in beats if b > bars[-1] + period * 0.5]
+    tracked = [b for k, b in enumerate(after, 1) if k % 4 == 0]
+    tail_from = tracked[-1] if tracked else bars[-1]
+    bar_grid = sorted(set(bars + tracked + [tail_from + k * bar_len for k in range(1, 64)
+                                            if tail_from + k * bar_len < duration]))
     # Slow songs (bar > 2.2 s, i.e. < ~110 BPM): a 2-bar shot would last 5 s+. Use
     # half bars (beats 1 and 3) as the editing unit instead ("NAD+", 96 BPM: 3 shots in
     # 10 s was far too static). Fast songs keep whole bars.
@@ -197,7 +204,8 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
         snapped = [boundaries[0]]
         for b in boundaries[1:]:
             near = min(kick_list, key=lambda k: abs(k - b))
-            snapped.append(near if abs(near - b) <= 0.04 else b)
+            # an audible hit up to 60 ms away is where the ear hears the "one" (was 40 ms)
+            snapped.append(near if abs(near - b) <= 0.06 else b)
         boundaries = snapped
     edges = [b - frame if b - frame > 0 else b for b in boundaries[1:]]  # one frame early
     points = [0.0] + [e for e in edges if 0 < e < duration] + [float(duration)]

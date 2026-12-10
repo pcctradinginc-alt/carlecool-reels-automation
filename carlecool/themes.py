@@ -282,9 +282,48 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
             k = int.from_bytes(hashlib.sha256(f"{run_key}|priority".encode()).digest()[:2], "big") % len(must)
             every = set(must)
             must = (must[k:] + must[:k])[:min(2, lanes)]
-            return must + [w for w in pool if w not in every][:lanes - len(must)]
+            rest = [w for w in pool if w not in every]
+            if info.get("people") == "all":
+                return _one_per_sport(must, rest, lanes)
+            return must + rest[:lanes - len(must)]
         return pool[:lanes]
     return [car, "american flag"] + pool[:max(0, lanes - 2)]
+
+
+# Owner, 10 Dec (#271: three boxing searches, no tennis/baseball): one search per sport.
+SPORTS = {
+    "boxing": ("box", "punch", "sparring", "ring", "heavyweight", "jab", "glove"),
+    "tennis": ("tennis", "racket", "serve"),
+    "baseball": ("baseball", "ballpark", "pitch", "batter", "dugout", "home run", "catcher", "bat"),
+    "basketball": ("basketball", "streetball", "hoop", "dribbl", "dunk", "slam"),
+    "running": ("run", "sprint", "track", "jog", "marathon", "relay", "hurdle"),
+    "gym": ("gym", "workout", "weight", "barbell", "dumbbell", "kettlebell", "jump rope", "training", "lift"),
+    "soccer": ("soccer", "football", "goal", "penalty"),
+    "fans": ("fan", "crowd", "stand", "cheer", "flag", "scoreboard", "bleacher", "celebrat", "trophy"),
+}
+
+
+def sport_of(word: str) -> str:
+    w = f" {word.lower()} "
+    for sport, keys in SPORTS.items():
+        if any(f" {k.strip()}" in w for k in keys):  # word starts: "cheering" is no boxing ring
+            return sport
+    return w.strip()  # unknown sport: the word is its own family (generic terms included)
+
+
+def _one_per_sport(must: list[str], rest: list[str], lanes: int) -> list[str]:
+    """The priority words, then one word for each sport not yet covered (the rotated pool
+    decides which word), then the rest of the pool if lanes are left."""
+    out = list(must)
+    used = {sport_of(w) for w in must if sport_of(w) in SPORTS}
+    for w in rest:
+        if len(out) >= lanes:
+            return out
+        fam = sport_of(w)
+        if fam in SPORTS and fam not in used:
+            out.append(w)
+            used.add(fam)
+    return out + [w for w in rest if w not in out][:lanes - len(out)]
 
 
 def roles(style, variant, theme) -> tuple[str, ...]:

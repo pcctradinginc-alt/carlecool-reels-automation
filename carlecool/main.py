@@ -461,6 +461,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     except Exception:
         planned_shots = 14
     stock_limit = max(6, min(14, planned_shots - 5))  # + signature shots, 2 Prelinger, 1 Wikimedia
+    if _people_gate.PEOPLE_ALL:  # owner, 10 Dec: sports Reels want more cuts (#268/#271 had 6)
+        stock_limit = max(8, stock_limit)
     print(f"Planned shots: {planned_shots}; fetching up to {stock_limit} stock clips")
     landscape_reserve = []  # downloaded landscape clips, used only to fill up
     from .dedupe import Library
@@ -877,7 +879,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             from . import storytelling
             from .semantic import load_clip, semantic_enabled
             scene_clip = load_clip() if semantic_enabled() else None
-            left_out = storytelling.scene_outliers(shot_dna, scene_clip, scene_prompts, scene["scene_reject"])
+            archive_ids = {v.id for v in archival}
+            strict_scene = ({i for i, v in enumerate(selected) if v.id in archive_ids}
+                            if _people_gate.PEOPLE_ALL else set())
+            left_out = storytelling.scene_outliers(shot_dna, scene_clip, scene_prompts, scene["scene_reject"],
+                                                   strict=strict_scene)
             if len(paths) - len(left_out) < 5:
                 raise QualityTooLow("Too few clips fit the selected Lana scene")
             for i in sorted(left_out):

@@ -222,7 +222,13 @@ def plan_intervals(features: AudioFeatures, length: float, pace: str, density: f
         intervals = plan_cuts(float(length), float(features.bpm), pace=pace,
                               beat_phase=getattr(features, "beat_phase", 0.0))
         intervals = align_to_structure(intervals, getattr(features, "structure_events", ()))
-    return snap_to_frames(intervals, float(length))
+    out = snap_to_frames(intervals, float(length))
+    cuts, t = [], 0.0
+    for d in out[:-1]:
+        t += d
+        cuts.append(round(t, 2))
+    print(f"Cut plan ({pace}): {len(out)} shots, cuts at {cuts}")
+    return out
 
 
 def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output: Path,

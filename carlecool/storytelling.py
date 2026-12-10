@@ -96,12 +96,21 @@ def emotion_scores(dna: list[dict | None], clip, prompts) -> list[float | None]:
         return [None] * len(dna)
 
 
-def scene_outliers(dna, clip, positive, negative) -> set[int]:
-    """Reject clear contradictions, keeping shots with uncertain semantic scores."""
+def scene_outliers(dna, clip, positive, negative, strict=frozenset()) -> set[int]:
+    """Reject clear contradictions, keeping shots with uncertain semantic scores.
+    `strict` shots (owner, 10 Dec: archive clips in sports themes, #271 brought a 1941
+    carnival parade) must fit the scene better than the off-scene prompts, and an
+    unscorable strict shot is left out too."""
     match = emotion_scores(dna, clip, positive)
     mismatch = emotion_scores(dna, clip, negative)
-    return {i for i, (fit, off_scene) in enumerate(zip(match, mismatch))
-            if fit is not None and off_scene is not None and off_scene - fit >= MIN_LEAD}
+    out = set()
+    for i, (fit, off_scene) in enumerate(zip(match, mismatch)):
+        if i in strict:
+            if fit is None or off_scene is None or off_scene >= fit:
+                out.add(i)
+        elif fit is not None and off_scene is not None and off_scene - fit >= MIN_LEAD:
+            out.add(i)
+    return out
 
 
 # Same-clip temporal cues; deliberately not an event-recognition claim.

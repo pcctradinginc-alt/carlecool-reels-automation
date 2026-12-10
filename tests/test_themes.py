@@ -296,3 +296,22 @@ def test_sports_priority_words_in_every_run_9_dec():
     for k in range(5):
         got = themes.words("lana", "night", "stadium", f"run{k}", 7, theme_only=True)
         assert len(got) == 7 and len(pri & set(got)) == 2
+
+
+def test_sports_one_search_per_sport_10_dec():
+    from carlecool import themes
+    assert themes.sport_of("fans cheering slow motion") == "fans"  # "cheering" is no ring
+    assert themes.sport_of("tournament bracket") not in themes.SPORTS  # "bracket" is no racket
+    for key in ("2026-12-10", "q", "z9", "a1"):
+        for style, theme in (("lana", "sportsday"), ("night", "stadium")):
+            ws = themes.words(style, None, theme, key, 7, True)
+            fams = [themes.sport_of(w) for w in ws[2:] if themes.sport_of(w) in themes.SPORTS]
+            assert len(fams) == len(set(fams)), ws
+
+
+def test_strict_archive_scene_check_10_dec(monkeypatch):
+    from carlecool import storytelling
+    scores = {"pos": [0.30, 0.21, None], "neg": [0.31, 0.22, 0.2]}
+    monkeypatch.setattr(storytelling, "emotion_scores", lambda dna, clip, prompts: scores[prompts])
+    assert storytelling.scene_outliers([1, 2, 3], None, "pos", "neg") == set()
+    assert storytelling.scene_outliers([1, 2, 3], None, "pos", "neg", strict={1, 2}) == {1, 2}
