@@ -4086,6 +4086,33 @@
       "hook_line": "skate till the lights go out",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-10T19:32:39+00:00",
+      "kind": "daily",
+      "run_id": 48626101518,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-254197",
+        "pl-cubanc_000042",
+        "pxb-57502",
+        "MTRzSkGXuv",
+        "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+        "pxb-103372",
+        "pxb-18080",
+        "pxb-43594",
+        "wm-69fbb21b1374",
+        "pxb-39183"
+      ],
+      "sha256": "1405fabfe28f9b35f7874bba22906c11939a29701526ebd5e556d91256ef914b",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "unusual",
+      "hook_line": "one loop, all summer",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
