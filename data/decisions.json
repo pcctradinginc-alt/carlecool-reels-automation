@@ -20,7 +20,16 @@
    "opening_clip": null,
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": null,
+   "hook_strategy": null,
+   "scenes": null,
+   "length_s": null
   },
   {
    "issue": 25,
@@ -41,7 +50,16 @@
    "opening_clip": null,
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": null,
+   "hook_strategy": null,
+   "scenes": null,
+   "length_s": null
   },
   {
    "issue": 30,
@@ -62,7 +80,16 @@
    "opening_clip": null,
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": null,
+   "hook_strategy": null,
+   "scenes": null,
+   "length_s": null
   },
   {
    "issue": 33,
@@ -91,7 +118,16 @@
    "opening_clip": null,
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": null,
+   "hook_strategy": null,
+   "scenes": null,
+   "length_s": null
   },
   {
    "issue": 34,
@@ -124,7 +160,16 @@
    "opening_clip": null,
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": null,
+   "hook_strategy": null,
+   "scenes": null,
+   "length_s": null
   },
   {
    "issue": 37,
@@ -146,7 +191,16 @@
    "opening_clip": null,
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": null,
+   "hook_strategy": null,
+   "scenes": null,
+   "length_s": null
   },
   {
    "issue": 38,
@@ -177,7 +231,16 @@
    "opening_clip": "se6A6GqTIm",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": null,
+   "scenes": 12,
+   "length_s": 25.64
   },
   {
    "issue": 40,
@@ -206,7 +269,16 @@
    "opening_clip": "Fa1GhUWb97",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": null,
+   "scenes": 7,
+   "length_s": 15.6
   },
   {
    "issue": 42,
@@ -234,7 +306,16 @@
    "opening_clip": "ppURFfx7lL",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": null,
+   "scenes": 6,
+   "length_s": 12.63
   },
   {
    "issue": 45,
@@ -263,7 +344,16 @@
    "opening_clip": "hi5d328a8z",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": null,
+   "scenes": 11,
+   "length_s": 19.32
   },
   {
    "issue": 46,
@@ -294,7 +384,16 @@
    "opening_clip": "JdbVWsyY0c",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": null,
+   "scenes": 15,
+   "length_s": 28.23
   },
   {
    "issue": 48,
@@ -325,7 +424,16 @@
    "opening_clip": "F9C1KBdRWo",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 5,
+   "hook_strategy": null,
+   "scenes": 12,
+   "length_s": 26.75
   },
   {
    "issue": 57,
@@ -347,7 +455,16 @@
    "opening_clip": "2FQl41Kv9c",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": null,
+   "scenes": 8,
+   "length_s": 25.26
   },
   {
    "issue": 59,
@@ -372,7 +489,16 @@
    "opening_clip": "j9ZtGgPrC6",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": null,
+   "scenes": 6,
+   "length_s": 16.72
   },
   {
    "issue": 60,
@@ -397,7 +523,16 @@
    "opening_clip": "pEeGts0hP9",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": null,
+   "scenes": 8,
+   "length_s": 25.26
   },
   {
    "issue": 62,
@@ -424,7 +559,16 @@
    "opening_clip": "l3ylado2hv",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": null,
+   "scenes": 12,
+   "length_s": 23.41
   },
   {
    "issue": 73,
@@ -449,7 +593,16 @@
    "opening_clip": "sUKkOAjAZv",
    "pipeline": null,
    "critic": null,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": null,
+   "scenes": 6,
+   "length_s": 15.6
   },
   {
    "issue": 86,
@@ -479,7 +632,16 @@
    "opening_clip": "RdmOkSgF4I",
    "pipeline": "classic",
    "critic": 1.0,
-   "coherence": null
+   "coherence": null,
+   "critic_parts": {
+    "technical": null,
+    "aesthetic": null
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "push",
+   "scenes": 11,
+   "length_s": 21.18
   },
   {
    "issue": 95,
@@ -506,7 +668,16 @@
    "opening_clip": "dQxQaBiXjU",
    "pipeline": "cinematic",
    "critic": 0.884,
-   "coherence": 0.4591
+   "coherence": 0.4591,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 18.95
   },
   {
    "issue": 97,
@@ -533,7 +704,18 @@
    "opening_clip": "r09mPjfXPn",
    "pipeline": "cinematic",
    "critic": 0.748,
-   "coherence": 0.4351
+   "coherence": 0.4351,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "push",
+   "scenes": 9,
+   "length_s": 20.06
   },
   {
    "issue": 103,
@@ -562,7 +744,18 @@
    "opening_clip": "RbKzTZs4zg",
    "pipeline": "cinematic",
    "critic": 0.754,
-   "coherence": 0.449
+   "coherence": 0.449,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "motion",
+   "scenes": 9,
+   "length_s": 20.06
   },
   {
    "issue": 109,
@@ -587,7 +780,16 @@
    "opening_clip": "Qy4OkwkwSd",
    "pipeline": "cinematic",
    "critic": 0.908,
-   "coherence": 0.521
+   "coherence": 0.521,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 15.6
   },
   {
    "issue": 110,
@@ -614,7 +816,18 @@
    "opening_clip": "urEkq8g1f3",
    "pipeline": "cinematic",
    "critic": 0.739,
-   "coherence": 0.4133
+   "coherence": 0.4133,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 20.8
   },
   {
    "issue": 116,
@@ -644,7 +857,16 @@
    "opening_clip": "PyMXboUUmL",
    "pipeline": "cinematic",
    "critic": 0.891,
-   "coherence": 0.4772
+   "coherence": 0.4772,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": "motion",
+   "scenes": 10,
+   "length_s": 20.06
   },
   {
    "issue": 126,
@@ -669,7 +891,16 @@
    "opening_clip": "HWWW4ekCVQ",
    "pipeline": "cinematic",
    "critic": 0.897,
-   "coherence": 0.4934
+   "coherence": 0.4934,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 15.6
   },
   {
    "issue": 127,
@@ -694,7 +925,16 @@
    "opening_clip": "HWWW4ekCVQ",
    "pipeline": "cinematic",
    "critic": 0.897,
-   "coherence": 0.4934
+   "coherence": 0.4934,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 15.6
   },
   {
    "issue": 129,
@@ -732,7 +972,18 @@
    "opening_clip": "AzkF0gljEf",
    "pipeline": "cinematic",
    "critic": 0.75,
-   "coherence": 0.4401
+   "coherence": 0.4401,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": "motion",
+   "scenes": 20,
+   "length_s": 28.98
   },
   {
    "issue": 133,
@@ -754,7 +1005,16 @@
    "opening_clip": "p9Hin8obua",
    "pipeline": "cinematic",
    "critic": 0.895,
-   "coherence": 0.4887
+   "coherence": 0.4887,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 6,
+   "length_s": 22.29
   },
   {
    "issue": 134,
@@ -784,7 +1044,18 @@
    "opening_clip": "ppURFfx7lL",
    "pipeline": "cinematic",
    "critic": 0.75,
-   "coherence": 0.439
+   "coherence": 0.439,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": "motion",
+   "scenes": 9,
+   "length_s": 21.18
   },
   {
    "issue": 135,
@@ -806,7 +1077,16 @@
    "opening_clip": "fDrV9WMXdA",
    "pipeline": "cinematic",
    "critic": 0.882,
-   "coherence": 0.4545
+   "coherence": 0.4545,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "push",
+   "scenes": 6,
+   "length_s": 22.29
   },
   {
    "issue": 138,
@@ -848,7 +1128,18 @@
    "opening_clip": "6Ip8FMxbbh",
    "pipeline": "cinematic",
    "critic": 0.748,
-   "coherence": 0.435
+   "coherence": 0.435,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": "push",
+   "scenes": 17,
+   "length_s": 23.41
   },
   {
    "issue": 141,
@@ -893,7 +1184,16 @@
    "opening_clip": "x8sZ7PA3DS",
    "pipeline": "cinematic",
    "critic": 0.887,
-   "coherence": 0.4665
+   "coherence": 0.4665,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": "push",
+   "scenes": 21,
+   "length_s": 23.41
   },
   {
    "issue": 146,
@@ -926,7 +1226,16 @@
    "opening_clip": "pg9EfqvVl1",
    "pipeline": "cinematic",
    "critic": 0.908,
-   "coherence": 0.5195
+   "coherence": 0.5195,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": "motion",
+   "scenes": 12,
+   "length_s": 20.8
   },
   {
    "issue": 149,
@@ -956,7 +1265,16 @@
    "opening_clip": "qirLQ3SKl4",
    "pipeline": "cinematic",
    "critic": 0.89,
-   "coherence": 0.4741
+   "coherence": 0.4741,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 5,
+   "hook_strategy": "motion",
+   "scenes": 9,
+   "length_s": 18.95
   },
   {
    "issue": 150,
@@ -984,7 +1302,16 @@
    "opening_clip": "rBmYZRtK4o",
    "pipeline": "cinematic",
    "critic": 0.9,
-   "coherence": 0.5003
+   "coherence": 0.5003,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "push",
+   "scenes": 10,
+   "length_s": 28.98
   },
   {
    "issue": 151,
@@ -1009,7 +1336,18 @@
    "opening_clip": "iHfhxW86cA",
    "pipeline": "cinematic",
    "critic": 0.729,
-   "coherence": 0.3883
+   "coherence": 0.3883,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "motion",
+   "scenes": 9,
+   "length_s": 21.18
   },
   {
    "issue": 154,
@@ -1037,7 +1375,16 @@
    "opening_clip": "CIJtwLbsrN",
    "pipeline": "cinematic",
    "critic": 0.886,
-   "coherence": 0.464
+   "coherence": 0.464,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 20.06
   },
   {
    "issue": 160,
@@ -1067,7 +1414,16 @@
    "opening_clip": "6Q8bIYrdBr",
    "pipeline": "cinematic",
    "critic": 0.891,
-   "coherence": 0.4785
+   "coherence": 0.4785,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 6,
+   "hook_strategy": "push",
+   "scenes": 12,
+   "length_s": 25.26
   },
   {
    "issue": 163,
@@ -1092,7 +1448,16 @@
    "opening_clip": "faWTmnMnrN",
    "pipeline": "cinematic",
    "critic": 0.911,
-   "coherence": 0.5282
+   "coherence": 0.5282,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 20.8
   },
   {
    "issue": 164,
@@ -1117,7 +1482,16 @@
    "opening_clip": "PsT3MK42MI",
    "pipeline": "cinematic",
    "critic": 0.881,
-   "coherence": 0.4517
+   "coherence": 0.4517,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "unusual",
+   "scenes": 6,
+   "length_s": 15.6
   },
   {
    "issue": 166,
@@ -1142,7 +1516,18 @@
    "opening_clip": "F9C1KBdRWo",
    "pipeline": "cinematic",
    "critic": 0.752,
-   "coherence": 0.4446
+   "coherence": 0.4446,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 9,
+   "length_s": 20.06
   },
   {
    "issue": 170,
@@ -1167,7 +1552,16 @@
    "opening_clip": "hIXgomM7D4",
    "pipeline": "cinematic",
    "critic": 0.9,
-   "coherence": 0.5001
+   "coherence": 0.5001,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "unusual",
+   "scenes": 7,
+   "length_s": 20.06
   },
   {
    "issue": 171,
@@ -1196,7 +1590,18 @@
    "opening_clip": "IoZXsbfSEU",
    "pipeline": "cinematic",
    "critic": 0.742,
-   "coherence": 0.4208
+   "coherence": 0.4208,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": "music",
+   "scenes": 10,
+   "length_s": 18.95
   },
   {
    "issue": 172,
@@ -1221,7 +1626,18 @@
    "opening_clip": "kClC0C5BbS",
    "pipeline": "cinematic",
    "critic": 0.735,
-   "coherence": 0.4025
+   "coherence": 0.4025,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 23.41
   },
   {
    "issue": 173,
@@ -1246,7 +1662,16 @@
    "opening_clip": "jHgP6nBpKG",
    "pipeline": "cinematic",
    "critic": 0.933,
-   "coherence": 0.5827
+   "coherence": 0.5827,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "motion",
+   "scenes": 6,
+   "length_s": 19.32
   },
   {
    "issue": 174,
@@ -1271,7 +1696,18 @@
    "opening_clip": "h2DAoXGSBh",
    "pipeline": "cinematic",
    "critic": 0.726,
-   "coherence": 0.3798
+   "coherence": 0.3798,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "emotion",
+   "scenes": 7,
+   "length_s": 20.06
   },
   {
    "issue": 176,
@@ -1297,7 +1733,16 @@
    "opening_clip": "pl-castaoca_000163",
    "pipeline": "cinematic",
    "critic": 0.899,
-   "coherence": 0.4979
+   "coherence": 0.4979,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": "motion",
+   "scenes": 10,
+   "length_s": 18.95
   },
   {
    "issue": 178,
@@ -1318,7 +1763,16 @@
    "opening_clip": "cPDN7zGWXt",
    "pipeline": "cinematic",
    "critic": 0.916,
-   "coherence": 0.5396
+   "coherence": 0.5396,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 5,
+   "length_s": 22.29
   },
   {
    "issue": 179,
@@ -1341,7 +1795,16 @@
    "opening_clip": "w1YUHX62Qd",
    "pipeline": "cinematic",
    "critic": 0.89,
-   "coherence": 0.4754
+   "coherence": 0.4754,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "emotion",
+   "scenes": 5,
+   "length_s": 22.29
   },
   {
    "issue": 181,
@@ -1371,7 +1834,18 @@
    "opening_clip": "pl-cahuca_000018",
    "pipeline": "cinematic",
    "critic": 0.742,
-   "coherence": 0.4188
+   "coherence": 0.4188,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 5,
+   "hook_strategy": "music",
+   "scenes": 12,
+   "length_s": 23.41
   },
   {
    "issue": 183,
@@ -1396,7 +1870,18 @@
    "opening_clip": "BJogaVgeBu",
    "pipeline": "cinematic",
    "critic": 0.745,
-   "coherence": 0.4275
+   "coherence": 0.4275,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": "unusual",
+   "scenes": 8,
+   "length_s": 18.95
   },
   {
    "issue": 186,
@@ -1419,7 +1904,19 @@
    "opening_clip": "fwwKKUlRGF",
    "pipeline": "cinematic",
    "critic": 0.625,
-   "coherence": 0.4413
+   "coherence": 0.4413,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row",
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "emotion",
+   "scenes": 6,
+   "length_s": 15.6
   },
   {
    "issue": 187,
@@ -1444,7 +1941,18 @@
    "opening_clip": "PZliPz6auZ",
    "pipeline": "cinematic",
    "critic": 0.747,
-   "coherence": 0.4334
+   "coherence": 0.4334,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 15.6
   },
   {
    "issue": 188,
@@ -1470,7 +1978,18 @@
    "opening_clip": "PpVgDz3VMM",
    "pipeline": "cinematic",
    "critic": 0.723,
-   "coherence": 0.3733
+   "coherence": 0.3733,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 21.18
   },
   {
    "issue": 189,
@@ -1495,7 +2014,18 @@
    "opening_clip": "i4sGF0Ugeq",
    "pipeline": "cinematic",
    "critic": 0.741,
-   "coherence": 0.4165
+   "coherence": 0.4165,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "unusual",
+   "scenes": 6,
+   "length_s": 16.72
   },
   {
    "issue": 190,
@@ -1519,7 +2049,18 @@
    "opening_clip": "sS432VW1xf",
    "pipeline": "cinematic",
    "critic": 0.72,
-   "coherence": 0.3657
+   "coherence": 0.3657,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "unusual",
+   "scenes": 7,
+   "length_s": 20.8
   },
   {
    "issue": 191,
@@ -1545,7 +2086,16 @@
    "opening_clip": "2Fq1pFdPP8",
    "pipeline": "cinematic",
    "critic": 0.895,
-   "coherence": 0.4884
+   "coherence": 0.4884,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "emotion",
+   "scenes": 7,
+   "length_s": 20.8
   },
   {
    "issue": 192,
@@ -1569,7 +2119,18 @@
    "opening_clip": "Hb9abJCVol",
    "pipeline": "cinematic",
    "critic": 0.747,
-   "coherence": 0.4321
+   "coherence": 0.4321,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 20.8
   },
   {
    "issue": 193,
@@ -1598,7 +2159,16 @@
    "opening_clip": "7JG0nmBFt0",
    "pipeline": "cinematic",
    "critic": 0.883,
-   "coherence": 0.4565
+   "coherence": 0.4565,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 20.06
   },
   {
    "issue": 194,
@@ -1623,7 +2193,18 @@
    "opening_clip": "0Pab3nR95c",
    "pipeline": "cinematic",
    "critic": 0.751,
-   "coherence": 0.4423
+   "coherence": 0.4423,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 20.06
   },
   {
    "issue": 196,
@@ -1652,7 +2233,18 @@
    "opening_clip": "6Ip8FMxbbh",
    "pipeline": "cinematic",
    "critic": 0.753,
-   "coherence": 0.4472
+   "coherence": 0.4472,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "motion",
+   "scenes": 9,
+   "length_s": 23.41
   },
   {
    "issue": 198,
@@ -1681,7 +2273,18 @@
    "opening_clip": "6Ip8FMxbbh",
    "pipeline": "cinematic",
    "critic": 0.753,
-   "coherence": 0.4472
+   "coherence": 0.4472,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "music",
+   "scenes": 9,
+   "length_s": 23.41
   },
   {
    "issue": 202,
@@ -1710,7 +2313,16 @@
    "opening_clip": "pl-cahuca_000030",
    "pipeline": "cinematic",
    "critic": 0.885,
-   "coherence": 0.4622
+   "coherence": 0.4622,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 6,
+   "hook_strategy": "music",
+   "scenes": 10,
+   "length_s": 15.6
   },
   {
    "issue": 209,
@@ -1737,7 +2349,16 @@
    "opening_clip": "pxb-266435",
    "pipeline": "cinematic",
    "critic": 0.902,
-   "coherence": 0.5038
+   "coherence": 0.5038,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 8,
+   "length_s": 22.29
   },
   {
    "issue": 210,
@@ -1772,7 +2393,16 @@
    "opening_clip": "qPNolhjf5S",
    "pipeline": "cinematic",
    "critic": 0.931,
-   "coherence": 0.5774
+   "coherence": 0.5774,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "unusual",
+   "scenes": 15,
+   "length_s": 28.98
   },
   {
    "issue": 212,
@@ -1798,7 +2428,16 @@
    "opening_clip": "pl-cahuca_000017",
    "pipeline": "cinematic",
    "critic": 0.92,
-   "coherence": 0.5498
+   "coherence": 0.5498,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "emotion",
+   "scenes": 9,
+   "length_s": 21.18
   },
   {
    "issue": 213,
@@ -1824,7 +2463,16 @@
    "opening_clip": "pxb-9005",
    "pipeline": "cinematic",
    "critic": 0.887,
-   "coherence": 0.4666
+   "coherence": 0.4666,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 9,
+   "length_s": 25.26
   },
   {
    "issue": 216,
@@ -1851,7 +2499,16 @@
    "opening_clip": "wAUkeEat3f",
    "pipeline": "cinematic",
    "critic": 0.916,
-   "coherence": 0.5409
+   "coherence": 0.5409,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "emotion",
+   "scenes": 8,
+   "length_s": 20.06
   },
   {
    "issue": 217,
@@ -1878,7 +2535,16 @@
    "opening_clip": "saDe0TN6BS",
    "pipeline": "cinematic",
    "critic": 0.921,
-   "coherence": 0.552
+   "coherence": 0.552,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "music",
+   "scenes": 8,
+   "length_s": 25.26
   },
   {
    "issue": 221,
@@ -1903,7 +2569,18 @@
    "opening_clip": "pxb-86867",
    "pipeline": "cinematic",
    "critic": 0.744,
-   "coherence": 0.4246
+   "coherence": 0.4246,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "unusual",
+   "scenes": 6,
+   "length_s": 16.72
   },
   {
    "issue": 222,
@@ -1925,7 +2602,18 @@
    "opening_clip": "pxb-86867",
    "pipeline": "cinematic",
    "critic": 0.746,
-   "coherence": 0.4305
+   "coherence": 0.4305,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "unusual",
+   "scenes": 5,
+   "length_s": 22.29
   },
   {
    "issue": 223,
@@ -1952,7 +2640,18 @@
    "opening_clip": "pxb-309847",
    "pipeline": "cinematic",
    "critic": 0.727,
-   "coherence": 0.3818
+   "coherence": 0.3818,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 5,
+   "hook_strategy": "music",
+   "scenes": 8,
+   "length_s": 23.41
   },
   {
    "issue": 226,
@@ -1978,7 +2677,18 @@
    "opening_clip": "pxb-352213",
    "pipeline": "cinematic",
    "critic": 0.746,
-   "coherence": 0.429
+   "coherence": 0.429,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": null,
+   "archival": 7,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 20.06
   },
   {
    "issue": 227,
@@ -2005,7 +2715,16 @@
    "opening_clip": "pxb-216500",
    "pipeline": "cinematic",
    "critic": 0.919,
-   "coherence": 0.5473
+   "coherence": 0.5473,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": "emotion",
+   "scenes": 7,
+   "length_s": 20.06
   },
   {
    "issue": 229,
@@ -2027,7 +2746,18 @@
    "opening_clip": "pxb-283431",
    "pipeline": "cinematic",
    "critic": 0.719,
-   "coherence": 0.3616
+   "coherence": 0.3616,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "unusual",
+   "scenes": 6,
+   "length_s": 20.8
   },
   {
    "issue": 235,
@@ -2054,7 +2784,18 @@
    "opening_clip": "54fLNcRPbR",
    "pipeline": "cinematic",
    "critic": 0.763,
-   "coherence": 0.4716
+   "coherence": 0.4716,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "over-processed: crushed blacks / blown highlights"
+    ]
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 21.18
   },
   {
    "issue": 236,
@@ -2077,7 +2818,16 @@
    "opening_clip": "pxb-135797",
    "pipeline": "cinematic",
    "critic": 0.881,
-   "coherence": 0.4516
+   "coherence": 0.4516,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": "unusual",
+   "scenes": 5,
+   "length_s": 19.32
   },
   {
    "issue": 239,
@@ -2100,7 +2850,18 @@
    "opening_clip": "pxb-380201",
    "pipeline": "cinematic",
    "critic": 0.725,
-   "coherence": 0.3782
+   "coherence": 0.3782,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "unusual",
+   "scenes": 8,
+   "length_s": 25.26
   },
   {
    "issue": 240,
@@ -2133,7 +2894,16 @@
    "opening_clip": "pxb-145286",
    "pipeline": "cinematic",
    "critic": 0.892,
-   "coherence": 0.481
+   "coherence": 0.481,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 10,
+   "length_s": 23.41
   },
   {
    "issue": 241,
@@ -2166,7 +2936,16 @@
    "opening_clip": "pxb-145286",
    "pipeline": "cinematic",
    "critic": 0.892,
-   "coherence": 0.481
+   "coherence": 0.481,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": "motion",
+   "scenes": 10,
+   "length_s": 23.41
   },
   {
    "issue": 242,
@@ -2197,7 +2976,16 @@
    "opening_clip": "pxb-244544",
    "pipeline": "cinematic",
    "critic": 0.894,
-   "coherence": 0.4839
+   "coherence": 0.4839,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": "emotion",
+   "scenes": 10,
+   "length_s": 23.41
   },
   {
    "issue": 244,
@@ -2223,7 +3011,16 @@
    "opening_clip": "pxb-59483",
    "pipeline": "cinematic",
    "critic": 0.887,
-   "coherence": 0.4687
+   "coherence": 0.4687,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 19.32
   },
   {
    "issue": 245,
@@ -2245,7 +3042,16 @@
    "opening_clip": "pxb-122355",
    "pipeline": "cinematic",
    "critic": 0.89,
-   "coherence": 0.4757
+   "coherence": 0.4757,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 20.06
   },
   {
    "issue": 246,
@@ -2280,7 +3086,18 @@
    "opening_clip": "pxb-230060",
    "pipeline": "cinematic",
    "critic": 0.751,
-   "coherence": 0.4415
+   "coherence": 0.4415,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 5,
+   "hook_strategy": "unusual",
+   "scenes": 12,
+   "length_s": 25.26
   },
   {
    "issue": 249,
@@ -2307,7 +3124,16 @@
    "opening_clip": "pxb-256249",
    "pipeline": "cinematic",
    "critic": 0.892,
-   "coherence": 0.4812
+   "coherence": 0.4812,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 20.8
   },
   {
    "issue": 250,
@@ -2332,7 +3158,16 @@
    "opening_clip": "pxb-380213",
    "pipeline": "cinematic",
    "critic": 0.88,
-   "coherence": 0.4505
+   "coherence": 0.4505,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "unusual",
+   "scenes": 6,
+   "length_s": 15.6
   },
   {
    "issue": 251,
@@ -2361,7 +3196,18 @@
    "opening_clip": "pxb-232681",
    "pipeline": "cinematic",
    "critic": 0.752,
-   "coherence": 0.4456
+   "coherence": 0.4456,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "unusual",
+   "scenes": 8,
+   "length_s": 23.41
   },
   {
    "issue": 252,
@@ -2385,7 +3231,16 @@
    "opening_clip": "pxb-77624",
    "pipeline": "cinematic",
    "critic": 0.887,
-   "coherence": 0.4665
+   "coherence": 0.4665,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": "emotion",
+   "scenes": 6,
+   "length_s": 18.95
   },
   {
    "issue": 253,
@@ -2415,7 +3270,18 @@
    "opening_clip": "se6A6GqTIm",
    "pipeline": "cinematic",
    "critic": 0.769,
-   "coherence": 0.4874
+   "coherence": 0.4874,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "over-processed: oversaturated"
+    ]
+   },
+   "plan": null,
+   "archival": 4,
+   "hook_strategy": "motion",
+   "scenes": 9,
+   "length_s": 21.18
   },
   {
    "issue": 254,
@@ -2444,7 +3310,16 @@
    "opening_clip": "pxb-211313",
    "pipeline": "cinematic",
    "critic": 0.898,
-   "coherence": 0.4955
+   "coherence": 0.4955,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "music",
+   "scenes": 9,
+   "length_s": 21.18
   },
   {
    "issue": 256,
@@ -2472,7 +3347,16 @@
    "opening_clip": "pxb-242060",
    "pipeline": "cinematic",
    "critic": 0.904,
-   "coherence": 0.5096
+   "coherence": 0.5096,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 21.18
   },
   {
    "issue": 258,
@@ -2499,7 +3383,18 @@
    "opening_clip": "pxb-37417",
    "pipeline": "cinematic",
    "critic": 0.754,
-   "coherence": 0.4491
+   "coherence": 0.4491,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 15.6
   },
   {
    "issue": 259,
@@ -2526,7 +3421,16 @@
    "opening_clip": "s2Ogofbcfi",
    "pipeline": "cinematic",
    "critic": 0.886,
-   "coherence": 0.4639
+   "coherence": 0.4639,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "emotion",
+   "scenes": 7,
+   "length_s": 15.6
   },
   {
    "issue": 261,
@@ -2549,7 +3453,16 @@
    "opening_clip": "8J7JwQBREF",
    "pipeline": "cinematic",
    "critic": 0.897,
-   "coherence": 0.4913
+   "coherence": 0.4913,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "emotion",
+   "scenes": 6,
+   "length_s": 16.72
   },
   {
    "issue": 262,
@@ -2574,7 +3487,16 @@
    "opening_clip": "PiBfpdhVOX",
    "pipeline": "cinematic",
    "critic": 0.886,
-   "coherence": 0.4643
+   "coherence": 0.4643,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 16.72
   },
   {
    "issue": 264,
@@ -2603,7 +3525,18 @@
    "opening_clip": "pxb-2402",
    "pipeline": "cinematic",
    "critic": 0.753,
-   "coherence": 0.4463
+   "coherence": 0.4463,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "unusual",
+   "scenes": 9,
+   "length_s": 21.18
   },
   {
    "issue": 268,
@@ -2627,7 +3560,439 @@
    "opening_clip": "pxb-103462",
    "pipeline": "cinematic",
    "critic": 0.929,
-   "coherence": 0.573
+   "coherence": 0.573,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "unusual",
+   "scenes": 10,
+   "length_s": 21.18
+  },
+  {
+   "issue": 269,
+   "decision": "published",
+   "video_ids": [
+    "pxb-254154",
+    "pxb-20118",
+    "pxb-20104",
+    "pxb-45261",
+    "wm-f6878e6dfcb8",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1215711",
+    "wkygZO8Ekd"
+   ],
+   "motifs": [
+    "baseball",
+    "boxing gloves",
+    "boxing gym",
+    "empty grandstand",
+    "gym workout",
+    "woman gym workout"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "pxb-20118",
+   "pipeline": "cinematic",
+   "critic": 0.722,
+   "coherence": 0.3698,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 3,
+   "hook_strategy": "emotion",
+   "scenes": 8,
+   "length_s": 21.18
+  },
+  {
+   "issue": 270,
+   "decision": "published",
+   "video_ids": [
+    "wm-3cd16f1f938a",
+    "pxb-385408",
+    "pxb-7270",
+    "J5zLeITypw",
+    "pxb-181786"
+   ],
+   "motifs": [
+    "crowd reaction slow motion",
+    "golf course",
+    "mountain lake fishing",
+    "sports crowd 4k",
+    "wooden pier"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-385408",
+   "pipeline": "cinematic",
+   "critic": 0.922,
+   "coherence": 0.5561,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 9,
+   "length_s": 21.18
+  },
+  {
+   "issue": 271,
+   "decision": "revision",
+   "video_ids": [
+    "pxb-213622",
+    "wm-3cd16f1f938a",
+    "pxb-236123",
+    "WE8XW7zMd9",
+    "pxb-13696",
+    "NfYrLuwUi4"
+   ],
+   "motifs": [
+    "boxing workout",
+    "moorland",
+    "mountain lake fishing",
+    "sport action",
+    "woman gym workout",
+    "wooden pier"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-236123",
+   "pipeline": "cinematic",
+   "critic": 0.75,
+   "coherence": 0.4401,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "unusual",
+   "scenes": 8,
+   "length_s": 21.18
+  },
+  {
+   "issue": 272,
+   "decision": "revision",
+   "video_ids": [
+    "wm-926b2e397196",
+    "pxb-28860",
+    "pxb-390566",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191945",
+    "pxb-52101"
+   ],
+   "motifs": [
+    "1990s home video",
+    "basketball",
+    "boxing broadcast",
+    "boxing cinematic",
+    "wet road"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "pxb-52101",
+   "pipeline": "cinematic",
+   "critic": 0.764,
+   "coherence": 0.4745,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "over-processed: crushed blacks / blown highlights"
+    ]
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "unusual",
+   "scenes": 7,
+   "length_s": 25.26
+  },
+  {
+   "issue": 275,
+   "decision": "revision",
+   "video_ids": [
+    "EcpZmeNDD3",
+    "pxb-293079",
+    "pxb-118868",
+    "pxb-326081",
+    "pxb-7260",
+    "wm-d3d5507eeac1"
+   ],
+   "motifs": [
+    "brooklyn",
+    "elevated subway",
+    "sports crowd 4k",
+    "training sessions",
+    "tunnel"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "pxb-7260",
+   "pipeline": "cinematic",
+   "critic": 0.747,
+   "coherence": 0.4325,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 1,
+   "hook_strategy": "unusual",
+   "scenes": 9,
+   "length_s": 21.18
+  },
+  {
+   "issue": 277,
+   "decision": "published",
+   "video_ids": [
+    "97yo03d6FB",
+    "fYDIqxXBpu",
+    "xNiTxd3LN7",
+    "pxb-28039",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+    "wm-0dadc2449bcd"
+   ],
+   "motifs": [
+    "baseball",
+    "blue hour",
+    "neon road",
+    "porsche 930",
+    "tunnel"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "drive",
+   "opening_clip": "fYDIqxXBpu",
+   "pipeline": "cinematic",
+   "critic": 0.929,
+   "coherence": 0.5726,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "music",
+   "scenes": 10,
+   "length_s": 20.06
+  },
+  {
+   "issue": 278,
+   "decision": "published",
+   "video_ids": [
+    "pxb-189731",
+    "pxb-28376",
+    "rmRKvi2mws",
+    "Nc8PltcJzQ",
+    "pxb-189729",
+    "wm-25bb235bdb12",
+    "ttKBPDAVzH",
+    "IAWVwQQGbC"
+   ],
+   "motifs": [
+    "athlete close up",
+    "football game",
+    "garden estate",
+    "mountain lake fishing",
+    "woman cycling",
+    "woman sunglasses"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-189731",
+   "pipeline": "cinematic",
+   "critic": 0.939,
+   "coherence": 0.5983,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 2,
+   "hook_strategy": "emotion",
+   "scenes": 10,
+   "length_s": 21.18
+  },
+  {
+   "issue": 284,
+   "decision": "published",
+   "video_ids": [
+    "pxb-290118",
+    "pxb-308104",
+    "L0EGeLZhOj",
+    "pxb-7558",
+    "pxb-379070",
+    "z9GuFjpUfA"
+   ],
+   "motifs": [
+    "analog electronics",
+    "flag night",
+    "lone traveler night",
+    "punching bag",
+    "studio lights",
+    "synth keys"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "studio",
+   "opening_clip": "pxb-290118",
+   "pipeline": "cinematic",
+   "critic": 0.909,
+   "coherence": 0.5228,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 15.6
+  },
+  {
+   "issue": 285,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-177315",
+    "pl-cahuca_000008",
+    "nara-28880",
+    "pxb-367164",
+    "EtjmEJbklo"
+   ],
+   "motifs": [
+    "college campus",
+    "vintage americana",
+    "waving from train",
+    "woman straw hat"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "hamptons",
+   "opening_clip": "pl-cahuca_000008",
+   "pipeline": "cinematic",
+   "critic": 0.722,
+   "coherence": 0.3699,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 7,
+   "hook_strategy": "motion",
+   "scenes": 6,
+   "length_s": 19.32
+  },
+  {
+   "issue": 287,
+   "decision": "discarded",
+   "video_ids": [
+    "pl-cahuca_000023",
+    "pxb-264963",
+    "yQxHFcCr1q",
+    "2CBo9cMNJn"
+   ],
+   "motifs": [
+    "horse pasture",
+    "sunset sea",
+    "vintage americana",
+    "woman on boat deck"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "hamptons",
+   "opening_clip": "pl-cahuca_000023",
+   "pipeline": "cinematic",
+   "critic": 0.722,
+   "coherence": 0.3706,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": null,
+   "archival": 6,
+   "hook_strategy": "emotion",
+   "scenes": 6,
+   "length_s": 18.95
+  },
+  {
+   "issue": 292,
+   "decision": "published",
+   "video_ids": [
+    "pxb-3149",
+    "pxb-390213",
+    "pxb-170258"
+   ],
+   "motifs": [
+    "tennis cinematic",
+    "tennis court",
+    "woman basketball court"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-3149",
+   "pipeline": "cinematic",
+   "critic": 0.717,
+   "coherence": 0.3575,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 21.18
+  },
+  {
+   "issue": 293,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-120450",
+    "NgP4iLT2E4",
+    "z3oxjpNkXb"
+   ],
+   "motifs": [
+    "tennis spectators",
+    "training sessions"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-120450",
+   "pipeline": "cinematic",
+   "critic": 0.897,
+   "coherence": 0.4935,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": null,
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 21.18
   }
  ]
 }
