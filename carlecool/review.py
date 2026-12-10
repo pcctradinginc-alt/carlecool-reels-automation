@@ -159,6 +159,41 @@ def _style_line(metadata: dict) -> str:
     return " · ".join(parts) + "  (ändern: /revise stil lana|rubin|night|auto)"
 
 
+WARNINGS_DE = {"actual montage has repeated sources": "Clips wiederholen sich"}
+SEEN = (("woman", "Frau"), ("friends", "Freunde"), ("skater", "Skater"), ("car", "Klassiker"), ("flag", "Flagge"),
+        ("gear", "Analog-Gear"), ("americana", "Americana"), ("motif", "Cover-Motiv"))
+
+
+def _quality_short(metadata: dict) -> str:
+    q = metadata.get("final_quality")
+    if not q:
+        return "nicht geprüft"
+    out = ["Technik ✓" if not q["errors"] else "Technik ✗",
+           f"{q['distinct_sources']} verschiedene Clips in {q['shots']} Einstellungen"]
+    if q["warnings"]:
+        out.append("Hinweis: " + ", ".join(WARNINGS_DE.get(w, w) for w in q["warnings"]))
+    return " · ".join(out)
+
+
+def facts_rows(metadata: dict) -> list[tuple[str, str]]:
+    """Owner, 10 Dec ("gestalte übersichtlicher"): the mail's fact block, one short line per point."""
+    from collections import Counter
+    style_name, _, theme_name = lineup(metadata).partition(" | ")
+    style_name = style_name or str((metadata.get("style") or {}).get("label") or "–")
+    signature = metadata.get("signature") or {}
+    seen = [name for role, name in SEEN if role in signature]
+    counts = Counter(str(x.get("provider") or "unbekannt") for x in metadata.get("footage_sources", []))
+    sources = " · ".join(f"{k.capitalize()} {v}" for k, v in counts.most_common()) or "nicht dokumentiert"
+    pace = {"slow": "Ruhig", "medium": "Musikalisch", "fast": "Dynamisch"}.get(
+        (metadata.get("creative_profile") or {}).get("pace", "medium"), "Musikalisch")
+    trend = (metadata.get("reel_facts") or {}).get("trend_id")
+    return [("STIL", style_name), ("THEMA", theme_name or "–"),
+            ("VIDEO", f"{round(float(metadata.get('duration', 15) or 15))} s · 9:16"),
+            ("IM BILD", ", ".join(seen) or "–"), ("BILDER", sources), ("SCHNITT", pace),
+            ("TREND", str(trend).replace("-", " ").title() if trend else "–"),
+            ("QUALITÄT", _quality_short(metadata))]
+
+
 def footage_summary(metadata):
     from collections import Counter
     counts = Counter(x.get("provider", "unknown") for x in metadata.get("footage_sources", []))
@@ -223,12 +258,7 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
         "dann den nächsten Schritt auswählen.\n\n"
         + actions + "\n"
         + (clip_text + "\n" if clip_text else "")
-        + f"FOOTAGE: {footage_label}\n"
-        f"QUALITÄT: {quality_summary(metadata)}\n"
-        f"STIL: {_style_line(metadata)}\n"
-        f"LOOK: {profile.get('preset', 'Rubin / Analog / Americana / Skate')}\n"
-        f"SCHNITT: {profile.get('pace', 'medium')}   "
-        f"ANALOG: {profile.get('analog', 65)}%\n\n"
+        + "".join(f"{k:<9} {v}\n" for k, v in facts_rows(metadata)) + "\n"
         "Das MP4 ist nur dieser privaten Mail beigefügt. "
         "Ein Link allein löst niemals eine Veröffentlichung aus.\n\n"
         + _trend_line(metadata) +
@@ -419,16 +449,11 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
         'MP4-Anhang an – anschließend entscheidest du über den nächsten Schnitt.</p>'
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"'
         ' style="background:#f8f6f2;border:1px solid #efebe5;border-radius:10px">'
-        '<tr><td style="padding:16px 18px;font-size:12px;color:#687281">'
-        f'<b style="color:#202b36">REEL</b> &nbsp;{duration} s · 9:16 · MP4<br>'
-        f'<b style="color:#202b36">STIL</b> &nbsp;{h(_style_line(metadata))}<br>'
-        f'<b style="color:#202b36">LOOK</b> &nbsp;{h(preset)}<br>'
-        f'<b style="color:#202b36">BILDER</b> &nbsp;{h(footage_label)}<br>'
-        f'<b style="color:#202b36">SCHNITT</b> &nbsp;{h(pace)}'
-        f' &nbsp;&nbsp;<b style="color:#202b36">ANALOG</b> &nbsp;{analog}%'
-        f'<br><b>QUALITÄT</b> {h(quality_summary(metadata))}'
-        f'{trend_html}'
-        '</td></tr></table>'
+        + ''.join('<tr><td style="padding:7px 10px 7px 18px;width:84px;font-size:11px;letter-spacing:1px;'
+                  f'font-weight:800;color:#202b36;vertical-align:top">{h(k)}</td>'
+                  f'<td style="padding:7px 18px 7px 0;font-size:13px;line-height:1.5;color:#4b5563">{h(v)}</td></tr>'
+                  for k, v in facts_rows(metadata))
+        + '</table>'
         '<p style="font-size:13px;color:#79818e;margin:22px 0 20px">'
         '▶ Dein Video liegt als <b>CarleCool-Original.mp4</b> im Anhang.</p>'
         + action_area + clip_html +
