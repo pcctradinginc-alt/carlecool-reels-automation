@@ -5409,21 +5409,118 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/Dgz9TBBiaKX/"
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-11T18:39:52.635476+00:00",
+      "video_ids": [
+        "pt-954b2550-16ed-4e63-965e-dd58b5c9590a",
+        "aUvBbOtxno",
+        "aHgwiHJPug",
+        "pxb-165496",
+        "pxb-215482",
+        "pxb-149450",
+        "pxb-18386",
+        "LBsK4UqxUR",
+        "pxb-190805",
+        "pxb-133206",
+        "wm-3a24cabb7b06",
+        "pxb-118787",
+        "pxb-388358",
+        "pxb-316767"
+      ],
+      "sha256": "90970ce75aceaab6cc627d9b0ad9122047ec0e69ef714f90ca37ec9d7a0de120",
+      "approval_issue": 318,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b1c437dd57cd1c6c92ea43e",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 2,
+        "bpm": 136.0,
+        "coherence": 0.4437,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.751,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "second",
+        "excerpt_start": 131.29,
+        "first_shot_s": 0.83,
+        "goodvibes_turn": false,
+        "hashtags": [
+          "#carlecool",
+          "#americana",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "concrete, streetlights, nobody home",
+        "hook_strategy": "motion",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 6,
+        "loop_sealed": true,
+        "opening_clip": "pxb-149450",
+        "opening_motif": "fluorescent corridor",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": 0,
+          "score": 0.2734,
+          "slot": 10
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "coherence": 0.4437,
+          "distinct": 0.6667,
+          "fresh": 1.0,
+          "moment": 0.0581,
+          "opening": 0.5337,
+          "quality": 0.4804,
+          "seconds": 21.17,
+          "total": 0.4984,
+          "variant": 1.0,
+          "variety": 0.3529
+        },
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "car",
+          "gear",
+          "skater",
+          "woman"
+        ],
+        "scenes": 18,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "skate",
+        "theme_roof": "skate",
+        "trend_bucket": "trend",
+        "trend_id": "retro-youth-culture",
+        "trend_idea": "retro-youth-culture",
+        "trend_mode": "pair",
+        "trend_pair": "retro-youth-culture",
+        "trend_score": 88.3,
+        "trend_variant": "B",
+        "variant": "night"
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dg0ZS6PAjWT/",
+        "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7718118132916866337"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "90970ce75aceaab6cc627d9b0ad9122047ec0e69ef714f90ca37ec9d7a0de120",
-    "at": "2026-12-11T18:39:52.635476+00:00",
-    "issue_number": 318,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b1c437dd57cd1c6c92ea43e",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
