@@ -1,31 +1,33 @@
-"""Owner, 10 Dec: four Reels a day (LANA + Sport, LANA, NIGHT, LANA GOODVIBES). Every mail names
+"""Owner, 10 Dec: four Reels a day (LANA + Sport, LANA, NIGHT, LANA; 11 Dec: no GOODVIBES slot). Every mail names
 style and theme so the results can be compared, and says "Video" instead of "Variante B"."""
 from carlecool import directors, library, review, style, themes
 
 
-def test_goodvibes_extends_lana():
-    gv, lana = directors.get("lana_goodvibes"), directors.get("lana")
-    assert gv and gv["world"] == "lana" and gv["variant"] is None and gv["active"] is False
-    assert set(gv["themes"]) == set(lana["themes"]) and gv["themes"] is not lana["themes"]
-    assert gv["label"].startswith("Lana × Good Vibes") and gv["storytelling"]["payoff_prompts"]
-    assert gv["look"] == lana["look"]
-    assert directors.for_style("lana", None) == "lana"
-    assert "lana_goodvibes" not in directors.active()
-    assert library.shelf("lana_goodvibes") == "lana" and library.shelf("night") == "night"
-    d = style.analyze(None, override="lana_goodvibes")
-    assert d["director"] == "lana_goodvibes" and d["style"] == "lana"
-    assert set(themes.THEMES["lana_goodvibes"]) == set(themes.THEMES["lana"])
+def test_goodvibes_is_a_climax_turn_of_lana():
+    """Owner, 11 Dec: no LANA GOODVIBES profile or slot — a Lana Reel may turn warm on the climax."""
+    from types import SimpleNamespace
+    from carlecool import storytelling
+    lana = directors.get("lana")
+    assert directors.get("lana_goodvibes") is None and "lana_goodvibes" not in themes.THEMES
+    assert len(lana["goodvibes_turn"]["payoff_prompts"]) >= 5
+    assert library.shelf("night") == "night"
+    warm = SimpleNamespace(bpm=104, timbre_hz=2100, energy=0.5, percussive=0.2, dynamics=0.3)
+    dark = SimpleNamespace(bpm=70, timbre_hz=1200, energy=0.3, percussive=0.1, dynamics=0.2)
+    classes = themes.music_classes(warm)
+    expected = classes.get("sound") in ("warm", "bright") and classes.get("tempo") in ("mid", "fast")
+    assert storytelling.goodvibes_turn(lana, warm) is expected
+    assert storytelling.goodvibes_turn(lana, dark) is False
+    assert storytelling.goodvibes_turn(directors.get("night"), warm) is False
 
 
 def test_mail_names_style_and_theme():
     md = {"reel_facts": {"director": "lana", "theme": "sportsday", "trend_variant": "B"}}
     assert review.lineup(md) == "LANA | Sport"
-    assert review.lineup({"reel_facts": {"director": "night", "theme": "projects"}}) == \
-        "NIGHT | Harlem / Brooklyn by Night / Ghetto"
-    assert review.lineup({"reel_facts": {"director": "night", "theme": "stadium"}}) == \
-        "NIGHT | Sport / Stadium by Night"
-    assert review.lineup({"reel_facts": {"director": "lana_goodvibes", "theme": "warm"}}) == \
-        "LANA GOODVIBES | Summer Vibes · Good Vibes"  # owner, 11 Dec: roof theme · world
+    assert review.lineup({"reel_facts": {"director": "night", "theme": "projects"}}) == "NIGHT | Urban"
+    assert review.lineup({"reel_facts": {"director": "night", "theme": "drive"}}) == "NIGHT | Urban · Nachtfahrt"
+    assert review.lineup({"reel_facts": {"director": "night", "theme": "stadium"}}) == "NIGHT | Sport"
+    assert review.lineup({"reel_facts": {"director": "lana", "theme": "dynasty", "goodvibes_turn": True}}) == \
+        "LANA | Coastal · Kennedy & Onassis + Good Vibes"  # owner, 11 Dec: roof · world + climax turn
     assert review.lineup({}) == ""
     md.update(title="donkey", song_label="carl e cool - donkey", duration=25, caption="c", footage_sources=[],
               sha256="a" * 64, track_id="1")
