@@ -22757,6 +22757,122 @@
      "quality": 0.3857
     }
    ]
+  },
+  {
+   "at": "2026-12-11T15:58:19+00:00",
+   "run_id": 48814226619,
+   "song": "carl e cool - get there",
+   "sha256": "3b053f779a54f89fdf637bc92bbd06725d049e013c52694a051f947e106d8338",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by ninosouza, Video by Amorn_mimi, Video by rcp24, Video by Stuck1) · Arturo Pardavila III from Hoboken, NJ, USA / Wikimedia Commons (CC BY 2.0) · PeerTube: christian (diode.zone), CC0"
+   ],
+   "clips": [
+    {
+     "id": "pxb-189990",
+     "provider": "pixabay",
+     "title": "arena, stadium, indoor, seat, aisle, row, walkway, railing, metal-fence, audience, spectator, event, sport, venue, dark, low-light, spotlight, perspective, empty, seating",
+     "page": "https://pixabay.com/videos/id-189990/",
+     "creator": "ninosouza",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "empty stadium seats",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4941
+    },
+    {
+     "id": "pxb-189731",
+     "provider": "pixabay",
+     "title": "workout, athlete, sports training, active lifestyle, close-up, foot, leisure, close up, training, sport, healthy, fitness, exercise, lifestyle, fit, runner, athletic, active, sportswear, female, activ",
+     "page": "https://pixabay.com/videos/id-189731/",
+     "creator": "Amorn_mimi",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "athlete close up",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3393
+    },
+    {
+     "id": "wm-099b5c67e0ab",
+     "provider": "wikimedia",
+     "title": "CC Sabathia pitching against Rays 9-8-16 (3).jpeg",
+     "page": "https://commons.wikimedia.org/wiki/File:CC_Sabathia_pitching_against_Rays_9-8-16_(3).jpeg",
+     "creator": "Arturo Pardavila III from Hoboken, NJ, USA / Wikimedia Commons (CC BY 2.0)",
+     "licence": "CC BY 2.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0",
+     "used_at": "2026-12-11",
+     "motif": "CC Sabathia",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4603
+    },
+    {
+     "id": "wm-4f79da9e240a",
+     "provider": "wikimedia",
+     "title": "CC Sabathia pitching against Rays 9-8-16 (4).jpeg",
+     "page": "https://commons.wikimedia.org/wiki/File:CC_Sabathia_pitching_against_Rays_9-8-16_(4).jpeg",
+     "creator": "Arturo Pardavila III from Hoboken, NJ, USA / Wikimedia Commons (CC BY 2.0)",
+     "licence": "CC BY 2.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0",
+     "used_at": "2026-12-11",
+     "motif": "CC Sabathia",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2521
+    },
+    {
+     "id": "pt-3cb94323-b445-4c6b-afc2-96d2a4ec720a",
+     "provider": "peertube",
+     "title": "i LOVE marble jerseys in FOOTBALL!",
+     "page": "https://diode.zone/videos/watch/3cb94323-b445-4c6b-afc2-96d2a4ec720a",
+     "creator": "christian (diode.zone)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-11",
+     "motif": "football",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4099
+    },
+    {
+     "id": "pxb-351845",
+     "provider": "pixabay",
+     "title": "drone, rohingya, football, refugee, camp, tournament, aerial, match, players, field, dusty, community, cox's, bazar, event",
+     "page": "https://pixabay.com/videos/id-351845/",
+     "creator": "rcp24",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "baseball tournament",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3515
+    },
+    {
+     "id": "pxb-32934",
+     "provider": "pixabay",
+     "title": "running, jogging, woman, runner, forest, forest-trail, trail, exercise, fitness, outdoor, athlete, sportswear, rear-view, greenery, nature, health, training, active-lifestyle, female, summer, tree",
+     "page": "https://pixabay.com/videos/id-32934/",
+     "creator": "Stuck1",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "woman running track",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3324
+    }
+   ]
   }
  ]
 }
