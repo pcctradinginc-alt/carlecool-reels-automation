@@ -295,6 +295,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         available = len(base) + len(reserved) + 1
         if cut_density < 1.0:
             available = int(available * 1.5)  # trend B: glimpses may revisit a clip (other moment)
+        if action_mode():
+            # Owner, 11 Dec: a wild sports Reel keeps its fast cuts with few clips; a clip
+            # returns with another (its most moving, not yet shown) stretch — look.most_active
+            available = int(available * 2.5)
         if len(intervals) > available:
             bars = sorted(float(d) for d in (getattr(features, "downbeats", ()) or ()))
             bar_len = (sorted(b - a for a, b in zip(bars, bars[1:]))[(len(bars) - 2) // 2]
