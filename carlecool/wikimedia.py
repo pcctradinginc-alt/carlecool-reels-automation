@@ -363,7 +363,8 @@ def search_files(query: str, *, session=None, limit: int = 30, pause: float = 1.
 
 
 def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bool = False,
-                run_key: str = "", max_clips: int = 3, attempts: int = 6, session=None) -> list[Video]:
+                run_key: str = "", max_clips: int = 3, attempts: int = 6, session=None,
+                people: bool = False) -> list[Video]:
     """Checked Commons video segments for a theme's words; never raises."""
     if not enabled() or max_clips <= 0:
         return []
@@ -381,7 +382,9 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
             print(f"Wikimedia search unavailable: {type(exc).__name__}")
             break
         positive = (f"a photo of {word}", f"a photo of {word} {mood[0]}")
-        negative = NEGATIVE + ("a crowd at a public event", "a title card with text",
+        base = tuple(n for n in NEGATIVE if not people or n not in (  # icons: B&W and portraits are the look
+            "a portrait of a person looking at the camera", "a black and white photo"))
+        negative = base + ("a crowd at a public event", "a title card with text",
                                # 28 Nov e2e test: a NASA night-lights world map passed as "city lights"
                                "a world map or a satellite image", "an infographic or a chart with labels",
                                "shaky amateur phone footage")

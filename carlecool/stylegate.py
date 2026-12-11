@@ -213,8 +213,19 @@ def is_skate(title: str) -> bool:
 PEOPLE_ALL = False
 
 
+# Owner, 11 Dec ("ja"): the male style icons of data/style-icons.json may be the main
+# subject in their themes — only when the clip's title names them.
+MALE_ICONS = ("john f kennedy jr", "jfk jr", "kurt cobain", "river phoenix", "tupac", "noel gallagher",
+              "calvin klein", "ralph lauren", "kelly slater", "rob machado")
+
+
+def is_male_icon(title: str) -> bool:
+    t = " " + " ".join("".join(c if c.isalnum() else " " for c in (title or "").lower()).split()) + " "
+    return any(f" {n} " in t for n in MALE_ICONS)
+
+
 def men_allowed(title: str = "") -> bool:
-    return PEOPLE_ALL or is_skate(title)
+    return PEOPLE_ALL or is_skate(title) or is_male_icon(title)
 
 
 # Owner, 4 Dec: "bevorzugt Frauen, außer bei besonderen Feel-good-Momenten". Men, couples and
