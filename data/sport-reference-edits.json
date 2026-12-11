@@ -88,5 +88,26 @@
       "reaction",
       "hard_cuts"
     ]
+  },
+  {
+    "id": "f1-archive-senna",
+    "recording": "ScreenRecording_12-11-2026 19(1).mov",
+    "visual": "Late-analog-era Formula 1 portrait built around Senna: close profile and visor contrast with neutral trackside pan, a head-on pack, overhead side-by-side cars and wet asphalt. Preserve the soft, muted broadcast texture. Show the approach and exit of the maneuver, then cut to an intimate portrait. Footage spans multiple archive moments.",
+    "checks": [
+      "establishing",
+      "action_payoff",
+      "hard_cuts"
+    ]
+  },
+  {
+    "id": "f1-archive-schumacher",
+    "recording": "ScreenRecording_12-11-2026 20(1).mov",
+    "visual": "Schumacher-era TV archive: compression-heavy field coverage, cockpit or onboard wheel, and pit crew reaction. Open the spatial context with a long-lens pack, change to onboard during the buildup, keep the move legible, and let the crew reaction end the sequence. Keep the 4:3 broadcast framing and warm analog colors where practical. The recording includes multiple races.",
+    "checks": [
+      "establishing",
+      "action_payoff",
+      "reaction",
+      "hard_cuts"
+    ]
   }
 ]
