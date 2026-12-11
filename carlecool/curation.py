@@ -211,7 +211,7 @@ def score_thumbnails(cover: Path | None, thumbs: list[Path | None], queries: lis
 
 def _motorsport_focus() -> bool:
     from . import themes
-    return bool(themes.focus()) and themes.legend_sport(themes.focus()) == "motorsport"
+    return bool(themes.focus()) and themes.focus_plan()[0] == "motorsport"
 
 
 def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, *,

@@ -672,7 +672,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                 run_key=edition, max_clips=3)
     # owner, 11 Dec: 90s sports legends — only freely licensed Commons videos (licence check
     # unchanged); the strict archive scene check still applies.
-    if _people_gate.PEOPLE_ALL and theme and not classic_pipeline():
+    if (_people_gate.PEOPLE_ALL or themes.focus()) and theme and not classic_pipeline():
         from .wikimedia import fetch_theme
         legend = themes.legend_words(edition, 3)
         print("Sports legends searched on Wikimedia Commons:", legend)

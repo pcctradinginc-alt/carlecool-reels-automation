@@ -227,7 +227,14 @@ def is_male_icon(title: str) -> bool:
 
 
 def men_allowed(title: str = "") -> bool:
-    return PEOPLE_ALL or is_skate(title) or is_male_icon(title)
+    if PEOPLE_ALL or is_skate(title) or is_male_icon(title):
+        return True
+    try:  # sports legends (e.g. the skate legends of a focus Reel) by name
+        from .themes import legend_names
+        t = " " + " ".join("".join(c if c.isalnum() else " " for c in (title or "").lower()).split()) + " "
+        return any(f" {n} " in t for n in legend_names())
+    except Exception:
+        return False
 
 
 # Owner, 4 Dec: "bevorzugt Frauen, außer bei besonderen Feel-good-Momenten". Men, couples and

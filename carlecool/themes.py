@@ -373,7 +373,7 @@ def sports_words(rot_key: str, run_key: str, lanes: int, theme: str = "sportsday
     from . import search_rotation as _rotation
     stock = _sport_stock(rot_key.split("/")[0], theme)
     out: list[str] = []
-    sport = legend_sport(focus()) if focus() else None
+    sport = focus_plan(run_key)[0] if focus() else None
     if sport:  # focus Reel: the focus sport's own terms make up the search (owner, 11 Dec)
         mine = list((SPORTS_SEARCH.get("focus_terms") or {}).get(sport) or [])
         pools = sports_pools(theme)
@@ -480,6 +480,37 @@ def focus() -> str:
     return os.getenv("CARLECOOL_FOCUS", "").strip()
 
 
+# focus word → (search family in SPORTS, legends group)
+FOCUS_ALIASES = {"baseball": ("baseball", "baseball"), "running": ("running", "track"),
+                 "jogging": ("running", "track"), "track": ("running", "track"), "sprint": ("running", "track"),
+                 "skate": (None, "skateboarding"), "skateboard": (None, "skateboarding"),
+                 "formula": ("motorsport", "motorsport"), "motorsport": ("motorsport", "motorsport"),
+                 "racing": ("motorsport", "motorsport"), "basketball": ("basketball", "basketball"),
+                 "tennis": ("racket", "tennis"), "boxing": ("boxing", "boxing"), "soccer": ("soccer", "soccer"),
+                 "golf": ("golf", "golf"), "surf": (None, "surfing")}
+
+
+def focus_plan(run_key: str = "") -> tuple[str | None, list[str]]:
+    """(search family, people) of a focus Reel: a person ("Ayrton Senna") or a sport
+    ("baseball mix", "running jogging track", "skate legends")."""
+    import hashlib
+    f = focus().lower()
+    if not f:
+        return None, []
+    person = legend_sport(f)
+    if person:
+        family = next((fam for fam, grp in FOCUS_ALIASES.values() if grp == person and fam), None)
+        return family, [focus()]
+    for word, (family, group) in FOCUS_ALIASES.items():
+        if word in f:
+            names = list(legends().get(group) or [])
+            if names:
+                k = int(hashlib.sha256(f"{run_key}|{f}".encode()).hexdigest(), 16) % len(names)
+                names = (names[k:] + names[:k])[:3]
+            return family, names
+    return None, [focus()]
+
+
 def legend_sport(name: str) -> str | None:
     n = name.lower()
     return next((s for s, names in legends().items() if any(n == x.lower() for x in names)), None)
@@ -489,7 +520,7 @@ def legend_words(run_key: str, n: int = 2) -> list[str]:
     """n legends for this run, rotating by run key (different sports); a focus person first."""
     import hashlib
     if focus():
-        return [focus()]
+        return focus_plan(run_key)[1]
     pairs = [(s, name) for s, names in sorted(legends().items()) for name in names]
     if not pairs:
         return []
