@@ -4482,6 +4482,32 @@
       "hook_line": "one loop, all summer",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T14:43:45+00:00",
+      "kind": "daily",
+      "run_id": 48792030156,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-8294",
+        "pxb-203720",
+        "pxb-190005",
+        "wm-10ebcc52241c",
+        "pxb-135156",
+        "pxb-351849",
+        "pxb-351851",
+        "wm-6c29d079625f",
+        "pxb-20101"
+      ],
+      "sha256": "e41242e5b616e4abc1c043bce61560c05bd79cff04b75b7a4659cc691c3879ec",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "emotion",
+      "hook_line": "the tape remembers everything",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
