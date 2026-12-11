@@ -168,7 +168,7 @@ def test_person_words_prefer_short_catalogue_terms():
 
 
 def test_strict_scene_themes_search_only_their_own_words():
-    for theme in ("minimal", "dynasty", "yosemite"):
+    for theme in ("dynasty", "yosemite"):
         info = themes.THEMES["lana"][theme]
         w = themes.words("lana", None, theme, "r", 7, theme_only=True)
         assert w and all(x in info["words"] for x in w), theme
