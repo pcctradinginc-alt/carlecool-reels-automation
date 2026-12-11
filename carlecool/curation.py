@@ -209,6 +209,11 @@ def score_thumbnails(cover: Path | None, thumbs: list[Path | None], queries: lis
     return out
 
 
+def _motorsport_focus() -> bool:
+    from . import themes
+    return bool(themes.focus()) and themes.legend_sport(themes.focus()) == "motorsport"
+
+
 def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, *,
                     keep: int = 7, session=None, world: str | None = None,
                     style_fit: dict | None = None, ref_world: str | None = None,
@@ -262,7 +267,9 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
                 continue
             if (stylegate.rejected(verdict)
                     and not (verdict[1] in stylegate.MALE_PROMPTS and stylegate.men_allowed(remote[i].title))
-                    and not (verdict[1] in stylegate.PEOPLE_PROMPTS and stylegate.is_feel_good(remote[i].title))):
+                    and not (verdict[1] in stylegate.PEOPLE_PROMPTS and stylegate.is_feel_good(remote[i].title))
+                    # focus Reel on a racing driver: race cars are the point (owner, 11 Dec)
+                    and not ("car" in verdict[1] and _motorsport_focus())):
                 print(f"Clip rejected (looks like {verdict[1]}): {remote[i].id} '{remote[i].title[:50]}'")
                 _funnel.note(remote[i], "content_excluded")
                 if thumbs[i] is not None:

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 # words: Coverr search words (≤ 2 words each, Coverr matches every word)
@@ -372,6 +373,12 @@ def sports_words(rot_key: str, run_key: str, lanes: int, theme: str = "sportsday
     from . import search_rotation as _rotation
     stock = _sport_stock(rot_key.split("/")[0], theme)
     out: list[str] = []
+    sport = legend_sport(focus()) if focus() else None
+    if sport:  # focus Reel: the focus sport's own terms make up the search (owner, 11 Dec)
+        mine = list((SPORTS_SEARCH.get("focus_terms") or {}).get(sport) or [])
+        pools = sports_pools(theme)
+        mine += [w for d in pools.values() for w in d if sport_of(f" {w} ") == sport and w not in mine]
+        return mine[:lanes]
     for d, n in _shares(lanes, theme).items():
         pool = sports_pools(theme).get(d) or []
         if not pool:
@@ -384,6 +391,9 @@ def sports_words(rot_key: str, run_key: str, lanes: int, theme: str = "sportsday
 
 # Owner, 10 Dec (#271: three boxing searches, no tennis/baseball): one search per sport.
 SPORTS = {
+    "motorsport": ("motorsport", "motor racing", "race car", "racing car", "grand prix", "formula racing",
+                   "pit stop", "race track", "racetrack", "racing circuit", "checkered flag", "karting", "go kart",
+                   "racing driver", "racing helmet"),
     "boxing": ("box", "boxer", "punch", "sparring", "ring", "heavyweight", "jab", "glove", "heavy bag", "speed bag",
                "wrapping hands", "hand wraps", "kickbox", "muay thai", "martial", "wrestl", "judo", "karate",
                "taekwondo", "jiu jitsu", "mma"),
@@ -466,9 +476,20 @@ def legend_names() -> list[str]:
     return out
 
 
+def focus() -> str:
+    return os.getenv("CARLECOOL_FOCUS", "").strip()
+
+
+def legend_sport(name: str) -> str | None:
+    n = name.lower()
+    return next((s for s, names in legends().items() if any(n == x.lower() for x in names)), None)
+
+
 def legend_words(run_key: str, n: int = 2) -> list[str]:
-    """n legends for this run, rotating by run key (different sports)."""
+    """n legends for this run, rotating by run key (different sports); a focus person first."""
     import hashlib
+    if focus():
+        return [focus()]
     pairs = [(s, name) for s, names in sorted(legends().items()) for name in names]
     if not pairs:
         return []

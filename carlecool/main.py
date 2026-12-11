@@ -1457,6 +1457,14 @@ def main():
     parser = argparse.ArgumentParser(description="CarleCool video pipeline")
     parser.add_argument("--mode", choices=["preview", "publish"], default="preview")
     args = parser.parse_args()
+    # owner, 11 Dec ("ein Formel 1 Ayrton Senna Video"): theme input "sportsday:Ayrton Senna"
+    # = theme + focus person (a legend / style icon); the workflow has no free input left
+    raw_theme = os.getenv("CARLECOOL_THEME", "")
+    if ":" in raw_theme:
+        t, focus = raw_theme.split(":", 1)
+        os.environ["CARLECOOL_THEME"] = t.strip()
+        os.environ["CARLECOOL_FOCUS"] = focus.strip()
+        print(f"Focus of this Reel: {focus.strip()} (theme {t.strip()})")
     try:
         try:
             process(publish=args.mode == "publish")
