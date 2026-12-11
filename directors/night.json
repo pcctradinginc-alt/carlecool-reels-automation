@@ -81,6 +81,7 @@
         "dissolve": 0.25
       },
       "grade": [
+        "colorbalance=gs=0.02:bs=0.02:rh=0.03",
         "eq=saturation=0.88"
       ]
     },

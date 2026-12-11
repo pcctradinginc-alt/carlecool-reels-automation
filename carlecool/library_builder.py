@@ -42,8 +42,13 @@ def pick_target(library_data: dict, now: datetime | None = None) -> tuple[str, s
     # not catalogue entries — and fill the theme that lacks it most
     from . import library
     theme_names = [t for t, i in themes.THEMES.get(director, {}).items() if i.get("rotation") != "off"]
-    usable = {t: library.theme_stock(library_data, director, t)["usable"] for t in theme_names}
-    theme = min(theme_names, key=lambda t: (usable[t], theme_names.index(t))) if theme_names else None
+    stock = {t: library.theme_stock(library_data, director, t) for t in theme_names}
+    table = themes.THEMES.get(director, {})
+    # owner, 11 Dec ("Bestand für Ranch ausbauen"): a theme marked build_focus is filled first
+    # until its stock is ready; then the fewest-usable rule applies again
+    def focus(t):
+        return 0 if table[t].get("build_focus") and not stock[t]["ready"] else 1
+    theme = min(theme_names, key=lambda t: (focus(t), stock[t]["usable"], theme_names.index(t))) if theme_names else None
     return director, theme
 
 
@@ -102,6 +107,8 @@ def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None 
         return report
     finally:
         directors.use(None)  # the director in use is process state: never leak it
+        from . import themes
+        themes.use_world(None, None, None, None)
 
 
 REFETCH_TIME_S = 8 * 60
@@ -133,6 +140,9 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     directors.use(director)
     d = directors.get(director) or {}
     world, variant = d.get("world"), d.get("variant")
+    # owner, 11 Dec: a Reel uses one world, so the library fills a world with its own motifs
+    # (the ranch with ranch words — not the Yosemite fishing or desert words merged into it)
+    themes.use_world(world, variant, theme, theme)
     info = themes.get(world, variant, theme) or {}
     base_words = list(info.get("words") or [])
     sports = info.get("people") == "all"

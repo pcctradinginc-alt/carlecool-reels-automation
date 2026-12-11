@@ -207,10 +207,16 @@
       "editorial_reference": "docs/coastal-reference-18.md",
       "look": {
         "bw_share": 0,
-        "light_leaks": false,
-        "dissolve": 0.3
+        "light_leaks": true,
+        "dissolve": 0.3,
+        "leak_every": 99,
+        "dissolve_below": 0.5,
+        "film_gate_share": 0.6,
+        "grain_boost": 1
       },
       "grade": [
+        "colorbalance=rh=0.04:gh=0.01:bh=-0.02:rm=0.01:gm=-0.02",
+        "curves=all='0/0.02 0.5/0.51 1/0.95'",
         "eq=saturation=0.92:contrast=0.97"
       ]
     },
@@ -513,7 +519,7 @@
         "roadtrip",
         "yosemite"
       ],
-      "reference": "Owner, 6 Dec: today's ranch life (horse work, pasture fences, pickups, rodeo nights), the TV series Yellowstone only as a reference for places and work — never searched by its title. Women only (cowgirls, riders, ranch women).",
+      "reference": "Owner, 6 Dec: today's ranch life (horse work, pasture fences, pickups, rodeo nights), the TV series Yellowstone only as a reference for places and work — never searched by its title. Owner, 11 Dec: build the stock in the Yellowstone series look (docs/ranch-outdoors-editorial-reference.md, modern mountain ranch) — Montana/Wyoming valleys under a pale sky, evergreen forest, rock and mist, cattle drives, river crossings, log lodges, side-lit timber interiors with warm lamps; no snow (global block). Women only (cowgirls, riders, ranch women).",
       "search_mix": false,
       "prelinger": false,
       "archive": 0,
@@ -527,6 +533,32 @@
         "car"
       ],
       "words": [
+        "cowgirl on horseback watching cattle herd in mountain valley",
+        "cattle drive across wide valley below mountains",
+        "women riding horses across river below mountains",
+        "woman in felt cowboy hat on ridge overlooking valley",
+        "big sky over open montana rangeland",
+        "fog rolling over ranch valley at dawn",
+        "log ranch lodge with stone chimney",
+        "wild horses running across montana plains",
+        "elk herd in misty meadow at dawn",
+        "storm clouds over wyoming ranch land",
+        "cowgirl riding through dark pine forest",
+        "mist drifting through evergreen forest above ranch",
+        "cowgirl riding rocky mountain trail under overcast sky",
+        "woman in long canvas duster walking to barn",
+        "frost on wooden ranch fence at sunrise",
+        "cowgirl warming hands by campfire at cattle camp",
+        "horses grazing below rocky mountain peaks",
+        "woman in shearling jacket leaning on corral fence",
+        "pickup on ranch road below mountain range",
+        "boots on wet ground beside corral gate",
+        "hands on leather tack in dim barn",
+        "warm lamp light in timber ranch house at dusk",
+        "woman waiting at ranch house window in side light",
+        "weathered log barn in mountain meadow",
+        "cowgirl riding beside river at sunrise",
+        "lone cowgirl silhouette on hilltop at dusk",
         "woman opening pasture gate on overcast mountain ranch",
         "ranch woman by side-lit window in timber ranch house",
         "cowgirl leading a horse past a foggy evergreen treeline",
@@ -579,7 +611,7 @@
         "side by side driving across ranch pasture",
         "pickup crossing cattle guard at dusk",
         "ranch dog riding in pickup bed",
-        "woman filling trough from water tank",
+        "woman filling horse trough with water hose",
         "hands latching aluminum horse trailer",
         "woman checking water trough in dry pasture",
         "cowgirl unloading tack from pickup",
@@ -617,7 +649,8 @@
         "bw_share": 0,
         "dissolve": 0,
         "step_print": false,
-        "film_gate_share": 0
+        "film_gate_share": 0,
+        "dissolve_below": 0
       },
       "lines": [
         "pov: up before the horses",
@@ -648,8 +681,11 @@
       "lineup": "Owner, 11 Dec: two style profiles (LANA, NIGHT), four themes (Coastal, Sport, Urban, Ranch & Outdoors); every Reel uses one world of its theme.",
       "editorial_reference": "docs/ranch-outdoors-editorial-reference.md",
       "grade": [
+        "colorbalance=rs=-0.02:gs=0.01:bs=0.03:rh=0.03:gh=0.01:bh=-0.03",
+        "curves=all='0/0.03 0.5/0.5 1/0.96'",
         "eq=saturation=0.84:contrast=1.03"
-      ]
+      ],
+      "build_focus": true
     },
     "cowgirl": {
       "rotation": "when_ready",
@@ -744,7 +780,7 @@
         "old pickup crossing cattle guard",
         "wind lifting red bandana on horseback",
         "rain on pickup windshield at rural gas station",
-        "white tank top and denim beside horse stall",
+        "white cotton top and denim beside horse stall",
         "screen door swinging shut on ranch porch",
         "dust trail behind pickup on gravel road",
         "horse ears against mountain horizon",
@@ -801,10 +837,15 @@
       "editorial_reference": "docs/ranch-outdoors-editorial-reference.md",
       "look": {
         "bw_share": 0,
-        "light_leaks": false,
-        "dissolve": 0.35
+        "light_leaks": true,
+        "dissolve": 0.35,
+        "leak_every": 5,
+        "dissolve_below": 0.3,
+        "grain_boost": 1
       },
       "grade": [
+        "colorbalance=rh=0.03:gh=0.01:bh=-0.03:gm=0.01",
+        "curves=all='0/0.02 0.5/0.5 1/0.94'",
         "eq=saturation=0.92:contrast=0.96"
       ]
     },
@@ -935,9 +976,17 @@
       "look": {
         "bw_share": 0,
         "light_leaks": false,
-        "dissolve": 0.35
+        "dissolve": 0.35,
+        "dissolve_below": 0.4,
+        "film_gate_share": 0,
+        "home_movie_flicker": false,
+        "gate_weave": false,
+        "chroma_shift": 0,
+        "grain_boost": 1
       },
       "grade": [
+        "colorbalance=rs=-0.03:gs=0.01:bs=0.03:rm=-0.02:bm=0.02",
+        "curves=all='0/0.045 0.5/0.52 1/0.96'",
         "eq=saturation=0.88:contrast=0.96"
       ]
     },
