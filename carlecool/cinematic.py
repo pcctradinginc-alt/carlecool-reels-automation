@@ -225,6 +225,8 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
             units = max(1.0, units / 2)  # never longer than ~3 s per shot
         if units < 1 and units * unit < (0.4 if action else 0.9):
             units = 1.0  # sub-unit cuts only where they stay readable
+        if action and units > 1:
+            units = 1.0  # wild sports song: at least one cut per bar, also in the intro
         step = units * unit
         target = t + step
         pool = (beats if action and step < unit / 2 - 1e-6 else half) if step < unit else grid
@@ -238,6 +240,9 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
             nxt = crossing[0]
         if nxt - t < min_shot - 1e-6:
             nxt = min((g for g in grid if g - t >= min_shot - 1e-6), default=duration)
+        if action and nxt - t > 1.5 * unit and nxt < duration - 1e-3:
+            # beat tracking hole: never hold one picture over two bars in action mode
+            nxt = min(nxt, min((b for b in beats if b >= t + unit - 0.1), default=t + unit))
         t = nxt
     frame = 1.0 / FPS
     kick_list = sorted(float(k) for k in kicks if 0 < k < duration)
