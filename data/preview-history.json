@@ -4419,6 +4419,38 @@
       "hook_line": "dust on the record, gold in the groove",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T12:59:21+00:00",
+      "kind": "revision",
+      "run_id": 48779191036,
+      "track_id": "2437525050",
+      "video_ids": [
+        "pxb-181003",
+        "pxb-58985",
+        "pxb-178531",
+        "pxb-82636",
+        "pxb-10809",
+        "pxb-265316",
+        "pxb-120461",
+        "pxb-115663",
+        "pxb-32936",
+        "pxb-182281",
+        "pxb-189733",
+        "pxb-782",
+        "pxb-303985",
+        "pxb-190007",
+        "pxb-203717"
+      ],
+      "sha256": "685beb41d4577fa4f00118e43292328438e3ad6b5bc8817e169976a57f424392",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "music",
+      "hook_line": "one loop, all summer",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
