@@ -8,6 +8,10 @@ def test_target_alternates_directors_and_picks_the_least_covered_theme(monkeypat
     monkeypatch.delenv("CARLECOOL_DIRECTORS", raising=False)
     from carlecool import library
     monkeypatch.setattr(library, "CACHE", tmp_path)
+    for table in themes.THEMES.values():  # the fewest-usable rule alone (build_focus has its own test)
+        for name, info in table.items():
+            if info.get("build_focus"):
+                monkeypatch.setitem(table, name, {k: v for k, v in info.items() if k != "build_focus"})
     day = datetime(2026, 11, 28, 1, tzinfo=timezone.utc)
     night = datetime(2026, 11, 28, 23, tzinfo=timezone.utc)
     d1, _ = library_builder.pick_target({"clips": {}}, day)
@@ -79,3 +83,43 @@ def test_library_gate_is_stricter_than_the_reel_gate():
     assert library_builder.MIN_REF >= 0.30
     assert "strict" in inspect.signature(curation.rank_candidates).parameters
     assert "strict=True" in inspect.getsource(library_builder._build)
+
+
+def test_ranch_is_built_first_until_its_stock_is_ready(monkeypatch, tmp_path):
+    """Owner, 11 Dec: "Bestand für Ranch ausbauen" — the ranch jumps the queue until ready."""
+    monkeypatch.delenv("CARLECOOL_LIBRARY_TARGET", raising=False)
+    monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana")
+    from carlecool import library
+    monkeypatch.setattr(library, "CACHE", tmp_path)
+    assert themes.THEMES["lana"]["ranch"].get("build_focus") is True
+    assert library_builder.pick_target({"clips": {}}) == ("lana", "ranch")
+    monkeypatch.setattr(library, "theme_stock", lambda data, d, t: {
+        "usable": 30 if t == "ranch" else 0, "ready": t == "ranch"})
+    assert library_builder.pick_target({"clips": {}})[1] != "ranch"
+
+
+def test_the_library_fills_the_ranch_with_its_own_words_only():
+    """One world per Reel: the ranch build must not search Yosemite fishing or desert words."""
+    merged = themes.get("lana", None, "ranch")["words"]
+    assert "fly fishing" in merged
+    themes.use_world("lana", None, "ranch", "ranch")
+    try:
+        own = themes.get("lana", None, "ranch")["words"]
+    finally:
+        themes.use_world(None, None, None, None)
+    assert "fly fishing" not in own and "desert highway" not in own
+    assert "cattle drive across wide valley below mountains" in own
+
+
+def test_yellowstone_look_words_pass_the_gates_and_never_name_the_series():
+    from types import SimpleNamespace
+    from carlecool import stylegate
+    info = themes.THEMES["lana"]["ranch"]
+    own = themes.OWN["lana"]["ranch"]["words"]
+    assert "Yellowstone" in info["reference"]
+    for w in own + themes.THEMES["lana"]["cowgirl"]["words"]:  # 11 Dec: "water tank" hit "tank"
+        assert "yellowstone" not in w.lower()
+        assert not stylegate.blocked_words(SimpleNamespace(id="t", title=w, tags=[])), w
+    for w in ("big sky over open montana rangeland", "mist drifting through evergreen forest above ranch",
+              "log ranch lodge with stone chimney"):
+        assert w in own
