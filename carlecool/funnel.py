@@ -73,8 +73,8 @@ def load() -> dict:
 
 
 def save(kind: str = "reel") -> None:
-    """Append this run (idempotent per run id)."""
-    if not _COUNTS:
+    """Append this run (idempotent per run id); only in the workflow (never from tests)."""
+    if not _COUNTS or (os.getenv("GITHUB_ACTIONS") != "true" and not META.get("force")):
         return
     data = load()
     run = os.getenv("GITHUB_RUN_ID") or "local"

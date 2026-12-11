@@ -5,6 +5,7 @@ from carlecool import funnel, library, video
 def test_funnel_counts_and_save(tmp_path, monkeypatch):
     monkeypatch.setattr(funnel, "PATH", tmp_path / "f.json")
     funnel.reset()
+    funnel.META["force"] = True
     funnel.note("pixabay", "raw_hits", 50)
     funnel.note(video.Video("pl-x", "prelinger"), "used")
     funnel.note("pxb-1", "content_excluded")      # id → source
