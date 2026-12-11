@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'Optional director/theme, e.g. lana/club; "persons" = person archive films (Kennedy, Grace Kelly, royals …); "imports" = films attached to the release archive-imports (JFK Library downloads, data/archive-imports.json); empty = least covered theme'
+        description: 'Optional director/theme, e.g. lana/club; "archive" = archive library (Prelinger multi-scene, Commons, PeerTube, Europeana, NARA); "persons" = person archive films (Kennedy, Grace Kelly, royals …); "imports" = films attached to the release archive-imports (JFK Library downloads, data/archive-imports.json); empty = least covered theme'
         type: string
         default: ''
 concurrency:
@@ -30,7 +30,8 @@ jobs:
     env:
       CARLECOOL_SEMANTIC: 'on'
       CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS || '' }}
-      CARLECOOL_LIBRARY_TARGET: ${{ inputs.target || '' }}
+      # owner, 11 Dec: the 07:11 build is the archive library builder (all archive sources)
+      CARLECOOL_LIBRARY_TARGET: ${{ inputs.target || (github.event.schedule == '11 7 * * *' && 'archive') || '' }}
       CARLECOOL_SEARCH_ROTATION: 'on'
     steps:
       - uses: actions/checkout@v4

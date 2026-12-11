@@ -76,8 +76,11 @@ def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None 
     from . import directors
     try:
         target = os.getenv("CARLECOOL_LIBRARY_TARGET", "").strip().lower()
+        _refetch()
         if target == "persons":
             return build_persons(out_dir=out_dir)
+        if target == "archive":  # owner, 11 Dec: archive library builder
+            return build_archive(out_dir=out_dir)
         if target == "imports":  # owner's JFK Library downloads (imports.py)
             from .imports import build_imports
             return build_imports(out_dir=out_dir)
@@ -91,6 +94,23 @@ def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None 
         return report
     finally:
         directors.use(None)  # the director in use is process state: never leak it
+
+
+REFETCH_TIME_S = 8 * 60
+
+
+def _refetch() -> None:
+    """Owner, 11 Dec: lost library files are fetched again before every build."""
+    import time
+    from . import library
+    try:
+        data = library.load()
+        from .semantic import load_clip, semantic_enabled
+        library.refetch_missing(data, limit=12, deadline=time.monotonic() + REFETCH_TIME_S,
+                                clip=load_clip() if semantic_enabled() else None)
+        library.save(data)
+    except Exception as exc:
+        print("Library refetch failed:", type(exc).__name__, exc)
 
 
 def _build(*, out_dir: Path, now: datetime | None) -> dict:
@@ -562,12 +582,136 @@ def build_reunion(*, out_dir: Path) -> dict:
 
 
 def main() -> int:
+    import atexit
+    from . import funnel
+    funnel.META["theme"] = os.getenv("CARLECOOL_LIBRARY_TARGET") or "library"
+    atexit.register(lambda: funnel.save("library"))
     try:
         build()
     except Exception as exc:  # bookkeeping job: never fail loudly
         print("Library build failed:", type(exc).__name__, exc)
         return 1
     return 0
+
+
+
+# ---------------------------------------------------------------- archive library (owner, 11 Dec)
+# Archive search, cutting and checking cost a Reel run a lot of time; this pass does it between
+# the Reels, for every archive source as a regular source (Prelinger with several scenes per
+# film, Wikimedia Commons incl. style icons / sports legends, PeerTube, Europeana, NARA).
+ARCHIVE_TIME_S = 26 * 60
+ARCHIVE_THEMES_PER_RUN = 3
+ARCHIVE_PER_THEME = 6
+ARCHIVE_SCENES = 3
+
+
+def archive_targets(data: dict) -> list[tuple[str, str]]:
+    """(director, theme) pairs with the fewest usable archive clips first."""
+    from . import directors, library, themes
+    have = Counter()
+    for cid, e in (data.get("clips") or {}).items():
+        if e.get("source") in library.ARCHIVE_SOURCES and library.file_for(cid).is_file():
+            have[(e.get("director"), e.get("theme"))] += 1
+    pairs = [(d, t) for d in (directors.active() or ["lana"]) for t, i in themes.THEMES.get(d, {}).items()
+             if i.get("rotation") != "off"]
+    run = os.getenv("GITHUB_RUN_ID", "lb")
+    return sorted(pairs, key=lambda p: (have[p], _rotated([f"{p[0]}/{p[1]}"], run)))
+
+
+def build_archive(*, out_dir: Path, clock=None) -> dict:
+    import time
+    from . import directors, funnel, library, nara, shot_analysis, stylegate, themes, wikimedia
+    from . import search_terms as _terms
+    from .archives import fetch_archival
+    from .europeana import fetch_europeana
+    from .licences import proof
+    from .peertube import fetch_peertube
+    from .semantic import load_clip, semantic_enabled
+    clock = clock or time.monotonic
+    started = clock()
+    run_key = os.getenv("GITHUB_RUN_ID", "lb")
+    data = library.load()
+    known = set((data.get("clips") or {}).keys())
+    clip = load_clip() if semantic_enabled() else None
+    report = {"target": "archive", "added": 0, "themes": {}, "nara_calls": 0}
+    for director, theme in archive_targets(data)[:ARCHIVE_THEMES_PER_RUN]:
+        if clock() - started > ARCHIVE_TIME_S:
+            print("Archive library: time budget used — the next run continues")
+            break
+        directors.use(director)
+        d = directors.get(director) or {}
+        variant = "night" if director == "night" else None
+        info = themes.get(director, variant, theme) or themes.THEMES.get(director, {}).get(theme) or {}
+        sports = info.get("people") == "all"
+        stylegate.PEOPLE_ALL = sports
+        words = list(dict.fromkeys(list(info.get("archive_words") or []) + list(info.get("words") or [])))
+        extra = themes.legend_words(run_key, 3) if sports else themes.icon_words(theme, run_key, 2)
+        refs = stylegate.load_neighbors(info.get("references") or d.get("references") or director) if clip else None
+        work = out_dir / f"archive_{director}_{theme}"
+        print(f"Archive library: {director}/{theme} — words {words[:6]}, people {extra}")
+        found = []
+        try:
+            found += fetch_archival("lana", known, work / "prelinger", run_key=run_key, max_clips=ARCHIVE_PER_THEME,
+                                    attempts=10, scenes=ARCHIVE_SCENES,
+                                    titles=_terms.source_queries(info, "prelinger_titles", run_key,
+                                                                 info.get("prelinger_titles", ())),
+                                    positive=info.get("archive_prompts") or (),
+                                    negative=info.get("scene_reject", ()), years=info.get("years") or ())
+            if extra:
+                found += wikimedia.fetch_theme(extra, known, work / "wm_people", night=director == "night",
+                                               run_key=run_key, max_clips=2, people=True)
+            found += wikimedia.fetch_theme(_terms.source_queries(info, "wikimedia", run_key, words) or words,
+                                           known, work / "wm", night=director == "night", run_key=run_key, max_clips=3)
+            found += fetch_peertube(_terms.source_queries(info, "peertube", run_key, words) or words, known,
+                                    work / "pt", world=director, run_key=run_key, max_clips=2)
+            found += fetch_europeana(words, known, work / "eu", run_key=run_key, max_clips=2,
+                                     allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"),
+                                     years=info.get("years") or ())
+            if nara.api_key():
+                clips, calls = nara.fetch_nara(director, known, work / "nara", run_key=run_key, max_clips=2,
+                                               queries=words[:2], positive=info.get("archive_prompts"),
+                                               allow=info.get("archive_allow"), years=info.get("years") or ())
+                report["nara_calls"] += calls
+                found += clips
+        except Exception as exc:  # one source never stops the pass
+            print("Archive library: source failed:", type(exc).__name__, exc)
+        added, tried = 0, set()
+        for v in found:
+            if added >= ARCHIVE_PER_THEME or v.id in known or v.id in tried:
+                continue
+            tried.add(v.id)
+            if sports and not themes.sports_title_ok(v.title, v.query or ""):
+                funnel.note(v, "scene_failed")
+                continue
+            try:
+                dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
+                evidence = proof(v)
+                if not evidence["page"] or evidence["licence"] == "unknown":
+                    funnel.note(v, "licence_excluded")
+                    continue
+                if stylegate.blocked_words(v):
+                    funnel.note(v, "content_excluded")
+                    continue
+                if (float(dna.get("quality") or 0) < MIN_QUALITY or dna.get("ref_score") is None
+                        or float(dna["ref_score"]) < MIN_REF):
+                    funnel.note(v, "quality_failed")
+                    print(f"Archive library: skipped {v.id} (quality {dna.get('quality')}, ref {dna.get('ref_score')})")
+                    continue
+                if library.add(data, v, Path(v.path), dna, director=director, theme=theme, run_id=run_key):
+                    known.add(v.id)
+                    added += 1
+                    print(f"Archive library: + {v.id} '{(v.title or '')[:60]}' ({v.source})")
+            except Exception as exc:
+                funnel.note(v, "download_errors")
+                print(f"Archive library: {v.id} unavailable: {type(exc).__name__}")
+        report["themes"][f"{director}/{theme}"] = added
+        report["added"] += added
+    stylegate.PEOPLE_ALL = False
+    if report["nara_calls"]:
+        nara.record(report["nara_calls"], os.getenv("GITHUB_RUN_ID"))
+    library.save(data)
+    print("Archive library done:", report)
+    return report
 
 
 if __name__ == "__main__":

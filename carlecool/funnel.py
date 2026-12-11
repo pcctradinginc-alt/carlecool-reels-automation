@@ -47,7 +47,8 @@ def source_of(video_or_id) -> str:
 def note(source, stage: str, n: int = 1) -> None:
     if stage not in STAGES or not n:
         return
-    src = source if isinstance(source, str) else source_of(source)
+    src = (source if isinstance(source, str) and not any(source.startswith(p) for p in PREFIX)
+           else source_of(source))
     c = _COUNTS.setdefault(src, {})
     c[stage] = c.get(stage, 0) + int(n)
 
