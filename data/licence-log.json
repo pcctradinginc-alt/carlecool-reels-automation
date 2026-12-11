@@ -21270,6 +21270,152 @@
      "quality": 0.5203
     }
    ]
+  },
+  {
+   "at": "2026-12-11T08:40:34+00:00",
+   "run_id": 48736381126,
+   "song": "carl e cool - get there",
+   "sha256": "dcba6a9d3d0789f4870a2363a52506e2e2b6a72230e7e34a8d599950b5e9f031",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by 39652739) · Wikimedia Commons (public domain) · Yle Archives - Elävä arkisto / Wikimedia Commons (CC BY 3.0)"
+   ],
+   "clips": [
+    {
+     "id": "wm-06f668698f72",
+     "provider": "wikimedia",
+     "title": "Men Boxing (1891) Best Quality.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Men_Boxing_(1891)_Best_Quality.webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Men_Boxing_(1891)_Best_Quality.webm",
+     "used_at": "2026-12-11",
+     "motif": "boxing",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3265
+    },
+    {
+     "id": "J5zLeITypw",
+     "provider": "coverr",
+     "title": "Friends playing golf",
+     "page": "https://coverr.co/videos/friends-playing-golf-j5zleitypw",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-11",
+     "motif": "golf course",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5513
+    },
+    {
+     "id": "wm-044b614e5686",
+     "provider": "wikimedia",
+     "title": "Boxer Pekka Kokkonen training.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Boxer_Pekka_Kokkonen_training.webm",
+     "creator": "Yle Archives - Elävä arkisto / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-11",
+     "motif": "boxing",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.348
+    },
+    {
+     "id": "wm-0926eaf378e6",
+     "provider": "wikimedia",
+     "title": "Baseball Hits an Eclipse S07FO4GH0zc.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Baseball_Hits_an_Eclipse_S07FO4GH0zc.webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Baseball_Hits_an_Eclipse_S07FO4GH0zc.webm",
+     "used_at": "2026-12-11",
+     "motif": "baseball",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3936
+    },
+    {
+     "id": "HTODysdU2B",
+     "provider": "coverr",
+     "title": "Horses in the wilderness",
+     "page": "https://coverr.co/videos/horses-in-the-wilderness-htodysdu2b",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-11",
+     "motif": "race track",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4988
+    },
+    {
+     "id": "EQl5s0WYom",
+     "provider": "coverr",
+     "title": "Thrilling Formula 1 Race from the Driver's Perspective",
+     "page": "https://coverr.co/videos/thrilling-formula-1-race-from-the-drivers-perspective",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-11",
+     "motif": "formula racing",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2671
+    },
+    {
+     "id": "Iwk8XefbY6",
+     "provider": "coverr",
+     "title": "Dogs chasing horses ",
+     "page": "https://coverr.co/videos/dogs-chasing-horses-iwk8xefby6",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-11",
+     "motif": "race track",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3769
+    },
+    {
+     "id": "pxb-183337",
+     "provider": "pixabay",
+     "title": "car, race, automobile, sport, fast, pilot, motor, machine, performance",
+     "page": "https://pixabay.com/videos/id-183337/",
+     "creator": "39652739",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "vintage race car",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2762
+    },
+    {
+     "id": "E1cSkxqdrX",
+     "provider": "coverr",
+     "title": "Marais District in Paris ",
+     "page": "https://coverr.co/videos/marais-district-in-paris-e1cskxqdrx",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-11",
+     "motif": "woman cycling",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4365
+    }
+   ]
   }
  ]
 }
