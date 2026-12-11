@@ -7,3 +7,18 @@ def _replaced_clips_in_tmp(tmp_path, monkeypatch):
     from carlecool import replaced
     monkeypatch.setattr(replaced, "PATH", tmp_path / "replaced-clips.json")
     monkeypatch.setattr(replaced, "_VECS", None)
+
+
+@pytest.fixture(autouse=True)
+def _footage_library_read_only(tmp_path, monkeypatch):
+    """Tests may read the live catalogue but never rewrite data/footage-library.json."""
+    from carlecool import library
+    if library.PATH == __import__("pathlib").Path("data/footage-library.json"):
+        real_save = library.save
+
+        def save(data, path=None):
+            target = path or library.PATH
+            if str(target) == "data/footage-library.json":
+                target = tmp_path / "footage-library.json"
+            return real_save(data, target)
+        monkeypatch.setattr(library, "save", save)
