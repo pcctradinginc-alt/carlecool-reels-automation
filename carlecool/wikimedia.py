@@ -227,9 +227,10 @@ def _cut_local(source: Path, start: float, destination: Path, seconds: float) ->
     return destination
 
 
-def _ken_burns(image_url: str, destination: Path, key: str) -> Path:
+def _ken_burns(image_url: str, destination: Path, key: str, hosts=THUMB_HOSTS) -> Path:
     """Slow zoom (and gentle drift) over a still photo: 5 s, 24 fps, 1920 px wide."""
-    if urlparse(image_url).hostname not in THUMB_HOSTS:
+    host = urlparse(image_url).hostname or ""
+    if not (host in hosts or any(h.startswith(".") and host.endswith(h) for h in hosts)):
         raise ValueError("Unexpected Wikimedia image host")
     zoom_in = int(hashlib.sha256(key.encode()).digest()[0]) % 2 == 0
     frames = int(PHOTO_SECONDS * 24)
@@ -381,6 +382,25 @@ def _name_in(title: str, name: str) -> bool:
     return bool(parts) and all(f" {p} " in t for p in parts[-2:])
 
 
+def category_people(name: str, *, session=None, subcats: int = 3) -> list[dict]:
+    """Files of the person's own Commons category ("Category:Ayrton Senna") and of a few of
+    its subcategories — membership identifies the person, the file name need not."""
+    title = name.strip().replace(" ", "_")
+    items = category_files(title, session=session, limit=80)
+    if subcats:
+        try:
+            session = _session(session)
+            r = session.get(API, params={"action": "query", "list": "categorymembers",
+                                         "cmtitle": f"Category:{title}", "cmtype": "subcat", "cmlimit": 20,
+                                         "format": "json"}, timeout=30)
+            subs = [m["title"].split(":", 1)[1] for m in (r.json().get("query") or {}).get("categorymembers") or []]
+        except (requests.RequestException, ValueError, KeyError):
+            subs = []
+        for sub in subs[:subcats]:
+            items += category_files(sub, session=session, limit=40)
+    return items
+
+
 def fetch_people_photos(names, exclude: set[str], workdir: Path, *, run_key: str = "", max_clips: int = 2,
                         attempts: int = 6, session=None) -> list[Video]:
     """CC / PD photos of the named people (file title names them), as 5 s Ken Burns shots."""
@@ -395,8 +415,11 @@ def fetch_people_photos(names, exclude: set[str], workdir: Path, *, run_key: str
         if len(found) >= max_clips or attempts <= 0:
             break
         try:
-            items = [i for i in search_files(f'"{name}"', session=session, filetype="bitmap")
-                     if i["id"] not in exclude and _name_in(i["title"], name)]
+            # owner, 11 Dec: the person's own category first (more photos), then the text search
+            items = [i for i in category_people(name, session=session) if i["id"] not in exclude]
+            seen_ids = {i["id"] for i in items}
+            items += [i for i in search_files(f'"{name}"', session=session, filetype="bitmap")
+                      if i["id"] not in exclude and i["id"] not in seen_ids and _name_in(i["title"], name)]
         except (requests.RequestException, ValueError) as exc:
             print(f"Wikimedia photo search unavailable: {type(exc).__name__}")
             break
@@ -451,6 +474,10 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
         try:
             items = [i for i in search_files(f'"{word}"' if people else word, session=session)
                      if i["id"] not in exclude and (not people or _name_in(i["title"], word))]
+            if people:  # owner, 11 Dec: videos of the person's own Commons category as well
+                have = {i["id"] for i in items}
+                items += [i for i in category_people(word, session=session, subcats=2)
+                          if i["mime"].startswith("video/") and i["id"] not in exclude and i["id"] not in have]
             from . import funnel
             funnel.note("wikimedia", "searches")
             funnel.note("wikimedia", "raw_hits", len(items))
@@ -512,4 +539,8 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
     if people and len(found) < max_clips:  # owner, 11 Dec: CC photos of the people, Ken Burns
         found += fetch_people_photos(words, exclude, workdir / "photos", run_key=run_key,
                                      max_clips=max_clips - len(found), session=session)
+    if people and len(found) < max_clips:  # then Openverse (Flickr & co., CC0 / PDM / CC BY)
+        from .openverse import fetch_people
+        found += fetch_people(words, exclude, workdir / "openverse", run_key=run_key,
+                              max_clips=max_clips - len(found))
     return found

@@ -33,7 +33,7 @@ META: dict = {}
 
 # id prefix → source (library ids, archive ids)
 PREFIX = {"pxb-": "pixabay", "pex-": "pexels", "pl-": "prelinger", "nara-": "nara", "wm-": "wikimedia",
-          "eu-": "europeana", "pt-": "peertube", "dvids-": "dvids", "nasa-": "nasa"}
+          "eu-": "europeana", "pt-": "peertube", "ov-": "openverse", "dvids-": "dvids", "nasa-": "nasa"}
 
 
 def source_of(video_or_id) -> str:

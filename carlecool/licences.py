@@ -24,6 +24,7 @@ DEFAULTS = {
     "nasa": ("NASA media usage guidelines (not copyrighted)",
              "https://www.nasa.gov/nasa-brand-center/images-and-media/"),
     "prelinger": ("Public domain (Internet Archive)", "https://creativecommons.org/publicdomain/mark/1.0/"),
+    "openverse": ("Creative Commons licence (via Openverse)", "https://creativecommons.org/licenses/"),
     "wikimedia": ("Wikimedia Commons free licence", "https://commons.wikimedia.org/wiki/Commons:Licensing"),
     "nara": ("Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the "
              "National Archives Catalog API but is not endorsed or certified by the National Archives and "

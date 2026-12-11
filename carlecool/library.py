@@ -270,7 +270,7 @@ def cache_inventory(data: dict) -> dict:
             "target": CATALOG_TARGET, "missing_ids": ids - resident}
 
 
-ARCHIVE_SOURCES = ("prelinger", "nara", "wikimedia", "europeana", "peertube", "dvids", "nasa", "jfk")
+ARCHIVE_SOURCES = ("prelinger", "nara", "wikimedia", "openverse", "europeana", "peertube", "dvids", "nasa", "jfk")
 KEEP_EXTRA = 80   # owner, 11 Dec: valuable archive / published clips beyond MAX_FILES
 
 

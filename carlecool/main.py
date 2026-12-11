@@ -68,6 +68,9 @@ def footage_credits(videos) -> str:
     if any(v.source == "nasa" for v in videos):
         parts.append("NASA (images.nasa.gov)")
     parts += names("wikimedia")
+    if any(v.source == "openverse" for v in videos):  # "Author / Flickr via Openverse (CC BY 2.0)"
+        who = [n if "via Openverse" in n else f"{n} via Openverse" for n in names("openverse")]
+        parts += who or ["Photos via Openverse (CC licences)"]
     archives_used = list(dict.fromkeys((v.creator_name or "Prelinger Archives (public domain)")
                                        .replace(" (public domain)", "")
                                        for v in videos if v.source == "prelinger"))
@@ -1183,7 +1186,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "scenes": details.get("scenes"), "bpm": features.bpm,
         "roles": sorted(r for r, n in (details.get("signature_shots") or {}).items() if n),
         "opening_clip": (selected[details["opening_clip"]].id if details.get("opening_clip") is not None else None),
-        "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "nara", "dvids", "peertube", "europeana", "jfklibrary")),
+        "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "openverse", "nara", "dvids", "peertube", "europeana", "jfklibrary")),
         "question": bool(caption_copy["question"]), "hashtags": caption_copy["hashtags"],
         # hook facts for the learning system (25 Nov)
         "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",

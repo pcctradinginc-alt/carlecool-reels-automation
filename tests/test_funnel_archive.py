@@ -62,3 +62,16 @@ def test_people_photo_titles_must_name_the_person():
     assert wikimedia._name_in("Ken Griffey Jr. batting 1990.jpg", "Ken Griffey Jr.")
     assert not wikimedia._name_in("Senna at Monaco.jpg", "Ayrton Senna")
     assert not wikimedia._name_in("Ayrton street.jpg", "Ayrton Senna")
+
+
+def test_openverse_only_free_licences_and_named_people():
+    from carlecool import openverse
+    base = {"license": "by", "license_version": "2.0", "url": "https://live.staticflickr.com/1/a.jpg",
+            "width": 2000, "height": 1500, "title": "Ayrton Senna at Monaco 1990", "tags": []}
+    assert openverse.item_ok(base, "Ayrton Senna")
+    assert openverse.licence_of(base)[0] == "CC BY 2.0"
+    assert not openverse.item_ok(dict(base, license="by-nc"), "Ayrton Senna")
+    assert not openverse.item_ok(dict(base, license="by-sa"), "Ayrton Senna")
+    assert not openverse.item_ok(dict(base, url="https://example.com/a.jpg"), "Ayrton Senna")
+    assert not openverse.item_ok(dict(base, title="Monaco harbour"), "Ayrton Senna")
+    assert openverse.item_ok(dict(base, title="F1", tags=[{"name": "ayrton senna"}]), "Ayrton Senna")
