@@ -22611,6 +22611,152 @@
      "quality": 0.494
     }
    ]
+  },
+  {
+   "at": "2026-12-11T14:43:46+00:00",
+   "run_id": 48792030156,
+   "song": "carl e cool - get there",
+   "sha256": "e41242e5b616e4abc1c043bce61560c05bd79cff04b75b7a4659cc691c3879ec",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by evagd02, Video by Nourdinaska, Video by ninosouza, Video by blackmarketmusic, Video by rcp24, Video by serrats_ana) · Rubenstein / Wikimedia Commons (CC BY 2.0) · Cathy T from Washington, DC area / Wikimedia Commons (CC BY 2.0)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-8294",
+     "provider": "pixabay",
+     "title": "wrestling, wrestling shoe, shoe, shoelace, tying, athlete, preparation, training, sport, close-up, hand, foot, black, blue mat, indoor, footwear, competition, fitness, lacing, workout",
+     "page": "https://pixabay.com/videos/id-8294/",
+     "creator": "evagd02",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "wrestling",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3432
+    },
+    {
+     "id": "pxb-203720",
+     "provider": "pixabay",
+     "title": "boxing, boxer, hand-wrap, wrist-wrap, training, gym, athlete, man, fitness, exercise, sport, preparation, focus, concentration, strength, combat-sport, close-up, muscle, tank-top, determination",
+     "page": "https://pixabay.com/videos/id-203720/",
+     "creator": "Nourdinaska",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "hands gripping baseball bat",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3844
+    },
+    {
+     "id": "pxb-190005",
+     "provider": "pixabay",
+     "title": "empty, arena, stadium, auditorium, grandstand, seat, chair, bleacher, indoor, venue, spectator, aisle, railing, red, maroon, row, interior, architecture, sport, camera-pan, wide-shot",
+     "page": "https://pixabay.com/videos/id-190005/",
+     "creator": "ninosouza",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "empty stadium seats",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2707
+    },
+    {
+     "id": "wm-10ebcc52241c",
+     "provider": "wikimedia",
+     "title": "Flickr - Rubenstein - Chipper Jones.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Rubenstein_-_Chipper_Jones.jpg",
+     "creator": "Rubenstein / Wikimedia Commons (CC BY 2.0)",
+     "licence": "CC BY 2.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0",
+     "used_at": "2026-12-11",
+     "motif": "Chipper Jones",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4418
+    },
+    {
+     "id": "pxb-135156",
+     "provider": "pixabay",
+     "title": "gym, fitness, workout, exercise, squat, strength training, group training, dumbbell, weight training, mirror, reflection, sportswear, woman, man, indoor, gym equipment, exercise class, active lifestyl",
+     "page": "https://pixabay.com/videos/id-135156/",
+     "creator": "blackmarketmusic",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "baseball training",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6715
+    },
+    {
+     "id": "pxb-351849",
+     "provider": "pixabay",
+     "title": "drone, rohingya, football, refugee, camp, tournament, aerial, match, players, field, dusty, community, cox's, bazar, event",
+     "page": "https://pixabay.com/videos/id-351849/",
+     "creator": "rcp24",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "baseball tournament",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4138
+    },
+    {
+     "id": "pxb-351851",
+     "provider": "pixabay",
+     "title": "drone, rohingya, football, refugee, camp, tournament, aerial, match, players, field, dusty, community, cox's, bazar, event",
+     "page": "https://pixabay.com/videos/id-351851/",
+     "creator": "rcp24",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "baseball tournament",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4123
+    },
+    {
+     "id": "wm-6c29d079625f",
+     "provider": "wikimedia",
+     "title": "Justin Maxwell April 20, 2009 (3462982702).jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Justin_Maxwell_April_20,_2009_(3462982702).jpg",
+     "creator": "Cathy T from Washington, DC area / Wikimedia Commons (CC BY 2.0)",
+     "licence": "CC BY 2.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0",
+     "used_at": "2026-12-11",
+     "motif": "Chipper Jones",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3316
+    },
+    {
+     "id": "pxb-20101",
+     "provider": "pixabay",
+     "title": "woman, athlete, boxer, fitness, workout, training, boxing, sports bra, sweat, sweaty, strength, muscle, dark background, dramatic lighting, portrait, movement, endurance, gym, black clothing, focus, s",
+     "page": "https://pixabay.com/videos/id-20101/",
+     "creator": "serrats_ana",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "woman boxing gym",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3857
+    }
+   ]
   }
  ]
 }
