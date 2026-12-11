@@ -449,7 +449,8 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
         if len(found) >= max_clips or attempts <= 0:
             break
         try:
-            items = [i for i in search_files(word, session=session) if i["id"] not in exclude]
+            items = [i for i in search_files(f'"{word}"' if people else word, session=session)
+                     if i["id"] not in exclude and (not people or _name_in(i["title"], word))]
             from . import funnel
             funnel.note("wikimedia", "searches")
             funnel.note("wikimedia", "raw_hits", len(items))
