@@ -4592,6 +4592,37 @@
       "hook_line": "concrete, streetlights, nobody home",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T19:39:32+00:00",
+      "kind": "daily",
+      "run_id": 48847709249,
+      "track_id": "2437525056",
+      "video_ids": [
+        "sport-21-01",
+        "pxb-190006",
+        "sport-21-03",
+        "sport-21-07",
+        "sport-21-04",
+        "sport-21-05",
+        "sport-21-06",
+        "sport-21-02",
+        "pxb-997",
+        "wm-0926eaf378e6",
+        "pxb-351847",
+        "wm-38a59f05d3db",
+        "pxb-189845",
+        "wm-080fa57c9a05"
+      ],
+      "sha256": "bd1817474b6902b0885678256188170454519f8f3924e9a0d066bb0a6185f10b",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "unusual",
+      "hook_line": "pov: the sample that started it",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
