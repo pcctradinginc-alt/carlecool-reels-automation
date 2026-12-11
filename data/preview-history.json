@@ -4561,6 +4561,37 @@
       "hook_line": "skate till the lights go out",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T18:24:39+00:00",
+      "kind": "daily",
+      "run_id": 48834894275,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pt-954b2550-16ed-4e63-965e-dd58b5c9590a",
+        "aUvBbOtxno",
+        "aHgwiHJPug",
+        "pxb-165496",
+        "pxb-215482",
+        "pxb-149450",
+        "pxb-18386",
+        "LBsK4UqxUR",
+        "pxb-190805",
+        "pxb-133206",
+        "wm-3a24cabb7b06",
+        "pxb-118787",
+        "pxb-388358",
+        "pxb-316767"
+      ],
+      "sha256": "90970ce75aceaab6cc627d9b0ad9122047ec0e69ef714f90ca37ec9d7a0de120",
+      "style": "night",
+      "theme": "skate",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "motion",
+      "hook_line": "concrete, streetlights, nobody home",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
