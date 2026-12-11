@@ -22,6 +22,9 @@
         "woman"
       ],
       "words": [
+        "night road through windshield with streetlight reflections",
+        "woman driving at night seen in profile",
+        "hand on steering wheel with amber dashboard light",
         "porsche",
         "night drive",
         "tunnel",
@@ -61,6 +64,24 @@
         "night traffic",
         "highway night",
         "new york night"
+      ],
+      "editorial_reference": "docs/night-editorial-reference.md",
+      "storytelling": {
+        "payoff_prompts": [
+          "a woman in a car at night looking out past warm streetlight reflections",
+          "a driver reflected in a car rearview mirror at night"
+        ],
+        "hold_payoff_s": 2.7,
+        "max_shots": 7,
+        "anchor": true
+      },
+      "look": {
+        "bw_share": 0,
+        "step_print": false,
+        "dissolve": 0.25
+      },
+      "grade": [
+        "eq=saturation=0.88"
       ]
     },
     "gilded": {
@@ -144,6 +165,9 @@
         "americana"
       ],
       "words": [
+        "brick courtyard at night under amber streetlights",
+        "woman pausing on brick steps under red streetlight",
+        "silhouette in a warmly lit brick doorway at night",
         "brooklyn",
         "harlem",
         "basketball",
@@ -192,7 +216,25 @@
         "an old film of a brooklyn or harlem street corner"
       ],
       "lineup": "Owner, 11 Dec: two style profiles (LANA, NIGHT), four themes (Coastal, Sport, Urban, Ranch & Outdoors); every Reel uses one world of its theme.",
-      "lineup_weight": 70
+      "lineup_weight": 70,
+      "editorial_reference": "docs/night-editorial-reference.md",
+      "storytelling": {
+        "payoff_prompts": [
+          "a woman standing on brick stairs under a single amber light at night",
+          "a woman turns to look across a brick courtyard at night"
+        ],
+        "hold_payoff_s": 2.7,
+        "max_shots": 7,
+        "anchor": true
+      },
+      "look": {
+        "bw_share": 0,
+        "step_print": false,
+        "dissolve": 0
+      },
+      "grade": [
+        "eq=saturation=0.9"
+      ]
     },
     "stadium": {
       "archive": 1,
@@ -646,6 +688,8 @@
       "label": "Underground Analog Studio",
       "rotation": "off",
       "words": [
+        "musician silhouette in a dark recording studio with blue light",
+        "close-up of a woman performing in a dark studio with one red accent",
         "synthesizer",
         "mixing console",
         "vinyl record",
@@ -694,6 +738,23 @@
         "recording studio",
         "jazz musicians",
         "piano"
+      ],
+      "editorial_reference": "docs/night-editorial-reference.md",
+      "storytelling": {
+        "payoff_prompts": [
+          "a woman performing music in a dark studio with one strong colored light"
+        ],
+        "hold_payoff_s": 2.7,
+        "max_shots": 7,
+        "anchor": true
+      },
+      "look": {
+        "bw_share": 0,
+        "step_print": false,
+        "dissolve": 0
+      },
+      "grade": [
+        "eq=saturation=0.9"
       ]
     },
     "miami": {

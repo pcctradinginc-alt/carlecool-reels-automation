@@ -491,6 +491,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         v for v in candidates
         if not v.sport_profile or (
             sporty and v.sport_profile == directors.current()
+            and (not v.id.startswith("sport-f1-") or focus_family == "motorsport")
             and (not focus_family or themes.sport_of(v.title) == focus_family)
         )
     ]
@@ -1098,8 +1099,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         turn = tuple(director_config["goodvibes_turn"].get("payoff_prompts") or ())
         story_cfg["prompts"] = tuple(dict.fromkeys(turn + tuple(story_cfg["prompts"])))
         print(f"Good Vibes turn: on — the climax turns warm ({len(turn)} payoff prompts)")
-    if treatment_plan:
-        # Song treatment: targeted feel-good moments for the climax (binding rules unchanged)
+    if treatment_plan and (not scene.get("editorial_reference") or goodvibes):
+        # An editorial profile supplies its own payoff unless the song calls for Good Vibes.
         story_cfg["prompts"] = tuple(dict.fromkeys(tuple(story_cfg["prompts"]) + treatment_mod.FEEL_GOOD_PROMPTS))
     emotion = None
     if story_cfg["prompts"] and not classic_pipeline() and any(shot_dna):
@@ -1157,7 +1158,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if sporty and not classic_pipeline():
         from .semantic import load_clip, semantic_enabled
         sports_model = load_clip() if semantic_enabled() and any(shot_dna) else None
-        sport_scores = storytelling.sport_shot_scores(shot_dna, sports_model, left_out)
+        sport_scores = storytelling.sport_shot_scores(shot_dna, sports_model, left_out, family=focus_family)
         story_cfg["sport_scores"] = sport_scores
         action_scores = sport_scores["climax"]
         if any(score is not None for score in action_scores):
@@ -1172,6 +1173,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            no_bookend=no_bookend, fit_email=fit_email,
                            title_card=title_card,
                            style_grade=(style_pkg.grade_filters(style_name, style_variant)
+                                        + list(scene.get("grade") or ())
                                         + list(over.pop("grade_extra", None) or [])),
                            signature_slots=signature_slots,
                            look=dict(style_pkg.look(style_name, style_variant)
@@ -1270,6 +1272,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "opening_source": (selected[details["opening_clip"]].source if details.get("opening_clip") is not None else None),
         "opening_motif": (selected[details["opening_clip"]].query if details.get("opening_clip") is not None else None),
     }
+    if scene.get("editorial_reference"):
+        reel_facts["editorial_reference"] = scene["editorial_reference"]
     if sporty and not classic_pipeline():
         reel_facts["sport_references"] = sport_edit.reference_report(details, sport_session)
         print("Sports reference comparison:", reel_facts["sport_references"]["observed"])

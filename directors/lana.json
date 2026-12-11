@@ -116,9 +116,18 @@
     },
     "dynasty": {
       "label": "Kennedy & Onassis",
-      "years": [1958, 1975],
-      "archive_allow": ["persons"],
+      "years": [
+        1958,
+        1975
+      ],
+      "archive_allow": [
+        "persons"
+      ],
       "words": [
+        "vintage summer picnic on a lawn by the sea",
+        "a historic coastal estate above a waterfront lawn",
+        "sunset garden party on a waterfront estate",
+        "a classic white car in the grounds of a coastal estate",
         "classic sailboat",
         "beach house",
         "sand dunes",
@@ -156,10 +165,12 @@
       ],
       "storytelling": {
         "payoff_prompts": [
-          "friends lowering a sail in warm light",
-          "a woman watches a sailboat leave the shore"
+          "friends at a vintage summer picnic on a lawn by the sea",
+          "a woman pauses at a warmly lit waterfront garden party at dusk"
         ],
-        "hold_payoff_s": 3
+        "hold_payoff_s": 3,
+        "max_shots": 6,
+        "anchor": true
       },
       "roles": [
         "woman",
@@ -192,7 +203,16 @@
           "women beach",
           "women lawn"
         ]
-      }
+      },
+      "editorial_reference": "docs/coastal-reference-18.md",
+      "look": {
+        "bw_share": 0,
+        "light_leaks": false,
+        "dissolve": 0.3
+      },
+      "grade": [
+        "eq=saturation=0.92:contrast=0.97"
+      ]
     },
     "royals": {
       "label": "Royals & Highlands",
@@ -507,6 +527,9 @@
         "car"
       ],
       "words": [
+        "woman opening pasture gate on overcast mountain ranch",
+        "ranch woman by side-lit window in timber ranch house",
+        "cowgirl leading a horse past a foggy evergreen treeline",
         "woman saddling horse before sunrise",
         "modern timber ranch house with mountain view",
         "woman checking horses in pasture",
@@ -577,8 +600,9 @@
       ],
       "storytelling": {
         "payoff_prompts": [
-          "a woman riding a horse across open range at golden hour",
-          "a cowgirl leaning on a fence watching horses"
+          "a ranch woman watching from a timber ranch-house window, softly lit from the side",
+          "a cowgirl pauses after latching a pasture gate in the Montana foothills",
+          "a woman riding a horse across open range"
         ],
         "hold_payoff_s": 3,
         "max_shots": 6,
@@ -590,7 +614,10 @@
         "gate_weave": false,
         "chroma_shift": 0,
         "grain_boost": 0,
-        "bw_share": 0
+        "bw_share": 0,
+        "dissolve": 0,
+        "step_print": false,
+        "film_gate_share": 0
       },
       "lines": [
         "pov: up before the horses",
@@ -618,7 +645,11 @@
           "women rodeo"
         ]
       },
-      "lineup": "Owner, 11 Dec: two style profiles (LANA, NIGHT), four themes (Coastal, Sport, Urban, Ranch & Outdoors); every Reel uses one world of its theme."
+      "lineup": "Owner, 11 Dec: two style profiles (LANA, NIGHT), four themes (Coastal, Sport, Urban, Ranch & Outdoors); every Reel uses one world of its theme.",
+      "editorial_reference": "docs/ranch-outdoors-editorial-reference.md",
+      "grade": [
+        "eq=saturation=0.84:contrast=1.03"
+      ]
     },
     "cowgirl": {
       "rotation": "when_ready",
@@ -640,6 +671,9 @@
         "car"
       ],
       "words": [
+        "woman in faded denim crossing a rustic ranch yard",
+        "hands opening a wooden pasture gate in warm afternoon light",
+        "old pickup approaching a ranch on a wooded road",
         "woman in faded denim riding horse through tall grass",
         "palomino horse in golden meadow",
         "hands buckling worn leather saddle",
@@ -731,8 +765,8 @@
       ],
       "storytelling": {
         "payoff_prompts": [
-          "a woman galloping across a meadow at golden hour",
-          "a cowgirl laughing on horseback"
+          "a cowgirl pauses on a wooden porch overlooking a pasture",
+          "a woman in faded denim opens a gate beside a horse at golden hour"
         ],
         "hold_payoff_s": 3,
         "max_shots": 6,
@@ -763,7 +797,16 @@
           "women ranch",
           "women rodeo"
         ]
-      }
+      },
+      "editorial_reference": "docs/ranch-outdoors-editorial-reference.md",
+      "look": {
+        "bw_share": 0,
+        "light_leaks": false,
+        "dissolve": 0.35
+      },
+      "grade": [
+        "eq=saturation=0.92:contrast=0.96"
+      ]
     },
     "hamptons": {
       "lineup_weight": 10,
@@ -781,14 +824,17 @@
       ],
       "storytelling": {
         "payoff_prompts": [
-          "a woman walks alone to the end of a wooden dock by the water",
-          "a woman pauses by the sea in warm evening light"
+          "a woman steering a sailboat in soft coastal daylight",
+          "a woman watching pink dusk from the deck of a sailboat"
         ],
         "hold_payoff_s": 3,
         "max_shots": 6,
         "anchor": true
       },
       "words": [
+        "hands adjusting sailboat rigging by the coast",
+        "woman looking out from sailboat cockpit",
+        "soft pastel horizon from sailboat deck at dusk",
         "beach house",
         "classic sailboat",
         "tennis",
@@ -884,7 +930,16 @@
           "friends garden party"
         ]
       },
-      "lineup": "Owner, 11 Dec: two style profiles (LANA, NIGHT), four themes (Coastal, Sport, Urban, Ranch & Outdoors); every Reel uses one world of its theme."
+      "lineup": "Owner, 11 Dec: two style profiles (LANA, NIGHT), four themes (Coastal, Sport, Urban, Ranch & Outdoors); every Reel uses one world of its theme.",
+      "editorial_reference": "docs/coastal-reference-18.md",
+      "look": {
+        "bw_share": 0,
+        "light_leaks": false,
+        "dissolve": 0.35
+      },
+      "grade": [
+        "eq=saturation=0.88:contrast=0.96"
+      ]
     },
     "club": {
       "label": "Club Sport (Polo, Yacht, Tennis '70s)",
