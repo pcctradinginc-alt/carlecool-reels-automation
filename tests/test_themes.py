@@ -91,9 +91,9 @@ def test_music_first_theme_choice():
 
 def test_unified_creative_director_bible_27_nov():
     """Lana: dynasty, royals, 90s minimalism, street skate, analog music; analog gear in every Reel."""
-    assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "minimal", "street", "studio", "hamptons", "warm", "yosemite",
+    assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "street", "studio", "hamptons", "warm", "yosemite",
                                           "summer", "california", "roadtrip", "riviera", "hollywood", "newengland",
-                                          "hamptons_modern", "ranch", "cowgirl", "cabin", "seadream", "sportsday", "nature"}  # owner, 6 Dec: modern pools, retro cowgirl
+                                          "hamptons_modern", "ranch", "cowgirl", "sportsday", "nature"}  # owner, 11 Dec: cabin, seadream, minimal deleted
     assert set(themes.THEMES["night"]) == {"drive", "projects", "stadium", "gilded", "skate", "studio",
                                            "miami", "neon", "diner", "isolation"}
     assert themes.roles("lana", None, "dynasty") == ("woman", "friends")
@@ -204,7 +204,7 @@ def test_owner_feedback_1_dec_tennis_jogging_no_obesity():
     import json
     from pathlib import Path
     lana = json.loads(Path("directors/lana.json").read_text(encoding="utf-8"))
-    for t in ("dynasty", "minimal", "warm", "hamptons"):
+    for t in ("dynasty", "warm", "hamptons"):
         assert "woman tennis" in lana["themes"][t]["role_queries"]["woman"]
     assert "woman jogging" in lana["themes"]["warm"]["role_queries"]["woman"]
     assert "woman jogging" in lana["conditional_motifs"]            # still only when it fits
@@ -245,15 +245,15 @@ def test_merged_themes_8_dec():
     lana, night = themes.THEMES["lana"], themes.THEMES["night"]
     # owner, 10 Dec: dynasty, royals and seadream join hamptons; yosemite + minimal become nature
     assert themes.ALIASES["lana"] == {"hamptons_modern": "hamptons", "newengland": "hamptons", "club": "hamptons",
-                                      "dynasty": "hamptons", "royals": "hamptons", "seadream": "hamptons",
+                                      "dynasty": "hamptons", "royals": "hamptons",
                                       "cowgirl": "ranch", "roadtrip": "ranch", "yosemite": "nature",
-                                      "minimal": "nature", "summer": "california", "street": "california"}
+                                      "summer": "california", "street": "california"}
     # owner, 10 Dec: Harlem / Brooklyn by Night takes Drive (with Miami and Neon); gilded is out
     assert themes.ALIASES["night"] == {"skate": "projects", "drive": "projects", "miami": "projects",
                                        "neon": "projects"}
-    assert set(lana["nature"]["words"]) >= set(lana["minimal"]["words"]) | set(lana["yosemite"]["words"])
+    assert set(lana["nature"]["words"]) >= set(lana["yosemite"]["words"])
     assert "scene_reject" not in lana["nature"] and "merge" not in (lana["studio"] or {})
-    assert lana["hamptons"]["weight"] == 115 and "rotation" not in lana["ranch"]
+    assert lana["hamptons"]["weight"] == 95 and "rotation" not in lana["ranch"]
     picks = set()
     hist = []
     for k in range(120):  # weights 8 (hollywood) .. 115 (hamptons)
@@ -306,7 +306,7 @@ def test_lineup_10_dec():
     """Owner, 10 Dec: cabin, gilded, studio and diner leave the rotation; warm is called Good Vibes;
     Night = Sport / Stadium by Night and Harlem / Brooklyn by Night (with Drive), half each."""
     lana, night = themes.THEMES["lana"], themes.THEMES["night"]
-    assert lana["cabin"]["rotation"] == "off" and lana["warm"]["label"].startswith("Good Vibes")
+    assert "cabin" not in lana and lana["warm"]["label"].startswith("Good Vibes")
     assert lana["sportsday"]["label"].startswith("Sport (")
     for name in ("gilded", "isolation", "studio", "diner"):
         assert night[name]["rotation"] == "off"

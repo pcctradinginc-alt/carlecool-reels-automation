@@ -185,7 +185,7 @@ def test_jogging_is_only_kept_when_it_fits_the_other_pictures():
     from carlecool.coherence import outliers
     d = directors.get("lana")
     assert "woman jogging" in d["conditional_motifs"]
-    assert d["themes"]["minimal"]["role_queries"]["woman"][0] != "woman jogging"  # an option, not forced
+    assert d["themes"]["dynasty"]["role_queries"]["woman"][0] != "woman jogging"  # an option, not forced
     base = [_dna([1, 0.3 * k, 0, 0], 0.6) for k in range(4)]
     odd = _dna([1, 0.5, 0.8, 0], 0.6)   # slightly below the median fit
     dna = base + [odd]

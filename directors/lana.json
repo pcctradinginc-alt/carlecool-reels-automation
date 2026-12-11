@@ -10,7 +10,7 @@
   "references": "lana",
   "pace": "slow",
   "themes": {
-    "nature": {"label": "Natur & Stille (Yosemite, Minimal)", "merge": ["yosemite", "minimal"], "reference": "Owner, 10 Dec: Yosemite and 90s minimalism as one theme (merged parts leave the rotation, their stock joins this theme).", "weight": 1, "archive": 0, "words": [], "roles": [], "always_roles": [], "lines": [], "music": {"tempo": "slow", "sound": "warm", "space": "spacious"}},
+    "nature": {"label": "Natur & Stille (Yosemite)", "merge": ["yosemite"], "reference": "Owner, 10 Dec: Yosemite and 90s minimalism as one theme (merged parts leave the rotation, their stock joins this theme).", "weight": 1, "archive": 0, "words": [], "roles": [], "always_roles": [], "lines": [], "music": {"tempo": "slow", "sound": "warm", "space": "spacious"}},
     "yosemite": {
       "label": "Yosemite am letzten Sommertag",
       "weight": 8,
@@ -223,78 +223,6 @@
           "woman garden",
           "woman horse riding",
           "woman fog"
-        ]
-      }
-    },
-    "minimal": {
-      "label": "90s Minimalism",
-      "words": [
-        "leather jacket",
-        "jeans",
-        "hotel room",
-        "window light",
-        "monochrome",
-        "city morning",
-        "rooftop",
-        "white shirt",
-        "city window",
-        "coffee cup",
-        "empty street",
-        "staircase",
-        "concrete wall",
-        "taxi window",
-        "laundry",
-        "morning light",
-        "city rooftop"
-      ],
-      "always_roles": [],
-      "scene_reject": [
-        "a modern pool villa",
-        "a street flag",
-        "a racetrack",
-        "a crowd at a concert"
-      ],
-      "archive_prompts": [
-        "a quiet 1990s hotel room by a window",
-        "a woman by a mirror in diffused morning light",
-        "a quiet city seen through a hotel window"
-      ],
-      "storytelling": {
-        "payoff_prompts": [
-          "a woman opening a handwritten letter by a window",
-          "a woman looking out of a hotel room in morning light"
-        ],
-        "hold_payoff_s": 3
-      },
-      "roles": [
-        "woman",
-        "friends"
-      ],
-      "archive": 0,
-      "lines": [
-        "pov: the morning after, 1995",
-        "for the quiet hours"
-      ],
-      "music": {
-        "tempo": "slow",
-        "sound": "warm",
-        "drive": "sparse"
-      },
-      "weight": 15,
-      "role_queries": {
-        "woman": [
-          "woman window",
-          "woman mirror",
-          "woman city morning",
-          "woman jogging",
-          "woman tennis",
-          "woman coffee",
-          "woman staircase",
-          "woman white shirt"
-        ],
-        "friends": [
-          "women walking",
-          "women talking"
         ]
       }
     },
@@ -788,7 +716,7 @@
       }
     },
     "hamptons": {
-      "label": "Küste & Old Money (Hamptons, Dynasty, Royals, Club, New England, Seadream)", "merge": ["hamptons_modern", "newengland", "club", "dynasty", "royals", "seadream"], "homecoming_reference": "Owner, 4 Dec (dynasty; part of hamptons since 10 Dec): a cinematic homecoming to the Hamptons coast. Route: quiet streets with shingle houses, past dunes and coastal landscape, to a harbor with wooden piers and sailboats in evening light; recognition and approach, the embrace on the musical turning point, the smile held briefly, ideally one continuous take. Kennedy-Onassis is an aesthetic reference only, never their likeness. Active only with the song treatment (opt-in).", "route": [{"stage":"street","label":"ruhige Straßenzüge mit Schindelhäusern","prompts":["a quiet summer street with cedar shingle houses","a shingled cottage behind a white picket fence","an empty tree-lined road past old shingle houses"]},{"stage":"dunes","label":"Dünen und Küstenlandschaft","prompts":["sand dunes with beach grass by the sea","a coastal road along the dunes","a quiet beach landscape in soft light"]},{"stage":"harbor","label":"Hafen mit Holzstegen und Segelbooten im Abendlicht","prompts":["a wooden dock in a small harbor at sunset","sailboats moored in a harbor in golden evening light","a wooden pier with sailboats at dusk"]}], "reunion": {"lead_s":2,"smile_s":1.6,"note":"Erkennen und Annäherung vor dem Wendepunkt, Umarmung auf dem Wendepunkt, Lächeln danach kurz stehen lassen; möglichst eine zusammenhängende Aufnahme. Gilt nur mit Song-Treatment (CARLECOOL_TREATMENT=on).","archive_queries":["homecoming","soldiers return home","welcome home","family reunion","troops return"],"dvids_queries":["sailor homecoming pier embrace","navy ship homecoming families pier","soldier homecoming embrace family","service member returns home reunites with family","homecoming hug harbor"],"archive_allow":["war","army","navy","air force","marine","military","soldier","veteran"]},
+      "label": "Küste & Old Money (Hamptons, Dynasty, Royals, Club, New England)", "merge": ["hamptons_modern", "newengland", "club", "dynasty", "royals"], "homecoming_reference": "Owner, 4 Dec (dynasty; part of hamptons since 10 Dec): a cinematic homecoming to the Hamptons coast. Route: quiet streets with shingle houses, past dunes and coastal landscape, to a harbor with wooden piers and sailboats in evening light; recognition and approach, the embrace on the musical turning point, the smile held briefly, ideally one continuous take. Kennedy-Onassis is an aesthetic reference only, never their likeness. Active only with the song treatment (opt-in).", "route": [{"stage":"street","label":"ruhige Straßenzüge mit Schindelhäusern","prompts":["a quiet summer street with cedar shingle houses","a shingled cottage behind a white picket fence","an empty tree-lined road past old shingle houses"]},{"stage":"dunes","label":"Dünen und Küstenlandschaft","prompts":["sand dunes with beach grass by the sea","a coastal road along the dunes","a quiet beach landscape in soft light"]},{"stage":"harbor","label":"Hafen mit Holzstegen und Segelbooten im Abendlicht","prompts":["a wooden dock in a small harbor at sunset","sailboats moored in a harbor in golden evening light","a wooden pier with sailboats at dusk"]}], "reunion": {"lead_s":2,"smile_s":1.6,"note":"Erkennen und Annäherung vor dem Wendepunkt, Umarmung auf dem Wendepunkt, Lächeln danach kurz stehen lassen; möglichst eine zusammenhängende Aufnahme. Gilt nur mit Song-Treatment (CARLECOOL_TREATMENT=on).","archive_queries":["homecoming","soldiers return home","welcome home","family reunion","troops return"],"dvids_queries":["sailor homecoming pier embrace","navy ship homecoming families pier","soldier homecoming embrace family","service member returns home reunites with family","homecoming hug harbor"],"archive_allow":["war","army","navy","air force","marine","military","soldier","veteran"]},
       "storytelling": {"payoff_prompts": ["a woman walks alone to the end of a wooden dock by the water", "a woman pauses by the sea in warm evening light"], "hold_payoff_s": 3, "max_shots": 6, "anchor": true},
       "words": [
         "beach house",
@@ -1254,9 +1182,7 @@
         ]
       }
     },
-    "seadream": {"label": "Lana Sea Dream (Top-Referenz 8 Dez: Musikvideo-Collage)", "reference": "Owner, 8 Dec, top reference: music-video collage — sailboat helm and rigging under a sun-faded teal sky, a woman's profile by the sea, pink sunset over the ocean, a full moon, hands on a piano in B/W. Owner: the kind of pictures and what is shown are very good. Look only.", "weight": 20, "length": "short", "archive": 2, "words": ["sailboat", "sailboat helm", "rigging", "sails", "sea spray", "open sea", "pink sunset", "ocean sunset", "full moon", "moon sky", "piano", "piano keys", "harbor", "lighthouse", "waves", "teal sky", "seagulls", "wooden deck", "coastline", "dusk sea"], "roles": ["woman"], "always_roles": [], "role_queries": {"woman": ["woman profile by the sea", "woman on sailboat", "woman looking at the ocean", "woman playing piano", "woman hair in the wind sea", "woman sunset beach silhouette", "woman on boat deck"]}, "phrases": ["hands playing piano keys in black and white", "a sailboat steering wheel at sea", "pink and purple sunset over the ocean", "a full moon in a hazy sky", "sails and ropes against a teal sky"], "archive_words": ["sailing", "regatta", "sailboat", "seashore", "moonlight"], "archive_prompts": ["a sailboat at sea under a bright sky", "a woman's profile by the sea", "a pink sunset over the ocean", "the moon in the night sky", "hands playing a piano", "ropes, sails and rigging of a boat", "waves and open water"], "scene_reject": ["a neon lit nightclub", "a city street with traffic", "a modern office", "a snowy mountain"], "storytelling": {"payoff_prompts": ["a woman's profile against a pink sunset over the sea", "a full moon over calm water"], "hold_payoff_s": 3, "max_shots": 8}, "look": {"bw_share": 0.2, "light_leaks": true, "grain_boost": 2}, "lines": ["lost at sea, found in the summer", "pov: the summer we sailed away", "some songs sound like the ocean at night"], "music": {"tempo": "slow", "sound": "warm", "space": "spacious"}},
     "sportsday": {"label": "Sport (Tennis, Baseball, Streetball, Laufen, Gym, Boxen)", "weight": 10, "archive": 1, "words": ["tennis court", "tennis match", "women tennis", "tennis", "baseball field", "baseball game", "ballpark", "basketball court", "streetball", "street basketball", "running track", "track training", "sprint start", "morning run", "gym workout", "boxing gym", "punching bag", "jump rope", "golf course", "rowing", "cycling", "beach volleyball", "soccer field", "baseball", "basketball", "boxing", "trail running", "mountain running", "forest running", "trail race", "ultra trail", "nature running", "jogging", "running", "city running", "sprint training", "road running", "yoga", "yoga flow", "vinyasa yoga", "power yoga", "meditation", "yoga stretching", "baseball training", "home run", "baseball pitching", "baseball highlights", "american football", "football training", "touchdown", "football game", "football highlights", "dunk", "basketball training", "basketball highlights", "freestyle basketball", "basketball tricks", "3x3 basketball", "golf", "golf swing", "golf training", "golf tournament", "golf highlights", "tennis training", "tennis serve", "tennis rally", "tennis highlights", "boxing training", "boxing match", "heavyweight boxing", "boxing workout", "boxing highlights", "sport action", "extreme sports", "sports highlights", "slow motion sports", "sports cinematic", "athlete motivation", "sports training", "professional athletes", "sports competition", "outdoor sports", "urban sports", "sports lifestyle", "sports documentary", "fitness motivation", "sport photography", "cinematic sports footage", "professional athlete action", "epic sports moments", "extreme sports 4k", "sports slow motion 4k", "urban sports lifestyle", "athletic performance", "outdoor adventure sports", "basketball slow motion", "boxing slow motion", "running pov", "trail running drone", "tennis slow motion", "baseball slow motion", "stadium fans", "sports fans", "crowd cheering", "stadium atmosphere", "football fans", "soccer fans", "fan chants", "ultras", "football supporters", "basketball fans", "fans cheering", "courtside fans", "baseball fans", "stadium crowd", "baseball supporters", "american football crowd", "football tailgating", "tennis crowd", "tennis spectators", "tennis audience", "boxing fans", "fight night crowd", "boxing arena", "fan celebration", "victory celebration", "championship parade", "emotional fans", "excited crowd", "fans going crazy", "crowd reactions", "stadium singing", "supporters chanting", "crowd noise", "fan waves", "stadium tifo", "fan flags", "supporter culture", "fans celebrating victory", "trophy celebration", "winning moment", "passionate sports fans", "crazy stadium atmosphere", "crowd goes wild", "epic fan reactions", "fans celebrating together", "sports crowd 4k", "stadium night atmosphere", "live sports audience", "supporters with flags", "emotional sports moments", "fans cheering slow motion", "sold out stadium", "sports crowd", "fans reactions", "supporters 4k", "scoreboard", "stadium scoreboard", "live score display", "score graphics", "game clock", "shot clock", "timer display", "match timer", "sports statistics", "match stats", "score bug", "sports lower third", "sports score graphics", "player stats graphics", "player profile", "starting lineup graphics", "tournament bracket", "match schedule", "instant replay", "slow motion replay", "jumbotron", "stadium led screen", "var graphics", "video review", "sports leaderboard", "standings graphics", "sports countdown timer", "sports broadcast graphics", "live sports overlay", "sports tv graphics package", "digital scoreboard 4k", "sports hud interface", "match presentation graphics", "game day graphics", "live score overlay", "action shots", "slow motion", "close up action", "athlete performance", "training sessions", "game highlights", "winning moments", "competition", "dramatic sports moments", "fan celebrations", "emotional reactions", "supporters", "standing ovation", "sports camera crew", "broadcast camera", "camera operator", "drone footage", "sideline camera", "referee camera", "sports photography", "television production", "stadium lights", "arena interior", "empty stadium", "stadium tunnel", "locker room", "sports equipment close up", "athlete shoes", "ball close up", "sweat detail", "grass field", "court details", "coaches", "referees", "team huddle", "player introduction", "athlete interviews", "coach reactions", "team celebration", "bench reactions", "opening ceremony", "sports presentation", "pyrotechnics", "stadium dj", "cheerleaders", "halftime show", "trophy ceremony", "award presentation", "championship celebration", "sports cinematic b roll", "stadium establishing shot", "aerial stadium view", "crowd timelapse", "sports transition", "whip pan", "motion blur", "speed ramp", "match cut", "basketball crowd", "american football fans", "sports pov", "stadium atmosphere 4k", "digital scoreboard", "crowd reaction slow motion", "athlete close up", "stadium drone footage", "led stadium screens", "sports equipment macro", "epic sports highlights", "basketball broadcast", "basketball cinematic", "basketball b roll", "basketball macro", "basketball pov", "basketball 4k", "tennis broadcast", "tennis cinematic", "tennis b roll", "tennis macro", "tennis pov", "tennis 4k", "boxing broadcast", "boxing cinematic", "boxing b roll", "boxing macro", "boxing pov", "boxing 4k", "baseball broadcast", "baseball cinematic", "baseball b roll", "baseball macro", "baseball pov", "baseball 4k", "running broadcast", "running cinematic", "running b roll", "running macro", "running 4k", "running slow motion", "football broadcast", "football cinematic", "football b roll", "football macro", "football pov", "football 4k", "football slow motion", "streetball broadcast", "streetball cinematic", "streetball b roll", "streetball macro", "streetball pov", "streetball 4k", "streetball slow motion", "track broadcast", "track cinematic", "track b roll", "track macro", "track pov", "track 4k", "track slow motion", "golf broadcast", "golf cinematic", "golf b roll", "golf macro", "golf pov", "golf 4k", "golf slow motion", "yoga broadcast", "yoga cinematic", "yoga b roll", "yoga macro", "yoga pov", "yoga 4k", "yoga slow motion"], "phrases": ["woman playing tennis", "woman running track", "woman boxing gym", "woman baseball cap ballpark", "woman cycling road", "women tennis doubles", "sunny tennis court", "track training sunlight"], "roles": ["woman"], "always_roles": [], "search_mix": false, "role_queries": {"woman": ["woman playing tennis", "woman running track", "woman boxing gym", "woman baseball game", "woman cycling", "woman gym workout", "woman basketball court"]}, "archive_words": ["baseball game", "tennis match", "track meet", "basketball game", "rowing race"], "archive_prompts": ["people playing sports outdoors in daylight", "a tennis match", "a baseball game or a ballpark", "a person running on a track", "a basketball game or a basketball court", "boxing training in a gym", "a gym workout", "a cheering crowd of sports fans in a stadium or arena", "a stadium scoreboard, a big screen or a game clock", "a locker room, sports shoes or a ball close up", "athletes, coaches or referees on a field or court", "a sports celebration with a trophy, confetti or flags"], "scene_reject": ["a restaurant or a dinner table", "a car interior or a car on a road", "a carnival or an amusement park", "a living room or a bedroom", "an empty city street", "a family home movie", "a family gathering or a birthday party", "a picnic in a garden", "people posing for a home movie camera", "a parade in the street"], "music": {"tempo": "mid", "sound": "bright", "drive": "groove"}, "lines": ["pov: saturday morning at the ballpark", "some summers are made of sports"], "people": "all", "priority_words": ["sports cinematic b roll", "stadium atmosphere 4k", "digital scoreboard", "crowd reaction slow motion", "sports broadcast graphics", "athlete close up", "stadium drone footage", "player introduction", "sports camera crew", "led stadium screens", "team huddle", "sports equipment macro", "instant replay", "trophy celebration", "epic sports highlights"]},
-    "cabin": {"label": "Herbst & Landhaus (Cabin)", "rotation": "off", "reference": "Owner, 7 Dec: two Ralph Lauren reels (cable knit in a wood-paneled cabin; fall journey through mountain forest with a vintage 4x4). Look only, no brand, no ad footage.", "weight": 10, "length": "short", "archive": 1, "words": ["fireplace", "candles", "knit sweater", "coffee mug", "old books", "record player", "wood cabin", "cabin porch", "wool blanket", "window light", "forest trail", "pine forest", "mountain river", "campfire", "golden meadow", "autumn forest", "river stones", "dirt road", "morning mist", "autumn leaves", "fly fishing", "fishing rod", "tall grass", "plaid wool"], "roles": ["woman"], "always_roles": [], "role_queries": {"woman": ["woman cable knit turtleneck", "woman cream wide leg trousers", "woman knit sweater window light", "woman reading by fireplace", "woman shearling coat forest", "woman walking mountain meadow", "woman riding boots river", "woman sitting in vintage 4x4", "woman wool blanket cabin porch", "woman sunglasses wood cabin", "woman fly fishing river", "woman plaid wool cape", "woman corduroy hat meadow", "friends fishing river rocks"]}, "phrases": ["close up of hands placing a vinyl record", "close up of cable knit sleeve", "candles on a wooden table", "hand resting on knee in knit sweater", "pine branches passing close to camera", "vintage green off-road car parked in a forest", "light through curtains in a wood paneled room"], "archive_words": ["mountain cabin", "forest river", "autumn countryside", "hunting lodge", "fishing river"], "archive_prompts": ["a cozy wooden cabin interior in warm light", "a fireplace or candles in a dim warm room", "a woman in a knit sweater indoors", "a pine forest or mountain river in autumn", "a forest trail or golden meadow", "a campfire in the evening", "a cup of coffee or old books on a wooden table", "a record player playing a vinyl record", "a woman walking outdoors in nature", "someone fly fishing in a mountain river"], "scene_reject": ["a modern glass villa", "a neon lit nightclub", "a beach with palm trees", "a city street with traffic"], "storytelling": {"payoff_prompts": ["a woman in a cable knit sweater looks out of a cabin window in warm light", "a woman in a shearling coat walks out of a pine forest towards the camera"], "hold_payoff_s": 3, "max_shots": 8}, "look": {"light_leaks": false, "home_movie_flicker": false, "grain_boost": 1, "bw_share": 0}, "lines": ["pov: the cabin weekend you never wanted to end", "some autumns stay with you", "slow mornings, warm sweaters"], "music": {"tempo": "slow", "sound": "warm", "space": "spacious"}, "edit_rule": "alternate one detail close-up with one person shot; motion-blurred branches as transitions"},
     "newengland": {
       "label": "New England (Küste & Herbst)",
       "weight": 10,
