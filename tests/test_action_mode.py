@@ -1,0 +1,34 @@
+import numpy as np
+
+from carlecool.cinematic import Shot, plan_cuts_from_beats
+from carlecool.look import TIMELINE_FPS, most_active
+
+
+def _grid(bpm, seconds=21.0):
+    p = 60 / bpm
+    beats = [i * p for i in range(int(seconds / p))]
+    energy = [0.5 + 0.5 * ((i // 8) % 2) for i in range(len(beats))]
+    return beats, beats[::4], energy
+
+
+def test_action_mode_cuts_faster_on_wild_song():
+    beats, bars, energy = _grid(124)
+    calm = plan_cuts_from_beats(21.0, beats, bars, energy, pace="slow", sections=True, kicks=beats)
+    wild = plan_cuts_from_beats(21.0, beats, bars, energy, pace="slow", sections=True, kicks=beats, action=True)
+    assert len(wild) > len(calm)
+    assert max(wild) < max(calm)
+    assert abs(sum(wild) - 21.0) < 1e-6
+    # every inner cut sits on a beat (minus the one-frame lead)
+    t = 0.0
+    for d in wild[:-1]:
+        t += d
+        assert min(abs(t + 1 / 24 - b) for b in beats) < 0.02
+
+
+def test_most_active_picks_moving_window_without_overlap():
+    tl = np.ones(60)
+    tl[30:42] = 20.0  # the action sits at 5–7 s of a 10 s clip
+    shots = [Shot(1, 0.0, 1.0), Shot(0, 0.0, 2.0), Shot(1, 0.0, 1.0), Shot(0, 0.0, 2.0)]
+    out = most_active(shots, {0: tl}, [10.0, 10.0], locked={0, 3})
+    assert abs(out[1].source_offset - 5.0) < 0.2
+    assert out[3] == shots[3]

@@ -210,6 +210,11 @@ def shot_match(dna: list, prev_src: int, src: int) -> list[str]:
     return [f"eq=brightness={bright:.4f}", f"colorbalance=rm={rm:.4f}:bm={bm:.4f}"]
 
 
+def action_mode() -> bool:
+    """Sports Reel on a wild song (set by main: CARLECOOL_ACTION)."""
+    return os.getenv("CARLECOOL_ACTION", "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def plan_intervals(features: AudioFeatures, length: float, pace: str, density: float = 1.0) -> list[float]:
     beats = getattr(features, "beats", ())
     if beats and getattr(features, "beat_energy", ()):
@@ -217,7 +222,7 @@ def plan_intervals(features: AudioFeatures, length: float, pace: str, density: f
                                          pace=pace, hook_at=getattr(features, "hook_at", 0.0),
                                          kicks=getattr(features, "kicks", ()),
                                          sections=os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic",
-                                         density=density,
+                                         density=density, action=action_mode(),
                                          turns=getattr(features, "structure_events", ()) or ())
     else:
         intervals = plan_cuts(float(length), float(features.bpm), pace=pace,
@@ -350,7 +355,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if opening is None:
             opening = look_mod.strongest_opening(
                 pool_open, motion, early_dims, source_durations,
-                style_fit=opening_fit, prefer_motion=hook_strategy == "motion")
+                style_fit=opening_fit, prefer_motion=hook_strategy == "motion" or action_mode())
         motif_open = treatment_mod.best_motif_clip(treatment, set(pool_open)) if treatment else None
         if motif_open is not None:
             opening = motif_open  # song treatment: the leitmotif opens the film
@@ -469,6 +474,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         locked_now = {0, len(storyboard) - 1} | {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
         if payoff_info.get("clip") is not None:
             locked_now.add(payoff_info["slot"])
+        if action_mode():
+            # Owner, 11 Dec: in action mode every free shot shows the most moving stretch of its clip
+            storyboard = look_mod.most_active(storyboard, timelines, source_durations, locked_now)
         storyboard = look_mod.align_motion(storyboard, kicks, timelines, source_durations, locked_now)
     if hook_base:
         # Keep the middle of the comparison edit fixed. Only the opening,

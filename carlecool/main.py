@@ -389,6 +389,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     _pixabay_cat.CATEGORY = "sports" if _people_gate.PEOPLE_ALL else ""
     if _people_gate.PEOPLE_ALL:
         print("People: men and women allowed (sports theme); Pixabay category: sports")
+    # Owner, 11 Dec: sports Reels on a wild song get more action (faster cuts on the hits,
+    # the most moving stretch of every clip, a moving opener) — see render.action_mode.
+    wild = features.energy >= 0.6 and (features.bpm >= 115 or getattr(features, "percussive", 0.0) >= 0.35)
+    if _people_gate.PEOPLE_ALL and wild and not os.getenv("CARLECOOL_ACTION"):
+        os.environ["CARLECOOL_ACTION"] = "on"
+    if os.getenv("CARLECOOL_ACTION", "").lower() in ("1", "true", "yes", "on"):
+        print(f"Action mode: on (sports theme, energy={features.energy}, BPM={features.bpm:.0f})")
     song_motif = themes.song_motif(track.id) if remembered_scene == (directors.current(), theme) else None
     if song_motif:
         print(f"Song motif: {song_motif['reference']} · {song_motif['brief']}")

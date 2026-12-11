@@ -367,6 +367,39 @@ def motion_timeline(path: Path, *, size: tuple[int, int] = (48, 84)):
     return np.abs(np.diff(frames, axis=0)).mean(axis=(1, 2))
 
 
+def most_active(shots, timelines: dict, source_durations: list[float], locked: set[int]):
+    """Move each free shot's offset to the window of its clip with the most movement
+    (mean frame change over the shot length). Each source keeps distinct windows: a later
+    shot of the same clip never re-uses footage an earlier shot already showed."""
+    import numpy as np
+    from .cinematic import Shot
+    out = list(shots)
+    taken: dict[int, list[tuple[float, float]]] = {}
+    for i, sh in enumerate(shots):
+        if i in locked:
+            taken.setdefault(sh.source_index, []).append((sh.source_offset, sh.source_offset + sh.duration))
+    for i, sh in enumerate(shots):
+        tl = timelines.get(sh.source_index)
+        room = source_durations[sh.source_index] - sh.duration
+        if i in locked or tl is None or len(tl) < 4 or room <= 0.3:
+            continue
+        width = max(1, int(round(sh.duration * TIMELINE_FPS)))
+        csum = np.concatenate([[0.0], np.cumsum(tl)])
+        best, best_off = -1.0, sh.source_offset
+        for start in range(0, max(1, len(tl) - width + 1)):
+            off = start / TIMELINE_FPS
+            if off > room:
+                break
+            if any(off < b and off + sh.duration > a for a, b in taken.get(sh.source_index, ())):
+                continue
+            score = (csum[min(len(tl), start + width)] - csum[start]) / width
+            if score > best:
+                best, best_off = score, off
+        out[i] = Shot(sh.source_index, round(best_off, 3), sh.duration)
+        taken.setdefault(sh.source_index, []).append((best_off, best_off + sh.duration))
+    return out
+
+
 def align_motion(shots, kicks: list[float], timelines: dict, source_durations: list[float],
                  locked: set[int], *, gain: float = 1.5):
     """Owner, 28 Nov: a movement impulse in the picture (a landing, a turn, a wave) lands on a

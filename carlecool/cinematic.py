@@ -92,7 +92,8 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
                          pace: str = "medium", hook_at: float = 0.0,
                          min_shot: float = 0.9, kicks: tuple[float, ...] | list[float] = (),
                          sections: bool = False, density: float = 1.0,
-                         turns: tuple[float, ...] | list[float] = ()) -> list[float]:
+                         turns: tuple[float, ...] | list[float] = (),
+                         action: bool = False) -> list[float]:
     """Bar-based, energy-aware cut plan.
 
     * Cuts land on bar starts (downbeats); a half-bar only in `fast` pace at peaks.
@@ -116,6 +117,8 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
     if len(bars) < 2:
         bars = [beats[i] for i in range(0, len(beats), 4)]
     bar_len = float(sorted(b2 - b1 for b1, b2 in zip(bars, bars[1:]))[(len(bars) - 1) // 2]) if len(bars) > 1 else 4 * period
+    if action:
+        min_shot = min(min_shot, 0.8)  # a half bar at ~136 BPM (0.88 s) stays readable in sports
     if bar_len < 1.7:  # >140 BPM: a 2-bar unit is the musical phrase people feel
         min_shot = max(min_shot, bar_len * 0.95)
 
@@ -178,7 +181,12 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
     def section_units(t0: float) -> float:
         k = min(len(unit_levels) - 1, int(round(t0 / unit))) if unit_levels else 0
         r = rank.get(k, 0.5)
-        if r < 0.3:
+        if action:
+            # Owner, 11 Dec ("Sport-Videos mehr Bewegung/Action, wenn der Song wild ist"):
+            # a wild song in a sports Reel cuts on every bar and on half bars from the
+            # upper half of the excerpt's energy on; calm breaks get one bar, never two.
+            u = 0.5 if r > 0.5 else 1.0
+        elif r < 0.3:
             u = 2.0                      # calm / break: let it breathe
         elif r > 0.75:
             u = 0.5                      # peak: quick accents
@@ -187,7 +195,7 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
         rising = k + 1 < len(unit_levels) and unit_levels[k + 1] > unit_levels[k] * 1.08 and \
             k > 0 and unit_levels[k] > unit_levels[k - 1]
         if rising:
-            u = min(u, 1.0) / (2.0 if rank.get(k + 1, 0) > 0.75 else 1.0)  # the build accelerates
+            u = min(u, 1.0) / (2.0 if action or rank.get(k + 1, 0) > 0.75 else 1.0)  # the build accelerates
         if density != 1.0:
             u = max(0.5, u * density)  # trend variant B: "short glimpses" (density 0.5)
         if t0 + u * unit >= duration - unit + 1e-3:
@@ -197,10 +205,10 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
     while t < duration - min_shot * 0.6:
         if t - boundaries[-1] >= min(min_shot, 0.5) - 1e-6:
             boundaries.append(t)
-        units = section_units(t) if sections else _bars_for_energy(level_at(t, t + unit), pace)
+        units = section_units(t) if sections else _bars_for_energy(level_at(t, t + unit), "fast" if action else pace)
         if units * unit > 3.3:
             units = max(1.0, units / 2)  # never longer than ~3 s per shot
-        if units < 1 and units * unit < 0.9:
+        if units < 1 and units * unit < (0.8 if action else 0.9):
             units = 1.0  # sub-unit cuts only where they stay readable
         step = units * unit
         target = t + step
@@ -222,8 +230,9 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
         snapped = [boundaries[0]]
         for b in boundaries[1:]:
             near = min(kick_list, key=lambda k: abs(k - b))
-            # an audible hit up to 60 ms away is where the ear hears the "one" (was 40 ms)
-            snapped.append(near if abs(near - b) <= 0.06 else b)
+            # an audible hit up to 60 ms away is where the ear hears the "one" (was 40 ms);
+            # in action mode up to 90 ms: the hit, not the computed grid, is what the ear hears
+            snapped.append(near if abs(near - b) <= (0.09 if action else 0.06) else b)
         boundaries = snapped
     edges = [b - frame if b - frame > 0 else b for b in boundaries[1:]]  # one frame early
     points = [0.0] + [e for e in edges if 0 < e < duration] + [float(duration)]
