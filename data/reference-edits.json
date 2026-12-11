@@ -19,5 +19,25 @@
    "motion": "low (slow pans)",
    "motif": "stadium at night, subway station, empty seats"
   }
+ },
+ "running_2026-12-11": {
+  "a": {
+   "bpm": 129,
+   "seconds": 15.9,
+   "shots": 16,
+   "median_shot_s": 1.0,
+   "max_shot_s": 1.67,
+   "cuts_on_onset": "3/15 (cut to a voice-over, not to the beat)",
+   "motif": "extreme close-ups: sweat, face, shoes, jacket; motion blur; text lines"
+  },
+  "b": {
+   "audio": "none in recording",
+   "seconds": 10.2,
+   "shots": 26,
+   "median_shot_s": 0.35,
+   "max_shot_s": 0.79,
+   "motion": "high",
+   "motif": "group run at golden hour, race start, glitch/film grain collage, hand-written title"
+  }
  }
 }
