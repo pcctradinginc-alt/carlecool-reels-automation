@@ -447,6 +447,21 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             motif_clip = treatment_mod.best_motif_clip(treatment)
             keep |= {i for i, sh in enumerate(board) if motif_clip is not None and sh.source_index == motif_clip}
             board = treatment_mod.order_route(board, treatment, source_durations, keep)
+        sport_scores = (story or {}).get("sport_scores")
+        if sport_scores and len(board) >= 5:
+            from .storytelling import place_payoff
+            locked = {0, len(board) - 1} | {i for i, shot in enumerate(board)
+                                           if shot.source_index in reserved}
+            if payoff_slot is not None:
+                locked.add(payoff_slot)
+            board, establishing = place_payoff(board, 1, sport_scores["establishing"],
+                                               source_durations, locked)
+            if establishing is not None:
+                locked.add(1)
+            resolution_slot = len(board) - 2
+            if payoff_slot is None or resolution_slot > payoff_slot:
+                board, _ = place_payoff(board, resolution_slot, sport_scores["resolution"],
+                                        source_durations, locked)
         return board, matched_any
 
     seed0 = str(features.excerpt_start)

@@ -1127,6 +1127,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         except Exception as exc:  # never blocks a Reel
             print("Route stages unavailable:", type(exc).__name__)
 
+    if sporty and not classic_pipeline():
+        from .semantic import load_clip, semantic_enabled
+        sports_model = load_clip() if semantic_enabled() and any(shot_dna) else None
+        sport_scores = storytelling.sport_shot_scores(shot_dna, sports_model, left_out)
+        story_cfg["sport_scores"] = sport_scores
+        action_scores = sport_scores["climax"]
+        if any(score is not None for score in action_scores):
+            emotion = action_scores
+            story_cfg.update(hold=1.15 if wild else 1.65)
+            print("Sports edit: decisive action at the musical payoff")
+
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         return render_reel(audio, paths, features, target or out, reel_length,
                            pace=over.pop("pace", None) or style_pkg.pace_for(profile["pace"], style_name),
@@ -1137,7 +1148,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                         + list(over.pop("grade_extra", None) or [])),
                            signature_slots=signature_slots,
                            look=dict(style_pkg.look(style_name, style_variant)
-                                     | scene.get("look", {}) | (over.pop("look_extra", None) or {})),
+                                     | scene.get("look", {})
+                                     | ({"dissolve": 0.0, "light_leaks": False}
+                                        if sporty and not classic_pipeline() else {})
+                                     | (over.pop("look_extra", None) or {})),
                            opening_pool=opening_pool, opening_fit=opening_fit,
                            hook_text=over.pop("hook_text", hook_line),
                            ref_world=ref_world, hook_strategy=over.pop("hook_strategy", None) or hook_strategy,
