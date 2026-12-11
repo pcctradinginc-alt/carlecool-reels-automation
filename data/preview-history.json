@@ -4203,6 +4203,38 @@
       "hook_line": "city lights, no destination",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T04:49:46+00:00",
+      "kind": "revision",
+      "run_id": 48713607198,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-208442",
+        "pxb-46187",
+        "pxb-13696",
+        "NfYrLuwUi4",
+        "pxb-213194",
+        "eu-051906_data_euscreenXL_https___www_openbeelden_nl_media_1703",
+        "pxb-92161",
+        "pxb-136697",
+        "pxb-211188",
+        "pxb-12742",
+        "pxb-375336",
+        "pxb-46449",
+        "pxb-36611",
+        "pxb-2089",
+        "pxb-197848"
+      ],
+      "sha256": "4e392746c51fafabce0d9c23a082fcf97ec01d63412a039b27006a9262da478f",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "music",
+      "hook_line": "pov: the sample that started it",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
