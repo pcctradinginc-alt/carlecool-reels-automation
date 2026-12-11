@@ -5311,21 +5311,107 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/DgzNnA6Bc_H/"
       }
+    },
+    {
+      "track_id": "2437525050",
+      "at": "2026-12-11T14:36:00.451582+00:00",
+      "video_ids": [
+        "pxb-181003",
+        "pxb-58985",
+        "pxb-178531",
+        "pxb-82636",
+        "pxb-10809",
+        "pxb-265316",
+        "pxb-120461",
+        "pxb-115663",
+        "pxb-32936",
+        "pxb-182281",
+        "pxb-189733",
+        "pxb-782",
+        "pxb-303985",
+        "pxb-190007",
+        "pxb-203717"
+      ],
+      "sha256": "685beb41d4577fa4f00118e43292328438e3ad6b5bc8817e169976a57f424392",
+      "approval_issue": 306,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b1c0a53d58e5978f097a111",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 0,
+        "bpm": 92.3,
+        "coherence": 0.5383,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.915,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "hook",
+        "excerpt_start": 104.81,
+        "first_shot_s": 1.21,
+        "hashtags": [
+          "#carlecool",
+          "#americana",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "one loop, all summer",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 20.8,
+        "library_clips": 7,
+        "loop_sealed": true,
+        "opening_clip": "pxb-178531",
+        "opening_motif": "knockout celebration",
+        "opening_source": "pixabay",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "plan": {
+          "coherence": 0.5383,
+          "distinct": 0.8889,
+          "fresh": 0.5,
+          "moment": 0.5,
+          "opening": 0.4531,
+          "quality": 0.5025,
+          "seconds": 20.79,
+          "total": 0.5244,
+          "variant": 0.0,
+          "variety": 0.5
+        },
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 9,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (lana)",
+        "text_hook": true,
+        "theme": "sportsday",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 67.3,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dgz9TBBiaKX/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525050",
-    "sha256": "685beb41d4577fa4f00118e43292328438e3ad6b5bc8817e169976a57f424392",
-    "at": "2026-12-11T14:36:00.451582+00:00",
-    "issue_number": 306,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b1c0a53d58e5978f097a111",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
