@@ -340,8 +340,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         payoff_slot = storytelling.payoff_index(intervals, story_hook if story_hook is not None
                                                 else float(getattr(features, "hook_at", 0.0) or 0.0),
                                                 energies_i, tuple(story.get("payoff") or storytelling.ARC["payoff"]))
-        intervals, payoff_slot = storytelling.hold_payoff(intervals, payoff_slot,
-                                                          float(story.get("hold") or storytelling.HOLD_S))
+        hold = float(story.get("hold") or storytelling.HOLD_S)
+        if action_mode():
+            hold = min(hold, 1.2)  # owner, 11 Dec: the payoff on the peak must not swallow the fast cuts
+        intervals, payoff_slot = storytelling.hold_payoff(intervals, payoff_slot, hold)
     motion: list[float] | None = None
     opening = None
     if opening_pool:

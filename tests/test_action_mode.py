@@ -48,3 +48,13 @@ def test_downbeat_gap_is_filled_from_tracked_beats():
     holey = [b for b in bars if not 8.0 < b < 12.5]
     iv = plan_cuts_from_beats(21.0, beats, holey, energy, pace="slow", sections=True, kicks=beats, action=True)
     assert max(iv) < 3.0
+
+
+def test_gap_without_tracked_beats_is_divided_into_bars():
+    beats, bars, energy = _grid(136)
+    keep = [i for i, b in enumerate(beats) if not 3.6 < b < 6.8]
+    b2 = [beats[i] for i in keep]
+    e2 = [energy[i] for i in keep]
+    holey = [b for b in bars if not 3.6 < b < 6.8]
+    iv = plan_cuts_from_beats(21.0, b2, holey, e2, pace="slow", sections=True, kicks=b2, action=True)
+    assert max(iv) < 2.7

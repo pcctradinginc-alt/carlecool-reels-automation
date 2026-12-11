@@ -136,7 +136,11 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
     for a, b in zip(bars, bars[1:]):
         if b - a > 1.5 * bar_len:
             inner = [x for x in beats if a + period * 0.5 < x < b - period * 0.5]
-            filled += [x for k, x in enumerate(inner, 1) if k % 4 == 0]
+            n = max(1, round((b - a) / bar_len))
+            if len(inner) >= 3 * (n - 1) + 1:
+                filled += [x for k, x in enumerate(inner, 1) if k % 4 == 0]
+            else:  # the beat tracker lost the beat there too: divide the gap into whole bars
+                filled += [a + k * (b - a) / n for k in range(1, n)]
     bars = sorted(set(bars + [round(x, 4) for x in filled]))
     after = [b for b in beats if b > bars[-1] + period * 0.5]
     tracked = [b for k, b in enumerate(after, 1) if k % 4 == 0]
