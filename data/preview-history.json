@@ -4353,6 +4353,40 @@
       "hook_line": "pressed to vinyl, played to death",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T10:27:55+00:00",
+      "kind": "daily",
+      "run_id": 48756764466,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-254197",
+        "pxb-4871",
+        "wm-836f370a1708",
+        "pxb-120681",
+        "pxb-129487",
+        "pxb-109316",
+        "pxb-12561",
+        "pxb-82636",
+        "wm-53e1a169b4ff",
+        "wm-727182722d82",
+        "pxb-303985",
+        "pxb-189733",
+        "pxb-182346",
+        "pxb-265316",
+        "pxb-303989",
+        "pxb-8025",
+        "pxb-29661"
+      ],
+      "sha256": "b7989182034acb3df2aaa1fb5c350a9c36de27e9d2fe6bc3771d4fedd309038c",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "motion",
+      "hook_line": "pressed to vinyl, played to death",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
