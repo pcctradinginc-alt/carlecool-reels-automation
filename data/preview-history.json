@@ -4295,6 +4295,32 @@
       "hook_line": "pov: the summer you never really left",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T08:40:33+00:00",
+      "kind": "daily",
+      "run_id": 48736381126,
+      "track_id": "2437525056",
+      "video_ids": [
+        "wm-06f668698f72",
+        "J5zLeITypw",
+        "wm-044b614e5686",
+        "wm-0926eaf378e6",
+        "HTODysdU2B",
+        "EQl5s0WYom",
+        "Iwk8XefbY6",
+        "pxb-183337",
+        "E1cSkxqdrX"
+      ],
+      "sha256": "dcba6a9d3d0789f4870a2363a52506e2e2b6a72230e7e34a8d599950b5e9f031",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "music",
+      "hook_line": "borrowed car, borrowed summer",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
