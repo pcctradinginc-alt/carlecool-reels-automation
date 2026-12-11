@@ -25,7 +25,7 @@ def test_mail_names_style_and_theme():
     assert review.lineup({"reel_facts": {"director": "night", "theme": "stadium"}}) == \
         "NIGHT | Sport / Stadium by Night"
     assert review.lineup({"reel_facts": {"director": "lana_goodvibes", "theme": "warm"}}) == \
-        "LANA GOODVIBES | Good Vibes"
+        "LANA GOODVIBES | Summer Vibes · Good Vibes"  # owner, 11 Dec: roof theme · world
     assert review.lineup({}) == ""
     md.update(title="donkey", song_label="carl e cool - donkey", duration=25, caption="c", footage_sources=[],
               sha256="a" * 64, track_id="1")

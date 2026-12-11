@@ -381,6 +381,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if (remembered_scene and directors.current() == remembered_scene[0] and not os.getenv("CARLECOOL_THEME")
             and remembered_scene[1] not in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",")):
         theme = remembered_scene[1]
+    # Owner, 11 Dec: one world per Reel — a merged theme (Old Money Hamptons, Wild West ...)
+    # hands this Reel ONE of its worlds; search, look, archive years and library clips follow it.
+    roof_theme = theme
+    world_reel = False
+    if theme and not classic_pipeline():
+        world = themes.pick_world(style_name, style_variant, theme, previews, edition)
+        world_reel = len(themes.worlds(style_name, style_variant, theme)) > 1
+        themes.use_world(style_name, style_variant, theme, world)
+        theme = world or theme
+    else:
+        themes.use_world(style_name, style_variant, None, None)
     from . import stylegate as _people_gate  # owner, 9 Dec: sports themes allow men as main subject
     _people_gate.PEOPLE_ALL = (themes.get(style_name, style_variant, theme) or {}).get("people") == "all"
     from . import critic as _critic_world  # owner, 10 Dec: storyboard calibration per world
@@ -415,7 +426,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     scene = (themes.get(style_name, style_variant, theme) or {}) if not classic_pipeline() else {}
     scene_prompts = scene.get("archive_prompts") if scene.get("scene_reject") else None
     global LAST_THEME
-    LAST_THEME = theme
+    LAST_THEME = roof_theme  # a retry for lack of material skips the whole roof theme
     # a theme may bring its own reference images (owner, 29 Nov: club-sport references)
     theme_refs = (themes.get(style_name, style_variant, theme) or {}).get("references") if theme else None
     if theme_refs:
@@ -538,7 +549,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     quarantine.reset()
     from . import library
     footage_library = library.load()
-    library.SAME_THEME_ONLY = _people_gate.PEOPLE_ALL
+    library.SAME_THEME_ONLY = _people_gate.PEOPLE_ALL or world_reel  # owner, 11 Dec: clips of this world only
     library_ids: set[str] = set()
     library_diag = {}
     for video in ([] if classic_pipeline() else library.candidates_fresh_first(
@@ -1202,6 +1213,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         # hook facts for the learning system (25 Nov)
         "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",
         "theme": theme,
+        "theme_roof": roof_theme,  # owner, 11 Dec: theme = the world of this Reel, roof = rotation theme
         "hook_at": round(float(getattr(features, "hook_at", 0.0) or 0.0), 2),
         "first_shot_s": details.get("first_shot_s"),
         # 27 Nov: reach effects (moving camera, opening push, flash cuts) — compare views before/after
