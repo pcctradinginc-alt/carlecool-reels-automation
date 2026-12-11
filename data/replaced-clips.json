@@ -320,6 +320,70 @@
     "pxb-41820"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "J5zLeITypw",
+   "issue": 302,
+   "motif": "golf course",
+   "title": "Friends playing golf",
+   "theme": "sportsday",
+   "director": "lana",
+   "at": "2026-12-11T09:44:39+00:00",
+   "embedding": "BSkip8An56jqoQmhxhnMKnQoPKLaqgmmGibzKa+m8SG2pTil8qKeJHCdiScjq+AcbKoprFeqI6RKI6GnraKyKt+qbSZcoreoIqFCraAlYaxGqICsvKbtK/Glt6OpKWQlmiEzJpyeHI4zqDEi5a0urCetayikn6wm9bC/qNEe9pMkJCqfPRe/MGopJa7DqLck9CFPKu8pZSyHItskO6M+qlOh3qADnDItBJ4wKeam9Rr4Ij0iV6Ufq9ufQKHiqOGrExpnKuMdBh6GKk8onChBmxsgRyDpJ0wpXyRZnjOgKhkGpNEgaaDvpL4ZPiH+JxaiYyR3qQAqiyh0pKih3h/dLKiotCukpD2j/aj4KzOXryuLHQghyqkwKXAj9CYWJdymEykDLVYpOqi8Kd8kxKMUJ8M1uKgVrBOpwyVuq7EsB6h7K3wg3CTnJJMpO6nmJZgkRqmnqzUpN6JMokwi/qiPKV+skqY/MWmdo6kkJ6EaWZdAqm8h36mTH08gqinCqDCpGancqJUmjCT8JHKsLqitJjCw2i4xH3WhliBnHBCk9qzyHKal/aoPqc8USiBbJcCg+CTQoNerwa0wobenTiQvqNqUDZy4KCmoAYiWIjCk8KVAqxSjSCImLEEgiiRSj4aoPyo9oYIusaN1JpCoaaVspq8n7ag4KvCmbKfCqPaqSyOqpDQphKq8IeocV6CPKKepnaDappykY6nvKGurSyhNH48qLCCpn+erRyGNpy+Z8iOkp8Yn1iZiI/+m56SkqRegWh+3IUip2CUtqDwpX5honRKq26PKIpOliS4BppqiAaQkrSyol67BtbIhNZlbGPAolyp4IEsjUy1KqTSoNagUpWEg4JYoKDosIqodk6an/CD/ppsoYayzJwygDSxVorQspazeKSWkJKExKQ0oKafEKiif2KohKiklZCJBHAKqDqUMqHibPiZiIuwkiyQ1o4SltiPALGWpHSV7JTOoSpxIqs2kXiRqKYMhYqMpKA6r2Sz+JWAjU6P2p2Scg6KNJGafnJ3oLROqGpnqH8ujBSh4IGkrlSSHrbOmd6cCqw8my6jlHn+jNCcbKRgpFR5qpYKmy6dYnkAsZiNYokcnniAyqbcWm5oZqLEcNCOZjAwqA6vzpOQZg6qjqX6m66b8Iu+pfZTDo82dnp4hKGMmyJulIGkn0aQrokwqTKYQpOaqTJdsJo2keilHHSeosCRyKSyeV6QoqryoqiZ4E14ey5qZJzGhWaTUpMIiCZPVGnGfI6mZFxgrhBzcrNYnqKTYnnqgWahgLCqqySqdLBuUJh/sq4ql8RVbLNGmY565JwYcIS1DJUsow6Q4n+kicBZKLWqcW6c8qr6gniuaJTSu0KLUJA==",
+   "kept_ids": [
+    "wm-06f668698f72",
+    "wm-044b614e5686",
+    "wm-0926eaf378e6",
+    "EQl5s0WYom",
+    "Iwk8XefbY6",
+    "E1cSkxqdrX"
+   ],
+   "diagnosis": [
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": -1.56,
+     "value": 2.24
+    }
+   ]
+  },
+  {
+   "id": "HTODysdU2B",
+   "issue": 302,
+   "motif": "race track",
+   "title": "Horses in the wilderness",
+   "theme": "sportsday",
+   "director": "lana",
+   "at": "2026-12-11T09:44:39+00:00",
+   "embedding": "IisaLOCl+aC/qJSliqRfLeYsXKroooYhhyavg08kUCRnqkmnKKbvK9yqsqK2pfuhG6PSoF8eqKOqKfCpYqd9KaCpSCnBqPqYRqlDLnsjPiryKD2sSqmTGB+oKBlSJ6YnWZoEITOo7CvYodwd+KoNoyseNakoKSsqLq5gq5ClC6eXId2jyRYoKlagoBtGqgslNCq0JFsmkSzOIXgnFqqJGLMpyaaeH/4nGCEqJtYqzym+plymk6XPpXGgT6Ddp6GfSyQfKKqlcZpDL0ulvKR8KTmrCx6LKu6bbacwJkSuaBwZrHKswqO8K34mKCTMJBoqIp37qDKlnCJSEKIjQpTkGsYc0R11HHuhma1QHtmgXiwFJRMZLyp1JP8n7iCjHDQsXCkwpiSnOqg0LOeouarKA/s0kKnkpq+bDRjGJ6MoOqWEpCUn7yIwJtEoMi3KIjEuqqqLodQoahJQKkiiL6dGMOenz6SNMMKrOCKtoqCQpyfxqCcmIapipTioiyUFG7wmmKkkpQcpUiyopFcaRJlipZ6gfSvMqR4roSYCj1KfYaWPKWgojaQ1pRWrWaIoKvKm2ytbrQGgB60GHNYnz6dQquAnqRdeJFulwKA6nsoqbqaLq/IoiqlqpQUpCSNJKISg8CgWqHArwCLWJLSeXRvzJcCpqSVnqeQpTR9GquCq5KxALZ4gTaBZLU0txw1hKGWcySiKp1oreqheoS6mwicfqksss6nAISmnvQk/p6AkGyxTnfCpFijGoCcpvqQ+GeildypbKOgp46F1JnKqS6axKAcsP6aYGispZClwpkykZqWCMBmpsar5tJukVx15IlEsn6odK7YY7iFzqfyoEasRLcsiEJzYKlsnRKgqIiWuyKUIIPorC6P1oeOXQShSqxYpXa04mp+pbCxhq2Sd+qn5HyWjP6yCKjClLCmKJ4aphybuoQukUa2pKVYicSRhqWUeSCWAHYAhA6VsHK4lTZ+kG0ioyahwLVijpqHeJGgmSy14KkkhEyfPJqolXCd6J8agKqG0MAknIyZ+ng0iCBmgn0Ynk6vapGQZoK9cp52lPCkTqEujuSTyJ9elwaM2LLEiU6l4IRwsL52NGAQYFSiIobOjwiP5J0Ojx6n2qZec4p9oI9wdXCbhq86j56pzq2YgCKWCpeys8B6dp40tCw2FHPwo2Z65qWIjhSzfIFAmCg+vKdiq9yU5KWso6qjpmRipsCe0pDSmlJ4JIH2G45uuIQylFiNpqFqlIicgqGimQZ2MqiYmZKprqgQijqX7H2MpMSxhocyaQyrojlAqnaUIJ1GjIayuLq2oWCwoKjio2y0qqPApkSR3pxkpuypHpL2sw6oqpZuhKi0poFyopxBbnw==",
+   "kept_ids": [
+    "wm-06f668698f72",
+    "wm-044b614e5686",
+    "wm-0926eaf378e6",
+    "EQl5s0WYom",
+    "Iwk8XefbY6",
+    "E1cSkxqdrX"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "pxb-183337",
+   "issue": 302,
+   "motif": "vintage race car",
+   "title": "car, race, automobile, sport, fast, pilot, motor, machine, performance",
+   "theme": "sportsday",
+   "director": "lana",
+   "at": "2026-12-11T09:44:39+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "wm-06f668698f72",
+    "wm-044b614e5686",
+    "wm-0926eaf378e6",
+    "EQl5s0WYom",
+    "Iwk8XefbY6",
+    "E1cSkxqdrX"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -377,6 +441,26 @@
    "id": "pxb-41820",
    "issue": 296,
    "motif": "woman basketball court"
+  },
+  {
+   "id": "wm-06f668698f72",
+   "issue": 302,
+   "motif": "boxing"
+  },
+  {
+   "id": "wm-044b614e5686",
+   "issue": 302,
+   "motif": "boxing"
+  },
+  {
+   "id": "wm-0926eaf378e6",
+   "issue": 302,
+   "motif": "baseball"
+  },
+  {
+   "id": "Iwk8XefbY6",
+   "issue": 302,
+   "motif": "race track"
   }
  ]
 }
