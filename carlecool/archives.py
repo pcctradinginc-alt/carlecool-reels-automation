@@ -234,6 +234,47 @@ NEGATIVE["newsreel"] = ("a man giving a speech", "a press conference or politici
                         "soldiers, weapons, tanks or war", "a funeral or a coffin", "a rocket or a missile",
                         "a title card with large text", "a map or a document", "a black or blank screen")
 
+POSITIVE["people"] = ("an athlete during a sports event", "a famous person in a vintage film",
+                      "a candid shot of a celebrity", "a sports competition filmed on old film")
+NEGATIVE["people"] = ("a title card with large text", "a map or a document", "a black or blank screen",
+                      "a funeral or a coffin", "a car crash or an accident", "soldiers, weapons, tanks or war",
+                      "a press conference or politicians at a table")
+
+
+PEOPLE_COLLECTIONS = tuple(ARCHIVE_COLLECTIONS) + ("usgovfilms", "FedFlix", NEWSREEL_COLLECTION,
+                                                  "nasa", "britishpathe_pd")
+
+
+def search_people(names, exclude: set[str], *, session=None, rows: int = 60) -> list[dict]:
+    """Owner, 11 Dec: Internet Archive films about named people, in ALL collections (not only
+    Prelinger), public domain / CC0 only (the licence is checked again per item)."""
+    session = session or requests.Session()
+    names = [n for n in names if n]
+    if not names:
+        return []
+    terms = " OR ".join(f'{f}:"{n}"' for n in names for f in PRELINGER_FIELDS)
+    # Only curated collections: a test on 11 Dec found mostly mislabelled uploads in the open
+    # community collections ("public domain" TV rips, documentaries, game videos) — never used.
+    cols = " OR ".join(f"collection:{c}" for c in PEOPLE_COLLECTIONS)
+    r = session.get(IA_SEARCH, timeout=25, params={
+        "q": f"({cols}) AND mediatype:movies AND (licenseurl:*publicdomain* OR licenseurl:*zero*) AND ({terms})",
+        "fl[]": ["identifier", "title", "licenseurl", "subject", "description"], "rows": rows,
+        "output": "json", "sort[]": "downloads desc"})
+    r.raise_for_status()
+    items = []
+    for doc in r.json().get("response", {}).get("docs", []):
+        ident = str(doc.get("identifier") or "")
+        title = str(doc.get("title") or "")
+        text = _clean(title) + " " + _clean(doc.get("subject")) + " " + _clean(doc.get("description"))[:400]
+        lic = _clean(doc.get("licenseurl"))
+        name = next((n for n in names if n.lower() in text), None)
+        if (not re.fullmatch(r"[A-Za-z0-9._-]{3,120}", ident) or f"pl-{ident}" in exclude or name is None
+                or not ("publicdomain" in lic or "/zero/" in lic) or _blocked(text, PRELINGER_EXCLUDE)):
+            continue
+        items.append({"id": f"pl-{ident}", "source": "prelinger", "identifier": ident,
+                      "archive": "Internet Archive", "title": title[:120], "query": name, "gate": "people"})
+    return items
+
 
 def search_newsreels(queries, exclude: set[str], *, session=None, rows: int = 60, years=()) -> list[dict]:
     session = session or requests.Session()
@@ -284,7 +325,8 @@ def prelinger_media(item: dict, *, session=None) -> tuple[str, float]:
     r = session.get(IA_META + item["identifier"], timeout=25)
     r.raise_for_status()
     data = r.json()
-    if "publicdomain" not in _clean((data.get("metadata") or {}).get("licenseurl")):
+    lic_meta = _clean((data.get("metadata") or {}).get("licenseurl"))
+    if "publicdomain" not in lic_meta and "/zero/" not in lic_meta:
         raise ValueError("Item is not marked public domain")
     item["licence_url"] = str((data.get("metadata") or {}).get("licenseurl") or "")[:200]
     best = None
@@ -494,6 +536,8 @@ def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_k
             items = search_nasa(queries[start:] + queries[:start], exclude, session=session)
         elif style == "newsreels":
             items = search_newsreels(titles, exclude, session=session, years=years)
+        elif style == "people":  # owner, 11 Dec: films about named people (all IA collections)
+            items = search_people(titles, exclude, session=session)
         elif style in PRELINGER_QUERIES:
             items = search_prelinger(titles or PRELINGER_QUERIES[style], exclude, session=session, years=years)
         else:

@@ -322,10 +322,12 @@ def fetch_wikimedia(role: str, exclude: set[str], workdir: Path, *, run_key: str
 # theme's own words ("skateboarding", "basketball", "sailing", "piano") adds on-brief
 # material for the library and for thin Reels.
 
-def search_files(query: str, *, session=None, limit: int = 30, pause: float = 1.5) -> list[dict]:
-    """Video files whose title / description matches `query` (same fields as category_files)."""
+def search_files(query: str, *, session=None, limit: int = 30, pause: float = 1.5,
+                 filetype: str = "video") -> list[dict]:
+    """Files (videos, or photos with filetype="bitmap") whose title / description matches
+    `query` (same fields as category_files)."""
     session = _session(session)
-    params = {"action": "query", "generator": "search", "gsrsearch": f"{query} filetype:video",
+    params = {"action": "query", "generator": "search", "gsrsearch": f"{query} filetype:{filetype}",
               "gsrnamespace": 6, "gsrlimit": limit, "prop": "imageinfo",
               "iiprop": "size|mime|extmetadata|url", "iiurlwidth": 1920,
               "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Restrictions|Artist",
@@ -360,6 +362,76 @@ def search_files(query: str, *, session=None, limit: int = 30, pause: float = 1.
                     "width": int(info.get("width") or 0), "height": int(info.get("height") or 0),
                     "bytes": int(info.get("size") or 0)})
     return out
+
+
+# ---------------------------------------------------------------- people photos (owner, 11 Dec)
+# Freely licensed VIDEO of celebrities is rare; CC photos are plentiful (Senna, Agassi, Jordan,
+# Kate Moss …). A slow Ken Burns zoom over the photo works like a moving shot in the Reel.
+PEOPLE_POSITIVE = ("a photo of a person", "a portrait photo of a famous person",
+                   "an athlete during a sports event", "a candid photo of a celebrity")
+PEOPLE_NEGATIVE = ("a document, map or text", "a logo or graphic", "a poster or a magazine cover with text",
+                   "a signature or an autograph", "a statue or a painting", "a crowd seen from far away",
+                   "a grave or a memorial", "a car crash or an accident")
+
+
+def _name_in(title: str, name: str) -> bool:
+    norm = lambda t: " " + " ".join("".join(c if c.isalnum() else " " for c in t.lower()).split()) + " "
+    parts = [p for p in norm(name).split() if len(p) > 2 and p not in ("jr",)]
+    t = norm(title)
+    return bool(parts) and all(f" {p} " in t for p in parts[-2:])
+
+
+def fetch_people_photos(names, exclude: set[str], workdir: Path, *, run_key: str = "", max_clips: int = 2,
+                        attempts: int = 6, session=None) -> list[Video]:
+    """CC / PD photos of the named people (file title names them), as 5 s Ken Burns shots."""
+    if not enabled() or max_clips <= 0:
+        return []
+    from .archives import MIN_MARGIN, frame_margin_custom
+    from .stylegate import blocked_words
+    from . import funnel
+    session = _session(session)
+    found: list[Video] = []
+    for name in list(names or [])[:4]:
+        if len(found) >= max_clips or attempts <= 0:
+            break
+        try:
+            items = [i for i in search_files(f'"{name}"', session=session, filetype="bitmap")
+                     if i["id"] not in exclude and _name_in(i["title"], name)]
+        except (requests.RequestException, ValueError) as exc:
+            print(f"Wikimedia photo search unavailable: {type(exc).__name__}")
+            break
+        funnel.note("wikimedia", "searches")
+        funnel.note("wikimedia", "raw_hits", len(items))
+        shift = int.from_bytes(hashlib.sha256(f"{run_key}|{name}".encode()).digest()[:2], "big") % max(1, len(items))
+        items = items[shift:] + items[:shift]
+        for item in items:
+            if len(found) >= max_clips or attempts <= 0:
+                break
+            if (not item["thumb"] or min(item["width"], item["height"]) < 900
+                    or not item["mime"].startswith("image/") or item["mime"] == "image/svg+xml"
+                    or blocked_words(Video(item["id"], "wikimedia", title=item["title"]))):
+                continue
+            attempts -= 1
+            target = workdir / f"wm_photo_{len(found):02d}.mp4"
+            try:
+                _ken_burns(item["thumb"], target, f"{run_key}|{item['id']}")
+                margins = [frame_margin_custom(target, at, PEOPLE_POSITIVE, PEOPLE_NEGATIVE)
+                           for at in (0.4, 2.5, PHOTO_SECONDS - 0.6)]
+                if not all(m == m and m > 0 for m in margins) or sum(margins) / len(margins) < MIN_MARGIN:
+                    print(f"Wikimedia photo rejected: {item['title'][:50]}")
+                    funnel.note("wikimedia", "content_excluded")
+                    target.unlink(missing_ok=True)
+                    continue
+                found.append(Video(item["id"], "wikimedia", path=str(target), title=item["title"],
+                                   creator_name=credit_line(item), creator_url=item["page"], page_url=item["page"],
+                                   licence=f"{item['license']} (Wikimedia Commons)",
+                                   licence_url=item.get("license_url") or item["page"], query=name,
+                                   width=1920, height=1440, duration=PHOTO_SECONDS))
+                print(f"Wikimedia photo: {item['title'][:60]} ({item['license']})")
+            except (requests.RequestException, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
+                print(f"Wikimedia photo skipped: {item.get('title', '')[:40]}: {type(exc).__name__}")
+                funnel.note("wikimedia", "download_errors")
+    return found
 
 
 def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bool = False,
@@ -436,4 +508,7 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
             except (requests.RequestException, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 print(f"Wikimedia theme clip skipped: {item.get('title', '')[:40]}: {type(exc).__name__}")
                 funnel.note("wikimedia", "download_errors")
+    if people and len(found) < max_clips:  # owner, 11 Dec: CC photos of the people, Ken Burns
+        found += fetch_people_photos(words, exclude, workdir / "photos", run_key=run_key,
+                                     max_clips=max_clips - len(found), session=session)
     return found

@@ -54,3 +54,11 @@ def test_dvids_peaceful_titles():
     for t in ("Marines conduct live-fire exercise", "Soldiers run for fallen comrades", "Convoy patrol",
               "Base youth soccer camp", "Fighter jets at sunset"):
         assert not dvids.peaceful_ok(t), t
+
+
+def test_people_photo_titles_must_name_the_person():
+    from carlecool import wikimedia
+    assert wikimedia._name_in("File:Ayrton Senna 1988 Canada.jpg", "Ayrton Senna")
+    assert wikimedia._name_in("Ken Griffey Jr. batting 1990.jpg", "Ken Griffey Jr.")
+    assert not wikimedia._name_in("Senna at Monaco.jpg", "Ayrton Senna")
+    assert not wikimedia._name_in("Ayrton street.jpg", "Ayrton Senna")

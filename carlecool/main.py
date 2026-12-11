@@ -679,6 +679,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         archival += fetch_theme(legend, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_legends", night=style_variant == "night",
                                 run_key=edition, max_clips=2, people=True)
+        if themes.focus():  # owner, 11 Dec: films about the focus people in all Internet Archive collections
+            from .archives import fetch_archival
+            archival += fetch_archival("people", set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
+                                       output_dir / "ia_people", run_key=edition, max_clips=2, attempts=6,
+                                       titles=legend)
     if not _people_gate.PEOPLE_ALL and theme and not classic_pipeline():
         icons = themes.icon_words(theme, edition, 2)
         if icons:  # owner, 11 Dec: style icons of the theme, free Commons licences only

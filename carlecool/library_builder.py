@@ -683,6 +683,10 @@ def build_archive(*, out_dir: Path, clock=None) -> dict:
             return wikimedia.fetch_theme(extra, known, work / "wm_people", night=director == "night",
                                          run_key=run_key, max_clips=2, people=True) if extra else []
 
+        def ia_people():  # owner, 11 Dec: films about the icons / legends in all IA collections
+            return fetch_archival("people", known, work / "ia_people", run_key=run_key, max_clips=2,
+                                  attempts=6, scenes=2, titles=extra) if extra else []
+
         def commons():
             return wikimedia.fetch_theme(_terms.source_queries(info, "wikimedia", run_key, words) or words,
                                          known, work / "wm", night=director == "night", run_key=run_key, max_clips=3)
@@ -714,7 +718,7 @@ def build_archive(*, out_dir: Path, clock=None) -> dict:
             return dvids.fetch_dvids(qs, known, work / "dvids", run_key=run_key, max_clips=2, peaceful=True)
 
         per_source: dict[str, list] = {}
-        for name, fetch in (("prelinger", prelinger), ("wikimedia_people", commons_people), ("wikimedia", commons),
+        for name, fetch in (("prelinger", prelinger), ("wikimedia_people", commons_people), ("internet_archive_people", ia_people), ("wikimedia", commons),
                             ("peertube", peertube), ("europeana", europeana), ("nara", national_archives),
                             ("dvids", dvids_peaceful)):
             if clock() - started > ARCHIVE_TIME_S:
