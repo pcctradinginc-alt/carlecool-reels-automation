@@ -403,7 +403,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # Owner, 11 Dec: sports Reels on a wild song get more action (faster cuts on the hits,
     # the most moving stretch of every clip, a moving opener) — see render.action_mode.
     wild = features.energy >= 0.6 and (features.bpm >= 115 or getattr(features, "percussive", 0.0) >= 0.35)
-    if _people_gate.PEOPLE_ALL and wild and not os.getenv("CARLECOOL_ACTION"):
+    sporty = _people_gate.PEOPLE_ALL or theme in ("skate", "surf") or bool(themes.focus())
+    if sporty and wild and not os.getenv("CARLECOOL_ACTION"):
         os.environ["CARLECOOL_ACTION"] = "on"
     if os.getenv("CARLECOOL_ACTION", "").lower() in ("1", "true", "yes", "on"):
         print(f"Action mode: on (sports theme, energy={features.energy}, BPM={features.bpm:.0f})")
