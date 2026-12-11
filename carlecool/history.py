@@ -135,12 +135,23 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
         raise ValueError("Unknown preview kind")
     if not isinstance(run_id, int) or run_id <= 0:
         raise ValueError("GitHub run ID must be positive")
+    video_ids = metadata.get("video_ids", [])
+    used_sources = metadata.get("used_sources")
+    if used_sources is not None:
+        used = set(used_sources)
+        video_ids = [video_id for i, video_id in enumerate(video_ids) if i in used]
+    else:
+        # Legacy metadata may record usage only on each licence entry, or omit it.
+        footage = metadata.get("footage_sources") or []
+        if footage and all("used" in source and "id" in source for source in footage):
+            rendered = {str(source["id"]) for source in footage if source["used"] is True}
+            video_ids = [video_id for video_id in video_ids if str(video_id) in rendered]
     new_entry = {
         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "kind": kind,
         "run_id": run_id,
         "track_id": str(metadata["track_id"]),
-        "video_ids": [str(v) for v in metadata.get("video_ids", [])],
+        "video_ids": [str(v) for v in video_ids],
         "sha256": str(metadata["sha256"]),
     }
     facts = metadata.get("reel_facts") or {}

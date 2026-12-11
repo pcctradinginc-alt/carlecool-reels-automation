@@ -1083,7 +1083,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
 
     if required_session and sport_session is None:
         raise QualityTooLow("Too few usable clips remain in the original sports session")
-    if sport_session:
+    if left_out:
         check_quality([path for i, path in enumerate(paths) if i not in left_out],
                       planned_shots, signature_slots, length=reel_length)
 

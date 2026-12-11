@@ -255,6 +255,14 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 treatment: dict | None = None) -> dict:
     if not videos:
         raise ValueError("No licensed videos available")
+    # Exclusions apply to both the regular cut and reserved signature shots.
+    signature_slots = {role: i for role, i in (signature_slots or {}).items() if i not in exclude_sources}
+    reserved = set(signature_slots.values())
+    base = [i for i in range(len(videos)) if i not in reserved and i not in exclude_sources]
+    if not base:
+        raise ValueError("No eligible regular footage remains after exclusions")
+    if hook_base and any(shot["source_index"] in exclude_sources for shot in hook_base):
+        raise ValueError("Hook comparison contains excluded footage")
     output.parent.mkdir(parents=True, exist_ok=True)
     work = output.parent / "parts"
     work.mkdir(exist_ok=True)
@@ -276,11 +284,6 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     source_durations = [probe_duration(path) for path in videos]
     if any(d < 1.0 for d in source_durations):
         raise ValueError("Video too short")
-    # Signature clips (cover motif, skater, woman) are accents: excluded from the normal
-    # rotation and placed exactly once in an interior shot.
-    reserved = set((signature_slots or {}).values())
-    base = ([i for i in range(len(videos)) if i not in reserved and i not in exclude_sources]
-            or [i for i in range(len(videos)) if i not in reserved] or list(range(len(videos))))
     moment = (story or {}).get("moment")
     moment_sources = {i for i, score in enumerate(emotion or []) if score is not None} if moment else set()
     background = [i for i in base if i not in moment_sources]
