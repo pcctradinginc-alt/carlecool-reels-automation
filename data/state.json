@@ -5022,20 +5022,103 @@
         "instagram": "https://www.instagram.com/reel/Dgxb9bMB0Fw/",
         "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7717691964585430305"
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-11T05:59:07.373882+00:00",
+      "video_ids": [
+        "pxb-208442",
+        "pxb-46187",
+        "pxb-13696",
+        "NfYrLuwUi4",
+        "pxb-213194",
+        "eu-051906_data_euscreenXL_https___www_openbeelden_nl_media_1703",
+        "pxb-92161",
+        "pxb-136697",
+        "pxb-211188",
+        "pxb-12742",
+        "pxb-375336",
+        "pxb-46449",
+        "pxb-36611",
+        "pxb-2089",
+        "pxb-197848"
+      ],
+      "sha256": "4e392746c51fafabce0d9c23a082fcf97ec01d63412a039b27006a9262da478f",
+      "approval_issue": 299,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b1b912e72054a714e4ad5e9",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 136.0,
+        "coherence": 0.5398,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.916,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 1.07,
+        "first_shot_s": 0.79,
+        "hashtags": [
+          "#carlecool",
+          "#producerlife",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: the sample that started it",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 5,
+        "loop_sealed": true,
+        "opening_clip": "pxb-375336",
+        "opening_motif": "rowing team",
+        "opening_source": "pixabay",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "plan": {
+          "coherence": 0.5398,
+          "distinct": 0.8889,
+          "fresh": 0.5,
+          "moment": 0.5,
+          "opening": 0.4634,
+          "quality": 0.4138,
+          "seconds": 21.17,
+          "total": 0.5087,
+          "variant": 2.0,
+          "variety": 0.5
+        },
+        "question": false,
+        "reach_fx": false,
+        "roles": [
+          "woman"
+        ],
+        "scenes": 9,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (lana)",
+        "text_hook": true,
+        "theme": "sportsday",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 67.3,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "4e392746c51fafabce0d9c23a082fcf97ec01d63412a039b27006a9262da478f",
-    "at": "2026-12-11T05:59:07.373882+00:00",
-    "issue_number": 299,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b1b912e72054a714e4ad5e9",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
