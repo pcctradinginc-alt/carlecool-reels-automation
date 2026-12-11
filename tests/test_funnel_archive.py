@@ -45,3 +45,12 @@ def test_accepted_uses_the_same_runs(tmp_path, monkeypatch):
     monkeypatch.setattr(funnel, "_published_ids", lambda: {"pl-a", "pxb-9"})
     runs = [{"used_ids": ["pl-a", "pl-b", "c1"]}]
     assert funnel._accepted(runs) == {"prelinger": 1}
+
+
+def test_dvids_peaceful_titles():
+    from carlecool import dvids
+    assert dvids.peaceful_ok("Fort Hood intramural basketball game")
+    assert dvids.peaceful_ok("Navy band concert at sunset")
+    for t in ("Marines conduct live-fire exercise", "Soldiers run for fallen comrades", "Convoy patrol",
+              "Base youth soccer camp", "Fighter jets at sunset"):
+        assert not dvids.peaceful_ok(t), t

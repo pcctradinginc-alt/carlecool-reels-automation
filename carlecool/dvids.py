@@ -110,6 +110,29 @@ def title_ok(title: str, short: str = "", allow=(), *, family_reunion=False) -> 
 
 
 
+# Owner, 11 Dec: "Szenen ohne Kämpfe, Gefechte, Tote etc. sollten möglich sein" — peaceful
+# DVIDS scenes (sports on base, runs, concerts, beaches, sunsets …) beyond homecomings.
+COMBAT_WORDS = ("combat", "battle", "war", "warfare", "deployment", "deployed", "patrol", "raid", "assault",
+                "attack", "attacks", "strike", "strikes", "airstrike", "live fire", "live-fire", "firing",
+                "fire", "shooting", "shoot", "sniper", "gunnery", "marksmanship", "range", "convoy", "ied",
+                "casualty", "casualties", "dead", "death", "died", "killed", "kill", "wounded", "injured",
+                "injury", "funeral", "fallen", "memorial", "mortar", "grenade", "munitions", "explosive",
+                "detonation", "enemy", "hostile", "insurgent", "terror", "terrorist", "weapon", "weapons",
+                "rifle", "rifles", "gun", "guns", "tank", "tanks", "missile", "missiles", "bomb", "bombs",
+                "artillery", "fighter", "jet", "jets", "helicopter", "drill", "drills", "exercise", "tactical",
+                "rescue", "evacuation", "medevac", "riot", "police", "security forces", "detainee")
+PEACEFUL_NEGATIVE = NEGATIVE + ("weapons, guns or military vehicles", "an explosion, fire or smoke",
+                                "an injured or dead person", "soldiers in uniform marching or training",
+                                "a warship, a fighter jet or a helicopter")
+
+
+def peaceful_ok(title: str, short: str = "") -> bool:
+    from .stylegate import ARCHIVE_UNWANTED
+    text = f"{title} {short}"
+    return bool(title) and not _words(text, NO_PEOPLE) and not _words(text, COMBAT_WORDS) \
+        and not _words(text, ARCHIVE_UNWANTED)
+
+
 def asset_ok(asset: dict) -> bool:
     """No restriction / third-party text, a creator that is not just "Courtesy"."""
     text = " ".join(str(asset.get(k) or "") for k in ("description", "short_description", "title"))
@@ -159,7 +182,7 @@ def _download(url: str, target: Path, session) -> Path:
 
 
 def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "", max_clips: int = 2,
-                allow=(), session=None, allow_family=False) -> list:
+                allow=(), session=None, allow_family=False, peaceful: bool = False) -> list:
     """Checked 9 s segments of unrestricted DVIDS videos; never raises."""
     from . import archives
     from .video import Video
@@ -208,7 +231,11 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
             title = str(hit.get("title") or "")
             short = str(hit.get("short_description") or "")
             family = bool(_words(f"{title} {short}", FAMILY_WORDS))
-            if not title_ok(title, short, allow, family_reunion=family and allow_family):
+            if peaceful:
+                family = False
+                if not peaceful_ok(title, short):
+                    continue
+            elif not title_ok(title, short, allow, family_reunion=family and allow_family):
                 continue
             try:
                 asset = ((_get("asset", {"id": vid}, session) or {}).get("results")) or {}
@@ -219,11 +246,15 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                     continue
                 title = str(asset.get("title") or "")
                 desc = str(asset.get("description") or "")
-                family = family or bool(_words(f"{title} {desc}", FAMILY_WORDS))
-                if family and not allow_family:
-                    continue
-                if not title_ok(title, desc, allow, family_reunion=family):
-                    continue
+                if peaceful:
+                    if not peaceful_ok(title, desc):
+                        continue
+                else:
+                    family = family or bool(_words(f"{title} {desc}", FAMILY_WORDS))
+                    if family and not allow_family:
+                        continue
+                    if not title_ok(title, desc, allow, family_reunion=family):
+                        continue
                 f = best_file(asset)
                 if f is None:
                     continue
@@ -233,6 +264,10 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                     raw.unlink(missing_ok=True)
                     continue
                 active_gate = family_gate if family else gate
+                if peaceful:
+                    active_gate = "dvids_peaceful_" + re.sub(r"[^a-z0-9]+", "_", query.lower())
+                    archives.POSITIVE.setdefault(active_gate, (f"a photo of {query}", f"a cinematic shot of {query}"))
+                    archives.NEGATIVE.setdefault(active_gate, PEACEFUL_NEGATIVE)
                 def score_frame(at):
                     try:
                         return archives.frame_margin(archives._remote_frame(str(raw), at), active_gate)

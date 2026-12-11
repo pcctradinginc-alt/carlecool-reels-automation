@@ -705,9 +705,18 @@ def build_archive(*, out_dir: Path, clock=None) -> dict:
             report["nara_calls"] += calls
             return clips
 
+        def dvids_peaceful():  # owner, 11 Dec: DVIDS scenes without combat, weapons or casualties
+            from . import dvids
+            sport_words = ("basketball game", "football game", "softball game", "boxing", "marathon",
+                           "track meet", "volleyball", "rugby", "tennis", "fun run")
+            calm_words = ("sunset", "beach", "ocean", "band concert", "fourth of july", "fireworks")
+            qs = list(info.get("dvids_words") or (sport_words if sports else calm_words))
+            return dvids.fetch_dvids(qs, known, work / "dvids", run_key=run_key, max_clips=2, peaceful=True)
+
         per_source: dict[str, list] = {}
         for name, fetch in (("prelinger", prelinger), ("wikimedia_people", commons_people), ("wikimedia", commons),
-                            ("peertube", peertube), ("europeana", europeana), ("nara", national_archives)):
+                            ("peertube", peertube), ("europeana", europeana), ("nara", national_archives),
+                            ("dvids", dvids_peaceful)):
             if clock() - started > ARCHIVE_TIME_S:
                 break
             try:
