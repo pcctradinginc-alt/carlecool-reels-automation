@@ -486,13 +486,21 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         apply_coverr_plan()
     candidates = gather_videos(config.coverr_key, features.mood, recent, wanted=(150 if _people_gate.PEOPLE_ALL else 60), keywords=keywords,
                                max_lanes=len(keywords), exact=style_pkg.search_ladders(style_words))
+    focus_family = themes.focus_plan(edition)[0] if themes.focus() else None
+    candidates = [
+        v for v in candidates
+        if not v.sport_profile or (
+            sporty and v.sport_profile == directors.current()
+            and (not focus_family or themes.sport_of(v.title) == focus_family)
+        )
+    ]
     search_rotation.save()  # before any filter can fail the run
     # Across Reels: clips from the last MEMORY_REELS previews are only used when there are
     # not enough fresh ones (no extra Coverr requests: same search, re-ordered).
     long_memory = (recent_video_ids(previews, limit=MEMORY_REELS) | locked) - keep
     fresh = [v for v in candidates if v.id not in long_memory]
     if len(fresh) >= 16:
-        candidates = fresh
+        candidates = fresh + [v for v in candidates if v.sport_profile and v.id in long_memory]
     else:
         candidates = fresh + oldest_first([v for v in candidates if v.id in long_memory], used_at)
     print(f"Clip memory: {len(fresh)} fresh candidates, "

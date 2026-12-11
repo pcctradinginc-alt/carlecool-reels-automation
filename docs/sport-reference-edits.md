@@ -19,3 +19,8 @@ occupy the full cut. Replacing shots in review keeps the selected package.
 Segments with the same archive item page may be grouped as a source film. A
 source-film match does not establish that the camera angles show the same play.
 When no group qualifies, the preview reports that it used a theme montage.
+
+The public reference excerpts are short, silent MP4 files under
+`assets/stock/sport-references/`. The manifest records the screen-recording
+name, source interval, permitted use, and matching sports profile. The approved
+excerpts become available to the render workflow when this branch is merged.
