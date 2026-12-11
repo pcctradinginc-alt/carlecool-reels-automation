@@ -1,0 +1,33 @@
+from carlecool.cinematic import Shot
+from carlecool.sport_edit import align_action, choose_session, reference_report
+from carlecool.video import Video
+
+
+def test_documented_session_is_preferred_and_respects_exclusions():
+    archive = [Video(str(i), "wikimedia", page_url="https://commons.wikimedia.org/wiki/File:Game")
+               for i in range(6)]
+    owned = [Video(str(i), "owned", sport_session="baseball-game")
+             for i in range(6, 12)]
+    videos = archive + owned
+    dna = [None] * len(videos)
+    key, clips = choose_session(videos, dna, {7})
+    assert key == "session:baseball-game"
+    assert clips == {6, 8, 9, 10, 11}
+    assert choose_session(videos, dna, {7, 8}, required=key) == (None, set())
+
+
+def test_motion_alignment_keeps_shot_bounds_and_ignores_distant_peak():
+    timeline = [1] * 36
+    timeline[11] = 9  # 2.0 s into the source
+    timeline[29] = 20  # a different part of the source
+    shot, accent = align_action(Shot(2, 1.5, 1.2), 8, 8.5, [8.5], timeline, 6)
+    assert shot == Shot(2, 1.5, 1.2)
+    assert accent == 8.5
+    assert align_action(Shot(2, 1.5, 1.2), 8, 9.2, [], timeline, 6) is None
+
+
+def test_reference_report_exposes_missing_reaction():
+    report = reference_report({"dissolves": 0, "payoff": {"clip": 0}}, "session:baseball-game")
+    assert len(report["references"]) == 7
+    assert report["references"]["21-baseball"]["action_payoff"]
+    assert not report["references"]["21-baseball"]["reaction"]

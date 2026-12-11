@@ -31,7 +31,7 @@ CATALOG_TARGET = 3000
 LIBRARY_SHARE = 0.5        # at most half of a Reel's stock clips come from the library
 MIN_QUALITY = 0.35         # shot_analysis quality of the kept window
 FIELDS = ("id", "source", "title", "query", "page_url", "licence", "licence_url", "creator_name",
-          "creator_url", "width", "height")
+          "creator_url", "width", "height", "sport_session")
 
 
 def enabled() -> bool:

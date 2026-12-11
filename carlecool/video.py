@@ -38,6 +38,7 @@ class Video:
     licence: str = ""
     licence_url: str = ""
     offset: float = 0.0   # start of the segment in the source film (archives; refetch)
+    sport_session: str = ""  # explicit session shared by multiple angles
 
 
 from .keywords import select_keywords
@@ -445,7 +446,8 @@ def fallback_videos(recent: set[str]) -> list[Video]:
         s3_key = item.get("s3_key")
         if (path.is_file() and path.suffix.lower() in (".mp4", ".mov", ".mkv")) or s3_key:
             videos.append(Video(str(item["id"]), "owned", path=str(path) if path.is_file() else None,
-                                s3_key=str(s3_key) if s3_key else None, title=str(item.get("title", ""))))
+                                s3_key=str(s3_key) if s3_key else None, title=str(item.get("title", "")),
+                                sport_session=str(item.get("sport_session") or "").strip()))
     return sorted(videos, key=lambda v: v.id in recent)
 
 

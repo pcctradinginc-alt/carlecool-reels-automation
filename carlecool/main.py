@@ -404,6 +404,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # the most moving stretch of every clip, a moving opener) — see render.action_mode.
     wild = features.energy >= 0.6 and (features.bpm >= 115 or getattr(features, "percussive", 0.0) >= 0.35)
     sporty = _people_gate.PEOPLE_ALL or theme in ("skate", "surf") or bool(themes.focus())
+    from . import sport_edit
+    required_session = (os.getenv("CARLECOOL_SPORT_SESSION") or None) if sporty else None
     if sporty and wild and not os.getenv("CARLECOOL_ACTION"):
         os.environ["CARLECOOL_ACTION"] = "on"
     if os.getenv("CARLECOOL_ACTION", "").lower() in ("1", "true", "yes", "on"):
@@ -585,6 +587,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
           f"({len(footage_library.get('clips', {}))} catalogued in all)")
     print("Library final filters:", dict(library_diag, used=len(library_ids), classic=classic_pipeline()))
     candidates = [v for v in candidates if v.id not in library_ids]
+    if sporty and not classic_pipeline():
+        candidates.sort(key=lambda video: not bool(video.sport_session))
     for video in candidates:
         if len(paths) >= stock_limit:
             break
@@ -1006,6 +1010,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                music_fit=theme_fit, length_reason=str(length_choice.get("reason")))
     creative_plan.trend = trend_decision
     print(creative_plan.summary())
+    sport_session = None
     left_out: set[int] = set()
     if not classic_pipeline() and any(shot_dna):
         from . import coherence
@@ -1034,6 +1039,14 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 funnel.note(selected[i], "scene_failed")
             if len(paths) - len(left_out) < 5:
                 raise QualityTooLow("Too few clips fit the selected Lana scene")
+        if sporty:
+            sport_session, session_pool = sport_edit.choose_session(
+                selected, shot_dna, left_out, required=required_session)
+            if sport_session:
+                left_out.update(set(range(len(selected))) - session_pool)
+                print(f"Sports session: {sport_session} ({len(session_pool)} usable clips)")
+            elif not required_session:
+                print("Sports session: insufficient matched source material; using theme montage")
         # Owner, 28 Nov ("passen nur teilweise zusammen"): signature shots (flag, car, woman,
         # skater …) must fit the film too — only the analog-instrument close-up is protected.
         protected = {i for role, i in signature_slots.items() if role == "gear"}
@@ -1058,6 +1071,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         signature_slots = {role: i for role, i in signature_slots.items() if i not in left_out}
         if dropped_roles:
             print(f"Coherence: signature roles left out: {', '.join(dropped_roles)}")
+
+    if required_session and sport_session is None:
+        raise QualityTooLow("Too few usable clips remain in the original sports session")
+    if sport_session:
+        check_quality([path for i, path in enumerate(paths) if i not in left_out],
+                      planned_shots, signature_slots, length=reel_length)
 
     # Emotional storytelling (owner, 30 Nov): emotion score per clip from the director's prompts
     from . import storytelling
@@ -1243,6 +1262,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "opening_source": (selected[details["opening_clip"]].source if details.get("opening_clip") is not None else None),
         "opening_motif": (selected[details["opening_clip"]].query if details.get("opening_clip") is not None else None),
     }
+    if sporty and not classic_pipeline():
+        reel_facts["sport_references"] = sport_edit.reference_report(details, sport_session)
+        print("Sports reference comparison:", reel_facts["sport_references"]["observed"])
     if moment_kind:
         reel_facts["human_moment"] = (details.get("payoff") or {}).get("moment")
     if song_motif:
@@ -1321,6 +1343,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            sha256=hashlib.sha256(path.read_bytes()).hexdigest())
             variant["creative_plan"]["hook"]["strategy"] = strategy
             variant["creative_plan"]["storyboard"] = variant_details.get("slot_functions") or []
+            if "sport_references" in facts:
+                variant["reel_facts"]["sport_references"] = sport_edit.reference_report(variant_details, sport_session)
             variant["reel_facts"].update(
                 hook_strategy=strategy, opening_clip=opening_id,
                 opening_source=selected[opening].source if opening is not None else None,
