@@ -4532,6 +4532,35 @@
       "hook_line": "no phones, just the coast",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T17:14:35+00:00",
+      "kind": "daily",
+      "run_id": 48819694543,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-224260",
+        "wm-e3e4773fde0c",
+        "pt-a5cf2c85-0561-46c1-a1ec-45345402b8a8",
+        "pxb-214766",
+        "pxb-21116",
+        "pxb-32858",
+        "pxb-136608",
+        "wm-69b37e91de29",
+        "pxb-221814",
+        "pxb-380212",
+        "pxb-390385",
+        "pxb-254842"
+      ],
+      "sha256": "d2f9e2fc3c4d74058fbe6b2e2365b965712885c54c168b773f97479ba23a93bf",
+      "style": "night",
+      "theme": "skate",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "unusual",
+      "hook_line": "skate till the lights go out",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
