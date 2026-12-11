@@ -662,14 +662,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     from . import nara
     # Owner goal 28 Nov: thin stock (e.g. Coverr throttled) → freely licensed Commons videos
     # found with the theme's own words (PD / CC0 / CC BY only), at most 3.
-    if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
+    # owner, 11 Dec ("Commons-Fotos und -Videos ausreichend verwenden"): Commons is searched in
+    # every Reel — one clip normally, up to three when stock is thin.
+    if theme and not classic_pipeline():
         from .wikimedia import fetch_theme
+        thin = len(paths) + len(archival) < max(8, int(0.75 * planned_shots))
         info_t = themes.get(style_name, style_variant, theme) or {}
         theme_words = reunion_words[:1] + list(_terms.source_queries(info_t, "wikimedia", edition,
                                             list(info_t.get("archive_words") or []) + list(info_t.get("words") or [])))
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
-                                run_key=edition, max_clips=3)
+                                run_key=edition, max_clips=3 if thin else 1)
     # owner, 11 Dec: 90s sports legends — only freely licensed Commons videos (licence check
     # unchanged); the strict archive scene check still applies.
     if (_people_gate.PEOPLE_ALL or themes.focus()) and theme and not classic_pipeline():
@@ -691,7 +694,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             print("Style icons searched on Wikimedia Commons:", icons)
             archival += fetch_theme(icons, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                     output_dir / "wikimedia_icons", night=style_variant == "night",
-                                    run_key=edition, max_clips=1, people=True)
+                                    run_key=edition, max_clips=2, people=True)
     # PeerTube (owner, 30 Nov): CC BY / CC0 only, one clip at most, when stock is still thin
     if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
         from .peertube import fetch_peertube

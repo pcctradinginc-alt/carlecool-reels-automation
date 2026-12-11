@@ -184,6 +184,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
         dna = e.get("dna") or {}
         score = float(dna.get("ref_score") or 0) + 0.5 * float(dna.get("quality") or 0)
         score += 0.05 if theme and e.get("theme") == theme else 0.0
+        score += COMMONS_BONUS if e.get("source") == "wikimedia" else 0.0  # owner, 11 Dec: use Commons
         score += decisions.adjustment(video, clip_scores, motif_scores)
         score -= replaced.trait_penalty(dna, floors)  # owner, 10 Dec: weaknesses of replaced clips
         if clip_scores.get(cid, 0) < 0:
@@ -271,6 +272,9 @@ def cache_inventory(data: dict) -> dict:
 
 ARCHIVE_SOURCES = ("prelinger", "nara", "wikimedia", "europeana", "peertube", "dvids", "nasa", "jfk")
 KEEP_EXTRA = 80   # owner, 11 Dec: valuable archive / published clips beyond MAX_FILES
+
+
+COMMONS_BONUS = 0.04
 
 
 def valuable(entry: dict, clip_scores: dict | None = None) -> bool:
