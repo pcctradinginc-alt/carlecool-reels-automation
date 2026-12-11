@@ -3993,6 +3993,206 @@
    "hook_strategy": "motion",
    "scenes": 7,
    "length_s": 21.18
+  },
+  {
+   "issue": 298,
+   "decision": "revision",
+   "video_ids": [
+    "pxb-15748",
+    "pxb-295258",
+    "pxb-110734",
+    "pxb-95289",
+    "pxb-16293",
+    "pxb-294",
+    "pxb-116342"
+   ],
+   "motifs": [
+    "athlete",
+    "bmx",
+    "runner",
+    "running silhouette",
+    "tennis racket",
+    "woman gym workout"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "pxb-15748",
+   "pipeline": "cinematic",
+   "critic": 0.893,
+   "coherence": 0.4832,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.4832,
+    "distinct": 0.875,
+    "fresh": 1.0,
+    "moment": 0.4909,
+    "opening": 0.417,
+    "quality": 0.4955,
+    "seconds": 21.17,
+    "total": 0.4749,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 21.18
+  },
+  {
+   "issue": 299,
+   "decision": "published",
+   "video_ids": [
+    "pxb-208442",
+    "NfYrLuwUi4",
+    "pxb-213194",
+    "pxb-92161",
+    "pxb-375336",
+    "pxb-46449",
+    "pxb-2089",
+    "pxb-197848"
+   ],
+   "motifs": [
+    "basketball crowd",
+    "bicycle kick",
+    "empty stadium",
+    "golfer",
+    "rowing team",
+    "soccer ball",
+    "woman gym workout"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-375336",
+   "pipeline": "cinematic",
+   "critic": 0.916,
+   "coherence": 0.5398,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.5398,
+    "distinct": 0.8889,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "opening": 0.4634,
+    "quality": 0.4138,
+    "seconds": 21.17,
+    "total": 0.5087,
+    "variant": 2.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 9,
+   "length_s": 21.18
+  },
+  {
+   "issue": 300,
+   "decision": "published",
+   "video_ids": [
+    "pxb-375835",
+    "pxb-213622",
+    "pxb-293082",
+    "pxb-190871",
+    "pxb-10008",
+    "pxb-174226",
+    "pxb-3148",
+    "NgP4iLT2E4",
+    "pxb-285443"
+   ],
+   "motifs": [
+    "empty stadium",
+    "rowing at sunrise",
+    "rugby tackle",
+    "soccer game",
+    "sport action",
+    "stadium aerial",
+    "summer baseball",
+    "training sessions",
+    "woman boxing gym"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-213622",
+   "pipeline": "cinematic",
+   "critic": 0.922,
+   "coherence": 0.5557,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.5557,
+    "distinct": 0.9,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "opening": 0.4099,
+    "quality": 0.4672,
+    "seconds": 21.17,
+    "total": 0.5166,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "unusual",
+   "scenes": 10,
+   "length_s": 21.18
+  },
+  {
+   "issue": 301,
+   "decision": "published",
+   "video_ids": [
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141",
+    "Jl07Anu9ty",
+    "pxb-27197",
+    "pxb-181243",
+    "pxb-221548",
+    "pxb-42339"
+   ],
+   "motifs": [
+    "aerial countryside",
+    "dunes",
+    "ford bronco",
+    "misty woodland",
+    "usa flag",
+    "woman horse"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "hamptons",
+   "opening_clip": "pxb-181243",
+   "pipeline": "cinematic",
+   "critic": 0.718,
+   "coherence": 0.3595,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.3595,
+    "distinct": 0.8571,
+    "fresh": 1.0,
+    "moment": 0.0,
+    "opening": 0.5867,
+    "quality": 0.5367,
+    "seconds": 21.17,
+    "total": 0.5461,
+    "variant": 2.0,
+    "variety": 0.6667
+   },
+   "archival": 4,
+   "hook_strategy": "unusual",
+   "scenes": 7,
+   "length_s": 21.18
   }
  ]
 }
