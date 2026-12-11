@@ -1,0 +1,23 @@
+{
+ "_comment": "owner, 11 Dec: derived values only (no footage) of uploaded reference edits",
+ "baseball_2026-12-11": {
+  "bpm": 117,
+  "action": {
+   "shots": 19,
+   "seconds": 14.1,
+   "median_shot_s": 0.63,
+   "mean_shot_s": 0.71,
+   "max_shot_s": 1.88,
+   "cuts_within_60ms_of_onset": "9/19",
+   "motif": "close-ups of players, celebration, crowd, swing; night streets intro"
+  },
+  "atmosphere": {
+   "shots": 4,
+   "seconds": 13.8,
+   "median_shot_s": 3.19,
+   "max_shot_s": 6.79,
+   "motion": "low (slow pans)",
+   "motif": "stadium at night, subway station, empty seats"
+  }
+ }
+}

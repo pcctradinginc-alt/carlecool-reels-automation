@@ -118,7 +118,7 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
         bars = [beats[i] for i in range(0, len(beats), 4)]
     bar_len = float(sorted(b2 - b1 for b1, b2 in zip(bars, bars[1:]))[(len(bars) - 1) // 2]) if len(bars) > 1 else 4 * period
     if action:
-        min_shot = min(min_shot, 0.8)  # a half bar at ~136 BPM (0.88 s) stays readable in sports
+        min_shot = min(min_shot, 0.4)  # one beat at ~120 BPM (0.5 s), as in the owner's references
     if bar_len < 1.7:  # >140 BPM: a 2-bar unit is the musical phrase people feel
         min_shot = max(min_shot, bar_len * 0.95)
 
@@ -185,7 +185,10 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
             # Owner, 11 Dec ("Sport-Videos mehr Bewegung/Action, wenn der Song wild ist"):
             # a wild song in a sports Reel cuts on every bar and on half bars from the
             # upper half of the excerpt's energy on; calm breaks get one bar, never two.
-            u = 0.5 if r > 0.5 else 1.0
+            # Reference (owner, 11 Dec, two baseball edits at 117 BPM): the action passage
+            # cuts about once per beat (median shot 0.63 s), the atmosphere passage holds
+            # 3–7 s. So the loudest fifth goes down to single beats.
+            u = 0.25 if r > 0.8 else 0.5 if r > 0.5 else 1.0
         elif r < 0.3:
             u = 2.0                      # calm / break: let it breathe
         elif r > 0.75:
@@ -208,11 +211,11 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
         units = section_units(t) if sections else _bars_for_energy(level_at(t, t + unit), "fast" if action else pace)
         if units * unit > 3.3:
             units = max(1.0, units / 2)  # never longer than ~3 s per shot
-        if units < 1 and units * unit < (0.8 if action else 0.9):
+        if units < 1 and units * unit < (0.4 if action else 0.9):
             units = 1.0  # sub-unit cuts only where they stay readable
         step = units * unit
         target = t + step
-        pool = half if step < unit else grid
+        pool = (beats if action and step < unit / 2 - 1e-6 else half) if step < unit else grid
         nxt = min((g for g in pool if g >= target - 1e-3), default=duration)
         if hook is not None and t + 1e-3 < hook < nxt - 1e-3 and hook - t >= min_shot * 0.9:
             nxt = hook  # always change picture on the hook
