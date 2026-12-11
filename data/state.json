@@ -5210,21 +5210,110 @@
         "trend_variant": "B",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-11T07:39:16.057164+00:00",
+      "video_ids": [
+        "pl-cahuca_000058",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141",
+        "Jl07Anu9ty",
+        "wm-c3ff4ffba326",
+        "pxb-27197",
+        "pxb-130578",
+        "pxb-45587",
+        "pl-cahuca_000014",
+        "pxb-181243",
+        "pxb-221548",
+        "pxb-42339"
+      ],
+      "sha256": "8eea4d01fe71d6441ee3583c5966227979a6183e5e30b7396918c65f19569418",
+      "approval_issue": 301,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b1ba8a98da22b8e8aac3e78",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 4,
+        "bpm": 136.0,
+        "coherence": 0.3595,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.718,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "hook",
+        "excerpt_start": 40.87,
+        "first_shot_s": 0.83,
+        "hashtags": [
+          "#carlecool",
+          "#beatmaker",
+          "#instrumental",
+          "#producerlife",
+          "#lofibeats"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: the summer you never really left",
+        "hook_strategy": "unusual",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-181243",
+        "opening_motif": "woman horse",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": 2,
+          "score": 0.163,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "coherence": 0.3595,
+          "distinct": 0.8571,
+          "fresh": 1.0,
+          "moment": 0.0,
+          "opening": 0.5867,
+          "quality": 0.5367,
+          "seconds": 21.17,
+          "total": 0.5461,
+          "variant": 2.0,
+          "variety": 0.6667
+        },
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "car",
+          "flag"
+        ],
+        "scenes": 7,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "hamptons",
+        "trend_bucket": "trend",
+        "trend_id": "nostalgic-memory-edit",
+        "trend_idea": "nostalgic-memory-edit",
+        "trend_mode": "pair",
+        "trend_pair": "nostalgic-memory-edit",
+        "trend_score": 82.6,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DgzNnA6Bc_H/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "8eea4d01fe71d6441ee3583c5966227979a6183e5e30b7396918c65f19569418",
-    "at": "2026-12-11T07:39:16.057164+00:00",
-    "issue_number": 301,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b1ba8a98da22b8e8aac3e78",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
