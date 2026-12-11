@@ -5518,21 +5518,187 @@
         "instagram": "https://www.instagram.com/reel/Dg0ZS6PAjWT/",
         "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7718118132916866337"
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-11T20:01:51.765482+00:00",
+      "video_ids": [
+        "sport-21-01",
+        "pxb-190006",
+        "sport-21-03",
+        "sport-21-07",
+        "sport-21-04",
+        "sport-21-05",
+        "sport-21-06",
+        "sport-21-02",
+        "pxb-997",
+        "wm-0926eaf378e6",
+        "pxb-351847",
+        "wm-38a59f05d3db",
+        "pxb-189845",
+        "wm-080fa57c9a05"
+      ],
+      "sha256": "bd1817474b6902b0885678256188170454519f8f3924e9a0d066bb0a6185f10b",
+      "approval_issue": 324,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b1c56b31a379b29b4ee59bf",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 3,
+        "bpm": 136.0,
+        "coherence": 0.5746,
+        "critic": {
+          "aesthetic": [
+            "choppy: 2 shot(s) under 0.45 s"
+          ],
+          "re_edited": null,
+          "score": 0.804,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 1.07,
+        "first_shot_s": 0.79,
+        "goodvibes_turn": true,
+        "hashtags": [
+          "#carlecool",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: the sample that started it",
+        "hook_strategy": "unusual",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 1,
+        "loop_sealed": false,
+        "opening_clip": "sport-21-04",
+        "opening_motif": "",
+        "opening_source": "owned",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 9
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "coherence": 0.5746,
+          "distinct": 0.4118,
+          "fresh": 0.8333,
+          "moment": 0.7052,
+          "opening": 0.4693,
+          "quality": 0.4667,
+          "seconds": 21.17,
+          "total": 0.4753,
+          "variant": 1.0,
+          "variety": 0.0
+        },
+        "question": true,
+        "reach_fx": false,
+        "roles": [],
+        "scenes": 17,
+        "sport_references": {
+          "observed": {
+            "action_payoff": false,
+            "documented_session": true,
+            "establishing": false,
+            "hard_cuts": true,
+            "motion_on_accent": false,
+            "reaction": false
+          },
+          "references": {
+            "17-basketball": {
+              "action_payoff": false,
+              "establishing": false,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": false
+            },
+            "19-training": {
+              "action_payoff": false,
+              "hard_cuts": true
+            },
+            "20-multisport": {
+              "action_payoff": false,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": false
+            },
+            "21-baseball": {
+              "action_payoff": false,
+              "documented_session": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": false
+            },
+            "22-football": {
+              "action_payoff": false,
+              "documented_session": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": false
+            },
+            "23-skate": {
+              "action_payoff": false,
+              "establishing": false,
+              "hard_cuts": true
+            },
+            "24-tennis": {
+              "action_payoff": false,
+              "establishing": false,
+              "hard_cuts": true
+            },
+            "f1-archive-schumacher": {
+              "action_payoff": false,
+              "establishing": false,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "f1-archive-senna": {
+              "action_payoff": false,
+              "establishing": false,
+              "hard_cuts": true
+            },
+            "running-urban-race": {
+              "action_payoff": false,
+              "documented_session": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "reaction": false
+            }
+          },
+          "session": "session:daylight-baseball"
+        },
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "sportsday",
+        "theme_roof": "sportsday",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 67.3,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dg0ilzksyVF/",
+        "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7718139242894937383"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "bd1817474b6902b0885678256188170454519f8f3924e9a0d066bb0a6185f10b",
-    "at": "2026-12-11T20:01:51.765482+00:00",
-    "issue_number": 324,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b1c56b31a379b29b4ee59bf",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
