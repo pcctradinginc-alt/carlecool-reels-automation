@@ -5526,7 +5526,12 @@
     "at": "2026-12-11T20:01:51.765482+00:00",
     "issue_number": 324,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b1c56b31a379b29b4ee59bf",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
