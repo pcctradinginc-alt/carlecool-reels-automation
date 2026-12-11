@@ -56,6 +56,9 @@ def prepare_replacement(old: dict, ids: list[str], issue_number: int) -> Path:
     os.environ["CARLECOOL_PREFER_CLIPS"] = ",".join(kept)
     if facts.get("director"):
         os.environ["CARLECOOL_DIRECTORS"] = str(facts["director"])
+    session = (facts.get("sport_references") or {}).get("session")
+    if session:
+        os.environ["CARLECOOL_SPORT_SESSION"] = session
     if facts.get("theme"):
         os.environ["CARLECOOL_THEME"] = str(facts["theme"])
     print(f"Replace revision: {len(ids)} clips blocked, {len(kept)} kept; "

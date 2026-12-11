@@ -111,6 +111,37 @@ def emotion_scores(dna: list[dict | None], clip, prompts) -> list[float | None]:
         return [None] * len(dna)
 
 
+# Sports reference edits: orient the viewer, show the decisive movement, then
+# let the athlete or crowd finish the sequence.
+SPORT_SHOT_PROMPTS = {
+    "establishing": (
+        "a wide shot of an athletic track, tennis court, skatepark or sports field",
+        "a wide shot showing the entire illuminated sports arena before play",
+    ),
+    "climax": (
+        "an athlete striking the ball with a racket or a bat during a match",
+        "a basketball player finishing a layup or dunk at the rim",
+        "a runner exploding out of the starting blocks or crossing the finish line",
+        "a skateboarder landing a trick or a surfer making a sharp turn on a wave",
+        "a boxer throwing a punch or a football player catching a pass in play",
+        "an athlete executing a decisive movement during competition, full action visible",
+    ),
+    "resolution": (
+        "an athlete celebrating a successful play with teammates",
+        "a close-up of an athlete catching their breath or reacting after a play",
+        "fans reacting to a play, cheering from the stands of a sports arena",
+    ),
+}
+
+
+def sport_shot_scores(dna, clip, excluded):
+    return {
+        role: [None if i in excluded else score
+               for i, score in enumerate(emotion_scores(dna, clip, prompts))]
+        for role, prompts in SPORT_SHOT_PROMPTS.items()
+    }
+
+
 def scene_outliers(dna, clip, positive, negative, strict=frozenset(), lenient=frozenset()) -> set[int]:
     """Reject clear contradictions, keeping shots with uncertain semantic scores.
     `strict` shots (owner, 10 Dec: archive clips in sports themes, #271 brought a 1941

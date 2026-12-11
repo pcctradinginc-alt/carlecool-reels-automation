@@ -1,0 +1,113 @@
+[
+  {
+    "id": "17-basketball",
+    "recording": "ScreenRecording_12-11-2026 17.mov",
+    "visual": "Arena entrance and player portraits in colored light, court-level play, rim and bench coverage, selective monochrome accents.",
+    "checks": [
+      "establishing",
+      "action_payoff",
+      "reaction",
+      "hard_cuts",
+      "motion_on_accent"
+    ]
+  },
+  {
+    "id": "19-training",
+    "recording": "ScreenRecording_12-11-2026 19.mov",
+    "visual": "Hands, shoes and wraps introduce effort. Track and boxing alternate with cool interiors; preparation and repeated movement bridge different sports.",
+    "checks": [
+      "action_payoff",
+      "hard_cuts"
+    ]
+  },
+  {
+    "id": "20-multisport",
+    "recording": "ScreenRecording_12-11-2026 20.mov",
+    "visual": "Monochrome faces and footwork lead into color, competition and celebration. Athlete portraits recur across the montage.",
+    "checks": [
+      "action_payoff",
+      "reaction",
+      "hard_cuts",
+      "motion_on_accent"
+    ]
+  },
+  {
+    "id": "21-baseball",
+    "recording": "ScreenRecording_12-11-2026 21.mov",
+    "visual": "Dugout, grip, pitch, swing, run and reaction. Warm daylight, red dirt and repeated uniforms tie wide and tight views together.",
+    "checks": [
+      "documented_session",
+      "establishing",
+      "action_payoff",
+      "reaction",
+      "hard_cuts",
+      "motion_on_accent"
+    ]
+  },
+  {
+    "id": "22-football",
+    "recording": "ScreenRecording_12-11-2026 22.mov",
+    "visual": "Aerial field and floodlights introduce the venue before helmet details, team arrival and crowd. Longer play coverage makes the run legible.",
+    "checks": [
+      "documented_session",
+      "establishing",
+      "action_payoff",
+      "reaction",
+      "hard_cuts",
+      "motion_on_accent"
+    ]
+  },
+  {
+    "id": "23-skate",
+    "recording": "ScreenRecording_12-11-2026 23.mov",
+    "visual": "Skater, street and park recur in dusk silhouettes, cool skies and warm practical lights. Observation alternates with tricks.",
+    "checks": [
+      "establishing",
+      "action_payoff",
+      "hard_cuts"
+    ]
+  },
+  {
+    "id": "24-tennis",
+    "recording": "ScreenRecording_12-11-2026 24.mov",
+    "visual": "High-contrast monochrome, court geometry, net, shoes and faces. Detail shots alternate with longer action views.",
+    "checks": [
+      "establishing",
+      "action_payoff",
+      "hard_cuts"
+    ]
+  },
+  {
+    "id": "running-urban-race",
+    "recording": "ScreenRecording_12-11-2026 14-11-21_1.mov",
+    "visual": "Vertical urban running teaser. The first three seconds use gritty monochrome, close effort, a side view and low footwork, an inverted flash and a running silhouette. Warm color then introduces bibs, shoes and a smiling runner. A backlit pack and final race counter establish the event. Keep participants and setting consistent. Use original graphics, brief flashes only as accents, and let one full stride read before the next cut.",
+    "checks": [
+      "documented_session",
+      "establishing",
+      "action_payoff",
+      "reaction",
+      "hard_cuts"
+    ]
+  },
+  {
+    "id": "f1-archive-senna",
+    "recording": "ScreenRecording_12-11-2026 19(1).mov",
+    "visual": "Late-analog-era Formula 1 portrait built around Senna: close profile and visor contrast with neutral trackside pan, a head-on pack, overhead side-by-side cars and wet asphalt. Preserve the soft, muted broadcast texture. Show the approach and exit of the maneuver, then cut to an intimate portrait. Footage spans multiple archive moments.",
+    "checks": [
+      "establishing",
+      "action_payoff",
+      "hard_cuts"
+    ]
+  },
+  {
+    "id": "f1-archive-schumacher",
+    "recording": "ScreenRecording_12-11-2026 20(1).mov",
+    "visual": "Schumacher-era TV archive: compression-heavy field coverage, cockpit or onboard wheel, and pit crew reaction. Open the spatial context with a long-lens pack, change to onboard during the buildup, keep the move legible, and let the crew reaction end the sequence. Keep the 4:3 broadcast framing and warm analog colors where practical. The recording includes multiple races.",
+    "checks": [
+      "establishing",
+      "action_payoff",
+      "reaction",
+      "hard_cuts"
+    ]
+  }
+]

@@ -11,3 +11,5 @@ assets/audio/*
 assets/stock/*
 !assets/stock/.gitkeep
 !assets/stock/manifest.json
+!assets/stock/sport-references/
+!assets/stock/sport-references/sport-*.mp4

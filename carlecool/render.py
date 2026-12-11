@@ -372,6 +372,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     cinematic = os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic"
 
     def make_board(seed: str, emphasis: dict | None = None):
+        payoff_info.clear()
         board = build_storyboard(intervals, [source_durations[i] for i in base], seed=seed,
                                  no_bookend={base.index(i) for i in no_bookend if i in base})
         board = [Shot(base[s.source_index], s.source_offset, s.duration) for s in board]
@@ -447,6 +448,24 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             motif_clip = treatment_mod.best_motif_clip(treatment)
             keep |= {i for i, sh in enumerate(board) if motif_clip is not None and sh.source_index == motif_clip}
             board = treatment_mod.order_route(board, treatment, source_durations, keep)
+        sport_scores = (story or {}).get("sport_scores")
+        if sport_scores and len(board) >= 5:
+            from .storytelling import place_payoff
+            locked = {0, len(board) - 1} | {i for i, shot in enumerate(board)
+                                           if shot.source_index in reserved}
+            if payoff_slot is not None:
+                locked.add(payoff_slot)
+            board, establishing = place_payoff(board, 1, sport_scores["establishing"],
+                                               source_durations, locked)
+            if establishing is not None:
+                payoff_info["establishing"] = establishing
+                locked.add(1)
+            resolution_slot = len(board) - 2
+            if payoff_slot is None or resolution_slot > payoff_slot:
+                board, resolution = place_payoff(board, resolution_slot, sport_scores["resolution"],
+                                                 source_durations, locked)
+                if resolution is not None:
+                    payoff_info["resolution"] = resolution
         return board, matched_any
 
     seed0 = str(features.excerpt_start)
@@ -482,6 +501,20 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # Owner, 11 Dec: in action mode every free shot shows the most moving stretch of its clip
             storyboard = look_mod.most_active(storyboard, timelines, source_durations, locked_now)
         storyboard = look_mod.align_motion(storyboard, kicks, timelines, source_durations, locked_now)
+        if (story or {}).get("sport_scores") and payoff_info.get("clip") is not None:
+            from .sport_edit import align_action
+            slot = payoff_info["slot"]
+            shot = storyboard[slot]
+            start = sum(sh.duration for sh in storyboard[:slot])
+            accents = kicks + list(getattr(features, "downbeats", ()) or ())
+            hook = treatment_mod.climax_at(treatment)
+            if hook is None:
+                hook = float(getattr(features, "hook_at", 0.0) or 0.0)
+            aligned = align_action(shot, start, hook, accents, timelines.get(shot.source_index),
+                                   source_durations[shot.source_index])
+            if aligned:
+                storyboard[slot], accent = aligned
+                payoff_info["motion_accent_s"] = round(accent, 3)
     if hook_base:
         # Keep the middle of the comparison edit fixed. Only the opening,
         # its leading cut, and the closing shot needed for the loop can change.
@@ -651,14 +684,15 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             zoomed += 1 if fx["zoom"] else 0
         chain.append("setsar=1")
         speed = 1.0
-        if styling["slowmo"] > 1.0:
+        aligned_action = payoff_info.get("motion_accent_s") is not None and index == payoff_info["slot"]
+        if styling["slowmo"] > 1.0 and not aligned_action:
             if shot.source_index not in fps_cache:
                 fps_cache[shot.source_index] = look_mod.probe_fps(source)
             speed = look_mod.slowmo_factor(styling["slowmo"], fps_cache[shot.source_index], FPS)
             if speed > 1.0:
                 chain.append(f"setpts={speed}*PTS")
                 slowed += 1
-        elif cinematic and len(slot_plan) == len(storyboard) and slot_plan[index] in ("climax", "accent"):
+        elif not aligned_action and cinematic and len(slot_plan) == len(storyboard) and slot_plan[index] in ("climax", "accent"):
             # Owner, 28 Nov: speed ramp on the accent — the first 0.4 s at half speed, then
             # real time; only real high-frame-rate footage (no duplicated frames).
             if shot.source_index not in fps_cache:
@@ -666,7 +700,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             if fps_cache[shot.source_index] >= 47:
                 chain.append("setpts='if(lt(PTS*TB,0.2),2*PTS,PTS+0.2/TB)'")
                 slowed += 1
-        if look and look.get("step_print") and index % 3 == 2 and 0 < index < len(storyboard) - 1:
+        if not aligned_action and look and look.get("step_print") and index % 3 == 2 and 0 < index < len(storyboard) - 1:
             chain.append("fps=12")  # step-printing: every frame held twice
         chain.append(f"fps={FPS}")
         if CLEAN_UP:
