@@ -556,3 +556,17 @@ def archive_films(style, variant, theme, default: int) -> int:
 def lines(style, variant, theme) -> tuple[str, ...]:
     info = get(style, variant, theme)
     return tuple(info["lines"]) if info else ()
+
+
+def icon_words(theme: str | None, run_key: str, n: int = 2) -> list[str]:
+    """Owner, 11 Dec: style icons that fit this theme (data/style-icons.json), rotating by run."""
+    import hashlib
+    try:
+        data = json.loads((Path(__file__).resolve().parent.parent / "data" / "style-icons.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    names = sorted(k for k, ts in (data.get("icons") or {}).items() if theme in ts)
+    if not names:
+        return []
+    start = int(hashlib.sha256(f"{run_key}|{theme}".encode()).hexdigest(), 16) % len(names)
+    return [names[(start + i) % len(names)] for i in range(min(n, len(names)))]
