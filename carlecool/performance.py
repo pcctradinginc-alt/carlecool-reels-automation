@@ -519,8 +519,8 @@ def commit_json(path: Path, message: str, *, request=None, retries: int = 4, mer
                     path.write_text(desired, encoding="utf-8")
                 return
         except requests.HTTPError as exc:
-            if merge_remote is not None or getattr(exc.response, "status_code", None) != 404:
-                raise
+            if getattr(exc.response, "status_code", None) != 404:
+                raise  # 404: the file is new on main (11 Dec: the first funnel file failed here)
         body = {"message": message, "branch": "main",
                 "content": base64.b64encode(desired.encode("utf-8")).decode("ascii")}
         if sha:

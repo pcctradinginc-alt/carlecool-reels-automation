@@ -213,6 +213,8 @@ def is_skate(title: str) -> bool:
 PEOPLE_ALL = False
 
 
+# Owner decision, 11 Dec: prominent persons may appear (fan / celebrity / movie / aesthetic /
+# cinematic edits) — data/style-icons.json "_owner_policy". Licence checks are unchanged.
 # Owner, 11 Dec ("ja"): the male style icons of data/style-icons.json may be the main
 # subject in their themes — only when the clip's title names them.
 MALE_ICONS = ("john f kennedy jr", "jfk jr", "kurt cobain", "river phoenix", "tupac", "noel gallagher",

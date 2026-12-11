@@ -390,7 +390,8 @@ def refetch_missing(data: dict, *, limit: int = 12, deadline: float | None = Non
             funnel.note(src, "refetched")
             print(f"Library: restored {cid} from the durable copy")
             continue
-        start, length = (e.get("window") or [None, None]) + [None, None][len(e.get("window") or []):]
+        win = list(e.get("window") or [])[:2]
+        start, length = (win + [None, None])[:2]
         if src == "prelinger" and (e.get("window") is None or "film_offset" not in e):
             report["skipped_no_source"] += 1
             continue
@@ -484,7 +485,7 @@ def main() -> int:
             if replaced.backfill():
                 commit_json(replaced.PATH, "replaced: fingerprints of replaced clips [skip ci]")
         except Exception as exc:
-            print("Replaced clips: backfill skipped:", type(exc).__name__)
+            print("Replaced clips: backfill skipped:", type(exc).__name__, str(exc)[:200])
         print(f"Library recorded: {len(load().get('clips', {}))} clips catalogued")
     except Exception as exc:  # never fail the run for bookkeeping
         print("ERROR: library not stored:", type(exc).__name__)

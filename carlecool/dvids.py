@@ -37,7 +37,8 @@ LICENCE_URL = "https://www.dvidshub.net/about/copyright"
 RESTRICTED = ("usage rights", "restricted", "restriction", "copyright", "reuters", "associated press",
               "getty", "courtesy", "not for", "permission", "third-party", "third party", "licensed")
 NO_PEOPLE = ("child", "children", "kid", "kids", "daughter", "daughters", "son", "sons", "baby",
-             "toddler", "student", "students", "school", "funeral", "memorial", "fallen", "killed",
+             "toddler", "student", "students", "school", "youth", "teen", "teens", "teenager", "teenagers",
+             "junior", "juniors", "boy scouts", "girl scouts", "cadet", "cadets", "funeral", "memorial", "fallen", "killed",
              "injured", "wounded", "ceremony", "parade", "briefing", "interview", "press")
 POSITIVE = ("people hugging and welcoming someone home at an airport, a harbor or a gym",
             "a family reunion, people embracing with joy",
