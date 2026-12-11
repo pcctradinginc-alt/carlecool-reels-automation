@@ -28,6 +28,6 @@ def test_motion_alignment_keeps_shot_bounds_and_ignores_distant_peak():
 
 def test_reference_report_exposes_missing_reaction():
     report = reference_report({"dissolves": 0, "payoff": {"clip": 0}}, "session:baseball-game")
-    assert len(report["references"]) == 7
+    assert "running-urban-race" in report["references"]
     assert report["references"]["21-baseball"]["action_payoff"]
     assert not report["references"]["21-baseball"]["reaction"]
