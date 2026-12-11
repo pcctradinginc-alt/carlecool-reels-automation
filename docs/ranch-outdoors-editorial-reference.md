@@ -13,3 +13,26 @@ This visual reference is best suited to a rural Americana or backroads world wit
 ## Production
 
 Choose footage from one property or one believable outing. Look for an opening wide shot, a recognizable person or vehicle, intimate details, and a quiet closing image. For a contemporary ranch reel, ground the same approach in actual ranch activity such as opening a gate, saddling a horse or returning to the barn. The reference itself emphasizes arriving and spending time on the property. Use cleared footage and original graphics.
+
+## Modern mountain ranch — Yellowstone visual direction
+
+The outdoor study uses shaded evergreen forest, rock, mist and muted workwear.
+Wide and low views give the terrain weight. A pause, a look and a cut to the
+ground make a small action clear. The interior studies use side light through
+windows, dark wood, warm lamps and tight reaction shots. Translate the control
+of light, space and timing into original ranch scenes.
+
+- **Outdoor version:** Establish the dark treeline or fence under a pale Montana
+  sky. Follow one ranch worker through the space. Cut to hands on a gate latch,
+  leather tack or boots on wet ground. Hold a reaction or step back to a wide
+  shot that shows where the work led.
+- **Interior version:** Begin with an entrance or someone waiting by a timber
+  ranch-house window. Use an eye-level medium shot, a restrained close-up and one
+  gesture or glance. Keep the warm lamp and cool window light consistent.
+- Use pine green, stone gray, washed denim, tan leather and amber wood. Let
+  overcast exteriors and window light shape faces. Preserve detail in shadows.
+- Prefer steady framing, measured hard cuts and holds on faces. Build each reel
+  around a single location and a simple action. Place the strongest movement or
+  reaction on a musical turn, then let the final image settle.
+- Keep this contemporary world tied to present-day ranch life. The warmer,
+  lightly textured home-movie look remains appropriate to Rural Americana.
