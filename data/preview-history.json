@@ -4647,6 +4647,32 @@
       "hook_line": "one loop, all summer",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T22:09:34+00:00",
+      "kind": "daily",
+      "run_id": 48873187065,
+      "track_id": "2437525059",
+      "video_ids": [
+        "pxb-377410",
+        "vbqukqXfz5",
+        "pxb-45443",
+        "N7HHxJ7w9G",
+        "pxb-170712",
+        "wm-d0af8d9ae06e",
+        "wm-4a52eea0a72e",
+        "pxb-380204",
+        "pxb-394504"
+      ],
+      "sha256": "363cdbc8a9b470181d212894f4c158f48a921bc5a413dd9bd7f72d6a6b5be0db",
+      "style": "lana",
+      "theme": "studio",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "motion",
+      "hook_line": "remember the light that year?",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
