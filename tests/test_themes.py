@@ -1,5 +1,5 @@
 """One theme per Reel (owner, 26 Nov — Reel #54 mixed six worlds)."""
-from carlecool import hooktext, signature, stylegate, themes
+from carlecool import directors, hooktext, signature, stylegate, themes
 from carlecool.video import Video
 
 
@@ -106,7 +106,7 @@ def test_unified_creative_director_bible_27_nov():
         t = themes.choose("lana", None, hist, f"w{k}")
         seen.append(t)
         hist.append({"style": "lana", "theme": t})
-    assert {"studio", "royals"}.isdisjoint(seen)  # owner, 11 Dec: studio off, royals in Old Money Hamptons
+    assert "royals" not in seen and "studio" in seen  # owner, 11 Dec: Urban is a roof, royals a Coastal world
 
 
 def test_owner_night_bible_27_nov(tmp_path, monkeypatch):
@@ -140,8 +140,8 @@ def test_reel_73_is_the_lana_reference(monkeypatch):
     from carlecool import decisions, performance
     from carlecool.video import Video
     info = themes.THEMES["lana"]["hamptons"]
-    # owner, 11 Dec: New England (lighthouse) went to Hamptons MODERN; the six themes rotate evenly
-    assert "maine lighthouse" in themes.THEMES["lana"]["hamptons_modern"]["words"] and info["weight"] == 10
+    # owner, 11 Dec: Coastal holds New England (lighthouse); the four themes rotate evenly
+    assert "maine lighthouse" in info["words"] and info["weight"] == 10
     assert themes.roles("lana", None, "hamptons") == ("flag", "car", "woman", "friends")  # no forced gear, like #73
     clips, motifs = decisions.scores({"decisions": []})
     assert clips["w7ZdjFecqV"] == decisions.FAVOURITE_WEIGHT and motifs["lighthouse"] == decisions.FAVOURITE_WEIGHT
@@ -170,7 +170,8 @@ def test_a_theme_without_material_gets_one_retry_with_another(monkeypatch):
     """Run 46240423202: Night 'studio' had 4 usable clips → no Reel that day."""
     from carlecool import main as m
     monkeypatch.delenv("CARLECOOL_THEME", raising=False)
-    monkeypatch.delenv("CARLECOOL_THEME_EXCLUDE", raising=False)
+    monkeypatch.setenv("CARLECOOL_THEME_EXCLUDE", "")  # registered, so the retry's value is undone
+    monkeypatch.setenv("CARLECOOL_LENGTH", "")
     monkeypatch.setattr(m, "LAST_THEME", "studio")
     assert m.retry_theme_after(m.QualityTooLow("4 clips"))
     assert themes.choose("lana", "night", [], "x") != "studio"
@@ -184,8 +185,8 @@ def test_theme_retry_switches_to_short_length_unless_forced(monkeypatch):
     """29 Nov: the retry kept 17 shots (11 distinct clips needed) and failed again."""
     from carlecool import main as m
     monkeypatch.delenv("CARLECOOL_THEME", raising=False)
-    monkeypatch.delenv("CARLECOOL_THEME_EXCLUDE", raising=False)
-    monkeypatch.delenv("CARLECOOL_LENGTH", raising=False)
+    monkeypatch.setenv("CARLECOOL_THEME_EXCLUDE", "")  # registered, so the retry's value is undone
+    monkeypatch.setenv("CARLECOOL_LENGTH", "")
     monkeypatch.setattr(m, "LAST_THEME", "studio")
     assert m.retry_theme_after(m.QualityTooLow("4 clips"))
     assert m.os.environ["CARLECOOL_LENGTH"] == "short"
@@ -244,27 +245,24 @@ def test_ep_song_motifs_resolve_to_production_themes(monkeypatch):
 def test_merged_themes_8_dec():
     """Owner, 8 Dec: thin themes merged; the parts leave the rotation, their stock joins the parent."""
     lana, night = themes.THEMES["lana"], themes.THEMES["night"]
-    # owner, 11 Dec: Wild West, Old Money Hamptons, Hamptons MODERN, Summer Vibes, Riviera, Sports
-    assert themes.ALIASES["lana"] == {"newengland": "hamptons_modern", "club": "hamptons",
-                                      "dynasty": "hamptons", "royals": "hamptons",
-                                      "cowgirl": "ranch", "roadtrip": "ranch", "yosemite": "ranch",
-                                      "summer": "california", "street": "california", "warm": "california",
-                                      "hollywood": "riviera"}
-    # owner, 10 Dec: Harlem / Brooklyn by Night takes Drive (with Miami and Neon); gilded is out
+    # owner, 11 Dec: four themes — Coastal, Sport, Urban, Ranch & Outdoors
+    coastal = ("hamptons_modern", "newengland", "dynasty", "royals", "club", "california", "summer", "riviera", "hollywood")
+    assert themes.ALIASES["lana"] == dict({w: "hamptons" for w in coastal}, street="studio",
+                                          cowgirl="ranch", roadtrip="ranch", yosemite="ranch")
     assert themes.ALIASES["night"] == {"skate": "projects", "drive": "projects", "miami": "projects",
-                                       "neon": "projects"}
+                                       "neon": "projects", "studio": "projects"}
     assert set(lana["ranch"]["words"]) >= set(lana["yosemite"]["words"])
-    assert "scene_reject" not in lana["ranch"] and "merge" not in (lana["studio"] or {})
-    assert lana["studio"]["rotation"] == "off"
-    assert {lana[k]["weight"] for k in ("ranch", "hamptons", "hamptons_modern", "california", "riviera")} == {10.0}
-    assert "rotation" not in lana["ranch"] and "rotation" not in lana["hamptons_modern"]
+    assert "scene_reject" not in lana["ranch"] and lana["ranch"]["rotation"] == "when_ready"
+    assert lana["warm"]["rotation"] == "off" and "rotation" not in lana["studio"]
+    assert {lana[k]["weight"] for k in ("ranch", "hamptons", "studio", "sportsday")} == {10.0}
     picks = set()
     hist = []
     for k in range(120):  # weights 8 (hollywood) .. 115 (hamptons)
         t = themes.choose("lana", None, hist, f"m{k}")
         picks.add(t)
         hist.append({"style": "lana", "theme": t})
-    assert picks == {"ranch", "hamptons", "hamptons_modern", "california", "riviera", "sportsday"}  # owner, 11 Dec: six themes
+    assert {"hamptons", "studio", "sportsday"} <= picks, picks
+    assert picks <= {"hamptons", "studio", "sportsday", "ranch"}, picks  # ranch: when ready
     # old history entries count toward the merged theme
     old = [{"style": "lana", "theme": "club"}] * 5
     assert themes.choose("lana", None, old, "x") != "hamptons"
@@ -311,11 +309,12 @@ def test_lineup_10_dec():
     Night = Sport / Stadium by Night and Harlem / Brooklyn by Night (with Drive), half each."""
     lana, night = themes.THEMES["lana"], themes.THEMES["night"]
     assert "cabin" not in lana and lana["warm"]["label"].startswith("Good Vibes")
+    assert directors.get("lana")["goodvibes_turn"]["payoff_prompts"]  # owner, 11 Dec: a climax turn
     assert lana["sportsday"]["label"].startswith("Sport (")
     for name in ("gilded", "isolation", "studio", "diner"):
         assert night[name]["rotation"] == "off"
-    assert night["projects"]["label"].startswith("Harlem / Brooklyn by Night")
-    assert night["stadium"]["label"].startswith("Sport / Stadium by Night")
+    assert night["projects"]["label"].startswith("Urban (Projects")  # owner, 11 Dec
+    assert night["stadium"]["label"].startswith("Sport (")
     assert night["projects"]["weight"] == night["stadium"]["weight"] == 70
     picks, hist = set(), []
     for k in range(30):
@@ -323,8 +322,7 @@ def test_lineup_10_dec():
         picks.add(t)
         hist.append({"style": "night", "theme": t})
     assert picks == {"projects", "stadium"}
-    assert set(themes.THEMES["lana_goodvibes"]) == set(lana)
-    assert themes.ALIASES["lana_goodvibes"] == themes.ALIASES["lana"]
+    assert "lana_goodvibes" not in themes.THEMES  # owner, 11 Dec: no profile of its own
 
 
 def test_theme_skip_keeps_sport_out(monkeypatch):

@@ -35,6 +35,21 @@ def config(director: dict | None) -> dict:
             "anchor": bool(st.get("anchor"))}
 
 
+def goodvibes_turn(director: dict | None, features) -> bool:
+    """Owner, 11 Dec: Good Vibes is no profile and no daily slot any more — a Lana Reel may
+    start melancholic and turn warm and light on the musical climax. The song decides: a warm
+    or bright sound at mid or fast tempo. CARLECOOL_GOODVIBES=on/off overrides."""
+    import os
+    if not (director or {}).get("goodvibes_turn"):
+        return False
+    forced = os.getenv("CARLECOOL_GOODVIBES", "").strip().lower()
+    if forced in ("on", "off"):
+        return forced == "on"
+    from .themes import music_classes
+    classes = music_classes(features)
+    return classes.get("sound") in ("warm", "bright") and classes.get("tempo") in ("mid", "fast")
+
+
 def anchor_moment(board, source_durations, locked, payoff_slot=None, payoff_clip=None, emotion=None):
     """Scene Reel: the opening clip (the anchor — same figure, clothes, light) returns once
     inside the Reel at a clearly later moment of its footage, before the payoff. Only when

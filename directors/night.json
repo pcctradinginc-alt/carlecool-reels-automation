@@ -126,12 +126,13 @@
     },
     "projects": {
       "archive": 1,
-      "label": "Harlem / Brooklyn by Night / Ghetto (Street, Skate, Drive, Miami, Neon)",
+      "label": "Urban (Projects, Skate, Night Drive, Miami, Neon, Studio)",
       "merge": [
         "skate",
         "drive",
         "miami",
-        "neon"
+        "neon",
+        "studio"
       ],
       "reference": "Owner, 10 Dec: Night has two themes, Sport / Stadium by Night and Harlem / Brooklyn by Night with Drive (merged parts leave the rotation, their stock joins this theme).",
       "lines": [
@@ -189,11 +190,13 @@
         "an old film of a new york street at night with lights",
         "a vintage film of an elevated train or a subway in the city",
         "an old film of a brooklyn or harlem street corner"
-      ]
+      ],
+      "lineup": "Owner, 11 Dec: two style profiles (LANA, NIGHT), four themes (Coastal, Sport, Urban, Ranch & Outdoors); every Reel uses one world of its theme.",
+      "lineup_weight": 70
     },
     "stadium": {
       "archive": 1,
-      "label": "Sport / Stadium by Night (Flutlicht, Gym, Tennis, Baseball, Streetball, Laufen, Boxen)",
+      "label": "Sport (Flutlicht, Stadium, Gym, Tennis, Baseball, Streetball, Laufen, Boxen)",
       "lines": [
         "pov: the lights are still on at the ballpark",
         "for the city at 3 am"

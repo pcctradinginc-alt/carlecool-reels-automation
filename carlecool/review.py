@@ -324,7 +324,8 @@ def lineup(metadata: dict) -> str:
             label = f"{roof_label.split(' (')[0]} · {label.split(' (')[0]}"
     except Exception:
         label = str(theme)
-    return f"{name} | {label.split(' (')[0]}"
+    turn = " + Good Vibes" if facts.get("goodvibes_turn") else ""  # owner, 11 Dec: warm climax turn
+    return f"{name} | {label.split(' (')[0]}{turn}"
 
 
 def _variant_note(metadata: dict) -> str:

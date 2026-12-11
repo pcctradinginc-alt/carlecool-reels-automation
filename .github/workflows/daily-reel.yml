@@ -147,12 +147,14 @@ jobs:
             fi
             echo "date=$slot" >> "$GITHUB_OUTPUT"
             # owner, 10 Dec: four Reels a day — LANA + Sport, LANA (any theme but sport), NIGHT,
-            # LANA GOODVIBES (any theme but sport); journal keys <day>, <day>-2, <day>-3, <day>-4
+            # LANA (any theme but sport); journal keys <day>, <day>-2, <day>-3, <day>-4.
+            # Owner, 11 Dec: Good Vibes has no slot of its own any more — it is the warm turn on
+            # the climax of a Lana Reel when the song suits it (storytelling.goodvibes_turn).
             case "$slot" in
               "$day") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme=sportsday" >> "$GITHUB_OUTPUT" ;;
               "$day-2") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday" >> "$GITHUB_OUTPUT" ;;
               "$day-3") echo "style=night" >> "$GITHUB_OUTPUT" ;;
-              *) echo "style=lana_goodvibes" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday" >> "$GITHUB_OUTPUT" ;;
+              *) echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday" >> "$GITHUB_OUTPUT" ;;
             esac
           else
             echo "date=$day" >> "$GITHUB_OUTPUT"
@@ -187,7 +189,7 @@ jobs:
       CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS || '' }}
       CARLECOOL_SONG: ${{ inputs.song || '' }}
       CARLECOOL_THEME: ${{ github.event_name == 'push' && 'warm' || needs.guard.outputs.theme || inputs.theme || '' }}
-      # owner, 10 Dec: themes this slot never picks (the second Lana Reel and LANA GOODVIBES: no sport)
+      # owner, 10 Dec: themes this slot never picks (the second and fourth Lana Reel: no sport)
       CARLECOOL_THEME_SKIP: ${{ needs.guard.outputs.theme_skip || '' }}
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}

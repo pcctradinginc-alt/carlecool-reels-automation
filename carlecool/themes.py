@@ -105,8 +105,10 @@ def merge_themes(all_themes: dict[str, dict[str, dict]]) -> None:
             # owner, 11 Dec: the six Lana themes rotate evenly ("lineup_weight" beats the sum)
             info["weight"] = float(info.get("lineup_weight") or sum(float(x.get("weight") or 1.0) for x in parts))
             # one strict scene would reject the other parts' pictures: merged themes run open
-            for k in ("scene_reject", "rotation", "search_mix", "years"):
+            for k in ("scene_reject", "search_mix", "years"):
                 info.pop(k, None)
+            if info.get("rotation") != "when_ready":  # owner, 11 Dec: Ranch & Outdoors waits for stock
+                info.pop("rotation", None)
             for k in kids:
                 table[k]["merged_into"] = parent
                 ALIASES.setdefault(key, {})[k] = parent
@@ -201,7 +203,9 @@ def choose(style: str | None, variant: str | None, previews: list[dict], run_key
         from . import library
         data = library.load()
         for n in waiting:
-            stock = library.theme_stock(data, key, n)
+            # owner, 11 Dec: a roof theme is ready as soon as ONE of its worlds is (a Reel uses one)
+            stocks = {w: library.theme_stock(data, key, w) for w in worlds(style, variant, n)}
+            stock = max(stocks.values(), key=lambda x: (x["ready"], x["usable"]))
             if not stock["ready"]:
                 print(f"Theme '{n}' not in rotation yet: {stock}")
                 rotation.remove(n)

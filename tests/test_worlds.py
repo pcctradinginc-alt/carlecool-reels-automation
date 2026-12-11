@@ -7,7 +7,8 @@ def _stock(counts):
 
 
 def test_worlds_of_a_roof_theme():
-    assert themes.worlds("lana", None, "hamptons") == ["hamptons", "dynasty", "royals", "club"]
+    assert themes.worlds("lana", None, "hamptons") == ["hamptons", "hamptons_modern", "newengland", "dynasty", "royals",
+                                                 "club", "california", "summer", "riviera", "hollywood"]
     assert themes.worlds("lana", None, "ranch") == ["ranch", "cowgirl", "roadtrip", "yosemite"]
     assert themes.worlds("lana", None, "sportsday") == ["sportsday"]
     assert themes.roof("lana", None, "dynasty") == "hamptons" and themes.roof("lana", None, "hamptons") == "hamptons"
@@ -63,5 +64,5 @@ def test_world_history_counts_for_the_roof():
 
 def test_review_label_names_roof_and_world():
     label = review.lineup({"reel_facts": {"director": "lana", "theme": "dynasty"}})
-    assert "Old Money Hamptons" in label and "Kennedy" in label, label
+    assert label == "LANA | Coastal · Kennedy & Onassis", label
     assert review.lineup({"reel_facts": {"director": "lana", "theme": "sportsday"}}).endswith("Sport")

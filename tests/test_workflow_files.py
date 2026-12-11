@@ -47,7 +47,8 @@ def test_daily_lineup_lana_sport_lana_night_goodvibes():
     text = Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8")
     assert '"$day") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme=sportsday"' in text
     assert '"$day-2") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday"' in text
-    assert '"$day-3") echo "style=night"' in text and 'echo "style=lana_goodvibes"' in text
+    assert '"$day-3") echo "style=night"' in text and "lana_goodvibes" not in text  # owner, 11 Dec
+    assert '*) echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday"' in text
     assert "needs.guard.outputs.style || inputs.style" in text
     assert "needs.guard.outputs.theme || inputs.theme" in text
     assert "CARLECOOL_THEME_SKIP: ${{ needs.guard.outputs.theme_skip || '' }}" in text

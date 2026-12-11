@@ -9,6 +9,28 @@
   "variant": null,
   "references": "lana",
   "pace": "slow",
+  "goodvibes_turn": {
+    "_about": "Owner, 11 Dec: Good Vibes is no profile and no daily slot any more. A Lana Reel may start melancholic and turn warm and light on the musical climax; the song decides (storytelling.goodvibes_turn).",
+    "payoff_prompts": [
+      "women friends laughing together in golden sunlight",
+      "a woman dancing freely at sunset",
+      "friends jumping into a lake on a summer day",
+      "hair in the wind in a convertible on a coastal road",
+      "women walking arm in arm and laughing",
+      "a woman on a bicycle with arms outstretched on a coastal road",
+      "friends sharing a picnic blanket in warm evening light",
+      "a woman laughing with tears of joy"
+    ],
+    "transformation": [
+      "Melancholie → Leichtigkeit",
+      "Sehnsucht → Wiedersehen",
+      "Einsamkeit → Verbundenheit",
+      "Abschied → Erinnerung",
+      "Alltag → kleine Freiheit"
+    ],
+    "emotion": "Melancholie → Leichtigkeit, Sehnsucht → Verbundenheit, Freiheit, Wärme, Lebensfreude",
+    "light": "Golden Hour und Gegenlicht; der Höhepunkt in warmer Sommersonne"
+  },
   "themes": {
     "yosemite": {
       "label": "Yosemite am letzten Sommertag",
@@ -277,8 +299,8 @@
         ]
       }
     },
-"studio": {
-      "label": "Analog Studio (Musik)",
+    "studio": {
+      "label": "Urban (Studio, Street Skate)",
       "words": [
         "synthesizer",
         "turntable",
@@ -341,10 +363,13 @@
         "an old film of hands playing a piano",
         "a vintage film of a record player or a radio"
       ],
-      "rotation": "off"
-    },
-"hamptons_modern": {
+      "merge": [
+        "street"
+      ],
       "lineup_weight": 10,
+      "lineup": "Owner, 11 Dec: two style profiles (LANA, NIGHT), four themes (Coastal, Sport, Urban, Ranch & Outdoors); every Reel uses one world of its theme."
+    },
+    "hamptons_modern": {
       "label": "Hamptons MODERN (Hamptons Modern, New England, Ivy League, College Sports, Montauk, Cape Cod)",
       "reference": "Owner, 6 Dec: modern Hamptons — observed everyday scenes (surf checks, tennis, farm stands, terrace dinners), no posing; action as often as houses, clothes and landscape.",
       "search_mix": false,
@@ -457,15 +482,12 @@
           "women beach",
           "women dinner terrace"
         ]
-      },
-      "merge": [
-        "newengland"
-      ]
+      }
     },
-"ranch": {
+    "ranch": {
       "lineup_weight": 10,
       "rotation": "when_ready",
-      "label": "Wild West (Ranch, Cowgirl, Road Trip, Yosemite)",
+      "label": "Ranch & Outdoors (Ranch, Cowgirl, Road Trip, Nature)",
       "merge": [
         "cowgirl",
         "roadtrip",
@@ -596,7 +618,7 @@
           "women rodeo"
         ]
       },
-      "lineup": "Owner, 11 Dec: six Lana themes — Wild West, Old Money Hamptons, Hamptons MODERN, Summer Vibes, Riviera, Sports."
+      "lineup": "Owner, 11 Dec: two style profiles (LANA, NIGHT), four themes (Coastal, Sport, Urban, Ranch & Outdoors); every Reel uses one world of its theme."
     },
     "cowgirl": {
       "rotation": "when_ready",
@@ -743,13 +765,19 @@
         ]
       }
     },
-"hamptons": {
+    "hamptons": {
       "lineup_weight": 10,
-      "label": "Old Money Hamptons (Hamptons, Dynasty, Royals, Club)",
+      "label": "Coastal (Hamptons, Kennedy-/Segelarchiv, Country Club, California, Riviera)",
       "merge": [
+        "hamptons_modern",
+        "newengland",
         "dynasty",
         "royals",
-        "club"
+        "club",
+        "california",
+        "summer",
+        "riviera",
+        "hollywood"
       ],
       "storytelling": {
         "payoff_prompts": [
@@ -855,7 +883,8 @@
           "friends sailing",
           "friends garden party"
         ]
-      }
+      },
+      "lineup": "Owner, 11 Dec: two style profiles (LANA, NIGHT), four themes (Coastal, Sport, Urban, Ranch & Outdoors); every Reel uses one world of its theme."
     },
     "club": {
       "label": "Club Sport (Polo, Yacht, Tennis '70s)",
@@ -1040,7 +1069,9 @@
         "deployment homecoming",
         "surprise military reunion"
       ],
-      "family_reunions": true
+      "family_reunions": true,
+      "rotation": "off",
+      "note_11_dec": "Good Vibes is now the climax turn of Lana Reels (goodvibes_turn), no theme of its own"
     },
     "summer": {
       "label": "American Summer (Super 8)",
@@ -1086,14 +1117,8 @@
         ]
       }
     },
-"california": {
-      "lineup_weight": 10,
+    "california": {
       "label": "Summer Vibes (California, Summer, Street, Good Vibes, Homecoming & Reunion)",
-      "merge": [
-        "summer",
-        "street",
-        "warm"
-      ],
       "weight": 10,
       "archive": 1,
       "roles": [
@@ -1238,8 +1263,7 @@
         ]
       }
     },
-"riviera": {
-      "lineup_weight": 10,
+    "riviera": {
       "label": "Riviera (Glamour, Europe, High Society, Monaco, Cannes, Hollywood)",
       "weight": 10,
       "archive": 1,
@@ -1295,10 +1319,7 @@
           "women cafe",
           "women boat"
         ]
-      },
-      "merge": [
-        "hollywood"
-      ]
+      }
     },
     "hollywood": {
       "label": "Old Hollywood & Motorsport",

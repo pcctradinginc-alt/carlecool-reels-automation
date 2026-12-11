@@ -1064,6 +1064,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     story_cfg = storytelling.config({
         "storytelling": dict(director_config.get("storytelling", {}), **scene.get("storytelling", {}))
     })
+    goodvibes = storytelling.goodvibes_turn(director_config, features) and not classic_pipeline()
+    if goodvibes:
+        # owner, 11 Dec: melancholic start, warm and light on the climax (former LANA GOODVIBES)
+        turn = tuple(director_config["goodvibes_turn"].get("payoff_prompts") or ())
+        story_cfg["prompts"] = tuple(dict.fromkeys(turn + tuple(story_cfg["prompts"])))
+        print(f"Good Vibes turn: on — the climax turns warm ({len(turn)} payoff prompts)")
     if treatment_plan:
         # Song treatment: targeted feel-good moments for the climax (binding rules unchanged)
         story_cfg["prompts"] = tuple(dict.fromkeys(tuple(story_cfg["prompts"]) + treatment_mod.FEEL_GOOD_PROMPTS))
@@ -1214,6 +1220,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",
         "theme": theme,
         "theme_roof": roof_theme,  # owner, 11 Dec: theme = the world of this Reel, roof = rotation theme
+        "goodvibes_turn": goodvibes,  # owner, 11 Dec: warm turn on the climax
         "hook_at": round(float(getattr(features, "hook_at", 0.0) or 0.0), 2),
         "first_shot_s": details.get("first_shot_s"),
         # 27 Nov: reach effects (moving camera, opening push, flash cuts) — compare views before/after
