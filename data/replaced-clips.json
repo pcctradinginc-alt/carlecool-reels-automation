@@ -173,6 +173,153 @@
     "pxb-13696"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "pxb-45658",
+   "issue": 296,
+   "motif": "whistle in mouth",
+   "title": "meditation, field, woman, yoga in nature, gymnastics, calm, dreams, sit, girl",
+   "theme": "sportsday",
+   "director": "lana",
+   "at": "2026-12-11T04:51:22+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-293085",
+    "pxb-213622",
+    "pxb-290930",
+    "NfYrLuwUi4",
+    "pxb-106734",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+    "pxb-36611",
+    "k0vqAoJ3Si",
+    "pxb-254197",
+    "pxb-41820"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "pxb-57502",
+   "issue": 296,
+   "motif": "sprint drills",
+   "title": "man, athlete, fitness, exercise, workout, urban, graffiti, wall, red-hoodie, bla",
+   "theme": "sportsday",
+   "director": "lana",
+   "at": "2026-12-11T04:51:22+00:00",
+   "embedding": "4Kf+IP2oZChMp86cCSoaJxOoviYPKKyoxyQBKoOYgiFZJ5wpk6RRpd4dFSU+lgujN6I8qVKoD6RiKYsk9KibJ00mzyCYJ3Yl16AYrAgncanPoV+nW6YNJ9cebaAgKAopQadrofgSmSuwoJ4nuqn/HXGmVqizJ++mCrNypYIn0aw5IgGdYiEvsRIldxu+q6elbil3nlceQinaKSWfPyPoFjElbKihpkykMqShJyqoiCQ/pQ6lcKUcIrWhsil7KfAk1KpVIMWqGKAMLJInjxguqhYfWialJ76lC6yYpD2poIPxJUwjhaamLL8k0yjiIUAojquUoTsnTh9hrDQgBx6eoUMkBhNxpN4jtqmRmvMoYCaIKuGhpScdnfGoVqjaHf+hSKh/on2njKuYKE8fN6pknJE2pagtJhEouKj0prcqF570p3aeSCvXqn2h2CnepneuX5z6HAGot5/LKPIhjKWQLLSmOSe9MKaidKY+JKYnQyzQJLwp1il3ptsgCCp4pNCgQ6rvpSEofiw5EFyomyDDpQqptSxEnkwojiFFH4akFBo+KpSkbqdXqAaonSWGLf4g8KIypLij4CisJYypOar7p5oS8SbJo9MocSMLplwnpqhvqOYXdCXTJsqdG6h/qJ4haC1PrGAm1qhLIC8l7KFGqfwlcCI2qyQmM6i9q/AjoKUto0icu6/4CHMhYp6Mly0kNqUPKdMqiiISo4ak468LoBsh+iRspHulYSYzpFSk/C3NIpqksyJro9adPqc+mbYaDiJrnx6jciedmhOk4B8Mmt+njxYXKAIUQiSWnPCojyH6rmMKvaqUtkCgJSTxJfyqEqmfJA8k3p+XoX2mKKdUpKqkgCjiIU+m2Cs0p9yuuKWYqWyoBJxckAOpzBlhJfmkLZIvpb+pSKHYopEd3hzVLTsnCaa/qU0nXq4pI4CvuiLlqAmeI6o2ndwedKVgIcUkKaShpaYmxKHVoGCjrSJzIgwN7SfrK8ao1qRqpNalsS1Po/ApFynWI9msJin+IcWheSZ3LhQhZCdanf2KTZyHoqMqFQ5+oW8p/qyaIxolEiNKksgdQJ7VmkCpQaV9JVCgW6QXHYor8yNXlRof3yunphOmTo9oJjQj0qERKWmrg6DUnDMmeKRJrBaoOSP5LLQtrakipPIpl6RrIc8koykPHlamCaNuKEaZ3ZxgoqaiKqS2oUqo7Cm+IhmjQafhIw2nGy1QqZOoxyPiKIWlOqRlKLcnuiB8pCCov5e+omMljiUxpOgkipr5qa8o5CQ/J/Ah26cHqbapbh7UKbWpnRiuhCiqbKQ9KeOdY6UcjTogaColGOAojxJvp4kimydjpHqlVSA2JV2d/SA2KOip3haIIQ==",
+   "kept_ids": [
+    "pxb-293085",
+    "pxb-213622",
+    "pxb-290930",
+    "NfYrLuwUi4",
+    "pxb-106734",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+    "pxb-36611",
+    "k0vqAoJ3Si",
+    "pxb-254197",
+    "pxb-41820"
+   ],
+   "diagnosis": [
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 4.43,
+     "value": 19.399
+    },
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": -1.51,
+     "value": 2.5063
+    }
+   ]
+  },
+  {
+   "id": "pxb-13696",
+   "issue": 296,
+   "motif": "boxing workout",
+   "title": "kettlebell, workout, strength-training, overhead-hold, man, athlete, gym, traini",
+   "theme": "sportsday",
+   "director": "lana",
+   "at": "2026-12-11T04:51:22+00:00",
+   "embedding": "XyIEqyqfsZ1prBqlqKTRm+mkeiEiq6ktuB54nQWg0aQMqNQPzqKBKLiovi0lJo2kzR44pEMq5CITqOui3qbqKjimwirppt2oO6hNIW0pEiHeqI+kHKbJJwkoVKRSpJgp9iwJmpkrnaNcqeagALE/GcUnICS4IoMo4q5vHPwl4amWowAaipPMppYo/KJerKstgx4Wqg4ojZYBKwQjMasTohwndRqXqDUhASi4JHqpdaJEIgUrqqdfqISPJqQSLJ+fCRqUJKmnOyRHKpIoLhxJmRwnAid/KtUsTKKfjQUm36XdqFcnJiiBJTSfFCZtle2pU6J8qqQmp5lJqEGaepypIuOnLyUCliwih6wtKsEVsR9kn0siw6rmpG+moqlgJfWcZS0Yp9QhDxE4LTiiaaeUods0QiAhqMUjDaRCqbAoRycYKg4osyj8ppuerKVNpJek5x02nBCpcSZ5I58jpKSWLZIbQyqsKR+cKCXCqHKlyCHyLcglqC4TpNCk/aMHI2ywHK72qy8ZoCJqo0KkEqe/lJ0sKin9KESnqZ6QJWkcyqcrJpcrfKk4qagjKCpHKBel6ybbqnSgkyITKoqgPRXbov0lKCV4HuUoj6oeJcgrqKUirEKl1CZ+pDol6yo2pOOevCuyqrAupqmwKFsdk6E9KXGdwqRcr3enZapdrMAhex17pXMgl6y9Ka4gmaZDJQur25zUJM8i8iqKKsyl4Kz4JbykGSn3IS4p3SGDqT0pUCzSpIsoLCgip7OlbKiYqnUemZ3snGUkoBLQJ7KoqpF/IVGj1qsGJ6ipzanNqDQmNKSCq9Kkk6rXtJEreSbcIQ0vbKLhIvMlb62Lp/OkPavkpEYneh55pYqphTJ2qHarCirBqH4h+6VfrI4dTSmnKKIrlSn+ppaoCyYYpYSlv6nHpXIpeaTwJ5kmkCy5KnawxBz3qRKpubAZIjcX9aI9m+IRl6OiBUKkFxtXJFGniJkoIjCoRS17poIrEiZeISccKqYppf8qxiRRqWWkMC39pPadBypDMWynMSP+nKmgSZ++I/SfKCgoq4koPKwwpl8hD6VGJCuk86NZLBmk9ik4m7WiS5zxJwUq2SWnI8op+iRqpnggOSBUJfwlIh2PK+CuvKv/INUkzx6cqImoU6dNjwwsUqmxpKkmu6iiIQsmAyv3HkmrASbRLYGe0akWqIknrJ1mrIKo9ynXnaelMCBUKr6igKZIIuWkpid9LDgl7ysvk/Ah0KBzGQWkDalkoh8miiedJMAomSlIq8gmg6PFIRocWaczqbWqH6dQKFYjbqtyHdGl2SP5KX8kaye+pSAg5C1iqf8oPqXpJkSm/6XoJz6sRKaFFDMmVilEoUkeLajVpg==",
+   "kept_ids": [
+    "pxb-293085",
+    "pxb-213622",
+    "pxb-290930",
+    "NfYrLuwUi4",
+    "pxb-106734",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+    "pxb-36611",
+    "k0vqAoJ3Si",
+    "pxb-254197",
+    "pxb-41820"
+   ],
+   "diagnosis": [
+    {
+     "trait": "blocky",
+     "label": "Kompressionsartefakte",
+     "z": 2.92,
+     "value": 1.207
+    },
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.3,
+     "value": 10.001
+    },
+    {
+     "trait": "off_look",
+     "label": "passt nicht zum Look der Referenzbilder",
+     "z": -1.22,
+     "value": 0.4127
+    }
+   ]
+  },
+  {
+   "id": "pxb-12333",
+   "issue": 296,
+   "motif": "rugby field",
+   "title": "silhouette, dancer, woman, dance, sunset, sun, movement, gesture, arm, pose, bac",
+   "theme": "sportsday",
+   "director": "lana",
+   "at": "2026-12-11T04:51:22+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-293085",
+    "pxb-213622",
+    "pxb-290930",
+    "NfYrLuwUi4",
+    "pxb-106734",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+    "pxb-36611",
+    "k0vqAoJ3Si",
+    "pxb-254197",
+    "pxb-41820"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "pxb-29514",
+   "issue": 296,
+   "motif": "scoreboard",
+   "title": "horse, rider, equestrian, show-jumping, jumping, obstacle, horse-riding, arena, ",
+   "theme": "sportsday",
+   "director": "lana",
+   "at": "2026-12-11T04:51:22+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-293085",
+    "pxb-213622",
+    "pxb-290930",
+    "NfYrLuwUi4",
+    "pxb-106734",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73769",
+    "pxb-36611",
+    "k0vqAoJ3Si",
+    "pxb-254197",
+    "pxb-41820"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -215,6 +362,21 @@
    "id": "pxb-13696",
    "issue": 297,
    "motif": "boxing workout"
+  },
+  {
+   "id": "pxb-293085",
+   "issue": 296,
+   "motif": "locker room"
+  },
+  {
+   "id": "pxb-213622",
+   "issue": 296,
+   "motif": "sport action"
+  },
+  {
+   "id": "pxb-41820",
+   "issue": 296,
+   "motif": "woman basketball court"
   }
  ]
 }
