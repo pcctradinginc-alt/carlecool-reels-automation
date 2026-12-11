@@ -378,6 +378,9 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
             break
         try:
             items = [i for i in search_files(word, session=session) if i["id"] not in exclude]
+            from . import funnel
+            funnel.note("wikimedia", "searches")
+            funnel.note("wikimedia", "raw_hits", len(items))
         except (requests.RequestException, ValueError) as exc:
             print(f"Wikimedia search unavailable: {type(exc).__name__}")
             break
@@ -408,6 +411,7 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
                                                 f"{run_key}|{item['id']}", SEGMENT_SECONDS)
                     if start is None:
                         print(f"Wikimedia theme clip rejected: {item['title'][:50]} ({margin})")
+                        funnel.note("wikimedia", "content_excluded")
                         continue
                     _cut_local(local, start, target, SEGMENT_SECONDS)
                 finally:
@@ -431,4 +435,5 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
                 print(f"Wikimedia theme clip: {item['title'][:60]} ({item['license']})")
             except (requests.RequestException, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 print(f"Wikimedia theme clip skipped: {item.get('title', '')[:40]}: {type(exc).__name__}")
+                funnel.note("wikimedia", "download_errors")
     return found

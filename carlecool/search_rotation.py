@@ -133,6 +133,9 @@ def pick(theme_key: str, words: list[str], n: int) -> list[str]:
 
 def note_hits(term: str, hits: int, provider: str = "coverr", unique: int | None = None) -> None:
     """A provider really searched `term` (terms a provider never reached stay unmarked)."""
+    from . import funnel
+    funnel.note(provider, "searches")
+    funnel.note(provider, "raw_hits", int(hits))
     if not THEME_KEY:
         return
     c = _RUN.setdefault(term, {}).setdefault(provider, {k: 0 for k in COUNTERS})

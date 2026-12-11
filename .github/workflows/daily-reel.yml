@@ -311,6 +311,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m carlecool.search_rotation
+      - name: Remember the source funnel (also after a failed run)
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m carlecool.funnel
       - name: Remember provider usage (also after a failed render)
         if: ${{ always() }}
         env:

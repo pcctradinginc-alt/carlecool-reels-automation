@@ -173,9 +173,13 @@ def in_years(value, years) -> bool:
     return year is None or int(years[0]) <= year <= int(years[-1])
 
 
+PRELINGER_FIELDS = ("title", "description", "subject")
+
+
 def search_prelinger(queries, exclude: set[str], *, session=None, rows: int = 150, years=()) -> list[dict]:
     session = session or requests.Session()
-    terms = " OR ".join(f'title:"{q}"' for q in queries)
+    # owner, 11 Dec: title, description and subject keywords (not the title only)
+    terms = " OR ".join(f'{f}:"{q}"' for q in queries for f in PRELINGER_FIELDS)
     cols = " OR ".join(f"collection:{c}" for c in ARCHIVE_COLLECTIONS)
     r = session.get(IA_SEARCH, timeout=25, params={
         "q": f"({cols}) AND mediatype:movies AND licenseurl:*publicdomain* AND ({terms})",
@@ -477,7 +481,7 @@ def best_offset(url: str, duration: float, source: str, key: str,
 
 def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_key: str = "",
                    session=None, max_clips: int = MAX_CLIPS, attempts: int = 8,
-                   titles=(), positive=(), negative=(), years=()) -> list[Video]:
+                   titles=(), positive=(), negative=(), years=(), scenes: int = 1) -> list[Video]:
     """Up to `max_clips` checked archival segments for the style; never raises."""
     if not enabled():
         return []
@@ -497,6 +501,10 @@ def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_k
     except (requests.RequestException, ValueError, KeyError) as exc:
         print(f"Archive search unavailable: {type(exc).__name__}")
         return []
+    from . import funnel
+    if items:
+        funnel.note(items[0]["source"], "searches")
+        funnel.note(items[0]["source"], "raw_hits", len(items))
     # Rotate so consecutive Reels with the same style use different films.
     shift = int.from_bytes(hashlib.sha256(f"{run_key}|items".encode()).digest()[:2], "big") % max(1, len(items))
     items = items[shift:] + items[:shift]
@@ -512,32 +520,51 @@ def fetch_archival(style: str | None, exclude: set[str], workdir: Path, *, run_k
                 url, duration = prelinger_media(item, session=session)
                 credit = f"{item.get('archive') or 'Prelinger Archives'} (public domain)"
                 page = f"https://archive.org/details/{item['identifier']}"
-            if duration < SEGMENT_SECONDS + 5:
-                continue
-            start, margin = best_offset(url, duration, item.get("gate") or item["source"], f"{run_key}|{item['id']}",
-                                        window=item.get("window"))
-            if start is None:
-                print(f"Archive clip rejected by content check: {item['id']} ({margin})")
-                continue
-            path = cut_segment(url, start, workdir / f"archive_{len(found):02d}.mp4")
-            # The segment itself may contain a hard cut (e.g. interview → planet):
-            # every sampled frame of the actual clip must pass the content gate.
-            gate = item.get("gate") or item["source"]
-            if not (segment_ok(path, gate, positive=positive, negative=negative)
-                    if positive else segment_ok(path, gate)):
-                print(f"Archive clip rejected after cut (mixed content): {item['id']}")
-                path.unlink(missing_ok=True)
-                continue
-            public = item["source"] == "prelinger"
-            found.append(Video(item["id"], item["source"], path=str(path), title=item["title"],
-                               creator_name=credit, creator_url=page, query=item["query"], page_url=page,
-                               licence=("Public domain (" + (item.get("archive") or "Internet Archive") + ")"
-                                        if public else "NASA media usage guidelines (not copyrighted)"),
-                               licence_url=(item.get("licence_url") or "https://creativecommons.org/publicdomain/mark/1.0/"
-                                            if public else "https://www.nasa.gov/nasa-brand-center/images-and-media/"),
-                               duration=SEGMENT_SECONDS))
-            print(f"Archive clip: {item['id']} '{item['title'][:50]}' @ {start:.0f}s")
         except (requests.RequestException, ValueError, KeyError, OSError,
                 subprocess.SubprocessError, json.JSONDecodeError) as exc:
             print(f"Archive clip skipped: {item.get('id')}: {type(exc).__name__}")
+            funnel.note(item.get("source") or "prelinger", "download_errors")
+            continue
+        if duration < SEGMENT_SECONDS + 5:
+            continue
+        # owner, 11 Dec: a long film holds several good moments — up to `scenes` segments,
+        # each from its own part of the film (only films of 3+ minutes).
+        n = scenes if duration >= 180 else 1
+        for k in range(n):
+            if len(found) >= max_clips:
+                break
+            cid = item["id"] if k == 0 else f"{item['id']}_s{k + 1}"
+            if cid in exclude:
+                continue
+            window = item.get("window") if n == 1 else (k / n, (k + 1) / n)
+            try:
+                start, margin = best_offset(url, duration, item.get("gate") or item["source"],
+                                            f"{run_key}|{item['id']}|{k}", window=window)
+                if start is None:
+                    print(f"Archive clip rejected by content check: {cid} ({margin})")
+                    funnel.note(item["source"], "content_excluded")
+                    continue
+                path = cut_segment(url, start, workdir / f"archive_{len(found):02d}.mp4")
+                # The segment itself may contain a hard cut (e.g. interview → planet):
+                # every sampled frame of the actual clip must pass the content gate.
+                gate = item.get("gate") or item["source"]
+                if not (segment_ok(path, gate, positive=positive, negative=negative)
+                        if positive else segment_ok(path, gate)):
+                    print(f"Archive clip rejected after cut (mixed content): {cid}")
+                    funnel.note(item["source"], "content_excluded")
+                    path.unlink(missing_ok=True)
+                    continue
+                public = item["source"] == "prelinger"
+                found.append(Video(cid, item["source"], path=str(path), title=item["title"],
+                                   creator_name=credit, creator_url=page, query=item["query"], page_url=page,
+                                   licence=("Public domain (" + (item.get("archive") or "Internet Archive") + ")"
+                                            if public else "NASA media usage guidelines (not copyrighted)"),
+                                   licence_url=(item.get("licence_url") or "https://creativecommons.org/publicdomain/mark/1.0/"
+                                                if public else "https://www.nasa.gov/nasa-brand-center/images-and-media/"),
+                                   duration=SEGMENT_SECONDS, offset=float(start)))
+                print(f"Archive clip: {cid} '{item['title'][:50]}' @ {start:.0f}s")
+            except (requests.RequestException, ValueError, KeyError, OSError,
+                    subprocess.SubprocessError, json.JSONDecodeError) as exc:
+                print(f"Archive clip skipped: {cid}: {type(exc).__name__}")
+                funnel.note(item.get("source") or "prelinger", "download_errors")
     return found

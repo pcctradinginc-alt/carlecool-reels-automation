@@ -1,0 +1,158 @@
+"""Search-and-rejection funnel per footage source (owner, 11 Dec).
+
+Every run counts, per source, how much material passes each stage:
+
+  searches, raw_hits            – is the source searched enough, how productive is it?
+  licence_excluded              – legally unsuitable
+  content_excluded              – word / picture gates (too strict?)
+  scene_failed                  – theme / scene check of the finished clip
+  download_errors               – technical problems
+  quality_failed                – the material is really weak
+  cap_reached                   – good material dropped by a limit (motif cap, slot limit)
+  missing_cache                 – catalogued clip whose file is gone
+  refetched                     – lost library files fetched again
+  used                          – in the Reel
+  accepted                      – in a Reel the owner published (from decisions, at report time)
+
+data/source-funnel.json: {"version": 1, "runs": [{"run", "at", "kind", "theme", "counts": {source: {stage: n}}}]}
+(last 120 runs). `python -m carlecool.funnel` commits it; `--report` prints the table.
+"""
+from __future__ import annotations
+
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+PATH = Path(__file__).resolve().parent.parent / "data" / "source-funnel.json"
+STAGES = ("searches", "raw_hits", "licence_excluded", "content_excluded", "scene_failed", "download_errors",
+          "quality_failed", "cap_reached", "missing_cache", "refetched", "used", "accepted")
+KEEP_RUNS = 120
+_COUNTS: dict[str, dict[str, int]] = {}
+META: dict = {}
+
+# id prefix → source (library ids, archive ids)
+PREFIX = {"pxb-": "pixabay", "pex-": "pexels", "pl-": "prelinger", "nara-": "nara", "wm-": "wikimedia",
+          "eu-": "europeana", "pt-": "peertube", "dvids-": "dvids", "nasa-": "nasa"}
+
+
+def source_of(video_or_id) -> str:
+    src = getattr(video_or_id, "source", None)
+    if src:
+        return str(src)
+    cid = str(video_or_id)
+    return next((s for p, s in PREFIX.items() if cid.startswith(p)), "coverr")
+
+
+def note(source, stage: str, n: int = 1) -> None:
+    if stage not in STAGES or not n:
+        return
+    src = source if isinstance(source, str) else source_of(source)
+    c = _COUNTS.setdefault(src, {})
+    c[stage] = c.get(stage, 0) + int(n)
+
+
+def counts() -> dict:
+    return {s: dict(c) for s, c in _COUNTS.items()}
+
+
+def reset() -> None:
+    _COUNTS.clear()
+    META.clear()
+
+
+def load() -> dict:
+    try:
+        data = json.loads(PATH.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("runs"), list):
+            return data
+    except (OSError, ValueError):
+        pass
+    return {"version": 1, "runs": []}
+
+
+def save(kind: str = "reel") -> None:
+    """Append this run (idempotent per run id)."""
+    if not _COUNTS:
+        return
+    data = load()
+    run = os.getenv("GITHUB_RUN_ID") or "local"
+    data["runs"] = [r for r in data["runs"] if not (r.get("run") == run and r.get("kind") == kind)]
+    data["runs"].append({"run": run, "kind": kind, "theme": META.get("theme"),
+                         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "counts": counts()})
+    data["runs"] = data["runs"][-KEEP_RUNS:]
+    PATH.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def merge(remote: dict, local: dict) -> dict:
+    seen = {(r.get("run"), r.get("kind")) for r in local.get("runs") or []}
+    runs = [r for r in remote.get("runs") or [] if (r.get("run"), r.get("kind")) not in seen] + list(local.get("runs") or [])
+    runs.sort(key=lambda r: r.get("at") or "")
+    return {"version": 1, "runs": runs[-KEEP_RUNS:]}
+
+
+def _accepted() -> dict[str, int]:
+    """Clips of published Reels per source (decisions: platform strength > 0)."""
+    out: dict[str, int] = {}
+    try:
+        from . import decisions
+        for d in decisions.load().get("decisions") or []:
+            if d.get("decision") == "published":
+                for vid in d.get("video_ids") or []:
+                    s = source_of(vid)
+                    out[s] = out.get(s, 0) + 1
+    except Exception:
+        pass
+    return out
+
+
+def totals(last: int = 30, kind: str | None = None) -> dict[str, dict[str, int]]:
+    out: dict[str, dict[str, int]] = {}
+    runs = [r for r in load()["runs"] if kind is None or r.get("kind") == kind][-last:]
+    for r in runs:
+        for s, c in (r.get("counts") or {}).items():
+            t = out.setdefault(s, {})
+            for k, v in c.items():
+                t[k] = t.get(k, 0) + int(v)
+    for s, n in _accepted().items():
+        out.setdefault(s, {})["accepted"] = n
+    return out
+
+
+def yield_rate(source: str, last: int = 30) -> float | None:
+    """Used clips per raw hit over the last runs (None: too little data)."""
+    t = totals(last, "reel").get(source) or {}
+    raw = t.get("raw_hits", 0)
+    return t.get("used", 0) / raw if raw >= 50 else None
+
+
+def report(last: int = 30) -> str:
+    t = totals(last)
+    if not t:
+        return "Noch keine Trichter-Daten."
+    cols = [s for s in STAGES]
+    lines = ["source".ljust(11) + " ".join(c[:9].rjust(9) for c in cols)]
+    for s in sorted(t, key=lambda s: -t[s].get("raw_hits", 0)):
+        lines.append(s.ljust(11) + " ".join(str(t[s].get(c, 0)).rjust(9) for c in cols))
+    return "\n".join(lines)
+
+
+def main() -> int:
+    import sys
+    if "--report" in sys.argv:
+        print(report())
+        return 0
+    if not PATH.is_file() or os.getenv("GITHUB_ACTIONS") != "true":
+        print("Source funnel: nothing to record")
+        return 0
+    try:
+        from .performance import commit_json
+        commit_json(PATH, "funnel: search and rejection counts per source [skip ci]", merge_remote=merge)
+        print("Source funnel recorded")
+    except Exception as exc:
+        print("ERROR: source funnel not stored:", type(exc).__name__)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

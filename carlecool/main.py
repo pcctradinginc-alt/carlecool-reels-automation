@@ -10,6 +10,9 @@ from pathlib import Path
 import sys
 
 from . import licences
+from . import funnel
+import atexit
+atexit.register(lambda: funnel.save("reel"))
 
 from .analysis import analyze_audio
 from .aesthetic import editorial_brief
@@ -161,6 +164,7 @@ def fill_up(reserve, accept, full) -> None:
         except Exception as exc:
             from .video import describe_error
             print(f"Clip unavailable (skipped): {video.id}: {describe_error(exc)}")
+            funnel.note(video, "download_errors")
 
 
 def classic_pipeline() -> bool:
@@ -452,6 +456,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             keywords = style_words + [k for k in keywords if k not in style_words][:1]
     print(f"Video search phrases ({len(keywords)}): {keywords}")
     from . import search_rotation
+    funnel.META["theme"] = theme
     search_rotation.THEME_KEY = f"{themes.key_for(style_name, style_variant)}/{theme}" if theme else ""
     if config.coverr_key:
         apply_coverr_plan()
@@ -564,9 +569,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         motif = motif_of(video)
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
             print(f"Clip skipped (already {MAX_PER_MOTIF} clips of '{motif}'): {video.id}")
+            funnel.note(video, "cap_reached")
             continue
         if _people_gate.PEOPLE_ALL and not themes.sports_title_ok(video.title, video.query or ""):
             print(f"Clip skipped (no sport in title): {video.id} {(video.title or '')[:40]!r}")
+            funnel.note(video, "content_excluded")
             continue  # owner, 10 Dec: checked before download, the slot goes to a sport clip
         if coverr_blocked() and video.source == "coverr":
             print(f"Coverr {coverr_blocked()} — Coverr candidate skipped; other sources remain eligible")
@@ -575,6 +582,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         if rights:
             quarantine.note(video.id, rights, video.source)
             print(f"Clip quarantined (rights unclear: {rights}): {video.id}")
+            funnel.note(video, "licence_excluded")
             continue
         try:
             target = output_dir / f"stock_{len(paths) + len(landscape_reserve):02d}.mp4"
@@ -989,6 +997,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                         left_out.add(i)
             for i in sorted(left_out):
                 print(f"Lana scene: rejected {selected[i].id} ({selected[i].title[:50]})")
+                funnel.note(selected[i], "scene_failed")
             if len(paths) - len(left_out) < 5:
                 raise QualityTooLow("Too few clips fit the selected Lana scene")
         # Owner, 28 Nov ("passen nur teilweise zusammen"): signature shots (flag, car, woman,
@@ -1193,6 +1202,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             print(f"Opening leitmotif check (report only): {reel_facts['treatment']['opening_motif']}")
         except Exception as exc:  # never blocks a Reel
             print("Opening leitmotif check unavailable:", type(exc).__name__)
+    for _i, _v in enumerate(selected):
+        if _i in set(details.get("used_sources") or range(len(selected))):
+            funnel.note(_v, "used")
     metadata = {
         "track_id": track.id, "title": track.title, "permalink": track.permalink_url,
         "song_label": song_label(track.title),

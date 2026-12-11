@@ -37,6 +37,7 @@ class Video:
     page_url: str = ""
     licence: str = ""
     licence_url: str = ""
+    offset: float = 0.0   # start of the segment in the source film (archives; refetch)
 
 
 from .keywords import select_keywords
@@ -454,27 +455,62 @@ def gather_videos(key: str, mood: str, recent: set[str], wanted=8, *, keywords=N
     from . import pexels
     phrases = list(keywords if keywords is not None else select_keywords(mood))
     selected: list[Video] = []
+    lists: dict[str, list[Video]] = {}
     if pexels.configured():
         try:
-            selected += pexels.search_pexels(os.getenv("PEXELS_API_KEY", "").strip(), phrases, recent,
+            selected = []
+            lists["pexels"] = pexels.search_pexels(os.getenv("PEXELS_API_KEY", "").strip(), phrases, recent,
                                              wanted=wanted)
         except (requests.RequestException, RuntimeError, ValueError) as exc:
             print(f"Pexels unavailable; continuing with Coverr: {type(exc).__name__}")
     from . import pixabay
     if pixabay.configured():  # owner, 6 Dec: second free stock catalogue next to Coverr
         try:
-            selected += pixabay.search_pixabay(os.getenv("PIXABAY_API_KEY", "").strip(), phrases, recent,
-                                               wanted=max(8, wanted // 2))
+            lists["pixabay"] = pixabay.search_pixabay(os.getenv("PIXABAY_API_KEY", "").strip(), phrases, recent,
+                                                      wanted=max(8, wanted // 2))
         except (requests.RequestException, RuntimeError, ValueError) as exc:
             print(f"Pixabay unavailable; continuing with Coverr: {type(exc).__name__}")
     try:
         if not coverr_blocked():
-            selected += search_coverr(key, mood, recent, wanted=wanted, keywords=phrases,
-                                  max_lanes=max_lanes, exact=exact)
+            lists["coverr"] = search_coverr(key, mood, recent, wanted=wanted, keywords=phrases,
+                                            max_lanes=max_lanes, exact=exact)
     except (requests.RequestException, RuntimeError, ValueError) as exc:
         print(f"Coverr unavailable; using licensed local fallback: {type(exc).__name__}")
+    # Owner, 11 Dec: no fixed provider order (Pexels → Pixabay → Coverr used to fill the
+    # slots before Coverr was reached) — interleave, weighted by each source's measured yield.
+    selected = interleave_sources(lists)
     # Keep fallback candidates even if providers return metadata but downloads fail.
     return selected + fallback_videos(recent)
+
+
+def source_weights(names) -> dict[str, float]:
+    """Share per source: measured yield (used / raw hits, source funnel), floor 0.2 each."""
+    from . import funnel
+    rates = {n: funnel.yield_rate(n) for n in names}
+    known = [r for r in rates.values() if r is not None]
+    base = sum(known) / len(known) if known else 1.0
+    w = {n: (r if r is not None else base) for n, r in rates.items()}
+    total = sum(w.values()) or 1.0
+    w = {n: max(0.2, v / total) for n, v in w.items()}
+    total = sum(w.values())
+    return {n: v / total for n, v in w.items()}
+
+
+def interleave_sources(lists: dict[str, list[Video]]) -> list[Video]:
+    """Weighted round robin over the providers' candidate lists (stable, deterministic)."""
+    lists = {n: list(v) for n, v in lists.items() if v}
+    if not lists:
+        return []
+    weights = source_weights(list(lists))
+    credit = {n: 0.0 for n in lists}
+    out: list[Video] = []
+    while any(lists.values()):
+        for n in lists:
+            credit[n] += weights[n]
+        n = max((n for n in lists if lists[n]), key=lambda n: credit[n])
+        credit[n] -= 1.0
+        out.append(lists[n].pop(0))
+    return out
 
 
 def fetch_owned_stock(video: Video, destination: Path) -> Path:

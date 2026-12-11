@@ -115,6 +115,9 @@ def fetch_europeana(words, exclude: set[str], workdir: Path, *, run_key: str = "
         try:
             items = [i for i in search(query, session) if item_ok(i, allow)
                      and archives.in_years(i.get("year"), years)]
+            from . import funnel
+            funnel.note("europeana", "searches")
+            funnel.note("europeana", "raw_hits", len(items))
         except (requests.RequestException, ValueError) as exc:
             print(f"Europeana search '{query}' unavailable: {type(exc).__name__}")
             continue
@@ -134,6 +137,7 @@ def fetch_europeana(words, exclude: set[str], workdir: Path, *, run_key: str = "
                               if duration >= archives.SEGMENT_SECONDS + 2 else (None, -1.0))
                 if at is None:
                     print(f"Europeana clip rejected by content check: {cid} ({margin})")
+                    funnel.note("europeana", "content_excluded")
                     raw.unlink(missing_ok=True)
                     continue
                 path = workdir / f"europeana_{len(found):02d}.mp4"
@@ -144,6 +148,7 @@ def fetch_europeana(words, exclude: set[str], workdir: Path, *, run_key: str = "
                 raw.unlink(missing_ok=True)
                 if not archives.segment_ok(path, gate):
                     print(f"Europeana clip rejected after cut (mixed content): {cid}")
+                    funnel.note("europeana", "content_excluded")
                     path.unlink(missing_ok=True)
                     continue
                 lic, lic_url = licence_of((item.get("rights") or [""])[0])
@@ -156,5 +161,6 @@ def fetch_europeana(words, exclude: set[str], workdir: Path, *, run_key: str = "
                 print(f"Europeana clip: {cid} '{title[:50]}' ({lic}, {credit_of(item)}) @ {at:.0f}s")
             except (requests.RequestException, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 print(f"Europeana clip skipped: {cid}: {type(exc).__name__}")
+                funnel.note("europeana", "download_errors")
     print(f"Europeana: {len(found)} clips, {CALLS} API calls")
     return found

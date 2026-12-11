@@ -125,6 +125,9 @@ def fetch_peertube(words, exclude: set[str], workdir: Path, *, world: str | None
             break
         try:
             hits = [h for h in search(query, session) if hit_ok(h)]
+            from . import funnel
+            funnel.note("peertube", "searches")
+            funnel.note("peertube", "raw_hits", len(hits))
         except (requests.RequestException, ValueError) as exc:
             print(f"PeerTube search '{query}' unavailable: {type(exc).__name__}")
             continue
@@ -152,6 +155,7 @@ def fetch_peertube(words, exclude: set[str], workdir: Path, *, world: str | None
                               if duration >= archives.SEGMENT_SECONDS + 2 else (None, -1.0))
                 if at is None:
                     print(f"PeerTube clip rejected by content check: {cid} ({margin})")
+                    funnel.note("peertube", "content_excluded")
                     raw.unlink(missing_ok=True)
                     continue
                 path = workdir / f"peertube_{len(found):02d}.mp4"
@@ -162,6 +166,7 @@ def fetch_peertube(words, exclude: set[str], workdir: Path, *, world: str | None
                 raw.unlink(missing_ok=True)
                 if not archives.segment_ok(path, gate):
                     print(f"PeerTube clip rejected after cut (mixed content): {cid}")
+                    funnel.note("peertube", "content_excluded")
                     path.unlink(missing_ok=True)
                     continue
                 lic_name, lic_url = LICENCES[(rec.get("licence") or {}).get("id")]
@@ -173,5 +178,6 @@ def fetch_peertube(words, exclude: set[str], workdir: Path, *, world: str | None
                 print(f"PeerTube clip: {cid} '{title[:50]}' ({lic_name}, {credit_of(rec, host)}) @ {at:.0f}s")
             except (requests.RequestException, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 print(f"PeerTube clip skipped: {cid}: {type(exc).__name__}")
+                funnel.note("peertube", "download_errors")
     print(f"PeerTube: {len(found)} clips")
     return found

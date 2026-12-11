@@ -223,6 +223,7 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
     others = [c for c in candidates if c.source not in ("coverr", "pexels", "pixabay")]
     # Style/content gate first (see stylegate.py): words, then the thumbnail itself.
     from . import stylegate
+    from . import funnel as _funnel
     kept = []
     for c in remote:
         word = stylegate.blocked_words(c)
@@ -230,6 +231,7 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
             word = stylegate.flag_mismatch(c)  # US flag only, in every slot
         if word:
             print(f"Clip rejected ('{word}'): {c.id} '{c.title[:50]}'")
+            _funnel.note(c, "content_excluded")
         else:
             kept.append(c)
     remote = kept
@@ -254,6 +256,7 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
         for i, verdict in enumerate(verdicts):
             if i in dropped:
                 print(f"Clip rejected (does not show '{remote[i].query}', {rel[i]}): {remote[i].id} '{remote[i].title[:50]}'")
+                _funnel.note(remote[i], "content_excluded")
                 if thumbs[i] is not None:
                     thumbs[i].unlink(missing_ok=True)
                 continue
@@ -261,6 +264,7 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
                     and not (verdict[1] in stylegate.MALE_PROMPTS and stylegate.men_allowed(remote[i].title))
                     and not (verdict[1] in stylegate.PEOPLE_PROMPTS and stylegate.is_feel_good(remote[i].title))):
                 print(f"Clip rejected (looks like {verdict[1]}): {remote[i].id} '{remote[i].title[:50]}'")
+                _funnel.note(remote[i], "content_excluded")
                 if thumbs[i] is not None:
                     thumbs[i].unlink(missing_ok=True)
             else:
@@ -273,6 +277,7 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
                and not stylegate.is_car_query(remote[i].query)]
         if far and len(keep_idx) - len(far) >= keep:
             for i in far:
+                _funnel.note(remote[i], "content_excluded")
                 print(f"Clip rejected (far from the reference images, {ref_all[i]:.2f}): "
                       f"{remote[i].id} '{remote[i].title[:50]}'")
                 if thumbs[i] is not None:
@@ -283,6 +288,7 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
             dark_ok = [i for i in keep_idx if bright.get(i) is None]
             for i in keep_idx:
                 if bright.get(i) is not None:
+                    _funnel.note(remote[i], "content_excluded")
                     print(f"Clip rejected (daylight in a Night Reel, luma {bright[i]}): "
                           f"{remote[i].id} '{remote[i].title[:50]}'")
             keep_idx = dark_ok

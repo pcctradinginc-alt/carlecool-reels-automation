@@ -89,6 +89,15 @@ def add(data: dict, video, path: Path, dna: dict, *, director: str | None, theme
     entry.update(director=shelf(director), theme=theme,
                  dna={k: v for k, v in dna.items() if k not in ("best_start", "best_length", "duration")},
                  seconds=dna.get("best_length") or dna.get("duration"))
+    # owner, 11 Dec: enough to fetch the clip again when its cached file is gone
+    if getattr(video, "url", None):
+        entry["source_url"] = str(video.url)
+    if dna.get("best_start") is not None:
+        entry["window"] = [round(float(dna["best_start"]), 2), round(float(dna.get("best_length") or 0), 2)]
+    if getattr(video, "offset", 0):
+        entry["film_offset"] = round(float(video.offset), 2)
+    if getattr(video, "source", "") in ARCHIVE_SOURCES:
+        entry["keep"] = True  # rare archive footage stays in the cache (prune)
     if run_id and run_id not in entry["runs"]:
         entry["runs"] = (entry["runs"] + [str(run_id)])[-20:]
     entry["last_used"] = _now()
@@ -156,6 +165,8 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
             continue
         if not file_for(cid).is_file():
             counts["missing_cache"] += 1
+            from . import funnel
+            funnel.note(e.get("source") or funnel.source_of(cid), "missing_cache")
             continue
         video = to_video(dict(e, id=cid))
         # 4 Dec: clips with unclear rights or a broken cached file never reach a Reel
@@ -258,17 +269,107 @@ def cache_inventory(data: dict) -> dict:
             "target": CATALOG_TARGET, "missing_ids": ids - resident}
 
 
+ARCHIVE_SOURCES = ("prelinger", "nara", "wikimedia", "europeana", "peertube", "dvids", "nasa", "jfk")
+KEEP_EXTRA = 80   # owner, 11 Dec: valuable archive / published clips beyond MAX_FILES
+
+
+def valuable(entry: dict, clip_scores: dict | None = None) -> bool:
+    """Archive footage and clips of published Reels are kept for good."""
+    return bool(entry.get("keep")) or (clip_scores or {}).get(str(entry.get("id")), 0) > 0
+
+
 def prune(data: dict) -> int:
-    """Keep the MAX_FILES most recently used files; the catalogue entries stay."""
+    """Keep the MAX_FILES most recently used files plus up to KEEP_EXTRA valuable ones
+    (archive footage, clips of published Reels); the catalogue entries stay."""
     if not CACHE.is_dir():
         return 0
-    files = sorted(CACHE.glob("*.mp4"), key=lambda p: (data.get("clips", {}).get(p.stem, {}).get("last_used") or "",
+    try:
+        from . import decisions
+        scores = decisions.scores()[0]
+    except Exception:
+        scores = {}
+    clips = data.get("clips", {})
+    files = sorted(CACHE.glob("*.mp4"), key=lambda p: (clips.get(p.stem, {}).get("last_used") or "",
                                                        p.stat().st_mtime), reverse=True)
+    keep = [p for p in files if valuable(dict(clips.get(p.stem, {}), id=p.stem), scores)][:MAX_FILES + KEEP_EXTRA]
+    rest = [p for p in files if p not in keep]
+    files = keep + rest
     removed = 0
-    for p in files[MAX_FILES:]:
+    for p in files[max(MAX_FILES, len(keep)):]:
         p.unlink(missing_ok=True)
         removed += 1
     return removed
+
+
+REFETCH_SOURCES = ("pixabay", "pexels", "coverr", "wikimedia", "prelinger")
+
+
+def refetch_missing(data: dict, *, limit: int = 12, deadline: float | None = None, clip=None) -> dict:
+    """Owner, 11 Dec: fetch catalogued clips whose cached file is gone again — already
+    checked, good material. Most valuable first (published, archive, quality)."""
+    import time
+    from . import funnel, quarantine
+    from .stylegate import blocked_clips
+    try:
+        from . import decisions
+        scores = decisions.scores()[0]
+    except Exception:
+        scores = {}
+    blocked = set(blocked_clips())
+    report = {"tried": 0, "refetched": 0, "skipped_no_source": 0, "errors": 0}
+    missing = [(cid, e) for cid, e in (data.get("clips") or {}).items()
+               if not file_for(cid).is_file() and cid not in blocked and e.get("source") in REFETCH_SOURCES]
+    missing.sort(key=lambda ce: (-scores.get(ce[0], 0), not ce[1].get("keep"),
+                                 -float((ce[1].get("dna") or {}).get("quality") or 0)))
+    work = CACHE.parent / "refetch"
+    for cid, e in missing:
+        if report["refetched"] >= limit or (deadline and time.monotonic() > deadline):
+            break
+        src = e.get("source")
+        start, length = (e.get("window") or [None, None]) + [None, None][len(e.get("window") or []):]
+        if src == "prelinger" and (e.get("window") is None or "film_offset" not in e):
+            report["skipped_no_source"] += 1
+            continue
+        if src != "prelinger" and not e.get("source_url"):
+            report["skipped_no_source"] += 1
+            continue
+        report["tried"] += 1
+        try:
+            work.mkdir(parents=True, exist_ok=True)
+            raw = work / f"{file_for(cid).stem}_raw.mp4"
+            seconds = float(length or e.get("seconds") or 6)
+            if src == "prelinger":
+                from .archives import cut_segment, prelinger_media
+                ident = str(e.get("page_url") or "").rstrip("/").rsplit("/", 1)[-1] or cid[3:]
+                url, _d = prelinger_media({"identifier": ident})
+                cut_segment(url, float(e["film_offset"]) + float(start), raw, seconds)
+                start = 0.0
+            else:
+                from .video import download_video
+                download_video(str(e["source_url"]), raw)
+            issue = quarantine.file_issue(raw) if quarantine.enabled() else None
+            if issue:
+                raise ValueError(issue)
+            if start is None:  # older entries: find the best window again
+                from .shot_analysis import analyze
+                dna = analyze(raw, clip=clip)
+                start, seconds = float(dna.get("best_start") or 0), float(dna.get("best_length") or seconds)
+                e["window"] = [round(start, 2), round(seconds, 2)]
+            CACHE.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{float(start):.2f}", "-i", str(raw),
+                            "-t", f"{seconds:.2f}", "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+                            "-pix_fmt", "yuv420p", str(file_for(cid))], check=True, capture_output=True, timeout=300)
+            raw.unlink(missing_ok=True)
+            report["refetched"] += 1
+            funnel.note(src, "refetched")
+            print(f"Library: fetched again {cid} ({src})")
+        except Exception as exc:  # one lost source never stops the build
+            report["errors"] += 1
+            funnel.note(src, "download_errors")
+            file_for(cid).unlink(missing_ok=True)
+            print(f"Library: {cid} could not be fetched again: {type(exc).__name__}")
+    print("Library refetch:", report)
+    return report
 
 
 def merge(remote: dict, local: dict) -> dict:
