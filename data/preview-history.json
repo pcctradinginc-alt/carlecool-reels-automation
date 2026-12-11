@@ -4176,6 +4176,33 @@
       "hook_line": "pov: the sample that started it",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T00:21:31+00:00",
+      "kind": "daily",
+      "run_id": 48670308872,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-7212",
+        "pxb-29313",
+        "pxb-15748",
+        "pxb-295258",
+        "pxb-110734",
+        "pxb-95289",
+        "pxb-16293",
+        "pxb-206632",
+        "pxb-294",
+        "pxb-116342"
+      ],
+      "sha256": "96d0e51a287bff6fdd9dec85a75e82400b69b7ca6f71d9a69b1bebc6c66dae71",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "motion",
+      "hook_line": "city lights, no destination",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
