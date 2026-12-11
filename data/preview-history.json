@@ -4508,6 +4508,30 @@
       "hook_line": "the tape remembers everything",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T15:58:16+00:00",
+      "kind": "daily",
+      "run_id": 48814226619,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-189990",
+        "pxb-189731",
+        "wm-099b5c67e0ab",
+        "wm-4f79da9e240a",
+        "pt-3cb94323-b445-4c6b-afc2-96d2a4ec720a",
+        "pxb-351845",
+        "pxb-32934"
+      ],
+      "sha256": "3b053f779a54f89fdf637bc92bbd06725d049e013c52694a051f947e106d8338",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "music",
+      "hook_line": "no phones, just the coast",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
