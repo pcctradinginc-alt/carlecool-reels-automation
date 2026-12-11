@@ -511,6 +511,22 @@ def focus_plan(run_key: str = "") -> tuple[str | None, list[str]]:
     return None, [focus()]
 
 
+def focus_search_words(run_key: str = "") -> list[str]:
+    """Owner, 11 Dec: in a focus Reel the general Commons search stays in the focus sport
+    (Senna -> motor racing, not baseball or boxing). Empty = no focus / unknown sport."""
+    if not focus():
+        return []
+    family, _people = focus_plan(run_key)
+    f = focus().lower()
+    group = legend_sport(f) or next((g for w, (_fam, g) in FOCUS_ALIASES.items() if w in f), None)
+    words = list((SPORTS_SEARCH.get("focus_terms") or {}).get(family or "") or [])
+    words += [w for w in SPORTS.get(family or "", ()) if len(w) > 4][:6]
+    if not words and group:
+        words = {"skateboarding": ["skateboarding", "skateboarder", "skate park", "skateboard trick"],
+                 "surfing": ["surfing", "surfer", "surfboard", "big wave surfing"]}.get(group, [group])
+    return list(dict.fromkeys(words))
+
+
 def legend_sport(name: str) -> str | None:
     n = name.lower()
     return next((s for s, names in legends().items() if any(n == x.lower() for x in names)), None)

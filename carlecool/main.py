@@ -680,6 +680,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         info_t = themes.get(style_name, style_variant, theme) or {}
         theme_words = reunion_words[:1] + list(_terms.source_queries(info_t, "wikimedia", edition,
                                             list(info_t.get("archive_words") or []) + list(info_t.get("words") or [])))
+        focus_words = themes.focus_search_words(edition)
+        if focus_words:  # owner, 11 Dec: a focus Reel searches Commons only in its own sport
+            theme_words = focus_words
+            print("Commons theme search limited to the focus sport:", focus_words[:4])
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
                                 run_key=edition, max_clips=3 if thin else 1)

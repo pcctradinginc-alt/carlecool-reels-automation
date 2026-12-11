@@ -32,3 +32,12 @@ def test_most_active_picks_moving_window_without_overlap():
     out = most_active(shots, {0: tl}, [10.0, 10.0], locked={0, 3})
     assert abs(out[1].source_offset - 5.0) < 0.2
     assert out[3] == shots[3]
+
+
+def test_focus_reel_commons_words_stay_in_sport(monkeypatch):
+    from carlecool import themes
+    monkeypatch.setenv("CARLECOOL_FOCUS", "Ayrton Senna")
+    words = themes.focus_search_words("x")
+    assert words and not any(w in " ".join(words) for w in ("baseball", "boxing", "boxer"))
+    monkeypatch.delenv("CARLECOOL_FOCUS")
+    assert themes.focus_search_words("x") == []
