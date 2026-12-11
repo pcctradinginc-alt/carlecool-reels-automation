@@ -591,7 +591,32 @@
    "classic sailboat",
    "vintage sailing",
    "classic summer sports",
-   "vintage college sweatshirt"
+   "vintage college sweatshirt",
+   "90s sports culture",
+   "90s sports commercial",
+   "90s sports highlights",
+   "90s sports documentary",
+   "90s sportswear",
+   "90s athletic fashion",
+   "90s sports training",
+   "90s basketball culture",
+   "90s streetball",
+   "90s college athletics",
+   "90s american football",
+   "90s baseball culture",
+   "90s tennis fashion",
+   "90s boxing gym",
+   "90s california surf culture",
+   "90s extreme sports",
+   "90s sports vhs",
+   "vintage sports broadcast",
+   "retro sports montage",
+   "analog sports footage",
+   "16mm sports documentary",
+   "35mm sports commercial",
+   "old school athletic training",
+   "golden era sports",
+   "sports nostalgia"
   ],
   "emotion": [
    "baseball coach",
@@ -756,7 +781,7 @@
  },
  "themes": {
   "stadium": {
-   "_comment": "Sports by Night: floodlight, urban, underground \u2014 no daylight",
+   "_comment": "Sports by Night: floodlight, urban, underground — no daylight",
    "shares": {
     "sport": 0.15,
     "action": 0.25,
@@ -933,6 +958,73 @@
    "1990s",
    "classic",
    "underground"
+  ]
+ },
+ "legends": {
+  "_comment": "owner, 11 Dec: 90s sports legends. Searched ONLY in freely licensed archives (Wikimedia Commons PD/CC0/CC BY, licence check unchanged) - no broadcast or commercial footage.",
+  "skateboarding": [
+   "Rodney Mullen",
+   "Eric Koston",
+   "Chad Muska",
+   "Kareem Campbell"
+  ],
+  "tennis": [
+   "Andre Agassi",
+   "Steffi Graf",
+   "Anna Kournikova"
+  ],
+  "basketball": [
+   "Allen Iverson",
+   "Kobe Bryant",
+   "Hakeem Olajuwon",
+   "Shaquille O'Neal"
+  ],
+  "boxing": [
+   "Oscar De La Hoya",
+   "Mike Tyson",
+   "Evander Holyfield",
+   "Lennox Lewis"
+  ],
+  "baseball": [
+   "Ken Griffey Jr.",
+   "Derek Jeter",
+   "Barry Bonds",
+   "Mark McGwire",
+   "Sammy Sosa",
+   "Cal Ripken Jr.",
+   "Randy Johnson"
+  ],
+  "soccer": [
+   "Ronaldo Nazario",
+   "Zinedine Zidane",
+   "David Beckham",
+   "Roberto Baggio",
+   "Romario",
+   "Eric Cantona",
+   "Paolo Maldini",
+   "Gabriel Batistuta",
+   "Mia Hamm"
+  ],
+  "track": [
+   "Michael Johnson",
+   "Carl Lewis",
+   "Maurice Greene",
+   "Linford Christie",
+   "Jackie Joyner-Kersee",
+   "Gail Devers"
+  ],
+  "golf": [
+   "Tiger Woods"
+  ],
+  "motorsport": [
+   "Ayrton Senna",
+   "Michael Schumacher",
+   "Damon Hill"
+  ],
+  "rugby": [
+   "Jonah Lomu",
+   "David Campese",
+   "Martin Johnson"
   ]
  }
 }

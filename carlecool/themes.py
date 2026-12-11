@@ -447,7 +447,41 @@ def is_sport_title(title: str) -> bool:
     search query must name a sport, an athlete or a sports place."""
     t = f" {(title or '').lower()} "
     t = " " + "".join(c if c.isalnum() else " " for c in t) + " "
-    return sport_of(t) in SPORTS or any(f" {w}" in t for w in SPORT_TITLE_WORDS)
+    return (sport_of(t) in SPORTS or any(f" {w}" in t for w in SPORT_TITLE_WORDS)
+            or any(f" {n} " in t for n in legend_names()))
+
+
+def legends() -> dict[str, list[str]]:
+    """Owner, 11 Dec: 90s sports legends (sport → names), searched only in free archives."""
+    return {k: list(v) for k, v in (SPORTS_SEARCH.get("legends") or {}).items() if not k.startswith("_")}
+
+
+def legend_names() -> list[str]:
+    """Surnames / full names, normalised like titles (lower case, alphanumerics)."""
+    out = []
+    for names in legends().values():
+        for n in names:
+            norm = " ".join("".join(c if c.isalnum() else " " for c in n.lower()).split())
+            out.append(norm)
+    return out
+
+
+def legend_words(run_key: str, n: int = 2) -> list[str]:
+    """n legends for this run, rotating by run key (different sports)."""
+    import hashlib
+    pairs = [(s, name) for s, names in sorted(legends().items()) for name in names]
+    if not pairs:
+        return []
+    start = int(hashlib.sha256(run_key.encode()).hexdigest(), 16) % len(pairs)
+    out, sports = [], set()
+    for i in range(len(pairs)):
+        s, name = pairs[(start + i * 7) % len(pairs)]
+        if s not in sports:
+            out.append(name)
+            sports.add(s)
+        if len(out) >= n:
+            break
+    return out
 
 
 _DETAIL_TERMS = None

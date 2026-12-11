@@ -662,6 +662,15 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
                                 run_key=edition, max_clips=3)
+    # owner, 11 Dec: 90s sports legends — only freely licensed Commons videos (licence check
+    # unchanged); the strict archive scene check still applies.
+    if _people_gate.PEOPLE_ALL and theme and not classic_pipeline():
+        from .wikimedia import fetch_theme
+        legend = themes.legend_words(edition, 3)
+        print("Sports legends searched on Wikimedia Commons:", legend)
+        archival += fetch_theme(legend, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
+                                output_dir / "wikimedia_legends", night=style_variant == "night",
+                                run_key=edition, max_clips=2)
     # PeerTube (owner, 30 Nov): CC BY / CC0 only, one clip at most, when stock is still thin
     if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
         from .peertube import fetch_peertube
