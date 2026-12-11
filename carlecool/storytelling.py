@@ -134,11 +134,29 @@ SPORT_SHOT_PROMPTS = {
 }
 
 
-def sport_shot_scores(dna, clip, excluded):
+SPORT_FOCUS_PROMPTS = {
+    "running": {
+        "establishing": ("a pack of runners with race bibs crossing a city street in an urban road race",),
+        "climax": ("a runner in full stride captured from the side in a city race",
+                   "a pack of runners accelerates together through a city street"),
+        "resolution": ("a runner wearing a race bib smiling or catching her breath after a road race",),
+    },
+    "motorsport": {
+        "establishing": ("a wide archival broadcast view of open-wheel racing cars entering a bend",),
+        "climax": ("two vintage open-wheel racing cars side by side through a corner",
+                   "a vintage Formula 1 car exits a bend on wet asphalt"),
+        "resolution": ("a close-up of a racing driver's eyes behind a helmet visor",
+                       "a motor racing pit crew reacts to a car passing the pit wall"),
+    },
+}
+
+
+def sport_shot_scores(dna, clip, excluded, *, family=None):
+    prompts_by_role = SPORT_FOCUS_PROMPTS.get(family, SPORT_SHOT_PROMPTS)
     return {
         role: [None if i in excluded else score
                for i, score in enumerate(emotion_scores(dna, clip, prompts))]
-        for role, prompts in SPORT_SHOT_PROMPTS.items()
+        for role, prompts in prompts_by_role.items()
     }
 
 

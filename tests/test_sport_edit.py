@@ -31,3 +31,19 @@ def test_reference_report_exposes_missing_reaction():
     assert "running-urban-race" in report["references"]
     assert report["references"]["21-baseball"]["action_payoff"]
     assert not report["references"]["21-baseball"]["reaction"]
+
+
+def test_focused_sports_score_reference_roles(monkeypatch):
+    from carlecool import storytelling
+
+    prompts_seen = []
+
+    def score(dna, clip, prompts):
+        prompts_seen.append(prompts)
+        return [0.8, 0.9]
+
+    monkeypatch.setattr(storytelling, "emotion_scores", score)
+    for family, phrase in [("running", "full stride"), ("motorsport", "side by side")]:
+        result = storytelling.sport_shot_scores([{}, {}], None, {1}, family=family)
+        assert any(phrase in prompt for prompt in prompts_seen[-2])
+        assert result["climax"] == [0.8, None]
