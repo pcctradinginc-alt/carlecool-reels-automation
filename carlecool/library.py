@@ -301,6 +301,64 @@ def prune(data: dict) -> int:
     return removed
 
 
+# ---------------------------------------------------------------- durable copies (owner review, 11 Dec)
+# The Actions cache can evict files. Valuable archive clips are also attached to the GitHub
+# release KEEP_RELEASE. The repository is public, so only PUBLIC-DOMAIN / CC0 material is
+# stored there (re-sharing is allowed); stock (Pixabay/Pexels/Coverr licences forbid
+# redistributing the files) and CC BY clips are never uploaded.
+KEEP_RELEASE = "footage-keep"
+PERSIST_PER_RUN = 20
+
+
+def shareable(entry: dict) -> bool:
+    lic = f"{entry.get('licence') or ''} {entry.get('licence_url') or ''}".lower()
+    return (entry.get("source") in ARCHIVE_SOURCES
+            and any(k in lic for k in ("public domain", "publicdomain", "cc0", "not copyrighted")))
+
+
+def _gh(*args, timeout: int = 300) -> subprocess.CompletedProcess:
+    return subprocess.run(["gh", *args], capture_output=True, text=True, timeout=timeout)
+
+
+def persist_valuable(data: dict, limit: int = PERSIST_PER_RUN) -> int:
+    """Upload valuable, shareable clips that have no durable copy yet; returns the count."""
+    if os.getenv("GITHUB_ACTIONS") != "true":
+        return 0
+    repo = os.getenv("GITHUB_REPOSITORY", "")
+    if _gh("release", "view", KEEP_RELEASE, "--repo", repo).returncode != 0:
+        made = _gh("release", "create", KEEP_RELEASE, "--repo", repo, "--title", "Footage library: durable copies",
+                   "--notes", "Public-domain / CC0 archive clips of the footage library (licences: data/footage-library.json).")
+        if made.returncode != 0:
+            print("Library: durable release unavailable:", made.stderr[:200])
+            return 0
+    n = 0
+    for cid, e in (data.get("clips") or {}).items():
+        if n >= limit:
+            break
+        f = file_for(cid)
+        if e.get("release_asset") or not f.is_file() or not valuable(dict(e, id=cid)) or not shareable(e):
+            continue
+        up = _gh("release", "upload", KEEP_RELEASE, str(f), "--repo", repo, "--clobber")
+        if up.returncode == 0:
+            e["release_asset"] = f.name
+            n += 1
+        else:
+            print(f"Library: durable copy of {cid} failed:", up.stderr[:160])
+    if n:
+        print(f"Library: {n} clips stored durably (release {KEEP_RELEASE})")
+    return n
+
+
+def restore_durable(cid: str, entry: dict) -> bool:
+    """Fetch a lost file from the durable release copy."""
+    if not entry.get("release_asset") or os.getenv("GITHUB_ACTIONS") != "true":
+        return False
+    CACHE.mkdir(parents=True, exist_ok=True)
+    r = _gh("release", "download", KEEP_RELEASE, "--repo", os.getenv("GITHUB_REPOSITORY", ""),
+            "--pattern", entry["release_asset"], "--dir", str(CACHE), "--clobber")
+    return r.returncode == 0 and file_for(cid).is_file()
+
+
 REFETCH_SOURCES = ("pixabay", "pexels", "coverr", "wikimedia", "prelinger")
 
 
@@ -318,7 +376,8 @@ def refetch_missing(data: dict, *, limit: int = 12, deadline: float | None = Non
     blocked = set(blocked_clips())
     report = {"tried": 0, "refetched": 0, "skipped_no_source": 0, "errors": 0}
     missing = [(cid, e) for cid, e in (data.get("clips") or {}).items()
-               if not file_for(cid).is_file() and cid not in blocked and e.get("source") in REFETCH_SOURCES]
+               if not file_for(cid).is_file() and cid not in blocked
+               and (e.get("source") in REFETCH_SOURCES or e.get("release_asset"))]
     missing.sort(key=lambda ce: (-scores.get(ce[0], 0), not ce[1].get("keep"),
                                  -float((ce[1].get("dna") or {}).get("quality") or 0)))
     work = CACHE.parent / "refetch"
@@ -326,6 +385,11 @@ def refetch_missing(data: dict, *, limit: int = 12, deadline: float | None = Non
         if report["refetched"] >= limit or (deadline and time.monotonic() > deadline):
             break
         src = e.get("source")
+        if restore_durable(cid, e):
+            report["refetched"] += 1
+            funnel.note(src, "refetched")
+            print(f"Library: restored {cid} from the durable copy")
+            continue
         start, length = (e.get("window") or [None, None]) + [None, None][len(e.get("window") or []):]
         if src == "prelinger" and (e.get("window") is None or "film_offset" not in e):
             report["skipped_no_source"] += 1
@@ -405,6 +469,10 @@ def main() -> int:
             # overwritten with this run's clips only (198 → 7). Never again: no commit.
             print("Library: main catalogue unreadable, nothing committed:", type(exc).__name__)
             return 1
+        try:  # owner review, 11 Dec: durable copies of valuable public-domain clips
+            persist_valuable(data)
+        except Exception as exc:
+            print("Library: durable copies skipped:", type(exc).__name__)
         merged = merge(remote, data)
         if len(merged.get("clips", {})) < len((remote or {}).get("clips", {})):
             print("Library: merge would shrink the catalogue, nothing committed")

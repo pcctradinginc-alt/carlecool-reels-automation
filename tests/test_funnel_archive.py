@@ -32,3 +32,16 @@ def test_valuable_clips(monkeypatch):
     assert library.valuable({"id": "pl-1", "keep": True})
     assert library.valuable({"id": "x"}, {"x": 2})
     assert not library.valuable({"id": "x"}, {"x": -1})
+
+
+def test_only_public_domain_archive_clips_are_shared():
+    assert library.shareable({"source": "prelinger", "licence": "Public domain (Prelinger Archives)"})
+    assert library.shareable({"source": "wikimedia", "licence": "CC0 (Wikimedia Commons)"})
+    assert not library.shareable({"source": "wikimedia", "licence": "CC BY 2.0 (Wikimedia Commons)"})
+    assert not library.shareable({"source": "pixabay", "licence": "Pixabay Content License"})
+
+
+def test_accepted_uses_the_same_runs(tmp_path, monkeypatch):
+    monkeypatch.setattr(funnel, "_published_ids", lambda: {"pl-a", "pxb-9"})
+    runs = [{"used_ids": ["pl-a", "pl-b", "c1"]}]
+    assert funnel._accepted(runs) == {"prelinger": 1}

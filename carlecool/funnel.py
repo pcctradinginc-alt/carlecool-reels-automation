@@ -47,6 +47,8 @@ def source_of(video_or_id) -> str:
 def note(source, stage: str, n: int = 1) -> None:
     if stage not in STAGES or not n:
         return
+    if stage == "used" and not isinstance(source, str):
+        META.setdefault("used_ids", []).append(str(getattr(source, "id", "")))
     src = (source if isinstance(source, str) and not any(source.startswith(p) for p in PREFIX)
            else source_of(source))
     c = _COUNTS.setdefault(src, {})
@@ -80,7 +82,8 @@ def save(kind: str = "reel") -> None:
     run = os.getenv("GITHUB_RUN_ID") or "local"
     data["runs"] = [r for r in data["runs"] if not (r.get("run") == run and r.get("kind") == kind)]
     data["runs"].append({"run": run, "kind": kind, "theme": META.get("theme"),
-                         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "counts": counts()})
+                         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "counts": counts(),
+                         "used_ids": list(dict.fromkeys(META.get("used_ids") or []))})
     data["runs"] = data["runs"][-KEEP_RUNS:]
     PATH.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -92,18 +95,24 @@ def merge(remote: dict, local: dict) -> dict:
     return {"version": 1, "runs": runs[-KEEP_RUNS:]}
 
 
-def _accepted() -> dict[str, int]:
-    """Clips of published Reels per source (decisions: platform strength > 0)."""
-    out: dict[str, int] = {}
+def _published_ids() -> set[str]:
     try:
         from . import decisions
-        for d in decisions.load().get("decisions") or []:
-            if d.get("decision") == "published":
-                for vid in d.get("video_ids") or []:
-                    s = source_of(vid)
-                    out[s] = out.get(s, 0) + 1
+        return {str(v) for d in decisions.load().get("decisions") or [] if d.get("decision") == "published"
+                for v in d.get("video_ids") or []}
     except Exception:
-        pass
+        return set()
+
+
+def _accepted(runs: list[dict]) -> dict[str, int]:
+    """Same window as the search counts: clips USED in these runs whose Reel was published."""
+    published = _published_ids()
+    out: dict[str, int] = {}
+    for r in runs:
+        for vid in r.get("used_ids") or []:
+            if vid in published:
+                s = source_of(vid)
+                out[s] = out.get(s, 0) + 1
     return out
 
 
@@ -115,7 +124,7 @@ def totals(last: int = 30, kind: str | None = None) -> dict[str, dict[str, int]]
             t = out.setdefault(s, {})
             for k, v in c.items():
                 t[k] = t.get(k, 0) + int(v)
-    for s, n in _accepted().items():
+    for s, n in _accepted(runs).items():
         out.setdefault(s, {})["accepted"] = n
     return out
 

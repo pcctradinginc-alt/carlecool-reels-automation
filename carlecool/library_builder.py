@@ -76,21 +76,29 @@ def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None 
     from . import directors
     try:
         target = os.getenv("CARLECOOL_LIBRARY_TARGET", "").strip().lower()
-        _refetch()
+        pre_errors = _refetch()
         if target == "persons":
-            return build_persons(out_dir=out_dir)
-        if target == "archive":  # owner, 11 Dec: archive library builder
-            return build_archive(out_dir=out_dir)
-        if target == "imports":  # owner's JFK Library downloads (imports.py)
+            report = build_persons(out_dir=out_dir)
+        elif target == "archive":  # owner, 11 Dec: archive library builder
+            report = build_archive(out_dir=out_dir)
+        elif target == "imports":  # owner's JFK Library downloads (imports.py)
             from .imports import build_imports
-            return build_imports(out_dir=out_dir)
+            report = build_imports(out_dir=out_dir)
+        else:
+            report = None
+        if report is not None:
+            report = dict(report or {})
+            report["errors"] = pre_errors + list(report.get("errors") or [])
+            return report
         report = _build(out_dir=out_dir, now=now)
+        report["errors"] = pre_errors + list(report.get("errors") or [])
         # Owner, 10 Dec: every library run also looks for reunion clips (homecoming / Army
         # reunion) for the themes whose song treatment has one — hamptons today
         try:
             report["reunion"] = build_reunion(out_dir=out_dir / "reunion")
         except Exception as exc:  # one source never stops the build
             print("Library reunion pass failed:", type(exc).__name__, exc)
+            report["errors"].append(f"reunion: {type(exc).__name__}")
         return report
     finally:
         directors.use(None)  # the director in use is process state: never leak it
@@ -99,7 +107,7 @@ def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None 
 REFETCH_TIME_S = 8 * 60
 
 
-def _refetch() -> None:
+def _refetch() -> list[str]:
     """Owner, 11 Dec: lost library files are fetched again before every build."""
     import time
     from . import library
@@ -109,8 +117,10 @@ def _refetch() -> None:
         library.refetch_missing(data, limit=12, deadline=time.monotonic() + REFETCH_TIME_S,
                                 clip=load_clip() if semantic_enabled() else None)
         library.save(data)
+        return []
     except Exception as exc:
         print("Library refetch failed:", type(exc).__name__, exc)
+        return [f"refetch: {type(exc).__name__}"]
 
 
 def _build(*, out_dir: Path, now: datetime | None) -> dict:
@@ -582,14 +592,25 @@ def build_reunion(*, out_dir: Path) -> dict:
 
 
 def main() -> int:
+    """Owner review, 11 Dec: a failed build must not look green. Exit 1 when the build
+    raised, or when sources failed and nothing was added; partial failures are annotated."""
     import atexit
     from . import funnel
     funnel.META["theme"] = os.getenv("CARLECOOL_LIBRARY_TARGET") or "library"
     atexit.register(lambda: funnel.save("library"))
     try:
-        build()
-    except Exception as exc:  # bookkeeping job: never fail loudly
-        print("Library build failed:", type(exc).__name__, exc)
+        report = build() or {}
+    except Exception as exc:
+        print(f"::error::Library build failed: {type(exc).__name__} {exc}")
+        return 1
+    errors = list(report.get("errors") or [])
+    for e in errors:
+        print(f"::warning::Library source failed: {e}")
+    if report.get("failed"):
+        print(f"::error::Library build failed: {report['failed']}")
+        return 1
+    if errors and not report.get("added"):
+        print("::error::Library build added nothing and sources failed")
         return 1
     return 0
 
@@ -633,7 +654,7 @@ def build_archive(*, out_dir: Path, clock=None) -> dict:
     data = library.load()
     known = set((data.get("clips") or {}).keys())
     clip = load_clip() if semantic_enabled() else None
-    report = {"target": "archive", "added": 0, "themes": {}, "nara_calls": 0}
+    report = {"target": "archive", "added": 0, "themes": {}, "nara_calls": 0, "errors": []}
     for director, theme in archive_targets(data)[:ARCHIVE_THEMES_PER_RUN]:
         if clock() - started > ARCHIVE_TIME_S:
             print("Archive library: time budget used — the next run continues")
@@ -649,32 +670,58 @@ def build_archive(*, out_dir: Path, clock=None) -> dict:
         refs = stylegate.load_neighbors(info.get("references") or d.get("references") or director) if clip else None
         work = out_dir / f"archive_{director}_{theme}"
         print(f"Archive library: {director}/{theme} — words {words[:6]}, people {extra}")
+        # owner review, 11 Dec: every source on its own (one failure never skips the others)
+        def prelinger():
+            return fetch_archival("lana", known, work / "prelinger", run_key=run_key, max_clips=ARCHIVE_PER_THEME,
+                                  attempts=10, scenes=ARCHIVE_SCENES,
+                                  titles=_terms.source_queries(info, "prelinger_titles", run_key,
+                                                               info.get("prelinger_titles", ())),
+                                  positive=info.get("archive_prompts") or (),
+                                  negative=info.get("scene_reject", ()), years=info.get("years") or ())
+
+        def commons_people():
+            return wikimedia.fetch_theme(extra, known, work / "wm_people", night=director == "night",
+                                         run_key=run_key, max_clips=2, people=True) if extra else []
+
+        def commons():
+            return wikimedia.fetch_theme(_terms.source_queries(info, "wikimedia", run_key, words) or words,
+                                         known, work / "wm", night=director == "night", run_key=run_key, max_clips=3)
+
+        def peertube():
+            return fetch_peertube(_terms.source_queries(info, "peertube", run_key, words) or words, known,
+                                  work / "pt", world=director, run_key=run_key, max_clips=2)
+
+        def europeana():
+            return fetch_europeana(words, known, work / "eu", run_key=run_key, max_clips=2,
+                                   allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"),
+                                   years=info.get("years") or ())
+
+        def national_archives():
+            if not nara.api_key():
+                return []
+            clips, calls = nara.fetch_nara(director, known, work / "nara", run_key=run_key, max_clips=2,
+                                           queries=words[:2], positive=info.get("archive_prompts"),
+                                           allow=info.get("archive_allow"), years=info.get("years") or ())
+            report["nara_calls"] += calls
+            return clips
+
+        per_source: dict[str, list] = {}
+        for name, fetch in (("prelinger", prelinger), ("wikimedia_people", commons_people), ("wikimedia", commons),
+                            ("peertube", peertube), ("europeana", europeana), ("nara", national_archives)):
+            if clock() - started > ARCHIVE_TIME_S:
+                break
+            try:
+                per_source[name] = list(fetch() or [])
+            except Exception as exc:
+                report["errors"].append(f"{director}/{theme} {name}: {type(exc).__name__}")
+                print(f"Archive library: {name} failed: {type(exc).__name__} {exc}")
+        # round robin over the sources: no source fills all slots before the next one is reached
         found = []
-        try:
-            found += fetch_archival("lana", known, work / "prelinger", run_key=run_key, max_clips=ARCHIVE_PER_THEME,
-                                    attempts=10, scenes=ARCHIVE_SCENES,
-                                    titles=_terms.source_queries(info, "prelinger_titles", run_key,
-                                                                 info.get("prelinger_titles", ())),
-                                    positive=info.get("archive_prompts") or (),
-                                    negative=info.get("scene_reject", ()), years=info.get("years") or ())
-            if extra:
-                found += wikimedia.fetch_theme(extra, known, work / "wm_people", night=director == "night",
-                                               run_key=run_key, max_clips=2, people=True)
-            found += wikimedia.fetch_theme(_terms.source_queries(info, "wikimedia", run_key, words) or words,
-                                           known, work / "wm", night=director == "night", run_key=run_key, max_clips=3)
-            found += fetch_peertube(_terms.source_queries(info, "peertube", run_key, words) or words, known,
-                                    work / "pt", world=director, run_key=run_key, max_clips=2)
-            found += fetch_europeana(words, known, work / "eu", run_key=run_key, max_clips=2,
-                                     allow=info.get("archive_allow") or (), positive=info.get("archive_prompts"),
-                                     years=info.get("years") or ())
-            if nara.api_key():
-                clips, calls = nara.fetch_nara(director, known, work / "nara", run_key=run_key, max_clips=2,
-                                               queries=words[:2], positive=info.get("archive_prompts"),
-                                               allow=info.get("archive_allow"), years=info.get("years") or ())
-                report["nara_calls"] += calls
-                found += clips
-        except Exception as exc:  # one source never stops the pass
-            print("Archive library: source failed:", type(exc).__name__, exc)
+        lists = [list(v) for v in per_source.values() if v]
+        while any(lists):
+            for lst in lists:
+                if lst:
+                    found.append(lst.pop(0))
         added, tried = 0, set()
         for v in found:
             if added >= ARCHIVE_PER_THEME or v.id in known or v.id in tried:

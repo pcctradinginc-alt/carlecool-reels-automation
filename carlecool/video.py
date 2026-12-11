@@ -489,9 +489,11 @@ def source_weights(names) -> dict[str, float]:
     rates = {n: funnel.yield_rate(n) for n in names}
     known = [r for r in rates.values() if r is not None]
     base = sum(known) / len(known) if known else 1.0
-    w = {n: (r if r is not None else base) for n, r in rates.items()}
+    # exploration: measured yield is pulled halfway to the mean, so a weak or rarely used
+    # source keeps being searched (and can recover); floor 25 % of an even share
+    w = {n: (0.5 * r + 0.5 * base if r is not None else base) for n, r in rates.items()}
     total = sum(w.values()) or 1.0
-    w = {n: max(0.2, v / total) for n, v in w.items()}
+    w = {n: max(0.25 / len(w), v / total) for n, v in w.items()}
     total = sum(w.values())
     return {n: v / total for n, v in w.items()}
 
