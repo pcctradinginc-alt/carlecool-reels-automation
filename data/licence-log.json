@@ -20461,6 +20461,167 @@
      "quality": 0.4728
     }
    ]
+  },
+  {
+   "at": "2026-12-11T00:21:34+00:00",
+   "run_id": 48670308872,
+   "song": "carl e cool - get there",
+   "sha256": "96d0e51a287bff6fdd9dec85a75e82400b69b7ca6f71d9a69b1bebc6c66dae71",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by Luiz-Jorge-Artista, Video by Buzzimilian, Video by anncapictures, Video by u_pz2mcsmfi6, Video by JosephSenior, Video by TecNívoro, Video by ptra, Video by ThomaLutfpv, Video by Life-Of-Vids, Video by Ahmed020)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-7212",
+     "provider": "pixabay",
+     "title": "disco ball, mirror ball, disco, nightclub, light, reflection, light beam, sparkle, silver, dark, rotation, hanging, ceiling, nightlife, evening, dance, music, party, retro, entertainment, light patter",
+     "page": "https://pixabay.com/videos/id-7212/",
+     "creator": "Luiz-Jorge-Artista",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "retro tennis",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6058
+    },
+    {
+     "id": "pxb-29313",
+     "provider": "pixabay",
+     "title": "silhouette, dancer, dance, woman, stage, concert, music, spotlight, blue-light, purple-light, fog, nightclub, performance, movement, arm, shadow, party, stage-lighting, backlighting, club",
+     "page": "https://pixabay.com/videos/id-29313/",
+     "creator": "Buzzimilian",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "shadow sparring",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5301
+    },
+    {
+     "id": "pxb-15748",
+     "provider": "pixabay",
+     "title": "running, marathon, runner, race, sport, competition, running shoe, road, asphalt, leg, foot, motion, endurance, fitness, athletic, outdoor, running event, close-up, shadow, sunlight, group",
+     "page": "https://pixabay.com/videos/id-15748/",
+     "creator": "anncapictures",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "runner",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.417
+    },
+    {
+     "id": "pxb-295258",
+     "provider": "pixabay",
+     "title": "padel, sports, racket",
+     "page": "https://pixabay.com/videos/id-295258/",
+     "creator": "u_pz2mcsmfi6",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "tennis racket",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5265
+    },
+    {
+     "id": "pxb-110734",
+     "provider": "pixabay",
+     "title": "surfing, surfer, surfboard, ocean, wave, breaking-wave, sea, water, sea-foam, spray, extreme-sport, water-sport, athlete, balance, ride, action, swell, overcast, cloudy-sky, outdoor, seascape, motion,",
+     "page": "https://pixabay.com/videos/id-110734/",
+     "creator": "JosephSenior",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "athlete",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4949
+    },
+    {
+     "id": "pxb-95289",
+     "provider": "pixabay",
+     "title": "skatepark, skateboard, skateboarding, scooter, bicycle, bmx, ramp, handrail, aerial view, drone, urban park, recreation, outdoor sport, concrete, people, public space, sunlight, shadow, leisure, amuse",
+     "page": "https://pixabay.com/videos/id-95289/",
+     "creator": "TecNívoro",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "bmx",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4677
+    },
+    {
+     "id": "pxb-16293",
+     "provider": "pixabay",
+     "title": "bmx, bicycle, cyclist, freestyle, stunt, wallride, skatepark, ramp, trick, helmet, rider, extreme-sport, urban, action, cycling, mural, geometric, blue, orange, high-angle, concrete, bicycle-helmet",
+     "page": "https://pixabay.com/videos/id-16293/",
+     "creator": "ptra",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "bmx",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4282
+    },
+    {
+     "id": "pxb-206632",
+     "provider": "pixabay",
+     "title": "man, runner, jogger, running, sport, park, nature",
+     "page": "https://pixabay.com/videos/id-206632/",
+     "creator": "ThomaLutfpv",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "woman night running",
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3813
+    },
+    {
+     "id": "pxb-294",
+     "provider": "pixabay",
+     "title": "running, people, sports, run, walk, pedestrians, activity, outdoors, summer, city, america, canada, healthy",
+     "page": "https://pixabay.com/videos/id-294/",
+     "creator": "Life-Of-Vids",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "running silhouette",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6501
+    },
+    {
+     "id": "pxb-116342",
+     "provider": "pixabay",
+     "title": "woman, gym, workout, fitness, exercise, strength-training, recovery, rest, fatigue, smile, athletic, activewear, exercise-machine, gym-equipment, weight-training, indoor, wellness, healthy-lifestyle, ",
+     "page": "https://pixabay.com/videos/id-116342/",
+     "creator": "Ahmed020",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-11",
+     "motif": "woman gym workout",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5382
+    }
+   ]
   }
  ]
 }
