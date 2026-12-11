@@ -59,6 +59,12 @@ _search_terms.merge_into(THEMES)
 _LIST_KEYS = ("phrases", "archive_words", "archive_prompts", "lines", "prelinger_titles",
               "archive_allow", "dvids_queries")
 ALIASES: dict[str, dict[str, str]] = {}
+# Owner, 11 Dec: one world per Reel. A merged theme is only the roof for the rotation; every
+# Reel draws ONE of its worlds (the parent's own part or one merged theme) and searches, looks
+# and takes library clips from that world alone — no 1962 Kennedy film next to 4K Montauk.
+OWN: dict[str, dict[str, dict]] = {}       # the parent's own part, saved before the merge
+ACTIVE_WORLD: tuple[str, str] | None = None  # (key, parent) while a Reel uses the parent's own part
+WORLD_MIN_USABLE = 6  # a world joins the draw with this many usable library clips
 
 
 def _interleave(lists) -> list:
@@ -68,6 +74,9 @@ def _interleave(lists) -> list:
     return out
 
 
+import copy as _copy  # noqa: E402
+
+
 def merge_themes(all_themes: dict[str, dict[str, dict]]) -> None:
     """Apply the directors' "merge" lists (in place, after search_terms.merge_into)."""
     for key, table in all_themes.items():
@@ -75,6 +84,9 @@ def merge_themes(all_themes: dict[str, dict[str, dict]]) -> None:
             kids = [k for k in info.get("merge") or () if k in table and k != parent]
             if not kids:
                 continue
+            own = _copy.deepcopy(info)
+            own.pop("merge", None)
+            OWN.setdefault(key, {})[parent] = own
             parts = [info] + [table[k] for k in kids]
             words = _interleave([list(x.get("words") or ()) for x in parts])  # rotation sees every part
             info["words"] = tuple(words) if isinstance(info.get("words"), tuple) else words
@@ -103,11 +115,11 @@ def merge_themes(all_themes: dict[str, dict[str, dict]]) -> None:
 merge_themes(THEMES)
 # owner, 10 Dec: a variant director (LANA GOODVIBES, "extends": "lana") searches exactly like its
 # base, including the master search list and the merged themes above
-import copy as _copy  # noqa: E402
 for _name, _doc in _directors.load_all().items():
     if _doc.get("extends") in THEMES and _name != _doc.get("extends"):
         THEMES[_name] = _copy.deepcopy(THEMES[_doc["extends"]])
         ALIASES[_name] = dict(ALIASES.get(_doc["extends"], {}))
+        OWN[_name] = _copy.deepcopy(OWN.get(_doc["extends"], {}))
 ALWAYS_ROLES = ("flag", "car")  # owner: US flag and a classic car in every Reel
 
 # Music first (26 Nov): which kind of song suits a theme. Classes from analysis.py:
@@ -234,7 +246,56 @@ def choose(style: str | None, variant: str | None, previews: list[dict], run_key
 
 def get(style: str | None, variant: str | None, theme: str | None) -> dict | None:
     key = key_for(style, variant)
+    if ACTIVE_WORLD == (key, theme) and theme in OWN.get(key or "", {}):
+        return OWN[key][theme]  # this Reel uses only the parent's own part
     return THEMES.get(key or "", {}).get(theme or "")
+
+
+def worlds(style: str | None, variant: str | None, theme: str | None) -> list[str]:
+    """The worlds of a theme: itself (its own part) and every theme merged into it."""
+    key = key_for(style, variant)
+    table = THEMES.get(key or "", {})
+    if not theme or theme not in table:
+        return [theme] if theme else []
+    return [theme] + [k for k in table[theme].get("merge") or () if k in table and k != theme]
+
+
+def pick_world(style: str | None, variant: str | None, theme: str | None, previews: list[dict],
+               run_key: str, data: dict | None = None) -> str | None:
+    """Owner, 11 Dec: the one world of this Reel. Only worlds with usable library stock join
+    (else the richest one); the least used world goes first, ties rotate per run."""
+    ws = worlds(style, variant, theme)
+    if len(ws) < 2:
+        return theme
+    forced = os.getenv("CARLECOOL_WORLD", "").strip().lower()
+    if forced in ws:
+        return forced
+    key = key_for(style, variant)
+    from . import library
+    data = library.load() if data is None else data
+    usable = {w: library.theme_stock(data, key, w)["usable"] for w in ws}
+    ok = [w for w in ws if usable[w] >= WORLD_MIN_USABLE] or [max(ws, key=lambda w: (usable[w], -ws.index(w)))]
+    used = {w: 0 for w in ok}
+    for entry in previews:
+        if entry.get("style") == key and entry.get("theme") in used:
+            used[entry["theme"]] += 1
+    def tie(w):
+        return hashlib.sha256(f"{run_key}|world|{w}".encode()).hexdigest()
+    world = min(ok, key=lambda w: (used[w], tie(w)))
+    print(f"World: {world} of {theme} — usable stock {usable}, used {used}")
+    return world
+
+
+def use_world(style: str | None, variant: str | None, theme: str | None, world: str | None) -> None:
+    """Let get() answer with the parent's own part while this Reel uses it."""
+    global ACTIVE_WORLD
+    key = key_for(style, variant)
+    ACTIVE_WORLD = (key, world) if world and world == theme and world in OWN.get(key or "", {}) else None
+
+
+def roof(style: str | None, variant: str | None, theme: str | None) -> str | None:
+    """The rotation theme a world belongs to."""
+    return ALIASES.get(key_for(style, variant) or "", {}).get(theme or "", theme)
 
 
 SONG_MOTIFS = Path(__file__).resolve().parent.parent / "data" / "song-motifs.json"

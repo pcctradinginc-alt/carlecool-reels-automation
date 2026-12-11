@@ -318,6 +318,10 @@ def lineup(metadata: dict) -> str:
     try:
         from . import themes
         label = str((themes.THEMES.get(director, {}).get(theme) or {}).get("label") or theme)
+        roof = themes.ALIASES.get(director, {}).get(theme)  # owner, 11 Dec: "roof · world"
+        if roof:
+            roof_label = str((themes.THEMES.get(director, {}).get(roof) or {}).get("label") or roof)
+            label = f"{roof_label.split(' (')[0]} · {label.split(' (')[0]}"
     except Exception:
         label = str(theme)
     return f"{name} | {label.split(' (')[0]}"
