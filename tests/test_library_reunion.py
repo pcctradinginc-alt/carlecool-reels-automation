@@ -6,7 +6,7 @@ from carlecool import library_builder
 
 def test_hamptons_is_a_reunion_target():
     targets = {(d, t) for d, t, _ in library_builder.reunion_targets()}
-    assert ("lana", "hamptons") in targets
+    assert ("lana", "california") in targets  # owner, 11 Dec: reunion is part of Summer Vibes
     assert not any(d == "lana_goodvibes" for d, _ in targets)  # variants share lana's shelf
 
 

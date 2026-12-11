@@ -221,13 +221,13 @@ def test_hamptons_homecoming_route():
     import json
     from pathlib import Path
     lana = json.loads((Path(__file__).resolve().parent.parent / "directors" / "lana.json").read_text(encoding="utf-8"))
-    ham = lana["themes"]["hamptons"]
+    ham = lana["themes"]["california"]  # owner, 11 Dec: homecoming belongs to Summer Vibes
     assert [s["stage"] for s in ham["route"]] == ["street", "dunes", "harbor"]
     assert ham["reunion"]["dvids_queries"] and ham["reunion"]["smile_s"] > 0
-    assert "family_reunions" not in ham  # the reunion archive joins only with the treatment
+    assert ham["family_reunions"] is True  # Good Vibes reunions are part of Summer Vibes
     assert {"shingle house", "wooden dock", "pearls"} <= set(lana["themes"]["dynasty"]["words"])
     from carlecool import themes
-    plan_theme = themes.THEMES["lana"]["hamptons"]
+    plan_theme = themes.THEMES["lana"]["california"]
     assert plan_theme["route"] and plan_theme["reunion"]
 
 

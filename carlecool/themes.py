@@ -90,7 +90,8 @@ def merge_themes(all_themes: dict[str, dict[str, dict]]) -> None:
                 if merged:
                     info[k] = merged
             info["archive"] = max(int(x.get("archive") or 0) for x in parts)
-            info["weight"] = sum(float(x.get("weight") or 1.0) for x in parts)
+            # owner, 11 Dec: the six Lana themes rotate evenly ("lineup_weight" beats the sum)
+            info["weight"] = float(info.get("lineup_weight") or sum(float(x.get("weight") or 1.0) for x in parts))
             # one strict scene would reject the other parts' pictures: merged themes run open
             for k in ("scene_reject", "rotation", "search_mix", "years"):
                 info.pop(k, None)

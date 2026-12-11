@@ -44,9 +44,9 @@ def test_core_query_keeps_the_motif():
 
 
 def test_modern_pools_are_strict_women_only_and_without_archive():
-    for name in ("hamptons_modern",):  # ranch is a merged theme since 8 Dec (with cowgirl, road trip)
+    for name in ("hamptons_modern",):  # owner, 11 Dec: Hamptons MODERN merges New England (archive 1)
         info = themes.get("lana", None, name)
-        assert info["archive"] == 0 and info["prelinger"] is False
+        assert info["prelinger"] is False and info["look"]["home_movie_flicker"] is False
         assert themes.words("lana", None, name, "r", 7, theme_only=True)[0] in info["words"]
         for w in info["words"]:
             assert st.rejected(w, name) is None, w

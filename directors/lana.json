@@ -10,7 +10,6 @@
   "references": "lana",
   "pace": "slow",
   "themes": {
-    "nature": {"label": "Natur & Stille (Yosemite)", "merge": ["yosemite"], "reference": "Owner, 10 Dec: Yosemite and 90s minimalism as one theme (merged parts leave the rotation, their stock joins this theme).", "weight": 1, "archive": 0, "words": [], "roles": [], "always_roles": [], "lines": [], "music": {"tempo": "slow", "sound": "warm", "space": "spacious"}},
     "yosemite": {
       "label": "Yosemite am letzten Sommertag",
       "weight": 8,
@@ -278,7 +277,7 @@
         ]
       }
     },
-    "studio": {
+"studio": {
       "label": "Analog Studio (Musik)",
       "words": [
         "synthesizer",
@@ -341,11 +340,12 @@
         "a vintage film of musicians playing in a studio or a jazz club",
         "an old film of hands playing a piano",
         "a vintage film of a record player or a radio"
-      ]
+      ],
+      "rotation": "off"
     },
-    "hamptons_modern": {
-      "rotation": "when_ready",
-      "label": "Hamptons Summer (modern, ungestellt)",
+"hamptons_modern": {
+      "lineup_weight": 10,
+      "label": "Hamptons MODERN (Hamptons Modern, New England, Ivy League, College Sports, Montauk, Cape Cod)",
       "reference": "Owner, 6 Dec: modern Hamptons — observed everyday scenes (surf checks, tennis, farm stands, terrace dinners), no posing; action as often as houses, clothes and landscape.",
       "search_mix": false,
       "prelinger": false,
@@ -384,7 +384,21 @@
         "sailboat rope sliding through wet hands",
         "pool house at dusk with string lights",
         "woman jumping off wooden dock into bay",
-        "woman outdoor shower after beach"
+        "woman outdoor shower after beach",
+        "woman walking across ivy league campus in autumn",
+        "women friends on college lawn with books",
+        "women rowing crew on river at dawn",
+        "women's lacrosse game on college field",
+        "women's field hockey on grass field",
+        "woman running on college track at sunrise",
+        "montauk lighthouse",
+        "woman surfing at montauk",
+        "montauk beach at golden hour",
+        "cape cod lighthouse",
+        "cape cod dunes",
+        "woman cycling cape cod rail trail",
+        "woman reading under tree on campus quad",
+        "brick college building with ivy"
       ],
       "scene_reject": [
         "a desert or a canyon",
@@ -432,18 +446,31 @@
           "woman farm stand",
           "woman linen shirt",
           "woman outdoor shower",
-          "woman dock"
+          "woman dock",
+          "woman college campus",
+          "woman rowing",
+          "woman lacrosse",
+          "woman montauk surf"
         ],
         "friends": [
           "women tennis",
           "women beach",
           "women dinner terrace"
         ]
-      }
+      },
+      "merge": [
+        "newengland"
+      ]
     },
-    "ranch": {
+"ranch": {
+      "lineup_weight": 10,
       "rotation": "when_ready",
-      "label": "American West (Ranch, Cowgirl, Road Trip)", "merge": ["cowgirl", "roadtrip"],
+      "label": "Wild West (Ranch, Cowgirl, Road Trip, Yosemite)",
+      "merge": [
+        "cowgirl",
+        "roadtrip",
+        "yosemite"
+      ],
       "reference": "Owner, 6 Dec: today's ranch life (horse work, pasture fences, pickups, rodeo nights), the TV series Yellowstone only as a reference for places and work — never searched by its title. Women only (cowgirls, riders, ranch women).",
       "search_mix": false,
       "prelinger": false,
@@ -568,7 +595,8 @@
           "women ranch",
           "women rodeo"
         ]
-      }
+      },
+      "lineup": "Owner, 11 Dec: six Lana themes — Wild West, Old Money Hamptons, Hamptons MODERN, Summer Vibes, Riviera, Sports."
     },
     "cowgirl": {
       "rotation": "when_ready",
@@ -715,9 +743,23 @@
         ]
       }
     },
-    "hamptons": {
-      "label": "Küste & Old Money (Hamptons, Dynasty, Royals, Club, New England)", "merge": ["hamptons_modern", "newengland", "club", "dynasty", "royals"], "homecoming_reference": "Owner, 4 Dec (dynasty; part of hamptons since 10 Dec): a cinematic homecoming to the Hamptons coast. Route: quiet streets with shingle houses, past dunes and coastal landscape, to a harbor with wooden piers and sailboats in evening light; recognition and approach, the embrace on the musical turning point, the smile held briefly, ideally one continuous take. Kennedy-Onassis is an aesthetic reference only, never their likeness. Active only with the song treatment (opt-in).", "route": [{"stage":"street","label":"ruhige Straßenzüge mit Schindelhäusern","prompts":["a quiet summer street with cedar shingle houses","a shingled cottage behind a white picket fence","an empty tree-lined road past old shingle houses"]},{"stage":"dunes","label":"Dünen und Küstenlandschaft","prompts":["sand dunes with beach grass by the sea","a coastal road along the dunes","a quiet beach landscape in soft light"]},{"stage":"harbor","label":"Hafen mit Holzstegen und Segelbooten im Abendlicht","prompts":["a wooden dock in a small harbor at sunset","sailboats moored in a harbor in golden evening light","a wooden pier with sailboats at dusk"]}], "reunion": {"lead_s":2,"smile_s":1.6,"note":"Erkennen und Annäherung vor dem Wendepunkt, Umarmung auf dem Wendepunkt, Lächeln danach kurz stehen lassen; möglichst eine zusammenhängende Aufnahme. Gilt nur mit Song-Treatment (CARLECOOL_TREATMENT=on).","archive_queries":["homecoming","soldiers return home","welcome home","family reunion","troops return"],"dvids_queries":["sailor homecoming pier embrace","navy ship homecoming families pier","soldier homecoming embrace family","service member returns home reunites with family","homecoming hug harbor"],"archive_allow":["war","army","navy","air force","marine","military","soldier","veteran"]},
-      "storytelling": {"payoff_prompts": ["a woman walks alone to the end of a wooden dock by the water", "a woman pauses by the sea in warm evening light"], "hold_payoff_s": 3, "max_shots": 6, "anchor": true},
+"hamptons": {
+      "lineup_weight": 10,
+      "label": "Old Money Hamptons (Hamptons, Dynasty, Royals, Club)",
+      "merge": [
+        "dynasty",
+        "royals",
+        "club"
+      ],
+      "storytelling": {
+        "payoff_prompts": [
+          "a woman walks alone to the end of a wooden dock by the water",
+          "a woman pauses by the sea in warm evening light"
+        ],
+        "hold_payoff_s": 3,
+        "max_shots": 6,
+        "anchor": true
+      },
       "words": [
         "beach house",
         "classic sailboat",
@@ -739,8 +781,32 @@
         "seaside lawn",
         "linen dress",
         "harbor boats",
-        "wooden dock", "shingle cottage", "beach umbrella", "striped towel", "picnic basket", "bicycle basket", "rose garden", "porch", "beach bonfire", "sunset sea", "boardwalk",
-        "private tennis court", "landscaped garden", "waterfront estate", "oceanfront", "lobster roll", "rose wine glass", "polo match", "polo horse", "equestrian estate", "white fence horse farm", "vintage convertible estate", "cable knit sweater", "farmers market", "dune beach", "montauk lighthouse"
+        "wooden dock",
+        "shingle cottage",
+        "beach umbrella",
+        "striped towel",
+        "picnic basket",
+        "bicycle basket",
+        "rose garden",
+        "porch",
+        "beach bonfire",
+        "sunset sea",
+        "boardwalk",
+        "private tennis court",
+        "landscaped garden",
+        "waterfront estate",
+        "oceanfront",
+        "lobster roll",
+        "rose wine glass",
+        "polo match",
+        "polo horse",
+        "equestrian estate",
+        "white fence horse farm",
+        "vintage convertible estate",
+        "cable knit sweater",
+        "farmers market",
+        "dune beach",
+        "montauk lighthouse"
       ],
       "roles": [
         "woman",
@@ -774,12 +840,20 @@
           "woman golf",
           "woman garden table",
           "woman convertible",
-          "woman sailing", "woman bicycle beach", "woman sunhat", "woman dock sunset", "woman riding boots", "woman horse", "woman cable knit sweater"
+          "woman sailing",
+          "woman bicycle beach",
+          "woman sunhat",
+          "woman dock sunset",
+          "woman riding boots",
+          "woman horse",
+          "woman cable knit sweater"
         ],
         "friends": [
           "women beach",
           "women tennis",
-          "friends picnic beach", "friends sailing", "friends garden party"
+          "friends picnic beach",
+          "friends sailing",
+          "friends garden party"
         ]
       }
     },
@@ -1012,8 +1086,14 @@
         ]
       }
     },
-    "california": {
-      "label": "California Summer (Sommer, Street)", "merge": ["summer", "street"],
+"california": {
+      "lineup_weight": 10,
+      "label": "Summer Vibes (California, Summer, Street, Good Vibes, Homecoming & Reunion)",
+      "merge": [
+        "summer",
+        "street",
+        "warm"
+      ],
       "weight": 10,
       "archive": 1,
       "roles": [
@@ -1052,7 +1132,67 @@
           "women beach",
           "women surfing"
         ]
-      }
+      },
+      "homecoming_reference": "Owner, 4 Dec (dynasty; part of hamptons since 10 Dec): a cinematic homecoming to the Hamptons coast. Route: quiet streets with shingle houses, past dunes and coastal landscape, to a harbor with wooden piers and sailboats in evening light; recognition and approach, the embrace on the musical turning point, the smile held briefly, ideally one continuous take. Kennedy-Onassis is an aesthetic reference only, never their likeness. Active only with the song treatment (opt-in). Owner, 11 Dec: homecoming and reunion belong to Summer Vibes now.",
+      "route": [
+        {
+          "stage": "street",
+          "label": "ruhige Straßenzüge mit Schindelhäusern",
+          "prompts": [
+            "a quiet summer street with cedar shingle houses",
+            "a shingled cottage behind a white picket fence",
+            "an empty tree-lined road past old shingle houses"
+          ]
+        },
+        {
+          "stage": "dunes",
+          "label": "Dünen und Küstenlandschaft",
+          "prompts": [
+            "sand dunes with beach grass by the sea",
+            "a coastal road along the dunes",
+            "a quiet beach landscape in soft light"
+          ]
+        },
+        {
+          "stage": "harbor",
+          "label": "Hafen mit Holzstegen und Segelbooten im Abendlicht",
+          "prompts": [
+            "a wooden dock in a small harbor at sunset",
+            "sailboats moored in a harbor in golden evening light",
+            "a wooden pier with sailboats at dusk"
+          ]
+        }
+      ],
+      "reunion": {
+        "lead_s": 2,
+        "smile_s": 1.6,
+        "note": "Erkennen und Annäherung vor dem Wendepunkt, Umarmung auf dem Wendepunkt, Lächeln danach kurz stehen lassen; möglichst eine zusammenhängende Aufnahme. Gilt nur mit Song-Treatment (CARLECOOL_TREATMENT=on).",
+        "archive_queries": [
+          "homecoming",
+          "soldiers return home",
+          "welcome home",
+          "family reunion",
+          "troops return"
+        ],
+        "dvids_queries": [
+          "sailor homecoming pier embrace",
+          "navy ship homecoming families pier",
+          "soldier homecoming embrace family",
+          "service member returns home reunites with family",
+          "homecoming hug harbor"
+        ],
+        "archive_allow": [
+          "war",
+          "army",
+          "navy",
+          "air force",
+          "marine",
+          "military",
+          "soldier",
+          "veteran"
+        ]
+      },
+      "family_reunions": true
     },
     "roadtrip": {
       "label": "Desert & Road Trip",
@@ -1098,8 +1238,9 @@
         ]
       }
     },
-    "riviera": {
-      "label": "Riviera (Italien & Frankreich)",
+"riviera": {
+      "lineup_weight": 10,
+      "label": "Riviera (Glamour, Europe, High Society, Monaco, Cannes, Hollywood)",
       "weight": 10,
       "archive": 1,
       "roles": [
@@ -1118,7 +1259,18 @@
         "striped parasol",
         "riva boat",
         "beach cabana",
-        "espresso cup"
+        "espresso cup",
+        "monaco harbor",
+        "monte carlo",
+        "cannes croisette",
+        "french riviera",
+        "saint tropez",
+        "capri",
+        "woman evening gown terrace",
+        "woman sunglasses convertible coast road",
+        "high society garden party",
+        "vintage cabriolet coast road",
+        "grand hotel terrace sea view"
       ],
       "lines": [
         "pov: lake como, 1962",
@@ -1134,13 +1286,19 @@
           "woman vespa",
           "woman seaside cafe",
           "woman sun hat",
-          "woman terrace"
+          "woman terrace",
+          "woman riviera terrace",
+          "woman evening gown",
+          "woman convertible coast"
         ],
         "friends": [
           "women cafe",
           "women boat"
         ]
-      }
+      },
+      "merge": [
+        "hollywood"
+      ]
     },
     "hollywood": {
       "label": "Old Hollywood & Motorsport",
