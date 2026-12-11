@@ -130,6 +130,14 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
     # downbeat the grid used to be extrapolated with one median bar length, which drifts
     # off the beat when the tempo breathes. Continue on the tracked beats instead (every
     # 4th beat after the last "one"), and extrapolate only past the last tracked beat.
+    # Gaps INSIDE the detected downbeats (tracker missed some "ones", e.g. Reel #310: no cut
+    # between 8.5 s and 12 s) are filled with every 4th tracked beat after the last bar line.
+    filled = []
+    for a, b in zip(bars, bars[1:]):
+        if b - a > 1.5 * bar_len:
+            inner = [x for x in beats if a + period * 0.5 < x < b - period * 0.5]
+            filled += [x for k, x in enumerate(inner, 1) if k % 4 == 0]
+    bars = sorted(set(bars + [round(x, 4) for x in filled]))
     after = [b for b in beats if b > bars[-1] + period * 0.5]
     tracked = [b for k, b in enumerate(after, 1) if k % 4 == 0]
     tail_from = tracked[-1] if tracked else bars[-1]

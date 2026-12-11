@@ -41,3 +41,10 @@ def test_focus_reel_commons_words_stay_in_sport(monkeypatch):
     assert words and not any(w in " ".join(words) for w in ("baseball", "boxing", "boxer"))
     monkeypatch.delenv("CARLECOOL_FOCUS")
     assert themes.focus_search_words("x") == []
+
+
+def test_downbeat_gap_is_filled_from_tracked_beats():
+    beats, bars, energy = _grid(136)
+    holey = [b for b in bars if not 8.0 < b < 12.5]
+    iv = plan_cuts_from_beats(21.0, beats, holey, energy, pace="slow", sections=True, kicks=beats, action=True)
+    assert max(iv) < 3.0
