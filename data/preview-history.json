@@ -4623,6 +4623,30 @@
       "hook_line": "pov: the sample that started it",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-11T20:56:51+00:00",
+      "kind": "daily",
+      "run_id": 48864848373,
+      "track_id": "2437525056",
+      "video_ids": [
+        "sport-21-01",
+        "sport-21-03",
+        "sport-21-07",
+        "sport-21-04",
+        "sport-21-05",
+        "sport-21-06",
+        "sport-21-02"
+      ],
+      "sha256": "ff7560045833f376847352e206e9de9faeae1c2db7b3ac6579c1dae1b56da060",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "music",
+      "hook_line": "one loop, all summer",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
