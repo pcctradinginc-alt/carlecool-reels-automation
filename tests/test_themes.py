@@ -93,7 +93,7 @@ def test_unified_creative_director_bible_27_nov():
     """Lana: dynasty, royals, 90s minimalism, street skate, analog music; analog gear in every Reel."""
     assert set(themes.THEMES["lana"]) == {"club", "dynasty", "royals", "street", "studio", "hamptons", "warm", "yosemite",
                                           "summer", "california", "roadtrip", "riviera", "hollywood", "newengland",
-                                          "hamptons_modern", "ranch", "cowgirl", "sportsday", "nature"}  # owner, 11 Dec: cabin, seadream, minimal deleted
+                                          "hamptons_modern", "ranch", "cowgirl", "sportsday"}  # owner, 11 Dec: cabin, seadream, minimal, nature deleted
     assert set(themes.THEMES["night"]) == {"drive", "projects", "stadium", "gilded", "skate", "studio",
                                            "miami", "neon", "diner", "isolation"}
     assert themes.roles("lana", None, "dynasty") == ("woman", "friends")
@@ -106,7 +106,7 @@ def test_unified_creative_director_bible_27_nov():
         t = themes.choose("lana", None, hist, f"w{k}")
         seen.append(t)
         hist.append({"style": "lana", "theme": t})
-    assert seen.count("studio") > seen.count("royals")
+    assert {"studio", "royals"}.isdisjoint(seen)  # owner, 11 Dec: studio off, royals in Old Money Hamptons
 
 
 def test_owner_night_bible_27_nov(tmp_path, monkeypatch):
@@ -140,7 +140,8 @@ def test_reel_73_is_the_lana_reference(monkeypatch):
     from carlecool import decisions, performance
     from carlecool.video import Video
     info = themes.THEMES["lana"]["hamptons"]
-    assert "lighthouse" in info["words"] and info["weight"] == max(t.get("weight", 1) for t in themes.THEMES["lana"].values())
+    # owner, 11 Dec: New England (lighthouse) went to Hamptons MODERN; the six themes rotate evenly
+    assert "maine lighthouse" in themes.THEMES["lana"]["hamptons_modern"]["words"] and info["weight"] == 10
     assert themes.roles("lana", None, "hamptons") == ("flag", "car", "woman", "friends")  # no forced gear, like #73
     clips, motifs = decisions.scores({"decisions": []})
     assert clips["w7ZdjFecqV"] == decisions.FAVOURITE_WEIGHT and motifs["lighthouse"] == decisions.FAVOURITE_WEIGHT
@@ -243,24 +244,27 @@ def test_ep_song_motifs_resolve_to_production_themes(monkeypatch):
 def test_merged_themes_8_dec():
     """Owner, 8 Dec: thin themes merged; the parts leave the rotation, their stock joins the parent."""
     lana, night = themes.THEMES["lana"], themes.THEMES["night"]
-    # owner, 10 Dec: dynasty, royals and seadream join hamptons; yosemite + minimal become nature
-    assert themes.ALIASES["lana"] == {"hamptons_modern": "hamptons", "newengland": "hamptons", "club": "hamptons",
+    # owner, 11 Dec: Wild West, Old Money Hamptons, Hamptons MODERN, Summer Vibes, Riviera, Sports
+    assert themes.ALIASES["lana"] == {"newengland": "hamptons_modern", "club": "hamptons",
                                       "dynasty": "hamptons", "royals": "hamptons",
-                                      "cowgirl": "ranch", "roadtrip": "ranch", "yosemite": "nature",
-                                      "summer": "california", "street": "california"}
+                                      "cowgirl": "ranch", "roadtrip": "ranch", "yosemite": "ranch",
+                                      "summer": "california", "street": "california", "warm": "california",
+                                      "hollywood": "riviera"}
     # owner, 10 Dec: Harlem / Brooklyn by Night takes Drive (with Miami and Neon); gilded is out
     assert themes.ALIASES["night"] == {"skate": "projects", "drive": "projects", "miami": "projects",
                                        "neon": "projects"}
-    assert set(lana["nature"]["words"]) >= set(lana["yosemite"]["words"])
-    assert "scene_reject" not in lana["nature"] and "merge" not in (lana["studio"] or {})
-    assert lana["hamptons"]["weight"] == 95 and "rotation" not in lana["ranch"]
+    assert set(lana["ranch"]["words"]) >= set(lana["yosemite"]["words"])
+    assert "scene_reject" not in lana["ranch"] and "merge" not in (lana["studio"] or {})
+    assert lana["studio"]["rotation"] == "off"
+    assert {lana[k]["weight"] for k in ("ranch", "hamptons", "hamptons_modern", "california", "riviera")} == {10.0}
+    assert "rotation" not in lana["ranch"] and "rotation" not in lana["hamptons_modern"]
     picks = set()
     hist = []
     for k in range(120):  # weights 8 (hollywood) .. 115 (hamptons)
         t = themes.choose("lana", None, hist, f"m{k}")
         picks.add(t)
         hist.append({"style": "lana", "theme": t})
-    assert picks.isdisjoint(themes.ALIASES["lana"]) and len(picks) >= 8 and "cabin" not in picks  # 9 in rotation (10 Dec: cabin out)
+    assert picks == {"ranch", "hamptons", "hamptons_modern", "california", "riviera", "sportsday"}  # owner, 11 Dec: six themes
     # old history entries count toward the merged theme
     old = [{"style": "lana", "theme": "club"}] * 5
     assert themes.choose("lana", None, old, "x") != "hamptons"

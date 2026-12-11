@@ -27,7 +27,7 @@ def test_homecoming_and_stock_clips_stay_allowed():
 
 def test_reunion_searches_every_archive():
     lana = json.loads(Path("directors/lana.json").read_text(encoding="utf-8"))
-    reunion = lana["themes"]["hamptons"]["reunion"]
+    reunion = lana["themes"]["california"]["reunion"]  # owner, 11 Dec: Summer Vibes
     assert "homecoming" in reunion["archive_queries"] and reunion["dvids_queries"]
     main = Path("carlecool/main.py").read_text(encoding="utf-8")
     assert "reunion_words[:2] + list(_terms.source_queries(" in main   # NARA and Europeana

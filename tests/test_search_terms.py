@@ -121,7 +121,7 @@ def test_persons_library_target(tmp_path, monkeypatch):
     monkeypatch.setattr(shot_analysis, "analyze", lambda *a, **k: {"quality": 0.9, "ref_score": 0.5})
     report = library_builder.build(out_dir=tmp_path / "out")
     assert report["target"] == "persons" and report["added"] >= 3
-    assert any("kennedy" in w for w in seen) and any("grace kelly" in w or "princess grace" in w for w in seen)
+    assert any("kennedy" in w for w in seen) and any("grace kelly" in w.lower() or "princess grace" in w.lower() for w in seen)
     assert all(e["theme"] in library_builder.PERSON_THEMES for e in saved["clips"].values())
 
 
