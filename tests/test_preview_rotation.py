@@ -81,7 +81,14 @@ def test_history_fails_closed_when_missing_or_invalid(tmp_path):
         load_preview_history(invalid)
 
 
-def test_github_history_recording_idempotent(monkeypatch):
+@pytest.mark.parametrize(("extra", "expected"), [
+    ({}, ["coverr-1", "coverr-2"]),
+    ({"used_sources": [1]}, ["coverr-2"]),
+    ({"used_sources": []}, []),
+    ({"footage_sources": [{"id": "coverr-1", "used": False},
+                          {"id": "coverr-2", "used": True}]}, ["coverr-2"]),
+])
+def test_github_history_recording_idempotent(extra, expected):
     import base64
     import json
     from unittest.mock import patch
@@ -103,7 +110,7 @@ def test_github_history_recording_idempotent(monkeypatch):
             return {}
         raise AssertionError(method)
 
-    meta = {"track_id": "8", "video_ids": ["coverr-1"], "sha256": "test-hash"}
+    meta = {"track_id": "8", "video_ids": ["coverr-1", "coverr-2"], "sha256": "test-hash", **extra}
     with patch("carlecool.review.github_request", side_effect=fake_request):
         assert record_preview_delivery(meta, run_id=123, kind="daily",
                                        token="fake", repo="owner/repo")
@@ -111,3 +118,4 @@ def test_github_history_recording_idempotent(monkeypatch):
                                            token="fake", repo="owner/repo")
     assert state["writes"] == 1
     assert server["previews"][0]["track_id"] == "8"
+    assert server["previews"][0]["video_ids"] == expected
