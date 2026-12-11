@@ -5319,7 +5319,12 @@
     "at": "2026-12-11T14:36:00.451582+00:00",
     "issue_number": 306,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b1c0a53d58e5978f097a111",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
