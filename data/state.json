@@ -5030,7 +5030,11 @@
     "at": "2026-12-11T05:59:07.373882+00:00",
     "issue_number": 299,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b1b912e72054a714e4ad5e9",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
