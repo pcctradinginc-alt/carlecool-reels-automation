@@ -24154,6 +24154,167 @@
      "quality": 0.2982
     }
    ]
+  },
+  {
+   "at": "2026-12-12T06:08:44+00:00",
+   "run_id": 48938928284,
+   "song": "carl e cool - donkey (eah)",
+   "sha256": "8e85a7f1181441c294f53083914af3cbafe43eb3d1e2a9d419129900c34fbcb4",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by Tailorcafe, Video by iddea_photo, Video by Coverr-Free-Footage, Video by Josh_Malic, Video by mostafa_meraji, Video by simmer65, Video by u_ayuc6ef9vb, Video by Marsel_beijing) · Wikimedia Commons (public domain)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-206029",
+     "provider": "pixabay",
+     "title": "tailor, fashion designer, tailor shop, pattern making, fabric, garment, clothing, menswear, sewing, fabric cutting, measuring tape, dress form, workshop, craftsmanship, textile, fashion design, sewing",
+     "page": "https://pixabay.com/videos/id-206029/",
+     "creator": "Tailorcafe",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "tape delay",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5458
+    },
+    {
+     "id": "pxb-229558",
+     "provider": "pixabay",
+     "title": "mother, daughter, woman, girl, child, family, hug, embrace, affection, love, tenderness, bonding, motherhood, parenthood, portrait, close-up, outdoor, eyeglasses, long-hair, comfort",
+     "page": "https://pixabay.com/videos/id-229558/",
+     "creator": "iddea_photo",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "family embrace",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.478
+    },
+    {
+     "id": "wm-4a52eea0a72e",
+     "provider": "wikimedia",
+     "title": "Kate Moss.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Kate_Moss.jpg",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "CC0 (Wikimedia Commons)",
+     "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "used_at": "2026-12-12",
+     "motif": "Kate Moss",
+     "used": false,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.5464
+    },
+    {
+     "id": "pxb-1006",
+     "provider": "pixabay",
+     "title": "woman, clothing, fashion, shopping, boutique, clothing-rack, hanger, dress, blouse, shirt, garment, apparel, textile, wardrobe, colorful, pink, turquoise, retail, browsing, selection",
+     "page": "https://pixabay.com/videos/id-1006/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "effects rack",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4795
+    },
+    {
+     "id": "pxb-45443",
+     "provider": "pixabay",
+     "title": "drum, snare-drum, cymbal, drumstick, drummer, drum-kit, percussion, music, playing, rhythm, beat, rock-music, instrument, musician, performance, concert, close-up, motion-blur, rehearsal, sound, woode",
+     "page": "https://pixabay.com/videos/id-45443/",
+     "creator": "Josh_Malic",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "jazz drums",
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4036
+    },
+    {
+     "id": "pxb-380204",
+     "provider": "pixabay",
+     "title": "keyboard, synthesizer, piano, rock music, post rock, progressive rock, depressive rock, instrumental rock, instrumental music, instrumental, musician, playing, performance, live performance, rehearsal",
+     "page": "https://pixabay.com/videos/id-380204/",
+     "creator": "mostafa_meraji",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "synthesizer",
+     "used": false,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.471
+    },
+    {
+     "id": "pxb-12847",
+     "provider": "pixabay",
+     "title": "vote, election, politics, flag, campaign, turnout, usa, america, voting",
+     "page": "https://pixabay.com/videos/id-12847/",
+     "creator": "simmer65",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "usa flag",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.3484
+    },
+    {
+     "id": "pxb-380199",
+     "provider": "pixabay",
+     "title": "keyboard, synthesizer, piano, rock music, post rock, progressive rock, depressive rock, instrumental rock, instrumental music, instrumental, musician, playing, performance, live performance, rehearsal",
+     "page": "https://pixabay.com/videos/id-380199/",
+     "creator": "mostafa_meraji",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "synthesizer",
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5594
+    },
+    {
+     "id": "pxb-161062",
+     "provider": "pixabay",
+     "title": "woman, earphone, headphone, music, listening, relaxation, park, tree, sitting, outdoors, nature, calm, leisure, curly-hair, casual-clothing, wicker-basket, picnic, summer, eyes-closed, wellness, peace",
+     "page": "https://pixabay.com/videos/id-161062/",
+     "creator": "u_ayuc6ef9vb",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "woman headphones",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5877
+    },
+    {
+     "id": "pxb-159588",
+     "provider": "pixabay",
+     "title": "travel, off-road ride, jeep, open vehicle, mountain road, canyon, rocky landscape, mountain landscape, dirt road, tourism, adventure, summer, blue sky, passenger, group, sightseeing ride, scenic, natu",
+     "page": "https://pixabay.com/videos/id-159588/",
+     "creator": "Marsel_beijing",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "jeep wrangler",
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.3955
+    }
+   ]
   }
  ]
 }
