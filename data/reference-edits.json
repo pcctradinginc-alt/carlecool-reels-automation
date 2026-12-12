@@ -98,5 +98,25 @@
    "tell one play as a story: walk-up, swing, look, celebration, team",
    "archive legend film in slow motion with the year as title"
   ]
+ },
+ "basketball_2026-12-12": {
+  "_source": "three owner screen recordings (12 Dec); only derived values, no footage stored or used (third-party posts of league broadcast footage)",
+  "bpm": [
+   185,
+   92,
+   92
+  ],
+  "lengths_s": [
+   12.3,
+   10.5,
+   9.6
+  ],
+  "median_shot_s": 1.6,
+  "pattern": "vintage broadcast highlights of one legend: drive, take-off, dunk, landing; each shot shows one complete play and is cut on the bar (about every 1.5 to 1.7 s at 92 BPM); landscape footage kept whole in the middle of the 9:16 frame with black bars above and below; VHS look: saturated colours, soft, a small VHS mark",
+  "lessons": [
+   "one complete move per shot (take-off to landing), cut on the bar after the landing",
+   "archive landscape footage letterboxed instead of cropped",
+   "warm VHS colour look for legend edits"
+  ]
  }
 }
