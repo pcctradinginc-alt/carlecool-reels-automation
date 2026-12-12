@@ -4673,6 +4673,29 @@
       "hook_line": "remember the light that year?",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-12T02:11:13+00:00",
+      "kind": "daily",
+      "run_id": 48915711030,
+      "track_id": "2437525035",
+      "video_ids": [
+        "sport-21-01",
+        "sport-21-03",
+        "sport-21-04",
+        "sport-21-05",
+        "sport-21-06",
+        "sport-21-02"
+      ],
+      "sha256": "e34b4ae75df38bb006d15551ed9b2a00e9ebd5fc7f72ee508d659cfd1c1a5ab3",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "emotion",
+      "hook_line": "pressed to vinyl, played to death",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
