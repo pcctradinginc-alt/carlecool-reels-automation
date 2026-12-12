@@ -4800,6 +4800,30 @@
       "hook_line": "the tape remembers everything",
       "excerpt": "second",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-12T08:59:41+00:00",
+      "kind": "daily",
+      "run_id": 48952114390,
+      "track_id": "2437525038",
+      "video_ids": [
+        "sport-22-03",
+        "sport-22-01",
+        "sport-22-02",
+        "sport-22-04",
+        "sport-22-07",
+        "sport-22-05",
+        "sport-22-06"
+      ],
+      "sha256": "16a04c396753c45ff9797e1ffb8f05af787989c315bb0cea1408e015175a2198",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "cinematic-escapism",
+      "hook_strategy": "emotion",
+      "hook_line": "headlights and old songs",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
