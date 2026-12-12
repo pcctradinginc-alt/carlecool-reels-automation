@@ -533,6 +533,97 @@
       "reference_recording": "ScreenRecording_12-11-2026 20(1).mov",
       "reference_in_s": 155.7,
       "reference_duration_s": 2.6
+    },
+    {
+      "id": "sport-track-reset",
+      "file": "sport-references/sport-track-reset.mp4",
+      "title": "Runner crouched on a wet track",
+      "sport_session": "rain-track-bw",
+      "sport_profile": "lana",
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-authorized edited visuals for social media and repository storage",
+      "reference_recording": "ScreenRecording_12-12-2026 17-08-30_1.MP4",
+      "reference_in_s": 2,
+      "reference_duration_s": 6
+    },
+    {
+      "id": "sport-track-effort",
+      "file": "sport-references/sport-track-effort.mp4",
+      "title": "Running partners breathing in close-up",
+      "sport_session": "rain-track-bw",
+      "sport_profile": "lana",
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-authorized edited visuals for social media and repository storage",
+      "reference_recording": "ScreenRecording_12-12-2026 17-08-30_1.MP4",
+      "reference_in_s": 22.3,
+      "reference_duration_s": 2.52
+    },
+    {
+      "id": "sport-track-rain",
+      "file": "sport-references/sport-track-rain.mp4",
+      "title": "Running track puddle reflecting foot strikes",
+      "sport_session": "rain-track-bw",
+      "sport_profile": "lana",
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-authorized edited visuals for social media and repository storage",
+      "reference_recording": "ScreenRecording_12-12-2026 17-08-30_1.MP4",
+      "reference_in_s": 25.3,
+      "reference_duration_s": 3.2
+    },
+    {
+      "id": "sport-ridge-wide",
+      "file": "sport-references/sport-ridge-wide.mp4",
+      "title": "Lone runner on a mountain ridge in silhouette",
+      "sport_session": "ridge-dusk",
+      "sport_profile": "lana",
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-authorized edited visuals for social media and repository storage",
+      "reference_recording": "ScreenRecording_12-12-2026 17-12-36_1.MP4",
+      "reference_in_s": 1,
+      "reference_duration_s": 7
+    },
+    {
+      "id": "sport-ridge-profile",
+      "file": "sport-references/sport-ridge-profile.mp4",
+      "title": "Runner in profile against the mountain skyline",
+      "sport_session": "ridge-dusk",
+      "sport_profile": "lana",
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-authorized edited visuals for social media and repository storage",
+      "reference_recording": "ScreenRecording_12-12-2026 17-12-36_1.MP4",
+      "reference_in_s": 14,
+      "reference_duration_s": 5.5
+    },
+    {
+      "id": "sport-park-rope",
+      "file": "sport-references/sport-park-rope.mp4",
+      "title": "Jump rope footwork on wet pavement at night",
+      "sport_session": "park-night",
+      "sport_profile": "night",
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-authorized edited visuals for social media and repository storage",
+      "reference_recording": "ScreenRecording_12-12-2026 17-14-06_1.MP4",
+      "reference_in_s": 6.35,
+      "reference_duration_s": 2.6
+    },
+    {
+      "id": "sport-park-bar",
+      "file": "sport-references/sport-park-bar.mp4",
+      "title": "Calisthenics pull-up on outdoor bars at night",
+      "sport_session": "park-night",
+      "sport_profile": "night",
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-authorized edited visuals for social media and repository storage",
+      "reference_recording": "ScreenRecording_12-12-2026 17-14-06_1.MP4",
+      "reference_in_s": 9.5,
+      "reference_duration_s": 2.2
     }
   ]
 }

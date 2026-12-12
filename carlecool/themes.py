@@ -547,7 +547,8 @@ def focus() -> str:
 
 
 # focus word → (search family in SPORTS, legends group)
-FOCUS_ALIASES = {"baseball": ("baseball", "baseball"), "running": ("running", "track"),
+FOCUS_ALIASES = {"gym": ("gym", "gym"), "jump rope": ("gym", "gym"),
+                 "calisthenics": ("gym", "gym"), "baseball": ("baseball", "baseball"), "running": ("running", "track"),
                  "jogging": ("running", "track"), "track": ("running", "track"), "sprint": ("running", "track"),
                  "skate": (None, "skateboarding"), "skateboard": (None, "skateboarding"),
                  "formula": ("motorsport", "motorsport"), "motorsport": ("motorsport", "motorsport"),

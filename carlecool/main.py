@@ -502,6 +502,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             and (not focus_family or themes.sport_of(v.title) == focus_family)
         )
     ]
+    if sporty and not classic_pipeline():
+        candidates = sport_edit.running_world(candidates, edition, set(recent) | locked, keep)
     search_rotation.save()  # before any filter can fail the run
     # Across Reels: clips from the last MEMORY_REELS previews are only used when there are
     # not enough fresh ones (no extra Coverr requests: same search, re-ordered).
@@ -1012,9 +1014,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     title_card = (artist_name(), track.title) if title_card_enabled() else None
     out = output_dir / f"carlecool_{track.id}.mp4"
     from . import hooktext
+    hook_lines = themes.lines(style_name, style_variant, theme) if theme else None
+    if sporty and not classic_pipeline():
+        hook_lines = hooktext.SPORT_LINES.get(focus_family, hook_lines)
     hook_line = hooktext.choose(style_name, style_variant, edition,
                                 prefer=performance.preferred(perf_model, "text"),
-                                lines=themes.lines(style_name, style_variant, theme) if theme else None)
+                                lines=hook_lines)
     print(f"Text hook: {hook_line!r}" if hook_line else "Text hook: none (A/B test)")
     from . import reach
     # Hook Intelligence (owner, 1 Dec): balanced test of four openings, one factor each
@@ -1203,6 +1208,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         sports_model = load_clip() if semantic_enabled() and any(shot_dna) else None
         sport_scores = storytelling.sport_shot_scores(shot_dna, sports_model, left_out, family=focus_family)
         story_cfg["sport_scores"] = sport_scores
+        if focus_family in ("running", "gym") and not wild:
+            # Leave room for complete strides and repeated rope turns between accents.
+            target_shots = max(5, round(reel_length / 2.5))
+            story_cfg["max_shots"] = min(story_cfg["max_shots"] or target_shots, target_shots)
         action_scores = sport_scores["climax"]
         if any(score is not None for score in action_scores):
             emotion = action_scores
