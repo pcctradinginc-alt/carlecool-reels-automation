@@ -708,9 +708,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # archive — NARA, Europeana, Wikimedia — not only DVIDS; licence checks stay as they are
     reunion_cfg = (treatment_plan or {}).get("reunion") or {}
     reunion_words = list(reunion_cfg.get("archive_queries") or ())
-    # Owner, 12 Dec: soldier homecoming scenes come from DVIDS only — no reunion search
-    # in NARA / Europeana / Commons and no local fallback clips any more.
+    # Owner, 12 Dec: soldier homecoming scenes come from DVIDS first; the other archives
+    # only step in when DVIDS finds too little (below, after the DVIDS fetch).
     reunion_allow = []
+    homecoming_fallback: set[str] = set()
     human_archive_words = list(human_moments.KINDNESS_ARCHIVE_QUERIES) if kindness else []
 
     # U.S. National Archives Catalog (owner, 27 Nov): unrestricted public-domain films for
@@ -803,6 +804,33 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                       max_clips=16 if os.getenv("CARLECOOL_DVIDS_ONLY") else 2,
                                       allow=info_dv.get("archive_allow") or (),
                                       allow_family=bool(info_dv.get("family_reunions")) or bool(os.getenv("CARLECOOL_DVIDS_ONLY")))
+        # Owner, 12 Dec: DVIDS first; when it finds too little that day, NARA, Europeana and
+        # Commons fill in with homecoming searches (licence checks unchanged).
+        dv_found = sum(1 for v in archival if v.source == "dvids")
+        dv_target = 8 if os.getenv("CARLECOOL_DVIDS_ONLY") else 2
+        if dv_found < dv_target:
+            missing = dv_target - dv_found
+            words = reunion_words or ["soldier homecoming", "military family reunion",
+                                      "troops return home welcome", "sailors return home pier"]
+            allow_h = list(info_dv.get("archive_allow") or ()) + list(reunion_cfg.get("archive_allow") or ())
+            ex_h = set(recent_video_ids(previews, limit=30)) | set(recent) | locked
+            print(f"Homecoming: DVIDS gave {dv_found} of {dv_target} — searching NARA, Europeana, Commons")
+            extra = []
+            if nara.api_key():
+                extra += nara.fetch_nara(directors.current(), ex_h, output_dir / "nara_home", run_key=edition,
+                                         max_clips=min(3, missing), priority=words[:3], queries=words,
+                                         allow=allow_h)[0]
+            if len(extra) < missing:
+                from .europeana import fetch_europeana
+                extra += fetch_europeana(words, ex_h, output_dir / "europeana_home", run_key=edition,
+                                         max_clips=min(3, missing - len(extra)), allow=allow_h)
+            if len(extra) < missing:
+                from .wikimedia import fetch_theme
+                extra += fetch_theme(words, ex_h, output_dir / "wikimedia_home", run_key=edition,
+                                     max_clips=min(3, missing - len(extra)), people=True)
+            homecoming_fallback.update(v.id for v in extra)
+            archival += extra
+            print(f"Homecoming fallback: {len(extra)} clips from other archives")
     from .stylegate import archive_unwanted, blocked_clips
     if info_dv.get("family_reunions") and not classic_pipeline():
         from .video import fallback_videos
@@ -840,7 +868,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if len(selected) == len(paths):  # appended in pairs up to here
         pairs = [(v, p) for v, p in zip(selected, paths)]
         if os.getenv("CARLECOOL_DVIDS_ONLY"):
-            pairs = [(v, p) for v, p in pairs if getattr(v, "source", "") == "dvids"]
+            pairs = [(v, p) for v, p in pairs if getattr(v, "source", "") == "dvids"
+                     or getattr(v, "id", "") in homecoming_fallback]
             print(f"DVIDS only: {len(pairs)} homecoming clips")
         for v, _ in pairs:
             if str(getattr(v, "id", "")) in banned:
