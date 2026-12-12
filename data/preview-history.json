@@ -4775,6 +4775,31 @@
       "hook_line": "salt in our hair, 1994",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-12T08:42:55+00:00",
+      "kind": "revision",
+      "run_id": 48949798291,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pxb-9595",
+        "pxb-167329",
+        "pxb-219637",
+        "pxb-42479",
+        "wm-67cdb51ec4dd",
+        "pxb-135157",
+        "pxb-107140",
+        "pxb-86378"
+      ],
+      "sha256": "665aa6d9c4102f1ec97317f61f038ac9d14d73810c911582931203e7a19e4ecb",
+      "style": "lana",
+      "theme": "hollywood",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "emotion",
+      "hook_line": "the tape remembers everything",
+      "excerpt": "second",
+      "length_bucket": "short"
     }
   ]
 }
