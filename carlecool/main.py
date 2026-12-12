@@ -775,9 +775,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                        archive_allow=list(info_dv.get("archive_allow") or ()) + list(reunion_cfg.get("archive_allow") or ()))
     if info_dv.get("dvids_queries") and not classic_pipeline():
         from . import dvids
+        if os.getenv("CARLECOOL_DVIDS_ONLY"):
+            dvids.MAX_CALLS = max(dvids.MAX_CALLS, 90)  # a whole Reel from DVIDS needs more searches
         archival += dvids.fetch_dvids(_terms.source_queries(info_dv, "dvids", edition, info_dv["dvids_queries"]), set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
-                                      output_dir / "dvids", run_key=edition, max_clips=2,
-                                      allow=info_dv.get("archive_allow") or (), allow_family=bool(info_dv.get("family_reunions")))
+                                      output_dir / "dvids", run_key=edition,
+                                      max_clips=16 if os.getenv("CARLECOOL_DVIDS_ONLY") else 2,
+                                      allow=info_dv.get("archive_allow") or (),
+                                      allow_family=bool(info_dv.get("family_reunions")) or bool(os.getenv("CARLECOOL_DVIDS_ONLY")))
     portrait_count = len(paths)
     portrait_paths = set(paths)
     # Landscape only fills up a thin portrait supply, and always after the portrait clips.
@@ -806,6 +810,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     banned = blocked_clips()
     if len(selected) == len(paths):  # appended in pairs up to here
         pairs = [(v, p) for v, p in zip(selected, paths)]
+        if os.getenv("CARLECOOL_DVIDS_ONLY"):
+            pairs = [(v, p) for v, p in pairs if getattr(v, "source", "") == "dvids"]
+            print(f"DVIDS only: {len(pairs)} homecoming clips")
         for v, _ in pairs:
             if str(getattr(v, "id", "")) in banned:
                 print(f"Clip removed (replaced by the owner earlier): {v.id}")
@@ -1565,7 +1572,12 @@ def main():
     # owner, 11 Dec ("ein Formel 1 Ayrton Senna Video"): theme input "sportsday:Ayrton Senna"
     # = theme + focus person (a legend / style icon); the workflow has no free input left
     raw_theme = os.getenv("CARLECOOL_THEME", "")
-    if ":" in raw_theme:
+    if raw_theme.lower().endswith(":dvids"):
+        # owner, 12 Dec ("Lauf nur mit Soldier-Homecoming-Szenen von DVIDS"): theme "warm:dvids"
+        os.environ["CARLECOOL_THEME"] = raw_theme.split(":", 1)[0].strip()
+        os.environ["CARLECOOL_DVIDS_ONLY"] = "1"
+        print("Footage: DVIDS homecoming scenes only")
+    elif ":" in raw_theme:
         t, focus = raw_theme.split(":", 1)
         os.environ["CARLECOOL_THEME"] = t.strip()
         os.environ["CARLECOOL_FOCUS"] = focus.strip()
