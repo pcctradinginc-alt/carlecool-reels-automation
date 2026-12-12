@@ -4989,6 +4989,29 @@
       "hook_line": "postcards we never sent",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-12T19:54:23+00:00",
+      "kind": "daily",
+      "run_id": 49011454014,
+      "track_id": "2437525053",
+      "video_ids": [
+        "dvids-family-384449",
+        "dvids-family-141263",
+        "dvids-153950",
+        "pxb-129420",
+        "pxb-110751",
+        "pxb-229551"
+      ],
+      "sha256": "da2b6c8fddcaa987e69881a52a2fe5ebb529134616047fc55801bcfbb39a4267",
+      "style": "lana",
+      "theme": "warm",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "the last good summer, on repeat",
+      "excerpt": "start",
+      "length_bucket": "short"
     }
   ]
 }
