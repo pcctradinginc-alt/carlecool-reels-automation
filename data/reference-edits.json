@@ -61,5 +61,42 @@
    "pattern": "one take from behind: runner on a country road at sunrise above a sea of fog, sun flares from behind the ridge"
   },
   "lesson": "running Reels mix two modes: fast b/w beat montage for wild songs, single long atmospheric back-view takes (fog, sunrise) for calm songs"
+ },
+ "baseball_2026-12-12": {
+  "_source": "six owner screen recordings (12 Dec); only derived values, no footage stored or used (third-party Instagram posts, broadcast and photographer material)",
+  "a_legends_broadcast": {
+   "bpm": 161,
+   "length_s": 17.2,
+   "median_shot_s": 1.8,
+   "pattern": "archive broadcast montage of a championship night: swing, crowd, celebration, then a closing run of legend face close-ups (one per beat) and a big team emblem as end card"
+  },
+  "b_ball_photos": {
+   "bpm": 199,
+   "length_s": 10.1,
+   "median_shot_s": 0.4,
+   "pattern": "still photos cut on every beat; match cut: the ball sits on the same spot of the frame in every photo (pitch grip, ball in mid air)"
+  },
+  "c_ball_in_air": {
+   "bpm": 66,
+   "length_s": 13.9,
+   "median_shot_s": 0.7,
+   "pattern": "same match-cut idea, slower: ball floating in front of changing backgrounds, hands releasing the ball"
+  },
+  "d_home_run_stills": {
+   "bpm": 96,
+   "length_s": 8.8,
+   "pattern": "photo story of one home run: stadium wide, walk-up, swing, looking after the ball, arms up, team high fives"
+  },
+  "e_1920_slow_motion": {
+   "bpm": 74,
+   "length_s": 13.2,
+   "shots": 3,
+   "pattern": "restored 1920 film of a legend's home run in slow motion, big year number as title card"
+  },
+  "lessons": [
+   "match cut on an object at the same frame position (ball) on every beat",
+   "tell one play as a story: walk-up, swing, look, celebration, team",
+   "archive legend film in slow motion with the year as title"
+  ]
  }
 }
