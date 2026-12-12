@@ -164,5 +164,81 @@
         "reaction",
         "hard_cuts"
       ]
-    }
+    },
+  {
+    "id": "rain-track",
+    "recording": "ScreenRecording_12-12-2026 17-08-30_1.MP4",
+    "visual": "Low wet-track reset, effort in tight portrait, footfalls reflected in a puddle, then a long recovery breath. The cuts near 19.15, 21.1 and 25.1 seconds are close to audio attacks. Preserve stillness around that burst.",
+    "checks": [
+      "establishing",
+      "action_payoff",
+      "reaction",
+      "motion_on_accent",
+      "hard_cuts"
+    ]
+  },
+  {
+    "id": "stadium-solitude",
+    "recording": "ScreenRecording_12-12-2026 17-09-59_1.MP4",
+    "visual": "Let a small figure cross a wide floodlit track before a closer tilted side view. One short line stays still as the runner moves.",
+    "checks": [
+      "establishing",
+      "action_payoff",
+      "hard_cuts"
+    ]
+  },
+  {
+    "id": "courtside-exchange",
+    "recording": "ScreenRecording_12-12-2026 17-10-24_1.MP4",
+    "visual": "A player enters a sideline conversation. Hold long enough to see the greeting and the reciprocal smile in the same frame. Seek clean sidelines without broadcast graphics.",
+    "checks": [
+      "establishing",
+      "reaction"
+    ]
+  },
+  {
+    "id": "street-race-pan",
+    "recording": "ScreenRecording_12-12-2026 17-11-30_1.MP4",
+    "visual": "One lateral pan follows a runner past spectators and foreground barriers. Preserve the cadence and cut on a clean view of the stride.",
+    "checks": [
+      "action_payoff"
+    ]
+  },
+  {
+    "id": "training-pulses",
+    "recording": "ScreenRecording_12-12-2026 17-12-16_1.MP4",
+    "visual": "A rapid passage of preparation details, rope turns and silhouettes often holds 0.4 to 0.55 s. Use a short burst at high energy within one training session.",
+    "checks": [
+      "hard_cuts",
+      "motion_on_accent"
+    ]
+  },
+  {
+    "id": "ridge-silhouette",
+    "recording": "ScreenRecording_12-12-2026 17-12-36_1.MP4",
+    "visual": "A wide mountain silhouette holds through repeated strides before a closer profile around 13 s. Keep the horizon stable and match the direction.",
+    "checks": [
+      "documented_session",
+      "establishing",
+      "action_payoff"
+    ]
+  },
+  {
+    "id": "park-words",
+    "recording": "ScreenRecording_12-12-2026 17-14-06_1.MP4",
+    "visual": "Short centered word cards alternate with dark night training roughly every 1.5 s per pair. Reserve the later rope and pull-up action for clean pictures.",
+    "checks": [
+      "hard_cuts",
+      "timed_words",
+      "action_payoff"
+    ]
+  },
+  {
+    "id": "rope-continuity",
+    "recording": "ScreenRecording_12-12-2026 17-14-51_1.MP4",
+    "visual": "The fixed monochrome gym view holds for about twelve seconds. Rope rotations and landings create rhythm inside the frame. Avoid interrupting each repetition.",
+    "checks": [
+      "action_payoff"
+    ]
+  }
 ]
