@@ -4917,6 +4917,32 @@
       "hook_line": "pov: the summer you never really left",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-12T14:12:29+00:00",
+      "kind": "revision",
+      "run_id": 48982964694,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pxb-142038",
+        "pxb-156962",
+        "pxb-378693",
+        "pxb-122786",
+        "pxb-380204",
+        "pxb-202312",
+        "pxb-123637",
+        "pxb-44639",
+        "pxb-31136"
+      ],
+      "sha256": "f2e6eb5fd0e642567af6a1b092c48a37a6405ded9136cd2547dade0f36940b83",
+      "style": "lana",
+      "theme": "studio",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "motion",
+      "hook_line": "one loop, all summer",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
