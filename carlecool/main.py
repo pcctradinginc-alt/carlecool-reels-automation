@@ -604,7 +604,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     print("Library final filters:", dict(library_diag, used=len(library_ids), classic=classic_pipeline()))
     candidates = [v for v in candidates if v.id not in library_ids]
     if sporty and not classic_pipeline():
-        candidates.sort(key=lambda video: not bool(video.sport_session))
+        # Owner, 12 Dec: "wieder genau die gleichen Videos" - session clips go first only
+        # while they are not locked; used ones fall back behind every fresh clip.
+        candidates.sort(key=lambda video: (video.id in long_memory, not bool(video.sport_session)))
     for video in candidates:
         if len(paths) >= stock_limit:
             break
