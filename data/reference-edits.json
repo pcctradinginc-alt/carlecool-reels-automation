@@ -39,5 +39,27 @@
    "motion": "high",
    "motif": "group run at golden hour, race start, glitch/film grain collage, hand-written title"
   }
+ },
+ "running_2026-12-12": {
+  "_source": "three owner screen recordings (12 Dec); only derived values, no footage stored or used (third-party Instagram posts)",
+  "a_bw_training": {
+   "bpm": 123,
+   "length_s": 10.9,
+   "median_shot_s": 0.7,
+   "pattern": "fast black-and-white montage: grainy high contrast, sweat on skin close-up, motion-blur whip, track runner side view, feet and legs close, face looking up into the sun, drinking from a bottle, cut on every beat in the build"
+  },
+  "b_fog_road": {
+   "bpm": 152,
+   "length_s": 9.4,
+   "shots": 1,
+   "pattern": "one take from behind: runner on a foggy forest road, short white text lines change every ~1.5 s (kinetic captions)"
+  },
+  "c_sunrise_ridge": {
+   "bpm": 78,
+   "length_s": 9.1,
+   "shots": 1,
+   "pattern": "one take from behind: runner on a country road at sunrise above a sea of fog, sun flares from behind the ridge"
+  },
+  "lesson": "running Reels mix two modes: fast b/w beat montage for wild songs, single long atmospheric back-view takes (fog, sunrise) for calm songs"
  }
 }
