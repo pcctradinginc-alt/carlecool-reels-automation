@@ -1676,5 +1676,7 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
+        import traceback
+        traceback.print_exc()
         print(f"PIPELINE FAILED (fail closed): {type(exc).__name__}: {exc}", file=sys.stderr)
         sys.exit(1)
