@@ -206,6 +206,13 @@
    "previous": 327,
    "at": "2026-12-12T06:57:43+00:00",
    "variant": "B"
+  },
+  {
+   "issue": 342,
+   "verdict": "worse_than_previous",
+   "previous": 340,
+   "at": "2026-12-12T21:15:11+00:00",
+   "variant": "B"
   }
  ],
  "trend_choices": [
