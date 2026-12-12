@@ -2,6 +2,30 @@
   "notes": "Only include stock videos with explicit permission for social media use; local files go inside assets/stock.",
   "clips": [
     {
+      "id": "homecoming-reunion-approach",
+      "file": "homecoming/reunion-approach.mp4",
+      "title": "Family homecoming: approach and embrace",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "ScreenRecording_12-12-2026 15-29-07_1.MP4",
+      "reference_in_s": 1.4,
+      "reference_duration_s": 8
+    },
+    {
+      "id": "homecoming-reunion-doorstep",
+      "file": "homecoming/reunion-doorstep.mp4",
+      "title": "Family homecoming: welcome at the front door",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "ScreenRecording_12-12-2026 15-20-38_1.MP4",
+      "reference_in_s": 1,
+      "reference_duration_s": 6
+    },
+    {
       "id": "sport-17-01",
       "file": "sport-references/sport-17-01.mp4",
       "title": "Basketball: arena entrance",

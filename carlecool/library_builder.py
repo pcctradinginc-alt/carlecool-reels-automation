@@ -365,7 +365,8 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
         from . import dvids
         for v in dvids.fetch_dvids(info["dvids_queries"], set(known), out_dir / "dvids",
                                    run_key=os.getenv("GITHUB_RUN_ID", "lb"), max_clips=2,
-                                   allow=info.get("archive_allow") or ()):
+                                   allow=info.get("archive_allow") or (),
+                                   allow_family=bool(info.get("family_reunions"))):
             dna = shot_analysis.analyze(Path(v.path), clip=clip, references=refs)
             admit(v, Path(v.path), dna)
     library.save(data)
