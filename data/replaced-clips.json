@@ -827,6 +827,135 @@
     "pxb-72883"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "pxb-219053",
+   "issue": 335,
+   "motif": "patch bay",
+   "title": "bay, beach, sea, chetumal, chetumal bay, palms, architecture, nature, flight, dr",
+   "theme": "studio",
+   "director": "lana",
+   "at": "2026-12-12T14:02:39+00:00",
+   "embedding": "GSGRKRGtiqGKoZirdQfJJVMtqKaHrDUjeidtJTKn8SkCr/Iqr6h7JX0WHJ8Bpj8jQ6qtpWmpA6RnmDOaii3KpR+prinpifMl6auuqT8dyyhrqSiqOCqVIfqofJ5gLeuYw6H5IyAsP502pkUsJ61Voqisdp0rJe8mBbGLKY2gv6NCHjIseqyrJOEr65+iqjkpUSoAIkkhhC3IISgnn6O+rAkuxiA5pgcmuCnqHzQkz52WKQSdhidRpu4pOKZemyIrtKUWnvmpnBZiqX0qISjiJy6gmanfICMsFCBRphskxSXNIXmnLCTOJ3giWyTJFtgoKCUzqo8fcyjMrcghwqk+JQuf9yiprPyprKljmuMlZh++JrKSwaSaouWktSc/K38uC6v4qA8pRBymKZqghqh+pMIxq6I0q6omnamuoP8oFCV2Ih8qLSmgK2AqdiyfJCoujhuMpaUnEBqgksopnqhyFm2mwyu5LCymyCMcJlOemaVooFuqLKWwH4MeKSgvKMkNxKoHqfenQaC1qfWiLq1ipBgh7yy+JaIoOKKRqFygiyMqKK2nUiK8G5+kNKQMHcWn9C1/qQmqla0Vo4+gkJNrp14eLCj6K/UsQCGinUqksZVKrl6gLiUWMOWqyKQpKLCoUKfbncAx8Jt4Kv0j9Kfmpi0pH6TvpUGrviGiqgqs66IjLScksqzBKdalmp+KLKarEpzHntWdlCjMqEitTzAjK+cdsyfvpV+sKShUmrUmXS1XIZ4lGCfdK2UkT62VnlmfERzdqDSqraQfKPufrqYgJVqma6vsJf2ktCVppBIo3KN6pkWnyK7LsSQuOpd/oJ8nXyTMn0MhEa0prCcneijMKlogTKkCKnElUKdEpr0SQqztqdssWaRoKiulNhqiKj6f1alIoCmppx+/qIyreZq3IiWdExy0JcKdcK7sHiEmBSXUlF6XGqrAK54iyKK+paSlM6mhLommkqdHop+DZC5uow6rQSjCK8soaiTQpACjpyvGGSYd2SXcqRuhjSTnpVah66XkLmSqU6lRDPYkiap8qOcrXyQPqJ0hxSu/qFkbZqjQI8kl6qS7qCkp6yVwqJwowhuxrHYlKy3MptslQqjbJ/0lCC3KKe2iJqiKKPAsH6sFpIgp1aFNriCq46N5qJawVKQwoyUmVaV5hDIoxii8HwUpzqXKJ2yqP6VVrPkek6hSp+YhfS37KVKtTawzK3MniqShn82W7SfapdKh8aLoLWsp06Bsqo2h4Ks9peymmagvpg4dByiXrt4go6TJp7Gl3JuCITOk8yESKRYkkqjRqpOmfxpyKtkr2axdpaMYwy7UIPwdgSxrppKqLCdlnEEtY6odrDwoRCOxHF8leaTxqQ==",
+   "kept_ids": [
+    "pxb-142038",
+    "pxb-108881",
+    "pxb-123646",
+    "pxb-122786",
+    "pxb-379086",
+    "pxb-379080",
+    "pxb-380204",
+    "pxb-4942",
+    "pxb-140595"
+   ],
+   "diagnosis": [
+    {
+     "trait": "brightness",
+     "label": "Helligkeit fällt aus dem Reel",
+     "z": 2.79,
+     "value": 0.5183
+    },
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.55,
+     "value": 12.248
+    },
+    {
+     "trait": "off_look",
+     "label": "passt nicht zum Look der Referenzbilder",
+     "z": -1.28,
+     "value": 0.418
+    }
+   ]
+  },
+  {
+   "id": "pxb-190652",
+   "issue": 335,
+   "motif": "analog console",
+   "title": "game controller, gamepad, joystick, gaming, video game, console, accessory, wire",
+   "theme": "studio",
+   "director": "lana",
+   "at": "2026-12-12T14:02:39+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-142038",
+    "pxb-108881",
+    "pxb-123646",
+    "pxb-122786",
+    "pxb-379086",
+    "pxb-379080",
+    "pxb-380204",
+    "pxb-4942",
+    "pxb-140595"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1192953",
+   "issue": 335,
+   "motif": "piano",
+   "title": "PIANIST COR DE GROOT TERUG UIT NEDERLANDS-INDIE",
+   "theme": "studio",
+   "director": "lana",
+   "at": "2026-12-12T14:02:39+00:00",
+   "embedding": "zZ96pxgsoCTmoKsIZ6HXJ84fL6K7moWiJSiIJYwkzKQDrKmheSQHmZWawqlvnLGQgSUvIhipRhuyoYoiqCiRLBeqjp7+KCwoiSgKJY4mrphaJDGpBKxHKi0ptZktLHye9yuxKeYp5CnTpvIojijDpX+b2SJhqOcoIKnJqboivpCnHRykGyNyKa0neaQUqUKliiX4KB6m0DANL6AssaV4G1MoMSpKGD6YJhalJ22jSizrLLunP6gBK2qk6CjOmC4r2KKyKVOq4yiUANoZ8RdLnbckoqHVoQiqSyWOntCl86XJqNkj7CQAqiSoligFFPop/yQdGfEo1CPNqd0hHiS3Il+f+aBLo1QkfKPJKGSovSqnl8mpCqrVIaqnGaAPnDAoSy0aKASqBqOYKrUmbKDgI4Q1/KAop4UkAqgUJAWh5CAZJ3ocKyZcpxgoTyeHJqeufaXsGQursyPnnmokNad/qzCl6SucNBieuaowpwimvY+FJ/+aCy/JJIIlTyZ7J/KggqwRpXqj7yTRqG+q7aE8pPmscjFyIh0kaSEqGKIlCCR7pQwrgSkVLvigfaiwKU2ZWiDQppygvaRPHj8pbyh5qTYsPiTnn1gnx6WzGbEiwaPYHl8mYaBLKIyp/SkFphOluqfUp60pICDboxwmYBXCMG6qJysJrSWl3CkVqS2qaij/KAagKa4kICyYf6NGKWOpyiQOoDco4yLBLFyQDSOGqCqhraIHqJOkwRXRI+Ql+6zvKRGh8CWwpIqsOaCKJMmmC5t7o3coGCVsKNwldKt4Kp+YGCL6pZEoVSsTJLYevqdoJPOrIKCPtZAlxyWTqiaUTKQmlmgniSgcp6aSXR6wpIsnXKaUqaupdqT/mT0cmKQ7JWaoaSPanTEU4yexJuac1yoMpsusHin5p0AgpSchJQInzKzfIPQlTS0ELPAeHZxCp48nkKmGHN+kfSljjrOmkqc/KNioRKyrniQpLizxpiUkeygLoMmjiqGLJXmROaqoItyjrCOLJIcosi0NqDKh7iXVKQ0nFSPCnjglGSEToL0kgqT5rTShCq25KHmppSDko+Gm+qSXKUcnQ6V2GTQgG5+dIogppqWtJjgo6qSPD30hKaPbKc2ifilqn/Gj7ac+oNWmuiV0rvcW1B7Oqs0mf6m+IrijYKRDnH8mOirMHQwVziKSHyOgzCZ4IgyoGSo/qbYg9ylbkB6hTqQDLRUrdSznJc+gE5baJwUiiCcnJuEm/p2xplGiOaVOKEar9axbI9wqOKi9qNeo7RGPKFykuSlPp+igdytYHN6ooKZWq46jr6QysOSliSowHBCaTyzdI2Ygryq+Iwgh4ibTnkyuSqtsp5unPaJ8IcuhYpquIQ==",
+   "kept_ids": [
+    "pxb-142038",
+    "pxb-108881",
+    "pxb-123646",
+    "pxb-122786",
+    "pxb-379086",
+    "pxb-379080",
+    "pxb-380204",
+    "pxb-4942",
+    "pxb-140595"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "pxb-3055",
+   "issue": 335,
+   "motif": "usa flag",
+   "title": "flag, brazilian flag, sports event, international games, five-ring symbol, inter",
+   "theme": "studio",
+   "director": "lana",
+   "at": "2026-12-12T14:02:39+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-142038",
+    "pxb-108881",
+    "pxb-123646",
+    "pxb-122786",
+    "pxb-379086",
+    "pxb-379080",
+    "pxb-380204",
+    "pxb-4942",
+    "pxb-140595"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "pxb-129094",
+   "issue": 335,
+   "motif": "g-class",
+   "title": "passenger train, regional train, electric train, railway, train station, railway",
+   "theme": "studio",
+   "director": "lana",
+   "at": "2026-12-12T14:02:39+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-142038",
+    "pxb-108881",
+    "pxb-123646",
+    "pxb-122786",
+    "pxb-379086",
+    "pxb-379080",
+    "pxb-380204",
+    "pxb-4942",
+    "pxb-140595"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -1104,6 +1233,31 @@
    "id": "pxb-72883",
    "issue": 334,
    "motif": "usa flag"
+  },
+  {
+   "id": "pxb-142038",
+   "issue": 335,
+   "motif": "rhythm machine"
+  },
+  {
+   "id": "pxb-108881",
+   "issue": 335,
+   "motif": "record needle"
+  },
+  {
+   "id": "pxb-123646",
+   "issue": 335,
+   "motif": "mixing desk"
+  },
+  {
+   "id": "pxb-4942",
+   "issue": 335,
+   "motif": "cassette"
+  },
+  {
+   "id": "pxb-140595",
+   "issue": 335,
+   "motif": "woman record store"
   }
  ]
 }
