@@ -98,7 +98,10 @@ def _words(text: str, words) -> list[str]:
 
 FAMILY_WORDS = ("child", "children", "kid", "kids", "daughter", "daughters", "son", "sons", "baby", "toddler")
 FAMILY_POSITIVE = POSITIVE + ("a child running into the arms of a returning parent",
-                              "a parent and child embracing during a genuine homecoming")
+                              "a parent and child embracing during a homecoming",
+                              "a child turning toward a returning parent and reaching out",
+                              "a returning service member bending to a child's eye level",
+                              "a family holding each other with relief after a reunion")
 FAMILY_NEGATIVE = NEGATIVE[1:] + ("a staged advertisement or a school dance",
                                   "a close-up of military insignia or a weapon",)
 
@@ -125,6 +128,37 @@ COMBAT_WORDS = ("combat", "battle", "war", "warfare", "deployment", "deployed", 
 PEACEFUL_NEGATIVE = NEGATIVE + ("weapons, guns or military vehicles", "an explosion, fire or smoke",
                                 "an injured or dead person", "soldiers in uniform marching or training",
                                 "a warship, a fighter jet or a helicopter")
+
+
+FLYOVER_TERMS = ("flyover", "flyovers", "fly over", "fly past", "flypast", "flies over", "flying over")
+FLYOVER_QUERIES = ("military flyover family waving parent", "air force flyover children watching")
+FLYOVER_CONTEXT = (*FAMILY_WORDS, "family", "families", "parent", "parents", "father", "mother", "dad",
+                   "mom", "brother", "sister", "spouse")
+FLYOVER_REACTION = ("watch", "watches", "watching", "waving", "waves", "wave", "cheer", "cheers", "cheering",
+                    "looks up", "looking up", "points", "pointing", "greets")
+FLYOVER_AIRCRAFT = ("fighter", "jet", "jets", "helicopter")
+FLYOVER_POSITIVE = ("a child outdoors points up and smiles while watching an aircraft pass overhead",
+                    "a family waves at a passing aircraft from their front yard or a bridge",
+                    "family members look up together and cheer with delight outdoors")
+FLYOVER_NEGATIVE = NEGATIVE[1:] + ("an aircraft or helicopter alone in the sky",
+                                 "a military aircraft formation over a parade or airshow",
+                                 "a crowd at a military display without a visible family reaction",
+                                 "social media interface, subtitle, watermark or lower third",
+                                 "an explosion or smoke from a weapon", "a funeral procession")
+
+
+def flyover_ok(title: str, short: str = "", allow=(), *, require_reaction=True) -> bool:
+    from .nara import _blocked_title
+
+    text = f"{title} {short}"
+    blocked = tuple(word for word in COMBAT_WORDS if word not in FLYOVER_AIRCRAFT)
+    if not title or not _words(text, FLYOVER_TERMS) or _words(text, blocked):
+        return False
+    if _blocked_title(f"welcome home {text}", allow) or _words(
+        text, ("ceremony", "parade", "formation", "airshow", "air show", "memorial", "funeral", "tribute")
+    ):
+        return False
+    return not require_reaction or bool(_words(text, FLYOVER_CONTEXT) and _words(text, FLYOVER_REACTION))
 
 
 def peaceful_ok(title: str, short: str = "") -> bool:
@@ -199,10 +233,16 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
     family_gate = "dvids_family"
     archives.POSITIVE.setdefault(family_gate, FAMILY_POSITIVE)
     archives.NEGATIVE.setdefault(family_gate, FAMILY_NEGATIVE)
+    flyover_gate = "dvids_family_flyover"
+    archives.POSITIVE.setdefault(flyover_gate, FLYOVER_POSITIVE)
+    archives.NEGATIVE.setdefault(flyover_gate, FLYOVER_NEGATIVE)
+    queries = list(queries or [])
+    if allow_family and not peaceful:
+        queries[2:2] = FLYOVER_QUERIES
     found = []
     seen: set[str] = set()
     batches = []
-    for query in list(queries or [])[:6]:
+    for query in dict.fromkeys(queries[:6]):
         if CALLS >= MAX_CALLS:
             break
         try:
@@ -232,11 +272,14 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
             title = str(hit.get("title") or "")
             short = str(hit.get("short_description") or "")
             family = bool(_words(f"{title} {short}", FAMILY_WORDS))
+            flyover = allow_family and not peaceful and bool(_words(f"{title} {short}", FLYOVER_TERMS))
+            if flyover and not flyover_ok(title, short, allow, require_reaction=False):
+                continue
             if peaceful:
                 family = False
                 if not peaceful_ok(title, short):
                     continue
-            elif not title_ok(title, short, allow, family_reunion=family and allow_family):
+            elif not flyover and not title_ok(title, short, allow, family_reunion=family and allow_family):
                 continue
             try:
                 asset = ((_get("asset", {"id": vid}, session) or {}).get("results")) or {}
@@ -250,6 +293,10 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                 if peaceful:
                     if not peaceful_ok(title, desc):
                         continue
+                elif allow_family and (flyover or _words(f"{title} {desc}", FLYOVER_TERMS)):
+                    if not flyover_ok(title, desc, allow):
+                        continue
+                    family = flyover = True
                 else:
                     family = family or bool(_words(f"{title} {desc}", FAMILY_WORDS))
                     if family and not allow_family:
@@ -264,7 +311,7 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                 if duration < archives.SEGMENT_SECONDS + 2:
                     raw.unlink(missing_ok=True)
                     continue
-                active_gate = family_gate if family else gate
+                active_gate = flyover_gate if flyover else family_gate if family else gate
                 if peaceful:
                     active_gate = "dvids_peaceful_" + re.sub(r"[^a-z0-9]+", "_", query.lower())
                     archives.POSITIVE.setdefault(active_gate, (f"a photo of {query}", f"a cinematic shot of {query}"))
@@ -295,7 +342,8 @@ def fetch_dvids(queries, exclude: set[str], workdir: Path, *, run_key: str = "",
                 page = str(asset.get("url") or hit.get("url") or f"https://www.dvidshub.net/video/{num}")
                 if family:
                     cid = family_id
-                found.append(Video(cid, "dvids", path=str(path), title=("Documentary family reunion" if family else str(asset.get("title") or ""))[:200],
+                label = "Family waves at a flyover" if flyover else "Documentary family reunion"
+                found.append(Video(cid, "dvids", path=str(path), title=(label if family else title)[:200],
                                    creator_name=credit_of(asset), creator_url=page, query=query, page_url=page,
                                    licence=LICENCE, licence_url=LICENCE_URL, duration=archives.SEGMENT_SECONDS))
                 exclude.add(cid)

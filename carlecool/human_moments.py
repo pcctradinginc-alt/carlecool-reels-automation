@@ -21,3 +21,46 @@ def event_window(duration, score, *, length=9.0):
         if value > best[1]:
             best = (start, value)
     return best
+
+
+KINDNESS_QUERIES = (
+    "friends comforting each other hand on shoulder",
+    "person helping someone to their feet",
+    "volunteers handing out meals",
+    "adult kneeling to speak to a child",
+    "friends sharing a meal and embracing",
+    "person helping an older neighbor carry groceries",
+)
+KINDNESS_ARCHIVE_QUERIES = ("community volunteers serving meals", "neighbors helping each other")
+KINDNESS_PROMPTS = (
+    "one person resting a hand on another person's shoulder while listening",
+    "one person reaching out a hand to help another person stand up",
+    "a volunteer handing a meal directly to another person",
+    "an adult kneeling to listen to a child at eye level",
+    "two people embracing each other in an ordinary street or doorway",
+)
+NEUTRAL_PROMPTS = (
+    "a smiling person posing alone for the camera",
+    "people standing in a group without interacting",
+    "an advertisement with models posed for the camera",
+    "a staged handshake at a ceremony",
+    "a person walking alone in a street",
+)
+
+
+def kindness_queries(run_key: str) -> tuple[str, str]:
+    """Rotate a small search allocation across different visible gestures."""
+    from hashlib import sha256
+    start = int.from_bytes(sha256(run_key.encode()).digest()[:2], "big") % len(KINDNESS_QUERIES)
+    return KINDNESS_QUERIES[start], KINDNESS_QUERIES[(start + 1) % len(KINDNESS_QUERIES)]
+
+
+def kindness_scores(dna, model, excluded):
+    """Reward an observable interaction over posed smiles or an unrelated crowd."""
+    from .storytelling import emotion_scores
+    action = emotion_scores(dna, model, KINDNESS_PROMPTS)
+    neutral = emotion_scores(dna, model, NEUTRAL_PROMPTS)
+    return [round(positive - negative, 4)
+            if i not in excluded and positive is not None and negative is not None
+            and positive - negative >= .015 else None
+            for i, (positive, negative) in enumerate(zip(action, neutral))]

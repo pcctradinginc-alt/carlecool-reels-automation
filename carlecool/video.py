@@ -38,6 +38,7 @@ class Video:
     licence: str = ""
     licence_url: str = ""
     offset: float = 0.0   # start of the segment in the source film (archives; refetch)
+    homecoming: bool = False  # curated local footage reserved for the reunion treatment
     sport_session: str = ""  # explicit session shared by multiple angles
     sport_profile: str = ""  # restrict reference footage to its matching sports director
 
@@ -435,10 +436,12 @@ def search_coverr(key: str, mood: str, recent: set[str], session=None, wanted=8,
     return found[:wanted]
 
 
-def fallback_videos(recent: set[str]) -> list[Video]:
+def fallback_videos(recent: set[str], *, homecoming: bool = False) -> list[Video]:
     manifest = json.loads(Path("assets/stock/manifest.json").read_text(encoding="utf-8"))
     videos = []
     for item in manifest.get("clips", []):
+        if bool(item.get("homecoming")) != homecoming:
+            continue
         if not item.get("license_confirmed") or not item.get("commercial_social_allowed"):
             continue
         path = Path("assets/stock") / item.get("file", "")
@@ -448,6 +451,7 @@ def fallback_videos(recent: set[str]) -> list[Video]:
         if (path.is_file() and path.suffix.lower() in (".mp4", ".mov", ".mkv")) or s3_key:
             videos.append(Video(str(item["id"]), "owned", path=str(path) if path.is_file() else None,
                                 s3_key=str(s3_key) if s3_key else None, title=str(item.get("title", "")),
+                                homecoming=homecoming,
                                 sport_session=str(item.get("sport_session") or "").strip(),
                                 sport_profile=str(item.get("sport_profile") or "").strip(),
                                 licence=str(item.get("licence") or ""),

@@ -136,10 +136,17 @@ SPORT_SHOT_PROMPTS = {
 
 SPORT_FOCUS_PROMPTS = {
     "running": {
-        "establishing": ("a pack of runners with race bibs crossing a city street in an urban road race",),
+        "establishing": ("a pack of runners with race bibs crossing a city street in an urban road race",
+                         "a lone runner small in frame on an empty track or an open path",
+                         "sprinters crouched in starting blocks on a marked track"),
         "climax": ("a runner in full stride captured from the side in a city race",
-                   "a pack of runners accelerates together through a city street"),
-        "resolution": ("a runner wearing a race bib smiling or catching her breath after a road race",),
+                   "a pack of runners accelerates together through a city street",
+                   "a sprinter drives out of the starting blocks with a powerful first stride",
+                   "side-on tracking shot of a lone runner in full stride",
+                   "low camera view of a runner's feet striking the track in full stride"),
+        "resolution": ("a runner wearing a race bib smiling or catching her breath after a road race",
+                       "a close-up of a runner slowing and catching their breath after a sprint",
+                       "a runner seen from behind continuing away along an empty path"),
     },
     "motorsport": {
         "establishing": ("a wide archival broadcast view of open-wheel racing cars entering a bend",),
@@ -279,10 +286,11 @@ def place_payoff(shots, index: int | None, scores: list[float | None], durations
 
 
 def documentary_scores(videos, excluded: set[int]) -> list[float | None]:
-    """The DVIDS intake has checked the actual contiguous family-reunion segment."""
+    """Use only family segments checked at DVIDS intake or curated locally."""
     from .human_moments import is_family
 
-    return [1.0 if i not in excluded and video.source == "dvids" and is_family(video.id) else None
+    return [1.0 if i not in excluded and (getattr(video, "homecoming", False) or (video.source == "dvids" and is_family(video.id)))
+            else None
             for i, video in enumerate(videos)]
 
 

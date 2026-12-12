@@ -109,5 +109,60 @@
       "reaction",
       "hard_cuts"
     ]
-  }
+  },
+    {
+      "id": "running-solitary-training",
+      "recording": "ScreenRecording_12-12-2026 15-56-02_1.MP4",
+      "visual": "A lone athlete in an overcast world, going from a visible preparation movement to a wide run with direction and space.",
+      "checks": [
+        "establishing",
+        "action_payoff",
+        "reaction",
+        "hard_cuts"
+      ]
+    },
+    {
+      "id": "running-start-drive",
+      "recording": "ScreenRecording_12-12-2026 16-08-58_1.MP4",
+      "visual": "Use track geography and the compact block position before the first drive step; finish on the runner easing up.",
+      "checks": [
+        "establishing",
+        "action_payoff",
+        "reaction",
+        "hard_cuts"
+      ]
+    },
+    {
+      "id": "running-profile-stride",
+      "recording": "ScreenRecording_12-12-2026 16-14-46_1.MP4",
+      "visual": "Black and white links profile, distant track view and rear stride of the same runner. Let a full stride read.",
+      "checks": [
+        "establishing",
+        "action_payoff",
+        "reaction",
+        "hard_cuts"
+      ]
+    },
+    {
+      "id": "running-coached-training",
+      "recording": "ScreenRecording_12-12-2026 15-59-11_1.MP4",
+      "visual": "Move from a quiet athlete portrait to a visible coached movement, then to the track. Use clean training footage.",
+      "checks": [
+        "establishing",
+        "action_payoff",
+        "reaction",
+        "hard_cuts"
+      ]
+    },
+    {
+      "id": "sport-team-reaction",
+      "recording": "ScreenRecording_12-12-2026 16-13-28_1.MP4",
+      "visual": "Bench and court establish the game; use hands reaching, teammates helping and an embrace for the emotional finish.",
+      "checks": [
+        "establishing",
+        "action_payoff",
+        "reaction",
+        "hard_cuts"
+      ]
+    }
 ]

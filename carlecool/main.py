@@ -193,7 +193,7 @@ def analyse_shots(selected, paths: list, output_dir: Path, ref_world: str | None
             except Exception:
                 pass
             # Retain documentary reunion windows instead of re-trimming them.
-            cut = path if selected[i].source == "dvids" else shot_analysis.cut_to_window(Path(path), dna, output_dir / f"window_{i:02d}.mp4")
+            cut = path if (selected[i].source == "dvids" or selected[i].homecoming) else shot_analysis.cut_to_window(Path(path), dna, output_dir / f"window_{i:02d}.mp4")
             if Path(cut) != Path(path):
                 print(f"Best window of {selected[i].id}: {dna['best_start']:.1f}s + {dna['best_length']:.1f}s"
                       f" (quality {dna.get('quality')}, {dna.get('shot_size') or '?'})")
@@ -427,6 +427,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             director=directors.get(directors.current()))
         print(treatment_mod.summary(treatment_plan))
     scene = (themes.get(style_name, style_variant, theme) or {}) if not classic_pipeline() else {}
+    from . import human_moments, storytelling
+    director_config = directors.get(directors.current()) or {}
+    goodvibes = storytelling.goodvibes_turn(director_config, features) and not classic_pipeline()
+    kindness = (not classic_pipeline() and directors.current() == "lana"
+                and (theme == "warm" or (theme == "california" and goodvibes)))
     scene_prompts = scene.get("archive_prompts") if scene.get("scene_reject") else None
     global LAST_THEME
     LAST_THEME = roof_theme  # a retry for lack of material skips the whole roof theme
@@ -478,6 +483,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             keywords = apply_trend(keywords, trend_signals)
         if style_words:
             keywords = style_words + [k for k in keywords if k not in style_words][:1]
+    if kindness:
+        keywords = list(dict.fromkeys([*human_moments.kindness_queries(edition), *keywords]))[:len(keywords)]
     print(f"Video search phrases ({len(keywords)}): {keywords}")
     from . import search_rotation
     funnel.META["theme"] = theme
@@ -692,6 +699,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     reunion_cfg = (treatment_plan or {}).get("reunion") or {}
     reunion_words = list(reunion_cfg.get("archive_queries") or ())
     reunion_allow = list(reunion_cfg.get("archive_allow") or ()) if reunion_words else []
+    human_archive_words = reunion_words or (
+        list(human_moments.KINDNESS_ARCHIVE_QUERIES) if kindness else [])
+
     # U.S. National Archives Catalog (owner, 27 Nov): unrestricted public-domain films for
     # both directors, within the monthly API budget (nara.py).
     from . import nara
@@ -703,7 +713,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         from .wikimedia import fetch_theme
         thin = len(paths) + len(archival) < max(8, int(0.75 * planned_shots))
         info_t = themes.get(style_name, style_variant, theme) or {}
-        theme_words = reunion_words[:1] + list(_terms.source_queries(info_t, "wikimedia", edition,
+        theme_words = human_archive_words[:1] + list(_terms.source_queries(info_t, "wikimedia", edition,
                                             list(info_t.get("archive_words") or []) + list(info_t.get("words") or [])))
         focus_words = themes.focus_search_words(edition)
         if focus_words:  # owner, 11 Dec: a focus Reel searches Commons only in its own sport
@@ -745,7 +755,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     info_eu = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
     if theme and not classic_pipeline() and int(info_eu.get("archive") or 0) > 0:
         from .europeana import fetch_europeana
-        archival += fetch_europeana(reunion_words[:2] + list(_terms.source_queries(info_eu, "europeana", edition,
+        archival += fetch_europeana(human_archive_words[:2] + list(_terms.source_queries(info_eu, "europeana", edition,
                                                           info_eu.get("archive_words") or info_eu.get("words") or [])),
                                     set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                     output_dir / "europeana", run_key=edition, max_clips=1,
@@ -758,8 +768,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         nara_clips, _calls = nara.fetch_nara(directors.current(),
                                              set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                              output_dir / "nara", run_key=edition, max_clips=nara_max,
-                                             priority=reunion_words[:3],
-                                             queries=(reunion_words[:2] + list(_terms.source_queries(themes.get(style_name, style_variant, theme) or {},
+                                             priority=human_archive_words[:3],
+                                             queries=(human_archive_words[:2] + list(_terms.source_queries(themes.get(style_name, style_variant, theme) or {},
                                                                            "nara", "", (themes.get(style_name, style_variant, theme) or {}).get("archive_words")) or [])) or None,
                                              positive=(themes.get(style_name, style_variant, theme) or {}).get("archive_prompts"),
                                              allow=list((themes.get(style_name, style_variant, theme) or {}).get("archive_allow") or ()) + reunion_allow,
@@ -782,6 +792,14 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                       max_clips=16 if os.getenv("CARLECOOL_DVIDS_ONLY") else 2,
                                       allow=info_dv.get("archive_allow") or (),
                                       allow_family=bool(info_dv.get("family_reunions")) or bool(os.getenv("CARLECOOL_DVIDS_ONLY")))
+    from .stylegate import archive_unwanted, blocked_clips
+    if info_dv.get("family_reunions") and not classic_pipeline():
+        from .video import fallback_videos
+
+        excluded = set(recent_video_ids(previews, limit=30)) | set(recent) | locked | blocked_clips()
+        local_reunions = [v for v in fallback_videos(excluded, homecoming=True)
+                          if v.path and v.id not in excluded]
+        archival += local_reunions[:max(0, 2 - sum(v.source == "dvids" for v in archival))]
     portrait_count = len(paths)
     portrait_paths = set(paths)
     # Landscape only fills up a thin portrait supply, and always after the portrait clips.
@@ -791,7 +809,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     for video, path in landscape_reserve:
         if path not in paths and video.source != "owned":
             path.unlink(missing_ok=True)
-    from .stylegate import archive_unwanted, blocked_clips
     kept_archival = []
     for v in archival:  # owner, 10 Dec (#285): no unrest, police or military technology from archives
         # owner, 12 Dec ("Bilder, die ich in der Email zum Ersetzen auswähle, dauerhaft gesperrt"):
@@ -1108,12 +1125,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                       planned_shots, signature_slots, length=reel_length)
 
     # Emotional storytelling (owner, 30 Nov): emotion score per clip from the director's prompts
-    from . import storytelling
-    director_config = directors.get(directors.current()) or {}
     story_cfg = storytelling.config({
         "storytelling": dict(director_config.get("storytelling", {}), **scene.get("storytelling", {}))
     })
-    goodvibes = storytelling.goodvibes_turn(director_config, features) and not classic_pipeline()
     if goodvibes:
         # owner, 11 Dec: melancholic start, warm and light on the climax (former LANA GOODVIBES)
         turn = tuple(director_config["goodvibes_turn"].get("payoff_prompts") or ())
@@ -1139,14 +1153,23 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     moment_kind = None
     if not classic_pipeline() and info_dv.get("family_reunions"):
         reunion_scores = storytelling.documentary_scores(selected, left_out)
-        emotion = reunion_scores
-        moment_kind = "homecoming"
+        if any(score is not None for score in reunion_scores):
+            emotion = reunion_scores
+            moment_kind = "homecoming"
     elif song_motif and song_motif.get("gesture_prompts") and not classic_pipeline():
         from .semantic import load_clip, semantic_enabled
         gesture_scores = storytelling.arc_scores(
             shot_dna, load_clip() if semantic_enabled() else None, song_motif["gesture_prompts"])
         emotion = [None if i in left_out else score for i, score in enumerate(gesture_scores)]
         moment_kind = "gesture"
+    kindness_candidates = []
+    if kindness and moment_kind is None:
+        from .semantic import load_clip, semantic_enabled
+        kindness_candidates = human_moments.kindness_scores(
+            shot_dna, load_clip() if semantic_enabled() else None, left_out)
+        if any(score is not None for score in kindness_candidates):
+            emotion = kindness_candidates
+            print(f"Human kindness: {sum(score is not None for score in emotion)} visible gesture candidates")
     if moment_kind:
         story_cfg.update(moment=moment_kind, hold=2.7)
         print(f"Human moment: {moment_kind}, {sum(score is not None for score in emotion)} candidates")
@@ -1299,6 +1322,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         print("Sports reference comparison:", reel_facts["sport_references"]["observed"])
     if moment_kind:
         reel_facts["human_moment"] = (details.get("payoff") or {}).get("moment")
+    elif kindness_candidates:
+        payoff_clip = (details.get("payoff") or {}).get("clip")
+        reel_facts["kindness_payoff"] = (
+            payoff_clip is not None and kindness_candidates[payoff_clip] is not None)
+
     if song_motif:
         reel_facts["song_motif"] = song_motif["reference"]
     if treatment_plan:

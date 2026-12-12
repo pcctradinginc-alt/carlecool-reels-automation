@@ -136,3 +136,46 @@ def test_family_segment_selected_without_master_store(monkeypatch, tmp_path):
         "dvids-family-42",
     ]
     assert dvids.fetch_dvids(["homecoming"], set(), tmp_path, **dict(kwargs, allow_family=False)) == []
+
+
+def test_flyover_requires_visible_family_context_in_full_metadata():
+    allow = ("air force",)
+    title = "Air Force flyover above a neighborhood"
+    assert dvids.flyover_ok(title, allow=allow, require_reaction=False)
+    assert not dvids.flyover_ok(title, allow=allow)
+    assert dvids.flyover_ok(title, "His children watch and wave from the front yard", allow)
+    assert not dvids.flyover_ok(title, "His children watch an air show", allow)
+    assert not dvids.flyover_ok(title, "His family waves during a live fire exercise", allow)
+    assert not dvids.flyover_ok("Memorial flyover", "Family waves", allow)
+
+
+def test_flyover_uses_family_reaction_gate(monkeypatch, tmp_path):
+    from carlecool import archives
+
+    monkeypatch.setenv("DVIDS_API_KEY", "key-test")
+    monkeypatch.setattr(dvids, "CALLS", 0)
+    title = "Air Force flyover"
+    hit = {"id": "video:43", "title": title}
+    asset = {"title": title, "description": "Family members wave as their father flies over",
+             "files": [{"type": "video/mp4", "src": "https://cdn.dvidshub.net/43.mp4", "size": 1000}]}
+    searches = []
+
+    def get(path, params, session):
+        if path == "asset":
+            return {"results": asset}
+        searches.append(params["q"])
+        return {"results": [hit] if params["q"] in dvids.FLYOVER_QUERIES else []}
+
+    monkeypatch.setattr(dvids, "_get", get)
+    monkeypatch.setattr(dvids, "_download", lambda url, path, session: path)
+    monkeypatch.setattr(archives, "remote_info", lambda path: (20, 1280, 720))
+    monkeypatch.setattr(archives, "_remote_frame", lambda path, at: None)
+    monkeypatch.setattr(archives, "frame_margin", lambda frame, gate: 0.3)
+    monkeypatch.setattr(dvids.subprocess, "run", lambda *args, **kwargs: None)
+    monkeypatch.setattr(archives, "segment_ok", lambda path, gate: gate == "dvids_family_flyover")
+    queries = ["reunion"] * 6
+    kwargs = {"allow_family": True, "allow": ("air force",), "session": object()}
+    clips = dvids.fetch_dvids(queries, set(), tmp_path, **kwargs)
+    assert searches[1:] == list(dvids.FLYOVER_QUERIES)
+    assert [(clip.id, clip.title) for clip in clips] == [("dvids-family-43", "Family waves at a flyover")]
+    assert not dvids.fetch_dvids(queries, set(), tmp_path, **dict(kwargs, allow_family=False))
