@@ -708,9 +708,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # archive — NARA, Europeana, Wikimedia — not only DVIDS; licence checks stay as they are
     reunion_cfg = (treatment_plan or {}).get("reunion") or {}
     reunion_words = list(reunion_cfg.get("archive_queries") or ())
-    reunion_allow = list(reunion_cfg.get("archive_allow") or ()) if reunion_words else []
-    human_archive_words = reunion_words or (
-        list(human_moments.KINDNESS_ARCHIVE_QUERIES) if kindness else [])
+    # Owner, 12 Dec: soldier homecoming scenes come from DVIDS only — no reunion search
+    # in NARA / Europeana / Commons and no local fallback clips any more.
+    reunion_allow = []
+    human_archive_words = list(human_moments.KINDNESS_ARCHIVE_QUERIES) if kindness else []
 
     # U.S. National Archives Catalog (owner, 27 Nov): unrestricted public-domain films for
     # both directors, within the monthly API budget (nara.py).
@@ -809,7 +810,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         excluded = set(recent_video_ids(previews, limit=30)) | set(recent) | locked | set(blocked_clips())
         local_reunions = [v for v in fallback_videos(excluded, homecoming=True)
                           if v.path and v.id not in excluded]
-        archival += local_reunions[:max(0, 2 - sum(v.source == "dvids" for v in archival))]
+        if local_reunions:
+            print(f"Homecoming: DVIDS only, {len(local_reunions)} local reunion clips not used")
     portrait_count = len(paths)
     portrait_paths = set(paths)
     # Landscape only fills up a thin portrait supply, and always after the portrait clips.
