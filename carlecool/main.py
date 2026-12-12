@@ -799,7 +799,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         from . import dvids
         if os.getenv("CARLECOOL_DVIDS_ONLY"):
             dvids.MAX_CALLS = max(dvids.MAX_CALLS, 90)  # a whole Reel from DVIDS needs more searches
-        archival += dvids.fetch_dvids(_terms.source_queries(info_dv, "dvids", edition, info_dv["dvids_queries"]), set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
+        # Owner, 12 Dec: the DVIDS homecoming pool is small; a DVIDS-only Reel skips just the
+        # last 3 Reels' clips (not the 10-day lock), otherwise it finds 2 clips and fails.
+        from .stylegate import blocked_clips as _owner_blocked
+        dv_exclude = (set(recent_video_ids(previews, limit=3)) | set(_owner_blocked())
+                      if os.getenv("CARLECOOL_DVIDS_ONLY") else
+                      set(recent_video_ids(previews, limit=30)) | set(recent) | locked)
+        archival += dvids.fetch_dvids(_terms.source_queries(info_dv, "dvids", edition, info_dv["dvids_queries"]), dv_exclude,
                                       output_dir / "dvids", run_key=edition,
                                       max_clips=16 if os.getenv("CARLECOOL_DVIDS_ONLY") else 2,
                                       allow=info_dv.get("archive_allow") or (),
@@ -813,7 +819,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             words = reunion_words or ["soldier homecoming", "military family reunion",
                                       "troops return home welcome", "sailors return home pier"]
             allow_h = list(info_dv.get("archive_allow") or ()) + list(reunion_cfg.get("archive_allow") or ())
-            ex_h = set(recent_video_ids(previews, limit=30)) | set(recent) | locked
+            ex_h = dv_exclude
             print(f"Homecoming: DVIDS gave {dv_found} of {dv_target} — searching NARA, Europeana, Commons")
             extra = []
             if nara.api_key():
