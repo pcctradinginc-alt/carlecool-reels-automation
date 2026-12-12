@@ -4749,6 +4749,32 @@
       "hook_line": "dust on the record, gold in the groove",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-12T07:42:42+00:00",
+      "kind": "revision",
+      "run_id": 48944570548,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pxb-9595",
+        "pxb-129577",
+        "pxb-159382",
+        "pxb-216744",
+        "wm-67cdb51ec4dd",
+        "pxb-135157",
+        "pxb-8573",
+        "pxb-197813",
+        "pxb-159588"
+      ],
+      "sha256": "2091f56dfaaba2e7b410559f4c5b0f352f40ff5c4af06f661c7a47e869401933",
+      "style": "lana",
+      "theme": "hollywood",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "motion",
+      "hook_line": "salt in our hair, 1994",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
