@@ -720,6 +720,113 @@
     "pxb-159588"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "pxb-229558",
+   "issue": 334,
+   "motif": "comforting hug",
+   "title": "mother, daughter, woman, girl, child, family, hug, embrace, affection, love, ten",
+   "theme": "studio",
+   "director": "lana",
+   "at": "2026-12-12T12:17:14+00:00",
+   "embedding": "bSzmLnUxFCrvpMOr6SlUEG+ibiroHo2fBqXDHZOm3yEmrKin0SRmFJ2jfKlImD4kcasnKNinuSJEC5EctKuVKL2VzCYAI7OcqaQALCaiRKRtpEioEiXupl0piqgbJHsoCKC7paYgvC/TpO0nt6Bdn4kl9ibWmA+MJqwIK2amHqHjn76n1J52KRcsPirWqo0q1ijaqMwdqy3ZrE0qtatNoYunyaH+pY4nnym4oz4cpCfSKDil9Jpzl3qfACr4IeApL6OfKcGkiKQXnvicy6iypngXGJf0K76rniUVJdEkiasuoaKbCJ/WFMAXQywKpT0vQ6opoagdD5zBqGAng515JZKoOiWWJICnn6u3KNIkdKzAISOifKBXFyGdAyUCpBghDClVIw2qb614I3QlKKclpUU0QqlAqbggQpr+Im0ooJ3bpqQqUaR2Keko7CEULnss9CQxHnwuTaQUJFESoKhXLpWsbp5XL5SrBaZemzcjASUMpFsoNS6cJmwmgiiAIXIx0aCNne4nHh8bpm2kcSg/o1islimoq9SoyiiGJmKpq6iAJGSpnCAZrdWoDyt9I6sfQiXxoy+sc6gpmW2cCKCHHaEjyaNOKeokkaCfpzEqVaiNqjqa0Q0bmZAdmKMHKYmghy1cqY4lt6jYoTAlVR1gqhopICi7LP0oKZfUqmGu15fKG5ElSSlvKe8nBa2JLDEcFCyPLIAou6FUrZ+nwys/J96djiVtpDOcISy2pfKeOypTJVembCFPJMkmTiiPp1CkCx99KagW8KiIJH+qj6dEprukMKOpJjip9q6OqdKldavVLxwl7qZKtN4pWCnHo/CpGaOmI0Us7qVYIbelC6Rop2sdQgAGKjsuwKV8ix2jXKJGpwYovSi/p/yltBANpAwonqOQJjKlzClpnzwlHShikwco9ql0JG2pdy4/JE2rS6VrpyIitauxH9mliSCUKd2nKJzJJvimo6k/pBSnBCXaoR8lCyL/KLAfP5qnKIGo4TC+Krkk2CchpiwmXiT3oCuqtCLqMs2gFCBsogejJx9rETIXJye1qeuHlrBaLEgsBp1mqFMoxyjErGKr96UpIOInkKY5pCkoTyuflpEqBCk6JIQXcqSRHhEqrBT0Jmwgfqk4qXgPb54GqymeCqQnmGEs9yZiFeelSKb5JDwtjSdOJXUgrIqOJMujzKMNqUOe36YUrEmpQStpoMepOyCWLJyvFZbkoryowB/iIUGl2JseoX2ew6szqGUlcyT6JTSe/qONpF0kBqQDJZMo3iAwqwinxhkmJoepNqSRKCusP6WpqVioUaAPndalhazLJaIf4C2YCyQpXavCm68jBCgHLNOqvKcCLFWecKA8n3Ojv6hcpg==",
+   "kept_ids": [
+    "l7HI6QKese",
+    "pxb-122786",
+    "wm-97cea2ccadf4",
+    "pxb-123643",
+    "pxb-123638",
+    "pxb-380204",
+    "pxb-379086",
+    "pxb-379080",
+    "wm-470a9bde7f7a",
+    "pxb-133699",
+    "wm-34341337e4c7",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1192953",
+    "pxb-219053",
+    "wm-4a52eea0a72e",
+    "wm-ec6e97bdbe8f",
+    "pxb-72883"
+   ],
+   "diagnosis": [
+    {
+     "trait": "brightness",
+     "label": "Helligkeit fällt aus dem Reel",
+     "z": 1.99,
+     "value": 0.4648
+    },
+    {
+     "trait": "off_look",
+     "label": "passt nicht zum Look der Referenzbilder",
+     "z": -1.04,
+     "value": 0.413
+    }
+   ]
+  },
+  {
+   "id": "wm-504daacf3d27",
+   "issue": 334,
+   "motif": "piano",
+   "title": "시대를 초월한 마음 (時代を越える想い) - 이누야사 (犬夜叉) 피아노 커버 -piano cover.webm",
+   "theme": "studio",
+   "director": "lana",
+   "at": "2026-12-12T12:17:14+00:00",
+   "embedding": "LSxsMFcwbqXaopisxyeQIVmoEqdXpFenSCNQIeQahhinp0OtOKc9HgOnzaM9FkWoZqWenKul/igapOwpsyjYKBmtJygZKtqiAKyWJNcpUZlRplqpCqYvJ0sso6SnKcMf/itUIecpkijJqzAkipnTIwit/ikgIGso56y0oCwgkiLcqdMnjKrQLTcoEKlpqd0rkRnGouokUSzKI3casKlAJSekJqeCIKIkEhBKLPak+yefLd0Z0KN9JVgj3o6FJJQoB6kBiXGoKimkD1kq9htKKH2oviP6IfKvwiX2nVim4KXepDAoOCS4KG+swyjQA3Yu/B+7qXEoECjVpHYn7KX8Kd6qKClNJVKiIKZ0KFWocKgzjZmkqamxn5eldCU+pJQk05xTlNMnMKSLJsspHqYlFwA2wKN9qDYng5lNqEElPZy6KNqk76OcqFop8KnIor2eTylCpeOd0KPuHdAf+qQXqEIk2JsHJwygHaKAnk0kkKSMI0akhRVgIKMmRSbmHV0s/KjnHZIc6qCmnGus6CUeocKwdSuOqi2cKpUVpKslCanYocsjIgXEnzqsiauCKESeqSckqM0kRS1vom8kOhxglhQlzqaTpesg0qeyp7AikplBonShUin4KE6ojyTUp2Ah2ioZnH8qOihCpCKQWKOtJVwhKCdqqg6WTCFpqbqpYyK2ksOsda0Uq4mksqcMKRKqNKcKJQsRJSm2JFmLsyF3pkSRbyGopKQhwqIUqPalI6mEKSCrzSabKKimX6muIR2oziigoSklJZaYIgeoZaufKTWhm6QMJl8gg7FqpQ8gV6gwLZCovLEHts4nYSt2pbckiShHH+Qq4afTmDSkiavBIKslIJ26J4ymyCvhqOecpJpXqjMeAyyFpDGm4SpeLYWdyBUOlN2pICFuqP0rIyiqpEqlkp9uKIwqrqY8I8UpD6S9qTym+iXVIFqdYKRhJMOqzyjOHi+pzaC+KfoqUigDJSMmtyn/KAqlMptvKfik/y66H80oZqBsJlcpsyfMnL4hVht4L+skVgW4mqwn5yFKIEibpZ/pLSQj66kplLUi357uIWmoZqNWFk8kv6pBH4Qohp6jJjEVtCCnrCucMqkHnq2jZqmAIYanDyRCmF2kyCGqILioRiq2qscjfyRhFTEwQCOcIQ2jQqW1nissOSmHpXem56X4HN4i7xmZqSescyCtKBOpuSqVIbwYaKcDLB8kgyGHpDklLCa9p8ci6CKdHR0oFyAvpGGnIausqOqqbaglrA8m96LiK2IhNxi2LEGqlZx8qUun9SntJP2njKfppSisEKEXKrMVIqYVIsCVgCpPIHknJR+IHZSixSExFiirsKlTphslsCjIl5qoZKREqw==",
+   "kept_ids": [
+    "l7HI6QKese",
+    "pxb-122786",
+    "wm-97cea2ccadf4",
+    "pxb-123643",
+    "pxb-123638",
+    "pxb-380204",
+    "pxb-379086",
+    "pxb-379080",
+    "wm-470a9bde7f7a",
+    "pxb-133699",
+    "wm-34341337e4c7",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1192953",
+    "pxb-219053",
+    "wm-4a52eea0a72e",
+    "wm-ec6e97bdbe8f",
+    "pxb-72883"
+   ],
+   "diagnosis": [
+    {
+     "trait": "brightness",
+     "label": "Helligkeit fällt aus dem Reel",
+     "z": 2.54,
+     "value": 0.5471
+    }
+   ]
+  },
+  {
+   "id": "pxb-378833",
+   "issue": 334,
+   "motif": "piano keys",
+   "title": "keyboard player, synth player, keyboard closeup, post rock, depressive rock, ins",
+   "theme": "studio",
+   "director": "lana",
+   "at": "2026-12-12T12:17:14+00:00",
+   "embedding": "gJbTLc4meapJqYirJiVNH3shIKaxqouofShXKR6lLJ+koF+nzadmou0j/qabIGOgVKXnrN+ikyCFLDMp+yS+JVOtiSHAKDsQaB/xqMooHKr6HK6rLad5J+siOKiToX6cKipllt0rqyyjqx8kFqrrpQGrqyIoqZskjLHKpWYjeqeLpSQlhqfdIrAsi5D8qZMkYyxzKKUcRy6wJ48obKlnoJSnmySEGVKklKHEJxWsrSi/JQwniqfvIkAmRSVjKKglPKgGmL+ozSQIJMYrLBzvJS2p854mKc6vrCGfnTsiGKh/qTcb9CUdquKp/Cy/I9UtmCU6p2YliiSAqkIpjqK1JIKo2CEZJVcg66ggJKiqyCmdIa6oaqhZp/ugoqRNlVMJiynbJ8epjqg9JQEm/KjFIeg1AqofqZAmmqP+pdolUhtFoQepTqHip0QmfasyIOmllpl4lucmbJ8mKaKawKm6LDqn5yIbMUyrhRxIItmo8qXcIaGgPC3jpiaewyQlIWWmRap/ongkZxLCrAWp2yTcoCCuESzBHwwgaSF3l2YoZKeZoVYlHxu+KFaos6szKI2Xniiyq6OUxinvHrgjGaNVrAIkEyS7HGOeQqTWph0O2Zssp8ElvJkxJRGnmChRmMakN6K1qJIrG6Elmoehg6NqLNknH6v2qVueMaX8qWytV58VnsSo1KQYqNgZbqu9KoiqxqW5Jnid6ytzEt2n0aE9nXIggKJ7pX6Xuhlqn0Sh+axwKPOrjylrJGurC42NH5GodiRCIS4qtKKKJPqmTqliKQgri6hhJTEpzqHVqRynz6qWKDWpSq/vtaoisyqhpS+l0SOSjicj2yT6oM+YeKkcHfwlpCDiHVytkypeqqkJ5yA9qZCntChpqiicFR2vKp0F6hVOpVesSygVqSErNSB6qWKkh6hYKs4nnyXKLbCqkCCPqhgpZahQKDUZu6VnH9akgCB3J2CmsaiZoGcnFCi3odcd8yIBLC6seZz/InCqjC+hGLKd8h8rJfAlRBy7JEujtCRLMCejrBtMJh4kOR77ogUgVqfmJBYp6qsEoXogNaJ1ocih/yOxJ8co6qvRjXMslaItITYpPabIq8UpoafgIS8M06cCLcefip5oJiisXB3BoUqqbijxqG8l66TjE9crJiDsIPIrIR2JotwsoSYBHxyhYyWUEk2lNyt8p02sGqTXFHCovikMncMQTJe/LAop3CxwJcKkryNxoGcY3yjBpZEl86iHpEAkuaiOqCmtYChUqDkqMx9zGkWlRRSLK6aoMCiqrOKnHSh1KXMbCakGrfMeJBaVKpYl/Kk4piybmy+5lnEoCCY0IrMiByjLJ9SmQ6pupl6klZtuGKaqSJjuqA==",
+   "kept_ids": [
+    "l7HI6QKese",
+    "pxb-122786",
+    "wm-97cea2ccadf4",
+    "pxb-123643",
+    "pxb-123638",
+    "pxb-380204",
+    "pxb-379086",
+    "pxb-379080",
+    "wm-470a9bde7f7a",
+    "pxb-133699",
+    "wm-34341337e4c7",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1192953",
+    "pxb-219053",
+    "wm-4a52eea0a72e",
+    "wm-ec6e97bdbe8f",
+    "pxb-72883"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -937,6 +1044,66 @@
    "id": "pxb-159588",
    "issue": 330,
    "motif": "jeep wrangler"
+  },
+  {
+   "id": "l7HI6QKese",
+   "issue": 334,
+   "motif": "electric piano"
+  },
+  {
+   "id": "pxb-122786",
+   "issue": 334,
+   "motif": "studio microphone"
+  },
+  {
+   "id": "pxb-123643",
+   "issue": 334,
+   "motif": "vocal booth"
+  },
+  {
+   "id": "pxb-123638",
+   "issue": 334,
+   "motif": "level meter"
+  },
+  {
+   "id": "pxb-379086",
+   "issue": 334,
+   "motif": "electric piano"
+  },
+  {
+   "id": "pxb-379080",
+   "issue": 334,
+   "motif": "snare drum"
+  },
+  {
+   "id": "wm-470a9bde7f7a",
+   "issue": 334,
+   "motif": "cassette"
+  },
+  {
+   "id": "pxb-133699",
+   "issue": 334,
+   "motif": "hands driving"
+  },
+  {
+   "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1192953",
+   "issue": 334,
+   "motif": "piano"
+  },
+  {
+   "id": "pxb-219053",
+   "issue": 334,
+   "motif": "patch bay"
+  },
+  {
+   "id": "wm-ec6e97bdbe8f",
+   "issue": 334,
+   "motif": "calvin klein"
+  },
+  {
+   "id": "pxb-72883",
+   "issue": 334,
+   "motif": "usa flag"
   }
  ]
 }
