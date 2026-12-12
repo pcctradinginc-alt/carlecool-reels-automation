@@ -234,6 +234,12 @@ def plan_intervals(features: AudioFeatures, length: float, pace: str, density: f
         t += d
         cuts.append(round(t, 2))
     print(f"Cut plan ({pace}): {len(out)} shots, cuts at {cuts}")
+    hits = sorted(float(x) for x in (getattr(features, "kicks", ()) or beats or ()))
+    if cuts and hits:
+        # owner, 12 Dec: sync made visible: share of cuts within 80 ms of a beat / kick
+        # (the cut lands one frame early on purpose, so the window is a little wide)
+        on = sum(1 for c in cuts if min(abs(c - h) for h in hits) <= 0.08)
+        print(f"Music sync: {on}/{len(cuts)} cuts on a beat/kick, longest shot {max(out):.2f} s")
     return out
 
 

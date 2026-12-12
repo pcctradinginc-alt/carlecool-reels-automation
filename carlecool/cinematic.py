@@ -240,8 +240,10 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
             nxt = crossing[0]
         if nxt - t < min_shot - 1e-6:
             nxt = min((g for g in grid if g - t >= min_shot - 1e-6), default=duration)
-        if action and nxt - t > 1.5 * unit and nxt < duration - 1e-3:
-            # beat tracking hole: never hold one picture over two bars in action mode
+        if nxt - t > (1.5 if action else 2.5) * unit and nxt < duration - 1e-3:
+            # beat tracking hole: never hold one picture over two bars in action mode;
+            # owner, 12 Dec ("Synchronisation bei allen Videos optimieren"): calm Reels
+            # hold two units at most, a hole in the grid never stretches a shot further
             nxt = min(nxt, min((b for b in beats if b >= t + unit - 0.1), default=t + unit))
         t = nxt
     frame = 1.0 / FPS
@@ -252,7 +254,7 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
             near = min(kick_list, key=lambda k: abs(k - b))
             # an audible hit up to 60 ms away is where the ear hears the "one" (was 40 ms);
             # in action mode up to 90 ms: the hit, not the computed grid, is what the ear hears
-            snapped.append(near if abs(near - b) <= (0.09 if action else 0.06) else b)
+            snapped.append(near if abs(near - b) <= (0.09 if action else 0.075) else b)
         boundaries = snapped
     edges = [b - frame if b - frame > 0 else b for b in boundaries[1:]]  # one frame early
     points = [0.0] + [e for e in edges if 0 < e < duration] + [float(duration)]
