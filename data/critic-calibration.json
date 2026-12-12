@@ -1,44 +1,44 @@
 {
- "n_good": 86,
+ "n_good": 92,
  "n_bad": 30,
  "min_verdicts": 20,
  "status": "not predictive",
- "median_good": 0.881,
+ "median_good": 0.8805000000000001,
  "median_bad": 0.887,
  "plan_parts": {
   "coherence": {
    "status": "insufficient",
-   "n": 4,
+   "n": 10,
    "multiplier": 1.0
   },
   "quality": {
    "status": "insufficient",
-   "n": 4,
+   "n": 10,
    "multiplier": 1.0
   },
   "opening": {
    "status": "insufficient",
-   "n": 4,
+   "n": 10,
    "multiplier": 1.0
   },
   "variety": {
    "status": "insufficient",
-   "n": 4,
+   "n": 10,
    "multiplier": 1.0
   },
   "distinct": {
    "status": "insufficient",
-   "n": 4,
+   "n": 10,
    "multiplier": 1.0
   },
   "fresh": {
    "status": "insufficient",
-   "n": 4,
+   "n": 10,
    "multiplier": 1.0
   },
   "moment": {
    "status": "insufficient",
-   "n": 4,
+   "n": 10,
    "multiplier": 1.0
   }
  },
@@ -46,74 +46,74 @@
   "lana": {
    "coherence": {
     "status": "insufficient",
-    "n": 4,
+    "n": 8,
     "multiplier": 1.0
    },
    "quality": {
     "status": "insufficient",
-    "n": 4,
+    "n": 8,
     "multiplier": 1.0
    },
    "opening": {
     "status": "insufficient",
-    "n": 4,
+    "n": 8,
     "multiplier": 1.0
    },
    "variety": {
     "status": "insufficient",
-    "n": 4,
+    "n": 8,
     "multiplier": 1.0
    },
    "distinct": {
     "status": "insufficient",
-    "n": 4,
+    "n": 8,
     "multiplier": 1.0
    },
    "fresh": {
     "status": "insufficient",
-    "n": 4,
+    "n": 8,
     "multiplier": 1.0
    },
    "moment": {
     "status": "insufficient",
-    "n": 4,
+    "n": 8,
     "multiplier": 1.0
    }
   },
   "night": {
    "coherence": {
     "status": "insufficient",
-    "n": 0,
+    "n": 2,
     "multiplier": 1.0
    },
    "quality": {
     "status": "insufficient",
-    "n": 0,
+    "n": 2,
     "multiplier": 1.0
    },
    "opening": {
     "status": "insufficient",
-    "n": 0,
+    "n": 2,
     "multiplier": 1.0
    },
    "variety": {
     "status": "insufficient",
-    "n": 0,
+    "n": 2,
     "multiplier": 1.0
    },
    "distinct": {
     "status": "insufficient",
-    "n": 0,
+    "n": 2,
     "multiplier": 1.0
    },
    "fresh": {
     "status": "insufficient",
-    "n": 0,
+    "n": 2,
     "multiplier": 1.0
    },
    "moment": {
     "status": "insufficient",
-    "n": 0,
+    "n": 2,
     "multiplier": 1.0
    }
   },
