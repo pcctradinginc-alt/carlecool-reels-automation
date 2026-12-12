@@ -4943,6 +4943,28 @@
       "hook_line": "one loop, all summer",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-12T17:27:00+00:00",
+      "kind": "daily",
+      "run_id": 49001343342,
+      "track_id": "2437525044",
+      "video_ids": [
+        "8J7JwQBREF",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1192428",
+        "pxb-14037",
+        "pxb-134486",
+        "pxb-190444"
+      ],
+      "sha256": "b1f67a8369a692144cdafa3e393260aea4e14b368d07319a8fd65ca4d6ab7c58",
+      "style": "night",
+      "theme": "projects",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "unusual",
+      "hook_line": "pov: 2 am, one more take",
+      "excerpt": "second",
+      "length_bucket": "short"
     }
   ]
 }
