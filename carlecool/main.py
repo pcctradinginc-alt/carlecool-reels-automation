@@ -607,9 +607,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         # Owner, 12 Dec: "wieder genau die gleichen Videos" - session clips go first only
         # while they are not locked; used ones fall back behind every fresh clip.
         candidates.sort(key=lambda video: (video.id in long_memory, not bool(video.sport_session)))
+    # Owner, 12 Dec: "alle Quellen gleich nutzen" - no single source (own clips, Coverr,
+    # Pixabay ...) may fill more than a fair share of the stock slots; the rest goes to the others.
+    sources_seen = {v.source for v in candidates} or {"stock"}
+    source_cap = max(3, -(-stock_limit // len(sources_seen)))
+    print(f"Source balance: at most {source_cap} clips per source ({', '.join(sorted(sources_seen))})")
     for video in candidates:
         if len(paths) >= stock_limit:
             break
+        if sum(1 for v in selected if v.source == video.source) >= source_cap:
+            funnel.note(video, "cap_reached")
+            continue
         motif = motif_of(video)
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
             print(f"Clip skipped (already {MAX_PER_MOTIF} clips of '{motif}'): {video.id}")
@@ -723,7 +731,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             print("Commons theme search limited to the focus sport:", focus_words[:4])
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
-                                run_key=edition, max_clips=3 if thin else 1)
+                                run_key=edition, max_clips=3 if thin else (2 if sporty else 1))
     # owner, 11 Dec: 90s sports legends — only freely licensed Commons videos (licence check
     # unchanged); the strict archive scene check still applies.
     if (_people_gate.PEOPLE_ALL or themes.focus()) and theme and not classic_pipeline():
@@ -760,12 +768,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         archival += fetch_europeana(human_archive_words[:2] + list(_terms.source_queries(info_eu, "europeana", edition,
                                                           info_eu.get("archive_words") or info_eu.get("words") or [])),
                                     set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
-                                    output_dir / "europeana", run_key=edition, max_clips=1,
+                                    output_dir / "europeana", run_key=edition, max_clips=2 if sporty else 1,
                                     allow=list(info_eu.get("archive_allow") or ()) + reunion_allow,
                                     positive=info_eu.get("archive_prompts"), years=info_eu.get("years") or ())
-    nara_max = NARA_CLIPS
+    nara_max = NARA_CLIPS + (1 if sporty else 0)  # owner, 12 Dec: archives as strong as stock
     if theme:  # owner, 28 Nov (Reel #87): archive films only where the theme wants them
-        nara_max = min(NARA_CLIPS, themes.archive_films(style_name, style_variant, theme, NARA_CLIPS))
+        nara_max = min(nara_max, themes.archive_films(style_name, style_variant, theme, nara_max))
     if nara.api_key() and style_name and nara_max > 0:
         nara_clips, _calls = nara.fetch_nara(directors.current(),
                                              set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
