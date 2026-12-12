@@ -26600,6 +26600,122 @@
      "quality": 0.3708
     }
    ]
+  },
+  {
+   "at": "2026-12-12T19:54:25+00:00",
+   "run_id": 49011454014,
+   "song": "carl e cool - sleepwell",
+   "sha256": "da2b6c8fddcaa987e69881a52a2fe5ebb529134616047fc55801bcfbb39a4267",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by SYG_Anime, Video by marksss, Video by iddea_photo, Video by hugodotvideo) · DVIDS (dvidshub.net, public domain: Jonathan A Guzman, Defense Media Activity - Pacific; Jennifer Pirante, I Marine Expeditionary Force; Patrick Athow, 24th Theater Public Affairs Support Element). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement"
+   ],
+   "clips": [
+    {
+     "id": "dvids-family-384449",
+     "provider": "dvids",
+     "title": "Documentary family reunion",
+     "page": "https://www.dvidshub.net/video/384449/misawas-homecoming",
+     "creator": "Jonathan A Guzman, Defense Media Activity - Pacific",
+     "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+     "licence_url": "https://www.dvidshub.net/about/copyright",
+     "used_at": "2026-12-12",
+     "motif": "homecoming",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4813
+    },
+    {
+     "id": "dvids-family-141263",
+     "provider": "dvids",
+     "title": "Documentary family reunion",
+     "page": "https://www.dvidshub.net/video/141263/family-members-welcome-uss-san-diego",
+     "creator": "Jennifer Pirante, I Marine Expeditionary Force",
+     "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+     "licence_url": "https://www.dvidshub.net/about/copyright",
+     "used_at": "2026-12-12",
+     "motif": "families welcome",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4517
+    },
+    {
+     "id": "dvids-153950",
+     "provider": "dvids",
+     "title": "Hero's Return Home",
+     "page": "https://www.dvidshub.net/video/153950/heros-return-home",
+     "creator": "Patrick Athow, 24th Theater Public Affairs Support Element",
+     "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+     "licence_url": "https://www.dvidshub.net/about/copyright",
+     "used_at": "2026-12-12",
+     "motif": "returns home",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4363
+    },
+    {
+     "id": "pxb-129420",
+     "provider": "pixabay",
+     "title": "woman, self-hug, self-love, smile, happiness, joy, cheerful, portrait, arm, embrace, affection, confidence, wellbeing, positivity, outdoors, park, tree, walkway, sunlight, white blouse",
+     "page": "https://pixabay.com/videos/id-129420/",
+     "creator": "SYG_Anime",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "friends hugging",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3458
+    },
+    {
+     "id": "pxb-110751",
+     "provider": "pixabay",
+     "title": "cat, white-cat, feline, piano, piano-key, keyboard, musical-instrument, walking, sniffing, curious, pet, domestic-animal, indoor, houseplant, greenery, home, close-up, natural-light, reflection, music",
+     "page": "https://pixabay.com/videos/id-110751/",
+     "creator": "marksss",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "piano keys",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4869
+    },
+    {
+     "id": "pxb-229551",
+     "provider": "pixabay",
+     "title": "mother, daughter, family, woman, girl, love, affection, hug, bonding, motherhood, parenthood, child, portrait, outdoors, nature, eye-contact, smile, glasses, long-hair, brunette, tenderness, parental-",
+     "page": "https://pixabay.com/videos/id-229551/",
+     "creator": "iddea_photo",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "woman hugging",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4352
+    },
+    {
+     "id": "pxb-338813",
+     "provider": "pixabay",
+     "title": "road, car, automobile, vehicle, jeep, 4x4, suv, summer, sunset, nature, landscape, twilight, sun, sea, salt, dune, lens, flare, ibiza, spain, mediterranean, roadway, travel, route",
+     "page": "https://pixabay.com/videos/id-338813/",
+     "creator": "hugodotvideo",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-12",
+     "motif": "jeep wrangler",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6112
+    }
+   ]
   }
  ]
 }
