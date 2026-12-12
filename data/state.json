@@ -5696,21 +5696,105 @@
         "instagram": "https://www.instagram.com/reel/Dg0ilzksyVF/",
         "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7718139242894937383"
       }
+    },
+    {
+      "track_id": "2437525044",
+      "at": "2026-12-12T09:10:57.925880+00:00",
+      "video_ids": [
+        "pxb-9595",
+        "pxb-167329",
+        "pxb-219637",
+        "pxb-42479",
+        "wm-67cdb51ec4dd",
+        "pxb-135157",
+        "pxb-1332",
+        "pxb-107140",
+        "pxb-86378",
+        "pxb-275576"
+      ],
+      "sha256": "665aa6d9c4102f1ec97317f61f038ac9d14d73810c911582931203e7a19e4ecb",
+      "approval_issue": 331,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b1d0fa414dabe6dbc130322",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 99.4,
+        "coherence": 0.5545,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": null,
+          "score": 0.922,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "second",
+        "excerpt_start": 59.0,
+        "first_shot_s": 1.21,
+        "goodvibes_turn": true,
+        "hashtags": [
+          "#carlecool",
+          "#lofibeats",
+          "#americana",
+          "#nightdrive",
+          "#vinyl"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "the tape remembers everything",
+        "hook_strategy": "emotion",
+        "length_bucket": "short",
+        "length_s": 19.32,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": "pxb-167329",
+        "opening_motif": "looking at photographs",
+        "opening_source": "pixabay",
+        "payoff": null,
+        "pipeline": "cinematic",
+        "plan": {
+          "coherence": 0.5545,
+          "distinct": 0.8,
+          "fresh": 0.5,
+          "moment": 0.5,
+          "opening": 0.3843,
+          "quality": 0.4588,
+          "seconds": 19.33,
+          "total": 0.5058,
+          "variant": 0.0,
+          "variety": 0.5
+        },
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "gear",
+          "woman"
+        ],
+        "scenes": 10,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "rotation (lana)",
+        "text_hook": true,
+        "theme": "hollywood",
+        "theme_roof": "hollywood",
+        "trend_bucket": "trend",
+        "trend_id": "satisfying-analog-loop",
+        "trend_idea": "satisfying-analog-loop",
+        "trend_mode": "pair",
+        "trend_pair": "satisfying-analog-loop",
+        "trend_score": 67.2,
+        "trend_variant": "B",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dg1847cKWzp/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525044",
-    "sha256": "665aa6d9c4102f1ec97317f61f038ac9d14d73810c911582931203e7a19e4ecb",
-    "at": "2026-12-12T09:10:57.925880+00:00",
-    "issue_number": 331,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b1d0fa414dabe6dbc130322",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
