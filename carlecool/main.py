@@ -796,7 +796,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if info_dv.get("family_reunions") and not classic_pipeline():
         from .video import fallback_videos
 
-        excluded = set(recent_video_ids(previews, limit=30)) | set(recent) | locked | blocked_clips()
+        excluded = set(recent_video_ids(previews, limit=30)) | set(recent) | locked | set(blocked_clips())
         local_reunions = [v for v in fallback_videos(excluded, homecoming=True)
                           if v.path and v.id not in excluded]
         archival += local_reunions[:max(0, 2 - sum(v.source == "dvids" for v in archival))]
