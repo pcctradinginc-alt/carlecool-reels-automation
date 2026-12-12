@@ -5800,7 +5800,12 @@
     "at": "2026-12-12T09:13:01.512138+00:00",
     "issue_number": 332,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b1d102239efd753bf6773c3",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
