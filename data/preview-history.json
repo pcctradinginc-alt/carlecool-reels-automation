@@ -4853,6 +4853,39 @@
       "hook_line": "we didn't know it was the best part",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-12T11:30:14+00:00",
+      "kind": "daily",
+      "run_id": 48962213047,
+      "track_id": "2437525044",
+      "video_ids": [
+        "l7HI6QKese",
+        "pxb-122786",
+        "pxb-123643",
+        "pxb-123638",
+        "pxb-380204",
+        "pxb-379086",
+        "pxb-379080",
+        "wm-470a9bde7f7a",
+        "pxb-133699",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1192953",
+        "pxb-229558",
+        "wm-504daacf3d27",
+        "pxb-219053",
+        "wm-ec6e97bdbe8f",
+        "pxb-72883",
+        "pxb-378833"
+      ],
+      "sha256": "957d99c9a1c44dedec0a419fb0304bcd26103726237e62eedf4f9b6b8b70884c",
+      "style": "lana",
+      "theme": "studio",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "music",
+      "hook_line": "pov: the sample that started it",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
