@@ -5012,6 +5012,32 @@
       "hook_line": "the last good summer, on repeat",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-12T21:06:12+00:00",
+      "kind": "daily",
+      "run_id": 49017460374,
+      "track_id": "2437525053",
+      "video_ids": [
+        "pxb-379087",
+        "pxb-161448",
+        "pxb-379078",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1250798",
+        "pxb-138134",
+        "wm-3c7c866b708d",
+        "wm-34341337e4c7",
+        "pxb-256266",
+        "pxb-379069"
+      ],
+      "sha256": "32469bd5bc214d7b53ecc41a6c45f8aa79115449f22cb0bc09c949202f722fea",
+      "style": "lana",
+      "theme": "studio",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "remember the light that year?",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
