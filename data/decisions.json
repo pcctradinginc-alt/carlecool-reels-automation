@@ -4193,6 +4193,213 @@
    "hook_strategy": "unusual",
    "scenes": 7,
    "length_s": 21.18
+  },
+  {
+   "issue": 303,
+   "decision": "revision",
+   "video_ids": [
+    "pxb-65163",
+    "Iwk8XefbY6",
+    "pxb-274304",
+    "pxb-18689",
+    "pxb-213799",
+    "pxb-160702",
+    "pxb-29297",
+    "pxb-254197",
+    "pxb-203719"
+   ],
+   "motifs": [
+    "bicycle kick",
+    "empty stadium",
+    "gym workout",
+    "race track",
+    "rowing clubhouse",
+    "runner",
+    "sail rope",
+    "scrum half pass",
+    "woman boxing gym"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-213799",
+   "pipeline": "cinematic",
+   "critic": 0.918,
+   "coherence": 0.5446,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.5446,
+    "distinct": 0.9,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "opening": 0.4635,
+    "quality": 0.5184,
+    "seconds": 21.17,
+    "total": 0.5316,
+    "variant": 2.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "motion",
+   "scenes": 10,
+   "length_s": 21.18
+  },
+  {
+   "issue": 306,
+   "decision": "published",
+   "video_ids": [
+    "pxb-181003",
+    "pxb-58985",
+    "pxb-178531",
+    "pxb-10809",
+    "pxb-120461",
+    "pxb-189733",
+    "pxb-303985",
+    "pxb-203717"
+   ],
+   "motifs": [
+    "90s boxing gym",
+    "knockout celebration",
+    "relay race",
+    "runner",
+    "sailing",
+    "stadium aerial",
+    "woman boxing gym",
+    "woman running track"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-178531",
+   "pipeline": "cinematic",
+   "critic": 0.915,
+   "coherence": 0.5383,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.5383,
+    "distinct": 0.8889,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "opening": 0.4531,
+    "quality": 0.5025,
+    "seconds": 20.79,
+    "total": 0.5244,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 9,
+   "length_s": 20.8
+  },
+  {
+   "issue": 318,
+   "decision": "published",
+   "video_ids": [
+    "pt-954b2550-16ed-4e63-965e-dd58b5c9590a",
+    "aUvBbOtxno",
+    "aHgwiHJPug",
+    "pxb-165496",
+    "pxb-215482",
+    "pxb-149450",
+    "pxb-190805",
+    "pxb-133206",
+    "wm-3a24cabb7b06",
+    "pxb-118787",
+    "pxb-388358",
+    "pxb-316767"
+   ],
+   "motifs": [
+    "autumn leaves night",
+    "beach night",
+    "bleachers",
+    "cassette",
+    "concrete tunnel",
+    "fluorescent corridor",
+    "neon sign",
+    "range rover",
+    "skate",
+    "wikimedia:skater",
+    "woman night city"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "skate",
+   "opening_clip": "pxb-149450",
+   "pipeline": "cinematic",
+   "critic": 0.751,
+   "coherence": 0.4437,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.4437,
+    "distinct": 0.6667,
+    "fresh": 1.0,
+    "moment": 0.0581,
+    "opening": 0.5337,
+    "quality": 0.4804,
+    "seconds": 21.17,
+    "total": 0.4984,
+    "variant": 1.0,
+    "variety": 0.3529
+   },
+   "archival": 2,
+   "hook_strategy": "motion",
+   "scenes": 18,
+   "length_s": 21.18
+  },
+  {
+   "issue": 324,
+   "decision": "published",
+   "video_ids": [
+    "sport-21-01",
+    "sport-21-03",
+    "sport-21-07",
+    "sport-21-04",
+    "sport-21-05",
+    "sport-21-06",
+    "sport-21-02"
+   ],
+   "motifs": [],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "sport-21-04",
+   "pipeline": "cinematic",
+   "critic": 0.804,
+   "coherence": 0.5746,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "choppy: 2 shot(s) under 0.45 s"
+    ]
+   },
+   "plan": {
+    "coherence": 0.5746,
+    "distinct": 0.4118,
+    "fresh": 0.8333,
+    "moment": 0.7052,
+    "opening": 0.4693,
+    "quality": 0.4667,
+    "seconds": 21.17,
+    "total": 0.4753,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 3,
+   "hook_strategy": "unusual",
+   "scenes": 17,
+   "length_s": 21.18
   }
  ]
 }
