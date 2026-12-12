@@ -4886,6 +4886,37 @@
       "hook_line": "pov: the sample that started it",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-12T12:43:20+00:00",
+      "kind": "revision",
+      "run_id": 48971167060,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pxb-142038",
+        "pxb-219053",
+        "pxb-108881",
+        "pxb-123646",
+        "pxb-190652",
+        "pxb-122786",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1192953",
+        "pxb-379086",
+        "pxb-379080",
+        "pxb-380204",
+        "pxb-3055",
+        "pxb-4942",
+        "pxb-140595",
+        "pxb-129094"
+      ],
+      "sha256": "60978b8da75253080057935d92e1889773d448b8f91bf87ce5394f518b6501ba",
+      "style": "lana",
+      "theme": "studio",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "unusual",
+      "hook_line": "pov: the summer you never really left",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
