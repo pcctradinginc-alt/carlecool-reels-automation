@@ -4965,6 +4965,30 @@
       "hook_line": "pov: 2 am, one more take",
       "excerpt": "second",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-12T18:40:15+00:00",
+      "kind": "daily",
+      "run_id": 49003839872,
+      "track_id": "2437525059",
+      "video_ids": [
+        "sport-21-01",
+        "sport-21-03",
+        "sport-21-07",
+        "sport-21-04",
+        "sport-21-05",
+        "sport-21-06",
+        "sport-21-02"
+      ],
+      "sha256": "1a18f56db750dd73250ca20c84ca89ffd074e210381f1b6031b0179f8c15a4d0",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "emotion",
+      "hook_line": "postcards we never sent",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
