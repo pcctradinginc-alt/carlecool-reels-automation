@@ -787,10 +787,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     for video, path in landscape_reserve:
         if path not in paths and video.source != "owned":
             path.unlink(missing_ok=True)
-    from .stylegate import archive_unwanted
+    from .stylegate import archive_unwanted, blocked_clips
     kept_archival = []
     for v in archival:  # owner, 10 Dec (#285): no unrest, police or military technology from archives
-        why = archive_unwanted(v)
+        # owner, 12 Dec ("Bilder, die ich in der Email zum Ersetzen auswähle, dauerhaft gesperrt"):
+        # archive photos / clips the owner replaced never come back either
+        why = "rejected by the owner" if str(v.id) in blocked_clips() else archive_unwanted(v)
         if why:
             print(f"Archive clip rejected ('{why}'): {v.id} '{(getattr(v, 'title', '') or '')[:50]}'")
             continue
@@ -799,6 +801,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     for video in archival:
         selected.append(video)
         paths.append(Path(video.path))
+    # last line of defence (owner, 12 Dec): whatever source a clip came from, one the owner
+    # replaced in a review mail is never rendered again
+    banned = blocked_clips()
+    if len(selected) == len(paths):  # appended in pairs up to here
+        pairs = [(v, p) for v, p in zip(selected, paths)]
+        for v, _ in pairs:
+            if str(getattr(v, "id", "")) in banned:
+                print(f"Clip removed (replaced by the owner earlier): {v.id}")
+        pairs = [(v, p) for v, p in pairs if str(getattr(v, "id", "")) not in banned]
+        selected[:] = [v for v, _ in pairs]
+        paths[:] = [p for _, p in pairs]
     search_rotation.note_selected(selected)  # adaptive search: which terms brought Reel clips
     search_rotation.save()
     print(f"Footage: {portrait_count} portrait + {len(paths) - portrait_count - len(archival)} landscape fill-in"
