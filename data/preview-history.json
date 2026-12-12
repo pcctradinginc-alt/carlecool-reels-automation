@@ -4718,6 +4718,37 @@
       "hook_line": "it was always golden hour back then",
       "excerpt": "start",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-12T06:28:33+00:00",
+      "kind": "daily",
+      "run_id": 48939006279,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pl-ShowEmth1954_2_s2",
+        "pxb-9595",
+        "pl-ShowEmth1954_2",
+        "wm-67cdb51ec4dd",
+        "pl-chi_000027",
+        "pxb-229570",
+        "wm-90932359add6",
+        "pxb-204214",
+        "pxb-19614",
+        "wm-ddcf53a5a817",
+        "pxb-10947",
+        "wm-9d2ea97eff6c",
+        "pxb-380209",
+        "pxb-135157"
+      ],
+      "sha256": "ebf9bde554f8752205564ed5f7190dd45ab52b74b2e124b44e22cd0a97841644",
+      "style": "lana",
+      "theme": "hollywood",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "unusual",
+      "hook_line": "dust on the record, gold in the groove",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
