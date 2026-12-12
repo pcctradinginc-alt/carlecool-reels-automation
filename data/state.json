@@ -5792,21 +5792,194 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/Dg1847cKWzp/"
       }
+    },
+    {
+      "track_id": "2437525038",
+      "at": "2026-12-12T09:13:01.512138+00:00",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_684902",
+        "sport-22-03",
+        "sport-22-01",
+        "sport-22-02",
+        "sport-22-04",
+        "sport-17-03",
+        "sport-22-07",
+        "sport-17-06",
+        "sport-22-05",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_700797",
+        "sport-17-02",
+        "sport-17-01",
+        "sport-22-06",
+        "sport-17-04",
+        "sport-17-05",
+        "wm-cd83c36b7312",
+        "wm-7166e506dea8",
+        "pxb-237502"
+      ],
+      "sha256": "16a04c396753c45ff9797e1ffb8f05af787989c315bb0cea1408e015175a2198",
+      "approval_issue": 332,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b1d102239efd753bf6773c3",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 4,
+        "bpm": 152.0,
+        "coherence": 0.5155,
+        "critic": {
+          "aesthetic": [
+            "over-processed: crushed blacks / blown highlights",
+            "over-processed: oversaturated"
+          ],
+          "re_edited": null,
+          "score": 0.654,
+          "technical": []
+        },
+        "director": "night",
+        "excerpt": "hook",
+        "excerpt_start": 135.23,
+        "first_shot_s": 1.54,
+        "goodvibes_turn": false,
+        "hashtags": [
+          "#carlecool",
+          "#americana",
+          "#nightdrive",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "headlights and old songs",
+        "hook_strategy": "emotion",
+        "length_bucket": "long",
+        "length_s": 25.26,
+        "library_clips": 1,
+        "loop_sealed": true,
+        "opening_clip": "sport-22-05",
+        "opening_motif": "",
+        "opening_source": "owned",
+        "payoff": {
+          "clip": null,
+          "establishing": 3,
+          "resolution": 8,
+          "score": null,
+          "slot": 8
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "coherence": 0.5155,
+          "distinct": 0.4375,
+          "fresh": 0.5,
+          "moment": 0.3962,
+          "opening": 0.4126,
+          "quality": 0.3928,
+          "seconds": 25.25,
+          "total": 0.3868,
+          "variant": 2.0,
+          "variety": 0.0
+        },
+        "question": false,
+        "reach_fx": false,
+        "roles": [],
+        "scenes": 16,
+        "sport_references": {
+          "observed": {
+            "action_payoff": false,
+            "documented_session": true,
+            "establishing": true,
+            "hard_cuts": true,
+            "motion_on_accent": false,
+            "reaction": true
+          },
+          "references": {
+            "17-basketball": {
+              "action_payoff": false,
+              "establishing": true,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": true
+            },
+            "19-training": {
+              "action_payoff": false,
+              "hard_cuts": true
+            },
+            "20-multisport": {
+              "action_payoff": false,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": true
+            },
+            "21-baseball": {
+              "action_payoff": false,
+              "documented_session": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": true
+            },
+            "22-football": {
+              "action_payoff": false,
+              "documented_session": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": true
+            },
+            "23-skate": {
+              "action_payoff": false,
+              "establishing": true,
+              "hard_cuts": true
+            },
+            "24-tennis": {
+              "action_payoff": false,
+              "establishing": true,
+              "hard_cuts": true
+            },
+            "f1-archive-schumacher": {
+              "action_payoff": false,
+              "establishing": true,
+              "hard_cuts": true,
+              "reaction": true
+            },
+            "f1-archive-senna": {
+              "action_payoff": false,
+              "establishing": true,
+              "hard_cuts": true
+            },
+            "running-urban-race": {
+              "action_payoff": false,
+              "documented_session": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "reaction": true
+            }
+          },
+          "session": "session:floodlit-football"
+        },
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "stadium",
+        "theme_roof": "stadium",
+        "trend_bucket": "trend",
+        "trend_id": "cinematic-escapism",
+        "trend_idea": "cinematic-escapism",
+        "trend_mode": "pair",
+        "trend_pair": "cinematic-escapism",
+        "trend_score": 61.5,
+        "trend_variant": "B",
+        "variant": "night"
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dg19IrEBHxi/",
+        "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7718343113047166241"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525038",
-    "sha256": "16a04c396753c45ff9797e1ffb8f05af787989c315bb0cea1408e015175a2198",
-    "at": "2026-12-12T09:13:01.512138+00:00",
-    "issue_number": 332,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b1d102239efd753bf6773c3",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
