@@ -1293,7 +1293,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if quality["errors"]:
         raise QualityTooLow("Final master: " + "; ".join(quality["errors"]))
     from . import captions
-    caption_copy = captions.variant(style_name, style_variant, edition)
+    used_clips = [selected[i] for i in (details.get("used_sources") or range(len(selected))) if i < len(selected)] \
+        if isinstance(details, dict) else selected
+    caption_topics = [theme or "", themes.focus(), style_variant or "",
+                      "dvids" if os.getenv("CARLECOOL_DVIDS_ONLY") else ""]
+    caption_topics += [f"{v.title} {v.query or ''} {v.source}" for v in used_clips]
+    caption_copy = captions.variant(style_name, style_variant, edition, topics=caption_topics)
+    print("Hashtags:", " ".join(caption_copy["hashtags"]))
     if performance.ask_question(perf_model, bool(caption_copy["question"])) != bool(caption_copy["question"]):
         caption_copy["question"] = (captions.QUESTIONS[0] if not caption_copy["question"] else "")
     reel_facts = {
