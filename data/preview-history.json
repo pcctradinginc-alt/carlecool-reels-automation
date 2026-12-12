@@ -5038,6 +5038,29 @@
       "hook_line": "remember the light that year?",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-12T22:17:48+00:00",
+      "kind": "revision",
+      "run_id": 49019764071,
+      "track_id": "2437525053",
+      "video_ids": [
+        "pxb-199106",
+        "pt-b16caaa1-db30-45de-9aaa-4a6e4d367184",
+        "pt-185611a7-f2b5-4230-925e-8fd12a0e44ec",
+        "pxb-363873",
+        "pxb-121374",
+        "pxb-118790"
+      ],
+      "sha256": "58c952fb74d35fec4a18904ac3bcd1e096a94fc62ccdeb4c497d761fb38c8954",
+      "style": "lana",
+      "theme": "warm",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "unusual",
+      "hook_line": "some summers never end, they just get quieter",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
