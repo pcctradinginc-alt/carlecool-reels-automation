@@ -4824,6 +4824,35 @@
       "hook_line": "headlights and old songs",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-12T10:16:05+00:00",
+      "kind": "daily",
+      "run_id": 48957588731,
+      "track_id": "2437525044",
+      "video_ids": [
+        "sport-f1-19-06",
+        "sport-f1-19-03",
+        "sport-f1-19-05",
+        "sport-f1-19-01",
+        "sport-f1-19-07",
+        "pxb-110442",
+        "pxb-3149",
+        "wm-8703559adde4",
+        "wm-380e520b8ac8",
+        "wm-a72d5768928b",
+        "wm-562c257224e0",
+        "Tetl9GLLoH"
+      ],
+      "sha256": "0f35c75f634168f2dcf5bf0663aa143dc203972b73b34515a47511c5ce076567",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "motion",
+      "hook_line": "we didn't know it was the best part",
+      "excerpt": "start",
+      "length_bucket": "short"
     }
   ]
 }
