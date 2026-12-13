@@ -753,6 +753,115 @@
    "run": "49165529675",
    "theme": "archive",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-13T22:04:20+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 110,
+     "missing_cache": 3,
+     "raw_hits": 27,
+     "searches": 37
+    },
+    "europeana": {
+     "content_excluded": 1,
+     "raw_hits": 20,
+     "scene_failed": 2,
+     "searches": 1,
+     "used": 3
+    },
+    "nara": {
+     "used": 1
+    },
+    "openverse": {
+     "searches": 1
+    },
+    "owned": {
+     "used": 5
+    },
+    "pixabay": {
+     "content_excluded": 41,
+     "missing_cache": 11,
+     "raw_hits": 2014,
+     "searches": 51,
+     "used": 4
+    },
+    "prelinger": {
+     "content_excluded": 14,
+     "missing_cache": 1,
+     "raw_hits": 75,
+     "searches": 1,
+     "used": 1
+    },
+    "wikimedia": {
+     "content_excluded": 1,
+     "missing_cache": 1,
+     "raw_hits": 31,
+     "searches": 6,
+     "used": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 15,
+    "catalogued": 1049,
+    "downloaded": 18,
+    "library": {
+     "catalogued_director": 801,
+     "eligible": 13,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 156
+    },
+    "library_rendered": 6,
+    "on_theme": 45,
+    "on_theme_left_out": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_976310": "scene check",
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1254372": "scene check"
+    },
+    "reachable": 188,
+    "rendered": 15,
+    "screen_time": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_173585": 1.71,
+     "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73882": 1.67,
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252728": 1.67,
+     "nara-76144": 1.71,
+     "pl-supervisors_picnic": 1.71,
+     "pxb-148198": 1.67,
+     "pxb-170258": 1.71,
+     "pxb-202104": 1.71,
+     "pxb-27539": 1.67,
+     "sport-21-01": 1.71,
+     "sport-24-01": 1.71,
+     "sport-24-02": 1.67,
+     "sport-ridge-profile": 1.71,
+     "sport-ridge-wide": 2.25,
+     "wm-8347691bf8f7": 2.5
+    },
+    "stock": {
+     "candidates": 32,
+     "on_theme": 32
+    }
+   },
+   "run": "49161922767",
+   "theme": "sportsday",
+   "used_ids": [
+    "sport-24-02",
+    "sport-21-01",
+    "sport-24-01",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_173585",
+    "nara-76144",
+    "sport-ridge-wide",
+    "sport-ridge-profile",
+    "pxb-27539",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73882",
+    "pl-supervisors_picnic",
+    "pxb-202104",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252728",
+    "pxb-148198",
+    "pxb-170258",
+    "wm-8347691bf8f7"
+   ]
   }
  ]
 }
