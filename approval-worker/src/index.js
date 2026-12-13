@@ -1,7 +1,7 @@
 // CarleCool free Cloudflare Worker: 48-hour signed, single-use review decisions.
 // GET: presentation only. POST: owner authorisation via GitHub token, D1 atomic reservation.
 const commands = {instagram:"/publish instagram",tiktok:"/publish tiktok",both:"/publish both",discard:"/reject","discard-sync":"/reject sync","discard-footage":"/reject footage"};
-const names = {instagram:"Nur Instagram",tiktok:"Nur TikTok",both:"TikTok & Instagram",discard:"Schlechter als das letzte Video – nicht veröffentlichen","discard-sync":"Schlechter: Bild und Ton passen nicht gut","discard-footage":"Schlechter: Bildmaterial / Thema der Bilder teilweise nicht gut"};
+const names = {instagram:"Nur Instagram",tiktok:"Nur TikTok",both:"TikTok & Instagram",discard:"Ablehnen – nicht veröffentlichen","discard-sync":"Ablehnen: Bild und Ton passen nicht gut","discard-footage":"Ablehnen: Bildmaterial / Thema der Bilder teilweise nicht gut"};
 const reasons = {
   sync: "Musik und Bild sind nicht synchron",
   coherence: "Die Bilder wirken zusammen unstimmig",
@@ -189,7 +189,7 @@ export default {async fetch(request,env){
       if(!chosen.length||chosen.length>10||!chosen.every(v=>/^[0-9]{1,2}$/.test(v)&&allowed.has(Number(v))))
         return page("Auswahl ungültig","<p>Bitte mindestens ein Bild dieses Videos auswählen.</p>",400);
       if(chosen.length>=clips.length)
-        return page("Zu viele Bilder","<p>Mindestens ein Bild muss bleiben – sonst bitte „Schlechter als das letzte Video“ wählen.</p>",400);
+        return page("Zu viele Bilder","<p>Mindestens ein Bild muss bleiben – sonst bitte „Ablehnen“ wählen.</p>",400);
       comment="/revise replace "+chosen.map(Number).sort((a,b)=>a-b).join(",");
     }
     // Atomic first-writer-wins. No retry after uncertain GitHub response.

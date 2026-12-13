@@ -57,7 +57,7 @@ def test_invalid_or_partial_worker_config_is_fail_closed(base, key):
 def test_no_worker_config_preserves_fallback_without_forged_links():
     assert approval_links(ISSUE, META, 42, base_url="", secret="") == {}
     content = review_html(ISSUE, META)
-    assert "Schlechter als das letzte Video – nicht veröffentlichen" in content
+    assert "Ablehnen – nicht veröffentlichen" in content
     assert "href=\"" + ISSUE + "\"" in content
     assert "/reject" in review_plain_text(ISSUE, META)
 
@@ -71,10 +71,15 @@ def test_bad_issue_or_sha_fails_closed():
                        base_url="https://worker.example", secret=SECRET)
 
 
-def test_worse_verdict_is_recorded_with_the_previous_reel():
+def test_rejection_is_recorded_without_a_previous_reel():
+    # audit, 13 Dec: a rejection no longer claims that the previous Reel was better
     from carlecool import verdicts
-    req = lambda m, p: [{"number": 82}, {"number": 81, "pull_request": {}}, {"number": 73}, {"number": 67}]
-    assert verdicts.previous_issue(82, request=req) == 73
-    data = verdicts.add({"verdicts": []}, 82, "worse_than_previous", 73)
-    assert data["verdicts"][0]["issue"] == 82 and data["verdicts"][0]["previous"] == 73
-    assert len(verdicts.add(data, 82, "worse_than_previous", 73)["verdicts"]) == 1
+    data = verdicts.add({"verdicts": []}, 82)
+    assert data["verdicts"][0] == {"issue": 82, "verdict": "rejected", "at": data["verdicts"][0]["at"]}
+    assert len(verdicts.add(data, 82)["verdicts"]) == 1
+    assert verdicts.is_rejection({"verdict": "worse_than_previous"})
+    import json
+    from pathlib import Path
+    rows = json.loads(Path(__file__).resolve().parent.parent.joinpath("data", "owner-verdicts.json")
+                      .read_text())["verdicts"]
+    assert all(r["verdict"] == "rejected" and "previous" not in r for r in rows)

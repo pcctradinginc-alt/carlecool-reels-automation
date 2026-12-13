@@ -255,9 +255,9 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             "Ohne Entscheidung schließt sich der Entwurf nach 3 Tagen von selbst (kein Urteil).\n"
         )
     elif issue_url:
-        actions += ("  /reject                       - Schlechter als das letzte Video / nicht veröffentlichen\n"
-                    "  /reject sync                  - Schlechter: Bild und Ton passen nicht gut\n"
-                    "  /reject footage               - Schlechter: Bildmaterial / Thema teilweise nicht gut\n")
+        actions += ("  /reject                       - Ablehnen / nicht veröffentlichen\n"
+                    "  /reject sync                  - Ablehnen: Bild und Ton passen nicht gut\n"
+                    "  /reject footage               - Ablehnen: Bildmaterial / Thema teilweise nicht gut\n")
     return (
         "CARLECOOL  /  CREATIVE REVIEW\n\n"
         + (f"STIL | THEMA: {lineup(metadata)}\n\n" if lineup(metadata) else "")
@@ -397,7 +397,7 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             (f"{tag} auf Instagram" if tag else "Nur Instagram", "instagram", "/publish instagram"),
             (f"{tag} auf TikTok & Instagram" if tag else "TikTok & Instagram", "both", "/publish both"),
             ("Ablehnen und Gründe auswählen (Mehrfachauswahl)" if direct_links else
-             "Schlechter als das letzte Video – nicht veröffentlichen", "discard", "/reject"),
+             "Ablehnen – nicht veröffentlichen", "discard", "/reject"),
         )
         choice_rows = ''.join(
             '<tr><td style="padding:7px 0">'

@@ -1,16 +1,14 @@
-"""Owner verdicts from the review mail (27 Nov: "Button: Schlechter als das letzte Video …
-diese Info direkt an das Repo zurückgeben, anstelle von: nicht veröffentlichen und löschen").
+"""Owner verdicts from the review mail's reject form (signed link → worker → `/reject …`).
 
-The mail's former "discard" button now reads "Schlechter als das letzte Video – nicht
-veröffentlichen". It still uses the existing signed link and worker (choice "discard" →
-`/reject`), so nothing about the approval security changes. The reject workflow closes
-the issue as before AND records the comparative verdict here:
+    data/owner-verdicts.json: {"verdicts": [{"issue": 82, "verdict": "rejected",
+                                             "reasons": ["picture_and_sound"], "at": "…"}]}
 
-    data/owner-verdicts.json: {"verdicts": [{"issue": 82, "verdict": "worse_than_previous",
-                                             "previous": 73, "at": "…"}]}
-
-"previous" = the newest earlier review issue. These verdicts calibrate the critic and the
-pipeline comparison (docs/validation.md); decisions.py still counts the Reel as discarded.
+Audit, 13 Dec: until then every rejection was stored as "worse_than_previous" with the
+newest earlier review issue as "previous", and calibration gave that earlier Reel extra
+weight as "better". The form asks WHY a Reel is rejected (sync, footage, song part …), not
+whether the last one was better, so a rejection is now just "rejected" and points at no
+other Reel. Old rows were migrated (verdict "rejected", "previous" dropped); a legacy
+"worse_than_previous" row is still read as a plain rejection.
 """
 from __future__ import annotations
 
@@ -22,7 +20,12 @@ import re
 import sys
 
 PATH = Path("data/owner-verdicts.json")
-VERDICTS = ("worse_than_previous",)
+VERDICTS = ("rejected",)
+LEGACY_REJECTED = ("worse_than_previous",)  # audit, 13 Dec: read as a plain rejection
+
+
+def is_rejection(row: dict) -> bool:
+    return row.get("verdict") in VERDICTS + LEGACY_REJECTED
 REASONS = {"sync": "picture_and_sound", "footage": "footage_or_theme", "coherence": "coherence",
            "theme": "off_theme", "opening": "opening", "emotion": "emotion", "reference": "reference",
            "repetition": "repetition", "fast": "too_fast", "slow": "too_slow",
@@ -89,11 +92,11 @@ def load(path: Path = PATH) -> dict:
         return {"verdicts": []}
 
 
-def add(data: dict, issue: int, verdict: str, previous: int | None) -> dict:
+def add(data: dict, issue: int, verdict: str = "rejected") -> dict:
     if verdict not in VERDICTS:
         raise ValueError("unknown verdict")
     items = [v for v in data.get("verdicts") or [] if v.get("issue") != issue]
-    items.append({"issue": int(issue), "verdict": verdict, "previous": previous,
+    items.append({"issue": int(issue), "verdict": verdict,
                   "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     return dict(data, version=1, verdicts=sorted(items, key=lambda v: v["issue"]))
 
@@ -134,15 +137,6 @@ def _issue_payload(issue: int) -> dict:
         return {}
 
 
-def previous_issue(issue: int, request=None) -> int | None:
-    """Newest review issue created before this one."""
-    if request is None:
-        from .review import github_request as request
-    items = request("GET", "issues?labels=carlecool-review&state=all&per_page=50&sort=created&direction=desc") or []
-    earlier = [int(i["number"]) for i in items if "pull_request" not in i and int(i["number"]) < int(issue)]
-    return max(earlier) if earlier else None
-
-
 def _load_main() -> dict:
     from .review import github_request
     import base64
@@ -154,7 +148,8 @@ def _load_main() -> dict:
 
 
 def main(argv: list[str]) -> int:
-    """`python -m carlecool.verdicts worse <issue>` (approve-reel workflow, reject job) and
+    """`python -m carlecool.verdicts reject <issue> "<command>"` (approve-reel workflow, reject job;
+    `worse <issue>` is the old spelling) and
     `python -m carlecool.verdicts choice <issue> "<publish command>"` (publish job)."""
     from .performance import commit_json
     if len(argv) == 4 and argv[1] == "choice" and argv[2].isdigit():
@@ -189,7 +184,7 @@ def main(argv: list[str]) -> int:
     issue = int(argv[2])
     payload = _issue_payload(issue)
     facts = payload.get("reel_facts") or {}
-    data = add(_load_main(), issue, "worse_than_previous", previous_issue(issue))
+    data = add(_load_main(), issue, "rejected")
     row = next(v for v in data["verdicts"] if v["issue"] == issue)
     if reasons:
         row.update(reason=reasons[0], reasons=reasons)
@@ -211,8 +206,8 @@ def main(argv: list[str]) -> int:
     PATH.parent.mkdir(parents=True, exist_ok=True)
     PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     if os.getenv("GITHUB_ACTIONS") == "true":
-        commit_json(PATH, f"verdicts: #{issue} worse than the previous Reel [skip ci]", merge_remote=merge)
-    print(f"Verdict recorded: #{issue} worse than #{row['previous']}")
+        commit_json(PATH, f"verdicts: #{issue} rejected [skip ci]", merge_remote=merge)
+    print(f"Verdict recorded: #{issue} rejected ({', '.join(reasons) or 'no reason given'})")
     return 0
 
 

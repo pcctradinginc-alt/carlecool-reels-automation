@@ -1,7 +1,7 @@
 """Critic calibration against the owner's verdicts (Phase 5, 27 Nov).
 
 The Visual Critic's thresholds are starting values. Here they are checked against what
-the owner actually did: published (good), discarded or "worse than the last video" (bad).
+the owner actually did: published (good), discarded or rejected in the form (bad).
 Nothing changes automatically until there are at least MIN_VERDICTS verdicts with a
 critic score: with fewer, the result is reported as "insufficient" (no spurious fitting).
 With enough, the retry threshold becomes the midpoint between the median critic score of
@@ -53,11 +53,11 @@ FAVOURITE_WEIGHT = 3  # a favourite counts like three ordinary good Reels
 def labelled(decisions: dict, verdicts: dict) -> list[tuple[dict, int, int]]:
     """(decision, label, weight) — owner, 10 Dec: "Veröffentlichung nicht automatisch mit hoher
     künstlerischer Qualität gleichsetzen". good = favourite (weight 3) or published and never
-    called worse than the previous one; bad = discarded or "worse than previous" — even when
-    it was published anyway; a revision request is neither."""
-    worse = {int(v["issue"]) for v in (verdicts.get("verdicts") or []) if v.get("verdict") == "worse_than_previous"}
-    better = {int(v["previous"]) for v in (verdicts.get("verdicts") or [])
-              if v.get("verdict") == "worse_than_previous" and v.get("previous")}
+    rejected in the form; bad = discarded or rejected — even when it was published anyway;
+    a revision request is neither."""
+    from .verdicts import is_rejection
+    # audit, 13 Dec: a rejection says nothing about the Reel before it (no "better" bonus)
+    worse = {int(v["issue"]) for v in (verdicts.get("verdicts") or []) if is_rejection(v)}
     try:
         favs = {int(r["issue"]) for r in json.loads(Path("data/favourites.json").read_text(encoding="utf-8")).get("reels") or []}
     except (OSError, ValueError, KeyError, TypeError):
@@ -74,7 +74,7 @@ def labelled(decisions: dict, verdicts: dict) -> list[tuple[dict, int, int]]:
         elif d.get("decision") == "published":
             # TikTok and Instagram counts double; one platform (esp. TikTok only) is a weaker yes
             from .decisions import strength
-            out.append((d, 1, strength(n, targets) + (1 if n in better else 0)))
+            out.append((d, 1, strength(n, targets)))
     return out
 
 

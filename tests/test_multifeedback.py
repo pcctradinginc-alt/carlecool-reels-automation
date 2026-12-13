@@ -18,7 +18,6 @@ def test_worker_and_workflow_contract(tmp_path, monkeypatch):
     monkeypatch.setattr(verdicts, "PATH", tmp_path / "feedback.json")
     monkeypatch.setattr(verdicts, "_load_main", lambda: {})
     monkeypatch.setattr(verdicts, "_issue_payload", lambda _: {"reel_facts": {"theme": "stadium"}})
-    monkeypatch.setattr(verdicts, "previous_issue", lambda _: 10)
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     def commit(path, message, merge_remote):
         remote = {"verdicts": [{"issue": 8}], "trend_choices": [{"issue": 7}]}

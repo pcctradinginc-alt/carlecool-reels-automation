@@ -64,9 +64,17 @@ def test_cuts_follow_detected_turning_points():
 def test_published_is_not_automatically_good(tmp_path, monkeypatch):
     decisions = {"decisions": [{"issue": 1, "decision": "published"}, {"issue": 2, "decision": "published"},
                                {"issue": 3, "decision": "revision"}]}
-    verdicts = {"verdicts": [{"issue": 2, "verdict": "worse_than_previous", "previous": 1}]}
+    verdicts = {"verdicts": [{"issue": 2, "verdict": "rejected"}]}
     rows = {d["issue"]: (lab, w) for d, lab, w in calibration.labelled(decisions, verdicts)}
-    assert rows[1] == (1, 2) and rows[2] == (0, 1) and 3 not in rows
+    assert rows[1] == (1, 1) and rows[2] == (0, 1) and 3 not in rows
+
+
+def test_rejection_gives_the_previous_reel_no_bonus():
+    # audit, 13 Dec: a reject reason (sync, footage, song part) is no "the last one was better"
+    decisions = {"decisions": [{"issue": 1, "decision": "published"}, {"issue": 2, "decision": "published"}]}
+    legacy = {"verdicts": [{"issue": 2, "verdict": "worse_than_previous", "previous": 1}]}
+    rows = {d["issue"]: (lab, w) for d, lab, w in calibration.labelled(decisions, legacy)}
+    assert rows[1] == (1, 1) and rows[2] == (0, 1)
 
 
 def test_window_prefers_the_moment():
