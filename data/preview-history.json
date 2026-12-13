@@ -5361,6 +5361,44 @@
       "hook_line": "pov: 2 am, one more take",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T22:06:05+00:00",
+      "kind": "daily",
+      "run_id": 49161922767,
+      "track_id": "2437525047",
+      "video_ids": [
+        "sport-24-02",
+        "sport-21-01",
+        "sport-24-01",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_173585",
+        "nara-76144",
+        "sport-ridge-wide",
+        "sport-ridge-profile",
+        "pxb-27539",
+        "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73882",
+        "pl-supervisors_picnic",
+        "pxb-202104",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252728",
+        "pxb-148198",
+        "pxb-170258",
+        "wm-8347691bf8f7"
+      ],
+      "sha256": "b2f83c4437ad280ba04b5e286bdfd6763a62c6b161cd6634f0fa0ba571f66ff6",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "long",
+      "director": "lana",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
