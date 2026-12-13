@@ -73,6 +73,7 @@ def frame_stats(video: Path) -> dict:
 
 
 MIN_POOL = 6
+PER_DIRECTOR = 8
 
 
 def real_pool(cache: Path, library: Path = Path("data/footage-library.json"), limit: int = 14):
@@ -95,11 +96,21 @@ def real_pool(cache: Path, library: Path = Path("data/footage-library.json"), li
     best = max(itertools.product(*[[(n, t) for t in (directors.get(n) or {}).get("themes") or {}] for n in names]),
                key=lambda combo: (len(set.intersection(*[fits[c] for c in combo])), str(combo)))
     shared = sorted(set.intersection(*[fits[c] for c in best]))[:limit]
+    mode = "shared on-theme"
+    if len(shared) < MIN_POOL:
+        # The V2 themes are exclusive by design (13 Dec run: 2 of 220 cached clips fit all four).
+        # Then the INPUT is identical: every director receives the same real clips (its best
+        # theme's on-theme clips of all four, PER_DIRECTOR each) and its own binding theme gate
+        # keeps its subset. The comparison reports how many clips each gate kept.
+        best = tuple(max(((n, t) for t in (directors.get(n) or {}).get("themes") or {}),
+                         key=lambda c: (len(fits[c]), c[1])) for n in names)
+        shared = sorted(set().union(*[sorted(fits[c])[:PER_DIRECTOR] for c in best]))
+        mode = "identical input pool"
     by_id = {x["id"]: x for x in have}
     from carlecool.direction import ARCHIVE_SOURCES
     return ({n: t for n, t in best},
             [(i, cache / f"{i}.mp4", by_id[i].get("title") or "", by_id[i].get("source") in ARCHIVE_SOURCES)
-             for i in shared], len(have))
+             for i in shared], len(have), mode)
 
 
 def make_assets(root: Path, pool=None) -> None:
@@ -171,6 +182,9 @@ def produce(assets: Path, director: str, theme: str) -> dict:
             "narrative_total": next((b.get("narrative_total") for b in meta.get("storyboard_scores") or []
                                      if b.get("narrative_total") is not None), None),
             "motion_peaks_on_beat": meta.get("motion_peaks_on_beat"),
+            "clips_used": sorted({(meta.get("video_ids") or [])[s["source_index"]] for s in shots
+                                  if s.get("source_index") is not None
+                                  and s["source_index"] < len(meta.get("video_ids") or [])}),
             "frames": frame_stats(video), "sha256": meta.get("sha256"),
             "per_shot": [{"source": (meta.get("video_ids") or [])[s["source_index"]] if s.get("source_index") is not None
                           and s["source_index"] < len(meta.get("video_ids") or []) else None,
@@ -188,10 +202,10 @@ def main():
         pool_dir = Path(args[k + 1])
         args = args[:k] + args[k + 2:]
     target = Path(args[0]) if args else Path("output/director-comparison.json")
-    themes, pool, available = dict(DIRECTORS), None, None
+    themes, pool, available, pool_mode = dict(DIRECTORS), None, None, None
     if pool_dir is not None:
-        themes, pool, available = real_pool(pool_dir)
-        print(f"Real pool: {len(pool)} shared on-theme clips of {available} cached library files; themes {themes}")
+        themes, pool, available, pool_mode = real_pool(pool_dir)
+        print(f"Real pool ({pool_mode}): {len(pool)} clips of {available} cached library files; themes {themes}")
         if len(pool) < MIN_POOL:
             raise SystemExit(f"Real pool too small: {len(pool)} shared clips (< {MIN_POOL}); "
                              f"the cache holds {available} library files")
@@ -205,14 +219,14 @@ def main():
                                  r["frames"]["satavg"]) for r in rows}
     assert len(set(signature.values())) == 4, f"two directors rendered the same edit: {signature}"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps({"pool": "real" if pool else "synthetic",
+    target.write_text(json.dumps({"pool": pool_mode if pool else "synthetic",
                                   "clips": [c[0] for c in pool] if pool else [c[0] for c in CLIPS],
                                   "themes": themes, "rows": rows}, indent=2, ensure_ascii=False) + "\n")
     for r in rows:
         print(f"{r['director']:16} {r['theme']:20} shots {r['shots']:2}  avg {r['avg_shot_s']} s  "
               f"slowmo {r['slowmo_share']}  bw {r['bw_share']}  specials {r['special_transitions']}  "
               f"sat {r['frames']['satavg']}  luma {r['frames']['yavg']}  archive {r['archive_share']}  "
-              f"identity missed {r['identity_failed'] or 'none'}")
+              f"identity missed {r['identity_failed'] or 'none'}  clips {len(r['clips_used'])}")
     print(f"PASS: four isolated productions, same song part, four measurably different edits → {target}")
 
 
