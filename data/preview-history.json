@@ -5399,6 +5399,37 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-13T23:16:48+00:00",
+      "kind": "daily",
+      "run_id": 49170261602,
+      "track_id": "2437525059",
+      "video_ids": [
+        "sport-21-01",
+        "sport-21-03",
+        "sport-21-07",
+        "sport-21-04",
+        "sport-21-05",
+        "sport-21-06",
+        "sport-21-02"
+      ],
+      "sha256": "58413337347825003ca92382c2da9c80a6e7c25b025cd4c56c0d523e098014ee",
+      "trigger": "workflow_dispatch",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "long",
+      "director": "lana",
+      "music": {
+        "tempo": "slow",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 76.0
+      }
     }
   ]
 }
