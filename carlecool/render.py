@@ -624,13 +624,24 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     if loop_sealed and len(storyboard) > 1:
         reach_fx[-1].update(zoom=None, flash=0.0)  # loop seam: last frame = first frame
     from . import hooktext
-    hook_png = hooktext.make_png(hook_text, width, height, work / "hook_text.png") if hook_text else None
+    sport_text = bool((story or {}).get("sport_scores"))
     # Owner, 28 Nov: the text line leaves on a musical "one" (the first downbeat after 2 s)
     hook_until = hooktext.HOOK_SECONDS
     if cinematic:
         downs = [float(d) for d in (getattr(features, "downbeats", ()) or ()) if 2.0 <= float(d) <= 3.4]
         if downs:
             hook_until = downs[0]
+    cues = hooktext.word_cues(hook_text, features.beats, hook_until) if sport_text else []
+    word_layers = []
+    for number, (word, start, end) in enumerate(cues):
+        png = hooktext.make_png(word, width, height, work / f"word_{number}.png", sport=True)
+        if png is None:
+            word_layers.clear()
+            break
+        word_layers.append((png, start, end))
+    hook_png = None
+    if hook_text and not word_layers:
+        hook_png = hooktext.make_png(hook_text, width, height, work / "hook_text.png", sport=sport_text)
     leak = None
     if any(item["leak"] for item in shot_look):
         leak = look_mod.make_light_leak(width, height, work / "light_leak.png")
@@ -786,6 +797,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             overlays.append((["-loop", "1", "-framerate", str(FPS), "-i", str(card)],
                              f"format=rgba,fade=t=out:st=0.04:d={LOOP_BRIDGE_SECONDS:.2f}:alpha=1",
                              "overlay=0:0"))
+        for word_png, start, end in word_layers:
+            if start < shot_end and end > shot_start:
+                # The overlay clock restarts at each cut. Use half-open bounds at word changes.
+                begin = max(0.0, start - shot_start)
+                stop = end - shot_start
+                overlays.append((["-loop", "1", "-framerate", str(FPS), "-i", str(word_png)],
+                                 "format=rgba", f"overlay=0:0:enable='gte(t,{begin:.5f})*lt(t,{stop:.5f})'"))
         if hook_png is not None and shot_start < hook_until - 0.05:
             # Text hook over the first ~2.6 s (A/B test, 25 Nov), across the first shots.
             local_end = hook_until - shot_start
@@ -890,7 +908,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "coherence": final_coherence, "material_coherence": material_coherence,
             "storyboards": storyboard_scores, "variant_rank": variant_rank,
             "slot_functions": list(slot_plan), "flash_cuts": flashes, "bw_shots": bw_shots,
-            "hook_text": hook_text if hook_png is not None else "",
+            "hook_text": hook_text if hook_png is not None or word_layers else "",
+            "word_cues": [round(start, 3) for _, start, _ in word_layers],
             "first_shot_s": round(storyboard[0].duration, 2) if storyboard else None,
             "framed_shots": framed,
             "signature_shots": {role: sum(1 for sh in storyboard if sh.source_index == idx)

@@ -77,9 +77,10 @@ def choose(world: str | None, variant: str | None, run_key: str, prefer: str | N
     return line if _share(f"{run_key}|hooktext") < want else ""
 
 
-def _font(size: int):
+def _font(size: int, *, bold=False):
     from PIL import ImageFont
-    for path in FONTS:
+    paths = (str(_ASSETS / "texgyreadventor-bold.otf"), *FONTS) if bold else FONTS
+    for path in paths:
         if Path(path).is_file():
             try:
                 return ImageFont.truetype(path, size)
@@ -88,12 +89,42 @@ def _font(size: int):
     return None
 
 
-def make_png(text: str, width: int, height: int, path: Path) -> Path | None:
-    """Transparent full-frame PNG with the line in the upper third; None without a font."""
+SPORT_LINES = {
+    "running": ("breathe. settle. go.", "before the city wakes", "one more lap"),
+    "gym": ("focus. lift. repeat.", "one more round", "after hours"),
+    "basketball": ("one more possession", "after the buzzer", "the whole bench knows"),
+}
+WORD_HOOKS = {"breathe. settle. go.", "focus. lift. repeat."}
+
+
+def word_cues(text, beats, until):
+    """Show three short words on real beats, or keep the entire line together."""
+    if text not in WORD_HOOKS:
+        return []
+    from itertools import combinations
+
+    early = sorted({float(b) for b in beats if 0.55 <= b <= 2.85})
+    choices = []
+    for first, second in combinations(early, 2):
+        end = max(until, second + 0.6)
+        if second - first >= 0.55 and end <= 3.4:
+            cost = abs(first - end / 3) + abs(second - 2 * end / 3) + (end - until)
+            choices.append((cost, first, second, end))
+    if not choices:
+        return []
+    _, first, second, end = min(choices)
+    points = [0.0, first, second, end]
+    return list(zip(text.split(), points, points[1:]))
+
+
+def make_png(text: str, width: int, height: int, path: Path, *, sport=False) -> Path | None:
+    """Transparent full-frame PNG within the safe area, or None without a font."""
     if not text:
         return None
     from PIL import Image, ImageDraw, ImageFilter
-    font = _font(max(18, int(width * 0.055)))
+    if sport:
+        text = text.upper()
+    font = _font(max(14 if sport else 18, int(width * (0.047 if sport else 0.055))), bold=sport)
     if font is None:
         print("Text hook skipped: no font available")
         return None
@@ -112,10 +143,10 @@ def make_png(text: str, width: int, height: int, path: Path) -> Path | None:
     line_h = int(font.size * 1.3)
     # Phase 4: platform safe zones — TikTok / Instagram UI covers ~12 % at the top and
     # ~22 % at the bottom; the text block always starts at 20 % and must end above 78 %.
-    y0 = int(height * 0.2)
+    y0 = int(height * (0.62 if sport else 0.2))
     if y0 + len(lines) * line_h > height * (1 - SAFE_BOTTOM):
         y0 = max(int(height * SAFE_TOP), int(height * (1 - SAFE_BOTTOM)) - len(lines) * line_h)
-    twin_peaks = Path(getattr(font, "path", "")).name.startswith("texgyreadventor")
+    twin_peaks = not sport and Path(getattr(font, "path", "")).name.startswith("texgyreadventor")
     fill = TWIN_PEAKS_GREEN if twin_peaks else (255, 250, 240, 235)
     halo = GLOW if twin_peaks else (0, 0, 0, 170)
     shadow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
@@ -135,7 +166,9 @@ def make_png(text: str, width: int, height: int, path: Path) -> Path | None:
             layer.alpha_composite(line, (int(x), int(y)))
         else:
             sdraw.text((x + 2, y + 2), ln, font=font, fill=halo)
-            draw.text((x, y), ln, font=font, fill=fill)
+            draw.text((x, y), ln, font=font, fill=fill,
+                      stroke_width=max(1, round(width / 600)) if sport else 0,
+                      stroke_fill=(0, 0, 0, 190))
     shadow = shadow.filter(ImageFilter.GaussianBlur(radius=max(2, width // (180 if twin_peaks else 270))))
     out = Image.alpha_composite(shadow, layer)
     path.parent.mkdir(parents=True, exist_ok=True)

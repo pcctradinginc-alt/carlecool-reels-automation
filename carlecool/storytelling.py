@@ -129,23 +129,33 @@ SPORT_SHOT_PROMPTS = {
     "resolution": (
         "an athlete celebrating a successful play with teammates",
         "a close-up of an athlete catching their breath or reacting after a play",
+        "a basketball player greeting a teammate courtside with a handshake and a shared smile",
         "fans reacting to a play, cheering from the stands of a sports arena",
     ),
 }
 
 
 SPORT_FOCUS_PROMPTS = {
+    "gym": {
+        "establishing": ("an athlete getting ready at an outdoor pull-up bar or in a gym",),
+        "climax": ("a full-body view of an athlete skipping rope with both feet off the ground",
+                   "a low angle of an athlete pulling up to a horizontal bar"),
+        "resolution": ("an athlete resting between sets, hands on knees and breathing heavily",),
+    },
     "running": {
         "establishing": ("a pack of runners with race bibs crossing a city street in an urban road race",
+                         "a crouching runner on a wet track with floodlights reflected in puddles",
                          "a lone runner small in frame on an empty track or an open path",
                          "sprinters crouched in starting blocks on a marked track"),
         "climax": ("a runner in full stride captured from the side in a city race",
                    "a pack of runners accelerates together through a city street",
                    "a sprinter drives out of the starting blocks with a powerful first stride",
+                   "a runner in silhouette striding along a mountain ridge against the evening sky",
                    "side-on tracking shot of a lone runner in full stride",
                    "low camera view of a runner's feet striking the track in full stride"),
         "resolution": ("a runner wearing a race bib smiling or catching her breath after a road race",
                        "a close-up of a runner slowing and catching their breath after a sprint",
+                       "a runner with hands on hips lifting their head to recover after a race",
                        "a runner seen from behind continuing away along an empty path"),
     },
     "motorsport": {
