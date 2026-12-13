@@ -121,7 +121,8 @@ class QualityTooLow(RuntimeError):
 MAX_SHOT_SECONDS = 4.0  # cinematic: merge_to_count holds a clip up to ~4.5 s (2 bars on slow songs)
 
 
-def check_quality(paths, planned_shots: int, signature_slots: dict, length: float | None = None) -> None:
+def check_quality(paths, planned_shots: int, signature_slots: dict, length: float | None = None,
+                  what: str = "") -> None:
     """Minimum before rendering: distinct clips for ~75 % of the shots (each repeated clip
     is visible in a 30 s Reel). Reel #37 had 7 clips for 13 shots after Coverr stopped
     answering. CARLECOOL_MIN_QUALITY=off disables the check."""
@@ -143,7 +144,7 @@ def check_quality(paths, planned_shots: int, signature_slots: dict, length: floa
     if distinct >= needed:
         return
     reason = (f"Coverr refused requests (HTTP {coverr_blocked()}, hourly limit) — try again in about an hour"
-              if coverr_blocked() else "too few suitable clips after the style filter")
+              if coverr_blocked() else f"too few suitable {what or 'clips'} after the style filter")
     raise QualityTooLow(f"Quality minimum not met: {distinct} distinct clips for {planned_shots} shots "
                         f"(need {needed}); signature shots: {len(signature_slots)}. {reason}. "
                         "No review mail sent.")
@@ -391,6 +392,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     else:
         themes.use_world(style_name, style_variant, None, None)
     from . import stylegate as _people_gate  # owner, 9 Dec: sports themes allow men as main subject
+    from . import theme_gate as _theme_gate  # audit, 13 Dec: theme membership is mandatory per clip
     _people_gate.PEOPLE_ALL = (themes.get(style_name, style_variant, theme) or {}).get("people") == "all"
     from . import critic as _critic_world  # owner, 10 Dec: storyboard calibration per world
     _critic_world.WORLD = "night" if style_variant == "night" or style_name == "night" else (style_name or "")
@@ -570,9 +572,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
             library_diag["post_motif_cap"] = library_diag.get("post_motif_cap", 0) + 1
             continue
-        if _people_gate.PEOPLE_ALL and not themes.sports_title_ok(video.title, video.query or ""):
-            print(f"Clip skipped (no sport in title): {video.id} {(video.title or '')[:40]!r}")
-            continue  # owner, 10 Dec: checked before download, the slot goes to a sport clip
+        off_theme = _theme_gate.clip_reason(video)
+        if off_theme:  # owner, 10 Dec / audit 13 Dec: checked before download, the slot goes to a theme clip
+            print(f"Clip skipped ({off_theme}): {video.id} {(video.title or '')[:40]!r}")
+            continue
         if not unique(video, Path(video.path), keep=True):
             library_diag["post_visual_duplicate"] = library_diag.get("post_visual_duplicate", 0) + 1
             continue
@@ -610,10 +613,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             print(f"Clip skipped (already {MAX_PER_MOTIF} clips of '{motif}'): {video.id}")
             funnel.note(video, "cap_reached")
             continue
-        if _people_gate.PEOPLE_ALL and not themes.sports_title_ok(video.title, video.query or ""):
-            print(f"Clip skipped (no sport in title): {video.id} {(video.title or '')[:40]!r}")
+        off_theme = _theme_gate.clip_reason(video)
+        if off_theme:  # owner, 10 Dec / audit 13 Dec: checked before download, the slot goes to a theme clip
+            print(f"Clip skipped ({off_theme}): {video.id} {(video.title or '')[:40]!r}")
             funnel.note(video, "content_excluded")
-            continue  # owner, 10 Dec: checked before download, the slot goes to a sport clip
+            continue
         if coverr_blocked() and video.source == "coverr":
             print(f"Coverr {coverr_blocked()} — Coverr candidate skipped; other sources remain eligible")
             continue
@@ -1072,17 +1076,22 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                             if _people_gate.PEOPLE_ALL else set())
             lenient_scene = ({i for i, v in enumerate(selected) if i not in strict_scene
                               and themes.is_sport_title(v.title or "")} if _people_gate.PEOPLE_ALL else set())
-            left_out = storytelling.scene_outliers(shot_dna, scene_clip, scene_prompts, scene["scene_reject"],
-                                                   strict=strict_scene, lenient=lenient_scene)
-            if _people_gate.PEOPLE_ALL:
-                for i, v in enumerate(selected):
-                    if not themes.sports_title_ok(v.title, v.query or ""):  # query only when untitled
-                        left_out.add(i)
+            left_out = storytelling.scene_outliers(shot_dna, scene_clip, _theme_gate.scene_prompts(scene_prompts),
+                                                   scene["scene_reject"], strict=strict_scene, lenient=lenient_scene)
             for i in sorted(left_out):
                 print(f"Lana scene: rejected {selected[i].id} ({selected[i].title[:50]})")
                 funnel.note(selected[i], "scene_failed")
             if len(paths) - len(left_out) < 5:
                 raise QualityTooLow("Too few clips fit the selected Lana scene")
+        # Audit 13 Dec (run 49080509183: horses opened a motorsport Reel): theme membership is a
+        # hard precondition for EVERY clip — stock, library, archive, signature — not only for
+        # tagged sports-session clips, and it is checked before coherence can weigh looks.
+        for i, v in enumerate(selected):
+            off_theme = _theme_gate.clip_reason(v)
+            if off_theme and i not in left_out:
+                print(f"Theme gate: left out {v.id} '{(v.title or '')[:50]}' ({off_theme})")
+                funnel.note(v, "content_excluded")
+                left_out.add(i)
         if _people_gate.PEOPLE_ALL:
             # Cached named portraits share a shelf with other sports. Keep the current discipline.
             wanted = {themes.legend_sport(name) for name in people_queries}
@@ -1097,7 +1106,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 left_out.update(set(range(len(selected))) - session_pool)
                 print(f"Sports session: {sport_session} ({len(session_pool)} usable clips)")
             elif not required_session:
-                print("Sports session: insufficient matched source material; using theme montage")
+                print("Sports session: insufficient matched source material; montage of "
+                      + (f"{_theme_gate.focus_label()} clips only" if themes.focus() else "sports clips"))
         # Owner, 28 Nov ("passen nur teilweise zusammen"): signature shots (flag, car, woman,
         # skater …) must fit the film too — only the analog-instrument close-up is protected.
         protected = {i for role, i in signature_slots.items() if role == "gear"}
@@ -1125,7 +1135,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
 
     if required_session and sport_session is None:
         raise QualityTooLow("Too few usable clips remain in the original sports session")
-    if left_out:
+    if themes.focus():
+        # owner, 13 Dec: "Ein Motorsportvideo darf bei Materialmangel auch ausfallen" —
+        # the minimum counts focus clips only; never filled up with another sport
+        check_quality([path for i, path in enumerate(paths) if i not in left_out],
+                      planned_shots, signature_slots, length=reel_length,
+                      what=f"{_theme_gate.focus_label()} clips")
+    elif left_out:
         check_quality([path for i, path in enumerate(paths) if i not in left_out],
                       planned_shots, signature_slots, length=reel_length)
 
@@ -1252,8 +1268,18 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if quality["errors"]:
         raise QualityTooLow("Final master: " + "; ".join(quality["errors"]))
     from . import captions
-    used_clips = [selected[i] for i in (details.get("used_sources") or range(len(selected))) if i < len(selected)] \
-        if isinstance(details, dict) else selected
+    used_clips = [selected[i] for i in (details.get("used_sources")
+                                        or [j for j in range(len(selected)) if j not in left_out])
+                  if i < len(selected)] if isinstance(details, dict) else selected
+    off_theme_used = _theme_gate.violations(used_clips)
+    other_edits = [pair["details"]] if pair and isinstance(pair.get("details"), dict) else []
+    other_edits += [d for _t, _s, d, _q in hook_variants if isinstance(d, dict)]
+    for edit in other_edits:  # variant B and hook variants are checked the same way
+        off_theme_used += _theme_gate.violations(
+            [selected[i] for i in edit.get("used_sources") or () if i < len(selected)])
+    if off_theme_used:  # last line of defence: no off-theme clip ever reaches a review mail
+        raise QualityTooLow("Theme gate: the edit used clips outside the theme: " + ", ".join(off_theme_used)
+                            + ". No review mail sent.")
     search_rotation.note_selected(used_clips)  # adaptive search: terms whose clips are in the Reel
     search_rotation.save()
     caption_topics = [theme or "", themes.focus(), style_variant or "",
