@@ -1,0 +1,29 @@
+{
+ "runs": [
+  {
+   "at": "2026-12-13T09:43:48+00:00",
+   "counts": {
+    "peertube": {
+     "content_excluded": 1,
+     "raw_hits": 45,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 9,
+     "raw_hits": 443,
+     "refetched": 12,
+     "searches": 9
+    },
+    "wikimedia": {
+     "raw_hits": 5,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "49093785177",
+   "theme": "library",
+   "used_ids": []
+  }
+ ],
+ "version": 1
+}
