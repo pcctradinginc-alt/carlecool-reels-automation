@@ -5263,6 +5263,29 @@
       "hook_strategy": "music",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T11:10:31+00:00",
+      "kind": "daily",
+      "run_id": 49100667892,
+      "track_id": "2437525038",
+      "video_ids": [
+        "dvids-429926",
+        "dvids-921109",
+        "dvids-418276",
+        "dvids-153950",
+        "nara-24614",
+        "pxb-8577"
+      ],
+      "sha256": "e260883ae88021fee7b3355907d0e26ba35256a30c9b5d272cf9d0aef4a11642",
+      "style": "lana",
+      "theme": "warm",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "music",
+      "hook_line": "pov: the summer you never really left",
+      "excerpt": "hook",
+      "length_bucket": "short"
     }
   ]
 }
