@@ -338,6 +338,8 @@ def clip_verdicts(images, world: str | None, clip) -> list[tuple[float, str] | N
         wanted = WANTED.get(_directors.key(world) or "") or WANTED.get(world or "", WANTED["lana"])
         # Phase 2: era / clothing / vehicle negatives of the director (e.g. modern smartphones)
         unwanted = list(UNWANTED) + list((_directors.get(_directors.key(world)) or {}).get("unwanted") or [])
+        if PEOPLE_ALL:  # owner, 13 Dec: gym / running Reels show sportswear by nature
+            unwanted = [u for u in unwanted if "sportswear" not in u and "sneakers" not in u]
         prompts = [f"a photo of {p}" for p in wanted] + unwanted
         with torch.no_grad():
             text = torch.nn.functional.normalize(model.encode_text(tokenizer(prompts)), dim=-1)
