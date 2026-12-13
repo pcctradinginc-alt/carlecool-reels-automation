@@ -308,7 +308,7 @@ def prune(data: dict) -> int:
 # ---------------------------------------------------------------- durable copies (owner review, 11 Dec)
 # The Actions cache can evict files. Valuable archive clips are also attached to the GitHub
 # release KEEP_RELEASE. The repository is public, so only PUBLIC-DOMAIN / CC0 material is
-# stored there (re-sharing is allowed); stock (Pixabay/Pexels/Coverr licences forbid
+# stored there (re-sharing is allowed); stock (Pixabay/Coverr licences forbid
 # redistributing the files) and CC BY clips are never uploaded.
 KEEP_RELEASE = "footage-keep"
 PERSIST_PER_RUN = 20
@@ -363,7 +363,7 @@ def restore_durable(cid: str, entry: dict) -> bool:
     return r.returncode == 0 and file_for(cid).is_file()
 
 
-REFETCH_SOURCES = ("pixabay", "pexels", "coverr", "wikimedia", "prelinger")
+REFETCH_SOURCES = ("pixabay", "coverr", "wikimedia", "prelinger")
 
 
 def refetch_missing(data: dict, *, limit: int = 12, deadline: float | None = None, clip=None) -> dict:

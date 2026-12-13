@@ -9,7 +9,7 @@ data/provider-usage.json keeps, per run, how many Coverr requests were made and 
 Coverr answered 403/429. Before searching, main.py asks `coverr_plan()`:
 * enough budget in the last hour → go, with this run's budget capped to what is left;
 * not enough / blocked recently → wait (up to MAX_WAIT = 60 min) until the hour has passed;
-* longer than that → run without Coverr (archive, Wikimedia, Pexels, AI); the quality
+* longer than that → run without Coverr (archive, Wikimedia, Pixabay, AI); the quality
   gate still decides (fail closed) and the second daily slot retries later.
 The render step writes the file; a workflow step commits it even when the run fails.
 """

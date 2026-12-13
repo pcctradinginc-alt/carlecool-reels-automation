@@ -4402,11 +4402,6 @@
    "module": "archives"
   },
   {
-   "name": "Pexels",
-   "status": "ready, needs the free PEXELS_API_KEY secret",
-   "module": "pexels"
-  },
-  {
    "name": "Pixabay",
    "status": "active",
    "module": "pixabay"

@@ -288,7 +288,7 @@ def minor_icon(video) -> str | None:
     return None
 
 
-STOCK_SOURCES = ("coverr", "pexels", "pixabay", "owned", "ai")
+STOCK_SOURCES = ("coverr", "pixabay", "owned", "ai")
 
 
 def archive_unwanted(video) -> str | None:

@@ -92,7 +92,7 @@ def replace_links(issue_url: str, metadata: dict, run_id: int, items: list[dict]
     return links
 
 
-PROVIDER = {"coverr": "Coverr", "pexels": "Pexels", "pixabay": "Pixabay", "prelinger": "Internet Archive",
+PROVIDER = {"coverr": "Coverr", "pixabay": "Pixabay", "prelinger": "Internet Archive",
             "nara": "U.S. National Archives", "wikimedia": "Wikimedia Commons", "europeana": "Europeana",
             "peertube": "PeerTube", "openverse": "Openverse", "dvids": "DVIDS", "nasa": "NASA",
             "jfklibrary": "JFK Library"}

@@ -22,7 +22,7 @@ def test_homecoming_and_stock_clips_stay_allowed():
     assert stylegate.archive_unwanted(clip("Soldiers return home to their families")) is None
     assert stylegate.archive_unwanted(clip("Navy ship homecoming at the pier", "dvids")) is None
     assert stylegate.archive_unwanted(clip("Downtown, Huntington Beach, ~1974", "prelinger")) is None
-    assert stylegate.archive_unwanted(clip("police car at night", "pexels")) is None  # stock: not this rule
+    assert stylegate.archive_unwanted(clip("police car at night", "pixabay")) is None  # stock: not this rule
 
 
 def test_reunion_searches_every_archive():
