@@ -719,6 +719,40 @@
     "pxb-242741",
     "wm-fe6943747146"
    ]
+  },
+  {
+   "at": "2026-12-13T21:45:13+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 1
+    },
+    "europeana": {
+     "raw_hits": 23,
+     "searches": 7
+    },
+    "peertube": {
+     "raw_hits": 63,
+     "searches": 6
+    },
+    "pixabay": {
+     "refetched": 11
+    },
+    "prelinger": {
+     "content_excluded": 63,
+     "raw_hits": 147,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 10,
+     "quality_failed": 3,
+     "raw_hits": 68,
+     "searches": 5
+    }
+   },
+   "kind": "library",
+   "run": "49165529675",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
