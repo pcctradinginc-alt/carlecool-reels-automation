@@ -145,6 +145,76 @@
     "nara-24614",
     "pxb-8577"
    ]
+  },
+  {
+   "at": "2026-12-13T12:21:18+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 98,
+     "missing_cache": 9,
+     "raw_hits": 3,
+     "searches": 35
+    },
+    "europeana": {
+     "content_excluded": 3,
+     "missing_cache": 2,
+     "raw_hits": 20,
+     "searches": 1
+    },
+    "nara": {
+     "content_excluded": 1
+    },
+    "openverse": {
+     "download_errors": 3,
+     "raw_hits": 29,
+     "searches": 3
+    },
+    "peertube": {
+     "content_excluded": 2,
+     "download_errors": 4,
+     "raw_hits": 30,
+     "searches": 2
+    },
+    "pixabay": {
+     "content_excluded": 44,
+     "missing_cache": 49,
+     "raw_hits": 2585,
+     "searches": 57
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "missing_cache": 1,
+     "raw_hits": 74,
+     "searches": 1
+    },
+    "wikimedia": {
+     "missing_cache": 1,
+     "raw_hits": 2,
+     "searches": 12
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1025,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 778,
+     "eligible": 1,
+     "reserve_locked": 6,
+     "selected": 0,
+     "with_file": 156
+    },
+    "on_theme": 18,
+    "reachable": 174,
+    "stock": {
+     "candidates": 18,
+     "on_theme": 11
+    }
+   },
+   "run": "49102284969",
+   "theme": "sportsday",
+   "used_ids": []
   }
  ]
 }
