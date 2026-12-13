@@ -5333,6 +5333,34 @@
       "hook_strategy": "music",
       "excerpt": "hook",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T20:47:58+00:00",
+      "kind": "daily",
+      "run_id": 49150842146,
+      "track_id": "2437525050",
+      "video_ids": [
+        "sport-park-rope",
+        "sport-park-bar",
+        "sport-23-01",
+        "pxb-20104",
+        "sport-17-03",
+        "sport-17-02",
+        "sport-17-01",
+        "pxb-45261",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1215711",
+        "pxb-242741",
+        "wm-fe6943747146"
+      ],
+      "sha256": "3a0e24cd4f87fa663221705aa9ca2a8b050b16b1644c28793dc63a1557a4227e",
+      "style": "night",
+      "theme": "stadium",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "motion",
+      "hook_line": "pov: 2 am, one more take",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
