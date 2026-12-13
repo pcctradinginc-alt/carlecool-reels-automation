@@ -105,6 +105,22 @@ async function songStats(env,m){
   const rows=(await env.DB.prepare("SELECT day,platform,track,clicks FROM song_clicks WHERE day>=? ORDER BY day").bind(since).all()).results||[];
   return new Response(JSON.stringify({rows}),{headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
 }
+// Audit, 13 Dec: the decision is reserved in D1 BEFORE the GitHub comment (first writer wins).
+// When the comment then fails, the reservation used to stay and the draft was blocked for good.
+// Now the worker asks GitHub whether the comment exists: yes = done; no = the reservation is
+// released and the same link works again; GitHub unreachable = "Status ungeklärt" as before
+// (never a blind second comment).
+async function settleFailedComment(env,issue,comment,reservedAt,action){
+  let list;
+  try{
+    list=await github(env,"issues/"+issue+"/comments?per_page=100&since="+new Date((reservedAt-120)*1000).toISOString());
+  }catch(_error){return "unknown"}
+  if(!Array.isArray(list))return "unknown";
+  if(list.some(c=>String(c?.body||"").trim()===comment))return "posted";
+  await env.DB.prepare("DELETE FROM used_approvals WHERE issue=? AND created_at=? AND action=?")
+    .bind(Number(issue),reservedAt,action).run();
+  return "released";
+}
 export default {async fetch(request,env){
   const url=new URL(request.url);
   const go=url.pathname.match(goRoute);
@@ -194,11 +210,19 @@ export default {async fetch(request,env){
     }
     // Atomic first-writer-wins. No retry after uncertain GitHub response.
     phase="d1-reserve";
+    const action=(replacing||deleting)?"discard":choice;
     const reserved=await env.DB.prepare("INSERT OR IGNORE INTO used_approvals(issue,run_id,sha256,action,created_at) VALUES(?,?,?,?,?)")
-      .bind(Number(issue),Number(run),sha,(replacing||deleting)?"discard":choice,now).run();
+      .bind(Number(issue),Number(run),sha,action,now).run();
     if(reserved.meta?.changes!==1)return page("Bereits entschieden","<p>Dieser Entwurf wurde bereits bearbeitet.</p>",409);
     phase="github-comment-post";
-    await github(env,"issues/"+issue+"/comments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({body:comment})});
+    try{
+      await github(env,"issues/"+issue+"/comments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({body:comment})});
+    }catch(error){
+      phase="github-comment-settle";
+      const outcome=await settleFailedComment(env,issue,comment,now,action);
+      if(outcome==="released")return page("Nicht übermittelt","<p>GitHub hat die Entscheidung nicht angenommen. Es wurde nichts ausgelöst; der Link ist wieder frei – bitte in ein paar Minuten erneut öffnen.</p>",503);
+      if(outcome!=="posted")throw error;
+    }
     if(replacing)return page("Wird neu gemacht","<p>Der Auftrag wurde an GitHub weitergegeben. Das neue Video kommt in etwa 10–20 Minuten als neue Freigabe-Mail.</p>");
     return page("Entscheidung übermittelt","<p>"+esc(names[choice])+" wurde an GitHub weitergegeben.</p><p>"+
       (deleting?"Ablehnung übermittelt. "+selected.map(code=>esc(reasons[code])).join(" · "):

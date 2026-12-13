@@ -10,6 +10,11 @@ Attribution: a shared bio link only tells WHEN and WHERE people clicked, not whi
 them click. `music_interest()` therefore stays on platform level: clicks per 1,000 views of
 the posts published in the same window. Track-level numbers only exist for /go/<p>/<track>.
 Real song starts are not visible here (that needs the streaming service's own statistics).
+
+Audit, 13 Dec: a failed or missing measurement is NOT zero clicks. Every successful fetch
+(also one with no rows = genuinely no clicks) records `measured_at`; the first one
+`measured_since`. Windows without a fresh measurement report `clicks: None` and a status,
+windows reaching back before the first measurement are marked `partial`.
 """
 from __future__ import annotations
 
@@ -24,13 +29,16 @@ from pathlib import Path
 PATH = Path("data/song-clicks.json")
 PLATFORM = {"tt": "tiktok", "ig": "instagram", "yt": "youtube", "bio": "bio"}
 WINDOW_DAYS = (7, 28)
+STALE_DAYS = 2  # the performance job runs daily; older counts are no current measurement
 
 
-def fetch(base_url: str | None = None, secret: str | None = None, *, session=None, now: int | None = None) -> list[dict]:
+def fetch(base_url: str | None = None, secret: str | None = None, *, session=None,
+          now: int | None = None) -> list[dict] | None:
+    """Worker rows; None = not configured (no measurement). Errors raise (no measurement)."""
     base_url = (base_url if base_url is not None else os.getenv("APPROVAL_BASE_URL", "")).strip().rstrip("/")
     secret = secret if secret is not None else os.getenv("APPROVAL_LINK_SECRET", "")
     if not base_url.startswith("https://") or len(secret) < 32:
-        return []
+        return None
     expiry = str(int(now if now is not None else time.time()) + 600)
     mac = hmac.new(secret.encode(), f"go-stats/{expiry}".encode(), hashlib.sha256).hexdigest()
     if session is None:
@@ -40,15 +48,21 @@ def fetch(base_url: str | None = None, secret: str | None = None, *, session=Non
     return [row for row in (r.json().get("rows") or []) if isinstance(row, dict)]
 
 
-def merge(data: dict, rows: list[dict]) -> dict:
-    """data["days"][day][platform][track or "all"] = clicks (the worker's totals overwrite)."""
+def merge(data: dict, rows: list[dict], measured_at: str | None = None) -> dict:
+    """data["days"][day][platform][track or "all"] = clicks (the worker's totals overwrite).
+    `measured_at` (UTC ISO) marks a successful fetch, also one without rows."""
     days = dict(data.get("days") or {})
     for row in rows:
         day, platform = str(row.get("day") or ""), PLATFORM.get(str(row.get("platform") or ""))
         if len(day) != 10 or platform is None:
             continue
         days.setdefault(day, {}).setdefault(platform, {})[str(row.get("track") or "") or "all"] = int(row.get("clicks") or 0)
-    return {"version": 1, "days": dict(sorted(days.items()))}
+    out = {"version": 1, "days": dict(sorted(days.items()))}
+    since, last = data.get("measured_since"), data.get("measured_at")
+    if measured_at:
+        since, last = min(filter(None, (since, measured_at))), measured_at
+    out.update({k: v for k, v in (("measured_since", since), ("measured_at", last)) if v})
+    return out
 
 
 def load(path: Path = PATH) -> dict:
@@ -69,28 +83,55 @@ def _views(entry: dict, platform: str) -> float:
     return best
 
 
-def music_interest(clicks: dict, perf: dict, today: datetime | None = None) -> dict:
-    """Per platform and window: clicks, views of the posts published in it, clicks per 1,000 views."""
+def measurement(clicks: dict, today: datetime | None = None, failed: str | None = None) -> str:
+    """ok | failed | stale | missing — only "ok" numbers are measurements."""
     today = today or datetime.now(timezone.utc)
-    out = {}
+    last = str(clicks.get("measured_at") or "")
+    if failed:
+        return "failed"
+    if not last:
+        return "missing"
+    try:
+        age = today - datetime.fromisoformat(last)
+    except ValueError:
+        return "missing"
+    return "ok" if age <= timedelta(days=STALE_DAYS) else "stale"
+
+
+def music_interest(clicks: dict, perf: dict, today: datetime | None = None, failed: str | None = None) -> dict:
+    """Per platform and window: clicks, views of the posts published in it, clicks per 1,000 views.
+    Without a current measurement the clicks are None (unknown), never 0."""
+    today = today or datetime.now(timezone.utc)
+    status = measurement(clicks, today, failed)
+    since = str(clicks.get("measured_since") or "")[:10]
+    out = {"status": status}
     for platform in ("tiktok", "instagram"):
         for days in WINDOW_DAYS:
             start = (today - timedelta(days=days)).date().isoformat()
+            if status != "ok":
+                out.setdefault(platform, {})[f"{days}d"] = {"clicks": None, "views": None,
+                                                            "per_1000_views": None, "status": status}
+                continue
+            partial = start < since
             n = sum(sum(v.values()) for d, p in (clicks.get("days") or {}).items() if d >= start
                     for k, v in p.items() if k == platform)
             views = sum(_views(e, platform) for e in (perf.get("posts") or {}).values()
                         if str(e.get("at") or "")[:10] >= start)
             out.setdefault(platform, {})[f"{days}d"] = {
-                "clicks": n, "views": int(views),
-                "per_1000_views": round(1000 * n / views, 2) if views >= 200 else None}
+                "clicks": n, "views": int(views), "status": "partial" if partial else "ok",
+                # a window reaching back before the first measurement has no fair rate
+                "per_1000_views": round(1000 * n / views, 2) if views >= 200 and not partial else None}
     return out
 
 
 def summary(interest: dict) -> str:
+    status = (interest or {}).get("status", "missing")
+    if status != "ok":
+        return {"failed": "Song-Klicks: Messung fehlgeschlagen (Worker nicht erreichbar) — keine Zahl, nicht 0",
+                "stale": "Song-Klicks: keine aktuelle Messung (letzter Abruf älter als 2 Tage)",
+                }.get(status, "Song-Klicks: nicht gemessen (Worker / APPROVAL_LINK_SECRET fehlt)")
     tt = (interest or {}).get("tiktok", {}).get("7d") or {}
     ig = (interest or {}).get("instagram", {}).get("7d") or {}
-    if not tt.get("clicks") and not ig.get("clicks"):
-        return "Song-Klicks: noch keine (Bio-Link auf /go/tt bzw. /go/ig setzen)"
     def fmt(name, x):
         rate = f", {x['per_1000_views']}/1.000 Views" if x.get("per_1000_views") is not None else ""
         return f"{name} {x.get('clicks', 0)}{rate}"

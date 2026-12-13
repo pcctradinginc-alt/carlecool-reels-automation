@@ -1296,29 +1296,16 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "trend_mode": trend_decision.get("mode"), "trend_bucket": trend_decision.get("bucket"),
         "trend_id": (trend_decision.get("chosen") or {}).get("id") if trend_decision.get("mode") == "active" else None,
         "trend_idea": (next((c for c in trend_decision.get("considered") or [] if not c["veto"]), None) or {}).get("id"),
-        "pipeline": "classic" if classic_pipeline() else "cinematic", "library_clips": len(library_ids),
-        "coherence": details.get("coherence"),
-        "critic": {k: details.get("critic", {}).get(k) for k in ("score", "technical", "aesthetic", "re_edited")},
-        "storyboard": details.get("variant_rank"), "loop_sealed": bool(details.get("loop_sealed")),
-        "plan": _rendered_plan(details),
-        "payoff": details.get("payoff"),
+        "pipeline": "classic" if classic_pipeline() else "cinematic",
+        **edit_facts(details, selected, library_ids),
         "length_s": round(reel_length, 2), "length_bucket": performance.bucket(reel_length),
-        "scenes": details.get("scenes"), "bpm": features.bpm,
-        "roles": sorted(r for r, n in (details.get("signature_shots") or {}).items() if n),
-        "opening_clip": (selected[details["opening_clip"]].id if details.get("opening_clip") is not None else None),
+        "bpm": features.bpm,
         "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "openverse", "nara", "dvids", "peertube", "europeana", "jfklibrary")),
         "question": bool(caption_copy["question"]), "hashtags": caption_copy["hashtags"],
-        # hook facts for the learning system (25 Nov)
-        "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",
         "theme": theme,
         "theme_roof": roof_theme,  # owner, 11 Dec: theme = the world of this Reel, roof = rotation theme
         "goodvibes_turn": goodvibes,  # owner, 11 Dec: warm turn on the climax
         "hook_at": round(float(getattr(features, "hook_at", 0.0) or 0.0), 2),
-        "first_shot_s": details.get("first_shot_s"),
-        # 27 Nov: reach effects (moving camera, opening push, flash cuts) — compare views before/after
-        "reach_fx": bool(details.get("moving_shots")),
-        "opening_source": (selected[details["opening_clip"]].source if details.get("opening_clip") is not None else None),
-        "opening_motif": (selected[details["opening_clip"]].query if details.get("opening_clip") is not None else None),
     }
     if scene.get("editorial_reference"):
         reel_facts["editorial_reference"] = scene["editorial_reference"]
@@ -1382,8 +1369,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         first = details["edit_plan"][0]
         openings = {(first["source_index"], first["duration"])}
         for path, strategy, variant_details, variant_quality in hook_variants:
-            opening = variant_details.get("opening_clip")
-            opening_id = selected[opening].id if opening is not None else None
             first = variant_details["edit_plan"][0]
             signature_key = first["source_index"], first["duration"]
             if signature_key in openings:
@@ -1398,17 +1383,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             variant["creative_plan"]["storyboard"] = variant_details.get("slot_functions") or []
             if "sport_references" in facts:
                 variant["reel_facts"]["sport_references"] = sport_edit.reference_report(variant_details, sport_session)
-            variant["reel_facts"].update(
-                hook_strategy=strategy, opening_clip=opening_id,
-                opening_source=selected[opening].source if opening is not None else None,
-                opening_motif=selected[opening].query if opening is not None else None,
-                first_shot_s=variant_details.get("first_shot_s"),
-                loop_sealed=bool(variant_details.get("loop_sealed")),
-                coherence=variant_details.get("coherence"), scenes=variant_details.get("scenes"),
-                payoff=variant_details.get("payoff"),
-                human_moment=(variant_details.get("payoff") or {}).get("moment"),
-                critic={key: variant_details["critic"].get(key)
-                        for key in ("score", "technical", "aesthetic", "re_edited")})
+            variant["reel_facts"].update(edit_facts(variant_details, selected, library_ids),
+                                         hook_strategy=strategy)
+            if "human_moment" in facts:
+                variant["reel_facts"]["human_moment"] = (variant_details.get("payoff") or {}).get("moment")
             used = set(variant_details.get("used_sources") or range(len(selected)))
             for index, source in enumerate(variant["footage_sources"]):
                 source["used"] = index in used
@@ -1419,7 +1397,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if pair is not None:
         metadata["reel_facts"]["trend_variant"] = "A"
         metadata["reel_facts"]["trend_pair"] = pair["trend"]["id"]
-        write_trend_variant(metadata, pair, selected)
+        write_trend_variant(metadata, pair, selected, library_ids,
+                            sport_report=(lambda d: sport_edit.reference_report(d, sport_session))
+                            if "sport_references" in metadata["reel_facts"] else None)
     (output_dir / "reel_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     if details.get("opening_clip") is not None:
         print(f"Opening clip (strongest): {selected[details['opening_clip']].id}"
@@ -1481,7 +1461,32 @@ def prefer_clips() -> set[str]:
     return {c.strip() for c in os.getenv("CARLECOOL_PREFER_CLIPS", "").split(",") if c.strip()}
 
 
-def write_trend_variant(metadata_a: dict, pair: dict, selected: list) -> Path:
+def edit_facts(details: dict, selected: list, library_ids=frozenset()) -> dict:
+    """Facts that depend on ONE rendered edit (audit, 13 Dec: variant B and the hook
+    variants copied A's opening clip, roles and storyboard; performance was then booked on
+    the wrong edit). Every variant computes these from its own `details`."""
+    opening = details.get("opening_clip")
+    first = selected[opening] if opening is not None and 0 <= opening < len(selected) else None
+    used = [i for i in (details.get("used_sources") or ()) if 0 <= i < len(selected)]
+    return {
+        "coherence": details.get("coherence"),
+        "critic": {k: (details.get("critic") or {}).get(k) for k in ("score", "technical", "aesthetic", "re_edited")},
+        "storyboard": details.get("variant_rank"), "loop_sealed": bool(details.get("loop_sealed")),
+        "plan": _rendered_plan(details), "payoff": details.get("payoff"), "scenes": details.get("scenes"),
+        "roles": sorted(r for r, n in (details.get("signature_shots") or {}).items() if n),
+        "opening_clip": getattr(first, "id", None),
+        "opening_source": getattr(first, "source", None),
+        "opening_motif": getattr(first, "query", None),
+        "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",
+        "first_shot_s": details.get("first_shot_s"), "reach_fx": bool(details.get("moving_shots")),
+        # audit, 13 Dec: library clips IN the rendered edit (no longer the pre-edit selection)
+        "library_clips": sum(1 for i in used if getattr(selected[i], "id", None) in library_ids),
+        "library_clips_selected": len(library_ids),
+    }
+
+
+def write_trend_variant(metadata_a: dict, pair: dict, selected: list, library_ids=frozenset(),
+                        sport_report=None) -> Path:
     """reel_metadata.json of variant B next to its MP4 (review.py delivers it as its own
     review issue + mail)."""
     import copy
@@ -1497,17 +1502,18 @@ def write_trend_variant(metadata_a: dict, pair: dict, selected: list) -> Path:
     for i, src in enumerate(meta.get("footage_sources") or []):
         src["used"] = i in used
     facts = meta["reel_facts"]
+    had_moment = "human_moment" in facts
+    for key in ("sport_references", "human_moment", "kindness_payoff"):
+        facts.pop(key, None)  # A's analysis of A's edit; recomputed below where possible
+    facts.update(edit_facts(details, selected, library_ids))
     facts.update({
         "trend_mode": "pair", "trend_variant": "B", "trend_id": trend["id"], "trend_pair": trend["id"],
         "trend_bucket": "trend", "trend_score": trend["score"],
-        "text_hook": bool(details.get("hook_text")), "hook_line": details.get("hook_text") or "",
-        "scenes": details.get("scenes"), "coherence": details.get("coherence"),
-        "critic": {k: (details.get("critic") or {}).get(k) for k in ("score", "technical", "aesthetic", "re_edited")},
-        "storyboard": details.get("variant_rank"), "first_shot_s": details.get("first_shot_s"),
-        "plan": _rendered_plan(details),
-        # audit, 13 Dec: B's own climax, not A's copied one
-        "payoff": details.get("payoff"),
     })
+    if had_moment:
+        facts["human_moment"] = (details.get("payoff") or {}).get("moment")
+    if sport_report is not None:
+        facts["sport_references"] = sport_report(details)
     meta["final_quality"] = pair["quality"]
     meta["creative_plan"] = dict(meta.get("creative_plan") or {}, trend_variant={
         "id": trend["id"], "name": trend["name"], "score": trend["score"],

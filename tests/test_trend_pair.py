@@ -133,6 +133,27 @@ def test_variant_b_metadata_is_its_own_reel(tmp_path):
     assert meta_a["reel_facts"]["trend_id"] is None          # A is not touched
 
 
+def test_variant_b_never_keeps_a_s_edit_facts(tmp_path):
+    # audit, 13 Dec: B copied A's opening clip, roles and library count
+    from types import SimpleNamespace
+    from carlecool.main import write_trend_variant
+    out = tmp_path / "variant_b" / "b.mp4"
+    out.parent.mkdir()
+    out.write_bytes(b"video-b")
+    clips = [SimpleNamespace(id="x", source="coverr", query="horse"),
+             SimpleNamespace(id="y", source="library", query="race car")]
+    meta_a = {"sha256": "a" * 64, "footage_sources": [{"id": "x"}, {"id": "y"}], "creative_plan": {},
+              "reel_facts": {"opening_clip": "x", "opening_source": "coverr", "opening_motif": "horse",
+                             "roles": ["woman"], "library_clips": 2, "reach_fx": True, "human_moment": "gesture"}}
+    pair = {"trend": {"id": "t", "name": "T", "score": 60.0},
+            "details": {"opening_clip": 1, "used_sources": [1], "signature_shots": {}, "payoff": {"moment": None}},
+            "output": out, "quality": {"errors": []}}
+    b = json.loads(write_trend_variant(meta_a, pair, clips, {"y"}).read_text(encoding="utf-8"))["reel_facts"]
+    assert (b["opening_clip"], b["opening_source"], b["opening_motif"]) == ("y", "library", "race car")
+    assert b["roles"] == [] and b["reach_fx"] is False and b["human_moment"] is None
+    assert b["library_clips"] == 1 and b["library_clips_selected"] == 1
+
+
 def test_trend_variant_renders_denser_with_text(tmp_path, monkeypatch):
     """Variant B through the real renderer (cinematic): denser cuts, extra grain, text line."""
     import subprocess
