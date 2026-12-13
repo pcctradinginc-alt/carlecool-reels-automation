@@ -147,8 +147,9 @@ def scores(data: dict | None = None) -> tuple[dict[str, int], dict[str, int]]:
         from .replaced import motif_scores as _replaced_motifs
         for m, v in _replaced_motifs().items():
             motifs[m] = motifs.get(m, 0) + v
-    except Exception:
-        pass
+    except Exception as exc:
+        from .health import note
+        note("learning", "replaced-scene verdicts not read", "warn", exc)
     return clips, motifs
 
 

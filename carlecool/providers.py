@@ -128,12 +128,14 @@ def main() -> int:
             remote = json.loads(_contents_bytes(item).decode("utf-8"))
             PATH.write_text(json.dumps(merge(remote, load()), indent=1) + "\n", encoding="utf-8")
         except Exception as exc:  # 404 / network: commit this run's file as it is
-            print("ERROR: provider usage cannot safely merge:", type(exc).__name__)
+            from .health import note
+            note("providers", "usage cannot safely merge", "error", exc)
             return 1
         commit_json(PATH, "providers: record Coverr usage of this run [skip ci]", merge_remote=merge)
         print("Provider usage recorded")
     except Exception as exc:  # never fail the run for bookkeeping
-        print("ERROR: provider usage not stored:", type(exc).__name__)
+        from .health import note
+        note("providers", "usage not stored", "error", exc)
         return 1
     return 0
 

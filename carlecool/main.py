@@ -186,8 +186,9 @@ def analyse_shots(selected, paths: list, output_dir: Path, ref_world: str | None
                 pen = trait_penalty(dna)
                 if pen and dna.get("quality") is not None:
                     dna = {**dna, "quality": round(float(dna["quality"]) - pen, 4)}
-            except Exception:
-                pass
+            except Exception as exc:
+                from .health import note
+                note("learning", "replaced-clip trait penalty not applied", "warn", exc)
             # Retain documentary reunion windows instead of re-trimming them.
             cut = path if (selected[i].source == "dvids" or selected[i].homecoming) else shot_analysis.cut_to_window(Path(path), dna, output_dir / f"window_{i:02d}.mp4")
             if Path(cut) != Path(path):
@@ -1763,4 +1764,6 @@ if __name__ == "__main__":
         import traceback
         traceback.print_exc()
         print(f"PIPELINE FAILED (fail closed): {type(exc).__name__}: {exc}", file=sys.stderr)
+        from .health import note
+        note("render", f"no Reel: {type(exc).__name__}: {str(exc)[:200]}", "error")
         sys.exit(1)

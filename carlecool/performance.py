@@ -522,7 +522,6 @@ def commit_json(path: Path, message: str, *, request=None, retries: int = 4, mer
     import requests
     if request is None:
         from .review import github_request as request
-    original = path.read_text(encoding="utf-8")
     # owner analysis, 13 Dec: modules pass absolute paths (funnel, search rotation, replaced
     # clips) — the contents API needs the path inside the repository (422 "contents//home/…")
     root = Path(__file__).resolve().parent.parent
@@ -530,9 +529,12 @@ def commit_json(path: Path, message: str, *, request=None, retries: int = 4, mer
     if target.is_absolute():
         try:
             target = target.resolve().relative_to(root)
-        except ValueError:
-            target = Path(target.as_posix().lstrip("/"))
+        except ValueError:  # audit, 13 Dec: never invent a repository path for a foreign file
+            raise ValueError(f"{path} is outside the repository; not stored") from None
     rel = target.as_posix()
+    if rel.startswith("../") or "/../" in rel:
+        raise ValueError(f"{rel} leaves the repository; not stored")
+    original = path.read_text(encoding="utf-8")
     for attempt in range(retries):
         desired = original
         sha = None

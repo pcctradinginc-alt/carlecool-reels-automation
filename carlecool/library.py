@@ -489,10 +489,12 @@ def main() -> int:
             if replaced.backfill():
                 commit_json(replaced.PATH, "replaced: fingerprints of replaced clips [skip ci]")
         except Exception as exc:
-            print("Replaced clips: backfill skipped:", type(exc).__name__, str(exc)[:200])
+            from .health import note
+            note("library", "replaced-clip fingerprints not stored", "warn", exc)
         print(f"Library recorded: {len(load().get('clips', {}))} clips catalogued")
     except Exception as exc:  # never fail the run for bookkeeping
-        print("ERROR: library not stored:", type(exc).__name__)
+        from .health import note
+        note("library", "catalogue not stored", "error", exc)
         return 1
     return 0
 

@@ -156,6 +156,9 @@ def describe_error(exc: Exception) -> str:
     if status is None and "429" in str(exc) and "Coverr" in str(exc):
         status = 429
     if status in (403, 429) and ("coverr" in url or "Coverr" in str(exc)):
+        if COVERR_BLOCK["status"] is None:
+            from .health import note
+            note("coverr", f"hourly limit reached (HTTP {status}); fewer stock clips this run")
         COVERR_BLOCK["status"] = status
     return f"{type(exc).__name__}{f' {status}' if status else ''}"
 
