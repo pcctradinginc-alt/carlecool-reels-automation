@@ -391,7 +391,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     if hook_strategy == "music" and len(intervals) > 2:
         from .reach import music_entry_cut
         intervals = music_entry_cut(intervals, getattr(features, "kicks", ()) or (),
-                                    getattr(features, "downbeats", ()) or ())
+                                    getattr(features, "downbeats", ()) or (),
+                                    max_len=float(cut_rules["max"]) if cut_rules else None)
     # Emotional storytelling (owner, 30 Nov): the payoff slot on the hook / drop, held
     payoff_slot = None
     payoff_info: dict = {}
@@ -627,7 +628,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             from .reach import music_entry_cut
             durations = music_entry_cut(
                 [shot.duration for shot in base_board], getattr(features, "kicks", ()) or (),
-                getattr(features, "downbeats", ()) or ())
+                getattr(features, "downbeats", ()) or (),
+                max_len=float(cut_rules["max"]) if cut_rules else None)
         else:
             durations = [first.duration, second.duration]
         first_duration = round(durations[0] * FPS) / FPS

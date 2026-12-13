@@ -218,3 +218,11 @@ def test_the_payoff_hold_never_exceeds_the_directors_maximum():
     assert max(out[1:-1]) <= 5.0 and out[i] == 3.5
     out, i = storytelling.hold_payoff([2.0, 2.0, 2.5, 3.0, 2.0], 1, hold=4.5, cap=5.0)
     assert out[i] == 4.5
+
+
+def test_the_music_entry_cut_keeps_shot_two_within_the_directors_maximum():
+    from carlecool.reach import music_entry_cut
+    out = music_entry_cut([3.0, 3.5, 3.0, 3.0], kicks=[0.9, 1.6], downbeats=[], max_len=5.0)
+    assert out[1] <= 5.0 and abs(sum(out) - 12.5) < 1e-6
+    assert music_entry_cut([3.0, 3.5, 3.0], kicks=[0.9], downbeats=[], max_len=5.0) == [3.0, 3.5, 3.0]
+    assert music_entry_cut([3.0, 3.5, 3.0], kicks=[0.9], downbeats=[])[0] < 1.0  # no director: unchanged rule

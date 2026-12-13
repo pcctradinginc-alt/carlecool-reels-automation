@@ -65,16 +65,25 @@ def hook_test(previews: list[dict], run_key: str, strategies=None) -> str:
     return tied[int.from_bytes(hashlib.sha256(f"{run_key}|hooktest".encode()).digest()[:2], "big") % len(tied)]
 
 
-def music_entry_cut(intervals: list[float], kicks, downbeats, lo: float = 0.8, hi: float = 2.2) -> list[float]:
-    """First cut on the first musical accent in [lo, hi] s; the second cut stays where it was."""
+def music_entry_cut(intervals: list[float], kicks, downbeats, lo: float = 0.8, hi: float = 2.2,
+                    max_len: float | None = None) -> list[float]:
+    """First cut on the first musical accent in [lo, hi] s; the second cut stays where it was.
+
+    `max_len` (the director's maximum shot length): the earliest accent that keeps shot 2
+    within it (real-pool run 13 Dec: Woodkid's shot 2 grew to 7 s against a 5 s maximum)."""
     accents = sorted(float(t) for t in list(kicks) + list(downbeats) if lo <= float(t) <= hi)
     if not accents or len(intervals) < 3:
         return list(intervals)
-    t = accents[0] - 1 / 24  # one frame early, like every cut
     second = intervals[0] + intervals[1]
     out = list(intervals)
-    if t < second - 0.6:
+    for accent in accents:
+        t = accent - 1 / 24  # one frame early, like every cut
+        if t >= second - 0.6:
+            break
+        if max_len is not None and second - t > max_len + 1e-6:
+            continue
         out[0], out[1] = round(t, 4), round(second - t, 4)
+        break
     return out
 
 
