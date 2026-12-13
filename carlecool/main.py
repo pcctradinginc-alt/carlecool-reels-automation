@@ -284,7 +284,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         perf_model = {}  # observational results must not automatically drive production
     length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model)
     print(f"Reel length: {length_choice['bucket']} (target {length_choice['target']:.0f}s; {length_choice['reason']})")
-    excerpt_choice = performance.choose_excerpt(track.id, previews, edition) if fixed_start is None \
+    from .verdicts import avoid_excerpt
+    excerpt_choice = performance.choose_excerpt(track.id, previews, edition, avoid_excerpt(track.id)) if fixed_start is None \
         else {"excerpt": "start", "reason": "profile: beginning"}
     print(f"Song part: {excerpt_choice['excerpt']} ({excerpt_choice['reason']})")
     features = analyze_audio(str(audio), length_choice["target"], track.genre, fixed_start=fixed_start,
@@ -484,6 +485,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     print(f"Video search phrases ({len(keywords)}): {keywords}")
     from . import search_rotation
     funnel.META["theme"] = theme
+    from . import decisions as _decisions
+    _decisions.set_theme(theme)  # scene marks of the reject form count only in their theme
     search_rotation.THEME_KEY = f"{themes.key_for(style_name, style_variant)}/{theme}" if theme else ""
     if config.coverr_key:
         apply_coverr_plan()

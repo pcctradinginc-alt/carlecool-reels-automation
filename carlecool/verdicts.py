@@ -18,22 +18,42 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import sys
 
 PATH = Path("data/owner-verdicts.json")
 VERDICTS = ("worse_than_previous",)
 REASONS = {"sync": "picture_and_sound", "footage": "footage_or_theme", "coherence": "coherence",
            "theme": "off_theme", "opening": "opening", "emotion": "emotion", "reference": "reference",
-           "repetition": "repetition", "fast": "too_fast", "slow": "too_slow"}
+           "repetition": "repetition", "fast": "too_fast", "slow": "too_slow",
+           "songpart": "song_part"}  # audit, 13 Dec: the song part did not fit
+SCENES = re.compile(r"^scenes=([0-9]{1,2}(?:,[0-9]{1,2}){0,9})$")
+
+
+def parse_scenes(command: str) -> list[int]:
+    """Scene marks of the reject form ("… scenes=2,5"): footage_sources indexes."""
+    last = command.split(" ")[-1]
+    m = SCENES.match(last)
+    return sorted({int(n) for n in m.group(1).split(",")}) if m else []
 
 
 def parse_rejection(command: str) -> list[str]:
     parts = command.split(" ")
+    if len(parts) > 1 and SCENES.match(parts[-1]):
+        parts = parts[:-1]  # optional scene marks (parse_scenes)
     codes = parts[1:]
     if (parts[0] != "/reject" or any(c not in REASONS for c in codes)
             or {"fast", "slow"}.issubset(codes) or len(codes) > len(REASONS)):
         raise ValueError("Invalid rejection")
     return list(dict.fromkeys(REASONS[c] for c in codes))
+
+
+def avoid_excerpt(track_id, rows: list[dict] | None = None) -> str | None:
+    """Song part of the newest "Songstelle passt nicht" verdict on this song (audit, 13 Dec)."""
+    rows = load().get("verdicts", []) if rows is None else rows
+    mine = [r for r in rows if str(r.get("track_id") or "") == str(track_id) and r.get("excerpt")
+            and "song_part" in reason_set(r)]
+    return max(mine, key=lambda r: str(r.get("at") or ""))["excerpt"] if mine else None
 
 
 def reason_set(row: dict) -> set[str]:
@@ -165,8 +185,10 @@ def main(argv: list[str]) -> int:
     else:
         return 2
     reasons = parse_rejection(command)
+    scenes = parse_scenes(command)
     issue = int(argv[2])
-    facts = _issue_payload(issue).get("reel_facts") or {}
+    payload = _issue_payload(issue)
+    facts = payload.get("reel_facts") or {}
     data = add(_load_main(), issue, "worse_than_previous", previous_issue(issue))
     row = next(v for v in data["verdicts"] if v["issue"] == issue)
     if reasons:
@@ -175,6 +197,12 @@ def main(argv: list[str]) -> int:
         row["variant"] = facts["trend_variant"]
     if facts.get("theme"):
         row["theme"] = facts["theme"]
+    if reasons or scenes:  # audit, 13 Dec: which song part and which scenes the verdict is about
+        sources = payload.get("footage_sources") or []
+        row.update(track_id=str(payload.get("track_id") or ""), excerpt=facts.get("excerpt"))
+        if scenes:
+            row.update(scenes=scenes, scene_clips=[str(sources[n]["id"]) for n in scenes
+                                                   if n < len(sources) and sources[n].get("id")])
 
     def merge(remote, local):
         others = [v for v in remote.get("verdicts", []) if v["issue"] != issue]

@@ -444,7 +444,7 @@ def choose_length(track_id: str, previews: list[dict], long_target: float, run_k
             "reason": reason}
 
 
-def choose_excerpt(track_id: str, previews: list[dict], run_key: str) -> dict:
+def choose_excerpt(track_id: str, previews: list[dict], run_key: str, avoid: str | None = None) -> dict:
     """Owner, 28 Nov: try different parts of each song and compare the numbers. Every song
     gets the hook (drop), another strong part and its opening in turn (fair A/B/C per song);
     CARLECOOL_EXCERPT=hook|second|start forces one."""
@@ -456,8 +456,12 @@ def choose_excerpt(track_id: str, previews: list[dict], run_key: str) -> dict:
     counts = {e: used.count(e) for e in EXCERPTS}
     low = min(counts.values())
     tied = [e for e in EXCERPTS if counts[e] == low]
+    if avoid in EXCERPTS:  # owner feedback "Songstelle passt nicht": another part of the same song
+        others = [e for e in EXCERPTS if e != avoid]
+        tied = [e for e in tied if e != avoid] or [min(others, key=lambda e: counts[e])]
     pick = tied[int(_share(f"{run_key}|excerpt") * len(tied)) % len(tied)]
-    return {"excerpt": pick, "reason": f"A/B/C test (this song so far: {counts})"}
+    note = f"; owner feedback: not '{avoid}'" if avoid in EXCERPTS else ""
+    return {"excerpt": pick, "reason": f"A/B/C test (this song so far: {counts}){note}"}
 
 
 def role_priority(default: tuple[str, ...], model: dict | None) -> tuple[str, ...]:

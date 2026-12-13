@@ -224,3 +224,25 @@ test("signed rejection accepts several reasons once, and never accepts arbitrary
     assert.deepEqual(h.posted,["/reject sync coherence theme"]);
   }finally{h.restore();}
 });
+
+// Audit, 13 Dec: optional scene marks on the rejection form.
+test("rejection form lists the used scenes and posts only valid scene marks",async()=>{
+  const h=harness({sources:clips});
+  try{
+    const url=link("discard");
+    const html=await (await worker.fetch(new Request(url),h.env)).text();
+    assert.match(html,/Welche Szenen/);
+    assert.match(html,/name='scene' value='2'/);
+    assert.doesNotMatch(html,/Unused/);
+    assert.match(html,/Songstelle passt nicht/);
+    const send=async params=>{
+      const req=post(url);
+      return worker.fetch(new Request(url,{method:"POST",headers:req.headers,body:await req.text()+params}),h.env);
+    };
+    for(const bad of ["&scene=1","&scene=9","&scene=x","&reason=sync&scene=2%3Brm"])
+      assert.equal((await send(bad)).status,400);
+    assert.deepEqual(h.posted,[]);
+    assert.equal((await send("&reason=sync&reason=theme&scene=3&scene=2&scene=3")).status,200);
+    assert.deepEqual(h.posted,["/reject sync theme scenes=2,3"]);
+  }finally{h.restore();}
+});

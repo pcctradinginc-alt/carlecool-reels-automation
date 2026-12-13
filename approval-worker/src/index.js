@@ -12,14 +12,19 @@ const reasons = {
   repetition: "Zu viele ähnliche oder bekannte Bilder",
   reference: "Zu weit vom Beispielvideo entfernt",
   fast: "Schnitt zu schnell",
-  slow: "Schnitt zu langsam"
+  slow: "Schnitt zu langsam",
+  songpart: "Songstelle passt nicht"
 };
-function rejectionForm(choice) {
+function rejectionForm(choice,clips=[]) {
   const rows=Object.entries(reasons).map(([code,label]) =>
     "<label style='display:block;padding:10px 0'><input type='checkbox' name='reason' value='"+code+"'"+
     (choice==="discard-"+code?" checked":"")+"> "+esc(label)+"</label>").join("");
+  // Audit, 13 Dec: optional scene marks; "Bilder passen nicht zum Thema" then hits only these scenes.
+  const scenes=clips.map((x,i)=>"<label style='display:block;padding:8px 0'><input type='checkbox' name='scene' value='"+x.n+"'> "+
+    esc((i+1)+". "+(x.c.title||x.c.motif||x.c.id))+" <small>"+esc(x.c.provider||"")+"</small></label>").join("");
   return "<fieldset style='margin:16px 0;border:1px solid #ccc;border-radius:12px'>"+
-    "<legend>Warum ablehnen? Mehrfachauswahl möglich</legend>"+rows+"</fieldset>";
+    "<legend>Warum ablehnen? Mehrfachauswahl möglich</legend>"+rows+"</fieldset>"+
+    (scenes?"<fieldset style='margin:16px 0;border:1px solid #ccc;border-radius:12px'><legend>Welche Szenen? (optional)</legend>"+scenes+"</fieldset>":"");
 }
 const route = /^\/review\/([1-9]\d*)\/([1-9]\d*)\/([0-9a-f]{64})\/(instagram|tiktok|both|discard|discard-sync|discard-footage|replace-(?:[0-9]|[1-3][0-9]))\/(\d{10})\/([0-9a-f]{64})$/;
 const headers = {"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store, private","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
@@ -103,7 +108,7 @@ export default {async fetch(request,env){
     const deleting=choice.startsWith("discard");
     const payload="review/"+issue+"/"+run+"/"+sha+"/"+choice+"/"+expiry;
     const confirmation=await confirmationToken(env,payload);
-    const clips=replacing?usedClips(approved):[];
+    const clips=(replacing||deleting)?usedClips(approved):[];
     const clicked=replacing?Number(choice.slice(8)):-1;
     if(replacing&&!clips.some(x=>x.n===clicked))
       return page("Bild nicht gefunden","<p>Dieses Bild gehört nicht (mehr) zu diesem Video.</p>",409);
@@ -115,7 +120,7 @@ export default {async fetch(request,env){
         "Ich habe das Video geprüft und stimme der öffentlichen Veröffentlichung ausdrücklich zu.";
       return page(deleting?"Video ablehnen":"Freigabe bestätigen","<p><strong>"+esc(names[choice])+"</strong></p><p>"+esc(detail)+
         "</p><form action='"+esc(url.pathname)+"' method='POST'><input type='hidden' name='confirmation' value='"+confirmation+"'>"+
-        (deleting?rejectionForm(choice):"")+"<label><input type='checkbox' name='consent' value='yes' required> "+
+        (deleting?rejectionForm(choice,clips):"")+"<label><input type='checkbox' name='consent' value='yes' required> "+
         esc(consent)+"</label><button type='submit'>"+esc(deleting?"Ablehnen und Feedback senden":"Jetzt Veröffentlichung freigeben")+
         "</button></form><p><small>Ein Link-Aufruf allein löst nichts aus.</small></p>");
     }
@@ -138,7 +143,12 @@ export default {async fetch(request,env){
     if(selected.some(code=>!deleting||!Object.hasOwn(reasons,code)) ||
        (selected.includes("fast") && selected.includes("slow")))
       return page("Auswahl prüfen","<p>Bitte zurückgehen und die Gründe prüfen. Nur eine Schnittrichtung auswählen.</p>",400);
+    const sceneSet=new Set(clips.map(x=>x.n));
+    const scenes=[...new Set(form.getAll("scene").map(String))];
+    if(scenes.length&&(!deleting||scenes.length>10||!scenes.every(v=>/^[0-9]{1,2}$/.test(v)&&sceneSet.has(Number(v)))))
+      return page("Auswahl prüfen","<p>Bitte zurückgehen und die Szenen prüfen.</p>",400);
     if(deleting && selected.length)comment="/reject "+selected.join(" ");
+    if(deleting && scenes.length)comment+=" scenes="+scenes.map(Number).sort((a,b)=>a-b).join(",");
     if(replacing){
       const allowed=new Set(clips.map(x=>x.n));
       const chosen=[...new Set(form.getAll("clip").map(String))];
