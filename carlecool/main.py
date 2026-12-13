@@ -216,7 +216,45 @@ def pick_song(tracks, wanted: str) -> str | None:
     return hit.id
 
 
+class ReelRun:
+    """Working state of one Reel, handed from stage to stage (audit, 13 Dec: process() was
+    1,250 lines in one function). Each stage takes what it reads and keeps what later stages
+    read; `run.keep(locals(), …)` skips names a stage left unbound, exactly as before."""
+
+    def __init__(self, **values):
+        self.__dict__.update(values)
+
+    def __contains__(self, name: str) -> bool:
+        return name in self.__dict__
+
+    def take(self, *names: str):
+        values = tuple(self.__dict__[n] for n in names)
+        return values if len(values) > 1 else values[0]
+
+    def keep(self, scope: dict, *names: str) -> None:
+        for n in names:
+            if n in scope:
+                self.__dict__[n] = scope[n]
+
+
 def process(publish: bool, *, track_id: str | None = None, creative_profile: dict | None = None) -> None:
+    run = ReelRun(publish=publish, track_id=track_id, creative_profile=creative_profile)
+    _choose_song(run)
+    _choose_style_and_theme(run)
+    _search_stock(run)
+    _select_stock_and_library(run)
+    _add_archive_footage(run)
+    _prepare_shots(run)
+    _plan_hooks(run)
+    _check_theme_and_coherence(run)
+    _plan_story(run)
+    _render(run)
+    _write_metadata(run)
+
+
+def _choose_song(run: "ReelRun") -> None:
+    """Settings, song, length and song part (one test factor per Reel), audio features."""
+    creative_profile, publish, track_id = run.take("creative_profile", "publish", "track_id")
     from . import video as video_provider
     video_provider.COVERR_REQUESTS = 0
     COVERR_BLOCK = video_provider.COVERR_BLOCK
@@ -321,6 +359,16 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     print(f"Estimated musical features: BPM={features.bpm}, mood={features.mood}, "
           f"energy={features.energy}, analyzer={features.analyzer}, length={reel_length:.2f}s, "
           f"hook at {features.hook_at:.2f}s")
+    run.keep(locals(),
+             "audio", "config", "edition", "excerpt_choice", "experiment", "experiment_overrides", "features",
+             "hook_batch", "length_choice", "output_dir", "perf_model", "perf_report", "previews", "profile",
+             "reel_length", "state", "test_hooks", "track", "winner")
+
+
+def _choose_style_and_theme(run: "ReelRun") -> None:
+    """Clip memory, cover palette, director, theme, scene and search phrases."""
+    (edition, features, output_dir, previews, profile, state, track) = run.take(
+        "edition", "features", "output_dir", "previews", "profile", "state", "track")
     recent = recent_video_ids(previews)
     # Owner, 6 Dec: clips of the last CLIP_LOCK_DAYS days are locked (every source); thin
     # material falls back to the clip used longest ago, never to yesterday's.
@@ -417,7 +465,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     else:
         themes.use_world(style_name, style_variant, None, None)
     from . import stylegate as _people_gate  # owner, 9 Dec: sports themes allow men as main subject
-    from . import theme_gate as _theme_gate  # audit, 13 Dec: theme membership is mandatory per clip
     _people_gate.PEOPLE_ALL = (themes.get(style_name, style_variant, theme) or {}).get("people") == "all"
     from . import critic as _critic_world  # owner, 10 Dec: storyboard calibration per world
     _critic_world.WORLD = "night" if style_variant == "night" or style_name == "night" else (style_name or "")
@@ -429,7 +476,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # the most moving stretch of every clip, a moving opener) — see render.action_mode.
     wild = features.energy >= 0.6 and (features.bpm >= 115 or getattr(features, "percussive", 0.0) >= 0.35)
     sporty = _people_gate.PEOPLE_ALL or theme in ("skate", "surf") or bool(themes.focus())
-    from . import sport_edit
     required_session = (os.getenv("CARLECOOL_SPORT_SESSION") or None) if sporty else None
     if sporty and wild and not os.getenv("CARLECOOL_ACTION"):
         os.environ["CARLECOOL_ACTION"] = "on"
@@ -496,6 +542,24 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if kindness:
         keywords = list(dict.fromkeys([*human_moments.kindness_queries(edition), *keywords]))[:len(keywords)]
     print(f"Video search phrases ({len(keywords)}): {keywords}")
+    run.keep(locals(),
+             "cover", "cover_choice", "director_config", "goodvibes", "keep", "keywords", "kindness", "locked",
+             "recent", "ref_world", "required_session", "roof_theme", "scene", "scene_prompts", "song_motif",
+             "sporty", "style_decision", "style_name", "style_variant", "style_words", "theme", "theme_fit",
+             "trend_signals", "used_at", "wild", "world_reel")
+
+
+def _search_stock(run: "ReelRun") -> None:
+    """Stock search (Coverr, Pixabay) and ranking against the cover / style."""
+    from . import stylegate as _people_gate
+    from . import directors
+    from . import sport_edit
+    from . import style as style_pkg
+    from . import themes
+    (config, cover, edition, features, keep, keywords, locked, output_dir, previews, recent, ref_world,
+     sporty, style_name, style_variant, style_words, theme, used_at) = run.take(
+        "config", "cover", "edition", "features", "keep", "keywords", "locked", "output_dir", "previews",
+        "recent", "ref_world", "sporty", "style_name", "style_variant", "style_words", "theme", "used_at")
     from . import search_rotation
     funnel.META["theme"] = theme
     from . import decisions as _decisions
@@ -537,8 +601,21 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                       + oldest_first([v for v in candidates if v.id in long_memory], used_at))
     if prerank:
         print(f"Pre-download ranking kept {len(prerank)} of the candidate clips")
+    run.keep(locals(), "candidates", "focus_family", "long_memory", "prerank", "style_fit")
+
+
+def _select_stock_and_library(run: "ReelRun") -> None:
+    """Library clips first, then stock clips under the theme gate and source balance."""
+    from . import stylegate as _people_gate
+    from . import theme_gate as _theme_gate
+    from . import directors
+    from . import style as style_pkg
+    (candidates, config, features, keep, locked, long_memory, output_dir, previews, profile, recent,
+     reel_length, sporty, style_name, theme, used_at, world_reel) = run.take(
+        "candidates", "config", "features", "keep", "locked", "long_memory", "output_dir", "previews",
+        "profile", "recent", "reel_length", "sporty", "style_name", "theme", "used_at", "world_reel")
     from .render import is_portrait
-    from .video import MIN_PORTRAIT_CLIPS, allow_landscape, landscape_equal
+    from .video import allow_landscape, landscape_equal
     selected = []
     paths = []
     # Within a Reel: one clip per shot. Count the shots first and fetch enough clips
@@ -688,6 +765,26 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         except Exception as exc:
             from .video import describe_error
             print(f"Clip unavailable (skipped): {video.id}: {describe_error(exc)}")
+    run.keep(locals(),
+             "accept", "footage_library", "landscape_reserve", "library_ids", "paths", "planned_shots", "selected",
+             "stock_limit", "unique")
+
+
+def _add_archive_footage(run: "ReelRun") -> None:
+    """Archives (Prelinger, Commons, Europeana, NARA, DVIDS …), portrait fill-up, licence checks."""
+    from .video import MIN_PORTRAIT_CLIPS
+    from . import stylegate as _people_gate
+    from . import directors
+    from . import human_moments
+    from . import search_rotation
+    from . import style as style_pkg
+    from . import themes
+    (accept, edition, kindness, landscape_reserve, locked, output_dir, paths, planned_shots, previews,
+     recent, scene, scene_prompts, selected, sporty, stock_limit, style_decision, style_name, style_variant,
+     theme, unique) = run.take(
+        "accept", "edition", "kindness", "landscape_reserve", "locked", "output_dir", "paths", "planned_shots",
+        "previews", "recent", "scene", "scene_prompts", "selected", "sporty", "stock_limit", "style_decision",
+        "style_name", "style_variant", "theme", "unique")
     # Free archival footage: public-domain Prelinger home movies (analog Americana) for
     # both worlds; NASA only when a Rubin cover clearly shows space. Never a bookend.
     archival = []
@@ -910,6 +1007,24 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     search_rotation.save()
     print(f"Footage: {portrait_count} portrait + {len(paths) - portrait_count - len(archival)} landscape fill-in"
           f" + {len(archival)} archival clips")
+    run.keep(locals(), "archival", "info_dv", "people_queries", "portrait_paths")
+
+
+def _prepare_shots(run: "ReelRun") -> None:
+    """Cover matching, signature shots, quality minimum and shot DNA of every clip."""
+    from .video import coverr_blocked
+    from . import directors
+    from . import library
+    from . import performance
+    from . import style as style_pkg
+    from . import themes
+    (config, cover, cover_choice, edition, footage_library, library_ids, locked, output_dir, paths,
+     perf_model, planned_shots, portrait_paths, prerank, previews, profile, recent, reel_length, ref_world,
+     scene, selected, style_decision, style_fit, style_name, style_variant, theme, track, unique) = run.take(
+        "config", "cover", "cover_choice", "edition", "footage_library", "library_ids", "locked", "output_dir",
+        "paths", "perf_model", "planned_shots", "portrait_paths", "prerank", "previews", "profile", "recent",
+        "reel_length", "ref_world", "scene", "selected", "style_decision", "style_fit", "style_name",
+        "style_variant", "theme", "track", "unique")
     ai_facts: list = []  # AI footage removed 13 Dec (owner: no AI clips)
     if not paths:
         raise RuntimeError("No usable footage available")
@@ -1045,6 +1160,23 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     from .naming import artist_name
     from .titlecard import enabled as title_card_enabled
     title_card = (artist_name(), track.title) if title_card_enabled() else None
+    run.keep(locals(),
+             "ai_facts", "cover_matching", "fit_email", "no_bookend", "opening_fit", "opening_pool", "paths",
+             "selected", "shot_dna", "signature_info", "signature_slots", "title_card")
+
+
+def _plan_hooks(run: "ReelRun") -> None:
+    """Output path, text hook, hook strategy, trend decision and the Creative Plan."""
+    from . import directors
+    from . import experiments
+    from . import performance
+    from . import themes
+    (edition, experiment, experiment_overrides, features, focus_family, hook_batch, keywords, length_choice,
+     output_dir, perf_model, previews, reel_length, signature_slots, sporty, style_decision, style_name,
+     style_variant, test_hooks, theme, theme_fit, track, winner) = run.take(
+        "edition", "experiment", "experiment_overrides", "features", "focus_family", "hook_batch", "keywords",
+        "length_choice", "output_dir", "perf_model", "previews", "reel_length", "signature_slots", "sporty",
+        "style_decision", "style_name", "style_variant", "test_hooks", "theme", "theme_fit", "track", "winner")
     out = output_dir / f"carlecool_{track.id}.mp4"
     from . import hooktext
     hook_lines = themes.lines(style_name, style_variant, theme) if theme else None
@@ -1104,6 +1236,20 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                music_fit=theme_fit, length_reason=str(length_choice.get("reason")))
     creative_plan.trend = trend_decision
     print(creative_plan.summary())
+    run.keep(locals(), "creative_plan", "hook_line", "hook_strategy", "out", "trend_decision")
+
+
+def _check_theme_and_coherence(run: "ReelRun") -> None:
+    """Theme gate, scene check, sports session and coherence: which clips stay out."""
+    from . import stylegate as _people_gate
+    from . import theme_gate as _theme_gate
+    from . import directors
+    from . import sport_edit
+    from . import themes
+    (archival, paths, people_queries, planned_shots, reel_length, required_session, scene, scene_prompts,
+     selected, shot_dna, signature_slots, sporty) = run.take(
+        "archival", "paths", "people_queries", "planned_shots", "reel_length", "required_session", "scene",
+        "scene_prompts", "selected", "shot_dna", "signature_slots", "sporty")
     sport_session = None
     left_out: set[int] = set()
     if not classic_pipeline() and any(shot_dna):
@@ -1191,6 +1337,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     elif left_out:
         check_quality([path for i, path in enumerate(paths) if i not in left_out],
                       planned_shots, signature_slots, length=reel_length)
+    run.keep(locals(), "left_out", "signature_slots", "sport_session")
+
+
+def _plan_story(run: "ReelRun") -> None:
+    """Storytelling: emotion scores, human moments, payoff and sports edit."""
+    from . import human_moments
+    from . import storytelling
+    (director_config, focus_family, goodvibes, info_dv, kindness, left_out, people_queries, reel_length,
+     scene, selected, shot_dna, song_motif, sporty, theme, wild) = run.take(
+        "director_config", "focus_family", "goodvibes", "info_dv", "kindness", "left_out", "people_queries",
+        "reel_length", "scene", "selected", "shot_dna", "song_motif", "sporty", "theme", "wild")
 
     # Emotional storytelling (owner, 30 Nov): emotion score per clip from the director's prompts
     story_cfg = storytelling.config({
@@ -1256,6 +1413,24 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             emotion = action_scores
             story_cfg.update(hold=1.15 if wild else 1.65)
             print("Sports edit: decisive action at the musical payoff")
+    run.keep(locals(), "emotion", "kindness_candidates", "moment_kind", "story_cfg")
+
+
+def _render(run: "ReelRun") -> None:
+    """Renders A, hook variants / trend variant B, final quality and the theme gate on the edit."""
+    from . import theme_gate as _theme_gate
+    from . import search_rotation
+    from . import style as style_pkg
+    from . import themes
+    (audio, cover, edition, emotion, features, fit_email, hook_batch, hook_line, hook_strategy, left_out,
+     library_ids, no_bookend, opening_fit, opening_pool, out, output_dir, paths, previews, profile,
+     reel_length, ref_world, scene, selected, shot_dna, signature_slots, sporty, story_cfg, style_name,
+     style_variant, test_hooks, title_card, track, trend_decision) = run.take(
+        "audio", "cover", "edition", "emotion", "features", "fit_email", "hook_batch", "hook_line",
+        "hook_strategy", "left_out", "library_ids", "no_bookend", "opening_fit", "opening_pool", "out",
+        "output_dir", "paths", "previews", "profile", "reel_length", "ref_world", "scene", "selected",
+        "shot_dna", "signature_slots", "sporty", "story_cfg", "style_name", "style_variant", "test_hooks",
+        "title_card", "track", "trend_decision")
 
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         return render_reel(audio, paths, features, target or out, reel_length,
@@ -1314,7 +1489,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     quality = inspect_reel(out, details, reel_length)
     if quality["errors"]:
         raise QualityTooLow("Final master: " + "; ".join(quality["errors"]))
-    from . import captions
     used_clips = [selected[i] for i in (details.get("used_sources")
                                         or [j for j in range(len(selected)) if j not in left_out])
                   if i < len(selected)] if isinstance(details, dict) else selected
@@ -1331,6 +1505,32 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                       library_rendered=sum(1 for v in used_clips if v.id in library_ids))
     search_rotation.note_selected(used_clips)  # adaptive search: terms whose clips are in the Reel
     search_rotation.save()
+    run.keep(locals(), "details", "hook_variants", "pair", "quality", "used_clips")
+
+
+def _write_metadata(run: "ReelRun") -> None:
+    """Caption, reel facts, metadata of A and its variants, preview files."""
+    from . import captions
+    from . import directors
+    from . import hook_experiment
+    from . import performance
+    from . import quarantine
+    from . import sport_edit
+    from . import style as style_pkg
+    from . import themes
+    (ai_facts, cover_matching, creative_plan, details, edition, excerpt_choice, experiment,
+     experiment_overrides, features, goodvibes, hook_batch, hook_strategy, hook_variants, keywords,
+     kindness_candidates, library_ids, moment_kind, out, output_dir, pair, perf_model, perf_report, profile,
+     quality, reel_length, roof_theme, scene, selected, shot_dna, signature_info, song_motif, sport_session,
+     sporty, style_decision, style_name, style_variant, test_hooks, theme, track, trend_decision,
+     trend_signals, used_clips, winner) = run.take(
+        "ai_facts", "cover_matching", "creative_plan", "details", "edition", "excerpt_choice", "experiment",
+        "experiment_overrides", "features", "goodvibes", "hook_batch", "hook_strategy", "hook_variants",
+        "keywords", "kindness_candidates", "library_ids", "moment_kind", "out", "output_dir", "pair",
+        "perf_model", "perf_report", "profile", "quality", "reel_length", "roof_theme", "scene", "selected",
+        "shot_dna", "signature_info", "song_motif", "sport_session", "sporty", "style_decision", "style_name",
+        "style_variant", "test_hooks", "theme", "track", "trend_decision", "trend_signals", "used_clips",
+        "winner")
     caption_topics = [theme or "", themes.focus(), style_variant or "",
                       "dvids" if os.getenv("CARLECOOL_DVIDS_ONLY") else ""]
     caption_topics += [f"{v.title} {v.query or ''} {v.source}" for v in used_clips]
