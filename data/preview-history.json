@@ -5238,6 +5238,31 @@
       "hook_line": "pov: saturday morning at the ballpark",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T10:52:33+00:00",
+      "kind": "revision",
+      "run_id": 49098672099,
+      "track_id": "2437525035",
+      "video_ids": [
+        "pxb-104203",
+        "sport-track-reset",
+        "smkbJPndAL",
+        "pxb-215815",
+        "sport-track-rain",
+        "pxb-274306",
+        "sport-21-01",
+        "sport-track-effort",
+        "sport-21-02",
+        "pxb-215946"
+      ],
+      "sha256": "1555d294e49d9bdf19137b51c5e789a4cf4108128fea44a495d14ee812399821",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
