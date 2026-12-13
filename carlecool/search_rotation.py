@@ -74,8 +74,9 @@ def term_quality() -> dict[str, dict]:
             r["clips"] += 1
             r["quality"] += float(dna.get("quality") or 0)
             r["relevance"] += float(dna.get("ref_score") or 0)
-    except Exception:
-        pass
+    except Exception as exc:
+        from .health import note
+        note("search rotation", "clip quality per term not read", "warn", exc)
     for r in out.values():
         r["quality"] = round(r["quality"] / r["clips"], 3)
         r["relevance"] = round(r["relevance"] / r["clips"], 3)
@@ -83,8 +84,9 @@ def term_quality() -> dict[str, dict]:
         from . import decisions
         for motif, score in decisions.scores()[1].items():
             out.setdefault(motif, {"clips": 0, "quality": None, "relevance": None, "published": 0})["published"] = score
-    except Exception:
-        pass
+    except Exception as exc:
+        from .health import note
+        note("search rotation", "owner decisions per term not read", "warn", exc)
     _QUALITY = out
     return out
 
@@ -213,7 +215,8 @@ def main() -> int:
         commit_json(PATH, "search: record searched terms of this run [skip ci]", merge_remote=merge)
         print("Search rotation recorded")
     except Exception as exc:  # never fail the run for bookkeeping
-        print("ERROR: search rotation not stored:", type(exc).__name__)
+        from .health import note
+        note("search rotation", "not stored", "error", exc)
     return 0
 
 

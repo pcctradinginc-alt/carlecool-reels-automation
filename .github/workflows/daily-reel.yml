@@ -356,6 +356,10 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: python -m carlecool.review --dry-run-email
+      # Audit, 13 Dec: problems of this run in the summary; red when data could not be stored
+      - name: Run health
+        if: ${{ always() }}
+        run: python -m carlecool.health --check
       # 28 Nov: AFTER the delivery step — that step writes masters/ (it ran before: nothing saved)
       - name: Keep the full-quality master for publication
         if: ${{ always() && vars.CARLECOOL_MASTER_STORE == 'actions-cache' }}

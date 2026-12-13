@@ -191,7 +191,14 @@ def facts_rows(metadata: dict) -> list[tuple[str, str]]:
             ("VIDEO", f"{round(float(metadata.get('duration', 15) or 15))} s · 9:16"),
             ("IM BILD", ", ".join(seen) or "–"), ("BILDER", sources), ("SCHNITT", pace),
             ("TREND", str(trend).replace("-", " ").title() if trend else "–"),
-            ("QUALITÄT", _quality_short(metadata))]
+            ("QUALITÄT", _quality_short(metadata))] + _health_row()
+
+
+def _health_row() -> list[tuple[str, str]]:
+    """Audit, 13 Dec: what went wrong in this run, visible in the mail."""
+    from .health import mail_line
+    line = mail_line()
+    return [("LAUF", line.removeprefix("Lauf-Hinweise: "))] if line else []
 
 
 def footage_summary(metadata):

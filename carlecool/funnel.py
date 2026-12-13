@@ -160,8 +160,8 @@ def main() -> int:
         commit_json(PATH, "funnel: search and rejection counts per source [skip ci]", merge_remote=merge)
         print("Source funnel recorded")
     except Exception as exc:
-        print("ERROR: source funnel not stored:", type(exc).__name__,
-              getattr(getattr(exc, "response", None), "status_code", ""), str(exc)[:200])
+        from .health import note
+        note("funnel", "source funnel not stored", "error", exc)
     return 0
 
 
