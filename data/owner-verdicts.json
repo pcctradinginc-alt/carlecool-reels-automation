@@ -181,6 +181,28 @@
    "verdict": "rejected",
    "at": "2026-12-12T21:15:11+00:00",
    "variant": "B"
+  },
+  {
+   "issue": 367,
+   "verdict": "rejected",
+   "at": "2026-12-13T11:21:08+00:00",
+   "reason": "coherence",
+   "reasons": [
+    "coherence",
+    "off_theme"
+   ],
+   "variant": "B",
+   "theme": "warm",
+   "track_id": "2437525038",
+   "excerpt": "hook",
+   "scenes": [
+    1,
+    2
+   ],
+   "scene_clips": [
+    "dvids-921109",
+    "dvids-418276"
+   ]
   }
  ],
  "trend_choices": [
