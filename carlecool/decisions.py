@@ -20,6 +20,12 @@ CLIP_STEP, CLIP_CAP = 0.10, 0.30       # per discard / max. penalty for one clip
 MOTIF_STEP, MOTIF_CAP = 0.05, 0.25     # per net discard / max. penalty for a search motif
 BONUS_STEP, BONUS_CAP = 0.03, 0.10     # per publication / max. bonus
 FAVOURITE_WEIGHT = 3                    # an owner favourite (data/favourites.json) = 3 publications
+THEME: str | None = None                # theme of the Reel being made (main.py): scene marks count only there
+
+
+def set_theme(theme: str | None) -> None:
+    global THEME
+    THEME = theme
 
 
 def _favourites() -> list[dict]:
@@ -109,14 +115,27 @@ def scores(data: dict | None = None) -> tuple[dict[str, int], dict[str, int]]:
     # blames the pictures (double penalty).
     try:
         from .verdicts import load as _verdicts, reason_set
-        reasons = {int(v["issue"]): reason_set(v) for v in _verdicts().get("verdicts") or []}
+        rows = _verdicts().get("verdicts") or []
+        reasons = {int(v["issue"]): reason_set(v) for v in rows}
+        # audit, 13 Dec: marked scenes are the precise verdict on the pictures
+        marked = {int(v["issue"]): v for v in rows if v.get("scene_clips")}
     except Exception:
-        reasons = {}
+        reasons, marked = {}, {}
     targets = published_targets()
     for d in (load() if data is None else data).get("decisions") or []:
         sign = strength(d.get("issue") or 0, targets) if d.get("decision") == "published" else \
             -1 if d.get("decision") == "discarded" else 0
         reason = reasons.get(int(d.get("issue") or 0))
+        row = marked.get(int(d.get("issue") or 0)) if sign < 0 else None
+        if row is not None:
+            # Only the marked scenes lose, and only in the theme they were rejected for.
+            # Marked without a reason: the scenes were bad (−1); "Bild passt nicht zum Thema" −2;
+            # editing reasons alone leave the pictures alone.
+            loss = 2 if (reason or set()).intersection({"footage_or_theme", "off_theme"}) else 0 if reason else 1
+            if loss and (THEME is None or not row.get("theme") or row["theme"] == THEME):
+                for vid in row["scene_clips"]:
+                    clips[str(vid)] = clips.get(str(vid), 0) - loss
+            continue
         if sign < 0 and reason:
             # Multiple reasons still describe a single decision. Editing faults never blacklist footage.
             sign = -2 if reason.intersection({"footage_or_theme", "off_theme"}) else 0
