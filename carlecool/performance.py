@@ -504,11 +504,21 @@ def commit_json(path: Path, message: str, *, request=None, retries: int = 4, mer
     if request is None:
         from .review import github_request as request
     original = path.read_text(encoding="utf-8")
+    # owner analysis, 13 Dec: modules pass absolute paths (funnel, search rotation, replaced
+    # clips) — the contents API needs the path inside the repository (422 "contents//home/…")
+    root = Path(__file__).resolve().parent.parent
+    target = Path(path)
+    if target.is_absolute():
+        try:
+            target = target.resolve().relative_to(root)
+        except ValueError:
+            target = Path(target.as_posix().lstrip("/"))
+    rel = target.as_posix()
     for attempt in range(retries):
         desired = original
         sha = None
         try:
-            current = request("GET", f"contents/{path.as_posix()}?ref=main")
+            current = request("GET", f"contents/{rel}?ref=main")
             sha = current["sha"]
             remote_text = _contents_bytes(current).decode("utf-8")
             if merge_remote is not None:
@@ -526,7 +536,7 @@ def commit_json(path: Path, message: str, *, request=None, retries: int = 4, mer
         if sha:
             body["sha"] = sha
         try:
-            request("PUT", f"contents/{path.as_posix()}", json_body=body)
+            request("PUT", f"contents/{rel}", json_body=body)
             if merge_remote is not None:
                 path.write_text(desired, encoding="utf-8")
             return

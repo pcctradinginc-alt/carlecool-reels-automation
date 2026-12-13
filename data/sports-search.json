@@ -1265,5 +1265,124 @@
    "archer drawing bow",
    "ballet dancer leap slow motion"
   ]
+ },
+ "archive_focus_terms": {
+  "_comment": "owner analysis, 13 Dec: archives index catalogue words, not shot descriptions — one wording per source for the same picture (NARA 84 % of searches without a usable film)",
+  "motorsport": {
+   "nara": [
+    "auto racing",
+    "race cars",
+    "speedway",
+    "automobile race"
+   ],
+   "europeana": [
+    "autoraces",
+    "Grand Prix Zandvoort",
+    "motor racing",
+    "autorace"
+   ],
+   "peertube": [
+    "motorsport",
+    "karting",
+    "race track"
+   ]
+  },
+  "running": {
+   "nara": [
+    "track and field",
+    "physical fitness",
+    "foot race",
+    "relay race"
+   ],
+   "europeana": [
+    "atletiek",
+    "athletics",
+    "hardlopen",
+    "marathon"
+   ],
+   "peertube": [
+    "trail running",
+    "marathon",
+    "running"
+   ]
+  },
+  "baseball": {
+   "nara": [
+    "baseball",
+    "baseball game",
+    "ballpark"
+   ],
+   "europeana": [
+    "honkbal",
+    "baseball"
+   ],
+   "peertube": [
+    "baseball"
+   ]
+  },
+  "basketball": {
+   "nara": [
+    "basketball",
+    "basketball game"
+   ],
+   "europeana": [
+    "basketbal",
+    "basketball"
+   ],
+   "peertube": [
+    "basketball",
+    "streetball"
+   ]
+  },
+  "racket": {
+   "nara": [
+    "tennis",
+    "tennis match"
+   ],
+   "europeana": [
+    "tennis",
+    "tenniswedstrijd"
+   ],
+   "peertube": [
+    "tennis"
+   ]
+  },
+  "boxing": {
+   "nara": [
+    "boxing match",
+    "boxing"
+   ],
+   "europeana": [
+    "boksen",
+    "boxing"
+   ],
+   "peertube": [
+    "boxing training"
+   ]
+  },
+  "soccer": {
+   "nara": [
+    "soccer"
+   ],
+   "europeana": [
+    "voetbal",
+    "voetbalwedstrijd"
+   ],
+   "peertube": [
+    "football match"
+   ]
+  },
+  "golf": {
+   "nara": [
+    "golf",
+    "golf tournament"
+   ],
+   "europeana": [
+    "golf"
+   ],
+   "peertube": [
+    "golf"
+   ]
+  }
  }
 }

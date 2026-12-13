@@ -885,7 +885,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         pairs = [(v, p) for v, p in pairs if str(getattr(v, "id", "")) not in banned]
         selected[:] = [v for v, _ in pairs]
         paths[:] = [p for _, p in pairs]
-    search_rotation.note_selected(selected)  # adaptive search: which terms brought Reel clips
+    # owner analysis, 13 Dec: a term is credited only for clips the final edit really uses
+    # (below, after rendering) — the preselection here used to count as success
     search_rotation.save()
     print(f"Footage: {portrait_count} portrait + {len(paths) - portrait_count - len(archival)} landscape fill-in"
           f" + {len(archival)} archival clips")
@@ -1343,6 +1344,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     from . import captions
     used_clips = [selected[i] for i in (details.get("used_sources") or range(len(selected))) if i < len(selected)] \
         if isinstance(details, dict) else selected
+    search_rotation.note_selected(used_clips)  # adaptive search: terms whose clips are in the Reel
+    search_rotation.save()
     caption_topics = [theme or "", themes.focus(), style_variant or "",
                       "dvids" if os.getenv("CARLECOOL_DVIDS_ONLY") else ""]
     caption_topics += [f"{v.title} {v.query or ''} {v.source}" for v in used_clips]
