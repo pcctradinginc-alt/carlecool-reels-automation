@@ -98,7 +98,7 @@ def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None 
         report = _build(out_dir=out_dir, now=now)
         report["errors"] = pre_errors + list(report.get("errors") or [])
         # Owner, 10 Dec: every library run also looks for reunion clips (homecoming / Army
-        # reunion) for the themes whose song treatment has one — hamptons today
+        # reunion) for the themes with a reunion config — hamptons today
         try:
             report["reunion"] = build_reunion(out_dir=out_dir / "reunion")
         except Exception as exc:  # one source never stops the build
@@ -500,7 +500,7 @@ REUNION_PROMPTS = ("a family hugging at a joyful reunion", "soldiers greeting th
 
 
 def reunion_targets() -> list[tuple[str, str, dict]]:
-    """(director, theme, reunion config) for every theme whose song treatment has a reunion."""
+    """(director, theme, reunion config) for every theme with a reunion config."""
     from . import directors, themes
     out = []
     for name, doc in directors.load_all().items():

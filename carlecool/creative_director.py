@@ -9,12 +9,11 @@ transitions, effect rules and exclusions. It is stored in the review issue
 Phase 1 records the decisions the modules already make (directors/*.json, themes, music
 analysis, hook, length, pipeline) in one place, on the #73 ("classic") basis the owner
 chose. Later phases let the plan drive the material search and the storyboard (see
-docs/implementation-plan.md). `ai_directions` (optional AI shots, off) stays here.
+docs/implementation-plan.md).
 """
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-import hashlib
 
 PLAN_VERSION = 1
 
@@ -101,19 +100,3 @@ def build_plan(*, director: str | None, style_decision: dict, theme: str | None,
                  "length": length_reason, "hook": "A/B test (hooktext / reach)",
                  "search": "theme words (+ car and flag)" if theme else "style words + profile"})
 
-
-# ---------------------------------------------------------------- optional AI shots (off)
-WORLDS = {
-    "lana": ("warm muted Kodachrome, nostalgic coastal summer, authentic home movie",
-             ("classic car on a coastal road", "a woman on a wooden porch", "vinyl record in golden light")),
-    "night": ("muted blue and violet, cinematic 35mm night film, restrained neon",
-              ("night drive through reflected street lights", "record player in a dim studio", "empty roadside motel at dusk")),
-}
-
-
-def ai_directions(style, variant, keywords, decision, edition):
-    world = "night" if variant == "night" else (style if style in WORLDS else "lana")
-    look, motifs = WORLDS[world]
-    rotation = int(hashlib.sha256(str(edition).encode()).hexdigest()[:4], 16) % len(motifs)
-    motifs = motifs[rotation:] + motifs[:rotation]
-    return [f"{motif}; {look}; natural motion; no text, logos or distorted objects" for motif in motifs]

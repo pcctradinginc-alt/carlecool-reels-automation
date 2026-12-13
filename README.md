@@ -91,35 +91,9 @@ Use **public repository + standard Ubuntu runners** so GitHub Actions compute is
 
 **Visibility is an account-level GitHub Setting:** Settings → General → Danger Zone → Change repository visibility → Public, **only after** verifying historical commits, Issues, Actions logs and artifacts have no private data. Change visibility yourself; this script will not disclose media as artifacts. Secrets stay in GitHub Actions, but metadata, code, issue titles and logs are public. No automatic publication until `PUBLISH_ENABLED=true` and Coverr commercial clearance are explicitly provided.
 
-## Free ZeroGPU AI-video experiment — explicitly opt-in only
+## AI video
 
-A prototype for **real 2-second text-to-video** scenes from the official
-[Lightricks/LTX-2-3 Space](https://huggingface.co/spaces/Lightricks/LTX-2-3)
-is at [carlecool/ai_video.py](carlecool/ai_video.py). It uses the
-[Hugging Face ZeroGPU free quota](https://huggingface.co/docs/hub/spaces-api-endpoints),
-never paid inference or paid fallback, and sends only a public-safe English
-aesthetic prompt. The code first verifies that the Gradio API is reachable and
-then requests **exactly one** low-resolution 2-second test clip. The
-[isolated live smoke workflow](.github/workflows/free-ai-video-smoke.yml)
-does not send an email, create a public video artifact or publish to Instagram.
-It explicitly fails if generation does not actually work.
-
-A manually invoked Reel can use `CARLECOOL_AI_VIDEO=one` after installing
-`gradio_client`; it will mix at most **one** AI shot with Coverr and fall back
-to Coverr upon quota exhaustion or Space errors. **Scheduled daily Reels stay on
-Coverr by default** until the real test passes and the artist chooses to enable
-experimental AI scenes. For publishing any AI-inclusive Reel, an additional
-`AI_VIDEO_PUBLISH_LICENSE_CONFIRMED=true` gate is required on top of the
-existing owner and Instagram gates. Generated media are stored only on the
-ephemeral runner and sent through the private-review pipeline.
-
-Important limits: Anonymous ZeroGPU requests currently get 2 minutes of
-shared GPU time daily; free Hugging Face accounts get 5 minutes (requires a
-Hugging Face access token configured as GitHub Secret `HF_TOKEN` to use the
-account quota). The remote Space may be paused, queued or unavailable, and its
-Gradio API can change without notice. Neither the 2-second trial nor future
-daily generation is guaranteed. Model and hosting licenses need to be checked
-before commercial publication.
+Removed on 13 Dec 2026 (owner: no AI clips; the opt-in experiment was never used in a Reel).
 
 ## Creative Control v2 — preset, style feedback, safer review
 
@@ -173,7 +147,7 @@ CarleCool's **official public podcast RSS feed has audio enclosures for all 20 o
 
 The code defaults to `SC_USE_RSS_AUDIO=true` for the published public RSS feed; you may set repository variable `SC_USE_RSS_AUDIO=false` to disable this route. Do not enable public downloads of original masters for this feature.
 
-A dedicated [RSS audio smoke workflow](.github/workflows/rss-audio-smoke.yml) verifies the **actual downloaded audio** separately from mocked unit tests. Do not enable scheduled Reel production until that workflow and the real Gmail Reel delivery complete successfully. Instagram posting remains approval-only and disabled until rights and credentials are verified.
+
 
 ## Daily automated preview activated
 
@@ -205,11 +179,9 @@ GitHub → **Actions → CarleCool — make and review Reel → Run workflow** �
 
 If there are no original tracks, no SoundCloud API credentials, or no stock clips, the run **fails safely** and reports exactly what's missing. It never fabricates a song or posts anything.
 
-## 4. Test Instagram token without publishing
+## 4. Publishing check
 
-Open **Actions → CarleCool — Instagram connection check → Run workflow**. The check uses only a GET request to `/me/assigned_instagram_accounts` to discover the account assigned to your Unified Login token. It does not upload or publish any Reel. If several Instagram accounts are assigned, set the intended numerical `IG_USER_ID` explicitly. Keep `PUBLISH_ENABLED` absent/false.
-
-The new Meta Unified Login requires a business portfolio, but no Facebook Page. A SUAT is not interchangeable with older tokens; if the check fails, verify the correct token type and the approved Instagram permissions.
+Publishing runs through Zernio after the owner's approval (see docs/zernio-free-setup.md). The separate connection and readiness check workflows were removed on 13 Dec 2026.
 
 ## 5. Enable the Gmail review
 

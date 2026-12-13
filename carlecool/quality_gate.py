@@ -65,7 +65,3 @@ def clip_metrics(path):
             "brightness": round(float(np.median(light)), 2) if light else None,
             "motion": round(float(np.median(motion)), 2) if motion else None}
 
-def ai_usable(metrics):
-    return (metrics["samples"] >= 2 and metrics["brightness"] is not None
-            and 8 < metrics["brightness"] < 247 and metrics["sharpness"] > 3
-            and (metrics["motion"] or 0) > 0.2)

@@ -1,6 +1,6 @@
 """GitHub rejects workflow files with duplicate keys; PyYAML silently accepts them.
 
-zernio-preflight.yml had `name:` twice and failed on every push without a log.
+A workflow (13 Dec: since removed) had `name:` twice and failed on every push without a log.
 """
 from pathlib import Path
 
