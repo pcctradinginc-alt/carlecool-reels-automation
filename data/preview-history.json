@@ -5185,6 +5185,33 @@
       "hook_line": "the tape remembers everything",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T08:26:38+00:00",
+      "kind": "daily",
+      "run_id": 49080509183,
+      "track_id": "2437525035",
+      "video_ids": [
+        "ov-0abccb10-0195-49aa-bf1a-90f16e26d292",
+        "sport-f1-19-02",
+        "sport-f1-20-01",
+        "pxb-303986",
+        "66yIyw5v0j",
+        "wm-0c02db39cfe5",
+        "wm-b6c6ea4cf62a",
+        "5BbsGKhRRp",
+        "pxb-274306",
+        "Hg3gJPCgUQ"
+      ],
+      "sha256": "4a936546440a8543c89794f20d4b3fe0ec1c6661bcd84ee522e408526aa71467",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "music",
+      "hook_line": "pressed to vinyl, played to death",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
