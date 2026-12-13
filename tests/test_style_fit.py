@@ -292,14 +292,15 @@ def test_reel_47_surreal_staging_is_blocked():
     assert stylegate.blocked_words(Video("x", "coverr", title="Family picnic on a lawn")) is None
 
 
-def test_styles_rotate_evenly():
+def test_styles_rotate_evenly(monkeypatch):
     from carlecool import style
+    monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana,night")  # the V1 pair (manual tests only)
     hist = [{"style": "lana"}] * 5 + [{"style": "rubin"}] * 3 + [{"style": "night"}] * 2
     assert style.rotate_style(hist, "r1") == "night"
     assert style.rotate_style(hist + [{"style": "night"}] * 3, "r1") in ("lana", "night")
     assert "rubin" not in style.ROTATION  # owner 27 Nov: Rubin retired
     # revisions don't count, unknown entries don't count
-    assert style.rotate_style([{"style": "lana", "kind": "revision"}, {"kind": "daily"}], "x") in style.ROTATION
+    assert style.rotate_style([{"style": "lana", "kind": "revision"}, {"kind": "daily"}], "x") in ("lana", "night")
     # three Reels in a row from an empty history use every style once
     seen, h = [], []
     for k in range(2):

@@ -13,6 +13,19 @@ Rules:
 - Too little focus material fails the Reel (owner, 13 Dec: "Ein Motorsportvideo darf
   bei Materialmangel auch ausfallen") — never a Reel of another sport.
 The gate runs before the download, before the edit and again on the rendered sources.
+
+Creative Director System V2 (13 Dec 2026): theme membership is binding for EVERY theme of a
+v2 director, not only for sports. Each theme names its topics (data/topic-vocabulary.json):
+- "require": "title" — the clip's own title must name one of the theme's topics
+  (sports themes: a loose stock search proves nothing);
+- "require": "title_or_query" — the title, or for an untitled clip the search query it came
+  from, must name one of the topics (the CLIP scene check then looks at the pictures);
+- "exclusive" groups — a title that names a topic of such a group (another sport, an animal)
+  that the theme does not include is off-theme, whatever it also names ("horse racing on a
+  race track" is never motorsport).
+No score can admit an off-theme clip; the check covers stock, library, archives, Commons,
+Openverse, Pixabay, Coverr, signature and celebrity clips, the opening and closing shot,
+the final edit and the caption hashtags.
 """
 from __future__ import annotations
 
@@ -70,6 +83,91 @@ FOREIGN = {
 }
 
 
+# ------------------------------------------------------------------ v2 topics
+TOPIC: dict | None = None  # {"director", "theme", "topics", "require", "exclusive", "forbid"} while a v2 Reel runs
+
+
+def _vocabulary() -> dict:
+    from .direction import VOCABULARY
+    import json
+    try:
+        return json.loads(VOCABULARY.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"groups": {}, "topics": {}}
+
+
+def topic_rule(director: str | None, theme: str | None) -> dict | None:
+    """The membership rule of a v2 theme (None for legacy directors and unknown themes)."""
+    from . import directors
+    info = ((directors.get(director) or {}).get("themes") or {}).get(theme or "")
+    if not info or not info.get("topics") or not (directors.get(director) or {}).get("v2"):
+        return None
+    vocab = _vocabulary()
+    mine = list(info["topics"])
+    forbid = []
+    for group in info.get("exclusive") or ():
+        forbid += [t for t in vocab.get("groups", {}).get(group, ()) if t not in mine]
+    terms = {t: list(vocab.get("topics", {}).get(t, ())) for t in mine + forbid}
+    return {"director": director, "theme": theme, "topics": mine, "require": info.get("require", "title"),
+            "exclusive": list(info.get("exclusive") or ()), "forbid": forbid, "terms": terms}
+
+
+def use_topic(director: str | None, theme: str | None) -> dict | None:
+    global TOPIC
+    TOPIC = topic_rule(director, theme)
+    return TOPIC
+
+
+def _topic_hit(text: str, topic_names, terms) -> str | None:
+    t = _norm(text)
+    for name in topic_names:
+        for key in terms.get(name, ()):
+            if _has(t, key):
+                return name
+    return None
+
+
+def topic_reason(title: str, query: str = "", rule: dict | None = None) -> str | None:
+    """Why a clip is NOT part of the v2 theme; None = it belongs."""
+    rule = rule or TOPIC
+    if not rule:
+        return None
+    clash = _topic_hit(title or "", rule["forbid"], rule["terms"])
+    if clash:
+        return f"{clash} — not {rule['theme']}"
+    if _topic_hit(title or "", rule["topics"], rule["terms"]):
+        return None
+    if rule["require"] == "title_or_query":
+        # the search query admits a clip whose title is silent about the topic (the CLIP scene
+        # check then judges its pictures); a query of an excluded topic never does
+        clash_q = _topic_hit(query or "", rule["forbid"], rule["terms"])
+        if clash_q:
+            return f"{clash_q} — not {rule['theme']}"
+        if _topic_hit(query or "", rule["topics"], rule["terms"]):
+            return None
+        return f"not {rule['theme']} (neither title nor search names {', '.join(rule['topics'][:3])})"
+    return f"not {rule['theme']} (title names none of {', '.join(rule['topics'][:3])})"
+
+
+def topic_strength(title: str, query: str = "", rule: dict | None = None) -> float | None:
+    """Narrative strength of the membership: own title 1.0, search query 0.6, none 0.0."""
+    rule = rule or TOPIC
+    if not rule:
+        return None
+    if _topic_hit(title or "", rule["topics"], rule["terms"]):
+        return 1.0
+    if _topic_hit(query or "", rule["topics"], rule["terms"]):
+        return 0.6
+    return 0.0
+
+
+def hashtag_conflicts(tags) -> list[str]:
+    """Caption hashtags that name a topic the v2 theme excludes (#equestrian on motorsport)."""
+    if not TOPIC:
+        return []
+    return [t for t in tags if _topic_hit(str(t).lstrip("#").replace("_", " "), TOPIC["forbid"], TOPIC["terms"])]
+
+
 def _norm(text: str) -> str:
     return " " + " ".join("".join(c if c.isalnum() else " " for c in (text or "").lower()).split()) + " "
 
@@ -115,15 +213,19 @@ def focus_keys() -> tuple[str, ...]:
 
 
 def active() -> bool:
-    """A sports theme (men allowed) or a focus Reel — the gate decides membership."""
+    """A v2 theme, a sports theme (men allowed) or a focus Reel — the gate decides membership."""
     from . import stylegate as people_gate
-    return bool(themes.focus()) or bool(people_gate.PEOPLE_ALL)
+    return bool(TOPIC) or bool(themes.focus()) or bool(people_gate.PEOPLE_ALL)
 
 
 def reason(title: str, query: str = "") -> str | None:
     """Why a clip is NOT part of the theme; None = it belongs. Title first, the search
     query only for untitled clips (a loose stock search proves nothing)."""
     text = title if (title or "").strip() else query
+    if TOPIC:  # Creative Director System V2: binding membership for every theme
+        why = topic_reason(title, query)
+        if why:
+            return why
     if themes.focus():
         keys = focus_keys()
         if not keys:
@@ -138,7 +240,7 @@ def reason(title: str, query: str = "") -> str | None:
             return f"{clash.strip()} — not {focus_label()}"
         return None
     from . import stylegate as people_gate
-    if people_gate.PEOPLE_ALL and not themes.sports_title_ok(title, query or ""):
+    if people_gate.PEOPLE_ALL and not TOPIC and not themes.sports_title_ok(title, query or ""):
         return "no sport in title"
     return None
 

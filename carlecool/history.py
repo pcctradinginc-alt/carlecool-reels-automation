@@ -173,6 +173,21 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
         new_entry["excerpt"] = str(facts["excerpt"])  # song-part A/B/C test (owner, 28 Nov)
     if metadata.get("length_bucket") in ("short", "long"):
         new_entry["length_bucket"] = metadata["length_bucket"]  # length A/B test per song
+    # Creative Director System V2: director-, theme-, song- and world history per director
+    direction = facts.get("direction") or {}
+    if facts.get("director"):
+        new_entry["director"] = str(facts["director"])
+    for key in ("bildwelt", "dominant_colour"):
+        if direction.get(key):
+            new_entry[key] = str(direction[key])
+    if direction.get("version"):
+        new_entry["director_version"] = str(direction["version"])
+    if facts.get("slot"):
+        new_entry["slot"] = str(facts["slot"])
+    if isinstance(facts.get("music"), dict):  # measured classes of the song part really used
+        new_entry["music"] = {k: v for k, v in facts["music"].items()
+                              if k in ("tempo", "sound", "drive", "space", "bpm", "percussive", "dynamics",
+                                       "timbre_hz", "energy")}
     # Only the canonical repository-relative path is used; no user-controlled URL.
     from .review import github_request
     for attempt in range(4):

@@ -1,0 +1,526 @@
+"""Creative Director System V2: per-Reel direction plan and its measurable rules.
+
+A v2 director (directors/<name>.json with a "v2" block) is turned into ONE plan per Reel:
+
+* Bildwelt – exactly one image world per Reel (Woodkid: ROYAL COLOR or NOIR WATER; Mandler:
+  RIDE, NATIONAL ANTHEM or TROPICO; Dexter / The Blaze: one). A theme may restrict the worlds
+  ("bildwelten"); the least used world of this director goes first.
+* Dominant colour – Dexter Navy fixes one dominant colour of his palette per Reel (least used
+  first); the others use the base colour of their world. The colour becomes an FFmpeg tint.
+* Look – the director's look, overridden by the world (NOIR WATER = 100 % black and white),
+  plus the shares the renderer must reach: slow motion and black and white as screen-time
+  ranges (look.plan_look), and the cap of special transitions per 20 s (render.py).
+* Cut rules – average / minimum / maximum shot length, enforced on the beat grid by
+  `shape_cuts` before the storyboard is built.
+
+`compliance` measures what the finished edit really did (shot lengths, slow motion, black
+and white, archive share, people and emotion where measured, special transitions) — the
+review mail, the reel facts and the delivery check read it. Unknown measurements stay None.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from . import directors
+
+SCORING_KEYS = ("motion", "composition", "emotion", "light_color", "authenticity", "narrative",
+                "originality", "technical")
+VOCABULARY = Path(__file__).resolve().parent.parent / "data" / "topic-vocabulary.json"
+ARCHIVE_SOURCES = ("prelinger", "nara", "europeana", "wikimedia", "dvids", "peertube", "openverse",
+                   "archive", "beeldengeluid")
+SPECIAL_KINDS = ("dissolve", "flash", "punch_in", "light_leak")  # counted per 20 s (cap_specials)
+
+
+def is_v2(name: str | None) -> bool:
+    return bool((directors.get(name) or {}).get("v2"))
+
+
+def v2_names() -> list[str]:
+    return [n for n, d in directors.load_all().items() if d.get("v2")]
+
+
+def profile(name: str | None) -> dict:
+    return dict((directors.get(name) or {}).get("v2") or {})
+
+
+def version(name: str | None) -> str | None:
+    return (directors.get(name) or {}).get("version")
+
+
+def _hex_ok(value: str) -> bool:
+    return isinstance(value, str) and len(value) == 7 and value[0] == "#" and all(
+        c in "0123456789abcdefABCDEF" for c in value[1:])
+
+
+def validate(name: str) -> list[str]:
+    """Errors of one v2 profile (empty = valid). Checked by tests and at the start of a Reel."""
+    doc = directors.get(name) or {}
+    v2 = doc.get("v2") or {}
+    errors = []
+    if not v2:
+        return [f"{name}: no v2 block"]
+    weights = v2.get("scoring") or {}
+    if set(weights) != set(SCORING_KEYS):
+        errors.append(f"{name}: scoring keys {sorted(weights)}")
+    elif sum(int(v) for v in weights.values()) != 100:
+        errors.append(f"{name}: scoring weights sum to {sum(weights.values())}, not 100")
+    cut = v2.get("cut") or {}
+    lo, hi = (cut.get("avg") or [0, 0])
+    if not (0 < float(cut.get("min") or 0) <= lo <= hi <= float(cut.get("max") or 0)):
+        errors.append(f"{name}: cut ranges inconsistent {cut}")
+    for key in ("slowmo", "bw", "archive"):
+        rng = cut.get(key)
+        if rng is not None and not (0 <= rng[0] <= rng[1] <= 1):
+            errors.append(f"{name}: cut.{key} {rng}")
+    worlds = v2.get("bildwelten") or {}
+    if not worlds:
+        errors.append(f"{name}: no bildwelten")
+    for wname, world in worlds.items():
+        pal = world.get("palette") or {}
+        if not pal or not all(_hex_ok(h) for h in pal.values()):
+            errors.append(f"{name}/{wname}: palette")
+        if world.get("base") not in pal:
+            errors.append(f"{name}/{wname}: base colour not in palette")
+    vocab = topics()
+    for tname, theme in (doc.get("themes") or {}).items():
+        if not theme.get("topics"):
+            errors.append(f"{name}/{tname}: no topics")
+        unknown = [t for t in theme.get("topics") or () if t not in vocab]
+        if unknown:
+            errors.append(f"{name}/{tname}: unknown topics {unknown}")
+        if theme.get("require") not in ("title", "title_or_query"):
+            errors.append(f"{name}/{tname}: require must be title or title_or_query")
+        for w in theme.get("bildwelten") or ():
+            if w not in worlds:
+                errors.append(f"{name}/{tname}: unknown bildwelt {w}")
+        if not theme.get("words"):
+            errors.append(f"{name}/{tname}: no search words")
+    dram = v2.get("dramaturgy") or {}
+    from . import director_scoring
+    for part, known in (("opening", director_scoring.OPENINGS), ("payoff", director_scoring.PAYOFFS),
+                        ("ending", director_scoring.ENDINGS)):
+        if dram.get(part) not in known:
+            errors.append(f"{name}: dramaturgy.{part} {dram.get(part)!r}")
+    allowed = set((v2.get("transitions") or {}).get("allowed") or ())
+    if not allowed or not allowed <= set(TRANSITIONS):
+        errors.append(f"{name}: transitions {sorted(allowed - set(TRANSITIONS))}")
+    return errors
+
+
+# The transitions the renderer can really make (render.py / reach.py primitives).
+TRANSITIONS = {
+    "hard_cut": "cut on the beat grid",
+    "motion_match": "consecutive shots with matching movement direction (coherence order, measured)",
+    "dissolve": "film dissolve (look.dissolve)",
+    "zoom": "push-in / zoom accent on an energetic shot (punch_in / reach zoom)",
+    "speed_ramp": "slow motion on a calm stretch, real time on the beat",
+    "flash": "exposure flash on a strong beat cut (reach.py)",
+    "light_leak": "analogue light leak on a cut (look.light_leaks)",
+}
+
+
+def topics() -> dict[str, list[str]]:
+    try:
+        return json.loads(VOCABULARY.read_text(encoding="utf-8"))["topics"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def _tie(*parts) -> str:
+    return hashlib.sha256("|".join(str(p) for p in parts).encode()).hexdigest()
+
+
+def _history(previews: list[dict], director: str, field: str) -> dict[str, int]:
+    used: dict[str, int] = {}
+    for p in previews or []:
+        if p.get("director") == director and p.get(field):
+            used[p[field]] = used.get(p[field], 0) + 1
+    return used
+
+
+def choose_bildwelt(director: str, theme: str | None, previews: list[dict], run_key: str) -> str | None:
+    v2 = profile(director)
+    worlds = list(v2.get("bildwelten") or {})
+    if not worlds:
+        return None
+    info = (directors.get(director) or {}).get("themes", {}).get(theme or "", {})
+    allowed = [w for w in info.get("bildwelten") or () if w in worlds] or worlds
+    used = _history(previews, director, "bildwelt")
+    return min(allowed, key=lambda w: (used.get(w, 0), _tie(run_key, "bildwelt", w)))
+
+
+def choose_colour(director: str, bildwelt: str | None, previews: list[dict], run_key: str) -> tuple[str, str] | None:
+    v2 = profile(director)
+    world = (v2.get("bildwelten") or {}).get(bildwelt or "") or {}
+    palette = world.get("palette") or {}
+    if not palette:
+        return None
+    if v2.get("palette_policy") == "dominant_per_reel":
+        base = world.get("base")
+        options = [c for c in palette if c != base] or list(palette)
+        used = _history(previews, director, "dominant_colour")
+        name = min(options, key=lambda c: (used.get(c, 0), _tie(run_key, "colour", c)))
+    else:
+        name = world.get("base") or next(iter(palette))
+    return name, palette[name]
+
+
+def _rgb(hex_colour: str) -> tuple[float, float, float]:
+    return tuple(int(hex_colour[i:i + 2], 16) / 255.0 for i in (1, 3, 5))
+
+
+def tint_filter(hex_colour: str, strength: float) -> str:
+    """FFmpeg colorbalance that pulls shadows / mids towards the colour (bounded ±strength)."""
+    r, g, b = _rgb(hex_colour)
+    mean = (r + g + b) / 3
+    off = [max(-1.0, min(1.0, (c - mean) * 2)) * strength for c in (r, g, b)]
+    s = [round(x, 3) for x in off]
+    m = [round(x * 0.6, 3) for x in off]
+    return (f"colorbalance=rs={s[0]}:gs={s[1]}:bs={s[2]}:rm={m[0]}:gm={m[1]}:bm={m[2]}")
+
+
+def reel_plan(director: str, theme: str | None, previews: list[dict], run_key: str,
+              feedback: dict | None = None) -> dict:
+    """The one direction plan of this Reel (stored in reel_facts.direction).
+    `feedback` (verdicts.feedback for this director): "Falsche Farbwelt" / "zu künstlich"
+    weaken the colour tint, "Zu viele Effekte" lowers the special-transition cap."""
+    feedback = feedback or {}
+    if not is_v2(director):
+        return {}
+    v2 = profile(director)
+    bildwelt = choose_bildwelt(director, theme, previews, run_key)
+    world = (v2.get("bildwelten") or {}).get(bildwelt or "") or {}
+    colour = choose_colour(director, bildwelt, previews, run_key)
+    cut = dict(v2.get("cut") or {})
+    bw = world.get("bw", cut.get("bw"))
+    strength = (0.07 if v2.get("palette_policy") == "dominant_per_reel" else 0.04) * float(feedback.get("tint_factor") or 1.0)
+    grade = list(world.get("grade") or [])
+    if colour and not (bw and bw[0] >= 1.0):
+        grade.append(tint_filter(colour[1], strength))
+    look = dict(world.get("look") or {})
+    trans = dict(v2.get("transitions") or {})
+    if not trans.get("dissolve"):
+        look.update(dissolve=0.0)
+    if "light_leak" not in trans.get("allowed", ()):
+        look.update(light_leaks=False)
+    if "zoom" not in trans.get("allowed", ()):
+        look.update(punch_in_above=None)
+    if cut.get("slowmo"):
+        look["slowmo_share"] = list(cut["slowmo"])
+    if bw is not None:
+        if bw[0] >= 1.0:
+            look.update(bw_share=1.0, bw_share_range=None)
+        else:
+            look.update(bw_share=0.0, bw_share_range=list(bw))
+    cap = list(trans.get("special_per_20s") or [0, 99])
+    if feedback.get("effects_cut") and cap[1] < 99:
+        cap = [max(0, cap[0] - int(feedback["effects_cut"])), max(0, cap[1] - int(feedback["effects_cut"]))]
+    look["special_per_20s"] = cap
+    look["transitions"] = list(trans.get("allowed") or [])
+    return {"director": director, "version": version(director), "identity": v2.get("identity"),
+            "bildwelt": bildwelt, "bildwelt_label": world.get("label"),
+            "dominant_colour": colour[0] if colour else None, "colour_hex": colour[1] if colour else None,
+            "grade": grade, "look": look, "cut": cut, "transitions": trans,
+            "dramaturgy": dict(v2.get("dramaturgy") or {}), "scoring": dict(v2.get("scoring") or {}),
+            "search_extra": list(world.get("search_extra") or []), "wanted": list(world.get("wanted") or []),
+            "quality_floor": dict(v2.get("quality_floor") or {}),
+            "feedback": {k: feedback[k] for k in ("effects_cut", "tint_factor", "signals") if k in feedback}}
+
+
+# ---------------------------------------------------------------- cut rules
+
+def _snap(t: float, hits: list[float], window: float) -> float:
+    if not hits:
+        return t
+    near = min(hits, key=lambda h: abs(h - t))
+    return near if abs(near - t) <= window else t
+
+
+def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> list[float]:
+    """Reshape a beat-grid cut plan to the director's shot-length rules.
+
+    1. Shots longer than `max` are split (at the musical hit nearest to the middle).
+    2. Shots shorter than `min` are merged into the shorter neighbour.
+    3. While the average is above the range, the longest shot that can be split into two
+       shots ≥ min is split; while it is below, the shortest adjacent pair whose sum ≤ max
+       is merged. Cuts stay on the hits where possible; the total length never changes.
+    """
+    if not cut or not intervals:
+        return list(intervals)
+    lo, hi = float(cut["avg"][0]), float(cut["avg"][1])
+    mn, mx = float(cut["min"]), float(cut["max"])
+    window = float(cut.get("snap_s") or 0.08)
+    total = sum(intervals)
+    edges = [0.0]
+    for d in intervals:
+        edges.append(edges[-1] + d)
+    edges[-1] = total
+    hits = sorted(float(h) for h in hits or () if 0 < float(h) < total)
+    frame = 1.0 / fps
+
+    def durations():
+        return [b - a for a, b in zip(edges, edges[1:])]
+
+    def split(i: int) -> bool:
+        a, b = edges[i], edges[i + 1]
+        if b - a < 2 * mn:
+            return False
+        mid = (a + b) / 2
+        t = _snap(mid, [h for h in hits if a + mn <= h <= b - mn], (b - a) / 2 - mn)
+        t = round(t / frame) * frame
+        if not (a + mn - 1e-6 <= t <= b - mn + 1e-6):
+            t = round(mid / frame) * frame
+        edges.insert(i + 1, t)
+        return True
+
+    def merge(i: int) -> None:  # remove the edge between shot i and i + 1
+        del edges[i + 1]
+
+    for _ in range(200):  # 1. max
+        d = durations()
+        long = [i for i, x in enumerate(d) if x > mx + 1e-6]
+        if not long or not split(long[0]):
+            break
+    for _ in range(200):  # 2. min
+        d = durations()
+        short = [i for i, x in enumerate(d) if x < mn - 1e-6]
+        if not short or len(d) < 2:
+            break
+        i = short[0]
+        if i == 0:
+            j = 0
+        elif i == len(d) - 1:
+            j = i - 1
+        else:
+            j = i - 1 if d[i - 1] <= d[i + 1] else i
+        if d[j] + d[j + 1] > mx + 1e-6 and len(d) > 2:
+            # merging would break the maximum: move the cut instead so both reach the minimum
+            a, b = edges[j], edges[j + 2]
+            if b - a >= 2 * mn:
+                edges[j + 1] = round(((a + b) / 2) / frame) * frame
+                continue
+        merge(j)
+    for _ in range(200):  # 3. average
+        d = durations()
+        avg = total / len(d)
+        if avg > hi + 1e-6:
+            order = sorted(range(len(d)), key=lambda k: -d[k])
+            if not any(split(k) for k in order):
+                break
+        elif avg < lo - 1e-6 and len(d) > 1:
+            pairs = sorted((d[k] + d[k + 1], k) for k in range(len(d) - 1) if d[k] + d[k + 1] <= mx + 1e-6)
+            if not pairs:
+                break
+            merge(pairs[0][1])
+        else:
+            break
+    out = [round(x, 4) for x in durations()]
+    out[-1] = round(total - sum(out[:-1]), 4)
+    return out
+
+
+def cap_specials(shot_look: list[dict], reach_fx: list[dict], starts: list[float], durations: list[float],
+                 look: dict, hook_at: float = 0.0) -> dict[str, int]:
+    """Keep the special transitions within the director's cap per 20 s and drop kinds the
+    director does not allow. Priority (kept first): the flash / cut on the drop, dissolves,
+    punch-ins, flashes, light leaks. Camera drift is no transition and is never counted.
+    Returns the counts that remain (stored as details["specials"])."""
+    allowed = set(look.get("transitions") or ())
+    cap = look.get("special_per_20s")
+    total = sum(durations) or 1.0
+    limit = None if not cap or cap[1] >= 99 else math.floor(float(cap[1]) * total / 20.0 + 1e-6)
+    n = len(durations)
+    items = []  # (priority, kind, index)
+    for i in range(n):
+        lk = shot_look[i] if i < len(shot_look) else {}
+        fx = reach_fx[i] if i < len(reach_fx) else {}
+        on_hook = hook_at > 0 and i < len(starts) and abs(starts[i] - hook_at) < 0.15
+        if lk.get("dissolve_in"):
+            items.append((1, "dissolve", i))
+        if lk.get("punch_in"):
+            items.append((2, "punch_in", i))
+        if fx.get("flash"):
+            items.append((0 if on_hook else 3, "flash", i))
+        if lk.get("leak"):
+            items.append((4, "light_leak", i))
+    keep = []
+    for prio, kind, i in sorted(items):
+        name = {"punch_in": "zoom"}.get(kind, kind)
+        if name not in allowed or (limit is not None and len(keep) >= limit):
+            if kind == "dissolve":
+                shot_look[i]["dissolve_in"] = 0.0
+            elif kind == "punch_in":
+                shot_look[i]["punch_in"] = False
+            elif kind == "flash":
+                reach_fx[i]["flash"] = 0.0
+            elif kind == "light_leak":
+                shot_look[i]["leak"] = False
+            continue
+        keep.append(kind)
+    counts: dict[str, int] = {}
+    for kind in keep:
+        counts[kind] = counts.get(kind, 0) + 1
+    return counts
+
+
+def choose_ending(board, fit: dict[int, float], source_durations: list[float], locked: set[int]):
+    """Put the clip that best fits the director's ending into the last slot (before the loop
+    seal), swapping it with the shot that held it. Returns (board, chosen source or None)."""
+    from .cinematic import Shot
+    if not fit or len(board) < 4:
+        return board, None
+    last = len(board) - 1
+    cands = [(fit[s.source_index], k) for k, s in enumerate(board[1:last], start=1)
+             if s.source_index in fit and k not in locked
+             and source_durations[s.source_index] >= board[last].duration]
+    if not cands:
+        return board, None
+    best_fit, k = max(cands)
+    current = fit.get(board[last].source_index)
+    if current is not None and current >= best_fit:
+        return board, board[last].source_index
+    a, b = board[k], board[last]
+    if source_durations[b.source_index] < a.duration:
+        return board, None
+    out = list(board)
+    out[last] = Shot(a.source_index, min(a.source_offset, max(0.0, source_durations[a.source_index] - b.duration)), b.duration)
+    out[k] = Shot(b.source_index, min(b.source_offset, max(0.0, source_durations[b.source_index] - a.duration)), a.duration)
+    return out, a.source_index
+
+
+def motion_matches(board, dna: list) -> int | None:
+    """Cuts where both shots move and their camera directions differ by < 35° (measured)."""
+    if not dna:
+        return None
+    count = 0
+    known = False
+    for prev, cur in zip(board, board[1:]):
+        a = dna[prev.source_index] if prev.source_index < len(dna) else None
+        b = dna[cur.source_index] if cur.source_index < len(dna) else None
+        if not a or not b or a.get("camera_direction") is None or b.get("camera_direction") is None:
+            continue
+        known = True
+        if float(a.get("camera_motion") or 0) < 0.17 or float(b.get("camera_motion") or 0) < 0.17:
+            continue
+        diff = abs((float(a["camera_direction"]) - float(b["camera_direction"]) + 180) % 360 - 180)
+        if diff < 35:
+            count += 1
+    return count if known else None
+
+
+# ---------------------------------------------------------------- measurement
+
+def _lab_chroma(dna: dict | None) -> float | None:
+    lab = (dna or {}).get("lab")
+    if not isinstance(lab, (list, tuple)) or len(lab) < 3:
+        return None
+    return math.hypot(float(lab[1]), float(lab[2]))
+
+
+def is_mono(dna: dict | None) -> bool | None:
+    """Black-and-white source (archive film): mean Lab chroma below 3 (None = unknown)."""
+    c = _lab_chroma(dna)
+    return None if c is None else c < 3.0
+
+
+def _share(flags_with_time: list[tuple[bool | None, float]]) -> float | None:
+    known = [(f, t) for f, t in flags_with_time if f is not None]
+    total = sum(t for _f, t in known)
+    if not known or total <= 0:
+        return None
+    return round(sum(t for f, t in known if f) / total, 3)
+
+
+def _within(value, rng) -> bool | None:
+    if value is None or rng is None:
+        return None
+    return rng[0] - 0.02 <= value <= rng[1] + 0.02
+
+
+def compliance(plan: dict, details: dict, selected: list, shot_dna: list, *,
+               people: dict[int, bool | None] | None = None,
+               emotion: dict[int, bool | None] | None = None) -> dict:
+    """What the rendered edit did against the director's rules (None = not measurable)."""
+    if not plan or not isinstance(details, dict):
+        return {}
+    cut = plan.get("cut") or {}
+    shots = [s for s in details.get("edit_plan") or [] if isinstance(s, dict)]
+    durs = [float(s.get("duration") or 0) for s in shots]
+    srcs = [s.get("source_index") for s in shots]
+    looks = details.get("shot_look") or []
+    out: dict = {"shots": len(durs)}
+    if durs:
+        inner = durs[1:-1] or durs  # bookends form the loop seam / title card
+        avg = sum(durs) / len(durs)
+        out["avg_shot_s"] = round(avg, 3)
+        out["min_shot_s"] = round(min(inner), 3)
+        out["max_shot_s"] = round(max(inner), 3)
+        if cut:
+            frame = 1 / 24 + 1e-3
+            out["avg_ok"] = cut["avg"][0] - 0.15 <= avg <= cut["avg"][1] + 0.15
+            out["min_ok"] = min(inner) >= float(cut["min"]) - frame
+            out["max_ok"] = max(inner) <= float(cut["max"]) + frame
+    total = sum(durs) or 1.0
+    if looks and len(looks) == len(durs):
+        slow = sum(d for d, lk in zip(durs, looks)
+                   if lk.get("slowmo") is True or lk.get("speed_ramp")
+                   or (not isinstance(lk.get("slowmo"), bool) and float(lk.get("slowmo") or 1) > 1))
+        out["slowmo_share"] = round(slow / total, 3)
+        out["slowmo_ok"] = _within(out["slowmo_share"], cut.get("slowmo"))
+        bw_flags = []
+        for d, lk, src in zip(durs, looks, srcs):
+            mono = is_mono(shot_dna[src] if isinstance(src, int) and src < len(shot_dna) else None)
+            bw_flags.append((True if lk.get("bw") else mono, d))
+        out["bw_share"] = _share(bw_flags)
+        target_bw = (plan.get("look") or {}).get("bw_share_range") or (
+            [1.0, 1.0] if (plan.get("look") or {}).get("bw_share") == 1.0 else cut.get("bw"))
+        out["bw_target"] = target_bw
+        out["bw_ok"] = _within(out["bw_share"], target_bw)
+    arch = [((getattr(selected[s], "source", "") in ARCHIVE_SOURCES)
+             if isinstance(s, int) and s < len(selected) else None, d) for s, d in zip(srcs, durs)]
+    out["archive_share"] = _share(arch)
+    out["archive_ok"] = _within(out["archive_share"], cut.get("archive"))
+    if people is not None:
+        out["people_share"] = _share([(people.get(s), d) for s, d in zip(srcs, durs)])
+        out["people_ok"] = (None if out["people_share"] is None or cut.get("people_min") is None
+                            else out["people_share"] >= float(cut["people_min"]) - 0.02)
+    if emotion is not None:
+        out["emotion_share"] = _share([(emotion.get(s), d) for s, d in zip(srcs, durs)])
+        out["emotion_ok"] = (None if out["emotion_share"] is None or cut.get("emotion_min") is None
+                             else out["emotion_share"] >= float(cut["emotion_min"]) - 0.02)
+    specials = details.get("specials") or {}
+    out["special_transitions"] = specials
+    n_special = sum(int(v) for k, v in specials.items() if k in SPECIAL_KINDS)
+    cap = (plan.get("look") or {}).get("special_per_20s") or [0, 99]
+    allowed_max = math.floor(cap[1] * total / 20.0 + 1e-6) if cap[1] < 99 else None
+    out["special_count"] = n_special
+    out["special_ok"] = None if allowed_max is None else n_special <= max(allowed_max, 0)
+    out["motion_matches"] = details.get("motion_matches")
+    return out
+
+
+def hard_failures(report: dict) -> list[str]:
+    """Rule breaks that stop a delivery: the cut rules the code enforces itself."""
+    out = []
+    for key, label in (("min_ok", "shorter shot than the director's minimum"),
+                       ("max_ok", "longer shot than the director's maximum"),
+                       ("special_ok", "more special transitions than the director allows")):
+        if report.get(key) is False:
+            out.append(label)
+    return out
+
+
+def summary_line(plan: dict, report: dict | None = None) -> str:
+    if not plan:
+        return ""
+    parts = [str(plan.get("identity") or "")]
+    if plan.get("bildwelt_label"):
+        parts.append(f"Bildwelt {plan['bildwelt_label']}")
+    if plan.get("dominant_colour"):
+        parts.append(f"Farbe {plan['dominant_colour']} {plan.get('colour_hex')}")
+    if report and report.get("avg_shot_s"):
+        parts.append(f"Ø Szene {report['avg_shot_s']:.2f} s")
+    return " · ".join(p for p in parts if p)

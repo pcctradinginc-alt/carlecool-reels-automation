@@ -300,6 +300,16 @@ def archive_unwanted(video) -> str | None:
     return next((w for w in ARCHIVE_UNWANTED if _norm(w) in title), None)
 
 
+def _topic_terms() -> set[str]:
+    """Creative Director System V2: the terms of the current theme's topics (theme_gate.TOPIC).
+    The old Americana block list stays for everything else; synthetic looks, owner rejections,
+    minors and archive exclusions are never lifted."""
+    import sys
+    theme_gate = sys.modules.get(__package__ + ".theme_gate")  # never imported from here (cycle)
+    rule = getattr(theme_gate, "TOPIC", None) or {}
+    return {_norm(t).strip() for topic in rule.get("topics") or () for t in (rule.get("terms") or {}).get(topic, ())}
+
+
 def blocked_words(video) -> str | None:
     """The first block word in the title (any list) or in the tags (synthetic looks only).
     Skaters may be men or women; feel-good moments may show men, couples and children
@@ -315,9 +325,12 @@ def blocked_words(video) -> str | None:
     summer = re.sub(r" water ?(ski|skis|skiing|skier|skiers) ", " water sport ", title)
     skate = men_allowed(raw)
     feel_good = is_feel_good(raw)
+    topic_terms = _topic_terms()
     for word in BLOCK_WORDS:
         if skate and word in MALE_WORDS:
             continue
+        if topic_terms and any(_norm(word).strip() == t or _norm(word).strip() in t.split() for t in topic_terms):
+            continue  # V2: a word of the current theme's own topic (Tokyo, Formula 1, skiing ...)
         if feel_good and word in PEOPLE_WORDS:
             continue
         if _norm(word) in (summer if word in ("skiing", "ski ") else title):

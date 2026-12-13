@@ -27,6 +27,24 @@ MIN_REF = 0.30   # 30 Nov: a coffee machine (0.278) got in at 0.24; on-brief cli
 MAX_WAIT_S = 25 * 60     # first nightly build (29 Nov) skipped Coverr: the evening Reels had used the hour
 
 
+def ref_ok(dna: dict, refs) -> bool:
+    """Reference look check. V2 directors have no reference image set (yet): without
+    references the look is judged by the director scoring at selection time, not here."""
+    if refs is None and THEME_RULE is not None:
+        return True
+    return dna.get("ref_score") is not None and float(dna["ref_score"]) >= MIN_REF
+
+
+THEME_RULE = None  # V2: binding theme membership of the build target (theme_gate.topic_rule)
+
+
+def off_theme(v) -> str | None:
+    if THEME_RULE is None:
+        return None
+    from . import theme_gate
+    return theme_gate.topic_reason(getattr(v, "title", "") or "", getattr(v, "query", "") or "", THEME_RULE)
+
+
 def pick_target(library_data: dict, now: datetime | None = None) -> tuple[str, str]:
     """(director, theme): directors alternate by day half; the theme with fewest clips."""
     from . import directors, themes
@@ -146,6 +164,12 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     info = themes.get(world, variant, theme) or {}
     base_words = list(info.get("words") or [])
     sports = info.get("people") == "all"
+    global THEME_RULE
+    from . import theme_gate, direction
+    THEME_RULE = theme_gate.use_topic(director, theme) if direction.is_v2(director) else None
+    if THEME_RULE is not None:
+        stylegate.PEOPLE_ALL = True  # V2 themes allow men; the theme rule decides membership
+        sports = False  # the theme's own words, not the V1 adaptive sports lanes
     if sports:  # owner, 10 Dec: sports themes build from the adaptive sports search (gap-first)
         from . import pixabay, search_rotation
         stylegate.PEOPLE_ALL = True
@@ -195,9 +219,11 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
             reason = "licence unclear"
         elif stylegate.blocked_words(v) or stylegate.flag_mismatch(v):
             reason = "content rejected"
+        elif off_theme(v):
+            reason = "off theme"
         elif float(dna.get("quality") or 0) < MIN_QUALITY:
             reason = "quality too low"
-        elif dna.get("ref_score") is None or float(dna["ref_score"]) < MIN_REF:
+        elif not ref_ok(dna, refs):
             reason = "off the reference look"
         elif variant == "night" and float(dna.get("luma") or 0) > 0.45:
             reason = "too bright for night"
@@ -249,7 +275,7 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     pxb_key = os.getenv("PIXABAY_API_KEY", "").strip()
     if pxb_key and clip is not None:
         candidates = [c for c in search_pixabay(pxb_key, words, set(known), wanted=24, per_lane_minimum=3)
-                      if not stylegate.blocked_words(c) and not stylegate.flag_mismatch(c)]
+                      if not stylegate.blocked_words(c) and not stylegate.flag_mismatch(c) and not off_theme(c)]
         note_hits(candidates, words)
         ranked, _ = rank_candidates(candidates, None, out_dir / "pxb_thumbs", keep=10,
                                     world=world, strict=True, ref_world=d.get("references"))
@@ -267,7 +293,7 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
         cands = video_mod.search_coverr(key, "", known, wanted=40, keywords=words, max_lanes=len(words))
         note_hits(cands, words)
         cands = [c for c in cands if c.id not in known and not stylegate.blocked_words(c)
-                 and not stylegate.flag_mismatch(c)]
+                 and not stylegate.flag_mismatch(c) and not off_theme(c)]
         ranked, _ = rank_candidates(cands, None, out_dir / "thumbs", keep=NEW_PER_RUN * 2, world=world, strict=True,
                                     ref_world=d.get("references"))
         for v in ranked:
@@ -278,8 +304,7 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
             try:
                 raw = video_mod.download_video(v.url, out_dir / f"raw_{v.id}.mp4")
                 dna = shot_analysis.analyze(raw, clip=clip, references=refs)
-                ok = (float(dna.get("quality") or 0) >= MIN_QUALITY
-                      and dna.get("ref_score") is not None and float(dna["ref_score"]) >= MIN_REF
+                ok = (float(dna.get("quality") or 0) >= MIN_QUALITY and ref_ok(dna, refs)
                       and not (variant == "night" and float(dna.get("luma") or 0) > 0.45))
                 if ok:
                     cut = shot_analysis.cut_to_window(raw, dna, out_dir / f"win_{v.id}.mp4")
@@ -664,6 +689,11 @@ def build_archive(*, out_dir: Path, clock=None) -> dict:
         info = themes.get(director, variant, theme) or themes.THEMES.get(director, {}).get(theme) or {}
         sports = info.get("people") == "all"
         stylegate.PEOPLE_ALL = sports
+        global THEME_RULE
+        from . import theme_gate, direction
+        THEME_RULE = theme_gate.use_topic(director, theme) if direction.is_v2(director) else None
+        if THEME_RULE is not None:
+            sports = False  # the theme rule replaces the V1 sports-title check
         words = list(dict.fromkeys(list(info.get("archive_words") or []) + list(info.get("words") or [])))
         extra = themes.legend_words(run_key, 4) if sports else themes.icon_words(theme, run_key, 4)
         refs = stylegate.load_neighbors(info.get("references") or d.get("references") or director) if clip else None
@@ -748,11 +778,10 @@ def build_archive(*, out_dir: Path, clock=None) -> dict:
                 if not evidence["page"] or evidence["licence"] == "unknown":
                     funnel.note(v, "licence_excluded")
                     continue
-                if stylegate.blocked_words(v):
+                if stylegate.blocked_words(v) or off_theme(v):
                     funnel.note(v, "content_excluded")
                     continue
-                if (float(dna.get("quality") or 0) < MIN_QUALITY or dna.get("ref_score") is None
-                        or float(dna["ref_score"]) < MIN_REF):
+                if float(dna.get("quality") or 0) < MIN_QUALITY or not ref_ok(dna, refs):
                     funnel.note(v, "quality_failed")
                     print(f"Archive library: skipped {v.id} (quality {dna.get('quality')}, ref {dna.get('ref_score')})")
                     continue
@@ -766,6 +795,7 @@ def build_archive(*, out_dir: Path, clock=None) -> dict:
         report["themes"][f"{director}/{theme}"] = added
         report["added"] += added
     stylegate.PEOPLE_ALL = False
+    THEME_RULE = None
     if report["nara_calls"]:
         nara.record(report["nara_calls"], os.getenv("GITHUB_RUN_ID"))
     library.save(data)

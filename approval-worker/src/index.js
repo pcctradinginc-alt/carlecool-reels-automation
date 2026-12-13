@@ -13,7 +13,20 @@ const reasons = {
   reference: "Zu weit vom Beispielvideo entfernt",
   fast: "Schnitt zu schnell",
   slow: "Schnitt zu langsam",
-  songpart: "Songstelle passt nicht"
+  songpart: "Songstelle passt nicht",
+  // Creative Director System V2 (13 Dec 2026)
+  dsong: "Song passt nicht zum Regisseur",
+  dtheme: "Thema passt nicht zum Regisseur",
+  lowemotion: "Zu wenig Emotion",
+  lowdynamics: "Zu wenig Dynamik",
+  artificial: "Wirkt zu künstlich",
+  effects: "Zu viele Effekte",
+  variety: "Zu wenig Abwechslung",
+  nostory: "Keine erkennbare Geschichte",
+  imagery: "Falsche Bildwelt",
+  colour: "Falsche Farbwelt",
+  ending: "Schwaches Ende",
+  climax: "Höhepunkt fehlt"
 };
 function rejectionForm(choice,clips=[]) {
   const rows=Object.entries(reasons).map(([code,label]) =>

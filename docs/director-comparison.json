@@ -1,0 +1,411 @@
+{
+  "rows": [
+    {
+      "director": "dexter_navy",
+      "theme": "motorsport",
+      "excerpt": "start",
+      "excerpt_start": 12.03,
+      "length_s": 16.35,
+      "bildwelt": "urban",
+      "dominant_colour": "Neon Magenta",
+      "shots": 10,
+      "avg_shot_s": 1.633,
+      "min_shot_s": 1.0,
+      "max_shot_s": 2.0,
+      "slowmo_share": 0.245,
+      "bw_share": 0.122,
+      "special_transitions": {
+        "flash": 1
+      },
+      "rules": {
+        "avg_ok": true,
+        "min_ok": true,
+        "max_ok": true,
+        "slowmo_ok": true,
+        "bw_ok": true,
+        "archive_ok": false,
+        "people_ok": null,
+        "emotion_ok": null,
+        "special_ok": true
+      },
+      "frames": {
+        "satavg": 37.3,
+        "yavg": 88.11,
+        "hueavg": 167.03
+      },
+      "sha256": "85f0a8b54015cd2a9fb99b9ce69cee36727bc8d459902f6255ac385f1376ff04",
+      "per_shot": [
+        {
+          "source": "chequered_flag",
+          "s": 0.958,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "race_car_track",
+          "s": 2.0,
+          "slowmo": true,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "formula_1_pit_lane",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "racetrack_night",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "grand_prix_start",
+          "s": 1.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "speedway_lights",
+          "s": 2.0,
+          "slowmo": true,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "grand_prix_start",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "chequered_flag",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "race_driver_helmet",
+          "s": 1.042,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "chequered_flag",
+          "s": 1.333,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        }
+      ],
+      "log_lines": [
+        "Direction: Urban Psychedelic Realism · Bildwelt Urban Psychedelic · Farbe Neon Magenta #EF2879",
+        "Director dexter_navy: 8 clips scored (mean coverage 90%), 0 left out, people in 0/8 measured clips",
+        "Director cut rules ([1.3, 1.8] s avg, 0.35–3.5 s): 9 → 10 shots, avg 1.63 s",
+        "Director transitions: {'flash': 1} (cap [2, 4] per 20 s)",
+        "Director rules: shots=10, avg_shot_s=1.633, min_shot_s=1.0, max_shot_s=2.0, avg_ok=True, min_ok=True, max_ok=True, slowmo_share=0.245, slowmo_ok=True, bw_share=0.122, bw_target=[0.05, 0.15], bw_ok=True, archive_share=0.0, archive_ok=False, people_share=0.0, people_ok=None, emotion_share=None, emotion_ok=None, special_count=1, special_ok=True, motion_matches=0"
+      ]
+    },
+    {
+      "director": "woodkid",
+      "theme": "motorsport",
+      "excerpt": "start",
+      "excerpt_start": 12.03,
+      "length_s": 16.35,
+      "bildwelt": "royal_color",
+      "dominant_colour": "Antique Gold",
+      "shots": 6,
+      "avg_shot_s": 2.722,
+      "min_shot_s": 2.0,
+      "max_shot_s": 4.0,
+      "slowmo_share": 0.49,
+      "bw_share": 0.0,
+      "special_transitions": {},
+      "rules": {
+        "avg_ok": true,
+        "min_ok": true,
+        "max_ok": true,
+        "slowmo_ok": true,
+        "bw_ok": true,
+        "archive_ok": true,
+        "people_ok": null,
+        "emotion_ok": null,
+        "special_ok": true
+      },
+      "frames": {
+        "satavg": 42.33,
+        "yavg": 85.82,
+        "hueavg": 150.62
+      },
+      "sha256": "5364c04d12f34463ad82fc84a7172e7da2ff72aaf2c3f840fd4ea44378c2bcb4",
+      "per_shot": [
+        {
+          "source": "race_car_track",
+          "s": 0.958,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "formula_1_pit_lane",
+          "s": 4.0,
+          "slowmo": true,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "speedway_lights",
+          "s": 3.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "grand_prix_start",
+          "s": 4.0,
+          "slowmo": true,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "formula_1_pit_lane",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "race_car_track",
+          "s": 2.375,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        }
+      ],
+      "log_lines": [
+        "Direction: Monumental Cinematic Romanticism · Bildwelt ROYAL COLOR · Farbe Antique Gold #B99A58",
+        "Director woodkid: left out racetrack_night (below the director's image quality floor; score 0.6226)",
+        "Director woodkid: left out chequered_flag (below the director's image quality floor; score 0.6676)",
+        "Director woodkid: left out race_driver_helmet (below the director's image quality floor; score 0.7111)",
+        "Director woodkid: 8 clips scored (mean coverage 88%), 3 left out, people in 0/8 measured clips",
+        "Director cut rules ([2.5, 3.5] s avg, 0.9–5.0 s): 9 → 6 shots, avg 2.72 s",
+        "Director transitions: hard cuts only (cap [0, 2] per 20 s)",
+        "Director rules: shots=6, avg_shot_s=2.722, min_shot_s=2.0, max_shot_s=4.0, avg_ok=True, min_ok=True, max_ok=True, slowmo_share=0.49, slowmo_ok=True, bw_share=0.0, bw_target=[0.0, 0.1], bw_ok=True, archive_share=0.0, archive_ok=True, people_share=0.0, people_ok=None, emotion_share=None, emotion_ok=None, special_count=0, special_ok=True, motion_matches=0"
+      ]
+    },
+    {
+      "director": "anthony_mandler",
+      "theme": "vintage_motorsport",
+      "excerpt": "start",
+      "excerpt_start": 12.03,
+      "length_s": 16.35,
+      "bildwelt": "ride",
+      "dominant_colour": "Sunset Gold",
+      "shots": 9,
+      "avg_shot_s": 1.815,
+      "min_shot_s": 1.0,
+      "max_shot_s": 2.0,
+      "slowmo_share": 0.306,
+      "bw_share": 0.245,
+      "special_transitions": {
+        "flash": 1
+      },
+      "rules": {
+        "avg_ok": true,
+        "min_ok": true,
+        "max_ok": true,
+        "slowmo_ok": true,
+        "bw_ok": true,
+        "archive_ok": false,
+        "people_ok": null,
+        "emotion_ok": null,
+        "special_ok": true
+      },
+      "frames": {
+        "satavg": 16.28,
+        "yavg": 76.16,
+        "hueavg": 158.67
+      },
+      "sha256": "90a56f2081a1f542adc1337789ab4083b1d1d67742a3b6ffa2378be321f7d930",
+      "per_shot": [
+        {
+          "source": "chequered_flag",
+          "s": 0.958,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "race_car_track",
+          "s": 2.0,
+          "slowmo": true,
+          "bw": true,
+          "speed_ramp": false
+        },
+        {
+          "source": "formula_1_pit_lane",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "racetrack_night",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "grand_prix_start",
+          "s": 1.0,
+          "slowmo": true,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "speedway_lights",
+          "s": 2.0,
+          "slowmo": true,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "chequered_flag",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "race_driver_helmet",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "chequered_flag",
+          "s": 2.375,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        }
+      ],
+      "log_lines": [
+        "Direction: American Dream and Cinematic Nostalgia · Bildwelt RIDE – Freedom and Americana · Farbe Sunset Gold #DB9752",
+        "Director anthony_mandler: 8 clips scored (mean coverage 75%), 0 left out, people in 0/8 measured clips",
+        "Director cut rules ([1.8, 2.6] s avg, 0.6–4.5 s): 9 → 9 shots, avg 1.81 s",
+        "Director transitions: {'flash': 1} (cap [1, 3] per 20 s)",
+        "Director rules: shots=9, avg_shot_s=1.815, min_shot_s=1.0, max_shot_s=2.0, avg_ok=True, min_ok=True, max_ok=True, slowmo_share=0.306, slowmo_ok=True, bw_share=0.245, bw_target=[0.1, 0.3], bw_ok=True, archive_share=0.0, archive_ok=False, people_share=0.0, people_ok=None, emotion_share=None, emotion_ok=None, special_count=1, special_ok=True, motion_matches=0"
+      ]
+    },
+    {
+      "director": "the_blaze",
+      "theme": "motorsport_team",
+      "excerpt": "start",
+      "excerpt_start": 12.03,
+      "length_s": 16.35,
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "shots": 8,
+      "avg_shot_s": 2.042,
+      "min_shot_s": 1.0,
+      "max_shot_s": 4.0,
+      "slowmo_share": 0.429,
+      "bw_share": 0.061,
+      "special_transitions": {},
+      "rules": {
+        "avg_ok": true,
+        "min_ok": true,
+        "max_ok": true,
+        "slowmo_ok": true,
+        "bw_ok": true,
+        "archive_ok": true,
+        "people_ok": false,
+        "emotion_ok": null,
+        "special_ok": true
+      },
+      "frames": {
+        "satavg": 43.87,
+        "yavg": 99.61,
+        "hueavg": 159.2
+      },
+      "sha256": "b6525eb0edff0540d78b354d189b400e5ccb75314fb82de6c6dde831f540f3e9",
+      "per_shot": [
+        {
+          "source": "race_car_track",
+          "s": 0.958,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "formula_1_pit_lane",
+          "s": 4.0,
+          "slowmo": true,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "chequered_flag",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "race_driver_helmet",
+          "s": 1.0,
+          "slowmo": true,
+          "bw": true,
+          "speed_ramp": false
+        },
+        {
+          "source": "speedway_lights",
+          "s": 2.0,
+          "slowmo": true,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "grand_prix_start",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "formula_1_pit_lane",
+          "s": 2.0,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        },
+        {
+          "source": "race_car_track",
+          "s": 2.375,
+          "slowmo": false,
+          "bw": false,
+          "speed_ramp": false
+        }
+      ],
+      "log_lines": [
+        "Direction: Human Emotion and Cinematic Intimacy · Bildwelt Cinematic Intimacy · Farbe Soft Amber #DEA45D",
+        "Director the_blaze: left out racetrack_night (black-and-white source above the director's B/W share; score 0.7085)",
+        "Director the_blaze: 8 clips scored (mean coverage 70%), 1 left out, people in 0/8 measured clips",
+        "Director cut rules ([2.0, 3.0] s avg, 0.7–5.0 s): 9 → 8 shots, avg 2.04 s",
+        "Director transitions: hard cuts only (cap [0, 2] per 20 s)",
+        "Director rules: shots=8, avg_shot_s=2.042, min_shot_s=1.0, max_shot_s=4.0, avg_ok=True, min_ok=True, max_ok=True, slowmo_share=0.429, slowmo_ok=True, bw_share=0.061, bw_target=[0.0, 0.1], bw_ok=True, archive_share=0.0, archive_ok=True, people_share=0.0, people_ok=False, emotion_share=None, emotion_ok=None, special_count=0, special_ok=True, motion_matches=0"
+      ]
+    }
+  ]
+}

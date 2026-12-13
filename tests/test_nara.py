@@ -123,6 +123,7 @@ def test_theme_archive_words_and_prompts_replace_the_defaults(monkeypatch, tmp_p
 
 def test_library_build_can_target_one_theme(monkeypatch):
     from carlecool.library_builder import pick_target
+    monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana,night")  # retired V1 shelves stay buildable on demand
     monkeypatch.setenv("CARLECOOL_LIBRARY_TARGET", "lana/club")
     assert pick_target({"clips": {}}) == ("lana", "club")
     monkeypatch.setenv("CARLECOOL_LIBRARY_TARGET", "lana/nope")

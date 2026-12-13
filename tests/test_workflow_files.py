@@ -31,26 +31,35 @@ def test_workflow_has_no_duplicate_keys(path):
     yaml.load(path.read_text(encoding="utf-8"), Loader=StrictLoader)
 
 
-def test_schedule_sends_four_reels_a_day():
-    """Owner, 10 Dec: four single Reels a day (own run each); the hook experiment
-    (one song, three openings) runs only by hand."""
+def test_schedule_makes_three_regular_reels_a_day_without_push():
+    """Creative Director System V2 (owner, 13 Dec): 06:00 / 12:00 / 18:00 Berlin, the director
+    from the continuous rotation, no push trigger, hook experiment only by hand."""
     text = Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8")
+    on = yaml.safe_load(text)[True]
+    assert "push" not in on and "schedule" in on and "workflow_dispatch" in on
+    crons = [(c["cron"], c.get("timezone")) for c in on["schedule"]]
+    assert all(tz == "Europe/Berlin" for _c, tz in crons)
+    starts = {c for c, _tz in crons}
+    assert {"0 6 * * *", "0 12 * * *", "0 18 * * *"} <= starts
     assert "vars.CARLECOOL_HOOK_EXPERIMENT" not in text
     assert "HOOK_EXPERIMENT: ${{ inputs.mode == 'review' && inputs.hook_experiment == true }}" in text
-    assert "slots(sys.argv[1])[:4]" in text and "All four daily Reels already delivered" in text
-    assert "github.event_name == 'schedule') && needs.guard.outputs.date" in text
+    assert "python -m carlecool.rotation guard" in text
+    assert "python -m carlecool.production_journal reserve" in text
+    assert "python -m carlecool.production_journal fail" in text
+    assert "CARLECOOL_REGULAR" in text and "CARLECOOL_SLOT" in text
+    # the repository variables never steer a scheduled Reel
+    assert "CARLECOOL_DIRECTORS: ${{ github.event_name != 'schedule' && vars.CARLECOOL_DIRECTORS || '' }}" in text
+    assert "CARLECOOL_TREND_VARIANT: ${{ github.event_name == 'schedule' && 'off'" in text
 
 
-def test_daily_lineup_lana_sport_lana_night_goodvibes():
-    """Owner, 10 Dec: LANA + Sport, LANA (no sport), NIGHT, LANA GOODVIBES (no sport), odd times."""
-    import re
-    text = Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8")
-    assert '"$day") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme=sportsday"' in text
-    assert '"$day-2") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday"' in text
-    assert '"$day-3") echo "style=night"' in text and "lana_goodvibes" not in text  # owner, 11 Dec
-    assert '*) echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday"' in text
-    assert "needs.guard.outputs.style || inputs.style" in text
-    assert "needs.guard.outputs.theme || inputs.theme" in text
-    assert "CARLECOOL_THEME_SKIP: ${{ needs.guard.outputs.theme_skip || '' }}" in text
-    times = [(int(m), int(h)) for m, h in re.findall(r"cron: '(\d+) (\d+) \* \* \*'", text)]
-    assert len(times) >= 5 and all(m % 2 and h % 2 for m, h in times), times
+def test_no_workflow_publishes_without_owner_approval():
+    """Publication (carlecool.approve) runs only from an owner comment / manual start, never on
+    a schedule or a push; the signed approval and SHA-256 checks stay in that one workflow."""
+    for path in WORKFLOWS:
+        text = path.read_text(encoding="utf-8")
+        on = yaml.safe_load(text).get(True) or {}
+        if "python -m carlecool.approve" in text:
+            assert set(on) <= {"issue_comment", "workflow_dispatch", "repository_dispatch"}, path.name
+            assert "--validate" in text and "--preflight" in text, path.name
+        if "schedule" in on or "push" in on:
+            assert "carlecool.approve" not in text, path.name

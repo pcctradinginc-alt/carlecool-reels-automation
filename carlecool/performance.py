@@ -646,6 +646,10 @@ def main() -> int:
             cal = calibration.calibrate_all(data_d, verdicts.load())
             calibration.PATH.write_text(json.dumps(cal, indent=1) + "\n", encoding="utf-8")
             commit_json(calibration.PATH, f"calibration: critic {cal['status']} [skip ci]", replace=True)
+            from . import critic_audit  # V2: ROC-AUC audit decides the critic's weight
+            report = critic_audit.audit(data_d, verdicts.load())
+            critic_audit.PATH.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            commit_json(critic_audit.PATH, f"critic audit: AUC {report['critic_score']['auc']} [skip ci]", replace=True)
         except Exception as exc:
             print("ERROR: decisions or calibration not refreshed:", type(exc).__name__)
             return 1

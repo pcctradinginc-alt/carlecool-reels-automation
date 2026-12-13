@@ -32,12 +32,17 @@ def shot_energy(features, start: float, duration: float) -> float:
 def reel_is_bw(seed: str, share: float) -> bool:
     """Whole-Reel black and white for `share` of the Reels (stable per run key)."""
     byte = int.from_bytes(hashlib.sha256(f"{seed}|bw-reel".encode()).digest()[:2], "big") / 65535
-    return byte < share
+    return share >= 1.0 or byte < share  # V2: NOIR WATER is black and white in every Reel
 
 
 def plan_look(look: dict | None, features, starts: list[float], durations: list[float],
-              seed: str = "") -> list[dict]:
-    """Per shot: dissolve_in (s), slowmo factor, leak, punch_in, brightness offset."""
+              seed: str = "", mono: list[bool | None] | None = None) -> list[dict]:
+    """Per shot: dissolve_in (s), slowmo factor, leak, punch_in, brightness offset.
+
+    Creative Director System V2: `slowmo_share` [lo, hi] and `bw_share_range` [lo, hi] are
+    screen-time shares the plan reaches (quietest shots slowed first; black and white on the
+    shots chosen by the run seed, counting sources that are already black and white —
+    `mono`). Without them the legacy thresholds apply unchanged."""
     n = len(starts)
     plan = [{"dissolve_in": 0.0, "slowmo": 1.0, "leak": False, "punch_in": False, "brightness": 0.0,
              "bw": False} for _ in range(n)]
@@ -58,7 +63,8 @@ def plan_look(look: dict | None, features, starts: list[float], durations: list[
                 and abs(starts[i] - hook) > 0.1
                 and durations[i] >= 2 * dissolve and durations[i - 1] >= 2 * dissolve):
             plan[i]["dissolve_in"] = dissolve
-        if float(look.get("slowmo") or 1.0) > 1.0 and e < float(look.get("slowmo_below") or 0):
+        if (float(look.get("slowmo") or 1.0) > 1.0 and not look.get("slowmo_share")
+                and e < float(look.get("slowmo_below") or 0)):
             plan[i]["slowmo"] = float(look["slowmo"])
         threshold = look.get("punch_in_above")
         if threshold is not None and rank[i] >= float(threshold) and 0 < i < n - 1:
@@ -72,8 +78,30 @@ def plan_look(look: dict | None, features, starts: list[float], durations: list[
     # Black and white (owner, 27 Nov: "entweder schwarzweiß oder farbe"): never mixed
     # inside one Reel. The style's B/W share of the reference images becomes the share of
     # Reels that are completely black and white; all others stay completely in colour.
+    total = sum(durations) or 1.0
+    if look.get("slowmo_share") and float(look.get("slowmo") or 1.0) > 1.0 and n > 2:
+        lo, hi = (float(x) for x in look["slowmo_share"])
+        target = (lo + hi) / 2 * total
+        got = 0.0
+        for k in sorted(range(1, n - 1), key=lambda k: (min(absolute[k], rank[k]), k)):
+            if got >= target or got + durations[k] > hi * total + 1e-6:
+                continue
+            plan[k]["slowmo"] = float(look["slowmo"])
+            got += durations[k]
+    rng = look.get("bw_share_range")
+    if rng and float(rng[1]) > 0 and n > 1:
+        lo, hi = float(rng[0]), float(rng[1])
+        mono = list(mono or [None] * n) + [None] * n
+        have = sum(d for d, m in zip(durations, mono) if m)
+        target = max(lo, min(hi, (lo + hi) / 2)) * total
+        order = sorted(range(1, n - 1), key=lambda k: hashlib.sha256(f"{seed}|bw|{k}".encode()).hexdigest())
+        for k in order:
+            if have >= target or mono[k] or have + durations[k] > hi * total + 1e-6:
+                continue
+            plan[k].update(bw=True, leak=False, bw_contrast=float(look.get("bw_contrast") or 1.08))
+            have += durations[k]
     share = float(look.get("bw_share") or 0.0) or (0.2 if look.get("bw_shots") else 0.0)
-    if share > 0 and reel_is_bw(seed, share):
+    if share > 0 and not rng and reel_is_bw(seed, share):
         for i in range(n):
             plan[i].update(bw=True, leak=False, bw_contrast=float(look.get("bw_contrast") or 1.08))
     # The bookends form the loop seam (see seal_loop): keep them untouched, real-time.

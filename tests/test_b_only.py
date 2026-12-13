@@ -29,6 +29,9 @@ def _run_review(tmp_path, monkeypatch, with_b=True, mode=None):
         monkeypatch.setenv("CARLECOOL_DELIVER", mode)
     else:
         monkeypatch.delenv("CARLECOOL_DELIVER", raising=False)
+    monkeypatch.delenv("CARLECOOL_REGULAR", raising=False)
+    # the pre-delivery checklist has its own tests (test_director_system.py)
+    monkeypatch.setattr("carlecool.delivery_check.checklist", lambda md, **kw: [])
     monkeypatch.setattr(review, "prepare_delivery", lambda md, run, path=None: md)
     monkeypatch.setattr(review, "create_review", lambda md, **kw: {"html_url": "https://github.com/o/r/issues/9", "number": 9})
     monkeypatch.setattr(review, "send_review_email", lambda url, md, orig, **kw: sent.append(md) or True)
@@ -65,8 +68,30 @@ def test_last_resort_switches_director(monkeypatch):
         monkeypatch.setenv(k, "")  # recorded, so the values set by the retry are undone
     monkeypatch.setenv("CARLECOOL_STYLE", "auto")
     monkeypatch.setenv("CARLECOOL_THEME_EXCLUDE", "drive")
+    monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana,night")  # retired V1 directors (manual tests only)
+    monkeypatch.delenv("CARLECOOL_REGULAR", raising=False)
     monkeypatch.setattr(m, "LAST_DIRECTOR", "night")
     assert m.retry_director_after(m.QualityTooLow("4 clips"))
     assert directors.active() == ["lana"]
     assert not __import__("os").environ.get("CARLECOOL_THEME_EXCLUDE")
     assert not m.retry_director_after(m.QualityTooLow("again"))   # only once
+
+
+def test_a_regular_slot_mails_exactly_one_video(tmp_path, monkeypatch):
+    """Creative Director System V2: a regular production never sends variant B or a pair."""
+    monkeypatch.setenv("CARLECOOL_REGULAR", "1")
+    monkeypatch.setattr(review, "deliver_mode", lambda: "pair")
+    monkeypatch.chdir(tmp_path)
+    _meta(tmp_path / "output/reel_metadata.json", "A")
+    _meta(tmp_path / "output/variant_b/reel_metadata.json", "B")
+    sent, extra = [], []
+    for k, v in (("GITHUB_RUN_ID", "5"), ("GH_TOKEN", "t"), ("GITHUB_REPOSITORY", "o/r")):
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr("carlecool.delivery_check.checklist", lambda md, **kw: [])
+    monkeypatch.setattr(review, "prepare_delivery", lambda md, run, path=None: md)
+    monkeypatch.setattr(review, "create_review", lambda md, **kw: {"html_url": "u", "number": 9})
+    monkeypatch.setattr(review, "send_review_email", lambda url, md, orig, **kw: sent.append(md) or True)
+    monkeypatch.setattr(review, "_remember_sent_preview", lambda *a: None)
+    monkeypatch.setattr(review, "deliver_variant_b", lambda *a, **kw: extra.append(a))
+    review.deliver(tmp_path / "output/reel_metadata.json")
+    assert [s["reel_facts"]["trend_variant"] for s in sent] == ["A"] and not extra
