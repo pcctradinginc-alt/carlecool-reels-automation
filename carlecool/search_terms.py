@@ -4,7 +4,7 @@ Bildmaterial") — data/search-taxonomy.json.
 What this module does with it (the director files stay the place for a theme's look,
 lines and music):
 * MOTIF terms are merged into their theme at load time: short terms (≤ 2 words, what
-  Coverr / Pexels / Pixabay match best) become search words, longer ones become phrases
+  Coverr / Pixabay match best) become search words, longer ones become phrases
   for the experimental lane; ARCHIVE terms join the theme's archive words (NARA,
   Europeana, Wikimedia).
 * Every Reel's stock search is a MIX of lanes (owner's weights): theme motifs, human /

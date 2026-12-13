@@ -16,15 +16,6 @@ def test_requested_coverr_caption_and_hashtags():
     )
 
 
-def test_pexels_credits_not_lost_when_switching_hashtags():
-    track = Track(id="12", title="voco babie", permalink_url="https://soundcloud.com/carlecool/voco-babie")
-    clip = SimpleNamespace(source="pexels", creator_name="Jane", creator_url="")
-    caption = caption_for(track, [clip])
-    assert "Pexels https://www.pexels.com" in caption
-    assert "Video by Jane on Pexels" in caption
-    assert "\n#carlecool #instrumental #electronic #rap #producer\n" in caption
-
-
 def test_published_voco_journal_and_duplicate_guard():
     state = load_state()
     assert state["pending"] is None
