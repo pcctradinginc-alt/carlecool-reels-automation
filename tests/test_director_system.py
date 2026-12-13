@@ -53,25 +53,26 @@ def test_active_directors_are_the_four_and_old_ones_kept_for_history():
 def test_slot_times_follow_berlin_summer_and_winter_time():
     winter = rotation.parse_key("2027-01-10")
     summer = rotation.parse_key("2027-07-10-2")
-    assert winter.starts.astimezone(timezone.utc).hour == 5      # 06:00 CET
-    assert summer.starts.astimezone(timezone.utc).hour == 10     # 12:00 CEST
+    assert winter.starts.astimezone(timezone.utc).timetz().replace(tzinfo=None).isoformat() == "04:17:00"  # 05:17 CET
+    assert summer.starts.astimezone(timezone.utc).timetz().replace(tzinfo=None).isoformat() == "10:17:00"  # 12:17 CEST
+    assert [t.strftime("%H:%M") for t in rotation.SLOT_TIMES] == ["05:17", "12:17", "17:17"]
     # DST switch days: 28 Mar 2027 and 31 Oct 2027
     spring = datetime(2027, 3, 28, 4, 30, tzinfo=timezone.utc)   # 06:30 CEST
-    autumn = datetime(2027, 10, 31, 4, 30, tzinfo=timezone.utc)  # 05:30 CET: before 06:00
+    autumn = datetime(2027, 10, 31, 4, 10, tzinfo=timezone.utc)  # 05:10 CET: before 05:17
     assert [s.number for s in rotation.due_slots(spring)] == [1]
     assert rotation.due_slots(autumn) == []
-    assert [s.number for s in rotation.due_slots(datetime(2027, 10, 31, 17, 5, tzinfo=timezone.utc))] == [1, 2, 3]
+    assert [s.number for s in rotation.due_slots(datetime(2027, 10, 31, 16, 17, tzinfo=timezone.utc))] == [1, 2, 3]
 
 
 def test_guard_late_and_recovery_runs_fill_only_open_due_slots():
     day = rotation.epoch() + timedelta(days=5)
     at = lambda h, m=0: datetime(day.year, day.month, day.day, h, m, tzinfo=BERLIN)
     delivered = set()
-    assert rotation.guard_output(at(5, 59), delivered.__contains__)["skip"] is True
+    assert rotation.guard_output(at(5, 16), delivered.__contains__)["skip"] is True
     first = rotation.guard_output(at(6, 41), delivered.__contains__)        # GitHub ran 41 min late
     assert first["key"] == day.isoformat() and first["director"] == rotation.director_for(day, 1)
-    # 12:00 run while slot 1 failed: slot 1 first (its own director), slot 2 next
-    assert rotation.guard_output(at(12, 3), delivered.__contains__)["slot"] == 1
+    # 12:17 run while slot 1 failed: slot 1 first (its own director), slot 2 next
+    assert rotation.guard_output(at(12, 20), delivered.__contains__)["slot"] == 1
     delivered.add(day.isoformat())
     assert rotation.guard_output(at(13, 47), delivered.__contains__)["slot"] == 2
     delivered |= {f"{day}-2", f"{day}-3"}
@@ -160,7 +161,7 @@ def test_uncertain_mail_is_reconciled_never_resent(store):
 
 def test_28_day_simulation_with_late_failed_and_duplicate_runs(store):
     rng = random.Random(4)
-    crons = [(6, 0), (12, 0), (18, 0), (7, 47), (13, 47), (19, 47), (22, 17)]
+    crons = [(5, 17), (12, 17), (17, 17), (6, 47), (13, 47), (18, 47), (22, 17)]
     delivered_by_day = Counter()
     directors_made = Counter()
     run = 1000
@@ -192,6 +193,19 @@ def test_28_day_simulation_with_late_failed_and_duplicate_runs(store):
             assert rec["director"] == rotation.parse_key(key).director
     assert sum(directors_made.values()) == sum(delivered_by_day.values())
     assert sum(delivered_by_day.values()) >= 80   # recovery runs fill almost every failed slot
+
+
+def test_workflow_crons_are_the_rotation_slot_times():
+    import yaml
+    on = yaml.safe_load(Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8"))[True]
+    crons = {c["cron"] for c in on["schedule"]}
+    for t in rotation.SLOT_TIMES:
+        assert f"{t.minute} {t.hour} * * *" in crons
+    # every other schedule is a recovery run after the first slot of the day
+    first = rotation.SLOT_TIMES[0]
+    for c in crons:
+        minute, hour = (int(x) for x in c.split()[:2])
+        assert (hour, minute) >= (first.hour, first.minute), c
 
 
 def test_workflow_has_no_push_trigger_and_no_publication():

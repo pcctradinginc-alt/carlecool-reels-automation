@@ -1,6 +1,6 @@
 """Regular production schedule of the Creative Director System V2 (owner brief, 13 Dec 2026).
 
-Exactly three regular Reels per Berlin calendar day, at 06:00, 12:00 and 18:00 Europe/Berlin
+Exactly three regular Reels per Berlin calendar day, at 05:17, 12:17 and 17:17 Europe/Berlin (owner, 13 Dec 2026)
 (summer and winter time through zoneinfo). Each slot has exactly one Creative Director, taken
 from a continuous rotation over four directors that never resets at midnight:
 
@@ -17,7 +17,7 @@ slot 2 = "<date>-2", slot 3 = "<date>-3".
 
 A slot is *due* once its start time has passed in Berlin. Late GitHub schedules and the
 recovery runs take the earliest due slot of the day that has no confirmed delivery; a run
-before 06:00 or with every due slot delivered does nothing. At most three regular
+before 05:17 or with every due slot delivered does nothing. At most three regular
 deliveries per Berlin day, never one for the next day.
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ from zoneinfo import ZoneInfo
 
 BERLIN = ZoneInfo("Europe/Berlin")
 ORDER = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze")
-SLOT_TIMES = (time(6, 0), time(12, 0), time(18, 0))
+SLOT_TIMES = (time(5, 17), time(12, 17), time(17, 17))
 DAILY_REELS = len(SLOT_TIMES)
 CONFIG = Path(__file__).resolve().parent.parent / "data" / "rotation.json"
 DEFAULT_EPOCH = date(2026, 12, 14)  # "day 1" of the rotation (first full day after the switch)
@@ -135,7 +135,7 @@ def guard_output(now: datetime | None = None, delivered=None) -> dict:
     slot = next_open_slot(delivered, now)
     if slot is None:
         due = due_slots(now)
-        why = "before the first slot (06:00 Berlin)" if not due else f"all {len(due)} due slots delivered"
+        why = "before the first slot (05:17 Berlin)" if not due else f"all {len(due)} due slots delivered"
         return {"skip": True, "reason": why}
     return {"skip": False, **slot.as_dict()}
 

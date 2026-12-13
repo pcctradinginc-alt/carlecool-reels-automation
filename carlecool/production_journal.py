@@ -27,7 +27,7 @@ def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined
 def day():
     return datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat()
 
-DAILY_REELS = 3  # Creative Director System V2: 06:00, 12:00, 18:00 Berlin (was 4 / 6)
+DAILY_REELS = 3  # Creative Director System V2: 05:17, 12:17, 17:17 Berlin (was 4 / 6)
 OPEN = ("RESERVED", "FAILED")
 
 

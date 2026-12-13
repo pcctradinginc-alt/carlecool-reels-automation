@@ -10,12 +10,12 @@ Ihre Historie, Verdicts und Bibliotheksclips werden weiter gelesen.
 
 | Regel | Umsetzung | Datei |
 |---|---|---|
-| Genau 3 reguläre Reels pro Berliner Tag, um 06:00, 12:00 und 18:00 | Cron mit `timezone: Europe/Berlin`. Der Guard nimmt den frühesten fälligen Slot ohne bestätigte Zustellung. | `.github/workflows/daily-reel.yml`, `carlecool/rotation.py` |
+| Genau 3 reguläre Reels pro Berliner Tag, um 05:17, 12:17 und 17:17 | Cron mit `timezone: Europe/Berlin`. Der Guard nimmt den frühesten fälligen Slot ohne bestätigte Zustellung. | `.github/workflows/daily-reel.yml`, `carlecool/rotation.py` |
 | Sommer- und Winterzeit | `zoneinfo` Europe/Berlin. Getestet am 28.03.2027 und 31.10.2027. | `rotation.py`, `tests/test_director_system.py` |
 | Fortlaufende Rotation | Slot-Index n = (Datum − Epoche) · 3 + (Slot − 1), Regisseur = ORDER[n mod 4]. Epoche: `data/rotation.json` (14.12.2026). | `rotation.py` |
 | Wiederholung behält den Regisseur | Der Regisseur ergibt sich rein aus dem Slot. Das Journal lehnt eine Reservierung für einen anderen Regisseur ab. | `production_journal.reserve` |
 | Keine doppelten Mails | Ablauf RESERVED → SENDING → EMAIL_SENT, Schreiben mit sha-Compare-and-swap. Ist der Status unklar, folgt ein Abgleich mit Gmail „Gesendet“ (Message-ID, Run-ID, SHA-256). | `production_journal.py` |
-| Verspätete Läufe und Recovery | Zusätzliche Läufe um 07:47, 13:47, 19:47 und 22:17. Sie füllen nur offene, fällige Slots desselben Tages, nie einen Slot des Folgetags. | Workflow, `rotation.guard_output` |
+| Verspätete Läufe und Recovery | Zusätzliche Läufe um 06:47, 13:47, 18:47 und 22:17. Sie füllen nur offene, fällige Slots desselben Tages, nie einen Slot des Folgetags. | Workflow, `rotation.guard_output` |
 | Fehlgeschlagener Lauf | Der Schritt „Keep the slot open“ setzt den Slot auf FAILED. Der nächste Lauf übernimmt ihn mit demselben Regisseur. | Workflow, `production_journal.fail` |
 | Kein Push-Trigger, keine A/B- oder Trend-Variante, kein Hook-Batch im regulären Betrieb | Der Push-Trigger ist entfernt. `CARLECOOL_TREND_VARIANT=off` und `CARLECOOL_REGULAR=1` gelten bei Schedule. `review.deliver` sendet für reguläre Slots genau ein Video. | Workflow, `main._render`, `review.deliver` |
 | Repo-Variablen überschreiben die Rotation nicht | Bei Schedule wird `CARLECOOL_DIRECTORS` leer gesetzt und `CARLECOOL_STYLE` kommt vom Guard. Andere Werte führen zu einer Warnung. | Workflow, `rotation.ignored_overrides` |
@@ -23,7 +23,7 @@ Ihre Historie, Verdicts und Bibliotheksclips werden weiter gelesen.
 
 Rotation (`python -m carlecool.rotation plan 2026-12-14 4`):
 
-| Tag | 06:00 | 12:00 | 18:00 |
+| Tag | 05:17 | 12:17 | 17:17 |
 |---|---|---|---|
 | 1 | Dexter Navy | Woodkid | Anthony Mandler |
 | 2 | The Blaze | Dexter Navy | Woodkid |
