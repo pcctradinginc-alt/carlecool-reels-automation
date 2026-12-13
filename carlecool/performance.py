@@ -351,7 +351,11 @@ def build_model(data: dict) -> dict:
 def _model_for(rows: list[dict]) -> dict:
     model = {"observations": len(rows), "min_posts": MIN_POSTS, "min_lift": MIN_LIFT,
              "length": None, "roles": {}, "question": None, "text": None, "styles": {}}
-    length = _compare(rows, lambda f: None if "length_bucket" not in f else f["length_bucket"] == "short")
+    # Audit, 13 Dec: test factors are judged only on Reels that tested exactly that factor
+    # (experiments.py); Reels that changed several factors at once no longer count here.
+    from .experiments import rows_for
+    length = _compare(rows_for(rows, "length"),
+                      lambda f: None if "length_bucket" not in f else f["length_bucket"] == "short")
     if length:
         model["length"] = dict(length, prefer=("short" if length.get("lift", 0) > 0 else "long")
                                if length.get("decided") else None)
@@ -362,7 +366,7 @@ def _model_for(rows: list[dict]) -> dict:
     question = _compare(rows, lambda f: None if "question" not in f else bool(f["question"]))
     if question:
         model["question"] = question
-    text = _compare(rows, lambda f: None if "text_hook" not in f else bool(f["text_hook"]))
+    text = _compare(rows_for(rows, "text_hook"), lambda f: None if "text_hook" not in f else bool(f["text_hook"]))
     if text:
         model["text"] = dict(text, prefer=("text" if text.get("lift", 0) > 0 else "none")
                              if text.get("decided") else None)
@@ -371,7 +375,7 @@ def _model_for(rows: list[dict]) -> dict:
     report = {}
     for factor in ("pipeline", "director", "theme", "hook_strategy", "excerpt", "trend_bucket", "trend_id", "trend_variant"):
         groups: dict = {}
-        for r in rows:
+        for r in (rows_for(rows, factor) if factor in ("hook_strategy", "excerpt") else rows):
             v = r["facts"].get(factor)
             if v:
                 groups.setdefault(str(v), []).append(r["relative"])
@@ -516,8 +520,17 @@ def summary(model: dict | None) -> str:
 
 # ---------------------------------------------------------------- persistence + CLI
 
-def commit_json(path: Path, message: str, *, request=None, retries: int = 4, merge_remote=None) -> None:
-    """Write a data file to main via the contents API (re-read + retry on conflicts)."""
+def commit_json(path: Path, message: str, *, request=None, retries: int = 4, merge_remote=None,
+                replace: bool = False) -> None:
+    """Write a data file to main via the contents API (re-read + retry on conflicts).
+
+    Audit, 13 Dec: every write states how it treats a concurrent change on main —
+    `merge_remote(remote, local)` combines both (accumulating files: verdicts, clicks,
+    performance snapshots, replaced clips …), `replace=True` is only for files that are
+    recomputed in full from their inputs (model, decisions, calibration). Without either,
+    a retry used to overwrite whatever another run had written in between."""
+    if merge_remote is None and not replace:
+        raise ValueError(f"commit_json({path}): pass merge_remote or replace=True")
     import requests
     if request is None:
         from .review import github_request as request
@@ -566,6 +579,23 @@ def commit_json(path: Path, message: str, *, request=None, retries: int = 4, mer
             time.sleep(min(2 ** attempt, 4))
 
 
+def merge_data(remote: dict, local: dict) -> dict:
+    """performance.json: posts of both sides; per post the local checkpoints win, checkpoints
+    only the other run fetched stay (audit, 13 Dec)."""
+    out = dict(remote or {})
+    out.update({k: v for k, v in (local or {}).items() if k != "posts"})
+    posts = dict((remote or {}).get("posts") or {})
+    for pid, entry in ((local or {}).get("posts") or {}).items():
+        merged = dict(posts.get(pid) or {})
+        cps = dict(merged.get("checkpoints") or {})
+        merged.update({k: v for k, v in entry.items() if k != "checkpoints"})
+        cps.update(entry.get("checkpoints") or {})
+        merged["checkpoints"] = cps
+        posts[pid] = merged
+    out["posts"] = posts
+    return out
+
+
 def main() -> int:
     from .state import load_state
     state = load_state()
@@ -604,18 +634,18 @@ def main() -> int:
     MODEL_PATH.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(summary(model))
     if os.getenv("GITHUB_ACTIONS") == "true":
-        commit_json(DATA_PATH, f"performance: {added} new analytics snapshots [skip ci]")
-        commit_json(MODEL_PATH, "performance: update learned model [skip ci]")
+        commit_json(DATA_PATH, f"performance: {added} new analytics snapshots [skip ci]", merge_remote=merge_data)
+        commit_json(MODEL_PATH, "performance: update learned model [skip ci]", replace=True)
         if rows is not None:
-            commit_json(clicks.PATH, "clicks: song link counts [skip ci]")
+            commit_json(clicks.PATH, "clicks: song link counts [skip ci]", merge_remote=clicks.merge_files)
         try:  # owner's publish / discard decisions (decisions.py, 26 Nov)
             from . import decisions
             data_d = decisions.refresh()
-            commit_json(decisions.PATH, "decisions: owner's publish / discard decisions [skip ci]")
+            commit_json(decisions.PATH, "decisions: owner's publish / discard decisions [skip ci]", replace=True)
             from . import calibration, verdicts  # Phase 5: critic vs the owner's verdicts
             cal = calibration.calibrate_all(data_d, verdicts.load())
             calibration.PATH.write_text(json.dumps(cal, indent=1) + "\n", encoding="utf-8")
-            commit_json(calibration.PATH, f"calibration: critic {cal['status']} [skip ci]")
+            commit_json(calibration.PATH, f"calibration: critic {cal['status']} [skip ci]", replace=True)
         except Exception as exc:
             print("ERROR: decisions or calibration not refreshed:", type(exc).__name__)
             return 1

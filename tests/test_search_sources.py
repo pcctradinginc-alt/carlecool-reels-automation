@@ -20,7 +20,7 @@ def test_commit_json_sends_the_repository_path_not_the_runner_path(tmp_path):
             raise err
         return {}
     try:
-        performance.commit_json(f, "probe", request=request)
+        performance.commit_json(f, "probe", request=request, replace=True)
     finally:
         f.unlink()
     assert seen == ["contents/data/_commit_probe.json?ref=main", "contents/data/_commit_probe.json"]

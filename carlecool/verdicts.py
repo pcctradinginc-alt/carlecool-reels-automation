@@ -129,6 +129,17 @@ def trend_preference(data: dict) -> dict:
     return out
 
 
+def merge_files(remote: dict, local: dict) -> dict:
+    """owner-verdicts.json of two runs: verdicts by issue and trend choices by (issue,
+    platform) from both sides; the local (newer) entry wins on the same key."""
+    verdicts = {v.get("issue"): v for v in (remote or {}).get("verdicts") or []}
+    verdicts.update({v.get("issue"): v for v in (local or {}).get("verdicts") or []})
+    choices = {(c.get("issue"), c.get("platform")): c for c in (remote or {}).get("trend_choices") or []}
+    choices.update({(c.get("issue"), c.get("platform")): c for c in (local or {}).get("trend_choices") or []})
+    return dict(remote or {}, version=1, verdicts=sorted(verdicts.values(), key=lambda v: v.get("issue") or 0),
+                trend_choices=list(choices.values()))
+
+
 def _issue_payload(issue: int) -> dict:
     from .review import decode_issue_data, github_request
     try:
@@ -166,7 +177,8 @@ def main(argv: list[str]) -> int:
         PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
         last = data["trend_choices"][-1]
         if os.getenv("GITHUB_ACTIONS") == "true":
-            commit_json(PATH, f"verdicts: #{issue} variant {last['variant']} on {platform} [skip ci]")
+            commit_json(PATH, f"verdicts: #{issue} variant {last['variant']} on {platform} [skip ci]",
+                        merge_remote=merge_files)
         print(f"Choice recorded: #{issue} variant {last['variant']} "
               f"({'with' if last['with_trend'] else 'without'} trend) on {platform}; "
               f"so far {trend_preference(data)}")

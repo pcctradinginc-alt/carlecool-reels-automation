@@ -16,6 +16,17 @@ Every run counts, per source, how much material passes each stage:
 
 data/source-funnel.json: {"version": 1, "runs": [{"run", "at", "kind", "theme", "counts": {source: {stage: n}}}]}
 (last 120 runs). `python -m carlecool.funnel` commits it; `--report` prints the table.
+
+Production funnel (audit, 13 Dec): per Reel, how much material was there at each step —
+  catalogued        library clips catalogued in all
+  reachable         library clips of this director with a file + fresh stock candidates
+  on_theme          of those: passing the director / theme filters and the theme gate
+  downloaded        clips actually fetched for this Reel (stock, library, archive, signature)
+  accepted          after the visual checks (scene, theme gate, coherence, duplicates)
+  rendered          clips in the final edit
+  screen_time       seconds on screen per rendered clip
+  owner             the owner's decision, joined at report time (`--production`)
+stored as runs[].production and in reel_facts["production_funnel"].
 """
 from __future__ import annotations
 
@@ -30,6 +41,19 @@ STAGES = ("searches", "raw_hits", "licence_excluded", "content_excluded", "scene
 KEEP_RUNS = 120
 _COUNTS: dict[str, dict[str, int]] = {}
 META: dict = {}
+PRODUCTION_STAGES = ("catalogued", "reachable", "on_theme", "downloaded", "accepted", "rendered")
+PRODUCTION: dict = {}
+
+
+def production(**stages) -> None:
+    """Record production-funnel stages (numbers) or details (dicts) of this Reel."""
+    for k, v in stages.items():
+        if v is not None:
+            PRODUCTION[k] = v
+
+
+def production_record() -> dict:
+    return {k: PRODUCTION[k] for k in PRODUCTION}
 
 # id prefix → source (library ids, archive ids)
 PREFIX = {"pxb-": "pixabay", "pl-": "prelinger", "nara-": "nara", "wm-": "wikimedia",
@@ -62,6 +86,7 @@ def counts() -> dict:
 def reset() -> None:
     _COUNTS.clear()
     META.clear()
+    PRODUCTION.clear()
 
 
 def load() -> dict:
@@ -83,7 +108,8 @@ def save(kind: str = "reel") -> None:
     data["runs"] = [r for r in data["runs"] if not (r.get("run") == run and r.get("kind") == kind)]
     data["runs"].append({"run": run, "kind": kind, "theme": META.get("theme"),
                          "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "counts": counts(),
-                         "used_ids": list(dict.fromkeys(META.get("used_ids") or []))})
+                         "used_ids": list(dict.fromkeys(META.get("used_ids") or [])),
+                         **({"production": production_record()} if PRODUCTION else {})})
     data["runs"] = data["runs"][-KEEP_RUNS:]
     PATH.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -147,10 +173,37 @@ def report(last: int = 30) -> str:
     return "\n".join(lines)
 
 
+def production_report(last: int = 30) -> str:
+    """Per Reel: catalogued → reachable → on theme → downloaded → accepted → rendered,
+    seconds on screen, and the owner's decision (decisions.json, joined by run id)."""
+    try:
+        from . import decisions
+        owner = {str(d.get("run_id")): d.get("decision") for d in decisions.load().get("decisions") or []
+                 if d.get("run_id")}
+    except Exception:
+        owner = {}
+    runs = [r for r in load()["runs"] if r.get("kind") == "reel" and r.get("production")][-last:]
+    if not runs:
+        return "Noch keine Produktions-Trichter."
+    cols = PRODUCTION_STAGES
+    lines = ["run".ljust(12) + "theme".ljust(16) + " ".join(c[:10].rjust(10) for c in cols)
+             + "  screen_s  owner"]
+    for r in runs:
+        p = r["production"]
+        secs = sum((p.get("screen_time") or {}).values())
+        lines.append(str(r.get("run"))[:11].ljust(12) + str(r.get("theme") or "")[:15].ljust(16)
+                     + " ".join(str(p.get(c, "–")).rjust(10) for c in cols)
+                     + f"  {secs:8.1f}  {owner.get(str(r.get('run')), 'offen')}")
+    return "\n".join(lines)
+
+
 def main() -> int:
     import sys
     if "--report" in sys.argv:
         print(report())
+        return 0
+    if "--production" in sys.argv:
+        print(production_report())
         return 0
     if not PATH.is_file() or os.getenv("GITHUB_ACTIONS") != "true":
         print("Source funnel: nothing to record")
