@@ -1,108 +1,108 @@
 {
- "at": "2026-12-13T19:43:42+00:00",
+ "at": "2026-12-13T20:11:12+00:00",
  "min_n": 40,
- "decisions": 128,
- "labelled": 114,
+ "decisions": 129,
+ "labelled": 115,
  "critic_score": {
-  "auc": 0.501,
+  "auc": 0.504,
   "ci90": [
-   0.407,
-   0.585
+   0.411,
+   0.594
   ],
-  "n_good": 85,
+  "n_good": 86,
   "n_bad": 33,
   "status": "not predictive"
  },
  "plan_total": {
-  "auc": 0.706,
+  "auc": 0.667,
   "ci90": [
-   0.529,
-   0.882
+   0.5,
+   0.889
   ],
-  "n_good": 17,
+  "n_good": 18,
   "n_bad": 3,
   "status": "insufficient"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.824,
+   "auc": 0.815,
    "ci90": [
-    0.647,
-    0.941
+    0.63,
+    0.944
    ],
-   "n_good": 17,
+   "n_good": 18,
    "n_bad": 3,
    "status": "insufficient"
   },
   "quality": {
-   "auc": 0.49,
+   "auc": 0.463,
    "ci90": [
-    0.275,
-    0.706
+    0.241,
+    0.685
    ],
-   "n_good": 17,
+   "n_good": 18,
    "n_bad": 3,
    "status": "insufficient"
   },
   "opening": {
-   "auc": 0.549,
+   "auc": 0.537,
    "ci90": [
-    0.275,
-    0.824
+    0.278,
+    0.815
    ],
-   "n_good": 17,
+   "n_good": 18,
    "n_bad": 3,
    "status": "insufficient"
   },
   "variety": {
-   "auc": 0.559,
+   "auc": 0.528,
    "ci90": [
-    0.353,
-    0.804
+    0.333,
+    0.75
    ],
-   "n_good": 17,
+   "n_good": 18,
    "n_bad": 3,
    "status": "insufficient"
   },
   "distinct": {
-   "auc": 0.578,
+   "auc": 0.556,
    "ci90": [
-    0.392,
-    0.784
+    0.37,
+    0.75
    ],
-   "n_good": 17,
+   "n_good": 18,
    "n_bad": 3,
    "status": "insufficient"
   },
   "fresh": {
    "auc": 0.333,
    "ci90": [
-    0.088,
-    0.608
+    0.111,
+    0.63
    ],
-   "n_good": 17,
+   "n_good": 18,
    "n_bad": 3,
    "status": "insufficient"
   },
   "moment": {
-   "auc": 0.608,
+   "auc": 0.593,
    "ci90": [
-    0.392,
-    0.824
+    0.37,
+    0.796
    ],
-   "n_good": 17,
+   "n_good": 18,
    "n_bad": 3,
    "status": "insufficient"
   }
  },
  "critic_score_by_director": {
   "lana": {
-   "auc": 0.501,
+   "auc": 0.504,
    "ci90": [
-    0.407,
-    0.585
+    0.411,
+    0.594
    ],
-   "n_good": 85,
+   "n_good": 86,
    "n_bad": 33,
    "status": "not predictive"
   },
