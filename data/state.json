@@ -5977,20 +5977,105 @@
         "instagram": "https://www.instagram.com/reel/Dg19IrEBHxi/",
         "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7718343113047166241"
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-13T07:05:27.857759+00:00",
+      "video_ids": [
+        "dvids-family-384449",
+        "dvids-999654",
+        "dvids-family-141263",
+        "dvids-468663",
+        "dvids-316441",
+        "pxb-122750",
+        "pxb-116340"
+      ],
+      "sha256": "5025e4e9646d480affaa7d21d7269e7df11b8eb8eb188393459da33173ca8ef0",
+      "approval_issue": 345,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b1e43bb41a34e72106d16b5",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 5,
+        "bpm": 136.0,
+        "coherence": 0.4283,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": null,
+          "score": 0.745,
+          "technical": []
+        },
+        "director": "lana",
+        "excerpt": "start",
+        "excerpt_start": 1.07,
+        "first_shot_s": 0.79,
+        "goodvibes_turn": true,
+        "hashtags": [
+          "#carlecool",
+          "#homecoming",
+          "#producerlife",
+          "#lofibeats",
+          "#americana"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "pov: summer, 1996. the tape's still running",
+        "hook_strategy": "emotion",
+        "human_moment": "homecoming",
+        "length_bucket": "long",
+        "length_s": 21.18,
+        "library_clips": 3,
+        "loop_sealed": true,
+        "opening_clip": null,
+        "opening_motif": null,
+        "opening_source": null,
+        "payoff": {
+          "clip": 2,
+          "moment": "homecoming",
+          "score": 1.0,
+          "slot": 5
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "coherence": 0.4283,
+          "distinct": 0.6667,
+          "fresh": 1.0,
+          "moment": 0.5458,
+          "opening": 0.4813,
+          "quality": 0.4205,
+          "seconds": 21.17,
+          "total": 0.4679,
+          "variant": 2.0,
+          "variety": 0.15
+        },
+        "question": false,
+        "reach_fx": false,
+        "roles": [
+          "gear"
+        ],
+        "scenes": 9,
+        "storyboard": 0,
+        "style": "lana",
+        "style_basis": "manual",
+        "text_hook": true,
+        "theme": "warm",
+        "theme_roof": "warm",
+        "trend_bucket": "trend",
+        "trend_id": "retro-youth-culture",
+        "trend_idea": "retro-youth-culture",
+        "trend_mode": "pair",
+        "trend_pair": "retro-youth-culture",
+        "trend_score": 70.6,
+        "trend_variant": "B",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "5025e4e9646d480affaa7d21d7269e7df11b8eb8eb188393459da33173ca8ef0",
-    "at": "2026-12-13T07:05:27.857759+00:00",
-    "issue_number": 345,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b1e43bb41a34e72106d16b5",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
