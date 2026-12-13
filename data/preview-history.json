@@ -5107,6 +5107,32 @@
       "hook_line": "pov: summer, 1996. the tape's still running",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T02:22:57+00:00",
+      "kind": "daily",
+      "run_id": 49046086054,
+      "track_id": "2437525047",
+      "video_ids": [
+        "sport-24-02",
+        "sport-24-01",
+        "sport-20-02",
+        "sport-24-03",
+        "sport-20-01",
+        "wm-64af83bc95ab",
+        "pxb-390213",
+        "wm-5717e1ca8bde",
+        "wm-329aa421c55f"
+      ],
+      "sha256": "10dd450e66ce659cd8871022c27a24d2bdd2ab9b377744885571f69d61f3f901",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "emotion",
+      "hook_line": "no phones, just the coast",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
