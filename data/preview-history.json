@@ -5212,6 +5212,32 @@
       "hook_line": "pressed to vinyl, played to death",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T09:36:07+00:00",
+      "kind": "daily",
+      "run_id": 49083225999,
+      "track_id": "2437525035",
+      "video_ids": [
+        "sport-f1-20-03",
+        "sport-f1-19-02",
+        "sport-f1-20-01",
+        "Hg3gJPCgUQ",
+        "pxb-303986",
+        "wm-0c02db39cfe5",
+        "wm-b6c6ea4cf62a",
+        "wm-d5d2f7196756",
+        "5BbsGKhRRp",
+        "pxb-274306"
+      ],
+      "sha256": "4d50613e44f799447add8643b9da564d0539034141ea102060bb70a14510a2ee",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "pov: saturday morning at the ballpark",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
