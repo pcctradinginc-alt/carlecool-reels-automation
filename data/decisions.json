@@ -4400,6 +4400,201 @@
    "hook_strategy": "unusual",
    "scenes": 17,
    "length_s": 21.18
+  },
+  {
+   "issue": 328,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-206029",
+    "pxb-1006",
+    "pxb-45443",
+    "pxb-12847",
+    "pxb-380199"
+   ],
+   "motifs": [
+    "effects rack",
+    "jazz drums",
+    "synthesizer",
+    "tape delay",
+    "usa flag"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "studio",
+   "opening_clip": "pxb-45443",
+   "pipeline": "cinematic",
+   "critic": 0.899,
+   "coherence": 0.4975,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.4975,
+    "distinct": 0.8333,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "opening": 0.4036,
+    "quality": 0.4691,
+    "seconds": 18.96,
+    "total": 0.4953,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 18.95
+  },
+  {
+   "issue": 331,
+   "decision": "published",
+   "video_ids": [
+    "pxb-9595",
+    "pxb-167329",
+    "pxb-219637",
+    "pxb-42479",
+    "wm-67cdb51ec4dd",
+    "pxb-135157",
+    "pxb-107140",
+    "pxb-86378"
+   ],
+   "motifs": [
+    "classic racecar",
+    "film projector",
+    "hollywood premiere",
+    "looking at photographs",
+    "tape recorder",
+    "wikimedia:lana",
+    "woman mirror vintage",
+    "woman red lipstick"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "hollywood",
+   "opening_clip": "pxb-167329",
+   "pipeline": "cinematic",
+   "critic": 0.922,
+   "coherence": 0.5545,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.5545,
+    "distinct": 0.8,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "opening": 0.3843,
+    "quality": 0.4588,
+    "seconds": 19.33,
+    "total": 0.5058,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "emotion",
+   "scenes": 10,
+   "length_s": 19.32
+  },
+  {
+   "issue": 332,
+   "decision": "published",
+   "video_ids": [
+    "sport-22-03",
+    "sport-22-01",
+    "sport-22-02",
+    "sport-22-04",
+    "sport-22-07",
+    "sport-22-05",
+    "sport-22-06"
+   ],
+   "motifs": [],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "sport-22-05",
+   "pipeline": "cinematic",
+   "critic": 0.654,
+   "coherence": 0.5155,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "over-processed: crushed blacks / blown highlights",
+     "over-processed: oversaturated"
+    ]
+   },
+   "plan": {
+    "coherence": 0.5155,
+    "distinct": 0.4375,
+    "fresh": 0.5,
+    "moment": 0.3962,
+    "opening": 0.4126,
+    "quality": 0.3928,
+    "seconds": 25.25,
+    "total": 0.3868,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 4,
+   "hook_strategy": "emotion",
+   "scenes": 16,
+   "length_s": 25.26
+  },
+  {
+   "issue": 342,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-379087",
+    "pxb-161448",
+    "pxb-379078",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1250798",
+    "pxb-138134",
+    "wm-3c7c866b708d",
+    "wm-34341337e4c7",
+    "pxb-256266",
+    "pxb-379069"
+   ],
+   "motifs": [
+    "abandoned hotel",
+    "calvin klein",
+    "decaying mansion",
+    "electric piano",
+    "empty amusement park",
+    "kate moss",
+    "piano",
+    "snare drum",
+    "synthesizer"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "studio",
+   "opening_clip": "pxb-379087",
+   "pipeline": "cinematic",
+   "critic": 0.73,
+   "coherence": 0.3891,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.3891,
+    "distinct": 0.6923,
+    "fresh": 1.0,
+    "moment": 0.2155,
+    "opening": 0.4922,
+    "quality": 0.465,
+    "seconds": 23.42,
+    "total": 0.4889,
+    "variant": 2.0,
+    "variety": 0.4
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 13,
+   "length_s": 23.41
   }
  ]
 }
