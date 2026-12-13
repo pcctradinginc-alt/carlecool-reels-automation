@@ -568,6 +568,62 @@
     "pxb-8291",
     "wm-80433dbc52ab"
    ]
+  },
+  {
+   "at": "2026-12-13T19:35:41+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 93,
+     "missing_cache": 2,
+     "raw_hits": 4,
+     "searches": 35
+    },
+    "europeana": {
+     "content_excluded": 1,
+     "raw_hits": 17,
+     "searches": 1
+    },
+    "peertube": {
+     "raw_hits": 15,
+     "searches": 1
+    },
+    "pixabay": {
+     "content_excluded": 59,
+     "missing_cache": 7,
+     "raw_hits": 2210,
+     "searches": 68
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 75,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 1,
+     "raw_hits": 28,
+     "searches": 10
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "catalogued": 1048,
+    "library": {
+     "catalogued_director": 801,
+     "eligible": 15,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 156
+    },
+    "on_theme": 26,
+    "reachable": 174,
+    "stock": {
+     "candidates": 18,
+     "on_theme": 11
+    }
+   },
+   "run": "49147964350",
+   "theme": "sportsday",
+   "used_ids": []
   }
  ]
 }
