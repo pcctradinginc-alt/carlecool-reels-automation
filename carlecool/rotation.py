@@ -116,11 +116,24 @@ def due_slots(now: datetime | None = None) -> list[Slot]:
     return [s for s in slots(now.date()) if s.starts <= now]
 
 
+UNCERTAIN: list[str] = []  # slots of this guard run whose delivery state is unclear
+
+
 def next_open_slot(delivered, now: datetime | None = None) -> Slot | None:
     """Earliest due slot of today without a confirmed delivery; None = nothing to do.
-    `delivered(key) -> bool` asks the production journal (raises when uncertain)."""
+    `delivered(key) -> bool` asks the production journal (raises when uncertain).
+
+    Audit 13 Dec (F01): an uncertain slot (mail possibly sent, not found in Gmail Sent) is
+    never retried — that could send a second mail — but it no longer blocks the other slots
+    of the day: it is skipped, reported, and the next open slot is made."""
+    UNCERTAIN.clear()
     for slot in due_slots(now):
-        if not delivered(slot.key):
+        try:
+            done = delivered(slot.key)
+        except RuntimeError as exc:
+            UNCERTAIN.append(f"{slot.key}: {exc}")
+            continue
+        if not done:
             return slot
     return None
 
@@ -139,9 +152,10 @@ def guard_output(now: datetime | None = None, delivered=None) -> dict:
         due = due_slots(now)
         today = now_berlin(now).date()
         why = (f"rotation starts {epoch().isoformat()}" if today < epoch() else
-               "before the first slot (05:17 Berlin)" if not due else f"all {len(due)} due slots delivered")
-        return {"skip": True, "reason": why}
-    return {"skip": False, **slot.as_dict()}
+               "before the first slot (05:17 Berlin)" if not due else
+               f"all {len(due)} due slots delivered or awaiting reconciliation")
+        return {"skip": True, "reason": why, "uncertain": list(UNCERTAIN)}
+    return {"skip": False, **slot.as_dict(), "uncertain": list(UNCERTAIN)}
 
 
 def ignored_overrides() -> list[str]:
@@ -157,6 +171,9 @@ def main(argv: list[str]) -> int:
     """`python -m carlecool.rotation guard` → GitHub output lines; `plan <date> <days>` → table."""
     if len(argv) >= 2 and argv[1] == "guard":
         out = guard_output()
+        for item in out.get("uncertain") or ():
+            # visible in the run summary: the owner reconciles this slot by hand (no resend)
+            print(f"::error::Delivery of slot {item} — skipped, manual reconciliation needed", flush=True)
         for name in ignored_overrides():
             print(f"::warning::Repository variable {name} is ignored by the scheduled rotation", flush=True)
         lines = [f"skip={'true' if out['skip'] else 'false'}"]

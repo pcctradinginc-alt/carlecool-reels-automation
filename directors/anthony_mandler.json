@@ -1,130 +1,853 @@
 {
- "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
- "name": "anthony_mandler",
- "label": "ANTHONY MANDLER – American Dream & Cinematic Nostalgia",
- "active": true,
- "order": 3,
- "version": "2.0.0",
- "summary": "Nostalgie, Freiheit und Sehnsucht: Ort, Zeit und Menschen etablieren, eine kleine Geschichte erzählen. 16 mm / Super 8, verblasste warme Farben, viel Archivmaterial. Pro Video eine Bildwelt – RIDE, NATIONAL ANTHEM oder TROPICO.",
- "world": "anthony_mandler",
- "variant": null,
- "references": null,
- "pace": "medium",
- "always_roles": [],
- "themes": {
-  "vintage_motorsport": {"label": "Historical Motorsport & Vintage Formula 1", "topics": ["motorsport"], "require": "title", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["anthem", "ride"],
-   "words": ["vintage motor racing", "classic race car", "historic grand prix", "vintage formula 1", "classic motorsport", "race car 1960s", "vintage pit stop", "vintage race track"],
-   "roles": [], "archive": 4, "archive_words": ["grand prix", "motor racing", "automobile race"], "years": [1950, 1985], "lines": ["they raced for the feeling", "summer of '67"],
-   "music": {"tempo": "mid", "sound": "warm"}},
-  "baseball": {"label": "Baseball", "topics": ["baseball"], "require": "title", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["anthem", "ride"],
-   "words": ["baseball", "baseball game", "baseball pitcher", "baseball field", "vintage baseball", "little league baseball", "baseball batter", "baseball 1950s"],
-   "roles": [], "archive": 4, "archive_words": ["baseball"], "years": [1940, 1985], "lines": ["the summers we played until dark", "bottom of the ninth"],
-   "music": {"tempo": "mid", "sound": "warm"}},
-  "american_football": {"label": "American Football", "topics": ["american_football"], "require": "title", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["anthem", "ride"],
-   "words": ["american football", "american football game", "quarterback", "touchdown", "american football stadium", "high school american football", "american football team", "football helmet 1960s"],
-   "roles": [], "archive": 3, "archive_words": ["football game"], "years": [1940, 1990], "lines": ["friday night lights", "the last game of the season"],
-   "music": {"tempo": "mid", "drive": "groove"}},
-  "basketball_history": {"label": "Historical Basketball", "topics": ["basketball"], "require": "title", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["anthem", "tropico"],
-   "words": ["vintage basketball", "basketball 1970s", "basketball game", "outdoor basketball", "basketball court", "streetball", "basketball players", "basketball hoop"],
-   "roles": [], "archive": 4, "archive_words": ["basketball"], "years": [1940, 1990], "lines": ["before the lights got bright", "the court remembers"],
-   "music": {"tempo": "mid"}},
-  "classic_tennis": {"label": "Classic Tennis", "topics": ["tennis"], "require": "title", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["anthem"],
-   "words": ["tennis", "vintage tennis", "tennis club", "tennis grass court", "tennis match", "tennis 1960s", "tennis player", "tennis court"],
-   "roles": [], "archive": 3, "archive_words": ["tennis"], "years": [1950, 1985], "lines": ["summer at the club", "white dresses and long afternoons"],
-   "music": {"tempo": "mid", "sound": "warm"}},
-  "surf_culture": {"label": "Surf Culture", "topics": ["surfing"], "require": "title", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["tropico", "ride"],
-   "words": ["surfing", "vintage surfing", "surfer", "surfboard beach", "surf 1960s", "longboard surfing", "surf beach", "surfing waves"],
-   "roles": [], "archive": 3, "archive_words": ["surfing"], "years": [1955, 1985], "lines": ["endless summer", "the coast was ours"],
-   "music": {"tempo": "mid", "sound": "warm"}},
-  "boxing_history": {"label": "Historical Boxing", "topics": ["boxing"], "require": "title", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["ride", "anthem"],
-   "words": ["vintage boxing", "boxing match", "boxer", "boxing gym", "boxing 1950s", "boxing ring", "boxing training", "boxer portrait"],
-   "roles": [], "archive": 4, "archive_words": ["boxing"], "years": [1930, 1985], "lines": ["he fought for the neighborhood", "one more round"],
-   "music": {"tempo": "mid", "sound": "dark"}},
-  "ranch_rodeo": {"label": "Ranch Life & Rodeo", "topics": ["ranch", "rodeo", "horse"], "require": "title_or_query", "exclusive": ["sport"], "people": "all", "bildwelten": ["ride"],
-   "words": ["ranch", "cowboy", "rodeo", "rodeo rider", "cattle ranch", "cowboy sunset", "barn", "lasso"],
-   "roles": [], "archive": 3, "archive_words": ["rodeo", "ranch"], "years": [1940, 1980], "lines": ["out here the sky is the only rule", "born on the ranch"],
-   "music": {"tempo": "slow", "sound": "warm"}},
-  "california_skate": {"label": "California Skateboarding", "topics": ["skateboarding"], "require": "title", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["tropico"],
-   "words": ["skateboarding", "skateboarder", "pool skateboarding", "skatepark", "vintage skateboarding", "skate california", "skateboard trick", "skateboard street"],
-   "roles": [], "archive": 2, "archive_words": ["skateboard"], "years": [1960, 1990], "lines": ["dogtown summer", "empty pools, full hearts"],
-   "music": {"tempo": "mid", "drive": "groove"}},
-  "summer_holidays": {"label": "Summer Holidays", "topics": ["summer", "family", "friends"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["anthem", "tropico"],
-   "words": ["summer vacation", "family beach", "summer lake", "picnic", "beach friends", "summer house", "kids jumping lake", "vintage summer"],
-   "roles": [], "archive": 4, "archive_words": ["vacation", "beach"], "years": [1950, 1980], "lines": ["the summer that never ended", "remember this summer"],
-   "music": {"tempo": "mid", "sound": "warm"}},
-  "road_trip": {"label": "American Road Trips & Coastal Travel", "topics": ["americana", "travel", "desert", "motorcycle"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["ride", "tropico"],
-   "words": ["route 66", "desert highway", "motel sign", "gas station", "motorcycle highway", "convertible road", "coastal road", "diner", "open road", "road trip"],
-   "roles": [], "archive": 3, "archive_words": ["highway", "road trip"], "years": [1950, 1985], "lines": ["every road leads away from somewhere", "ride until the sun goes down"],
-   "music": {"tempo": "mid", "sound": "warm", "space": "spacious"}},
-  "family_archives": {"label": "Vintage Family Archives & American Dynasty", "topics": ["family", "dynasty"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["anthem"],
-   "words": ["home movie", "family 1960s", "sailing", "summer house", "garden party", "sailboat", "cabriolet", "pool party", "family picnic"],
-   "roles": [], "archive": 5, "archive_words": ["home movie", "family", "sailing"], "years": [1950, 1975], "archive_allow": ["persons"], "lines": ["we were young and it was forever", "the family summer house"],
-   "music": {"tempo": "slow", "sound": "warm"}},
-  "classic_hollywood": {"label": "Classic Hollywood & California Mythology", "topics": ["hollywood", "california", "los_angeles"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all", "bildwelten": ["tropico"],
-   "words": ["hollywood", "palm trees", "los angeles 1960s", "lowrider", "hollywood sign", "sunset boulevard", "vintage hollywood", "california suburb"],
-   "roles": [], "archive": 3, "archive_words": ["hollywood", "los angeles"], "years": [1940, 1985], "lines": ["heaven is a place in california", "under the palms"],
-   "music": {"tempo": "slow", "sound": "warm", "space": "spacious"}}
- },
- "search": ["highway", "home movie", "vintage summer", "palm trees", "ranch", "classic car"],
- "roles": {},
- "wanted": [
-  "a 1960s home movie of a family at the beach",
-  "a motorcycle on an empty desert highway at sunset",
-  "a vintage convertible driving along the coast",
-  "friends laughing in backlight at golden hour",
-  "a neon motel sign at dusk",
-  "palm trees against a faded sunset",
-  "a cowboy on horseback at sunset",
-  "a super 8 film of a summer party"
- ],
- "unwanted": [
-  "a modern glossy advertisement",
-  "an oversharpened digital video",
-  "a random celebrity portrait",
-  "a posed stock photo smile",
-  "a futuristic city"
- ],
- "look": {"archive_films": 4, "dissolve": 0.5, "dissolve_below": 0.45, "light_leaks": true, "leak_every": 4, "gate_weave": true, "home_movie_flicker": true,
-  "film_gate_share": 0.4, "grain_boost": 3, "chroma_shift": 1, "slowmo": 1.35, "slowmo_below": 0.0, "step_print": false,
-  "punch_in_above": null, "exposure_jitter": 0.02, "bw_contrast": 1.06, "bw_share": 0.0},
- "grade": ["colortemperature=temperature=5200:mix=0.18", "curves=all='0/0.06 0.5/0.52 1/0.93'", "eq=saturation=0.84:contrast=0.95"],
- "weights": {"nature": 15, "studio": 0, "americana": 60, "skate": 10, "y2k": 0, "night": 15},
- "fx": {"push": 0.05, "drift": 0.035, "flash": 0.08, "flashes": 1},
- "hook_lines": ["remember this summer", "the summers we can't get back"],
- "hook_strategies": ["push", "motion"],
- "storytelling": {
-  "principle": "Ein nostalgisches Schlüsselbild eröffnet. Danach Ort, Zeit und Menschen etablieren und eine kleine nachvollziehbare Geschichte erzählen. Höhepunkt: Freiheit, gemeinsames Erlebnis oder eine menschliche Reaktion. Ende: Abschied, Sonnenuntergang, Nachhall.",
-  "arc": {"hook": [0, 0.12], "anticipation": [0.12, 0.45], "payoff": [0.45, 0.78], "afterglow": [0.78, 1]},
-  "hold_payoff_s": 2.5,
-  "payoff_prompts": ["friends laughing together in a convertible", "a family embracing at a summer house", "a motorcycle riding into the sunset", "a crowd cheering at a ballgame"]
- },
- "v2": {
-  "identity": "American Dream and Cinematic Nostalgia",
-  "references": ["Lana Del Rey – Ride", "Lana Del Rey – National Anthem", "Lana Del Rey – Tropico"],
-  "emotions": ["Nostalgie", "Freiheit", "Sehnsucht", "Liebe", "Vergänglichkeit", "Abenteuer", "Heimat", "Unabhängigkeit", "persönliche Erinnerungen"],
-  "palette_policy": "bildwelt",
-  "bildwelten": {
-   "ride": {"label": "RIDE – Freedom and Americana",
-    "palette": {"Faded American Red": "#B64C43", "Desert Sand": "#D6B38B", "Sunset Gold": "#DB9752", "Tobacco Brown": "#684A36", "Warm Cream": "#F1E4C9"},
-    "base": "Sunset Gold", "grade": ["colorbalance=rm=0.03:bm=-0.03"],
-    "search_extra": ["desert highway", "motorcycle sunset", "motel", "cowboy"],
-    "wanted": ["an open road through the desert", "a leather jacket biker at sunset"]},
-   "anthem": {"label": "NATIONAL ANTHEM – American Dynasty",
-    "palette": {"Vintage Blue": "#527489", "Warm Cream": "#F1E4C9", "Faded American Red": "#B64C43", "Faded Olive": "#89886A", "Dusty Pink": "#C9958B"},
-    "base": "Vintage Blue", "grade": ["colorbalance=bm=0.02:rh=0.02"],
-    "search_extra": ["sailboat", "summer house", "tennis club", "home movie 1960s"],
-    "wanted": ["a 1960s family on a sailboat", "a garden party at a summer estate"]},
-   "tropico": {"label": "TROPICO – California Mythology",
-    "palette": {"Dusty Pink": "#C9958B", "Sunset Gold": "#DB9752", "Faded Olive": "#89886A", "Desert Sand": "#D6B38B", "Vintage Blue": "#527489"},
-    "base": "Dusty Pink", "grade": ["colorbalance=rh=0.03:gm=-0.01"],
-    "search_extra": ["palm trees", "lowrider", "los angeles", "hollywood"],
-    "wanted": ["palm trees in hazy light", "a lowrider cruising a california street"]}
+  "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
+  "name": "anthony_mandler",
+  "label": "ANTHONY MANDLER – American Dream & Cinematic Nostalgia",
+  "active": true,
+  "order": 3,
+  "version": "2.0.0",
+  "summary": "Nostalgie, Freiheit und Sehnsucht: Ort, Zeit und Menschen etablieren, eine kleine Geschichte erzählen. 16 mm / Super 8, verblasste warme Farben, viel Archivmaterial. Pro Video eine Bildwelt – RIDE, NATIONAL ANTHEM oder TROPICO.",
+  "world": "anthony_mandler",
+  "variant": null,
+  "references": null,
+  "pace": "medium",
+  "always_roles": [],
+  "themes": {
+    "vintage_motorsport": {
+      "label": "Historical Motorsport & Vintage Formula 1",
+      "topics": [
+        "motorsport"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "anthem",
+        "ride"
+      ],
+      "words": [
+        "vintage motor racing",
+        "classic race car",
+        "historic grand prix",
+        "vintage formula 1",
+        "classic motorsport",
+        "race car 1960s",
+        "vintage pit stop",
+        "vintage race track"
+      ],
+      "roles": [],
+      "archive": 4,
+      "archive_words": [
+        "grand prix",
+        "motor racing",
+        "automobile race"
+      ],
+      "years": [
+        1950,
+        1985
+      ],
+      "lines": [
+        "they raced for the feeling",
+        "summer of '67"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "era": "vintage"
+    },
+    "baseball": {
+      "label": "Baseball",
+      "topics": [
+        "baseball"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "anthem",
+        "ride"
+      ],
+      "words": [
+        "baseball",
+        "baseball game",
+        "baseball pitcher",
+        "baseball field",
+        "vintage baseball",
+        "little league baseball",
+        "baseball batter",
+        "baseball 1950s"
+      ],
+      "roles": [],
+      "archive": 4,
+      "archive_words": [
+        "baseball"
+      ],
+      "years": [
+        1940,
+        1985
+      ],
+      "lines": [
+        "the summers we played until dark",
+        "bottom of the ninth"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      }
+    },
+    "american_football": {
+      "label": "American Football",
+      "topics": [
+        "american_football"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "anthem",
+        "ride"
+      ],
+      "words": [
+        "american football",
+        "american football game",
+        "quarterback",
+        "touchdown",
+        "american football stadium",
+        "high school american football",
+        "american football team",
+        "football helmet 1960s"
+      ],
+      "roles": [],
+      "archive": 3,
+      "archive_words": [
+        "football game"
+      ],
+      "years": [
+        1940,
+        1990
+      ],
+      "lines": [
+        "friday night lights",
+        "the last game of the season"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "basketball_history": {
+      "label": "Historical Basketball",
+      "topics": [
+        "basketball"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "anthem",
+        "tropico"
+      ],
+      "words": [
+        "vintage basketball",
+        "basketball 1970s",
+        "basketball game",
+        "outdoor basketball",
+        "basketball court",
+        "streetball",
+        "basketball players",
+        "basketball hoop"
+      ],
+      "roles": [],
+      "archive": 4,
+      "archive_words": [
+        "basketball"
+      ],
+      "years": [
+        1940,
+        1990
+      ],
+      "lines": [
+        "before the lights got bright",
+        "the court remembers"
+      ],
+      "music": {
+        "tempo": "mid"
+      },
+      "era": "vintage"
+    },
+    "classic_tennis": {
+      "label": "Classic Tennis",
+      "topics": [
+        "tennis"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "anthem"
+      ],
+      "words": [
+        "tennis",
+        "vintage tennis",
+        "tennis club",
+        "tennis grass court",
+        "tennis match",
+        "tennis 1960s",
+        "tennis player",
+        "tennis court"
+      ],
+      "roles": [],
+      "archive": 3,
+      "archive_words": [
+        "tennis"
+      ],
+      "years": [
+        1950,
+        1985
+      ],
+      "lines": [
+        "summer at the club",
+        "white dresses and long afternoons"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "era": "vintage"
+    },
+    "surf_culture": {
+      "label": "Surf Culture",
+      "topics": [
+        "surfing"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "tropico",
+        "ride"
+      ],
+      "words": [
+        "surfing",
+        "vintage surfing",
+        "surfer",
+        "surfboard beach",
+        "surf 1960s",
+        "longboard surfing",
+        "surf beach",
+        "surfing waves"
+      ],
+      "roles": [],
+      "archive": 3,
+      "archive_words": [
+        "surfing"
+      ],
+      "years": [
+        1955,
+        1985
+      ],
+      "lines": [
+        "endless summer",
+        "the coast was ours"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      }
+    },
+    "boxing_history": {
+      "label": "Historical Boxing",
+      "topics": [
+        "boxing"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "ride",
+        "anthem"
+      ],
+      "words": [
+        "vintage boxing",
+        "boxing match",
+        "boxer",
+        "boxing gym",
+        "boxing 1950s",
+        "boxing ring",
+        "boxing training",
+        "boxer portrait"
+      ],
+      "roles": [],
+      "archive": 4,
+      "archive_words": [
+        "boxing"
+      ],
+      "years": [
+        1930,
+        1985
+      ],
+      "lines": [
+        "he fought for the neighborhood",
+        "one more round"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "dark"
+      },
+      "era": "vintage"
+    },
+    "ranch_rodeo": {
+      "label": "Ranch Life & Rodeo",
+      "topics": [
+        "ranch",
+        "rodeo",
+        "horse"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "ride"
+      ],
+      "words": [
+        "ranch",
+        "cowboy",
+        "rodeo",
+        "rodeo rider",
+        "cattle ranch",
+        "cowboy sunset",
+        "barn",
+        "lasso"
+      ],
+      "roles": [],
+      "archive": 3,
+      "archive_words": [
+        "rodeo",
+        "ranch"
+      ],
+      "years": [
+        1940,
+        1980
+      ],
+      "lines": [
+        "out here the sky is the only rule",
+        "born on the ranch"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm"
+      }
+    },
+    "california_skate": {
+      "label": "California Skateboarding",
+      "topics": [
+        "skateboarding"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "tropico"
+      ],
+      "words": [
+        "skateboarding",
+        "skateboarder",
+        "pool skateboarding",
+        "skatepark",
+        "vintage skateboarding",
+        "skate california",
+        "skateboard trick",
+        "skateboard street"
+      ],
+      "roles": [],
+      "archive": 2,
+      "archive_words": [
+        "skateboard"
+      ],
+      "years": [
+        1960,
+        1990
+      ],
+      "lines": [
+        "dogtown summer",
+        "empty pools, full hearts"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "summer_holidays": {
+      "label": "Summer Holidays",
+      "topics": [
+        "summer",
+        "family",
+        "friends"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "anthem",
+        "tropico"
+      ],
+      "words": [
+        "summer vacation",
+        "family beach",
+        "summer lake",
+        "picnic",
+        "beach friends",
+        "summer house",
+        "kids jumping lake",
+        "vintage summer"
+      ],
+      "roles": [],
+      "archive": 4,
+      "archive_words": [
+        "vacation",
+        "beach"
+      ],
+      "years": [
+        1950,
+        1980
+      ],
+      "lines": [
+        "the summer that never ended",
+        "remember this summer"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      }
+    },
+    "road_trip": {
+      "label": "American Road Trips & Coastal Travel",
+      "topics": [
+        "americana",
+        "travel",
+        "desert",
+        "motorcycle"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "ride",
+        "tropico"
+      ],
+      "words": [
+        "route 66",
+        "desert highway",
+        "motel sign",
+        "gas station",
+        "motorcycle highway",
+        "convertible road",
+        "coastal road",
+        "diner",
+        "open road",
+        "road trip"
+      ],
+      "roles": [],
+      "archive": 3,
+      "archive_words": [
+        "highway",
+        "road trip"
+      ],
+      "years": [
+        1950,
+        1985
+      ],
+      "lines": [
+        "every road leads away from somewhere",
+        "ride until the sun goes down"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "space": "spacious"
+      }
+    },
+    "family_archives": {
+      "label": "Vintage Family Archives & American Dynasty",
+      "topics": [
+        "family",
+        "dynasty"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "anthem"
+      ],
+      "words": [
+        "home movie",
+        "family 1960s",
+        "sailing",
+        "summer house",
+        "garden party",
+        "sailboat",
+        "cabriolet",
+        "pool party",
+        "family picnic"
+      ],
+      "roles": [],
+      "archive": 5,
+      "archive_words": [
+        "home movie",
+        "family",
+        "sailing"
+      ],
+      "years": [
+        1950,
+        1975
+      ],
+      "archive_allow": [
+        "persons"
+      ],
+      "lines": [
+        "we were young and it was forever",
+        "the family summer house"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm"
+      },
+      "era": "vintage"
+    },
+    "classic_hollywood": {
+      "label": "Classic Hollywood & California Mythology",
+      "topics": [
+        "hollywood",
+        "california",
+        "los_angeles"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "tropico"
+      ],
+      "words": [
+        "hollywood",
+        "palm trees",
+        "los angeles 1960s",
+        "lowrider",
+        "hollywood sign",
+        "sunset boulevard",
+        "vintage hollywood",
+        "california suburb"
+      ],
+      "roles": [],
+      "archive": 3,
+      "archive_words": [
+        "hollywood",
+        "los angeles"
+      ],
+      "years": [
+        1940,
+        1985
+      ],
+      "lines": [
+        "heaven is a place in california",
+        "under the palms"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "space": "spacious"
+      },
+      "era": "vintage"
+    }
   },
-  "cut": {"avg": [1.8, 2.6], "min": 0.6, "max": 4.5, "slowmo": [0.2, 0.35], "bw": [0.1, 0.3], "archive": [0.3, 0.65],
-   "people_min": null, "emotion_min": 0.3, "sync": "downbeat", "snap_s": 0.1},
-  "transitions": {"allowed": ["hard_cut", "dissolve", "light_leak", "flash"], "special_per_20s": [1, 3], "dissolve": true},
-  "dramaturgy": {"opening": "nostalgia", "payoff": "emotion", "ending": "afterglow"},
-  "music": {"tempo": ["slow", "mid"], "sound": "warm"},
-  "scoring": {"motion": 8, "composition": 10, "emotion": 25, "light_color": 12, "authenticity": 15, "narrative": 18, "originality": 5, "technical": 7}
- }
+  "search": [
+    "highway",
+    "home movie",
+    "vintage summer",
+    "palm trees",
+    "ranch",
+    "classic car"
+  ],
+  "roles": {},
+  "wanted": [
+    "a 1960s home movie of a family at the beach",
+    "a motorcycle on an empty desert highway at sunset",
+    "a vintage convertible driving along the coast",
+    "friends laughing in backlight at golden hour",
+    "a neon motel sign at dusk",
+    "palm trees against a faded sunset",
+    "a cowboy on horseback at sunset",
+    "a super 8 film of a summer party"
+  ],
+  "unwanted": [
+    "a modern glossy advertisement",
+    "an oversharpened digital video",
+    "a random celebrity portrait",
+    "a posed stock photo smile",
+    "a futuristic city"
+  ],
+  "look": {
+    "archive_films": 4,
+    "dissolve": 0.5,
+    "dissolve_below": 0.45,
+    "light_leaks": true,
+    "leak_every": 4,
+    "gate_weave": true,
+    "home_movie_flicker": true,
+    "film_gate_share": 0.4,
+    "grain_boost": 3,
+    "chroma_shift": 1,
+    "slowmo": 1.35,
+    "slowmo_below": 0.0,
+    "step_print": false,
+    "punch_in_above": null,
+    "exposure_jitter": 0.02,
+    "bw_contrast": 1.06,
+    "bw_share": 0.0
+  },
+  "grade": [
+    "colortemperature=temperature=5200:mix=0.18",
+    "curves=all='0/0.06 0.5/0.52 1/0.93'",
+    "eq=saturation=0.84:contrast=0.95"
+  ],
+  "weights": {
+    "nature": 15,
+    "studio": 0,
+    "americana": 60,
+    "skate": 10,
+    "y2k": 0,
+    "night": 15
+  },
+  "fx": {
+    "push": 0.05,
+    "drift": 0.035,
+    "flash": 0.08,
+    "flashes": 1
+  },
+  "hook_lines": [
+    "remember this summer",
+    "the summers we can't get back"
+  ],
+  "hook_strategies": [
+    "push",
+    "motion"
+  ],
+  "storytelling": {
+    "principle": "Ein nostalgisches Schlüsselbild eröffnet. Danach Ort, Zeit und Menschen etablieren und eine kleine nachvollziehbare Geschichte erzählen. Höhepunkt: Freiheit, gemeinsames Erlebnis oder eine menschliche Reaktion. Ende: Abschied, Sonnenuntergang, Nachhall.",
+    "arc": {
+      "hook": [
+        0,
+        0.12
+      ],
+      "anticipation": [
+        0.12,
+        0.45
+      ],
+      "payoff": [
+        0.45,
+        0.78
+      ],
+      "afterglow": [
+        0.78,
+        1
+      ]
+    },
+    "hold_payoff_s": 2.5,
+    "payoff_prompts": [
+      "friends laughing together in a convertible",
+      "a family embracing at a summer house",
+      "a motorcycle riding into the sunset",
+      "a crowd cheering at a ballgame"
+    ]
+  },
+  "v2": {
+    "identity": "American Dream and Cinematic Nostalgia",
+    "references": [
+      "Lana Del Rey – Ride",
+      "Lana Del Rey – National Anthem",
+      "Lana Del Rey – Tropico"
+    ],
+    "emotions": [
+      "Nostalgie",
+      "Freiheit",
+      "Sehnsucht",
+      "Liebe",
+      "Vergänglichkeit",
+      "Abenteuer",
+      "Heimat",
+      "Unabhängigkeit",
+      "persönliche Erinnerungen"
+    ],
+    "palette_policy": "bildwelt",
+    "bildwelten": {
+      "ride": {
+        "label": "RIDE – Freedom and Americana",
+        "palette": {
+          "Faded American Red": "#B64C43",
+          "Desert Sand": "#D6B38B",
+          "Sunset Gold": "#DB9752",
+          "Tobacco Brown": "#684A36",
+          "Warm Cream": "#F1E4C9"
+        },
+        "base": "Sunset Gold",
+        "grade": [
+          "colorbalance=rm=0.03:bm=-0.03"
+        ],
+        "search_extra": [
+          "desert highway",
+          "motorcycle sunset",
+          "motel",
+          "cowboy"
+        ],
+        "wanted": [
+          "an open road through the desert",
+          "a leather jacket biker at sunset"
+        ]
+      },
+      "anthem": {
+        "label": "NATIONAL ANTHEM – American Dynasty",
+        "palette": {
+          "Vintage Blue": "#527489",
+          "Warm Cream": "#F1E4C9",
+          "Faded American Red": "#B64C43",
+          "Faded Olive": "#89886A",
+          "Dusty Pink": "#C9958B"
+        },
+        "base": "Vintage Blue",
+        "grade": [
+          "colorbalance=bm=0.02:rh=0.02"
+        ],
+        "search_extra": [
+          "sailboat",
+          "summer house",
+          "tennis club",
+          "home movie 1960s"
+        ],
+        "wanted": [
+          "a 1960s family on a sailboat",
+          "a garden party at a summer estate"
+        ]
+      },
+      "tropico": {
+        "label": "TROPICO – California Mythology",
+        "palette": {
+          "Dusty Pink": "#C9958B",
+          "Sunset Gold": "#DB9752",
+          "Faded Olive": "#89886A",
+          "Desert Sand": "#D6B38B",
+          "Vintage Blue": "#527489"
+        },
+        "base": "Dusty Pink",
+        "grade": [
+          "colorbalance=rh=0.03:gm=-0.01"
+        ],
+        "search_extra": [
+          "palm trees",
+          "lowrider",
+          "los angeles",
+          "hollywood"
+        ],
+        "wanted": [
+          "palm trees in hazy light",
+          "a lowrider cruising a california street"
+        ]
+      }
+    },
+    "cut": {
+      "avg": [
+        1.8,
+        2.6
+      ],
+      "min": 0.6,
+      "max": 4.5,
+      "slowmo": [
+        0.2,
+        0.35
+      ],
+      "bw": [
+        0.1,
+        0.3
+      ],
+      "archive": [
+        0.3,
+        0.65
+      ],
+      "people_min": null,
+      "emotion_min": 0.3,
+      "sync": "downbeat",
+      "snap_s": 0.1
+    },
+    "transitions": {
+      "allowed": [
+        "hard_cut",
+        "dissolve",
+        "light_leak",
+        "flash"
+      ],
+      "special_per_20s": [
+        1,
+        3
+      ],
+      "dissolve": true
+    },
+    "dramaturgy": {
+      "opening": "nostalgia",
+      "payoff": "emotion",
+      "ending": "afterglow"
+    },
+    "music": {
+      "tempo": [
+        "slow",
+        "mid"
+      ],
+      "sound": "warm"
+    },
+    "scoring": {
+      "motion": 8,
+      "composition": 10,
+      "emotion": 25,
+      "light_color": 12,
+      "authenticity": 15,
+      "narrative": 18,
+      "originality": 5,
+      "technical": 7
+    }
+  }
 }

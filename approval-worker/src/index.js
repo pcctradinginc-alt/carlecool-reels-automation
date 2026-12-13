@@ -101,9 +101,20 @@ function songTarget(env){
   try{const u=new URL(env.SONG_LINK_URL||DEFAULT_SONG_URL);if(u.protocol==="https:"&&SONG_HOSTS.has(u.hostname))return u.href;}catch(_e){}
   return DEFAULT_SONG_URL;
 }
+// Audit, 13 Dec: /go-stats answered HTTP 500 — the song_clicks table had never been created in
+// D1 (schema.sql was not re-run after the click counter shipped). The worker now creates the
+// table itself (idempotent, once per isolate) and answers a database error with JSON, not a crash.
+const SONG_TABLE="CREATE TABLE IF NOT EXISTS song_clicks (day TEXT NOT NULL, platform TEXT NOT NULL CHECK(platform IN ('tt','ig','yt','bio')), track TEXT NOT NULL DEFAULT '', clicks INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day, platform, track))";
+const songTableReady=new WeakSet();
+async function ensureSongTable(env){
+  if(songTableReady.has(env.DB))return;
+  await env.DB.prepare(SONG_TABLE).run();
+  songTableReady.add(env.DB);
+}
 async function songClick(request,env,m){
   if(request.method==="GET"&&env.DB&&!BOTS.test(request.headers.get("User-Agent")||"")){
     try{
+      await ensureSongTable(env);
       await env.DB.prepare("INSERT INTO song_clicks(day,platform,track,clicks) VALUES(?,?,?,1) ON CONFLICT(day,platform,track) DO UPDATE SET clicks=clicks+1")
         .bind(new Date().toISOString().slice(0,10),m[1],m[2]||"",).run();
     }catch(_e){console.error("CarleCool click count failed");}
@@ -115,8 +126,14 @@ async function songStats(env,m){
   if(Number(m[1])<now||Number(m[1])>now+3600||!(await verify(env,"go-stats/"+m[1],m[2])))
     return new Response("forbidden",{status:403,headers:{"Cache-Control":"no-store"}});
   const since=new Date(Date.now()-120*86400e3).toISOString().slice(0,10);
-  const rows=(await env.DB.prepare("SELECT day,platform,track,clicks FROM song_clicks WHERE day>=? ORDER BY day").bind(since).all()).results||[];
-  return new Response(JSON.stringify({rows}),{headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
+  try{
+    await ensureSongTable(env);
+    const rows=(await env.DB.prepare("SELECT day,platform,track,clicks FROM song_clicks WHERE day>=? ORDER BY day").bind(since).all()).results||[];
+    return new Response(JSON.stringify({rows}),{headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
+  }catch(_e){
+    console.error("CarleCool click stats failed");
+    return new Response(JSON.stringify({error:"database"}),{status:503,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
+  }
 }
 // Audit, 13 Dec: the decision is reserved in D1 BEFORE the GitHub comment (first writer wins).
 // When the comment then fails, the reservation used to stay and the draft was blocked for good.

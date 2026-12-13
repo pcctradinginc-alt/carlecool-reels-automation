@@ -523,6 +523,9 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     LAST_DIRECTOR = directors.current()
     ref_world = ((directors.get(director) or {}).get("references")
                  or ("night" if style_variant == "night" else style_name))
+    if director_v2 and (REF_DIR_V2 / f"{director_v2}.json").is_file():
+        # owner stills of the director's reference films (scripts/build_style_refs.py)
+        ref_world = director_v2
     print(f"Style: {style_pkg.label(style_decision)} ({style_decision.get('basis')})"
           f" · Creative Director: {directors.current() or 'legacy'}")
     # Owner, 26 Nov: ONE theme per Reel (search words, roles, archive share, text line).
@@ -589,8 +592,11 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     scene_prompts = scene.get("archive_prompts") if scene.get("scene_reject") else None
     if director_v2 and topic_rule and not classic_pipeline():
         # V2: the CLIP scene check sees the theme's own motifs and the excluded topics
+        # audit 13 Dec (F05): plus scenes that contradict every theme (office, product shot …)
         scene = dict(scene, scene_reject=tuple(f"a film still of {t.replace('_', ' ')}"
-                                               for t in topic_rule["forbid"][:12]) or ("an unrelated scene",))
+                                               for t in topic_rule["forbid"][:12])
+                     + ("an office or business meeting", "a product advertisement", "a computer screen",
+                        "an abstract animated background"))
         scene_prompts = tuple(f"a film still of {w}" for w in list(scene.get("words") or ())[:8])
     global LAST_THEME
     LAST_THEME = roof_theme  # a retry for lack of material skips the whole roof theme
@@ -1284,6 +1290,11 @@ def _prepare_shots(run: "ReelRun") -> None:
              "selected", "shot_dna", "signature_info", "signature_slots", "title_card")
 
 
+REF_DIR_V2 = Path(__file__).resolve().parent.parent / "data" / "style-refs"
+STEER_BONUS = 0.2  # audit 13 Dec (F04): pull towards the profile's minimum shares
+REF_WEIGHT = 0.1  # audit 13 Dec (F15): reference-film fit, ±0.1 on the director score
+
+
 def _direct(run: "ReelRun") -> None:
     """Creative Director System V2: the director's clip choice on measured features.
 
@@ -1311,13 +1322,22 @@ def _direct(run: "ReelRun") -> None:
     weights = direction_plan.get("scoring") or {}
     import importlib.util
     face_check = importlib.util.find_spec("cv2") is not None
+    # Audit 13 Dec (F07/F15/F16): director emotions and reference films measured with CLIP
+    # on the Shot DNA embedding (an estimate; without the model both stay "not measured")
+    from .semantic import load_clip, semantic_enabled
+    probe_clip = load_clip() if semantic_enabled() else None
+    emo_probe = director_scoring.probe_scores(shot_dna, probe_clip,
+                                              director_scoring.EMOTION_PROBES.get(director_v2, ()))
+    ref_probe = director_scoring.probe_scores(
+        shot_dna, probe_clip, director_scoring.reference_prompts(director_v2, direction_plan.get("bildwelt")))
     scores, feats_all = {}, {}
     people, emotion = {}, {}
     for i, video in enumerate(selected):
         dna = shot_dna[i] if i < len(shot_dna) else None
         f = director_scoring.features(video, dna, direction_plan,
                                       topic_strength=theme_gate.topic_strength(video.title or "", video.query or ""),
-                                      uses=uses.get(str(video.id), 0))
+                                      uses=uses.get(str(video.id), 0),
+                                      emotion_score=emo_probe[i] if i < len(emo_probe) else None)
         feats_all[i] = f
         scores[i] = director_scoring.score(weights, f)
         try:
@@ -1325,8 +1345,11 @@ def _direct(run: "ReelRun") -> None:
             people[i] = largest_face_ratio(Path(paths[i])) > 0.0 if face_check else None
         except Exception:
             people[i] = None
+        # visible emotion: the clip's own moment score, or (13 Dec) the director's emotion
+        # probe where the library DNA has no moment (793 of 1048 library clips)
         m = director_scoring._n("moment", (dna or {}).get("moment"))
-        emotion[i] = None if m is None else m >= 0.5
+        e = emo_probe[i] if i < len(emo_probe) else None
+        emotion[i] = (m >= 0.5) if m is not None else (None if e is None else e >= 0.5)
     cut = direction_plan.get("cut") or {}
     keep_min = 5
     left: set[int] = set()
@@ -1371,9 +1394,30 @@ def _direct(run: "ReelRun") -> None:
         no_people = [i for i in usable if people.get(i) is False]
         surplus = max(0, len(usable) - len(left) - need)
         drop(sorted(no_people, key=lambda i: scores[i]["score"] or 0), "no person in the picture", limit=surplus)
+    # Audit 13 Dec (F04): the LOWER bounds of the profile are steered, not only reported.
+    # Archive (Mandler 30 %, Dexter 10 %), people (The Blaze 80 %) and emotion shares below the
+    # director's minimum: those clips are kept first and get a bonus for the storyboard choice.
+    steer: dict[int, float] = {}
+    kept = [i for i in usable if i not in left]
+    shots_now = max(1, min(len(kept), planned_shots))
+    lo_arch = float((cut.get("archive") or [0])[0] or 0)
+    arch_kept = [i for i in kept if i in arch]
+    want_archive = lo_arch > 0 and arch_kept and len(arch_kept) < lo_arch * shots_now + 0.5
+    want_people = bool(cut.get("people_min")) and any(people.get(i) for i in kept)
+    want_emotion = bool(cut.get("emotion_min")) and any(emotion.get(i) for i in kept)
+    for i in kept:
+        bonus = ((STEER_BONUS if want_archive and i in arch else 0.0)
+                 + (STEER_BONUS if want_people and people.get(i) else 0.0)
+                 + (STEER_BONUS / 2 if want_emotion and emotion.get(i) else 0.0))
+        if bonus:
+            steer[i] = round(bonus, 3)
+    if steer:
+        print(f"Director {director_v2}: steering towards the profile minimums "
+              f"(archive {len(arch_kept)}/{len(kept)}, people {sum(1 for i in kept if people.get(i))}, "
+              f"emotion {sum(1 for i in kept if emotion.get(i))}): bonus for {len(steer)} clips")
     surplus = max(0, len(usable) - len(left) - need)
     if surplus:
-        drop(sorted([i for i in usable if i not in left], key=lambda i: (scores[i]["score"] is None,
+        drop(sorted([i for i in usable if i not in left], key=lambda i: (i in steer, scores[i]["score"] is None,
                                                                          scores[i]["score"] or 0)),
              "lowest director score", limit=surplus)
     dram = direction_plan.get("dramaturgy") or {}
@@ -1387,12 +1431,20 @@ def _direct(run: "ReelRun") -> None:
                for i in range(len(selected))]
     end_fit = {i: director_scoring.ending_fit(dram.get("ending"), feats_all[i]) for i in usable if i not in left}
     out.update(director_left_out=left,
-               director_scores={selected[i].id: dict(scores[i], people=people.get(i), emotion=emotion.get(i))
+               director_scores={selected[i].id: dict(scores[i], people=people.get(i), emotion=emotion.get(i),
+                                                     steer=steer.get(i, 0.0),
+                                                     emotion_probe=emo_probe[i] if i < len(emo_probe) else None,
+                                                     reference_fit=ref_probe[i] if i < len(ref_probe) else None)
                                 for i in range(len(selected))},
                director_opening_fit={i: v for i, v in open_fit.items() if v is not None} or None,
                director_payoff_fit=pay_fit if any(v is not None for v in pay_fit) else None,
                director_ending_fit={i: v for i, v in end_fit.items() if v is not None} or None,
                people_flags=people, emotion_flags=emotion)
+    if any(v is not None for v in ref_probe):
+        fits = [v for v in ref_probe if v is not None]
+        print(f"Director {director_v2}: reference-film fit (CLIP, {direction_plan.get('bildwelt')}) "
+              f"mean {sum(fits) / len(fits):.2f} over {len(fits)} clips; emotion probe on "
+              f"{sum(1 for v in emo_probe if v is not None)} clips")
     known = [s["coverage"] for s in scores.values()]
     print(f"Director {director_v2}: {len(selected)} clips scored (mean coverage "
           f"{sum(known) / max(1, len(known)):.0%}), {len(left)} left out, people in "
@@ -1501,6 +1553,10 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
             archive_ids = {v.id for v in archival}
             strict_scene = ({i for i, v in enumerate(selected) if v.id in archive_ids}
                             if _people_gate.PEOPLE_ALL else set())
+            # audit 13 Dec (F05): a v2 clip admitted only by its search query must SHOW the theme
+            # (strict: better than the off-scene prompts; unscorable, e.g. no CLIP = out)
+            strict_scene |= {i for i, v in enumerate(selected)
+                             if _theme_gate.query_only(v.title or "", v.query or "")}
             lenient_scene = ({i for i, v in enumerate(selected) if i not in strict_scene
                               and themes.is_sport_title(v.title or "")} if _people_gate.PEOPLE_ALL else set())
             scene_out = storytelling.scene_outliers(shot_dna, scene_clip, _theme_gate.scene_prompts(scene_prompts),
@@ -1708,7 +1764,13 @@ def _render(run: "ReelRun") -> None:
             emotion = [None if i in left_out else v for i, v in enumerate(payoff_fit)]
         story_cfg["hold"] = min(float(story_cfg.get("hold") or 2.0), float(direction_plan["cut"]["max"]))
         scores = run.take("director_scores") or {}
-        story_cfg["clip_scores"] = {i: (scores.get(v.id) or {}).get("score") for i, v in enumerate(selected)}
+        # director score + steering towards the profile minimums + closeness to the reference
+        # films (CLIP, ±REF_WEIGHT around neutral 0.5); ranking only
+        story_cfg["clip_scores"] = {
+            i: (None if (scores.get(v.id) or {}).get("score") is None else
+                max(0.0, min(1.0, float(scores[v.id]["score"]) + float(scores[v.id].get("steer") or 0.0)
+                             + REF_WEIGHT * ((scores[v.id].get("reference_fit") or 0.5) - 0.5) * 2)))
+            for i, v in enumerate(selected)}
         story_cfg["max_shot_s"] = float(direction_plan["cut"]["max"])
     direction_look = (dict(direction_plan.get("look") or {}, cut_rules=direction_plan.get("cut"))
                       if direction_plan else {})

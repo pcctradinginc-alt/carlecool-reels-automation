@@ -31,7 +31,7 @@ SCORING_KEYS = ("motion", "composition", "emotion", "light_color", "authenticity
 VOCABULARY = Path(__file__).resolve().parent.parent / "data" / "topic-vocabulary.json"
 ARCHIVE_SOURCES = ("prelinger", "nara", "europeana", "wikimedia", "dvids", "peertube", "openverse",
                    "archive", "beeldengeluid")
-SPECIAL_KINDS = ("dissolve", "flash", "punch_in", "light_leak")  # counted per 20 s (cap_specials)
+SPECIAL_KINDS = ("dissolve", "flash", "punch_in", "light_leak", "whip_pan")  # counted per 20 s (cap_specials)
 
 
 def is_v2(name: str | None) -> bool:
@@ -119,6 +119,7 @@ TRANSITIONS = {
     "speed_ramp": "slow motion on a calm stretch, real time on the beat",
     "flash": "exposure flash on a strong beat cut (reach.py)",
     "light_leak": "analogue light leak on a cut (look.light_leaks)",
+    "whip_pan": "whip pan into a shot after a sideways camera move (reach.whip_filter, measured direction)",
 }
 
 
@@ -217,7 +218,8 @@ def reel_plan(director: str, theme: str | None, previews: list[dict], run_key: s
             look.update(bw_share=0.0, bw_share_range=list(bw))
     cap = list(trans.get("special_per_20s") or [0, 99])
     if feedback.get("effects_cut") and cap[1] < 99:
-        cap = [max(0, cap[0] - int(feedback["effects_cut"])), max(0, cap[1] - int(feedback["effects_cut"]))]
+        # audit 13 Dec (F11): the owner's "fewer effects" lowers the cap, never below the profile minimum
+        cap = [cap[0], max(cap[0], cap[1] - int(feedback["effects_cut"]))]
     look["special_per_20s"] = cap
     look["transitions"] = list(trans.get("allowed") or [])
     return {"director": director, "version": version(director), "identity": v2.get("identity"),
@@ -322,8 +324,24 @@ def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> 
     return out
 
 
+WHIP_MOTION = 1.2  # px per sample (128 px wide flow): a clearly moving camera
+WHIP_ANGLE = 30.0  # degrees from horizontal
+
+
+def whip_candidate(dna: dict | None) -> bool:
+    """A whip pan only continues a real horizontal camera move of the outgoing clip."""
+    if not dna:
+        return False
+    motion, angle = dna.get("camera_motion"), dna.get("camera_direction")
+    if motion is None or angle is None:
+        return False
+    a = abs(float(angle)) % 180.0
+    return float(motion) >= WHIP_MOTION and min(a, 180.0 - a) <= WHIP_ANGLE
+
+
 def cap_specials(shot_look: list[dict], reach_fx: list[dict], starts: list[float], durations: list[float],
-                 look: dict, hook_at: float = 0.0) -> dict[str, int]:
+                 look: dict, hook_at: float = 0.0, *, snares=(), kicks=(),
+                 whip_ok: set[int] | frozenset = frozenset()) -> dict[str, int]:
     """Keep the special transitions within the director's cap per 20 s and drop kinds the
     director does not allow. Priority (kept first): the flash / cut on the drop, dissolves,
     punch-ins, flashes, light leaks. Camera drift is no transition and is never counted.
@@ -346,6 +364,8 @@ def cap_specials(shot_look: list[dict], reach_fx: list[dict], starts: list[float
             items.append((0 if on_hook else 3, "flash", i))
         if lk.get("leak"):
             items.append((4, "light_leak", i))
+        if lk.get("whip_in"):
+            items.append((2, "whip_pan", i))
     keep = []
     for prio, kind, i in sorted(items):
         name = {"punch_in": "zoom"}.get(kind, kind)
@@ -358,10 +378,45 @@ def cap_specials(shot_look: list[dict], reach_fx: list[dict], starts: list[float
                 reach_fx[i]["flash"] = 0.0
             elif kind == "light_leak":
                 shot_look[i]["leak"] = False
+            elif kind == "whip_pan":
+                shot_look[i]["whip_in"] = False
             continue
-        keep.append(kind)
+        keep.append((kind, i))
+    # Audit 13 Dec (F04): the LOWER bound counts too (Dexter 2–4 per 20 s). Missing specials
+    # are added on the musical accents — snare first (the backbeat), then kick — never on the
+    # opening or the loop seam: a whip pan where the outgoing clip moves sideways, else a
+    # flash, else a punch-in, else a dissolve (only kinds the director allows).
+    lo = float(cap[0]) if cap else 0.0
+    floor_n = math.ceil(lo * total / 20.0 - 1e-6) if lo > 0 else 0
+    if limit is not None:
+        floor_n = min(floor_n, limit)
+    if len(keep) < floor_n and n > 2:
+        used = {i for _k, i in keep}
+
+        def accent(i: int) -> tuple:
+            t = starts[i] if i < len(starts) else 0.0
+            on_snare = any(abs(t - s) < 0.06 for s in snares)
+            on_kick = any(abs(t - k) < 0.06 for k in kicks)
+            return (0 if on_snare else 1 if on_kick else 2, i)
+        for i in sorted(range(1, n - 1), key=accent):
+            if len(keep) >= floor_n:
+                break
+            if i in used or i >= len(shot_look) or i >= len(reach_fx):
+                continue
+            if "whip_pan" in allowed and (i - 1) in whip_ok:
+                shot_look[i]["whip_in"], kind = True, "whip_pan"
+            elif "flash" in allowed:
+                reach_fx[i]["flash"], kind = max(float(reach_fx[i].get("flash") or 0.0), 0.12), "flash"
+            elif "zoom" in allowed:
+                shot_look[i]["punch_in"], kind = True, "punch_in"
+            elif "dissolve" in allowed:
+                shot_look[i]["dissolve_in"], kind = round(min(0.4, durations[i] / 3) * 25) / 25, "dissolve"
+            else:
+                break
+            keep.append((kind, i))
+            used.add(i)
     counts: dict[str, int] = {}
-    for kind in keep:
+    for kind, _i in keep:
         counts[kind] = counts.get(kind, 0) + 1
     return counts
 
@@ -498,6 +553,8 @@ def compliance(plan: dict, details: dict, selected: list, shot_dna: list, *,
     allowed_max = math.floor(cap[1] * total / 20.0 + 1e-6) if cap[1] < 99 else None
     out["special_count"] = n_special
     out["special_ok"] = None if allowed_max is None else n_special <= max(allowed_max, 0)
+    floor_n = math.ceil(float(cap[0]) * total / 20.0 - 1e-6) if cap[0] else 0
+    out["special_min_ok"] = n_special >= floor_n  # reported (a clip set without accents can miss it)
     out["motion_matches"] = details.get("motion_matches")
     return out
 

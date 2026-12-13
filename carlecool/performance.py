@@ -626,6 +626,9 @@ def main() -> int:
     except Exception as exc:
         rows, clicks_failed = None, type(exc).__name__
         print("Song clicks not fetched:", clicks_failed)
+        # visible in the run summary (audit 13 Dec: an HTTP 500 hid in the log for days)
+        print(f"::warning::Song clicks not measured ({clicks_failed}): music interest uses stored data only",
+              flush=True)
         from .health import note
         note("clicks", "song clicks not measured", "warn", exc)
     model["music_interest"] = clicks.music_interest(click_data, data, failed=clicks_failed)

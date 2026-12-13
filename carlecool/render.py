@@ -372,7 +372,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         # far as the clips allow) on the musical hits of the director's sync grid
         from .direction import shape_cuts
         sync = cut_rules.get("sync")
-        grid = (getattr(features, "kicks", ()) if sync == "kick" else
+        # audit 13 Dec: Dexter's kick sync also cuts on the snare (backbeat)
+        grid = (sorted(set(getattr(features, "kicks", ()) or ()) | set(getattr(features, "snares", ()) or ()))
+                if sync == "kick" else
                 getattr(features, "downbeats", ()) if sync in ("downbeat", "phrase") else ()) or getattr(features, "beats", ())
         if sync == "phrase":
             grid = list(grid) + list(getattr(features, "structure_events", ()) or ())
@@ -539,8 +541,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 # V2 (critic audit 13 Dec: ROC-AUC 0.50 on 118 owner verdicts): an unvalidated
                 # aesthetic score never decides alone; the director's measured clip scores
                 # (director_scoring) take the rest of the weight.
-                from .critic_audit import critic_weight
+                from .critic_audit import FEEDBACK_WEIGHT, critic_weight
                 w = critic_weight()
+                if not w and any(float(v) != 1.0 for v in (feedback.get("boost") or {}).values()):
+                    # unvalidated storyboard score: it only carries the owner's own feedback levers
+                    w = FEEDBACK_WEIGHT
                 known = [(clip_scores[sh.source_index], sh.duration) for sh in board
                          if clip_scores.get(sh.source_index) is not None]
                 director_part = (sum(v * d for v, d in known) / sum(d for _v, d in known)) if known else None
@@ -694,9 +699,14 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         reach_fx[-1].update(zoom=None, flash=0.0)  # loop seam: last frame = first frame
     specials = None
     if look and look.get("transitions"):
-        from .direction import cap_specials
+        from .direction import cap_specials, whip_candidate as direction_whip
+        whip_ok = {i for i, s in enumerate(storyboard)
+                   if dna and s.source_index < len(dna) and direction_whip(dna[s.source_index])}
         specials = cap_specials(shot_look, reach_fx, starts, [s.duration for s in storyboard], look,
-                                float(getattr(features, "hook_at", 0.0) or 0.0))
+                                float(getattr(features, "hook_at", 0.0) or 0.0),
+                                snares=[float(t) for t in (getattr(features, "snares", ()) or ())],
+                                kicks=[float(t) for t in (getattr(features, "kicks", ()) or ())],
+                                whip_ok=whip_ok)
         print(f"Director transitions: {specials or 'hard cuts only'} (cap {look.get('special_per_20s')} per 20 s)")
     from . import hooktext
     sport_text = bool((story or {}).get("sport_scores"))
@@ -731,6 +741,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     leaks = 0
     zoomed = 0
     flashes = 0
+    whips = 0
     applied: list[dict] = []
     for index, shot in enumerate(storyboard):
         styling = shot_look[index]
@@ -845,6 +856,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if fx["flash"]:
             chain += reach.flash_filter(fx["flash"])  # film-splice flash on the beat
             flashes += 1
+        if styling.get("whip_in"):
+            chain += reach.whip_filter(width, height)  # Dexter: whip pan into the shot
+            whips += 1
         if grain:
             chain.append(grain_filter(grain, index))
         # Outgoing shot runs on under the next shot's dissolve (total length unchanged).
@@ -988,7 +1002,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # measured motion matches (direction.compliance reads them)
             "shot_look": [{"slowmo": a["slowmo"], "bw": a["bw"], "speed_ramp": bool(a.get("speed_ramp"))}
                           for a in applied],
-            "specials": specials, "ending_clip": ending_clip,
+            "specials": specials, "whip_pans": whips, "ending_clip": ending_clip,
             "motion_matches": _motion_matches(storyboard, dna) if dna and len(dna) == len(videos) else None,
             "edit_plan": [{"source_index": s.source_index,
                            "source_offset": s.source_offset,

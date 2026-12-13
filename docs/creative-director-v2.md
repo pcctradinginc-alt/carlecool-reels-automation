@@ -200,3 +200,17 @@ Motorsport-Material, derselbe Song, dieselbe Songstelle, ein Lauf pro Regisseur.
 Alle Schnitt-, Slow-Motion-, S/W- und Übergangsregeln sind eingehalten. Nicht erfüllbar mit
 synthetischem Material: der Archivanteil (offline gibt es keine Archivquellen) und der
 Personenanteil (keine Gesichter). Beide werden in der Mail ehrlich als „außerhalb“ ausgewiesen.
+
+## 12. Korrekturen nach dem Audit vom 13.12.2026
+
+| Befund | Was jetzt im Code wirkt |
+|---|---|
+| F01 Tagessperre | Ein Slot mit unklarer Zustellung (Mail vielleicht verschickt, nicht in „Gesendet“ gefunden) wird übersprungen und nie neu produziert. Die übrigen Slots des Tages laufen weiter. Der Guard meldet den Slot als `::error::` zur manuellen Klärung (`rotation.next_open_slot`). |
+| F02/F03 Critic | Ein nicht validierter Storyboard-Score entscheidet nicht mehr (Gewicht 0). Nur wenn dein eigenes Feedback einen Hebel aktiviert hat, wirkt er mit 0,3. Der visuelle Critic-Score (AUC 0,505) wird nur angezeigt. Das Audit zählt jedes Reel einmal (keine Gewichtskopien). |
+| F05/F06 Themenregel | Ein Clip, der nur über die Suchanfrage passt, braucht einen aussagekräftigen Titel. Ein Titel mit widersprechender Szene (Büro, Meeting, Werbung …) fliegt raus. Das Bild muss die strenge CLIP-Szenenprüfung bestehen (ohne CLIP: raus). Vintage-Themen (Mandler) schließen moderne Aufnahmen aus („modern“, „drone“, „4k“, Jahreszahlen ab 1990). Promi-Material („famous“, „premiere“, „red carpet“) gehört zu keinem Thema außer Hollywood/Fotografie. |
+| F04/F11 Untergrenzen | Archiv-, Personen- und Emotionsanteil unter dem Profil-Minimum: Diese Clips werden zuerst behalten und bekommen +0,2 bei der Storyboard-Wahl. Fehlende Spezialübergänge (Dexter mindestens 2 pro 20 s) werden auf Snare, dann Kick ergänzt. „Zu viele Effekte“ senkt nur noch das Maximum, nie das Minimum. |
+| Snare/Hi-Hat | `analysis.percussion_hits`: Band-Onsets (Kick < 120 Hz, Snare-Körper 150–400 Hz + Knall 2–6 kHz, Hi-Hat ≥ 6 kHz). Dexters Kick-Raster schneidet auch auf der Snare. |
+| Whip-Pan | Nur für Dexter, nur wenn die vorige Einstellung seitlich schwenkt (gemessene Kamerabewegung). Dauer 0,12 s, horizontale Bewegungsunschärfe plus Gleitbewegung (`reach.whip_filter`). |
+| F07/F16 Emotion | Die Emotionen jedes Regisseurs werden per CLIP-Kontrast auf dem Shot-DNA-Embedding geschätzt (`director_scoring.EMOTION_PROBES`). Das gilt auch für Bibliotheks-Clips ohne Moment-Wert. Es ist eine Schätzung, kein Beweis. |
+| F15 Referenzen | Bildbeschreibungen je Bildwelt (`REFERENCE_PROMPTS`) gehen mit ±0,1 in die Clip-Rangfolge ein. Standbilder des Owners: `PYTHONPATH=. python scripts/build_style_refs.py <regisseur> <ordner>` → `data/style-refs/<regisseur>.json`. Danach nutzt der Regisseur diese Bilder als Referenzwelt. Die Bilder selbst landen nicht im Repository. |
+| Song-Klicks HTTP 500 | Der Worker legt die D1-Tabelle `song_clicks` selbst an. Ein Datenbankfehler liefert JSON mit 503 statt einem Absturz. Der Performance-Lauf meldet fehlende Klicks als `::warning::`. |

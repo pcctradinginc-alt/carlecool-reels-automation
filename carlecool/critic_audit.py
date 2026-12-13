@@ -3,14 +3,17 @@
 Question: does the Visual Critic (overall score and each storyboard part) separate the
 Reels the owner kept from the ones he discarded or rejected? Measure: ROC-AUC (probability
 that a random good Reel scores higher than a random bad one; 0.5 = coin toss), computed
-with the Mann–Whitney U statistic on the labelled decisions (calibration.labelled: favourite
-×3, published and never rejected = good; discarded / rejected = bad), plus a bootstrap 90 %
-interval so a small sample is not over-read.
+with the Mann–Whitney U statistic on the labelled decisions (calibration.labelled: favourite or
+published and never rejected = good; discarded / rejected = bad), plus a bootstrap 90 %
+interval so a small sample is not over-read. Audit 13 Dec (F03): ONE observation per Reel —
+the calibration weights (favourite ×3, both platforms ×2) are not copies of a Reel and would
+inflate n and narrow the interval (pseudoreplication).
 
 Consequence (critic_weight): a score counts as "validated" only with n ≥ MIN_N and the lower
-bound of its interval above 0.5. An unvalidated score never decides alone: when the
-storyboard is chosen it is mixed with the director's measured clip scores
-(render.make_board → storyboard_choice), its weight capped at UNVALIDATED_WEIGHT.
+bound of its interval above 0.5. An unvalidated score does not decide (UNVALIDATED_WEIGHT 0):
+the storyboard is chosen by the director's measured clip scores; only when the owner's own
+feedback activated a lever (verdicts.feedback boosts) does the storyboard score carry it,
+with FEEDBACK_WEIGHT. The Visual Critic's overall score is recorded, never used to decide.
 
 Usage: python -m carlecool.critic_audit  → data/critic-audit.json
 """
@@ -24,7 +27,8 @@ from pathlib import Path
 PATH = Path("data/critic-audit.json")
 MIN_N = 40
 VALIDATED_WEIGHT = 0.6
-UNVALIDATED_WEIGHT = 0.3
+UNVALIDATED_WEIGHT = 0.0  # audit 13 Dec (F02): an unvalidated score does not decide at all
+FEEDBACK_WEIGHT = 0.3  # ... except for the owner's own feedback levers (verdicts.feedback boosts)
 
 
 def auc(good: list[float], bad: list[float]) -> float | None:
@@ -52,7 +56,7 @@ def _split(rows, value) -> tuple[list[float], list[float]]:
         v = value(d)
         if v is None:
             continue
-        (good if lab else bad).extend([float(v)] * int(w))
+        (good if lab else bad).append(float(v))  # one Reel = one observation (no weight copies)
     return good, bad
 
 

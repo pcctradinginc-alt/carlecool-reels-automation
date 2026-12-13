@@ -186,6 +186,20 @@ def zoom_filters(zoom, duration: float, width: int, height: int, base: float = 1
             f"crop={width}:{height}"]
 
 
+WHIP_S = 0.12  # s: length of the whip-pan smear at the start of the incoming shot
+
+
+def whip_filter(width: int, height: int) -> list[str]:
+    """Whip pan into a shot (Dexter Navy): the first ~0.12 s slide in sideways with a strong
+    horizontal motion blur that fades out (two blur stages + a decaying horizontal offset)."""
+    s = f"max(0,1-t/{WHIP_S:.3f})"
+    return [f"avgblur=sizeX={max(4, width // 18)}:sizeY=1:enable='lt(t,{WHIP_S * 0.5:.3f})'",
+            f"avgblur=sizeX={max(2, width // 48)}:sizeY=1:enable='between(t,{WHIP_S * 0.5:.3f},{WHIP_S:.3f})'",
+            # horizontal stretch that relaxes to 1.0 while the crop window slides left → right
+            f"scale=w='trunc({width}*(1+0.18*{s})/2)*2':h={height}:eval=frame",
+            f"crop={width}:{height}:'(iw-ow)*{s}':0"]
+
+
 def flash_filter(amount: float) -> list[str]:
     if amount <= 0:
         return []

@@ -172,3 +172,73 @@ def _mix(pairs) -> float | None:
     known = [(v, w) for v, w in pairs if v is not None]
     total = sum(w for _v, w in known)
     return round(sum(v * w for v, w in known) / total, 4) if total else None
+
+
+# ------------------------------------------------------------------ CLIP probes
+# Audit 13 Dec (F07, F15, F16): the directors' emotions (v2.emotions) and reference films
+# (v2.references) are measured on the clip's OpenCLIP image embedding (Shot DNA), as a
+# contrast against generic stock prompts. An ESTIMATE of what the picture shows — CLIP sees
+# neither feelings nor authenticity — used for ranking and the emotion share, never as proof.
+
+EMOTION_PROBES = {
+    "dexter_navy": ("young friends celebrating euphorically at night", "teenagers skating freely through the city",
+                    "a rebellious crowd jumping at a concert", "friends laughing spontaneously on a rooftop",
+                    "an adventurous road trip of young friends"),
+    "woodkid": ("a lone figure standing in a majestic landscape", "a dignified elegant person in slow motion",
+                "a vulnerable lonely person in dramatic light", "a solemn monumental scene of fate",
+                "a timeless graceful dancer"),
+    "anthony_mandler": ("a nostalgic home movie memory of a family summer", "a couple in love on an open road",
+                        "a wistful look out of a car window at sunset", "people longing for freedom on a highway",
+                        "a personal memory of a hometown"),
+    "the_blaze": ("two people embracing emotionally", "friends hugging at a reunion",
+                  "family members sharing a tender moment", "a joyful community dancing together",
+                  "people looking each other in the eyes with emotion", "a person crying tears of joy"),
+}
+REFERENCE_PROMPTS = {  # visual descriptions of the reference films (no artist name: CLIP would read text)
+    "dexter_navy": {"urban": ("neon-lit night street in saturated red and blue light, handheld film still",
+                              "fisheye close-up of a young person at night under coloured light",
+                              "psychedelic colour-shifted city lights with long exposure trails",
+                              "smoky club with strobe light and coloured haze",
+                              "friends on a rooftop at night in front of the city skyline")},
+    "woodkid": {"royal_color": ("elegant woman in a vintage dress in saturated royal colours, cinematic film still",
+                                "american flag and a classic car in warm golden light, 1960s film look",
+                                "slow-motion portrait in rich red and deep blue, glamorous film still"),
+                "noir_water": ("black and white slow motion of a lone figure in a vast landscape",
+                               "monumental black and white architecture under a dramatic sky",
+                               "black and white underwater slow motion, ethereal and solemn")},
+    "anthony_mandler": {"ride": ("open desert highway at sunset with a motorcycle, warm film grain",
+                                 "american roadside motel and gas station in faded 1970s colours",
+                                 "a free spirit with hair in the wind on the open road"),
+                        "anthem": ("1960s american family home movie, faded kodachrome",
+                                   "glamorous couple at a party with fireworks, vintage film look",
+                                   "american flag and a crowd in nostalgic 16mm film"),
+                        "tropico": ("california palm trees and pool in hazy golden light",
+                                    "vintage hollywood boulevard at dusk, film grain",
+                                    "dreamy sunlit california beach in faded colours")},
+    "the_blaze": {"intimacy": ("two friends embracing in natural light, intimate handheld close-up",
+                               "a group of young men dancing together in a housing estate at dusk",
+                               "a family reunion with hugs, warm natural colours, documentary film still",
+                               "slow motion close-up of a face with tears of joy")},
+}
+GENERIC_PROMPTS = ("generic stock footage", "a posed commercial advertisement", "a computer generated graphic",
+                   "an empty static shot with nothing happening")
+PROBE_GAIN = 8.0  # cosine contrast → 0..1 (difference +0.0625 = 1.0, 0 = 0.5, -0.0625 = 0.0)
+
+
+def probe_scores(dna_list, clip, positive, negative=GENERIC_PROMPTS) -> list[float | None]:
+    """0..1 per clip: how much more the picture matches `positive` than generic stock."""
+    from .storytelling import emotion_scores
+    if clip is None or not positive:
+        return [None] * len(dna_list)
+    pos = emotion_scores(dna_list, clip, tuple(positive))
+    neg = emotion_scores(dna_list, clip, tuple(negative))
+    return [None if p is None or n is None else round(max(0.0, min(1.0, 0.5 + PROBE_GAIN * (p - n))), 4)
+            for p, n in zip(pos, neg)]
+
+
+def reference_prompts(director: str | None, bildwelt: str | None) -> tuple[str, ...]:
+    worlds = REFERENCE_PROMPTS.get(director or "") or {}
+    if bildwelt and bildwelt in worlds:
+        return worlds[bildwelt]
+    return tuple(p for ps in worlds.values() for p in ps)
+

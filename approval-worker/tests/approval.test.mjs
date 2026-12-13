@@ -254,12 +254,22 @@ test("rejection form lists the used scenes and posts only valid scene marks",asy
 });
 
 // Audit, 13 Dec: counted song links.
-function clickDb(){
+function clickDb({tableExists=true,broken=false}={}){
   const calls=[];
-  return {calls,DB:{prepare(sql){return {bind(...args){return {
-    async run(){calls.push({sql,args});return {meta:{changes:1}};},
-    async all(){calls.push({sql,args});return {results:[{day:"2026-12-13",platform:"tt",track:"",clicks:4}]};},
-  };}};}}};
+  let table=tableExists;
+  const exec=(sql,args)=>{
+    calls.push({sql,args});
+    if(broken)throw Error("D1_ERROR: internal");
+    if(/^CREATE TABLE IF NOT EXISTS song_clicks/.test(sql)){table=true;return {meta:{changes:0}};}
+    if(!table)throw Error("D1_ERROR: no such table: song_clicks");
+    return null;
+  };
+  const statement=(sql,args=[])=>({
+    bind(...a){return statement(sql,a);},
+    async run(){return exec(sql,args)||{meta:{changes:1}};},
+    async all(){return exec(sql,args)||{results:[{day:"2026-12-13",platform:"tt",track:"",clicks:4}]};},
+  });
+  return {calls,writes:()=>calls.filter(c=>/^INSERT/.test(c.sql)),DB:{prepare(sql){return statement(sql);}}};
 }
 test("song link redirects to the configured song page and counts without personal data",async()=>{
   const db=clickDb();
@@ -267,11 +277,11 @@ test("song link redirects to the configured song page and counts without persona
   const r=await worker.fetch(new Request(base+"/go/tt/123",{headers:{"User-Agent":"Mozilla/5.0 (iPhone)"}}),env);
   assert.equal(r.status,302);
   assert.equal(r.headers.get("Location"),"https://open.spotify.com/artist/x");
-  assert.equal(db.calls.length,1);
-  assert.deepEqual(db.calls[0].args.slice(1),["tt","123"]);
+  assert.equal(db.writes().length,1);
+  assert.deepEqual(db.writes()[0].args.slice(1),["tt","123"]);
   assert.doesNotMatch(JSON.stringify(db.calls),/iPhone/);
   await worker.fetch(new Request(base+"/go/ig",{headers:{"User-Agent":"facebookexternalhit/1.1"}}),env);
-  assert.equal(db.calls.length,1);
+  assert.equal(db.writes().length,1);
   const evil=await worker.fetch(new Request(base+"/go/tt"),{...env,SONG_LINK_URL:"https://attacker.invalid/x"});
   assert.match(evil.headers.get("Location"),/^https:\/\/open\.spotify\.com\//);
   assert.equal((await worker.fetch(new Request(base+"/go/xx"),env)).status,404);
@@ -285,6 +295,22 @@ test("click stats need a fresh signature",async()=>{
   assert.equal(ok.status,200);
   assert.equal((await ok.json()).rows[0].clicks,4);
   assert.equal((await worker.fetch(new Request(base+"/go-stats/"+exp+"/"+"0".repeat(64)),env)).status,403);
+});
+test("click stats create a missing song_clicks table instead of failing with HTTP 500",async()=>{
+  const exp=String(Math.floor(Date.now()/1000)+600);
+  const mac=createHmac("sha256",key).update("go-stats/"+exp).digest("hex");
+  const fresh=clickDb({tableExists:false});
+  const ok=await worker.fetch(new Request(base+"/go-stats/"+exp+"/"+mac),{APPROVAL_LINK_SECRET:key,DB:fresh.DB});
+  assert.equal(ok.status,200);
+  assert.match(fresh.calls[0].sql,/^CREATE TABLE IF NOT EXISTS song_clicks/);
+  const counted=clickDb({tableExists:false});
+  const r=await worker.fetch(new Request(base+"/go/bio",{headers:{"User-Agent":"Mozilla/5.0"}}),{APPROVAL_LINK_SECRET:key,DB:counted.DB});
+  assert.equal(r.status,302);
+  assert.equal(counted.writes().length,1);
+  const broken=clickDb({broken:true});
+  const bad=await worker.fetch(new Request(base+"/go-stats/"+exp+"/"+mac),{APPROVAL_LINK_SECRET:key,DB:broken.DB});
+  assert.equal(bad.status,503);
+  assert.deepEqual(await bad.json(),{error:"database"});
 });
 
 test("a failed GitHub comment releases the reservation so the link works again",async()=>{

@@ -42,6 +42,9 @@ class AudioFeatures:
     timbre_hz: float = 0.0
     percussive: float = 0.0
     dynamics: float = 0.0
+    # Audit 13 Dec: snare and hi-hat hits (excerpt-relative), from band onsets (percussion_hits)
+    snares: tuple[float, ...] = ()
+    hats: tuple[float, ...] = ()
 
 
 def _decode(path: str, rate: int) -> np.ndarray:
@@ -167,6 +170,64 @@ def _sound_character(clip: np.ndarray, sr: int) -> tuple[float, float, float]:
         return 0.0, 0.0, 0.0
 
 
+def percussion_hits(clip: np.ndarray, sr: int, hop: int = 256) -> tuple[tuple[float, ...], tuple[float, ...]]:
+    """(snare times, hi-hat times) in seconds from the start of `clip`.
+
+    Band onset strength on the magnitude spectrogram: a snare is a hit with a strong body
+    (150–400 Hz) AND a strong noise crack (2–6 kHz) and no kick (< 120 Hz) at the same time;
+    a hi-hat is a hit in the top band (≥ 6 kHz) without a snare body or kick. An estimate,
+    not a drum transcription: dense mixes give fewer hits, never invented ones."""
+    try:
+        import librosa
+        if clip.size < sr // 2:
+            return (), ()
+        spec = np.abs(librosa.stft(clip.astype(np.float32), n_fft=1024, hop_length=hop))
+        freqs = librosa.fft_frequencies(sr=sr, n_fft=1024)
+
+        def env(lo: float, hi: float) -> np.ndarray:
+            band = spec[(freqs >= lo) & (freqs < hi)]
+            if band.size == 0:
+                return np.zeros(spec.shape[1])
+            # linear magnitude flux: a band only "hits" with real energy (dB flux would turn
+            # the leakage of a snare into the kick band into a kick)
+            e = librosa.onset.onset_strength(S=band, sr=sr, hop_length=hop)
+            return e / (np.percentile(e, 99) + 1e-9)
+        kick, body, crack, top = env(30, 120), env(150, 400), env(2000, 6000), env(6000, sr / 2)
+        level_snare = spec[(freqs >= 150) & (freqs < 6000)].sum(axis=0)
+        level_top = spec[freqs >= 6000].sum(axis=0)
+
+        def attack(i: int, level: np.ndarray) -> float:
+            """Time of the hit itself: back from the flux peak to where the band level rose."""
+            lo = max(0, i - 8)
+            window = level[lo:i + 1]
+            if window.size == 0:
+                return round(float(times[min(i, len(times) - 1)]), 4)
+            base, top_level = float(window.min()), float(window.max())
+            j = lo + int(np.argmax(window >= base + 0.5 * (top_level - base)))
+            return round(float(times[j]), 4)
+        times = librosa.frames_to_time(np.arange(len(kick)), sr=sr, hop_length=hop)
+
+        def peaks(e: np.ndarray) -> list[int]:
+            return list(librosa.util.peak_pick(e, pre_max=3, post_max=3, pre_avg=8, post_avg=8,
+                                               delta=0.12, wait=int(0.09 * sr / hop)))
+
+        def near(e: np.ndarray, i: int) -> float:
+            return float(e[max(0, i - 2):i + 3].max())
+        snares, hats = [], []
+        for i in peaks(body + crack):
+            b, c, k = near(body, i), near(crack, i), near(kick, i)
+            if c >= 0.25 and b >= 0.2 and k < b:
+                snares.append(attack(i, level_snare))
+        for i in peaks(top):
+            t, c = near(top, i), near(crack, i)
+            if t >= 0.08 and near(body, i) < 0.15 and near(kick, i) < 0.15 and c < max(0.15, t) \
+                    and not any(abs(times[i] - s) < 0.05 for s in snares):
+                hats.append(attack(i, level_top))
+        return tuple(snares), tuple(hats)
+    except Exception:
+        return (), ()
+
+
 def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
                       fixed_start: float | None, excerpt: str = "hook") -> AudioFeatures:
     import librosa
@@ -227,6 +288,7 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
     kick_times = librosa.frames_to_time(onset_frames, sr=sr, hop_length=hop)
     kicks = tuple(round(float(t - start), 4) for t in kick_times if start - 0.05 <= t < end)
     timbre_hz, percussive, dynamics = _sound_character(clip, sr)
+    snares, hats = percussion_hits(clip, sr)
     return AudioFeatures(
         bpm=round(bpm, 1), energy=round(energy, 3), excerpt_start=round(start, 3),
         mood=_mood(genre, energy, bpm), seconds=round(track_seconds, 3),
@@ -234,6 +296,7 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
         beats=rel_beats, downbeats=rel_downs, beat_energy=rel_energy,
         reel_length=length, hook_at=round(max(0.0, hook - start), 3), analyzer="librosa",
         kicks=kicks, timbre_hz=timbre_hz, percussive=percussive, dynamics=dynamics,
+        snares=snares, hats=hats,
     )
 
 

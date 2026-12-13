@@ -29,6 +29,8 @@ the final edit and the caption hashtags.
 """
 from __future__ import annotations
 
+import re
+
 from . import themes
 
 # Words that name a different subject even when a focus word is present
@@ -109,7 +111,8 @@ def topic_rule(director: str | None, theme: str | None) -> dict | None:
         forbid += [t for t in vocab.get("groups", {}).get(group, ()) if t not in mine]
     terms = {t: list(vocab.get("topics", {}).get(t, ())) for t in mine + forbid}
     return {"director": director, "theme": theme, "topics": mine, "require": info.get("require", "title"),
-            "exclusive": list(info.get("exclusive") or ()), "forbid": forbid, "terms": terms}
+            "exclusive": list(info.get("exclusive") or ()), "forbid": forbid, "terms": terms,
+            "era": info.get("era"), "people_theme": any(t in ("hollywood", "photography") for t in mine)}
 
 
 def use_topic(director: str | None, theme: str | None) -> dict | None:
@@ -127,6 +130,41 @@ def _topic_hit(text: str, topic_names, terms) -> str | None:
     return None
 
 
+# Audit 13 Dec (F05): a title that names one of these scenes contradicts every v2 theme unless
+# the theme itself is about it; such a clip is never admitted by its search query alone.
+SCENE_CLASH = ("office", "business", "businessman", "businesswoman", "meeting", "conference",
+               "presentation", "laptop", "computer", "desk", "corporate", "coworking", "call center",
+               "advertisement", "product shot", "logo", "abstract", "background", "texture",
+               "animation", "3d render", "cgi", "green screen", "infographic", "slideshow")
+# Audit 13 Dec (F06): a vintage theme (Mandler's history / archive themes) admits no clip whose
+# title marks it as recent footage; years count from 1990 on.
+MODERN = ("modern", "drone", "aerial drone", "4k", "8k", "uhd", "gopro", "smartphone", "selfie",
+          "tiktok", "instagram", "electric car", "tesla", "formula e", "esports", "vr headset", "led screen")
+_RECENT_YEAR = re.compile(r"\b(199\d|20\d\d)s?\b")
+# A famous person in the title (celebrity footage, premieres) is never the subject of a v2 theme
+# except the Hollywood / photography themes; identity itself cannot be verified from pixels.
+CELEBRITY = ("celebrity", "celebrities", "famous", "red carpet", "premiere", "paparazzi", "influencer",
+             "movie star", "pop star", "superstar", "award show", "autograph")
+_GENERIC = {"video", "clip", "footage", "stock", "film", "untitled", "scene", "shot", "hd", "4k",
+            "the", "a", "an", "of", "and", "in", "on", "with"}
+
+
+def informative_title(title: str) -> bool:
+    """A title that says something about the picture (not empty, not 'Video 12345')."""
+    words = [w for w in _norm(title).split() if not w.isdigit() and w not in _GENERIC and len(w) > 1]
+    return len(words) >= 2
+
+
+def query_only(title: str, query: str = "", rule: dict | None = None) -> bool:
+    """Admitted only through its search query: the pictures must then prove the theme (CLIP,
+    strict scene check in main._check_theme_and_coherence; unscorable = out)."""
+    rule = rule or TOPIC
+    if not rule or rule.get("require") != "title_or_query":
+        return False
+    return (_topic_hit(title or "", rule["topics"], rule["terms"]) is None
+            and _topic_hit(query or "", rule["topics"], rule["terms"]) is not None)
+
+
 def topic_reason(title: str, query: str = "", rule: dict | None = None) -> str | None:
     """Why a clip is NOT part of the v2 theme; None = it belongs."""
     rule = rule or TOPIC
@@ -135,6 +173,16 @@ def topic_reason(title: str, query: str = "", rule: dict | None = None) -> str |
     clash = _topic_hit(title or "", rule["forbid"], rule["terms"])
     if clash:
         return f"{clash} — not {rule['theme']}"
+    t = _norm(title)
+    if rule.get("era") == "vintage":
+        modern = next((w for w in MODERN if _has(t, w)), None) or (
+            _RECENT_YEAR.search(title or "") and _RECENT_YEAR.search(title or "").group(0))
+        if modern:
+            return f"{modern} — recent footage in the vintage theme {rule['theme']}"
+    if not rule.get("people_theme"):
+        celeb = next((w for w in CELEBRITY if _has(t, w)), None)
+        if celeb:
+            return f"{celeb} — celebrity footage is not {rule['theme']}"
     if _topic_hit(title or "", rule["topics"], rule["terms"]):
         return None
     if rule["require"] == "title_or_query":
@@ -144,6 +192,15 @@ def topic_reason(title: str, query: str = "", rule: dict | None = None) -> str |
         if clash_q:
             return f"{clash_q} — not {rule['theme']}"
         if _topic_hit(query or "", rule["topics"], rule["terms"]):
+            # audit 13 Dec (F05): the query alone is weak evidence — the title must at least
+            # describe a picture, and must not name a scene that contradicts the theme
+            if not informative_title(title):
+                return f"not {rule['theme']} (title says nothing about the picture)"
+            own = {k for name in rule["topics"] for k in rule["terms"].get(name, ())}
+            scene = next((w for w in SCENE_CLASH if _has(_norm(title), w)
+                          and not any(_has(_norm(k), w) for k in own)), None)
+            if scene:
+                return f"{scene} — not {rule['theme']} (title contradicts the search)"
             return None
         return f"not {rule['theme']} (neither title nor search names {', '.join(rule['topics'][:3])})"
     return f"not {rule['theme']} (title names none of {', '.join(rule['topics'][:3])})"
