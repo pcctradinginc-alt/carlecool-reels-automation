@@ -82,6 +82,17 @@ def test_guard_late_and_recovery_runs_fill_only_open_due_slots():
     assert rotation.guard_output(at(23, 59), delivered.__contains__)["skip"]
 
 
+def test_nothing_is_due_before_the_rotation_starts():
+    eve = rotation.epoch() - timedelta(days=1)
+    late = datetime(eve.year, eve.month, eve.day, 22, 17, tzinfo=BERLIN)
+    assert rotation.due_slots(late) == []
+    out = rotation.guard_output(late, lambda key: False)
+    assert out["skip"] and "rotation starts" in out["reason"]
+    first = rotation.epoch()
+    assert rotation.guard_output(datetime(first.year, first.month, first.day, 5, 17, tzinfo=BERLIN),
+                                 lambda key: False)["director"] == "dexter_navy"
+
+
 def test_rotation_ignores_repository_overrides(monkeypatch):
     monkeypatch.setenv("REPO_CARLECOOL_DIRECTORS", "lana")
     monkeypatch.setenv("REPO_CARLECOOL_STYLE", "night")

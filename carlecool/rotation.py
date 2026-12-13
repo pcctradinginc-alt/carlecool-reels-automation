@@ -111,6 +111,8 @@ def now_berlin(now: datetime | None = None) -> datetime:
 def due_slots(now: datetime | None = None) -> list[Slot]:
     """Slots of the current Berlin day whose start time has passed (oldest first)."""
     now = now_berlin(now)
+    if now.date() < epoch():  # before day 1 nothing is due (no Reel from a back-computed rotation)
+        return []
     return [s for s in slots(now.date()) if s.starts <= now]
 
 
@@ -135,7 +137,9 @@ def guard_output(now: datetime | None = None, delivered=None) -> dict:
     slot = next_open_slot(delivered, now)
     if slot is None:
         due = due_slots(now)
-        why = "before the first slot (05:17 Berlin)" if not due else f"all {len(due)} due slots delivered"
+        today = now_berlin(now).date()
+        why = (f"rotation starts {epoch().isoformat()}" if today < epoch() else
+               "before the first slot (05:17 Berlin)" if not due else f"all {len(due)} due slots delivered")
         return {"skip": True, "reason": why}
     return {"skip": False, **slot.as_dict()}
 
