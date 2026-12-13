@@ -12,7 +12,7 @@ function link(choice) {
   const mac = createHmac("sha256", key).update(path).digest("hex");
   return base + "/" + path + "/" + mac;
 }
-function harness({deleted=false,sources=undefined}={}) {
+function harness({deleted=false,sources=undefined,commentFails=null,commentList=[]}={}) {
   let used = null, posted = [];
   const env = {
     APPROVAL_LINK_SECRET: key,
@@ -25,6 +25,7 @@ function harness({deleted=false,sources=undefined}={}) {
             return {
               async first() { return used; },
               async run() {
+                if (sql.startsWith("DELETE")) { const had = used; used = null; return { meta: { changes: had ? 1 : 0 } }; }
                 if (used) return { meta: { changes: 0 } };
                 used = { issue: args[0], action: args[3] };
                 return { meta: { changes: 1 } };
@@ -46,13 +47,18 @@ function harness({deleted=false,sources=undefined}={}) {
           "\nEND_CARLECOOL_APPROVAL_JSON -->",
       }) };
     }
+    if (url.includes("/issues/15/comments?")) {
+      if (commentList === "down") throw Error("offline");
+      return { ok: true, json: async () => commentList };
+    }
     if (url.endsWith("/issues/15/comments")) {
+      if (commentFails) return { ok: false, status: commentFails };
       posted.push(JSON.parse(options.body).body);
       return { ok: true, json: async () => ({ id: 123 }) };
     }
     throw Error("Unexpected URL");
   };
-  return {env, posted, restore(){globalThis.fetch = initialFetch;}};
+  return {env, posted, used: () => used, restore(){globalThis.fetch = initialFetch;}};
 }
 function post(url,origin=base,{confirmation=true,fetchSite}={}){
   const parsed=new URL(url);
@@ -279,4 +285,30 @@ test("click stats need a fresh signature",async()=>{
   assert.equal(ok.status,200);
   assert.equal((await ok.json()).rows[0].clicks,4);
   assert.equal((await worker.fetch(new Request(base+"/go-stats/"+exp+"/"+"0".repeat(64)),env)).status,403);
+});
+
+test("a failed GitHub comment releases the reservation so the link works again",async()=>{
+  const h=harness({commentFails:502});
+  try{
+    const response=await worker.fetch(post(link("tiktok")),h.env);
+    assert.equal(response.status,503);
+    assert.match(await response.text(),/Link ist wieder frei/);
+    assert.equal(h.used(),null);
+  }finally{h.restore();}
+});
+test("a comment that GitHub created despite an error counts as delivered",async()=>{
+  const h=harness({commentFails:502,commentList:[{body:"/publish tiktok"}]});
+  try{
+    const response=await worker.fetch(post(link("tiktok")),h.env);
+    assert.equal(response.status,200);
+    assert.notEqual(h.used(),null);
+  }finally{h.restore();}
+});
+test("GitHub unreachable after a failed comment keeps the reservation (no blind retry)",async()=>{
+  const h=harness({commentFails:502,commentList:"down"});
+  try{
+    const response=await worker.fetch(post(link("tiktok")),h.env);
+    assert.equal(response.status,502);
+    assert.notEqual(h.used(),null);
+  }finally{h.restore();}
 });

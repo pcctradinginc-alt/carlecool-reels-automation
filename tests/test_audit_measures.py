@@ -12,5 +12,6 @@ def test_instagram_completion_zero_is_missing_not_zero():
 
 
 def test_trend_variant_reports_its_own_payoff():
-    src = inspect.getsource(main.write_trend_variant)
+    src = inspect.getsource(main.edit_facts)
     assert '"payoff": details.get("payoff")' in src
+    assert "edit_facts(details, selected" in inspect.getsource(main.write_trend_variant)

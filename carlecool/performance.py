@@ -274,11 +274,10 @@ def observations(data: dict) -> list[dict]:
     """One row per (post, platform). `relative` = weighted mean of each score part divided
     by that platform's median of the part (1.0 = a typical post of the owner)."""
     rows = []
-    # compare only snapshots of the same age: the checkpoint most posts have (valid ones)
-    from collections import Counter
-    counts = Counter(n for e in (data.get("posts") or {}).values()
-                     for n, cp in (e.get("checkpoints") or {}).items() if cp.get("valid", True))
-    at = max(counts, key=lambda n: (counts[n], n == COMPARE_AT)) if counts else COMPARE_AT
+    # Audit, 13 Dec: ONE fixed measuring age (COMPARE_AT, day 2). Choosing "the checkpoint
+    # most posts have" switched the basis between runs (d1 / d2 / d7) and made results of
+    # different days incomparable. Posts without a valid d2 snapshot are simply not rows.
+    at = COMPARE_AT
     for post_id, entry in (data.get("posts") or {}).items():
         for platform, metrics in _latest(entry, at).items():
             if platform == "all":
@@ -343,7 +342,7 @@ def build_model(data: dict) -> dict:
     primary = PRIMARY_PLATFORM if PRIMARY_PLATFORM in per_platform else (next(iter(per_platform), None))
     model = dict(per_platform.get(primary) or _model_for([]))
     model.update({"version": 2, "platform": primary, "platforms": per_platform,
-                  "observations_all": len(rows)})
+                  "observations_all": len(rows), "compare_at": COMPARE_AT})
     from . import within_song  # audit, 13 Dec: every song is its own control (report only)
     model["within_song"] = within_song.report(rows)
     return model
@@ -588,15 +587,18 @@ def main() -> int:
     model["song_hooks"] = learn(data, load_model().get("song_hooks"))
     from . import clicks  # audit, 13 Dec: counted bio links (report only)
     click_data = clicks.load()
+    clicks_failed, rows = None, None
     try:
         rows = clicks.fetch()
-        if rows:
-            click_data = clicks.merge(click_data, rows)
+        if rows is not None:  # a successful fetch, also without rows (= genuinely no clicks)
+            click_data = clicks.merge(click_data, rows, datetime.now(timezone.utc).isoformat(timespec="seconds"))
             clicks.PATH.write_text(json.dumps(click_data, indent=1) + "\n", encoding="utf-8")
     except Exception as exc:
-        rows = []
-        print("Song clicks not fetched:", type(exc).__name__)
-    model["music_interest"] = clicks.music_interest(click_data, data)
+        rows, clicks_failed = None, type(exc).__name__
+        print("Song clicks not fetched:", clicks_failed)
+        from .health import note
+        note("clicks", "song clicks not measured", "warn", exc)
+    model["music_interest"] = clicks.music_interest(click_data, data, failed=clicks_failed)
     print(clicks.summary(model["music_interest"]))
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     MODEL_PATH.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -604,7 +606,7 @@ def main() -> int:
     if os.getenv("GITHUB_ACTIONS") == "true":
         commit_json(DATA_PATH, f"performance: {added} new analytics snapshots [skip ci]")
         commit_json(MODEL_PATH, "performance: update learned model [skip ci]")
-        if rows:
+        if rows is not None:
             commit_json(clicks.PATH, "clicks: song link counts [skip ci]")
         try:  # owner's publish / discard decisions (decisions.py, 26 Nov)
             from . import decisions
