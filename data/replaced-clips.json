@@ -1061,7 +1061,14 @@
     "wm-d5d2f7196756",
     "pxb-274306"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    }
+   ]
   },
   {
    "id": "pxb-303986",
@@ -1083,7 +1090,26 @@
     "wm-d5d2f7196756",
     "pxb-274306"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "blocky",
+     "label": "Kompressionsartefakte",
+     "z": 1.86,
+     "value": 1.15
+    },
+    {
+     "trait": "brightness",
+     "label": "Helligkeit fällt aus dem Reel",
+     "z": -1.68,
+     "value": 0.2463
+    }
+   ]
   },
   {
    "id": "wm-0c02db39cfe5",
@@ -1105,7 +1131,26 @@
     "wm-d5d2f7196756",
     "pxb-274306"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.88,
+     "value": 14.192
+    },
+    {
+     "trait": "weak",
+     "label": "technisch / filmisch schwach",
+     "z": -1.84,
+     "value": 0.3668
+    }
+   ]
   },
   {
    "id": "wm-b6c6ea4cf62a",
@@ -1127,7 +1172,20 @@
     "wm-d5d2f7196756",
     "pxb-274306"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "off_look",
+     "label": "passt nicht zum Look der Referenzbilder",
+     "z": -1.43,
+     "value": 0.304
+    }
+   ]
   },
   {
    "id": "5BbsGKhRRp",
