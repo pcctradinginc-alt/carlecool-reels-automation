@@ -62,3 +62,17 @@ Quellen:
 - https://developers.cloudflare.com/workers/
 - https://developers.cloudflare.com/d1/worker-api/
 - https://developers.cloudflare.com/d1/platform/limits/
+
+## Song-Klicks (Audit, 13. 12.)
+
+Der Worker zählt Klicks auf `https://<worker>/go/tt` (TikTok-Bio) und `/go/ig` (Instagram-Bio). Optional gibt es `/go/tt/<SoundCloud-Track-ID>`, wo ein Link pro Song möglich ist. Danach leitet er auf `SONG_LINK_URL` weiter (erlaubte Ziele: Spotify, SoundCloud, Apple Music).
+
+Gespeichert wird nur die Summe pro Tag, Plattform und Track. IP-Adresse, Browserkennung, Cookies und Referrer werden nicht gespeichert. Link-Vorschau-Bots werden nicht mitgezählt.
+
+Einmalig nötig:
+
+1. Tabelle anlegen (bestehende Daten bleiben erhalten): `npx wrangler d1 execute carlecool-approvals --remote --file schema.sql`
+2. Den Worker neu deployen.
+3. Die Bio-Links in TikTok und Instagram auf die `/go/…`-Adressen umstellen.
+
+Der Performance-Job holt die Zahlen mit einer signierten Abfrage, die zehn Minuten gilt, nach `data/song-clicks.json`. Er weist sie als „Song-Klicks pro 1.000 Views“ je Plattform aus. Mit einem gemeinsamen Bio-Link ist das eine Kennzahl auf Plattformebene, keine Zuordnung zu einzelnen Reels.

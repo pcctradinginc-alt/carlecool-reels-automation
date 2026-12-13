@@ -12,6 +12,8 @@ database_id = "REPLACE_WITH_REAL_DATABASE_ID"
 
 [vars]
 GITHUB_REPOSITORY = "pcctradinginc-alt/carlecool-reels-automation"
+# Target of the counted bio links /go/tt, /go/ig (open.spotify.com, soundcloud.com or music.apple.com)
+SONG_LINK_URL = "https://open.spotify.com/artist/6qRtXVU6f3xhlmxTgwgoPy"
 
 # Secrets set only by: npx wrangler secret put APPROVAL_LINK_SECRET
 #                       npx wrangler secret put GITHUB_APPROVAL_TOKEN
