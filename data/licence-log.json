@@ -27169,6 +27169,122 @@
      "quality": 0.3605
     }
    ]
+  },
+  {
+   "at": "2026-12-13T01:04:59+00:00",
+   "run_id": 49041639073,
+   "song": "carl e cool - get there",
+   "sha256": "5025e4e9646d480affaa7d21d7269e7df11b8eb8eb188393459da33173ca8ef0",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by blackmarketmusic, Video by Ahmed020) · DVIDS (dvidshub.net, public domain: Jonathan A Guzman, Defense Media Activity - Pacific; Corinne Zilnicki, U.S. Coast Guard Oceania; Jennifer Pirante, I Marine Expeditionary Force; Amanda Norcross, U.S. Coast Guard Northwest; Nathan Bradshaw, U.S. Coast Guard Northwest). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement"
+   ],
+   "clips": [
+    {
+     "id": "dvids-family-384449",
+     "provider": "dvids",
+     "title": "Documentary family reunion",
+     "page": "https://www.dvidshub.net/video/384449/misawas-homecoming",
+     "creator": "Jonathan A Guzman, Defense Media Activity - Pacific",
+     "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+     "licence_url": "https://www.dvidshub.net/about/copyright",
+     "used_at": "2026-12-13",
+     "motif": "homecoming",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4813
+    },
+    {
+     "id": "dvids-999654",
+     "provider": "dvids",
+     "title": "Coast Guard Cutter William Hart returns home following 48-day Operation Blue Pacific Patrol in Oceania",
+     "page": "https://www.dvidshub.net/video/999654/coast-guard-cutter-william-hart-returns-home-following-48-day-operation-blue-pacific-patrol-oceania",
+     "creator": "Corinne Zilnicki, U.S. Coast Guard Oceania",
+     "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+     "licence_url": "https://www.dvidshub.net/about/copyright",
+     "used_at": "2026-12-13",
+     "motif": "coast guard homecoming",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3887
+    },
+    {
+     "id": "dvids-family-141263",
+     "provider": "dvids",
+     "title": "Documentary family reunion",
+     "page": "https://www.dvidshub.net/video/141263/family-members-welcome-uss-san-diego",
+     "creator": "Jennifer Pirante, I Marine Expeditionary Force",
+     "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+     "licence_url": "https://www.dvidshub.net/about/copyright",
+     "used_at": "2026-12-13",
+     "motif": "families welcome",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4517
+    },
+    {
+     "id": "dvids-468663",
+     "provider": "dvids",
+     "title": "PSU 313 homecoming 2016",
+     "page": "https://www.dvidshub.net/video/468663/psu-313-homecoming-2016",
+     "creator": "Amanda Norcross, U.S. Coast Guard Northwest",
+     "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+     "licence_url": "https://www.dvidshub.net/about/copyright",
+     "used_at": "2026-12-13",
+     "motif": "coast guard homecoming",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3572
+    },
+    {
+     "id": "dvids-316441",
+     "provider": "dvids",
+     "title": "Healy homecoming",
+     "page": "https://www.dvidshub.net/video/316441/healy-homecoming",
+     "creator": "Nathan Bradshaw, U.S. Coast Guard Northwest",
+     "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+     "licence_url": "https://www.dvidshub.net/about/copyright",
+     "used_at": "2026-12-13",
+     "motif": "coast guard homecoming",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.377
+    },
+    {
+     "id": "pxb-122750",
+     "provider": "pixabay",
+     "title": "sound recording, microphone, studio recording, mastering, djing, sound recording studio",
+     "page": "https://pixabay.com/videos/id-122750/",
+     "creator": "blackmarketmusic",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-13",
+     "motif": "recording studio",
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.3598
+    },
+    {
+     "id": "pxb-116340",
+     "provider": "pixabay",
+     "title": "woman, runner, jogging, stretching, leg-stretch, warm-up, fitness, workout, exercise, park, path, sportswear, leggings, running-shoe, ponytail, outdoors, sunlight, healthy-lifestyle, motion, backlit, ",
+     "page": "https://pixabay.com/videos/id-116340/",
+     "creator": "Ahmed020",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-13",
+     "motif": "woman jogging",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3272
+    }
+   ]
   }
  ]
 }
