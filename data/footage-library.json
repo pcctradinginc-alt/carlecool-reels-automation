@@ -69819,6 +69819,750 @@
     43.49,
     8.0
    ]
+  },
+  "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1245942": {
+   "added": "2026-12-13T12:20:26+00:00",
+   "checked_at": "2026-12-13T12:20:26+00:00",
+   "creator_name": "Netherlands Institute for Sound & Vision",
+   "creator_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1245942?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+   "director": "lana",
+   "dna": {
+    "blockiness": 0.982,
+    "camera_direction": 101.3,
+    "camera_motion": 1.204,
+    "contrast": 0.5179,
+    "edge_in": {
+     "embedding": "wajTrbwfgadFpLQp8593KxCgtaDcJwsk8iSlKkGpHqfWKX0nEikwp0oq3JGtI0SRHJyQIdUdqyjmJjQpUaitIpasKajfqJwk7CgwJ5ul7yjVKRKrdhUNJ1oluwaCJvUo+R+xKU0mOShUp1sazZq5qpmkrKidGhAguqtYrZ4lFqyCIsKhqh3RqX6kdqDNq3CrSiqHJUym4i74LHafICMVnRQs8BxwnRUc4KXAIpmpsio2KaioJalMGfamQyHmmJMnUCEAK+OqqSRHKGGl/KlNpUelDaaypKspdazGqDanbCqdo1ciehy/oSCYBx7CF+WtWahmmv+h6RdgrfkpaCgqp6+oGimUqGMhN5wvphmk1Cm8JFWn4yobmRAkJKrqnvMoFChynbWrOKVeIWogFKJVHvM1fidVoJKWMRLalhAqMiywoYspCJ4pKH4jyyycI1WtCqpOGcwrUCFYpSKiAKdLItSn0Cv2MDWeUKJcpPak/6d3C1gqoSn9oYUlNSA8LK8n2x5cmk4o8yOvqV6oLpAgpDKwkTF+IICQ2aTdIbGf+6LsJusfPyXnGzqTE6jxJeioappNoOKgG6s4KF2ggiKsnHMlH59pljYoOiX0Jvsm56wDqHGchJf2KXiASqnwqSsib40mry0omqmEJvyoqSiwMEul+By/rEqmZafOq4kYZx9MJgMmFa+ZHXKhjqhRJ78n+KROH/+d7pweKQsZ3aZqoRwmeaIFqmOrtaFSpaYlwqpSJP4mGR37opWiEhqmKWSjZ6CjIGwcLSbzKOWpX6Y3KH4ioaEXqlckHygKI1cZAKdlJzyYJy76tTCnViZHp+ehmpwVp/SgUC2MqgWgbqAKoxccnagcKIwuhybsGA+tPaoMKSSlGiGNoI4kHydipN4ojiV/qY0Z+SnDkrum5SXAKBYsPKeyqBoery1YIaOsmyaCqQclW6vQITSqty3Ep4OeyqnUJtKf5aiepaEQgp/MJIseZSWBJVwdFKsXIhmlQKZkIEKZdZ6lJ9qgEC5mJVelGCHdIQwfoKASnyykZB0MqdoddyWwrOWjNqwvKzAmISt4qWEg/qQ7pGmpKCr/JTKmICOSHqYo/ymhoJAp9qj+JzEpgZldKTwpAKf5i5ioJqgIFXQbrKjsIlcJopEWn1cvG6gtoxYiwZzKJdUeryVmpHsdIioKrByp7yY/JUygwChMpCqgBBorpI2mqSI5pgSSCixiJKqeIqhpKNKcKSVmJqokA6EYphGmnifVHwqmwyDDpgSnVJlSqYmkIZuCLBWqaRyAK3MnaSyDJSao/SiHqfUnUiCIMB6nfCtGItcgwS81JFmOoSkYHjignJ5lJRytt6mJpgWfJaFtLOYhKJgnpQ==",
+     "lab": [
+      38.28,
+      -1.85,
+      1.23
+     ],
+     "luma": 0.36227691173553467
+    },
+    "edge_out": {
+     "embedding": "cKnxrvmoCZhepNcqS6YQJWihLyR/qPUmmQpJKNwWvySopFeh3ibvop2cIizDIRulWyvKonoo8Z8Un5UqAR3anYSUzh49pHcnHadBpfIQ5yQnJEUlx6QBKJsnVafZIcolmaNboP6fwitYqBik4KOVqxgrG6vPJm2rdq5wrOgnXqv8I6qkm6fqpywVLqRxqnirfiCwKDCr9S2yKQEqfqiSpCgrH6ZkpmCs9aODpqejfyQmLJok96SyKOGkYariJfEcbSQcLJqrJ6X7I04cIKBzo/kiS6NLpXeaU6J0qoOtpyRAIvkmIiP+oouc0KMQowau36gwqG8qIJoGqAIrSyi7GxkoahzxpdKhiafAqLCkgCdkHSaluiIAJ5qY6quko5gDDCwPKIKsCasAKvcll6HWoHA0qinLpt6iTpnjpMQopCi/JkMshyjoJqWUrCAyKnWpGKStJNyoayV0qIGg5aikKM+reiy7Mn6jUSKoqIOg5STXpFYgpinpIjepMyjQKFosx6g9JaqkeKWZqOaoEyVSpiemLS8zrT+laCjxpQmpviYOI/opsBQFIZ+kQ5ldoBWqMSbWmaqZg66NJT2o4J6XIlUnK5nBojUsQ6QVnTUpL6yTrYoeVyFzIbCp2CUKqZAkgiaup24rlKkEpCegd6OCLdof0ZnWpe8l4qVyqsgk7hdnq4smOqbepLQp2aYEpFoh/aVsGSYstqgeLFQZbRg7rfooHqqDplGqRKX/H2AhLakKIp8idi3ZJNGmvag2KS4kjancJ3mq06CbohunnwwGosuq6KRRptSioC2gJd0n2iN2r34jNyt0tFCnpyrPKBeuz6dRHeWbWCm7p/IfiqI+ohokIJpXJ9Mtyi1bJ7WvgZ0zoC2utamtEhKoIyt9n3qrCZ4pqNkc2ymRojis7STSKVYtUJ/WpkcpTzIBH8Cq3SCkqeUlPqFSooKkYSwlrK+iFakbJ3upwaUWoymljKufJF+owJknoq+d/qzgnZoY2iZLqN8jBxlQFLKnXC5Gofuio6fHKSkmdaU/JLekOpKrKLwnICARqhCmG6FPJS6bLqG/ogaoMqq4KF+aHCrnKR0kfilCor0rHSiirDweBBbGHSUrCR2UKcUspaUJK2kqeagQK6EiY6RDqFEhMCwSLEWhXqslqJKmTCSzKEwfoygzoEInQCUwq52l8ykJI4clciQHkBqp5yYyIMWkgKnmozEoJy0xpWslBxnFKPaj4BliKCQkRhuIrHaqjaFsJ2IqYBdbnpaeI6DjrIsqXKAHK8anvaXKpRWi5S2OoM2juKQAq2SczJ4iM3+dzCshJDkeHy6YHYcp7hwZHlch3SMYJ+ytqqnJofGgRyIDKC8kOyQBJQ==",
+     "lab": [
+      30.97,
+      -1.12,
+      0.67
+     ],
+     "luma": 0.3003762364387512
+    },
+    "embedding": "1qe7rwCgOaUTnDgouKQ/JFCSiiM3F14ZuR/tKPqinaPpKw6aGij7o/AZWyQuoK8ghShAHywiECUOJ+IlQaIlJ82i9prtn20mqSNDIDmn7SNLKC2kspwYKW4i8J4sI6sjfB89JWUm1yompCCgp6XTprwbxKjppTmjSqrsrHElxalKH9uc5xc/qiwhbKOkrPepbSl7Jwuo/S4oLdEouqRVoywqDZATo9elkaAIGHidnSmOLEGjHagzHlalgKPiHjUnoxXDK5qqtR/zJu6ouaEOo3od+KVgnUInb6kAqvOqWSiAGp8k8xtjqIQbOCPHHzmr8qcgogYeIZ1OqeUnAyZ3ojsZwSM/qcMjaaVAnUKkISXvH0WppCHTmsWhIKm0oDIm1yqSJ5WqU6cMJfEo/qarHuU29SjipCskxBrVml0pLSmvGXMsMiKdJ14f5iyHKmmr6qpulwsouyWBp5GYMakhJxCpXC0NMhUc56UNmBelMZ59pp0ptCtnDi+mAyjlKAIsGKP4IBCdPKTInDyn5KEDpWeqoDG1nm6fNCEaIA+nKw0eImccBiPcHsGkZqWLoLmoGpULnzEgVK3TJCOgGhe9JLQoJqErpGEp4KJbG/UpWK3PqYWdgBY8IxGnURMjqdgFMaUqsAssi6k5Ik6o75jsMbuZ8pxYrZSirqSlrHKlfxwvoYImU6otlN4dBJwHoH2aJZ/IHdsnHxubLAQg+SGtqHUob6QrqBqr3KWWo4Qi76gMJqEmkymuIqukW6NoJSokBaJxJO+mw51AH1KmUKH2Ht2kUqUJoLyVWCCaDWchaplrorQdfy3ttoeofygIotGkrhq8op+UuChxp2inlZ+tJBwmV6jVGcwmoSsMJauqtalpH4KnIaRxnCWl1ygxnVqgI56FqqmkECkcIfuoliXOKI4t6KWPp24mPS+xIhypyyAPppImMKuhoEapNyy3qdAToKfEJN6l5aUPpLSh3aihJXGoaBiRI+kYnamnnzYTeqHYIvYe7aPIJBmUAy2KHeOo+aPJJWIfBaVzJKmid6Ispw4S0CFeqgWatKxMJ04hlSGhpfsgZKZzJF6pHikXJc0c8yXvnnopJSmnGVAjeBVWJcgkG6AvKZ8olqjTJe6TyqgUKXMbc6GZqBoVeiT+oTcuBaVupeAf7x2AKjYf0yiApZ0kVSr/qf+mUii3GhikriY7JIWm3CYtp5elhaGco10U+CxeHj+ieB/GJW+mIp8EJpAlHpcxqWCkQqQIJ2iZWaGHppCgBqIBrFglKqBMLLioAxkFJiwhBywzIBalcKQPrM4iCyMkMDSdFy2qopAimi5gIioo6BeRIbmcqR6GJqOtcai5pqCfzBaiKqIfvyKDIA==",
+    "hdr": false,
+    "height": 576,
+    "lab": [
+     45.86,
+     -2.37,
+     1.46
+    ],
+    "luma": 0.4348,
+    "moment": 0.0041,
+    "motion": 42.9948,
+    "noise": 6.046,
+    "quality": 0.4385,
+    "ref_score": 0.6954,
+    "samples": 9,
+    "sharpness": 850.834,
+    "shot_size": "medium",
+    "subject_motion": 5.414,
+    "subject_x": 0.488,
+    "subject_y": 0.45,
+    "version": 2,
+    "warmth": 0.99,
+    "width": 720
+   },
+   "height": 0,
+   "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1245942",
+   "keep": true,
+   "last_used": "2026-12-13T12:20:26+00:00",
+   "licence": "Public Domain Mark (Europeana)",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1245942?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+   "query": "atletiek",
+   "release_asset": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1245942.mp4",
+   "runs": [
+    "49102284969"
+   ],
+   "seconds": 8.0,
+   "source": "europeana",
+   "theme": "sportsday",
+   "title": "Chris Berger twee maal Europees kampioen",
+   "width": 0,
+   "window": [
+    0.0,
+    8.0
+   ]
+  },
+  "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252728": {
+   "added": "2026-12-13T12:21:03+00:00",
+   "checked_at": "2026-12-13T12:21:03+00:00",
+   "creator_name": "Netherlands Institute for Sound & Vision",
+   "creator_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1252728?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+   "director": "lana",
+   "dna": {
+    "blockiness": 1.044,
+    "camera_direction": -34.2,
+    "camera_motion": 1.061,
+    "contrast": 0.4399,
+    "edge_in": {
+     "embedding": "46Uyni4jiyYzGXknEiK9JT+gSykyJngitRZRof8pCiD1HykkrqYKqt6n2aacJAcjGCdzoN+WTyHZJQIqw6U6JW2kBKQxnC4nIhqgow2d+CAHpb0imJwwJ0gc9KA5L/Oq5ynGJGskPxpXJBajcCzwI1gooZNypaomV6iyrTYhaqi1Jp8eQCrsoqiiSqiYqximPyNjKaWjji6+LmcrnSQaHMgpuiEhp2qh1yR+pNAeIChCMAKnLqq8JDupnSYTqsAoYaeOKkioCKaXKgWq1JxRqEYmyZSCpLEku6h8pJusPykEHlcoz6USqEuhoqUngz6p7qFaqYsr/6fFrOogPCTSphUkVqGMpv+fk6A5KaAp9SpDokCqfqKmF5oR8aZrnZokIh0YIqCk+aYdJfIk4KUHnnc1nCEyokccOqTlnqqlISTFJgsrrSvqIqokWo5KKwmuAaxvJgSkICtYpsMdsqdwqR4nry6dNEylcawmqtamBhz4qB4ncy4WpDCIcyaXKgAolqPSo9CpAiHWIGygAZzSpaCtmzAfJU4m7yhSJ1AlcyPgGiApbitSnWmmySWbIx2p7iaCo4sotig9KE8lziY4pTcrrqvUqB8s2hgqpkcu5ammqd4payA6JbkQn6BJqV8mLqcNrcYeJx19neojaZrtLN0pjyrgpYGaCyqYq9EcJCDmHNQo87ATIB2WaSAGJASXNSifqkooZ6kZLNSgzR//qRgjzpiToVysOp5tFOscwqKaKnejDCizp4Op4qEJJzSktaeDIFkcwZ2QJpSmKaAEqrQVzCCgnZElQhVKKZCgsJj7quulaSp/tUCpbw5CI5isziHcIHec/KC6qBOnRx4fHtkkc6JroiUmeanbkRKtZ6QuFxwcjiEoJvapWylLIjik1yDwoKOmJClRpi6qoCX3KUEt/qK5p5iiCCd3JmYmgSUZpdQnxKmLnymsrC2BoSOpmKYao0KsV6StI/qorSWontyorih4oEkUYK3JlWYm/6g9HIolCJ5XIhahfDAfpKmpxaDKJmsg1px7nkMUQaCyGYQlOBzWqqKogqkbnJWqIiQvosilJKukp5uqfiwTJ5CnPKE8Jgoq0is6mbEirKjDJK0oQCa0J4YosKXEJZQn7qrOJ4QJRyN5rmcjeSoTrB0l5abFmauqA6gnJeQYtCcNKCoh2596HWuerye8I4Yp+yRSoq+oKCYVqDKdS6eWIRspqCyqJTih05gtKDqgbSHKKcSk6SbJpkqhQaYVJc4gNqbdlKAoCaiDqDqdJyQ0orinVZ9Iocwh1i7soIyuJCWIqAOoNqpAJVAX1C3tpMiROS3LE6SjAharoDcoeygmJQ6vuax5pa6ot6jaHMYdcx65IA==",
+     "lab": [
+      68.9,
+      -0.7,
+      0.36
+     ],
+     "luma": 0.6642413139343262
+    },
+    "edge_out": {
+     "embedding": "t6d7rOolyKR3pwEshqi2HqcZ86EDp68oTqP7JOQkMyEmrW8mUyHeoDMoFSd2oMehMSjJmY4m5Z/uqEAo3SiMKnSoziZDpZglDqh/pCqhLCnYIQwlK6ppK4Wo0aV/LEoVySGJogwj3SRlIbCoTpgBrp8qTqhVncqmz6f7rDgqmaZZH8KpRSE4GYam7qz5qMWokpj/J+WpRitBK3gk7RzjoUInD6liqC+qRZ3uqSgpGCbqLVokE6n6KLui1SCRIbEjjCVOJoupNKQPIdCjqCMSqCUnaKguD7gnSqg6np2wBCMXpi0gcqBNqF2Y9qlgoH+vZ6tuqmIsSaLCrMMpJR2voksodSN1pYeqqKgBoH0BfChzpFaDrxp4KWAo8qu6Ga2gZCdQKaWouahLKSwgcKg5pAc0lSVsoh6pVqdXoNyjHSebh88nKCZMKOkjb6F4JBiocqZXI2KnHSd2pmikVaELL4KsuyxbNG0afKXeq/6knyGEoowiHSzFpDemYynCKaAqMp7so/cgFafMqFaonqh4opCs7i5JqmEkc6M3pQGnVCmJIzsqnaHeJrOqtifxGgOTfSdXERIeOawxIyumHJ1Yn48tCKHxmGknjxYcHK0s/6f/rGwmYipEmzemTiG0qysadCwHl5Uu5qvOqNuiAp4FLiEk7poXqmoiVBj6qFwgwB34qY4omKziJO0qnKFfl6SgbqcCqP4jsalHLHEZlqkSrIgqKqqgnVmfRKbUn2EdR6dFni6hbCqbn+WpFqizLMIciqokIHCmCaSBJbcmJRxSqLCpZyBDnuIdGDKAHP8jRSg7rOWjgiwNtNapwSTcKletCaW8JLocbSj8qfGpEijZFI8pLCNmqO4sPSyfKVesBiRuqGenQB+blNmrzJ23IuyquyYFqKqr7ye+pnmrginVKwUvDKshosQq3zJKKfmrVSJPpA8nUSWtoNSnKisIpaqoT6jPKLSoP5/vFK2mAqnmHxQZ0im4m4MnXq0hnPAnwZmQqHQjwx3Zop2kxiySJAkk9qaOIPUeyp7llG8gciLcJJ2eYiuIrACk/CLhJTOqSCRSoN6ntqCgJb8cUilSJ/agqKI7Is8t5Z6spm2mOZ+HIMMpkaCFJO8pAaPgJpQge6cXLfEeCSBjrHuYQiyAI9goqqrqpfue5SWZK8uJGigtIwYqpSVZpHGeiSkiIFYpjSiAoT2lcx8PJD4kj6WQJVMlsC1aqTYkxCgmKzunOJyKI9qN1p4JrSCuX6M5IgMpUiB2qMEkYKbLqJQs5yXuKKQUX6grIhcqQy0SKH6k4qLvqEWivabmL0yqDC1IjCYYtyIDJRonrRwOGE4laycaKWSr4aYCpX6oUyDepVEYCKhPKg==",
+     "lab": [
+      48.94,
+      -0.63,
+      0.42
+     ],
+     "luma": 0.4585670530796051
+    },
+    "embedding": "T6b7rCAlWqh5pMAreKbeKL0Z+iTzpaQmH5hfJBAluhQ7pRckfqGIqNQiMyQbHxKdPynxFIIk+pCvoB0omyPyJjun8aI3oF8oUaU+pBuixSgTHxMkKKNAKW6kcaOHK2WTEyh8Ir8jMSQvn16iOp9Qq80nA6haHD+dCauSrv0ozqdxJiuoxBwKo9ynx6rPqpupHx6JJPKqyyxoKi0qiaCtEM0qDqOwqT6qvZ9NpzUf2iiKLoygiahpJ5ujPBpIHesfUKBsKRSs5qEwKDeplyTDpiwn7qI2JfYn/KavpYGveiQsoPkmohtpoDshCajGo/it06m6qXQrDKSgrQcmZihLpDcmM5jRpYWmKahSmGYkWynjntim7CAAI7El5qvYn4qYkiaHKEOoNKa8KQcn+aaxp0019yHhpFmmN6eonCEa9SYyHZwoxCgKKK+ZraX/IrKpxKgZJK6edSh8p0qh2aInLGmrcC2sNEihcKkJrNykBCSfItElgS41oomofSliLAQgtaUnGewbxZ+epH+nVqASqGisPjCZpQyPJSHboVGiYSvAJcsoSSCAKN+o1CWVIzulMSJFnA0IvqEcI0AcAg19Fm8tiqflo8ArkaDXnmYtYagNrQ4lwic2IBmhI59TrBweYyk+qcYtCaj9peSkOZucL8QeORqBqyQflyHQqmEgoRUMqJcpR67NGmAnbqUjHFklY6TNoEQlz6nuLN2lcqRfqcQnf6VBoROnw6TCpFInYqW9IICk9CiYn7Sqa6isLNyafqofJCqli6J4Hx8bYJ1doI+nXSXgoScjyS76JTomUyF+qV2kbitStWuoqiWwKBisZaVnlEsgLCRLqLuowiAxnQMpJhQUpsorqiiTJi+tSJmepiynLRxFIE+qeig9ICypbB+VqK6mqCoWpL2rWSj8Kdov96lbpR4myjAwIdWr2BzepQwlmKXLnoCmQyy9pg2nzaq+FXCpeqIbEqSogKafHzqYQCj6obokb61ynUAopajaomAk+iFMJqei8y00IH+Y5KIMJzokUZLlA78ZMo4sHFmcXihTq5qodCANHkKpiyISn6yk5aRsJa6kUSxKKPmhUB16Ik4tZCY3ncWg36bdGcspdZ2DJRIoAKI2KHWhzKMeLB4je5n0q0sbnCqCoQwuN6tUpTel/6N5Kk8kpCnGIQgoCCG/HXOmTypbJH0pjCaiHYWmlSUcnv6gsqe5IncmSy82liwnLiBOK4yWmCQdKLSW0hylrF2s06E+JPQm5CSwpSwlyaTPqwwlsx8MLAOpTaPbJE4lYi4kmL2r85q+qUukgKcvL0SnBC8SoMYicStwJD4puiOHHhUeDyS3J3itQKnopCeobJCaHGgbhqQlKA==",
+    "hdr": false,
+    "height": 576,
+    "lab": [
+     57.42,
+     -0.51,
+     0.31
+    ],
+    "luma": 0.546,
+    "moment": 0.0262,
+    "motion": 41.34,
+    "noise": 6.391,
+    "quality": 0.3727,
+    "ref_score": 0.6163,
+    "samples": 9,
+    "sharpness": 736.2195,
+    "shot_size": "medium",
+    "subject_motion": 4.312,
+    "subject_x": 0.473,
+    "subject_y": 0.463,
+    "version": 2,
+    "warmth": 0.21,
+    "width": 720
+   },
+   "height": 0,
+   "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252728",
+   "keep": true,
+   "last_used": "2026-12-13T12:21:03+00:00",
+   "licence": "Public Domain Mark (Europeana)",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1252728?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+   "query": "atletiek",
+   "release_asset": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252728.mp4",
+   "runs": [
+    "49102284969"
+   ],
+   "seconds": 8.0,
+   "source": "europeana",
+   "theme": "sportsday",
+   "title": "Internationaal atletiek concours in het stadion",
+   "width": 0,
+   "window": [
+    0.0,
+    8.0
+   ]
+  },
+  "nara-76144": {
+   "added": "2026-12-13T12:20:50+00:00",
+   "checked_at": "2026-12-13T12:20:50+00:00",
+   "creator_name": "U.S. National Archives",
+   "creator_url": "https://catalog.archives.gov/id/76144",
+   "director": "lana",
+   "dna": {
+    "blockiness": 0.984,
+    "camera_direction": -40.7,
+    "camera_motion": 0.69,
+    "contrast": 0.2745,
+    "edge_in": {
+     "embedding": "SZwFsyIjQ6Usn3soHKbUKdoiHCqHJn4cICWqKM2YS6loKkKiRydZpmIN3iJXpAEj/ytQKEojPSF7JvQk1aDsJ7CjU6cOoQEjaqU8q16jHShNIUaoDSjPJ3Ag3B+DI6MfpCBZKMEszyvxnZ+po6hAnbke1qZXGjqeeK4Fq2Gd3KuuLC+lDqowrmGg5JvlqkipfCM7KhypaTCfoJsgLqBTnc4kViEdHIObbqRlFDqrpZ+iK7ak+ankJDGsEyMKKhKjWqXOKDink6DgKwGrX6dWps4m+aSDhbee56gGpo0oEyiJJncqTyZCoAghsRmpngGp8qseIzMkexzNqoslhyappnqmt6abqPUaAqVwJAyppCd6JBulWiiMnIqosakZDbciTiexoO2q26LZJNUlF6gfqrA1ACLXoZwcVSRUpIUqZiyGKOAscxSHGBGlxyMYI0aoGp5np1EohigdpUUkoZkHF7miDijqMBWnB5YLIJAhDyYVn1orlSzYpTuoSCk2Kfgo04kWECkX5ya3pJepmiFvpRejJC/6lgiiICASnG6k+CYfJeOgbyIbqMYkraZgnQepjiWJowAlgiMpKB8O+SIeERMkKaVepf8riRv3IzcrCKl0qcqlAKS7nGwgKaUoo1shaqgFrxAsfazSGlOqDKjeLXuIZB+7qEUhjJ3nqp0l/YpgpaApEqqBoEsfUqLppIQccKYYI2mkGh3kK5Ik4qzwp8slDKBrpwysVaUuqMyfFp8AIXYmDgQ4pzGgEauLIPQmCyJ6KlCft6ZGIP6iNKZOJ/GlQx1InUykwh1AlGgkLiiCIUAj8CyztbyoMKAEqO+kYibOC6OctBdJq02jHRnHJ0spoaiAJ+Ap9yZmJmasUKCuGdulzySbJDih5ylMETaitphRpMWe5ylMKBiltijyIU8pqyEgJIwgBzCRqMipkKEMqcIo76+PHCGsRS2Epsik8KZJKA0amaF+oCGlLyD4KTggnaBBKUIqsKi1JQwqKipUKb4g6adwJo2g5CqmoCao4yDiJIsj8JnzHI0WKya8qCSlJCjPqlYk2iA1JOMoNyQVKKUdyqtRKNunnSVAJd+pOaBZqeopxSknLEshwCX/qQIgxKcrKYUlRabcJJGtf6eQKFShfaf0oQscW6FFn5ow6qgQGhaZdyFgKhEozShHI6kcYSbAKXqp9Cz0J78cnCNnpkqmCCshJDckX5gBqMMo0Sy4oCgd2yETKiajAx30KUoXp6OyodYO8pV7ihQY8iieFDekKyM4rXOjpyANLW4iSpiwGawiMimsIOAXPqQ3qdUhQKBwNPigfy1zqUsoUCw1J2QqKitgnMaonxhtIsesuqY0qsUeTo32J+GcOKjCJw==",
+     "lab": [
+      47.77,
+      0.0,
+      -0.01
+     ],
+     "luma": 0.44771793484687805
+    },
+    "edge_out": {
+     "embedding": "HamglBUfbaQnpy4kGKUqKRmnqiKqI+8lMKMjJJylCxk0KQMowqExqhgfVCzipOQlYyeAJWMgZCRCI+Ald6yNJb2pVyGKKnEkFKobnmUbI5iQoU6oUyCPKOuihxy8LCoiwyScJp4n4C3EpuSfAarKqtWhTJsXqXyflbAYqH2me6xEG/KgrqRqpicoH6kWrO4lQRp2EK2nZC3kLKsiopyWIBogjqUbpm2nEKjfFjKr2BQBJL+hoqvZIBGpGR87H8uhyqCoK8KoU5sTKAqlEiPOpPAhg6GuIHkrnx1lpwiY+yS5IVAqkR0EJjEaAiSRoVGcjajxoZshKBukr0AiQCgXIsqnNSc+nhSleKl4pXQM8izxpH8iBqj1JwCmsalIK4illB4YpoSpFq1QJyeiDCHgpRQ2QiiQrU2icBdPplUs+yiGJtAsZiccmG+aAKjPKVGpMqYzKE2V1Ci4oQAiFqrNKQenWCx9MaQez6J0qOGZmqANpIGggDAwp8CSpCw9Kb0syKXjnl6dhCiUHnCoGaX5qein7zBCqOyqKZkmI5kkmyYeJdSigiYvqUakvByBo36lXhmapOOfHaZ0KpClACYVoI0l+6puqv4p/CBIpy8sC6ggrHgmaaegKs4mp528o+mbn6KdrbOh26mWqYmVvqYwLMGQ6iWAoAIYjqMWrEaZyCRJmf4qLK+HKQ+aQaRAIQujPhCzFk0nq6gSKZebh60Yp1Amn6XSJiCpRBxPoA0oDhgaLMYoVCAyqAuoHqnbI2IoFyZvKI+iWilBm/uYeKbCKEOq+ygppbikMClwpmIoCyrzrQSlWiUZtrCpviH7ntQcdaVzJw6h9Jzzq1GYIKEOqhklOaZiIbYrvKT0J7yu8yBbJImpEKUHpPqn8ydcm9qgAiZTouogpyoInpGhFShvHGAmoZ7HJXEYFS3XH6MSTKIsq+mcsKwPoBWrZCrKpqqMHKnNKBCXLarsJMuoJhyFH4whMSmrJKQspKtIDcsocqUqKTUUuqhMpFGmwCxhIZ+ey6dGLAcXPCN9oJsi9ijrIAuY3BAKreGcmajDobao35ruJ3OoRqd3KdWpwSupK0iqiCh2kWosPykyKEsoYSoKpooklqB4EzYjdaZSJDmcFaxXHpGo9Bc0qkSZrSV4qC2gt6r6F3+gLyYLICsmZCkhHjoZtqduIwGlup4joJgkUKXSqwGqnyemqFYheqIEJdspTC1xn3MdSSgzKH+nMCHNKjoiSKK0qqel06gJnSIs3CQiHI8mOqHarO4lLZ/9jkAlzKVuGIcdzi4OKNuogKkrqJIhQSIlMMemKS1PHqonLS4gI/olgSOMpsMkhiF6ncytFSF7qCEgRKqQJ9yme6BvHQ==",
+     "lab": [
+      56.26,
+      0.0,
+      -0.01
+     ],
+     "luma": 0.5367395877838135
+    },
+    "embedding": "rKVisUQqNqYCoyonF6QdKjAh0ChAI0AmfCAjKD2g7acwLWwkTyYhpowceSbHp7KduykEJj0chiXqI00k9aUYKdWmNqCXmfIkqZ2GqAWesiXyIXynhJ+7KeWe3plyJgkkbyOOKdoraysmo0ClT6fQpUih06IApiag3q2cqNsboKupKmCjhqcorNEhEZyjrLWiyyboKWypvi4gKeggRaHHHW0m9B0On2qjS6EHm5+qCxvXKnqcBKmiIzupOSMiKZOkzKXAKkOlJ5gsKhWpoaEUpF0iiKWuIGIYRaVjpTYlnSZEIoMqlSGKphQgbiA1o/CccKo5GRwj2yMBrM0nWCULplClbp1gqYKYiqQZIYClbSl1IC6h1CQikMqn6ahRJbwTrSWYocmoOKRSJdkk1aaFp7M2xSUkqVkgiCXgof4pCSvpJq0se5gKJMOkbh72Jr+p2afhoH4mASnWpz4kCqSHJ3KkEyrrMBiluaH6oueX2SLaonsoLiwVpP2iGSv1KNQrd6XyHp+RmieNp4qp7h6ap1GlSTAgo1mkYRoNGdiiEiUdI2qcRyQYqAqfv6YCA1qmgyQ4p/cmwyOAJymNRiXKob8iBKiBpm8q15oYITcpPaoFqvqcqaUFJPgiBaMAqEcWh6YTsSIpnaoco6OouKabL8+ThyE8qlAfXaKkrD8ZKiDLpIEoFKxBGDIgtaVKoVcglKICILSJAh5eKc8gF6xxqLEmnZ0CobKrBKQrqNiU+J1aJa0k3iFYphimHaqbJCsoWiTQKOGfvqASjYekd6cpJkqpZRkTlfig2ijHlMklCCXSpqghEyy3tkempR5CpxekYiJqld2iCSW7q6OkyJw3Hv4oD6exIVImGiYXI7msg592HoyoLx8HIhOmFCrhmkAcm4cDqNSk9CntHzGjxyjUHxAryRjnJOQfMS+BovqnBZ8Oq7kmv65pEbGqgCwwqJCexqazJ6CheqVpnrqm/iG7KCyiICHfKUErRagnJAEprCuJKLaXi6hhJCKgbyommKqnOh3hJWAm0Z5ZHnMbWiX5peSj9CgErMohUqM0IMgkXSH3JSKec6lLJneoHihqJlSqJR5tqE4qcSj7KmMlLyS3qCogSKhtKGAl3aZoJu+r86ktJyuo9aYuqIUgQSGAo7kv6KjlHRAZmSDJKSMoAynyHFYbhiX4Iy6opCq3JDOiQiOApqumWSs+nYGYNp+Xp7wm5SueoMGItSNCKEiiKh46KaEWAaOgpDyhNKKUJGecICNtoFKcOyF/rKAd7xyQK6gg6xLWIWkkrStBJBGk+6ETrB0oM6RyMyKkkC2SpWQldS3EJwMq1itdpBan6yOeHx+t46fBquYd1qIiKUCb4aSKJw==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     47.1,
+     0.0,
+     -0.01
+    ],
+    "luma": 0.4411,
+    "moment": 0.0197,
+    "motion": 32.1205,
+    "noise": 5.304,
+    "quality": 0.4599,
+    "ref_score": 0.701,
+    "samples": 9,
+    "sharpness": 775.83,
+    "shot_size": "medium",
+    "subject_motion": 3.74,
+    "subject_x": 0.456,
+    "subject_y": 0.393,
+    "version": 2,
+    "warmth": -0.01,
+    "width": 1920
+   },
+   "height": 0,
+   "id": "nara-76144",
+   "keep": true,
+   "last_used": "2026-12-13T12:20:50+00:00",
+   "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+   "licence_url": "https://catalog.archives.gov/id/76144",
+   "page_url": "https://catalog.archives.gov/id/76144",
+   "query": "boxing match",
+   "release_asset": "nara-76144.mp4",
+   "runs": [
+    "49102284969"
+   ],
+   "seconds": 8.0,
+   "source": "nara",
+   "theme": "sportsday",
+   "title": "Flight operations aboard USS Kitkun Bay (CVE-71)",
+   "width": 0,
+   "window": [
+    0.0,
+    8.0
+   ]
+  },
+  "pt-5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e": {
+   "added": "2026-12-13T12:21:02+00:00",
+   "checked_at": "2026-12-13T12:21:02+00:00",
+   "creator_name": "amal (peertube.dngr.us)",
+   "creator_url": "https://peertube.dngr.us/videos/watch/5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e",
+   "director": "lana",
+   "dna": {
+    "blockiness": 1.134,
+    "camera_direction": 13.8,
+    "camera_motion": 0.256,
+    "contrast": 0.3145,
+    "edge_in": {
+     "embedding": "JaZdsDwuNaYQqBUpAigXKqQk/ikbJEgqKB+tKCaNDKd+JDCkzyIjpM+eJ6Keqs8ieSjtK4OhfSQhnt4nWyvTKLSpdh8uHkskIJh5oCameSobJZqqrKyHK4ejDiAsLCEntx5jKlstlyWeKMmgH6sFqj2pqZ7DpEKY1a5TqQUh7KqHLJKoJiDhqQgkQqYerHCq+pZOnPGoyy5SMJUscKKWIB8s95rQHCKhLCLspNqpWCgdLPWeFae4H9umciJlJNOepaFXLNKkVJweKGKsWCG3JCco96JrJWSl66YmnT8oMyQNJXIpVqPYqOwnmSYkqXQpJKhAIaKdsiappfYl6xoIoYUiBaHdpXCjoaqwJE2qUSm0nCKlIKa2HKaqm6DnnjohGBZ5nMqmfKlNIqUoqaIMpc00hyXQqnaZUhwCJPUiDSkTI0Es9pzlI8egYi7KKDStPqoOIDiozSFrpaOkCKAkoaSlEp+vMQiqUKmOqzuMGicvIe0oe6PBKUKkoCwTLDYt35oSpU0kFyT0qFCq9ibOpiMdxi2kpR8jdJ44JKinmitpHaGkeyUzmVGnTqgJLHmmYCYvpT8p3ih2FqMlSycIHCcp1qksqJEm6hlYJekoQ6pWrc2fSJmCKB8f6KTSpY+hh6SUsD0o06ndpnEc7KgiMI0R+52ko+4etRofrDSlhRZSpLMot63WokogCqNenXIlraBpJuoohSOmnTCijas+pVoo6SZbqheppw6yp0ql/6a+KLUo1ST7o/kcCakGoKIotKQ0oNGObaQJn/YeUafXKSKtFKURJR4pDSlDJuujVyXPpa6gnifQtJOmNScwmiCs1RvhIpWdcCtLptyooifEHTonlKi0HnmeUSjzKL+p/qTUpDugfyIuIaacUChdIGin9w5MqUynISovI8CmdStlIcgmGaTHKc6mmDFcqSeoyqV2qf4oRa3yH4aiuyziqrSUAqnyLeAo7qYXpgOqpyWUIj+pySK4KUAlQqcwKhgpryZCKhqeQaTwIZqk7CK0pPSosacJKW0fYppsH1mmYibbpdeeFCL9qQUe4CivJr8lchi1JI4ZIKrLKG+kWCVnKJ6koZnbqwssiiQjnPsm7iaKouYjXJy5KIIp36YVJRKrD6hfJDGqHKT7qgEkj5VlIo8rxqjuqP8htSClK8EffShEIc+VZCTlJEqlgictIiaSYiULpUMj5yrMIC6ZL6hzoQ8l4ifbp5WhyycBJg4pdRcTKlgnIh4+rI6g5KSgJiyotKgApG8crZv2rWQqcxPOKusYaCTtnx0mSyp8JoeICaVTro4qcxnhNISosSwfKaAkZC0+KpEn+yZdJBGogRdFKNWqQKrIqgcmNaPCK36W9aNlJA==",
+     "lab": [
+      31.82,
+      0.0,
+      -0.0
+     ],
+     "luma": 0.2978685796260834
+    },
+    "edge_out": {
+     "embedding": "Rqvfr8Anf6sfpJ4rVxBqKfYkJSwBpDEmch8GJ+kdA6QqH9cnmCanqc4ioiirp+4khiLBnygkR57ro8orQiLeKDqhIZYRpUYoNqQCrM2k7B8wnOeiEag/J30lgpCSKuAhZSc2I5UsYylNpJ2lFqdQotmg6iZQHhMbna6uquIpi6fkKkOo4yTJoMSnlaQyqoSqfRqiJEet7i7dLjYoDaNWmMYqFZ7bpiyslCSxpJwcqyZaKzChZKyDGLqklhcGJ5anYKWIJ6EfDidwJFmpQyCVqNEj/KDOK5khyap3qKeqIyVYKhQnUCZ3Jn0q4hgHpAmtHqnkpJwrtyriIXcgDp9wpWosLKioId4eAaZeIGsoySp5m/KnwSX/I5OpIadrp9Gf2iCmI+Kc06SfGtkqhaeNpOg0eySjquUjtRu2HLEluSmhGbcrNyK9JfKXChjuKH8jqKkgIqOhQChbpeShth61LvmmKSg7MGwd9arKrEkl0SfnKkMjayzJIPipMSxlLYocy6q7JEcmricLqZmr1h4glgukEynTq4KjH6PeJZ+LpyxkJnsQ7SHnJTCp/qApJ0qnwBXMKRgsvynBoHclUaY4JWYncqpYp1MsvyCdowMrvKl4rOkdHie1GesqiKSEqBqopyVXrCAs26ZOpBClkKhGLvseiZrgqC+i7KUzqpCf5KFqqDEmYq2fqGcm4qjIo20pWyVMnmsPKRQmJm6lSq08oKcmIChxqNipmaGJpPEl4asUmsmjniTjp3unrKq6JQIsO6YPo+6kK5+mGcIWaZ8Mo52scCSnKdol6J+jKe4bWCMlqQYj6inotJilGyseJRmslKhvnkenBiZ7pU2o7ialp+geEKJLniEq6yxkKj2vAphHnzyu/ZzbJ86plimbIxioBiSupocRPiYqItWmFCdmoOItlaSkn4AeRi1YkeStP6fTprYoiq1zncWmAinwq3ilgapZJ6gjMR7dogWicCOdK4ekViAOIGMh2axoIAMo3KZ8Kc8dtRpsJmujaSstJamkgSBLLLso2CARIscYDJ2WGygWLym4qRSpFStGky2kTSANIz2j9KBNKCqo2ilGKpin8pzbqKst8CE8pISgOxerpiMlBahPJnAlmaXXK1OrmqiqLaSh96bkqnKV8CVGlFwycqo5qdIkiCiULK0fqCC2JtYcBCkmGnak1ZqDJJckTaNZKMcjhSjvnjwc75eFKZ4p4CqCqcQdrqMSKNIhxJoOKrElQaQSq+Op1KENJYGkuyQrqbGg/qD7rycpuqO6LQOjuKAnosQoICxjpzGBPaadrLMleKQkMYSkqS5yolQgPy8oJw4t0yVyJ5+oiaP3JemwzKf/pyshtCd9KPEiE6RmJg==",
+     "lab": [
+      32.9,
+      0.0,
+      -0.0
+     ],
+     "luma": 0.30909544229507446
+    },
+    "embedding": "n6hQsQouvqcopgMqXiXSKFoi8SuSH3YrCBeLKRgbH6UukAuOmSRXqD+i15oiqs8hyyiOKX6e0iUloLoo+Ss8KRqphiGiGUIihaAapCanEylNIq6okKuKKyGmI510LWEidyBzKb0sIig5JqSl86oHq7mlSaC0ko+gja8TqxAkz6iJLJ+n2I/tqM8d/6TJq7OpFBi8H8qqeS6CLysrQqdKJdMrCaU9n1qnhBsDpN+nCSafK4CcFajvI7qmyRvOJFCjzRi8LGSlz6KpJSGssSFPH1YoFqLhIVecmKVHodYiBiUMJj8oNKSXp2koTCJ6qWAjLqnLoO4kaiKVpOglF49EpeAltKHwpMOhFKwFIH2p2Ck1of+f2aZOJb+pV6ZUn1McJR9il8ioKKvHI5Eoz55fpf80GSWVqsKccphmG1omACqBJJQraw93JeCj6CyzKAKssqm7IBKnPiZmpbimVKNoJ6+lRZmNMTSqjKlRq5UQlCZpIEsorBtAKMamIi0iLH4tlaR5pRMhEB5MqfaqPCN9pA2kyC1Ap9AfJaEIJAypfyxiIfaZIiWtHVCovqdnKm2lPCibpRcoDyYdFXsiBCAdEj8q4qqXqIYopSFHIkop+KhsrtGMwJ2TJNwhwaaMpcKk+Z77rzgrFaqYp70g+qcGLwcg2Z96pEUe8KPKq6SfKqAQpmooBq16okshNaW3GssncqDbJI0nxZ7CJPOfvKy+pkgn+xxpqo2qryHmpaOg16SSJdkmTCfcomAPDamOl5sozqOZhG6i/KNDEX2biqdCKKOs9qFgJQAoTyzSJvGjeyXdqUSekScBtQapcCiAHUWtGZdpJFefRCu1p5ynBCQQnBgoFKgSojonjCmnKFGtH6BfpKGk2ox1JEulpCl+Ig6mphfLqcCn4CnqIvSllytnHzAp7aDNJ4CQ+zDIp9KqHaQXqQkqpa1zlKGl/it3qgqY/qpXLeMoh6fJpPapCR+7IyqoKCTWKWwlmqoeKXYoIihfJ9UaeaJlHUCnQygQlHeoJ6YPKCgikZXRHxCksSUDocCcZiOarOwdsSY2H68kUYiRJzgSbqmvJRmlbSXAJ4+oHhFoq7gsaSAknIIkxCfqolMmzqMTKRcpeKLYJX+rS6m8JgmqR6cirBkhOSRXJq0sgKmPqWwh4SNVLD0kJCkdJSKZTCZnI6qdrSrXI+YfbiSfpH4gHiomIJugd6eTIW4lGiorqQKbdidtKKMnGJ7TKbAl8pJtrECkvp+CJLSkuqaTpE0cSpxXrSYslRmOK1khjKAQnBEpwyvMIMwZPaN1re4ocZ5+NCyoZS2zJ9Ehni0FKowmKykCJY+pZJaDKFCsPqqjqb8fiZuJKh2gNqUjJw==",
+    "hdr": false,
+    "height": 480,
+    "lab": [
+     31.89,
+     0.0,
+     0.0
+    ],
+    "luma": 0.2991,
+    "moment": -0.0457,
+    "motion": 5.8059,
+    "noise": 7.488,
+    "quality": 0.4301,
+    "ref_score": 0.6685,
+    "samples": 9,
+    "sharpness": 1256.1852,
+    "shot_size": "medium",
+    "subject_motion": 0.513,
+    "subject_x": 0.471,
+    "subject_y": 0.516,
+    "version": 2,
+    "warmth": 0.0,
+    "width": 854
+   },
+   "height": 0,
+   "id": "pt-5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e",
+   "keep": true,
+   "last_used": "2026-12-13T12:21:02+00:00",
+   "licence": "Public domain dedication (CC0, PeerTube)",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page_url": "https://peertube.dngr.us/videos/watch/5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e",
+   "query": "basketball",
+   "release_asset": "pt-5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e.mp4",
+   "runs": [
+    "49102284969"
+   ],
+   "seconds": 8.0,
+   "source": "peertube",
+   "theme": "sportsday",
+   "title": "\" CHAMPIONSHIP BASKETBALL \"  1941 BASKETBALL TRAINING FILM WITH CCNY COACH NAT HOLMAN  XD81635",
+   "width": 0,
+   "window": [
+    1.0,
+    8.0
+   ]
+  },
+  "pxb-20103": {
+   "added": "2026-12-13T12:20:48+00:00",
+   "checked_at": "2026-12-13T12:20:48+00:00",
+   "creator_name": "serrats_ana",
+   "creator_url": "https://pixabay.com/videos/id-20103/",
+   "director": "lana",
+   "dna": {
+    "blockiness": 0.919,
+    "camera_direction": 0.0,
+    "camera_motion": 0.0,
+    "contrast": 0.1367,
+    "edge_in": {
+     "embedding": "M51qqmEvBKmKHBYlZaqnH1skCib7pzAjcKCUKE6mc6bUJQ6oXSRdpweR/SJroDEn3Z6EosSjMCdlpFophKtpI/en2RrGIe+aIpjKKjUgvR8boXmrJqjbKdMcvaiao0EloCi9KNenDyj0pK0nGq1hoVYesp+oHY2gJLCsp84hBqRnqfsn4KQ1rUul2qTdqgQmuiZ6paodpStOJT4on6cipDKmhyAmqakgbCFGn5KgciITLg+laKA9qFOfMSJnpdKiZCb3piylVR2ll2oj6h21oqokuaV2pJisqpm9poEIlyW3ph2XNSbvJgUn9I7BqKuvkyKYogGiE6AMq3Cln5/TF1OmbCKKH5IhICGHKSOp7qdioQsg6CbLmq2neSbDI2sojCinK5SmxSp/nkel7J3KEIo29iP9m3snjSRInnEfsSZQKBulUCnWJy6fVKrGJeCmramhocsnCSTapJuhF5gBJXMg7iaNL+eTXSjNpnWtLaJ3o5Mg7RtmIXWkcaHVIVIkK6dPm/KmnyWWofmfiKeAo88qYy7XLMunOBekJJshd5yEoMaavaHzJOmisCX3KYGljiDjrEqoZSKwHzgmEyFJJCAo3h/PISUmfxykJDIphhlwrx0opJqrpLoamZiMqTKj/KvUqwEoK6XUF7+rFiEULW2jRCNkriKn2prcqp+jNyB/qS4o8ahIKH2iPiHLnUSnOBoaJRQl/5zlKnGmNyfaJg+gayQBpcYmdyXZpbOkJK9FHi8pyx4EI4SnViFiHHkjw6YWpzYpkqggJ7GqVpvnKZkjIaeYIKanbqwcoRsnSqYYLoioE6uItpGkmyQppBisCKYJojUmLaotpuIZ6yQ7JKOdsp/fnEUr25wCoHeoKiULqZkcAppzIuaiPCi3J6GlJSM0pkWkzCRxFnGim6CsIKMuqae0LPejoZ3XoFauxKDYpygoMaysJNSY0CaXIa4aLpRxpCCcl5/MqG6hTaN0IiGkKx4Dp0ImaZ26pnmrPjEqISQfxKHJmQylWSzXn8moJp2rLA4fO6c1KFEolp0eHz+jJygVqSElbqy+Kkyi6qiNor4fb6GPojwglaD4GzCmQ6kfInAmjaHpG7yglCLzqkCowKS6KQKfER6cIgMgtaZoKBeiMag5pHSkZ6UJqEo09BwNIT8pVKWOJcIs3htoJkUlGCTvKGMlVyg1IgiqvqlCG30i0yzEqsWpRCBQnkuqGS3lJtIp9hVtJpulHx0UKIyh7Y5tjmKlqRihK9CjjJaEoLMmsKXksbYfxSF2KqAgoaVlJaOjIZzoKSahA6jUpIWaEyJhgXKfqAgYJqAnnyuxH+gmhCftKDigiiYyKfqmPSQIqWSSNaPVJhooISRoog==",
+     "lab": [
+      2.87,
+      0.88,
+      1.01
+     ],
+     "luma": 0.03031245619058609
+    },
+    "edge_out": {
+     "embedding": "uo+9pMAqiqiOED8mPKoQIXUnZyE8ppmRipoTJQaf6KV+KpOokiIAoJedBCKuIKkoQaD4prgPDSe6pXMrHqyZI8SnAKFnGrGZHSbGJ/ih5h4lpbirX6ONKWYlKaU8pRUhWClqKbykOSf5nD0jl6y7l5okiaLToyOkDa8Ip2IkZ6LYpickpqSgrqCoc6brqskfMCkLHCSdcy1hJAcoRaSVp6iolSQspwAdnCH8o9aiRSYdLk6lf6MzmNyiRCVppnwhGx8ZqRqnexwNmhOgi54LnxIik6iZqfislJcGqJAQ5COVpEydQiVvJzcn8qCinn6vH6HPoYEkzqUzqlyftKBEnQWo2yWZo/0ocSA5KC+aHaClHLGWPin5mHSmUSb8nFYlkiv4J+Gm2ygcpqocJByOnx838yYNJcgi9CKkns0XLCTNJXQehib1JqqhYauhKWymKqkJpBgnMYqXpIOiJaHpG1si1CSgLlYjDipTnCKs958+o8MjPaUPHdamp4uoHvIhiqVSHlml6h6AqB4Y7aTJoMUkKC0CLUCocB0GHeUjEKXgofAdMJ4holWeAyOMKkSmtRxlqm2lByWSjGsmIxy+IFclASSeJR8p7CATAP0o16Jprewkgx94pb2n5iFuqWim1am/rEkkv6fQHH6sJyBMK0qmY5e5r5qn7yPrqqugdSSwpKQoSKp9JVKpkSlqpKecXKJBIcMnlR8cLESk5Cc2FV2hxROqp2cnR5qGpAuhYa18mGslLhRvJnaldR+uJ/gfVKT8pLckeaiXJaOotyLqKWMby6ewIN+ncK0zm8sk4KRBLDmoiaAdt4KoXySspiyozaRWnxwkq6cAnBUfWiF1J+EhMiR7nTwt2h1vlxOl4CcloLyd+Z9EJT2hcyYIJneh+x4VoFOfSx3snhqmDxwoIsUt8KgYKaGcaSIGmoqvthx+poIqS6qkJoOZdCieJbaYWiUsD2iZ+iD6qdehTqQYJvugOgwPpUGe3qTKqLmrLjDYIoGZB6AJIdylgiwwI3mZ75x5JSsfWqViJV8j/KHkJASnvCjQq66f36qTLLWmjaA0pASjb6eEnoSXPaF5nQmntqi1J24j+KcgHnymW5iLqauiI6f6KY6aqKLCJFCfL6ZvKpKlaagUG7qilh53p2g0pB4tG9kkFKhtJTAsiqBXJKwlFyYEoXklACmRIoGquqlkoYWhVyohrMOolyFQpEKo3yvhJa8ps5mNJWGmviIYJkWiRhcRnAynWpx5LayoyCdNmIgjuqIAsi8VWAw2KS8AhaVWKS6e3KK0KGebYKeJmE+gIZl7pgMaH5u6HiYltivpnOAl3SP2KoUioCfZKoOmPx0dp0qlZiG0JGwmvSBWmQ==",
+     "lab": [
+      2.62,
+      0.77,
+      0.94
+     ],
+     "luma": 0.027886588126420975
+    },
+    "embedding": "+JVLq5ks26hOnFUl26rcIRsnvCYDqDcSxZd7JQ6kFaaJKcenpiPXpISY5iKSlNglv6TqoTOkJCXHoysq3aoXJuCnFQxMHr0f8CR6KDkYxBwIm+aqoKQbKsCPK6ZvpeocdylxJjCfsybxoNojm6zTpF0bPaAIIZygha4cprsYU6KSpw0lNpfQrPeliaFyq7ceCScdo60W8CzfKrEnX6bnpAqihyEKqE0VAiSjm5MaNiYyL1ukLqGrn4+aehEZpAMdLiGPojqoFCQSmw0fw5yankolwaWrqKatqZ5vpAYVpyGWpMOc1iMOIfwmPxrOomitkByPoSEkwqRfqdilbBG9m3ulJCICn1Qk54h4KOqkHKHEF4GhuSVAnnimjyUXH4kmWSr7KDGoxyicnw+hGJqsFkk3XyEmJdYolScUmSgcFiS7JqGjtideKLQYVqf7KB+mrKgqoPgnkyEFpAkjUpggJCMgzSWIMBUi9yYYn8Ws1KOym4Ug+6VuGoSjoBxLIGAkSaYqE9OlnSC8p1Gh76exk5cgMi9yLN2mICMxHlETaqRfHGSc5KOSJHCkdCZAK3GkdB1kqu+iGCK9lM0lnZgFJJckhSHlJtgl+haWIcclxqCwrQUozReIo0GiACNBqFWmxKjsrDEmL6f7ILSrb5V9Lk2lCyC0r0apOCFyq0Sobx+NpuMlL6nNJoymsSKEHoOmx6BDJEgn/x9tKomlCydDJV6frCHmpMcnBCHLo5Sira07ISMoyx8GJtym5h/qJfsg0KRRpjYlAahpKBqp+yBRKbkdnaZuJZClCq2XpFsi6aXvLD6oI6hJt0ekASgdoPSp5KNuofIhDKhRpaiYLyMyKLsgtBkGo5MqTx3IoEil3iWMqCwRDhr/JVChUyc+JrKhDiSzpm6hxCRrnkulgxqKIn4t1qdtKl+l0CKXJXeuMaA9p9Eo46uxIi+b1iV7HWChoCJmFC+gcx1XqWubvaO6Hk6k2h5rqNwlvaF4p9qqhDAaI1yVLaBzmP6lSSytG9mkDZU6KmCftafEJl4kHxqXHgOmDijpqQIeY6x6K96a/KaHpVsLdKXdpMOdCqJQnTijAaWlJRYmnKQEHSajQh/9qSWiyqamKwWbFZl6JWebd6WzIzalTaiQp8ygxaDNqBA0YxpyHqsnlKhzJTcsxBwSJUol9CjBGbQnTShGJGeqjqiBoVcadCoBrBqpDCDpoGWnYS1bJiMpfIgVInGlrSMSJTOgs4nHmyWkmZnULEunuCT8ocEmz5L6sUUinJ/sKPqZ66RmJL2gtKJaKoqjEqjepGScIiT5pL2hRZ0kIlgndCwfHm4kcSfZKFseHSccJx+q9iLAqcik8CJTIzImMSGrnQ==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     2.95,
+     0.83,
+     0.96
+    ],
+    "luma": 0.0309,
+    "moment": 0.0081,
+    "motion": 7.8842,
+    "noise": 1.444,
+    "quality": 0.39,
+    "ref_score": 0.6587,
+    "samples": 13,
+    "sharpness": 42.0811,
+    "shot_size": "medium",
+    "subject_motion": 1.489,
+    "subject_x": 0.763,
+    "subject_y": 0.52,
+    "version": 2,
+    "warmth": 0.79,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-20103",
+   "last_used": "2026-12-13T12:20:48+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-20103/",
+   "query": "sweat dripping workout close up",
+   "runs": [
+    "49102284969"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2018/12/18/20103-307163870_medium.mp4",
+   "theme": "sportsday",
+   "title": "woman, athlete, fitness, workout, exercise, abdominal-muscle, sweat, gym, strength, training, sportswear, black-top, darkness, dramatic-lighting, portrait, recovery, breathing, healthy-lifestyle, musc",
+   "width": 1280,
+   "window": [
+    5.27,
+    8.0
+   ]
+  },
+  "pxb-20105": {
+   "added": "2026-12-13T12:21:00+00:00",
+   "checked_at": "2026-12-13T12:21:00+00:00",
+   "creator_name": "serrats_ana",
+   "creator_url": "https://pixabay.com/videos/id-20105/",
+   "director": "lana",
+   "dna": {
+    "blockiness": 0.95,
+    "camera_direction": -85.7,
+    "camera_motion": 0.0,
+    "contrast": 0.1436,
+    "edge_in": {
+     "embedding": "3CQ7qnApkqcCqxYYRqmyoP4m2ygiqFoly51iJ2ahBCBkI9eptSTUJdKgZZypn12YB6n8qVWlJ5OLIkUpXKskKFiqZitLJW4ijKaxIZ4et49doRCshZdWKMymx6DwoZgnHCosoHQmMCstoqWkCq2ypjKoEiBoIL4n27FhkaAZmZxepXkhZRX0p54o7BzQqzkrPCS5pYIkMDASMMklAavUp3acWZpxpwqkYyWwIrGoliUbLuukEh5AqKocdqWUGjMef5xLHAqrUSmsJk8nohkFJQse3xCJGGWwKRzUIpsk5KUWo6og/RvpqjCesiCPoFOpYSI/HDUaraXlqaUS2R84mIOUIp/KJSWSiqq4KEymV6i+oQOoVqTEIMCoZClXImsixClbnhaqtCeOINqk6h64I7M1TaLEp0Qo8piaInQRaqS0Jk6oRBbRJxAqD6kIKm+ljZ1znEooyyXfIxYmC5k9JAGolBhzMP2oGiqNoburw5wKqFKl8iIknwqk4KB4D8msYJ8tpY2ozyETp72MmqqyIvOrvDC/KHMUPRVYoUSl2qe3pHOSAaVFI9WnkSrbLPSmwiTsqxiojCKoI+AobaBNp4MYcKLbKOoeZphEJWQlMKerrVQIzx04JgOifSXQnUadK6hWrAotpSMfJPimASMWL6qhyqUbsDymDxDOq72mK6jvpWykD6MpK/SfF6qOKYChm52UIFkYuZ8BJnOpg6jLKD0hKJv7IDwpmSmroGggn6scI2gkKyOwJpKoYZGhHyef0adzpbAmLhQ3JnSpOCd7JIgaoaucK8UhPacbqZGlFamrLqGnnq63tWqZ3ijPpk+gOqd+JR8heaW0pPkejBYaKdgizKBkhUCmGiZcmlik4CppqKEiIyc2oWyorSW9KbGlpSRXnj6l+CnypDehQiIMoIEtu6zuKZGmbxxkKXqqGRijq50oKqwtJbQkFJpUnt+m6yCHJ7ychJ9QrVymyCe3meKpa5+rpIwoZBtQnKilwDDhpl4kg6SFIDyWTimoIjepTqaGL5ufEx6blVmZLqCej66liSNvqmUmyKwOIzUYrqbTn+sdLaADoAqmRKh0IlQiT6IoHi4p2KB7LBQpCyFdq1Wi4KXdKgiY/aVMme+oYKY/pz6q3KWRqoWmcx/1qdsy2iKQEW4qlKqPGustXyRBo7kl1yi5KFIhSST8pzCpKqn4FeulZClOpXGgECOIJoOoKi0/JIYoIihGKh0l1SROJMug6R7bp3apyRYRK6Sj9yHsqv8oV6btsIYhNagCIIEmv6VUquSoxaZkKFMjIKtwqdKngaMDptyeDarLGNMiOy47IOopLSbRKEwebivuJVSp7KMfq9EgfCZGoXaclKremA==",
+     "lab": [
+      2.99,
+      0.86,
+      1.02
+     ],
+     "luma": 0.03003828600049019
+    },
+    "edge_out": {
+     "embedding": "t6Q3K80ow6upoEIZHKjoHnkkByWap1afr6OoJ2Onnh1dLAmqRSMCDI6cCqgzFhEdm6CspbSmHiBOKH4pwKiJKa2mPyNiHD4k7x7iJn+hd6GPIhapXSZqJ9SiRahDpcAh1iX4m28bUikMpKQhFK3RqCynHqfuHLOcU7DLoG+ZTKAgF9knBRn+ogMhXSCoqyUo/ZByoxYHFTC6Kx8ni6m9qs8hXpywqgIgWx8hIhmi5SQwL5wca5z/o44hNaTVIukoVxaOhKilVCgZKCgnlpSMI8ckoKIjqa2wE6SmIiEk2B7Bn+Ykchzil5eaESdfmsWlbiOClCGamagqqUmdLyYSGX+lKCDwpBIadqKAIweihJ0/EjKdHxDQHomnkCq/IeUibShdHzir6iXSHg2nOSFAoAA3/KEMnB4oQxzSG4maGiQilOmlCyFnI1IolqTCJMSqJqUDnBQnHSGgpJoi06E+msekryaHL1SkDSMOIj2tCaTNpaqlwBwRo70ZAiedIDQhpqewqFuo+B1voa+dhqo3GOKnyzAUKJGmEiPJlGsh/5qKmSyhMKiVHWmmtScIKhWilyWirAek0SHvJLMmTaD4li8kuCIiI+IeDR+iIL4mCJ1trjIonaQfJ5If76N6pEqiParkrZcqWqMejYKl7RwjL0ElRqAtr6CoYSGnq2Wg9ZmJqB4fZKl5K6ug16RPKfefCh0xKPYgoh73JbqlBpkfKDKemxVVodEkXR+CoTacLa8XJismhCPLJ7Cn7iAqJvmbzaSooPQqXSIlJTWqsCTKKuIVc6MfJoGjEK2TqhOdFKavLD6p9KwHt9CdxiSJpb2pzaUgIqye5KafqCahlR62JjWZDJuYocyme6s0op6liiZJqKsoRyT9IAikNSr7KLmmByDxqU2iwhsRpeWiYCVOpzsrfKjQKEyqXKaxKuOtFiW/p28n8a1WID4UMSKZne2nWZEmmD+hJhoeq6uch5UOJ1ygRSFHov8pUJlvoq+nmTH5IcwlzacxG8So0Cn4GgOiQqXkLDSixZaKIK6ivySDpguk8CEDqTklW637KfYXmqcAplQZQJvaqd6kzal/mnkZjiF+Ic8kIqKHH1Yo6qCrqfSjpqQCLFUkGZ0MJdSjNp4dqsqlOajOqkqisabjpjEyYSLlnlYmWKdznYAsop/GI4kpUCnDJwwo2yY3pfqp+qWvp/+j2SdmqJKpkCd+JbaodCxgJCEnQigUJK6kRaMKoUubp6YOp9OlOSPvJgimVCd3p/0mWqmPrryE96GQJTQoF6ZHIjylTaiNKb+lZqT3pJChiCNjo0CcsamMHdUkoSxzIPQpYSZMJv8kXih9Jp+pNaGeqGKjTSfhl1cZnqcyoA==",
+     "lab": [
+      2.83,
+      0.77,
+      0.96
+     ],
+     "luma": 0.027791917324066162
+    },
+    "embedding": "DR5Qqh0ppqkDpLEgBKleF0IkpyjAp6Iew58RKDKjTSBwK+KoASNjGZCWI6etna4QEaInp++l1x4YKZoobqgSKGOnoySiIxYlv5x1JrOdEBxMmoSprSQGKNijoqYYpLckOikGFEEgxSpJpIIV0qzFowqo/aP7kdEX3rDloDgenaHFofwi6RhaoaQgGZgjrPknDSQapNcXJDCPLvwfAarGqNsiqh2cqPQbhCQrJBemKiaAL76hNB9NoPAYhaCPGgcobZPRkR2pGyhYJh4l05RnIq4j4qH6p72vORZ0IQwlqqFpoTggRSGvpK+jHCD5n7WpECUooGwgtKWJqVocph8jkhGh5KIKmEkbmajkJbmYB6S9nnWkSByvHlWooSmSI1ck9ymZn3WqgSBfHr6layARou422aD6nOEn1SA9IXMYxhgxHvumHSKcJzApvKYrJ7Cqv5WWmm8n3CCDn9okU6D1HL2foSZnMbimlCahILestJ+Co7ui7iYVoDEVjyPbmbCpwaVCpkOpDCGNpRmYoKk/HAKr5TAoKiamoSFxoaOa36Ybmf2V8qcOJRinVinKKp+mqCWlqxWkviCLJTooepkimqokQx76JcOaihzjJOYpCKU0rvEl+p+dJC+aNpwCogyhHqzerg8rLaTSIDendR7+LzQbjqThr3OmziIjrFCkEaN8pggc3KR5K8qk6abuKQAeGpmxIOQle51QJkqlJKbmKKggxRUIEiolQCVroImUVazOJXEf+SQIJrSlCSA+JjCWAKgIm9MpBhkhKOWoXSNCKpIgkqdpKXKkEqqZqLChCKhrK3aoKa3zttKg0CjBpEehA6cWIh6dB6gUqdYgYxhVKReVK5y7nMCUzaWdokuaLCiVp58mPyQClCGjxCkgKTSm1CQ8qFed6ieMpJujhyRnp0UssauFKcCoiaPJKWWtyh/1qDAoeK1CImCg3iEioUmmdCFwIdgUcaIjrNuieB08iNKjaRtfowYpSJoHpS+kHS9EEuoj6aXlFAumGSpDIp+kfaSRLYygCxsGHPYXLyB9ouOfmSKjqyIm+a0CJpSODKdYp9Ae76LGpI6g/KgYHJIgVJzWI4InFqAxKacljJzCqnKkaKRvK1QhbaOdHDapbaX9pzioPqgrqkii06SjqTwy8yFKCHwouagFGuQs256QE2snqyh8KEsmuSfyouKpo6ZUpDqgXSkppzmoYiRPJoWnQS1qHmInHiebJ26dkxeLIt2atKC2pvGl1CLsKQOjVyMEqLgmnadbsBYZvaYHJv4m/qAnnvemQaePKK+Qcag8qOemBp7jpneh1agCG2Eh/S1rD7UpriWEJdUhuCpEIFOqcRaTqbOgkCVHnw4MJqiJpA==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     3.33,
+     0.9,
+     1.08
+    ],
+    "luma": 0.0331,
+    "moment": 0.0243,
+    "motion": 5.7056,
+    "noise": 2.593,
+    "quality": 0.6015,
+    "ref_score": 0.6696,
+    "samples": 12,
+    "sharpness": 146.572,
+    "shot_size": "medium",
+    "subject_motion": 1.712,
+    "subject_x": 0.2,
+    "subject_y": 0.434,
+    "version": 2,
+    "warmth": 0.9,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-20105",
+   "last_used": "2026-12-13T12:21:00+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-20105/",
+   "query": "sweat dripping workout close up",
+   "runs": [
+    "49102284969"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2018/12/18/20105-307163873_medium.mp4",
+   "theme": "sportsday",
+   "title": "woman, athlete, fitness, workout, sweat, exercise, sportswear, tank top, portrait, profile, dark background, dramatic lighting, strength, gym, focus, breathing, muscle, blonde, ponytail, close-up, spo",
+   "width": 1280,
+   "window": [
+    4.89,
+    8.0
+   ]
+  },
+  "pxb-20110": {
+   "added": "2026-12-13T12:20:22+00:00",
+   "checked_at": "2026-12-13T12:20:22+00:00",
+   "creator_name": "serrats_ana",
+   "creator_url": "https://pixabay.com/videos/id-20110/",
+   "director": "lana",
+   "dna": {
+    "blockiness": 0.991,
+    "camera_direction": 83.5,
+    "camera_motion": 0.145,
+    "contrast": 0.1549,
+    "edge_in": {
+     "embedding": "C6o0qA0umaz2m9QhLacQmgYpAy28pWAoMKFWGSWoIp/0LGGnExskoAskPaHNo1ucjKJVpnmkyiFKHmIoEqstKPmkvBVpJgcsqyTZJvMgPqSeFMinyCDlCU2n+qXhJa4kfSryIWclgh5WHYwlFatqIkGmVaJcpWQnx6+4nsMgiZ92ICAlB5TKp9aVRZqsrI0ppyVkoYqhpSkeLvUejqhCnV0jm573ILOhMZ6bJT2i3KbnL0CeTSICoHikch2dJEIpiSYSIr4YgB7kI7ojayJHqMYkWyHpp6Cw1SUIoD+kviM/pBYqKpbkIXqY1ykmG7AYmiVwoa8lsh57qFwosiGxm7OidaXOok8ktaI9IOclaSswKN6kuqlym9qj4BWFGREhBSrTpxulmydGoJ4iNySTpBs38J/8ocYXTCCIogqmnB60qdmigyhsovQju6fbnxKrSKqSoB8r4KC6GIYhw6JbHOUiOy2dLqmp1iaon+Cq2qr9HQKhjyTTmc4OrCRGo2cg56PHouKlxh/yolOkL6XJGiQjNjGKJ+6axhvYpJkpnqE/IweaXKWgIEWimCbeKwSomCGwJAMijIg0oJEaS6aQF/yiRKZKJp6gLSY4pBwnnKibrHMn8BMAIKKgF5+HlyYktJ/drscjKahCKbul0hsNMCoRdaQCrhemFZysrN2oyKGdoASkSK6Sn4upoKdPKQUbrpi2HxwlzhzwFOeTRyCapEulxyiooUEiCaXvpO6jbK1yJjkhDx9tIgSoLh7zJwgq2aXkHuYoBqCxJSKjwCAsKQ2koJFzJ12pgamhpoYdG6jkohmlU6wft1OkMpdVpwKk6pLKGYykhhCOqxqlxx2VIF0kgyXpnmccjhaopduRexRpnB2lnJy2oraolifOIMIkbBwqqByh7ijRpIooZyfWp28pLaV/Jr6mHaV/oG2rih0zoHUmwa2/J4Sgm6VZnBGpbqLUoYkoQ6bCqGceIp0GF22rB6TcGx6dCaj1p3aoEjGaoggkth8mHTybdiYpn0EnIqDXKQimbaA+JIIjLiJOpIOXBCtNrZQnfa3QoFinMKVIrA+iXKdOpyyqTag1lCOeHyn2H3MnOKEqnHckVaD/ol0mgaiQKoklNpxPmF+rXamzpEyqPqnqqF2b9abPnMIxlaPpkhwpYqhlJZSdsCOGHwMqzSkvIaWeaCjypI6sqqTWJv2hxioBqTmr4yQhqVCnqSq1KHymaCbelGkabh5hpYonG6aJqbSiRqQ9KC+rxySNi1QpyCOXsAaiRpyWKYGka58epi6ndatAKRcmvqLLmJYlIyUzpc+pqRmhl9gk0y2voFueOCdLJqCbkyIFn+ynLaUZp/Wq2yOYmSAkY6Y+pg==",
+     "lab": [
+      6.12,
+      1.31,
+      1.69
+     ],
+     "luma": 0.06236983835697174
+    },
+    "edge_out": {
+     "embedding": "MKGwrMoppanIICGgmKdtoCoejqD4prOh5aAkJzakYajkKfuocSXyoJYeO6VZHyAbdaj9GJaVHBwtBCgruqiuKRmkiaQBntQjfyl8KbAc8SCeHGemJiQYKBUQ8qRxoGKkWCmPnholqxiOof6nOZgzpOMWW5ZoJsKhZa4Wl82lA6RXkJ8kaCGGEaCkGaOdqiOkbRQdqXELmDAxLwUgbZDtoZYg7CUkEu2loiZtEEQZByWdLsede6BQG2WeHSFXnhwof5/iJEmmEByTI+ger6fLIdAcq6WMqT2v2p7wnagqqSUVpyiZ7xQZqBcmFSNyJdKoHZspEusjnaI3pr6bfZdGHaihwZ09qHUkrqkAJyEo/ydyJLWo3CfaoZkRmijUEM0q2SqwouiooqFXGW8lQhj8oAg3OaNXKdsmliYbom2ouqDFpTKl+iASJRUodSY3KXSo3qd6pGEsThcQpFwnPaBmLFal0CXfMlAZ7iOdKGWpdKb5nUollqvOmHYdfSodItYdEpj9ol0fzKepnCCeP6n/Iempai4qKD4VaynZnJolE6duJ/mSwx9FI/KpNh8RKTumqyPJps4esSItnK0oAhh9IuQkkJ59JBkg454tpEgf+qeOpQkoJZJaoTqj6yDaqOml76ggsK4l2qseJdipT6HCL8Mcvad1r1WpHKKdqhSn2KOjIFGbiKdCKyWpZxkwJ9+UxSFWJ8grrCBQGx+afCP+GZOfP6Whp60iE6LgCq0kM65AJFYm2CZhnX4iARCPLDQdYZtAkSsoIqN5GUqocinYIDOpAiVYJHqbx6peogykraXrKlCpPSkNt96phyPspT+i/aASpPgWghlRpOwPBSFgLCsmiCZlHt8sVR72oosd8KQIpT2R/SHtIAubFSF3IgOoWKF4qFinGCiBJEYjICmWEPYrIKpBIuKpvh6nJqipLp/go48oHK3Rn8io4yToH+4cah26G3qV3CMkpzsmgZ9qoGcgyqAZIJERPaGaoi+oyirPImedjp+/HhYdiioCGz2eSaVAIdioOpvbJPehiB6GkzWdjigMrP2bAa41KnMWCB2UqtwaT6goqCinqaunnqAmNSXKKhYlA6bFovakMyOcp/sklqVjKcsjragAK1aiz4z/qAymTKdVrNEL66FjqVkzPaQDJS0phqlFHPgq9qNKl+4nbiunqwucgyS1mcyoKKSJmLWk0CgEqxmqfxjBocII6yuaJ4ycISXvIiyoPSkHoOOZOSHnmq2mWiAQKv2nzyrjpwgnJyNcr4EeSKILJ8+dwaRGmIik3aWcKWicDakvqJggziI1rSmYnJwxImQoNC1rEvshBSnqJ/QllSayJ0Wr7SFnpgGrzyZWmb0XQaJKJA==",
+     "lab": [
+      5.25,
+      1.23,
+      1.69
+     ],
+     "luma": 0.056213539093732834
+    },
+    "embedding": "eaTjrFQsQ6yeHsKdKqXrF7wkbyj6pG0gL5cLJ1ekgKNOLXqlOyWkndEfaqQrnx8M9Kf6pO2hSCIzFXkqdalgKA+kNhmXIIkmqSaLJkojo6B1mWao5xlhJZGgz6c6IFwYlim7INQiGyBamXIZPKPUoKgXQqSznFMiG6/VnTeQF6a8Fm0mwR3hqa2fopzPrAIcgyMJqPCipi0ZLqQi96NLpT0ocRk0FC2nbiWvk12gcCSvLbufk5t3Ibug0pfTINQmFCAOIYmlPZaEJAUlnpNemTsjP512pnivUBrSn64n3SSopBElQ6EsIf8cbydJHmCgPRihowso15zSpeQfGZ6lmOOhTqOmp6kkZKdTHl4nsijZInCnX41xlBKf1SJmnQ8oaitcp0empaOioFIjDRyQoKc3/hPFJKwmNSQkIcGhLyE0qIWi2iN6IykmO5+gJ5+qbap+oEwq0xzhoCMmaaRYJVqjoCrgME+mJiEIIvyp9agDmhUkc6NtoXwhsChUn+4it6C8pHKhlqLckJeglKUNJcak2TBVJhuj4CFDmRkm36RPJaAaiJQzIWupMyQ0KSio8yRoqJcgviJBmw8ldKP7nJ0lV6TFIc4h/yOKl5YiSKdqqwEo6ZzYChWjJp+fpXukKqi1sP8ldar9JdmnaJ+fLyMbN6bQruWmKpXPrLOnYaIfioGid6tzJjmp/KDFKN0jZSD7IEMqdx4RHdoVABrAibKYUSCfpWwf3proogYhM6zEIvoiGCebFhsimKBcKrwlNJ0PILQnGZwSIjOo6SWWJYumLiYNJmKm+anGpaiesqUtJNuo8CGrt2GmHx1zop2VEpNAIKMTpA3kqNGb7CDmKeshhSSsEG0pCqSvpbwYAaPhovGh6iB5IiyjsCFVF1YXPaLmqMeiBCZ4FhInzycjo98ra6mSJjunGyVeI8eqtQfrog4mOq3TJUmlFaBrnDYakCAeIo0ejpIepq4hVKB0mJepMRZ5Ihifn6YSpL+pwS2HICwX5h5VlyEdTCalFdwY+aI1JBen8KTFJIobDhkAHZOecSgxr/kjUq8dKSmkSJ/4qXKi2KGcqGWnLKmgnLocEiYZKNEnqZ6ho62bNpVppEoecajGKsknSqaCJzWlIaZNp6WoeqkRrKqfc5ypphgzLZ5XGaUmI6g1Epknhh7DnFUotynHqMMcQCXToFaswaSyGGigTSjGqTWr0RWXoyeloyiFJ2WkBibRJ8qgOia1n5Yj9583o5SkJRzTK/6pWiRooFcmxJzIsKuJ5qABJyGiy52UHKajyqh3KXYjWaIwo38l9iFkq+SgMSBNIBcluS2ilLAUxCfHJIMlvyMFH1OqIKMnpGKqriYTolYl/KCclQ==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     4.99,
+     1.05,
+     1.41
+    ],
+    "luma": 0.0538,
+    "moment": 0.0157,
+    "motion": 15.3727,
+    "noise": 1.594,
+    "quality": 0.4316,
+    "ref_score": 0.6816,
+    "samples": 6,
+    "sharpness": 51.5275,
+    "shot_size": "medium",
+    "subject_motion": 3.067,
+    "subject_x": 0.486,
+    "subject_y": 0.457,
+    "version": 2,
+    "warmth": 1.2,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-20110",
+   "last_used": "2026-12-13T12:20:22+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-20110/",
+   "query": "mma training",
+   "runs": [
+    "49102284969"
+   ],
+   "seconds": 6.51,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2018/12/18/20110-307163909_medium.mp4",
+   "theme": "sportsday",
+   "title": "woman, fighter, mixed martial arts, combat sport, cage, chain-link fence, martial arts, athlete, sport, training, fitness, arm, black clothing, arena, close-up, action, strength, competition, fight, m",
+   "width": 1280,
+   "window": [
+    0.0,
+    6.51
+   ]
+  },
+  "pxb-394790": {
+   "added": "2026-12-13T12:20:29+00:00",
+   "checked_at": "2026-12-13T12:20:29+00:00",
+   "creator_name": "jullianworkout",
+   "creator_url": "https://pixabay.com/videos/id-394790/",
+   "director": "lana",
+   "dna": {
+    "blockiness": 1.023,
+    "camera_direction": -26.0,
+    "camera_motion": 0.201,
+    "contrast": 0.3867,
+    "edge_in": {
+     "embedding": "SqburPItiyFGrDmqfiCUKRcrS6PxrSordCZ4IbCjmKFApgyb6aQ+KXKklCyhF6ekj6V5r5YfeByUoDkpCZkvLnaiUiwRIHmkHanGoeEmSiU3q0Sm/54HHY8kQZ25HvgpPSu5IF8obChcpb6g4qywKoCkBissJVMqUbC8pOcjsaUTpfkenycVoKElM6YHrKYsFAszJ2An6yv1MLIqvKz9psWkViS0ow8mFCzTH4OjI6p5nUmtbiBiqUWqjaxXoj+rY6gNqiuo2BrhI0kWHyGFnEIooaUhJJisYZyzHFYeyawZqcElEKNqp/GgDpxMqSGn3qQpp/AnDSqEo/8kNoZ6HtsnOCuKIYwcvKTTGusjIa4jmtOioiIrJHGhfiBFqCOpHiACJqOr1igTHVmjT6dfoAY1T6ZZqd0kBZCkJ7GmsCW6nfMgNyZvJYcbw6P8mDolU6Thp7ec6Ck9kaWhYKgWLPWiKSmqLhgbgScPlrOaACenJgoktyNunQSbyJ9cH2StPKesJFqiNSeZqVyXZag/HXIoSKVSI7kokKDIoimeTqP1I64eHqFcqMuoCywTLCogtpEPoE+mmCywJRUkhClvqcAoD6I7JWAccqkIKmUsWyJHGE+pzKL9pyel0yWIJdGmz6tCrbQu/yTbDEuhxaCgLLwgJysIrPAdGJwHrDMrSCDjpBercq3jJtUhJKk/KxqoeR7kJWMldaE0ntqlq62UI1ohYSQVpvcmh5+aKFsofCTzIbOoviWoJ8+mtajXopIgfxZeHrIcZqdwoxWoC5kgleCqlqnJKfSjTqXbnCKaf6dLGn2okqMBtSwpIiiBngybXafGp/Cf96SPJVIeM5/JIgOYeid3rIaqEzApJKyqhCmUqzkjxiOUrCyk3CI9H3Mo1COJJkeokSiIJiOgnyIHJK8sJK6NLEgskS0YLK6r6R1ArIKhY66/JLYk1Z/DGdsOOJU+oF8eEyM1q0KmgiPyoxqnYCyHJMWSoBxvoSis3Cp3oPAlISEmIFopbCdEqKGpISPhLisXYipIoi8Y1igGqE8k1SoLrVooPqnfJ0od9KGHLJYVUiR8IlIi9KYgJuIiRCNJHpecHae2qmmhkByjodKhHKlmKtep6Z/IEymxwqjPLc8aV6uKqmuh6CQlpros1CQOq9wmZ6s7pc8q8CuIKcEo5B9BKyWnXKxvJTCmLaSaoSocIy6HHG2lhSb1mXos4yTsKcYZfCX8GBSofaGPIxaklqJsI3ii05fcKceg+p4aqIwl9x4Yr5InTaTepAao2xfgp5WhSB+mLdAfGKoerJylfyrJLfyoKR3ppzMg/TAeIeEqVSPNJzmh55edJJivQauzm+YlmimVILmVRalZGA==",
+     "lab": [
+      21.99,
+      15.88,
+      21.67
+     ],
+     "luma": 0.20581850409507751
+    },
+    "edge_out": {
+     "embedding": "dSYOsbosTCdMq++tIKjAJ0Yp0SV0pxolQSbgo+Chg6Kxq6qk9J5bKHmkCSr/HueqOKZerROotxxWoBolNJuBLyukHC4PIUamwJiAphAq1KTllEuoKaYOG9ka7RlpGQMoqSRSJHwpOyu8qP+l3ahoLCOouifyKS0o+q0CHDIkMqifmpUmLxvRpQssEKWDqlUqiSRJpsUl8S5iMLwpzKtoJbcmg6DRo3IhzisPI0GqsKO7nVyukKAiqD6ns6pRJ/yo4ammpp2p/6AFDV0nKBqSn2cl25sHKP6u9aSEJXctFKrnpf8YWCgZrDSmmSMuqS8YkKgEqH8i3im2qUsbdJ1bCpuoOiqaJQIl8ajTpnygj6ifIDamg6gcJS2idCIonyugTaajoUmpqCaJJeyVK6K3HXw0IKiRrN8oRJ9WKNMiyCA6oUKj+5woI54iiJaZLE2qxqBwHk+evClXKQsmG6EmJ6QhBSjQMoymaSljG8uaxCQbJ1cVexfYIfAcKiT1JOSuRqfKJ4Ub2yk3qe8hIad/Ha0SmxVMHPojN5FuIXMnMqiKoB8lVyiinT2qeir7LCkkdiXYq7ymFy0aKcgdairxq+kbyKo4oHIkYajCJp4qhqhLp8Kg0KElpUYg2iSEHOaoNazQqh8uxiKEJwQS2I70LU8qUCtnqn8iSpiCqhEpFijyoRylsqdQJpUd6qXELXangaRKHmqE/icIqHWoPK2IIoannCiwoSIdZiPBKQEmiabPn+Cp1igPKialrKaBqFEk8SVPI3Sm+6a4n6SrKiR8qV+pLKk1J+4jZyzwJRegGaUQKZOe9x98tBcmrCNhplEgDKippxikU6jKJO0eLChWKGWijB1TrM6tNzCXpzumEiYzq+ip4yccqmKRQiRJFE2fJSQgKNanbSYmJO2fCClYJCIs0qzcK5IpOS0MLZCoXCB0rHuo266FJMWqMqd8JhEprySeqCwlkiS3qXmgbSobphSmcyyqKDcd0iYcoIGsfSs9phOFKyXSHV4pBCHhpv+imac2Ls4iiCORp38guCafpgSedyx+rZYoYqlbpIMl0KQUKD+WBSjoIxIirCMQKOkrvhX0Gtkl+x7mqSIqKSV3oJiTkZ88KsGoHKh0DQewP6arKAkkSJrFrCWZ5B/hoHUqbB3KojEo3qzxoiEuaitpHAEprAxeKQumHayVqEOrxx3lI7amdS3jHPGlC6NeIMgs2B4FKg+YxCwhHQamqSJ4Htgk16f9okKnIKpOIbQbvacBnXcop6ETruUpEiFdHb2pjqgUm8CohyurLeUlX6ujqhWdqSUsqlkcTKzTorsnVjBDJbAnMgEUJJYlWyf5loqtjqsEJNAjTipGpDOkR6abmA==",
+     "lab": [
+      21.86,
+      15.27,
+      21.19
+     ],
+     "luma": 0.20575746893882751
+    },
+    "embedding": "s6ODsWks/JieqyOsX5x3KuMqlRyArIAoUiJ4np2i8BgfqBuiCSJrKFylqimxj+qnxZlorlikaSEMnRoncZ49L3iiCS0Vg4GjI6R2qJcn6iJlp6OohCEXH/oimhqeIlspQykZJSQoHSpgpxCgSqssLPunqyWDKLYoXq/goAAnKaPNpKIWgiOOpP0po6Y+rIYsQiETHQclOS3UMNgoU6zUoZYfRSMjn7EiiCuMGoSoiKh1odKtNiJMqGSoL6zXIaGoKKrkqMqoWp5KJEcoOiNMmO0pDKCQJgCu4aAYIJQpw6uFqdgaNhcfql+k+hKBqQgfqaaJo74mrSn0pDMlTCDDEAIbJiqWkSskoaGon7+atqzAiFumVJs1IDegBSQmpG2i95VpBWyqCSlWIUMUSKh7mvo0m6VUqkIleCEAKdKhzSMgoyWgBh/fJoUcgCLBIEKmKab0pBkaAilUIe8gKaWSKjiU+SpdMbilZygWmf6doyaUJFSZUybpnO6IYRo8JHmuKqnxIomlISeuqUYLuKc5I00gb6SJJLYnoZp4noUjMqSzG1skUyE1qLGpSSzkK2Uf9xzhqF+m9S2CJ08f/ik3qb0k1qcHH40kxqTVJDEtpB6Gp9CmTabHpVOdCCZrJTynsa3UrVgucCJ8I1Wgrp4rLVgl3iwjqqoi6BA9rOApYCQvowGpzKwEKBIjYqd3LW+oM6AEKFcgPRsApf6mGa/RIgicICq+orQiIyL/JBcmfSRFIqSoaCI/Kp+gGqjFoywm0x4BlmudQqXipt6pHRlHpYKqLKa6KHOg/5tbl2OXfqfqI9Wn1Cj4tO8mJCNpk6AgSam/psSkC6n6IbIkzSFkJw6izSS8q3KtlC8XpAOpOSXpqjimYyTdqj2dqSI8FKoYCyKzJRun6iZJKJ+ljCYcJBAs+60FLQ0p1S1wLCKqTCR/rGGmwLDYJviPLqJsI0AoowdFqL4k4iQgqkekXycFnYCrpiwEKceQPyYaoCOrYivQmvYh/yESIhAqxCJJpnqoNqI7LoQgEyj8oF0iiCVjqTYjtyyOq7IoEapkIRIk3p+aKkENFiW9nNgcFaKWJ68ftB3QHwIgPJ7CqyckmCM6oKCel6TGKQynb6b2pRCwlKhzKzkkcaiwq7ej3Bfro0QtHCQgqKUkqqyspS4saCrXJeEojh9kKKeoVazJmsym4qH9ISqcIy0fHT+jASYuHdcruCH9KCagwittkt+kd589JCYWGKJNH4Gk66QKKS2llJ+HpUglYKBtr70om6XnHjKpd6TZoW6n/iUsLd8l16qiqgygmiUbo36pmKogoeAnAzHnJoYpUSXqJXEYf5nbI9evZ6tiIGYh4Sndn1ag5Ki0Ig==",
+    "hdr": false,
+    "height": 2560,
+    "lab": [
+     21.81,
+     15.45,
+     21.31
+    ],
+    "luma": 0.2048,
+    "moment": 0.0494,
+    "motion": 8.2777,
+    "noise": 7.012,
+    "quality": 0.5208,
+    "ref_score": 0.4755,
+    "samples": 18,
+    "sharpness": 943.4521,
+    "shot_size": "medium",
+    "subject_motion": 1.214,
+    "subject_x": 0.54,
+    "subject_y": 0.433,
+    "version": 2,
+    "warmth": 18.22,
+    "width": 1440
+   },
+   "height": 2560,
+   "id": "pxb-394790",
+   "last_used": "2026-12-13T12:20:29+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-394790/",
+   "query": "calisthenics",
+   "runs": [
+    "49102284969"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2026/12/10/394790_medium.mp4",
+   "theme": "sportsday",
+   "title": "gym, man, weighted-dip, dip-station, parallel-bar, weight-vest, strength-training, calisthenics, workout, fitness, muscle, triceps, chest, upper-body, athlete, exercise, indoor, gym-lighting, cinemati",
+   "width": 1440,
+   "window": [
+    0.01,
+    8.0
+   ]
+  },
+  "pxb-8291": {
+   "added": "2026-12-13T12:21:06+00:00",
+   "checked_at": "2026-12-13T12:21:06+00:00",
+   "creator_name": "evagd02",
+   "creator_url": "https://pixabay.com/videos/id-8291/",
+   "director": "lana",
+   "dna": {
+    "blockiness": 0.949,
+    "camera_direction": -11.8,
+    "camera_motion": 0.134,
+    "contrast": 0.2623,
+    "edge_in": {
+     "embedding": "Yh8fsu0u9Kcro5ar9qUbJscolqGPnvWhWqQNm9eiK6acIgeoBiZjJRkYO6pmoR6SAai3qRen3R0jH7ElZZ4xLCun2C3yI2InNSPKqKglpKJAqHWqQhsRKReklKhPHc8iAyk0JCsqTywRF0So9KcKKJSkvSVWoEUoNbAGoQahGKfhnZqelyJ2pmcr0aARrMAlWSroIoYhhS67L4GiK6umkrEhByg8Ju8f2yhFKq+iV6ECIhCsEKYhq1+e9pzJKMGiz6W/J1+Y0SWVFHGgzp3soCEbiCcELcysDCF/IJogeaVGqYagVRQipiyemyiwjy0uRqjcpWsYbiZApqYp3Z4kiSehTaBZnKAkQqccJ6GgXyYTJjusXqigJdykMKK3pKclxCdUpUCmmadVo96Z8KOxHQM2up2gqe8mJ5wmKBAosCC/pQqlYZjBpScowaYxJoeqRaLApo4kaaVhKeAlzKcPI5Akcim5MVYVtSTMpkOgQ5l6lTMe5yySoZScYaDgooSlFCBunfUnAScEqL2iDaANBV6u7S2RKEMkuxWVqGEoN6j1JfwglZ0EGo+oJyYDK00jBiDsqb2iliz1HcehBo2srU0eeqMpJXIoUaBepvUjm6hYqiWnRyWoJzyqzR/QlHSkMal/rxMrLJZgHHYmu6GmKaaf7B7nrBypQaMRrGitr6iMH8Gj1oP0E/ck9iENKvicSqfGJ/kcxyclosuhSKwvpr2VuioljoGRhyMypsuhdSxBJw8oZKHJKA+mDiQRnNieqykIp4koqKMjJOWk5xi/I1ioaaqCJegjtq18pCwlyandnQqhA6sHtuEhTyF4oYclKah6IGum06D7HlOkNicXKnUoEaVRqWyrkC5loqEqIiH+peKomJmApwaqziPeojkqnJ5lKWCncyl2pvYijR4SJ2ksf6rTKqogqC1xMHwfyyb3pksicK3JJpmfxqZDJIMkbiWxJs+foKEvG1mhjCYfqcOsIirIKfOasihApS2k+y0so/aneCmvGNifVJ6MHOulbqW8KmynHSNyEogWWKnKqRKllClkqrUmcq9moBafmCE+IRYkUhp1KR2hx6nIpB0nVKVYIWkow5ufJ9iizCXzI98kSqLKKVGqraP8pw+qXKREnDshBZp1qJGjl5MIIr4wZyCuotQoEaggqZQs+ScXo9aJRSQWoJiZfyHoqAGqIqk8He6hcy06pASoqSK5IO0SSiNAJwil8ysEKl8oUijPJk4lNCNLpwyqvqQmKp2rnKYtozQkahkwrRQmX6RZIBEfxCKJqXcR1SR9KwEh+KmWrOQoqyX2riGhH6HQKAYoVy2bJG6diypQKIogQRKEJWeBQ6gYKyypLSUal1qdxqHhHQ==",
+     "lab": [
+      14.28,
+      5.79,
+      -2.11
+     ],
+     "luma": 0.14148537814617157
+    },
+    "edge_out": {
+     "embedding": "5x74sKwtm6gSosQkfqi+KWUopaSIkGgnKKT0oaIkO6VgKZ8ibil1ltuhaSY3JimkUhI9p5UmPyShnBYqWCTWKfOpXymFpMclSST2nEYgDKlCoUKk4BVzJwmjwKo6IqckyyloIhYpQCZcnK6oiqtIKa2ibClgrJgrvanhqCMcbqJ3pBogpSBJrs6gpaUxrB8cKyXyK64eCC7uLXGgtKiBqewWWSr+ITMfaCYEJ/EfbiR+KtImkKW4jO6qDSRHJ10gPh1aJkOjRh1fKkCd6qdGn/UmViAZLV2hDijZoh8e1R3nI92eSJ11KXAgDR0ZJfYQspzjqewlmChFo34o0hRsJOKjd6jVIdolOqGbJNygWSnqKP6e7yRnHtCm4qavqN8ijyX4JHqkbqaCnDol2pxsIrM2PyYyIywnRyEWnAIigSV9pTieZai4pnGhzqzAKG6paKSfGC0W6KZzoTcnMqhSK/OeFyjHKWomSqifqbWlP6S7JwukdCnCp8GlsoZCoNGm4aeSpIukyihHpPKk/SAKHoiqTiujLDyhvaCHqOUmQyhvJv6RoR6/J7qgcZhzhoWkhCYurEMmGCo0Iv2f8Si2pEQmSKVcI04oaaVkHkWe4qDYqC0ZjybHJgipzCP3EsWonqm3sA0tiJ3QKeEkPp18LvOpuaeyr/ChcRoxrI2rA5Y/J3SW96SVKK8igh1LJ8kiIamUJNSa/yb4JW+a66cbKB0nsp58qNmdPJ/OJK4f8gRQpJoiu6EFlNyW0Z55JAQeBShaIyUi2yS6LCyjc58MJOCnxJ3po0el+p1Wq0AmUqZ7qQulkB21tssoSiYjoPYgdqXsJpuS1hu1lPCbNifZKMoqECE2qM0kfjE1pW8QCKV+Ikekfah9JlGnoyhfHsUgtqXVIsQhvyZEHv0d3SahJOEsOKmeHhsqSi1PMNCohCbTnJkdPq4lJv4ij6W1IL2iKiQlKMCpV6fLppsiViSZqbqtIilfKWcoNpyYJbaoFSnKqpGfcSGkqOYqSii8JaOqICCAHSCg3yWFIX8hm6LapmQlzid9qoGeXqzXIxEjyB+QJbmihSjXLPOpnxw6Gw0qv6PuKmcogyR1nG6gHprPpH0nXKlSKXimSKaKIWmpqKeSKtyoEBmfrHsizKFtmuwx96AGIdajUKwtoJ0e+KCzok8d4ivOpO4fnyidoNKmGSB5qDucQiwEIIWoZhkspMEoBCguJcClpihHLBUm/Sj9Kc8oYhnlJESodKXyJ2GnFJnfGEojfKGdrFejHagoH8ghBSmioYsgJyXiLE+l2aRqpEYi1iZAL48mkCrKDCEpViqGqJaYJyrTKLodKqemIumrtq3pIournZijEPMmfqYzmg==",
+     "lab": [
+      14.41,
+      4.69,
+      -2.33
+     ],
+     "luma": 0.14446811378002167
+    },
+    "embedding": "1B3XsR4vUKjspd+qmaUOJLMp/Z3fpYue7qTxHkegC6TcpVGlbiipIlyg1KmbH/cYgqjfqTmmsCHJHkgptqHPKuyoqC5yI8om2SAbqRwkbKGVogasKCOKJ6+nxKfIH1omxirNJGIqmix/nIuohqZTJ/6hziGnGFMp56+lpqOieqSnHrujJiKop28ofqGGqwgngyqvJ78imi86MOmk2qq3n/Ihdil+JuAczyjHJ/ynH6M2Jmqse6QyqrSTIqL0KOyjGaPkJ14gmSbLj8yagKKontmYDyZrLfWskij/JHIhbaQrqkYgmRd3qH2lbClWH7cup6Z/oLcDjRipozUoqJJqGWKZ2ZhnoIolNqoMJ8YPQihgJx+seqq8JkWk7aAXpIMf8ik/nlCo7KWHogkaYKfsJMI1zpyiqFwnsaC+KKMjShwgpgShPKEspNMnE6kcKPCoI6TCozglcKSXJ1QjZKbEKHIkJybhMT6lCyQHqDufoJqumfskcSvSoHegSaMSoD2kLiDhmwcn2yYKqcSktaMDoqauDC1oJnUjXiOYpygmPKjnJvoiT5rzHLWqwSTMKsyRPyNAqFioVyxRH7WKk54urVGc7Z6jJh8ps6OxpV0nyqnZq62ldyXMKMKpdCXEjKOniKsOrgcr6JhJIDwhw6IRK/ydx6SSrRWofqWGq+2sKKhKnGemvJkVIvUmsCVALEehM6fKKQofWyjpoa2nKK2cpfOZ8SrOocEgrSeSmxuc0ytIKTAjm5+CKFaliiTKJOEfMSdQpPUmDKdDJbSngpPBI4mnMqrbJwIolqwnpZkjJal2pFmTGavItfchfx9EpKIkiqcwI76mzgDZJB6ksiWGK4cq05+NqRer3i6+ptMo8CADpsyodh3xpCKqSBhzGykqtKBmKFSpZyyZpZEj7yDZJTgsR6yOK2ChIS8SMH+jeCiuqBQeZa2uIm4h26QKJA4mqCLjIkwdUqSomYaluCjTqF6tBixuKhGboSguo7Wg1y0mpSmjPCmhneEeHCDuEkmlG6JKKoep0SI7HX0gWKjoqZqkeSnLqQQiIq+dpvSkQSFmEJkmggwSKMikSKhnpN4mPaYyJhopXIinJRsfiSVFHzYlZqQNKpyqrZxsqKyqgqeWl+MjoCHrqvOhZhqoo2swKyTtoKEny6roqVMsQSdpHCqfqSVwnqGfDyFQqRapsajjpMebYS1IpYSlRiJhJC2CQiT1J92lRCs6Kjcl0SpAJJ8iYCR7qPKosqboKT2qTxlpnf0inCT3qcsnIpzxjz0cBCK2qXYd8yZYK4EgaargrIsoPyZlsCGffSM5KE8lIy3YE2umQShDKLcfdqEPJLWhYKrrKD+pEiTkGwWdTZYlnw==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     14.02,
+     5.47,
+     -2.4
+    ],
+    "luma": 0.1394,
+    "moment": 0.0073,
+    "motion": 7.2938,
+    "noise": 4.133,
+    "quality": 0.5786,
+    "ref_score": 0.5876,
+    "samples": 19,
+    "sharpness": 354.5849,
+    "shot_size": "medium",
+    "subject_motion": 1.226,
+    "subject_x": 0.535,
+    "subject_y": 0.457,
+    "version": 2,
+    "warmth": -3.49,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-8291",
+   "last_used": "2026-12-13T12:21:06+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-8291/",
+   "query": "athlete battle ropes",
+   "runs": [
+    "49102284969"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2017/03/10/8291-208046197_medium.mp4",
+   "theme": "sportsday",
+   "title": "man, exercise, leg raise, core workout, abdominal exercise, fitness, training, wrestling ring, blue mat, sportswear, sneaker, bodyweight exercise, strength, athlete, gym, seated leg raise, sports trai",
+   "width": 1280,
+   "window": [
+    11.41,
+    8.0
+   ]
+  },
+  "wm-80433dbc52ab": {
+   "added": "2026-12-13T12:21:12+00:00",
+   "checked_at": "2026-12-13T12:21:12+00:00",
+   "creator_name": "Health Gauge / Wikimedia Commons (CC BY 2.0)",
+   "creator_url": "https://commons.wikimedia.org/wiki/File:Ronnie_Coleman_FIBO2014.jpg",
+   "director": "lana",
+   "dna": {
+    "blockiness": 0.997,
+    "camera_direction": -15.1,
+    "camera_motion": 0.009,
+    "contrast": 0.5783,
+    "edge_in": {
+     "embedding": "A64fsismjCAiqEOsoqcZpJuofKjLowcp8qZ8rquiS5/xrS8oM6UkpKEoyyyVqcKn7qg8pHSqiZ/ap6iiaSwQqL8hGSqXKoUYOaOyJJkoZKlPJUwmiahXpoYm3qctIBOsNiKcJ5odXqdgonioRK0AmHGleylvov8mrg7KowcpiawaJcGk856nrEIqbY3/qj2lvh3+rcckxaN2KIIq5qi5qAorYaQvGwMrfy2PprUl7ShpLC0ZqifnqgEqEKbBLCgoNKjXJV8kLyyzpFEo1SBhKC4jAiu3p+IsDactJw0qrJO6qhgqL5iKK9ymuytvosIovyGUpgOoMCIGIJci0JolJoAmQCt7KbicXqrDJcCdGigvpliruatbKXushKJlqMInUClcKNmpMCcWKnara6J8JzoxxKuap1ooShgVHLAhM53eHrofjKOVKRKdbZyjGn6hJ6z4qByvJaXcKIIhXiXQoeUfKShrMyKgAqEophaoMKmbKnGgKi7rlSmoyJMepzyuaZ00pv6ki6IonFolBKSoKDAjEyUMKQalaiZyrDoqY6tVrG6jfCF/K0cXUCmKId+oDCjLI5sjBKScKm+py6a0pLImNqhFpxwkGqYYLfqohCsNqnIlYSWkpG4g2CoEKLqli6gfptAnpKhSJCgoqirdKwimgyPrpbao1pb+qluoTSlMLuwftisbJvGlYqkAJkqsmqqJJxIjdKQfLOkmRS9qJ48k8B/jnrwgvyeCopullh54JFCopxydpLOnISLQHs4njKdJod4nYaWHLfCreaimneoYvKqiLmCq463gqmylFx0wLEkjYq41sRqk7BuToQklr5pPHKUlIaTxrHemASMoIHMnGarZpR6lEC40pr6piKGTqGCiJirfm3WjFqSLLsyjpSkDqG2ojiYppCCsqyXCKmUox6uDqd8lCTDuKsKkailMJ8Wmiq0nIWgq/yQ+IG0pZqu2mW6fJKmZq/akJiV6l9KuYxpTK22e+BlvJTGp1xy5pTEoFSOBqFAiip8EpkepJalaMIens6uqJm8layWqpiyq4SWwr1alCLDiKWemUiaJqqAouJtQJtGqVyteJrkowag1I/kq0iKDKnQirCFzKJmcKylEhdalQKWwpm4o+6J1pygqAq05qi0oWyEgqMwckCHhJWEd7aUqo14q5yw1pk+QkR5ZKpyqHi12qdkmWyigqUakqaKpJXag46lpLGamQCS7Kb8etx7eKVAqcSBkFTcplKgGKBCo2yhhHluhb64fJlIicamUrlKrmyTYLAANdaairWCsL6Wlq6yqHZOsosyoZCGCrcqfUC94Ilkh5ymfKK+rm6H6qJKolySQKaqsf5wwqEIlzJhkJCqm+h8vpQ==",
+     "lab": [
+      39.22,
+      9.21,
+      -3.93
+     ],
+     "luma": 0.37172579765319824
+    },
+    "edge_out": {
+     "embedding": "Aq0Isogl0CCSml2m5qfnqTKmX6qdoC0ksag+rUSn4KeorhQnIqHGpYAp7C2EqW8UM6cNpMOqeB2wqDKlbCl4pMcceSzUJWikWamVJl2iRKxyHYEc+KiRpXooVKZ4plmnfxgSInwi9ZClonSoQ6ydIn+nLSx0qGcjdqWkpPEqL6naIJulUJ+jrHgqRiT9qqukiCXeruYkxKUiKZUpuatzpK0sAaHhHA8tMS7Xo8MiyihfJbyCrSDjqnQqzKi2K7ojtqGXKISdJywupEKc/xwpJq+enSysnP8t26NZI8wgV5Y/qZMpl6a6LXmkhiv3IDUr7CbfqPGo852CJj4mSBwdJ8UkVilpKdOatKjIJscm9SXap0istq4WKeWsbJqco/km4ChXKMWoySUsLISn/6QpIGwxR6zFp/gmICWZIGshOaQrIkImqCNUKJak4CTPIUyoNKr4oVKuhqViKt6jICLiqLaZDCnVM38fxaTPpQqnqKmPK7WlpS5ynoam2CeaqQWsRKd4qFempyQ9lBwlJR64oBOfBiDqLDsduh+hqmMqiKUVrDamDyW+KwmpRys5oQqlhClgJIqlIqkSLBypJaespLUoD6m1qBAqNJJxLKUgAykoql4lPJ5TKIwYlC1tKDCc86mSnpQl+6dLnkQm2CWwKrmoeSCLqbakqCX7quqmqig+LJun3yXyJJ2iKqz7JEmsRKjZJSonsp+TLJ8kSS9TKCEbVihrHdAo4ifWpGQgcyE3HniqTCQnligfHBNdI44nfCMVIb0qBql2K12pCqgZHlqlaKvsLIurK60OqRejgBmJLd4kh65mseKhn6VfpvAntKSCIvIqPKlWrAqrMCT/IeEk7KqxqKqqnCqkpuOnKaSEqVSsaSz7pJiZRaTHLgehliDoquCmvSjUqT6tLATGKA4qy6mAob8h4jBBLCOqFSWCJ72kdK3dJAQoWh6OmUAoMqwiojeiXKhjq02cMyPBoUOwvKaZItWdbyXZKTKr2Zqcp0IozSSEqhygsKQ3pwmon6m3L8Cm8agwKrQoSSEygcCplSsbrgYA/qx1J0aoiqD1qtEoCaXdGuqqsisyKs8fyaTMJa8q2x0cKv4nfyS7KQCi+Sl/oG+gI6binlYb1abVpDEqX6zkqeopkhavp1un76Z3JrWisqZMpDgpeizIp0akdxaWJQ6otintqTEnZCiAqx6lBaG1IPekDapiKtinpiKRIdceeJ/2KAEspySHIPEqFaYZKc6rICuzn2OlJK2FKKYf9qoKrFesa6RSLNmgxCNsrZWncJ5Fppirux7UpqSpYxX3J+wg5C1lG68lZiwSJpmshKojqGITPSfzKT6vqyImqsSNjZvhGEAfVx2Mpw==",
+     "lab": [
+      39.28,
+      8.97,
+      -2.85
+     ],
+     "luma": 0.37255993485450745
+    },
+    "embedding": "pa0gskoldiNhoHapF6hXpounDakvlpQoiajirW2iPqSOrbAocKKKoXgpYS3aqTekKqgPoi6rapngp4Oh4yv6oQAfnyqtKEqc26cYI4ok+quUJAMiXalpp1EpAaidmWiqRSFeJYIgJ6MGoX6oPK1LCIKkXCoppQ4kCR5MoyIq7qrXITKnVZ7PrAQpbxx6q2KnCSXorhUnaqQsJYoqZqobqJgsr6SqI4gsPi64ozwnJykKKtYdMSc6q1Qq36SQLOUmZ6YlKEAioyu/pVEibCT0J3yRbSvnpsQs/aUcJzcn3YlfqAgpX6GbLQSoaCobm9kolSBRqQOoDSOpI2UmwpsCJiYlHCuEKBMapqjDJ1sU5CeeqGOqWK1IKa6sGKJ/oywlfSe1KWqrBicaLMWqaaRuJrQxoquYpw8oTyLYIFIhGp8LJC4ltB5hKfak9B6vGpynbKodpCev6qbJKRSbkyM+qMsf+Ch1M0oWFKUhpTSn3KlsK7ylaS6LoBql9CP+qGut8aRMp4umhhyVFrEmg6DvIEMkoSM5LBqcsiYJrEorCqihrBqgxCMzLDKhbykIolmmJyloJZAc6abKKySqMqjPoDAnm6m4qN8lNqTfLESloSp5qAIkziRMI5CbkCw7KLOicqr1pVknhadrI5cnESh7K0GoQCIAqa2nHiJ5q2Go0yheLe+YKiqJJxWkUqvVJFWs5KlJJ6QnMqTyK5UluC/UKBMhNCGnhpAmbCbdpDqi5iAXGECpOpZkosGjdAn6HmQmIZruGiwqnadVLAOrw6jOoY+ccKlaLl6rY60Hqi6lBCGFLNohda6vsWWk4p9Loiwm5KPvGkEpgKjZreKpiyR1IrUjXao/ojuo9yyYqBOqMKRmqCupLisaosCehaJCLr6joyU3q7+m9ifLqJSsmCShKVgqv6qCqAolSDCHLMyooSjqJ2Km0K10JL0o+iEcHyYp+auNoAGgDqlLq2ig8iWunKev1KLWKOaiLyGsJQiqepTLpnAnNCY0qoCisqVypfqoKqklMO2nL6rYJ8omtCIspNWqhSpcrwWhXa+3KE6oQh1Eq7spJpxJI+SrsSv1KA8oZaYpJvYqrhzWKoIm8iQiKTEdZCmOnsai+adsoG4jnaTQpTUq5qwlqkIoLiImphIeIZ6UJqKd7aRrof0pYy1doiqjQhFgKNuoJSzVqPUjeSggq3qnVKARIPihYamyK/yniCU9J2cerJx3Kd0q+yRqID8p1ai4KRKqjyouoDekTq2aKMAW96qhraqrCBwVLVKc8p6rrCqqixtvqZypegT7pC6p8BLipsUMbi4wIFsicSpMJTKsN6ilqUamlSTVKAuuISCgqagf1KFlHK2g4iCHpQ==",
+    "hdr": false,
+    "height": 1440,
+    "lab": [
+     39.24,
+     9.08,
+     -3.45
+    ],
+    "luma": 0.372,
+    "moment": -0.0117,
+    "motion": 10.2288,
+    "noise": 11.314,
+    "quality": 0.3784,
+    "ref_score": 0.3833,
+    "samples": 5,
+    "sharpness": 2605.7325,
+    "shot_size": "medium",
+    "subject_motion": 0.775,
+    "subject_x": 0.544,
+    "subject_y": 0.468,
+    "version": 2,
+    "warmth": -5.27,
+    "width": 1920
+   },
+   "height": 1440,
+   "id": "wm-80433dbc52ab",
+   "keep": true,
+   "last_used": "2026-12-13T12:21:12+00:00",
+   "licence": "CC BY 2.0 (Wikimedia Commons)",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Ronnie_Coleman_FIBO2014.jpg",
+   "query": "Ronnie Coleman",
+   "runs": [
+    "49102284969"
+   ],
+   "seconds": 5.0,
+   "source": "wikimedia",
+   "theme": "sportsday",
+   "title": "Ronnie Coleman FIBO2014.jpg",
+   "width": 1920,
+   "window": [
+    0.0,
+    5.0
+   ]
   }
  }
 }
