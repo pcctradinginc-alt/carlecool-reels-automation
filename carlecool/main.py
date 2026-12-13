@@ -222,19 +222,19 @@ class ReelRun:
     read; `run.keep(locals(), …)` skips names a stage left unbound, exactly as before."""
 
     def __init__(self, **values):
-        self.__dict__.update(values)
+        self._values = dict(values)  # apart from the methods: a stage variable is called "keep"
 
     def __contains__(self, name: str) -> bool:
-        return name in self.__dict__
+        return name in self._values
 
     def take(self, *names: str):
-        values = tuple(self.__dict__[n] for n in names)
+        values = tuple(self._values[n] for n in names)
         return values if len(values) > 1 else values[0]
 
     def keep(self, scope: dict, *names: str) -> None:
         for n in names:
             if n in scope:
-                self.__dict__[n] = scope[n]
+                self._values[n] = scope[n]
 
 
 def process(publish: bool, *, track_id: str | None = None, creative_profile: dict | None = None) -> None:
