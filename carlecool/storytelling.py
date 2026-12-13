@@ -259,12 +259,18 @@ def payoff_index(intervals: list[float], hook_at: float = 0.0, energies: list[fl
     return inside[len(inside) // 2]
 
 
-def hold_payoff(intervals: list[float], index: int | None, hold: float = HOLD_S) -> tuple[list[float], int | None]:
-    """Merge the cuts right after the payoff until it lasts `hold` s (never into the last shot)."""
+def hold_payoff(intervals: list[float], index: int | None, hold: float = HOLD_S,
+                cap: float | None = None) -> tuple[list[float], int | None]:
+    """Merge the cuts right after the payoff until it lasts `hold` s (never into the last shot).
+
+    `cap` (the director's maximum shot length): a merge that would exceed it does not happen
+    (real-pool run 13 Dec: Woodkid 3.5 s + 3.5 s became a 7 s shot against a 5 s maximum)."""
     if index is None:
         return list(intervals), None
     out = list(intervals)
     while out[index] < hold - 1e-6 and index + 1 < len(out) - 1:
+        if cap is not None and out[index] + out[index + 1] > cap + 1e-6:
+            break
         out[index:index + 2] = [round(out[index] + out[index + 1], 4)]
     return out, index
 

@@ -211,3 +211,10 @@ def test_the_archive_minimum_shapes_the_pool_and_survives_the_look_alike_cut():
     assert direction.is_archive(SimpleNamespace(source="owned", archival=True))
     assert direction.is_archive(SimpleNamespace(source="prelinger"))
     assert not direction.is_archive(SimpleNamespace(source="pixabay"))
+
+
+def test_the_payoff_hold_never_exceeds_the_directors_maximum():
+    out, i = storytelling.hold_payoff([2.0, 3.5, 3.5, 3.0, 2.0], 1, hold=5.0, cap=5.0)
+    assert max(out[1:-1]) <= 5.0 and out[i] == 3.5
+    out, i = storytelling.hold_payoff([2.0, 2.0, 2.5, 3.0, 2.0], 1, hold=4.5, cap=5.0)
+    assert out[i] == 4.5

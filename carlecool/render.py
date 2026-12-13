@@ -406,7 +406,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             hold = min(hold, float(cut_rules["max"]))
         if action_mode():
             hold = min(hold, 1.2)  # owner, 11 Dec: the payoff on the peak must not swallow the fast cuts
-        intervals, payoff_slot = storytelling.hold_payoff(intervals, payoff_slot, hold)
+        intervals, payoff_slot = storytelling.hold_payoff(intervals, payoff_slot, hold,
+                                                          cap=float(cut_rules["max"]) if cut_rules else None)
     motion: list[float] | None = None
     from .critic import reference_fit
     fit = reference_fit(dna or [], base)
