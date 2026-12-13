@@ -5133,6 +5133,32 @@
       "hook_line": "no phones, just the coast",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T06:00:13+00:00",
+      "kind": "daily",
+      "run_id": 49067600159,
+      "track_id": "2437525041",
+      "video_ids": [
+        "pxb-271382",
+        "pxb-34604",
+        "pxb-216020",
+        "pxb-394762",
+        "pxb-75919",
+        "wm-af44617d60c1",
+        "wm-53dec4b1c550",
+        "pxb-48071",
+        "pxb-72562"
+      ],
+      "sha256": "50ff8767f78fd44470827a61cb6f57dbc9164e02507cc044a2b8b9c3909bd19b",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "trend",
+      "trend_id": "nostalgic-memory-edit",
+      "hook_strategy": "unusual",
+      "hook_line": "we didn't know it was the best part",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
