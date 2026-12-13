@@ -5250,6 +5250,98 @@
    "hook_strategy": "music",
    "scenes": 9,
    "length_s": 18.95
+  },
+  {
+   "issue": 369,
+   "decision": "published",
+   "video_ids": [
+    "pxb-20110",
+    "pxb-254196",
+    "sport-24-03",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_786782",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195925",
+    "pxb-20103",
+    "pt-5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e",
+    "pxb-20105",
+    "pxb-65653",
+    "ov-fd88b838-70c3-437b-a8a2-76c9ee848eab",
+    "pxb-8291",
+    "wm-80433dbc52ab"
+   ],
+   "run_id": 49139039067,
+   "production": {
+    "accepted": 12,
+    "catalogued": 1045,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 798,
+     "eligible": 21,
+     "reserve_locked": 0,
+     "selected": 5,
+     "with_file": 156
+    },
+    "library_rendered": 5,
+    "on_theme": 36,
+    "reachable": 173,
+    "rendered": 12,
+    "screen_time": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_786782": 0.5,
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195925": 1.0,
+     "ov-fd88b838-70c3-437b-a8a2-76c9ee848eab": 0.46,
+     "pt-5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e": 2.92,
+     "pxb-20103": 1.92,
+     "pxb-20105": 3.92,
+     "pxb-20110": 3.42,
+     "pxb-254196": 1.0,
+     "pxb-65653": 2.92,
+     "pxb-8291": 1.96,
+     "sport-24-03": 2.92,
+     "wm-80433dbc52ab": 0.5
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 15
+    }
+   },
+   "motifs": [
+    "athlete battle ropes",
+    "athletics",
+    "basketball",
+    "gym at night empty",
+    "gym training sweat",
+    "mma training",
+    "ronnie coleman",
+    "sweat dripping workout close up",
+    "turnen"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-20110",
+   "pipeline": "cinematic",
+   "critic": 0.894,
+   "coherence": 0.4853,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.4853,
+    "distinct": 0.6667,
+    "fresh": 0.7273,
+    "moment": 0.4637,
+    "opening": 0.4239,
+    "quality": 0.4564,
+    "reference": 0.8437,
+    "seconds": 23.42,
+    "total": 0.4599,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 6,
+   "hook_strategy": "music",
+   "scenes": 18,
+   "length_s": 23.41
   }
  ]
 }
