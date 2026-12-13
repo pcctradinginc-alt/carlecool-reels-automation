@@ -9,11 +9,19 @@ Die tägliche Freigabe-Mail zeigt vier Links:
 1. **Nur TikTok** → bestätigte Aktion \`/publish tiktok\`
 2. **Nur Instagram** → bestätigte Aktion \`/publish instagram\`
 3. **TikTok & Instagram** → bestätigte Aktion \`/publish both\`
-4. **Nicht veröffentlichen – Entwurf löschen** → \`/reject\`
+4. **Ablehnen und Gründe auswählen** → \`/reject\`
 
-Ein Link öffnet lediglich eine Bestätigungsseite. Du markierst dort die bewusste Zustimmung und klickst **Jetzt Veröffentlichung freigeben** bzw. **Entwurf verwerfen**. Es ist kein GitHub-Kommentar erforderlich.
+Ein Link öffnet lediglich eine Bestätigungsseite. Du markierst dort die bewusste Zustimmung und klickst **Jetzt Veröffentlichung freigeben** bzw. **Ablehnen und Feedback senden**. Es ist kein GitHub-Kommentar erforderlich.
 
 **Wichtig zum Löschen:** Das Verwerfen schließt die ausstehende GitHub-Freigabe und verhindert die Veröffentlichung. Es löscht **nicht** die private E-Mail und ihren MP4-Anhang aus deinem Gmail-Posteingang bzw. Gesendet-Ordner. Diese Kopien kannst du in Gmail selbst löschen; Cloudflare speichert das Video nicht.
+
+## Mehrere Gründe direkt melden
+
+Nach dem Merge den bestehenden Worker aus dem Verzeichnis `approval-worker` mit `npx wrangler deploy` aktualisieren. Die D1-Tabelle, Secrets und der signierte Link `discard` bleiben gültig. Ohne aktualisierten Worker erscheint nur die alte Bestätigung. Bei fehlender Direktlink-Konfiguration bleibt die GitHub-Ansicht verfügbar.
+
+Auf der Bestätigungsseite mehrere Gründe ankreuzen und einmal absenden. Das öffnet keine GitHub-Seite. Der Worker übermittelt z. B. `/reject sync coherence theme` als einen Kommentar im Review-Issue. Die Gründe sind dort und in `data/owner-verdicts.json` sichtbar. Die Seite bestätigt die Übermittlung. Erst der erfolgreiche Workflow bestätigt die Speicherung und schließt das Issue.
+
+Pro Bildwelt zählen die letzten acht Ablehnungen. Pro Signal wirken höchstens drei davon auf die Schnittplanung. Synchronisation verschiebt nahe Schnitte zum Beat, Tempo verändert die Länge der Einstellungen. Die übrigen Gründe beeinflussen die Bewertung der drei Schnittvarianten. Nur explizite Kritik an Bildmaterial oder Themenbezug wertet bei einer begründeten Ablehnung die verwendeten Clips ab. Eine Ablehnung ohne Gründe behält die bisherige Wertung.
 
 ## Cloudflare Workers Free + D1 einmalig einrichten
 
@@ -33,7 +41,7 @@ Ein Link öffnet lediglich eine Bestätigungsseite. Du markierst dort die bewuss
     - **Repository secret** \`APPROVAL_LINK_SECRET\` = derselbe zufällige Schlüssel aus Schritt 7.
     - **Repository variable** \`APPROVAL_BASE_URL\` = echte HTTPS-Worker-URL **ohne abschließenden Schrägstrich**.
 12. Nächsten täglichen Review-Mail-Lauf starten. Die vier unterschiedlichen Links werden dann automatisch mit maximal 48 Stunden Gültigkeit erzeugt. Sie sind an das Freigabe-Issue, die GitHub-Run-ID und den SHA-256-Hash des Videos gebunden. Keine Links oder Geheimnisse in Screenshots oder öffentlich teilen.
-13. **Zuerst den „Nicht veröffentlichen – Entwurf löschen“-Link an einem Testentwurf prüfen.** Nur die Bestätigungsseite öffnen, nichts sollte passieren; beim expliziten zweiten Klick muss das entsprechende GitHub-Issue geschlossen werden und es darf kein TikTok-/Instagram-Post entstehen. Danach separate Veröffentlichungstests auf einem neuen Entwurf durchführen.
+13. **Zuerst den „Ablehnen und Gründe auswählen“-Link an einem Testentwurf prüfen.** Nur die Bestätigungsseite öffnen, nichts sollte passieren; beim expliziten zweiten Klick muss das entsprechende GitHub-Issue geschlossen werden und es darf kein TikTok-/Instagram-Post entstehen. Danach separate Veröffentlichungstests auf einem neuen Entwurf durchführen.
 
 ## Sicherheit
 

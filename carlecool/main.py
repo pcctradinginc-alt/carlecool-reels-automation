@@ -736,22 +736,27 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
                                 run_key=edition, max_clips=3 if thin else (2 if sporty else 1))
+    people_queries = []
     # owner, 11 Dec: 90s sports legends — only freely licensed Commons videos (licence check
     # unchanged); the strict archive scene check still applies.
     if (_people_gate.PEOPLE_ALL or themes.focus()) and theme and not classic_pipeline():
         from .wikimedia import fetch_theme
-        legend = themes.legend_words(edition, 3)
-        print("Sports legends searched on Wikimedia Commons:", legend)
-        archival += fetch_theme(legend, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
-                                output_dir / "wikimedia_legends", night=style_variant == "night",
-                                run_key=edition, max_clips=2, people=True)
+        legend = themes.footage_legends(selected + archival, edition)
+        people_queries = legend
+        if legend:
+            print("Sports legends searched on Wikimedia Commons:", legend)
+            archival += fetch_theme(legend, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
+                                    output_dir / "wikimedia_legends", night=style_variant == "night",
+                                    run_key=edition, max_clips=2, people=True)
         if themes.focus():  # owner, 11 Dec: films about the focus people in all Internet Archive collections
             from .archives import fetch_archival
             archival += fetch_archival("people", set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                        output_dir / "ia_people", run_key=edition, max_clips=2, attempts=6,
                                        titles=legend)
-    if not _people_gate.PEOPLE_ALL and theme and not classic_pipeline():
-        icons = themes.icon_words(theme, edition, 2)
+    if (not _people_gate.PEOPLE_ALL and not themes.focus() and theme and not classic_pipeline()
+            and not (treatment_plan or {}).get("reunion") and not os.getenv("CARLECOOL_DVIDS_ONLY")):
+        icons = themes.icon_words(theme, edition, 4)
+        people_queries = icons
         if icons:  # owner, 11 Dec: style icons of the theme, free Commons licences only
             from .wikimedia import fetch_theme
             print("Style icons searched on Wikimedia Commons:", icons)
@@ -1139,6 +1144,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 funnel.note(selected[i], "scene_failed")
             if len(paths) - len(left_out) < 5:
                 raise QualityTooLow("Too few clips fit the selected Lana scene")
+        if _people_gate.PEOPLE_ALL:
+            # Cached named portraits share a shelf with other sports. Keep the current discipline.
+            wanted = {themes.legend_sport(name) for name in people_queries}
+            for i, video in enumerate(selected):
+                group = themes.legend_sport(video.query or "")
+                if group and (group not in wanted or (themes.focus() and video.query not in people_queries)):
+                    left_out.add(i)
         if sporty:
             sport_session, session_pool = sport_edit.choose_session(
                 selected, shot_dna, left_out, required=required_session)
@@ -1182,6 +1194,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     story_cfg = storytelling.config({
         "storytelling": dict(director_config.get("storytelling", {}), **scene.get("storytelling", {}))
     })
+    if not classic_pipeline():
+        from .verdicts import feedback
+        from .wikimedia import _name_in
+        story_cfg["feedback"] = feedback(theme)
+        story_cfg["people"] = [i for name in people_queries for i, v in enumerate(selected)
+                               if i not in left_out and v.query == name and _name_in(v.title or "", name)]
     if goodvibes:
         # owner, 11 Dec: melancholic start, warm and light on the climax (former LANA GOODVIBES)
         turn = tuple(director_config["goodvibes_turn"].get("payoff_prompts") or ())

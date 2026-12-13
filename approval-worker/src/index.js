@@ -2,10 +2,29 @@
 // GET: presentation only. POST: owner authorisation via GitHub token, D1 atomic reservation.
 const commands = {instagram:"/publish instagram",tiktok:"/publish tiktok",both:"/publish both",discard:"/reject","discard-sync":"/reject sync","discard-footage":"/reject footage"};
 const names = {instagram:"Nur Instagram",tiktok:"Nur TikTok",both:"TikTok & Instagram",discard:"Schlechter als das letzte Video – nicht veröffentlichen","discard-sync":"Schlechter: Bild und Ton passen nicht gut","discard-footage":"Schlechter: Bildmaterial / Thema der Bilder teilweise nicht gut"};
+const reasons = {
+  sync: "Musik und Bild sind nicht synchron",
+  coherence: "Die Bilder wirken zusammen unstimmig",
+  theme: "Bilder passen nicht zum Thema",
+  footage: "Bildqualität oder Ausschnitt zu schwach",
+  opening: "Der Einstieg fesselt mich nicht",
+  emotion: "Emotion oder Höhepunkt fehlt",
+  repetition: "Zu viele ähnliche oder bekannte Bilder",
+  reference: "Zu weit vom Beispielvideo entfernt",
+  fast: "Schnitt zu schnell",
+  slow: "Schnitt zu langsam"
+};
+function rejectionForm(choice) {
+  const rows=Object.entries(reasons).map(([code,label]) =>
+    "<label style='display:block;padding:10px 0'><input type='checkbox' name='reason' value='"+code+"'"+
+    (choice==="discard-"+code?" checked":"")+"> "+esc(label)+"</label>").join("");
+  return "<fieldset style='margin:16px 0;border:1px solid #ccc;border-radius:12px'>"+
+    "<legend>Warum ablehnen? Mehrfachauswahl möglich</legend>"+rows+"</fieldset>";
+}
 const route = /^\/review\/([1-9]\d*)\/([1-9]\d*)\/([0-9a-f]{64})\/(instagram|tiktok|both|discard|discard-sync|discard-footage|replace-(?:[0-9]|[1-3][0-9]))\/(\d{10})\/([0-9a-f]{64})$/;
 const headers = {"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store, private","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
-function page(title,body,status=200){return new Response('<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' – CarleCool</title><style>body{font:16px system-ui,sans-serif;background:#f6f4f1;color:#202b36;padding:25px}main{max-width:480px;margin:7vh auto;padding:34px;border-radius:16px;background:white}p{line-height:1.5}button{width:100%;background:#202b36;color:white;border:0;border-radius:10px;padding:17px;font-size:16px;margin-top:22px}label{display:flex;gap:12px}</style><main><small>CARLECOOL / STUDIO</small><h1>'+esc(title)+'</h1>'+body+'</main></html>',{status,headers});}
+function page(title,body,status=200){return new Response('<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' – CarleCool</title><style>body{font:16px system-ui,sans-serif;background:#f6f4f1;color:#202b36;padding:25px}main{max-width:480px;margin:7vh auto;padding:34px;border-radius:16px;background:white}p{line-height:1.5}button{width:100%;background:#202b36;color:white;border:0;border-radius:10px;padding:17px;font-size:16px;margin-top:22px}label{display:flex;gap:12px}input{min-width:20px;min-height:20px;vertical-align:middle}fieldset{min-width:0}@media(max-width:520px){body{padding:4px}main{margin:8px auto;padding:16px}h1{font-size:23px}}</style><main><small>CARLECOOL / STUDIO</small><h1>'+esc(title)+'</h1>'+body+'</main></html>',{status,headers});}
 async function verify(env,payload,signature){
   if(!env.APPROVAL_LINK_SECRET || env.APPROVAL_LINK_SECRET.length<32)return false;
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(env.APPROVAL_LINK_SECRET),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
@@ -94,9 +113,10 @@ export default {async fetch(request,env){
         "Das geprüfte Reel wird nach Bestätigung zur ausgewählten Plattform weitergeleitet.";
       const consent=deleting?"Ich möchte diesen Entwurf verwerfen.":
         "Ich habe das Video geprüft und stimme der öffentlichen Veröffentlichung ausdrücklich zu.";
-      return page("Freigabe bestätigen","<p><strong>"+esc(names[choice])+"</strong></p><p>"+esc(detail)+
-        "</p><form action='"+esc(url.pathname)+"' method='POST'><input type='hidden' name='confirmation' value='"+confirmation+"'><label><input type='checkbox' name='consent' value='yes' required> "+
-        esc(consent)+"</label><button type='submit'>"+esc(deleting?"Entwurf verwerfen":"Jetzt Veröffentlichung freigeben")+
+      return page(deleting?"Video ablehnen":"Freigabe bestätigen","<p><strong>"+esc(names[choice])+"</strong></p><p>"+esc(detail)+
+        "</p><form action='"+esc(url.pathname)+"' method='POST'><input type='hidden' name='confirmation' value='"+confirmation+"'>"+
+        (deleting?rejectionForm(choice):"")+"<label><input type='checkbox' name='consent' value='yes' required> "+
+        esc(consent)+"</label><button type='submit'>"+esc(deleting?"Ablehnen und Feedback senden":"Jetzt Veröffentlichung freigeben")+
         "</button></form><p><small>Ein Link-Aufruf allein löst nichts aus.</small></p>");
     }
     // Browser / mail webviews may omit, send "null", or rewrite Origin and
@@ -114,6 +134,11 @@ export default {async fetch(request,env){
       return page("Ungültige Anfrage","<p>Bitte die Bestätigungsseite erneut öffnen.</p>",403);
     if(form.get("consent")!=="yes")return page("Zustimmung fehlt","<p>Bitte zustimmen.</p>",400);
     let comment=commands[choice];
+    const selected=[...new Set(form.getAll("reason").map(String))];
+    if(selected.some(code=>!deleting||!Object.hasOwn(reasons,code)) ||
+       (selected.includes("fast") && selected.includes("slow")))
+      return page("Auswahl prüfen","<p>Bitte zurückgehen und die Gründe prüfen. Nur eine Schnittrichtung auswählen.</p>",400);
+    if(deleting && selected.length)comment="/reject "+selected.join(" ");
     if(replacing){
       const allowed=new Set(clips.map(x=>x.n));
       const chosen=[...new Set(form.getAll("clip").map(String))];
@@ -132,7 +157,7 @@ export default {async fetch(request,env){
     await github(env,"issues/"+issue+"/comments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({body:comment})});
     if(replacing)return page("Wird neu gemacht","<p>Der Auftrag wurde an GitHub weitergegeben. Das neue Video kommt in etwa 10–20 Minuten als neue Freigabe-Mail.</p>");
     return page("Entscheidung übermittelt","<p>"+esc(names[choice])+" wurde an GitHub weitergegeben.</p><p>"+
-      (deleting?"Der Freigabeentwurf wird verworfen; die E-Mail-Kopie bleibt erhalten.":
+      (deleting?"Ablehnung übermittelt. "+selected.map(code=>esc(reasons[code])).join(" · "):
       "Der Veröffentlichungsworkflow verarbeitet deine Entscheidung. Bitte den tatsächlichen Plattformstatus prüfen.")+"</p>");
   }catch(error){
     // Never log signed URLs, hashes, approval tokens, authorization headers, or response bodies.

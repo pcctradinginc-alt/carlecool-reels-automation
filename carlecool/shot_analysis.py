@@ -282,10 +282,15 @@ def _file_key(path: Path) -> str:
 
 
 def cached_analyze(path: Path, *, clip=None, references=None, cache_dir: Path | None = None) -> dict:
-    """analyze() cached by file hash + analysis version (+ whether CLIP / references were used)."""
+    """analyze() cached by file hash + analysis version (including the reference vectors)."""
     import json
     cache_dir = cache_dir or Path(os.getenv("CARLECOOL_LIBRARY_DIR", "footage-cache")) / "dna"
-    tag = f"{_file_key(Path(path))}_v{ANALYSIS_VERSION}_{'c' if clip is not None else 'n'}{'r' if references is not None else ''}"
+    tag = f"{_file_key(Path(path))}_v{ANALYSIS_VERSION}_{'c' if clip is not None else 'n'}"
+    if references is not None:
+        import hashlib
+        import numpy as np
+        matrix = np.asarray(references, dtype=np.float32)
+        tag += "_" + hashlib.sha256(str(matrix.shape).encode() + matrix.tobytes()).hexdigest()[:16]
     target = cache_dir / f"{tag}.json"
     if target.is_file():
         try:

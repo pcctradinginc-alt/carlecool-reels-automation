@@ -205,3 +205,22 @@ test("replace POST rejects unused, foreign, all or no clips and missing consent"
     assert.deepEqual(h.posted,[]);
   }finally{h.restore();}
 });
+
+test("signed rejection accepts several reasons once, and never accepts arbitrary commands",async()=>{
+  const h=harness();
+  try{
+    const url=link("discard");
+    const html=await (await worker.fetch(new Request(url),h.env)).text();
+    assert.match(html,/Mehrfachauswahl/);
+    const send=async params=>{
+      const req=post(url);
+      return worker.fetch(new Request(url,{method:"POST",headers:req.headers,body:await req.text()+params}),h.env);
+    };
+    for(const bad of ["&reason=%2Fpublish","&reason=fast&reason=slow","&reason=constructor"])
+      assert.equal((await send(bad)).status,400);
+    assert.deepEqual(h.posted,[]);
+    assert.equal((await send("&reason=sync&reason=coherence&reason=theme&reason=sync")).status,200);
+    assert.equal((await send("&reason=sync")).status,409);
+    assert.deepEqual(h.posted,["/reject sync coherence theme"]);
+  }finally{h.restore();}
+});

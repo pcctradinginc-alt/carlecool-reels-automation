@@ -108,8 +108,8 @@ def scores(data: dict | None = None) -> tuple[dict[str, int], dict[str, int]]:
     # nicht" blames the edit, not the clips (no clip / motif penalty); "Bildmaterial / Thema"
     # blames the pictures (double penalty).
     try:
-        from .verdicts import load as _verdicts
-        reasons = {int(v["issue"]): v.get("reason") for v in _verdicts().get("verdicts") or [] if v.get("reason")}
+        from .verdicts import load as _verdicts, reason_set
+        reasons = {int(v["issue"]): reason_set(v) for v in _verdicts().get("verdicts") or []}
     except Exception:
         reasons = {}
     targets = published_targets()
@@ -117,10 +117,9 @@ def scores(data: dict | None = None) -> tuple[dict[str, int], dict[str, int]]:
         sign = strength(d.get("issue") or 0, targets) if d.get("decision") == "published" else \
             -1 if d.get("decision") == "discarded" else 0
         reason = reasons.get(int(d.get("issue") or 0))
-        if sign < 0 and reason == "picture_and_sound":
-            sign = 0
-        elif sign < 0 and reason == "footage_or_theme":
-            sign = -2
+        if sign < 0 and reason:
+            # Multiple reasons still describe a single decision. Editing faults never blacklist footage.
+            sign = -2 if reason.intersection({"footage_or_theme", "off_theme"}) else 0
         for vid in d.get("video_ids") or []:
             clips[str(vid)] = clips.get(str(vid), 0) + sign
         for m in d.get("motifs") or []:

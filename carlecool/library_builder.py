@@ -243,10 +243,9 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
             if not found[m.lower()]:
                 note(m, "no hits")
 
-    from .pexels import search_pexels
-    px_key = os.getenv("PEXELS_API_KEY", "").strip()
-    if px_key and clip is not None:
-        candidates = search_pexels(px_key, words[:2], set(known), wanted=12)
+    from . import pexels
+    if pexels.configured() and clip is not None:
+        candidates = pexels.search_pexels(os.environ["PEXELS_API_KEY"].strip(), words[:2], set(known), wanted=12)
         note_hits(candidates, words[:2])
         ranked, _ = rank_candidates(candidates, None, out_dir / "px_thumbs", keep=8,
                                     world=world, strict=True, ref_world=d.get("references"))
@@ -677,7 +676,7 @@ def build_archive(*, out_dir: Path, clock=None) -> dict:
         sports = info.get("people") == "all"
         stylegate.PEOPLE_ALL = sports
         words = list(dict.fromkeys(list(info.get("archive_words") or []) + list(info.get("words") or [])))
-        extra = themes.legend_words(run_key, 3) if sports else themes.icon_words(theme, run_key, 2)
+        extra = themes.legend_words(run_key, 4) if sports else themes.icon_words(theme, run_key, 4)
         refs = stylegate.load_neighbors(info.get("references") or d.get("references") or director) if clip else None
         work = out_dir / f"archive_{director}_{theme}"
         print(f"Archive library: {director}/{theme} — words {words[:6]}, people {extra}")

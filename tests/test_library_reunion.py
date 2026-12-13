@@ -12,6 +12,7 @@ def test_hamptons_is_a_reunion_target():
 
 def test_every_library_run_has_a_reunion_pass(monkeypatch, tmp_path):
     calls = []
+    monkeypatch.setattr(library_builder, "_refetch", lambda: [])  # never download the live catalogue
     monkeypatch.setattr(library_builder, "_build", lambda **k: {"added": 0})
     monkeypatch.setattr(library_builder, "build_reunion", lambda **k: calls.append(k) or {"added": 0})
     monkeypatch.delenv("CARLECOOL_LIBRARY_TARGET", raising=False)

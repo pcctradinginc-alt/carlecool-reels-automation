@@ -56,6 +56,9 @@ def test_pexels_first_then_coverr_only_when_key_set(monkeypatch, tmp_path):
     monkeypatch.delenv("PEXELS_API_KEY", raising=False)
     assert [v.id for v in gather_videos("k", "calm", set(), keywords=["river"])] == ["c1"]
     monkeypatch.setenv("PEXELS_API_KEY", "abc")
+    monkeypatch.delenv("CARLECOOL_PEXELS", raising=False)
+    assert [v.id for v in gather_videos("k", "calm", set(), keywords=["river"])] == ["c1"]
+    monkeypatch.setenv("CARLECOOL_PEXELS", "on")
     assert [v.id for v in gather_videos("k", "calm", set(), keywords=["river"])] == ["px-9", "c1"]
 
 

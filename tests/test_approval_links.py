@@ -35,7 +35,8 @@ def test_buttons_open_distinct_safe_links_and_offer_discard_option():
     plain = review_plain_text(ISSUE, META, direct_links=links)
     for choice, link in links.items():
         assert link in html and link in plain
-    assert "Schlechter als das letzte Video – nicht veröffentlichen" in html
+    assert "Mehrfachauswahl" in html and "Mehrfachauswahl" in plain
+    assert "Freigabe auf GitHub öffnen" not in html and "/reject sync" not in plain
     assert "Ein Linkklick allein löst nichts aus" in html
     assert "meldet dein Urteil" in plain
 

@@ -1,10 +1,11 @@
 {
- "_comment": "owner, 11 Dec: 90s style icons per Lana/Night theme. Searched ONLY on Wikimedia Commons (PD/CC0/CC BY, licence check unchanged), at most 1 clip per Reel; all content and people gates still apply.",
+ "_comment": "Rotate up to four names within the selected world. Seek licensed video first, then credited archive photographs. Family reunions have their own documentary search.",
  "icons": {
   "John F. Kennedy Jr.": [
    "hamptons",
    "street",
-   "roadtrip"
+   "roadtrip",
+   "dynasty"
   ],
   "Carolyn Bessette-Kennedy": [
    "hamptons_modern",
@@ -38,35 +39,34 @@
   "Winona Ryder": [
    "street",
    "hollywood",
-   "isolation"
+   "isolation",
+   "diner"
   ],
   "Drew Barrymore": [
    "hollywood",
    "california",
-   "summer"
+   "summer",
+   "diner"
   ],
   "Chloe Sevigny": [
-   "street",
-   "skate"
+   "street"
   ],
   "River Phoenix": [
    "roadtrip",
    "california",
-   "drive"
+   "drive",
+   "road"
   ],
   "Kurt Cobain": [
-   "skate",
    "isolation",
    "drive"
   ],
   "Noel Gallagher": [
-   "street",
-   "club"
+   "street"
   ],
   "Aaliyah": [
    "neon",
-   "projects",
-   "club"
+   "projects"
   ],
   "Tupac Shakur": [
    "drive",
@@ -76,12 +76,11 @@
   "Kelly Slater": [
    "california",
    "summer",
-   "hamptons"
+   "coast"
   ],
   "Rob Machado": [
    "california",
-   "summer",
-   "hamptons"
+   "summer"
   ],
   "Rodney Mullen": [
    "skate"
@@ -94,6 +93,176 @@
   ],
   "Kareem Campbell": [
    "skate"
+  ],
+  "Princess Diana": [
+   "royals",
+   "riviera",
+   "club"
+  ],
+  "Caroline of Monaco": [
+   "royals",
+   "riviera"
+  ],
+  "Claudia Schiffer": [
+   "riviera",
+   "hamptons_modern",
+   "hollywood",
+   "gilded"
+  ],
+  "Naomi Campbell": [
+   "riviera",
+   "hollywood",
+   "miami",
+   "gilded"
+  ],
+  "Cindy Crawford": [
+   "california",
+   "summer",
+   "hamptons_modern"
+  ],
+  "Christy Turlington": [
+   "hamptons",
+   "hamptons_modern"
+  ],
+  "Gwyneth Paltrow": [
+   "newengland",
+   "hamptons_modern",
+   "hollywood"
+  ],
+  "Julia Roberts": [
+   "hollywood",
+   "roadtrip",
+   "summer"
+  ],
+  "Sandra Bullock": [
+   "drive",
+   "hollywood",
+   "roadtrip"
+  ],
+  "Geena Davis": [
+   "newengland",
+   "hollywood"
+  ],
+  "Shania Twain": [
+   "cowgirl",
+   "ranch",
+   "roadtrip",
+   "road"
+  ],
+  "Faith Hill": [
+   "ranch",
+   "cowgirl"
+  ],
+  "Reba McEntire": [
+   "ranch",
+   "cowgirl"
+  ],
+  "Bonnie Raitt": [
+   "studio",
+   "roadtrip"
+  ],
+  "Lauryn Hill": [
+   "studio",
+   "projects",
+   "street"
+  ],
+  "Missy Elliott": [
+   "studio",
+   "projects",
+   "neon"
+  ],
+  "Janet Jackson": [
+   "studio",
+   "miami",
+   "neon"
+  ],
+  "Mariah Carey": [
+   "studio",
+   "hamptons",
+   "miami"
+  ],
+  "Sade Adu": [
+   "studio",
+   "drive",
+   "neon"
+  ],
+  "Gwen Stefani": [
+   "street",
+   "california"
+  ],
+  "Debbie Harry": [
+   "studio",
+   "neon",
+   "street"
+  ],
+  "Gloria Estefan": [
+   "miami",
+   "studio"
+  ],
+  "Tracy Chapman": [
+   "studio",
+   "newengland",
+   "quiet"
+  ],
+  "Lynn Hill": [
+   "yosemite"
+  ],
+  "Catherine Destivelle": [
+   "yosemite"
+  ],
+  "Lisa Andersen": [
+   "summer",
+   "california",
+   "hamptons_modern",
+   "coast"
+  ],
+  "Cara-Beth Burnside": [
+   "street",
+   "skate"
+  ],
+  "Elissa Steamer": [
+   "street",
+   "skate"
+  ],
+  "Garth Brooks": [
+   "cowgirl",
+   "ranch"
+  ],
+  "Jeff Buckley": [
+   "studio",
+   "isolation",
+   "quiet"
+  ],
+  "Dr. Dre": [
+   "studio",
+   "projects"
+  ],
+  "Lenny Kravitz": [
+   "studio",
+   "miami",
+   "drive"
+  ],
+  "Pierce Brosnan": [
+   "riviera",
+   "drive",
+   "hollywood"
+  ],
+  "Tommy Hilfiger": [
+   "hamptons",
+   "club"
+  ],
+  "Pete Sampras": [
+   "club"
+  ],
+  "Andre Agassi": [
+   "club"
+  ],
+  "Steffi Graf": [
+   "club"
+  ],
+  "Mary J. Blige": [
+   "studio",
+   "projects"
   ]
  },
  "_owner_policy": "Owner decision, 11 Dec: prominent persons may appear in the Reels, in the sense of fan edits, celebrity edits, movie edits, aesthetic edits and cinematic edits - the owner decides this. Footage itself still comes only from sources whose licence allows use (PD / CC0 / CC BY / stock licence); broadcast, film and advertising footage is not downloaded.",

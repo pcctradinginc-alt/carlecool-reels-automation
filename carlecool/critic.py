@@ -55,7 +55,20 @@ def motif_freshness(shots, dna) -> float:
     return max(0.0, 1.0 - same / max(1, len(embs) - 1))
 
 
-def plan_score(shots, dna: list[dict | None]) -> dict:
+def reference_fit(dna, pool):
+    """Relative match to this world's example frames. Missing observations stay neutral."""
+    import math
+    raw = {i: (dna[i] or {}).get("ref_score") for i in pool if i < len(dna)}
+    known = [v for v in raw.values() if v is not None and math.isfinite(v)]
+    if not known or max(known) - min(known) < .005:
+        return {}
+    mid = (max(known) + min(known)) / 2
+    span = max(.08, max(known) - min(known))
+    return {i: .5 + (v - mid) / span if v is not None and math.isfinite(v) else .5
+            for i, v in raw.items()}
+
+
+def plan_score(shots, dna: list[dict | None], *, fit=None, boost=None) -> dict:
     """Score of a storyboard before rendering (0..1, higher = better) with its parts."""
     from .coherence import reel_coherence
     n = len(shots)
@@ -79,6 +92,18 @@ def plan_score(shots, dna: list[dict | None]) -> dict:
              "opening": opener if opener is not None else 0.5, "variety": variety, "distinct": distinct,
              "fresh": motif_freshness(shots, dna), "moment": human_moment(shots, dna)}
     weights = dict(PLAN_WEIGHTS)
+    if fit:
+        elapsed = full = hook = 0.
+        for shot in shots:
+            value = fit.get(shot.source_index, .5)
+            full += shot.duration * value
+            hook += min(shot.duration, max(0., 3 - elapsed)) * value
+            elapsed += shot.duration
+        parts["reference"] = .65 * full / total_len + .35 * hook / min(3., total_len)
+        weights["reference"] = .18
+    for key, factor in (boost or {}).items():
+        if key in weights:
+            weights[key] *= factor
     from .calibration import plan_multipliers
     for k, m in plan_multipliers(WORLD).items():  # learned from the owner's verdicts (calibration.py)
         if k in weights:

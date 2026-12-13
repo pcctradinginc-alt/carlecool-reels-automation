@@ -4,7 +4,7 @@ Coverr's free catalogue returned 0 portrait clips in 200+ live hits; Pexels offe
 `orientation=portrait` filter. Free API (200 requests/hour). Pexels licence: free use,
 attribution appreciated; API guidelines ask for a visible Pexels link and creator credit,
 which the caption provides ("Video by <name> on Pexels").
-Active only when the PEXELS_API_KEY secret is set.
+Discovery is paused by default. Existing footage keeps its original attribution.
 """
 from __future__ import annotations
 
@@ -20,7 +20,8 @@ MAX_REQUESTS = 60  # per run (owner, 10 Dec: 45 terms); the API allows 200 per h
 
 
 def configured() -> bool:
-    return bool(os.getenv("PEXELS_API_KEY", "").strip())
+    return os.getenv("CARLECOOL_PEXELS", "off").strip().lower() == "on" and bool(
+        os.getenv("PEXELS_API_KEY", "").strip())
 
 
 def _best_file(files: list, *, landscape=False) -> dict | None:

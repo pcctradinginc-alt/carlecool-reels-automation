@@ -22,7 +22,38 @@ import sys
 
 PATH = Path("data/owner-verdicts.json")
 VERDICTS = ("worse_than_previous",)
-REASONS = {"sync": "picture_and_sound", "footage": "footage_or_theme"}  # owner, 10 Dec
+REASONS = {"sync": "picture_and_sound", "footage": "footage_or_theme", "coherence": "coherence",
+           "theme": "off_theme", "opening": "opening", "emotion": "emotion", "reference": "reference",
+           "repetition": "repetition", "fast": "too_fast", "slow": "too_slow"}
+
+
+def parse_rejection(command: str) -> list[str]:
+    parts = command.split(" ")
+    codes = parts[1:]
+    if (parts[0] != "/reject" or any(c not in REASONS for c in codes)
+            or {"fast", "slow"}.issubset(codes) or len(codes) > len(REASONS)):
+        raise ValueError("Invalid rejection")
+    return list(dict.fromkeys(REASONS[c] for c in codes))
+
+
+def reason_set(row: dict) -> set[str]:
+    return set(row.get("reasons") or [row.get("reason")]) - {None}
+
+
+def feedback(theme: str | None) -> dict:
+    """Bounded adjustments for this world only. A review counts once per signal."""
+    if not theme:
+        return {}
+    rows = [r for r in load().get("verdicts", []) if r.get("theme") == theme][-8:]
+    signals = [reason_set(r) for r in rows]
+    def count(*keys):
+        return min(3, sum(bool(s.intersection(keys)) for s in signals))
+    weights = {"coherence": count("coherence", "off_theme"), "quality": count("footage_or_theme"),
+               "opening": count("opening"), "moment": count("emotion"), "fresh": count("repetition"),
+               "reference": count("reference", "off_theme")}
+    return {"boost": {k: 1 + .12 * v for k, v in weights.items() if v},
+            "sync": count("picture_and_sound"),
+            "pace_factor": 1 + .07 * (count("too_fast") - count("too_slow"))}
 
 
 def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
@@ -125,22 +156,35 @@ def main(argv: list[str]) -> int:
               f"({'with' if last['with_trend'] else 'without'} trend) on {platform}; "
               f"so far {trend_preference(data)}")
         return 0
-    if len(argv) not in (3, 4) or argv[1] != "worse" or not argv[2].isdigit():
-        print("usage: python -m carlecool.verdicts worse <issue> [sync|footage] | choice <issue> <command>")
+    if len(argv) not in (3, 4) or not argv[2].isdigit():
         return 2
+    if argv[1] == "reject" and len(argv) == 4:
+        command = argv[3]
+    elif argv[1] == "worse":
+        command = "/reject" + (" " + argv[3] if len(argv) == 4 else "")
+    else:
+        return 2
+    reasons = parse_rejection(command)
     issue = int(argv[2])
-    reason = REASONS.get(argv[3].strip().lower()) if len(argv) == 4 else None
+    facts = _issue_payload(issue).get("reel_facts") or {}
     data = add(_load_main(), issue, "worse_than_previous", previous_issue(issue))
-    if reason:
-        data["verdicts"] = [dict(v, reason=reason) if v["issue"] == issue else v for v in data["verdicts"]]
-    variant = ((_issue_payload(issue).get("reel_facts") or {}).get("trend_variant"))
-    if variant:
-        data["verdicts"] = [dict(v, variant=variant) if v["issue"] == issue else v for v in data["verdicts"]]
+    row = next(v for v in data["verdicts"] if v["issue"] == issue)
+    if reasons:
+        row.update(reason=reasons[0], reasons=reasons)
+    if facts.get("trend_variant"):
+        row["variant"] = facts["trend_variant"]
+    if facts.get("theme"):
+        row["theme"] = facts["theme"]
+
+    def merge(remote, local):
+        others = [v for v in remote.get("verdicts", []) if v["issue"] != issue]
+        return dict(remote, version=1, verdicts=sorted(others + [row], key=lambda v: v["issue"]))
+
     PATH.parent.mkdir(parents=True, exist_ok=True)
     PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     if os.getenv("GITHUB_ACTIONS") == "true":
-        commit_json(PATH, f"verdicts: #{issue} worse than the previous Reel [skip ci]")
-    print(f"Verdict recorded: #{issue} worse than #{data['verdicts'][-1]['previous']}")
+        commit_json(PATH, f"verdicts: #{issue} worse than the previous Reel [skip ci]", merge_remote=merge)
+    print(f"Verdict recorded: #{issue} worse than #{row['previous']}")
     return 0
 
 

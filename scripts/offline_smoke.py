@@ -39,6 +39,9 @@ def main():
         }]}))
         env = os.environ.copy()
         env.update({'CARLECOOL_OFFLINE_SMOKE': '1',
+                    'CARLECOOL_WIKIMEDIA': 'off', 'CARLECOOL_PEERTUBE': 'off',
+                    'CARLECOOL_OPENVERSE': 'off', 'CARLECOOL_ARCHIVES': 'off',
+                    'CARLECOOL_SEMANTIC': 'off', 'CARLECOOL_PEXELS': 'off',
                     'CARLECOOL_MIN_QUALITY': 'off',  # one synthetic clip on purpose
                     'CARLECOOL_TEXT_HOOK': 'always',  # render path of the text hook (25 Nov)
                     'REEL_SECONDS': '15', 'REEL_WIDTH': '270', 'REEL_HEIGHT': '480',

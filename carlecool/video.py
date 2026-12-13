@@ -462,7 +462,7 @@ def fallback_videos(recent: set[str], *, homecoming: bool = False) -> list[Video
 
 def gather_videos(key: str, mood: str, recent: set[str], wanted=8, *, keywords=None,
                   max_lanes: int = 3, exact: dict[str, tuple[str, ...]] | None = None) -> list[Video]:
-    """Pexels portrait clips first (if PEXELS_API_KEY is set), then Coverr, then owned stock."""
+    """Pexels portrait clips first (when enabled and configured), then Coverr, then owned stock."""
     from . import pexels
     phrases = list(keywords if keywords is not None else select_keywords(mood))
     selected: list[Video] = []

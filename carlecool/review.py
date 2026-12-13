@@ -240,12 +240,10 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             f"{tag}auf TikTok: {direct_links['tiktok']}\n"
             f"{tag}auf Instagram: {direct_links['instagram']}\n"
             f"{tag}auf TikTok & Instagram: {direct_links['both']}\n"
-            f"Schlechter als das letzte Video – nicht veröffentlichen: {direct_links['discard']}\n"
-            f"Schlechter – Bild und Ton passen nicht gut: {direct_links.get('discard-sync') or issue_url + ' (Kommentar /reject sync)'}\n"
-            f"Schlechter – Bildmaterial / Thema teilweise nicht gut: {direct_links.get('discard-footage') or issue_url + ' (Kommentar /reject footage)'}\n\n"
+            f"Ablehnen und Gründe auswählen (Mehrfachauswahl): {direct_links['discard']}\n\n"
             "Jeder Link öffnet eine Bestätigungsseite. Erst ein zweiter Klick "
             "mit ausdrücklicher Zustimmung löst die Entscheidung aus.\n"
-            "\"Schlechter als das letzte Video\" verwirft den Entwurf und meldet dein Urteil "
+            "Die Ablehnung verwirft den Entwurf und meldet dein Urteil "
             "ans System zurück (es lernt daraus); die E-Mail bleibt im Postfach.\n"
             "Ohne Entscheidung schließt sich der Entwurf nach 3 Tagen von selbst (kein Urteil).\n"
         )
@@ -391,9 +389,8 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             (f"{tag} auf TikTok" if tag else "Nur TikTok", "tiktok", "/publish tiktok"),
             (f"{tag} auf Instagram" if tag else "Nur Instagram", "instagram", "/publish instagram"),
             (f"{tag} auf TikTok & Instagram" if tag else "TikTok & Instagram", "both", "/publish both"),
-            ("Schlechter als das letzte Video – nicht veröffentlichen", "discard", "/reject"),
-            ("Schlechter: Bild und Ton passen nicht gut", "discard-sync", "/reject sync"),
-            ("Schlechter: Bildmaterial / Thema der Bilder teilweise nicht gut", "discard-footage", "/reject footage"),
+            ("Ablehnen und Gründe auswählen (Mehrfachauswahl)" if direct_links else
+             "Schlechter als das letzte Video – nicht veröffentlichen", "discard", "/reject"),
         )
         choice_rows = ''.join(
             '<tr><td style="padding:7px 0">'
@@ -405,15 +402,16 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             '</td></tr>' for name, choice, command in publication_options
         )
         action_area = (
+            ("" if direct_links else
             f'<a href="{h(url)}" style="display:inline-block;background:#1f2937;'
             'color:#fff;font-size:15px;font-weight:700;padding:15px 24px;'
             'border-radius:10px;text-decoration:none">Freigabe auf GitHub öffnen</a>'
             '<p style="font-size:12px;color:#79818e;margin-top:13px">'
-            'Öffnet ausschließlich die GitHub-Freigabe. Kein automatisches Posting.</p>'
+            'Öffnet ausschließlich die GitHub-Freigabe. Kein automatisches Posting.</p>') +
             '<p style="font-size:12px;font-weight:700;color:#202b36;margin-top:24px">'
-            'VERÖFFENTLICHUNG AUSWÄHLEN</p>'
+            'ENTSCHEIDUNG AUSWÄHLEN</p>'
             '<p style="font-size:12px;color:#657080;line-height:1.5">'
-            + ('Gewünschte Plattform anklicken und auf der sicheren Seite ein zweites Mal bestätigen. '
+            + ('Bei Ablehnung alle passenden Gründe auf der sicheren Seite ankreuzen und bestätigen. '
                'Ein Linkklick allein löst nichts aus.</p>' if direct_links else
                'Gewünschte Plattform anklicken, auf GitHub den zugehörigen Kommentar '
                'eingeben und bestätigen. Nur der Kommentar ist die Freigabe.</p>') +

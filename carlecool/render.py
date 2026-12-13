@@ -243,6 +243,38 @@ def plan_intervals(features: AudioFeatures, length: float, pace: str, density: f
     return out
 
 
+def closer_to_beats(intervals, hits, strength):
+    """Nudge only nearby cuts. Keep the same total length and frame grid."""
+    if not hits or not strength:
+        return intervals
+    frames = [round(x * FPS) for x in intervals]
+    start = 0
+    for i in range(len(frames) - 1):
+        cut = start + frames[i]
+        target = round(min(hits, key=lambda x: abs(x * FPS - cut)) * FPS)
+        delta = target - cut
+        if abs(delta) <= 2 + strength and min(frames[i] + delta, frames[i+1] - delta) >= round(.42 * FPS):
+            frames[i] += delta
+            frames[i+1] -= delta
+        start += frames[i]
+    return [x / FPS for x in frames]
+
+
+def include_person(board, people, durations, locked):
+    """Use one eligible named shot if the board missed all of them. Preserve the music grid."""
+    from .cinematic import Shot
+    if not people or any(sh.source_index in people for sh in board):
+        return board, None
+    for src in people:
+        for i in range(1, len(board) - 1):
+            length = board[i].duration
+            if i not in locked and .5 <= length <= min(2.5, durations[src]):
+                result = list(board)
+                result[i] = Shot(src, (durations[src] - length) / 2, length)
+                return result, src
+    return board, None
+
+
 def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output: Path,
                 length: float = 30, *, pace="medium", analog=65, cover: Path | None = None,
                 no_bookend: set[int] | frozenset[int] = frozenset(),
@@ -282,7 +314,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     # 48 kHz), so the loop point has no freeze and no silent gap.
     total_frames = max(1, int(round(float(length) * FPS)))
     length = total_frames / FPS
-    intervals = plan_intervals(features, length, pace, cut_density)
+    feedback = (story or {}).get("feedback", {})
+    intervals = plan_intervals(features, length, pace, cut_density * feedback.get("pace_factor", 1.))
+    if feedback.get("sync"):
+        hits = list(getattr(features, "kicks", ()) or ()) + list(getattr(features, "beats", ()) or ())
+        intervals = closer_to_beats(intervals, hits, feedback["sync"])
     from . import treatment as treatment_mod
     if treatment:
         # Song treatment (4 Dec, opt-in): every musical phrase opens with a new picture.
@@ -354,6 +390,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             hold = min(hold, 1.2)  # owner, 11 Dec: the payoff on the peak must not swallow the fast cuts
         intervals, payoff_slot = storytelling.hold_payoff(intervals, payoff_slot, hold)
     motion: list[float] | None = None
+    from .critic import reference_fit
+    fit = reference_fit(dna or [], base)
     opening = None
     if opening_pool:
         # Strongest clip first: the first second decides whether people keep watching.
@@ -365,6 +403,15 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             except (RuntimeError, ValueError, subprocess.SubprocessError):
                 early_dims.append((0, 0))
         pool_open = [i for i in base if i in opening_pool and i not in moment_sources]
+        hook_fit = reference_fit(dna or [], pool_open)
+        if hook_fit:
+            opening_fit = hook_fit
+        elif opening_fit:
+            from statistics import median
+            known = [opening_fit[i] for i in pool_open if i in opening_fit]
+            if known and max(known) > min(known):
+                neutral = median(known)
+                opening_fit = {i: opening_fit.get(i, neutral) for i in pool_open}
         from .reach import special_opening
         opening = special_opening(hook_strategy, pool_open, source_durations, emotion=emotion, dna=dna)
         if opening is None:
@@ -477,6 +524,17 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                                  source_durations, locked)
                 if resolution is not None:
                     payoff_info["resolution"] = resolution
+        people = [i for i in (story or {}).get("people", []) if i in base and i not in moment_sources]
+        if people and not (treatment or {}).get("reunion"):
+            keep = {i for i, sh in enumerate(board) if sh.source_index in reserved}
+            keep.update((payoff_slot, payoff_info.get("anchor_slot")))
+            if sport_scores:
+                keep.update((1, len(board) - 2))
+            if treatment and treatment.get("motif_scores"):
+                keep.update(_motif_slots)
+            board, person = include_person(board, people, source_durations, keep)
+            if person is not None:
+                payoff_info["person_insert"] = person
         return board, matched_any
 
     seed0 = str(features.excerpt_start)
@@ -489,7 +547,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         for k, suffix in enumerate(("", "|b", "|c")):
             # three different edits: other clip rotation + another emphasis of the coherence engine
             board, matched_any = make_board(seed0 + suffix, coherence.VARIANTS[k])
-            scored = critic.plan_score(board, dna)
+            scored = critic.plan_score(board, dna, fit=fit, boost=feedback.get("boost"))
             boards.append((scored["total"], k, board, matched_any, scored, dict(payoff_info), list(slot_plan)))
         boards.sort(key=lambda x: (-x[0], x[1]))
         pick = boards[min(variant_rank, len(boards) - 1)]
@@ -551,6 +609,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         payoff_info = dict(hook_base_payoff or {})
         if payoff_info.get("clip") is not None and payoff_info["slot"] < len(storyboard):
             payoff_info["clip"] = storyboard[payoff_info["slot"]].source_index
+        # The new hook may already be the penultimate shot. Reuse the old opening
+        # there instead of letting seal_loop swap a shot in the fixed comparison middle.
+        if (len(storyboard) >= 5 and storyboard[-2].source_index == opener.source_index
+                and first.source_index not in (opener.source_index, storyboard[-3].source_index)
+                and storyboard[-2].duration <= source_durations[first.source_index]
+                and payoff_info.get("slot") != len(storyboard) - 2):
+            storyboard[-2] = Shot(first.source_index, 0., storyboard[-2].duration)
         opening = opener.source_index
     final_coherence = None
     material_coherence = None

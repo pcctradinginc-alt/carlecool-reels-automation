@@ -457,7 +457,7 @@ def sports_words(rot_key: str, run_key: str, lanes: int, theme: str = "sportsday
 
 # Owner, 10 Dec (#271: three boxing searches, no tennis/baseball): one search per sport.
 SPORTS = {
-    "motorsport": ("motorsport", "motor racing", "race car", "racing car", "grand prix", "formula racing",
+    "motorsport": ("formula 1", "formula one", "formel 1", "f1", "motorsport", "motor racing", "race car", "racing car", "grand prix", "formula racing",
                    "pit stop", "race track", "racetrack", "racing circuit", "checkered flag", "karting", "go kart",
                    "racing driver", "racing helmet"),
     "boxing": ("box", "boxer", "punch", "sparring", "ring", "heavyweight", "jab", "glove", "heavy bag", "speed bag",
@@ -466,7 +466,7 @@ SPORTS = {
     "racket": ("tennis", "racket", "serve", "pickleball", "padel", "squash", "badminton"),
     "baseball": ("baseball", "softball", "ballpark", "pitch", "pitcher", "batter", "batting", "dugout", "home run",
                  "catcher", "bat"),
-    "basketball": ("basketball", "streetball", "hoop", "dribbl", "dunk", "slam", "jump shot", "free throw",
+    "basketball": ("nba", "basketball", "streetball", "hoop", "dribbl", "dunk", "slam", "jump shot", "free throw",
                    "three pointer", "layup", "pickup basketball"),
     "american football": ("american football", "football player", "football practice", "football training",
                           "football", "quarterback", "wide receiver", "running back", "touchdown", "tackle",
@@ -547,7 +547,14 @@ def focus() -> str:
 
 
 # focus word → (search family in SPORTS, legends group)
-FOCUS_ALIASES = {"gym": ("gym", "gym"), "jump rope": ("gym", "gym"),
+FOCUS_ALIASES = {"nba": ("basketball", "basketball"), "streetball": ("basketball", "basketball"),
+                 "f1": ("motorsport", "motorsport"), "formel": ("motorsport", "motorsport"),
+                 "fußball": ("soccer", "soccer"), "fussball": ("soccer", "soccer"),
+                 "cycling": (None, "cycling"), "swimming": (None, "swimming"),
+                 "ice hockey": (None, "hockey"), "volleyball": (None, "volleyball"),
+                 "climbing": (None, "climbing"), "skiing": (None, "skiing"),
+                 "american football": ("american football", "american football"), "nfl": ("american football", "american football"),
+                 "rugby": ("field", "rugby"), "gym": ("gym", "gym"), "jump rope": ("gym", "gym"),
                  "calisthenics": ("gym", "gym"), "baseball": ("baseball", "baseball"), "running": ("running", "track"),
                  "jogging": ("running", "track"), "track": ("running", "track"), "sprint": ("running", "track"),
                  "skate": (None, "skateboarding"), "skateboard": (None, "skateboarding"),
@@ -557,24 +564,34 @@ FOCUS_ALIASES = {"gym": ("gym", "gym"), "jump rope": ("gym", "gym"),
                  "golf": ("golf", "golf"), "surf": (None, "surfing")}
 
 
+def rotated_legends(group: str, run_key: str, n: int = 4) -> list[str]:
+    """The first two names in each roster lead, then rotate the supporting cast."""
+    names = legends().get(group, [])
+    seed = int(hashlib.sha256(f"{run_key}|{group}".encode()).hexdigest(), 16)
+    lead, rest = names[:2], names[2:]
+    if seed % 2:
+        lead.reverse()
+    k = (seed // 2) % max(1, len(rest))
+    return (lead + rest[k:] + rest[:k])[:n]
+
+
 def focus_plan(run_key: str = "") -> tuple[str | None, list[str]]:
     """(search family, people) of a focus Reel: a person ("Ayrton Senna") or a sport
     ("baseball mix", "running jogging track", "skate legends")."""
-    import hashlib
     f = focus().lower()
+    alias = {"schumacher": "Michael Schumacher", "senna": "Ayrton Senna",
+             "jordan": "Michael Jordan", "magic": "Magic Johnson"}.get(f)
+    if alias:
+        f = alias.lower()
     if not f:
         return None, []
     person = legend_sport(f)
     if person:
         family = next((fam for fam, grp in FOCUS_ALIASES.values() if grp == person and fam), None)
-        return family, [focus()]
+        return family, [alias or focus()]
     for word, (family, group) in FOCUS_ALIASES.items():
         if word in f:
-            names = list(legends().get(group) or [])
-            if names:
-                k = int(hashlib.sha256(f"{run_key}|{f}".encode()).hexdigest(), 16) % len(names)
-                names = (names[k:] + names[:k])[:3]
-            return family, names
+            return family, rotated_legends(group, run_key)
     return None, [focus()]
 
 
@@ -599,24 +616,50 @@ def legend_sport(name: str) -> str | None:
     return next((s for s, names in legends().items() if any(n == x.lower() for x in names)), None)
 
 
-def legend_words(run_key: str, n: int = 2) -> list[str]:
-    """n legends for this run, rotating by run key (different sports); a focus person first."""
-    import hashlib
+def footage_legends(videos, run_key: str, n: int = 4) -> list[str]:
+    """Prefer one sport already present in the footage, with explicit focus taking priority."""
+    from collections import Counter
+
     if focus():
         return focus_plan(run_key)[1]
-    pairs = [(s, name) for s, names in sorted(legends().items()) for name in names]
-    if not pairs:
+    import re
+    # General tags such as "training", "field" and "racket" cannot identify a discipline.
+    patterns = {
+        "basketball": "basketball|streetball|nba|slam dunk|layup|free throw",
+        "motorsport": "motorsport|formula ?(?:1|one)|formel ?1|f1|grand prix|race car|pit stop",
+        "baseball": "baseball|mlb|home run|ballpark", "tennis": "tennis",
+        "soccer": "soccer|football pitch|fußball|fussball|goalkeeper",
+        "american football": "american football|nfl|quarterback|touchdown",
+        "rugby": "rugby", "surfing": "surf|surfing|surfer|surfboard", "skateboarding": r"skateboard\w*|skate park",
+        "track": r"running|runner[s]?|sprint\w*|jogging|marathon|track and field|hurdles|athletics",
+        "boxing": "boxing|boxer|heavy bag", "gym": r"bodybuild\w*|weightlifting|barbell|bench press",
+        "golf": "golf|golfer", "cycling": "cyclist[s]?|cycling|tour de france", "swimming": r"swim\w*",
+        "hockey": "ice hockey|nhl", "volleyball": "volleyball", "climbing": r"rock climb\w*|bouldering",
+        "skiing": "skiing|slalom|alpine ski",
+    }
+    counts = Counter()
+    for video in videos:
+        for text in (video.title, video.query):
+            title = (text or "").lower().replace("-", " ")
+            if "table tennis" in title:
+                break
+            matches = [group for group, pattern in patterns.items() if re.search(r"\b(?:" + pattern + r")\b", title)]
+            if matches:
+                if len(matches) == 1:
+                    counts[matches[0]] += 1
+                break
+    return rotated_legends(counts.most_common(1)[0][0], run_key, n) if counts else []
+
+
+def legend_words(run_key: str, n: int = 2) -> list[str]:
+    """Library build without footage yet. Rotate one discipline per batch."""
+    if focus():
+        return focus_plan(run_key)[1][:n]
+    groups = sorted(legends())
+    if not groups:
         return []
-    start = int(hashlib.sha256(run_key.encode()).hexdigest(), 16) % len(pairs)
-    out, sports = [], set()
-    for i in range(len(pairs)):
-        s, name = pairs[(start + i * 7) % len(pairs)]
-        if s not in sports:
-            out.append(name)
-            sports.add(s)
-        if len(out) >= n:
-            break
-    return out
+    group = groups[int(hashlib.sha256(run_key.encode()).hexdigest(), 16) % len(groups)]
+    return rotated_legends(group, run_key, n)
 
 
 _DETAIL_TERMS = None
