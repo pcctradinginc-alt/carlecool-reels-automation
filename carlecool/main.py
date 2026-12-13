@@ -1281,23 +1281,33 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
         # Audit 13 Dec (run 49080509183: horses opened a motorsport Reel): theme membership is a
         # hard precondition for EVERY clip — stock, library, archive, signature — not only for
         # tagged sports-session clips, and it is checked before coherence can weigh looks.
+        scene_left_out = set(left_out)
         for i, v in enumerate(selected):
             off_theme = _theme_gate.clip_reason(v)
             if off_theme and i not in left_out:
                 print(f"Theme gate: left out {v.id} '{(v.title or '')[:50]}' ({off_theme})")
                 funnel.note(v, "content_excluded")
                 left_out.add(i)
+        # Clips whose own title proves the theme. In a focus Reel the title is the stronger
+        # evidence: the look-alike cut below may no longer drop them (13 Dec: Schumacher, gym
+        # and boxing clips were cut for "not fitting" and the focus Reels failed for lack of clips).
+        on_theme = ({i for i, v in enumerate(selected) if not _theme_gate.clip_reason(v)}
+                    if _theme_gate.active() else set())
+        why_out: dict[int, str] = {i: "scene check" for i in scene_left_out}
         if _people_gate.PEOPLE_ALL:
             # Cached named portraits share a shelf with other sports. Keep the current discipline.
             wanted = {themes.legend_sport(name) for name in people_queries}
             for i, video in enumerate(selected):
                 group = themes.legend_sport(video.query or "")
                 if group and (group not in wanted or (themes.focus() and video.query not in people_queries)):
+                    why_out.setdefault(i, "other legend")
                     left_out.add(i)
         if sporty:
             sport_session, session_pool = sport_edit.choose_session(
                 selected, shot_dna, left_out, required=required_session)
             if sport_session:
+                for i in set(range(len(selected))) - session_pool - left_out:
+                    why_out[i] = "other sports session"
                 left_out.update(set(range(len(selected))) - session_pool)
                 print(f"Sports session: {sport_session} ({len(session_pool)} usable clips)")
             elif not required_session:
@@ -1314,15 +1324,25 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
         archive_ids = {v.id for v in archival}
         bonus = ({} if _people_gate.PEOPLE_ALL else
                  {i: coherence.ARCHIVE_BONUS for i, v in enumerate(selected) if v.id in archive_ids})
-        left_out |= coherence.outliers(available_dna, protected, keep_min=max(4, planned_shots // 3), strict=strict,
-                                       bonus=bonus)
-        for i in sorted(left_out):
+        cut_protected = protected | ((on_theme - left_out) if themes.focus() else set())
+        cut = coherence.outliers(available_dna, cut_protected, keep_min=max(4, planned_shots // 3), strict=strict,
+                                 bonus=bonus) - left_out
+        for i in sorted(cut):  # only this cut (the old log repeated every earlier exclusion)
             print(f"Coherence: left out {selected[i].id} '{selected[i].title[:50]}' (does not fit the other clips)")
+            why_out[i] = "look-alike cut"
+        left_out |= cut
         twins = coherence.near_duplicates([None if i in left_out else d for i, d in enumerate(shot_dna)],
                                           protected, keep_min=4)
         for i in sorted(twins):
             print(f"Coherence: left out {selected[i].id} '{selected[i].title[:50]}' (looks like another clip)")
         left_out |= twins
+        # Self-check (audit, 13 Dec: "Genau diese Art von Fehlentscheidung muss das Repository
+        # künftig selbst erkennen"): every on-theme clip a later check threw away is recorded.
+        on_theme_left_out = {selected[i].id: why_out[i] for i in sorted(on_theme & set(why_out))}
+        if on_theme_left_out:
+            print(f"Self-check: {len(on_theme_left_out)} on-theme clips left out by other checks: "
+                  + ", ".join(f"{cid} ({why})" for cid, why in on_theme_left_out.items()))
+        funnel.production(on_theme_left_out=on_theme_left_out)
         dropped_roles = [role for role, i in signature_slots.items() if i in left_out]
         signature_slots = {role: i for role, i in signature_slots.items() if i not in left_out}
         if dropped_roles:
@@ -1334,9 +1354,16 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
     if themes.focus():
         # owner, 13 Dec: "Ein Motorsportvideo darf bei Materialmangel auch ausfallen" —
         # the minimum counts focus clips only; never filled up with another sport
-        check_quality([path for i, path in enumerate(paths) if i not in left_out],
-                      planned_shots, signature_slots, length=reel_length,
-                      what=f"{_theme_gate.focus_label()} clips")
+        try:
+            check_quality([path for i, path in enumerate(paths) if i not in left_out],
+                          planned_shots, signature_slots, length=reel_length,
+                          what=f"{_theme_gate.focus_label()} clips")
+        except QualityTooLow as exc:
+            lost = locals().get("on_theme_left_out") or {}
+            if not lost:
+                raise
+            raise QualityTooLow(f"{exc} Self-check: {len(lost)} {_theme_gate.focus_label()} clips were left out "
+                                "by other checks: " + ", ".join(f"{c} ({w})" for c, w in lost.items())) from exc
     elif left_out:
         check_quality([path for i, path in enumerate(paths) if i not in left_out],
                       planned_shots, signature_slots, length=reel_length)
@@ -1462,7 +1489,8 @@ def _render(run: "ReelRun") -> None:
     hook_variants = []
     try:
         details = render_variant(0)
-        verdict = critic.review(out, details)
+        verdict = _theme_gate.judge(critic.review(out, details),
+                                    _theme_gate.edit_issues(selected, details, left_out))
         print(f"Visual critic: {verdict['score']} {verdict['issues'] or 'no issues'}")
         verdict["re_edited"] = 0  # re-edits removed 13 Dec (experimental, always off)
         details["critic"] = verdict
@@ -1475,7 +1503,9 @@ def _render(run: "ReelRun") -> None:
                 variant_details = render_variant(0, target, hook_strategy=strategy,
                                                  hook_base=details["edit_plan"],
                                                  hook_base_payoff=details.get("payoff"))
-                variant_details["critic"] = critic.review(target, variant_details)
+                variant_details["critic"] = _theme_gate.judge(critic.review(target, variant_details),
+                                                              _theme_gate.edit_issues(selected, variant_details,
+                                                                                      left_out))
                 variant_quality = inspect_reel(target, variant_details, reel_length)
                 if variant_quality["errors"]:
                     raise QualityTooLow("Hook variant: " + "; ".join(variant_quality["errors"]))
