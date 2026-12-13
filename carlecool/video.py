@@ -347,6 +347,9 @@ def _coverr_request(session, key: str, query: str, page_size: int):
     return hits
 
 
+COVERR_MAX_WORDS = 3
+
+
 def search_coverr(key: str, mood: str, recent: set[str], session=None, wanted=8, *,
                   keywords=None, page_size: int = 40, per_lane_minimum: int = 4,
                   max_lanes: int = 3, exact: dict[str, tuple[str, ...]] | None = None) -> list[Video]:
@@ -372,6 +375,10 @@ def search_coverr(key: str, mood: str, recent: set[str], session=None, wanted=8,
         motif = provider_query(editorial, "coverr")
         if motif != editorial:  # aesthetic modifiers find nothing in Coverr titles
             ladder = list(dict.fromkeys([motif] + [q for q in ladder if q != editorial]))
+        if not (exact and editorial in exact):
+            # owner analysis, 13 Dec: 30 of 32 Coverr requests with 4+ words found nothing —
+            # Coverr matches short title words, so long phrases are skipped (budget ~50/hour)
+            ladder = [q for q in ladder if len(q.split()) <= COVERR_MAX_WORDS] or ladder[-1:]
         for attempt, query in enumerate(ladder):
             # Stop descending once this lane has enough on-style material.
             if attempt and (sum(1 for v in lane if v.vertical) >= per_lane_minimum

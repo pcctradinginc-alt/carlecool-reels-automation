@@ -62,8 +62,9 @@ def test_coverr_real_phrases_portrait_first(monkeypatch):
     assert result[0].vertical and not result[1].vertical and result[0].query == phrases[0]
     assert result[0].thumb_url.endswith("a.jpg") and result[0].tags == ("sunset",)
     queries = [call.kwargs["params"]["query"] for call in session.get.call_args_list]
-    # Full phrase, then its core words, broad term last; at most 9 requests.
-    assert queries[:3] == [phrases[0], "sampler", "music"]
+    # Owner analysis, 13 Dec: phrases over 3 words are skipped (Coverr finds nothing for them);
+    # core words first, broad term last; at most 9 requests.
+    assert queries[:2] == ["sampler", "music"] and phrases[0] not in queries
     assert session.get.call_count <= 9
 
 

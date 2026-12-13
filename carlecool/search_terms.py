@@ -182,6 +182,19 @@ def shaped(term: str, source: str) -> str | None:
     return " ".join(words[:3]) if len(words) <= 4 else None
 
 
+def focus_archive_terms(source: str) -> list[str]:
+    """Owner analysis, 13 Dec: the focus sport in each archive's own catalogue wording
+    (NARA "auto racing", Open Beelden "autoraces") — data/sports-search.json archive_focus_terms."""
+    try:
+        from . import themes
+        if not themes.focus():
+            return []
+        family = themes.focus_plan()[0]
+        return list(((themes.SPORTS_SEARCH.get("archive_focus_terms") or {}).get(family) or {}).get(source) or ())
+    except Exception:
+        return []
+
+
 def source_queries(info: dict, source: str, run_key: str = "", fallback=()) -> list[str]:
     """Search terms for one archive source: the owner's per-source list for this theme first,
     then the theme's archive / stock words shaped for that source; rotated per run so that
@@ -190,6 +203,9 @@ def source_queries(info: dict, source: str, run_key: str = "", fallback=()) -> l
     from .stylegate import blocked_words
     from .video import Video
     curated = list((info.get("source_queries") or {}).get(source) or ())
+    focus = focus_archive_terms(source) if info.get("people") == "all" else []
+    if focus:  # owner, 13 Dec: a focus Reel searches the archives for its sport only
+        return _rotated(focus, f"{run_key}|{source}|focus") if run_key else focus
     rest = []
     for term in fallback or ():
         t = shaped(term, source) if source != "dvids" else str(term)
