@@ -862,6 +862,89 @@
     "pxb-170258",
     "wm-8347691bf8f7"
    ]
+  },
+  {
+   "at": "2026-12-13T23:15:18+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 78,
+     "missing_cache": 3,
+     "raw_hits": 7,
+     "searches": 35
+    },
+    "europeana": {
+     "raw_hits": 3,
+     "searches": 1
+    },
+    "owned": {
+     "used": 7
+    },
+    "pixabay": {
+     "content_excluded": 55,
+     "missing_cache": 13,
+     "raw_hits": 3058,
+     "searches": 75
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "missing_cache": 1,
+     "raw_hits": 75,
+     "searches": 1
+    },
+    "wikimedia": {
+     "missing_cache": 1,
+     "raw_hits": 27,
+     "scene_failed": 1,
+     "searches": 10
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1053,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 806,
+     "eligible": 11,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 161
+    },
+    "library_rendered": 0,
+    "on_theme": 18,
+    "on_theme_left_out": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995": "other sports session",
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1251463": "other sports session",
+     "wm-8314b1e80e20": "other sports session",
+     "wm-8db0ce379aa0": "scene check"
+    },
+    "reachable": 186,
+    "rendered": 7,
+    "screen_time": {
+     "sport-21-01": 1.54,
+     "sport-21-02": 4.75,
+     "sport-21-03": 3.54,
+     "sport-21-04": 4.75,
+     "sport-21-05": 4.54,
+     "sport-21-06": 3.12,
+     "sport-21-07": 3.0
+    },
+    "stock": {
+     "candidates": 25,
+     "on_theme": 7
+    }
+   },
+   "run": "49170261602",
+   "theme": "sportsday",
+   "used_ids": [
+    "sport-21-01",
+    "sport-21-03",
+    "sport-21-07",
+    "sport-21-04",
+    "sport-21-05",
+    "sport-21-06",
+    "sport-21-02"
+   ]
   }
  ]
 }
