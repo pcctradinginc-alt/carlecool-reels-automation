@@ -147,7 +147,14 @@
     "pxb-205193",
     "pxb-13696"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.28,
+     "value": 11.197
+    }
+   ]
   },
   {
    "id": "pxb-275498",
@@ -364,7 +371,14 @@
     "Iwk8XefbY6",
     "E1cSkxqdrX"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    }
+   ]
   },
   {
    "id": "pxb-183337",
@@ -551,7 +565,20 @@
     "wm-4a52eea0a72e",
     "pxb-380204"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "brightness",
+     "label": "Helligkeit fällt aus dem Reel",
+     "z": 1.8,
+     "value": 0.4887
+    }
+   ]
   },
   {
    "id": "pxb-394504",
@@ -911,7 +938,14 @@
     "pxb-4942",
     "pxb-140595"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    }
+   ]
   },
   {
    "id": "pxb-3055",
@@ -973,7 +1007,14 @@
     "pxb-129420",
     "pxb-338813"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    }
+   ]
   },
   {
    "id": "pxb-229551",
@@ -991,7 +1032,14 @@
     "pxb-129420",
     "pxb-338813"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    }
+   ]
   }
  ],
  "kept": [
