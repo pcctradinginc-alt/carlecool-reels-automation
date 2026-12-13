@@ -1,12 +1,29 @@
 {
- "note": "Owner-supplied archive films (carlecool/imports.py). Download a film from jfklibrary.org in your browser, attach the MP4 to the GitHub release 'archive-imports' and add an entry below; then run the library build with target 'imports'. Only public-domain U.S. government films ('rights': 'us-government-work': White House / Naval Photographic Center / Army Signal Corps / USIA films). Kennedy family home movies are usually copyrighted by the donor and are refused. Political scenes (speeches, campaigns, funerals, motorcades) are refused by title.",
- "example": {
-  "file": "JFKWHF-123-sailing.mp4",
-  "title": "President and Mrs. Kennedy sailing off Hyannis Port",
-  "page": "https://www.jfklibrary.org/asset-viewer/archives/...",
-  "rights": "us-government-work",
-  "theme": "dynasty",
-  "segments": 4
- },
- "items": []
+  "note": "Owner-supplied archive films (carlecool/imports.py). Download a film from jfklibrary.org in your browser, attach the MP4 to the GitHub release 'archive-imports' and add an entry below; then run the library build with target 'imports'. Only public-domain U.S. government films ('rights': 'us-government-work': White House / Naval Photographic Center / Army Signal Corps / USIA films). Kennedy family home movies are usually copyrighted by the donor and are refused. Political scenes (speeches, campaigns, funerals, motorcades) are refused by title.",
+  "example": {
+    "file": "JFKWHF-123-sailing.mp4",
+    "title": "President and Mrs. Kennedy sailing off Hyannis Port",
+    "page": "https://www.jfklibrary.org/asset-viewer/archives/...",
+    "rights": "us-government-work",
+    "theme": "dynasty",
+    "segments": 4
+  },
+  "items": [
+    {
+      "file": "JFKPPP-34-MI_WR.mp4",
+      "title": "Cruising on Lewis Bay",
+      "page": "https://www.jfklibrary.org/asset-viewer/archives/jfkppp-34",
+      "rights": "us-government-work",
+      "theme": "dynasty",
+      "segments": 4
+    },
+    {
+      "file": "JFKPPP-19-MI_WR.mp4",
+      "title": "Hyannis and Squaw Island",
+      "page": "https://www.jfklibrary.org/asset-viewer/archives/jfkppp-19",
+      "rights": "us-government-work",
+      "theme": "dynasty",
+      "segments": 4
+    }
+  ]
 }
