@@ -5159,6 +5159,32 @@
       "hook_line": "we didn't know it was the best part",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T07:11:16+00:00",
+      "kind": "daily",
+      "run_id": 49067856110,
+      "track_id": "2437525050",
+      "video_ids": [
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1005767",
+        "pl-cbas_00006",
+        "pxb-28544",
+        "ov-0beae267-d229-4e1d-900e-d9bd85d95f81",
+        "wm-0350eb18cdb5",
+        "nara-636171404",
+        "wm-02992ce68dcd",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1005767",
+        "pxb-8437"
+      ],
+      "sha256": "0bef7792b5c18308553f9d4200c3b153aed21507030e8498e2c0141185aa6679",
+      "style": "lana",
+      "theme": "hollywood",
+      "trend_bucket": "trend",
+      "trend_id": "satisfying-analog-loop",
+      "hook_strategy": "motion",
+      "hook_line": "the tape remembers everything",
+      "excerpt": "second",
+      "length_bucket": "long"
     }
   ]
 }
