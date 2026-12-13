@@ -76,7 +76,7 @@ def test_registry_trends_carry_an_edit_recipe():
 
 
 def test_choice_is_recorded_as_with_or_without_trend():
-    data = {"verdicts": [{"issue": 5, "verdict": "worse_than_previous", "previous": 4}]}
+    data = {"verdicts": [{"issue": 5, "verdict": "rejected"}]}
     a = {"run_id": 1, "reel_facts": {"trend_variant": "A", "trend_pair": "nostalgic-memory-edit"}}
     b = {"run_id": 1, "reel_facts": {"trend_variant": "B", "trend_id": "nostalgic-memory-edit"}}
     data = verdicts.add_choice(data, 10, a, "tiktok")
@@ -85,7 +85,7 @@ def test_choice_is_recorded_as_with_or_without_trend():
     assert verdicts.trend_preference(data) == {"with": 1, "without": 1}
     assert data["verdicts"][0]["issue"] == 5                # older verdicts stay
     assert verdicts.add_choice(data, 12, {"reel_facts": {}}, "tiktok") is None
-    kept = verdicts.add(data, 13, "worse_than_previous", 12)
+    kept = verdicts.add(data, 13)
     assert len(kept["trend_choices"]) == 2                  # a verdict never drops the choices
 
 

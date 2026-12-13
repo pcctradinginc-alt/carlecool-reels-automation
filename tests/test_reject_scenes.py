@@ -16,7 +16,6 @@ def store(tmp_path, monkeypatch):
     monkeypatch.setattr(verdicts, "PATH", path)
     monkeypatch.setattr(verdicts, "_load_main", lambda: verdicts.load(path))
     monkeypatch.setattr(verdicts, "_issue_payload", lambda _: PAYLOAD)
-    monkeypatch.setattr(verdicts, "previous_issue", lambda issue: issue - 1)
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     monkeypatch.setattr(decisions, "_favourites", lambda: [])
     monkeypatch.setattr(decisions, "published_targets", lambda: {})

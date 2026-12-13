@@ -3,214 +3,182 @@
  "verdicts": [
   {
    "issue": 86,
-   "verdict": "worse_than_previous",
-   "previous": 82,
+   "verdict": "rejected",
    "at": "2026-11-27T21:35:34+00:00"
   },
   {
    "issue": 95,
-   "verdict": "worse_than_previous",
-   "previous": 92,
+   "verdict": "rejected",
    "at": "2026-11-28T09:39:33+00:00"
   },
   {
    "issue": 126,
-   "verdict": "worse_than_previous",
-   "previous": 116,
+   "verdict": "rejected",
    "at": "2026-11-29T14:31:28+00:00",
    "variant": "A"
   },
   {
    "issue": 133,
-   "verdict": "worse_than_previous",
-   "previous": 129,
+   "verdict": "rejected",
    "at": "2026-11-29T20:39:55+00:00",
    "variant": "B"
   },
   {
    "issue": 134,
-   "verdict": "worse_than_previous",
-   "previous": 133,
+   "verdict": "rejected",
    "at": "2026-11-30T04:46:58+00:00",
    "variant": "B"
   },
   {
    "issue": 149,
-   "verdict": "worse_than_previous",
-   "previous": 146,
+   "verdict": "rejected",
    "at": "2026-12-01T04:51:57+00:00",
    "variant": "B"
   },
   {
    "issue": 150,
-   "verdict": "worse_than_previous",
-   "previous": 149,
+   "verdict": "rejected",
    "at": "2026-12-01T04:49:34+00:00",
    "variant": "B"
   },
   {
    "issue": 154,
-   "verdict": "worse_than_previous",
-   "previous": 151,
+   "verdict": "rejected",
    "at": "2026-12-01T19:00:46+00:00",
    "variant": "B"
   },
   {
    "issue": 160,
-   "verdict": "worse_than_previous",
-   "previous": 154,
+   "verdict": "rejected",
    "at": "2026-12-01T19:46:56+00:00",
    "variant": "B"
   },
   {
    "issue": 166,
-   "verdict": "worse_than_previous",
-   "previous": 164,
+   "verdict": "rejected",
    "at": "2026-12-02T19:15:46+00:00",
    "variant": "B"
   },
   {
    "issue": 178,
-   "verdict": "worse_than_previous",
-   "previous": 177,
+   "verdict": "rejected",
    "at": "2026-12-04T04:50:43+00:00"
   },
   {
    "issue": 179,
-   "verdict": "worse_than_previous",
-   "previous": 178,
+   "verdict": "rejected",
    "at": "2026-12-04T04:50:12+00:00"
   },
   {
    "issue": 188,
-   "verdict": "worse_than_previous",
-   "previous": 187,
+   "verdict": "rejected",
    "at": "2026-12-05T11:57:19+00:00",
    "variant": "B"
   },
   {
    "issue": 189,
-   "verdict": "worse_than_previous",
-   "previous": 188,
+   "verdict": "rejected",
    "at": "2026-12-05T16:53:42+00:00",
    "variant": "B"
   },
   {
    "issue": 193,
-   "verdict": "worse_than_previous",
-   "previous": 192,
+   "verdict": "rejected",
    "at": "2026-12-05T22:00:31+00:00"
   },
   {
    "issue": 213,
-   "verdict": "worse_than_previous",
-   "previous": 212,
+   "verdict": "rejected",
    "at": "2026-12-06T14:40:14+00:00"
   },
   {
    "issue": 221,
-   "verdict": "worse_than_previous",
-   "previous": 217,
+   "verdict": "rejected",
    "at": "2026-12-06T19:24:55+00:00",
    "variant": "B"
   },
   {
    "issue": 222,
-   "verdict": "worse_than_previous",
-   "previous": 221,
+   "verdict": "rejected",
    "at": "2026-12-06T19:24:15+00:00",
    "variant": "B"
   },
   {
    "issue": 240,
-   "verdict": "worse_than_previous",
-   "previous": 239,
+   "verdict": "rejected",
    "at": "2026-12-08T04:46:00+00:00"
   },
   {
    "issue": 241,
-   "verdict": "worse_than_previous",
-   "previous": 240,
+   "verdict": "rejected",
    "at": "2026-12-08T04:45:33+00:00"
   },
   {
    "issue": 242,
-   "verdict": "worse_than_previous",
-   "previous": 241,
+   "verdict": "rejected",
    "at": "2026-12-08T04:45:16+00:00"
   },
   {
    "issue": 246,
-   "verdict": "worse_than_previous",
-   "previous": 245,
+   "verdict": "rejected",
    "at": "2026-12-08T07:43:41+00:00",
    "variant": "B"
   },
   {
    "issue": 249,
-   "verdict": "worse_than_previous",
-   "previous": 248,
+   "verdict": "rejected",
    "at": "2026-12-08T14:20:49+00:00",
    "variant": "B"
   },
   {
    "issue": 252,
-   "verdict": "worse_than_previous",
-   "previous": 251,
+   "verdict": "rejected",
    "at": "2026-12-08T20:49:20+00:00",
    "variant": "B"
   },
   {
    "issue": 261,
-   "verdict": "worse_than_previous",
-   "previous": 260,
+   "verdict": "rejected",
    "at": "2026-12-09T04:50:20+00:00"
   },
   {
    "issue": 262,
-   "verdict": "worse_than_previous",
-   "previous": 261,
+   "verdict": "rejected",
    "at": "2026-12-09T04:49:52+00:00"
   },
   {
    "issue": 264,
-   "verdict": "worse_than_previous",
-   "previous": 263,
+   "verdict": "rejected",
    "at": "2026-12-09T17:44:38+00:00",
    "variant": "B"
   },
   {
    "issue": 285,
-   "verdict": "worse_than_previous",
-   "previous": 284,
+   "verdict": "rejected",
    "at": "2026-12-10T09:32:36+00:00",
    "variant": "B"
   },
   {
    "issue": 287,
-   "verdict": "worse_than_previous",
-   "previous": 285,
+   "verdict": "rejected",
    "at": "2026-12-10T10:58:57+00:00",
    "variant": "B"
   },
   {
    "issue": 293,
-   "verdict": "worse_than_previous",
-   "previous": 292,
+   "verdict": "rejected",
    "at": "2026-12-10T16:13:53+00:00",
    "variant": "B"
   },
   {
    "issue": 328,
-   "verdict": "worse_than_previous",
-   "previous": 327,
+   "verdict": "rejected",
    "at": "2026-12-12T06:57:43+00:00",
    "variant": "B"
   },
   {
    "issue": 342,
-   "verdict": "worse_than_previous",
-   "previous": 340,
+   "verdict": "rejected",
    "at": "2026-12-12T21:15:11+00:00",
    "variant": "B"
   }

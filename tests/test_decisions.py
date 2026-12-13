@@ -22,14 +22,18 @@ def test_collect_published_discarded_and_ignores_undecided():
     assert data["decisions"][0]["motifs"] == ["sailboat"]
 
 
-def test_adjustment_is_gradual_and_never_a_ban():
-    data = {"decisions": [{"decision": "discarded", "video_ids": ["x"], "motifs": ["speedboat"]}] * 10
-            + [{"decision": "published", "video_ids": ["y"], "motifs": ["sailboat"]}]}
+def test_adjustment_is_gradual_and_never_a_ban(monkeypatch):
+    # audit, 13 Dec: only a rejection that blames the pictures costs clips / motifs
+    monkeypatch.setattr("carlecool.verdicts.load", lambda *a, **k: {"verdicts": [
+        {"issue": n, "verdict": "rejected", "reasons": ["footage_or_theme"]} for n in range(1, 11)]})
+    data = {"decisions": [{"issue": n, "decision": "discarded", "video_ids": ["x"], "motifs": ["speedboat"]}
+                          for n in range(1, 11)]
+            + [{"issue": 11, "decision": "published", "video_ids": ["y"], "motifs": ["sailboat"]}]}
     clips, motifs = decisions.scores(data)
     bad = decisions.adjustment(SimpleNamespace(id="x", query="Speedboat"), clips, motifs)
     one = decisions.adjustment(SimpleNamespace(id="z", query="speedboat"),
                                *decisions.scores({"decisions": data["decisions"][:1]}))
     good = decisions.adjustment(SimpleNamespace(id="y", query="sailboat"), clips, motifs)
-    assert -0.56 <= bad < 0 and abs(one) <= 0.05 + 1e-9         # capped; one discard is a small nudge
+    assert -0.56 <= bad < 0 and abs(one) <= 0.10 + 1e-9         # capped; one discard is a small nudge
     assert 0 < good <= decisions.BONUS_CAP
     assert decisions.adjustment(SimpleNamespace(id="n", query="porch"), clips, motifs) == 0.0

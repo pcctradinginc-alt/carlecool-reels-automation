@@ -136,9 +136,12 @@ def scores(data: dict | None = None) -> tuple[dict[str, int], dict[str, int]]:
                 for vid in row["scene_clips"]:
                     clips[str(vid)] = clips.get(str(vid), 0) - loss
             continue
-        if sign < 0 and reason:
+        if sign < 0:
             # Multiple reasons still describe a single decision. Editing faults never blacklist footage.
-            sign = -2 if reason.intersection({"footage_or_theme", "off_theme"}) else 0
+            # Audit, 13 Dec: a rejection WITHOUT reason and without marked scenes (old button,
+            # 33 such Reels) does not say which picture was bad — it no longer costs every clip
+            # of the Reel a point; only "Bildmaterial / Thema" or marked scenes blame pictures.
+            sign = -2 if (reason or set()).intersection({"footage_or_theme", "off_theme"}) else 0
         for vid in d.get("video_ids") or []:
             clips[str(vid)] = clips.get(str(vid), 0) + sign
         for m in d.get("motifs") or []:
@@ -166,6 +169,13 @@ def adjustment(video, clip_scores: dict[str, int], motif_scores: dict[str, int])
     return adj + min(BONUS_CAP, BONUS_STEP * positives)
 
 
+def summary(data: dict) -> str:
+    """Audit, 13 Dec: revision requests are neither publications nor rejections."""
+    count = {k: sum(1 for d in data.get("decisions") or [] if d.get("decision") == k)
+             for k in ("published", "discarded", "revision")}
+    return f"{count['published']} published, {count['discarded']} discarded, {count['revision']} revision requests"
+
+
 def refresh(request=None, state: dict | None = None) -> dict:
     """Read all review issues and write data/decisions.json (performance job, daily)."""
     if request is None:
@@ -187,6 +197,5 @@ def refresh(request=None, state: dict | None = None) -> dict:
     data = collect(issues, published, comments_of)
     PATH.parent.mkdir(parents=True, exist_ok=True)
     PATH.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    n_pub = sum(1 for d in data["decisions"] if d["decision"] == "published")
-    print(f"Decisions: {n_pub} published, {len(data['decisions']) - n_pub} discarded")
+    print("Decisions: " + summary(data))
     return data
