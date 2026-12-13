@@ -372,7 +372,9 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     recent = recent_video_ids(previews)
     # Owner, 6 Dec: clips of the last CLIP_LOCK_DAYS days are locked (every source); thin
     # material falls back to the clip used longest ago, never to yesterday's.
-    locked = locked_video_ids(previews)
+    # Owner, 13 Dec: focus Reels (one sport) failed for lack of clips — 1000 locked clips;
+    # a focus Reel only skips the last 3 days' clips.
+    locked = locked_video_ids(previews, days=3 if os.getenv("CARLECOOL_FOCUS", "").strip() else None)
     used_at = last_used(previews)
     print(f"Clip lock: {len(locked)} clips from the last days are locked")
     keep = prefer_clips()
