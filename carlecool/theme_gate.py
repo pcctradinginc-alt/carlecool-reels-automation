@@ -32,6 +32,16 @@ EXTRA = {
                    "kart", "pit lane", "pitlane", "paddock", "race driver", "racing driver", "le mans",
                    "touring car", "drag race", "dragster", "autodromo", "circuit de", "monza", "silverstone",
                    "nurburgring", "nürburgring", "interlagos", "zandvoort"),
+    # owner, 13 Dec: boxing / gym focus Reels failed — clips like "Wrapping hand with a
+    # bandage" or "heavy bag" were dropped because the title lacked the word "boxing"
+    "boxing": ("boxer", "boxers", "punch", "punches", "punching", "heavy bag", "punching bag", "sparring",
+               "hand wrap", "hand wraps", "wrapping hand", "bandage", "boxing glove", "gloves",
+               "shadowbox", "shadowboxing", "jab", "uppercut", "ring ropes", "kickboxing"),
+    "gym": ("workout", "fitness", "dumbbell", "dumbbells", "barbell", "kettlebell", "squat", "squats",
+            "deadlift", "pull up", "pull ups", "push up", "push ups", "weights", "weightlifting",
+            "exercise", "calisthenics", "sit ups", "crossfit", "gym"),
+    "running": ("runner", "runners", "running", "jogging", "jogger", "sprint", "sprinter", "sprinting",
+                "marathon", "racetrack", "track and field", "stadium track"),
 }
 
 

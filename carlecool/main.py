@@ -712,7 +712,8 @@ def _select_stock_and_library(run: "ReelRun") -> None:
         candidates.sort(key=lambda video: (video.id in long_memory, not bool(video.sport_session)))
     # Owner, 12 Dec: "alle Quellen gleich nutzen" - no single source (own clips, Coverr,
     # Pixabay ...) may fill more than a fair share of the stock slots; the rest goes to the others.
-    sources_seen = {v.source for v in candidates} or {"stock"}
+    sources_seen = {v.source for v in candidates
+                    if not (v.source == "coverr" and coverr_blocked())} or {"stock"}  # a blocked source frees its share
     source_cap = max(3, -(-stock_limit // len(sources_seen)))
     print(f"Source balance: at most {source_cap} clips per source ({', '.join(sorted(sources_seen))})")
     for video in candidates:
