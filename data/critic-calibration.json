@@ -1,44 +1,44 @@
 {
- "n_good": 96,
+ "n_good": 99,
  "n_bad": 32,
  "min_verdicts": 20,
  "status": "not predictive",
- "median_good": 0.8805000000000001,
+ "median_good": 0.881,
  "median_bad": 0.887,
  "plan_parts": {
   "coherence": {
    "status": "insufficient",
-   "n": 16,
+   "n": 19,
    "multiplier": 1.0
   },
   "quality": {
    "status": "insufficient",
-   "n": 16,
+   "n": 19,
    "multiplier": 1.0
   },
   "opening": {
    "status": "insufficient",
-   "n": 16,
+   "n": 19,
    "multiplier": 1.0
   },
   "variety": {
    "status": "insufficient",
-   "n": 16,
+   "n": 19,
    "multiplier": 1.0
   },
   "distinct": {
    "status": "insufficient",
-   "n": 16,
+   "n": 19,
    "multiplier": 1.0
   },
   "fresh": {
    "status": "insufficient",
-   "n": 16,
+   "n": 19,
    "multiplier": 1.0
   },
   "moment": {
    "status": "insufficient",
-   "n": 16,
+   "n": 19,
    "multiplier": 1.0
   }
  },
@@ -46,37 +46,37 @@
   "lana": {
    "coherence": {
     "status": "insufficient",
-    "n": 12,
+    "n": 15,
     "multiplier": 1.0
    },
    "quality": {
     "status": "insufficient",
-    "n": 12,
+    "n": 15,
     "multiplier": 1.0
    },
    "opening": {
     "status": "insufficient",
-    "n": 12,
+    "n": 15,
     "multiplier": 1.0
    },
    "variety": {
     "status": "insufficient",
-    "n": 12,
+    "n": 15,
     "multiplier": 1.0
    },
    "distinct": {
     "status": "insufficient",
-    "n": 12,
+    "n": 15,
     "multiplier": 1.0
    },
    "fresh": {
     "status": "insufficient",
-    "n": 12,
+    "n": 15,
     "multiplier": 1.0
    },
    "moment": {
     "status": "insufficient",
-    "n": 12,
+    "n": 15,
     "multiplier": 1.0
    }
   },
