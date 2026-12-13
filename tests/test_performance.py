@@ -73,7 +73,8 @@ def test_collect_fetches_checkpoints_once_and_parses_platforms():
 
 def test_model_needs_enough_posts_before_deciding():
     def post(bucket, shares, roles=("gear",)):
-        return {"facts": {"length_bucket": bucket, "roles": list(roles), "question": False, "style": "lana"},
+        return {"facts": {"length_bucket": bucket, "roles": list(roles), "question": False, "style": "lana",
+                          "experiment": "length"},
                 "checkpoints": {"d2": {"platforms": {"tiktok": {"views": 1000, "shares": shares, "likes": 50}}}}}
     data = {"posts": {f"s{i}": post("short", 30) for i in range(29)} | {f"l{i}": post("long", 10, ()) for i in range(30)}}
     model = performance.build_model(data)
@@ -115,7 +116,7 @@ def test_score_parts_units_and_missing_values():
 
 def test_reach_counts_and_platforms_learn_separately():
     def post(views, text, platform="tiktok"):
-        return {"facts": {"text_hook": text},
+        return {"facts": {"text_hook": text, "experiment": "text_hook"},
                 "checkpoints": {"d2": {"platforms": {platform: {
                     "views": views, "likes": 5, "shares": 0, "igReelsAvgWatchTime": 2500,
                     "completionRate": 0.03, "videoDurationSeconds": 18}}}}}

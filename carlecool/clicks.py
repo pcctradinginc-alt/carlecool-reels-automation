@@ -65,6 +65,26 @@ def merge(data: dict, rows: list[dict], measured_at: str | None = None) -> dict:
     return out
 
 
+def merge_files(remote: dict, local: dict) -> dict:
+    """Two click files (concurrent runs): the worker's totals only grow, so the larger count
+    per day / platform / track wins; measured_since is the earliest, measured_at the latest."""
+    days: dict = {}
+    for src in (remote or {}, local or {}):
+        for day, plats in (src.get("days") or {}).items():
+            for plat, tracks in (plats or {}).items():
+                cell = days.setdefault(day, {}).setdefault(plat, {})
+                for track, n in (tracks or {}).items():
+                    cell[track] = max(int(cell.get(track, 0)), int(n or 0))
+    out = {"version": 1, "days": dict(sorted(days.items()))}
+    since = [x for x in ((remote or {}).get("measured_since"), (local or {}).get("measured_since")) if x]
+    last = [x for x in ((remote or {}).get("measured_at"), (local or {}).get("measured_at")) if x]
+    if since:
+        out["measured_since"] = min(since)
+    if last:
+        out["measured_at"] = max(last)
+    return out
+
+
 def load(path: Path = PATH) -> dict:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))

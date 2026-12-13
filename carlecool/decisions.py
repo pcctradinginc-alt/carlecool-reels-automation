@@ -60,7 +60,9 @@ def collect(issues: list[dict], published_issues: set[int], comments_of) -> dict
         sources = [s for s in data.get("footage_sources") or [] if s.get("used", True)]  # only clips really shown
         motifs = sorted({str(s.get("motif")).lower() for s in sources if s.get("motif")})
         shown = [str(s["id"]) for s in sources if s.get("id")] or list(data.get("video_ids") or [])
-        out.append({"issue": number, "decision": decision, "video_ids": shown,
+        out.append({"issue": number, "decision": decision, "video_ids": shown, "run_id": data.get("run_id"),
+                    # audit, 13 Dec: production funnel and screen time next to the verdict
+                    "production": facts.get("production_funnel"),
                     "motifs": motifs, "style": facts.get("style"), "variant": facts.get("variant"),
                     "theme": facts.get("theme"), "opening_clip": facts.get("opening_clip"),
                     "pipeline": facts.get("pipeline"), "critic": (facts.get("critic") or {}).get("score"),

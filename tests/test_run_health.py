@@ -85,7 +85,7 @@ def test_every_data_file_is_stored_at_a_repository_path(module, monkeypatch):
         if original is None:
             path.write_text("{}\n", encoding="utf-8")
         api.files[f"data/{path.name}"] = ("{}\n", "old")
-        performance.commit_json(path, "test [skip ci]", request=api)
+        performance.commit_json(path, "test [skip ci]", request=api, replace=True)
         performance.commit_json(path, "test [skip ci]", request=api,
                                 merge_remote=lambda remote, local: dict(remote, n=1))
     finally:
@@ -101,4 +101,4 @@ def test_foreign_paths_are_refused(tmp_path):
     outside.write_text("{}")
     for bad in (outside, Path("../x.json")):
         with pytest.raises(ValueError):
-            performance.commit_json(bad, "x", request=FakeContents())
+            performance.commit_json(bad, "x", request=FakeContents(), replace=True)

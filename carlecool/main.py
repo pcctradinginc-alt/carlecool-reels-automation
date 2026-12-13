@@ -284,11 +284,36 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # Audit, 13 Dec: learned results are REPORTED (mail line) and never drive production
     # automatically (former CARLECOOL_PERFORMANCE_APPLY, always off, removed).
     perf_report, perf_model = perf_model, {}
-    length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model)
+    # Audit, 13 Dec: ONE test factor per Reel; the others stay at their control value
+    from . import experiments
+    experiment = experiments.choose(edition, hook_batch=hook_batch)
+    experiment_overrides: list[str] = []
+    print(f"Experiment of this Reel: {experiment} (other factors at control: "
+          + ", ".join(f"{k}={v}" for k, v in experiments.CONTROL.items() if k != experiment) + ")")
+    if experiment == "length" or os.getenv("CARLECOOL_LENGTH", "").strip().lower() in ("short", "long"):
+        length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model)
+        if length_choice["reason"] == "manual":
+            experiment_overrides.append("length")
+    else:
+        length_choice = {"bucket": experiments.CONTROL["length"], "target": float(config.reel_seconds),
+                         "reason": f"control (this Reel tests {experiment})"}
     print(f"Reel length: {length_choice['bucket']} (target {length_choice['target']:.0f}s; {length_choice['reason']})")
     from .verdicts import avoid_excerpt
-    excerpt_choice = performance.choose_excerpt(track.id, previews, edition, avoid_excerpt(track.id)) if fixed_start is None \
-        else {"excerpt": "start", "reason": "profile: beginning"}
+    avoid_part = avoid_excerpt(track.id)
+    if fixed_start is not None:
+        excerpt_choice = {"excerpt": "start", "reason": "profile: beginning"}
+        experiment_overrides.append("excerpt")
+    elif experiment == "excerpt" or os.getenv("CARLECOOL_EXCERPT", "").strip():
+        excerpt_choice = performance.choose_excerpt(track.id, previews, edition, avoid_part)
+        if excerpt_choice["reason"] == "manual" or avoid_part:
+            experiment_overrides.append("excerpt")
+    elif avoid_part == experiments.CONTROL["excerpt"]:
+        # owner verdict "Songstelle passt nicht" on the control part: another part, not a test
+        excerpt_choice = performance.choose_excerpt(track.id, previews, edition, avoid_part)
+        experiment_overrides.append("excerpt")
+    else:
+        excerpt_choice = {"excerpt": experiments.CONTROL["excerpt"],
+                          "reason": f"control (this Reel tests {experiment})"}
     print(f"Song part: {excerpt_choice['excerpt']} ({excerpt_choice['reason']})")
     features = analyze_audio(str(audio), length_choice["target"], track.genre, fixed_start=fixed_start,
                              excerpt=excerpt_choice["excerpt"])
@@ -593,6 +618,17 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
           f"({len(footage_library.get('clips', {}))} catalogued in all)")
     print("Library final filters:", dict(library_diag, used=len(library_ids), classic=classic_pipeline()))
     candidates = [v for v in candidates if v.id not in library_ids]
+    # audit, 13 Dec: production funnel — what this Reel could reach and what fits the theme
+    funnel.production(
+        catalogued=int(library_diag.get("total") or len(footage_library.get("clips") or {})),
+        reachable=with_file + len(candidates),
+        on_theme=(int(library_diag.get("eligible") or 0) + int(library_diag.get("reserve_locked") or 0)
+                  + sum(1 for v in candidates if not _theme_gate.clip_reason(v))),
+        library={"catalogued_director": len(mine), "with_file": with_file,
+                 "eligible": int(library_diag.get("eligible") or 0),
+                 "reserve_locked": int(library_diag.get("reserve_locked") or 0), "selected": len(library_ids)},
+        stock={"candidates": len(candidates),
+               "on_theme": sum(1 for v in candidates if not _theme_gate.clip_reason(v))})
     if sporty and not classic_pipeline():
         # Owner, 12 Dec: "wieder genau die gleichen Videos" - session clips go first only
         # while they are not locked; used ones fall back behind every fresh clip.
@@ -1017,12 +1053,22 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     hook_line = hooktext.choose(style_name, style_variant, edition,
                                 prefer=performance.preferred(perf_model, "text"),
                                 lines=hook_lines)
-    print(f"Text hook: {hook_line!r}" if hook_line else "Text hook: none (A/B test)")
+    text_mode = os.getenv("CARLECOOL_TEXT_HOOK", "test").strip().lower()
+    if text_mode != "test":
+        experiment_overrides.append("text_hook")
+    elif experiment != "text_hook":
+        hook_line = ""  # control: no text hook while another factor is tested
+    print(f"Text hook: {hook_line!r}" if hook_line else
+          ("Text hook: none (A/B test)" if experiment == "text_hook" else "Text hook: none (control)"))
     from . import reach
     # Hook Intelligence (owner, 1 Dec): balanced test of four openings, one factor each
+    forced_hook = os.getenv("CARLECOOL_HOOK", "").strip().lower()
     hook_strategy = ("push" if classic_pipeline()
-                     else os.getenv("CARLECOOL_HOOK", "").strip().lower() if os.getenv("CARLECOOL_HOOK", "").strip().lower() in reach.HOOK_TESTS
-                     else reach.hook_test(previews, edition))
+                     else forced_hook if forced_hook in reach.HOOK_TESTS
+                     else reach.hook_test(previews, edition) if experiment == "hook_strategy"
+                     else experiments.CONTROL["hook_strategy"])
+    if forced_hook in reach.HOOK_TESTS or classic_pipeline():
+        experiment_overrides.append("hook_strategy")
     if hook_batch:
         hook_strategy = winner or test_hooks[0]
     print(f"Hook strategy: {hook_strategy}")
@@ -1133,6 +1179,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         if dropped_roles:
             print(f"Coherence: signature roles left out: {', '.join(dropped_roles)}")
 
+    funnel.production(downloaded=len(selected), accepted=len(selected) - len(left_out))
     if required_session and sport_session is None:
         raise QualityTooLow("Too few usable clips remain in the original sports session")
     if themes.focus():
@@ -1280,6 +1327,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if off_theme_used:  # last line of defence: no off-theme clip ever reaches a review mail
         raise QualityTooLow("Theme gate: the edit used clips outside the theme: " + ", ".join(off_theme_used)
                             + ". No review mail sent.")
+    funnel.production(rendered=len(used_clips), screen_time=screen_time(details, selected),
+                      library_rendered=sum(1 for v in used_clips if v.id in library_ids))
     search_rotation.note_selected(used_clips)  # adaptive search: terms whose clips are in the Reel
     search_rotation.save()
     caption_topics = [theme or "", themes.focus(), style_variant or "",
@@ -1303,6 +1352,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "openverse", "nara", "dvids", "peertube", "europeana", "jfklibrary")),
         "question": bool(caption_copy["question"]), "hashtags": caption_copy["hashtags"],
         "theme": theme,
+        # audit, 13 Dec: the one factor this Reel tests (performance compares only these Reels)
+        "experiment": experiment, "experiment_overrides": sorted(set(experiment_overrides)),
         "theme_roof": roof_theme,  # owner, 11 Dec: theme = the world of this Reel, roof = rotation theme
         "goodvibes_turn": goodvibes,  # owner, 11 Dec: warm turn on the climax
         "hook_at": round(float(getattr(features, "hook_at", 0.0) or 0.0), 2),
@@ -1336,7 +1387,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                  quality=(shot_dna[i] or {}).get("quality") if i < len(shot_dna) else None)
                             for i, v in enumerate(selected)],
         "caption": caption_for(track, selected, caption_copy), "caption_variant": caption_copy,
-        "reel_facts": reel_facts, "length_bucket": reel_facts["length_bucket"],
+        "reel_facts": dict(reel_facts, production_funnel=funnel.production_record()),
+        "length_bucket": reel_facts["length_bucket"],
         "creative_plan": dict(creative_plan.as_dict(), storyboard=details.get("slot_functions") or [],
                               **({"song_motif": song_motif} if song_motif else {}),),
         "performance_summary": performance.summary(perf_report),
@@ -1385,6 +1437,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 variant["reel_facts"]["sport_references"] = sport_edit.reference_report(variant_details, sport_session)
             variant["reel_facts"].update(edit_facts(variant_details, selected, library_ids),
                                          hook_strategy=strategy)
+            if variant["reel_facts"].get("production_funnel"):
+                variant["reel_facts"]["production_funnel"] = variant_funnel(
+                    variant["reel_facts"]["production_funnel"], variant_details, selected)
             if "human_moment" in facts:
                 variant["reel_facts"]["human_moment"] = (variant_details.get("payoff") or {}).get("moment")
             used = set(variant_details.get("used_sources") or range(len(selected)))
@@ -1485,6 +1540,25 @@ def edit_facts(details: dict, selected: list, library_ids=frozenset()) -> dict:
     }
 
 
+def screen_time(details: dict, selected: list) -> dict[str, float]:
+    """Seconds on screen per clip id in one rendered edit (audit, 13 Dec)."""
+    out: dict[str, float] = {}
+    for shot in (details.get("edit_plan") or []) if isinstance(details, dict) else []:
+        i = shot.get("source_index")
+        if isinstance(i, int) and 0 <= i < len(selected):
+            cid = getattr(selected[i], "id", str(i))
+            out[cid] = round(out.get(cid, 0.0) + float(shot.get("duration") or 0), 2)
+    return out
+
+
+def variant_funnel(base: dict | None, details: dict, selected: list) -> dict | None:
+    """The production funnel of a variant: same material as A, its own final edit."""
+    if not base:
+        return None
+    used = [i for i in (details.get("used_sources") or ()) if 0 <= i < len(selected)]
+    return dict(base, rendered=len(used), screen_time=screen_time(details, selected))
+
+
 def write_trend_variant(metadata_a: dict, pair: dict, selected: list, library_ids=frozenset(),
                         sport_report=None) -> Path:
     """reel_metadata.json of variant B next to its MP4 (review.py delivers it as its own
@@ -1506,6 +1580,8 @@ def write_trend_variant(metadata_a: dict, pair: dict, selected: list, library_id
     for key in ("sport_references", "human_moment", "kindness_payoff"):
         facts.pop(key, None)  # A's analysis of A's edit; recomputed below where possible
     facts.update(edit_facts(details, selected, library_ids))
+    if facts.get("production_funnel"):
+        facts["production_funnel"] = variant_funnel(facts["production_funnel"], details, selected)
     facts.update({
         "trend_mode": "pair", "trend_variant": "B", "trend_id": trend["id"], "trend_pair": trend["id"],
         "trend_bucket": "trend", "trend_score": trend["score"],

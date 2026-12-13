@@ -26,6 +26,16 @@ PENALTY = 0.08         # subtracted from the reference similarity (ranking, REF_
 _VECS = None
 
 
+def merge(remote: dict, local: dict) -> dict:
+    """Replaced / kept clips of both sides (audit, 13 Dec: concurrent revisions)."""
+    clips = {str(c.get("id")): c for c in (remote or {}).get("clips") or []}
+    clips.update({str(c.get("id")): c for c in (local or {}).get("clips") or []})
+    kept = {(str(k.get("id")), k.get("issue")): k for k in (remote or {}).get("kept") or []}
+    kept.update({(str(k.get("id")), k.get("issue")): k for k in (local or {}).get("kept") or []})
+    return dict(remote or {}, **{k: v for k, v in (local or {}).items() if k not in ("clips", "kept")},
+                clips=list(clips.values()), kept=list(kept.values()))
+
+
 def load() -> dict:
     try:
         data = json.loads(PATH.read_text(encoding="utf-8"))

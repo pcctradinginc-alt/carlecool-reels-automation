@@ -29,6 +29,7 @@ def test_second_part_is_another_strong_lift_far_from_the_hook():
 
 
 def test_excerpt_is_a_reported_factor():
-    rows = [{"relative": 1.0, "facts": {"excerpt": e}} for e in ("hook", "second", "start", "hook")]
+    rows = [{"relative": 1.0, "facts": {"excerpt": e, "experiment": "excerpt"}} for e in ("hook", "second", "start", "hook")]
+    rows.append({"relative": 9.0, "facts": {"excerpt": "hook"}})  # multi-factor Reel: not counted
     rep = performance._model_for(rows)["report"]["excerpt"]
     assert rep["hook"]["n"] == 2 and rep["hook"]["enough"] is False

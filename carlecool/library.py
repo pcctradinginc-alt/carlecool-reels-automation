@@ -228,6 +228,8 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
     reserve = candidates(data, director=director, theme=theme,
                          exclude=set(exclude) | {v.id for v in fresh}, limit=max(limit * 4, 20))
     picked = oldest_first(reserve, used_at)[:limit - len(fresh)]
+    if diagnostics is not None:  # audit, 13 Dec: "3 eligible, 4 used" = 3 unlocked + 1 locked reserve
+        diagnostics["reserve_locked"] = len(picked)
     print(f"Library clip lock: {len(fresh)} unlocked clips, {len(picked)} locked ones as reserve (oldest use first)")
     return fresh + picked
 
@@ -487,7 +489,8 @@ def main() -> int:
         try:  # fingerprints of replaced clips that were catalogued only now (replaced.py)
             from . import replaced
             if replaced.backfill():
-                commit_json(replaced.PATH, "replaced: fingerprints of replaced clips [skip ci]")
+                commit_json(replaced.PATH, "replaced: fingerprints of replaced clips [skip ci]",
+                            merge_remote=replaced.merge)
         except Exception as exc:
             from .health import note
             note("library", "replaced-clip fingerprints not stored", "warn", exc)
