@@ -23,7 +23,11 @@ from . import themes
 CONFLICTS = {
     "motorsport": ("horse", "jockey", "equestrian", "racehorse", "bicycle", "cycling", "cyclist", "peloton",
                    "boat", "rowing", "paddl", "kayak", "canoe", "marathon", "runner", "skate", "surf", "ski ",
-                   "skiing", "dog", "greyhound", "camel", "pigeon", "toy", "slot car", "video game", "gaming"),
+                   "skiing", "dog", "greyhound", "camel", "pigeon", "toy", "slot car", "video game", "gaming",
+                   # archive titles (Europeana / Beeld en Geluid are mostly Dutch, also German, French)
+                   "paard", "renpaard", "rennpferd", "draverij", "harddraverij", "pferd", "cheval", "hippique", "cavall", "caball",
+                   "wielren", "wielerwedstrijd", "fiets", "radrenn", "radfahr", "radsport", "cyclis", "ciclis",
+                   "roei", "zeil", "segel", "schaats", "hond", "hund", "windhond"),
 }
 # Title words that name the focus sport beyond the search keys in themes.SPORTS.
 EXTRA = {
@@ -45,8 +49,36 @@ EXTRA = {
 }
 
 
+# Archive titles in other languages (owner's runs 13 Dec: "BEP VAN KLAVEREN ONTTROONT
+# CHRISTOFORIDES - BOKSEN" and "Bokswedstrijd Holland-Duitsland" were dropped as "not boxing").
+# Word beginnings: " boks" matches "boksen", "bokser", "bokswedstrijd".
+FOREIGN = {
+    "motorsport": ("autorace", "autoraces", "autoren", "motorrace", "motorren", "rennwagen", "renwagen",
+                   "raceauto", "racewagen", "rennstrecke", "racebaan", "rallye", "formule 1", "formule een",
+                   "formel 1", "großer preis", "grosser preis", "gran premio", "grand prix", "course automobile",
+                   "courses automobiles", "automobilismo", "corsa automobil", "carrera de coches"),
+    "boxing": ("boks", "boxkampf", "boxen", "boxer", "la boxe", "de boxe", "boxeur", "boxeo", "boxeador",
+               "pugil", "faustkampf", "vuistvecht"),
+    "gym": ("bodybuild", "krachtsport", "krachttrain", "krafttrain", "kraftsport", "gewichthef", "gewichtheb",
+            "halters", "halterofil", "musculation", "culturis", "sollevamento pesi", "fitnessstudio"),
+    "running": ("hardlo", "hardloop", "läufer", "langlauf", "marathonlauf", "atletiek", "leichtathlet",
+                "athlétisme", "atletica", "atletismo", "course à pied", "veldloop", "crosscountry"),
+    "soccer": ("voetbal", "fußball", "fussball", "calcio", "fútbol", "futbol"),
+    "basketball": ("basketbal", "basquet", "pallacanestro"),
+    "baseball": ("honkbal",),
+    "racket": ("tennis", "tenis"),
+}
+
+
 def _norm(text: str) -> str:
     return " " + " ".join("".join(c if c.isalnum() else " " for c in (text or "").lower()).split()) + " "
+
+
+def _has(text: str, key: str) -> bool:
+    """Word beginning in the normalised title; keys of up to 3 letters only as a whole word
+    ("box" must not match "Boxes of apples", "f1" not "f150")."""
+    k = _norm(key).strip()
+    return f" {k} " in text if len(k) <= 3 else f" {k}" in text
 
 
 def focus_family() -> tuple[str | None, str | None]:
@@ -72,6 +104,7 @@ def focus_keys() -> tuple[str, ...]:
     family, group = focus_family()
     keys = list(themes.SPORTS.get(family or "", ()))
     keys += list(EXTRA.get(family or "", ()))
+    keys += list(FOREIGN.get(family or "", ()))
     if not keys and group:
         keys = list(themes.focus_search_words()) + [group]
     if group:
@@ -97,7 +130,7 @@ def reason(title: str, query: str = "") -> str | None:
             return None  # unknown focus word: fall back to the general sports rule below
         t = _norm(text)
         family, _group = focus_family()
-        hit = next((k for k in keys if f" {_norm(k).strip()}" in t), None)
+        hit = next((k for k in keys if _has(t, k)), None)
         if not hit:
             return f"not {focus_label()}"
         clash = next((c for c in CONFLICTS.get(family or "", ()) if f" {c}" in t), None)
@@ -127,3 +160,29 @@ def scene_prompts(default):
 def violations(videos) -> list[str]:
     """Clips in the final edit that do not belong to the theme (must be empty)."""
     return [f"{getattr(v, 'id', '?')} ({r})" for v in videos for r in [clip_reason(v)] if r]
+
+
+def edit_issues(selected, details: dict, left_out=frozenset()) -> list[str]:
+    """Theme findings for the visual critic (audit, 13 Dec: the critic scored the horse
+    opening of a motorsport Reel 88.7 % "without issues" — it never knew the theme)."""
+    if not active() or not isinstance(details, dict):
+        return []
+    used_idx = details.get("used_sources") or [i for i in range(len(selected)) if i not in left_out]
+    used = [selected[i] for i in used_idx if 0 <= i < len(selected)]
+    issues = [f"off-theme clip in the edit: {x}" for x in violations(used)]
+    plan = details.get("edit_plan") or []
+    first = plan[0].get("source_index") if plan and isinstance(plan[0], dict) else None
+    if isinstance(first, int) and 0 <= first < len(selected):
+        why = clip_reason(selected[first])
+        if why:
+            issues.insert(0, f"opening clip off theme: {getattr(selected[first], 'id', '?')} ({why})")
+    return issues
+
+
+def judge(verdict: dict, issues: list[str]) -> dict:
+    """An off-theme edit can never look good to the critic: issues first, score at most 0.3."""
+    if issues and isinstance(verdict, dict):
+        verdict["theme_issues"] = list(issues)
+        verdict["issues"] = list(issues) + [i for i in verdict.get("issues") or [] if i not in issues]
+        verdict["score"] = min(float(verdict.get("score") or 0), 0.3)
+    return verdict
