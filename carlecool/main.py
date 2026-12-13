@@ -839,7 +839,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             homecoming_fallback.update(v.id for v in extra)
             archival += extra
             print(f"Homecoming fallback: {len(extra)} clips from other archives")
-    from .stylegate import archive_unwanted, blocked_clips
+    from .stylegate import archive_unwanted, blocked_clips, minor_icon
     if info_dv.get("family_reunions") and not classic_pipeline():
         from .video import fallback_videos
 
@@ -861,7 +861,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     for v in archival:  # owner, 10 Dec (#285): no unrest, police or military technology from archives
         # owner, 12 Dec ("Bilder, die ich in der Email zum Ersetzen auswähle, dauerhaft gesperrt"):
         # archive photos / clips the owner replaced never come back either
-        why = "rejected by the owner" if str(v.id) in blocked_clips() else archive_unwanted(v)
+        why = "rejected by the owner" if str(v.id) in blocked_clips() else (archive_unwanted(v) or minor_icon(v))
         if why:
             print(f"Archive clip rejected ('{why}'): {v.id} '{(getattr(v, 'title', '') or '')[:50]}'")
             continue
@@ -961,7 +961,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     signature_info: dict[str, dict] = {}
     from . import signature
     from . import pexels, pixabay
-    if signature.enabled() and (config.coverr_key or pexels.configured() or pixabay.configured()):
+    # owner, 13 Dec ("nur mit Motorsport"): a focus Reel shows the focus sport only — no
+    # signature turntable / flag / car inserts from the director's world
+    if signature.enabled() and not themes.focus() and (config.coverr_key or pexels.configured() or pixabay.configured()):
         memory = recent_video_ids(previews, limit=signature.MEMORY_REELS)
         exclude = set(memory) | set(recent) | locked | {v.id for v in selected}
         # Friends/couples, flag, car and Americana belong to BOTH worlds (owner: also in Rubin); priority order, and the
@@ -1326,6 +1328,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 if variant_quality["errors"]:
                     raise QualityTooLow("Hook variant: " + "; ".join(variant_quality["errors"]))
                 hook_variants.append((target, strategy, variant_details, variant_quality))
+        elif themes.focus():  # owner, 13 Dec: no studio / nostalgia trend look on a focus Reel
+            print("Trend variant B: skipped for the focus Reel")
         else:
             pair = render_trend_variant(trend_decision, render_variant, out, output_dir, track.id, reel_length,
                                         previews=previews, run_key=edition)

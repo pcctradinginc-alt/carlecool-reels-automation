@@ -265,7 +265,29 @@ ARCHIVE_UNWANTED = (
     "weapon", "weapons", "rifle", "rifles", "gun", "guns", "gunfire", "ammunition", "warhead", "nuclear",
     "atomic", "fighter jet", "fighter jets", "combat", "warfare", "explosion", "explosions", "battle",
     "invasion",
+    # owner rule "no political scenes" (13 Dec: NARA "President's Trip to Europe … Travel Pool"
+    # opened a Hollywood Reel)
+    "president's trip", "presidents trip", "presidential", "travel pool", "white house", "state visit",
+    "campaign rally", "election", "inauguration", "summit meeting", "press conference", "parliament",
 )
+# owner rule "no minors": style icons who were child actors appear only from the year they
+# turned 18 — a dated title at or after that year, never undated (13 Dec: "Drew Barrymore
+# 1987 photo", "Drew Barrymore Corey Feldman")
+ADULT_FROM = {"drew barrymore": 1993, "winona ryder": 1989, "chloe sevigny": 1992, "kate moss": 1992,
+              "aaliyah": 1997, "river phoenix": 1988, "john f. kennedy jr.": 1979, "jfk jr": 1979}
+
+
+def minor_icon(video) -> str | None:
+    """A style icon named in the title before they were 18, or undated."""
+    title = (getattr(video, "title", "") or "").lower()
+    for name, year in ADULT_FROM.items():
+        if name in title:
+            years = [int(y) for y in re.findall(r"(?<![0-9])(19[0-9]{2}|20[0-9]{2})(?![0-9])", title)]
+            if not years or min(years) < year:
+                return f"{name} before {year}"
+    return None
+
+
 STOCK_SOURCES = ("coverr", "pexels", "pixabay", "owned", "ai")
 
 
@@ -283,7 +305,7 @@ def blocked_words(video) -> str | None:
     (owner, 4 Dec); for every other picture women stay preferred."""
     if str(getattr(video, "id", "") or "") in blocked_clips():
         return "rejected by the owner"
-    unwanted = archive_unwanted(video)
+    unwanted = archive_unwanted(video) or minor_icon(video)
     if unwanted:
         return unwanted
     raw = getattr(video, "title", "") or ""
