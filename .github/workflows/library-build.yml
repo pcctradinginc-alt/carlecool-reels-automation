@@ -23,6 +23,8 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+env:
+  PYTHONUNBUFFERED: '1'   # log lines appear as they happen
 jobs:
   build:
     runs-on: ubuntu-24.04
