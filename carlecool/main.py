@@ -1573,6 +1573,8 @@ def write_trend_variant(metadata_a: dict, pair: dict, selected: list) -> Path:
         "critic": {k: (details.get("critic") or {}).get(k) for k in ("score", "technical", "aesthetic", "re_edited")},
         "storyboard": details.get("variant_rank"), "first_shot_s": details.get("first_shot_s"),
         "plan": _rendered_plan(details),
+        # audit, 13 Dec: B's own climax, not A's copied one
+        "payoff": details.get("payoff"),
     })
     meta["final_quality"] = pair["quality"]
     meta["creative_plan"] = dict(meta.get("creative_plan") or {}, trend_variant={

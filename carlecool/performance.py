@@ -177,7 +177,12 @@ def watch_seconds(metrics: dict) -> float | None:
     return avg if length else (avg / 1000.0 if avg > 100 else avg)
 
 
-def components(metrics: dict) -> dict[str, float] | None:
+# Audit, 13 Dec: Instagram reported completionRate 0 on all 41 measurements, never a positive
+# value — a placeholder, not a real zero; it is treated as missing
+PLACEHOLDER_ZERO = {"instagram": ("completionRate",)}
+
+
+def components(metrics: dict, platform: str | None = None) -> dict[str, float] | None:
     """Raw score parts of one post; None below 20 views. Missing parts are absent."""
     views = _num(metrics, "views") or _num(metrics, "impressions") or 0.0
     if views < 20:
@@ -187,6 +192,8 @@ def components(metrics: dict) -> dict[str, float] | None:
     if watch is not None and length:
         out["watch"] = min(2.0, watch / max(1.0, length))
     completion = _num(metrics, "completionRate")
+    if completion == 0 and "completionRate" in PLACEHOLDER_ZERO.get(platform or "", ()):
+        completion = None
     if completion is not None:
         out["completion"] = completion / 100.0 if completion > 1 else completion
     shares = [_num(metrics, k) for k in ("shares", "saves", "reposts")]
@@ -276,7 +283,7 @@ def observations(data: dict) -> list[dict]:
         for platform, metrics in _latest(entry, at).items():
             if platform == "all":
                 continue
-            parts = components(metrics)
+            parts = components(metrics, platform)
             if parts is not None:
                 rows.append({"post": post_id, "track_id": entry.get("track_id"), "platform": platform, "parts": parts,
                              "score": post_score(metrics), "facts": entry.get("facts") or {}})
