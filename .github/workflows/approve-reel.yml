@@ -22,6 +22,8 @@ permissions:
   actions: read
   contents: write
   issues: write
+env:
+  PYTHONUNBUFFERED: '1'   # log lines appear as they happen
 jobs:
   publish:
     # Requires the authenticated owner, exact command, approved issue and publish gate.

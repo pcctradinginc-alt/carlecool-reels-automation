@@ -27,6 +27,7 @@ jobs:
       APPROVAL_BASE_URL: ${{ vars.APPROVAL_BASE_URL }}
       SC_USE_RSS_AUDIO: 'true'
       PUBLISH_ENABLED: 'false'
+      PYTHONUNBUFFERED: '1'   # progress shows in the log as it happens (13 Dec: 44 min without a line)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,6 +61,8 @@ jobs:
             && mv /tmp/footage-library.json data/footage-library.json \
             || echo "Footage library: keeping the checked-out catalogue"
       - name: Create new private preview and new approval link
+        # Successful revisions took 10-70 min (11-12 Dec); beyond 90 min it is stuck.
+        timeout-minutes: 90
         env:
           GH_TOKEN: ${{ github.token }}
           SOUNDCLOUD_CLIENT_ID: ${{ secrets.SOUNDCLOUD_CLIENT_ID }}

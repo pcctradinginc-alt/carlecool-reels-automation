@@ -8,6 +8,8 @@ permissions:
 concurrency:
   group: carlecool-owner-oauth
   cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: '1'   # log lines appear as they happen
 jobs:
   probe:
     if: github.event_name == 'workflow_dispatch' || vars.SC_OWNER_OAUTH_ENABLED == 'true'
