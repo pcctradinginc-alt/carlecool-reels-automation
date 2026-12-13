@@ -117,24 +117,43 @@ def due_slots(now: datetime | None = None) -> list[Slot]:
 
 
 UNCERTAIN: list[str] = []  # slots of this guard run whose delivery state is unclear
+MAX_ATTEMPTS = 3  # failed attempts after which a slot only runs when no other slot is open
 
 
-def next_open_slot(delivered, now: datetime | None = None) -> Slot | None:
-    """Earliest due slot of today without a confirmed delivery; None = nothing to do.
-    `delivered(key) -> bool` asks the production journal (raises when uncertain).
+def next_open_slot(delivered, now: datetime | None = None, attempts=None) -> Slot | None:
+    """The due slot of today to make now; None = nothing to do.
+    `delivered(key) -> bool` asks the production journal (raises when uncertain);
+    `attempts(key) -> int` (optional) how often the slot was already tried.
 
-    Audit 13 Dec (F01): an uncertain slot (mail possibly sent, not found in Gmail Sent) is
-    never retried — that could send a second mail — but it no longer blocks the other slots
-    of the day: it is skipped, reported, and the next open slot is made."""
+    Slots are isolated from each other (P0, 13 Dec):
+      * an uncertain slot (mail possibly sent, not found in Gmail Sent) or one whose journal
+        cannot be read is skipped and reported — never retried, it could send a second mail —
+        and the other slots of the day go on;
+      * a slot that already failed does not hold up the others: never-tried due slots come
+        first, then failed ones (fewest attempts first), and a slot with MAX_ATTEMPTS failed
+        attempts only when no other slot is open."""
     UNCERTAIN.clear()
+    fresh, retry = [], []
     for slot in due_slots(now):
         try:
             done = delivered(slot.key)
-        except RuntimeError as exc:
-            UNCERTAIN.append(f"{slot.key}: {exc}")
+        except Exception as exc:  # this slot only; the next slot is checked on its own
+            UNCERTAIN.append(f"{slot.key}: {type(exc).__name__}: {exc}"[:300])
             continue
-        if not done:
-            return slot
+        if done:
+            continue
+        tried = 0
+        if attempts is not None:
+            try:
+                tried = int(attempts(slot.key) or 0)
+            except Exception:
+                tried = 0
+        (retry if tried else fresh).append((tried, slot))
+    if fresh:
+        return fresh[0][1]
+    if retry:
+        retry.sort(key=lambda x: (x[0] >= MAX_ATTEMPTS, x[0], x[1].number))
+        return retry[0][1]
     return None
 
 
@@ -145,9 +164,11 @@ def plan(start: date, days: int) -> list[Slot]:
 
 def guard_output(now: datetime | None = None, delivered=None) -> dict:
     """What the daily workflow's guard job needs: the slot to make now, or skip."""
+    tried = None
     if delivered is None:
+        from .production_journal import attempts as tried
         from .production_journal import check as delivered
-    slot = next_open_slot(delivered, now)
+    slot = next_open_slot(delivered, now, tried)
     if slot is None:
         due = due_slots(now)
         today = now_berlin(now).date()

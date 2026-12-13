@@ -81,18 +81,28 @@ def report(since: str | None = None) -> dict:
         return since is None or str(at or "") >= since
     directors: dict[str, dict] = {}
     def row(name):
-        return directors.setdefault(name, {"deliveries": 0, "regular": 0, "manual_tests": 0, "published": 0,
+        return directors.setdefault(name, {"deliveries": 0, "regular": 0, "manual_tests": 0, "revisions": 0,
+                                           "one_off_tests": 0, "unclassified": 0, "published": 0,
+                                           "published_by_class": Counter(),
                                            "discarded": 0, "rejected": 0, "reasons": Counter(), "themes": Counter(),
                                            "songs": Counter(), "versions": Counter(), "posts": []})
+    # P1 13 Dec: historical previews have no slot field — they were all counted as manual
+    # tests (lana: 0 regular of 99). The run's real trigger decides now (run_class).
+    from .run_class import classify
+    column = {"regular": "regular", "manual": "manual_tests", "revision": "revisions", "test": "one_off_tests",
+              "unknown": "unclassified"}
     for p in history:
-        if p.get("kind", "daily") != "daily" or not recent(p.get("at")):
+        if not recent(p.get("at")):
             continue
         name = p.get("director") or p.get("style")
         if not name:
             continue
         r = row(name)
+        cls = classify(p)
+        r[column[cls]] += 1
+        if cls == "revision":
+            continue  # a revision is a new cut of a delivered Reel, not a new delivery
         r["deliveries"] += 1
-        r["regular" if p.get("slot") else "manual_tests"] += 1
         if p.get("theme"):
             r["themes"][p["theme"]] += 1
         if p.get("track_id"):
@@ -105,6 +115,7 @@ def report(since: str | None = None) -> dict:
             continue
         if d.get("decision") == "published":
             row(name)["published"] += 1
+            row(name)["published_by_class"][classify(d)] += 1
         elif d.get("decision") == "discarded":
             row(name)["discarded"] += 1
     for v in verdicts:
@@ -128,7 +139,9 @@ def report(since: str | None = None) -> dict:
     for name, r in sorted(directors.items()):
         decided = r["published"] + r["discarded"]
         out[name] = {"deliveries": r["deliveries"], "regular": r["regular"], "manual_tests": r["manual_tests"],
-                     "published": r["published"], "discarded": r["discarded"], "rejected": r["rejected"],
+                     "revisions": r["revisions"], "one_off_tests": r["one_off_tests"],
+                     "unclassified": r["unclassified"], "published": r["published"],
+                     "published_by_class": dict(r["published_by_class"]), "discarded": r["discarded"], "rejected": r["rejected"],
                      "approval_rate": round(r["published"] / decided, 3) if decided else None,
                      "rejection_reasons": dict(r["reasons"].most_common()),
                      "themes": dict(r["themes"].most_common()), "songs_used": len(r["songs"]),

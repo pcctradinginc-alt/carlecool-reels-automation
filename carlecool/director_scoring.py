@@ -10,7 +10,7 @@ counts as 0. `coverage` says which share of the director's weight was measured.
 | composition   | Shot DNA subject_x / subject_y (saliency centre), contrast  | 0.7 centrality + 0.3 contrast       |
 | emotion       | Shot DNA `moment` (OpenCLIP human-moment contrast) and the payoff emotion score of storytelling (CLIP), when the semantic model ran | normalised mean |
 | light_color   | Shot DNA mean Lab colour vs. the Reel's palette (direction.py) | 1 − ΔE / 60 to the nearest palette colour; NOIR: black-and-white source = 1 |
-| authenticity  | footage source (archive / home movie vs. stock), Shot DNA `moment` | classification + moment         |
+| authenticity  | the picture first: CLIP candid-vs-staged contrast (0.45), Shot DNA `moment` (0.3); the footage source only as a prior (0.25) | mix of the measured parts |
 | narrative     | theme membership strength (topic_gate: title vs. query)      | title 1.0, query 0.6                |
 | originality   | how often the clip was already in review mails (history)     | 1 / (1 + uses)                      |
 | technical     | Shot DNA quality, sharpness, noise; source resolution        | mean of the normalised values       |
@@ -77,7 +77,8 @@ def palette_lab(plan: dict) -> list[tuple[float, float, float]]:
 
 
 def features(video, dna: dict | None, plan: dict, *, topic_strength: float | None = None,
-             uses: int | None = None, emotion_score: float | None = None) -> dict[str, float | None]:
+             uses: int | None = None, emotion_score: float | None = None,
+             authenticity_score: float | None = None) -> dict[str, float | None]:
     """The eight measured dimensions of one clip for this Reel's plan."""
     dna = dna or {}
     f: dict[str, float | None] = {}
@@ -109,7 +110,11 @@ def features(video, dna: dict | None, plan: dict, *, topic_strength: float | Non
     src = getattr(video, "source", "") or ""
     base = SOURCE_AUTHENTICITY.get(src)
     mom = _n("moment", dna.get("moment"))
-    f["authenticity"] = None if base is None else (base if mom is None else 0.7 * base + 0.3 * mom)
+    # P1 13 Dec: authenticity is judged on the picture (candid vs. staged, CLIP) and the clip's
+    # own candid-moment score; the provider is only a prior (was 70 %, a Pixabay clip of a real
+    # family scored below any archive reel of a parade)
+    f["authenticity"] = _mix([(None if authenticity_score is None else max(0.0, min(1.0, float(authenticity_score))), 0.45),
+                              (mom, 0.3), (base, 0.25)])
     f["narrative"] = topic_strength
     f["originality"] = None if uses is None else 1.0 / (1.0 + max(0, int(uses)))
     height = int(dna.get("height") or getattr(video, "height", 0) or 0)
@@ -220,6 +225,10 @@ REFERENCE_PROMPTS = {  # visual descriptions of the reference films (no artist n
                                "a family reunion with hugs, warm natural colours, documentary film still",
                                "slow motion close-up of a face with tears of joy")},
 }
+AUTHENTIC_PROMPTS = ("candid documentary footage of real people", "an unstaged home movie moment",
+                     "handheld footage of a real event, natural light")
+STAGED_PROMPTS = ("a staged stock video with actors posing", "a polished commercial advertisement",
+                  "a studio product shot", "a computer generated graphic")
 GENERIC_PROMPTS = ("generic stock footage", "a posed commercial advertisement", "a computer generated graphic",
                    "an empty static shot with nothing happening")
 PROBE_GAIN = 8.0  # cosine contrast → 0..1 (difference +0.0625 = 1.0, 0 = 0.5, -0.0625 = 0.0)
@@ -241,4 +250,50 @@ def reference_prompts(director: str | None, bildwelt: str | None) -> tuple[str, 
     if bildwelt and bildwelt in worlds:
         return worlds[bildwelt]
     return tuple(p for ps in worlds.values() for p in ps)
+
+
+# ------------------------------------------------------------------ narrative function
+# P1 13 Dec: every slot of the edit has a dramaturgic function (coherence.slot_functions:
+# hook, establishing, development, accent, contrast, atmosphere, climax, resolution, loop);
+# the clip in it is judged for THAT function, not only for itself.
+
+def function_fit(function: str, f: dict, people: bool | None = None, dna: dict | None = None,
+                 dramaturgy: dict | None = None) -> float | None:
+    dram = dramaturgy or {}
+    m = f.get("motion")
+    calm = None if m is None else 1.0 - m
+    wide = None if not dna or not dna.get("shot_size") else (1.0 if dna["shot_size"] == "wide" else 0.3)
+    if function == "hook":
+        return opening_fit(dram.get("opening"), f, people) or _mix([(m, 0.5), (f.get("composition"), 0.5)])
+    if function == "establishing":
+        return _mix([(wide, 0.5), (f.get("composition"), 0.3), (f.get("narrative"), 0.2)])
+    if function == "accent":
+        return _mix([(m, 0.7), (f.get("composition"), 0.3)])
+    if function == "climax":
+        return payoff_fit(dram.get("payoff"), f, people, dna) or _mix([(m, 0.5), (f.get("emotion"), 0.5)])
+    if function in ("atmosphere", "contrast"):
+        return _mix([(calm, 0.5), (f.get("light_color"), 0.5)])
+    if function == "resolution":
+        return _mix([(f.get("emotion"), 0.5), (calm, 0.3), (f.get("narrative"), 0.2)])
+    if function == "loop":
+        return ending_fit(dram.get("ending"), f) or m
+    return _mix([(f.get("narrative"), 0.6), (f.get("originality"), 0.4)])  # development
+
+
+def narrative_score(board, functions: list[str], clip_features: dict, clip_people: dict | None = None,
+                    dna: list | None = None, dramaturgy: dict | None = None) -> float | None:
+    """Duration-weighted fit of each shot's clip to its slot function (None = not measurable)."""
+    vals = []
+    for i, shot in enumerate(board):
+        if i >= len(functions):
+            break
+        f = clip_features.get(shot.source_index)
+        if not f:
+            continue
+        d = dna[shot.source_index] if dna and shot.source_index < len(dna) else None
+        v = function_fit(functions[i], f, (clip_people or {}).get(shot.source_index), d, dramaturgy)
+        if v is not None:
+            vals.append((v, shot.duration))
+    total = sum(d for _v, d in vals)
+    return round(sum(v * d for v, d in vals) / total, 4) if total else None
 

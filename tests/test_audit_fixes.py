@@ -42,11 +42,25 @@ def test_an_uncertain_slot_is_never_made_again():
     assert [u.split(":")[0] for u in out["uncertain"]] == ["2026-12-15-3"]
 
 
-def test_other_journal_errors_still_stop_the_guard():
+def test_an_unreadable_journal_skips_only_that_slot():
     def journal(key):
-        raise ValueError("journal unreadable")
-    with pytest.raises(ValueError):
-        rotation.next_open_slot(journal, at(12, 20))
+        if key == "2026-12-15":
+            raise ValueError("journal unreadable")
+        return False
+    slot = rotation.next_open_slot(journal, at(12, 20))
+    assert slot.key == "2026-12-15-2" and rotation.UNCERTAIN[0].startswith("2026-12-15: ValueError")
+    assert rotation.next_open_slot(lambda k: (_ for _ in ()).throw(OSError("down")), at(18, 0)) is None
+
+
+def test_a_failed_slot_does_not_hold_up_the_next_one():
+    tried = {"2026-12-15": 1}
+    slot = rotation.next_open_slot(lambda k: False, at(12, 20), lambda k: tried.get(k, 0))
+    assert slot.key == "2026-12-15-2"  # fresh slot 2 before the retry of slot 1
+    tried = {"2026-12-15": 3, "2026-12-15-2": 1}
+    slot = rotation.next_open_slot(lambda k: k == "2026-12-15-3", at(18, 0), lambda k: tried.get(k, 0))
+    assert slot.key == "2026-12-15-2"  # exhausted slot 1 only when nothing else is open
+    slot = rotation.next_open_slot(lambda k: k != "2026-12-15", at(18, 0), lambda k: 5)
+    assert slot.key == "2026-12-15"  # ... but it is never given up
 
 
 # ---------------------------------------------------------------- F02 / F03 critic

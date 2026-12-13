@@ -1,117 +1,677 @@
 {
- "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
- "name": "the_blaze",
- "label": "THE BLAZE – Human Emotion & Cinematic Intimacy",
- "active": true,
- "order": 4,
- "version": "2.0.0",
- "summary": "Verbundenheit, Freundschaft, Familie und emotionale Befreiung: Gesichter, Hände, Umarmungen, Gegenlicht. Der emotionale Höhepunkt fällt auf den musikalischen Höhepunkt. Keine künstlichen Effekte.",
- "world": "the_blaze",
- "variant": null,
- "references": null,
- "pace": "medium",
- "always_roles": [],
- "themes": {
-  "friendship": {"label": "Friendship & Brotherhood", "topics": ["friends"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["friends hugging", "friends laughing", "best friends", "brotherhood", "friends together", "group of friends", "friends sunset", "friends embrace"],
-   "roles": [], "archive": 1, "archive_words": ["friends"], "lines": ["the ones who stay", "brothers, not by blood"],
-   "music": {"tempo": "mid", "sound": "warm"}},
-  "family_homecoming": {"label": "Family Reunion & Homecoming", "topics": ["family", "homecoming"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["family reunion", "homecoming", "airport reunion", "coming home", "family hug", "father son", "mother daughter", "grandparents", "welcome home"],
-   "roles": [], "archive": 1, "archive_words": ["homecoming", "family"], "dvids_queries": ["homecoming"], "lines": ["finally home", "the hug you waited a year for"],
-   "music": {"tempo": "slow", "sound": "warm", "space": "spacious"}},
-  "kindness": {"label": "Human Kindness & Everyday Happiness", "topics": ["kindness", "everyday"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["helping hand", "helping neighbor", "volunteers", "sharing food", "helping neighbor", "kindness", "street life", "laughing together"],
-   "roles": [], "archive": 0, "lines": ["small things, big hearts", "this is what matters"],
-   "music": {"tempo": "mid", "sound": "warm"}},
-  "achievement": {"label": "Personal Achievement & Overcoming Adversity", "topics": ["achievement", "adversity"], "require": "title_or_query", "exclusive": ["animal"], "people": "all",
-   "words": ["victory celebration", "graduation", "finish line", "winning moment", "comeback", "training hard", "champion", "emotional victory"],
-   "roles": [], "archive": 1, "lines": ["you did it", "every fall was worth it"],
-   "music": {"tempo": "mid", "space": "spacious"}},
-  "summer_gathering": {"label": "Summer Gatherings, Dancing & Swimming Together", "topics": ["gathering", "dance", "summer", "friends", "swimming"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["summer party", "friends dancing", "dancing together", "friends jumping lake", "bonfire friends", "garden party", "beach party", "swimming together", "friends swimming lake"],
-   "roles": [], "archive": 1, "archive_words": ["summer party"], "lines": ["the summer we all came back", "dance like it's the last night"],
-   "music": {"tempo": "mid", "drive": "groove", "sound": "warm"}},
-  "mediterranean": {"label": "Mediterranean Lifestyle", "topics": ["mediterranean"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["mediterranean village", "italy coast", "greek island", "amalfi", "seaside village", "riviera", "italian family dinner", "sicily"],
-   "roles": [], "archive": 1, "archive_words": ["italy", "riviera"], "lines": ["la vita è adesso", "long tables, warm nights"],
-   "music": {"tempo": "mid", "sound": "warm"}},
-  "road_trip_friends": {"label": "Road Trips with Friends", "topics": ["travel", "friends"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["road trip friends", "friends car", "friends van", "convertible friends", "friends driving", "coastal road trip", "road trip", "friends road trip van"],
-   "roles": [], "archive": 1, "lines": ["windows down, hearts open", "no map, just us"],
-   "music": {"tempo": "mid", "sound": "warm"}},
-  "running": {"label": "Running & Marathon Finish", "topics": ["running"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["marathon", "marathon finish", "runners", "running together", "finish line", "runner celebration", "running race", "marathon runners"],
-   "roles": [], "archive": 1, "archive_words": ["marathon"], "lines": ["the last mile is yours", "we ran it together"],
-   "music": {"tempo": "mid", "drive": "groove"}},
-  "team_sports": {"label": "Football Celebrations & Team Sports", "topics": ["soccer", "team", "basketball", "american_football"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["football celebration", "soccer celebration", "team celebration", "football fans", "team huddle", "soccer goal", "teammates hug", "soccer team"],
-   "roles": [], "archive": 1, "archive_words": ["football"], "lines": ["we never play alone", "for the ones beside you"],
-   "music": {"tempo": "mid", "drive": "groove"}},
-  "motorsport_team": {"label": "Motorsport Team Emotion", "topics": ["motorsport"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["pit crew", "motorsport team", "motorsport celebration", "race driver", "pit stop", "race driver podium", "pit lane", "pit crew team"],
-   "roles": [], "archive": 1, "archive_words": ["motor racing"], "lines": ["it takes a team to win", "the crew behind the driver"],
-   "music": {"tempo": "mid", "drive": "groove"}},
-  "boxing_training": {"label": "Boxing Training", "topics": ["boxing"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["boxing training", "boxing gym", "boxer training", "sparring", "boxing coach", "punching bag", "boxing gloves", "boxer"],
-   "roles": [], "archive": 1, "archive_words": ["boxing"], "lines": ["get up, again", "the coach who believed first"],
-   "music": {"tempo": "mid", "sound": "dark", "drive": "groove"}},
-  "surf_friends": {"label": "Surfing with Friends", "topics": ["surfing"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["surfing friends", "surfers beach", "surfer", "surfing", "surf trip", "surfboard friends", "surfing together", "surf beach friends"],
-   "roles": [], "archive": 0, "lines": ["the same wave, the same friends", "salt in our hair"],
-   "music": {"tempo": "mid", "sound": "bright"}},
-  "farewell": {"label": "Farewell", "topics": ["farewell", "homecoming"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["goodbye hug", "farewell", "train station goodbye", "waving goodbye", "airport goodbye", "leaving home", "saying goodbye", "farewell hug"],
-   "roles": [], "archive": 1, "lines": ["see you on the other side", "goodbye is not the end"],
-   "music": {"tempo": "slow", "space": "spacious"}}
- },
- "search": ["friends hugging", "family reunion", "friends dancing", "homecoming", "people laughing"],
- "roles": {},
- "wanted": [
-  "a close up of two people embracing",
-  "friends jumping together into water",
-  "hands holding in warm backlight",
-  "a face with tears of joy",
-  "a family reunion at an airport",
-  "people dancing together outdoors at sunset",
-  "a team celebrating together",
-  "eye contact between two friends"
- ],
- "unwanted": [
-  "a posed stock photo smile",
-  "a corporate advertisement",
-  "a lone model posing",
-  "an empty landscape without people",
-  "a special effect"
- ],
- "look": {"archive_films": 1, "dissolve": 0.4, "dissolve_below": 0.3, "light_leaks": false, "gate_weave": false, "home_movie_flicker": false,
-  "film_gate_share": 0.0, "grain_boost": 1, "chroma_shift": 0, "slowmo": 1.5, "slowmo_below": 0.0, "step_print": false,
-  "punch_in_above": null, "exposure_jitter": 0.0, "bw_contrast": 1.05, "bw_share": 0.0},
- "grade": ["colortemperature=temperature=5600:mix=0.12", "curves=all='0/0.03 0.5/0.51 1/0.96'", "eq=saturation=0.9:contrast=0.96"],
- "weights": {"nature": 15, "studio": 0, "americana": 30, "skate": 10, "y2k": 0, "night": 5},
- "fx": {"push": 0.04, "drift": 0.03, "flash": 0.0, "flashes": 0},
- "hook_lines": ["the ones who stay", "this is what matters"],
- "hook_strategies": ["push"],
- "storytelling": {
-  "principle": "Ein einzelner Mensch oder eine erwartungsvolle Situation. Menschen begegnen sich, eine Verbindung entsteht, Nähe wächst. Auf dem musikalischen Höhepunkt: Umarmung, Sprung, Jubel, Tanz oder Wiedersehen. Nachhall: Gesicht, Blick, Atem.",
-  "arc": {"hook": [0, 0.12], "anticipation": [0.12, 0.48], "payoff": [0.48, 0.8], "afterglow": [0.8, 1]},
-  "hold_payoff_s": 3,
-  "payoff_prompts": ["two people embracing at a reunion", "friends jumping into a lake together", "a team hugging after a win", "a family reunited at an airport"]
- },
- "v2": {
-  "identity": "Human Emotion and Cinematic Intimacy",
-  "references": ["The Blaze – Territory", "The Blaze – Heaven", "The Blaze – Queens", "The Blaze – Virile", "The Blaze – Dreamer"],
-  "emotions": ["Verbundenheit", "Freundschaft", "Familie", "Heimat", "Wiedersehen", "Verletzlichkeit", "Lebensfreude", "Gemeinschaft", "Dankbarkeit", "emotionale Befreiung"],
-  "palette_policy": "bildwelt",
-  "bildwelten": {
-   "intimacy": {"label": "Cinematic Intimacy", "palette": {"Mediterranean Blue": "#557F91", "Warm Sand": "#CEAF8A", "Natural Skin": "#C68F72", "Soft Amber": "#DEA45D", "Faded Green": "#78876A", "Dusty White": "#E9E3D8", "Deep Ocean": "#253E49"},
-    "base": "Soft Amber", "grade": [], "look": {}}
+  "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
+  "name": "the_blaze",
+  "label": "THE BLAZE – Human Emotion & Cinematic Intimacy",
+  "active": true,
+  "order": 4,
+  "version": "2.0.0",
+  "summary": "Verbundenheit, Freundschaft, Familie und emotionale Befreiung: Gesichter, Hände, Umarmungen, Gegenlicht. Der emotionale Höhepunkt fällt auf den musikalischen Höhepunkt. Keine künstlichen Effekte.",
+  "world": "the_blaze",
+  "variant": null,
+  "references": null,
+  "pace": "medium",
+  "always_roles": [],
+  "themes": {
+    "friendship": {
+      "label": "Friendship & Brotherhood",
+      "topics": [
+        "friends"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "friends hugging",
+        "friends laughing",
+        "best friends",
+        "brotherhood",
+        "friends together",
+        "group of friends",
+        "friends sunset",
+        "friends embrace"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "friends"
+      ],
+      "lines": [
+        "the ones who stay",
+        "brothers, not by blood"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      }
+    },
+    "family_homecoming": {
+      "label": "Family Reunion & Homecoming",
+      "topics": [
+        "family",
+        "homecoming"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "family reunion",
+        "homecoming",
+        "airport reunion",
+        "coming home",
+        "family hug",
+        "father son",
+        "mother daughter",
+        "grandparents",
+        "welcome home"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "homecoming",
+        "family"
+      ],
+      "dvids_queries": [
+        "homecoming"
+      ],
+      "lines": [
+        "finally home",
+        "the hug you waited a year for"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "space": "spacious"
+      }
+    },
+    "kindness": {
+      "label": "Human Kindness & Everyday Happiness",
+      "topics": [
+        "kindness",
+        "everyday"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "helping hand",
+        "helping neighbor",
+        "volunteers",
+        "sharing food",
+        "helping neighbor",
+        "kindness",
+        "street life",
+        "laughing together"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "small things, big hearts",
+        "this is what matters"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      }
+    },
+    "achievement": {
+      "label": "Personal Achievement & Overcoming Adversity",
+      "topics": [
+        "achievement",
+        "adversity"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "victory celebration",
+        "graduation",
+        "finish line",
+        "winning moment",
+        "comeback",
+        "training hard",
+        "champion",
+        "emotional victory"
+      ],
+      "roles": [],
+      "archive": 1,
+      "lines": [
+        "you did it",
+        "every fall was worth it"
+      ],
+      "music": {
+        "tempo": "mid",
+        "space": "spacious"
+      }
+    },
+    "summer_gathering": {
+      "label": "Summer Gatherings, Dancing & Swimming Together",
+      "topics": [
+        "gathering",
+        "dance",
+        "summer",
+        "friends",
+        "swimming"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "summer party",
+        "friends dancing",
+        "dancing together",
+        "friends jumping lake",
+        "bonfire friends",
+        "garden party",
+        "beach party",
+        "swimming together",
+        "friends swimming lake"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "summer party"
+      ],
+      "lines": [
+        "the summer we all came back",
+        "dance like it's the last night"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove",
+        "sound": "warm"
+      }
+    },
+    "mediterranean": {
+      "label": "Mediterranean Lifestyle",
+      "topics": [
+        "mediterranean"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "mediterranean village",
+        "italy coast",
+        "greek island",
+        "amalfi",
+        "seaside village",
+        "riviera",
+        "italian family dinner",
+        "sicily"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "italy",
+        "riviera"
+      ],
+      "lines": [
+        "la vita è adesso",
+        "long tables, warm nights"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      }
+    },
+    "road_trip_friends": {
+      "label": "Road Trips with Friends",
+      "topics": [
+        "travel",
+        "friends"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "road trip friends",
+        "friends car",
+        "friends van",
+        "convertible friends",
+        "friends driving",
+        "coastal road trip",
+        "road trip",
+        "friends road trip van"
+      ],
+      "roles": [],
+      "archive": 1,
+      "lines": [
+        "windows down, hearts open",
+        "no map, just us"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      }
+    },
+    "running": {
+      "label": "Running & Marathon Finish",
+      "topics": [
+        "running"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "marathon",
+        "marathon finish",
+        "runners",
+        "running together",
+        "finish line",
+        "runner celebration",
+        "running race",
+        "marathon runners"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "marathon"
+      ],
+      "lines": [
+        "the last mile is yours",
+        "we ran it together"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "team_sports": {
+      "label": "Football Celebrations & Team Sports",
+      "topics": [
+        "soccer",
+        "team",
+        "basketball",
+        "american_football"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "football celebration",
+        "soccer celebration",
+        "team celebration",
+        "football fans",
+        "team huddle",
+        "soccer goal",
+        "teammates hug",
+        "soccer team"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "football"
+      ],
+      "lines": [
+        "we never play alone",
+        "for the ones beside you"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "motorsport_team": {
+      "label": "Motorsport Team Emotion",
+      "topics": [
+        "motorsport"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "pit crew",
+        "motorsport team",
+        "motorsport celebration",
+        "race driver",
+        "pit stop",
+        "race driver podium",
+        "pit lane",
+        "pit crew team"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "motor racing"
+      ],
+      "lines": [
+        "it takes a team to win",
+        "the crew behind the driver"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "boxing_training": {
+      "label": "Boxing Training",
+      "topics": [
+        "boxing"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "boxing training",
+        "boxing gym",
+        "boxer training",
+        "sparring",
+        "boxing coach",
+        "punching bag",
+        "boxing gloves",
+        "boxer"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "boxing"
+      ],
+      "lines": [
+        "get up, again",
+        "the coach who believed first"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "groove"
+      }
+    },
+    "surf_friends": {
+      "label": "Surfing with Friends",
+      "topics": [
+        "surfing"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "surfing friends",
+        "surfers beach",
+        "surfer",
+        "surfing",
+        "surf trip",
+        "surfboard friends",
+        "surfing together",
+        "surf beach friends"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "the same wave, the same friends",
+        "salt in our hair"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "bright"
+      }
+    },
+    "farewell": {
+      "label": "Farewell",
+      "topics": [
+        "farewell",
+        "homecoming"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "goodbye hug",
+        "farewell",
+        "train station goodbye",
+        "waving goodbye",
+        "airport goodbye",
+        "leaving home",
+        "saying goodbye",
+        "farewell hug"
+      ],
+      "roles": [],
+      "archive": 1,
+      "lines": [
+        "see you on the other side",
+        "goodbye is not the end"
+      ],
+      "music": {
+        "tempo": "slow",
+        "space": "spacious"
+      }
+    }
   },
-  "cut": {"avg": [2.0, 3.0], "min": 0.7, "max": 5.0, "slowmo": [0.3, 0.5], "bw": [0.0, 0.1], "archive": [0.0, 0.25],
-   "people_min": 0.8, "emotion_min": 0.5, "sync": "downbeat", "snap_s": 0.1},
-  "transitions": {"allowed": ["hard_cut", "dissolve"], "special_per_20s": [0, 2], "dissolve": true},
-  "dramaturgy": {"opening": "single_person", "payoff": "embrace", "ending": "afterglow"},
-  "music": {"tempo": ["slow", "mid"], "sound": "warm", "space": "spacious"},
-  "scoring": {"motion": 10, "composition": 8, "emotion": 30, "light_color": 10, "authenticity": 20, "narrative": 15, "originality": 3, "technical": 4}
- }
+  "search": [
+    "friends hugging",
+    "family reunion",
+    "friends dancing",
+    "homecoming",
+    "people laughing"
+  ],
+  "roles": {},
+  "wanted": [
+    "a close up of two people embracing",
+    "friends jumping together into water",
+    "hands holding in warm backlight",
+    "a face with tears of joy",
+    "a family reunion at an airport",
+    "people dancing together outdoors at sunset",
+    "a team celebrating together",
+    "eye contact between two friends"
+  ],
+  "unwanted": [
+    "a posed stock photo smile",
+    "a corporate advertisement",
+    "a lone model posing",
+    "an empty landscape without people",
+    "a special effect"
+  ],
+  "look": {
+    "archive_films": 1,
+    "dissolve": 0.4,
+    "dissolve_below": 0.3,
+    "light_leaks": false,
+    "gate_weave": false,
+    "home_movie_flicker": false,
+    "film_gate_share": 0.0,
+    "grain_boost": 1,
+    "chroma_shift": 0,
+    "slowmo": 1.5,
+    "slowmo_below": 0.0,
+    "step_print": false,
+    "punch_in_above": null,
+    "exposure_jitter": 0.0,
+    "bw_contrast": 1.05,
+    "bw_share": 0.0
+  },
+  "grade": [
+    "colortemperature=temperature=5600:mix=0.12",
+    "curves=all='0/0.03 0.5/0.51 1/0.96'",
+    "eq=saturation=0.9:contrast=0.96"
+  ],
+  "weights": {
+    "nature": 15,
+    "studio": 0,
+    "americana": 30,
+    "skate": 10,
+    "y2k": 0,
+    "night": 5
+  },
+  "fx": {
+    "push": 0.04,
+    "drift": 0.03,
+    "flash": 0.0,
+    "flashes": 0
+  },
+  "hook_lines": [
+    "the ones who stay",
+    "this is what matters"
+  ],
+  "hook_strategies": [
+    "push"
+  ],
+  "storytelling": {
+    "principle": "Ein einzelner Mensch oder eine erwartungsvolle Situation. Menschen begegnen sich, eine Verbindung entsteht, Nähe wächst. Auf dem musikalischen Höhepunkt: Umarmung, Sprung, Jubel, Tanz oder Wiedersehen. Nachhall: Gesicht, Blick, Atem.",
+    "arc": {
+      "hook": [
+        0,
+        0.12
+      ],
+      "anticipation": [
+        0.12,
+        0.48
+      ],
+      "payoff": [
+        0.48,
+        0.8
+      ],
+      "afterglow": [
+        0.8,
+        1
+      ]
+    },
+    "hold_payoff_s": 3,
+    "payoff_prompts": [
+      "two people embracing at a reunion",
+      "friends jumping into a lake together",
+      "a team hugging after a win",
+      "a family reunited at an airport"
+    ]
+  },
+  "v2": {
+    "identity": "Human Emotion and Cinematic Intimacy",
+    "references": [
+      "The Blaze – Territory",
+      "The Blaze – Heaven",
+      "The Blaze – Queens",
+      "The Blaze – Virile",
+      "The Blaze – Dreamer"
+    ],
+    "emotions": [
+      "Verbundenheit",
+      "Freundschaft",
+      "Familie",
+      "Heimat",
+      "Wiedersehen",
+      "Verletzlichkeit",
+      "Lebensfreude",
+      "Gemeinschaft",
+      "Dankbarkeit",
+      "emotionale Befreiung"
+    ],
+    "palette_policy": "bildwelt",
+    "bildwelten": {
+      "intimacy": {
+        "label": "Cinematic Intimacy",
+        "palette": {
+          "Mediterranean Blue": "#557F91",
+          "Warm Sand": "#CEAF8A",
+          "Natural Skin": "#C68F72",
+          "Soft Amber": "#DEA45D",
+          "Faded Green": "#78876A",
+          "Dusty White": "#E9E3D8",
+          "Deep Ocean": "#253E49"
+        },
+        "base": "Soft Amber",
+        "grade": [],
+        "look": {}
+      }
+    },
+    "cut": {
+      "avg": [
+        2.0,
+        3.0
+      ],
+      "min": 0.7,
+      "max": 5.0,
+      "slowmo": [
+        0.3,
+        0.5
+      ],
+      "bw": [
+        0.0,
+        0.1
+      ],
+      "archive": [
+        0.0,
+        0.25
+      ],
+      "people_min": 0.8,
+      "emotion_min": 0.5,
+      "sync": "downbeat",
+      "snap_s": 0.1
+    },
+    "transitions": {
+      "allowed": [
+        "hard_cut",
+        "dissolve"
+      ],
+      "special_per_20s": [
+        0,
+        2
+      ],
+      "dissolve": true
+    },
+    "dramaturgy": {
+      "opening": "single_person",
+      "payoff": "embrace",
+      "ending": "afterglow"
+    },
+    "music": {
+      "tempo": [
+        "slow",
+        "mid"
+      ],
+      "sound": "warm",
+      "space": "spacious"
+    },
+    "scoring": {
+      "motion": 10,
+      "composition": 8,
+      "emotion": 30,
+      "light_color": 10,
+      "authenticity": 20,
+      "narrative": 15,
+      "originality": 3,
+      "technical": 4
+    },
+    "identity_checks": {
+      "people_ok": "people in the picture (at least 80 %)",
+      "emotion_ok": "visible emotion (at least 50 %)",
+      "avg_ok": "shot rhythm (2.0–3.0 s average)"
+    }
+  }
 }

@@ -1,0 +1,19 @@
+{
+ "method": "title-labelled library clips; threshold = highest TPR at FPR <= 0.2; bootstrap 90 % AUC interval",
+ "created": "2026-12-13T21:07:13+00:00",
+ "moment": {
+  "n_positive": 20,
+  "n_negative": 98,
+  "auc": 0.765,
+  "auc_ci90": [
+   0.663,
+   0.853
+  ],
+  "threshold": -0.0039,
+  "tpr": 0.6,
+  "fpr": 0.194,
+  "max_fpr": 0.2,
+  "youden_threshold": -0.036,
+  "used": true
+ }
+}

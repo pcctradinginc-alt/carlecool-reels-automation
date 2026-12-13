@@ -154,6 +154,9 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
         "video_ids": [str(v) for v in video_ids],
         "sha256": str(metadata["sha256"]),
     }
+    import os
+    if os.getenv("GITHUB_EVENT_NAME"):  # P0 13 Dec: regular production vs. manual test (run_class)
+        new_entry["trigger"] = os.getenv("GITHUB_EVENT_NAME", "")[:40]
     facts = metadata.get("reel_facts") or {}
     if facts.get("director"):  # Creative Director rotation (owner, 27 Nov)
         new_entry["style"] = str(facts["director"])

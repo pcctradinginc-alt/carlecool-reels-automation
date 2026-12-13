@@ -38,8 +38,15 @@ def _tie(*parts) -> str:
     return hashlib.sha256("|".join(str(p) for p in parts).encode()).hexdigest()
 
 
+SONG_FIT_WEIGHT = 3.0  # a perfect musical fit outweighs three earlier uses of a song
+SONG_MISFIT = 0.3
+
+
 def _regular(previews):
-    return [p for p in previews or [] if p.get("kind", "daily") == "daily"]
+    """History of the rotation: a regular production only counts regular productions, so a
+    manual test never shifts the next scheduled Reel (run_class, P0 13 Dec)."""
+    from .run_class import selection_history
+    return [p for p in selection_history(previews) if p.get("kind", "daily") == "daily"]
 
 
 def theme_candidates(director: str) -> list[str]:
@@ -139,11 +146,16 @@ def rank_songs(tracks, director: str, theme: str | None, previews: list[dict], r
     for t in tracks:
         tid = str(t.id)
         fit = song_fit(director, theme, measured.get(tid))
+        # P1 13 Dec: the musical fit weighs against the rotation instead of only breaking ties.
+        # A clear misfit (< SONG_MISFIT) comes after every fitting song; otherwise each use of
+        # a song costs 1 and a perfect fit is worth SONG_FIT_WEIGHT uses (unknown fit = neutral).
+        f = fit if fit is not None else 0.5
+        cost = overall[tid] + by_director[tid] + 2 * combo[tid] - SONG_FIT_WEIGHT * (f - 0.5) * 2
         rows.append(((tid in avoided and len(ids) > len(avoided)),
                      (tid == last and len(ids) > 1),
                      (tid in today and bool(fresh_today)),
-                     overall[tid], by_director[tid], combo[tid],
-                     -(fit if fit is not None else 0.5),  # unknown = neutral, never 0
+                     (fit is not None and fit < SONG_MISFIT),
+                     round(cost, 4), combo[tid], -f,
                      _tie(run_key, director, "song", tid), t,
                      {"fit": None if fit is None else round(fit, 3), "used": overall[tid],
                       "used_by_director": by_director[tid], "combo": combo[tid],

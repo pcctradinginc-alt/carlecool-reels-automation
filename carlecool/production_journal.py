@@ -125,6 +125,12 @@ def _now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def attempts(date) -> int:
+    """How often the slot was reserved (0 = never tried); the guard tries fresh slots first."""
+    record, _sha = read(date)
+    return int((record or {}).get("attempts") or 0)
+
+
 def reserve(date, director, run_id, slot=None):
     """Reserve a regular slot for this run before anything is rendered. Returns the record.
     The director is fixed by the rotation; a reservation for another director is refused."""

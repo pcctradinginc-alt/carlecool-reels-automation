@@ -17,18 +17,31 @@ PATH = Path("data/critic-calibration.json")
 MIN_VERDICTS = 20
 
 
+def weighted_median(pairs: list[tuple[float, float]]) -> float:
+    """Median of values with weights — a weight is an importance, never extra observations
+    (P1 13 Dec: copying a favourite three times inflated n and narrowed every interval)."""
+    pairs = sorted(pairs)
+    half = sum(w for _v, w in pairs) / 2.0
+    acc = 0.0
+    for v, w in pairs:
+        acc += w
+        if acc >= half - 1e-12:
+            return v
+    return pairs[-1][0]
+
+
 def calibrate(decisions: dict, verdicts: dict) -> dict:
-    good, bad = [], []
+    good, bad = [], []  # (value, weight): ONE entry per Reel
     for d, lab, w in labelled(decisions, verdicts):
         score = d.get("critic")
         if score is None:
             continue
-        (good if lab else bad).extend([float(score)] * w)
+        (good if lab else bad).append((float(score), float(w)))
     n = len(good) + len(bad)
     out = {"n_good": len(good), "n_bad": len(bad), "min_verdicts": MIN_VERDICTS}
     if n < MIN_VERDICTS or not good or not bad:
         return dict(out, status="insufficient")
-    mg, mb = statistics.median(good), statistics.median(bad)
+    mg, mb = weighted_median(good), weighted_median(bad)
     if mg <= mb:
         return dict(out, status="not predictive", median_good=mg, median_bad=mb)
     return dict(out, status="calibrated", median_good=mg, median_bad=mb, retry_below=round((mg + mb) / 2, 3))
@@ -65,7 +78,8 @@ def labelled(decisions: dict, verdicts: dict) -> list[tuple[dict, int, int]]:
     from .decisions import published_targets
     targets = published_targets()
     out = []
-    for d in decisions.get("decisions") or []:
+    from .run_class import training  # one-off test workflows are no training data (P0 13 Dec)
+    for d in training(decisions.get("decisions") or []):
         n = int(d.get("issue", 0))
         if n in favs:
             out.append((d, 1, FAVOURITE_WEIGHT))
@@ -91,11 +105,11 @@ def plan_calibration(decisions: dict, verdicts: dict, world: str | None = None) 
             val = (d.get("plan") or {}).get(part)
             if val is None:
                 continue
-            (good if lab else bad).extend([float(val)] * w)
+            (good if lab else bad).append((float(val), float(w)))  # one Reel = one observation
         if len(good) + len(bad) < MIN_VERDICTS or not good or not bad:
             out[part] = {"status": "insufficient", "n": len(good) + len(bad), "multiplier": 1.0}
             continue
-        gap = statistics.median(good) - statistics.median(bad)
+        gap = weighted_median(good) - weighted_median(bad)
         mult = 1.5 if gap > 0.02 else 0.5 if gap < -0.02 else 1.0
         out[part] = {"status": "predictive" if gap > 0.02 else "inverted" if gap < -0.02 else "neutral",
                      "gap": round(gap, 3), "n": len(good) + len(bad), "multiplier": mult}

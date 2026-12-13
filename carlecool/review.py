@@ -346,9 +346,20 @@ def director_rows(metadata: dict) -> list[tuple[str, str]]:
                                                                                 str(facts.get("excerpt") or "–"))
     def pct(x):
         return "–" if x is None else f"{round(100 * float(x))} %"
+
+    def measured(name, label):
+        # P0 13 Dec: never a bare "100 %" measured on a fraction of the Reel
+        share = comp.get(f"{name}_share")
+        if share is None:
+            return ""
+        cov = comp.get(f"{name}_coverage")
+        if cov is None or cov >= 0.995:
+            return f" · {label} {pct(share)}"
+        low, high = (comp.get(f"{name}_share_bounds") or [None, None])[:2]
+        return f" · {label} {pct(share)} (gemessen {pct(cov)} der Laufzeit, gesamt {pct(low)}–{pct(high)})"
     rule_line = (f"Ø Szene {comp.get('avg_shot_s', '–')} s · Slow Motion {pct(comp.get('slowmo_share'))} · "
                  f"S/W {pct(comp.get('bw_share'))} · Archiv {pct(comp.get('archive_share'))}"
-                 + (f" · Menschen {pct(comp.get('people_share'))}" if comp.get("people_share") is not None else ""))
+                 + measured("people", "Menschen") + measured("emotion", "Emotion (Schätzung)"))
     off = [k[:-3] for k, v in comp.items() if k.endswith("_ok") and v is False]
     checks = metadata.get("delivery_check") or []
     rows = [("REGISSEUR", f"{STYLE_NAMES.get(facts['director'], facts['director'])} (v{d.get('version') or '–'})"

@@ -31,6 +31,11 @@ SCORING_KEYS = ("motion", "composition", "emotion", "light_color", "authenticity
 VOCABULARY = Path(__file__).resolve().parent.parent / "data" / "topic-vocabulary.json"
 ARCHIVE_SOURCES = ("prelinger", "nara", "europeana", "wikimedia", "dvids", "peertube", "openverse",
                    "archive", "beeldengeluid")
+def is_archive(video) -> bool:
+    """Archive footage: an archive provider, or owned footage declared as archive material."""
+    return getattr(video, "source", "") in ARCHIVE_SOURCES or bool(getattr(video, "archival", False))
+
+
 SPECIAL_KINDS = ("dissolve", "flash", "punch_in", "light_leak", "whip_pan")  # counted per 20 s (cap_specials)
 
 
@@ -104,6 +109,10 @@ def validate(name: str) -> list[str]:
                         ("ending", director_scoring.ENDINGS)):
         if dram.get(part) not in known:
             errors.append(f"{name}: dramaturgy.{part} {dram.get(part)!r}")
+    rules = {"avg_ok", "min_ok", "max_ok", "slowmo_ok", "bw_ok", "archive_ok", "people_ok", "emotion_ok",
+             "special_ok", "special_min_ok"}
+    if not v2.get("identity_checks") or not set(v2["identity_checks"]) <= rules:
+        errors.append(f"{name}: identity_checks {sorted(set(v2.get('identity_checks') or {}) - rules) or 'missing'}")
     allowed = set((v2.get("transitions") or {}).get("allowed") or ())
     if not allowed or not allowed <= set(TRANSITIONS):
         errors.append(f"{name}: transitions {sorted(allowed - set(TRANSITIONS))}")
@@ -135,8 +144,9 @@ def _tie(*parts) -> str:
 
 
 def _history(previews: list[dict], director: str, field: str) -> dict[str, int]:
+    from .run_class import selection_history  # manual tests do not shift the regular rotation
     used: dict[str, int] = {}
-    for p in previews or []:
+    for p in selection_history(previews):
         if p.get("director") == director and p.get(field):
             used[p[field]] = used.get(p[field], 0) + 1
     return used
@@ -229,7 +239,9 @@ def reel_plan(director: str, theme: str | None, previews: list[dict], run_key: s
             "dramaturgy": dict(v2.get("dramaturgy") or {}), "scoring": dict(v2.get("scoring") or {}),
             "search_extra": list(world.get("search_extra") or []), "wanted": list(world.get("wanted") or []),
             "quality_floor": dict(v2.get("quality_floor") or {}),
-            "feedback": {k: feedback[k] for k in ("effects_cut", "tint_factor", "signals") if k in feedback}}
+            "identity_checks": dict(v2.get("identity_checks") or {}),
+            "feedback": {k: feedback[k] for k in ("effects_cut", "tint_factor", "signals", "story", "weak_ending",
+                                                  "pace_factor") if k in feedback}}
 
 
 # ---------------------------------------------------------------- cut rules
@@ -239,6 +251,19 @@ def _snap(t: float, hits: list[float], window: float) -> float:
         return t
     near = min(hits, key=lambda h: abs(h - t))
     return near if abs(near - t) <= window else t
+
+
+def paced(cut: dict, pace_factor: float | None) -> dict:
+    """The owner's "zu schnell" / "zu langsam" (verdicts.feedback pace_factor) moves the average
+    target INSIDE the director's range (P1 13 Dec: shape_cuts used to undo it): slower =
+    upper part of the range, faster = lower part; three signals = the outer half."""
+    if not cut or not cut.get("avg") or not pace_factor or abs(float(pace_factor) - 1.0) < 1e-6:
+        return cut
+    lo, hi = float(cut["avg"][0]), float(cut["avg"][1])
+    shift = max(-1.0, min(1.0, (float(pace_factor) - 1.0) / 0.21))
+    span = (hi - lo) / 2
+    avg = [round(lo + span * shift, 3), hi] if shift > 0 else [lo, round(hi + span * shift, 3)]
+    return dict(cut, avg=avg)
 
 
 def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> list[float]:
@@ -481,6 +506,22 @@ def is_mono(dna: dict | None) -> bool | None:
     return None if c is None else c < 3.0
 
 
+MIN_COVERAGE = 0.7  # share of the runtime that must be measured before a share decides a rule
+
+
+def _coverage(flags_with_time) -> float:
+    total = sum(t for _f, t in flags_with_time)
+    return round(sum(t for f, t in flags_with_time if f is not None) / total, 3) if total > 0 else 0.0
+
+
+def _bound(flags_with_time, unknown_as: bool) -> float:
+    """Share over the WHOLE runtime with every unmeasured second counted as `unknown_as`."""
+    total = sum(t for _f, t in flags_with_time)
+    if total <= 0:
+        return 0.0
+    return round(sum(t for f, t in flags_with_time if (unknown_as if f is None else f)) / total, 3)
+
+
 def _share(flags_with_time: list[tuple[bool | None, float]]) -> float | None:
     known = [(f, t) for f, t in flags_with_time if f is not None]
     total = sum(t for _f, t in known)
@@ -534,18 +575,29 @@ def compliance(plan: dict, details: dict, selected: list, shot_dna: list, *,
             [1.0, 1.0] if (plan.get("look") or {}).get("bw_share") == 1.0 else cut.get("bw"))
         out["bw_target"] = target_bw
         out["bw_ok"] = _within(out["bw_share"], target_bw)
-    arch = [((getattr(selected[s], "source", "") in ARCHIVE_SOURCES)
+    arch = [(is_archive(selected[s])
              if isinstance(s, int) and s < len(selected) else None, d) for s, d in zip(srcs, durs)]
     out["archive_share"] = _share(arch)
     out["archive_ok"] = _within(out["archive_share"], cut.get("archive"))
-    if people is not None:
-        out["people_share"] = _share([(people.get(s), d) for s, d in zip(srcs, durs)])
-        out["people_ok"] = (None if out["people_share"] is None or cut.get("people_min") is None
-                            else out["people_share"] >= float(cut["people_min"]) - 0.02)
-    if emotion is not None:
-        out["emotion_share"] = _share([(emotion.get(s), d) for s, d in zip(srcs, durs)])
-        out["emotion_ok"] = (None if out["emotion_share"] is None or cut.get("emotion_min") is None
-                             else out["emotion_share"] >= float(cut["emotion_min"]) - 0.02)
+    # P0 13 Dec: a share measured on part of the Reel is no 100 %. Every share comes with its
+    # coverage (measured runtime / runtime) and the bounds an unmeasured rest allows; the rule
+    # is decided only when the bounds agree (both meet / both miss) or coverage ≥ MIN_COVERAGE.
+    for name, flags_by_src, key in (("people", people, "people_min"), ("emotion", emotion, "emotion_min")):
+        if flags_by_src is None:
+            continue
+        flags = [(flags_by_src.get(s), d) for s, d in zip(srcs, durs)]
+        share, cov, low, high = _share(flags), _coverage(flags), _bound(flags, False), _bound(flags, True)
+        out[f"{name}_share"], out[f"{name}_coverage"] = share, cov
+        out[f"{name}_share_bounds"] = [low, high]
+        need = cut.get(key)
+        if share is None or need is None:
+            out[f"{name}_ok"] = None
+        elif low >= float(need) - 0.02:
+            out[f"{name}_ok"] = True  # met even if every unmeasured second had nobody / no emotion
+        elif high < float(need) - 0.02:
+            out[f"{name}_ok"] = False  # missed even if every unmeasured second had them
+        else:
+            out[f"{name}_ok"] = (share >= float(need) - 0.02) if cov >= MIN_COVERAGE else None
     specials = details.get("specials") or {}
     out["special_transitions"] = specials
     n_special = sum(int(v) for k, v in specials.items() if k in SPECIAL_KINDS)
@@ -554,7 +606,16 @@ def compliance(plan: dict, details: dict, selected: list, shot_dna: list, *,
     out["special_count"] = n_special
     out["special_ok"] = None if allowed_max is None else n_special <= max(allowed_max, 0)
     floor_n = math.ceil(float(cap[0]) * total / 20.0 - 1e-6) if cap[0] else 0
-    out["special_min_ok"] = n_special >= floor_n  # reported (a clip set without accents can miss it)
+    out["special_min_ok"] = n_special >= floor_n
+    # P0 13 Dec: the director's central identity features are binding (hard_failures): a
+    # measured miss stops the delivery; an unmeasurable one is reported as unverified.
+    checks = dict(plan.get("identity_checks") or {})
+    if "bw_ok" in checks and out.get("bw_target") != [1.0, 1.0]:
+        # the B/W rule is identity only in a black-and-white world (Woodkid NOIR WATER); in a
+        # colour world a few monochrome sources are a soft range (rules_soft), not the identity
+        checks.pop("bw_ok")
+    out["identity_failed"] = [f"{label} ({key[:-3]})" for key, label in checks.items() if out.get(key) is False]
+    out["identity_unverified"] = [f"{label} ({key[:-3]})" for key, label in checks.items() if out.get(key) is None]
     out["motion_matches"] = details.get("motion_matches")
     return out
 
@@ -567,6 +628,7 @@ def hard_failures(report: dict) -> list[str]:
                        ("special_ok", "more special transitions than the director allows")):
         if report.get(key) is False:
             out.append(label)
+    out += [f"director identity missed: {x}" for x in report.get("identity_failed") or ()]
     return out
 
 

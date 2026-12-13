@@ -1,0 +1,213 @@
+"""P0 / P1 measures of 13 Dec 2026 (after the audit fixes)."""
+from __future__ import annotations
+
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from carlecool import (calibration, direction, director_report, director_scoring, emotion_calibration, programme,
+                       run_class, storytelling)
+
+
+# ---------------------------------------------------------------- 3 coverage
+def _plan(name="the_blaze"):
+    return direction.reel_plan(name, None, [], "t")
+
+
+def _details(n, d=2.4):
+    return {"edit_plan": [{"source_index": i, "duration": d} for i in range(n)],
+            "shot_look": [{"slowmo": False} for _ in range(n)]}
+
+
+def test_a_share_measured_on_a_fraction_is_not_100_percent():
+    sel = [SimpleNamespace(source="pexels") for _ in range(8)]
+    people = {0: True, 1: True}  # 2 of 8 clips measured, both with people
+    rep = direction.compliance(_plan(), _details(8), sel, [None] * 8, people=people)
+    assert rep["people_share"] == 1.0 and rep["people_coverage"] == 0.25
+    assert rep["people_share_bounds"] == [0.25, 1.0]
+    assert rep["people_ok"] is None  # not decided on a quarter of the Reel
+
+
+def test_bounds_decide_when_they_agree():
+    sel = [SimpleNamespace(source="pexels") for _ in range(8)]
+    people = {i: True for i in range(7)}  # 7 of 8 measured, all people: at least 87.5 %
+    rep = direction.compliance(_plan(), _details(8), sel, [None] * 8, people=people)
+    assert rep["people_ok"] is True
+    people = {i: False for i in range(3)}  # 3 of 8 without people: at most 62.5 % < 80 %
+    rep = direction.compliance(_plan(), _details(8), sel, [None] * 8, people=people)
+    assert rep["people_ok"] is False
+
+
+def test_the_mail_shows_the_coverage():
+    src = Path("carlecool/review.py").read_text(encoding="utf-8")
+    assert "gemessen" in src and "_coverage" in src
+
+
+# ---------------------------------------------------------------- 4 calibration
+def test_emotion_threshold_is_calibrated_on_real_clips():
+    doc = emotion_calibration._load()
+    m = doc["moment"]
+    assert m["n_positive"] >= emotion_calibration.MIN_PER_CLASS and m["used"] is True
+    assert m["fpr"] <= emotion_calibration.MAX_FPR
+    assert emotion_calibration.threshold("moment") == m["threshold"]
+
+
+def test_calibration_falls_back_without_separation():
+    rows = [(0.1, 1)] * 20 + [(0.1, 0)] * 20
+    assert emotion_calibration.evaluate(rows)["used"] is False
+    assert emotion_calibration.label("Two friends hugging at the airport") == 1
+    assert emotion_calibration.label("Aerial view of a highway") == 0
+    assert emotion_calibration.label("Something") is None
+
+
+# ---------------------------------------------------------------- 5 identity
+def test_every_director_has_binding_identity_checks():
+    for name in direction.v2_names():
+        assert _plan(name)["identity_checks"], name
+
+
+def test_a_missed_identity_feature_stops_the_delivery():
+    sel = [SimpleNamespace(source="pexels") for _ in range(8)]
+    rep = direction.compliance(_plan("the_blaze"), _details(8), sel, [None] * 8,
+                               people={i: False for i in range(8)})
+    assert any("people in the picture" in x for x in rep["identity_failed"])
+    assert any(x.startswith("director identity missed") for x in direction.hard_failures(rep))
+
+
+# ---------------------------------------------------------------- 7 / 14 run classes
+def test_historical_runs_are_classified_by_their_real_trigger():
+    hist = run_class._historical()
+    assert hist and set(hist.values()) <= set(run_class.EVENT_CLASS)
+    sched = next(k for k, v in hist.items() if v == "schedule")
+    manual = next(k for k, v in hist.items() if v == "workflow_dispatch")
+    assert run_class.classify({"run_id": int(sched)}) == "regular"
+    assert run_class.classify({"run_id": int(manual)}) == "manual"
+    assert run_class.classify({"slot": "2026-12-15-2"}) == "regular"
+    assert run_class.classify({"run_id": 1, "trigger": "push"}) == "test"
+
+
+def test_a_manual_test_does_not_shift_the_regular_rotation(monkeypatch):
+    previews = [{"director": "woodkid", "bildwelt": "noir_water", "trigger": "workflow_dispatch", "run_id": 1}] * 3
+    monkeypatch.setenv("CARLECOOL_REGULAR", "1")
+    assert direction._history(previews, "woodkid", "bildwelt") == {}
+    monkeypatch.delenv("CARLECOOL_REGULAR")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    assert direction._history(previews, "woodkid", "bildwelt") == {"noir_water": 3}
+
+
+def test_the_report_no_longer_counts_every_old_reel_as_a_test():
+    rep = director_report.report()["directors"]
+    assert sum(r["regular"] for r in rep.values()) > 0
+    for r in rep.values():
+        assert r["regular"] + r["manual_tests"] + r["one_off_tests"] + r["unclassified"] == r["deliveries"]
+
+
+# ---------------------------------------------------------------- 8 narrative / 9 authenticity
+def test_scene_functions_change_the_storyboard_score():
+    feats = {0: {"motion": 0.9, "composition": 0.5}, 1: {"motion": 0.1, "light_color": 0.9, "composition": 0.5}}
+    Shot = SimpleNamespace
+    calm_on_climax = [Shot(source_index=1, duration=1.0), Shot(source_index=0, duration=1.0)]
+    fast_on_climax = [Shot(source_index=0, duration=1.0), Shot(source_index=1, duration=1.0)]
+    funcs = ["climax", "atmosphere"]
+    a = director_scoring.narrative_score(fast_on_climax, funcs, feats, dramaturgy={"payoff": "energy"})
+    b = director_scoring.narrative_score(calm_on_climax, funcs, feats, dramaturgy={"payoff": "energy"})
+    assert a > b + 0.3
+
+
+def test_authenticity_is_judged_on_the_picture_more_than_the_provider():
+    plan = _plan("anthony_mandler")
+    stock = SimpleNamespace(source="pixabay", height=1080)
+    archive = SimpleNamespace(source="prelinger", height=480)
+    candid = director_scoring.features(stock, {"moment": 0.03}, plan, authenticity_score=0.95)["authenticity"]
+    staged = director_scoring.features(archive, {"moment": -0.08}, plan, authenticity_score=0.1)["authenticity"]
+    assert candid > staged
+
+
+# ---------------------------------------------------------------- 10 frames
+def test_an_edge_frame_that_contradicts_the_scene_takes_the_clip_out(monkeypatch):
+    def fake(dna, clip, prompts):
+        pos = prompts == ("scene",)
+        out = []
+        for d in dna:
+            e = (d or {}).get("embedding")
+            out.append(None if e is None else (0.30 if pos else (0.40 if e == "office" else 0.20)))
+        return out
+    monkeypatch.setattr(storytelling, "emotion_scores", fake)
+    dna = [{"embedding": "ok", "edge_in": {"embedding": "ok"}, "edge_out": {"embedding": "office"}},
+           {"embedding": "ok", "edge_in": {"embedding": "ok"}, "edge_out": {"embedding": "ok"}}]
+    assert storytelling.scene_outliers(dna, object(), ("scene",), ("off",)) == set()
+    assert storytelling.scene_outliers(dna, object(), ("scene",), ("off",), frames=True) == {0}
+
+
+# ---------------------------------------------------------------- 11 motion / 12 song / 13 feedback
+def test_motion_peaks_are_synced_for_every_v2_director():
+    src = Path("carlecool/render.py").read_text(encoding="utf-8")
+    assert "v2_sync" in src and "motion_peaks_on_beat" in src
+
+
+def test_a_fitting_song_beats_a_slightly_less_used_misfit(monkeypatch):
+    tracks = [SimpleNamespace(id="fit"), SimpleNamespace(id="misfit")]
+    previews = [{"track_id": "fit", "director": "woodkid", "kind": "daily", "slot": "x", "at": "2026-12-01T10:00:00+00:00"}]
+    fits = {"fit": 0.95, "misfit": 0.2}
+    monkeypatch.setattr(programme, "measured_classes", lambda p: {k: {"k": k} for k in fits})
+    monkeypatch.setattr(programme, "song_fit", lambda d, t, c: fits[c["k"]])
+    ranked = programme.rank_songs(tracks, "woodkid", None, previews + [{"track_id": "other", "kind": "daily",
+                                  "slot": "y", "at": "2026-12-02T10:00:00+00:00"}], "k", verdict_rows=[])
+    assert ranked[0][0].id == "fit"  # used once before, but the misfit (< 0.3) comes last
+
+
+@pytest.mark.parametrize("pf,lower", [(1.21, True), (0.79, False)])
+def test_pace_feedback_moves_the_target_inside_the_range(pf, lower):
+    cut = {"avg": [2.0, 3.0], "min": 0.7, "max": 5.0}
+    out = direction.paced(cut, pf)["avg"]
+    assert 2.0 <= out[0] <= out[1] <= 3.0
+    assert (out[0] > 2.0) if lower else (out[1] < 3.0)
+
+
+def test_every_feedback_parameter_has_an_effect_in_the_code():
+    from carlecool import verdicts
+    rows = [{"director": "woodkid", "theme": "x", "reasons": [r]} for r in
+            ("too_many_effects", "wrong_colour", "no_story", "weak_ending", "too_fast", "picture_and_sound",
+             "coherence", "weak_opening")]
+    fb = verdicts.feedback("x", "woodkid", rows)
+    consumers = {"boost": "carlecool/render.py", "sync": "carlecool/render.py", "pace_factor": "carlecool/render.py",
+                 "effects_cut": "carlecool/direction.py", "tint_factor": "carlecool/direction.py",
+                 "story": "carlecool/main.py", "weak_ending": "carlecool/main.py"}
+    for key in fb:
+        if key == "signals":
+            continue  # a count for the report
+        assert key in consumers, f"feedback {key} has no consumer"
+        assert f'"{key}"' in Path(consumers[key]).read_text(encoding="utf-8"), key
+    plan = direction.reel_plan("woodkid", None, [], "t", feedback=fb)
+    assert {"story", "weak_ending", "pace_factor"} <= set(plan["feedback"])
+
+
+# ---------------------------------------------------------------- 15 critic validation
+def test_calibration_counts_each_reel_once():
+    assert calibration.weighted_median([(0.2, 1), (0.9, 3)]) == 0.9
+    src = Path("carlecool/calibration.py").read_text(encoding="utf-8")
+    assert "* w)" not in src
+
+
+# ---------------------------------------------------------------- 16 real pool
+def test_the_comparison_can_run_on_the_real_library_pool():
+    src = Path("scripts/director_comparison.py").read_text(encoding="utf-8")
+    assert "--pool" in src and "def real_pool" in src
+    wf = Path(".github/workflows/director-comparison.yml").read_text(encoding="utf-8")
+    assert "workflow_dispatch" in wf and "secrets." not in wf and "--pool footage-cache" in wf
+
+
+def test_identity_misses_only_pass_in_undeliverable_offline_tests():
+    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    assert 'identity_only and os.getenv("CARLECOOL_OFFLINE_SMOKE") == "1"' in src
+    assert "Offline or non-production render cannot be delivered" in Path("carlecool/review.py").read_text(encoding="utf-8")
+
+
+def test_the_archive_minimum_shapes_the_pool_and_survives_the_look_alike_cut():
+    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    assert "too little archive for the director's minimum" in src
+    assert "_dir_arch.is_archive(v)" in src
+    assert direction.is_archive(SimpleNamespace(source="owned", archival=True))
+    assert direction.is_archive(SimpleNamespace(source="prelinger"))
+    assert not direction.is_archive(SimpleNamespace(source="pixabay"))

@@ -22,6 +22,7 @@ from .music_structure import align_to_structure
 
 
 FRAMED_UPSCALE_LIMIT = 3.0  # crop upscale beyond this → framed presentation
+NARRATIVE_WEIGHT = 0.3  # P1 13 Dec: share of the scene-function fit in the director part of the storyboard choice
 # Picture clean-up and grain (see grain_filter).
 CLEAN_UP = os.getenv("CARLECOOL_CLEANUP", "on").strip().lower() not in ("off", "false", "0", "no")
 DENOISE = "hqdn3d=1.2:0.9:4:3"
@@ -379,6 +380,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if sync == "phrase":
             grid = list(grid) + list(getattr(features, "structure_events", ()) or ())
         before = len(intervals)
+        from .direction import paced
+        cut_rules = paced(cut_rules, feedback.get("pace_factor"))  # owner's pace feedback inside the range
         intervals = shape_cuts(intervals, cut_rules, grid)
         print(f"Director cut rules ({cut_rules.get('avg')} s avg, {cut_rules.get('min')}–{cut_rules.get('max')} s): "
               f"{before} → {len(intervals)} shots, avg {sum(intervals) / max(1, len(intervals)):.2f} s")
@@ -549,6 +552,14 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 known = [(clip_scores[sh.source_index], sh.duration) for sh in board
                          if clip_scores.get(sh.source_index) is not None]
                 director_part = (sum(v * d for v, d in known) / sum(d for _v, d in known)) if known else None
+                # P1 13 Dec: narrative function of every scene (director_scoring.function_fit)
+                from .director_scoring import narrative_score
+                narrative = (narrative_score(board, list(slot_plan), story.get("clip_features") or {},
+                                             story.get("clip_people"), dna, story.get("dramaturgy"))
+                             if story.get("clip_features") and len(slot_plan) == len(board) else None)
+                scored = dict(scored, narrative_total=narrative)
+                if director_part is not None and narrative is not None:
+                    director_part = (1 - NARRATIVE_WEIGHT) * director_part + NARRATIVE_WEIGHT * narrative
                 scored = dict(scored, critic_total=scored["total"], director_total=None if director_part is None
                               else round(director_part, 4), critic_weight=w)
                 if director_part is not None:
@@ -564,17 +575,35 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     else:
         storyboard, motion_matched = make_board(seed0)
     storyboard = look_mod.frame_exact(storyboard, total_frames, FPS)
-    if dna and os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic":
-        # Owner, 28 Nov: movement impulses in the picture land on the kicks
+    v2_sync = bool((look or {}).get("cut_rules"))
+    motion_on_beat = None
+    if dna and (os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic" or v2_sync):
+        # Owner, 28 Nov: movement impulses in the picture land on the kicks.
+        # P1 13 Dec: for every V2 director too, on the director's own grid (Dexter kick +
+        # snare, Woodkid phrase, Mandler / The Blaze downbeat)
         timelines = {i: look_mod.motion_timeline(p) for i, p in enumerate(videos)}
         kicks = [float(k) for k in (getattr(features, "kicks", ()) or ())]
+        if v2_sync:
+            sync = (look.get("cut_rules") or {}).get("sync")
+            kicks = sorted(float(k) for k in (
+                (list(getattr(features, "kicks", ()) or ()) + list(getattr(features, "snares", ()) or ()))
+                if sync == "kick" else
+                (list(getattr(features, "downbeats", ()) or ()) + (list(getattr(features, "structure_events", ()) or ())
+                                                                    if sync == "phrase" else []))
+                or getattr(features, "beats", ()) or ()))
         locked_now = {0, len(storyboard) - 1} | {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
         if payoff_info.get("clip") is not None:
             locked_now.add(payoff_info["slot"])
         if action_mode():
             # Owner, 11 Dec: in action mode every free shot shows the most moving stretch of its clip
             storyboard = look_mod.most_active(storyboard, timelines, source_durations, locked_now)
-        storyboard = look_mod.align_motion(storyboard, kicks, timelines, source_durations, locked_now)
+        before_align = list(storyboard)
+        # keep 0.6 s of source after the shot for the next shot's dissolve tail / slow motion
+        storyboard = look_mod.align_motion(storyboard, kicks, timelines,
+                                           [max(0.0, d - 0.6) for d in source_durations] if v2_sync else source_durations,
+                                           locked_now)
+        motion_on_beat = sum(1 for a, b in zip(before_align, storyboard) if a.source_offset != b.source_offset)
+        print(f"Motion peaks on the beat grid: {motion_on_beat} of {len(storyboard)} shots moved")
         if (story or {}).get("sport_scores") and payoff_info.get("clip") is not None:
             from .sport_edit import align_action
             slot = payoff_info["slot"]
@@ -1003,6 +1032,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "shot_look": [{"slowmo": a["slowmo"], "bw": a["bw"], "speed_ramp": bool(a.get("speed_ramp"))}
                           for a in applied],
             "specials": specials, "whip_pans": whips, "ending_clip": ending_clip,
+            "motion_peaks_on_beat": motion_on_beat,
             "motion_matches": _motion_matches(storyboard, dna) if dna and len(dna) == len(videos) else None,
             "edit_plan": [{"source_index": s.source_index,
                            "source_offset": s.source_offset,

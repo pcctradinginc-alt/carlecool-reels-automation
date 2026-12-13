@@ -1,0 +1,49 @@
+name: CarleCool — compare the four directors on real footage (no mail, no publishing)
+
+# P1 13 Dec 2026: the four Creative Directors edit the SAME real clips of the footage library
+# (files of the free Actions cache, catalogue titles), the same song and the same song part.
+# Offline pipeline: no provider API, no secrets, no mail, no publication. Manual start only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carlecool-director-comparison
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install portable FFmpeg and core Python dependencies (no apt)
+        timeout-minutes: 9
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
+          python scripts/setup_ffmpeg.py
+      - name: Restore the footage library files (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: footage-cache
+          key: footage-none
+          restore-keys: footage-
+      - name: Four directors, one real clip pool
+        run: |
+          set -euo pipefail
+          python scripts/director_comparison.py output/director-comparison-real.json --pool footage-cache
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: director-comparison-real
+          path: output/director-comparison-real.json
+          if-no-files-found: ignore

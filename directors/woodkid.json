@@ -1,122 +1,689 @@
 {
- "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
- "name": "woodkid",
- "label": "WOODKID – Monumental Cinematic Romanticism",
- "active": true,
- "order": 2,
- "version": "2.0.0",
- "summary": "Erhabenheit, Würde und romantische Tragik: Zentralperspektive, Symmetrie, langsame kontrollierte Bewegung. Pro Video genau eine Bildwelt – ROYAL COLOR oder NOIR WATER.",
- "world": "woodkid",
- "variant": null,
- "references": null,
- "pace": "slow",
- "always_roles": [],
- "themes": {
-  "motorsport": {"label": "Motorsport & Formula Racing", "topics": ["motorsport"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["formula racing", "race car", "racing driver", "racing helmet", "pit lane", "grand prix", "motorsport", "race track"],
-   "roles": [], "archive": 1, "archive_words": ["grand prix", "motor racing"], "lines": ["the silence before the start", "born to race"],
-   "music": {"tempo": "mid", "space": "spacious"}},
-  "boxing": {"label": "Boxing", "topics": ["boxing"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["boxing", "boxer", "boxing ring", "boxing training", "punching bag", "boxing gloves", "shadow boxing", "boxer silhouette"],
-   "roles": [], "archive": 1, "archive_words": ["boxing"], "lines": ["stand up one more time", "every round is a decision"],
-   "music": {"tempo": "slow", "sound": "dark"}},
-  "athletics": {"label": "Athletics", "topics": ["athletics", "running"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["athlete", "sprinter", "running track", "hurdles", "long jump", "high jump", "track and field", "athlete slow motion"],
-   "roles": [], "archive": 1, "archive_words": ["athletics"], "lines": ["one breath, one race", "the body remembers"],
-   "music": {"tempo": "mid", "space": "spacious"}},
-  "swimming": {"label": "Swimming", "topics": ["swimming"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["swimming", "swimmer", "swimmer underwater", "swimming pool lane", "swimmer dive", "swimming race", "swimmer slow motion", "swimming butterfly stroke"],
-   "roles": [], "archive": 0, "lines": ["under the surface, everything slows down", "breathe"],
-   "music": {"tempo": "slow", "space": "spacious"}},
-  "equestrian": {"label": "Equestrian", "topics": ["equestrian", "horse"], "require": "title", "exclusive": ["sport"], "people": "all",
-   "words": ["equestrian", "horse riding", "dressage", "show jumping", "horseback", "horse gallop", "horse rider", "equestrian slow motion"],
-   "roles": [], "archive": 1, "archive_words": ["equestrian"], "lines": ["grace has a rhythm", "the oldest dance"],
-   "music": {"tempo": "slow", "sound": "warm"}},
-  "tennis": {"label": "Tennis", "topics": ["tennis"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["tennis", "tennis player", "tennis court", "tennis serve", "tennis slow motion", "tennis grass court", "tennis match", "tennis racket"],
-   "roles": [], "archive": 1, "archive_words": ["tennis"], "lines": ["match point", "silence, then the serve"],
-   "music": {"tempo": "mid"}},
-  "ballet_dance": {"label": "Ballet & Contemporary Dance", "topics": ["ballet", "dance"], "require": "title", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["ballet", "ballerina", "ballet dancer", "contemporary dance", "dancer slow motion", "dance studio", "dancer silhouette", "ballet slow motion"],
-   "roles": [], "archive": 0, "lines": ["the body as a prayer", "move like no one is watching"],
-   "music": {"tempo": "slow", "space": "spacious"}},
-  "monuments": {"label": "Monumental Architecture & Classical Sculpture", "topics": ["architecture", "sculpture"], "require": "title_or_query", "exclusive": ["sport", "animal"], "people": "all",
-   "words": ["palace", "marble columns", "chandelier", "cathedral", "marble statue", "classical sculpture", "grand staircase", "ballroom", "baroque hall", "monument"],
-   "roles": [], "archive": 1, "archive_words": ["palace", "cathedral"], "lines": ["some things are built to outlive us", "stone remembers"],
-   "music": {"tempo": "slow", "sound": "dark", "space": "spacious"}},
-  "ocean": {"label": "Ocean Waves", "topics": ["ocean"], "require": "title_or_query", "exclusive": ["sport", "animal"],
-   "words": ["ocean waves", "stormy sea", "waves crashing", "sea cliff", "ocean slow motion", "dark ocean", "waves rocks", "ocean storm"],
-   "roles": [], "archive": 0, "lines": ["the sea keeps every secret", "endless"],
-   "music": {"tempo": "slow", "space": "spacious"}},
-  "mountains_volcano": {"label": "Mountain & Volcanic Landscapes", "topics": ["mountains", "volcano"], "require": "title_or_query", "exclusive": ["sport", "animal"],
-   "words": ["mountain peak", "mountain fog", "alps", "volcano", "lava", "volcanic landscape", "mountain ridge", "glacier"],
-   "roles": [], "archive": 0, "lines": ["older than every name", "where the earth still burns"],
-   "music": {"tempo": "slow", "sound": "dark", "space": "spacious"}},
-  "elegance": {"label": "Classical Fashion, Portraits & Historical Elegance", "topics": ["elegance", "portrait", "fashion", "fabric", "roses"], "require": "title_or_query", "exclusive": ["sport", "animal"],
-   "words": ["evening gown", "woman portrait", "silk fabric", "flowing dress", "roses", "pearls", "vintage elegance", "velvet", "portrait slow motion", "veil wind"],
-   "roles": [], "archive": 1, "archive_words": ["fashion 1950s"], "lines": ["born to remember", "beauty is a kind of sadness"],
-   "music": {"tempo": "slow", "sound": "warm", "space": "spacious"}},
-  "classic_cars": {"label": "Classic Automobiles & Historic Villas", "topics": ["classic_car", "architecture"], "require": "title_or_query", "exclusive": ["sport", "animal"],
-   "words": ["classic car", "vintage car", "rolls royce", "historic villa", "mansion", "vintage convertible", "villa garden", "classic car villa"],
-   "roles": [], "archive": 1, "archive_words": ["vintage car"], "lines": ["the last summer at the villa", "time stands still here"],
-   "music": {"tempo": "slow", "sound": "warm"}}
- },
- "search": ["palace", "marble", "ocean waves", "ballet", "swimmer underwater", "portrait", "classical sculpture"],
- "roles": {},
- "wanted": [
-  "a perfectly symmetrical shot of a palace hall",
-  "a centered portrait in dramatic light",
-  "a black and white underwater shot of a swimmer",
-  "light reflections on water",
-  "a marble statue in soft light",
-  "a monumental wide shot of mountains",
-  "a ballet dancer in slow motion",
-  "flowing silk fabric in slow motion"
- ],
- "unwanted": [
-  "shaky handheld footage",
-  "a cluttered busy background",
-  "a low quality blurry video",
-  "an oversaturated colorful advertisement",
-  "a digital glitch transition"
- ],
- "look": {"archive_films": 1, "dissolve": 0.6, "dissolve_below": 0.5, "light_leaks": false, "gate_weave": false, "home_movie_flicker": false,
-  "film_gate_share": 0.0, "grain_boost": 1, "chroma_shift": 0, "slowmo": 1.6, "slowmo_below": 0.0, "step_print": false,
-  "punch_in_above": null, "exposure_jitter": 0.0, "bw_contrast": 1.15, "bw_share": 0.0},
- "grade": ["eq=contrast=1.06:saturation=0.9", "curves=all='0/0.01 0.5/0.48 1/0.97'"],
- "weights": {"nature": 25, "studio": 5, "americana": 10, "skate": 0, "y2k": 0, "night": 10},
- "fx": {"push": 0.04, "drift": 0.025, "flash": 0.0, "flashes": 0},
- "hook_lines": ["born to remember", "some things are forever"],
- "hook_strategies": ["push"],
- "storytelling": {
-  "principle": "Ein perfekt komponiertes ikonisches Bild eröffnet. Die Bewegung wächst mit dem Crescendo; der stärkste musikalische Akzent trägt das monumentalste Bild. Das Ende ist ruhig und bleibt.",
-  "arc": {"hook": [0, 0.15], "anticipation": [0.15, 0.5], "payoff": [0.5, 0.8], "afterglow": [0.8, 1]},
-  "hold_payoff_s": 3.5,
-  "payoff_prompts": ["a monumental wide shot of a palace", "a wave crashing in slow motion", "a ballet dancer leaping", "a racing car leaving the grid in slow motion"]
- },
- "v2": {
-  "identity": "Monumental Cinematic Romanticism",
-  "references": ["Lana Del Rey – Born to Die", "Lana Del Rey – Blue Jeans", "Woodkid – Iron", "Woodkid – Run Boy Run", "Woodkid – I Love You"],
-  "emotions": ["Erhabenheit", "Schönheit", "Würde", "Verletzlichkeit", "Einsamkeit", "Eleganz", "Schicksal", "romantische Tragik", "innere Spannung", "Zeitlosigkeit"],
-  "palette_policy": "bildwelt",
-  "bildwelten": {
-   "royal_color": {"label": "ROYAL COLOR", "palette": {"Ivory": "#EFE9DC", "Antique Gold": "#B99A58", "Burgundy": "#651C2B", "Royal Blue": "#172D4B", "Marble Grey": "#B5B4AE", "Deep Black": "#101012"},
-    "base": "Antique Gold", "bw": [0.0, 0.1],
-    "grade": ["colorbalance=rm=0.03:gm=0.01:bm=-0.03:rh=0.02:bh=-0.02"],
-    "search_extra": ["palace", "chandelier", "marble columns", "roses", "classic car"],
-    "wanted": ["gold and marble in a palace", "red roses in soft light", "a symmetrical royal interior"]},
-   "noir_water": {"label": "NOIR WATER", "palette": {"Porcelain White": "#F1F1EE", "Silver": "#BABBB9", "Graphite": "#4D5052", "Charcoal": "#232526", "Obsidian": "#08090A"},
-    "base": "Graphite", "bw": [1.0, 1.0],
-    "grade": ["curves=all='0/0.0 0.3/0.24 0.7/0.78 1/1'"],
-    "search_extra": ["underwater", "swimming pool", "water reflection", "flowing fabric", "portrait shadow"],
-    "wanted": ["a black and white underwater shot", "dramatic shadows on a face", "light reflections on water", "fabric moving slowly under water"]}
+  "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
+  "name": "woodkid",
+  "label": "WOODKID – Monumental Cinematic Romanticism",
+  "active": true,
+  "order": 2,
+  "version": "2.0.0",
+  "summary": "Erhabenheit, Würde und romantische Tragik: Zentralperspektive, Symmetrie, langsame kontrollierte Bewegung. Pro Video genau eine Bildwelt – ROYAL COLOR oder NOIR WATER.",
+  "world": "woodkid",
+  "variant": null,
+  "references": null,
+  "pace": "slow",
+  "always_roles": [],
+  "themes": {
+    "motorsport": {
+      "label": "Motorsport & Formula Racing",
+      "topics": [
+        "motorsport"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "formula racing",
+        "race car",
+        "racing driver",
+        "racing helmet",
+        "pit lane",
+        "grand prix",
+        "motorsport",
+        "race track"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "grand prix",
+        "motor racing"
+      ],
+      "lines": [
+        "the silence before the start",
+        "born to race"
+      ],
+      "music": {
+        "tempo": "mid",
+        "space": "spacious"
+      }
+    },
+    "boxing": {
+      "label": "Boxing",
+      "topics": [
+        "boxing"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "boxing",
+        "boxer",
+        "boxing ring",
+        "boxing training",
+        "punching bag",
+        "boxing gloves",
+        "shadow boxing",
+        "boxer silhouette"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "boxing"
+      ],
+      "lines": [
+        "stand up one more time",
+        "every round is a decision"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "dark"
+      }
+    },
+    "athletics": {
+      "label": "Athletics",
+      "topics": [
+        "athletics",
+        "running"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "athlete",
+        "sprinter",
+        "running track",
+        "hurdles",
+        "long jump",
+        "high jump",
+        "track and field",
+        "athlete slow motion"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "athletics"
+      ],
+      "lines": [
+        "one breath, one race",
+        "the body remembers"
+      ],
+      "music": {
+        "tempo": "mid",
+        "space": "spacious"
+      }
+    },
+    "swimming": {
+      "label": "Swimming",
+      "topics": [
+        "swimming"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "swimming",
+        "swimmer",
+        "swimmer underwater",
+        "swimming pool lane",
+        "swimmer dive",
+        "swimming race",
+        "swimmer slow motion",
+        "swimming butterfly stroke"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "under the surface, everything slows down",
+        "breathe"
+      ],
+      "music": {
+        "tempo": "slow",
+        "space": "spacious"
+      }
+    },
+    "equestrian": {
+      "label": "Equestrian",
+      "topics": [
+        "equestrian",
+        "horse"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport"
+      ],
+      "people": "all",
+      "words": [
+        "equestrian",
+        "horse riding",
+        "dressage",
+        "show jumping",
+        "horseback",
+        "horse gallop",
+        "horse rider",
+        "equestrian slow motion"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "equestrian"
+      ],
+      "lines": [
+        "grace has a rhythm",
+        "the oldest dance"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm"
+      }
+    },
+    "tennis": {
+      "label": "Tennis",
+      "topics": [
+        "tennis"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "tennis",
+        "tennis player",
+        "tennis court",
+        "tennis serve",
+        "tennis slow motion",
+        "tennis grass court",
+        "tennis match",
+        "tennis racket"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "tennis"
+      ],
+      "lines": [
+        "match point",
+        "silence, then the serve"
+      ],
+      "music": {
+        "tempo": "mid"
+      }
+    },
+    "ballet_dance": {
+      "label": "Ballet & Contemporary Dance",
+      "topics": [
+        "ballet",
+        "dance"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "ballet",
+        "ballerina",
+        "ballet dancer",
+        "contemporary dance",
+        "dancer slow motion",
+        "dance studio",
+        "dancer silhouette",
+        "ballet slow motion"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "the body as a prayer",
+        "move like no one is watching"
+      ],
+      "music": {
+        "tempo": "slow",
+        "space": "spacious"
+      }
+    },
+    "monuments": {
+      "label": "Monumental Architecture & Classical Sculpture",
+      "topics": [
+        "architecture",
+        "sculpture"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "palace",
+        "marble columns",
+        "chandelier",
+        "cathedral",
+        "marble statue",
+        "classical sculpture",
+        "grand staircase",
+        "ballroom",
+        "baroque hall",
+        "monument"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "palace",
+        "cathedral"
+      ],
+      "lines": [
+        "some things are built to outlive us",
+        "stone remembers"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "dark",
+        "space": "spacious"
+      }
+    },
+    "ocean": {
+      "label": "Ocean Waves",
+      "topics": [
+        "ocean"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "words": [
+        "ocean waves",
+        "stormy sea",
+        "waves crashing",
+        "sea cliff",
+        "ocean slow motion",
+        "dark ocean",
+        "waves rocks",
+        "ocean storm"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "the sea keeps every secret",
+        "endless"
+      ],
+      "music": {
+        "tempo": "slow",
+        "space": "spacious"
+      }
+    },
+    "mountains_volcano": {
+      "label": "Mountain & Volcanic Landscapes",
+      "topics": [
+        "mountains",
+        "volcano"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "words": [
+        "mountain peak",
+        "mountain fog",
+        "alps",
+        "volcano",
+        "lava",
+        "volcanic landscape",
+        "mountain ridge",
+        "glacier"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "older than every name",
+        "where the earth still burns"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "dark",
+        "space": "spacious"
+      }
+    },
+    "elegance": {
+      "label": "Classical Fashion, Portraits & Historical Elegance",
+      "topics": [
+        "elegance",
+        "portrait",
+        "fashion",
+        "fabric",
+        "roses"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "words": [
+        "evening gown",
+        "woman portrait",
+        "silk fabric",
+        "flowing dress",
+        "roses",
+        "pearls",
+        "vintage elegance",
+        "velvet",
+        "portrait slow motion",
+        "veil wind"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "fashion 1950s"
+      ],
+      "lines": [
+        "born to remember",
+        "beauty is a kind of sadness"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "space": "spacious"
+      }
+    },
+    "classic_cars": {
+      "label": "Classic Automobiles & Historic Villas",
+      "topics": [
+        "classic_car",
+        "architecture"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "words": [
+        "classic car",
+        "vintage car",
+        "rolls royce",
+        "historic villa",
+        "mansion",
+        "vintage convertible",
+        "villa garden",
+        "classic car villa"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "vintage car"
+      ],
+      "lines": [
+        "the last summer at the villa",
+        "time stands still here"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm"
+      }
+    }
   },
-  "cut": {"avg": [2.5, 3.5], "min": 0.9, "max": 5.0, "slowmo": [0.35, 0.55], "bw": null, "archive": [0.0, 0.2],
-   "people_min": null, "emotion_min": null, "sync": "phrase", "snap_s": 0.12},
-  "transitions": {"allowed": ["hard_cut", "dissolve"], "special_per_20s": [0, 2], "dissolve": true},
-  "dramaturgy": {"opening": "composition", "payoff": "monumental", "ending": "calm"},
-  "music": {"tempo": ["slow", "mid"], "space": "spacious", "sound": ["dark", "warm"]},
-  "quality_floor": {"technical": 0.45, "composition": 0.35},
-  "scoring": {"motion": 8, "composition": 25, "emotion": 12, "light_color": 18, "authenticity": 5, "narrative": 12, "originality": 10, "technical": 10}
- }
+  "search": [
+    "palace",
+    "marble",
+    "ocean waves",
+    "ballet",
+    "swimmer underwater",
+    "portrait",
+    "classical sculpture"
+  ],
+  "roles": {},
+  "wanted": [
+    "a perfectly symmetrical shot of a palace hall",
+    "a centered portrait in dramatic light",
+    "a black and white underwater shot of a swimmer",
+    "light reflections on water",
+    "a marble statue in soft light",
+    "a monumental wide shot of mountains",
+    "a ballet dancer in slow motion",
+    "flowing silk fabric in slow motion"
+  ],
+  "unwanted": [
+    "shaky handheld footage",
+    "a cluttered busy background",
+    "a low quality blurry video",
+    "an oversaturated colorful advertisement",
+    "a digital glitch transition"
+  ],
+  "look": {
+    "archive_films": 1,
+    "dissolve": 0.6,
+    "dissolve_below": 0.5,
+    "light_leaks": false,
+    "gate_weave": false,
+    "home_movie_flicker": false,
+    "film_gate_share": 0.0,
+    "grain_boost": 1,
+    "chroma_shift": 0,
+    "slowmo": 1.6,
+    "slowmo_below": 0.0,
+    "step_print": false,
+    "punch_in_above": null,
+    "exposure_jitter": 0.0,
+    "bw_contrast": 1.15,
+    "bw_share": 0.0
+  },
+  "grade": [
+    "eq=contrast=1.06:saturation=0.9",
+    "curves=all='0/0.01 0.5/0.48 1/0.97'"
+  ],
+  "weights": {
+    "nature": 25,
+    "studio": 5,
+    "americana": 10,
+    "skate": 0,
+    "y2k": 0,
+    "night": 10
+  },
+  "fx": {
+    "push": 0.04,
+    "drift": 0.025,
+    "flash": 0.0,
+    "flashes": 0
+  },
+  "hook_lines": [
+    "born to remember",
+    "some things are forever"
+  ],
+  "hook_strategies": [
+    "push"
+  ],
+  "storytelling": {
+    "principle": "Ein perfekt komponiertes ikonisches Bild eröffnet. Die Bewegung wächst mit dem Crescendo; der stärkste musikalische Akzent trägt das monumentalste Bild. Das Ende ist ruhig und bleibt.",
+    "arc": {
+      "hook": [
+        0,
+        0.15
+      ],
+      "anticipation": [
+        0.15,
+        0.5
+      ],
+      "payoff": [
+        0.5,
+        0.8
+      ],
+      "afterglow": [
+        0.8,
+        1
+      ]
+    },
+    "hold_payoff_s": 3.5,
+    "payoff_prompts": [
+      "a monumental wide shot of a palace",
+      "a wave crashing in slow motion",
+      "a ballet dancer leaping",
+      "a racing car leaving the grid in slow motion"
+    ]
+  },
+  "v2": {
+    "identity": "Monumental Cinematic Romanticism",
+    "references": [
+      "Lana Del Rey – Born to Die",
+      "Lana Del Rey – Blue Jeans",
+      "Woodkid – Iron",
+      "Woodkid – Run Boy Run",
+      "Woodkid – I Love You"
+    ],
+    "emotions": [
+      "Erhabenheit",
+      "Schönheit",
+      "Würde",
+      "Verletzlichkeit",
+      "Einsamkeit",
+      "Eleganz",
+      "Schicksal",
+      "romantische Tragik",
+      "innere Spannung",
+      "Zeitlosigkeit"
+    ],
+    "palette_policy": "bildwelt",
+    "bildwelten": {
+      "royal_color": {
+        "label": "ROYAL COLOR",
+        "palette": {
+          "Ivory": "#EFE9DC",
+          "Antique Gold": "#B99A58",
+          "Burgundy": "#651C2B",
+          "Royal Blue": "#172D4B",
+          "Marble Grey": "#B5B4AE",
+          "Deep Black": "#101012"
+        },
+        "base": "Antique Gold",
+        "bw": [
+          0.0,
+          0.1
+        ],
+        "grade": [
+          "colorbalance=rm=0.03:gm=0.01:bm=-0.03:rh=0.02:bh=-0.02"
+        ],
+        "search_extra": [
+          "palace",
+          "chandelier",
+          "marble columns",
+          "roses",
+          "classic car"
+        ],
+        "wanted": [
+          "gold and marble in a palace",
+          "red roses in soft light",
+          "a symmetrical royal interior"
+        ]
+      },
+      "noir_water": {
+        "label": "NOIR WATER",
+        "palette": {
+          "Porcelain White": "#F1F1EE",
+          "Silver": "#BABBB9",
+          "Graphite": "#4D5052",
+          "Charcoal": "#232526",
+          "Obsidian": "#08090A"
+        },
+        "base": "Graphite",
+        "bw": [
+          1.0,
+          1.0
+        ],
+        "grade": [
+          "curves=all='0/0.0 0.3/0.24 0.7/0.78 1/1'"
+        ],
+        "search_extra": [
+          "underwater",
+          "swimming pool",
+          "water reflection",
+          "flowing fabric",
+          "portrait shadow"
+        ],
+        "wanted": [
+          "a black and white underwater shot",
+          "dramatic shadows on a face",
+          "light reflections on water",
+          "fabric moving slowly under water"
+        ]
+      }
+    },
+    "cut": {
+      "avg": [
+        2.5,
+        3.5
+      ],
+      "min": 0.9,
+      "max": 5.0,
+      "slowmo": [
+        0.35,
+        0.55
+      ],
+      "bw": null,
+      "archive": [
+        0.0,
+        0.2
+      ],
+      "people_min": null,
+      "emotion_min": null,
+      "sync": "phrase",
+      "snap_s": 0.12
+    },
+    "transitions": {
+      "allowed": [
+        "hard_cut",
+        "dissolve"
+      ],
+      "special_per_20s": [
+        0,
+        2
+      ],
+      "dissolve": true
+    },
+    "dramaturgy": {
+      "opening": "composition",
+      "payoff": "monumental",
+      "ending": "calm"
+    },
+    "music": {
+      "tempo": [
+        "slow",
+        "mid"
+      ],
+      "space": "spacious",
+      "sound": [
+        "dark",
+        "warm"
+      ]
+    },
+    "quality_floor": {
+      "technical": 0.45,
+      "composition": 0.35
+    },
+    "scoring": {
+      "motion": 8,
+      "composition": 25,
+      "emotion": 12,
+      "light_color": 18,
+      "authenticity": 5,
+      "narrative": 12,
+      "originality": 10,
+      "technical": 10
+    },
+    "identity_checks": {
+      "avg_ok": "long, calm shots (2.5–3.5 s average)",
+      "slowmo_ok": "slow-motion share (35–55 %)",
+      "bw_ok": "black and white throughout the NOIR WATER world"
+    }
+  }
 }

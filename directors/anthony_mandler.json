@@ -848,6 +848,10 @@
       "narrative": 18,
       "originality": 5,
       "technical": 7
+    },
+    "identity_checks": {
+      "archive_ok": "archive / home-movie share (30–65 %)",
+      "avg_ok": "shot rhythm (1.8–2.6 s average)"
     }
   }
 }

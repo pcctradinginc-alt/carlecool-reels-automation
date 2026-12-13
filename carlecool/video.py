@@ -41,6 +41,7 @@ class Video:
     homecoming: bool = False  # curated local footage reserved for homecoming reunions
     sport_session: str = ""  # explicit session shared by multiple angles
     sport_profile: str = ""  # restrict reference footage to its matching sports director
+    archival: bool = False  # owned footage that IS archive material (own home movies; manifest "archive")
 
 
 from .keywords import select_keywords
@@ -465,6 +466,7 @@ def fallback_videos(recent: set[str], *, homecoming: bool = False) -> list[Video
                                 sport_session=str(item.get("sport_session") or "").strip(),
                                 sport_profile=str(item.get("sport_profile") or "").strip(),
                                 licence=str(item.get("licence") or ""),
+                                archival=bool(item.get("archive")),
                                 creator_name=str(item.get("creator_name") or ""),
                                 page_url=str(item.get("page_url") or "")))
     return sorted(videos, key=lambda v: v.id in recent)

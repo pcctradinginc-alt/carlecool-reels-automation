@@ -177,7 +177,8 @@ def sport_shot_scores(dna, clip, excluded, *, family=None):
     }
 
 
-def scene_outliers(dna, clip, positive, negative, strict=frozenset(), lenient=frozenset()) -> set[int]:
+def scene_outliers(dna, clip, positive, negative, strict=frozenset(), lenient=frozenset(),
+                   frames: bool = False) -> set[int]:
     """Reject clear contradictions, keeping shots with uncertain semantic scores.
     `strict` shots (owner, 10 Dec: archive clips in sports themes, #271 brought a 1941
     carnival parade) must fit the scene better than the off-scene prompts, and an
@@ -194,6 +195,18 @@ def scene_outliers(dna, clip, positive, negative, strict=frozenset(), lenient=fr
             # lenient (owner, 10 Dec): a stock clip whose own title names a sport is only
             # dropped when it clearly shows something else (#48586890273 lost a boxing close-up)
             out.add(i)
+    if frames:
+        # P1 13 Dec: the mean picture can fit while the first or last frame of the used window
+        # shows something else (a cut-away, a logo card, an office): each edge frame is
+        # checked on its own; a frame that clearly contradicts the scene takes the clip out.
+        for key in ("edge_in", "edge_out"):
+            edge = [{"embedding": ((d or {}).get(key) or {}).get("embedding")} for d in dna]
+            fit_e = emotion_scores(edge, clip, positive)
+            off_e = emotion_scores(edge, clip, negative)
+            for i, (fit, off_scene) in enumerate(zip(fit_e, off_e)):
+                if fit is not None and off_scene is not None and \
+                        off_scene - fit >= (3 * MIN_LEAD if i in lenient else MIN_LEAD):
+                    out.add(i)
     return out
 
 
