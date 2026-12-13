@@ -29,4 +29,7 @@ jobs:
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          # song click counts from the approval worker (signed, read-only; carlecool/clicks.py)
+          APPROVAL_BASE_URL: ${{ vars.APPROVAL_BASE_URL }}
+          APPROVAL_LINK_SECRET: ${{ secrets.APPROVAL_LINK_SECRET }}
         run: python -m carlecool.performance

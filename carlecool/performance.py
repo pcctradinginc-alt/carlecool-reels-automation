@@ -344,6 +344,8 @@ def build_model(data: dict) -> dict:
     model = dict(per_platform.get(primary) or _model_for([]))
     model.update({"version": 2, "platform": primary, "platforms": per_platform,
                   "observations_all": len(rows)})
+    from . import within_song  # audit, 13 Dec: every song is its own control (report only)
+    model["within_song"] = within_song.report(rows)
     return model
 
 
@@ -504,6 +506,12 @@ def summary(model: dict | None) -> str:
     good = [r for r, i in (model.get("roles") or {}).items() if i.get("decided") and i.get("lift", 0) > 0]
     if good:
         parts.append("stärker mit: " + ", ".join(good))
+    if model.get("music_interest"):
+        from .clicks import summary as click_summary
+        parts.append(click_summary(model["music_interest"]))
+    if model.get("within_song"):
+        from .within_song import summary as within
+        parts.append(within(model, platform or "tiktok"))
     return " · ".join(parts)
 
 
@@ -576,12 +584,26 @@ def main() -> int:
 
     model = build_model(data)
     model["song_hooks"] = learn(data, load_model().get("song_hooks"))
+    from . import clicks  # audit, 13 Dec: counted bio links (report only)
+    click_data = clicks.load()
+    try:
+        rows = clicks.fetch()
+        if rows:
+            click_data = clicks.merge(click_data, rows)
+            clicks.PATH.write_text(json.dumps(click_data, indent=1) + "\n", encoding="utf-8")
+    except Exception as exc:
+        rows = []
+        print("Song clicks not fetched:", type(exc).__name__)
+    model["music_interest"] = clicks.music_interest(click_data, data)
+    print(clicks.summary(model["music_interest"]))
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     MODEL_PATH.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(summary(model))
     if os.getenv("GITHUB_ACTIONS") == "true":
         commit_json(DATA_PATH, f"performance: {added} new analytics snapshots [skip ci]")
         commit_json(MODEL_PATH, "performance: update learned model [skip ci]")
+        if rows:
+            commit_json(clicks.PATH, "clicks: song link counts [skip ci]")
         try:  # owner's publish / discard decisions (decisions.py, 26 Nov)
             from . import decisions
             data_d = decisions.refresh()

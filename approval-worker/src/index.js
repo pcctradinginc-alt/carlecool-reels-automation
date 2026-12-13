@@ -76,8 +76,42 @@ function issuePayload(body){
   if(!body||body.split(start).length!==2||body.split(end).length!==2)throw Error("Missing review metadata");
   return JSON.parse(body.split(start)[1].split(end)[0]);
 }
+// Song clicks (audit, 13 Dec): the bio link per platform points here. Aggregated count per day,
+// platform and optional track; no IP, user agent, cookie or referrer is stored. Known link
+// preview bots are not counted. The redirect target is fixed by configuration (allow-listed hosts).
+const goRoute=/^\/go\/(tt|ig|yt|bio)(?:\/([0-9]{1,20}))?\/?$/;
+const statsRoute=/^\/go-stats\/(\d{10})\/([0-9a-f]{64})$/;
+const SONG_HOSTS=new Set(["open.spotify.com","soundcloud.com","music.apple.com"]);
+const DEFAULT_SONG_URL="https://open.spotify.com/artist/6qRtXVU6f3xhlmxTgwgoPy";
+const BOTS=/bot|crawler|spider|preview|facebookexternalhit|slurp|embed|fetch|curl|python|headless/i;
+function songTarget(env){
+  try{const u=new URL(env.SONG_LINK_URL||DEFAULT_SONG_URL);if(u.protocol==="https:"&&SONG_HOSTS.has(u.hostname))return u.href;}catch(_e){}
+  return DEFAULT_SONG_URL;
+}
+async function songClick(request,env,m){
+  if(request.method==="GET"&&env.DB&&!BOTS.test(request.headers.get("User-Agent")||"")){
+    try{
+      await env.DB.prepare("INSERT INTO song_clicks(day,platform,track,clicks) VALUES(?,?,?,1) ON CONFLICT(day,platform,track) DO UPDATE SET clicks=clicks+1")
+        .bind(new Date().toISOString().slice(0,10),m[1],m[2]||"",).run();
+    }catch(_e){console.error("CarleCool click count failed");}
+  }
+  return new Response(null,{status:302,headers:{"Location":songTarget(env),"Cache-Control":"no-store","Referrer-Policy":"no-referrer"}});
+}
+async function songStats(env,m){
+  const now=Math.floor(Date.now()/1000);
+  if(Number(m[1])<now||Number(m[1])>now+3600||!(await verify(env,"go-stats/"+m[1],m[2])))
+    return new Response("forbidden",{status:403,headers:{"Cache-Control":"no-store"}});
+  const since=new Date(Date.now()-120*86400e3).toISOString().slice(0,10);
+  const rows=(await env.DB.prepare("SELECT day,platform,track,clicks FROM song_clicks WHERE day>=? ORDER BY day").bind(since).all()).results||[];
+  return new Response(JSON.stringify({rows}),{headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
+}
 export default {async fetch(request,env){
-  const url=new URL(request.url),parts=url.pathname.match(route);
+  const url=new URL(request.url);
+  const go=url.pathname.match(goRoute);
+  if(go)return songClick(request,env,go);
+  const stats=url.pathname.match(statsRoute);
+  if(stats&&request.method==="GET"&&env.DB)return songStats(env,stats);
+  const parts=url.pathname.match(route);
   if(!parts)return page("Link ungültig","<p>Ungültige Freigabe.</p>",404);
   if(!["GET","POST"].includes(request.method))return page("Nicht erlaubt","<p>Nur GET und POST sind erlaubt.</p>",405);
   if(!env.DB)return page("Nicht eingerichtet","<p>Cloudflare D1 ist nicht verbunden.</p>",503);
