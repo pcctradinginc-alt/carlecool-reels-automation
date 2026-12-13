@@ -4595,6 +4595,249 @@
    "hook_strategy": "music",
    "scenes": 13,
    "length_s": 23.41
+  },
+  {
+   "issue": 343,
+   "decision": "published",
+   "video_ids": [
+    "pxb-199106",
+    "pt-b16caaa1-db30-45de-9aaa-4a6e4d367184",
+    "pt-185611a7-f2b5-4230-925e-8fd12a0e44ec",
+    "pxb-363873",
+    "pxb-121374",
+    "pxb-118790"
+   ],
+   "motifs": [
+    "american flag",
+    "cassette",
+    "concrete",
+    "friends hugging",
+    "rodeo",
+    "summer gathering"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "warm",
+   "opening_clip": "pxb-199106",
+   "pipeline": "cinematic",
+   "critic": 0.903,
+   "coherence": 0.5065,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.5065,
+    "distinct": 0.8571,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "opening": 0.5316,
+    "quality": 0.5215,
+    "seconds": 15.58,
+    "total": 0.5288,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 3,
+   "hook_strategy": "unusual",
+   "scenes": 7,
+   "length_s": 15.6
+  },
+  {
+   "issue": 344,
+   "decision": "revision",
+   "video_ids": [
+    "dvids-429926",
+    "dvids-921109",
+    "dvids-418276",
+    "pxb-161062",
+    "pxb-380207",
+    "pxb-219661"
+   ],
+   "motifs": [
+    "deployment homecoming",
+    "synthesizer",
+    "woman dog",
+    "women picnic"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "warm",
+   "opening_clip": null,
+   "pipeline": "cinematic",
+   "critic": 0.719,
+   "coherence": 0.3623,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.3623,
+    "distinct": 0.8571,
+    "fresh": 1.0,
+    "moment": 0.5473,
+    "opening": 0.4804,
+    "quality": 0.4566,
+    "seconds": 22.29,
+    "total": 0.4423,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 3,
+   "hook_strategy": "motion",
+   "scenes": 7,
+   "length_s": 22.29
+  },
+  {
+   "issue": 345,
+   "decision": "published",
+   "video_ids": [
+    "dvids-family-384449",
+    "dvids-999654",
+    "dvids-family-141263",
+    "dvids-468663",
+    "dvids-316441",
+    "pxb-122750"
+   ],
+   "motifs": [
+    "coast guard homecoming",
+    "families welcome",
+    "homecoming",
+    "recording studio"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "warm",
+   "opening_clip": null,
+   "pipeline": "cinematic",
+   "critic": 0.745,
+   "coherence": 0.4283,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.4283,
+    "distinct": 0.6667,
+    "fresh": 1.0,
+    "moment": 0.5458,
+    "opening": 0.4813,
+    "quality": 0.4205,
+    "seconds": 21.17,
+    "total": 0.4679,
+    "variant": 2.0,
+    "variety": 0.15
+   },
+   "archival": 5,
+   "hook_strategy": "emotion",
+   "scenes": 9,
+   "length_s": 21.18
+  },
+  {
+   "issue": 346,
+   "decision": "revision",
+   "video_ids": [
+    "sport-24-02",
+    "sport-24-01",
+    "sport-20-02",
+    "sport-24-03",
+    "sport-20-01",
+    "wm-64af83bc95ab",
+    "pxb-390213",
+    "wm-5717e1ca8bde",
+    "wm-329aa421c55f"
+   ],
+   "motifs": [
+    "mike tyson",
+    "sammy sosa",
+    "tennis court"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "sport-24-01",
+   "pipeline": "cinematic",
+   "critic": 0.889,
+   "coherence": 0.4725,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.4725,
+    "distinct": 0.75,
+    "fresh": 0.875,
+    "moment": 0.5593,
+    "opening": 0.4822,
+    "quality": 0.4349,
+    "seconds": 20.04,
+    "total": 0.454,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 5,
+   "hook_strategy": "emotion",
+   "scenes": 12,
+   "length_s": 20.06
+  },
+  {
+   "issue": 347,
+   "decision": "revision",
+   "video_ids": [
+    "pxb-271382",
+    "pxb-34604",
+    "pxb-216020",
+    "pxb-394762",
+    "pxb-75919",
+    "wm-af44617d60c1",
+    "wm-53dec4b1c550",
+    "pxb-48071",
+    "pxb-72562"
+   ],
+   "motifs": [
+    "american football silhouette",
+    "boxing",
+    "boxing footwork",
+    "cycling",
+    "david beckham",
+    "karate",
+    "mike tyson",
+    "sprint drills",
+    "wrapping hands"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-72562",
+   "pipeline": "cinematic",
+   "critic": 0.71,
+   "coherence": 0.3402,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.3402,
+    "distinct": 0.4091,
+    "fresh": 1.0,
+    "moment": 0.265,
+    "opening": 0.4925,
+    "quality": 0.4229,
+    "seconds": 23.42,
+    "total": 0.4114,
+    "variant": 0.0,
+    "variety": 0.1143
+   },
+   "archival": 4,
+   "hook_strategy": "unusual",
+   "scenes": 22,
+   "length_s": 23.41
   }
  ]
 }
