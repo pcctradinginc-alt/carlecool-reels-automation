@@ -5084,6 +5084,29 @@
       "hook_line": "dust on the record, gold in the groove",
       "excerpt": "second",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T01:04:57+00:00",
+      "kind": "daily",
+      "run_id": 49041639073,
+      "track_id": "2437525056",
+      "video_ids": [
+        "dvids-family-384449",
+        "dvids-999654",
+        "dvids-family-141263",
+        "dvids-468663",
+        "dvids-316441",
+        "pxb-122750"
+      ],
+      "sha256": "5025e4e9646d480affaa7d21d7269e7df11b8eb8eb188393459da33173ca8ef0",
+      "style": "lana",
+      "theme": "warm",
+      "trend_bucket": "trend",
+      "trend_id": "retro-youth-culture",
+      "hook_strategy": "emotion",
+      "hook_line": "pov: summer, 1996. the tape's still running",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
