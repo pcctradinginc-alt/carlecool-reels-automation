@@ -206,6 +206,13 @@
    "previous": 327,
    "at": "2026-12-12T06:57:43+00:00",
    "variant": "B"
+  },
+  {
+   "issue": 342,
+   "verdict": "worse_than_previous",
+   "previous": 340,
+   "at": "2026-12-12T21:15:11+00:00",
+   "variant": "B"
   }
  ],
  "trend_choices": [
@@ -670,6 +677,28 @@
    "director": "night",
    "theme": "stadium",
    "at": "2026-12-12T09:14:03+00:00"
+  },
+  {
+   "issue": 345,
+   "run": 49041639073,
+   "variant": "B",
+   "with_trend": true,
+   "trend": "retro-youth-culture",
+   "platform": "tiktok",
+   "director": "lana",
+   "theme": "warm",
+   "at": "2026-12-13T07:06:11+00:00"
+  },
+  {
+   "issue": 343,
+   "run": 49019764071,
+   "variant": "B",
+   "with_trend": true,
+   "trend": "nostalgic-memory-edit",
+   "platform": "both",
+   "director": "lana",
+   "theme": "warm",
+   "at": "2026-12-13T07:09:24+00:00"
   }
  ]
 }

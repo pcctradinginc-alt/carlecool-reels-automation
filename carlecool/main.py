@@ -606,10 +606,20 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     print("Library final filters:", dict(library_diag, used=len(library_ids), classic=classic_pipeline()))
     candidates = [v for v in candidates if v.id not in library_ids]
     if sporty and not classic_pipeline():
-        candidates.sort(key=lambda video: not bool(video.sport_session))
+        # Owner, 12 Dec: "wieder genau die gleichen Videos" - session clips go first only
+        # while they are not locked; used ones fall back behind every fresh clip.
+        candidates.sort(key=lambda video: (video.id in long_memory, not bool(video.sport_session)))
+    # Owner, 12 Dec: "alle Quellen gleich nutzen" - no single source (own clips, Coverr,
+    # Pixabay ...) may fill more than a fair share of the stock slots; the rest goes to the others.
+    sources_seen = {v.source for v in candidates} or {"stock"}
+    source_cap = max(3, -(-stock_limit // len(sources_seen)))
+    print(f"Source balance: at most {source_cap} clips per source ({', '.join(sorted(sources_seen))})")
     for video in candidates:
         if len(paths) >= stock_limit:
             break
+        if sum(1 for v in selected if v.source == video.source) >= source_cap:
+            funnel.note(video, "cap_reached")
+            continue
         motif = motif_of(video)
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
             print(f"Clip skipped (already {MAX_PER_MOTIF} clips of '{motif}'): {video.id}")
@@ -700,9 +710,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     # archive — NARA, Europeana, Wikimedia — not only DVIDS; licence checks stay as they are
     reunion_cfg = (treatment_plan or {}).get("reunion") or {}
     reunion_words = list(reunion_cfg.get("archive_queries") or ())
-    reunion_allow = list(reunion_cfg.get("archive_allow") or ()) if reunion_words else []
-    human_archive_words = reunion_words or (
-        list(human_moments.KINDNESS_ARCHIVE_QUERIES) if kindness else [])
+    # Owner, 12 Dec: soldier homecoming scenes come from DVIDS first; the other archives
+    # only step in when DVIDS finds too little (below, after the DVIDS fetch).
+    reunion_allow = []
+    homecoming_fallback: set[str] = set()
+    human_archive_words = list(human_moments.KINDNESS_ARCHIVE_QUERIES) if kindness else []
 
     # U.S. National Archives Catalog (owner, 27 Nov): unrestricted public-domain films for
     # both directors, within the monthly API budget (nara.py).
@@ -723,7 +735,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             print("Commons theme search limited to the focus sport:", focus_words[:4])
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
-                                run_key=edition, max_clips=3 if thin else 1)
+                                run_key=edition, max_clips=3 if thin else (2 if sporty else 1))
     # owner, 11 Dec: 90s sports legends — only freely licensed Commons videos (licence check
     # unchanged); the strict archive scene check still applies.
     if (_people_gate.PEOPLE_ALL or themes.focus()) and theme and not classic_pipeline():
@@ -760,12 +772,12 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         archival += fetch_europeana(human_archive_words[:2] + list(_terms.source_queries(info_eu, "europeana", edition,
                                                           info_eu.get("archive_words") or info_eu.get("words") or [])),
                                     set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
-                                    output_dir / "europeana", run_key=edition, max_clips=1,
+                                    output_dir / "europeana", run_key=edition, max_clips=2 if sporty else 1,
                                     allow=list(info_eu.get("archive_allow") or ()) + reunion_allow,
                                     positive=info_eu.get("archive_prompts"), years=info_eu.get("years") or ())
-    nara_max = NARA_CLIPS
+    nara_max = NARA_CLIPS + (1 if sporty else 0)  # owner, 12 Dec: archives as strong as stock
     if theme:  # owner, 28 Nov (Reel #87): archive films only where the theme wants them
-        nara_max = min(NARA_CLIPS, themes.archive_films(style_name, style_variant, theme, NARA_CLIPS))
+        nara_max = min(nara_max, themes.archive_films(style_name, style_variant, theme, nara_max))
     if nara.api_key() and style_name and nara_max > 0:
         nara_clips, _calls = nara.fetch_nara(directors.current(),
                                              set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
@@ -789,19 +801,53 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         from . import dvids
         if os.getenv("CARLECOOL_DVIDS_ONLY"):
             dvids.MAX_CALLS = max(dvids.MAX_CALLS, 90)  # a whole Reel from DVIDS needs more searches
-        archival += dvids.fetch_dvids(_terms.source_queries(info_dv, "dvids", edition, info_dv["dvids_queries"]), set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
+        # Owner, 12 Dec: the DVIDS homecoming pool is small; a DVIDS-only Reel skips just the
+        # last 3 Reels' clips (not the 10-day lock), otherwise it finds 2 clips and fails.
+        from .stylegate import blocked_clips as _owner_blocked
+        dv_exclude = (set(recent_video_ids(previews, limit=3)) | set(_owner_blocked())
+                      if os.getenv("CARLECOOL_DVIDS_ONLY") else
+                      set(recent_video_ids(previews, limit=30)) | set(recent) | locked)
+        archival += dvids.fetch_dvids(_terms.source_queries(info_dv, "dvids", edition, info_dv["dvids_queries"]), dv_exclude,
                                       output_dir / "dvids", run_key=edition,
                                       max_clips=16 if os.getenv("CARLECOOL_DVIDS_ONLY") else 2,
                                       allow=info_dv.get("archive_allow") or (),
                                       allow_family=bool(info_dv.get("family_reunions")) or bool(os.getenv("CARLECOOL_DVIDS_ONLY")))
+        # Owner, 12 Dec: DVIDS first; when it finds too little that day, NARA, Europeana and
+        # Commons fill in with homecoming searches (licence checks unchanged).
+        dv_found = sum(1 for v in archival if v.source == "dvids")
+        dv_target = 8 if os.getenv("CARLECOOL_DVIDS_ONLY") else 2
+        if dv_found < dv_target:
+            missing = dv_target - dv_found
+            words = reunion_words or ["soldier homecoming", "military family reunion",
+                                      "troops return home welcome", "sailors return home pier"]
+            allow_h = list(info_dv.get("archive_allow") or ()) + list(reunion_cfg.get("archive_allow") or ())
+            ex_h = dv_exclude
+            print(f"Homecoming: DVIDS gave {dv_found} of {dv_target} — searching NARA, Europeana, Commons")
+            extra = []
+            if nara.api_key():
+                extra += nara.fetch_nara(directors.current(), ex_h, output_dir / "nara_home", run_key=edition,
+                                         max_clips=min(3, missing), priority=words[:3], queries=words,
+                                         allow=allow_h)[0]
+            if len(extra) < missing:
+                from .europeana import fetch_europeana
+                extra += fetch_europeana(words, ex_h, output_dir / "europeana_home", run_key=edition,
+                                         max_clips=min(3, missing - len(extra)), allow=allow_h)
+            if len(extra) < missing:
+                from .wikimedia import fetch_theme
+                extra += fetch_theme(words, ex_h, output_dir / "wikimedia_home", run_key=edition,
+                                     max_clips=min(3, missing - len(extra)), people=True)
+            homecoming_fallback.update(v.id for v in extra)
+            archival += extra
+            print(f"Homecoming fallback: {len(extra)} clips from other archives")
     from .stylegate import archive_unwanted, blocked_clips
     if info_dv.get("family_reunions") and not classic_pipeline():
         from .video import fallback_videos
 
-        excluded = set(recent_video_ids(previews, limit=30)) | set(recent) | locked | blocked_clips()
+        excluded = set(recent_video_ids(previews, limit=30)) | set(recent) | locked | set(blocked_clips())
         local_reunions = [v for v in fallback_videos(excluded, homecoming=True)
                           if v.path and v.id not in excluded]
-        archival += local_reunions[:max(0, 2 - sum(v.source == "dvids" for v in archival))]
+        if local_reunions:
+            print(f"Homecoming: DVIDS only, {len(local_reunions)} local reunion clips not used")
     portrait_count = len(paths)
     portrait_paths = set(paths)
     # Landscape only fills up a thin portrait supply, and always after the portrait clips.
@@ -830,7 +876,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if len(selected) == len(paths):  # appended in pairs up to here
         pairs = [(v, p) for v, p in zip(selected, paths)]
         if os.getenv("CARLECOOL_DVIDS_ONLY"):
-            pairs = [(v, p) for v, p in pairs if getattr(v, "source", "") == "dvids"]
+            pairs = [(v, p) for v, p in pairs if getattr(v, "source", "") == "dvids"
+                     or getattr(v, "id", "") in homecoming_fallback]
             print(f"DVIDS only: {len(pairs)} homecoming clips")
         for v, _ in pairs:
             if str(getattr(v, "id", "")) in banned:
@@ -1290,7 +1337,13 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     if quality["errors"]:
         raise QualityTooLow("Final master: " + "; ".join(quality["errors"]))
     from . import captions
-    caption_copy = captions.variant(style_name, style_variant, edition)
+    used_clips = [selected[i] for i in (details.get("used_sources") or range(len(selected))) if i < len(selected)] \
+        if isinstance(details, dict) else selected
+    caption_topics = [theme or "", themes.focus(), style_variant or "",
+                      "dvids" if os.getenv("CARLECOOL_DVIDS_ONLY") else ""]
+    caption_topics += [f"{v.title} {v.query or ''} {v.source}" for v in used_clips]
+    caption_copy = captions.variant(style_name, style_variant, edition, topics=caption_topics)
+    print("Hashtags:", " ".join(caption_copy["hashtags"]))
     if performance.ask_question(perf_model, bool(caption_copy["question"])) != bool(caption_copy["question"]):
         caption_copy["question"] = (captions.QUESTIONS[0] if not caption_copy["question"] else "")
     reel_facts = {

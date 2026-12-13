@@ -30,8 +30,8 @@ def test_reunion_searches_every_archive():
     reunion = lana["themes"]["california"]["reunion"]  # owner, 11 Dec: Summer Vibes
     assert "homecoming" in reunion["archive_queries"] and reunion["dvids_queries"]
     main = Path("carlecool/main.py").read_text(encoding="utf-8")
-    assert "reunion_words[:2] + list(_terms.source_queries(" in main   # NARA and Europeana
-    assert "reunion_words[:1] + list(_terms.source_queries(" in main   # Wikimedia
+    assert "human_archive_words[:2] + list(_terms.source_queries(" in main   # NARA and Europeana
+    assert "human_archive_words[:1] + list(_terms.source_queries(" in main   # Wikimedia
     assert "archive_unwanted(v)" in main
 
 
@@ -55,4 +55,4 @@ def test_nara_searches_reunion_words_first(tmp_path, monkeypatch):
                     queries=["boston", "yale", "seashore", "harvard"], priority=["homecoming", "welcome home"])
     assert list(dict.fromkeys(asked))[:2] == ["homecoming", "welcome home"]
     main = Path("carlecool/main.py").read_text(encoding="utf-8")
-    assert "priority=reunion_words[:3]" in main
+    assert "priority=human_archive_words[:3]" in main

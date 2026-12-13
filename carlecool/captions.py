@@ -39,12 +39,51 @@ def _pick(options, key: str):
     return options[int.from_bytes(hashlib.sha256(key.encode()).digest()[:2], "big") % len(options)]
 
 
-def variant(style: str | None, variant_name: str | None, run_key: str) -> dict:
+# Owner, 12 Dec: hashtags follow the actual video; #carlecool always comes first.
+# keyword in theme / focus / clip titles -> hashtag
+TOPIC_TAGS = (
+    (("formula", "motorsport", "race car", "racing", "grand prix", "f1"), "#motorsport"),
+    (("boxing", "boxer", "jab", "knockout"), "#boxing"),
+    (("tennis", "racket", "badminton"), "#tennis"),
+    (("baseball", "pitcher", "batter", "ballpark"), "#baseball"),
+    (("basketball", "dribble", "hoop", "streetball"), "#basketball"),
+    (("american football", "quarterback", "touchdown"), "#americanfootball"),
+    (("soccer", "football", "penalty", "goalkeeper"), "#football"),
+    (("running", "runner", "sprint", "marathon", "jogging"), "#running"),
+    (("gym", "workout", "fitness", "weights"), "#gymvibes"),
+    (("surf", "swim", "rowing", "sail", "wakeboard"), "#surfing"),
+    (("golf", "golfer"), "#golf"),
+    (("skate", "skateboard", "skater"), "#skateboarding"),
+    (("horse", "riding", "polo", "equestrian"), "#equestrian"),
+    (("homecoming", "reunion", "soldier", "dvids"), "#homecoming"),
+    (("night", "neon", "city lights"), "#nightdrive"),
+    (("beach", "summer", "hamptons"), "#summervibes"),
+    (("archive", "1960s", "1970s", "vintage", "home movie", "prelinger"), "#vintagefilm"),
+)
+CONTENT_TAGS = 3
+
+
+def content_tags(texts) -> list[str]:
+    """Hashtags for what the Reel actually shows, most frequent topic first."""
+    blob = [str(t or "").lower() for t in texts]
+    hits = []
+    for words, tag in TOPIC_TAGS:
+        n = sum(1 for t in blob for w in words if w in t)
+        if n:
+            hits.append((n, tag))
+    hits.sort(key=lambda x: -x[0])
+    return [tag for _, tag in hits[:CONTENT_TAGS]]
+
+
+def variant(style: str | None, variant_name: str | None, run_key: str, topics=()) -> dict:
     world = style if style in HASHTAGS else "lana"
     lines = SEARCH_LINES["night"] if variant_name == "night" else SEARCH_LINES[world]
     pool = list(HASHTAGS[world])
     start = int.from_bytes(hashlib.sha256(f"{run_key}|tags".encode()).digest()[:2], "big") % len(pool)
-    tags = (pool[start:] + pool[:start])[:TAGS_PER_POST]
+    own = content_tags(topics)
+    rest = [t for t in pool[start:] + pool[:start] if t not in own
+            and (t != "#nightdrive" or variant_name == "night")]  # only for night Reels
+    tags = own + rest[:max(1, TAGS_PER_POST - len(own))]
     ask = int.from_bytes(hashlib.sha256(f"{run_key}|ask".encode()).digest()[:1], "big") % QUESTION_EVERY == 0
     return {"world": world, "search_line": _pick(lines, f"{run_key}|line"),
             "question": _pick(QUESTIONS, f"{run_key}|q") if ask else "",
@@ -79,4 +118,5 @@ def head(song_label: str, chosen: dict) -> str:
 
 
 def tail(chosen: dict) -> str:
-    return " ".join(chosen["hashtags"])
+    tags = [t for t in chosen["hashtags"] if t.lower() != "#carlecool"]
+    return " ".join(["#carlecool", *tags])
