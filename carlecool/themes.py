@@ -491,6 +491,66 @@ SPORTS = {
 }
 
 
+# Owner, 13 Dec ("Läufe scheitern häufig an den Suchwörtern"): broad vocabulary per sport —
+# equipment, moves, places, people and the German / Dutch / French / Italian words archive
+# titles use — so clips that clearly show the sport are no longer dropped by the title gate.
+SPORTS_MORE = {
+    "motorsport": ("racing", "race driver", "pit lane", "pitlane", "paddock", "pit crew", "grid girl",
+                   "starting grid", "podium", "nascar", "indycar", "le mans", "touring car",
+                   "drag race", "dragster", "speedway", "autodrom", "circuit", "monza", "silverstone",
+                   "nurburgring", "steering wheel", "tyre change", "tire change", "motorcycle race",
+                   "motocross", "superbike", "autorennen", "rennwagen", "rennfahrer", "autorace",
+                   "course automobile", "corsa", "vintage race", "classic race", "hill climb"),
+    "boxing": ("boxen", "boxkampf", "boxeur", "bokser", "boksen", "pugil", "punching bag", "bandage",
+               "wrapping hand", "hand wrap", "uppercut", "hook punch", "shadowbox", "mouthguard",
+               "corner man", "trainer pads", "focus mitts", "mitts", "fight night", "fighter", "knockout",
+               "weigh in", "title fight", "boxing ring", "ringside", "ring ropes", "ring corner",
+               "punching", "kick", "sparring partner", "dojo", "black belt", "grappl"),
+    "racket": ("tennis court", "clay court", "grass court", "forehand", "backhand", "volley", 
+               "tennis ball", "wimbledon", "roland garros", "table tennis", "ping pong",
+               "tischtennis", "shuttlecock", "racquet", "tennisplatz", "tennisspiel", "baseline"),
+    "baseball": ("inning", "home plate", "mound", "bullpen", "outfield", "infield", "shortstop",
+                 "umpire", "strike out", "strikeout", "slide into", "base runner", "baseman", "glove and ball",
+                 "batting cage", "little league", "world series", "minor league", "major league"),
+    "basketball": ("backboard", "rebound", "point guard", "alley oop", "crossover",
+                   "baller", "playground court", "half court", "full court", "net swish",
+                   "basketbal", "korbball"),
+    "american football": ("gridiron", "end zone", "linebacker", "lineman", "kickoff", "field goal",
+                          "super bowl", "college football", "helmet", "shoulder pads", "punt",
+                          "cheerleader", "marching band", "homecoming game", "friday night lights"),
+    "soccer": ("fussball", "fußball", "voetbal", "calcio", "futbol", "fútbol", "striker", "midfielder",
+               "defender", "header", "corner kick", "world cup", "kick off", "goal net", "pitch side",
+               "match day", "matchday", "dribble", "cleats", "football boots", "football club", "fc ",
+               "stadium", "ball at feet"),
+    "running": ("laufen", "läufer", "hardlopen", "course à pied", "atletica", "leichtathletik", "atletiek",
+                "running shoes", "lacing", "finish line", "start line", "starting gun", "stopwatch",
+                "cross country", "trail run", "road race", "10k", "half marathon", "olympic",
+                "olympics", "olympia", "shot put", "hammer throw", "steeplechase", "baton"),
+    "gym": ("fitnessstudio", "turnen", "gymnast", "aerobic", "pilates", "yoga", "stretching", "warm up",
+            "warmup", "squat", "lunge", "plank", "push up", "pushup", "pull up", "pullup", "chin up",
+            "sit up", "situp", "crunch", "burpee", "crossfit", "rowing machine", "treadmill",
+            "exercise bike", "spinning", "medicine ball", "chalk", "lifting", "weightlift", "sweat",
+            "athlete", "athletic", "exercise", "trainer", "coach", "physical education", "calisthenic"),
+    "water": ("swim", "swimmer", "swimming", "schwimm", "zwemm", "diving", "diver", "pool", "lifeguard",
+              "waterpolo", "water polo", "sailing", "segeln", "zeilen", "rudern", "roeien", "surfer",
+              "surfboard", "bodyboard", "snorkel", "boat race", "dragon boat", "stand up paddle"),
+    "golf": ("golf course", "putting green", "fairway", "caddie", "caddy", "golf club", "golf ball",
+             "putt", "driving range", "bunker", "hole in one", "golfplatz"),
+    "field": ("field hockey", "ice hockey", "hockey stick", "puck", "rink", "rugby ball", "lineout",
+              "try line", "cricket bat", "wicket", "bowler", "batsman", "hurling", "handball", "volleyball",
+              "beach volleyball", "netball", "ultimate frisbee", "korfbal", "softball"),
+    "riding": ("rider", "jockey", "dressage", "showjumping", "racehorse", "horse race", "derby", 
+               "saddle", "pferd", "reiten", "paard", "skateboard", "skater", "skatepark", "kickflip",
+               "roller skat", "inline skat", "rollerblad", "cyclist", "bicycle race", "tour de france",
+               "radrennen", "wielren", "velodrome", "mountain bike", "climber", "climbing wall",
+               "bouldering", "archer", "fencer", "dancer", "ballerina", "figure skat", "gymnastics"),
+    "fans": ("supporter", "spectator", "stadium crowd", "fan zone", 
+             "face paint", "champion", "medal", "podium", "ceremony", 
+             "tailgate", "applause", "cheering", "wave in stadium", "jubel", "zuschauer", "publiek"),
+}
+for _fam, _words in SPORTS_MORE.items():
+    SPORTS[_fam] = tuple(dict.fromkeys(SPORTS[_fam] + _words))
+
 def sport_of(word: str) -> str:
     w = f" {word.lower()} "
     best, size = None, 0
