@@ -665,7 +665,7 @@ def build_archive(*, out_dir: Path, clock=None) -> dict:
         sports = info.get("people") == "all"
         stylegate.PEOPLE_ALL = sports
         words = list(dict.fromkeys(list(info.get("archive_words") or []) + list(info.get("words") or [])))
-        extra = themes.legend_words(run_key, 3) if sports else themes.icon_words(theme, run_key, 2)
+        extra = themes.legend_words(run_key, 4) if sports else themes.icon_words(theme, run_key, 4)
         refs = stylegate.load_neighbors(info.get("references") or d.get("references") or director) if clip else None
         work = out_dir / f"archive_{director}_{theme}"
         print(f"Archive library: {director}/{theme} — words {words[:6]}, people {extra}")

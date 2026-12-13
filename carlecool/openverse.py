@@ -80,10 +80,10 @@ def fetch_people(names, exclude: set[str], workdir: Path, *, run_key: str = "", 
     from .archives import MIN_MARGIN, frame_margin_custom
     from .stylegate import blocked_words
     from .video import Video
-    from .wikimedia import PEOPLE_NEGATIVE, PEOPLE_POSITIVE, PHOTO_SECONDS, _ken_burns
+    from .wikimedia import PEOPLE_NEGATIVE, PEOPLE_POSITIVE, PHOTO_SECONDS, _ken_burns, prefer_nineties
     session = session or requests.Session()
     found = []
-    for name in list(names or [])[:3]:
+    for name in list(names or [])[:4]:
         if len(found) >= max_clips:
             break
         try:
@@ -96,7 +96,7 @@ def fetch_people(names, exclude: set[str], workdir: Path, *, run_key: str = "", 
         items = [h for h in hits if item_ok(h, name)
                  and f"ov-{h.get('id')}" not in exclude]
         shift = int.from_bytes(hashlib.sha256(f"{run_key}|{name}".encode()).digest()[:2], "big") % max(1, len(items))
-        for item in (items[shift:] + items[:shift])[:4]:
+        for item in prefer_nineties(items[shift:] + items[:shift])[:4]:
             if len(found) >= max_clips:
                 break
             cid = "ov-" + re.sub(r"[^A-Za-z0-9_-]+", "", str(item.get("id") or ""))[:40]
@@ -123,6 +123,8 @@ def fetch_people(names, exclude: set[str], workdir: Path, *, run_key: str = "", 
                                    page_url=page, licence=f"{lic} (via Openverse)", licence_url=lic_url,
                                    query=name, width=1920, height=1440, duration=PHOTO_SECONDS))
                 print(f"Openverse photo: {title[:60]} ({lic}, {where})")
+                if len(names) > 1:
+                    break
             except (requests.RequestException, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 print(f"Openverse photo skipped: {title[:40]}: {type(exc).__name__}")
                 funnel.note("openverse", "download_errors")

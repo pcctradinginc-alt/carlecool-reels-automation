@@ -382,6 +382,11 @@ def _name_in(title: str, name: str) -> bool:
     return bool(parts) and all(f" {p} " in t for p in parts[-2:])
 
 
+def prefer_nineties(items):
+    """Stable order within each period. A year in the title is a hint, not a capture date."""
+    return sorted(items, key=lambda item: not re.search(r"(?<![0-9])199[0-9](?![0-9])", str(item.get("title") or "")))
+
+
 def category_people(name: str, *, session=None, subcats: int = 3) -> list[dict]:
     """Files of the person's own Commons category ("Category:Ayrton Senna") and of a few of
     its subcategories — membership identifies the person, the file name need not."""
@@ -416,7 +421,8 @@ def fetch_people_photos(names, exclude: set[str], workdir: Path, *, run_key: str
             break
         try:
             # owner, 11 Dec: the person's own category first (more photos), then the text search
-            items = [i for i in category_people(name, session=session) if i["id"] not in exclude]
+            items = [i for i in category_people(name, session=session)
+                     if i["id"] not in exclude and _name_in(i["title"], name)]
             seen_ids = {i["id"] for i in items}
             items += [i for i in search_files(f'"{name}"', session=session, filetype="bitmap")
                       if i["id"] not in exclude and i["id"] not in seen_ids and _name_in(i["title"], name)]
@@ -426,14 +432,16 @@ def fetch_people_photos(names, exclude: set[str], workdir: Path, *, run_key: str
         funnel.note("wikimedia", "searches")
         funnel.note("wikimedia", "raw_hits", len(items))
         shift = int.from_bytes(hashlib.sha256(f"{run_key}|{name}".encode()).digest()[:2], "big") % max(1, len(items))
-        items = items[shift:] + items[:shift]
+        items = prefer_nineties(items[shift:] + items[:shift])
+        budget = min(attempts, 3) if len(names) > 1 else attempts
         for item in items:
-            if len(found) >= max_clips or attempts <= 0:
+            if len(found) >= max_clips or budget <= 0:
                 break
             if (not item["thumb"] or min(item["width"], item["height"]) < 900
                     or not item["mime"].startswith("image/") or item["mime"] == "image/svg+xml"
                     or blocked_words(Video(item["id"], "wikimedia", title=item["title"]))):
                 continue
+            budget -= 1
             attempts -= 1
             target = workdir / f"wm_photo_{len(found):02d}.mp4"
             try:
@@ -451,6 +459,8 @@ def fetch_people_photos(names, exclude: set[str], workdir: Path, *, run_key: str
                                    licence_url=item.get("license_url") or item["page"], query=name,
                                    width=1920, height=1440, duration=PHOTO_SECONDS))
                 print(f"Wikimedia photo: {item['title'][:60]} ({item['license']})")
+                if len(names) > 1:
+                    break
             except (requests.RequestException, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 print(f"Wikimedia photo skipped: {item.get('title', '')[:40]}: {type(exc).__name__}")
                 funnel.note("wikimedia", "download_errors")
@@ -477,7 +487,9 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
             if people:  # owner, 11 Dec: videos of the person's own Commons category as well
                 have = {i["id"] for i in items}
                 items += [i for i in category_people(word, session=session, subcats=2)
-                          if i["mime"].startswith("video/") and i["id"] not in exclude and i["id"] not in have]
+                          if i["mime"].startswith("video/") and i["id"] not in exclude and i["id"] not in have
+                          and _name_in(i["title"], word)]
+                items = prefer_nineties(items)
             from . import funnel
             funnel.note("wikimedia", "searches")
             funnel.note("wikimedia", "raw_hits", len(items))
@@ -491,13 +503,15 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
                                # 28 Nov e2e test: a NASA night-lights world map passed as "city lights"
                                "a world map or a satellite image", "an infographic or a chart with labels",
                                "shaky amateur phone footage")
+        budget = min(attempts, 3) if people and len(words) > 1 else attempts
         for item in items:
-            if len(found) >= max_clips or attempts <= 0:
+            if len(found) >= max_clips or budget <= 0:
                 break
             if (not item["mime"].startswith("video/") or min(item["height"], item["width"]) < 1080
                     or not 0 < item.get("bytes", 0) <= MAX_VIDEO_BYTES
                     or blocked_words(Video(item["id"], "wikimedia", title=item["title"]))):
                 continue
+            budget -= 1
             attempts -= 1
             try:
                 suffix = Path(urlparse(item["url"]).path).suffix.lower()[:6] or ".webm"
@@ -533,9 +547,13 @@ def fetch_theme(words: list[str], exclude: set[str], workdir: Path, *, night: bo
                                    licence_url=item.get("license_url") or item["page"], query=word,
                                    width=item["width"], height=item["height"], duration=SEGMENT_SECONDS))
                 print(f"Wikimedia theme clip: {item['title'][:60]} ({item['license']})")
+                if people and len(words) > 1:
+                    break
             except (requests.RequestException, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 print(f"Wikimedia theme clip skipped: {item.get('title', '')[:40]}: {type(exc).__name__}")
                 funnel.note("wikimedia", "download_errors")
+    if people:
+        words = sorted(words, key=lambda w: any(v.query == w for v in found))
     if people and len(found) < max_clips:  # owner, 11 Dec: CC photos of the people, Ken Burns
         found += fetch_people_photos(words, exclude, workdir / "photos", run_key=run_key,
                                      max_clips=max_clips - len(found), session=session)

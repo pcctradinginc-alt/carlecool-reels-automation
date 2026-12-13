@@ -983,26 +983,52 @@
    "Rodney Mullen",
    "Eric Koston",
    "Chad Muska",
-   "Kareem Campbell"
+   "Kareem Campbell",
+   "Tony Hawk",
+   "Elissa Steamer",
+   "Cara-Beth Burnside",
+   "Bob Burnquist"
   ],
   "tennis": [
    "Andre Agassi",
    "Steffi Graf",
-   "Anna Kournikova"
+   "Anna Kournikova",
+   "Pete Sampras",
+   "Monica Seles",
+   "Arantxa Sánchez Vicario",
+   "Boris Becker",
+   "Gabriela Sabatini",
+   "Jim Courier",
+   "Martina Navratilova"
   ],
   "basketball": [
+   "Michael Jordan",
+   "Magic Johnson",
    "Allen Iverson",
    "Kobe Bryant",
    "Hakeem Olajuwon",
    "Shaquille O'Neal",
-   "Michael Jordan",
-   "Dennis Rodman"
+   "Dennis Rodman",
+   "Scottie Pippen",
+   "Charles Barkley",
+   "Patrick Ewing",
+   "Reggie Miller",
+   "Karl Malone",
+   "Clyde Drexler",
+   "Gary Payton",
+   "Sheryl Swoopes",
+   "Lisa Leslie"
   ],
   "boxing": [
    "Oscar De La Hoya",
    "Mike Tyson",
    "Evander Holyfield",
-   "Lennox Lewis"
+   "Lennox Lewis",
+   "Riddick Bowe",
+   "Roy Jones Jr.",
+   "Pernell Whitaker",
+   "George Foreman",
+   "Christy Martin"
   ],
   "baseball": [
    "Ken Griffey Jr.",
@@ -1041,7 +1067,11 @@
    "Jim Thome",
    "Ryan Howard",
    "Jimmy Rollins",
-   "Josh Hamilton"
+   "Josh Hamilton",
+   "Ken Caminiti",
+   "Mike Mussina",
+   "Ozzie Smith",
+   "Barry Larkin"
   ],
   "soccer": [
    "Ronaldo Nazario",
@@ -1052,7 +1082,12 @@
    "Eric Cantona",
    "Paolo Maldini",
    "Gabriel Batistuta",
-   "Mia Hamm"
+   "Mia Hamm",
+   "George Weah",
+   "Jürgen Klinsmann",
+   "Roberto Carlos",
+   "Dennis Bergkamp",
+   "Michelle Akers"
   ],
   "track": [
    "Michael Johnson",
@@ -1060,15 +1095,33 @@
    "Maurice Greene",
    "Linford Christie",
    "Jackie Joyner-Kersee",
-   "Gail Devers"
+   "Gail Devers",
+   "Florence Griffith Joyner",
+   "Marie-José Pérec",
+   "Donovan Bailey",
+   "Haile Gebrselassie",
+   "Cathy Freeman",
+   "Merlene Ottey",
+   "Hicham El Guerrouj"
   ],
   "golf": [
-   "Tiger Woods"
+   "Tiger Woods",
+   "Greg Norman",
+   "Nick Faldo",
+   "Ernie Els",
+   "Annika Sörenstam"
   ],
   "motorsport": [
    "Ayrton Senna",
    "Michael Schumacher",
-   "Damon Hill"
+   "Damon Hill",
+   "Mika Häkkinen",
+   "Alain Prost",
+   "Nigel Mansell",
+   "Jacques Villeneuve",
+   "Jean Alesi",
+   "David Coulthard",
+   "Gerhard Berger"
   ],
   "rugby": [
    "Jonah Lomu",
@@ -1077,9 +1130,61 @@
   ],
   "surfing": [
    "Kelly Slater",
-   "Rob Machado"
+   "Rob Machado",
+   "Lisa Andersen",
+   "Tom Curren",
+   "Layne Beachley"
   ],
-  "_owner_policy": "Owner decision, 11 Dec: prominent persons may appear in the Reels, in the sense of fan edits, celebrity edits, movie edits, aesthetic edits and cinematic edits - the owner decides this. Footage itself still comes only from sources whose licence allows use (PD / CC0 / CC BY / stock licence); broadcast, film and advertising footage is not downloaded."
+  "_owner_policy": "Owner decision, 11 Dec: prominent persons may appear in the Reels, in the sense of fan edits, celebrity edits, movie edits, aesthetic edits and cinematic edits - the owner decides this. Footage itself still comes only from sources whose licence allows use (PD / CC0 / CC BY / stock licence); broadcast, film and advertising footage is not downloaded.",
+  "american football": [
+   "Jerry Rice",
+   "Emmitt Smith",
+   "Barry Sanders",
+   "Troy Aikman",
+   "Brett Favre",
+   "Steve Young"
+  ],
+  "gym": [
+   "Dorian Yates",
+   "Lenda Murray",
+   "Flex Wheeler",
+   "Ronnie Coleman"
+  ],
+  "cycling": [
+   "Miguel Indurain",
+   "Marco Pantani",
+   "Jan Ullrich",
+   "Jeannie Longo"
+  ],
+  "swimming": [
+   "Alexander Popov",
+   "Franziska van Almsick",
+   "Janet Evans",
+   "Kieren Perkins"
+  ],
+  "hockey": [
+   "Wayne Gretzky",
+   "Mario Lemieux",
+   "Jaromir Jagr",
+   "Dominik Hasek"
+  ],
+  "volleyball": [
+   "Karch Kiraly",
+   "Kerri Pottharst",
+   "Sinjin Smith",
+   "Lori Endicott"
+  ],
+  "climbing": [
+   "Lynn Hill",
+   "Catherine Destivelle",
+   "Wolfgang Güllich"
+  ],
+  "skiing": [
+   "Alberto Tomba",
+   "Hermann Maier",
+   "Katja Seizinger",
+   "Dieter Thoma"
+  ]
  },
  "focus_terms": {
   "_comment": "owner, 11 Dec: search terms of a focus Reel per sport (brand-free)",

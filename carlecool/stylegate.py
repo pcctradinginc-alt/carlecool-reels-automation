@@ -218,7 +218,9 @@ PEOPLE_ALL = False
 # Owner, 11 Dec ("ja"): the male style icons of data/style-icons.json may be the main
 # subject in their themes — only when the clip's title names them.
 MALE_ICONS = ("john f kennedy jr", "jfk jr", "kurt cobain", "river phoenix", "tupac", "noel gallagher",
-              "calvin klein", "ralph lauren", "kelly slater", "rob machado")
+              "calvin klein", "ralph lauren", "kelly slater", "rob machado",
+              "garth brooks", "jeff buckley", "dr dre",
+              "lenny kravitz", "pierce brosnan", "tommy hilfiger")
 
 
 def is_male_icon(title: str) -> bool:
