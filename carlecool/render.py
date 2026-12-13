@@ -34,7 +34,6 @@ def hdr_to_sdr(transfer: str = "smpte2084") -> str:
     return (f"setparams=color_primaries=bt2020:color_trc={transfer}:colorspace=bt2020nc:range=tv,"
             "format=yuv420p10le,zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,"
             "tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
-LOOP_BRIDGE_SECONDS = 0.38   # cover card fading out at the start (matches the last frame)
 LOOP_CROSSFADE = 0.25        # audio: the end blends into the bar just before the start
 CARD_OUT = 0.4               # cover card fades out before the end → last frame = clean footage
 
@@ -289,8 +288,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 exclude_sources: set[int] | frozenset[int] = frozenset(),
                 variant_rank: int = 0, cut_density: float = 1.0, grain_extra: int = 0,
                 emotion: list[float | None] | None = None, story: dict | None = None,
-                hook_base: list[dict] | None = None, hook_base_payoff: dict | None = None,
-                treatment: dict | None = None) -> dict:
+                hook_base: list[dict] | None = None, hook_base_payoff: dict | None = None) -> dict:
     if not videos:
         raise ValueError("No licensed videos available")
     # Exclusions apply to both the regular cut and reserved signature shots.
@@ -319,10 +317,6 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     if feedback.get("sync"):
         hits = list(getattr(features, "kicks", ()) or ()) + list(getattr(features, "beats", ()) or ())
         intervals = closer_to_beats(intervals, hits, feedback["sync"])
-    from . import treatment as treatment_mod
-    if treatment:
-        # Song treatment (4 Dec, opt-in): every musical phrase opens with a new picture.
-        intervals = treatment_mod.cut_on_phrases(intervals, treatment)
     source_durations = [probe_duration(path) for path in videos]
     if any(d < 1.0 for d in source_durations):
         raise ValueError("Video too short")
@@ -381,9 +375,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         from . import storytelling
         starts_i = [sum(intervals[:i]) for i in range(len(intervals))]
         energies_i = [look_mod.shot_energy(features, a, d) for a, d in zip(starts_i, intervals)]
-        story_hook = treatment_mod.climax_at(treatment)  # song treatment: the planned climax
-        payoff_slot = storytelling.payoff_index(intervals, story_hook if story_hook is not None
-                                                else float(getattr(features, "hook_at", 0.0) or 0.0),
+        payoff_slot = storytelling.payoff_index(intervals, float(getattr(features, "hook_at", 0.0) or 0.0),
                                                 energies_i, tuple(story.get("payoff") or storytelling.ARC["payoff"]))
         hold = float(story.get("hold") or storytelling.HOLD_S)
         if action_mode():
@@ -418,9 +410,6 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             opening = look_mod.strongest_opening(
                 pool_open, motion, early_dims, source_durations,
                 style_fit=opening_fit, prefer_motion=hook_strategy == "motion" or action_mode())
-        motif_open = treatment_mod.best_motif_clip(treatment, set(pool_open)) if treatment else None
-        if motif_open is not None:
-            opening = motif_open  # song treatment: the leitmotif opens the film
         if opening is not None:
             base = [opening] + [i for i in base if i != opening]
             no_bookend = set(no_bookend) - {opening}
@@ -484,28 +473,6 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                                             payoff_info.get("clip"), emotion=emotion)
             if anchor_slot is not None:
                 payoff_info["anchor_slot"] = anchor_slot
-        if treatment and payoff_info.get("moment") == "homecoming" and payoff_info.get("clip") is not None:
-            # Song treatment: recognition and approach -> embrace ON the turning point -> smile held,
-            # as one continuous take of the reunion clip where its length allows
-            reunion = treatment.get("reunion") or {}
-            board, payoff_info["slot"] = treatment_mod.reunion_scene(
-                board, payoff_info.get("slot"), payoff_info["clip"], source_durations,
-                {i for i, sh in enumerate(board) if sh.source_index in reserved},
-                lead=float(reunion.get("lead_s") or 2.0), after=float(reunion.get("smile_s") or 1.6))
-        if treatment and treatment.get("motif_scores"):
-            # Song treatment: the leitmotif returns (visual rhyme) before the climax and the end
-            keep = {i for i, sh in enumerate(board) if sh.source_index in reserved}
-            if payoff_info.get("slot") is not None:
-                keep.add(payoff_info["slot"])
-            board, _motif_slots = treatment_mod.place_leitmotif(board, treatment, source_durations, keep)
-        if treatment and treatment.get("route_stage"):
-            # Song treatment: the film travels its route (e.g. street -> dunes -> harbor)
-            keep = {i for i, sh in enumerate(board) if sh.source_index in reserved}
-            if payoff_info.get("slot") is not None:
-                keep.add(payoff_info["slot"])
-            motif_clip = treatment_mod.best_motif_clip(treatment)
-            keep |= {i for i, sh in enumerate(board) if motif_clip is not None and sh.source_index == motif_clip}
-            board = treatment_mod.order_route(board, treatment, source_durations, keep)
         sport_scores = (story or {}).get("sport_scores")
         if sport_scores and len(board) >= 5:
             from .storytelling import place_payoff
@@ -525,13 +492,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 if resolution is not None:
                     payoff_info["resolution"] = resolution
         people = [i for i in (story or {}).get("people", []) if i in base and i not in moment_sources]
-        if people and not (treatment or {}).get("reunion"):
+        if people:
             keep = {i for i, sh in enumerate(board) if sh.source_index in reserved}
             keep.update((payoff_slot, payoff_info.get("anchor_slot")))
             if sport_scores:
                 keep.update((1, len(board) - 2))
-            if treatment and treatment.get("motif_scores"):
-                keep.update(_motif_slots)
             board, person = include_person(board, people, source_durations, keep)
             if person is not None:
                 payoff_info["person_insert"] = person
@@ -576,9 +541,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             shot = storyboard[slot]
             start = sum(sh.duration for sh in storyboard[:slot])
             accents = kicks + list(getattr(features, "downbeats", ()) or ())
-            hook = treatment_mod.climax_at(treatment)
-            if hook is None:
-                hook = float(getattr(features, "hook_at", 0.0) or 0.0)
+            hook = float(getattr(features, "hook_at", 0.0) or 0.0)
             aligned = align_action(shot, start, hook, accents, timelines.get(shot.source_index),
                                    source_durations[shot.source_index])
             if aligned:
@@ -649,10 +612,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             card_seconds = TITLE_SECONDS
     card_start = max(0.0, length - card_seconds) if card is not None else None
     # Owner feedback: the cover belongs at the END only. The loop stays seamless through the
-    # audio crossfade and a hard cut on the downbeat back to shot 1; the opening cover
-    # bridge is opt-in (CARLECOOL_LOOP_BRIDGE=on).
-    loop_bridge = (card is not None and card.name == "cover_card.png" and length > 6
-                   and os.getenv("CARLECOOL_LOOP_BRIDGE", "off").lower() in ("true", "1", "yes", "on"))
+    # audio crossfade and a hard cut on the downbeat back to shot 1.
     # Preview image on Instagram/TikTok. Owner feedback: with the cover frame as preview the
     # platforms showed the cover BEFORE the video started. Default: the first image.
     thumbnail = os.getenv("CARLECOOL_THUMBNAIL", "start").strip().lower()
@@ -802,9 +762,6 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         chain.append(f"eq=saturation={saturation:.3f}:contrast={contrast:.3f}:gamma=1.015"
                      + (f":brightness={styling['brightness']:.4f}" if styling["brightness"] else ""))
         chain.extend(style_grade or [])
-        if treatment:
-            # Song treatment colour arc: Lana melancholy -> feel-good climax -> warm afterglow
-            chain += treatment_mod.shot_grade(treatment, starts[index], shot.duration, bw=bool(styling.get("bw")))
         if look and look.get("gate_weave") and not (loop_sealed and index in (0, len(storyboard) - 1)):
             # Super 8 gate weave: the frame drifts by a few pixels (crop + rescale).
             ph = index * 2.3
@@ -856,12 +813,6 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # Super 8 film gate (owner, 8 Dec): the picture sits in a rounded, vignetted
             # window on black; hook text and cover card stay full size above it.
             overlays.append((["-loop", "1", "-framerate", str(FPS), "-i", str(gate)], "format=rgba", "overlay=0:0"))
-        if index == 0 and loop_bridge:
-            # Seamless loop: the Reel ends on the cover card and opens on it too, dissolving
-            # into the first shot — the repeat on TikTok/Instagram shows no jump or gap.
-            overlays.append((["-loop", "1", "-framerate", str(FPS), "-i", str(card)],
-                             f"format=rgba,fade=t=out:st=0.04:d={LOOP_BRIDGE_SECONDS:.2f}:alpha=1",
-                             "overlay=0:0"))
         for word_png, start, end in word_layers:
             if start < shot_end and end > shot_start:
                 # The overlay clock restarts at each cut. Use half-open bounds at word changes.
@@ -965,8 +916,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "cover_frame_ms": cover_frame_ms,
             "motion_matched": motion_matched, "loop_sealed": loop_sealed, "opening_clip": opening,
             "payoff": payoff_info or None,
-            "seamless_loop": {"audio_crossfade": round(min(LOOP_CROSSFADE, features.excerpt_start, length / 4), 3),
-                              "cover_bridge": loop_bridge},
+            "seamless_loop": {"audio_crossfade": round(min(LOOP_CROSSFADE, features.excerpt_start, length / 4), 3)},
             "smart_cropped_shots": reframed,
             "dissolves": sum(1 for d in dissolves if d > 0), "slowmo_shots": slowed,
             "light_leaks": leaks, "film_gate": gate is not None, "punch_ins": punched, "moving_shots": zoomed, "hook_strategy": hook_strategy,
@@ -980,13 +930,6 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "signature_shots": {role: sum(1 for sh in storyboard if sh.source_index == idx)
                                 for role, idx in (signature_slots or {}).items()},
             "compressed_for_email": compressed_for_email,
-            "treatment": ({"climax_at": treatment_mod.climax_at(treatment),
-                           "phrase_alignment": treatment_mod.phrase_alignment([s.duration for s in storyboard], treatment),
-                           "colour_arc": treatment.get("colour_arc"),
-                           "motif_clip": treatment_mod.best_motif_clip(treatment),
-                           "motif_slots": [i for i, s in enumerate(storyboard)
-                                           if s.source_index == treatment_mod.best_motif_clip(treatment)]}
-                          if treatment else None),
             "edit_plan": [{"source_index": s.source_index,
                            "source_offset": s.source_offset,
                            "duration": s.duration} for s in storyboard]}

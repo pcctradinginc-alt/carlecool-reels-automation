@@ -292,7 +292,7 @@ def fetch_nara(director: str | None, exclude: set[str], workdir: Path, *, run_ke
         return items[start:] + items[:start]
     queries = rotate(short, "nara") + rotate(long_, "nara-long")
     # owner, 10 Dec (run 48520282056: the 40-call budget ran out before "homecoming"): the song
-    # treatment's reunion words are searched first, before the rotating theme words
+    # the theme's reunion words are searched first, before the rotating theme words
     first = [str(q) for q in (priority or ()) if str(q).strip()]
     queries = first + [q for q in queries if q not in first]
     found = []

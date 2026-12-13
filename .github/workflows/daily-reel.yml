@@ -75,10 +75,6 @@ on:
         type: string
         required: false
         default: ''
-      treatment:
-        description: 'Song treatment (leitmotif, phrase cuts, colour arc; hamptons: homecoming route and reunion)'
-        type: boolean
-        default: false
       hook_experiment:
         description: 'Run the scheduled hook experiment now (review mode; uses the Berlin daily quota)'
         type: boolean
@@ -176,12 +172,6 @@ jobs:
       # Owner, 27 Nov (Reel #62): AI clips were visibly AI (garbled text, nude figure) → off.
       # Run 46241194804 was cancelled at the job limit and its buffered log was lost: live logs
       PYTHONUNBUFFERED: '1'
-      CARLECOOL_AI_VIDEO: ${{ vars.CARLECOOL_AI_VIDEO || 'off' }}
-      CARLECOOL_HUMAN_ARC: ${{ vars.CARLECOOL_HUMAN_ARC || 'off' }}
-      CARLECOOL_EXPERIMENTAL_REEDIT: ${{ vars.CARLECOOL_EXPERIMENTAL_REEDIT || 'off' }}
-      CARLECOOL_PERFORMANCE_APPLY: ${{ vars.CARLECOOL_PERFORMANCE_APPLY || 'off' }}
-      # Song treatment (owner goal, 4 Dec), opt-in: repo variable CARLECOOL_TREATMENT=on or the run input
-      CARLECOOL_TREATMENT: ${{ inputs.treatment == true && 'on' || vars.CARLECOOL_TREATMENT || 'off' }}
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
       CARLECOOL_STYLE: ${{ github.event_name == 'push' && 'lana' || needs.guard.outputs.style || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
@@ -241,17 +231,6 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check --retries 1 --timeout 45 'open_clip_torch>=3,<4' 'Pillow>=10,<13'
-      - name: Install optional AI video client
-        continue-on-error: true
-        timeout-minutes: 5
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ "${CARLECOOL_AI_VIDEO:-off}" != "off" ]]; then
-            timeout 240s python -m pip install --disable-pip-version-check --retries 2 --timeout 20 'gradio_client>=1.13,<3'
-          else
-            echo "Experimental AI client disabled; skipping installation"
-          fi
       # Every scheduled run creates a NEW proposal, even when older reviews
       # remain open. Only an explicit owner approval can ever publish.
       - name: Use the latest Coverr usage from main
@@ -298,7 +277,6 @@ jobs:
           WIKIMEDIA_USER_AGENT: ${{ secrets.WIKIMEDIA_USER_AGENT || vars.WIKIMEDIA_USER_AGENT }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          AI_VIDEO_PUBLISH_LICENSE_CONFIRMED: ${{ secrets.AI_VIDEO_PUBLISH_LICENSE_CONFIRMED }}
           SOUNDCLOUD_CLIENT_ID: ${{ secrets.SOUNDCLOUD_CLIENT_ID }}
           SOUNDCLOUD_CLIENT_SECRET: ${{ secrets.SOUNDCLOUD_CLIENT_SECRET }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}

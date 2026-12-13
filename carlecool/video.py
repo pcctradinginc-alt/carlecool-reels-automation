@@ -38,7 +38,7 @@ class Video:
     licence: str = ""
     licence_url: str = ""
     offset: float = 0.0   # start of the segment in the source film (archives; refetch)
-    homecoming: bool = False  # curated local footage reserved for the reunion treatment
+    homecoming: bool = False  # curated local footage reserved for homecoming reunions
     sport_session: str = ""  # explicit session shared by multiple angles
     sport_profile: str = ""  # restrict reference footage to its matching sports director
 

@@ -16,7 +16,7 @@ A formation of helicopters above flags and aircraft crossing clouds give
 scale and direction. An aircraft-only shot supplies context at most. A
 flag-lined procession represents a different kind of story.
 
-DVIDS searches these as part of the existing LANA reunion treatment and the
+DVIDS searches these as part of the existing LANA homecoming theme and the
 reunion library. Two search slots look for family flyovers. A flyover candidate
 requires archive metadata about family and a reaction, followed by a visual
 check for the reaction itself. Combat, weapons, mourning processions, military
@@ -25,5 +25,5 @@ existing licence, credit and contiguous segment checks. Rights and attribution
 stay attached to the DVIDS asset.
 
 The local stock manifest also contains two user-authorized, silent extracts
-with the app interface removed. They are reserved for the reunion treatment
+with the app interface removed. They are reserved for homecoming reunions
 and subject to the existing reuse and owner exclusion rules.

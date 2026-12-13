@@ -280,9 +280,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     test_hooks = []
     if hook_batch and not winner:
         test_hooks = hook_experiment.STRATEGIES[:batch_capacity]
-    if (int(perf_model.get("observations", 0)) < 60 or
-            os.getenv("CARLECOOL_PERFORMANCE_APPLY", "off").lower() not in ("on", "true", "1")):
-        perf_model = {}  # observational results must not automatically drive production
+    # Audit, 13 Dec: learned results are REPORTED (mail line) and never drive production
+    # automatically (former CARLECOOL_PERFORMANCE_APPLY, always off, removed).
+    perf_report, perf_model = perf_model, {}
     length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model)
     print(f"Reel length: {length_choice['bucket']} (target {length_choice['target']:.0f}s; {length_choice['reason']})")
     from .verdicts import avoid_excerpt
@@ -411,19 +411,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     song_motif = themes.song_motif(track.id) if remembered_scene == (directors.current(), theme) else None
     if song_motif:
         print(f"Song motif: {song_motif['reference']} · {song_motif['brief']}")
-    # Song treatment (owner goal, 4 Dec; opt-in CARLECOOL_TREATMENT=on): leitmotif, opening and
-    # emotional climax are decided from the music BEFORE the footage search.
-    from . import treatment as treatment_mod
-    treatment_plan = None
-    if treatment_mod.enabled() and not classic_pipeline():
-        motif_entry = song_motif or themes.song_motif(track.id)
-        if motif_entry and (motif_entry.get("director"), motif_entry.get("theme")) != (directors.current(), theme):
-            motif_entry = None  # a brief written for another world does not lead this one
-        treatment_plan = treatment_mod.build_treatment(
-            features, reel_length, song_motif=motif_entry,
-            theme_info=themes.get(style_name, style_variant, theme) if theme else None,
-            director=directors.get(directors.current()))
-        print(treatment_mod.summary(treatment_plan))
     scene = (themes.get(style_name, style_variant, theme) or {}) if not classic_pipeline() else {}
     from . import human_moments, storytelling
     director_config = directors.get(directors.current()) or {}
@@ -460,8 +447,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
             dominant = list((themes.get(style_name, style_variant, theme) or {}).get("words") or [])[:4]
             if song_motif:
                 dominant = list(song_motif.get("gesture_words", ())) + dominant
-            if treatment_plan:  # the song's leitmotif is searched first
-                dominant = [w for w in treatment_plan["leitmotif"]["words"] if w not in dominant] + dominant
             keywords = search_order(dominant, keywords, fixed=0)
     else:
         # Without a theme (theme rotation off): profile lanes + cover phrases as before.
@@ -706,10 +691,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                    output_dir / "newsreels", run_key=edition, max_clips=1, attempts=4,
                                    titles=_terms.source_queries(scene, "newsreels", edition),
                                    years=scene.get("years") or ())
-    # Song treatment reunion (owner, 10 Dec: "alle" Archive): the homecoming is searched in every
-    # archive — NARA, Europeana, Wikimedia — not only DVIDS; licence checks stay as they are
-    reunion_cfg = (treatment_plan or {}).get("reunion") or {}
-    reunion_words = list(reunion_cfg.get("archive_queries") or ())
     # Owner, 12 Dec: soldier homecoming scenes come from DVIDS first; the other archives
     # only step in when DVIDS finds too little (below, after the DVIDS fetch).
     reunion_allow = []
@@ -754,7 +735,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                                        output_dir / "ia_people", run_key=edition, max_clips=2, attempts=6,
                                        titles=legend)
     if (not _people_gate.PEOPLE_ALL and not themes.focus() and theme and not classic_pipeline()
-            and not (treatment_plan or {}).get("reunion") and not os.getenv("CARLECOOL_DVIDS_ONLY")):
+            and not os.getenv("CARLECOOL_DVIDS_ONLY")):
         icons = themes.icon_words(theme, edition, 4)
         people_queries = icons
         if icons:  # owner, 11 Dec: style icons of the theme, free Commons licences only
@@ -796,12 +777,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         archival += nara_clips
     # DVIDS (owner, 30 Nov): real homecoming / reunion footage, only where the theme asks
     info_dv = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
-    if treatment_plan and (treatment_plan.get("reunion") or {}).get("dvids_queries"):
-        # Song treatment (owner, 4 Dec: dynasty homecoming, part of hamptons since 10 Dec): the Army
-        # reunion archive joins only when the treatment is on; otherwise the theme's rules stay as they are
-        reunion_cfg = treatment_plan["reunion"]
-        info_dv = dict(info_dv, dvids_queries=list(reunion_cfg["dvids_queries"]), family_reunions=True,
-                       archive_allow=list(info_dv.get("archive_allow") or ()) + list(reunion_cfg.get("archive_allow") or ()))
     if info_dv.get("dvids_queries") and not classic_pipeline():
         from . import dvids
         if os.getenv("CARLECOOL_DVIDS_ONLY"):
@@ -823,9 +798,9 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         dv_target = 8 if os.getenv("CARLECOOL_DVIDS_ONLY") else 2
         if dv_found < dv_target:
             missing = dv_target - dv_found
-            words = reunion_words or ["soldier homecoming", "military family reunion",
+            words = ["soldier homecoming", "military family reunion",
                                       "troops return home welcome", "sailors return home pier"]
-            allow_h = list(info_dv.get("archive_allow") or ()) + list(reunion_cfg.get("archive_allow") or ())
+            allow_h = list(info_dv.get("archive_allow") or ())
             ex_h = dv_exclude
             print(f"Homecoming: DVIDS gave {dv_found} of {dv_target} — searching NARA, Europeana, Commons")
             extra = []
@@ -895,40 +870,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     search_rotation.save()
     print(f"Footage: {portrait_count} portrait + {len(paths) - portrait_count - len(archival)} landscape fill-in"
           f" + {len(archival)} archival clips")
-    # Optional AI shot: appended LAST and excluded from the opening/closing shot,
-    # because it is short (2 s) and low resolution (512×768).
-    ai_mode = os.getenv("CARLECOOL_AI_VIDEO", "off")
-    ai_facts = []
-    if profile["ai_video"] and ai_mode in ("one", "multi") and os.getenv("AI_VIDEO_PUBLISH_LICENSE_CONFIRMED") != "true":
-        print("AI footage skipped: production distribution permission is not confirmed")
-        ai_facts.append({"status": "skipped", "reason": "distribution_permission_unconfirmed"})
-        ai_mode = "off"
-    if _people_gate.PEOPLE_ALL and ai_mode != "off":
-        print("AI footage skipped: sports themes use real sports footage only")
-        ai_mode = "off"
-    if profile["ai_video"] and ai_mode in ("one", "multi"):
-        from .ai_video import generate_one, AIUnavailable
-        from .quality_gate import clip_metrics, ai_usable
-        from .creative_director import ai_directions
-        directions = ai_directions(style_name, style_variant, keywords, style_decision, edition)
-        limit = 1 if ai_mode == "one" else (2 if reel_length < 21 else 3)
-        for i, direction in enumerate(directions[:limit]):
-            try:
-                ai_path = generate_one(direction, output_dir / f"ai_experiment_{i}.mp4", timeout_seconds=190)
-                metrics = clip_metrics(ai_path)
-                if not ai_usable(metrics):
-                    ai_facts.append({"index": i, "status": "rejected", "metrics": metrics})
-                    continue
-                if not unique(Video(f"ai-{edition}-{i}", "ai"), ai_path):
-                    continue
-                selected.append(Video(id=f"ai-{edition}-{i}", source="ai",
-                                      title="LTX 2.3 original AI footage", path=str(ai_path)))
-                paths.append(ai_path)
-                ai_facts.append({"index": i, "status": "accepted", "metrics": metrics, "direction": direction})
-            except Exception as exc:
-                ai_facts.append({"index": i, "status": "unavailable", "reason": str(exc) if isinstance(exc, AIUnavailable) else type(exc).__name__})
-                print("Free AI provider unavailable; no retries or paid fallback")
-                break
+    ai_facts: list = []  # AI footage removed 13 Dec (owner: no AI clips)
     if not paths:
         raise RuntimeError("No usable footage available")
     cover_matching = {"available": cover is not None, "scores": [],
@@ -1202,18 +1144,11 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         turn = tuple(director_config["goodvibes_turn"].get("payoff_prompts") or ())
         story_cfg["prompts"] = tuple(dict.fromkeys(turn + tuple(story_cfg["prompts"])))
         print(f"Good Vibes turn: on — the climax turns warm ({len(turn)} payoff prompts)")
-    if treatment_plan and (not scene.get("editorial_reference") or goodvibes):
-        # An editorial profile supplies its own payoff unless the song calls for Good Vibes.
-        story_cfg["prompts"] = tuple(dict.fromkeys(tuple(story_cfg["prompts"]) + treatment_mod.FEEL_GOOD_PROMPTS))
     emotion = None
     if story_cfg["prompts"] and not classic_pipeline() and any(shot_dna):
         from .semantic import load_clip, semantic_enabled
         semantic_model = load_clip() if semantic_enabled() else None
-        if os.getenv("CARLECOOL_HUMAN_ARC", "off").lower() in ("on", "true", "1"):
-            emotion = storytelling.arc_scores(shot_dna, semantic_model, story_cfg["prompts"])
-            print("Human arc experimental: temporal candidates", sum(e is not None for e in emotion))
-        else:
-            emotion = storytelling.emotion_scores(shot_dna, semantic_model, story_cfg["prompts"])
+        emotion = storytelling.emotion_scores(shot_dna, semantic_model, story_cfg["prompts"])
         emotion = [None if i in left_out else score for i, score in enumerate(emotion)]
         if any(e is not None for e in emotion):
             top = max((i for i, e in enumerate(emotion) if e is not None), key=lambda i: emotion[i])
@@ -1243,29 +1178,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         story_cfg.update(moment=moment_kind, hold=2.7)
         print(f"Human moment: {moment_kind}, {sum(score is not None for score in emotion)} candidates")
 
-    if treatment_plan and not classic_pipeline() and any(shot_dna):
-        # Song treatment: how clearly each clip shows the leitmotif (opening + visual rhyme)
-        try:
-            from .semantic import load_clip, semantic_enabled
-            motif_scores = storytelling.emotion_scores(
-                shot_dna, load_clip() if semantic_enabled() else None, treatment_mod.opening_prompts(treatment_plan))
-            treatment_plan["motif_scores"] = [None if i in left_out else s for i, s in enumerate(motif_scores)]
-            print("Leitmotif clip:", treatment_mod.best_motif_clip(treatment_plan))
-        except Exception as exc:  # never blocks a Reel
-            print("Leitmotif scores unavailable:", type(exc).__name__)
-    if treatment_plan and treatment_plan.get("route") and not classic_pipeline() and any(shot_dna):
-        # Song treatment: which clip belongs to which stage of the theme's route
-        # (dynasty: street with shingle houses -> dunes and coast -> harbor at evening)
-        try:
-            from .semantic import load_clip, semantic_enabled
-            route_model = load_clip() if semantic_enabled() else None
-            stage_scores = [storytelling.emotion_scores(shot_dna, route_model, tuple(stage.get("prompts") or ()))
-                            for stage in treatment_plan["route"]]
-            treatment_plan["route_stage"] = [None if i in left_out else s
-                                             for i, s in enumerate(treatment_mod.route_stages(stage_scores))]
-            print("Route stages per clip:", treatment_plan["route_stage"])
-        except Exception as exc:  # never blocks a Reel
-            print("Route stages unavailable:", type(exc).__name__)
 
     if sporty and not classic_pipeline():
         from .semantic import load_clip, semantic_enabled
@@ -1302,7 +1214,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            ref_world=ref_world, hook_strategy=over.pop("hook_strategy", None) or hook_strategy,
                            dna=shot_dna, variant_rank=rank, emotion=emotion, story=story_cfg, **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
-                           exclude_sources=left_out, treatment=treatment_plan,
+                           exclude_sources=left_out,
                            soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay")})
     from . import critic
     pair = None
@@ -1311,23 +1223,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         details = render_variant(0)
         verdict = critic.review(out, details)
         print(f"Visual critic: {verdict['score']} {verdict['issues'] or 'no issues'}")
-        # Phase 4: at most TWO re-edits (next storyboards); the best verdict wins.
-        rounds = 0
-        reedit_cap = 2 if os.getenv("CARLECOOL_EXPERIMENTAL_REEDIT", "off").lower() in ("on", "true", "1") else 0
-        while not hook_batch and verdict["retry"] and rounds < min(reedit_cap, len(details.get("storyboards") or []) - 1):
-            rounds += 1
-            best = out.with_name("best_edit.mp4")
-            os.replace(out, best)
-            again = render_variant(rounds)
-            again_verdict = critic.review(out, again)
-            print(f"Visual critic (re-edit {rounds}): {again_verdict['score']} {again_verdict['issues'] or 'no issues'}")
-            if again_verdict["score"] > verdict["score"]:
-                details, verdict = again, again_verdict
-                best.unlink(missing_ok=True)
-            else:
-                os.replace(best, out)
-                verdict["retry"] = verdict["retry"] and again_verdict["retry"]
-            verdict["re_edited"] = rounds
+        verdict["re_edited"] = 0  # re-edits removed 13 Dec (experimental, always off)
         details["critic"] = verdict
         if hook_batch:
             from .quality_gate import inspect_reel
@@ -1412,17 +1308,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
 
     if song_motif:
         reel_facts["song_motif"] = song_motif["reference"]
-    if treatment_plan:
-        reel_facts["treatment"] = {"leitmotif": treatment_plan["leitmotif"]["source"],
-                                   "climax_at": treatment_mod.climax_at(treatment_plan),
-                                   "phrase_alignment": (details.get("treatment") or {}).get("phrase_alignment")}
-        try:  # report only (owner, 4 Dec): how clearly the opening shows the leitmotif
-            from .semantic import load_clip, semantic_enabled
-            reel_facts["treatment"]["opening_motif"] = treatment_mod.opening_report(
-                treatment_plan, details.get("opening_clip"), shot_dna, load_clip() if semantic_enabled() else None)
-            print(f"Opening leitmotif check (report only): {reel_facts['treatment']['opening_motif']}")
-        except Exception as exc:  # never blocks a Reel
-            print("Opening leitmotif check unavailable:", type(exc).__name__)
     for _i, _v in enumerate(selected):
         if _i in set(details.get("used_sources") or range(len(selected))):
             funnel.note(_v, "used")
@@ -1440,9 +1325,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         "caption": caption_for(track, selected, caption_copy), "caption_variant": caption_copy,
         "reel_facts": reel_facts, "length_bucket": reel_facts["length_bucket"],
         "creative_plan": dict(creative_plan.as_dict(), storyboard=details.get("slot_functions") or [],
-                              **({"song_motif": song_motif} if song_motif else {}),
-                              **({"treatment": treatment_plan} if treatment_plan else {})),
-        "performance_summary": performance.summary(perf_model),
+                              **({"song_motif": song_motif} if song_motif else {}),),
+        "performance_summary": performance.summary(perf_report),
         "search_keywords": keywords,
         "visual_direction": editorial_brief(features.mood, features.energy, features.bpm),
         "creative_profile": profile,
