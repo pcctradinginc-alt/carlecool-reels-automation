@@ -1,0 +1,118 @@
+{
+ "at": "2026-12-13T19:43:42+00:00",
+ "min_n": 40,
+ "decisions": 128,
+ "labelled": 114,
+ "critic_score": {
+  "auc": 0.501,
+  "ci90": [
+   0.407,
+   0.585
+  ],
+  "n_good": 85,
+  "n_bad": 33,
+  "status": "not predictive"
+ },
+ "plan_total": {
+  "auc": 0.706,
+  "ci90": [
+   0.529,
+   0.882
+  ],
+  "n_good": 17,
+  "n_bad": 3,
+  "status": "insufficient"
+ },
+ "plan_parts": {
+  "coherence": {
+   "auc": 0.824,
+   "ci90": [
+    0.647,
+    0.941
+   ],
+   "n_good": 17,
+   "n_bad": 3,
+   "status": "insufficient"
+  },
+  "quality": {
+   "auc": 0.49,
+   "ci90": [
+    0.275,
+    0.706
+   ],
+   "n_good": 17,
+   "n_bad": 3,
+   "status": "insufficient"
+  },
+  "opening": {
+   "auc": 0.549,
+   "ci90": [
+    0.275,
+    0.824
+   ],
+   "n_good": 17,
+   "n_bad": 3,
+   "status": "insufficient"
+  },
+  "variety": {
+   "auc": 0.559,
+   "ci90": [
+    0.353,
+    0.804
+   ],
+   "n_good": 17,
+   "n_bad": 3,
+   "status": "insufficient"
+  },
+  "distinct": {
+   "auc": 0.578,
+   "ci90": [
+    0.392,
+    0.784
+   ],
+   "n_good": 17,
+   "n_bad": 3,
+   "status": "insufficient"
+  },
+  "fresh": {
+   "auc": 0.333,
+   "ci90": [
+    0.088,
+    0.608
+   ],
+   "n_good": 17,
+   "n_bad": 3,
+   "status": "insufficient"
+  },
+  "moment": {
+   "auc": 0.608,
+   "ci90": [
+    0.392,
+    0.824
+   ],
+   "n_good": 17,
+   "n_bad": 3,
+   "status": "insufficient"
+  }
+ },
+ "critic_score_by_director": {
+  "lana": {
+   "auc": 0.501,
+   "ci90": [
+    0.407,
+    0.585
+   ],
+   "n_good": 85,
+   "n_bad": 33,
+   "status": "not predictive"
+  },
+  "rubin": {
+   "auc": null,
+   "ci90": null,
+   "n_good": 0,
+   "n_bad": 0,
+   "status": "insufficient"
+  }
+ },
+ "critic_weight": 0.3
+}

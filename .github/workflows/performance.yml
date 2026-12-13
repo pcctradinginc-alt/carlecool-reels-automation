@@ -33,3 +33,7 @@ jobs:
           APPROVAL_BASE_URL: ${{ vars.APPROVAL_BASE_URL }}
           APPROVAL_LINK_SECRET: ${{ secrets.APPROVAL_LINK_SECRET }}
         run: python -m carlecool.performance
+      - name: Per-director report (TikTok and Instagram separately, no API call)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m carlecool.director_report

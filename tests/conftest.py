@@ -22,3 +22,13 @@ def _footage_library_read_only(tmp_path, monkeypatch):
                 target = tmp_path / "footage-library.json"
             return real_save(data, target)
         monkeypatch.setattr(library, "save", save)
+
+
+@pytest.fixture(autouse=True)
+def _gates_reset(monkeypatch):
+    """Module-level gate state (men allowed, V2 theme rule, current director) never leaks
+    from one test into the next."""
+    from carlecool import directors, stylegate, theme_gate
+    monkeypatch.setattr(stylegate, "PEOPLE_ALL", False)
+    monkeypatch.setattr(theme_gate, "TOPIC", None)
+    monkeypatch.setattr(directors, "_CURRENT", directors._CURRENT)

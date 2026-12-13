@@ -1,0 +1,166 @@
+"""Theme and song of a Creative Director System V2 Reel — after the director is fixed.
+
+Order (owner brief, 13 Dec 2026): director (rotation.py) → theme → song → song part. The music
+never changes the director.
+
+Theme: one theme of the director's file. Never the theme of this director's previous Reel nor
+the theme of the previous regular Reel; the least used theme of this director goes first
+(themes waiting for stock — "rotation": "when_ready" — join once the library has enough
+on-topic material); ties rotate by run.
+
+Song: one song of the pool.
+- never the song of the previous Reel (no direct repetition); songs not yet used today first
+  when the pool allows it;
+- balance: songs used least often overall go first, then least often by this director,
+  then the director–song–theme combination least used;
+- music fit to the director (v2.music) and the theme (theme.music), measured on song parts
+  that earlier Reels really used (preview history "music"); a song never measured is
+  "unknown", not a bad fit;
+- songs whose part the owner rejected ("Songstelle passt nicht") keep their turn; only the
+  rejected part is avoided (verdicts.avoid_excerpt, applied in main).
+"""
+from __future__ import annotations
+
+import hashlib
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+from . import directors
+
+BERLIN = ZoneInfo("Europe/Berlin")
+ORDER = {"tempo": ("slow", "mid", "fast"), "sound": ("dark", "warm", "bright"),
+         "drive": ("sparse", "groove"), "space": ("tight", "spacious")}
+WEIGHT = {"tempo": 0.35, "sound": 0.3, "drive": 0.2, "space": 0.15}
+
+
+def _tie(*parts) -> str:
+    return hashlib.sha256("|".join(str(p) for p in parts).encode()).hexdigest()
+
+
+def _regular(previews):
+    return [p for p in previews or [] if p.get("kind", "daily") == "daily"]
+
+
+def theme_candidates(director: str) -> list[str]:
+    themes = (directors.get(director) or {}).get("themes") or {}
+    return [t for t, info in themes.items() if info.get("rotation") != "off"]
+
+
+def choose_theme(director: str, previews: list[dict], run_key: str, exclude=(), stock=None,
+                 verdict_rows: list[dict] | None = None) -> str:
+    """`stock(theme) -> int | None`: on-topic usable library clips (None = unknown).
+    Themes the owner rejected as "Thema passt nicht zum Regisseur" (last 20 verdicts of this
+    director) wait while other themes are left."""
+    from .verdicts import avoided_for
+    names = [t for t in theme_candidates(director) if t not in set(exclude)]
+    avoided = avoided_for(director, "theme", verdict_rows)
+    names = [t for t in names if t not in avoided] or names
+    if not names:
+        raise RuntimeError(f"{director}: no theme left to choose")
+    reg = _regular(previews)
+    mine = [p for p in reg if (p.get("director") or p.get("style")) == director]
+    blocked = set()
+    if mine and mine[-1].get("theme"):
+        blocked.add(mine[-1]["theme"])
+    if reg and reg[-1].get("theme"):
+        blocked.add(reg[-1]["theme"])
+    pool = [t for t in names if t not in blocked] or names
+    info = (directors.get(director) or {}).get("themes") or {}
+    waiting = [t for t in pool if info[t].get("rotation") == "when_ready"]
+    if waiting and stock is not None:
+        ready = [t for t in pool if t not in waiting or (stock(t) or 0) >= 12]
+        pool = ready or pool
+    used = Counter(p.get("theme") for p in mine)
+    return min(pool, key=lambda t: (used[t], _tie(run_key, director, "theme", t)))
+
+
+def music_fit(wants: dict, classes: dict) -> float | None:
+    """0..1: how well measured song classes suit a profile ({"tempo": "slow"|[...], ...})."""
+    num = den = 0.0
+    for dim, want in (wants or {}).items():
+        if dim not in ORDER:
+            continue
+        have = classes.get(dim)
+        if have is None or have not in ORDER[dim]:
+            continue
+        options = want if isinstance(want, (list, tuple)) else [want]
+        steps = min(abs(ORDER[dim].index(have) - ORDER[dim].index(w)) for w in options if w in ORDER[dim])
+        num += WEIGHT[dim] * (1.0 if steps == 0 else 0.5 if steps == 1 and len(ORDER[dim]) > 2 else 0.0)
+        den += WEIGHT[dim]
+    return num / den if den else None
+
+
+def measured_classes(previews: list[dict]) -> dict[str, dict]:
+    """Newest measured music classes per song (from the song parts really used)."""
+    out: dict[str, dict] = {}
+    for p in previews or []:
+        if isinstance(p.get("music"), dict) and p.get("track_id"):
+            out[str(p["track_id"])] = p["music"]
+    return out
+
+
+def song_fit(director: str, theme: str | None, classes: dict | None) -> float | None:
+    if not classes:
+        return None
+    doc = directors.get(director) or {}
+    fits = [music_fit((doc.get("v2") or {}).get("music") or {}, classes)]
+    if theme:
+        fits.append(music_fit(((doc.get("themes") or {}).get(theme) or {}).get("music") or {}, classes))
+    known = [f for f in fits if f is not None]
+    return sum(known) / len(known) if known else None
+
+
+def rank_songs(tracks, director: str, theme: str | None, previews: list[dict], run_key: str,
+               now: datetime | None = None, verdict_rows: list[dict] | None = None) -> list[tuple]:
+    """Tracks in order of preference with the reasons (first = chosen). Songs the owner
+    rejected as "Song passt nicht zum Regisseur" for THIS director come last."""
+    from .verdicts import avoided_for
+    avoided = avoided_for(director, "song", verdict_rows)
+    reg = [p for p in _regular(previews) if p.get("track_id")]
+    last = str(reg[-1]["track_id"]) if reg else None
+    now = (now or datetime.now(timezone.utc)).astimezone(BERLIN)
+    today = set()
+    for p in reg:
+        try:
+            at = datetime.fromisoformat(str(p.get("at")).replace("Z", "+00:00")).astimezone(BERLIN)
+        except ValueError:
+            continue
+        if at.date() == now.date():
+            today.add(str(p["track_id"]))
+    overall = Counter(str(p["track_id"]) for p in reg)
+    by_director = Counter(str(p["track_id"]) for p in reg if (p.get("director") or p.get("style")) == director)
+    combo = Counter(str(p["track_id"]) for p in reg
+                    if (p.get("director") or p.get("style")) == director and p.get("theme") == theme)
+    measured = measured_classes(previews)
+    ids = [str(t.id) for t in tracks]
+    fresh_today = [i for i in ids if i not in today and i != last]
+    rows = []
+    for t in tracks:
+        tid = str(t.id)
+        fit = song_fit(director, theme, measured.get(tid))
+        rows.append(((tid in avoided and len(ids) > len(avoided)),
+                     (tid == last and len(ids) > 1),
+                     (tid in today and bool(fresh_today)),
+                     overall[tid], by_director[tid], combo[tid],
+                     -(fit if fit is not None else 0.5),  # unknown = neutral, never 0
+                     _tie(run_key, director, "song", tid), t,
+                     {"fit": None if fit is None else round(fit, 3), "used": overall[tid],
+                      "used_by_director": by_director[tid], "combo": combo[tid],
+                      "today": tid in today, "last": tid == last, "rejected_for_director": tid in avoided}))
+    rows.sort(key=lambda r: r[:8])
+    return [(r[8], r[9]) for r in rows]
+
+
+def theme_switch_order(director: str, failed: str, previews: list[dict], run_key: str, tried=()) -> str | None:
+    """Another theme of the same director after `failed` ran out of on-topic material."""
+    try:
+        return choose_theme(director, previews, run_key, exclude=set(tried) | {failed})
+    except RuntimeError:
+        return None
+
+
+def day_bounds(now: datetime | None = None):
+    now = (now or datetime.now(timezone.utc)).astimezone(BERLIN)
+    start = datetime.combine(now.date(), datetime.min.time(), tzinfo=BERLIN)
+    return start, start + timedelta(days=1)

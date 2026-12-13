@@ -1,0 +1,202 @@
+# CARLECOOL – Creative Director System V2
+
+Stand: 13.12.2026 · Branch `feature/creative-director-system-v2`
+
+Vier Creative Directors ersetzen LANA und NIGHT: **DEXTER NAVY**, **WOODKID**, **ANTHONY MANDLER**
+und **THE BLAZE**. LANA und NIGHT bleiben als Dateien erhalten (`"active": false`, `"retired"`).
+Ihre Historie, Verdicts und Bibliotheksclips werden weiter gelesen.
+
+## 1. Produktionsplan
+
+| Regel | Umsetzung | Datei |
+|---|---|---|
+| Genau 3 reguläre Reels pro Berliner Tag, um 05:17, 12:17 und 17:17 | Cron mit `timezone: Europe/Berlin`. Der Guard nimmt den frühesten fälligen Slot ohne bestätigte Zustellung. | `.github/workflows/daily-reel.yml`, `carlecool/rotation.py` |
+| Sommer- und Winterzeit | `zoneinfo` Europe/Berlin. Getestet am 28.03.2027 und 31.10.2027. | `rotation.py`, `tests/test_director_system.py` |
+| Fortlaufende Rotation | Slot-Index n = (Datum − Epoche) · 3 + (Slot − 1), Regisseur = ORDER[n mod 4]. Epoche: `data/rotation.json` (14.12.2026). | `rotation.py` |
+| Wiederholung behält den Regisseur | Der Regisseur ergibt sich rein aus dem Slot. Das Journal lehnt eine Reservierung für einen anderen Regisseur ab. | `production_journal.reserve` |
+| Keine doppelten Mails | Ablauf RESERVED → SENDING → EMAIL_SENT, Schreiben mit sha-Compare-and-swap. Ist der Status unklar, folgt ein Abgleich mit Gmail „Gesendet“ (Message-ID, Run-ID, SHA-256). | `production_journal.py` |
+| Verspätete Läufe und Recovery | Zusätzliche Läufe um 06:47, 13:47, 18:47 und 22:17. Sie füllen nur offene, fällige Slots desselben Tages, nie einen Slot des Folgetags. | Workflow, `rotation.guard_output` |
+| Fehlgeschlagener Lauf | Der Schritt „Keep the slot open“ setzt den Slot auf FAILED. Der nächste Lauf übernimmt ihn mit demselben Regisseur. | Workflow, `production_journal.fail` |
+| Kein Push-Trigger, keine A/B- oder Trend-Variante, kein Hook-Batch im regulären Betrieb | Der Push-Trigger ist entfernt. `CARLECOOL_TREND_VARIANT=off` und `CARLECOOL_REGULAR=1` gelten bei Schedule. `review.deliver` sendet für reguläre Slots genau ein Video. | Workflow, `main._render`, `review.deliver` |
+| Repo-Variablen überschreiben die Rotation nicht | Bei Schedule wird `CARLECOOL_DIRECTORS` leer gesetzt und `CARLECOOL_STYLE` kommt vom Guard. Andere Werte führen zu einer Warnung. | Workflow, `rotation.ignored_overrides` |
+| Manuelle Tests bleiben möglich | `workflow_dispatch` (dry-run/review) nutzt nie einen regulären Slot und schreibt nicht ins Journal. Der Betreff erhält „\| TEST“. | Workflow, `review.mail_subject` |
+
+Rotation (`python -m carlecool.rotation plan 2026-12-14 4`):
+
+| Tag | 05:17 | 12:17 | 17:17 |
+|---|---|---|---|
+| 1 | Dexter Navy | Woodkid | Anthony Mandler |
+| 2 | The Blaze | Dexter Navy | Woodkid |
+| 3 | Anthony Mandler | The Blaze | Dexter Navy |
+| 4 | Woodkid | Anthony Mandler | The Blaze |
+
+Ergebnis über 28 Tage: 84 Videos, je Regisseur 21 (Test `test_28_days_give_84_videos_21_per_director_3_per_day`).
+
+## 2. Reihenfolge einer Produktion
+
+1. **Regisseur** aus dem Slot (Rotation). Die Musik ändert ihn nie.
+2. **Thema** aus der Datei des Regisseurs (`programme.choose_theme`). Nie das Thema des letzten
+   Reels dieses Regisseurs und nie das des letzten regulären Reels. Das am wenigsten genutzte
+   Thema hat Vorrang. Themen, die abgelehnt wurden mit „Thema passt nicht zum Regisseur“, warten.
+3. **Song** (`programme.rank_songs`). Sortiert nach: kein direkter Wiederholungssong, möglichst
+   nicht derselbe Song am selben Tag, insgesamt am wenigsten genutzt, beim Regisseur am wenigsten
+   genutzt, am wenigsten genutzte Kombination Regisseur, Thema und Song, Musik-Fit gemessen an den
+   real genutzten Songstellen (`preview-history.music`). Ist der Fit unbekannt, zählt er als
+   neutral (0,5), nicht als 0. Songs mit „Song passt nicht zum Regisseur“ kommen zuletzt.
+4. **Songstelle** über die bestehende Auswahl. Abgelehnte Songstellen werden vermieden (`verdicts.avoid_excerpt`).
+5. **Bildwelt und Leitfarbe** (`direction.reel_plan`). Die am wenigsten genutzte Bildwelt bzw.
+   Leitfarbe dieses Regisseurs wird gewählt.
+6. Suche, Bibliothek und Archiv gehen **alle durch die verbindliche Themenregel**.
+7. **Regisseur-Auswahl** der Clips (`main._direct`), danach Schnitt, Look und Übergänge nach den Regeln des Regisseurs.
+8. **Messung der Regeleinhaltung** (`direction.compliance`). Harte Verstöße beenden den Lauf ohne Mail.
+9. **Prüfliste vor dem Versand** (`delivery_check`), danach Issue und Mail.
+
+Fehlt Material, wechselt der Lauf **vor dem Render** zu einem anderen Thema desselben
+Regisseurs, höchstens zweimal (`main.retry_theme_after`). Der Wechsel steht im Journal
+(`events.theme_switch`). Ein Regisseurwechsel ist für V2 und reguläre Slots ausgeschlossen
+(`retry_director_after` gibt False zurück).
+
+## 3. Verbindliche Themenregel
+
+`data/topic-vocabulary.json` enthält etwa 60 Themen mit Begriffslisten und den Gruppen
+`sport` und `animal`. Jedes V2-Thema nennt seine `topics`, eine Anforderung (`title` oder
+`title_or_query`) und `exclusive`-Gruppen. Die Themen dieser Gruppen sind verboten, sofern
+sie nicht zum Thema selbst gehören.
+
+| Prüfung | Wo |
+|---|---|
+| Stock- und Bibliotheksclips | `theme_gate.reason` / `clip_reason` (TOPIC zuerst), `library.candidates` |
+| Archivclips (Prelinger, NARA, Commons, Europeana, PeerTube, DVIDS) | `main._select_stock_and_library` und Archivbau `library_builder` |
+| Alle Clips nach dem Download | `_check_theme_and_coherence` (vor jeder Kohärenzbewertung) |
+| Final verwendete Clips | `_render`: `theme_gate.violations`, zusätzlich Prüfliste „topic“ |
+| Hashtags | `theme_gate.hashtag_conflicts` entfernt z. B. #equestrian aus einem Motorsport-Reel |
+| Suchbegriffe | Begriffe der Bildwelt nur, wenn sie das Thema treffen. Die eigenen Wörter des Themas, keine V1-Sportlanes |
+
+Regression aus Run 49080509183 (Pferde eröffneten ein Motorsport-Reel): getestet für alle
+vier Motorsport-Themen, auch mit Suchanfrage „motorsport“ und Titel „Horses in the mountains“.
+Die alte Americana-Blockliste (z. B. „tokyo“, „ferrari“, „skiing“) gilt weiter. Ausgenommen
+sind nur Wörter, die zum aktuellen Thema gehören. Blocklisten für synthetische Bilder,
+Owner-Sperren, Minderjährige und Archivausschlüsse bleiben unverändert.
+
+## 4. Regeln je Regisseur (gemessen und wirksam)
+
+| Regel | Daten | Herkunft | Berechnung | Wirkung | Validierung |
+|---|---|---|---|---|---|
+| Ø, min. und max. Einstellungslänge | Beat-Raster, Kicks, Downbeats, Strukturereignisse | `AudioFeatures` (librosa) | `direction.shape_cuts`: über max teilen, unter min zusammenlegen, Durchschnitt Richtung Ziel, Schnitte auf Hits einrasten | Schnittplan im Renderer, Payoff-Halt höchstens max | `compliance.avg_ok/min_ok/max_ok`. min/max sind harte Regeln (Lauf ohne Mail). Test `test_shape_cuts_*` |
+| Slow-Motion-Anteil | Energie je Einstellung | `look.shot_energy` | ruhigste Einstellungen, bis der Bildzeitanteil die Mitte des Bereichs erreicht (Maximum nie überschritten) | `setpts`, nur bei echter High-Frame-Rate-Quelle | `slowmo_share` aus den tatsächlich angewendeten Effekten (`details.shot_look`) |
+| Schwarzweiß-Anteil | Lab-Chroma der Quelle | Shot DNA `lab_std` | Quellen, die schon S/W sind, zählen mit, Rest per Seed. NOIR WATER: 100 % | `hue=s=0` je Einstellung. Bei Farbregisseuren werden überzählige S/W-Quellen aussortiert und nie als Opener genutzt | `bw_share` gegen den Bereich der Bildwelt |
+| Archivanteil | Quelle des Clips | Provider | Bildzeitanteil Archivquellen | `_direct` entfernt Archivclips über dem Maximum | `archive_share` (Untergrenze nur bei vorhandenem Archivmaterial erreichbar) |
+| Personenanteil (The Blaze ≥ 80 %) | Frontale Gesichter | OpenCV Haar in 4 Frames (`signature.largest_face_ratio`) | Bildzeitanteil Clips mit Gesicht. Ohne OpenCV: None | `_direct` entfernt überzählige Clips ohne Person | `people_share` (None = nicht gemessen) |
+| Emotionsanteil | Shot DNA `moment` | OpenCLIP | Moment ≥ 0,5 normiert | Payoff-Wahl | `emotion_share` (None ohne CLIP-Messung) |
+| Sonderübergänge pro 20 s | Übergangsplan | `look.plan_look`, `reach.plan` | `direction.cap_specials`: nicht erlaubte Arten entfernen, Rest nach Priorität bis zur Obergrenze | Übergänge im Render | `special_ok` ist hart. Test `test_special_transitions_*` |
+| Farbwelt | Palette der Bildwelt (hex) | Regisseurdatei | Leitfarbe pro Reel (Dexter: am wenigsten genutzte, sonst Basis) | `colorbalance`-Tönung (Stärke durch Feedback reduzierbar) | Mittlere Sättigung und Luma der Frames in `docs/director-comparison.json` |
+| Dramaturgie (Einstieg, Höhepunkt, Ende) | Bewertungsdimensionen | `director_scoring.opening_fit/payoff_fit/ending_fit` | gewichtete Merkmale je Art | Opener-Wahl, Payoff-Kandidaten, Schluss-Einstellung vor dem Loop-Seal (`direction.choose_ending`) | `details.ending_clip`, Payoff im Reel-Fakt |
+| Bewertungsgewichte (Summe 100) | 8 Dimensionen | Shot DNA, Quelle, Themenstärke, Historie | `director_scoring.score`: renormiert über gemessene Dimensionen, `coverage` = gemessener Anteil | Qualitätsuntergrenze (Woodkid), Überschussauswahl, 70 % der Storyboard-Wahl | `director_fit` pro Bibliotheksclip, `clip_score_mean` je Reel |
+
+Nicht gefälscht, weil nicht messbar: Snare-, Hi-Hat-, Klavier- und Streichererkennung (nur
+Kick, Downbeat, Struktur, Energie und Hook sind vorhanden), Whip-Pan, Objekt-Verdeckung,
+Motiv-Rotation als Übergang. Diese Felder fehlen in den Profilen oder sind Teil von
+`motion_match`, das gemessen wird (Kameraneigung ± 35°).
+
+## 5. Bibliothek
+
+Es gibt eine gemeinsame Bibliothek. V2-Regisseure lesen alle Fächer, auch die alten
+LANA/NIGHT-Clips. Zugelassen wird nur über die Themenregel. Pro Clip wird
+`director_fit[<regisseur>]` gespeichert (Score, Coverage, Teile, Version, Themen-OK). Die
+Berechnung nutzt die vorhandene Shot DNA, es gibt keine neuen Downloads. Jede Verwendung wird
+in `usage` protokolliert: Run, Regisseur, Version, Thema, Slot, Sekunden, Positionen, Opener
+und Payoff. `library.merge` erhält beide Felder bei parallelen Läufen. Der Bibliotheksbau
+füllt jetzt die Themen der vier Regisseure, mit Themenregel bei der Aufnahme.
+
+## 6. Feedback je Regisseur
+
+Neue Ablehnungsgründe (Python `verdicts.REASONS` und Worker `reasons`): `dsong`, `dtheme`,
+`lowemotion`, `lowdynamics`, `artificial`, `effects`, `variety`, `nostory`, `imagery`,
+`colour`, `ending`, `climax`. Jede Ablehnung speichert Regisseur, Version, Slot und Produktionsart.
+
+`verdicts.feedback(theme, director)` wertet nur die letzten 8 Urteile **dieses** Regisseurs aus.
+Themengebundene Gründe zählen nur beim selben Thema. Die Hebel:
+
+| Grund | Hebel |
+|---|---|
+| Thema/Bildwelt falsch, Kohärenz | Gewicht für Kohärenz und Referenz im Storyboard |
+| Einstieg | Gewicht des Openers |
+| Emotion, Höhepunkt, keine Geschichte | Gewicht des Moments |
+| Abwechslung, Wiederholung | Gewichte „fresh“ und „variety“ |
+| zu schnell / zu langsam / zu wenig Dynamik | Schnittdichte |
+| zu viele Effekte / zu künstlich | Obergrenze der Sonderübergänge −1 pro Signal |
+| falsche Farbwelt / zu künstlich | Tönungsstärke −20 % pro Signal |
+| Song bzw. Thema passt nicht zum Regisseur | Song bzw. Thema wird für diesen Regisseur zurückgestellt |
+| schwaches Ende | wird pro Regisseur gezählt und berichtet. Die Schluss-Einstellung ist ohnehin die beste gemessene Ende-Passung, ein zusätzlicher Hebel ist **nicht** implementiert |
+
+## 7. Critic-Audit
+
+`python -m carlecool.critic_audit` berechnet die ROC-AUC (Mann-Whitney) des Visual Critic und
+jedes Storyboard-Teils auf den gelabelten Owner-Entscheidungen, mit Bootstrap-Intervall. Der
+Lauf erfolgt täglich im Performance-Workflow.
+
+Stand 13.12.2026: Critic-Score AUC **0,501** (90 %: 0,41–0,59, n = 85 gut + 33 schlecht), also
+**nicht prädiktiv**. Der Storyboard-Score liegt bei AUC 0,71, aber n = 20, das reicht nicht.
+Folge: Bei der Storyboard-Wahl zählt der Critic-Score mit 30 %, die gemessenen Clip-Scores des
+Regisseurs mit 70 %. Erst ein validierter Score (n ≥ 40, untere Intervallgrenze > 0,5) bekommt 60 %.
+
+## 8. Prüfliste vor jeder Mail
+
+`delivery_check.checklist` prüft vor Issue und Mail:
+
+- Datei und SHA-256
+- Format und Qualitätsfehler
+- Rechte (`validate_footage_rights`)
+- Regisseur gleich Rotation, mit aktueller Version
+- Thema gehört zum Regisseur
+- Alle genutzten Clips im Thema
+- Hashtags
+- Harte Schnittregeln
+- Ein Video pro Produktion
+- Slot ist für genau diesen Run reserviert
+
+Ein Fehler bedeutet: keine Mail, der Slot bleibt offen. Schlägt das Journal fehl, wird das
+Issue geschlossen. Es entstehen keine verwaisten Freigaben.
+
+## 9. Mail
+
+Betreff: `CARLECOOL | THE BLAZE | Motorsport Team | Songtitel` (Testläufe mit „| TEST“).
+
+Zeilen:
+
+- Regisseur (Version, Slot)
+- Thema
+- Song mit Songstelle und Start
+- Länge, Clipanzahl, Einstellungen
+- Idee (Identität, Einstieg, Höhepunkt, Ende)
+- Bildwelt und Farbe
+- gemessene Regeln (Ø Szene, Slow Motion, S/W, Archiv, Menschen)
+- Prüfliste
+
+Plattformwahl, Mehrfach-Ablehnung und Szenenmarkierung laufen wie bisher über den signierten
+Cloudflare-Worker (HMAC, D1, einmalig).
+
+## 10. Bericht je Regisseur
+
+`python -m carlecool.director_report` erzeugt `data/director-report.json`. Der Lauf erfolgt
+täglich im Performance-Workflow. Er umfasst Zustellungen (regulär und Test), veröffentlicht,
+verworfen, abgelehnt mit Gründen, Themen, Songs und Versionen. Pro Plattform getrennt
+(TikTok, Instagram) kommen hinzu: Posts, Median-Views, Completion, Watch-Time, Shares und
+Saves pro 1.000 Views. Nicht gemessene Werte sind `null`.
+
+## 11. Nachweis: vier isolierte Testproduktionen
+
+`python scripts/director_comparison.py docs/director-comparison.json` erzeugt vier echte
+Pipeline-Läufe (offline, ohne Netz, Mail oder Veröffentlichung): dasselbe synthetische
+Motorsport-Material, derselbe Song, dieselbe Songstelle, ein Lauf pro Regisseur.
+
+| Regisseur | Einstellungen | Ø Länge | Slow Motion | S/W | Sonderübergänge | Sättigung |
+|---|---|---|---|---|---|---|
+| Dexter Navy | 10 | 1,63 s | 25 % | 12 % | 1 Flash | 37,3 |
+| Woodkid | 6 | 2,72 s | 49 % | 0 % | – | 42,3 |
+| Anthony Mandler | 9 | 1,82 s | 31 % | 25 % | 1 Flash | 16,3 |
+| The Blaze | 8 | 2,04 s | 43 % | 6 % | – | 43,9 |
+
+Alle Schnitt-, Slow-Motion-, S/W- und Übergangsregeln sind eingehalten. Nicht erfüllbar mit
+synthetischem Material: der Archivanteil (offline gibt es keine Archivquellen) und der
+Personenanteil (keine Gesichter). Beide werden in der Mail ehrlich als „außerhalb“ ausgewiesen.

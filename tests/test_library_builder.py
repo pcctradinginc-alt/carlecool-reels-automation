@@ -5,7 +5,7 @@ from carlecool import library_builder, themes
 
 
 def test_target_alternates_directors_and_picks_the_least_covered_theme(monkeypatch, tmp_path):
-    monkeypatch.delenv("CARLECOOL_DIRECTORS", raising=False)
+    monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana,night")  # the V1 pair: alternation by day half
     from carlecool import library
     monkeypatch.setattr(library, "CACHE", tmp_path)
     for table in themes.THEMES.values():  # the fewest-usable rule alone (build_focus has its own test)

@@ -209,6 +209,11 @@ def shot_match(dna: list, prev_src: int, src: int) -> list[str]:
     return [f"eq=brightness={bright:.4f}", f"colorbalance=rm={rm:.4f}:bm={bm:.4f}"]
 
 
+def _motion_matches(storyboard, dna):
+    from .direction import motion_matches
+    return motion_matches(storyboard, dna)
+
+
 def action_mode() -> bool:
     """Sports Reel on a wild song (set by main: CARLECOOL_ACTION)."""
     return os.getenv("CARLECOOL_ACTION", "").strip().lower() in ("1", "true", "yes", "on")
@@ -361,6 +366,20 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                 strengths=strengths)
         print(f"Scene Reel: {len(intervals)} cuts → {len(merged)} shots")
         intervals = merged
+    cut_rules = (look or {}).get("cut_rules")
+    if cut_rules:
+        # Creative Director System V2: the director's shot lengths (min / max hard, average as
+        # far as the clips allow) on the musical hits of the director's sync grid
+        from .direction import shape_cuts
+        sync = cut_rules.get("sync")
+        grid = (getattr(features, "kicks", ()) if sync == "kick" else
+                getattr(features, "downbeats", ()) if sync in ("downbeat", "phrase") else ()) or getattr(features, "beats", ())
+        if sync == "phrase":
+            grid = list(grid) + list(getattr(features, "structure_events", ()) or ())
+        before = len(intervals)
+        intervals = shape_cuts(intervals, cut_rules, grid)
+        print(f"Director cut rules ({cut_rules.get('avg')} s avg, {cut_rules.get('min')}–{cut_rules.get('max')} s): "
+              f"{before} → {len(intervals)} shots, avg {sum(intervals) / max(1, len(intervals)):.2f} s")
     from . import look as look_mod
     # Hook Intelligence (owner, 1 Dec): "music" moves only the first cut onto the first
     # musical accent (kick / bar) between 0.8 and 2.2 s — the pictures stay as they are.
@@ -378,6 +397,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         payoff_slot = storytelling.payoff_index(intervals, float(getattr(features, "hook_at", 0.0) or 0.0),
                                                 energies_i, tuple(story.get("payoff") or storytelling.ARC["payoff"]))
         hold = float(story.get("hold") or storytelling.HOLD_S)
+        if cut_rules:
+            hold = min(hold, float(cut_rules["max"]))
         if action_mode():
             hold = min(hold, 1.2)  # owner, 11 Dec: the payoff on the peak must not swallow the fast cuts
         intervals, payoff_slot = storytelling.hold_payoff(intervals, payoff_slot, hold)
@@ -513,6 +534,20 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # three different edits: other clip rotation + another emphasis of the coherence engine
             board, matched_any = make_board(seed0 + suffix, coherence.VARIANTS[k])
             scored = critic.plan_score(board, dna, fit=fit, boost=feedback.get("boost"))
+            clip_scores = (story or {}).get("clip_scores")
+            if clip_scores:
+                # V2 (critic audit 13 Dec: ROC-AUC 0.50 on 118 owner verdicts): an unvalidated
+                # aesthetic score never decides alone; the director's measured clip scores
+                # (director_scoring) take the rest of the weight.
+                from .critic_audit import critic_weight
+                w = critic_weight()
+                known = [(clip_scores[sh.source_index], sh.duration) for sh in board
+                         if clip_scores.get(sh.source_index) is not None]
+                director_part = (sum(v * d for v, d in known) / sum(d for _v, d in known)) if known else None
+                scored = dict(scored, critic_total=scored["total"], director_total=None if director_part is None
+                              else round(director_part, 4), critic_weight=w)
+                if director_part is not None:
+                    scored["total"] = round(w * scored["critic_total"] + (1 - w) * director_part, 4)
             boards.append((scored["total"], k, board, matched_any, scored, dict(payoff_info), list(slot_plan)))
         boards.sort(key=lambda x: (-x[0], x[1]))
         pick = boards[min(variant_rank, len(boards) - 1)]
@@ -586,6 +621,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         from . import coherence
         final_coherence = coherence.reel_coherence(storyboard, dna)
         material_coherence = coherence.pool_coherence(dna, {s.source_index for s in storyboard})
+    ending_clip = None
+    if (story or {}).get("ending_fit"):
+        from .direction import choose_ending
+        locked_end = {0} | {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
+        if payoff_info.get("slot") is not None:
+            locked_end.add(payoff_info["slot"])
+        storyboard, ending_clip = choose_ending(storyboard, story["ending_fit"], source_durations, locked_end)
     storyboard, loop_sealed = look_mod.seal_loop(storyboard, source_durations)
     from .grading import cover_luts
     from .grading import reference_stats
@@ -636,8 +678,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     starts = [sum(s.duration for s in storyboard[:i]) for i in range(len(storyboard))]
     # The look (incl. the night director's 16mm B/W share and step-printing) comes from
     # the Creative Director file (directors/*.json), see style.look().
+    from .direction import is_mono
+    mono = [is_mono(dna[s.source_index]) if dna and s.source_index < len(dna) else None for s in storyboard]
     shot_look = look_mod.plan_look(look, features, starts, [s.duration for s in storyboard],
-                                   seed=f"{features.excerpt_start}|{os.getenv('GITHUB_RUN_ID', '')}")
+                                   seed=f"{features.excerpt_start}|{os.getenv('GITHUB_RUN_ID', '')}", mono=mono)
     for item in shot_look:  # frame-exact transitions keep the cuts on the beat grid
         item["dissolve_in"] = round(item["dissolve_in"] * FPS) / FPS
     from . import reach
@@ -648,6 +692,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                           strategy=reach.picture_strategy(hook_strategy))
     if loop_sealed and len(storyboard) > 1:
         reach_fx[-1].update(zoom=None, flash=0.0)  # loop seam: last frame = first frame
+    specials = None
+    if look and look.get("transitions"):
+        from .direction import cap_specials
+        specials = cap_specials(shot_look, reach_fx, starts, [s.duration for s in storyboard], look,
+                                float(getattr(features, "hook_at", 0.0) or 0.0))
+        print(f"Director transitions: {specials or 'hard cuts only'} (cap {look.get('special_per_20s')} per 20 s)")
     from . import hooktext
     sport_text = bool((story or {}).get("sport_scores"))
     # Owner, 28 Nov: the text line leaves on a musical "one" (the first downbeat after 2 s)
@@ -681,9 +731,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     leaks = 0
     zoomed = 0
     flashes = 0
+    applied: list[dict] = []
     for index, shot in enumerate(storyboard):
         styling = shot_look[index]
         source = videos[shot.source_index]
+        applied.append({"slowmo": False, "bw": bool(styling.get("bw"))})
         src_w, src_h = dims[shot.source_index]
         smart = None
         # Low-resolution landscape (e.g. 640x480 archive film): a 9:16 crop would be
@@ -739,6 +791,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             if speed > 1.0:
                 chain.append(f"setpts={speed}*PTS")
                 slowed += 1
+                applied[-1]["slowmo"] = True
         elif not aligned_action and cinematic and len(slot_plan) == len(storyboard) and slot_plan[index] in ("climax", "accent"):
             # Owner, 28 Nov: speed ramp on the accent — the first 0.4 s at half speed, then
             # real time; only real high-frame-rate footage (no duplicated frames).
@@ -747,6 +800,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             if fps_cache[shot.source_index] >= 47:
                 chain.append("setpts='if(lt(PTS*TB,0.2),2*PTS,PTS+0.2/TB)'")
                 slowed += 1
+                applied[-1]["speed_ramp"] = True
         if not aligned_action and look and look.get("step_print") and index % 3 == 2 and 0 < index < len(storyboard) - 1:
             chain.append("fps=12")  # step-printing: every frame held twice
         chain.append(f"fps={FPS}")
@@ -930,6 +984,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "signature_shots": {role: sum(1 for sh in storyboard if sh.source_index == idx)
                                 for role, idx in (signature_slots or {}).items()},
             "compressed_for_email": compressed_for_email,
+            # Creative Director System V2: what each shot really got, the transitions and the
+            # measured motion matches (direction.compliance reads them)
+            "shot_look": [{"slowmo": a["slowmo"], "bw": a["bw"], "speed_ramp": bool(a.get("speed_ramp"))}
+                          for a in applied],
+            "specials": specials, "ending_clip": ending_clip,
+            "motion_matches": _motion_matches(storyboard, dna) if dna and len(dna) == len(videos) else None,
             "edit_plan": [{"source_index": s.source_index,
                            "source_offset": s.source_offset,
                            "duration": s.duration} for s in storyboard]}

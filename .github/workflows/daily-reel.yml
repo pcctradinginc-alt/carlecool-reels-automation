@@ -8,25 +8,25 @@ name: CarleCool — make and review Reel
 # Security: secrets are scoped to the render and email steps only (not pip installs).
 # Owner-requested review verification with bundled FFmpeg and authorized-audio fallback; no auto-publish.
 on:
-  # Explicit maintainer-requested preview only; ordinary source or data pushes never render.
-  push:
-    branches: [main]
-    paths: ['tests/live-human-moments-trigger.json']
+  # Creative Director System V2 (owner brief, 13 Dec 2026): exactly three regular Reels per
+  # Berlin day at 05:17, 12:17 and 17:17 (carlecool/rotation.py). No push trigger: a push to
+  # main never makes a Reel. The extra times are recovery runs for delayed or failed slots;
+  # the guard lets them work only on a due slot that has no confirmed delivery.
   schedule:
-    # Multiple opportunities for delayed GitHub schedules or failed renders.
-    # The Berlin journal caps successful scheduled deliveries at four per day.
-    # Owner, 10 Dec: odd hours and odd minutes; the last two runs are reserves.
-    - cron: '13 5 * * *'
+    - cron: '17 5 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '37 9 * * *'
+    - cron: '17 12 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '19 13 * * *'
+    - cron: '17 17 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '43 17 * * *'
+    # recovery only (open due slots of the same Berlin day, never a fourth Reel)
+    - cron: '47 6 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '7 21 * * *'
+    - cron: '47 13 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '29 23 * * *'
+    - cron: '47 18 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '17 22 * * *'
       timezone: 'Europe/Berlin'
   # One-off, opt-in test run: editing this workflow starts a REAL approval email,
   # never a social publication. The rendered video still needs owner approval.
@@ -41,7 +41,7 @@ on:
           - dry-run
           - review
       style:
-        description: 'Creative Director: auto = rotation; or a name from directors/ (lana, night, …)'
+        description: 'Manual test only (never counts as a regular slot): auto = rotation; or dexter_navy, woodkid, anthony_mandler, the_blaze (old: lana, night)'
         type: string
         required: false
         default: auto
@@ -51,7 +51,7 @@ on:
         required: false
         default: ''
       theme:
-        description: 'Optional: theme of the director (e.g. hamptons); empty = automatic'
+        description: 'Optional: theme of the director (e.g. motorsport); empty = automatic'
         type: string
         required: false
         default: ''
@@ -76,7 +76,7 @@ on:
         required: false
         default: ''
       hook_experiment:
-        description: 'Run the scheduled hook experiment now (review mode; uses the Berlin daily quota)'
+        description: 'Manual hook experiment (review mode; separate test mails, never a regular slot)'
         type: boolean
         default: false
 
@@ -98,7 +98,7 @@ jobs:
       capacity: ${{ steps.check.outputs.capacity }}
       style: ${{ steps.check.outputs.style }}
       theme: ${{ steps.check.outputs.theme }}
-      theme_skip: ${{ steps.check.outputs.theme_skip }}
+      slot: ${{ steps.check.outputs.slot }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -110,52 +110,28 @@ jobs:
       - id: check
         env:
           GH_TOKEN: ${{ github.token }}
-          # Owner goal (/goal, 29 Nov): two Variante-B proposals per day. The live hook
-          # experiment (3 Dec) stays available: repo variable CARLECOOL_HOOK_EXPERIMENT=on
-          # puts it back into the schedule, or start it by hand (input hook_experiment).
-          # Owner, 9 Dec: three Reels a day with three different themes, not one song with
-          # three openings: the scheduled hook experiment is off (manual input only).
           HOOK_EXPERIMENT: ${{ inputs.mode == 'review' && inputs.hook_experiment == true }}
           EVENT: ${{ github.event_name }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # only to warn: a scheduled Reel ignores these repository variables (fixed rotation)
+          REPO_CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS }}
+          REPO_CARLECOOL_STYLE: ${{ vars.CARLECOOL_STYLE }}
         run: |
-          skip=false
           day=$(TZ=Europe/Berlin date +%F)
-          if [ "$HOOK_EXPERIMENT" = "true" ]; then
-            slots=$(python -c 'import sys; from carlecool.production_journal import check, slots; print(" ".join(key for key in slots(sys.argv[1]) if not check(key)))' "$day")
-            n=$(wc -w <<< "$slots")
-            if [ "$n" -eq 0 ]; then
-              echo "All three scheduled reviews already delivered"
-              echo "skip=true" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "date=$slots" >> "$GITHUB_OUTPUT"
-            echo "capacity=$n" >> "$GITHUB_OUTPUT"
-          elif [ "$EVENT" = "schedule" ]; then
-            # four Reels per Berlin day (owner, 10 Dec), each its own run, style and theme:
-            # journal keys <day>, <day>-2, <day>-3
-            slot=$(python -c 'import sys; from carlecool.production_journal import check, slots; print(next((k for k in slots(sys.argv[1])[:4] if not check(k)), ""))' "$day")
-            if [ -z "$slot" ]; then
-              echo "All four daily Reels already delivered"
-              echo "skip=true" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "date=$slot" >> "$GITHUB_OUTPUT"
-            # owner, 10 Dec: four Reels a day — LANA + Sport, LANA (any theme but sport), NIGHT,
-            # LANA (any theme but sport); journal keys <day>, <day>-2, <day>-3, <day>-4.
-            # Owner, 11 Dec: Good Vibes has no slot of its own any more — it is the warm turn on
-            # the climax of a Lana Reel when the song suits it (storytelling.goodvibes_turn).
-            case "$slot" in
-              "$day") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme=sportsday" >> "$GITHUB_OUTPUT" ;;
-              "$day-2") echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday" >> "$GITHUB_OUTPUT" ;;
-              "$day-3") echo "style=night" >> "$GITHUB_OUTPUT" ;;
-              *) echo "style=lana" >> "$GITHUB_OUTPUT"; echo "theme_skip=sportsday" >> "$GITHUB_OUTPUT" ;;
-            esac
+          if [ "$EVENT" = "schedule" ]; then
+            # Creative Director System V2: earliest due Berlin slot without a confirmed
+            # delivery; its director comes from the continuous rotation (never the music).
+            python -m carlecool.rotation guard
+          elif [ "$HOOK_EXPERIMENT" = "true" ]; then
+            # manual test: four hook openings as separate test mails, no regular slot used
+            echo "capacity=4" >> "$GITHUB_OUTPUT"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
           else
+            # manual dry-run / review test: never a regular slot, never counted in the journal
             echo "date=$day" >> "$GITHUB_OUTPUT"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
-          echo "skip=$skip" >> "$GITHUB_OUTPUT"
   reel:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
@@ -174,18 +150,21 @@ jobs:
       PYTHONUNBUFFERED: '1'
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
-      CARLECOOL_STYLE: ${{ github.event_name == 'push' && 'lana' || needs.guard.outputs.style || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
-      # Which Creative Directors take turns (comma list of directors/*.json); empty = all active
-      CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS || '' }}
-      CARLECOOL_SONG: ${{ inputs.song || '' }}
-      CARLECOOL_THEME: ${{ github.event_name == 'push' && 'warm' || needs.guard.outputs.theme || inputs.theme || '' }}
-      # owner, 10 Dec: themes this slot never picks (the second and fourth Lana Reel: no sport)
-      CARLECOOL_THEME_SKIP: ${{ needs.guard.outputs.theme_skip || '' }}
+      # Regular slot: the director of the rotation, nothing else (repo variables are ignored)
+      CARLECOOL_STYLE: ${{ github.event_name == 'schedule' && needs.guard.outputs.style || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
+      CARLECOOL_DIRECTORS: ${{ github.event_name != 'schedule' && vars.CARLECOOL_DIRECTORS || '' }}
+      CARLECOOL_REGULAR: ${{ github.event_name == 'schedule' && '1' || '' }}
+      CARLECOOL_SLOT: ${{ github.event_name == 'schedule' && needs.guard.outputs.date || '' }}
+      CARLECOOL_SONG: ${{ github.event_name != 'schedule' && inputs.song || '' }}
+      CARLECOOL_THEME: ${{ github.event_name != 'schedule' && inputs.theme || '' }}
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
-      CARLECOOL_PIPELINE: ${{ github.event_name == 'push' && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
-      CARLECOOL_HOOK_BATCH_SIZE: ${{ needs.guard.outputs.capacity }}
-      CARLECOOL_HOOK: ${{ github.event_name == 'push' && 'emotion' || inputs.hook || '' }}
+      CARLECOOL_PIPELINE: ${{ github.event_name == 'schedule' && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
+      # hook batches only in the manual hook experiment, never in a regular slot
+      CARLECOOL_HOOK_BATCH_SIZE: ${{ github.event_name != 'schedule' && needs.guard.outputs.capacity || '' }}
+      CARLECOOL_HOOK: ${{ github.event_name != 'schedule' && inputs.hook || '' }}
+      # regular slots: one video, no trend variant B
+      CARLECOOL_TREND_VARIANT: ${{ github.event_name == 'schedule' && 'off' || '' }}
       # Song pool override without a commit: repo variable CARLECOOL_SONG_POOL=all (see data/song-pool.json)
       CARLECOOL_SONG_POOL: ${{ vars.CARLECOOL_SONG_POOL || '' }}
       CARLECOOL_SEMANTIC: ${{ vars.CARLECOOL_SEMANTIC == 'off' && 'off' || 'on' }}
@@ -267,7 +246,14 @@ jobs:
           gh api -H 'Accept: application/vnd.github.raw' "repos/${GITHUB_REPOSITORY}/contents/data/performance-model.json?ref=main" > /tmp/performance-model.json
           python -m json.tool /tmp/performance-model.json > /dev/null
           mv /tmp/performance-model.json data/performance-model.json
-      - name: Render a balanced random Reel (no Instagram calls)
+      - name: Reserve the regular slot for its director (before anything is rendered)
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python -m carlecool.production_journal reserve "${{ needs.guard.outputs.date }}" "${{ needs.guard.outputs.style }}"
+      - name: Render one Reel of the slot's Creative Director (no Instagram calls)
         env:
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
           NARA_API_KEY: ${{ secrets.NARA_API_KEY }}
@@ -314,7 +300,8 @@ jobs:
       - name: Deliver private approval email
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'review') }}
         env:
-          CARLECOOL_PRODUCTION_DATE: ${{ (needs.guard.outputs.capacity != '' || github.event_name == 'schedule') && needs.guard.outputs.date || '' }}
+          # only a regular slot is journalled; manual review tests never use the daily quota
+          CARLECOOL_PRODUCTION_DATE: ${{ github.event_name == 'schedule' && needs.guard.outputs.date || '' }}
           GH_TOKEN: ${{ github.token }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -324,7 +311,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: python -m carlecool.review
       - name: Send private test email
-        if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run') }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
@@ -334,6 +321,11 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: python -m carlecool.review --dry-run-email
+      - name: Keep the slot open for a retry with the same director
+        if: ${{ failure() && github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m carlecool.production_journal fail "${{ needs.guard.outputs.date }}" "run ${{ github.run_id }} failed"
       # Audit, 13 Dec: problems of this run in the summary; red when data could not be stored
       - name: Run health
         if: ${{ always() }}

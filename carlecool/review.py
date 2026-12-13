@@ -187,6 +187,10 @@ def facts_rows(metadata: dict) -> list[tuple[str, str]]:
     pace = {"slow": "Ruhig", "medium": "Musikalisch", "fast": "Dynamisch"}.get(
         (metadata.get("creative_profile") or {}).get("pace", "medium"), "Musikalisch")
     trend = (metadata.get("reel_facts") or {}).get("trend_id")
+    v2_rows = director_rows(metadata)
+    if v2_rows:
+        return [("THEMA", theme_name or "–")] + v2_rows + [("BILDER", sources),
+                                                           ("QUALITÄT", _quality_short(metadata))] + _health_row()
     return [("STIL", style_name), ("THEMA", theme_name or "–"),
             ("VIDEO", f"{round(float(metadata.get('duration', 15) or 15))} s · 9:16"),
             ("IM BILD", ", ".join(seen) or "–"), ("BILDER", sources), ("SCHNITT", pace),
@@ -308,7 +312,59 @@ def variant_label(metadata: dict) -> str:
     return ""
 
 
-STYLE_NAMES = {"lana": "LANA", "night": "NIGHT", "lana_goodvibes": "LANA GOODVIBES"}
+STYLE_NAMES = {"lana": "LANA", "night": "NIGHT", "lana_goodvibes": "LANA GOODVIBES",
+               # Creative Director System V2 (13 Dec 2026)
+               "dexter_navy": "DEXTER NAVY", "woodkid": "WOODKID", "anthony_mandler": "ANTHONY MANDLER",
+               "the_blaze": "THE BLAZE"}
+
+
+def mail_subject(metadata: dict) -> str:
+    """V2: "CARLECOOL | THE BLAZE | Motorsport | Songtitel"; V1 Reels keep their old subject."""
+    from . import direction
+    facts = metadata.get("reel_facts") or {}
+    song = metadata.get("song_label") or metadata.get("title") or ""
+    if direction.is_v2(facts.get("director")):
+        name, _, theme = lineup(metadata).partition(" | ")
+        test = "" if facts.get("production") == "regular" else " | TEST"
+        return f"CARLECOOL | {name} | {theme or '–'} | {song}{test}"
+    line = lineup(metadata)
+    return f"CarleCool | {line + ' | ' if line else ''}Video zur Freigabe: {song}"
+
+
+def director_rows(metadata: dict) -> list[tuple[str, str]]:
+    """V2 fact rows: director, theme, song, song part, length, clips, idea, image world,
+    measured rule check and the pre-delivery checklist."""
+    from . import direction
+    facts = metadata.get("reel_facts") or {}
+    if not direction.is_v2(facts.get("director")):
+        return []
+    d = facts.get("direction") or {}
+    comp = d.get("compliance") or {}
+    dram = d.get("dramaturgy") or {}
+    used = [s for s in metadata.get("footage_sources") or [] if s.get("used")]
+    excerpt = {"hook": "Hook", "second": "zweiter Teil", "start": "Anfang"}.get(str(facts.get("excerpt")),
+                                                                                str(facts.get("excerpt") or "–"))
+    def pct(x):
+        return "–" if x is None else f"{round(100 * float(x))} %"
+    rule_line = (f"Ø Szene {comp.get('avg_shot_s', '–')} s · Slow Motion {pct(comp.get('slowmo_share'))} · "
+                 f"S/W {pct(comp.get('bw_share'))} · Archiv {pct(comp.get('archive_share'))}"
+                 + (f" · Menschen {pct(comp.get('people_share'))}" if comp.get("people_share") is not None else ""))
+    off = [k[:-3] for k, v in comp.items() if k.endswith("_ok") and v is False]
+    checks = metadata.get("delivery_check") or []
+    rows = [("REGISSEUR", f"{STYLE_NAMES.get(facts['director'], facts['director'])} (v{d.get('version') or '–'})"
+             + (" · regulärer Slot " + str(facts.get("slot")) if facts.get("slot") else " · manueller Test")),
+            ("SONG", f"{metadata.get('song_label') or metadata.get('title')} · Songstelle {excerpt} "
+                     f"ab {facts.get('excerpt_start', '–')} s"),
+            ("LÄNGE", f"{facts.get('length_s', '–')} s · {len(used)} Clips · {comp.get('shots', '–')} Einstellungen"),
+            ("IDEE", f"{d.get('identity') or '–'}: Einstieg {dram.get('opening', '–')}, Höhepunkt "
+                     f"{dram.get('payoff', '–')}, Ende {dram.get('ending', '–')}"),
+            ("BILDWELT", " · ".join(x for x in (str(d.get("bildwelt") or ""), str(d.get("dominant_colour") or ""),
+                                                str(d.get("colour_hex") or "")) if x) or "–"),
+            ("REGELN", rule_line + (" · außerhalb: " + ", ".join(off) if off else " · alle gemessenen Regeln ✓"))]
+    if checks:
+        bad = [c["item"] for c in checks if c.get("ok") is not True]
+        rows.append(("PRÜFLISTE", f"{len(checks) - len(bad)}/{len(checks)} ✓" + (" · offen: " + ", ".join(bad) if bad else "")))
+    return rows
 
 
 def lineup(metadata: dict) -> str:
@@ -536,8 +592,7 @@ def send_review_email(issue_url: str, metadata: dict, original_path: Path | None
     msg['X-CarleCool-SHA256'] = metadata['sha256']
     label = variant_label(metadata)
     line = lineup(metadata)
-    msg['Subject'] = (f"CarleCool | {line + ' | ' if line else ''}Video zur Freigabe: "
-                      f"{metadata.get('song_label') or metadata['title']}")
+    msg['Subject'] = mail_subject(metadata)
     direct_links = {}
     if issue_url:
         from .approval_links import approval_links
@@ -652,8 +707,14 @@ def main():
     args = parser.parse_args()
     path = Path(args.metadata)
     journal_dates = os.getenv("CARLECOOL_PRODUCTION_DATE", "").split()
+    batch_doc = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    if batch_doc.get("hook_variants") and not journal_dates:
+        # manual hook experiment (V2): separate test mails, never a regular slot, no journal
+        for variant in [path, *(Path(item) for item in batch_doc["hook_variants"])]:
+            deliver(variant, batch=True)
+        return
     if journal_dates:
-        batch = json.loads(path.read_text(encoding="utf-8"))
+        batch = batch_doc
         if "hook_variants" in batch:
             from . import production_journal as journal
 
@@ -673,7 +734,8 @@ def main():
 
 def deliver(path: Path, *, dry_run_email=False, journal_date=None, batch=False):
     b_path = path.parent / 'variant_b' / 'reel_metadata.json'
-    only_b = not batch and deliver_mode() == 'b' and b_path.is_file()
+    regular = bool(journal_date) or os.getenv('CARLECOOL_REGULAR') == '1'
+    only_b = not batch and not regular and deliver_mode() == 'b' and b_path.is_file()
     if only_b:
         path = b_path
         print('Delivering variant B only (with trend)')
@@ -696,10 +758,36 @@ def deliver(path: Path, *, dry_run_email=False, journal_date=None, batch=False):
     if journal_date and journal.check(journal_date):
         print("Daily delivery already confirmed; no duplicate email")
         return
+    # Creative Director System V2: pre-delivery checklist, before any issue or mail exists
+    from . import delivery_check
+    record = journal.read(journal_date)[0] if journal_date and not batch else None
+    checks = delivery_check.checklist(metadata, slot=journal_date if not batch else None,
+                                      run_id=run_id, journal_record=record)
+    for line in delivery_check.mail_lines(checks):
+        print("Delivery check:", line)
+    broken = delivery_check.hard_failures(checks)
+    if broken:
+        raise RuntimeError("Pre-delivery checklist failed (no mail sent): " + "; ".join(broken))
+    metadata = dict(metadata, delivery_check=checks)
     issue = create_review(metadata, run_id=run_id,
                           token=os.environ['GH_TOKEN'], repo=os.environ['GITHUB_REPOSITORY'],
                           mail_message_id=message_id)
-    if journal_date and not journal.begin(journal_date, run_id, message_id, metadata["sha256"]):
+
+    def close_issue():
+        try:
+            github_request('PATCH', f"issues/{issue['number']}",
+                           json_body={'state': 'closed'}, token=os.environ['GH_TOKEN'],
+                           repo=os.environ['GITHUB_REPOSITORY'])
+        except Exception as cleanup_error:
+            print('Warning: review issue cleanup failed:', type(cleanup_error).__name__)
+    try:
+        started = not journal_date or journal.begin(journal_date, run_id, message_id, metadata["sha256"])
+    except Exception:
+        close_issue()  # no orphaned approval issue when the journal cannot be written
+        raise
+    if not started:
+        close_issue()
+        print("Slot delivered meanwhile by another run; approval issue closed, no duplicate email")
         return
     try:
         if not send_review_email(issue['html_url'], metadata, original,
@@ -710,18 +798,15 @@ def deliver(path: Path, *, dry_run_email=False, journal_date=None, batch=False):
         if journal_date:
             raise
         # Fail closed; don't leave an unservable approval issue if delivery fails.
-        try:
-            github_request('PATCH', f"issues/{issue['number']}",
-                           json_body={'state': 'closed'}, token=os.environ['GH_TOKEN'],
-                           repo=os.environ['GITHUB_REPOSITORY'])
-        except Exception as cleanup_error:
-            print('Warning: review issue cleanup failed:', type(cleanup_error).__name__)
+        close_issue()
         raise
     if journal_date:
         journal.complete(journal_date, run_id)
     _remember_sent_preview(metadata, run_id, 'daily')
     print('Private review email delivered; approval issue:', issue['html_url'])
-    if not batch and not only_b:
+    regular = bool(journal_date) or os.getenv('CARLECOOL_REGULAR') == '1'
+    if not batch and not only_b and not regular:
+        # V2: a regular production is exactly one video; variant B only for manual tests
         deliver_variant_b(b_path, run_id, pair_issue=issue.get('number'))
 
 

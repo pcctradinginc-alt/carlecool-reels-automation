@@ -29,7 +29,12 @@ def is_rejection(row: dict) -> bool:
 REASONS = {"sync": "picture_and_sound", "footage": "footage_or_theme", "coherence": "coherence",
            "theme": "off_theme", "opening": "opening", "emotion": "emotion", "reference": "reference",
            "repetition": "repetition", "fast": "too_fast", "slow": "too_slow",
-           "songpart": "song_part"}  # audit, 13 Dec: the song part did not fit
+           "songpart": "song_part",  # audit, 13 Dec: the song part did not fit
+           # Creative Director System V2 (owner brief, 13 Dec 2026): reasons about the director
+           "dsong": "director_song", "dtheme": "director_theme", "lowemotion": "too_little_emotion",
+           "lowdynamics": "too_little_dynamics", "artificial": "too_artificial", "effects": "too_many_effects",
+           "variety": "too_little_variety", "nostory": "no_story", "imagery": "wrong_imagery",
+           "colour": "wrong_colour", "ending": "weak_ending", "climax": "missing_climax"}
 SCENES = re.compile(r"^scenes=([0-9]{1,2}(?:,[0-9]{1,2}){0,9})$")
 
 
@@ -63,20 +68,60 @@ def reason_set(row: dict) -> set[str]:
     return set(row.get("reasons") or [row.get("reason")]) - {None}
 
 
-def feedback(theme: str | None) -> dict:
-    """Bounded adjustments for this world only. A review counts once per signal."""
-    if not theme:
-        return {}
-    rows = [r for r in load().get("verdicts", []) if r.get("theme") == theme][-8:]
-    signals = [reason_set(r) for r in rows]
+def feedback(theme: str | None, director: str | None = None, rows: list[dict] | None = None) -> dict:
+    """Bounded adjustments. A review counts once per signal, at most 3 per signal.
+
+    V1 (no director): the last 8 verdicts of this world / theme.
+    Creative Director System V2: the last 8 verdicts of THIS director only (another
+    director's rejections never change it); theme-bound reasons (off theme, imagery) count
+    only from the same theme. Each reason acts on its own lever:
+      coherence / off_theme / wrong_imagery → coherence + reference weight of the storyboard
+      footage → clip quality weight · opening / weak_opening → opening weight
+      emotion / too_little_emotion / missing_climax → payoff (moment) weight
+      repetition / too_little_variety → fresh clips weight · no_story → arc weight
+      weak_ending → ending weight · sync → cuts closer to the beats
+      too_fast / too_slow / too_little_dynamics → cut density
+      too_many_effects / too_artificial → fewer special transitions (effects_cut)
+      wrong_colour / too_artificial → weaker colour tint (tint_factor)
+    director_song / director_theme act on the song / theme choice (avoided_for)."""
+    rows = load().get("verdicts", []) if rows is None else rows
+    if director:
+        mine = [r for r in rows if r.get("director") == director][-8:]
+        signals = [reason_set(r) if r.get("theme") == theme else reason_set(r) - THEME_BOUND for r in mine]
+    else:
+        if not theme:
+            return {}
+        signals = [reason_set(r) for r in [r for r in rows if r.get("theme") == theme][-8:]]
+
     def count(*keys):
         return min(3, sum(bool(s.intersection(keys)) for s in signals))
-    weights = {"coherence": count("coherence", "off_theme"), "quality": count("footage_or_theme"),
-               "opening": count("opening"), "moment": count("emotion"), "fresh": count("repetition"),
-               "reference": count("reference", "off_theme")}
-    return {"boost": {k: 1 + .12 * v for k, v in weights.items() if v},
-            "sync": count("picture_and_sound"),
-            "pace_factor": 1 + .07 * (count("too_fast") - count("too_slow"))}
+    weights = {"coherence": count("coherence", "off_theme", "wrong_imagery"), "quality": count("footage_or_theme"),
+               "opening": count("opening", "weak_opening"),
+               "moment": count("emotion", "too_little_emotion", "missing_climax", "no_story"),
+               "fresh": count("repetition", "too_little_variety"), "variety": count("too_little_variety"),
+               "reference": count("reference", "off_theme", "wrong_imagery")}
+    out = {"boost": {k: 1 + .12 * v for k, v in weights.items() if v},
+           "sync": count("picture_and_sound"),
+           "pace_factor": 1 + .07 * (count("too_fast") - count("too_slow") - count("too_little_dynamics"))}
+    if director:
+        out.update(effects_cut=count("too_many_effects", "too_artificial"),
+                   tint_factor=round(1 - .2 * count("wrong_colour", "too_artificial"), 2),
+                   story=count("no_story"), weak_ending=count("weak_ending"),
+                   signals=len(signals))
+    return out
+
+
+THEME_BOUND = {"off_theme", "wrong_imagery", "footage_or_theme"}
+
+
+def avoided_for(director: str, kind: str, rows: list[dict] | None = None, last: int = 20) -> set[str]:
+    """Songs ("song") or themes ("theme") the owner rejected as not fitting THIS director
+    ("Song passt nicht zum Regisseur" / "Thema passt nicht zum Regisseur")."""
+    rows = load().get("verdicts", []) if rows is None else rows
+    reason = {"song": "director_song", "theme": "director_theme"}[kind]
+    field = {"song": "track_id", "theme": "theme"}[kind]
+    mine = [r for r in rows if r.get("director") == director][-last:]
+    return {str(r[field]) for r in mine if r.get(field) and reason in reason_set(r)}
 
 
 def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
@@ -204,6 +249,9 @@ def main(argv: list[str]) -> int:
         row["variant"] = facts["trend_variant"]
     if facts.get("theme"):
         row["theme"] = facts["theme"]
+    if facts.get("director"):  # V2: feedback per director and director version
+        row.update(director=facts["director"], director_version=facts.get("director_version"),
+                   slot=facts.get("slot"), production=facts.get("production"))
     if reasons or scenes:  # audit, 13 Dec: which song part and which scenes the verdict is about
         sources = payload.get("footage_sources") or []
         row.update(track_id=str(payload.get("track_id") or ""), excerpt=facts.get("excerpt"))

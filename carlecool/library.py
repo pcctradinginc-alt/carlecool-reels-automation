@@ -115,6 +115,17 @@ def add(data: dict, video, path: Path, dna: dict, *, director: str | None, theme
     return True
 
 
+def record_usage(data: dict, clip_id: str, row: dict) -> bool:
+    """V2: what the final edit did with a catalogued clip (director, theme, screen time,
+    position, opening / payoff, later owner verdict)."""
+    entry = (data.get("clips") or {}).get(str(clip_id))
+    if entry is None:
+        return False
+    usage = [u for u in entry.get("usage") or [] if u.get("run") != row.get("run")]
+    entry["usage"] = (usage + [row])[-30:]
+    return True
+
+
 def to_video(entry: dict):
     from .video import Video
     path = file_for(entry["id"])
@@ -131,9 +142,39 @@ def to_video(entry: dict):
 SAME_THEME_ONLY = False
 
 
+def v2_fit(entry: dict, director: str, theme: str | None, plan: dict | None, rule: dict | None,
+           uses: int | None = None) -> dict:
+    """Creative Director System V2: suitability of one catalogued clip for a director and theme,
+    computed from the stored Shot DNA and title (no new download) and kept in the entry under
+    director_fit[director] — one clip can serve several directors."""
+    from . import director_scoring, theme_gate
+    from .video import Video
+    title, query = str(entry.get("title") or ""), str(entry.get("query") or "")
+    reason = theme_gate.topic_reason(title, query, rule) if rule else None
+    video = Video(str(entry.get("id") or ""), str(entry.get("source") or "coverr"), title=title)
+    feats = director_scoring.features(video, entry.get("dna") or {}, plan or {"director": director},
+                                      topic_strength=theme_gate.topic_strength(title, query, rule) if rule else None,
+                                      uses=uses if uses is not None else len(entry.get("runs") or []))
+    from . import direction
+    result = director_scoring.score(direction.profile(director).get("scoring") or {}, feats)
+    fit = {"score": result["score"], "coverage": result["coverage"], "parts": result["parts"],
+           "version": direction.version(director), "at": _now()}
+    themes_ok = dict(((entry.get("director_fit") or {}).get(director) or {}).get("themes") or {})
+    if theme:
+        themes_ok[theme] = reason is None
+        fit["themes"] = themes_ok
+        if reason:
+            fit.setdefault("rejected", {})[theme] = reason
+    entry.setdefault("director_fit", {})[director] = fit
+    return fit
+
+
 def candidates(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
-               limit: int, diagnostics: dict | None = None) -> list:
-    """Best library clips for this Reel (file present, not excluded, not blocked / discarded)."""
+               limit: int, diagnostics: dict | None = None, plan: dict | None = None) -> list:
+    """Best library clips for this Reel (file present, not excluded, not blocked / discarded).
+
+    V2 directors read the WHOLE library (old LANA / NIGHT shelves included): a clip qualifies
+    by the binding theme membership of its title / query, and is ranked by its director fit."""
     from collections import Counter
     counts = Counter(total=len(data.get("clips") or {}))
     def finish(result):
@@ -153,11 +194,18 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     pool = []
     entries = data.get("clips") or {}
     creators = Counter(e.get("creator_name") for e in entries.values() if e.get("creator_name"))
+    from . import direction, theme_gate
+    v2 = direction.is_v2(director)
+    rule = theme_gate.topic_rule(director, theme) if v2 else None
     for cid, e in entries.items():
-        if e.get("director") != shelf(director):
+        if v2:
+            if rule and theme_gate.topic_reason(str(e.get("title") or ""), str(e.get("query") or ""), rule):
+                counts["off_theme"] += 1
+                continue
+        elif e.get("director") != shelf(director):
             counts["other_director"] += 1
             continue
-        if SAME_THEME_ONLY and theme and e.get("theme") != theme:
+        if SAME_THEME_ONLY and theme and not v2 and e.get("theme") != theme:
             counts["other_theme"] += 1
             continue
         if cid in exclude:
@@ -182,8 +230,18 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
             counts["flag_mismatch"] += 1
             continue
         dna = e.get("dna") or {}
-        score = float(dna.get("ref_score") or 0) + 0.5 * float(dna.get("quality") or 0)
-        score += 0.05 if theme and e.get("theme") == theme else 0.0
+        if v2:
+            fit = v2_fit(dict(e, id=cid), director, theme, plan, rule)
+            e.setdefault("director_fit", {})[director] = fit  # persisted with the catalogue
+            floor = (plan or {}).get("quality_floor") or {}
+            parts = fit.get("parts") or {}
+            if any(parts.get(k) is not None and parts[k] < float(v) for k, v in floor.items()):
+                counts["below_director_floor"] += 1
+                continue
+            score = float(fit["score"] if fit["score"] is not None else 0.5)
+        else:
+            score = float(dna.get("ref_score") or 0) + 0.5 * float(dna.get("quality") or 0)
+            score += 0.05 if theme and e.get("theme") == theme else 0.0
         score += COMMONS_BONUS if e.get("source") == "wikimedia" else 0.0  # owner, 11 Dec: use Commons
         score += decisions.adjustment(video, clip_scores, motif_scores)
         score -= replaced.trait_penalty(dna, floors)  # owner, 10 Dec: weaknesses of replaced clips
@@ -207,26 +265,28 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
 
 def candidates_fresh_first(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
                            locked: set[str], used_at: dict[str, str], limit: int,
-                           diagnostics: dict | None = None, prefer: set[str] = frozenset()) -> list:
+                           diagnostics: dict | None = None, prefer: set[str] = frozenset(),
+                           plan: dict | None = None) -> list:
     """Owner, 6 Dec (too many repeats): library clips from the locked days only fill up
     what unlocked clips cannot, and then the clip used longest ago comes first.
     `prefer`: clips the owner kept in a "replace" revision come first (lock does not apply)."""
     from .history import oldest_first
     if prefer:
         pool = candidates(data, director=director, theme=theme, exclude=set(exclude) - set(prefer),
-                          limit=max(limit * 4, 40))
+                          limit=max(limit * 4, 40), plan=plan)
         kept = [v for v in pool if v.id in prefer][:limit]
         print(f"Library: {len(kept)} of {len(prefer)} kept clips of the previous version available")
         rest = candidates_fresh_first(data, director=director, theme=theme,
                                       exclude=set(exclude) | {v.id for v in kept}, locked=locked,
-                                      used_at=used_at, limit=limit - len(kept), diagnostics=diagnostics)
+                                      used_at=used_at, limit=limit - len(kept), diagnostics=diagnostics,
+                                      plan=plan)
         return kept + rest
     fresh = candidates(data, director=director, theme=theme, exclude=set(exclude) | set(locked),
-                       limit=limit, diagnostics=diagnostics)
+                       limit=limit, diagnostics=diagnostics, plan=plan)
     if len(fresh) >= limit or not locked:
         return fresh
     reserve = candidates(data, director=director, theme=theme,
-                         exclude=set(exclude) | {v.id for v in fresh}, limit=max(limit * 4, 20))
+                         exclude=set(exclude) | {v.id for v in fresh}, limit=max(limit * 4, 20), plan=plan)
     picked = oldest_first(reserve, used_at)[:limit - len(fresh)]
     if diagnostics is not None:  # audit, 13 Dec: "3 eligible, 4 used" = 3 unlocked + 1 locked reserve
         diagnostics["reserve_locked"] = len(picked)
@@ -241,12 +301,18 @@ READY = {"usable": 12, "origins": 6, "motifs": 4}
 
 def theme_stock(data: dict, director: str | None, theme: str | None) -> dict:
     """What a theme really has: catalogued, file in the cache, passing the block / licence
-    filters ("usable"), from how many original videos and search motifs."""
+    filters ("usable"), from how many original videos and search motifs.
+    V2 directors: every catalogued clip whose title / query belongs to the theme counts."""
     from .stylegate import blocked_words
+    from . import direction, theme_gate
+    rule = theme_gate.topic_rule(director, theme) if direction.is_v2(director) else None
     out = {"catalogued": 0, "missing_cache": 0, "blocked": 0, "licence_unknown": 0, "usable": 0}
     origins, motifs = set(), set()
     for cid, e in (data.get("clips") or {}).items():
-        if e.get("director") != shelf(director) or e.get("theme") != theme:
+        if rule is not None:
+            if theme_gate.topic_reason(str(e.get("title") or ""), str(e.get("query") or ""), rule):
+                continue
+        elif e.get("director") != shelf(director) or e.get("theme") != theme:
             continue
         out["catalogued"] += 1
         if not file_for(cid).is_file():
@@ -451,7 +517,18 @@ def merge(remote: dict, local: dict) -> dict:
         old = clips.get(cid) or {}
         runs = list(dict.fromkeys((old.get("runs") or []) + (e.get("runs") or [])))[-20:]
         latest = e if str(e.get("last_used") or "") >= str(old.get("last_used") or "") else old
-        clips[cid] = {**old, **e, **latest, "runs": runs}
+        merged = {**old, **e, **latest, "runs": runs}
+        # V2: director suitability and usage rows of both sides survive (newest per key)
+        fits = dict(old.get("director_fit") or {})
+        for name, fit in (e.get("director_fit") or {}).items():
+            if str(fit.get("at") or "") >= str((fits.get(name) or {}).get("at") or ""):
+                fits[name] = fit
+        if fits:
+            merged["director_fit"] = fits
+        usage = {str(u.get("run")): u for u in (old.get("usage") or []) + (e.get("usage") or [])}
+        if usage:
+            merged["usage"] = list(usage.values())[-30:]
+        clips[cid] = merged
     return {"version": 1, "clips": clips}
 
 

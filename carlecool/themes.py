@@ -350,6 +350,10 @@ def words(style, variant, theme, run_key: str, lanes: int, theme_only: bool = Fa
     pool = _rotation.order(rot_key, pool)
     cars = ("g-class", "ford bronco", "jeep wrangler", "land rover", "classic car")  # owner, 30 Nov
     car = cars[int.from_bytes(hashlib.sha256(f"{run_key}|themecar".encode()).digest()[:1], "big") % len(cars)]
+    if (_directors.get(key_for(style, variant)) or {}).get("v2"):
+        # Creative Director System V2: the theme's own words only (rotation-ordered), no
+        # owner master list, no generic sport terms, no car / flag lanes
+        return pool[:lanes]
     if theme_only:
         # owner, 6 Dec: theme + emotion + B-roll + experiment lanes. Not for themes with a strict
         # scene (scene_reject, e.g. 90s minimalism): run 47640394322 searched "running on beach"

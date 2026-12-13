@@ -62,7 +62,8 @@ def test_zoom_filter_starts_at_full_frame():
 
 
 def test_six_journal_slots_per_day(monkeypatch):
-    assert journal.slots("2026-11-27") == ["2026-11-27"] + [f"2026-11-27-{n}" for n in range(2, 7)]
+    # Creative Director System V2 (13 Dec): exactly three regular productions per day
+    assert journal.slots("2026-11-27") == ["2026-11-27", "2026-11-27-2", "2026-11-27-3"]
     assert journal.path_for("2026-11-27-2") == "data/production/2026-11-27-2.json"
     for bad in ("2026-11-27-1", "2026-11-27x2", "2026-11-27-22", "2026-13-01"):
         with pytest.raises(ValueError):

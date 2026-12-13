@@ -19,6 +19,19 @@ Each file here is one Creative Director: everything that makes its Reels.
 | `fx` | Reach effects: opening push, camera drift, flash cuts |
 | `hook_lines` | Fallback text lines |
 
+## Creative Director System V2 (13 Dec 2026)
+
+Active: `dexter_navy`, `woodkid`, `anthony_mandler`, `the_blaze` (`lana` / `night` retired, kept
+for history). Their files add a `v2` block: identity, references, emotions, palette policy,
+`bildwelten` (palette hex, base colour, grade, B/W range, search extras), `cut` (avg / min /
+max shot, slow-motion, B/W, archive, people and emotion shares, sync grid), `transitions`
+(allowed kinds, specials per 20 s), `dramaturgy` (opening / payoff / ending), `music`,
+`scoring` (8 weights, sum 100) and optional `quality_floor`. Every V2 theme has `topics`,
+`require` and `exclusive` for the binding theme rule (`data/topic-vocabulary.json`).
+`python -c "from carlecool import direction; print(direction.validate('woodkid'))"` checks a
+file; the daily run refuses an invalid profile. Rotation and slots: `carlecool/rotation.py`.
+Full documentation: `docs/creative-director-v2.md`.
+
 **New director:** copy `lana.json`, change `name` and the fields, commit. Start a test run with
 style = the new name. Add it to the rotation with `"active": true` or the variable `CARLECOOL_DIRECTORS`.
 

@@ -34,7 +34,8 @@ def main():
             'version': 1, 'previews': []
         }))
         (root / 'assets/stock/manifest.json').write_text(json.dumps({'clips': [{
-            'id': 'synthetic', 'file': 'synthetic.mp4', 'title': 'synthetic only',
+            # Creative Director System V2: the binding theme rule admits only on-topic titles
+            'id': 'synthetic', 'file': 'synthetic.mp4', 'title': 'Race car on the track (synthetic only)',
             'license_confirmed': True, 'commercial_social_allowed': True
         }]}))
         env = os.environ.copy()
@@ -45,6 +46,7 @@ def main():
                     'CARLECOOL_MIN_QUALITY': 'off',  # one synthetic clip on purpose
                     'CARLECOOL_TEXT_HOOK': 'always',  # render path of the text hook (25 Nov)
                     'REEL_SECONDS': '15', 'REEL_WIDTH': '270', 'REEL_HEIGHT': '480',
+                    'CARLECOOL_STYLE': 'dexter_navy', 'CARLECOOL_THEME': 'motorsport',
                     'COVERR_API_KEY': '', 'SOUNDCLOUD_CLIENT_ID': '',
                     'SOUNDCLOUD_CLIENT_SECRET': '', 'PUBLISH_ENABLED': 'false',
                     'PYTHONPATH': str(Path(__file__).resolve().parents[1])})

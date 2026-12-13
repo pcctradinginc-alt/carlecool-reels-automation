@@ -61,6 +61,7 @@ def test_modules_follow_the_director_files():
 
 
 def test_rotation_and_choice_by_director_name(monkeypatch):
+    monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana,night")  # V1 mechanism, kept for manual tests
     assert style.rotate_style([], "x") in ("lana", "night")
     night = style.analyze(None, override="night")
     assert night["director"] == "night" and night["style"] == "lana" and night["variant"] == "night"
@@ -71,7 +72,10 @@ def test_rotation_and_choice_by_director_name(monkeypatch):
 
 def test_a_new_director_is_just_a_new_file(tmp_path):
     for f in Path("directors").glob("*.json"):
-        shutil.copy(f, tmp_path / f.name)
+        if f.stem in ("lana", "night"):  # the V1 file mechanism, on the retired V1 directors
+            doc = json.loads(f.read_text(encoding="utf-8"))
+            doc["active"] = True
+            (tmp_path / f.name).write_text(json.dumps(doc), encoding="utf-8")
     doc = json.loads((tmp_path / "lana.json").read_text(encoding="utf-8"))
     doc.update(name="gilded", label="Gilded Rebels", order=3,
                themes={"yacht": dict(doc["themes"]["dynasty"], label="Yacht & Riviera",
