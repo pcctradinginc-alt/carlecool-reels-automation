@@ -21,7 +21,7 @@ def test_every_section_maps_to_an_existing_theme():
 def test_owner_rules_drop_forbidden_terms():
     for term, why in (("couple holding hands", "couple"), ("children running", "child"),
                       ("cigarette smoke", "smoking"), ("tuxedo", "women"), ("jfk sailing", "person"),
-                      ("tokyo alley", "world"), ("ferrari testarossa", "ferrari"), ("vintage coca cola sign", "brand")):
+                      ("tokyo alley", "world"), ("ferrari testarossa", "ferrari")):
         assert search_terms.rejected(term), term
     assert search_terms.rejected("navy homecoming", "warm") is None
     assert search_terms.rejected("navy homecoming", "club")

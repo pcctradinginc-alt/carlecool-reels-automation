@@ -40,7 +40,7 @@ RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("no nudity", ("swimsuit", "bikini", "sunbathing", "unmade bed")),
     ("women only", ("tuxedo", "bellhop", "attendant", "conductor", "harbor master", "pilot",
                     "lonely man", "grandfather", "father", "necktie", "sound engineer", "drummer")),
-    ("no brands / logos", ("coca cola", "pan am", "twa", "greyhound")),
+    # owner, 13 Dec: "Lasse Markennamen zu" — brand names allowed in search terms again
     ("outside the world (owner block list)", ("tokyo", "shibuya", "shinjuku", "japanese", "izakaya",
                                               "hong kong", "kowloon", "victoria harbour")),
     ("no political scenes", ("inauguration", "motorcade", "speech", "press conference", "campaign",

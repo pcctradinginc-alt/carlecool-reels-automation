@@ -37,7 +37,7 @@ BLOCK_WORDS = (
     "easter", "valentine",
     # brand products / ad looks (Reel #39: Coca-Cola). Champagne is back (owner's guide,
     # 27 Nov: Old-Hollywood glamour) — brand logos stay out.
-    "coca cola", "coca-cola", "coke", "pepsi", "starbucks", "mcdonald", "red bull",
+    # owner, 13 Dec: "Lasse Markennamen zu" — brand names in titles no longer block a clip
     # work / everyday scenes outside the brief (Reel #39: construction workers, video call)
     "construction", "workers", "welding", "welder", "factory", "video call", "video calling", "zoom call", "warehouse",
     # studio fashion shoots (Reel #41 opened on "Chic Studio Fashion Portrait with Unique Backdrop")
@@ -61,7 +61,6 @@ BLOCK_WORDS = (
     # "Magical Picnic with Floating Tennis Balls") is not timeless-classic
     "whimsical", "magical", "floating", "fantasy", "surreal", "dreamlike", "pastel paradise",
     # Reel #48: modern car brands, London instead of America, chores / tired drivers
-    "bmw", "mercedes", "audi", "volkswagen", "toyota", "honda", "hyundai", "kia",
     "london", "piccadilly", "big ben", "picking up trash", "trash", "garbage", "litter",
     "yawning", "tired driver",
     # Reel #54: modern landmark architecture is not timeless-classic

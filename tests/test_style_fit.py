@@ -132,7 +132,7 @@ def test_analog_gear_belongs_to_both_worlds():
 
 def test_reel_39_offbrief_clips_are_blocked_and_people_are_not_judged():
     v = lambda t, q="": Video("x", "coverr", title=t, query=q)
-    for title in ("Pouring a glass of Coca-Cola", "Video calling near the Christmas tree",
+    for title in ("Video calling near the Christmas tree",
                   "Women with Christmas gift bags", "Construction workers in the city",
                   "Man pours glasses of champagne"):
         assert stylegate.blocked_words(v(title)), title
@@ -344,7 +344,7 @@ def test_homogeneous_look_parts():
 
 def test_reel_48_offbrief_titles_are_blocked():
     from carlecool.video import Video
-    for title in ("A cinematic shot of a BMW M5 driving on a wet neon-lit street", "Piccadilly Circus",
+    for title in ("Piccadilly Circus",
                   "A guy picking up trash at the beach ", "Man yawning whilst driving"):
         assert stylegate.blocked_words(Video("x", "coverr", title=title)), title
     for title in ("Range rover on the road", "Blurred car lights ", "Moving car on an empty road"):
