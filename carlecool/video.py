@@ -51,7 +51,7 @@ def _check_host(url: str) -> None:
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError("Video download must use a safe HTTPS URL")
     host = parsed.hostname.lower()
-    permitted = os.getenv("VIDEO_ALLOWED_HOSTS", "coverr.co,*.coverr.co,*.cloudfront.net,videos.pexels.com,images.pexels.com,cdn.pixabay.com").split(",")
+    permitted = os.getenv("VIDEO_ALLOWED_HOSTS", "coverr.co,*.coverr.co,*.cloudfront.net,cdn.pixabay.com").split(",")
     permitted = [h.lower().strip() for h in permitted if h.strip()]
     if not any(host == h or (h.startswith("*.") and host.endswith(h[1:])) for h in permitted):
         raise ValueError(f"Video URL host is not approved: {host}. Check domain, then extend VIDEO_ALLOWED_HOSTS.")
@@ -238,7 +238,7 @@ def core_query(editorial_phrase: str) -> str | None:
 def provider_query(term: str, provider: str) -> str:
     """Owner, 10 Dec: provider-aware sports queries. Coverr (title words) and Pixabay (tags)
     find little for aesthetic words ("boxing cinematic": 1 hit), so they search the motif;
-    the look is judged afterwards (reference images, grade). Pexels searches the full phrase."""
+    the look is judged afterwards (reference images, grade)."""
     try:
         from . import themes
         if term not in themes.BARE_SPORTS:
@@ -256,7 +256,7 @@ def query_ladder(editorial_phrase: str, *, broad: bool = True) -> list[str]:
     """Specific → core → broad, without duplicates.
     The broad Coverr category is only added when the phrase really names that category
     (6 Dec: "riva" fell back to "nature" and brought forest clips into a Riviera Reel), and
-    never for the big catalogues (Pixabay, Pexels: `broad=False`)."""
+    never for the big catalogue (Pixabay: `broad=False`)."""
     ladder = []
     category = _coverr_search_phrase(editorial_phrase, default="") if broad else ""
     for query in (editorial_phrase, core_query(editorial_phrase), short_query(editorial_phrase), category):
@@ -347,6 +347,9 @@ def _coverr_request(session, key: str, query: str, page_size: int):
     return hits
 
 
+COVERR_MAX_WORDS = 3
+
+
 def search_coverr(key: str, mood: str, recent: set[str], session=None, wanted=8, *,
                   keywords=None, page_size: int = 40, per_lane_minimum: int = 4,
                   max_lanes: int = 3, exact: dict[str, tuple[str, ...]] | None = None) -> list[Video]:
@@ -372,6 +375,10 @@ def search_coverr(key: str, mood: str, recent: set[str], session=None, wanted=8,
         motif = provider_query(editorial, "coverr")
         if motif != editorial:  # aesthetic modifiers find nothing in Coverr titles
             ladder = list(dict.fromkeys([motif] + [q for q in ladder if q != editorial]))
+        if not (exact and editorial in exact):
+            # owner analysis, 13 Dec: 30 of 32 Coverr requests with 4+ words found nothing —
+            # Coverr matches short title words, so long phrases are skipped (budget ~50/hour)
+            ladder = [q for q in ladder if len(q.split()) <= COVERR_MAX_WORDS] or ladder[-1:]
         for attempt, query in enumerate(ladder):
             # Stop descending once this lane has enough on-style material.
             if attempt and (sum(1 for v in lane if v.vertical) >= per_lane_minimum
@@ -462,18 +469,10 @@ def fallback_videos(recent: set[str], *, homecoming: bool = False) -> list[Video
 
 def gather_videos(key: str, mood: str, recent: set[str], wanted=8, *, keywords=None,
                   max_lanes: int = 3, exact: dict[str, tuple[str, ...]] | None = None) -> list[Video]:
-    """Pexels portrait clips first (when enabled and configured), then Coverr, then owned stock."""
-    from . import pexels
+    """Pixabay and Coverr (owner, 13 Dec: Pexels removed — no new API keys), then owned stock."""
     phrases = list(keywords if keywords is not None else select_keywords(mood))
     selected: list[Video] = []
     lists: dict[str, list[Video]] = {}
-    if pexels.configured():
-        try:
-            selected = []
-            lists["pexels"] = pexels.search_pexels(os.getenv("PEXELS_API_KEY", "").strip(), phrases, recent,
-                                             wanted=wanted)
-        except (requests.RequestException, RuntimeError, ValueError) as exc:
-            print(f"Pexels unavailable; continuing with Coverr: {type(exc).__name__}")
     from . import pixabay
     if pixabay.configured():  # owner, 6 Dec: second free stock catalogue next to Coverr
         try:
@@ -487,7 +486,7 @@ def gather_videos(key: str, mood: str, recent: set[str], wanted=8, *, keywords=N
                                             max_lanes=max_lanes, exact=exact)
     except (requests.RequestException, RuntimeError, ValueError) as exc:
         print(f"Coverr unavailable; using licensed local fallback: {type(exc).__name__}")
-    # Owner, 11 Dec: no fixed provider order (Pexels → Pixabay → Coverr used to fill the
+    # Owner, 11 Dec: no fixed provider order (Pixabay → Coverr used to fill the
     # slots before Coverr was reached) — interleave, weighted by each source's measured yield.
     selected = interleave_sources(lists)
     # Keep fallback candidates even if providers return metadata but downloads fail.

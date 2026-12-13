@@ -224,8 +224,8 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
     Candidates without a thumbnail (e.g. owned fallback stock) keep a neutral score and
     stay after the scored stock clips.
     """
-    remote = [c for c in candidates if c.source in ("coverr", "pexels", "pixabay")]
-    others = [c for c in candidates if c.source not in ("coverr", "pexels", "pixabay")]
+    remote = [c for c in candidates if c.source in ("coverr", "pixabay")]
+    others = [c for c in candidates if c.source not in ("coverr", "pixabay")]
     # Style/content gate first (see stylegate.py): words, then the thumbnail itself.
     from . import stylegate
     from . import funnel as _funnel

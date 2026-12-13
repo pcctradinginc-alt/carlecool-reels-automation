@@ -57,10 +57,6 @@ def footage_credits(videos) -> str:
         who = names("coverr")
         parts.append("Footage by Coverr https://coverr.co"
                      + (" (" + ", ".join(f"Video by {n}" for n in who) + ")" if who else ""))
-    if any(v.source == "pexels" for v in videos):
-        who = names("pexels")
-        parts.append("Pexels https://www.pexels.com"
-                     + (" (" + ", ".join(f"Video by {n} on Pexels" for n in who) + ")" if who else ""))
     if any(v.source == "pixabay" for v in videos):
         who = names("pixabay")
         parts.append("Pixabay https://pixabay.com"
@@ -890,7 +886,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
         pairs = [(v, p) for v, p in pairs if str(getattr(v, "id", "")) not in banned]
         selected[:] = [v for v, _ in pairs]
         paths[:] = [p for _, p in pairs]
-    search_rotation.note_selected(selected)  # adaptive search: which terms brought Reel clips
+    # owner analysis, 13 Dec: a term is credited only for clips the final edit really uses
+    # (below, after rendering) — the preselection here used to count as success
     search_rotation.save()
     print(f"Footage: {portrait_count} portrait + {len(paths) - portrait_count - len(archival)} landscape fill-in"
           f" + {len(archival)} archival clips")
@@ -954,7 +951,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                 print("OpenCLIP semantic cover/frame matching applied")
     # Strongest clip first: any regular stock clip may open (not archive films, AI or the
     # signature accents added below).
-    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pexels", "pixabay", "owned")}
+    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay", "owned")}
     if scene.get("prelinger_titles"):
         opening_pool.update(i for i, video in enumerate(selected) if video.source == "prelinger")
     opening_fit = {i: style_fit[v.id] for i, v in enumerate(selected) if v.id in style_fit}
@@ -965,10 +962,10 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     signature_slots: dict[str, int] = {}
     signature_info: dict[str, dict] = {}
     from . import signature
-    from . import pexels, pixabay
+    from . import pixabay
     # owner, 13 Dec ("nur mit Motorsport"): a focus Reel shows the focus sport only — no
     # signature turntable / flag / car inserts from the director's world
-    if signature.enabled() and not themes.focus() and (config.coverr_key or pexels.configured() or pixabay.configured()):
+    if signature.enabled() and not themes.focus() and (config.coverr_key or pixabay.configured()):
         memory = recent_video_ids(previews, limit=signature.MEMORY_REELS)
         exclude = set(memory) | set(recent) | locked | {v.id for v in selected}
         # Friends/couples, flag, car and Americana belong to BOTH worlds (owner: also in Rubin); priority order, and the
@@ -991,10 +988,6 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                        else signature._rotate(tuple(queries), f"{edition}|{role}"))
             pool = (signature.search_slot(config.coverr_key, ordered, exclude=exclude, role=role)
                     if config.coverr_key and not coverr_blocked() else [])
-            if len(pool) < 4 and pexels.configured():
-                from .stylegate import blocked_words, flag_mismatch
-                alternatives = pexels.search_pexels(os.getenv("PEXELS_API_KEY", ""), ordered, exclude, wanted=8)
-                pool.extend(v for v in alternatives if not blocked_words(v) and not flag_mismatch(v))
             if len(pool) < 4 and pixabay.configured():  # owner, 6 Dec: Pixabay as well
                 from .stylegate import blocked_words, flag_mismatch
                 try:
@@ -1306,7 +1299,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
                            dna=shot_dna, variant_rank=rank, emotion=emotion, story=story_cfg, **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
                            exclude_sources=left_out, treatment=treatment_plan,
-                           soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pexels", "pixabay")})
+                           soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay")})
     from . import critic
     pair = None
     hook_variants = []
@@ -1361,6 +1354,8 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     from . import captions
     used_clips = [selected[i] for i in (details.get("used_sources") or range(len(selected))) if i < len(selected)] \
         if isinstance(details, dict) else selected
+    search_rotation.note_selected(used_clips)  # adaptive search: terms whose clips are in the Reel
+    search_rotation.save()
     caption_topics = [theme or "", themes.focus(), style_variant or "",
                       "dvids" if os.getenv("CARLECOOL_DVIDS_ONLY") else ""]
     caption_topics += [f"{v.title} {v.query or ''} {v.source}" for v in used_clips]

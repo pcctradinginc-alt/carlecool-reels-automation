@@ -164,7 +164,7 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
     # Bounded recovery of evicted stock IDs through original provider keywords.
     recover = [cid for cid, e in (data.get("clips") or {}).items()
                if cid in inventory["missing_ids"] and e.get("director") == director
-               and e.get("theme") == theme and e.get("source") in ("coverr", "pexels", "pixabay") and e.get("query")]
+               and e.get("theme") == theme and e.get("source") in ("coverr", "pixabay") and e.get("query")]
     recover.sort(key=lambda cid: str(data["clips"][cid].get("last_used") or ""), reverse=True)
     recover = recover[:2]
     known = catalogued - set(recover)
@@ -243,17 +243,6 @@ def _build(*, out_dir: Path, now: datetime | None) -> dict:
             if not found[m.lower()]:
                 note(m, "no hits")
 
-    from . import pexels
-    if pexels.configured() and clip is not None:
-        candidates = pexels.search_pexels(os.environ["PEXELS_API_KEY"].strip(), words[:2], set(known), wanted=12)
-        note_hits(candidates, words[:2])
-        ranked, _ = rank_candidates(candidates, None, out_dir / "px_thumbs", keep=8,
-                                    world=world, strict=True, ref_world=d.get("references"))
-        for v in ranked:
-            if added >= min(4, NEW_PER_RUN):
-                break
-            fetch_and_admit(v, "Pexels")
-    report["pexels_added"] = added
     # Pixabay (free API, key already in the workflow; owner plan 6 Dec: themes without stock,
     # e.g. the ranch, need more than Coverr's small catalogue). Phrase first, then its motif.
     from .pixabay import search_pixabay
