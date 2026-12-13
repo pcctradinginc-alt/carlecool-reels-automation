@@ -5286,6 +5286,26 @@
       "hook_line": "pov: the summer you never really left",
       "excerpt": "hook",
       "length_bucket": "short"
+    },
+    {
+      "at": "2026-12-13T17:13:03+00:00",
+      "kind": "daily",
+      "run_id": 49130893189,
+      "track_id": "2437525062",
+      "video_ids": [
+        "sport-f1-19-06",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1245942",
+        "sport-f1-19-03",
+        "sport-f1-19-01",
+        "sport-f1-19-07"
+      ],
+      "sha256": "c8be0d41179a43235bc42cd453b9ff80680a4bb4581b37a1f7208791c75d39a4",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "excerpt": "start",
+      "length_bucket": "long"
     }
   ]
 }
