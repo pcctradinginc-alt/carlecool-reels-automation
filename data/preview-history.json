@@ -5306,6 +5306,33 @@
       "hook_strategy": "emotion",
       "excerpt": "start",
       "length_bucket": "long"
+    },
+    {
+      "at": "2026-12-13T18:25:57+00:00",
+      "kind": "daily",
+      "run_id": 49139039067,
+      "track_id": "2437525041",
+      "video_ids": [
+        "pxb-20110",
+        "pxb-254196",
+        "sport-24-03",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_786782",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195925",
+        "pxb-20103",
+        "pt-5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e",
+        "pxb-20105",
+        "pxb-65653",
+        "ov-fd88b838-70c3-437b-a8a2-76c9ee848eab",
+        "pxb-8291",
+        "wm-80433dbc52ab"
+      ],
+      "sha256": "609ff56d98b602c392b88e76a6d3b72180b73d6d5e5f45035fcfe4556b5c6133",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "long"
     }
   ]
 }
