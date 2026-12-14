@@ -8746,21 +8746,389 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/Dg7bwqSTt_d/"
       }
+    },
+    {
+      "track_id": "2437525035",
+      "at": "2026-12-14T21:06:23.698119+00:00",
+      "video_ids": [
+        "pxb-7558",
+        "pxb-36607",
+        "pxb-141",
+        "pxb-339828",
+        "pxb-165496",
+        "pxb-338903",
+        "pxb-339822",
+        "wm-a36951c8ca5d",
+        "iYPyDjkeQV",
+        "RumYOD3gR2"
+      ],
+      "sha256": "882e8546fc87aa9bbe163e20f7ed0e5c8d152f721a33027b241df968c938a903",
+      "approval_issue": 388,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b205a562fc86e86e0b53b26",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 143.6,
+        "coherence": 0.339,
+        "critic": {
+          "aesthetic": [
+            "incoherent: scenes do not belong together"
+          ],
+          "re_edited": 0,
+          "score": 0.71,
+          "technical": []
+        },
+        "direction": {
+          "bildwelt": "tropico",
+          "clip_score_mean": 0.5547,
+          "clip_scores_measured": 7,
+          "colour_hex": "#C9958B",
+          "compliance": {
+            "archive_ok": false,
+            "archive_share": 0.087,
+            "avg_ok": true,
+            "avg_shot_s": 1.822,
+            "bw_ok": true,
+            "bw_share": 0.256,
+            "bw_target": [
+              0.1,
+              0.3
+            ],
+            "emotion_coverage": 1.0,
+            "emotion_ok": false,
+            "emotion_share": 0.087,
+            "emotion_share_bounds": [
+              0.087,
+              0.087
+            ],
+            "identity_failed": [],
+            "identity_unverified": [],
+            "max_ok": true,
+            "max_shot_s": 1.75,
+            "min_ok": true,
+            "min_shot_s": 1.667,
+            "motion_matches": 0,
+            "people_coverage": 1.0,
+            "people_ok": null,
+            "people_share": 0.083,
+            "people_share_bounds": [
+              0.083,
+              0.083
+            ],
+            "quota_deviations": [
+              "archive / home-movie share (30–65 %) (archive)"
+            ],
+            "shots": 11,
+            "slowmo_ok": true,
+            "slowmo_share": 0.333,
+            "special_count": 2,
+            "special_min_ok": true,
+            "special_ok": true,
+            "special_transitions": {
+              "flash": 2
+            }
+          },
+          "cut_rules": {
+            "archive": [
+              0.3,
+              0.65
+            ],
+            "avg": [
+              1.8,
+              2.6
+            ],
+            "bw": [
+              0.1,
+              0.3
+            ],
+            "emotion_min": 0.3,
+            "max": 4.5,
+            "min": 0.6,
+            "people_min": null,
+            "slowmo": [
+              0.2,
+              0.35
+            ],
+            "snap_s": 0.1,
+            "sync": "downbeat"
+          },
+          "director": "anthony_mandler",
+          "dominant_colour": "Dusty Pink",
+          "dramaturgy": {
+            "ending": "afterglow",
+            "opening": "nostalgia",
+            "payoff": "emotion"
+          },
+          "hashtags_removed": [],
+          "identity": "American Dream and Cinematic Nostalgia",
+          "theme_rule": {
+            "exclusive": [
+              "sport",
+              "animal"
+            ],
+            "require": "title",
+            "topics": [
+              "surfing"
+            ]
+          },
+          "version": "2.0.0"
+        },
+        "director": "anthony_mandler",
+        "director_version": "2.0.0",
+        "excerpt": "start",
+        "excerpt_start": 1.35,
+        "experiment": "length",
+        "experiment_overrides": [],
+        "first_shot_s": 1.67,
+        "goodvibes_turn": false,
+        "hashtags": [
+          "#carlecool",
+          "#surfing",
+          "#summervibes",
+          "#nightdrive",
+          "#vinyl"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 20.06,
+        "library_clips": 2,
+        "library_clips_selected": 2,
+        "loop_sealed": true,
+        "music": {
+          "bpm": 143.6,
+          "drive": "groove",
+          "excerpt": "start",
+          "sound": "dark",
+          "space": "tight",
+          "tempo": "fast"
+        },
+        "opening_clip": "pxb-36607",
+        "opening_motif": "surfing",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": 2,
+          "establishing": 0,
+          "score": 0.5537,
+          "slot": 7
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "coherence": 0.339,
+          "critic_total": 0.421,
+          "critic_weight": 0.0,
+          "director_total": 0.5662,
+          "distinct": 0.6364,
+          "fresh": 1.0,
+          "moment": 0.2962,
+          "narrative_total": 0.5907,
+          "opening": 0.506,
+          "quality": 0.4837,
+          "seconds": 20.04,
+          "total": 0.5662,
+          "variant": 0.0,
+          "variety": 0.0
+        },
+        "production": "manual_test",
+        "production_funnel": {
+          "accepted": 7,
+          "catalogued": 1135,
+          "downloaded": 10,
+          "library": {
+            "catalogued_director": 1,
+            "eligible": 1,
+            "reserve_locked": 1,
+            "selected": 2,
+            "with_file": 0
+          },
+          "library_rendered": 2,
+          "on_theme": 16,
+          "on_theme_left_out": {},
+          "reachable": 18,
+          "rendered": 7,
+          "screen_time": {
+            "pxb-141": 1.67,
+            "pxb-165496": 3.38,
+            "pxb-338903": 1.67,
+            "pxb-339828": 1.67,
+            "pxb-36607": 8.26,
+            "pxb-7558": 1.67,
+            "wm-a36951c8ca5d": 1.75
+          },
+          "stock": {
+            "candidates": 18,
+            "on_theme": 14
+          }
+        },
+        "question": false,
+        "reach_fx": true,
+        "roles": [],
+        "scenes": 11,
+        "sport_references": {
+          "observed": {
+            "action_payoff": true,
+            "documented_session": false,
+            "establishing": true,
+            "hard_cuts": true,
+            "motion_on_accent": false,
+            "reaction": false,
+            "timed_words": false
+          },
+          "references": {
+            "17-basketball": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": false
+            },
+            "19-training": {
+              "action_payoff": true,
+              "hard_cuts": true
+            },
+            "20-multisport": {
+              "action_payoff": true,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": false
+            },
+            "21-baseball": {
+              "action_payoff": true,
+              "documented_session": false,
+              "establishing": true,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": false
+            },
+            "22-football": {
+              "action_payoff": true,
+              "documented_session": false,
+              "establishing": true,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": false
+            },
+            "23-skate": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true
+            },
+            "24-tennis": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true
+            },
+            "courtside-exchange": {
+              "establishing": true,
+              "reaction": false
+            },
+            "f1-archive-schumacher": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "f1-archive-senna": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true
+            },
+            "park-words": {
+              "action_payoff": true,
+              "hard_cuts": true,
+              "timed_words": false
+            },
+            "rain-track": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "motion_on_accent": false,
+              "reaction": false
+            },
+            "ridge-silhouette": {
+              "action_payoff": true,
+              "documented_session": false,
+              "establishing": true
+            },
+            "rope-continuity": {
+              "action_payoff": true
+            },
+            "running-coached-training": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "running-profile-stride": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "running-solitary-training": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "running-start-drive": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "running-urban-race": {
+              "action_payoff": true,
+              "documented_session": false,
+              "establishing": true,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "sport-team-reaction": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "stadium-solitude": {
+              "action_payoff": true,
+              "establishing": true,
+              "hard_cuts": true
+            },
+            "street-race-pan": {
+              "action_payoff": true
+            },
+            "training-pulses": {
+              "hard_cuts": true,
+              "motion_on_accent": false
+            }
+          },
+          "session": null
+        },
+        "storyboard": 0,
+        "style": "anthony_mandler",
+        "style_basis": "manual test",
+        "text_hook": false,
+        "theme": "surf_culture",
+        "theme_roof": "surf_culture",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dg8YXbjhu6Z/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525035",
-    "sha256": "882e8546fc87aa9bbe163e20f7ed0e5c8d152f721a33027b241df968c938a903",
-    "at": "2026-12-14T21:06:23.698119+00:00",
-    "issue_number": 388,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b205a562fc86e86e0b53b26",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
