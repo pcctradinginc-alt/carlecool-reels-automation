@@ -30993,6 +30993,167 @@
      "quality": 0.3437
     }
    ]
+  },
+  {
+   "at": "2026-12-14T20:11:18+00:00",
+   "run_id": 49363511682,
+   "song": "carl e cool - mishabu",
+   "sha256": "882e8546fc87aa9bbe163e20f7ed0e5c8d152f721a33027b241df968c938a903",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by B_A, Video by averproductora, Video by Coverr-Free-Footage, Video by TonyDias7, Video by yinerafael) · Anthony Quintano from Mount Laurel, United States / Wikimedia Commons (CC BY 2.0)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-7558",
+     "provider": "pixabay",
+     "title": "soap bubble, freezing, frost, ice, cold, bubble film, sphere, translucent, macro, close-up, black background, darkness, rupture, burst, collapse, liquid, surface, experiment, studio lighting, studio v",
+     "page": "https://pixabay.com/videos/id-7558/",
+     "creator": "B_A",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-14",
+     "motif": "studio lights",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3632
+    },
+    {
+     "id": "pxb-36607",
+     "provider": "pixabay",
+     "title": "surfer, surfboard, surfing, wave, ocean, sea, water, drone, aerial, overhead, lineup, group, paddling, whitewater, foam, swell, sport, recreation, outdoor, green",
+     "page": "https://pixabay.com/videos/id-36607/",
+     "creator": "averproductora",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-14",
+     "motif": "surfing",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.506
+    },
+    {
+     "id": "pxb-141",
+     "provider": "pixabay",
+     "title": "surfing, surfers, evening, beach houses, setting sun, dusk, outdoors, sports, activity, coming home",
+     "page": "https://pixabay.com/videos/id-141/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-14",
+     "motif": "surfing",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5559
+    },
+    {
+     "id": "pxb-339828",
+     "provider": "pixabay",
+     "title": "beach, sea, nature, ocean, seashore, coast, sand, shore, water, scenery, seascape, wave, waves, scenic, australia, surfer, surfboard, surf, surfing, sport",
+     "page": "https://pixabay.com/videos/id-339828/",
+     "creator": "TonyDias7",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-14",
+     "motif": "surfer",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4881
+    },
+    {
+     "id": "pxb-165496",
+     "provider": "pixabay",
+     "title": "moon, full moon, ocean, sea, wave, shoreline, beach, night, twilight, horizon, moonrise, seascape, surf, sea foam, water, dark, blue, nature, tranquil, coastal",
+     "page": "https://pixabay.com/videos/id-165496/",
+     "creator": "yinerafael",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-14",
+     "motif": "beach night",
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4647
+    },
+    {
+     "id": "pxb-338903",
+     "provider": "pixabay",
+     "title": "surfer, surfing, surfboard, wave, ocean, sea, water, aerial, drone, swell, whitewater, turquoise, green, sport, paddling, lineup, foam, seascape, outdoor, recreation",
+     "page": "https://pixabay.com/videos/id-338903/",
+     "creator": "TonyDias7",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-14",
+     "motif": "surfer",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.466
+    },
+    {
+     "id": "pxb-339822",
+     "provider": "pixabay",
+     "title": "surfer, surfing, surfboard, ocean, sea, wave, beach, aerial, drone, turquoise, green, whitewater, shoreline, water, sport, recreation, outdoor, swell, paddling, nature",
+     "page": "https://pixabay.com/videos/id-339822/",
+     "creator": "TonyDias7",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-14",
+     "motif": "surfboard beach",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3554
+    },
+    {
+     "id": "wm-a36951c8ca5d",
+     "provider": "wikimedia",
+     "title": "Pro Surfer Kelly Slater - Hawaii Pipeline North Shore Oahu (52220388683).jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Pro_Surfer_Kelly_Slater_-_Hawaii_Pipeline_North_Shore_Oahu_(52220388683).jpg",
+     "creator": "Anthony Quintano from Mount Laurel, United States / Wikimedia Commons (CC BY 2.0)",
+     "licence": "CC BY 2.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0",
+     "used_at": "2026-12-14",
+     "motif": "Kelly Slater",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4901
+    },
+    {
+     "id": "iYPyDjkeQV",
+     "provider": "coverr",
+     "title": "USA Flag ",
+     "page": "https://coverr.co/videos/usa-flag",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-14",
+     "motif": "american flag",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4242
+    },
+    {
+     "id": "RumYOD3gR2",
+     "provider": "coverr",
+     "title": "Sunset over the Atlantic Ocean",
+     "page": "https://coverr.co/videos/sunset-over-the-atlantic-ocean-rumyod3gr2",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-14",
+     "motif": "range rover",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5681
+    }
+   ]
   }
  ]
 }
