@@ -36,3 +36,19 @@ def test_release_on_accent_keeps_bookends_and_timing():
 
     assert order({2}) == order(set(), sport_release=True) == [0, 1, 2, 3]
     assert order({2}, sport_release=True) == [0, 2, 1, 3]
+
+
+def test_training_world_is_consistent_for_an_entire_reel():
+    for theme in ("running", "basketball"):
+        plans = [direction.reel_plan("sport", theme, [], str(i)) for i in range(20)]
+        assert {p["bildwelt"] for p in plans} == {"impact", "monochrome"}
+        for plan in plans:
+            assert plan["look"]["sport_release"]
+            if plan["bildwelt"] == "monochrome":
+                assert plan["look"]["bw_share"] == 1
+                assert plan["look"]["bw_share_range"] is None
+                assert not plan["grade"]
+            else:
+                assert plan["look"]["bw_share_range"] == [0, 0.12]
+    for theme in ("soccer", "american_football"):
+        assert direction.reel_plan("sport", theme, [], "test")["bildwelt"] == "impact"
