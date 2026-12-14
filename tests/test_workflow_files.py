@@ -49,8 +49,8 @@ def test_schedule_makes_three_regular_reels_a_day_without_push():
     assert "python -m carlecool.production_journal fail" in text
     assert "CARLECOOL_REGULAR" in text and "CARLECOOL_SLOT" in text
     # the repository variables never steer a scheduled Reel
-    assert "CARLECOOL_DIRECTORS: ${{ github.event_name != 'schedule' && vars.CARLECOOL_DIRECTORS || '' }}" in text
-    assert "CARLECOOL_TREND_VARIANT: ${{ github.event_name == 'schedule' && 'off'" in text
+    assert "CARLECOOL_DIRECTORS: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && vars.CARLECOOL_DIRECTORS || '' }}" in text
+    assert "CARLECOOL_TREND_VARIANT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'off'" in text
 
 
 def test_no_workflow_publishes_without_owner_approval():

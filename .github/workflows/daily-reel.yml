@@ -79,6 +79,10 @@ on:
         description: 'Manual hook experiment (review mode; separate test mails, never a regular slot)'
         type: boolean
         default: false
+      slot_run:
+        description: 'Regular slot run (recovery / external scheduler, 14 Dec): exactly like the timed run — guard, rotation, journal, daily quota; the other inputs are ignored'
+        type: boolean
+        default: false
 
 concurrency:
   group: carlecool-daily-reel
@@ -111,7 +115,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HOOK_EXPERIMENT: ${{ inputs.mode == 'review' && inputs.hook_experiment == true }}
-          EVENT: ${{ github.event_name }}
+          # GitHub dropped most timed runs on 14 Dec: a slot_run dispatch is treated exactly like one
+          EVENT: ${{ inputs.slot_run == true && 'schedule' || github.event_name }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           # only to warn: a scheduled Reel ignores these repository variables (fixed rotation)
@@ -151,20 +156,20 @@ jobs:
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
       # Regular slot: the director of the rotation, nothing else (repo variables are ignored)
-      CARLECOOL_STYLE: ${{ github.event_name == 'schedule' && needs.guard.outputs.style || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
-      CARLECOOL_DIRECTORS: ${{ github.event_name != 'schedule' && vars.CARLECOOL_DIRECTORS || '' }}
-      CARLECOOL_REGULAR: ${{ github.event_name == 'schedule' && '1' || '' }}
-      CARLECOOL_SLOT: ${{ github.event_name == 'schedule' && needs.guard.outputs.date || '' }}
-      CARLECOOL_SONG: ${{ github.event_name != 'schedule' && inputs.song || '' }}
-      CARLECOOL_THEME: ${{ github.event_name != 'schedule' && inputs.theme || '' }}
+      CARLECOOL_STYLE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.style || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
+      CARLECOOL_DIRECTORS: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && vars.CARLECOOL_DIRECTORS || '' }}
+      CARLECOOL_REGULAR: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && '1' || '' }}
+      CARLECOOL_SLOT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.date || '' }}
+      CARLECOOL_SONG: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.song || '' }}
+      CARLECOOL_THEME: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.theme || '' }}
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
-      CARLECOOL_PIPELINE: ${{ github.event_name == 'schedule' && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
+      CARLECOOL_PIPELINE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
       # hook batches only in the manual hook experiment, never in a regular slot
-      CARLECOOL_HOOK_BATCH_SIZE: ${{ github.event_name != 'schedule' && needs.guard.outputs.capacity || '' }}
-      CARLECOOL_HOOK: ${{ github.event_name != 'schedule' && inputs.hook || '' }}
+      CARLECOOL_HOOK_BATCH_SIZE: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.capacity || '' }}
+      CARLECOOL_HOOK: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.hook || '' }}
       # regular slots: one video, no trend variant B
-      CARLECOOL_TREND_VARIANT: ${{ github.event_name == 'schedule' && 'off' || '' }}
+      CARLECOOL_TREND_VARIANT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'off' || '' }}
       # Song pool override without a commit: repo variable CARLECOOL_SONG_POOL=all (see data/song-pool.json)
       CARLECOOL_SONG_POOL: ${{ vars.CARLECOOL_SONG_POOL || '' }}
       CARLECOOL_SEMANTIC: ${{ vars.CARLECOOL_SEMANTIC == 'off' && 'off' || 'on' }}
@@ -247,7 +252,7 @@ jobs:
           python -m json.tool /tmp/performance-model.json > /dev/null
           mv /tmp/performance-model.json data/performance-model.json
       - name: Reserve the regular slot for its director (before anything is rendered)
-        if: ${{ github.event_name == 'schedule' }}
+        if: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) }}
         env:
           GH_TOKEN: ${{ github.token }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
@@ -300,10 +305,10 @@ jobs:
           path: footage-cache
           key: footage-${{ github.run_id }}
       - name: Deliver private approval email
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'review') }}
+        if: ${{ github.event_name == 'schedule' || inputs.slot_run == true || (github.event_name == 'workflow_dispatch' && inputs.mode == 'review') }}
         env:
           # only a regular slot is journalled; manual review tests never use the daily quota
-          CARLECOOL_PRODUCTION_DATE: ${{ github.event_name == 'schedule' && needs.guard.outputs.date || '' }}
+          CARLECOOL_PRODUCTION_DATE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.date || '' }}
           GH_TOKEN: ${{ github.token }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -313,7 +318,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: python -m carlecool.review
       - name: Send private test email
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run' && inputs.slot_run != true }}
         env:
           GH_TOKEN: ${{ github.token }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
@@ -324,7 +329,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: python -m carlecool.review --dry-run-email
       - name: Keep the slot open for a retry with the same director
-        if: ${{ failure() && github.event_name == 'schedule' }}
+        if: ${{ failure() && (github.event_name == 'schedule' || inputs.slot_run == true) }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m carlecool.production_journal fail "${{ needs.guard.outputs.date }}" "run ${{ github.run_id }} failed"

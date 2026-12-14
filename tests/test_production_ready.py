@@ -108,3 +108,11 @@ def test_shortage_first_shortens_the_same_theme_then_switches(monkeypatch, tmp_p
     main.reset_attempt()
     assert main.ATTEMPT == 2 and not (tmp_path / "output" / "stock_00.mp4").exists()
     assert (tmp_path / "output" / "thumbs").is_dir() and not any((tmp_path / "output" / "thumbs").iterdir())
+
+
+def test_a_slot_run_dispatch_is_a_regular_slot():
+    wf = Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8")
+    assert "slot_run:" in wf
+    assert "EVENT: ${{ inputs.slot_run == true && 'schedule' || github.event_name }}" in wf
+    assert "github.event_name == 'schedule' &&" not in wf  # every regular switch also covers slot_run
+    assert "[triggers]" in Path("approval-worker/wrangler.toml").read_text(encoding="utf-8")

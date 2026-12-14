@@ -338,3 +338,25 @@ test("GitHub unreachable after a failed comment keeps the reservation (no blind 
     assert.notEqual(h.used(),null);
   }finally{h.restore();}
 });
+
+test("the cron trigger dispatches exactly one regular slot run", async () => {
+  const { dispatchSlotRun } = await import("../src/index.js");
+  const calls = [];
+  const saved = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { calls.push({ url, init }); return new Response(null, { status: 204 }); };
+  try {
+    await dispatchSlotRun({ GITHUB_REPOSITORY: "pcctradinginc-alt/carlecool-reels-automation", GITHUB_APPROVAL_TOKEN: "t" });
+  } finally { globalThis.fetch = saved; }
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].url, /actions\/workflows\/daily-reel\.yml\/dispatches$/);
+  assert.deepEqual(JSON.parse(calls[0].init.body), { ref: "main", inputs: { slot_run: true } });
+});
+
+test("the cron trigger reports a refused dispatch", async () => {
+  const { dispatchSlotRun } = await import("../src/index.js");
+  const saved = globalThis.fetch;
+  globalThis.fetch = async () => new Response("{}", { status: 403 });
+  try {
+    await assert.rejects(dispatchSlotRun({ GITHUB_REPOSITORY: "a/b", GITHUB_APPROVAL_TOKEN: "t" }), /github-http-403/);
+  } finally { globalThis.fetch = saved; }
+});

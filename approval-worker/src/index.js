@@ -151,7 +151,25 @@ async function settleFailedComment(env,issue,comment,reservedAt,action){
     .bind(Number(issue),reservedAt,action).run();
   return "released";
 }
-export default {async fetch(request,env){
+// Owner, 14 Dec: GitHub dropped most timed runs of the repo (one of seven fired). A Cloudflare
+// Cron Trigger (free) dispatches the regular slot run; the guard in the workflow decides whether
+// a slot is due and undelivered, so extra or doubled triggers make no Reel and no mail.
+async function dispatchSlotRun(env){
+  if(!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(env.GITHUB_REPOSITORY||""))throw Error("config-repository");
+  const token=env.GITHUB_DISPATCH_TOKEN||env.GITHUB_APPROVAL_TOKEN;
+  if(typeof token!=="string"||!token.trim())throw Error("config-token");
+  const r=await fetch("https://api.github.com/repos/"+env.GITHUB_REPOSITORY+"/actions/workflows/daily-reel.yml/dispatches",
+    {method:"POST",redirect:"manual",headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json",
+      "X-GitHub-Api-Version":"2022-11-28","User-Agent":"CarleCool-Scheduler","Content-Type":"application/json"},
+     body:JSON.stringify({ref:"main",inputs:{slot_run:true}})});
+  if(r.status!==204)throw Error("github-http-"+r.status);
+  return true;
+}
+export {dispatchSlotRun};
+export default {async scheduled(_event,env,ctx){
+  ctx.waitUntil(dispatchSlotRun(env).catch(e=>console.error("CarleCool scheduler",String(e&&e.message||e))));
+},
+async fetch(request,env){
   const url=new URL(request.url);
   const go=url.pathname.match(goRoute);
   if(go)return songClick(request,env,go);
