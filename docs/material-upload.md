@@ -64,6 +64,23 @@ Eine Minute ruhiges Material ergibt also 4–8 nutzbare Einstellungen.
 | team_sports 5 / 26, farewell 5 / 25 | – | **A** | Fußball-Team-Kreis, Abschied am Bahnhof/Flughafen, Winken |
 | friendship 7 / 29, kindness 9 / 27, family_homecoming 9 / 45 | – | B | Freunde lachen im Auto, jemand hilft tragen, Ankunft und Umarmung an der Tür |
 
+### Sport (Power and Precision, Flutlicht, moderner Look, kein Archiv)
+Quelle: am besten von Hand ausgewählte Pexels-Videos (Pexels-Lizenz, kostenlos, kommerziell erlaubt).
+| Thema | Titel muss enthalten | Was suchen |
+|---|---|---|
+| american_football | american football, quarterback, touchdown, gridiron | Wurf, Helm-Nahaufnahme, Flutlicht-Feld, Tackle |
+| soccer | soccer, football match, goalkeeper, penalty kick | Dribbling, Torschuss, Torwart-Parade, Stadion bei Nacht |
+| running | sprint, sprinter, runner, finish line | Startblock, Sprint in Zeitlupe, Spikes, Ziellinie |
+| basketball | basketball, dunk, hoop, streetball | Dunk, Ball durchs Netz, Dribbling, Halle mit Flutlicht |
+
+Eintrag für ein Pexels-Video:
+```json
+{"file": "pexels-basketball-dunk-01.mp4", "title": "Basketball dunk at night court",
+ "director": "sport", "theme": "basketball",
+ "rights": "licensed", "licence": "Pexels License",
+ "licence_url": "https://www.pexels.com/license/", "consent": true}
+```
+
 ### Gut versorgt (vorerst nichts nötig)
 Dexter: street_culture, nightlife_dj, studio, new_york. Woodkid: ocean, elegance, mountains_volcano, monuments, classic_cars.
 Mandler: summer_holidays, road_trip, ranch_rodeo, classic_hollywood. Blaze: summer_gathering, road_trip_friends.

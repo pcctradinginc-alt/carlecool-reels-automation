@@ -209,3 +209,12 @@ def test_owner_uploads_catalogue_real_pieces(tmp_path, monkeypatch):
     entry = saved["clips"]["up-night-skate-01-1"]
     assert entry["source"] == "upload" and entry["upload_file"] == "night-skate-01.mp4" and entry["keep"]
     assert (tmp_path / "cache" / "up-night-skate-01-0.mp4").is_file()
+
+
+def test_owner_uploads_accept_the_sport_director():
+    from carlecool import owner_footage as of
+    ok = _upload(director="sport", theme="basketball", title="Basketball dunk at night court",
+                 rights="licensed", licence="Pexels License", licence_url="https://www.pexels.com/license/")
+    assert of.problems(ok) == []
+    assert any("theme" in p for p in of.problems(dict(ok, title="Sprinter out of the blocks")))
+    assert any("theme:" in p for p in of.problems(dict(ok, theme="skate_bmx")))

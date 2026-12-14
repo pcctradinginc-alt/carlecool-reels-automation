@@ -41,7 +41,8 @@ RIGHTS = {
     "own-recording": "Own recording of the owner (CarleCool) – all rights with the owner",
     "licensed": "Licensed by the owner (CarleCool) – licence recorded per clip",
 }
-V2 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze")
+# the V2 directors and the sport director (owner, 14 Dec: hand-picked Pexels clips for sport)
+V2 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "sport")
 
 
 def repo() -> str:
