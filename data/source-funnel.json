@@ -1086,6 +1086,90 @@
     "wm-3eac2defb58d",
     "pxb-226070"
    ]
+  },
+  {
+   "at": "2026-12-14T02:52:54+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 35,
+     "missing_cache": 3,
+     "raw_hits": 17,
+     "searches": 35
+    },
+    "europeana": {
+     "content_excluded": 1,
+     "raw_hits": 19,
+     "searches": 1,
+     "used": 1
+    },
+    "nara": {
+     "used": 1
+    },
+    "peertube": {
+     "raw_hits": 15,
+     "searches": 1
+    },
+    "pixabay": {
+     "content_excluded": 58,
+     "missing_cache": 13,
+     "raw_hits": 3160,
+     "searches": 66,
+     "used": 3
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "missing_cache": 1,
+     "raw_hits": 75,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 2,
+     "missing_cache": 1,
+     "raw_hits": 13,
+     "searches": 11,
+     "used": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1063,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 818,
+     "eligible": 18,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 162
+    },
+    "library_rendered": 0,
+    "on_theme": 28,
+    "on_theme_left_out": {},
+    "reachable": 180,
+    "rendered": 6,
+    "screen_time": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196318": 1.29,
+     "nara-32793": 2.54,
+     "pxb-12699": 6.79,
+     "pxb-31246": 5.08,
+     "pxb-43737": 2.54,
+     "wm-d66d04547e82": 2.54
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 10
+    }
+   },
+   "run": "49193248719",
+   "theme": "sportsday",
+   "used_ids": [
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196318",
+    "pxb-43737",
+    "pxb-12699",
+    "nara-32793",
+    "pxb-31246",
+    "wm-d66d04547e82"
+   ]
   }
  ]
 }
