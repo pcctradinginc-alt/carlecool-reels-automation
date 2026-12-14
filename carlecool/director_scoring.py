@@ -190,6 +190,8 @@ def _mix(pairs) -> float | None:
 # neither feelings nor authenticity — used for ranking and the emotion share, never as proof.
 
 EMOTION_PROBES = {
+    "sport": ("an athlete focused before the start", "a player straining under pressure",
+              "an exhausted athlete breathing after the finish", "a team celebrating a decisive point"),
     "dexter_navy": ("young friends celebrating euphorically at night", "teenagers skating freely through the city",
                     "a rebellious crowd jumping at a concert", "friends laughing spontaneously on a rooftop",
                     "an adventurous road trip of young friends"),
@@ -204,6 +206,10 @@ EMOTION_PROBES = {
                   "people looking each other in the eyes with emotion", "a person crying tears of joy"),
 }
 REFERENCE_PROMPTS = {  # visual descriptions of the reference films (no artist name: CLIP would read text)
+    "sport": {"impact": ("an athlete lit from behind by stadium floodlights against deep shadows",
+                         "low angle close-up of shoes pushing off wet ground",
+                         "a single runner centred between parallel lines on a track",
+                         "a tightly framed face with sweat in hard side light")},
     "dexter_navy": {"urban": ("neon-lit night street in saturated red and blue light, handheld film still",
                               "fisheye close-up of a young person at night under coloured light",
                               "psychedelic colour-shifted city lights with long exposure trails",

@@ -1,24 +1,6 @@
-"""Regular production schedule of the Creative Director System V2 (owner brief, 13 Dec 2026).
-
-Exactly three regular Reels per Berlin calendar day, at 05:17, 12:17 and 17:17 Europe/Berlin (owner, 13 Dec 2026)
-(summer and winter time through zoneinfo). Each slot has exactly one Creative Director, taken
-from a continuous rotation over four directors that never resets at midnight:
-
-    day 1: dexter_navy, woodkid, anthony_mandler      day 3: anthony_mandler, the_blaze, dexter_navy
-    day 2: the_blaze, dexter_navy, woodkid            day 4: woodkid, anthony_mandler, the_blaze
-
-The director of a slot is a pure function of (Berlin date, slot number): slot index
-n = (date - EPOCH).days * 3 + (slot - 1), director = ORDER[n % 4]. A failed or late slot
-therefore keeps its director on every retry, and after four complete days every director
-has made exactly three Reels. The music never overrides this assignment.
-
-Journal keys (data/production/<key>.json, see production_journal.py): slot 1 = "<date>",
-slot 2 = "<date>-2", slot 3 = "<date>-3".
-
-A slot is *due* once its start time has passed in Berlin. Late GitHub schedules and the
-recovery runs take the earliest due slot of the day that has no confirmed delivery; a run
-before 05:17 or with every due slot delivered does nothing. At most three regular
-deliveries per Berlin day, never one for the next day.
+"""Berlin production schedule. Keep the original three slots through 14 Dec 2026.
+From 15 Dec sport owns slot four. The four music directors rotate one place
+each day across the remaining slots. Retries always resolve to the same director.
 """
 from __future__ import annotations
 
@@ -31,10 +13,17 @@ from zoneinfo import ZoneInfo
 
 BERLIN = ZoneInfo("Europe/Berlin")
 ORDER = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze")
-SLOT_TIMES = (time(5, 17), time(12, 17), time(17, 17))
+FIVE_FROM = date(2026, 12, 15)
+LEGACY_TIMES = (time(5, 17), time(12, 17), time(17, 17))
+SLOT_TIMES = (time(5, 17), time(8, 47), time(12, 17), time(17, 17), time(20, 47))
+SPORT_SLOT = 4
 DAILY_REELS = len(SLOT_TIMES)
 CONFIG = Path(__file__).resolve().parent.parent / "data" / "rotation.json"
 DEFAULT_EPOCH = date(2026, 12, 14)  # "day 1" of the rotation (first full day after the switch)
+
+
+def times_for(day: date) -> tuple[time, ...]:
+    return LEGACY_TIMES if day < FIVE_FROM else SLOT_TIMES
 
 
 def epoch() -> date:
@@ -49,7 +38,7 @@ def epoch() -> date:
 @dataclass(frozen=True)
 class Slot:
     day: date          # Berlin calendar day
-    number: int        # 1, 2, 3
+    number: int        # one-based
     director: str
 
     @property
@@ -58,7 +47,7 @@ class Slot:
 
     @property
     def starts(self) -> datetime:
-        return datetime.combine(self.day, SLOT_TIMES[self.number - 1], tzinfo=BERLIN)
+        return datetime.combine(self.day, times_for(self.day)[self.number - 1], tzinfo=BERLIN)
 
     @property
     def index(self) -> int:
@@ -66,23 +55,32 @@ class Slot:
 
     def as_dict(self) -> dict:
         return {"key": self.key, "day": self.day.isoformat(), "slot": self.number,
-                "time": SLOT_TIMES[self.number - 1].strftime("%H:%M"), "director": self.director,
+                "time": times_for(self.day)[self.number - 1].strftime("%H:%M"), "director": self.director,
                 "rotation_index": self.index, "epoch": epoch().isoformat()}
 
 
 def slot_index(day: date, number: int) -> int:
-    if not 1 <= int(number) <= DAILY_REELS:
+    if not 1 <= int(number) <= len(times_for(day)):
         raise ValueError("invalid slot number")
-    return (day - epoch()).days * DAILY_REELS + (int(number) - 1)
+    if day < FIVE_FROM:
+        return (day - epoch()).days * len(LEGACY_TIMES) + int(number) - 1
+    offset = (FIVE_FROM - epoch()).days * len(LEGACY_TIMES)
+    return offset + (day - FIVE_FROM).days * DAILY_REELS + int(number) - 1
 
 
 def director_for(day: date, number: int) -> str:
     """Director of one slot (negative indexes before the epoch rotate backwards consistently)."""
-    return ORDER[slot_index(day, number) % len(ORDER)]
+    index = slot_index(day, number)
+    if day < FIVE_FROM:
+        return ORDER[index % len(ORDER)]
+    if number == SPORT_SLOT:
+        return "sport"
+    position = number - 1 - int(number > SPORT_SLOT)
+    return ORDER[((day - FIVE_FROM).days + position) % len(ORDER)]
 
 
 def slots(day: date) -> list[Slot]:
-    return [Slot(day, n, director_for(day, n)) for n in range(1, DAILY_REELS + 1)]
+    return [Slot(day, n, director_for(day, n)) for n in range(1, len(times_for(day)) + 1)]
 
 
 def parse_key(key: str) -> Slot:
@@ -96,7 +94,7 @@ def parse_key(key: str) -> Slot:
         number = int(rest)
     else:
         raise ValueError("invalid slot key")
-    if not 1 <= number <= DAILY_REELS:
+    if not 1 <= number <= len(times_for(day)):
         raise ValueError("invalid slot key")
     return Slot(day, number, director_for(day, number))
 
@@ -213,7 +211,7 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) == 4 and argv[1] == "plan":
         for s in plan(date.fromisoformat(argv[2]), int(argv[3])):
-            print(s.key.ljust(13), SLOT_TIMES[s.number - 1].strftime("%H:%M"), s.director)
+            print(s.key.ljust(13), times_for(s.day)[s.number - 1].strftime("%H:%M"), s.director)
         return 0
     print("usage: python -m carlecool.rotation guard | plan <YYYY-MM-DD> <days>")
     return 2

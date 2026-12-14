@@ -3,7 +3,7 @@
 SMTP is not transactional. An ambiguous delivery must be reconciled against Sent,
 never blindly retried. Only non-secret identifiers are persisted.
 
-Creative Director System V2 (13 Dec 2026): exactly three regular slots per Berlin day
+Creative Director System V2 (13 Dec 2026): date-specific regular slots per Berlin day
 (carlecool/rotation.py). Before a regular Reel is rendered its slot is RESERVED with the
 director of the rotation, the run id and an attempt counter; the theme, song and song part
 are added as soon as they are chosen (`note`). A failed attempt is marked FAILED and keeps
@@ -27,13 +27,13 @@ def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined
 def day():
     return datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat()
 
-DAILY_REELS = 3  # Creative Director System V2: 05:17, 12:17, 17:17 Berlin (was 4 / 6)
 OPEN = ("RESERVED", "FAILED")
 
 
 def slots(date):
     """Journal keys for the daily Berlin delivery slots."""
-    return [date] + [f"{date}-{n}" for n in range(2, DAILY_REELS + 1)]
+    from . import rotation
+    return [slot.key for slot in rotation.slots(datetime.fromisoformat(date).date())]
 
 
 def path_for(date):

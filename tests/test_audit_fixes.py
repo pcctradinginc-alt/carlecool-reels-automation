@@ -57,7 +57,7 @@ def test_a_failed_slot_does_not_hold_up_the_next_one():
     slot = rotation.next_open_slot(lambda k: False, at(12, 20), lambda k: tried.get(k, 0))
     assert slot.key == "2026-12-15-2"  # fresh slot 2 before the retry of slot 1
     tried = {"2026-12-15": 3, "2026-12-15-2": 1}
-    slot = rotation.next_open_slot(lambda k: k == "2026-12-15-3", at(18, 0), lambda k: tried.get(k, 0))
+    slot = rotation.next_open_slot(lambda k: k == "2026-12-15-3", at(16, 0), lambda k: tried.get(k, 0))
     assert slot.key == "2026-12-15-2"  # exhausted slot 1 only when nothing else is open
     slot = rotation.next_open_slot(lambda k: k != "2026-12-15", at(18, 0), lambda k: 5)
     assert slot.key == "2026-12-15"  # ... but it is never given up

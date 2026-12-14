@@ -31,8 +31,8 @@ def test_workflow_has_no_duplicate_keys(path):
     yaml.load(path.read_text(encoding="utf-8"), Loader=StrictLoader)
 
 
-def test_schedule_makes_three_regular_reels_a_day_without_push():
-    """Creative Director System V2 (owner, 13 Dec): 05:17 / 12:17 / 17:17 Berlin, the director
+def test_schedule_makes_five_regular_reels_a_day_without_push():
+    """Creative Director System V2 (owner, 13 Dec): 05:17 / 08:47 / 12:17 / 17:17 / 20:47 Berlin, the director
     from the continuous rotation, no push trigger, hook experiment only by hand."""
     text = Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8")
     on = yaml.safe_load(text)[True]
@@ -40,7 +40,7 @@ def test_schedule_makes_three_regular_reels_a_day_without_push():
     crons = [(c["cron"], c.get("timezone")) for c in on["schedule"]]
     assert all(tz == "Europe/Berlin" for _c, tz in crons)
     starts = {c for c, _tz in crons}
-    assert {"17 5 * * *", "17 12 * * *", "17 17 * * *"} <= starts
+    assert {"17 5 * * *", "17 12 * * *", "17 17 * * *", "47 8 * * *", "47 20 * * *"} <= starts
     assert not {"0 6 * * *", "0 12 * * *", "0 18 * * *"} & starts
     assert "vars.CARLECOOL_HOOK_EXPERIMENT" not in text
     assert "HOOK_EXPERIMENT: ${{ inputs.mode == 'review' && inputs.hook_experiment == true }}" in text

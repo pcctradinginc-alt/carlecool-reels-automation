@@ -8,19 +8,25 @@ name: CarleCool — make and review Reel
 # Security: secrets are scoped to the render and email steps only (not pip installs).
 # Owner-requested review verification with bundled FFmpeg and authorized-audio fallback; no auto-publish.
 on:
-  # Creative Director System V2 (owner brief, 13 Dec 2026): exactly three regular Reels per
-  # Berlin day at 05:17, 12:17 and 17:17 (carlecool/rotation.py). No push trigger: a push to
+  # Creative Director System V2 (owner brief, 13 Dec 2026): exactly five regular Reels per
+  # Berlin day at 05:17, 08:47, 12:17, 17:17 and 20:47 (carlecool/rotation.py). No push trigger: a push to
   # main never makes a Reel. The extra times are recovery runs for delayed or failed slots;
   # the guard lets them work only on a due slot that has no confirmed delivery.
   schedule:
     - cron: '17 5 * * *'
       timezone: 'Europe/Berlin'
+    - cron: '47 8 * * *'
+      timezone: 'Europe/Berlin'
     - cron: '17 12 * * *'
       timezone: 'Europe/Berlin'
     - cron: '17 17 * * *'
       timezone: 'Europe/Berlin'
-    # recovery only (open due slots of the same Berlin day, never a fourth Reel)
+    - cron: '47 20 * * *'
+      timezone: 'Europe/Berlin'
+    # recovery only (open due slots of the same Berlin day, never a sixth Reel)
     - cron: '47 6 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '17 10 * * *'
       timezone: 'Europe/Berlin'
     - cron: '47 13 * * *'
       timezone: 'Europe/Berlin'
@@ -41,7 +47,7 @@ on:
           - dry-run
           - review
       style:
-        description: 'Manual test only (never counts as a regular slot): auto = rotation; or dexter_navy, woodkid, anthony_mandler, the_blaze (old: lana, night)'
+        description: 'Manual test only (never counts as a regular slot): auto = rotation; or dexter_navy, woodkid, anthony_mandler, the_blaze, sport (old: lana, night)'
         type: string
         required: false
         default: auto

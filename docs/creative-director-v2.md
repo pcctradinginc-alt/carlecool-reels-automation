@@ -1,36 +1,38 @@
 # CARLECOOL – Creative Director System V2
 
-Stand: 13.12.2026 · Branch `feature/creative-director-system-v2`
+Stand 14.12.2026 · Produktionsplan ab 15.12.2026
 
-Vier Creative Directors ersetzen LANA und NIGHT: **DEXTER NAVY**, **WOODKID**, **ANTHONY MANDLER**
-und **THE BLAZE**. LANA und NIGHT bleiben als Dateien erhalten (`"active": false`, `"retired"`).
+Fünf Creative Directors ersetzen LANA und NIGHT: **DEXTER NAVY**, **WOODKID**, **ANTHONY MANDLER**
+**THE BLAZE** und **SPORT**. LANA und NIGHT bleiben als Dateien erhalten (`"active": false`, `"retired"`).
 Ihre Historie, Verdicts und Bibliotheksclips werden weiter gelesen.
 
 ## 1. Produktionsplan
 
 | Regel | Umsetzung | Datei |
 |---|---|---|
-| Genau 3 reguläre Reels pro Berliner Tag, um 05:17, 12:17 und 17:17 | Cron mit `timezone: Europe/Berlin`. Der Guard nimmt den frühesten fälligen Slot ohne bestätigte Zustellung. | `.github/workflows/daily-reel.yml`, `carlecool/rotation.py` |
+| Genau 5 reguläre Reels pro Berliner Tag, um 05:17, 08:47, 12:17, 17:17 und 20:47 | Cron mit `timezone: Europe/Berlin`. Der Guard nimmt den frühesten fälligen Slot ohne bestätigte Zustellung. | `.github/workflows/daily-reel.yml`, `carlecool/rotation.py` |
 | Sommer- und Winterzeit | `zoneinfo` Europe/Berlin. Getestet am 28.03.2027 und 31.10.2027. | `rotation.py`, `tests/test_director_system.py` |
-| Fortlaufende Rotation | Slot-Index n = (Datum − Epoche) · 3 + (Slot − 1), Regisseur = ORDER[n mod 4]. Epoche: `data/rotation.json` (14.12.2026). | `rotation.py` |
+| Fortlaufende Rotation | Sport um 17:17 Uhr. Die vier anderen Regisseure rücken täglich um einen Platz vor. | `rotation.py` |
 | Wiederholung behält den Regisseur | Der Regisseur ergibt sich rein aus dem Slot. Das Journal lehnt eine Reservierung für einen anderen Regisseur ab. | `production_journal.reserve` |
 | Keine doppelten Mails | Ablauf RESERVED → SENDING → EMAIL_SENT, Schreiben mit sha-Compare-and-swap. Ist der Status unklar, folgt ein Abgleich mit Gmail „Gesendet“ (Message-ID, Run-ID, SHA-256). | `production_journal.py` |
-| Verspätete Läufe und Recovery | Zusätzliche Läufe um 06:47, 13:47, 18:47 und 22:17. Sie füllen nur offene, fällige Slots desselben Tages, nie einen Slot des Folgetags. | Workflow, `rotation.guard_output` |
+| Verspätete Läufe und Recovery | Zusätzliche Läufe um 06:47, 10:17, 13:47, 18:47 und 22:17. Sie füllen nur offene, fällige Slots desselben Tages, nie einen Slot des Folgetags. | Workflow, `rotation.guard_output` |
 | Fehlgeschlagener Lauf | Der Schritt „Keep the slot open“ setzt den Slot auf FAILED. Der nächste Lauf übernimmt ihn mit demselben Regisseur. | Workflow, `production_journal.fail` |
 | Kein Push-Trigger, keine A/B- oder Trend-Variante, kein Hook-Batch im regulären Betrieb | Der Push-Trigger ist entfernt. `CARLECOOL_TREND_VARIANT=off` und `CARLECOOL_REGULAR=1` gelten bei Schedule. `review.deliver` sendet für reguläre Slots genau ein Video. | Workflow, `main._render`, `review.deliver` |
 | Repo-Variablen überschreiben die Rotation nicht | Bei Schedule wird `CARLECOOL_DIRECTORS` leer gesetzt und `CARLECOOL_STYLE` kommt vom Guard. Andere Werte führen zu einer Warnung. | Workflow, `rotation.ignored_overrides` |
 | Manuelle Tests bleiben möglich | `workflow_dispatch` (dry-run/review) nutzt nie einen regulären Slot und schreibt nicht ins Journal. Der Betreff erhält „\| TEST“. | Workflow, `review.mail_subject` |
 
-Rotation (`python -m carlecool.rotation plan 2026-12-14 4`):
+Rotation ab 15.12.2026 (`python -m carlecool.rotation plan 2026-12-15 4`)
 
-| Tag | 05:17 | 12:17 | 17:17 |
-|---|---|---|---|
-| 1 | Dexter Navy | Woodkid | Anthony Mandler |
-| 2 | The Blaze | Dexter Navy | Woodkid |
-| 3 | Anthony Mandler | The Blaze | Dexter Navy |
-| 4 | Woodkid | Anthony Mandler | The Blaze |
+| Tag | 05:17 | 08:47 | 12:17 | 17:17 | 20:47 |
+|---|---|---|---|---|---|
+| 1 | Dexter Navy | Woodkid | Anthony Mandler | Sport | The Blaze |
+| 2 | Woodkid | Anthony Mandler | The Blaze | Sport | Dexter Navy |
+| 3 | Anthony Mandler | The Blaze | Dexter Navy | Sport | Woodkid |
+| 4 | The Blaze | Dexter Navy | Woodkid | Sport | Anthony Mandler |
 
-Ergebnis über 28 Tage: 84 Videos, je Regisseur 21 (Test `test_28_days_give_84_videos_21_per_director_3_per_day`).
+Über 28 Tage sind 140 Videos vorgesehen, je Regisseur 28. Verspätungen und Wiederholungen können die tatsächlichen Abstände verkürzen. Bis einschließlich 14.12. gilt der alte Plan mit drei Slots.
+
+**Sport** kombiniert hartes Gegenlicht und dunkle Schatten mit präziser Bildkomposition und Bewegungsschnitten auf Kick und Snare. Pro Video eine Sportart aus American Football, Fußball, Sprint und Basketball. Die Bildauswahl priorisiert Bewegung und Komposition. Die Referenzen liefern kein Bildmaterial.
 
 ## 2. Reihenfolge einer Produktion
 
@@ -106,7 +108,7 @@ LANA/NIGHT-Clips. Zugelassen wird nur über die Themenregel. Pro Clip wird
 Berechnung nutzt die vorhandene Shot DNA, es gibt keine neuen Downloads. Jede Verwendung wird
 in `usage` protokolliert: Run, Regisseur, Version, Thema, Slot, Sekunden, Positionen, Opener
 und Payoff. `library.merge` erhält beide Felder bei parallelen Läufen. Der Bibliotheksbau
-füllt jetzt die Themen der vier Regisseure, mit Themenregel bei der Aufnahme.
+füllt jetzt die Themen der fünf Regisseure, mit Themenregel bei der Aufnahme.
 
 ## 6. Feedback je Regisseur
 
