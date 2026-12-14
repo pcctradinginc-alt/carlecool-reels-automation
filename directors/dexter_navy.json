@@ -641,7 +641,14 @@
         },
         "base": "Urban Black",
         "grade": [],
-        "look": {}
+        "look": {
+          "match_transitions": true
+        },
+        "wanted": [
+          "a silhouette passing close to the lens against neon light",
+          "warm red practical lighting reflected in a dark window",
+          "cold blue light revealing a person in a night street"
+        ]
       }
     },
     "cut": {
