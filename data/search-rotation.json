@@ -5329,21 +5329,21 @@
    "zero": 0
   },
   "lana/sportsday|soccer game": {
-   "last": "2026-12-13T22:04:19+00:00",
+   "last": "2026-12-14T02:52:54+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-13T22:04:19+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 2,
-     "unique_results": 2
+     "total_results": 4,
+     "unique_results": 4
     },
     "pixabay": {
-     "last_searched": "2026-12-13T22:04:19+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
@@ -5369,7 +5369,7 @@
    "zero": 0
   },
   "lana/sportsday|stadium": {
-   "last": "2026-12-13T22:04:19+00:00",
+   "last": "2026-12-14T02:52:54+00:00",
    "providers": {
     "coverr": {
      "last_searched": "2026-12-13T22:04:19+00:00",
@@ -5379,11 +5379,11 @@
      "unique_results": 3
     },
     "pixabay": {
-     "last_searched": "2026-12-13T22:04:19+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 50,
-     "unique_results": 49
+     "total_results": 100,
+     "unique_results": 99
     }
    },
    "zero": 0
@@ -7954,6 +7954,803 @@
      "selected": 0,
      "total_results": 50,
      "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|amateur football": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|cleats in grass": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|corner kick": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 22,
+     "unique_results": 22
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|floodlit stadium crowd": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|free kick": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 24,
+     "unique_results": 24
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|freestyle football": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|freestyle football tricks street": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|goalkeeper dive slow motion": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|goalkeeper diving save": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|header goal": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 1,
+     "total_results": 36,
+     "unique_results": 35
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|penalty kick": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 23,
+     "unique_results": 23
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|penalty save": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 5,
+     "unique_results": 5
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 6,
+     "unique_results": 6
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 1,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer ball": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer ball hitting net": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 99
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer ball juggling": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 1,
+     "total_results": 100,
+     "unique_results": 99
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer ball kick slow motion": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 99
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer ball net slow motion": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 99
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer boots": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer boots on grass close up": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer cleats": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer cleats grass close up": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer field aerial": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer free kick": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer goal": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer goalkeeper": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer header slow motion": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer jersey": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer juggling": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 1,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer match night lights": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer passing": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer player": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 3,
+     "unique_results": 3
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer player celebration goal": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer practice": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer shooting": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer stadium fans": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer team": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer team celebration": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|soccer training cones": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 94
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|stadium clock": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|street football sunset": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 99
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|street soccer": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|woman soccer player dribbling": {
+   "last": "2026-12-14T02:52:54+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T02:52:54+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 98
     }
    },
    "zero": 0
