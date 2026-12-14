@@ -1212,11 +1212,7 @@ def _prepare_shots(run: "ReelRun") -> None:
     from . import pixabay
     # owner, 13 Dec ("nur mit Motorsport"): a focus Reel shows the focus sport only — no
     # signature turntable / flag / car inserts from the director's world
-    # Owner, 14 Dec: in a V2 theme the signature inserts (US flag, car, ...) are off theme by
-    # definition — the binding theme gate removed them every time; they no longer take slots
-    from . import theme_gate as _sig_gate
-    if (signature.enabled() and not themes.focus() and not _sig_gate.TOPIC
-            and (config.coverr_key or pixabay.configured())):
+    if signature.enabled() and not themes.focus() and (config.coverr_key or pixabay.configured()):
         memory = recent_video_ids(previews, limit=signature.MEMORY_REELS)
         exclude = set(memory) | set(recent) | locked | {v.id for v in selected}
         # Friends/couples, flag, car and Americana belong to BOTH worlds (owner: also in Rubin); priority order, and the
@@ -1630,6 +1626,9 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
             scene_out = storytelling.scene_outliers(shot_dna, scene_clip, _theme_gate.scene_prompts(scene_prompts),
                                                     scene["scene_reject"], strict=strict_scene, lenient=lenient_scene,
                                                     frames=bool(_theme_gate.TOPIC))  # V2: each edge frame too
+            # Owner, 14 Dec ("Einschübe wie US-Flagge und Range Rover sind doch gewünscht"): the
+            # director's signature inserts are deliberate — never removed for the theme's scene
+            scene_out -= set((signature_slots or {}).values())
             new_out, left_out = scene_out - left_out, left_out | scene_out
             for i in sorted(new_out):
                 print(f"Lana scene: rejected {selected[i].id} ({selected[i].title[:50]})")
@@ -1640,8 +1639,9 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
         # hard precondition for EVERY clip — stock, library, archive, signature — not only for
         # tagged sports-session clips, and it is checked before coherence can weigh looks.
         scene_left_out = set(left_out) - set(run.take("director_left_out"))
+        signature_idx = set((signature_slots or {}).values())
         for i, v in enumerate(selected):
-            off_theme = _theme_gate.clip_reason(v)
+            off_theme = None if i in signature_idx else _theme_gate.clip_reason(v)  # owner, 14 Dec
             if off_theme and i not in left_out:
                 print(f"Theme gate: left out {v.id} '{(v.title or '')[:50]}' ({off_theme})")
                 funnel.note(v, "content_excluded")

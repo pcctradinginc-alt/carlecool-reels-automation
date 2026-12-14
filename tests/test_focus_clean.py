@@ -25,5 +25,5 @@ def test_political_archive_titles_are_blocked():
 
 def test_focus_reels_skip_signature_inserts_and_the_trend_variant():
     src = (Path(__file__).resolve().parents[1] / "carlecool" / "main.py").read_text()
-    assert "signature.enabled() and not themes.focus()" in src
+    assert "if signature.enabled() and not themes.focus()" in src
     assert "elif themes.focus():" in src and "Trend variant B: skipped for the focus Reel" in src

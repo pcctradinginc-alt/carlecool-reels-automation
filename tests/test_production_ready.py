@@ -118,7 +118,9 @@ def test_a_slot_run_dispatch_is_a_regular_slot():
     assert "[triggers]" in Path("approval-worker/wrangler.toml").read_text(encoding="utf-8")
 
 
-def test_v2_reels_fetch_enough_clips_and_no_off_theme_signature_inserts():
+def test_v2_reels_fetch_enough_clips_and_keep_the_signature_inserts():
     src = Path("carlecool/main.py").read_text(encoding="utf-8")
     assert "stock_limit = max(stock_limit, min(18, planned_shots + 4))" in src
-    assert "not _sig_gate.TOPIC" in src
+    assert "not _sig_gate.TOPIC" not in src
+    assert "scene_out -= set((signature_slots or {}).values())" in src
+    assert "off_theme = None if i in signature_idx else _theme_gate.clip_reason(v)" in src
