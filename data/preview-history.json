@@ -5630,6 +5630,40 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-14T20:11:16+00:00",
+      "kind": "daily",
+      "run_id": 49363511682,
+      "track_id": "2437525035",
+      "video_ids": [
+        "pxb-7558",
+        "pxb-36607",
+        "pxb-141",
+        "pxb-339828",
+        "pxb-165496",
+        "pxb-338903",
+        "wm-a36951c8ca5d"
+      ],
+      "sha256": "882e8546fc87aa9bbe163e20f7ed0e5c8d152f721a33027b241df968c938a903",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "surf_culture",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "long",
+      "director": "anthony_mandler",
+      "bildwelt": "tropico",
+      "dominant_colour": "Dusty Pink",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "dark",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
