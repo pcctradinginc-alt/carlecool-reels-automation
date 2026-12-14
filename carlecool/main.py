@@ -1424,16 +1424,29 @@ def _direct(run: "ReelRun") -> None:
     want_archive = lo_arch > 0 and arch_kept and len(arch_kept) < lo_arch * shots_now + 0.5
     want_people = bool(cut.get("people_min")) and any(people.get(i) for i in kept)
     want_emotion = bool(cut.get("emotion_min")) and any(emotion.get(i) for i in kept)
+    # 14 Dec (real-pool run: Woodkid 25 % slow motion against 35–55 %): real slow motion needs a
+    # source with extra frames (≥ 29 fps, look.slowmo_factor). Below the minimum such clips are
+    # kept first and pulled into the storyboard.
+    lo_slow = float((cut.get("slowmo") or [0])[0] or 0)
+    slow_ok: dict[int, bool] = {}
+    if lo_slow > 0:
+        from . import look as _look_fps
+        factor = float((direction_plan.get("look") or {}).get("slowmo") or 1.6)
+        slow_ok = {i: _look_fps.slowmo_factor(factor, _look_fps.probe_fps(Path(paths[i])), 24) > 1.0
+                   for i in kept if i < len(paths)}
+    want_slow = bool(slow_ok) and any(slow_ok.values()) and sum(slow_ok.values()) < lo_slow * shots_now + 1.5
     for i in kept:
         bonus = ((STEER_BONUS if want_archive and i in arch else 0.0)
                  + (STEER_BONUS if want_people and people.get(i) else 0.0)
-                 + (STEER_BONUS / 2 if want_emotion and emotion.get(i) else 0.0))
+                 + (STEER_BONUS / 2 if want_emotion and emotion.get(i) else 0.0)
+                 + (STEER_BONUS if want_slow and slow_ok.get(i) else 0.0))
         if bonus:
             steer[i] = round(bonus, 3)
     if steer:
         print(f"Director {director_v2}: steering towards the profile minimums "
               f"(archive {len(arch_kept)}/{len(kept)}, people {sum(1 for i in kept if people.get(i))}, "
-              f"emotion {sum(1 for i in kept if emotion.get(i))}): bonus for {len(steer)} clips")
+              f"emotion {sum(1 for i in kept if emotion.get(i))}, "
+              f"slow-motion capable {sum(slow_ok.values())}): bonus for {len(steer)} clips")
     surplus = max(0, len(usable) - len(left) - need)
     if surplus:
         drop(sorted([i for i in usable if i not in left], key=lambda i: (i in steer, scores[i]["score"] is None,

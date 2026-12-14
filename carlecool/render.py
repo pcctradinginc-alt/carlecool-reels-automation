@@ -717,8 +717,17 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     # the Creative Director file (directors/*.json), see style.look().
     from .direction import is_mono
     mono = [is_mono(dna[s.source_index]) if dna and s.source_index < len(dna) else None for s in storyboard]
+    fps_cache: dict[int, float] = {}
+    slowable = None
+    if (look or {}).get("slowmo_share"):
+        for s in storyboard:
+            if s.source_index not in fps_cache:
+                fps_cache[s.source_index] = look_mod.probe_fps(videos[s.source_index])
+        slowable = [look_mod.slowmo_factor(float(look.get("slowmo") or 1.0), fps_cache[s.source_index], FPS) > 1.0
+                    for s in storyboard]
     shot_look = look_mod.plan_look(look, features, starts, [s.duration for s in storyboard],
-                                   seed=f"{features.excerpt_start}|{os.getenv('GITHUB_RUN_ID', '')}", mono=mono)
+                                   seed=f"{features.excerpt_start}|{os.getenv('GITHUB_RUN_ID', '')}", mono=mono,
+                                   slowable=slowable)
     for item in shot_look:  # frame-exact transitions keep the cuts on the beat grid
         item["dissolve_in"] = round(item["dissolve_in"] * FPS) / FPS
     from . import reach
@@ -766,7 +775,6 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     if look_mod.film_gate_on(look, f"{features.excerpt_start}|{os.getenv('GITHUB_RUN_ID', '')}"):
         gate = look_mod.make_film_gate(width, height, work / "film_gate.png")
         print("Look: Super 8 film gate")
-    fps_cache: dict[int, float] = {}
     slowed = 0
     bw_shots = 0
     punched = 0

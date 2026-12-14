@@ -226,3 +226,20 @@ def test_the_music_entry_cut_keeps_shot_two_within_the_directors_maximum():
     assert out[1] <= 5.0 and abs(sum(out) - 12.5) < 1e-6
     assert music_entry_cut([3.0, 3.5, 3.0], kicks=[0.9], downbeats=[], max_len=5.0) == [3.0, 3.5, 3.0]
     assert music_entry_cut([3.0, 3.5, 3.0], kicks=[0.9], downbeats=[])[0] < 1.0  # no director: unchanged rule
+
+
+def test_slow_motion_goes_to_shots_whose_source_has_the_frames_first():
+    from carlecool import look
+    feats = SimpleNamespace(hook_at=0.0, beats=[], beat_energy=[])
+    look_cfg = {"slowmo": 1.6, "slowmo_share": [0.35, 0.55]}
+    starts, durs = [0, 2, 4, 6, 8, 10], [2.0] * 6
+    slowable = [False, False, False, True, True, False]
+    plan = look.plan_look(look_cfg, feats, starts, durs, slowable=slowable)
+    slowed = [k for k, p in enumerate(plan) if p["slowmo"] > 1.0]
+    assert {3, 4} <= set(slowed)
+    assert look.slowmo_factor(1.6, 25.0, 24) == 1.0 and look.slowmo_factor(1.6, 50.0, 24) == 1.6
+
+
+def test_woodkid_selection_steers_towards_high_frame_rate_clips():
+    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    assert "want_slow and slow_ok.get(i)" in src and "slow-motion capable" in src

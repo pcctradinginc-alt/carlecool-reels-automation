@@ -36,13 +36,16 @@ def reel_is_bw(seed: str, share: float) -> bool:
 
 
 def plan_look(look: dict | None, features, starts: list[float], durations: list[float],
-              seed: str = "", mono: list[bool | None] | None = None) -> list[dict]:
+              seed: str = "", mono: list[bool | None] | None = None,
+              slowable: list[bool] | None = None) -> list[dict]:
     """Per shot: dissolve_in (s), slowmo factor, leak, punch_in, brightness offset.
 
     Creative Director System V2: `slowmo_share` [lo, hi] and `bw_share_range` [lo, hi] are
     screen-time shares the plan reaches (quietest shots slowed first; black and white on the
     shots chosen by the run seed, counting sources that are already black and white —
-    `mono`). Without them the legacy thresholds apply unchanged."""
+    `mono`). Without them the legacy thresholds apply unchanged. `slowable` (14 Dec): shots
+    whose source has the extra frames for real slow motion (≥ 29 fps) get it first — a 24/25 fps
+    source is never slowed (no duplicated frames), so the share would otherwise stay unreached."""
     n = len(starts)
     plan = [{"dissolve_in": 0.0, "slowmo": 1.0, "leak": False, "punch_in": False, "brightness": 0.0,
              "bw": False} for _ in range(n)]
@@ -83,7 +86,8 @@ def plan_look(look: dict | None, features, starts: list[float], durations: list[
         lo, hi = (float(x) for x in look["slowmo_share"])
         target = (lo + hi) / 2 * total
         got = 0.0
-        for k in sorted(range(1, n - 1), key=lambda k: (min(absolute[k], rank[k]), k)):
+        can = list(slowable or [True] * n) + [True] * n
+        for k in sorted(range(1, n - 1), key=lambda k: (not can[k], min(absolute[k], rank[k]), k)):
             if got >= target or got + durations[k] > hi * total + 1e-6:
                 continue
             plan[k]["slowmo"] = float(look["slowmo"])
