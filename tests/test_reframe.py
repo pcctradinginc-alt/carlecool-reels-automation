@@ -50,3 +50,49 @@ def test_static_filter_and_bounds():
     assert crop_filter(Crop(608, 400, 400), 1080, 2.0) == "crop=608:1080:400:0"
     crop = plan_crop(_samples([185, 185, 185], size=7), 0.0, 1.0)
     assert 0 <= crop.x_start <= 1920 - 608
+
+
+def test_royal_color_only():
+    from carlecool import direction
+
+    plans = [direction.reel_plan("woodkid", "monuments", [], str(i)) for i in range(24)]
+    looks = {p["bildwelt"]: p["look"] for p in plans}
+    assert looks["royal_color"]["axial_framing"]
+    assert not looks["noir_water"].get("axial_framing")
+
+
+def test_axial_holds_centre_but_preserves_off_axis_subject():
+    samples = _samples([86] * 9)
+    assert plan_crop(samples, 0, 3, axial=True) == Crop(608, 656, 656)
+    normal = plan_crop(samples, 0, 3)
+    assert normal.x_start != normal.x_end
+    side = plan_crop(_samples([150] * 9), 0, 3, axial=True)
+    assert side.x_start == side.x_end
+    assert side.x_start <= 1500 and side.x_end + side.width >= 1700
+    moving = _samples(list(range(10, 160, 10)))
+    follow = plan_crop(moving, 0, 4, axial=True)
+    assert follow.x_start < follow.x_end
+    assert follow == plan_crop(moving, 0, 4)
+
+
+def test_axial_filter_on_synthetic_chart():
+    import shutil
+    import subprocess
+
+    if not shutil.which("ffmpeg"):
+        import pytest
+        pytest.skip("needs FFmpeg")
+    for kind in ("push", "in", "out"):
+        raw = subprocess.check_output([
+            "ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+            "color=black:s=320x180:r=24:d=2,drawbox=x=60:y=0:w=200:h=180:color=white:t=fill",
+            "-vf", reframe.axial_filter((kind, .04), 2., 24) + ",format=gray", "-f", "rawvideo", "-"])
+        rows = np.frombuffer(raw, dtype=np.uint8).reshape(48, 180, 320)[:, 90].astype(float)
+        widths = rows.sum(axis=1) / 255.
+        if kind == "out":
+            widths = widths[::-1]
+        assert abs(widths[0] - 200) < .3 and abs(widths[-1] - 208) < .3
+        assert np.all(np.diff(widths) >= -.05)
+        assert abs(widths[24] - 204) < .4
+        centres = (rows @ np.arange(320)) / rows.sum(axis=1)
+        assert np.max(abs(centres - 159.5)) < .2

@@ -802,6 +802,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     flashes = 0
     whips = 0
     applied: list[dict] = []
+    axial = bool((look or {}).get("axial_framing"))
     for index, shot in enumerate(storyboard):
         styling = shot_look[index]
         source = videos[shot.source_index]
@@ -826,11 +827,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                     # One fixed window for both halves of the loop seam (no jump in framing).
                     last, first = storyboard[-1], storyboard[0]
                     span = reframe.plan_crop(samples[shot.source_index], last.source_offset,
-                                             last.duration + first.duration)
+                                             last.duration + first.duration, axial=axial)
                     x = (span.x_start + span.x_end) // 2
                     crop = reframe.Crop(span.width, x, x)
                 else:
-                    crop = reframe.plan_crop(samples[shot.source_index], shot.source_offset, shot.duration)
+                    crop = reframe.plan_crop(samples[shot.source_index], shot.source_offset, shot.duration,
+                                             axial=axial)
                 smart = [reframe.crop_filter(crop, src_h, shot.duration),
                          f"scale={width}:{height}:flags=lanczos"]
                 reframed += 1
@@ -845,7 +847,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         punch = styling["punch_in"] and not (src_w > src_h > 0 and chain and chain[0].startswith("split"))
         if punch:
             punched += 1  # peaks get closer, not busier
-        if fx["zoom"] or punch:
+        axial_move = axial and fx["zoom"] and not punch
+        if not axial_move and (fx["zoom"] or punch):
             # Phase 4 (audit E2): punch-in and push / drift are ONE per-frame scale + crop
             # (the punch-in no longer adds its own crop + rescale).
             chain += reach.zoom_filters(fx["zoom"] or ("hold", 0.0), shot.duration, width, height,
@@ -874,6 +877,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if not aligned_action and look and look.get("step_print") and index % 3 == 2 and 0 < index < len(storyboard) - 1:
             chain.append("fps=12")  # step-printing: every frame held twice
         chain.append(f"fps={FPS}")
+        if axial_move:
+            chain.append(reframe.axial_filter(fx["zoom"], shot.duration, FPS))
+            zoomed += 1
         if CLEAN_UP:
             # Light spatial + temporal denoise BEFORE the look: removes the stock clips'
             # compression noise/blocking, so the film grain is not stacked on artefacts.

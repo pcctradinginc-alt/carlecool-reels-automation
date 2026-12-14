@@ -110,7 +110,7 @@ def _best_left(profile: np.ndarray, window: int) -> int:
     return int(candidates[np.argmin(np.abs(candidates - centre))])
 
 
-def plan_crop(samples: FrameSamples, start: float, duration: float) -> Crop:
+def plan_crop(samples: FrameSamples, start: float, duration: float, *, axial: bool = False) -> Crop:
     """Crop window for the source time range [start, start + duration]."""
     crop_w = int(round(samples.src_h * TARGET_ASPECT / 2)) * 2
     crop_w = min(crop_w, samples.src_w - samples.src_w % 2)
@@ -132,7 +132,22 @@ def plan_crop(samples: FrameSamples, start: float, duration: float) -> Crop:
         return int(min(max_left, max(0, round(left * scale))))
 
     x0, x1, xm = to_src(first), to_src(last), to_src(overall)
-    if abs(x1 - x0) < MIN_PAN * samples.src_w or len(idx) < 3:
+    static = abs(x1 - x0) < MIN_PAN * samples.src_w or len(idx) < 3
+    if axial:
+        # Keep the optical axis only if the centre retains almost all of the
+        # best window's detail and movement in BOTH halves of the shot.
+        centre = (SAMPLE_WIDTH - window) // 2
+
+        def retains_focus(rows, best):
+            profile = rows.mean(axis=0)
+            return profile[centre:centre + window].sum() >= .95 * profile[best:best + window].sum()
+
+        if retains_focus(interest[:half], first) and retains_focus(interest[-half:], last):
+            x = max_left // 2
+            return Crop(crop_w, x, x)
+    if static:
+        if axial:
+            return Crop(crop_w, xm, xm)
         # Static subject: a slow drift (≈ DRIFT of the source width over the shot) makes
         # the reframing look intended rather than cropped (owner, 25 Nov: "artsy").
         drift = int(min(DRIFT * samples.src_w, max_left))
@@ -148,6 +163,22 @@ def plan_crop(samples: FrameSamples, start: float, duration: float) -> Crop:
         x0 = int(round(mid - direction * limit / 2))
         x1 = int(round(mid + direction * limit / 2))
     return Crop(crop_w, int(min(max_left, max(0, x0))), int(min(max_left, max(0, x1))))
+
+
+def axial_filter(zoom, duration: float, fps: int) -> str:
+    """Ease a planned centre move over the final output frames, without scale rounding."""
+    kind, amount = zoom
+    # FFmpeg perspective uses a one-based input frame counter.
+    last = max(1, round(duration * fps) - 1)
+    p = f"min(1,(in-1)/{last})"
+    ease = f"({p}*{p}*(3-2*{p}))"
+    if kind == "out":
+        ease = f"(1-{ease})"
+    inset = f"(0.5-0.5/(1+{amount:.6f}*{ease}))"
+    left, right = f"W*{inset}", f"W*(1-{inset})"
+    top, bottom = f"H*{inset}", f"H*(1-{inset})"
+    return (f"perspective=x0='{left}':y0='{top}':x1='{right}':y1='{top}':"
+            f"x2='{left}':y2='{bottom}':x3='{right}':y3='{bottom}':eval=frame")
 
 
 def crop_filter(crop: Crop, src_h: int, duration: float) -> str:

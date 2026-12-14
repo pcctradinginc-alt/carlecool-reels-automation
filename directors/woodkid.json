@@ -566,6 +566,9 @@
           "Deep Black": "#101012"
         },
         "base": "Antique Gold",
+        "look": {
+          "axial_framing": true
+        },
         "bw": [
           0.0,
           0.1
@@ -583,7 +586,10 @@
         "wanted": [
           "gold and marble in a palace",
           "red roses in soft light",
-          "a symmetrical royal interior"
+          "a symmetrical royal interior",
+          "a solitary figure framed by receding columns on a central axis",
+          "a frontal portrait with a softly blurred architectural background",
+          "a quiet silhouette against cool blue twilight"
         ]
       },
       "noir_water": {
