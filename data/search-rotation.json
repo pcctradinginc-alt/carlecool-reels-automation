@@ -4804,21 +4804,21 @@
    "zero": 0
   },
   "lana/sportsday|basketball": {
-   "last": "2026-12-13T22:04:19+00:00",
+   "last": "2026-12-14T00:25:25+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-13T22:04:19+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 0,
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-13T22:04:19+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
      "selected": 1,
-     "total_results": 35,
-     "unique_results": 35
+     "total_results": 71,
+     "unique_results": 70
     }
    },
    "zero": 0
@@ -5535,7 +5535,7 @@
    "zero": 0
   },
   "lana/sportsday|urban basketball": {
-   "last": "2026-12-13T22:04:19+00:00",
+   "last": "2026-12-14T00:25:25+00:00",
    "providers": {
     "coverr": {
      "last_searched": "2026-12-13T22:04:19+00:00",
@@ -5545,11 +5545,11 @@
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-13T22:04:19+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 50,
-     "unique_results": 49
+     "total_results": 100,
+     "unique_results": 98
     }
    },
    "zero": 0
@@ -6380,6 +6380,803 @@
      "selected": 0,
      "total_results": 100,
      "unique_results": 98
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|alley oop": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball bench reaction candid": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 47
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball bouncing on court": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 90,
+     "unique_results": 88
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball dribble crossover": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 82,
+     "unique_results": 80
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball dribbling": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 41,
+     "unique_results": 40
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball dunk": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 36,
+     "unique_results": 35
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball dunk slow motion": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 86,
+     "unique_results": 84
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball fast break": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 87,
+     "unique_results": 85
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball game": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball game crowd": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 98
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball layup": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 36,
+     "unique_results": 35
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball layup side view": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 86,
+     "unique_results": 84
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball player": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball player flying through the air": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 98
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball practice": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball shoes on court": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 98
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball shooting": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 42,
+     "unique_results": 41
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball spinning on finger": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 98
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball team huddle": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 98
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball teammates handshake courtside": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 72,
+     "unique_results": 70
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball through net close up": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 88,
+     "unique_results": 86
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|basketball training": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 48
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|college basketball": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 36,
+     "unique_results": 35
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|crossover dribble": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 7,
+     "unique_results": 7
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|crowd jumping arena": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|free throw": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 11,
+     "unique_results": 11
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|hoop at night city court": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 98
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|jump shot": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|layup slow motion": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 55,
+     "unique_results": 55
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|night basketball court lights": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 98
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|outdoor basketball hoop chain net": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 96
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|pickup basketball": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 36,
+     "unique_results": 35
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|player free throw": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|player take off to the rim": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|slam dunk": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    }
+   },
+   "zero": 1
+  },
+  "lana/sportsday|soccer dribbling": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|street basketball": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|streetball": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|streetball court sunset": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 99
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|streetball dunk": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|three pointer": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 3,
+     "unique_results": 3
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|vintage basketball game film": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 98
+    }
+   },
+   "zero": 0
+  },
+  "lana/sportsday|woman basketball player shooting": {
+   "last": "2026-12-14T00:25:25+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-14T00:25:25+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 94
     }
    },
    "zero": 0
