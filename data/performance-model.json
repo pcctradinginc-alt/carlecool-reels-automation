@@ -1668,33 +1668,33 @@
   },
   "song_hooks": {},
   "music_interest": {
-    "status": "failed",
+    "status": "ok",
     "tiktok": {
       "7d": {
-        "clicks": null,
-        "views": null,
-        "per_1000_views": null,
-        "status": "failed"
+        "clicks": 0,
+        "views": 4542,
+        "status": "partial",
+        "per_1000_views": null
       },
       "28d": {
-        "clicks": null,
-        "views": null,
-        "per_1000_views": null,
-        "status": "failed"
+        "clicks": 0,
+        "views": 14927,
+        "status": "partial",
+        "per_1000_views": null
       }
     },
     "instagram": {
       "7d": {
-        "clicks": null,
-        "views": null,
-        "per_1000_views": null,
-        "status": "failed"
+        "clicks": 0,
+        "views": 192,
+        "status": "partial",
+        "per_1000_views": null
       },
       "28d": {
-        "clicks": null,
-        "views": null,
-        "per_1000_views": null,
-        "status": "failed"
+        "clicks": 0,
+        "views": 561,
+        "status": "partial",
+        "per_1000_views": null
       }
     }
   }
