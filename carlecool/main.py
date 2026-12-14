@@ -757,6 +757,11 @@ def _select_stock_and_library(run: "ReelRun") -> None:
     stock_limit = max(6, min(14, planned_shots - 5))  # + signature shots, 2 Prelinger, 1 Wikimedia
     if _people_gate.PEOPLE_ALL:  # owner, 10 Dec: sports Reels want more cuts (#268/#271 had 6)
         stock_limit = max(14, stock_limit)  # headroom: the strict sports checks drop off-topic clips
+    if _theme_gate.TOPIC:
+        # Owner, 14 Dec (run 49363488415: Woodkid fetched 6–8 clips per attempt, 4 survived the
+        # binding theme / scene / quality checks): V2 Reels fetch enough on-theme clips for the
+        # quality minimum plus the clips those checks will remove
+        stock_limit = max(stock_limit, min(18, planned_shots + 4))
     print(f"Planned shots: {planned_shots}; fetching up to {stock_limit} stock clips")
     landscape_reserve = []  # downloaded landscape clips, used only to fill up
     from .dedupe import Library
@@ -1207,7 +1212,11 @@ def _prepare_shots(run: "ReelRun") -> None:
     from . import pixabay
     # owner, 13 Dec ("nur mit Motorsport"): a focus Reel shows the focus sport only — no
     # signature turntable / flag / car inserts from the director's world
-    if signature.enabled() and not themes.focus() and (config.coverr_key or pixabay.configured()):
+    # Owner, 14 Dec: in a V2 theme the signature inserts (US flag, car, ...) are off theme by
+    # definition — the binding theme gate removed them every time; they no longer take slots
+    from . import theme_gate as _sig_gate
+    if (signature.enabled() and not themes.focus() and not _sig_gate.TOPIC
+            and (config.coverr_key or pixabay.configured())):
         memory = recent_video_ids(previews, limit=signature.MEMORY_REELS)
         exclude = set(memory) | set(recent) | locked | {v.id for v in selected}
         # Friends/couples, flag, car and Americana belong to BOTH worlds (owner: also in Rubin); priority order, and the

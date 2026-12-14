@@ -116,3 +116,9 @@ def test_a_slot_run_dispatch_is_a_regular_slot():
     assert "EVENT: ${{ inputs.slot_run == true && 'schedule' || github.event_name }}" in wf
     assert "github.event_name == 'schedule' &&" not in wf  # every regular switch also covers slot_run
     assert "[triggers]" in Path("approval-worker/wrangler.toml").read_text(encoding="utf-8")
+
+
+def test_v2_reels_fetch_enough_clips_and_no_off_theme_signature_inserts():
+    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    assert "stock_limit = max(stock_limit, min(18, planned_shots + 4))" in src
+    assert "not _sig_gate.TOPIC" in src
