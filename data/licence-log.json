@@ -29858,6 +29858,122 @@
      "quality": 0.5208
     }
    ]
+  },
+  {
+   "at": "2026-12-14T02:54:24+00:00",
+   "run_id": 49193248719,
+   "song": "carl e cool - ducktales (da da da ddd)",
+   "sha256": "2a5a47294f9e2ea72f1c7cab036febd038a0b11a460c56e6065c9d346363705f",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by LadislavBur, Video by tacofleur) · GOAL TV / Wikimedia Commons (CC BY 3.0) · David Ruddell / Wikimedia Commons (CC BY 2.0) · U.S. National Archives (catalog.archives.gov, public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196318",
+     "provider": "europeana",
+     "title": "INTERNATIONAAL VOETBAL",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1196318?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-14",
+     "motif": "voetbal",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4339
+    },
+    {
+     "id": "pxb-43737",
+     "provider": "pixabay",
+     "title": "sports hall, gymnasium, indoor court, wooden floor, parquet, floor marking, court line, handball goal, goal net, futsal, empty, interior, polished floor, hardwood, camera movement, tracking shot, scho",
+     "page": "https://pixabay.com/videos/id-43737/",
+     "creator": "LadislavBur",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-14",
+     "motif": "header goal",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4642
+    },
+    {
+     "id": "pxb-12699",
+     "provider": "pixabay",
+     "title": "kettlebell, workout, exercise, fitness, man, strength, training, kettlebell swing, kettlebell juggling, outdoor, beach, coast, sea, rock, sky, cloud, balance, athletic, blue, sport",
+     "page": "https://pixabay.com/videos/id-12699/",
+     "creator": "tacofleur",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-14",
+     "motif": "soccer ball juggling",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6613
+    },
+    {
+     "id": "nara-32793",
+     "provider": "nara",
+     "title": "SOCCER GAME BETWEEN 69TH SIG BN & ARVN SIG BN; ETC",
+     "page": "https://catalog.archives.gov/id/32793",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/32793",
+     "used_at": "2026-12-14",
+     "motif": "soccer",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3336
+    },
+    {
+     "id": "pxb-31246",
+     "provider": "pixabay",
+     "title": "kettlebell, kettlebell-juggling, man, exercise, fitness, workout, strength-training, athlete, beach, shoreline, ocean, sand, cliff, rock, golden-hour, outdoor, training, swing, toss, catch",
+     "page": "https://pixabay.com/videos/id-31246/",
+     "creator": "tacofleur",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-14",
+     "motif": "soccer juggling",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6837
+    },
+    {
+     "id": "wm-d66d04547e82",
+     "provider": "wikimedia",
+     "title": "Paolo Maldini AC Milan Technical director 2018.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Paolo_Maldini_AC_Milan_Technical_director_2018.jpg",
+     "creator": "GOAL TV / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-14",
+     "motif": "Paolo Maldini",
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4996
+    },
+    {
+     "id": "wm-162688db3e8e",
+     "provider": "wikimedia",
+     "title": "Zinedine zidane wcf 2006.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Zinedine_zidane_wcf_2006.jpg",
+     "creator": "David Ruddell / Wikimedia Commons (CC BY 2.0)",
+     "licence": "CC BY 2.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0",
+     "used_at": "2026-12-14",
+     "motif": "Zinedine Zidane",
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5119
+    }
+   ]
   }
  ]
 }
