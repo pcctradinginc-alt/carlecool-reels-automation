@@ -28,6 +28,7 @@ def config(director: dict | None) -> dict:
     return {"prompts": tuple(st.get("payoff_prompts") or ()),
             "payoff": tuple(arc.get("payoff") or ARC["payoff"]),
             "hold": float(st.get("hold_payoff_s") or HOLD_S),
+            "continuous_payoff": bool(st.get("continuous_payoff")),
             # scene Reels (owner, 6 Dec: "das Reel um eine kleine Szene bauen"): few, long
             # shots and one figure / place seen in two or three moments of the same film
             "max_shots": int(st.get("max_shots") or 0),
@@ -257,6 +258,33 @@ def payoff_index(intervals: list[float], hook_at: float = 0.0, energies: list[fl
     if energies and len(energies) == n:
         return max(inside, key=lambda i: energies[i])
     return inside[len(inside) // 2]
+
+
+def continuous_payoff(intervals: list[float], index: int | None, hold: float,
+                      minimum: float, hook_at: float) -> list[float]:
+    """Grow one shot across the accent without merging or changing the bookends.
+
+    Borrow only from adjacent shots. Aim for 40% approach and 60% reaction
+    around a known hook, or extend symmetrically for an energy-selected slot.
+    """
+    out = list(intervals)
+    if index is None or not 0 < index < len(out) - 1 or out[index] >= hold:
+        return out
+    i = index
+    left = max(0., out[i - 1] - minimum) if i > 1 else 0.
+    right = max(0., out[i + 1] - minimum) if i < len(out) - 2 else 0.
+    extra = min(hold - out[i], left + right)
+    offset = hook_at - sum(out[:i])
+    desired = extra / 2
+    if hook_at > 0 and -.05 <= offset < out[i]:
+        desired = .4 * (out[i] + extra) - offset
+    before = min(left, extra, max(0., extra - right, desired))
+    if before > 0:
+        out[i - 1] = max(minimum, out[i - 1] - before)
+    out[i] += extra
+    if extra > before:
+        out[i + 1] = max(minimum, out[i + 1] - (extra - before))
+    return out
 
 
 def hold_payoff(intervals: list[float], index: int | None, hold: float = HOLD_S,
