@@ -8754,7 +8754,12 @@
     "at": "2026-12-14T21:06:23.698119+00:00",
     "issue_number": 388,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b205a562fc86e86e0b53b26",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
