@@ -8180,7 +8180,11 @@
     "at": "2026-12-14T12:14:10.651063+00:00",
     "issue_number": 376,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b1fdd98935148228dc7a237",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
