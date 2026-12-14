@@ -454,6 +454,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if opening is not None:
             base = [opening] + [i for i in base if i != opening]
             no_bookend = set(no_bookend) - {opening}
+    if cut_rules and (look or {}).get("group_interlude") and not action_mode():
+        from .direction import group_interlude
+        intervals = group_interlude(intervals, cut_rules, getattr(features, "beats", ()) or (),
+                                    payoff_slot, min((source_durations[i] for i in base), default=0.))
     from .cinematic import Shot
     motion_on = os.getenv("CARLECOOL_MOTION_MATCH", "true").lower() in ("true", "1", "yes", "on")
     slot_plan: list[str] = []  # Phase 3: dramaturgic function of each slot (for the Creative Plan)

@@ -155,6 +155,12 @@
       }
     },
     "summer_gathering": {
+      "group_interlude": true,
+      "wanted": [
+        "candid eye-level view among friends outdoors, people passing close in the foreground",
+        "a group moving together in dappled shade, sunlit landscape behind them",
+        "a close side profile in low warm backlight during a gathering"
+      ],
       "label": "Summer Gatherings, Dancing & Swimming Together",
       "topics": [
         "gathering",
@@ -176,6 +182,8 @@
         "friends jumping lake",
         "bonfire friends",
         "garden party",
+        "friends dancing outdoors sunset",
+        "summer picnic friends under trees",
         "beach party",
         "swimming together",
         "friends swimming lake"

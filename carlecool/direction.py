@@ -212,6 +212,9 @@ def reel_plan(director: str, theme: str | None, previews: list[dict], run_key: s
     if colour and not (bw and bw[0] >= 1.0):
         grade.append(tint_filter(colour[1], strength))
     look = dict(world.get("look") or {})
+    theme_cfg = (directors.get(director) or {}).get("themes", {}).get(theme or "", {})
+    if theme_cfg.get("group_interlude"):
+        look["group_interlude"] = True
     trans = dict(v2.get("transitions") or {})
     if not trans.get("dissolve"):
         look.update(dissolve=0.0)
@@ -237,7 +240,8 @@ def reel_plan(director: str, theme: str | None, previews: list[dict], run_key: s
             "dominant_colour": colour[0] if colour else None, "colour_hex": colour[1] if colour else None,
             "grade": grade, "look": look, "cut": cut, "transitions": trans,
             "dramaturgy": dict(v2.get("dramaturgy") or {}), "scoring": dict(v2.get("scoring") or {}),
-            "search_extra": list(world.get("search_extra") or []), "wanted": list(world.get("wanted") or []),
+            "search_extra": list(world.get("search_extra") or []),
+            "wanted": list(world.get("wanted") or []) + list(theme_cfg.get("wanted") or []),
             "quality_floor": dict(v2.get("quality_floor") or {}),
             "identity_checks": dict(v2.get("identity_checks") or {}),
             "feedback": {k: feedback[k] for k in ("effects_cut", "tint_factor", "signals", "story", "weak_ending",
@@ -251,6 +255,34 @@ def _snap(t: float, hits: list[float], window: float) -> float:
         return t
     near = min(hits, key=lambda h: abs(h - t))
     return near if abs(near - t) <= window else t
+
+
+def group_interlude(intervals: list[float], cut: dict, beats, payoff: int | None,
+                    source_cap: float) -> list[float]:
+    """Hold the group, take two brief glimpses, then land on the unchanged payoff."""
+    end = payoff if payoff is not None else (len(intervals) + 1) // 2
+    if end < 4 or end >= len(intervals) - 1:
+        return intervals
+    start = sum(intervals[:end - 3])
+    stop = sum(intervals[:end])
+    minimum = float(cut["min"])
+    cap = min(source_cap, float(cut["max"]))
+    # Keep the new cuts on the song's beats. Only redistribute the three lead-in shots.
+    target = (stop - start) / 5
+    hits = sorted(set(b for b in beats if start < b < stop))
+    choices = []
+    for i, a in enumerate(hits):
+        hold = a - start
+        if not intervals[end - 3] < hold <= cap or hold < minimum:
+            continue
+        for b in hits[i + 1:]:
+            left, right = b - a, stop - b
+            if (min(left, right) >= minimum and
+                    max(left, right) <= min(hold, intervals[end]) * .75):
+                choices.append(((left - target) ** 2 + (right - target) ** 2, [hold, left, right]))
+    if not choices:
+        return intervals
+    return intervals[:end - 3] + min(choices)[1] + intervals[end:]
 
 
 def paced(cut: dict, pace_factor: float | None) -> dict:
