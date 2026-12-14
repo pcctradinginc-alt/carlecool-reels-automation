@@ -492,7 +492,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 slot_plan.clear()
                 slot_plan.extend(functions)
                 matched, _score = coherence.sequence(board, energies, dna, source_durations, locked,
-                                                     emphasis=emphasis, accents=accents, functions=functions)
+                                                     emphasis=emphasis, accents=accents, functions=functions,
+                                                     sport_release=bool((look or {}).get("sport_release")))
             if matched is None:
                 matched = look_mod.match_motion(board, energies, motion, source_durations, locked)
             matched_any = matched != board

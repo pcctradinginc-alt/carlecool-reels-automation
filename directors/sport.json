@@ -4,7 +4,7 @@
   "label": "SPORT – Sanders × Romanek",
   "active": true,
   "order": 5,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "summary": "Dunkles Streiflicht und körperliche Wucht treffen auf präzise Bildachsen und wiederkehrende Bewegungen im Takt.",
   "world": "sport",
   "variant": null,
@@ -44,7 +44,12 @@
         "tempo": "fast",
         "drive": "groove",
         "sound": "dark"
-      }
+      },
+      "wanted": [
+        "tight shot of a running back pinning the football to his ribs",
+        "a low tracking view behind a ball carrier sprinting through a gap",
+        "overhead view of an American football runner cutting across the field"
+      ]
     },
     "soccer": {
       "label": "Football",
@@ -78,7 +83,12 @@
         "tempo": "fast",
         "drive": "groove",
         "sound": "dark"
-      }
+      },
+      "wanted": [
+        "close view of a planted boot beside a soccer ball",
+        "wide sideline view of a winger accelerating into open grass",
+        "a goalkeeper breathing hard after a save"
+      ]
     },
     "running": {
       "label": "Sprint",
@@ -112,7 +122,12 @@
         "tempo": "fast",
         "drive": "groove",
         "sound": "dark"
-      }
+      },
+      "wanted": [
+        "close view of a tense calf and spikes on the starting block",
+        "overhead view of a lone sprinter between parallel lane markings",
+        "a runner bent over catching breath after a sprint"
+      ]
     },
     "basketball": {
       "label": "Basketball",
@@ -146,7 +161,13 @@
         "tempo": "fast",
         "drive": "groove",
         "sound": "dark"
-      }
+      },
+      "wanted": [
+        "a lone basketball player dwarfed by a night court under greenish lights",
+        "tight shot of fingers cradling an orange basketball in shadow",
+        "a planted sneaker on hardwood before a drive to the basket",
+        "a sweaty basketball player catching breath on the bench"
+      ]
     }
   },
   "search": [
@@ -214,7 +235,7 @@
     "music"
   ],
   "storytelling": {
-    "principle": "Eine Sportart. Anspannung im Detail, Bewegung entlang einer klaren Achse, Entscheidung auf dem musikalischen Akzent und Rückkehr in Bewegung.",
+    "principle": "Eine Sportart. Vor dem Antritt einen Blick, eine Hand oder den belasteten Fuß zeigen. Auf dem Akzent den Raum öffnen und die Bewegung lesbar machen. Nach der Anstrengung eine Reaktion zulassen, dann zurück in Bewegung.",
     "arc": {
       "hook": [
         0,
@@ -265,7 +286,9 @@
         },
         "base": "Steel",
         "grade": [],
-        "look": {}
+        "look": {
+          "sport_release": true
+        }
       }
     },
     "cut": {

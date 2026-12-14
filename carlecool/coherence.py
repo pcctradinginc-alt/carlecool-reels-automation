@@ -173,9 +173,22 @@ def _music_fit(dna, energy_rank: float, motion_ranks: dict[int, float], src: int
     return 1.0 - abs(energy_rank - motion_ranks[src])
 
 
+def _sport_release(before: dict | None, after: dict | None) -> float:
+    """Prefer a tight preparation followed by readable, faster full-body action."""
+    if not before or not after or before.get("shot_size") not in ("close", "detail") \
+            or after.get("shot_size") not in ("medium", "wide"):
+        return 0.0
+    a, b = before.get("motion"), after.get("motion")
+    if a is None or b is None or b <= a:
+        return 0.0
+    # Use the same motion scale as transition(). Keep the existing axis penalty.
+    return MATCH_CUT_BONUS * (1.0 - _closeness(a, b, 10.0))
+
+
 def sequence(shots, energies: list[float], dna: list[dict | None], source_durations: list[float],
              locked: set[int], beam: int = BEAM, emphasis: dict | None = None,
-             accents: set[int] | None = None, functions: list[str] | None = None):
+             accents: set[int] | None = None, functions: list[str] | None = None,
+             sport_release: bool = False):
     """Re-pair sources and free slots so the whole Reel flows; returns (shots, mean score)."""
     from .cinematic import Shot
     n = len(shots)
@@ -222,6 +235,8 @@ def sequence(shots, energies: list[float], dna: list[dict | None], source_durati
                 if prev is not None:
                     link = pair(prev, src)
                     s += link
+                    if sport_release and accents and i in accents:
+                        s += _sport_release(dna[prev], dna[src])
                     if accents and i in accents and prev != src and link > MATCH_CUT_LINK:
                         s += MATCH_CUT_BONUS  # match cut: strong visual link exactly on the beat accent
                 nxt = i + 1
