@@ -1,51 +1,44 @@
 {
- "n_good": 86,
+ "n_good": 69,
  "n_bad": 33,
  "min_verdicts": 20,
  "status": "not predictive",
- "median_good": 0.881,
+ "median_good": 0.88,
  "median_bad": 0.887,
  "plan_parts": {
   "coherence": {
-   "status": "predictive",
-   "gap": 0.118,
-   "n": 21,
-   "multiplier": 1.5
+   "status": "insufficient",
+   "n": 18,
+   "multiplier": 1.0
   },
   "quality": {
-   "status": "neutral",
-   "gap": -0.002,
-   "n": 21,
+   "status": "insufficient",
+   "n": 18,
    "multiplier": 1.0
   },
   "opening": {
-   "status": "neutral",
-   "gap": -0.014,
-   "n": 21,
+   "status": "insufficient",
+   "n": 18,
    "multiplier": 1.0
   },
   "variety": {
-   "status": "predictive",
-   "gap": 0.1,
-   "n": 21,
-   "multiplier": 1.5
+   "status": "insufficient",
+   "n": 18,
+   "multiplier": 1.0
   },
   "distinct": {
-   "status": "predictive",
-   "gap": 0.108,
-   "n": 21,
-   "multiplier": 1.5
+   "status": "insufficient",
+   "n": 18,
+   "multiplier": 1.0
   },
   "fresh": {
-   "status": "inverted",
-   "gap": -0.5,
-   "n": 21,
-   "multiplier": 0.5
+   "status": "insufficient",
+   "n": 18,
+   "multiplier": 1.0
   },
   "moment": {
-   "status": "neutral",
-   "gap": 0.006,
-   "n": 21,
+   "status": "insufficient",
+   "n": 18,
    "multiplier": 1.0
   }
  },
@@ -53,74 +46,74 @@
   "lana": {
    "coherence": {
     "status": "insufficient",
-    "n": 17,
+    "n": 15,
     "multiplier": 1.0
    },
    "quality": {
     "status": "insufficient",
-    "n": 17,
+    "n": 15,
     "multiplier": 1.0
    },
    "opening": {
     "status": "insufficient",
-    "n": 17,
+    "n": 15,
     "multiplier": 1.0
    },
    "variety": {
     "status": "insufficient",
-    "n": 17,
+    "n": 15,
     "multiplier": 1.0
    },
    "distinct": {
     "status": "insufficient",
-    "n": 17,
+    "n": 15,
     "multiplier": 1.0
    },
    "fresh": {
     "status": "insufficient",
-    "n": 17,
+    "n": 15,
     "multiplier": 1.0
    },
    "moment": {
     "status": "insufficient",
-    "n": 17,
+    "n": 15,
     "multiplier": 1.0
    }
   },
   "night": {
    "coherence": {
     "status": "insufficient",
-    "n": 4,
+    "n": 3,
     "multiplier": 1.0
    },
    "quality": {
     "status": "insufficient",
-    "n": 4,
+    "n": 3,
     "multiplier": 1.0
    },
    "opening": {
     "status": "insufficient",
-    "n": 4,
+    "n": 3,
     "multiplier": 1.0
    },
    "variety": {
     "status": "insufficient",
-    "n": 4,
+    "n": 3,
     "multiplier": 1.0
    },
    "distinct": {
     "status": "insufficient",
-    "n": 4,
+    "n": 3,
     "multiplier": 1.0
    },
    "fresh": {
     "status": "insufficient",
-    "n": 4,
+    "n": 3,
     "multiplier": 1.0
    },
    "moment": {
     "status": "insufficient",
-    "n": 4,
+    "n": 3,
     "multiplier": 1.0
    }
   },
