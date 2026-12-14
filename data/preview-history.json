@@ -5490,6 +5490,41 @@
         "space": "tight",
         "bpm": 92.3
       }
+    },
+    {
+      "at": "2026-12-14T04:11:00+00:00",
+      "kind": "daily",
+      "run_id": 49201636995,
+      "track_id": "2437525059",
+      "video_ids": [
+        "pxb-6787",
+        "pxb-254154",
+        "nara-32370",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+        "pxb-122965",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1254372",
+        "sport-track-reset",
+        "pxb-394779",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195974",
+        "pxb-368",
+        "pxb-262658"
+      ],
+      "sha256": "de8426691d2eb72a6bf30598f142a874ef1dfeb9dee5e7a2bed493e61f21c5e6",
+      "trigger": "workflow_dispatch",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "signature",
+      "hook_strategy": "unusual",
+      "excerpt": "start",
+      "length_bucket": "long",
+      "director": "lana",
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 76.0
+      }
     }
   ]
 }
