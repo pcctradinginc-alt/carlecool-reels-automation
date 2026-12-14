@@ -5525,6 +5525,41 @@
         "space": "tight",
         "bpm": 76.0
       }
+    },
+    {
+      "at": "2026-12-14T06:35:53+00:00",
+      "kind": "daily",
+      "run_id": 49218492692,
+      "track_id": "2437525047",
+      "video_ids": [
+        "sport-track-rain",
+        "pxb-2343",
+        "sport-21-01",
+        "pxb-208442",
+        "pxb-339840",
+        "NfYrLuwUi4",
+        "pxb-213622",
+        "pxb-46449",
+        "pxb-116341",
+        "sport-track-effort",
+        "pt-a6fb1b49-f4ce-4706-b36d-704c6dd9502f"
+      ],
+      "sha256": "c185e3b402a48cd3103f6834b7b337395123fe6c521ca3f2959b5300dcef0d80",
+      "trigger": "workflow_dispatch",
+      "style": "lana",
+      "theme": "sportsday",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "long",
+      "director": "lana",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
