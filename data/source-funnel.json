@@ -1881,6 +1881,86 @@
    "run": "49363488415",
    "theme": "swimming",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-14T20:10:09+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 48,
+     "missing_cache": 5,
+     "searches": 8
+    },
+    "europeana": {
+     "searches": 1
+    },
+    "openverse": {
+     "raw_hits": 1,
+     "searches": 4
+    },
+    "pixabay": {
+     "cap_reached": 12,
+     "content_excluded": 24,
+     "missing_cache": 8,
+     "raw_hits": 450,
+     "searches": 9,
+     "used": 6
+    },
+    "prelinger": {
+     "content_excluded": 18,
+     "download_errors": 1,
+     "missing_cache": 8,
+     "raw_hits": 19,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 3,
+     "raw_hits": 25,
+     "searches": 12,
+     "used": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1135,
+    "downloaded": 10,
+    "library": {
+     "catalogued_director": 1,
+     "eligible": 1,
+     "reserve_locked": 1,
+     "selected": 2,
+     "with_file": 0
+    },
+    "library_rendered": 2,
+    "on_theme": 16,
+    "on_theme_left_out": {},
+    "reachable": 18,
+    "rendered": 7,
+    "screen_time": {
+     "pxb-141": 1.67,
+     "pxb-165496": 3.38,
+     "pxb-338903": 1.67,
+     "pxb-339828": 1.67,
+     "pxb-36607": 8.26,
+     "pxb-7558": 1.67,
+     "wm-a36951c8ca5d": 1.75
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 14
+    }
+   },
+   "run": "49363511682",
+   "theme": "surf_culture",
+   "used_ids": [
+    "pxb-7558",
+    "pxb-36607",
+    "pxb-141",
+    "pxb-339828",
+    "pxb-165496",
+    "pxb-338903",
+    "wm-a36951c8ca5d"
+   ]
   }
  ]
 }
