@@ -1435,6 +1435,10 @@ def _direct(run: "ReelRun") -> None:
         slow_ok = {i: _look_fps.slowmo_factor(factor, _look_fps.probe_fps(Path(paths[i])), 24) > 1.0
                    for i in kept if i < len(paths)}
     want_slow = bool(slow_ok) and any(slow_ok.values()) and sum(slow_ok.values()) < lo_slow * shots_now + 1.5
+    if lo_slow > 0:
+        print(f"Director {director_v2}: {sum(slow_ok.values())} of {len(slow_ok)} kept clips can be slowed "
+              f"(>= 29 fps); slow-motion minimum {lo_slow:.0%}" + ("" if any(slow_ok.values()) else
+              " — not reachable with this material"))
     for i in kept:
         bonus = ((STEER_BONUS if want_archive and i in arch else 0.0)
                  + (STEER_BONUS if want_people and people.get(i) else 0.0)
