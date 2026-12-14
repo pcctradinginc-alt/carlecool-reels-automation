@@ -6347,6 +6347,29 @@
       }
      },
      "valid": true
+    },
+    "d7": {
+     "fetched": "2026-12-14T06:25:33+00:00",
+     "age_hours": 169.5,
+     "platforms": {
+      "tiktok": {
+       "views": 10.0,
+       "impressions": 0.0,
+       "reach": 7.0,
+       "likes": 0.0,
+       "comments": 0.0,
+       "shares": 0.0,
+       "saves": 0.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 2450.0,
+       "completionRate": 0.0,
+       "replays": 0.0,
+       "videoDurationSeconds": 20.054,
+       "engagementRate": 0.0,
+       "url": "https://www.tiktok.com/@carl_e_cool/video/7716421959285755169?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+      }
+     },
+     "valid": true
     }
    }
   },
@@ -10020,9 +10043,1061 @@
     "variant": null
    },
    "checkpoints": {}
+  },
+  "6b1f097bbd104cafc9b75c9f": {
+   "track_id": "2437525050",
+   "at": "2026-12-13T21:09:11.000052+00:00",
+   "target": "tiktok",
+   "facts": {
+    "archival": 4,
+    "bpm": 92.3,
+    "coherence": 0.4116,
+    "critic": {
+     "aesthetic": [
+      "material does not fit together (the edit is already the best order)"
+     ],
+     "re_edited": null,
+     "score": 0.739,
+     "technical": []
+    },
+    "director": "night",
+    "excerpt": "start",
+    "excerpt_start": 0.09,
+    "experiment": "hook_strategy",
+    "experiment_overrides": [],
+    "first_shot_s": 1.25,
+    "goodvibes_turn": false,
+    "hashtags": [
+     "#carlecool",
+     "#baseball",
+     "#basketball",
+     "#running",
+     "#instrumental"
+    ],
+    "hook_at": 0.0,
+    "hook_line": "pov: 2 am, one more take",
+    "hook_strategy": "motion",
+    "length_bucket": "long",
+    "length_s": 20.8,
+    "library_clips": 3,
+    "library_clips_selected": 4,
+    "loop_sealed": true,
+    "opening_clip": "pxb-20104",
+    "opening_motif": "boxing gloves",
+    "opening_source": "pixabay",
+    "payoff": {
+     "clip": null,
+     "establishing": 9,
+     "resolution": 3,
+     "score": null,
+     "slot": 5
+    },
+    "pipeline": "cinematic",
+    "plan": {
+     "coherence": 0.4116,
+     "distinct": 0.9167,
+     "fresh": 1.0,
+     "moment": 0.5377,
+     "opening": 0.512,
+     "quality": 0.4472,
+     "reference": 0.6187,
+     "seconds": 20.79,
+     "total": 0.4587,
+     "variant": 0.0,
+     "variety": 0.1091
+    },
+    "production_funnel": {
+     "accepted": 12,
+     "catalogued": 1048,
+     "downloaded": 14,
+     "library": {
+      "catalogued_director": 247,
+      "eligible": 0,
+      "reserve_locked": 7,
+      "selected": 4,
+      "with_file": 64
+     },
+     "library_rendered": 3,
+     "on_theme": 44,
+     "on_theme_left_out": {
+      "sport-23-02": "look-alike cut",
+      "wm-f6878e6dfcb8": "look-alike cut"
+     },
+     "reachable": 101,
+     "rendered": 11,
+     "screen_time": {
+      "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1215711": 2.62,
+      "pxb-20104": 4.21,
+      "pxb-242741": 2.5,
+      "pxb-45261": 1.25,
+      "sport-17-01": 1.29,
+      "sport-17-02": 2.58,
+      "sport-17-03": 1.21,
+      "sport-23-01": 1.29,
+      "sport-park-bar": 1.21,
+      "sport-park-rope": 1.29,
+      "wm-fe6943747146": 1.33
+     },
+     "stock": {
+      "candidates": 37,
+      "on_theme": 37
+     }
+    },
+    "question": false,
+    "reach_fx": true,
+    "roles": [],
+    "scenes": 12,
+    "sport_references": {
+     "observed": {
+      "action_payoff": false,
+      "documented_session": false,
+      "establishing": true,
+      "hard_cuts": true,
+      "motion_on_accent": false,
+      "reaction": true,
+      "timed_words": false
+     },
+     "references": {
+      "17-basketball": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": true
+      },
+      "19-training": {
+       "action_payoff": false,
+       "hard_cuts": true
+      },
+      "20-multisport": {
+       "action_payoff": false,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": true
+      },
+      "21-baseball": {
+       "action_payoff": false,
+       "documented_session": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": true
+      },
+      "22-football": {
+       "action_payoff": false,
+       "documented_session": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": true
+      },
+      "23-skate": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "24-tennis": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "courtside-exchange": {
+       "establishing": true,
+       "reaction": true
+      },
+      "f1-archive-schumacher": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "f1-archive-senna": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "park-words": {
+       "action_payoff": false,
+       "hard_cuts": true,
+       "timed_words": false
+      },
+      "rain-track": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": true
+      },
+      "ridge-silhouette": {
+       "action_payoff": false,
+       "documented_session": false,
+       "establishing": true
+      },
+      "rope-continuity": {
+       "action_payoff": false
+      },
+      "running-coached-training": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-profile-stride": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-solitary-training": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-start-drive": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-urban-race": {
+       "action_payoff": false,
+       "documented_session": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "sport-team-reaction": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "stadium-solitude": {
+       "action_payoff": false,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "street-race-pan": {
+       "action_payoff": false
+      },
+      "training-pulses": {
+       "hard_cuts": true,
+       "motion_on_accent": false
+      }
+     },
+     "session": null
+    },
+    "storyboard": 0,
+    "style": "lana",
+    "style_basis": "manual",
+    "text_hook": true,
+    "theme": "stadium",
+    "theme_roof": "stadium",
+    "trend_bucket": "trend",
+    "trend_id": "satisfying-analog-loop",
+    "trend_idea": "satisfying-analog-loop",
+    "trend_mode": "pair",
+    "trend_pair": "satisfying-analog-loop",
+    "trend_score": 67.1,
+    "trend_variant": "B",
+    "variant": "night"
+   },
+   "checkpoints": {}
+  },
+  "6b1f758498e566c3d6881657": {
+   "track_id": "2437525059",
+   "at": "2026-12-14T04:50:08.275181+00:00",
+   "target": "tiktok",
+   "facts": {
+    "archival": 10,
+    "bpm": 76.0,
+    "coherence": 0.3416,
+    "critic": {
+     "aesthetic": [
+      "material does not fit together (the edit is already the best order)"
+     ],
+     "re_edited": 0,
+     "score": 0.711,
+     "technical": []
+    },
+    "director": "lana",
+    "excerpt": "start",
+    "excerpt_start": 1.46,
+    "experiment": "hook_strategy",
+    "experiment_overrides": [],
+    "first_shot_s": 1.54,
+    "goodvibes_turn": false,
+    "hashtags": [
+     "#carlecool",
+     "#gymvibes",
+     "#surfing",
+     "#football",
+     "#lofibeats"
+    ],
+    "hook_at": 0.0,
+    "hook_line": "",
+    "hook_strategy": "unusual",
+    "length_bucket": "long",
+    "length_s": 25.26,
+    "library_clips": 3,
+    "library_clips_selected": 7,
+    "loop_sealed": true,
+    "music": {
+     "bpm": 76.0,
+     "drive": "sparse",
+     "excerpt": "start",
+     "sound": "warm",
+     "space": "tight",
+     "tempo": "slow"
+    },
+    "opening_clip": "pxb-262658",
+    "opening_motif": "sailing",
+    "opening_source": "pixabay",
+    "payoff": {
+     "clip": 4,
+     "establishing": 0,
+     "resolution": 3,
+     "score": 0.2735,
+     "slot": 7
+    },
+    "pipeline": "cinematic",
+    "plan": {
+     "coherence": 0.3416,
+     "distinct": 0.9167,
+     "fresh": 1.0,
+     "moment": 0.4425,
+     "opening": 0.571,
+     "quality": 0.4993,
+     "reference": 0.4897,
+     "seconds": 25.25,
+     "total": 0.4296,
+     "variant": 2.0,
+     "variety": 0.1091
+    },
+    "production": "manual_test",
+    "production_funnel": {
+     "accepted": 13,
+     "catalogued": 1069,
+     "downloaded": 18,
+     "library": {
+      "catalogued_director": 824,
+      "eligible": 19,
+      "reserve_locked": 0,
+      "selected": 7,
+      "with_file": 162
+     },
+     "library_rendered": 3,
+     "on_theme": 52,
+     "on_theme_left_out": {
+      "11HBktj6GE": "scene check",
+      "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1193985": "scene check",
+      "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195126": "scene check",
+      "pl-cbas_00008": "scene check",
+      "wm-ab13f4393b0e": "scene check"
+     },
+     "reachable": 195,
+     "rendered": 11,
+     "screen_time": {
+      "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195974": 1.58,
+      "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995": 3.17,
+      "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1254372": 1.58,
+      "nara-32370": 1.58,
+      "pxb-122965": 3.21,
+      "pxb-254154": 1.71,
+      "pxb-262658": 4.58,
+      "pxb-368": 3.17,
+      "pxb-394779": 1.58,
+      "pxb-6787": 1.54,
+      "sport-track-reset": 1.54
+     },
+     "stock": {
+      "candidates": 33,
+      "on_theme": 33
+     }
+    },
+    "question": true,
+    "reach_fx": true,
+    "roles": [],
+    "scenes": 12,
+    "sport_references": {
+     "observed": {
+      "action_payoff": true,
+      "documented_session": false,
+      "establishing": true,
+      "hard_cuts": true,
+      "motion_on_accent": false,
+      "reaction": true,
+      "timed_words": false
+     },
+     "references": {
+      "17-basketball": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": true
+      },
+      "19-training": {
+       "action_payoff": true,
+       "hard_cuts": true
+      },
+      "20-multisport": {
+       "action_payoff": true,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": true
+      },
+      "21-baseball": {
+       "action_payoff": true,
+       "documented_session": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": true
+      },
+      "22-football": {
+       "action_payoff": true,
+       "documented_session": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": true
+      },
+      "23-skate": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "24-tennis": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "courtside-exchange": {
+       "establishing": true,
+       "reaction": true
+      },
+      "f1-archive-schumacher": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "f1-archive-senna": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "park-words": {
+       "action_payoff": true,
+       "hard_cuts": true,
+       "timed_words": false
+      },
+      "rain-track": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": true
+      },
+      "ridge-silhouette": {
+       "action_payoff": true,
+       "documented_session": false,
+       "establishing": true
+      },
+      "rope-continuity": {
+       "action_payoff": true
+      },
+      "running-coached-training": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-profile-stride": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-solitary-training": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-start-drive": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-urban-race": {
+       "action_payoff": true,
+       "documented_session": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "sport-team-reaction": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "stadium-solitude": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "street-race-pan": {
+       "action_payoff": true
+      },
+      "training-pulses": {
+       "hard_cuts": true,
+       "motion_on_accent": false
+      }
+     },
+     "session": null
+    },
+    "storyboard": 0,
+    "style": "lana",
+    "style_basis": "manual",
+    "text_hook": false,
+    "theme": "sportsday",
+    "theme_roof": "sportsday",
+    "trend_bucket": "signature",
+    "trend_id": null,
+    "trend_idea": "nostalgic-memory-edit",
+    "trend_mode": "pair",
+    "variant": null
+   },
+   "checkpoints": {}
+  },
+  "6b1f7614255cfb469c851daf": {
+   "track_id": "2437525062",
+   "at": "2026-12-14T04:52:31.991612+00:00",
+   "target": "tiktok",
+   "facts": {
+    "archival": 5,
+    "bpm": 86.1,
+    "coherence": 0.3186,
+    "critic": {
+     "aesthetic": [
+      "material does not fit together (the edit is already the best order)"
+     ],
+     "re_edited": 0,
+     "score": 0.701,
+     "technical": []
+    },
+    "director": "lana",
+    "excerpt": "start",
+    "excerpt_start": 2.55,
+    "experiment": "hook_strategy",
+    "experiment_overrides": [],
+    "first_shot_s": 1.33,
+    "goodvibes_turn": false,
+    "hashtags": [
+     "#carlecool",
+     "#football",
+     "#americanfootball",
+     "#lofibeats",
+     "#americana"
+    ],
+    "hook_at": 0.0,
+    "hook_line": "",
+    "hook_strategy": "unusual",
+    "length_bucket": "long",
+    "length_s": 22.29,
+    "library_clips": 0,
+    "library_clips_selected": 0,
+    "loop_sealed": true,
+    "music": {
+     "bpm": 86.1,
+     "drive": "groove",
+     "excerpt": "start",
+     "sound": "bright",
+     "space": "tight",
+     "tempo": "slow"
+    },
+    "opening_clip": "pxb-226070",
+    "opening_motif": "football training",
+    "opening_source": "pixabay",
+    "payoff": {
+     "clip": 0,
+     "establishing": 2,
+     "motion_accent_s": 10.542,
+     "resolution": 5,
+     "score": 0.2415,
+     "slot": 3
+    },
+    "pipeline": "cinematic",
+    "plan": {
+     "coherence": 0.3186,
+     "distinct": 0.8571,
+     "fresh": 1.0,
+     "moment": 0.2231,
+     "opening": 0.5208,
+     "quality": 0.4539,
+     "reference": 0.4407,
+     "seconds": 22.29,
+     "total": 0.4073,
+     "variant": 0.0,
+     "variety": 0.2
+    },
+    "production": "manual_test",
+    "production_funnel": {
+     "accepted": 6,
+     "catalogued": 1057,
+     "downloaded": 7,
+     "library": {
+      "catalogued_director": 812,
+      "eligible": 17,
+      "reserve_locked": 0,
+      "selected": 0,
+      "with_file": 162
+     },
+     "library_rendered": 0,
+     "on_theme": 22,
+     "on_theme_left_out": {},
+     "reachable": 176,
+     "rendered": 6,
+     "screen_time": {
+      "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642": 4.25,
+      "pt-f9fcf9e7-b137-4f19-9742-2a503fb32289": 1.42,
+      "pxb-104208": 2.83,
+      "pxb-226070": 6.75,
+      "wm-0cae0a602544": 4.21,
+      "wm-3eac2defb58d": 2.83
+     },
+     "stock": {
+      "candidates": 14,
+      "on_theme": 5
+     }
+    },
+    "question": false,
+    "reach_fx": true,
+    "roles": [],
+    "scenes": 7,
+    "sport_references": {
+     "observed": {
+      "action_payoff": true,
+      "documented_session": false,
+      "establishing": true,
+      "hard_cuts": true,
+      "motion_on_accent": true,
+      "reaction": true,
+      "timed_words": false
+     },
+     "references": {
+      "17-basketball": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": true,
+       "reaction": true
+      },
+      "19-training": {
+       "action_payoff": true,
+       "hard_cuts": true
+      },
+      "20-multisport": {
+       "action_payoff": true,
+       "hard_cuts": true,
+       "motion_on_accent": true,
+       "reaction": true
+      },
+      "21-baseball": {
+       "action_payoff": true,
+       "documented_session": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": true,
+       "reaction": true
+      },
+      "22-football": {
+       "action_payoff": true,
+       "documented_session": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": true,
+       "reaction": true
+      },
+      "23-skate": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "24-tennis": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "courtside-exchange": {
+       "establishing": true,
+       "reaction": true
+      },
+      "f1-archive-schumacher": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "f1-archive-senna": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "park-words": {
+       "action_payoff": true,
+       "hard_cuts": true,
+       "timed_words": false
+      },
+      "rain-track": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "motion_on_accent": true,
+       "reaction": true
+      },
+      "ridge-silhouette": {
+       "action_payoff": true,
+       "documented_session": false,
+       "establishing": true
+      },
+      "rope-continuity": {
+       "action_payoff": true
+      },
+      "running-coached-training": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-profile-stride": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-solitary-training": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-start-drive": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "running-urban-race": {
+       "action_payoff": true,
+       "documented_session": false,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "sport-team-reaction": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true,
+       "reaction": true
+      },
+      "stadium-solitude": {
+       "action_payoff": true,
+       "establishing": true,
+       "hard_cuts": true
+      },
+      "street-race-pan": {
+       "action_payoff": true
+      },
+      "training-pulses": {
+       "hard_cuts": true,
+       "motion_on_accent": true
+      }
+     },
+     "session": null
+    },
+    "storyboard": 0,
+    "style": "lana",
+    "style_basis": "manual",
+    "text_hook": false,
+    "theme": "sportsday",
+    "theme_roof": "sportsday",
+    "trend_bucket": "signature",
+    "trend_id": null,
+    "trend_idea": "satisfying-analog-loop",
+    "trend_mode": "pair",
+    "variant": null
+   },
+   "checkpoints": {}
+  },
+  "6b1f7697c0b08e82596c9c9f": {
+   "track_id": "2437525059",
+   "at": "2026-12-14T04:54:43.320404+00:00",
+   "target": "tiktok",
+   "facts": {
+    "archival": 4,
+    "bpm": 76.0,
+    "coherence": 0.5588,
+    "critic": {
+     "aesthetic": [],
+     "re_edited": 0,
+     "score": 0.924,
+     "technical": []
+    },
+    "director": "lana",
+    "excerpt": "second",
+    "excerpt_start": 61.65,
+    "experiment": "length",
+    "experiment_overrides": [],
+    "first_shot_s": 1.12,
+    "goodvibes_turn": false,
+    "hashtags": [
+     "#carlecool",
+     "#baseball",
+     "#running",
+     "#americana",
+     "#vinyl"
+    ],
+    "hook_at": 0.0,
+    "hook_line": "",
+    "hook_strategy": "music",
+    "length_bucket": "long",
+    "length_s": 25.26,
+    "library_clips": 0,
+    "library_clips_selected": 0,
+    "loop_sealed": false,
+    "music": {
+     "bpm": 76.0,
+     "drive": "sparse",
+     "excerpt": "second",
+     "sound": "dark",
+     "space": "tight",
+     "tempo": "slow"
+    },
+    "opening_clip": "sport-21-04",
+    "opening_motif": "",
+    "opening_source": "owned",
+    "payoff": {
+     "clip": 6,
+     "score": 0.2916,
+     "slot": 4
+    },
+    "pipeline": "cinematic",
+    "plan": {
+     "coherence": 0.5588,
+     "distinct": 0.875,
+     "fresh": 0.8333,
+     "moment": 0.735,
+     "opening": 0.4693,
+     "quality": 0.4739,
+     "reference": 0.5676,
+     "seconds": 25.25,
+     "total": 0.4803,
+     "variant": 2.0,
+     "variety": 0.0
+    },
+    "production": "manual_test",
+    "production_funnel": {
+     "accepted": 7,
+     "catalogued": 1053,
+     "downloaded": 11,
+     "library": {
+      "catalogued_director": 806,
+      "eligible": 11,
+      "reserve_locked": 0,
+      "selected": 0,
+      "with_file": 161
+     },
+     "library_rendered": 0,
+     "on_theme": 18,
+     "on_theme_left_out": {
+      "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995": "other sports session",
+      "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1251463": "other sports session",
+      "wm-8314b1e80e20": "other sports session",
+      "wm-8db0ce379aa0": "scene check"
+     },
+     "reachable": 186,
+     "rendered": 7,
+     "screen_time": {
+      "sport-21-01": 1.54,
+      "sport-21-02": 4.75,
+      "sport-21-03": 3.54,
+      "sport-21-04": 4.75,
+      "sport-21-05": 4.54,
+      "sport-21-06": 3.12,
+      "sport-21-07": 3.0
+     },
+     "stock": {
+      "candidates": 25,
+      "on_theme": 7
+     }
+    },
+    "question": true,
+    "reach_fx": false,
+    "roles": [],
+    "scenes": 8,
+    "sport_references": {
+     "observed": {
+      "action_payoff": true,
+      "documented_session": true,
+      "establishing": false,
+      "hard_cuts": true,
+      "motion_on_accent": false,
+      "reaction": false,
+      "timed_words": false
+     },
+     "references": {
+      "17-basketball": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": false
+      },
+      "19-training": {
+       "action_payoff": true,
+       "hard_cuts": true
+      },
+      "20-multisport": {
+       "action_payoff": true,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": false
+      },
+      "21-baseball": {
+       "action_payoff": true,
+       "documented_session": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": false
+      },
+      "22-football": {
+       "action_payoff": true,
+       "documented_session": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": false
+      },
+      "23-skate": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true
+      },
+      "24-tennis": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true
+      },
+      "courtside-exchange": {
+       "establishing": false,
+       "reaction": false
+      },
+      "f1-archive-schumacher": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "reaction": false
+      },
+      "f1-archive-senna": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true
+      },
+      "park-words": {
+       "action_payoff": true,
+       "hard_cuts": true,
+       "timed_words": false
+      },
+      "rain-track": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "motion_on_accent": false,
+       "reaction": false
+      },
+      "ridge-silhouette": {
+       "action_payoff": true,
+       "documented_session": true,
+       "establishing": false
+      },
+      "rope-continuity": {
+       "action_payoff": true
+      },
+      "running-coached-training": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "reaction": false
+      },
+      "running-profile-stride": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "reaction": false
+      },
+      "running-solitary-training": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "reaction": false
+      },
+      "running-start-drive": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "reaction": false
+      },
+      "running-urban-race": {
+       "action_payoff": true,
+       "documented_session": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "reaction": false
+      },
+      "sport-team-reaction": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true,
+       "reaction": false
+      },
+      "stadium-solitude": {
+       "action_payoff": true,
+       "establishing": false,
+       "hard_cuts": true
+      },
+      "street-race-pan": {
+       "action_payoff": true
+      },
+      "training-pulses": {
+       "hard_cuts": true,
+       "motion_on_accent": false
+      }
+     },
+     "session": "session:daylight-baseball"
+    },
+    "storyboard": 0,
+    "style": "lana",
+    "style_basis": "manual",
+    "text_hook": false,
+    "theme": "sportsday",
+    "theme_roof": "sportsday",
+    "trend_bucket": "signature",
+    "trend_id": null,
+    "trend_idea": "nostalgic-memory-edit",
+    "trend_mode": "pair",
+    "variant": null
+   },
+   "checkpoints": {}
   }
  },
- "updated": "2026-12-13T20:10:34+00:00",
+ "updated": "2026-12-14T06:25:33+00:00",
  "migrations": [
   {
    "at": "2026-11-27T23:04:28+00:00",
@@ -10665,6 +11740,46 @@
   },
   {
    "at": "2026-12-13T20:10:34+00:00",
+   "checkpoint_fix": [
+    "6aff5a099bf46160e3a48a54: d7 invalid (age 555.7 h)",
+    "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
+    "6b0183de64bcc19e79622762: d2 invalid (age 62.2 h)",
+    "6b0497b5fb25be015e55e8a3: d1 invalid (age 51.7 h)",
+    "6b05def5dc51748fc788e9d0: d7 invalid (age 213.9 h)",
+    "6b05e3e85ce5573158c81c34: d7 invalid (age 213.6 h)",
+    "6b070dbba050ad974cf36aba: d7 invalid (age 192.4 h)",
+    "6b0ab395c21cd7a8a4e1a28b: d2 invalid (age 66.4 h)",
+    "6b0ad24493f9d536ae63e81c: d2 invalid (age 64.2 h)",
+    "6b0afd403c0400ed206c18db: d2 invalid (age 61.1 h)",
+    "6b0afe80c4fad7ded057231a: d2 invalid (age 61.0 h)",
+    "6b0c3704e84b4bf12fc448de: d1 invalid (age 38.8 h)",
+    "6b0c3704e84b4bf12fc448de: d2 invalid (age 98.5 h)",
+    "6b0c45ef13f80100cf24049f: d1 invalid (age 37.8 h)",
+    "6b0c45ef13f80100cf24049f: d2 invalid (age 97.4 h)",
+    "6b0d676062998356538c73d1: d2 invalid (age 76.8 h)",
+    "6b0dcf05c56e6b17e57004be: d2 invalid (age 69.4 h)",
+    "6b0dd3fa5778d6aa0485fbdb: d2 invalid (age 69.1 h)",
+    "6b0de7caaa47cbe145359345: d2 invalid (age 67.7 h)",
+    "6b0e93c489fe5517d1c56ff0: d1 invalid (age 55.5 h)",
+    "6b152909b0d4551435f8a3ca: d1 invalid (age 36.5 h)",
+    "6b15298cb0d4551435f8a63a: d1 invalid (age 36.5 h)",
+    "6b16a6f5dd6ee2dbc7144a80: d2 invalid (age 62.5 h)",
+    "6b178c6291ef156bc3e14090: d2 invalid (age 62.8 h)",
+    "6b17a3dc60e42ca6529ef4e9: d2 invalid (age 61.2 h)",
+    "6b17a46518a7c7c95e14bc21: d2 invalid (age 61.1 h)",
+    "6b186dc7ef8e62ee300a0c10: d2 invalid (age 61.4 h)",
+    "6b186e38dac4c299e142431d: d2 invalid (age 61.3 h)",
+    "6b1874a3de2756f638cebead: d2 invalid (age 60.9 h)",
+    "6b18de730d1d1aade95dc882: d1 invalid (age 38.8 h)",
+    "6b18df2fdd933b10347d853b: d1 invalid (age 38.7 h)",
+    "6b18dfafe1843565e28ea4e5: d1 invalid (age 38.7 h)",
+    "6b1a4b0d198e4e959c4f161b: d2 invalid (age 65.3 h)",
+    "6b1a544b4d9d51b4d4c80b15: d2 invalid (age 64.6 h)",
+    "6b1abfe68d69df236a58876c: d1 invalid (age 38.8 h)"
+   ]
+  },
+  {
+   "at": "2026-12-14T06:25:33+00:00",
    "checkpoint_fix": [
     "6aff5a099bf46160e3a48a54: d7 invalid (age 555.7 h)",
     "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
