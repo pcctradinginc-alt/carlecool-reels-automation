@@ -115,10 +115,20 @@ def topic_rule(director: str | None, theme: str | None) -> dict | None:
             "era": info.get("era"), "people_theme": any(t in ("hollywood", "photography") for t in mine)}
 
 
+# Owner, 14 Dec ("Einschübe wie US-Flagge und Range Rover sind doch gewünscht"): the
+# signature inserts of a Reel are wanted outside the theme; every theme check skips them
+SIGNATURE_IDS: set[str] = set()
+
+
 def use_topic(director: str | None, theme: str | None) -> dict | None:
     global TOPIC
     TOPIC = topic_rule(director, theme)
+    SIGNATURE_IDS.clear()
     return TOPIC
+
+
+def mark_signature(video_id) -> None:
+    SIGNATURE_IDS.add(str(video_id))
 
 
 def _topic_hit(text: str, topic_names, terms) -> str | None:
@@ -303,6 +313,8 @@ def reason(title: str, query: str = "") -> str | None:
 
 
 def clip_reason(video) -> str | None:
+    if str(getattr(video, "id", "")) in SIGNATURE_IDS:
+        return None
     return reason(getattr(video, "title", "") or "", getattr(video, "query", "") or "")
 
 

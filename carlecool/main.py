@@ -139,6 +139,17 @@ def needed_distinct(planned_shots: int, length: float | None = None) -> int:
     return needed
 
 
+def theme_gate_mark(video_id) -> None:
+    """Owner, 14 Dec: signature inserts are exempt from every theme check."""
+    from .theme_gate import mark_signature
+    mark_signature(video_id)
+
+
+def theme_gate_ids() -> set[str]:
+    from .theme_gate import SIGNATURE_IDS
+    return SIGNATURE_IDS
+
+
 def check_quality(paths, planned_shots: int, signature_slots: dict, length: float | None = None,
                   what: str = "") -> None:
     """Minimum before rendering: distinct clips for ~75 % of the shots (each repeated clip
@@ -1265,6 +1276,7 @@ def _prepare_shots(run: "ReelRun") -> None:
                     signature_slots[role] = len(paths) - 1
                     no_bookend.add(len(paths) - 1)
                     signature_info[role] = {"id": video.id, "query": video.query}
+                    theme_gate_mark(video.id)
                     print(f"Signature {role}: {video.id} ('{video.query}')")
                     break
                 except Exception as exc:
@@ -1285,6 +1297,7 @@ def _prepare_shots(run: "ReelRun") -> None:
                         signature_slots[role] = len(paths) - 1
                         no_bookend.add(len(paths) - 1)
                         signature_info[role] = {"id": video.id, "query": video.query}
+                        theme_gate_mark(video.id)
                         print(f"Signature skater: {video.id} (Wikimedia)")
                 if role not in signature_slots:
                     print(f"Signature {role}: no suitable clip this time")
@@ -2059,6 +2072,7 @@ def _write_metadata(run: "ReelRun") -> None:
         "features": vars(features), "video_ids": [v.id for v in selected],
         # licence proof per clip (+ search motif, so decisions.py can learn per motif)
         "footage_sources": [dict(licences.proof(v), motif=v.query or "",
+                                 signature=str(v.id) in theme_gate_ids(),
                                  used=(i in set(details.get("used_sources") or range(len(selected)))),
                                  library=v.id in library_ids,
                                  shot_size=(shot_dna[i] or {}).get("shot_size") if i < len(shot_dna) else None,

@@ -218,3 +218,23 @@ def test_owner_uploads_accept_the_sport_director():
     assert of.problems(ok) == []
     assert any("theme" in p for p in of.problems(dict(ok, title="Sprinter out of the blocks")))
     assert any("theme:" in p for p in of.problems(dict(ok, theme="skate_bmx")))
+
+
+def test_signature_inserts_pass_every_theme_check():
+    """Run 49381722613: the final theme gate rejected the US flag and the Range Rover."""
+    from carlecool import delivery_check
+    theme_gate.use_topic("woodkid", "athletics")
+    try:
+        flag = SimpleNamespace(id="iYPyDjkeQV", title="American flag waving", query="american flag")
+        runner = SimpleNamespace(id="r1", title="Athlete running on track", query="athletics")
+        assert theme_gate.violations([flag, runner])  # unmarked: off theme
+        main.theme_gate_mark("iYPyDjkeQV")
+        assert theme_gate.violations([flag, runner]) == []
+        assert theme_gate.clip_reason(SimpleNamespace(id="x", title="American flag", query="")) is not None
+        theme_gate.use_topic("woodkid", "athletics")  # a new attempt starts without marks
+        assert theme_gate.violations([flag])
+    finally:
+        theme_gate.use_topic(None, None)
+    src = Path("carlecool/delivery_check.py").read_text(encoding="utf-8")
+    assert 'if s.get("signature"):' in src
+    assert "signature=str(v.id) in theme_gate_ids()" in Path("carlecool/main.py").read_text(encoding="utf-8")

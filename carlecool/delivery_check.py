@@ -73,6 +73,8 @@ def checklist(metadata: dict, *, slot: str | None = None, run_id: int | None = N
         used = [s for s in metadata.get("footage_sources") or [] if s.get("used")]
         off = []
         for s in used:
+            if s.get("signature"):  # wanted signature inserts (US flag, Range Rover)
+                continue
             why = theme_gate.topic_reason(str(s.get("title") or ""), str(s.get("motif") or ""), rule) if rule else None
             if why:
                 off.append(f"{s.get('id')}: {why}")
