@@ -5594,6 +5594,42 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-14T19:00:01+00:00",
+      "kind": "daily",
+      "run_id": 49363467876,
+      "track_id": "2437525035",
+      "video_ids": [
+        "pxb-8453",
+        "pxb-107140",
+        "pxb-380204",
+        "pxb-255813",
+        "pxb-122785",
+        "pxb-379085",
+        "pxb-380212",
+        "pxb-123656",
+        "pxb-379070"
+      ],
+      "sha256": "95ac44ae3e881e129804d60f8daf3b1557ed3806e92026627692c04c867688fe",
+      "trigger": "workflow_dispatch",
+      "style": "dexter_navy",
+      "theme": "studio",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "long",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Electric Blue",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
