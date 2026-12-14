@@ -55,12 +55,14 @@ def theme_candidates(director: str) -> list[str]:
 
 
 def choose_theme(director: str, previews: list[dict], run_key: str, exclude=(), stock=None,
-                 verdict_rows: list[dict] | None = None) -> str:
+                 verdict_rows: list[dict] | None = None, producible=None) -> str:
     """`stock(theme) -> int | None`: on-topic usable library clips (None = unknown).
     Themes the owner rejected as "Thema passt nicht zum Regisseur" (last 20 verdicts of this
     director) wait while other themes are left."""
     from .verdicts import avoided_for
     names = [t for t in theme_candidates(director) if t not in set(exclude)]
+    if producible is not None:  # owner, 14 Dec: only themes with real, fetchable material
+        names = [t for t in names if t in set(producible)] or names
     avoided = avoided_for(director, "theme", verdict_rows)
     names = [t for t in names if t not in avoided] or names
     if not names:

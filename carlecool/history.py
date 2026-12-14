@@ -70,6 +70,7 @@ def recent_video_ids(previews: list[dict], *, limit: int = 6) -> set[str]:
 # any review mail is now locked for CLIP_LOCK_DAYS calendar days (all sources). When the
 # material is too thin, the clip used LONGEST AGO is taken first (see oldest_first).
 CLIP_LOCK_DAYS = 10
+TEST_LOCK_DAYS = 2  # manual / one-off test productions (run_class) lock their clips only briefly
 
 
 def clip_lock_days() -> int:
@@ -96,9 +97,13 @@ def locked_video_ids(previews: list[dict], *, days: int | None = None,
         return set()
     now = now or datetime.now(timezone.utc)
     out: set[str] = set()
+    from .run_class import classify
     for entry in previews:
         at = _when(entry)
-        if at is None or (now - at).total_seconds() > days * 86400:
+        # Owner, 14 Dec (run 49255458811: 1029 locked clips, motorsport without material): a
+        # manual / one-off test locks its clips for TEST_LOCK_DAYS only, regular Reels for `days`
+        limit = days if classify(entry) in ("regular", "revision", "unknown") else min(days, TEST_LOCK_DAYS)
+        if at is None or (now - at).total_seconds() > limit * 86400:
             continue
         out.update(str(v) for v in entry.get("video_ids", [])
                    if isinstance(v, str) and not v.startswith("hf-ltx23-"))

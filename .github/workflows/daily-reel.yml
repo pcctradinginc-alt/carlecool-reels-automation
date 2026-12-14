@@ -255,6 +255,8 @@ jobs:
         run: python -m carlecool.production_journal reserve "${{ needs.guard.outputs.date }}" "${{ needs.guard.outputs.style }}"
       - name: Render one Reel of the slot's Creative Director (no Instagram calls)
         env:
+          # 14 Dec (run 49255458811): the production journal notes (theme, song, switch) need it
+          GH_TOKEN: ${{ github.token }}
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
           NARA_API_KEY: ${{ secrets.NARA_API_KEY }}
           DVIDS_API_KEY: ${{ secrets.DVIDS_API_KEY }}

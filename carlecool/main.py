@@ -112,6 +112,8 @@ def motif_of(video) -> str:
 
 LAST_DIRECTOR: str | None = None  # director of the current attempt (last-resort retry)
 LAST_THEME: str | None = None  # theme of the current attempt (main.main retries once with another)
+ATTEMPT = 1  # production attempt of this run (owner, 14 Dec: stored separately in the journal)
+MAX_ATTEMPTS = 5  # same theme shorter, then other themes of the same director
 
 
 class QualityTooLow(RuntimeError):
@@ -121,16 +123,9 @@ class QualityTooLow(RuntimeError):
 MAX_SHOT_SECONDS = 4.0  # cinematic: merge_to_count holds a clip up to ~4.5 s (2 bars on slow songs)
 
 
-def check_quality(paths, planned_shots: int, signature_slots: dict, length: float | None = None,
-                  what: str = "") -> None:
-    """Minimum before rendering: distinct clips for ~75 % of the shots (each repeated clip
-    is visible in a 30 s Reel). Reel #37 had 7 clips for 13 shots after Coverr stopped
-    answering. CARLECOOL_MIN_QUALITY=off disables the check."""
-    if os.getenv("CARLECOOL_MIN_QUALITY", "on").strip().lower() in ("off", "false", "0", "no"):
-        return
+def needed_distinct(planned_shots: int, length: float | None = None) -> int:
+    """Distinct clips the quality minimum asks for (check_quality)."""
     import math
-    from .video import coverr_blocked
-    distinct = len({str(p) for p in paths})
     # cinematic (28 Nov): the section-led cut has more short peak shots; a professional edit
     # reuses its best clips in other windows, so 60 % distinct clips are enough there.
     share = 0.75 if classic_pipeline() else 0.6
@@ -141,6 +136,19 @@ def check_quality(paths, planned_shots: int, signature_slots: dict, length: floa
         # the minimum is what THAT edit needs — one clip per ~4 s — not 60 % of the
         # planned shot count. Night failed four times with 4–6 good clips for 16–18 s.
         needed = min(needed, max(5, math.ceil(float(length) / MAX_SHOT_SECONDS)))
+    return needed
+
+
+def check_quality(paths, planned_shots: int, signature_slots: dict, length: float | None = None,
+                  what: str = "") -> None:
+    """Minimum before rendering: distinct clips for ~75 % of the shots (each repeated clip
+    is visible in a 30 s Reel). Reel #37 had 7 clips for 13 shots after Coverr stopped
+    answering. CARLECOOL_MIN_QUALITY=off disables the check."""
+    if os.getenv("CARLECOOL_MIN_QUALITY", "on").strip().lower() in ("off", "false", "0", "no"):
+        return
+    from .video import coverr_blocked
+    distinct = len({str(p) for p in paths})
+    needed = needed_distinct(planned_shots, length)
     if distinct >= needed:
         return
     reason = (f"Coverr refused requests (HTTP {coverr_blocked()}, hourly limit) — try again in about an hour"
@@ -194,7 +202,7 @@ def journal_note(**fields) -> None:
         return
     from . import production_journal
     try:
-        production_journal.note(slot, int(os.environ["GITHUB_RUN_ID"]), **fields)
+        production_journal.note(slot, int(os.environ["GITHUB_RUN_ID"]), attempt=ATTEMPT, **fields)
     except Exception as exc:  # the journal is evidence, never a reason to lose the Reel
         print("Production journal note not stored:", type(exc).__name__, exc)
 
@@ -325,7 +333,15 @@ def _choose_song(run: "ReelRun") -> None:
         if forced_theme and forced_theme in programme.theme_candidates(director_v2):
             theme_v2 = forced_theme
         else:
-            theme_v2 = programme.choose_theme(director_v2, previews, edition_key, exclude=excluded)
+            producible = None
+            if os.getenv("CARLECOOL_MATERIAL_CHECK", "on").lower() not in ("off", "0", "false"):
+                from . import material
+                from .history import locked_video_ids
+                open_themes = [t for t in programme.theme_candidates(director_v2) if t not in excluded]
+                producible, measured = material.feasible_themes(director_v2, open_themes, locked_video_ids(previews))
+                journal_note(material_check={t: v["total"] for t, v in measured.items()})
+            theme_v2 = programme.choose_theme(director_v2, previews, edition_key, exclude=excluded,
+                                              producible=producible)
         print(f"Creative Director: {director_v2} (v{direction.version(director_v2)}) · theme {theme_v2}"
               + (f" (switched from {', '.join(excluded)} for lack of material)" if excluded else ""))
         journal_note(director=director_v2, director_version=direction.version(director_v2), theme=theme_v2,
@@ -698,10 +714,10 @@ def _search_stock(run: "ReelRun") -> None:
     # not enough fresh ones (no extra Coverr requests: same search, re-ordered).
     long_memory = (recent_video_ids(previews, limit=MEMORY_REELS) | locked) - keep
     fresh = [v for v in candidates if v.id not in long_memory]
-    if len(fresh) >= 16:
-        candidates = fresh + [v for v in candidates if v.sport_profile and v.id in long_memory]
-    else:
-        candidates = fresh + oldest_first([v for v in candidates if v.id in long_memory], used_at)
+    # Owner, 14 Dec (run 49255458811): 98 "fresh" candidates were almost all off theme while the
+    # on-theme clips sat in the lock and were thrown away. Locked clips now always stay behind
+    # the fresh ones as reserve (oldest use first): the theme gate decides, the lock only orders.
+    candidates = fresh + oldest_first([v for v in candidates if v.id in long_memory], used_at)
     print(f"Clip memory: {len(fresh)} fresh candidates, "
           f"{len(candidates) - len(fresh)} seen in the last {MEMORY_REELS} Reels or locked days kept as reserve (oldest use first)")
     from .curation import rank_candidates
@@ -1363,10 +1379,15 @@ def _direct(run: "ReelRun") -> None:
     reserved = set((signature_slots or {}).values())
     usable = [i for i in range(len(selected)) if i not in reserved]
 
-    def drop(candidates, why, limit=None):
+    # Owner, 14 Dec (run 49255458811: quota drops left 4 clips, the quality minimum asked for 6):
+    # a creative-quota drop never goes below what the quality minimum needs (+1 reserve for the
+    # later theme / coherence checks); only the image-quality floor may go down to keep_min.
+    quota_floor = max(keep_min, needed_distinct(planned_shots, reel_length) + 1)
+
+    def drop(candidates, why, limit=None, floor=None):
         n = 0
         for i in candidates:
-            if len(usable) - len(left) <= keep_min or (limit is not None and n >= limit):
+            if len(usable) - len(left) <= (quota_floor if floor is None else floor) or (limit is not None and n >= limit):
                 break
             if i in left:
                 continue
@@ -1377,25 +1398,16 @@ def _direct(run: "ReelRun") -> None:
     if floor:
         below = [i for i in usable if any(feats_all[i].get(k) is not None and feats_all[i][k] < float(v)
                                           for k, v in floor.items())]
-        drop(sorted(below, key=lambda i: scores[i]["score"] or 0), "below the director's image quality floor")
+        drop(sorted(below, key=lambda i: scores[i]["score"] or 0), "below the director's image quality floor",
+             floor=keep_min)
     arch = [i for i in usable if direction.is_archive(selected[i])]
     if cut.get("archive") and usable:
         allowed = int(cut["archive"][1] * max(planned_shots, len(usable)) + 0.5)
         if len(arch) > allowed:
             drop(sorted(arch, key=lambda i: scores[i]["score"] or 0), "archive share above the director's range",
                  limit=len(arch) - allowed)
-    # P0 13 Dec (identity is binding): archive share BELOW the director's range (Mandler 30 %):
-    # surplus non-archive clips with the lowest score leave the pool until the archive clips
-    # can fill the minimum screen time (never below five clips; nothing to do without archive)
-    lo_archive = float((cut.get("archive") or [0])[0] or 0)
-    arch_now = [i for i in arch if i not in left]
-    if lo_archive > 0 and arch_now:
-        target = min(0.95, lo_archive + 0.05)
-        allowed_other = int(len(arch_now) * (1 - target) / target)
-        others = [i for i in usable if i not in left and i not in arch]
-        if len(others) > allowed_other:
-            drop(sorted(others, key=lambda i: scores[i]["score"] or 0),
-                 "too little archive for the director's minimum", limit=len(others) - allowed_other)
+    # 14 Dec: the archive MINIMUM is a flexible target (owner) — archive clips are steered in
+    # (STEER_BONUS below, protected from the look-alike cut), other clips are not thrown out for it
     # Sources that are already black and white count towards the director's B/W share: with
     # a colour director (Dexter 5–15 %, The Blaze 0–10 %) only as many as that share allows.
     bw_range = (direction_plan.get("look") or {}).get("bw_share_range")
@@ -1601,6 +1613,11 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
                              if _theme_gate.query_only(v.title or "", v.query or "")}
             lenient_scene = ({i for i, v in enumerate(selected) if i not in strict_scene
                               and themes.is_sport_title(v.title or "")} if _people_gate.PEOPLE_ALL else set())
+            # 14 Dec (run 49255458811: "subway, metro" rejected in New York): a clip whose OWN
+            # title names the binding theme gets the lenient scene check
+            if _theme_gate.TOPIC:
+                lenient_scene |= {i for i, v in enumerate(selected) if i not in strict_scene
+                                  and _theme_gate.topic_strength(v.title or "", "", _theme_gate.TOPIC) == 1.0}
             scene_out = storytelling.scene_outliers(shot_dna, scene_clip, _theme_gate.scene_prompts(scene_prompts),
                                                     scene["scene_reject"], strict=strict_scene, lenient=lenient_scene,
                                                     frames=bool(_theme_gate.TOPIC))  # V2: each edge frame too
@@ -2378,38 +2395,66 @@ def main():
         os.environ["CARLECOOL_THEME"] = t.strip()
         os.environ["CARLECOOL_FOCUS"] = focus.strip()
         print(f"Focus of this Reel: {focus.strip()} (theme {t.strip()})")
+    global ATTEMPT
     try:
-        try:
-            process(publish=args.mode == "publish")
-        except QualityTooLow as exc:
-            # Run 46240423202 (29 Nov): Night "Analog Studio" found only 4 usable clips and
-            # the day got no Reel. Too little material for ONE theme → one more attempt with
-            # another theme of the same director (never for a forced test theme).
-            if not retry_theme_after(exc):
-                raise
-            # the first attempt's Coverr / NARA requests count against the hour / month:
-            # write them down now (the retry's plan reads them), then count afresh
-            from . import nara
-            record_provider_usage()
-            nara.RUN_CALLS = 0
+        while True:
             try:
                 process(publish=args.mode == "publish")
-            except QualityTooLow as again:
-                # 29 Nov (runs 46204409547, 46244513010, 46284427334): Night failed with BOTH
-                # themes — the day got no Reel. Last resort: the other director (Lana has
-                # by far the most material). Owner goal: two proposals every day.
-                if retry_theme_after(again):  # V2: a further theme of the same director
-                    record_provider_usage()
-                    nara.RUN_CALLS = 0
-                    process(publish=args.mode == "publish")
-                    return
-                if not retry_director_after(again):
+                return
+            except QualityTooLow as exc:
+                # Owner, 14 Dec (run 49255458811 failed with three themes): material shortage
+                # first shortens the SAME theme (fewer scenes, longer shots, other windows of
+                # the clips), then tries the other themes of the same director.
+                journal_note(outcome=f"failed: {str(exc)[:200]}")
+                if ATTEMPT >= MAX_ATTEMPTS or not (retry_same_theme_shorter(exc) or retry_theme_after(exc)
+                                                   or retry_director_after(exc)):
                     raise
+                # the attempt's Coverr / NARA requests count against the hour / month:
+                # write them down now (the retry's plan reads them), then count afresh
+                from . import nara
                 record_provider_usage()
                 nara.RUN_CALLS = 0
-                process(publish=args.mode == "publish")
+                reset_attempt()
     finally:
         record_provider_usage()  # also after a failed run: the next run must know
+
+
+def reset_attempt() -> None:
+    """Owner, 14 Dec: every attempt starts clean — the failed attempt's downloaded clips,
+    windows, thumbnails and render parts are removed (the song is fetched again)."""
+    import shutil
+    global ATTEMPT
+    ATTEMPT += 1
+    out = Path("output")
+    removed = 0
+    if out.is_dir():
+        for item in out.iterdir():
+            if item.is_dir():
+                shutil.rmtree(item, ignore_errors=True)
+                item.mkdir(exist_ok=True)  # later steps expect their working folders
+                removed += 1
+            elif item.suffix.lower() in (".mp4", ".mov", ".webm", ".jpg", ".png", ".json", ".mp3", ".wav", ".mkv"):
+                item.unlink(missing_ok=True)
+                removed += 1
+    print(f"Attempt {ATTEMPT}: started clean ({removed} files of the failed attempt removed)")
+
+
+def retry_same_theme_shorter(exc: Exception) -> bool:
+    """Same theme again with the short length (fewer scenes, longer shots) — once per theme."""
+    from . import direction
+    if not LAST_THEME or not direction.is_v2(LAST_DIRECTOR):
+        return False
+    if os.getenv("CARLECOOL_THEME", "").strip() and not os.getenv("CARLECOOL_THEME_PINNED"):
+        return False  # a theme forced by the owner keeps its own rules
+    if os.getenv("CARLECOOL_LENGTH", "").strip().lower() in ("short", "long"):
+        return False  # already short, or a length forced by the owner
+    print(f"Theme '{LAST_THEME}' had too little material ({exc}); same theme again, short: "
+          "fewer scenes, longer shots, other windows of the clips")
+    os.environ["CARLECOOL_LENGTH"] = "short"
+    os.environ["CARLECOOL_THEME"] = LAST_THEME
+    os.environ["CARLECOOL_THEME_PINNED"] = "1"
+    os.environ.setdefault("CARLECOOL_COVERR_MAX_WAIT_S", str(20 * 60))
+    return True
 
 
 V2_THEME_SWITCHES = 2  # Creative Director System V2: other themes of the SAME director before giving up
@@ -2424,6 +2469,9 @@ def retry_theme_after(exc: Exception) -> bool:
     from . import direction
     excluded = [t for t in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",") if t]
     v2 = direction.is_v2(LAST_DIRECTOR)
+    if os.getenv("CARLECOOL_THEME_PINNED"):  # our own shorter retry of the theme, not the owner's
+        os.environ.pop("CARLECOOL_THEME", None)
+        os.environ.pop("CARLECOOL_THEME_PINNED", None)
     if os.getenv("CARLECOOL_THEME", "").strip() or not LAST_THEME:
         return False
     if excluded and not v2:

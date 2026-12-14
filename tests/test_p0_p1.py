@@ -204,9 +204,8 @@ def test_identity_misses_only_pass_in_undeliverable_offline_tests():
     assert "Offline or non-production render cannot be delivered" in Path("carlecool/review.py").read_text(encoding="utf-8")
 
 
-def test_the_archive_minimum_shapes_the_pool_and_survives_the_look_alike_cut():
+def test_archive_clips_survive_the_look_alike_cut():
     src = Path("carlecool/main.py").read_text(encoding="utf-8")
-    assert "too little archive for the director's minimum" in src
     assert "_dir_arch.is_archive(v)" in src
     assert direction.is_archive(SimpleNamespace(source="owned", archival=True))
     assert direction.is_archive(SimpleNamespace(source="prelinger"))

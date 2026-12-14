@@ -214,6 +214,27 @@ def _motorsport_focus() -> bool:
     return bool(themes.focus()) and themes.focus_plan()[0] == "motorsport"
 
 
+THEME_IMPLIED = ("empty landscape", "without people", "car", "porsche", "motorboat", "speedboat", "jet ski",
+                 "busy street")
+
+
+def _title_on_theme(video) -> bool:
+    """The clip's own title (not only its search query) names the binding V2 theme."""
+    from . import theme_gate
+    rule = theme_gate.TOPIC
+    if not rule:
+        return False
+    try:
+        return theme_gate.topic_strength(video.title or "", "", rule) == 1.0 and \
+            theme_gate.topic_reason(video.title or "", video.query or "", rule) is None
+    except (KeyError, TypeError):
+        return False
+
+
+def _theme_implied(prompt: str) -> bool:
+    return any(w in (prompt or "").lower() for w in THEME_IMPLIED)
+
+
 def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, *,
                     keep: int = 7, session=None, world: str | None = None,
                     style_fit: dict | None = None, ref_world: str | None = None,
@@ -252,9 +273,14 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
         verdicts = stylegate.clip_verdicts(thumbs, world, clip_model)
         ref_all = stylegate.reference_similarity(thumbs, ref_world or world, clip_model)
         rel = stylegate.relevance(thumbs, [c.query for c in remote], clip_model)
+        # Owner, 14 Dec (run 49255458811: "go-kart track, kart racing" dropped for not showing
+        # 'formula racing', "race track, motor racing" for "an empty landscape without people"):
+        # a clip whose OWN title names the binding theme is not dropped for missing one search
+        # phrase, nor for a people / vehicle look that the theme itself implies.
+        titled = {i for i, c in enumerate(remote) if _title_on_theme(c)}
         # worst first, and only while enough candidates remain (never starve the Reel)
-        off_motif = sorted((i for i in range(len(remote)) if rel[i] is not None and rel[i] < stylegate.RELEVANCE_MARGIN),
-                           key=lambda i: rel[i])
+        off_motif = sorted((i for i in range(len(remote)) if rel[i] is not None and rel[i] < stylegate.RELEVANCE_MARGIN
+                            and i not in titled), key=lambda i: rel[i])
         # strict (library build): every off-motif clip goes — the library is not under time pressure
         dropped = set(off_motif) if strict else set(off_motif[:max(0, len(remote) - keep)])
         keep_idx = []
@@ -269,7 +295,8 @@ def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, 
                     and not (verdict[1] in stylegate.MALE_PROMPTS and stylegate.men_allowed(remote[i].title))
                     and not (verdict[1] in stylegate.PEOPLE_PROMPTS and stylegate.is_feel_good(remote[i].title))
                     # focus Reel on a racing driver: race cars are the point (owner, 11 Dec)
-                    and not ("car" in verdict[1] and _motorsport_focus())):
+                    and not ("car" in verdict[1] and _motorsport_focus())
+                    and not (i in titled and _theme_implied(verdict[1]))):
                 print(f"Clip rejected (looks like {verdict[1]}): {remote[i].id} '{remote[i].title[:50]}'")
                 _funnel.note(remote[i], "content_excluded")
                 if thumbs[i] is not None:

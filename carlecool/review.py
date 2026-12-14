@@ -372,6 +372,11 @@ def director_rows(metadata: dict) -> list[tuple[str, str]]:
             ("BILDWELT", " · ".join(x for x in (str(d.get("bildwelt") or ""), str(d.get("dominant_colour") or ""),
                                                 str(d.get("colour_hex") or "")) if x) or "–"),
             ("REGELN", rule_line + (" · außerhalb: " + ", ".join(off) if off else " · alle gemessenen Regeln ✓"))]
+    if comp.get("quota_deviations"):
+        rows.append(("ABWEICHUNG", "Zielquote wegen Materialmangel verfehlt (kontrolliert): "
+                     + ", ".join(comp["quota_deviations"])))
+    if facts.get("material_fallback"):
+        rows.append(("MATERIAL", str(facts["material_fallback"])))
     if checks:
         bad = [c["item"] for c in checks if c.get("ok") is not True]
         rows.append(("PRÜFLISTE", f"{len(checks) - len(bad)}/{len(checks)} ✓" + (" · offen: " + ", ".join(bad) if bad else "")))

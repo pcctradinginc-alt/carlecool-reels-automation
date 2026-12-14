@@ -159,6 +159,17 @@ def note(date, run_id, **fields):
     if not record or record.get("run_id") != run_id or record.get("status") not in OPEN:
         raise RuntimeError("production journal ownership mismatch")
     decisions = dict(record.get("decisions") or {})
+    # Owner, 14 Dec: every production attempt is stored separately; a new attempt starts with
+    # clean top-level decisions (theme, song, Bildwelt of the failed attempt do not leak)
+    attempt = fields.pop("attempt", None)
+    if attempt is not None:
+        attempts = dict(decisions.get("attempts") or {})
+        if decisions.get("attempt") != attempt:
+            decisions = {"attempts": attempts, "attempt": attempt}
+        slot = dict(attempts.get(str(attempt)) or {})
+        slot.update({k: v for k, v in fields.items() if k != "events"})
+        attempts[str(attempt)] = slot
+        decisions["attempts"] = attempts
     for key, value in fields.items():
         if key == "events":
             record["events"] = (list(record.get("events") or []) + list(value))[-20:]

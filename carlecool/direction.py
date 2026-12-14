@@ -614,10 +614,29 @@ def compliance(plan: dict, details: dict, selected: list, shot_dna: list, *,
         # the B/W rule is identity only in a black-and-white world (Woodkid NOIR WATER); in a
         # colour world a few monochrome sources are a soft range (rules_soft), not the identity
         checks.pop("bw_ok")
-    out["identity_failed"] = [f"{label} ({key[:-3]})" for key, label in checks.items() if out.get(key) is False]
+    # Owner, 14 Dec ("Archiv-, Schwarz-Weiß-, Zeitlupen- und Effektquoten als flexible kreative
+    # Zielwerte behandeln. Bei Materialmangel kontrolliert abweichen"): a missed QUOTA is a
+    # reported deviation (mail + journal), never a stopped delivery; the rhythm stays binding.
+    out["quota_deviations"] = [f"{label} ({key[:-3]})" for key, label in checks.items()
+                               if key in QUOTA_KEYS and out.get(key) is False]
+    for key in ("slowmo_ok", "bw_ok", "archive_ok", "special_min_ok"):
+        if key not in checks and out.get(key) is False and cut_has(plan, key):
+            out["quota_deviations"].append(f"{key[:-3]} target missed")
+    out["identity_failed"] = [f"{label} ({key[:-3]})" for key, label in checks.items()
+                              if key not in QUOTA_KEYS and out.get(key) is False]
     out["identity_unverified"] = [f"{label} ({key[:-3]})" for key, label in checks.items() if out.get(key) is None]
     out["motion_matches"] = details.get("motion_matches")
     return out
+
+
+QUOTA_KEYS = ("slowmo_ok", "bw_ok", "archive_ok", "special_min_ok")
+
+
+def cut_has(plan: dict, key: str) -> bool:
+    cut = (plan or {}).get("cut") or {}
+    return {"slowmo_ok": bool(cut.get("slowmo")), "archive_ok": bool(cut.get("archive")),
+            "bw_ok": bool((plan.get("look") or {}).get("bw_share_range")),
+            "special_min_ok": bool(((plan.get("look") or {}).get("special_per_20s") or [0])[0])}.get(key, False)
 
 
 def hard_failures(report: dict) -> list[str]:
