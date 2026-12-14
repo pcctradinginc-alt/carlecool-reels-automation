@@ -1276,6 +1276,32 @@
     "pxb-368",
     "pxb-262658"
    ]
+  },
+  {
+   "at": "2026-12-14T05:12:22+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 25,
+     "refetched": 1,
+     "searches": 8
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "download_errors": 1,
+     "raw_hits": 4,
+     "searches": 2
+    },
+    "pixabay": {
+     "content_excluded": 13,
+     "raw_hits": 252,
+     "refetched": 11,
+     "searches": 6
+    }
+   },
+   "kind": "library",
+   "run": "49216151889",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
