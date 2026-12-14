@@ -728,8 +728,17 @@
         },
         "base": "Sunset Gold",
         "grade": [
-          "colorbalance=rm=0.03:bm=-0.03"
+          "colorbalance=bs=0.025:gs=0.012:rm=0.03:bm=-0.02:rh=0.015"
         ],
+        "look": {
+          "burst_to_hold": true,
+          "gate_weave": false,
+          "film_gate_share": 0,
+          "home_movie_flicker": false,
+          "exposure_jitter": 0,
+          "light_leaks": false,
+          "dissolve_below": 0.18
+        },
         "search_extra": [
           "desert highway",
           "motorcycle sunset",
@@ -738,7 +747,10 @@
         ],
         "wanted": [
           "an open road through the desert",
-          "a leather jacket biker at sunset"
+          "a leather jacket biker at sunset",
+          "a backlit close-up of a face with wind in the hair",
+          "a wide moving shot of figures crossing a sunlit landscape",
+          "a solitary figure under cool lights at night"
         ]
       },
       "anthem": {

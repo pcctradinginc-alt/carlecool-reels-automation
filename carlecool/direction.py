@@ -349,6 +349,39 @@ def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> 
     return out
 
 
+def burst_to_hold(intervals: list[float], cut: dict, beats, downbeats,
+                  hook: float, available: float) -> list[float]:
+    """Trade three interior shots for two beat inserts and a held downbeat.
+
+    Keep both outer cuts fixed. Prefer the hook, then the centre if no hook
+    is known. Never invent a beat or shorten the opening pair or last shot.
+    """
+    from itertools import accumulate
+
+    edges = [0., *accumulate(intervals)]
+    target = hook if 0 < hook < edges[-1] else edges[-1] / 2
+    minimum = float(cut["min"])
+    maximum = min(float(cut["max"]), available)
+    candidates = []
+    for i in range(2, len(intervals) - 3):
+        start, end = edges[i], edges[i + 3]
+        for hit in downbeats:
+            hold = end - hit
+            if not max(2.5, minimum) <= hold <= maximum:
+                continue
+            for beat in beats:
+                if not start < beat < hit:
+                    continue
+                a, b = beat - start, hit - beat
+                if minimum <= min(a, b) and max(a, b) <= min(1.5, hold / 2):
+                    candidates.append((abs(hit - target), abs(a - b), i, a, b, hold))
+    out = list(intervals)
+    if candidates:
+        _, _, i, a, b, hold = min(candidates)
+        out[i:i + 3] = [a, b, hold]
+    return out
+
+
 WHIP_MOTION = 1.2  # px per sample (128 px wide flow): a clearly moving camera
 WHIP_ANGLE = 30.0  # degrees from horizontal
 

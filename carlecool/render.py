@@ -383,6 +383,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         from .direction import paced
         cut_rules = paced(cut_rules, feedback.get("pace_factor"))  # owner's pace feedback inside the range
         intervals = shape_cuts(intervals, cut_rules, grid)
+        if look.get("burst_to_hold") and not action_mode():
+            from .direction import burst_to_hold
+            intervals = burst_to_hold(
+                intervals, cut_rules, getattr(features, "beats", ()) or (),
+                getattr(features, "downbeats", ()) or (), float(getattr(features, "hook_at", 0.) or 0.),
+                max((source_durations[i] for i in base), default=0.))
         print(f"Director cut rules ({cut_rules.get('avg')} s avg, {cut_rules.get('min')}–{cut_rules.get('max')} s): "
               f"{before} → {len(intervals)} shots, avg {sum(intervals) / max(1, len(intervals)):.2f} s")
     from . import look as look_mod
