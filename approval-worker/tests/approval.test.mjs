@@ -103,9 +103,31 @@ test("discard emits only /reject; missing form signature and tampered URL cannot
     const tampered=await worker.fetch(new Request(url),h.env);
     assert.equal(tampered.status,403);
     assert.deepEqual(h.posted,[]);
-    const discarded=await worker.fetch(post(link("discard")),h.env);
+    // owner, 14 Dec: a rejection always names a reason
+    const noReason=await worker.fetch(post(link("discard")),h.env);
+    assert.equal(noReason.status,400);
+    assert.deepEqual(h.posted,[]);
+    const req=post(link("discard"));
+    const discarded=await worker.fetch(new Request(link("discard"),{method:"POST",headers:req.headers,body:await req.text()+"&reason=other"}),h.env);
     assert.equal(discarded.status,200);
-    assert.deepEqual(h.posted,["/reject"]);
+    assert.deepEqual(h.posted,["/reject other"]);
+  }finally{h.restore();}
+});
+
+test("one-click reason link opens the form with that reason ticked; unknown reasons are refused",async()=>{
+  const h=harness();
+  try{
+    const html=await (await worker.fetch(new Request(link("discard-theme")),h.env)).text();
+    assert.match(html,/Ablehnen: Bilder passen nicht zum Thema/);
+    assert.match(html,/value='theme' checked/);
+    assert.deepEqual(h.posted,[]);
+    assert.equal((await worker.fetch(new Request(link("discard-constructor")),h.env)).status,404);
+    assert.equal((await worker.fetch(new Request(link("discard-nonsense")),h.env)).status,404);
+    const url=link("discard-theme");
+    const req=post(url);
+    const ok=await worker.fetch(new Request(url,{method:"POST",headers:req.headers,body:await req.text()+"&reason=theme"}),h.env);
+    assert.equal(ok.status,200);
+    assert.deepEqual(h.posted,["/reject theme"]);
   }finally{h.restore();}
 });
 

@@ -320,6 +320,8 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
           APPROVAL_LINK_SECRET: ${{ secrets.APPROVAL_LINK_SECRET }}
+          # owner, 14 Dec: one-click rejection reasons once the redeployed Worker knows them
+          APPROVAL_REASON_LINKS: ${{ vars.APPROVAL_REASON_LINKS || '' }}
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: python -m carlecool.review

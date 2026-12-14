@@ -1,6 +1,7 @@
 """Production readiness of 14 Dec 2026 (run 49255458811 failed with three themes)."""
 from __future__ import annotations
 
+import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -124,3 +125,87 @@ def test_v2_reels_fetch_enough_clips_and_keep_the_signature_inserts():
     assert "not _sig_gate.TOPIC" not in src
     assert "scene_out -= set((signature_slots or {}).values())" in src
     assert "off_theme = None if i in signature_idx else _theme_gate.clip_reason(v)" in src
+
+
+def test_success_rate_per_director_and_theme():
+    from carlecool import kpi
+    recs = [{"director": "woodkid", "status": "EMAIL_SENT",
+             "decisions": {"attempt": 2, "attempts": {"1": {"theme": "ocean", "outcome": "failed: x"},
+                                                     "2": {"theme": "athletics"}}}},
+            {"director": "woodkid", "status": "FAILED", "decisions": {"attempt": 1, "attempts": {"1": {"theme": "ocean"}}}},
+            {"director": "the_blaze", "status": "EMAIL_SENT", "decisions": {"theme": "summer_gathering"}}]
+    out = kpi.success(recs)
+    assert out["directors"]["woodkid"] == {"slots": 2, "delivered": 1, "failed_or_open": 1, "success_rate": 0.5}
+    assert out["themes"]["woodkid/ocean"] == {"attempts": 2, "delivered": 0, "success_rate": 0.0}
+    assert out["themes"]["woodkid/athletics"]["success_rate"] == 1.0
+    assert out["themes"]["the_blaze/summer_gathering"]["delivered"] == 1
+    assert out["success_rate"] == round(2 / 3, 3)
+
+
+# ---------------------------------------------------------------- owner uploads (14 Dec)
+def _upload(**kw):
+    item = {"file": "night-skate-01.mp4", "title": "Night skateboarding kickflip", "director": "dexter_navy",
+            "theme": "skate_bmx", "rights": "own-recording", "consent": True}
+    item.update(kw)
+    return item
+
+
+def test_owner_upload_entries_keep_rights_and_theme_binding():
+    from carlecool import owner_footage as of
+    assert of.problems(_upload()) == []
+    assert any("consent" in p for p in of.problems(_upload(consent=False)))
+    assert any("rights" in p for p in of.problems(_upload(rights="found-online")))
+    assert any("licensed" in p for p in of.problems(_upload(rights="licensed")))
+    assert of.problems(_upload(rights="licensed", licence="Artgrid personal", licence_url="https://artgrid.io/license")) == []
+    assert any("theme" in p for p in of.problems(_upload(title="A sunny afternoon")))
+    assert any("theme:" in p for p in of.problems(_upload(theme="ocean")))
+    assert any("director" in p for p in of.problems(_upload(director="lana")))
+    assert any("file" in p for p in of.problems(_upload(file="my clip.mp4")))
+
+
+def test_owner_upload_technical_minimum_and_pieces():
+    from carlecool import owner_footage as of
+    assert of.technical_issue({"width": 1080, "height": 1920, "fps": 30.0, "duration": 20}) is None
+    assert "resolution" in of.technical_issue({"width": 480, "height": 854, "fps": 30.0, "duration": 20})
+    assert "fps" in of.technical_issue({"width": 1080, "height": 1920, "fps": 15.0, "duration": 20})
+    assert "only" in of.technical_issue({"width": 1080, "height": 1920, "fps": 30.0, "duration": 4})
+    assert of.starts(8.0, 4) == [0.5]
+    pieces = of.starts(60.0, 4)
+    assert len(pieces) == 4 and pieces[0] == 0.0 and pieces[-1] <= 60.0 - of.SEGMENT
+
+
+def test_owner_upload_passes_licence_gates(monkeypatch):
+    from carlecool import approve, owner_footage as of, quarantine
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.delenv("OWNER_FOOTAGE_REPO", raising=False)
+    v = of.video_for(_upload(), "up-x-0", Path("x.mp4"), {"width": 1080, "height": 1920, "fps": 30.0})
+    assert v.source == "upload" and v.vertical
+    assert quarantine.rights_issue(v) is None
+    assert "upload" in approve.REQUIRED_CREDITS
+    assert v.page_url == "https://github.com/o/r/releases/tag/owner-footage"
+
+
+def test_owner_uploads_catalogue_real_pieces(tmp_path, monkeypatch):
+    import shutil, subprocess
+    if not shutil.which("ffmpeg"):
+        import pytest
+        pytest.skip("ffmpeg missing")
+    from carlecool import library, owner_footage as of
+    src = tmp_path / "dl" / "night-skate-01.mp4"
+    src.parent.mkdir()
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=720x1280:rate=30", "-t", "16",
+                    "-pix_fmt", "yuv420p", str(src)], check=True)
+    monkeypatch.setattr(of, "PATH", tmp_path / "owner.json")
+    (tmp_path / "owner.json").write_text(json.dumps({"items": [_upload(segments=2), _upload(file="b.mp4")]}))
+    saved = {}
+    monkeypatch.setattr(library, "load", lambda: {"clips": {}})
+    monkeypatch.setattr(library, "save", lambda d: saved.update(d))
+    monkeypatch.setattr(library, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr("carlecool.semantic.semantic_enabled", lambda: False)
+    monkeypatch.setattr("carlecool.shot_analysis.analyze", lambda p, **k: {"quality": 0.8, "duration": 7.0})
+    rep = of.build_owner(out_dir=tmp_path / "out", downloads=src.parent, fetch=False)
+    assert rep["added"] == 2 and rep["per_theme"] == {"dexter_navy/skate_bmx": 2}
+    assert "b.mp4" in rep["refused"]
+    entry = saved["clips"]["up-night-skate-01-1"]
+    assert entry["source"] == "upload" and entry["upload_file"] == "night-skate-01.mp4" and entry["keep"]
+    assert (tmp_path / "cache" / "up-night-skate-01-0.mp4").is_file()

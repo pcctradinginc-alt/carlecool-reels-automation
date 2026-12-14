@@ -449,7 +449,7 @@ def refetch_missing(data: dict, *, limit: int = 12, deadline: float | None = Non
     report = {"tried": 0, "refetched": 0, "skipped_no_source": 0, "errors": 0}
     missing = [(cid, e) for cid, e in (data.get("clips") or {}).items()
                if not file_for(cid).is_file() and cid not in blocked
-               and (e.get("source") in REFETCH_SOURCES or e.get("release_asset"))]
+               and (e.get("source") in REFETCH_SOURCES + ("upload",) or e.get("release_asset"))]
     missing.sort(key=lambda ce: (-scores.get(ce[0], 0), not ce[1].get("keep"),
                                  -float((ce[1].get("dna") or {}).get("quality") or 0)))
     work = CACHE.parent / "refetch"
@@ -457,6 +457,14 @@ def refetch_missing(data: dict, *, limit: int = 12, deadline: float | None = Non
         if report["refetched"] >= limit or (deadline and time.monotonic() > deadline):
             break
         src = e.get("source")
+        if src == "upload":  # owner's uploads: cut again from the release original
+            from .owner_footage import restore
+            if restore(cid, e):
+                report["refetched"] += 1
+                funnel.note(src, "refetched")
+            else:
+                report["skipped_no_source"] += 1
+            continue
         if restore_durable(cid, e):
             report["refetched"] += 1
             funnel.note(src, "refetched")

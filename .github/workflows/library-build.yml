@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'Optional director/theme, e.g. lana/club; "archive" = archive library (Prelinger multi-scene, Commons, PeerTube, Europeana, NARA); "persons" = person archive films (Kennedy, Grace Kelly, royals …); "imports" = films attached to the release archive-imports (JFK Library downloads, data/archive-imports.json); empty = least covered theme'
+        description: 'Optional director/theme, e.g. lana/club; "archive" = archive library (Prelinger multi-scene, Commons, PeerTube, Europeana, NARA); "persons" = person archive films (Kennedy, Grace Kelly, royals …); "imports" = films attached to the release archive-imports (JFK Library downloads, data/archive-imports.json); "owner" = your own uploads (release owner-footage, data/owner-footage.json); empty = least covered theme'
         type: string
         default: ''
 concurrency:
@@ -88,6 +88,10 @@ jobs:
           EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}
           DVIDS_REFERER: ${{ vars.DVIDS_REFERER || '' }}
           WIKIMEDIA_USER_AGENT: ${{ secrets.WIKIMEDIA_USER_AGENT || vars.WIKIMEDIA_USER_AGENT }}
+          # owner uploads (target owner): release owner-footage of OWNER_FOOTAGE_REPO (private recommended)
+          OWNER_FOOTAGE_REPO: ${{ vars.OWNER_FOOTAGE_REPO || '' }}
+          OWNER_FOOTAGE_TOKEN: ${{ secrets.OWNER_FOOTAGE_TOKEN || '' }}
+          GH_TOKEN: ${{ github.token }}
         run: python -m carlecool.library_builder
       - name: Remember searched terms (adaptive search)
         if: ${{ always() }}

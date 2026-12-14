@@ -372,9 +372,9 @@ def director_rows(metadata: dict) -> list[tuple[str, str]]:
             ("BILDWELT", " · ".join(x for x in (str(d.get("bildwelt") or ""), str(d.get("dominant_colour") or ""),
                                                 str(d.get("colour_hex") or "")) if x) or "–"),
             ("REGELN", rule_line + (" · außerhalb: " + ", ".join(off) if off else " · alle gemessenen Regeln ✓"))]
-    if comp.get("quota_deviations"):
-        rows.append(("ABWEICHUNG", "Zielquote wegen Materialmangel verfehlt (kontrolliert): "
-                     + ", ".join(comp["quota_deviations"])))
+    devs = comp.get("rule_deviations") or [f"quota: {x}" for x in comp.get("quota_deviations") or []]
+    if devs:
+        rows.append(("ABWEICHUNG", "Director-Regel nicht erreicht (gemeldet, nicht blockierend): " + ", ".join(devs)))
     if facts.get("material_fallback"):
         rows.append(("MATERIAL", str(facts["material_fallback"])))
     if checks:
@@ -480,6 +480,14 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             f'{("Bestätigungsseite öffnen" if (direct_links or {}).get(choice) else "Kommentar: " + command)}</span>'
             '</td></tr>' for name, choice, command in publication_options
         )
+        from .approval_links import QUICK_REASONS
+        quick = [(code, label) for code, label in QUICK_REASONS.items() if (direct_links or {}).get(f"discard-{code}")]
+        quick_rows = ('<p style="font-size:12px;font-weight:700;color:#8a2f2f;margin-top:18px">'
+                      'ABLEHNEN – GRUND ANKLICKEN</p><p style="line-height:2.4">' + ' '.join(
+                          f'<a href="{h(direct_links[f"discard-{code}"])}" style="display:inline-block;'
+                          'border:1px solid #e0c9c5;border-radius:8px;color:#8a2f2f;font-size:13px;'
+                          f'padding:7px 10px;text-decoration:none;margin:0 4px 4px 0">{h(label)}</a>'
+                          for code, label in quick) + '</p>') if quick else ''
         action_area = (
             ("" if direct_links else
             f'<a href="{h(url)}" style="display:inline-block;background:#1f2937;'
@@ -495,7 +503,7 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
                'Gewünschte Plattform anklicken, auf GitHub den zugehörigen Kommentar '
                'eingeben und bestätigen. Nur der Kommentar ist die Freigabe.</p>') +
             '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
-            + choice_rows + '</table>'
+            + choice_rows + '</table>' + quick_rows +
             '<p style="font-size:12px;color:#8a6860;line-height:1.5">'
             'Vor der Veröffentlichung werden die Kontoverbindungen über Zernio und die Freigaben geprüft. '
             'Bei „beide“ wird vorab geprüft; bis dahin erfolgt auch kein Instagram-Post. '

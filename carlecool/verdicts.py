@@ -34,7 +34,8 @@ REASONS = {"sync": "picture_and_sound", "footage": "footage_or_theme", "coherenc
            "dsong": "director_song", "dtheme": "director_theme", "lowemotion": "too_little_emotion",
            "lowdynamics": "too_little_dynamics", "artificial": "too_artificial", "effects": "too_many_effects",
            "variety": "too_little_variety", "nostory": "no_story", "imagery": "wrong_imagery",
-           "colour": "wrong_colour", "ending": "weak_ending", "climax": "missing_climax"}
+           "colour": "wrong_colour", "ending": "weak_ending", "climax": "missing_climax",
+           "other": "other"}  # owner, 14 Dec: a reason is now required; "other" when none fits
 SCENES = re.compile(r"^scenes=([0-9]{1,2}(?:,[0-9]{1,2}){0,9})$")
 
 

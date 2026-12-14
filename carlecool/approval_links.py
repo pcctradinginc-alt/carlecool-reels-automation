@@ -17,7 +17,14 @@ from urllib.parse import urlsplit
 CHOICES = ("instagram", "tiktok", "both", "discard")
 # Owner, 10 Dec: reasons on the reject button. Signed only once the redeployed Worker knows
 # them (APPROVAL_REASON_LINKS=on); before that the mail links them to the GitHub comment.
-REASON_CHOICES = ("discard-sync", "discard-footage")
+# Owner, 14 Dec ("Ablehnungsgrund pro Mail mit einem Klick"): one signed link per common reason;
+# the Worker opens its confirmation page with that reason ticked (a GET alone changes nothing).
+QUICK_REASONS = {"theme": "Bilder passen nicht zum Thema", "footage": "Bildqualität zu schwach",
+                 "sync": "Bild und Musik nicht synchron", "songpart": "Songstelle passt nicht",
+                 "dsong": "Song passt nicht zum Regisseur", "opening": "Einstieg schwach",
+                 "lowemotion": "Zu wenig Emotion", "nostory": "Keine Geschichte",
+                 "repetition": "Bekannte / ähnliche Bilder", "other": "Anderer Grund"}
+REASON_CHOICES = tuple(f"discard-{code}" for code in QUICK_REASONS)
 MAX_TTL = 48 * 60 * 60
 ISSUE_URL = re.compile(
     r"https://github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/issues/([1-9][0-9]*)\Z"

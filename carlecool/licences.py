@@ -38,6 +38,8 @@ DEFAULTS = {
     "jfklibrary": ("Public domain – U.S. government work (John F. Kennedy Presidential Library and Museum, "
                    "National Archives)", "https://www.jfklibrary.org"),
     "owned": ("Own footage (CarleCool)", ""),
+    # owner uploads (owner_footage.py): licence + page recorded per clip (release page / licence page)
+    "upload": ("Own recording or licence of the owner (CarleCool)", ""),
     "ai": ("AI-generated footage (LTX-2.3); distribution subject to applicable terms", "https://huggingface.co/Lightricks/LTX-2.3/blob/main/LICENSE"),
 }
 

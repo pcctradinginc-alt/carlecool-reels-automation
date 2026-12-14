@@ -738,7 +738,14 @@ def cut_has(plan: dict, key: str) -> bool:
 
 
 def hard_failures(report: dict) -> list[str]:
-    """Rule breaks that stop a delivery: the cut rules the code enforces itself."""
+    """Director rule breaks that stop a delivery: none (owner, 14 Dec: binding are only licence,
+    technical minimum quality, theme and the owner's approval). Every miss is a deviation that
+    the approval mail names (deviations)."""
+    return []
+
+
+def deviations(report: dict) -> list[str]:
+    """Director rules this Reel missed (reported in the mail and the journal, never a stop)."""
     out = []
     for key, label in (("min_ok", "shorter shot than the director's minimum"),
                        ("max_ok", "longer shot than the director's maximum"),
@@ -746,6 +753,7 @@ def hard_failures(report: dict) -> list[str]:
         if report.get(key) is False:
             out.append(label)
     out += [f"director identity missed: {x}" for x in report.get("identity_failed") or ()]
+    out += [f"quota: {x}" for x in report.get("quota_deviations") or ()]
     return out
 
 

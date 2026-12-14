@@ -67,12 +67,13 @@ def test_every_director_has_binding_identity_checks():
         assert _plan(name)["identity_checks"], name
 
 
-def test_a_missed_identity_feature_stops_the_delivery():
+def test_a_missed_identity_feature_is_a_reported_deviation():
     sel = [SimpleNamespace(source="pexels") for _ in range(8)]
     rep = direction.compliance(_plan("the_blaze"), _details(8), sel, [None] * 8,
                                people={i: False for i in range(8)})
     assert any("people in the picture" in x for x in rep["identity_failed"])
-    assert any(x.startswith("director identity missed") for x in direction.hard_failures(rep))
+    assert direction.hard_failures(rep) == []  # owner, 14 Dec: reported, never a stop
+    assert any(x.startswith("director identity missed") for x in direction.deviations(rep))
 
 
 # ---------------------------------------------------------------- 7 / 14 run classes
@@ -198,9 +199,9 @@ def test_the_comparison_can_run_on_the_real_library_pool():
     assert "workflow_dispatch" in wf and "secrets." not in wf and "--pool footage-cache" in wf
 
 
-def test_identity_misses_only_pass_in_undeliverable_offline_tests():
+def test_identity_misses_are_journalled_and_offline_renders_stay_undeliverable():
     src = Path("carlecool/main.py").read_text(encoding="utf-8")
-    assert 'identity_only and os.getenv("CARLECOOL_OFFLINE_SMOKE") == "1"' in src
+    assert 'journal_note(rule_deviations=direction_report["rule_deviations"])' in src
     assert "Offline or non-production render cannot be delivered" in Path("carlecool/review.py").read_text(encoding="utf-8")
 
 

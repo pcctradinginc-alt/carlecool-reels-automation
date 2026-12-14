@@ -1,0 +1,13 @@
+{
+ "note": "Your own footage (carlecool/owner_footage.py, docs/material-upload.md). 1) Attach the video to the GitHub release 'owner-footage' (private repository OWNER_FOOTAGE_REPO recommended, else this repository - then the file is publicly downloadable). 2) Add one entry per file to items. 3) Actions -> Library build -> Run workflow, target: owner. The title must name the theme; rights 'own-recording' or 'licensed' (+ licence, licence_url); consent true = you hold the rights and recognisable people agreed to social-media use.",
+ "example": {
+  "file": "night-skate-berlin-01.mp4",
+  "title": "Night skateboarding: kickflip under street lights",
+  "director": "dexter_navy",
+  "theme": "skate_bmx",
+  "rights": "own-recording",
+  "consent": true,
+  "segments": 4
+ },
+ "items": []
+}

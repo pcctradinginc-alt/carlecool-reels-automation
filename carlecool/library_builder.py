@@ -107,6 +107,9 @@ def build(*, out_dir: Path = Path("output/library_build"), now: datetime | None 
         elif target == "imports":  # owner's JFK Library downloads (imports.py)
             from .imports import build_imports
             report = build_imports(out_dir=out_dir)
+        elif target == "owner":  # owner's own uploads (owner_footage.py, owner 14 Dec)
+            from .owner_footage import build_owner
+            report = build_owner(out_dir=out_dir)
         else:
             report = None
         if report is not None:

@@ -1931,14 +1931,11 @@ def _render(run: "ReelRun") -> None:
                                                  people=run.take("people_flags"), emotion=run.take("emotion_flags"))
         print("Director rules: " + ", ".join(f"{k}={v}" for k, v in direction_report.items()
                                              if k != "special_transitions"))
-        broken = _direction.hard_failures(direction_report)
-        identity_only = broken and all(x.startswith("director identity missed") for x in broken)
-        if identity_only and os.getenv("CARLECOOL_OFFLINE_SMOKE") == "1":
-            # offline test renders (270x480) can never be delivered (review.deliver refuses them):
-            # the identity miss is recorded for the comparison instead of stopping the test
-            print("Director identity (offline test, never deliverable): " + "; ".join(broken))
-        elif broken:
-            raise QualityTooLow("Director rules: " + "; ".join(broken))
+        # Owner, 14 Dec: director rules never stop a delivery; misses are named in the mail
+        direction_report["rule_deviations"] = _direction.deviations(direction_report)
+        if direction_report["rule_deviations"]:
+            print("Director rule deviations (reported, not blocking): " + "; ".join(direction_report["rule_deviations"]))
+            journal_note(rule_deviations=direction_report["rule_deviations"])
     used_clips = [selected[i] for i in (details.get("used_sources")
                                         or [j for j in range(len(selected)) if j not in left_out])
                   if i < len(selected)] if isinstance(details, dict) else selected

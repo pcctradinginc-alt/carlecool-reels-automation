@@ -87,9 +87,11 @@ def checklist(metadata: dict, *, slot: str | None = None, run_id: int | None = N
             theme_gate.TOPIC = previous
         out.append(_item("hashtags", not bad, "no conflicting hashtags" if not bad else " ".join(bad)))
         report = (facts.get("direction") or {}).get("compliance") or {}
-        broken = direction.hard_failures(report)
+        broken = direction.deviations(report)
+        # owner, 14 Dec: director rules are reported deviations, never a stopped delivery
         out.append(_item("rules", bool(report) and not broken,
-                         "cut rules measured and kept" if report and not broken else ("; ".join(broken) or "not measured")))
+                         "director rules measured and kept" if report and not broken
+                         else ("; ".join(broken) or "not measured"), hard=False))
         soft = [k[:-3] for k, v in report.items() if k.endswith("_ok") and v is False]
         out.append(_item("rules_soft", not soft, "outside the director's range: " + ", ".join(soft) if soft
                          else "all measured shares in range", hard=False))

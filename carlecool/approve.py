@@ -112,6 +112,7 @@ REQUIRED_CREDITS: dict[str, tuple[str, ...]] = {
     'openverse': ('via Openverse',),  # author / source + licence per photo (owner, 11 Dec)
     'jfklibrary': ('John F. Kennedy Presidential Library',),  # owner imports (imports.py)
     'owned': (),
+    'upload': (),  # owner's own / licensed uploads (owner_footage.py), rights recorded per clip
     'ai': (),
 }
 

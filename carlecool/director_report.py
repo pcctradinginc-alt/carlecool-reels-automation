@@ -146,7 +146,9 @@ def report(since: str | None = None) -> dict:
                      "rejection_reasons": dict(r["reasons"].most_common()),
                      "themes": dict(r["themes"].most_common()), "songs_used": len(r["songs"]),
                      "versions": dict(r["versions"]), "platforms": platform_kpis(r["posts"])}
-    return {"since": since, "directors": out}
+    from .kpi import records, success
+    recs = [r for r in records() if not since or str(r.get("slot_key") or "") >= since]
+    return {"since": since, "directors": out, "production_success": success(recs)}
 
 
 def main(argv=None) -> int:

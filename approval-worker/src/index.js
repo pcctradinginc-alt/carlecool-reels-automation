@@ -26,8 +26,15 @@ const reasons = {
   imagery: "Falsche Bildwelt",
   colour: "Falsche Farbwelt",
   ending: "Schwaches Ende",
-  climax: "Höhepunkt fehlt"
+  climax: "Höhepunkt fehlt",
+  other: "Anderer Grund"
 };
+// Owner, 14 Dec: one link per reason in the mail ("discard-<code>"); the page opens with it ticked
+function choiceName(choice){
+  if(names[choice])return names[choice];
+  const code=choice.startsWith("discard-")?choice.slice(8):"";
+  return Object.hasOwn(reasons,code)?"Ablehnen: "+reasons[code]:"";
+}
 function rejectionForm(choice,clips=[]) {
   const rows=Object.entries(reasons).map(([code,label]) =>
     "<label style='display:block;padding:10px 0'><input type='checkbox' name='reason' value='"+code+"'"+
@@ -39,7 +46,7 @@ function rejectionForm(choice,clips=[]) {
     "<legend>Warum ablehnen? Mehrfachauswahl möglich</legend>"+rows+"</fieldset>"+
     (scenes?"<fieldset style='margin:16px 0;border:1px solid #ccc;border-radius:12px'><legend>Welche Szenen? (optional)</legend>"+scenes+"</fieldset>":"");
 }
-const route = /^\/review\/([1-9]\d*)\/([1-9]\d*)\/([0-9a-f]{64})\/(instagram|tiktok|both|discard|discard-sync|discard-footage|replace-(?:[0-9]|[1-3][0-9]))\/(\d{10})\/([0-9a-f]{64})$/;
+const route = /^\/review\/([1-9]\d*)\/([1-9]\d*)\/([0-9a-f]{64})\/(instagram|tiktok|both|discard|discard-[a-z]{2,12}|replace-(?:[0-9]|[1-3][0-9]))\/(\d{10})\/([0-9a-f]{64})$/;
 const headers = {"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store, private","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
 function page(title,body,status=200){return new Response('<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' – CarleCool</title><style>body{font:16px system-ui,sans-serif;background:#f6f4f1;color:#202b36;padding:25px}main{max-width:480px;margin:7vh auto;padding:34px;border-radius:16px;background:white}p{line-height:1.5}button{width:100%;background:#202b36;color:white;border:0;border-radius:10px;padding:17px;font-size:16px;margin-top:22px}label{display:flex;gap:12px}input{min-width:20px;min-height:20px;vertical-align:middle}fieldset{min-width:0}@media(max-width:520px){body{padding:4px}main{margin:8px auto;padding:16px}h1{font-size:23px}}</style><main><small>CARLECOOL / STUDIO</small><h1>'+esc(title)+'</h1>'+body+'</main></html>',{status,headers});}
@@ -202,6 +209,7 @@ async fetch(request,env){
     const approved=issuePayload(item.body);
     if(Number(approved.run_id)!==Number(run)||approved.sha256!==sha)
       return page("Falsches Video","<p>Die Videoidentität stimmt nicht überein.</p>",409);
+    if(!choiceName(choice)&&!choice.startsWith("replace-"))return page("Link ungültig","<p>Ungültige Freigabe.</p>",404);
     const replacing=choice.startsWith("replace-");
     const deleting=choice.startsWith("discard");
     const payload="review/"+issue+"/"+run+"/"+sha+"/"+choice+"/"+expiry;
@@ -216,7 +224,7 @@ async fetch(request,env){
         "Das geprüfte Reel wird nach Bestätigung zur ausgewählten Plattform weitergeleitet.";
       const consent=deleting?"Ich möchte diesen Entwurf verwerfen.":
         "Ich habe das Video geprüft und stimme der öffentlichen Veröffentlichung ausdrücklich zu.";
-      return page(deleting?"Video ablehnen":"Freigabe bestätigen","<p><strong>"+esc(names[choice])+"</strong></p><p>"+esc(detail)+
+      return page(deleting?"Video ablehnen":"Freigabe bestätigen","<p><strong>"+esc(choiceName(choice))+"</strong></p><p>"+esc(detail)+
         "</p><form action='"+esc(url.pathname)+"' method='POST'><input type='hidden' name='confirmation' value='"+confirmation+"'>"+
         (deleting?rejectionForm(choice,clips):"")+"<label><input type='checkbox' name='consent' value='yes' required> "+
         esc(consent)+"</label><button type='submit'>"+esc(deleting?"Ablehnen und Feedback senden":"Jetzt Veröffentlichung freigeben")+
@@ -236,7 +244,7 @@ async fetch(request,env){
     if(!(await verify(env,"form-confirm/v1/"+payload,supplied)))
       return page("Ungültige Anfrage","<p>Bitte die Bestätigungsseite erneut öffnen.</p>",403);
     if(form.get("consent")!=="yes")return page("Zustimmung fehlt","<p>Bitte zustimmen.</p>",400);
-    let comment=commands[choice];
+    let comment=commands[choice]||(deleting?"/reject":undefined);
     const selected=[...new Set(form.getAll("reason").map(String))];
     if(selected.some(code=>!deleting||!Object.hasOwn(reasons,code)) ||
        (selected.includes("fast") && selected.includes("slow")))
@@ -245,6 +253,9 @@ async fetch(request,env){
     const scenes=[...new Set(form.getAll("scene").map(String))];
     if(scenes.length&&(!deleting||scenes.length>10||!scenes.every(v=>/^[0-9]{1,2}$/.test(v)&&sceneSet.has(Number(v)))))
       return page("Auswahl prüfen","<p>Bitte zurückgehen und die Szenen prüfen.</p>",400);
+    // owner, 14 Dec: every rejection names at least one reason (the learning loop had 8 of 34)
+    if(deleting && !selected.length)
+      return page("Grund fehlt","<p>Bitte zurückgehen und mindestens einen Grund ankreuzen (notfalls „Anderer Grund“).</p>",400);
     if(deleting && selected.length)comment="/reject "+selected.join(" ");
     if(deleting && scenes.length)comment+=" scenes="+scenes.map(Number).sort((a,b)=>a-b).join(",");
     if(replacing){
@@ -272,7 +283,7 @@ async fetch(request,env){
       if(outcome!=="posted")throw error;
     }
     if(replacing)return page("Wird neu gemacht","<p>Der Auftrag wurde an GitHub weitergegeben. Das neue Video kommt in etwa 10–20 Minuten als neue Freigabe-Mail.</p>");
-    return page("Entscheidung übermittelt","<p>"+esc(names[choice])+" wurde an GitHub weitergegeben.</p><p>"+
+    return page("Entscheidung übermittelt","<p>"+esc(choiceName(choice)||"Entscheidung")+" wurde an GitHub weitergegeben.</p><p>"+
       (deleting?"Ablehnung übermittelt. "+selected.map(code=>esc(reasons[code])).join(" · "):
       "Der Veröffentlichungsworkflow verarbeitet deine Entscheidung. Bitte den tatsächlichen Plattformstatus prüfen.")+"</p>");
   }catch(error){

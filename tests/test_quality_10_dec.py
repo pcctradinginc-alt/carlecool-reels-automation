@@ -90,7 +90,7 @@ def test_reject_reasons_in_mail_and_learning(monkeypatch):
     monkeypatch.setenv("APPROVAL_REASON_LINKS", "on")
     links = approval_links.approval_links("https://github.com/o/r/issues/5", {"sha256": "a" * 64}, 7,
                                           base_url="https://w.example.dev", secret="s" * 40)
-    assert {"discard-sync", "discard-footage"} <= set(links)
+    assert {"discard-sync", "discard-footage", "discard-theme", "discard-other"} <= set(links)
     monkeypatch.setattr("carlecool.verdicts.load", lambda *a, **k: {"verdicts": [
         {"issue": 1, "reason": "picture_and_sound"}, {"issue": 2, "reason": "footage_or_theme"}]})
     monkeypatch.setattr(decisions, "_favourites", lambda: [])
