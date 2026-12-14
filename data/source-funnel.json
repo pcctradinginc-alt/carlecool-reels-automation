@@ -1361,6 +1361,108 @@
    "run": "49210476406",
    "theme": "sportsday",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-14T06:34:43+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 93,
+     "missing_cache": 5,
+     "raw_hits": 3,
+     "searches": 36,
+     "used": 1
+    },
+    "europeana": {
+     "content_excluded": 5,
+     "missing_cache": 2,
+     "raw_hits": 44,
+     "scene_failed": 1,
+     "searches": 3
+    },
+    "openverse": {
+     "searches": 1
+    },
+    "owned": {
+     "used": 3
+    },
+    "peertube": {
+     "used": 1
+    },
+    "pixabay": {
+     "cap_reached": 2,
+     "content_excluded": 43,
+     "missing_cache": 16,
+     "raw_hits": 2547,
+     "searches": 62,
+     "used": 6
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "missing_cache": 1,
+     "raw_hits": 75,
+     "scene_failed": 1,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 6,
+     "missing_cache": 1,
+     "raw_hits": 23,
+     "searches": 6
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 13,
+    "catalogued": 1084,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 832,
+     "eligible": 13,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 162
+    },
+    "library_rendered": 5,
+    "on_theme": 46,
+    "on_theme_left_out": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1194328": "scene check",
+     "pl-Paradeof1941": "scene check"
+    },
+    "reachable": 195,
+    "rendered": 11,
+    "screen_time": {
+     "NfYrLuwUi4": 1.75,
+     "pt-a6fb1b49-f4ce-4706-b36d-704c6dd9502f": 1.71,
+     "pxb-116341": 1.67,
+     "pxb-208442": 1.71,
+     "pxb-213622": 1.67,
+     "pxb-2343": 2.29,
+     "pxb-339840": 1.67,
+     "pxb-46449": 1.71,
+     "sport-21-01": 1.67,
+     "sport-track-effort": 1.67,
+     "sport-track-rain": 2.54
+    },
+    "stock": {
+     "candidates": 33,
+     "on_theme": 33
+    }
+   },
+   "run": "49218492692",
+   "theme": "sportsday",
+   "used_ids": [
+    "sport-track-rain",
+    "pxb-2343",
+    "sport-21-01",
+    "pxb-208442",
+    "pxb-339840",
+    "NfYrLuwUi4",
+    "pxb-213622",
+    "pxb-46449",
+    "pxb-116341",
+    "sport-track-effort",
+    "pt-a6fb1b49-f4ce-4706-b36d-704c6dd9502f"
+   ]
   }
  ]
 }
