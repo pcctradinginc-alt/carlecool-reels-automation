@@ -400,15 +400,22 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         from . import storytelling
         starts_i = [sum(intervals[:i]) for i in range(len(intervals))]
         energies_i = [look_mod.shot_energy(features, a, d) for a, d in zip(starts_i, intervals)]
-        payoff_slot = storytelling.payoff_index(intervals, float(getattr(features, "hook_at", 0.0) or 0.0),
+        hook_at = float(getattr(features, "hook_at", 0.0) or 0.0)
+        payoff_slot = storytelling.payoff_index(intervals, hook_at,
                                                 energies_i, tuple(story.get("payoff") or storytelling.ARC["payoff"]))
         hold = float(story.get("hold") or storytelling.HOLD_S)
         if cut_rules:
             hold = min(hold, float(cut_rules["max"]))
         if action_mode():
             hold = min(hold, 1.2)  # owner, 11 Dec: the payoff on the peak must not swallow the fast cuts
-        intervals, payoff_slot = storytelling.hold_payoff(intervals, payoff_slot, hold,
-                                                          cap=float(cut_rules["max"]) if cut_rules else None)
+        if story.get("continuous_payoff") and cut_rules and not action_mode():
+            available = max((source_durations[i] for i in base
+                             if i < len(emotion) and emotion[i] is not None), default=0.)
+            intervals = storytelling.continuous_payoff(
+                intervals, payoff_slot, min(hold, available), float(cut_rules["min"]), hook_at)
+        else:
+            intervals, payoff_slot = storytelling.hold_payoff(
+                intervals, payoff_slot, hold, cap=float(cut_rules["max"]) if cut_rules else None)
     motion: list[float] | None = None
     from .critic import reference_fit
     fit = reference_fit(dna or [], base)

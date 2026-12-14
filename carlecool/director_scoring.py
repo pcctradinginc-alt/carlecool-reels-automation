@@ -157,7 +157,11 @@ def payoff_fit(kind: str, f: dict, people: bool | None, dna: dict | None = None)
     if kind == "emotion":
         return _mix([(f.get("emotion"), 0.7), (f.get("authenticity"), 0.3)])
     if kind == "embrace":
-        return _mix([(f.get("emotion"), 0.6), (None if people is None else float(people), 0.4)])
+        score = _mix([(f.get("emotion"), 0.6), (None if people is None else float(people), 0.4)])
+        # Prefer legible reactions in a near tie. Framing alone is no evidence of emotion.
+        if people and f.get("emotion") is not None and (dna or {}).get("shot_size") in ("close", "detail"):
+            return min(1., score + .04)
+        return score
     return None
 
 

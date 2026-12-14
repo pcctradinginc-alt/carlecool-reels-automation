@@ -544,7 +544,7 @@
     "push"
   ],
   "storytelling": {
-    "principle": "Ein einzelner Mensch oder eine erwartungsvolle Situation. Menschen begegnen sich, eine Verbindung entsteht, Nähe wächst. Auf dem musikalischen Höhepunkt: Umarmung, Sprung, Jubel, Tanz oder Wiedersehen. Nachhall: Gesicht, Blick, Atem.",
+    "principle": "Erst Distanz, dann körperliche Nähe. Eine Geste und die Reaktion möglichst in derselben Einstellung über den musikalischen Akzent hinweg halten. Danach Raum für Blick, Atem oder eine ruhige Gruppe lassen.",
     "arc": {
       "hook": [
         0,
@@ -563,12 +563,13 @@
         1
       ]
     },
-    "hold_payoff_s": 3,
+    "hold_payoff_s": 4,
+    "continuous_payoff": true,
     "payoff_prompts": [
       "two people embracing at a reunion",
-      "friends jumping into a lake together",
-      "a team hugging after a win",
-      "a family reunited at an airport"
+      "a close view of a face reacting to a touch on the shoulder",
+      "friends dancing together filmed from inside the group",
+      "a family sharing a quiet moment with their heads resting together"
     ]
   },
   "v2": {
