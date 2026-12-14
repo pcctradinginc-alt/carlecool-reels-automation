@@ -5342,6 +5342,355 @@
    "hook_strategy": "music",
    "scenes": 18,
    "length_s": 23.41
+  },
+  {
+   "issue": 372,
+   "decision": "published",
+   "video_ids": [
+    "sport-park-rope",
+    "sport-park-bar",
+    "sport-23-01",
+    "pxb-20104",
+    "sport-17-03",
+    "sport-17-02",
+    "sport-17-01",
+    "pxb-45261",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1215711",
+    "pxb-242741",
+    "wm-fe6943747146"
+   ],
+   "run_id": 49150842146,
+   "production": {
+    "accepted": 12,
+    "catalogued": 1048,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 247,
+     "eligible": 0,
+     "reserve_locked": 7,
+     "selected": 4,
+     "with_file": 64
+    },
+    "library_rendered": 3,
+    "on_theme": 44,
+    "on_theme_left_out": {
+     "sport-23-02": "look-alike cut",
+     "wm-f6878e6dfcb8": "look-alike cut"
+    },
+    "reachable": 101,
+    "rendered": 11,
+    "screen_time": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1215711": 2.62,
+     "pxb-20104": 4.21,
+     "pxb-242741": 2.5,
+     "pxb-45261": 1.25,
+     "sport-17-01": 1.29,
+     "sport-17-02": 2.58,
+     "sport-17-03": 1.21,
+     "sport-23-01": 1.29,
+     "sport-park-bar": 1.21,
+     "sport-park-rope": 1.29,
+     "wm-fe6943747146": 1.33
+    },
+    "stock": {
+     "candidates": 37,
+     "on_theme": 37
+    }
+   },
+   "motifs": [
+    "baseball",
+    "boxing gloves",
+    "empty grandstand",
+    "michael jordan",
+    "runner"
+   ],
+   "style": "lana",
+   "variant": "night",
+   "theme": "stadium",
+   "opening_clip": "pxb-20104",
+   "pipeline": "cinematic",
+   "critic": 0.739,
+   "coherence": 0.4116,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.4116,
+    "distinct": 0.9167,
+    "fresh": 1.0,
+    "moment": 0.5377,
+    "opening": 0.512,
+    "quality": 0.4472,
+    "reference": 0.6187,
+    "seconds": 20.79,
+    "total": 0.4587,
+    "variant": 0.0,
+    "variety": 0.1091
+   },
+   "archival": 4,
+   "hook_strategy": "motion",
+   "scenes": 12,
+   "length_s": 20.8
+  },
+  {
+   "issue": 374,
+   "decision": "published",
+   "video_ids": [
+    "sport-21-01",
+    "sport-21-03",
+    "sport-21-07",
+    "sport-21-04",
+    "sport-21-05",
+    "sport-21-06",
+    "sport-21-02"
+   ],
+   "run_id": 49170261602,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1053,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 806,
+     "eligible": 11,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 161
+    },
+    "library_rendered": 0,
+    "on_theme": 18,
+    "on_theme_left_out": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995": "other sports session",
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1251463": "other sports session",
+     "wm-8314b1e80e20": "other sports session",
+     "wm-8db0ce379aa0": "scene check"
+    },
+    "reachable": 186,
+    "rendered": 7,
+    "screen_time": {
+     "sport-21-01": 1.54,
+     "sport-21-02": 4.75,
+     "sport-21-03": 3.54,
+     "sport-21-04": 4.75,
+     "sport-21-05": 4.54,
+     "sport-21-06": 3.12,
+     "sport-21-07": 3.0
+    },
+    "stock": {
+     "candidates": 25,
+     "on_theme": 7
+    }
+   },
+   "motifs": [],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "sport-21-04",
+   "pipeline": "cinematic",
+   "critic": 0.924,
+   "coherence": 0.5588,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.5588,
+    "distinct": 0.875,
+    "fresh": 0.8333,
+    "moment": 0.735,
+    "opening": 0.4693,
+    "quality": 0.4739,
+    "reference": 0.5676,
+    "seconds": 25.25,
+    "total": 0.4803,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 8,
+   "length_s": 25.26
+  },
+  {
+   "issue": 375,
+   "decision": "published",
+   "video_ids": [
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642",
+    "pt-f9fcf9e7-b137-4f19-9742-2a503fb32289",
+    "pxb-104208",
+    "wm-0cae0a602544",
+    "wm-3eac2defb58d",
+    "pxb-226070"
+   ],
+   "run_id": 49184993697,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1057,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 812,
+     "eligible": 17,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 162
+    },
+    "library_rendered": 0,
+    "on_theme": 22,
+    "on_theme_left_out": {},
+    "reachable": 176,
+    "rendered": 6,
+    "screen_time": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642": 4.25,
+     "pt-f9fcf9e7-b137-4f19-9742-2a503fb32289": 1.42,
+     "pxb-104208": 2.83,
+     "pxb-226070": 6.75,
+     "wm-0cae0a602544": 4.21,
+     "wm-3eac2defb58d": 2.83
+    },
+    "stock": {
+     "candidates": 14,
+     "on_theme": 5
+    }
+   },
+   "motifs": [
+    "american football",
+    "emmitt smith",
+    "football training",
+    "jerry rice",
+    "rugby"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-226070",
+   "pipeline": "cinematic",
+   "critic": 0.701,
+   "coherence": 0.3186,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.3186,
+    "distinct": 0.8571,
+    "fresh": 1.0,
+    "moment": 0.2231,
+    "opening": 0.5208,
+    "quality": 0.4539,
+    "reference": 0.4407,
+    "seconds": 22.29,
+    "total": 0.4073,
+    "variant": 0.0,
+    "variety": 0.2
+   },
+   "archival": 5,
+   "hook_strategy": "unusual",
+   "scenes": 7,
+   "length_s": 22.29
+  },
+  {
+   "issue": 377,
+   "decision": "published",
+   "video_ids": [
+    "pxb-6787",
+    "pxb-254154",
+    "nara-32370",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+    "pxb-122965",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1254372",
+    "sport-track-reset",
+    "pxb-394779",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195974",
+    "pxb-368",
+    "pxb-262658"
+   ],
+   "run_id": 49201636995,
+   "production": {
+    "accepted": 13,
+    "catalogued": 1069,
+    "downloaded": 18,
+    "library": {
+     "catalogued_director": 824,
+     "eligible": 19,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 162
+    },
+    "library_rendered": 3,
+    "on_theme": 52,
+    "on_theme_left_out": {
+     "11HBktj6GE": "scene check",
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1193985": "scene check",
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195126": "scene check",
+     "pl-cbas_00008": "scene check",
+     "wm-ab13f4393b0e": "scene check"
+    },
+    "reachable": 195,
+    "rendered": 11,
+    "screen_time": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195974": 1.58,
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995": 3.17,
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1254372": 1.58,
+     "nara-32370": 1.58,
+     "pxb-122965": 3.21,
+     "pxb-254154": 1.71,
+     "pxb-262658": 4.58,
+     "pxb-368": 3.17,
+     "pxb-394779": 1.58,
+     "pxb-6787": 1.54,
+     "sport-track-reset": 1.54
+    },
+    "stock": {
+     "candidates": 33,
+     "on_theme": 33
+    }
+   },
+   "motifs": [
+    "bench press",
+    "bmx",
+    "boksen",
+    "honkbal",
+    "net swish",
+    "rowing silhouette",
+    "sailing",
+    "surf wave riding",
+    "tennis",
+    "zwemmen"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-262658",
+   "pipeline": "cinematic",
+   "critic": 0.711,
+   "coherence": 0.3416,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.3416,
+    "distinct": 0.9167,
+    "fresh": 1.0,
+    "moment": 0.4425,
+    "opening": 0.571,
+    "quality": 0.4993,
+    "reference": 0.4897,
+    "seconds": 25.25,
+    "total": 0.4296,
+    "variant": 2.0,
+    "variety": 0.1091
+   },
+   "archival": 10,
+   "hook_strategy": "unusual",
+   "scenes": 12,
+   "length_s": 25.26
   }
  ]
 }
