@@ -203,6 +203,27 @@
     "dvids-921109",
     "dvids-418276"
    ]
+  },
+  {
+   "issue": 382,
+   "verdict": "rejected",
+   "at": "2026-12-14T19:41:33+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion",
+    "repetition",
+    "weak_ending",
+    "missing_climax"
+   ],
+   "theme": "studio",
+   "director": "dexter_navy",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525035",
+   "excerpt": "start"
   }
  ],
  "trend_choices": [
