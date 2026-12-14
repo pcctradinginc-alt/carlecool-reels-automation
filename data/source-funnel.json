@@ -1961,6 +1961,86 @@
     "pxb-338903",
     "wm-a36951c8ca5d"
    ]
+  },
+  {
+   "at": "2026-12-14T20:55:34+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 6,
+     "content_excluded": 230,
+     "missing_cache": 159,
+     "raw_hits": 8,
+     "searches": 24
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "missing_cache": 6,
+     "raw_hits": 34,
+     "searches": 3
+    },
+    "openverse": {
+     "content_excluded": 2,
+     "raw_hits": 40,
+     "searches": 2
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "download_errors": 1,
+     "missing_cache": 4,
+     "raw_hits": 40,
+     "searches": 3
+    },
+    "pixabay": {
+     "cap_reached": 5,
+     "content_excluded": 172,
+     "missing_cache": 214,
+     "raw_hits": 2403,
+     "scene_failed": 1,
+     "searches": 55
+    },
+    "prelinger": {
+     "content_excluded": 20,
+     "download_errors": 4,
+     "missing_cache": 56,
+     "raw_hits": 222,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 19,
+     "missing_cache": 5,
+     "raw_hits": 148,
+     "scene_failed": 1,
+     "searches": 27
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1147,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 24,
+     "eligible": 0,
+     "reserve_locked": 3,
+     "selected": 3,
+     "with_file": 14
+    },
+    "on_theme": 11,
+    "on_theme_left_out": {
+     "pxb-236188": "scene check",
+     "pxb-379087": "look-alike cut",
+     "pxb-44795": "look-alike cut",
+     "wm-67cdb51ec4dd": "scene check"
+    },
+    "reachable": 23,
+    "stock": {
+     "candidates": 9,
+     "on_theme": 8
+    }
+   },
+   "run": "49381722613",
+   "theme": "elegance",
+   "used_ids": []
   }
  ]
 }
