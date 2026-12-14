@@ -206,6 +206,10 @@ def main():
     if pool_dir is not None:
         themes, pool, available, pool_mode = real_pool(pool_dir)
         print(f"Real pool ({pool_mode}): {len(pool)} clips of {available} cached library files; themes {themes}")
+        from carlecool.look import probe_fps
+        fps = [round(probe_fps(c[1]), 2) for c in pool]
+        print(f"Pool frame rates: {sum(1 for f in fps if f >= 29)} of {len(fps)} clips >= 29 fps "
+              f"(real slow motion possible); {sorted(fps)}")
         if len(pool) < MIN_POOL:
             raise SystemExit(f"Real pool too small: {len(pool)} shared clips (< {MIN_POOL}); "
                              f"the cache holds {available} library files")
