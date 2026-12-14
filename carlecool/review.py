@@ -315,7 +315,7 @@ def variant_label(metadata: dict) -> str:
 STYLE_NAMES = {"lana": "LANA", "night": "NIGHT", "lana_goodvibes": "LANA GOODVIBES",
                # Creative Director System V2 (13 Dec 2026)
                "dexter_navy": "DEXTER NAVY", "woodkid": "WOODKID", "anthony_mandler": "ANTHONY MANDLER",
-               "the_blaze": "THE BLAZE"}
+               "the_blaze": "THE BLAZE", "sport": "SPORT"}
 
 
 def mail_subject(metadata: dict) -> str:

@@ -12,6 +12,6 @@ database_id = "3f5135f9-85f3-483b-b84c-debc1d28fef9"
 GITHUB_REPOSITORY = "pcctradinginc-alt/carlecool-reels-automation"
 
 # Owner, 14 Dec: free Cron Trigger as the reliable clock for the regular slots (UTC; covers
-# 05:17 / 12:17 / 17:17 Berlin in winter and summer time; the workflow guard skips non-due runs)
+# 05:17 / 08:47 / 12:17 / 17:17 / 20:47 Berlin in winter and summer time; the workflow guard skips non-due runs)
 [triggers]
-crons = ["20,50 3,4,10,11,15,16 * * *"]
+crons = ["20,50 3,4,10,11,15,16 * * *", "50 6,7,18,19 * * *", "20 7,8,19,20 * * *"]

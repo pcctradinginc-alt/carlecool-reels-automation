@@ -14,35 +14,47 @@ from carlecool import (critic_audit, delivery_check, direction, director_report,
                        production_journal as journal, programme, rotation, theme_gate, verdicts)
 
 BERLIN = ZoneInfo("Europe/Berlin")
-V2 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze")
-SPEC_DAYS = [["dexter_navy", "woodkid", "anthony_mandler"], ["the_blaze", "dexter_navy", "woodkid"],
-             ["anthony_mandler", "the_blaze", "dexter_navy"], ["woodkid", "anthony_mandler", "the_blaze"]]
+V2 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "sport")
 
 
-# ------------------------------------------------------------------ rotation
-
-def test_spec_rotation_of_the_first_four_days():
-    start = rotation.epoch()
-    days = [[s.director for s in rotation.slots(start + timedelta(days=d))] for d in range(4)]
-    assert days == SPEC_DAYS
-
-
-def test_28_days_give_84_videos_21_per_director_3_per_day():
-    plan = rotation.plan(rotation.epoch(), 28)
-    assert len(plan) == 84
-    assert Counter(s.director for s in plan) == {d: 21 for d in V2}
-    per_day = Counter(s.day for s in plan)
-    assert set(per_day.values()) == {3} and len(per_day) == 28
-    # continuous: the order never resets at midnight and never repeats a director back to back
-    seq = [s.director for s in plan]
-    assert all(a != b for a, b in zip(seq, seq[1:]))
-    assert seq == [rotation.ORDER[i % 4] for i in range(84)]
-    # every 4-day block is balanced (3 each)
-    for block in range(7):
-        assert Counter(seq[block * 12:(block + 1) * 12]) == {d: 3 for d in V2}
+def test_schedule_switch_preserves_existing_journal():
+    day = date(2026, 12, 14)
+    assert [s.director for s in rotation.slots(day)] == list(V2[:3])
+    assert [s.starts.strftime("%H:%M") for s in rotation.slots(day)] == ["05:17", "12:17", "17:17"]
+    assert rotation.slots(day)[-1].index + 1 == rotation.slots(day + timedelta(days=1))[0].index
+    with pytest.raises(ValueError):
+        rotation.parse_key("2026-12-14-4")
 
 
-def test_active_directors_are_the_four_and_old_ones_kept_for_history():
+def test_five_daily_slots():
+    plan = rotation.plan(date(2026, 12, 15), 28)
+    assert len(plan) == 140
+    assert Counter(s.director for s in plan) == {d: 28 for d in V2}
+    for i in range(28):
+        slots = plan[5*i:5*i+5]
+        assert [s.key for s in slots] == journal.slots(slots[0].day.isoformat())
+        assert all(rotation.parse_key(s.key) == s for s in slots)
+        assert slots[3].director == "sport"
+        assert {s.director for s in slots} == set(V2)
+        assert all(b.starts - a.starts >= timedelta(hours=3.5) for a, b in zip(slots, slots[1:]))
+    for i in (0, 1, 2, 4):
+        assert {s.director for s in plan[i::5]} == set(V2[:4])
+
+
+def test_sport_profile():
+    plan = direction.reel_plan("sport", "soccer", [], "test")
+    assert plan["cut"]["sync"] == "kick"
+    assert plan["transitions"]["special_per_20s"] == [0, 0]
+    assert set(directors.get("sport")["themes"]) == {"american_football", "soccer", "running", "basketball"}
+    for topic in directors.get("sport")["themes"]:
+        rule = theme_gate.topic_rule("sport", topic)
+        assert rule and theme_gate.topic_reason("Horses in a field", "", rule) is not None
+    rule = theme_gate.topic_rule("sport", "soccer")
+    assert theme_gate.topic_reason("Soccer goalkeeper", "", rule) is None
+    assert theme_gate.topic_reason("American football quarterback", "soccer", rule) is not None
+
+
+def test_active_directors_and_history():
     assert set(directors.active()) == set(V2) or __import__("os").getenv("CARLECOOL_DIRECTORS")
     for old in ("lana", "night"):
         doc = directors.get(old)
@@ -52,16 +64,16 @@ def test_active_directors_are_the_four_and_old_ones_kept_for_history():
 
 def test_slot_times_follow_berlin_summer_and_winter_time():
     winter = rotation.parse_key("2027-01-10")
-    summer = rotation.parse_key("2027-07-10-2")
+    summer = rotation.parse_key("2027-07-10-3")
     assert winter.starts.astimezone(timezone.utc).timetz().replace(tzinfo=None).isoformat() == "04:17:00"  # 05:17 CET
     assert summer.starts.astimezone(timezone.utc).timetz().replace(tzinfo=None).isoformat() == "10:17:00"  # 12:17 CEST
-    assert [t.strftime("%H:%M") for t in rotation.SLOT_TIMES] == ["05:17", "12:17", "17:17"]
+    assert [t.strftime("%H:%M") for t in rotation.SLOT_TIMES] == ["05:17", "08:47", "12:17", "17:17", "20:47"]
     # DST switch days: 28 Mar 2027 and 31 Oct 2027
     spring = datetime(2027, 3, 28, 4, 30, tzinfo=timezone.utc)   # 06:30 CEST
     autumn = datetime(2027, 10, 31, 4, 10, tzinfo=timezone.utc)  # 05:10 CET: before 05:17
     assert [s.number for s in rotation.due_slots(spring)] == [1]
     assert rotation.due_slots(autumn) == []
-    assert [s.number for s in rotation.due_slots(datetime(2027, 10, 31, 16, 17, tzinfo=timezone.utc))] == [1, 2, 3]
+    assert [s.number for s in rotation.due_slots(datetime(2027, 10, 31, 16, 17, tzinfo=timezone.utc))] == [1, 2, 3, 4]
 
 
 def test_guard_late_and_recovery_runs_fill_only_open_due_slots():
@@ -75,10 +87,10 @@ def test_guard_late_and_recovery_runs_fill_only_open_due_slots():
     assert rotation.guard_output(at(12, 20), delivered.__contains__)["slot"] == 1
     delivered.add(day.isoformat())
     assert rotation.guard_output(at(13, 47), delivered.__contains__)["slot"] == 2
-    delivered |= {f"{day}-2", f"{day}-3"}
+    delivered.update(f"{day}-{n}" for n in range(2, 6))
     out = rotation.guard_output(at(22, 17), delivered.__contains__)
-    assert out["skip"] and "all 3 due slots delivered" in out["reason"]
-    # never a slot of the next day, never a fourth slot
+    assert out["skip"] and "all 5 due slots delivered" in out["reason"]
+    # never a slot of the next day, never a sixth slot
     assert rotation.guard_output(at(23, 59), delivered.__contains__)["skip"]
 
 
@@ -172,12 +184,12 @@ def test_uncertain_mail_is_reconciled_never_resent(store):
 
 def test_28_day_simulation_with_late_failed_and_duplicate_runs(store):
     rng = random.Random(4)
-    crons = [(5, 17), (12, 17), (17, 17), (6, 47), (13, 47), (18, 47), (22, 17)]
+    crons = [(5, 17), (8, 47), (10, 17), (12, 17), (17, 17), (6, 47), (13, 47), (18, 47), (20, 47), (22, 17)]
     delivered_by_day = Counter()
     directors_made = Counter()
     run = 1000
     for d in range(28):
-        day = rotation.epoch() + timedelta(days=d)
+        day = rotation.FIVE_FROM + timedelta(days=d)
         events = sorted(crons + [rng.choice(crons)])     # one duplicate trigger per day
         for h, m in events:
             delay = rng.choice([0, 0, 3, 25, 70])         # GitHub schedule delay in minutes
@@ -197,13 +209,13 @@ def test_28_day_simulation_with_late_failed_and_duplicate_runs(store):
             delivered_by_day[day] += 1
             directors_made[out["director"]] += 1
             assert out["director"] == rotation.parse_key(out["key"]).director
-    assert max(delivered_by_day.values()) <= 3
+    assert max(delivered_by_day.values()) <= 5
     # every delivered slot is in the journal exactly once with the rotation's director
     for key, (rec, _sha) in store.files.items():
         if rec["status"] == "EMAIL_SENT":
             assert rec["director"] == rotation.parse_key(key).director
     assert sum(directors_made.values()) == sum(delivered_by_day.values())
-    assert sum(delivered_by_day.values()) >= 80   # recovery runs fill almost every failed slot
+    assert sum(delivered_by_day.values()) >= 130   # recovery runs fill almost every failed slot
 
 
 def test_workflow_crons_are_the_rotation_slot_times():
@@ -229,13 +241,13 @@ def test_workflow_has_no_push_trigger_and_no_publication():
 
 # ------------------------------------------------------------------ profiles and rules
 
-def test_all_four_profiles_validate_and_differ():
+def test_all_five_profiles_validate_and_differ():
     for name in V2:
         assert direction.validate(name) == [], name
         weights = direction.profile(name)["scoring"]
         assert sum(weights.values()) == 100
     cuts = {n: tuple(direction.profile(n)["cut"]["avg"]) for n in V2}
-    assert len(set(cuts.values())) == 4
+    assert len(set(cuts.values())) == 5
     assert cuts["dexter_navy"][1] <= cuts["anthony_mandler"][0] < cuts["woodkid"][0]
     noir = direction.profile("woodkid")["bildwelten"]["noir_water"]["bw"]
     assert noir == [1, 1]

@@ -1,0 +1,336 @@
+{
+  "_about": "Original sports profile. Visual references guide the edit only.",
+  "name": "sport",
+  "label": "SPORT – Sanders × Romanek",
+  "active": true,
+  "order": 5,
+  "version": "2.0.0",
+  "summary": "Dunkles Streiflicht und körperliche Wucht treffen auf präzise Bildachsen und wiederkehrende Bewegungen im Takt.",
+  "world": "sport",
+  "variant": null,
+  "references": null,
+  "pace": "fast",
+  "always_roles": [],
+  "themes": {
+    "american_football": {
+      "label": "American Football",
+      "topics": [
+        "american_football"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "american football",
+        "quarterback",
+        "touchdown",
+        "football helmet",
+        "gridiron",
+        "american football training",
+        "american football game",
+        "quarterback pass"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "one more yard",
+        "read the field"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove",
+        "sound": "dark"
+      }
+    },
+    "soccer": {
+      "label": "Football",
+      "topics": [
+        "soccer"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "soccer",
+        "soccer player",
+        "goalkeeper",
+        "penalty kick",
+        "soccer practice",
+        "football match",
+        "soccer stadium",
+        "soccer dribble"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "find the gap",
+        "one touch"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove",
+        "sound": "dark"
+      }
+    },
+    "running": {
+      "label": "Sprint",
+      "topics": [
+        "running"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "sprint",
+        "sprinter",
+        "running track",
+        "runner",
+        "running stadium",
+        "running shoes",
+        "finish line",
+        "running race"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "hold your breath",
+        "out of the blocks"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove",
+        "sound": "dark"
+      }
+    },
+    "basketball": {
+      "label": "Basketball",
+      "topics": [
+        "basketball"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "basketball",
+        "basketball player",
+        "basketball game",
+        "slam dunk",
+        "basketball training",
+        "basketball court",
+        "basketball dribble",
+        "basketball shot"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "beat the clock",
+        "last possession"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove",
+        "sound": "dark"
+      }
+    }
+  },
+  "search": [
+    "american football",
+    "soccer",
+    "sprint",
+    "basketball"
+  ],
+  "roles": {},
+  "wanted": [
+    "athlete in sharp rim light surrounded by deep shadow",
+    "sweat and focused eyes in extreme close-up",
+    "low angle view of an explosive change of direction",
+    "a centred athlete isolated against symmetrical stadium lines",
+    "a full body silhouette in motion against floodlights"
+  ],
+  "unwanted": [
+    "empty stadium",
+    "sports graphics or scoreboard",
+    "static product display",
+    "posed fitness influencer portrait"
+  ],
+  "look": {
+    "archive_films": 0,
+    "dissolve": 0,
+    "dissolve_below": 0,
+    "light_leaks": false,
+    "gate_weave": false,
+    "home_movie_flicker": false,
+    "film_gate_share": 0,
+    "grain_boost": 1,
+    "chroma_shift": 0,
+    "slowmo": 1.5,
+    "slowmo_below": 0,
+    "step_print": false,
+    "punch_in_above": null,
+    "exposure_jitter": 0,
+    "bw_contrast": 1.15,
+    "bw_share": 0
+  },
+  "grade": [
+    "eq=contrast=1.10:saturation=0.82",
+    "curves=all='0/0.015 0.25/0.19 0.65/0.68 1/0.98'"
+  ],
+  "weights": {
+    "nature": 5,
+    "studio": 10,
+    "americana": 5,
+    "skate": 40,
+    "y2k": 5,
+    "night": 35
+  },
+  "fx": {
+    "push": 0,
+    "drift": 0,
+    "flash": 0,
+    "flashes": 0
+  },
+  "hook_lines": [
+    "before the whistle",
+    "one more rep"
+  ],
+  "hook_strategies": [
+    "motion",
+    "music"
+  ],
+  "storytelling": {
+    "principle": "Eine Sportart. Anspannung im Detail, Bewegung entlang einer klaren Achse, Entscheidung auf dem musikalischen Akzent und Rückkehr in Bewegung.",
+    "arc": {
+      "hook": [
+        0,
+        0.1
+      ],
+      "anticipation": [
+        0.1,
+        0.45
+      ],
+      "payoff": [
+        0.45,
+        0.8
+      ],
+      "afterglow": [
+        0.8,
+        1
+      ]
+    },
+    "hold_payoff_s": 1.2,
+    "payoff_prompts": [
+      "a receiver catching the ball in mid air",
+      "a goalkeeper diving for a save",
+      "a sprinter crossing the finish line",
+      "a player rising for a dunk"
+    ]
+  },
+  "v2": {
+    "identity": "Sport – Power and Precision",
+    "references": [
+      "Rupert Sanders",
+      "Mark Romanek"
+    ],
+    "emotions": [
+      "Anspannung",
+      "Fokus",
+      "Kraft",
+      "Befreiung"
+    ],
+    "palette_policy": "dominant_per_reel",
+    "bildwelten": {
+      "impact": {
+        "label": "Floodlight",
+        "palette": {
+          "Carbon": "#14191F",
+          "Steel": "#495B67",
+          "Chalk": "#D7DAD6",
+          "Ember": "#A84525"
+        },
+        "base": "Steel",
+        "grade": [],
+        "look": {}
+      }
+    },
+    "cut": {
+      "avg": [
+        1.1,
+        1.55
+      ],
+      "min": 0.4,
+      "max": 2.8,
+      "slowmo": [
+        0.12,
+        0.24
+      ],
+      "bw": [
+        0,
+        0.12
+      ],
+      "archive": [
+        0,
+        0
+      ],
+      "people_min": null,
+      "emotion_min": null,
+      "sync": "kick",
+      "snap_s": 0.08
+    },
+    "transitions": {
+      "allowed": [
+        "hard_cut",
+        "motion_match"
+      ],
+      "special_per_20s": [
+        0,
+        0
+      ],
+      "dissolve": false
+    },
+    "dramaturgy": {
+      "opening": "motion",
+      "payoff": "energy",
+      "ending": "loop_motion"
+    },
+    "music": {
+      "tempo": [
+        "fast",
+        "mid"
+      ],
+      "drive": "groove",
+      "sound": [
+        "dark"
+      ]
+    },
+    "scoring": {
+      "motion": 26,
+      "composition": 23,
+      "emotion": 10,
+      "light_color": 14,
+      "authenticity": 7,
+      "narrative": 7,
+      "originality": 5,
+      "technical": 8
+    },
+    "identity_checks": {
+      "avg_ok": "tight rhythmic cuts (1.1–1.55 s average)",
+      "special_ok": "clean cuts without added transition effects"
+    }
+  }
+}
