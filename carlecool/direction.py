@@ -364,9 +364,42 @@ def whip_candidate(dna: dict | None) -> bool:
     return float(motion) >= WHIP_MOTION and min(a, 180.0 - a) <= WHIP_ANGLE
 
 
+def match_transitions(board, dna, shot_look, reach_fx, allowed):
+    """Use existing edge samples and optical flow. Return outgoing pan signs and dark cuts."""
+    pans, dark = {}, set()
+    for i in range(1, len(board) - 1):
+        x, y = board[i - 1].source_index, board[i].source_index
+        if x == y or max(x, y) >= len(dna):
+            continue
+        a, b = dna[x] or {}, dna[y] or {}
+        end = (a.get("edge_out") or {}).get("luma")
+        start = (b.get("edge_in") or {}).get("luma")
+        # A local dip on both sides, not just two consistently dark clips.
+        if (end is not None and start is not None and max(end, start) <= .16
+                and (a.get("luma") or 0) >= end + .08
+                and (b.get("luma") or 0) >= start + .08):
+            dark.add(i)
+            reach_fx[i]["flash"] = 0.
+            shot_look[i]["punch_in"] = False
+            continue
+        if "whip_pan" not in allowed or not whip_candidate(a):
+            continue
+        sign = 1 if math.cos(math.radians(a["camera_direction"])) > 0 else -1
+        moving = (b.get("camera_motion") or 0.) >= .8
+        if moving:
+            angle = b.get("camera_direction")
+            if angle is None or abs((angle - a["camera_direction"] + 180) % 360 - 180) >= 35:
+                continue
+        pans[i - 1] = sign
+        if moving and reach_fx[i].get("flash") and not shot_look[i].get("punch_in"):
+            reach_fx[i]["flash"] = 0.
+            shot_look[i]["whip_in"] = True
+    return pans, dark
+
+
 def cap_specials(shot_look: list[dict], reach_fx: list[dict], starts: list[float], durations: list[float],
                  look: dict, hook_at: float = 0.0, *, snares=(), kicks=(),
-                 whip_ok: set[int] | frozenset = frozenset()) -> dict[str, int]:
+                 whip_ok: set[int] | frozenset = frozenset(), dark_cuts=frozenset()) -> dict[str, int]:
     """Keep the special transitions within the director's cap per 20 s and drop kinds the
     director does not allow. Priority (kept first): the flash / cut on the drop, dissolves,
     punch-ins, flashes, light leaks. Camera drift is no transition and is never counted.
@@ -422,7 +455,7 @@ def cap_specials(shot_look: list[dict], reach_fx: list[dict], starts: list[float
             t = starts[i] if i < len(starts) else 0.0
             on_snare = any(abs(t - s) < 0.06 for s in snares)
             on_kick = any(abs(t - k) < 0.06 for k in kicks)
-            return (0 if on_snare else 1 if on_kick else 2, i)
+            return (i in dark_cuts, 0 if on_snare else 1 if on_kick else 2, i)
         for i in sorted(range(1, n - 1), key=accent):
             if len(keep) >= floor_n:
                 break

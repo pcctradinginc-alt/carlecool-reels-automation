@@ -739,15 +739,21 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     if loop_sealed and len(storyboard) > 1:
         reach_fx[-1].update(zoom=None, flash=0.0)  # loop seam: last frame = first frame
     specials = None
+    pan_signs = {}
     if look and look.get("transitions"):
         from .direction import cap_specials, whip_candidate as direction_whip
         whip_ok = {i for i, s in enumerate(storyboard)
                    if dna and s.source_index < len(dna) and direction_whip(dna[s.source_index])}
+        dark_cuts = set()
+        if look.get("match_transitions") and dna:
+            from .direction import match_transitions
+            pan_signs, dark_cuts = match_transitions(storyboard, dna, shot_look, reach_fx, look["transitions"])
+            whip_ok = set(pan_signs)
         specials = cap_specials(shot_look, reach_fx, starts, [s.duration for s in storyboard], look,
                                 float(getattr(features, "hook_at", 0.0) or 0.0),
                                 snares=[float(t) for t in (getattr(features, "snares", ()) or ())],
                                 kicks=[float(t) for t in (getattr(features, "kicks", ()) or ())],
-                                whip_ok=whip_ok)
+                                whip_ok=whip_ok, dark_cuts=dark_cuts)
         print(f"Director transitions: {specials or 'hard cuts only'} (cap {look.get('special_per_20s')} per 20 s)")
     from . import hooktext
     sport_text = bool((story or {}).get("sport_scores"))
@@ -897,7 +903,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             chain += reach.flash_filter(fx["flash"])  # film-splice flash on the beat
             flashes += 1
         if styling.get("whip_in"):
-            chain += reach.whip_filter(width, height)  # Dexter: whip pan into the shot
+            chain += reach.whip_filter(width, height, pan_signs.get(index - 1, 1))  # Dexter: whip pan into the shot
             whips += 1
         if grain:
             chain.append(grain_filter(grain, index))
