@@ -1,1 +1,1 @@
-{"attempts": 1, "director": "dexter_navy", "first_reserved_at": "2026-12-14T09:36:18.794215+00:00", "reserved_at": "2026-12-14T09:36:18.794215+00:00", "run_id": 49255458811, "slot": 1, "status": "RESERVED"}
+{"attempts": 1, "director": "dexter_navy", "events": [{"at": "2026-12-14T10:04:24.668743+00:00", "failed": "run 49255458811 failed", "run_id": 49255458811}], "first_reserved_at": "2026-12-14T09:36:18.794215+00:00", "reserved_at": "2026-12-14T09:36:18.794215+00:00", "run_id": 49255458811, "slot": 1, "status": "FAILED"}
