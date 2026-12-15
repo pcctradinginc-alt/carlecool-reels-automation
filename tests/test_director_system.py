@@ -27,7 +27,8 @@ def test_schedule_switch_preserves_existing_journal():
         rotation.parse_key("2026-12-14-4")
 
 
-def test_five_daily_slots():
+def test_five_daily_slots(monkeypatch):
+    monkeypatch.setattr(rotation, "v3_from", lambda: None)  # the four-director plan (V3: test_creative_engine_v3)
     plan = rotation.plan(date(2026, 12, 15), 28)
     assert len(plan) == 140
     assert Counter(s.director for s in plan) == {d: 28 for d in V2}
