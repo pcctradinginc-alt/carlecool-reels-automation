@@ -2645,6 +2645,36 @@
     "QuqR0i6QYr",
     "pulKMH0KHL"
    ]
+  },
+  {
+   "at": "2026-12-15T11:31:17+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 33,
+     "raw_hits": 3,
+     "searches": 6
+    },
+    "peertube": {
+     "download_errors": 1,
+     "raw_hits": 41,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 7,
+     "raw_hits": 222,
+     "refetched": 12,
+     "searches": 6
+    },
+    "wikimedia": {
+     "content_excluded": 5,
+     "raw_hits": 37,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "49528743443",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
