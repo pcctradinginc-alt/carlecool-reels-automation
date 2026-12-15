@@ -101,7 +101,8 @@ def test_v3_rotation_is_balanced_over_35_days_including_a_clock_change(monkeypat
 def test_v3_rotation_is_off_until_the_owner_sets_v3_from(monkeypatch):
     monkeypatch.setattr(rotation, "v3_from", lambda: None)
     assert "visual_sampling" not in {s.director for s in rotation.plan(date(2027, 1, 1), 20)}
-    assert json.loads(rotation.CONFIG.read_text())["v3_from"] is None
+    # owner, 15 Dec 2026: V3 rotation starts on 16 Dec 2026 (Berlin day); the old plan runs before it
+    assert json.loads(rotation.CONFIG.read_text())["v3_from"] == "2026-12-16"
 
 
 # ------------------------------------------------------------------ formats, twist, branding, brief
@@ -371,3 +372,14 @@ def test_performance_group_uses_the_duo_dimensions():
     g = manifest.performance_group(meta)
     assert list(g) == v3.block("visual_sampling")["performance_memory"]["dimensions"]
     assert g["technique"] == ["stutter"] and g["format"] == "perfect_sync"
+
+
+def test_live_config_switches_to_v3_on_16_dec_2026():
+    """The real data/rotation.json: old plan on 15 Dec, five duos from 16 Dec, sport always at 17:17."""
+    old = rotation.plan(date(2026, 12, 15), 1)
+    new = rotation.plan(date(2026, 12, 16), 35)
+    assert "visual_sampling" not in {s.director for s in old}
+    assert all(s.director == "sport" and s.starts.strftime("%H:%M") == "17:17"
+               for s in new if s.number == rotation.SPORT_SLOT)
+    free = [s.director for s in new if s.number != rotation.SPORT_SLOT]
+    assert Counter(free) == {d: 28 for d in rotation.ORDER_V3}
