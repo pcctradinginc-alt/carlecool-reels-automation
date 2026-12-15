@@ -5436,6 +5436,111 @@
    "length_s": 20.8
   },
   {
+   "issue": 373,
+   "decision": "published",
+   "video_ids": [
+    "sport-24-02",
+    "sport-21-01",
+    "sport-24-01",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_173585",
+    "nara-76144",
+    "sport-ridge-wide",
+    "sport-ridge-profile",
+    "pxb-27539",
+    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73882",
+    "pl-supervisors_picnic",
+    "pxb-202104",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252728",
+    "pxb-148198",
+    "pxb-170258",
+    "wm-8347691bf8f7"
+   ],
+   "run_id": 49161922767,
+   "production": {
+    "accepted": 15,
+    "catalogued": 1049,
+    "downloaded": 18,
+    "library": {
+     "catalogued_director": 801,
+     "eligible": 13,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 156
+    },
+    "library_rendered": 6,
+    "on_theme": 45,
+    "on_theme_left_out": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_976310": "scene check",
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1254372": "scene check"
+    },
+    "reachable": 188,
+    "rendered": 15,
+    "screen_time": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_173585": 1.71,
+     "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73882": 1.67,
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252728": 1.67,
+     "nara-76144": 1.71,
+     "pl-supervisors_picnic": 1.71,
+     "pxb-148198": 1.67,
+     "pxb-170258": 1.71,
+     "pxb-202104": 1.71,
+     "pxb-27539": 1.67,
+     "sport-21-01": 1.71,
+     "sport-24-01": 1.71,
+     "sport-24-02": 1.67,
+     "sport-ridge-profile": 1.71,
+     "sport-ridge-wide": 2.25,
+     "wm-8347691bf8f7": 2.5
+    },
+    "stock": {
+     "candidates": 32,
+     "on_theme": 32
+    }
+   },
+   "motifs": [
+    "athletics",
+    "atletiek",
+    "basketball",
+    "boxing",
+    "boxing match",
+    "personal training",
+    "runner",
+    "sports fans",
+    "vintage americana",
+    "woman basketball court"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "sport-ridge-wide",
+   "pipeline": "cinematic",
+   "critic": 0.747,
+   "coherence": 0.4316,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.4316,
+    "distinct": 0.9375,
+    "fresh": 1.0,
+    "moment": 0.5486,
+    "opening": 0.5152,
+    "quality": 0.4423,
+    "reference": 0.4259,
+    "seconds": 26.75,
+    "total": 0.4235,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 9,
+   "hook_strategy": "music",
+   "scenes": 16,
+   "length_s": 26.75
+  },
+  {
    "issue": 374,
    "decision": "published",
    "video_ids": [
@@ -5593,6 +5698,86 @@
    "length_s": 22.29
   },
   {
+   "issue": 376,
+   "decision": "published",
+   "video_ids": [
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196318",
+    "pxb-43737",
+    "pxb-12699",
+    "nara-32793",
+    "pxb-31246",
+    "wm-d66d04547e82"
+   ],
+   "run_id": 49193248719,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1063,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 818,
+     "eligible": 18,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 162
+    },
+    "library_rendered": 0,
+    "on_theme": 28,
+    "on_theme_left_out": {},
+    "reachable": 180,
+    "rendered": 6,
+    "screen_time": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196318": 1.29,
+     "nara-32793": 2.54,
+     "pxb-12699": 6.79,
+     "pxb-31246": 5.08,
+     "pxb-43737": 2.54,
+     "wm-d66d04547e82": 2.54
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 10
+    }
+   },
+   "motifs": [
+    "header goal",
+    "paolo maldini",
+    "soccer",
+    "soccer ball juggling",
+    "soccer juggling",
+    "voetbal"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-12699",
+   "pipeline": "cinematic",
+   "critic": 0.711,
+   "coherence": 0.3429,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.3429,
+    "distinct": 0.75,
+    "fresh": 1.0,
+    "moment": 0.4775,
+    "opening": 0.6613,
+    "quality": 0.5403,
+    "reference": 0.6842,
+    "seconds": 20.79,
+    "total": 0.4455,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 8,
+   "length_s": 20.8
+  },
+  {
    "issue": 377,
    "decision": "published",
    "video_ids": [
@@ -5691,6 +5876,630 @@
    "hook_strategy": "unusual",
    "scenes": 12,
    "length_s": 25.26
+  },
+  {
+   "issue": 378,
+   "decision": "published",
+   "video_ids": [
+    "sport-track-rain",
+    "pxb-2343",
+    "sport-21-01",
+    "pxb-208442",
+    "pxb-339840",
+    "NfYrLuwUi4",
+    "pxb-213622",
+    "pxb-46449",
+    "pxb-116341",
+    "sport-track-effort",
+    "pt-a6fb1b49-f4ce-4706-b36d-704c6dd9502f"
+   ],
+   "run_id": 49218492692,
+   "production": {
+    "accepted": 13,
+    "catalogued": 1084,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 832,
+     "eligible": 13,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 162
+    },
+    "library_rendered": 5,
+    "on_theme": 46,
+    "on_theme_left_out": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1194328": "scene check",
+     "pl-Paradeof1941": "scene check"
+    },
+    "reachable": 195,
+    "rendered": 11,
+    "screen_time": {
+     "NfYrLuwUi4": 1.75,
+     "pt-a6fb1b49-f4ce-4706-b36d-704c6dd9502f": 1.71,
+     "pxb-116341": 1.67,
+     "pxb-208442": 1.71,
+     "pxb-213622": 1.67,
+     "pxb-2343": 2.29,
+     "pxb-339840": 1.67,
+     "pxb-46449": 1.71,
+     "sport-21-01": 1.67,
+     "sport-track-effort": 1.67,
+     "sport-track-rain": 2.54
+    },
+    "stock": {
+     "candidates": 33,
+     "on_theme": 33
+    }
+   },
+   "motifs": [
+    "basketball",
+    "basketball crowd",
+    "muscle tension",
+    "skateboarder",
+    "soccer ball",
+    "sport action",
+    "surfboard",
+    "woman gym workout"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-2343",
+   "pipeline": "cinematic",
+   "critic": 0.725,
+   "coherence": 0.3765,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.3765,
+    "distinct": 0.9167,
+    "fresh": 1.0,
+    "moment": 0.3679,
+    "opening": 0.5213,
+    "quality": 0.4776,
+    "reference": 0.5607,
+    "seconds": 20.04,
+    "total": 0.4212,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 12,
+   "length_s": 20.06
+  },
+  {
+   "issue": 379,
+   "decision": "published",
+   "video_ids": [
+    "sport-21-01",
+    "pxb-139237",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_976310",
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1185572",
+    "pxb-34121",
+    "pxb-295258",
+    "pxb-15632",
+    "pxb-87149",
+    "pxb-139533",
+    "pxb-29331"
+   ],
+   "run_id": 49228313246,
+   "production": {
+    "accepted": 10,
+    "catalogued": 1089,
+    "downloaded": 17,
+    "library": {
+     "catalogued_director": 837,
+     "eligible": 9,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 162
+    },
+    "library_rendered": 2,
+    "on_theme": 41,
+    "on_theme_left_out": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_654402": "scene check",
+     "pl-Paradeof1941": "scene check",
+     "wm-04ae59c16e95": "scene check",
+     "wm-162688db3e8e": "other legend",
+     "wm-3121d0521f57": "other legend",
+     "wm-454e8d7701c3": "other legend",
+     "wm-52972548c196": "other legend"
+    },
+    "reachable": 194,
+    "rendered": 10,
+    "screen_time": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_976310": 2.96,
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1185572": 1.46,
+     "pxb-139237": 1.46,
+     "pxb-139533": 1.5,
+     "pxb-15632": 3.92,
+     "pxb-29331": 2.92,
+     "pxb-295258": 1.46,
+     "pxb-34121": 3.88,
+     "pxb-87149": 2.92,
+     "sport-21-01": 0.96
+    },
+    "stock": {
+     "candidates": 32,
+     "on_theme": 32
+    }
+   },
+   "motifs": [
+    "basketball hoop",
+    "beach volleyball",
+    "evening run",
+    "kitesurfing",
+    "longboarding",
+    "morning run",
+    "padel tennis",
+    "sport",
+    "zwemmen"
+   ],
+   "style": "lana",
+   "variant": null,
+   "theme": "sportsday",
+   "opening_clip": "pxb-34121",
+   "pipeline": "cinematic",
+   "critic": 0.744,
+   "coherence": 0.4247,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.4247,
+    "distinct": 0.5,
+    "fresh": 1.0,
+    "moment": 0.3062,
+    "opening": 0.3217,
+    "quality": 0.4616,
+    "reference": 0.6822,
+    "seconds": 23.42,
+    "total": 0.4501,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 9,
+   "hook_strategy": "emotion",
+   "scenes": 20,
+   "length_s": 23.41
+  },
+  {
+   "issue": 382,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-8453",
+    "pxb-107140",
+    "pxb-380204",
+    "pxb-255813",
+    "pxb-122785",
+    "pxb-379085",
+    "pxb-380212",
+    "pxb-123656",
+    "pxb-379070"
+   ],
+   "run_id": 49363467876,
+   "production": {
+    "accepted": 10,
+    "catalogued": 1114,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 30,
+     "eligible": 0,
+     "reserve_locked": 3,
+     "selected": 3,
+     "with_file": 13
+    },
+    "library_rendered": 2,
+    "on_theme": 20,
+    "on_theme_left_out": {
+     "pxb-206029": "look-alike cut",
+     "pxb-285663": "scene check",
+     "pxb-41188": "look-alike cut"
+    },
+    "reachable": 30,
+    "rendered": 9,
+    "screen_time": {
+     "pxb-107140": 3.04,
+     "pxb-122785": 1.67,
+     "pxb-123656": 8.13,
+     "pxb-255813": 1.67,
+     "pxb-379070": 3.75,
+     "pxb-379085": 1.33,
+     "pxb-380204": 1.71,
+     "pxb-380212": 1.75,
+     "pxb-8453": 3.71
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "headphones",
+    "mixing console",
+    "multitrack recorder",
+    "music producer",
+    "recording studio",
+    "synth keys",
+    "synthesizer",
+    "vinyl records"
+   ],
+   "style": "dexter_navy",
+   "variant": null,
+   "theme": "studio",
+   "opening_clip": "pxb-123656",
+   "pipeline": "cinematic",
+   "critic": 0.885,
+   "coherence": 0.4633,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.4633,
+    "critic_total": 0.4803,
+    "critic_weight": 0.0,
+    "director_total": 0.4882,
+    "distinct": 0.6667,
+    "fresh": 1.0,
+    "moment": 0.0636,
+    "narrative_total": 0.5366,
+    "opening": 0.3619,
+    "quality": 0.4313,
+    "seconds": 26.75,
+    "total": 0.4882,
+    "variant": 2.0,
+    "variety": 0.4286
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 15,
+   "length_s": 26.75
+  },
+  {
+   "issue": 388,
+   "decision": "published",
+   "video_ids": [
+    "pxb-7558",
+    "pxb-36607",
+    "pxb-141",
+    "pxb-339828",
+    "pxb-165496",
+    "pxb-338903",
+    "wm-a36951c8ca5d"
+   ],
+   "run_id": 49363511682,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1135,
+    "downloaded": 10,
+    "library": {
+     "catalogued_director": 1,
+     "eligible": 1,
+     "reserve_locked": 1,
+     "selected": 2,
+     "with_file": 0
+    },
+    "library_rendered": 2,
+    "on_theme": 16,
+    "on_theme_left_out": {},
+    "reachable": 18,
+    "rendered": 7,
+    "screen_time": {
+     "pxb-141": 1.67,
+     "pxb-165496": 3.38,
+     "pxb-338903": 1.67,
+     "pxb-339828": 1.67,
+     "pxb-36607": 8.26,
+     "pxb-7558": 1.67,
+     "wm-a36951c8ca5d": 1.75
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 14
+    }
+   },
+   "motifs": [
+    "beach night",
+    "kelly slater",
+    "studio lights",
+    "surfer",
+    "surfing"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "surf_culture",
+   "opening_clip": "pxb-36607",
+   "pipeline": "cinematic",
+   "critic": 0.71,
+   "coherence": 0.339,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "coherence": 0.339,
+    "critic_total": 0.421,
+    "critic_weight": 0.0,
+    "director_total": 0.5662,
+    "distinct": 0.6364,
+    "fresh": 1.0,
+    "moment": 0.2962,
+    "narrative_total": 0.5907,
+    "opening": 0.506,
+    "quality": 0.4837,
+    "seconds": 20.04,
+    "total": 0.5662,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 11,
+   "length_s": 20.06
+  },
+  {
+   "issue": 389,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-339105",
+    "pxb-174228",
+    "pxb-10783",
+    "pxb-104208",
+    "pxb-14110",
+    "pxb-339103",
+    "pxb-212642",
+    "pxb-226070",
+    "OZfZXy4k4x"
+   ],
+   "run_id": 49419450035,
+   "production": {
+    "accepted": 9,
+    "catalogued": 1188,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 0,
+     "eligible": 0,
+     "reserve_locked": 3,
+     "selected": 3,
+     "with_file": 0
+    },
+    "library_rendered": 2,
+    "on_theme": 20,
+    "on_theme_left_out": {
+     "IeMyIRNIQ8": "look-alike cut",
+     "pxb-181252": "scene check"
+    },
+    "reachable": 18,
+    "rendered": 9,
+    "screen_time": {
+     "OZfZXy4k4x": 1.67,
+     "pxb-104208": 4.21,
+     "pxb-10783": 2.59,
+     "pxb-14110": 3.92,
+     "pxb-174228": 3.42,
+     "pxb-212642": 2.54,
+     "pxb-226070": 3.38,
+     "pxb-339103": 1.67,
+     "pxb-339105": 3.38
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "american flag",
+    "football match",
+    "football training",
+    "soccer",
+    "soccer player",
+    "soccer stadium"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "soccer",
+   "opening_clip": "pxb-14110",
+   "pipeline": "cinematic",
+   "critic": 0.72,
+   "coherence": 0.3654,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "coherence": 0.3654,
+    "critic_total": 0.4192,
+    "critic_weight": 0.0,
+    "director_total": 0.4732,
+    "distinct": 0.5294,
+    "fresh": 1.0,
+    "moment": 0.155,
+    "narrative_total": 0.4489,
+    "opening": 0.5,
+    "quality": 0.4457,
+    "seconds": 26.75,
+    "total": 0.4732,
+    "variant": 2.0,
+    "variety": 0.075
+   },
+   "archival": 2,
+   "hook_strategy": "music",
+   "scenes": 17,
+   "length_s": 26.75
+  },
+  {
+   "issue": 390,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-181243",
+    "QIdEIyWGzv",
+    "Iwk8XefbY6",
+    "j9ZtGgPrC6",
+    "IeMyIRNIQ8"
+   ],
+   "run_id": 49429998920,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1196,
+    "downloaded": 10,
+    "library": {
+     "catalogued_director": 47,
+     "eligible": 1,
+     "reserve_locked": 0,
+     "selected": 1,
+     "with_file": 11
+    },
+    "library_rendered": 1,
+    "on_theme": 3,
+    "on_theme_left_out": {},
+    "reachable": 15,
+    "rendered": 5,
+    "screen_time": {
+     "IeMyIRNIQ8": 4.5,
+     "Iwk8XefbY6": 6.5,
+     "QIdEIyWGzv": 4.75,
+     "j9ZtGgPrC6": 3.17,
+     "pxb-181243": 6.34
+    },
+    "stock": {
+     "candidates": 4,
+     "on_theme": 2
+    }
+   },
+   "motifs": [
+    "american flag",
+    "horse gallop",
+    "horse rider",
+    "land rover",
+    "woman horse"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "equestrian",
+   "opening_clip": "Iwk8XefbY6",
+   "pipeline": "cinematic",
+   "critic": 0.886,
+   "coherence": 0.4656,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "coherence": 0.4656,
+    "critic_total": 0.5396,
+    "critic_weight": 0.0,
+    "director_total": 0.6436,
+    "distinct": 0.625,
+    "fresh": 1.0,
+    "moment": 0.2374,
+    "narrative_total": 0.6855,
+    "opening": 0.487,
+    "quality": 0.4904,
+    "seconds": 25.25,
+    "total": 0.6436,
+    "variant": 1.0,
+    "variety": 0.5714
+   },
+   "archival": 5,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 25.26
+  },
+  {
+   "issue": 391,
+   "decision": "discarded",
+   "video_ids": [
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141",
+    "o90hgeTTt3",
+    "pxb-384613",
+    "BJogaVgeBu"
+   ],
+   "run_id": 49433808895,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1202,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 24,
+     "eligible": 4,
+     "reserve_locked": 3,
+     "selected": 7,
+     "with_file": 3
+    },
+    "library_rendered": 1,
+    "on_theme": 24,
+    "on_theme_left_out": {
+     "QiVJV8154c": "scene check",
+     "UhS3ZlR42g": "look-alike cut",
+     "axd6AAxOLk": "scene check",
+     "pxb-204326": "scene check",
+     "pxb-7270": "scene check"
+    },
+    "reachable": 21,
+    "rendered": 4,
+    "screen_time": {
+     "BJogaVgeBu": 3.83,
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141": 4.0,
+     "o90hgeTTt3": 5.84,
+     "pxb-384613": 1.92
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "american flag",
+    "coastal road trip",
+    "dunes",
+    "road trip friends"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "road_trip_friends",
+   "opening_clip": "o90hgeTTt3",
+   "pipeline": "cinematic",
+   "critic": 0.761,
+   "coherence": 0.4678,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row"
+    ]
+   },
+   "plan": {
+    "coherence": 0.4678,
+    "critic_total": 0.4568,
+    "critic_weight": 0.0,
+    "director_total": 0.5541,
+    "distinct": 0.6667,
+    "fresh": 1.0,
+    "moment": 0.4331,
+    "narrative_total": 0.4443,
+    "opening": 0.4582,
+    "quality": 0.464,
+    "seconds": 15.58,
+    "total": 0.5541,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 15.6
   }
  ]
 }
