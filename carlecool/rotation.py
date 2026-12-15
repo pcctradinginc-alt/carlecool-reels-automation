@@ -1,6 +1,13 @@
 """Berlin production schedule. Keep the original three slots through 14 Dec 2026.
 From 15 Dec sport owns slot four. The four music directors rotate one place
 each day across the remaining slots. Retries always resolve to the same director.
+
+Creative Engine V3: from data/rotation.json "v3_from" (unset = not yet active; set it to
+the first day after the owner's merge) the FIVE duos of ORDER_V3 share the four free
+slots: slot position p on V3 day d gets ORDER_V3[(4·d + p) mod 5]. Four consecutive
+positions mod 5 are always four different duos (no repeat on one day); 4·d runs through
+every residue mod 5, so over every 5 days each duo has each time slot exactly once and
+4 Reels in all (balanced count and time of day).
 """
 from __future__ import annotations
 
@@ -13,6 +20,7 @@ from zoneinfo import ZoneInfo
 
 BERLIN = ZoneInfo("Europe/Berlin")
 ORDER = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze")
+ORDER_V3 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "visual_sampling")
 FIVE_FROM = date(2026, 12, 15)
 LEGACY_TIMES = (time(5, 17), time(12, 17), time(17, 17))
 SLOT_TIMES = (time(5, 17), time(8, 47), time(12, 17), time(17, 17), time(20, 47))
@@ -24,6 +32,15 @@ DEFAULT_EPOCH = date(2026, 12, 14)  # "day 1" of the rotation (first full day af
 
 def times_for(day: date) -> tuple[time, ...]:
     return LEGACY_TIMES if day < FIVE_FROM else SLOT_TIMES
+
+
+def v3_from() -> date | None:
+    """First Berlin day of the five-duo rotation (data/rotation.json "v3_from"; None = off)."""
+    try:
+        raw = json.loads(CONFIG.read_text(encoding="utf-8")).get("v3_from")
+        return date.fromisoformat(str(raw)) if raw else None
+    except (OSError, ValueError):
+        return None
 
 
 def epoch() -> date:
@@ -76,6 +93,10 @@ def director_for(day: date, number: int) -> str:
     if number == SPORT_SLOT:
         return "sport"
     position = number - 1 - int(number > SPORT_SLOT)
+    start = v3_from()
+    if start is not None and day >= start:
+        free = DAILY_REELS - 1
+        return ORDER_V3[((day - start).days * free + position) % len(ORDER_V3)]
     return ORDER[((day - FIVE_FROM).days + position) % len(ORDER)]
 
 

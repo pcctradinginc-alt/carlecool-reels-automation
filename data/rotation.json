@@ -15,5 +15,7 @@
     "20:47"
   ],
   "five_from": "2026-12-15",
-  "sport_slot": 4
+  "sport_slot": 4,
+  "v3_from": null,
+  "_about_v3": "Creative Engine V3: set v3_from (YYYY-MM-DD, Berlin day) after the owner merges the V3 branch; from that day the five duos (rotation.ORDER_V3) rotate over the four free slots (carlecool/rotation.py). null = the four-director rotation stays."
 }
