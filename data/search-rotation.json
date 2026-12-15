@@ -15020,6 +15020,166 @@
     }
    },
    "zero": 0
+  },
+  "woodkid/equestrian|dressage": {
+   "last": "2026-12-15T00:55:33+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    }
+   },
+   "zero": 1
+  },
+  "woodkid/equestrian|equestrian": {
+   "last": "2026-12-15T00:55:33+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 4,
+     "unique_results": 4
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/equestrian|equestrian slow motion": {
+   "last": "2026-12-15T00:55:33+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 59,
+     "unique_results": 56
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/equestrian|horse gallop": {
+   "last": "2026-12-15T00:55:33+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 1,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 5,
+     "unique_results": 5
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/equestrian|horse rider": {
+   "last": "2026-12-15T00:55:33+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 1,
+     "total_results": 2,
+     "unique_results": 2
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 24,
+     "unique_results": 22
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/equestrian|horse riding": {
+   "last": "2026-12-15T00:55:33+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/equestrian|horseback": {
+   "last": "2026-12-15T00:55:33+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/equestrian|show jumping": {
+   "last": "2026-12-15T00:55:33+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:55:33+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 41,
+     "unique_results": 38
+    }
+   },
+   "zero": 0
   }
  }
 }
