@@ -83,7 +83,8 @@
     "running": {
       "label": "Sprint",
       "topics": [
-        "running"
+        "running",
+        "athletics"
       ],
       "require": "title_or_query",
       "exclusive": [

@@ -238,3 +238,23 @@ def test_signature_inserts_pass_every_theme_check():
     src = Path("carlecool/delivery_check.py").read_text(encoding="utf-8")
     assert 'if s.get("signature"):' in src
     assert "signature=str(v.id) in theme_gate_ids()" in Path("carlecool/main.py").read_text(encoding="utf-8")
+
+
+def test_sport_sprint_clips_tagged_athletics_belong_to_running():
+    """Run 49419450035: 'running' found 0 Pixabay clips — sprint clips tagged 'athlete, track'
+    were treated as the forbidden topic athletics. A sprint on a track IS this theme."""
+    from carlecool import theme_gate
+    rule = theme_gate.topic_rule("sport", "running")
+    assert "athletics" in rule["topics"] and "athletics" not in rule["forbid"]
+    assert theme_gate.topic_reason("man, runner, sport, athlete, track, stadium", "sprinter", rule) is None
+    assert theme_gate.topic_reason("hurdles, athlete", "sprint", rule) is None
+    assert theme_gate.topic_reason("soccer, player", "sprint", rule)  # other sports stay out
+
+
+def test_material_probe_searches_up_to_three_phrases(monkeypatch):
+    from carlecool import material, pixabay
+    asked = []
+    monkeypatch.setenv("PIXABAY_API_KEY", "k")
+    monkeypatch.setattr(pixabay, "_search", lambda key, q, s: asked.append(q) or [])
+    assert material.pixabay_count("sport", "american_football", set(), session=object()) == 0
+    assert asked == ["american football", "quarterback", "touchdown"]

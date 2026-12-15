@@ -7,7 +7,7 @@ of the director is now measured with what really exists and can be fetched:
 
 - library: catalogued clips whose title belongs to the theme (binding theme gate), with a file
   in the footage cache and not locked;
-- pixabay: one free search per theme (its first search phrase, the second only when the first
+- pixabay: one free search per theme (its first search phrases, the next only while the earlier ones
   is thin); hits whose tags belong to the theme, not generated, not locked.
 
 Only themes with at least MIN_CLIPS such clips are chosen; when none reaches it, the theme with
@@ -18,7 +18,7 @@ from __future__ import annotations
 import os
 
 MIN_CLIPS = 12
-PROBE_PHRASES = 2
+PROBE_PHRASES = 3  # run 49419450035: two phrases left american_football at 10 of 12
 
 
 def _rule(director: str, theme: str):
