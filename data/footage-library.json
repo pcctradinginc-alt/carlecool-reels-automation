@@ -4896,7 +4896,46 @@
    "source": "coverr",
    "theme": "warm",
    "title": "American flags on a building",
-   "width": 0
+   "width": 0,
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-15T13:01:50+00:00",
+     "coverage": 0.75,
+     "parts": {
+      "authenticity": 0.5,
+      "composition": 0.732,
+      "light_color": 0.508,
+      "motion": 0.245,
+      "narrative": 0.0,
+      "originality": 0.5,
+      "technical": 0.601
+     },
+     "rejected": {
+      "baseball": "not baseball (title names none of baseball)"
+     },
+     "score": 0.3944,
+     "themes": {
+      "baseball": false
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-15T13:01:50+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      3
+     ],
+     "run": "49543371526",
+     "seconds": 1.42,
+     "slot": "2026-12-15-3",
+     "theme": "baseball",
+     "version": "2.0.0"
+    }
+   ]
   },
   "PZliPz6auZ": {
    "added": "2026-11-28T13:44:08+00:00",
@@ -41899,7 +41938,7 @@
    },
    "height": 0,
    "id": "nara-485327469",
-   "last_used": "2026-12-12T17:18:02+00:00",
+   "last_used": "2026-12-15T12:50:45+00:00",
    "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
    "licence_url": "https://catalog.archives.gov/id/485327469",
    "page_url": "https://catalog.archives.gov/id/485327469",
@@ -41911,7 +41950,44 @@
    "source": "nara",
    "theme": "projects",
    "title": "Exchange with Reporters En Route to the Opening Day Baseball Game and Ceremonial First Pitch in Baltimore",
-   "width": 0
+   "width": 0,
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-15T12:50:44+00:00",
+     "coverage": 0.75,
+     "parts": {
+      "authenticity": 1.0,
+      "composition": 0.668,
+      "light_color": 0.745,
+      "motion": 0.659,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.307
+     },
+     "score": 0.7805,
+     "themes": {
+      "baseball": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-15T13:01:50+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": true,
+     "positions": [
+      6,
+      7
+     ],
+     "run": "49543371526",
+     "seconds": 5.62,
+     "slot": "2026-12-15-3",
+     "theme": "baseball",
+     "version": "2.0.0"
+    }
+   ]
   },
   "pxb-220753": {
    "added": "2026-12-08T20:29:49+00:00",
@@ -42375,7 +42451,7 @@
    },
    "height": 1440,
    "id": "pxb-133206",
-   "last_used": "2026-12-11T18:14:17+00:00",
+   "last_used": "2026-12-15T12:50:50+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-133206/",
@@ -42387,7 +42463,27 @@
    "source": "pixabay",
    "theme": "stadium",
    "title": "baseball, field, stadium, bleachers, sports",
-   "width": 2560
+   "width": 2560,
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-15T12:50:44+00:00",
+     "coverage": 0.75,
+     "parts": {
+      "authenticity": 0.45,
+      "composition": 0.714,
+      "light_color": 0.6,
+      "motion": 0.538,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.684
+     },
+     "score": 0.6757,
+     "themes": {
+      "baseball": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "pxb-1343": {
    "added": "2026-12-08T21:40:04+00:00",
@@ -43026,7 +43122,7 @@
    },
    "height": 720,
    "id": "pxb-45261",
-   "last_used": "2026-12-13T20:37:53+00:00",
+   "last_used": "2026-12-15T12:50:54+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-45261/",
@@ -43038,7 +43134,45 @@
    "source": "pixabay",
    "theme": "stadium",
    "title": "baseball, stadium, ballpark, playing-field, grass, grandstand, roof, sport, outdoor, empty, panorama, camera-pan, daytime, sky, cloud, green, blue, architecture, floodlight, sports-venue, park, turf",
-   "width": 1280
+   "width": 1280,
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-15T12:50:44+00:00",
+     "coverage": 0.75,
+     "parts": {
+      "authenticity": 0.45,
+      "composition": 0.568,
+      "light_color": 0.586,
+      "motion": 0.297,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.445
+     },
+     "score": 0.606,
+     "themes": {
+      "baseball": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-15T13:01:50+00:00",
+     "director": "anthony_mandler",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      2,
+      8
+     ],
+     "run": "49543371526",
+     "seconds": 8.17,
+     "slot": "2026-12-15-3",
+     "theme": "baseball",
+     "version": "2.0.0"
+    }
+   ]
   },
   "A26qM5bcrg": {
    "added": "2026-12-09T00:10:24+00:00",
@@ -46602,7 +46736,27 @@
    "source": "europeana",
    "theme": "stadium",
    "title": "Nederland wint de honkbalwedstrijd van Belgie",
-   "width": 0
+   "width": 0,
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-15T12:50:44+00:00",
+     "coverage": 0.75,
+     "parts": {
+      "authenticity": 1.0,
+      "composition": 0.845,
+      "light_color": 0.562,
+      "motion": 0.616,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.373
+     },
+     "score": 0.7764,
+     "themes": {
+      "baseball": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "pxb-20104": {
    "added": "2026-12-09T20:32:09+00:00",
@@ -58176,7 +58330,7 @@
    "height": 1080,
    "id": "wm-0926eaf378e6",
    "keep": true,
-   "last_used": "2026-12-11T19:24:25+00:00",
+   "last_used": "2026-12-15T12:50:52+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:Baseball_Hits_an_Eclipse_S07FO4GH0zc.webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:Baseball_Hits_an_Eclipse_S07FO4GH0zc.webm",
@@ -58193,6 +58347,43 @@
    "window": [
     0.0,
     7.0
+   ],
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-15T12:50:44+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.789,
+      "composition": 0.572,
+      "emotion": 0.696,
+      "light_color": 0.735,
+      "motion": 0.779,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.482
+     },
+     "score": 0.739,
+     "themes": {
+      "baseball": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-15T13:01:50+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1
+     ],
+     "run": "49543371526",
+     "seconds": 4.21,
+     "slot": "2026-12-15-3",
+     "theme": "baseball",
+     "version": "2.0.0"
+    }
    ]
   },
   "pxb-109316": {
@@ -86608,8 +86799,8 @@
   },
   "UhS3ZlR42g": {
    "added": "2026-12-15T01:39:50+00:00",
-   "checked_at": "2026-12-15T01:39:50+00:00",
-   "director": "the_blaze",
+   "checked_at": "2026-12-15T12:58:43+00:00",
+   "director": "anthony_mandler",
    "dna": {
     "blockiness": 0.999,
     "camera_direction": -33.2,
@@ -86659,23 +86850,64 @@
    },
    "height": 0,
    "id": "UhS3ZlR42g",
-   "last_used": "2026-12-15T01:39:50+00:00",
+   "last_used": "2026-12-15T12:58:43+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/silver-porsche-on-a-rainy-winding-forest-road-scenic-drive",
    "query": "porsche",
    "runs": [
-    "49433808895"
+    "49433808895",
+    "49543371526"
    ],
    "seconds": 4.0,
    "source": "coverr",
    "source_url": "https://cdn.coverr.co/videos/user-ai-generation-vppv7DLxvgdK/1080p.mp4?download=true",
-   "theme": "road_trip_friends",
+   "theme": "baseball",
    "title": "Silver Porsche on a Rainy, Winding Forest Road — Scenic Drive",
    "width": 0,
    "window": [
     0.0,
     4.0
+   ],
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-15T13:01:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.34,
+      "composition": 0.562,
+      "emotion": 0.207,
+      "light_color": 0.548,
+      "motion": 0.756,
+      "narrative": 0.0,
+      "originality": 0.333,
+      "technical": 0.501
+     },
+     "rejected": {
+      "baseball": "not baseball (title names none of baseball)"
+     },
+     "score": 0.3371,
+     "themes": {
+      "baseball": false
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-15T13:01:50+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      5
+     ],
+     "run": "49543371526",
+     "seconds": 1.38,
+     "slot": "2026-12-15-3",
+     "theme": "baseball",
+     "version": "2.0.0"
+    }
    ]
   },
   "axd6AAxOLk": {
@@ -88146,6 +88378,118 @@
    "width": 3840,
    "window": [
     10.17,
+    8.0
+   ]
+  },
+  "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7": {
+   "added": "2026-12-15T12:58:42+00:00",
+   "checked_at": "2026-12-15T12:58:42+00:00",
+   "creator_name": "amal (peertube.dngr.us)",
+   "creator_url": "https://peertube.dngr.us/videos/watch/06806bb7-a441-4eed-8eef-4e11ae5221f7",
+   "director": "anthony_mandler",
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-15T13:01:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.932,
+      "composition": 0.418,
+      "emotion": 1.0,
+      "light_color": 0.663,
+      "motion": 0.261,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.425
+     },
+     "score": 0.7668,
+     "themes": {
+      "baseball": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "dna": {
+    "blockiness": 0.977,
+    "camera_direction": -28.2,
+    "camera_motion": 0.228,
+    "contrast": 0.3714,
+    "edge_in": {
+     "embedding": "hyUTGDiZ9qslJHGljKcsKvohLh01JpKpQKCBp0+i1yfqFQggySjHoaagwCuzoWYmLKQGJyQeYBraK7okL6d5obqqiJ8XJr2mkKI2KQ6fDJ0sJ7qkAytdqN8qpyRNJJOjZyfepPicry2xp60mL600nQck6yQ8FuWhPKmoJHWi8hhNq1EjdiumrfSmCKz+qm+oRiNmI0ygIStmKJwjK6Z9HC+kEaE4qGKnBRodqMojjixNLf6lvqKyJkaoApMgI2IrpKfPKUSsaZ5zHFei5SUEIs4gzqNbIaSe/CDGpUatVR/Eo9IoV6XVn0EhqapCJUwl+Cj3JEQsVBZhqv0as5sOmuQhNaUEnjogg6Y8Jk0royPpqPGr5agkKfikYiIoIF6fwyx/KgIpe60roCYjnhs3oJY1LhTmJUIgdSUhKGaY0iKDJCorDihjJLaiuqhdLSUhk6kXIvWo7yiRpuEp/yAgq9Cm5Cx9M7AcyCBHqL0lJ6RBqcMbQC4SqcOm+ihaovUxiBYSJ96lHKE4KiaT/at3qkMp3y6ZJA+pdCkom2woVSeGJvohrBw8IEWoX6XxIcUcwKFBj9KowqnYKGeXwyeLqEApVKJCqywo9Z5Hoy8wD6jXKNkmth0rkG6nZiSKn6sd1ai9qm4iVqK1IOWpbaJzHXaqeyxVrmunDyT+qnIoo6akLAmjKbB+pbKgjKcvpoEp9hyYI9ormak0LxshkCwtqpYlOCWtqhSosig4Ht2gqK8Eo3QoNSHEJ56eI5yWKYeoIRTqJ0armgysKieVViWoJ3koiqrUogWd1qsznauiRilSo6moKqGZtW6imSaApDerNqfToqknayCSKDcm6CSPoUKftSgDqGQqRyBlqBOnWKp3qIWooJ9ZEyWcGCzII5qo56q7HMgaZCgBoe+rhx6TKgotKKz7JR8e/CSZJwoYJKnGJcohmCHTpjAMFCUYqNgoViWQKXWIfKR+nQ4e/J1lHTaYCh5+HeOitKkrqeglxKARIOMm8hzQoxmmJSm7qI2kjqngKCmrwKiSI3omRp+nFkck7ihUH3ucJKz1KuyqICfWJv0cyqkun/wgTChLKB6kKqv5H1CnHCKsIoOoiKKFoBMm6SZsJAqk8aFnqIgsCqgCLTuZgB5drZOm0Ci2rJkpOJ8jo3GoWqpXnG4mKiYpoT8ld6Txqjqhn6VMIjSs7CYGpOymDyxxqaCplRv+JdimYCxRK1wq2aQ0Jt2lXajeH4okoST4oj6hc6hQHLsfKaiJpacmi6cWrWcfkRgPJOoX3iaJHvqYsC6dKeOsianyFYKoCyJ5qkMa+iySKAgoxS15mAmpx6T8qRwpiik4JhauIyGEotapSyAZJI8qfigcKA==",
+     "lab": [
+      48.64,
+      -0.22,
+      4.19
+     ],
+     "luma": 0.4612927734851837
+    },
+    "edge_out": {
+     "embedding": "raULsiydqqwXqdkbjJ7fKF4clCX5psAnlyKaItClap/uKOooXaSRJL4tgShQpEsaEB79Jrqn6asKI2smjazEKHMdHh9Lo+QmCxu/q/IbIqaKpJypBil0KEKqVqYrKZMmOiaUJC4q5CxzpJ0X4a/AJCueE6lMJhOpxqr7reogCqmwoM0gYilOK1ssIKuIqgSmuiT1pHsmMClkIZ0ny6RRpN0oeyk5qJycwZ8OKnOj/ytnLMyaCqmzIHmqDR+BJDEopiVvpMmnVCiPJ1kn6o4LrXgp/pkmKjglppsZg0CvcyUSoT0miSDKoFeokiDdAsusLqZ5oliZ2JbkpTIV9CRIKAEjsicwp0kixY1AHEEqBzCwG96kPqLaKgUWSKytpDiinhnqJYiZWqjGKBIqTSWSGuY1L5/2peOVnZ+tpjgqsyVUqxUoUqR5Dp+UcyesKYSjMaoSncGUz5ptJBAZ4oCLMH+tRisUNGImYaUGHaUWaaUdISqZjCY1oRgo9irkINMleZ42KKAkvyfmm2Wk7iSTqPWsOSx8p/6oDKUSJyyjsCcmI4QjjBz2HEupFCPaHJWW3qb2nCsTQR1eIWmjh6Q+pgIodqbQpCwp7CbKIBkpS6v0qTgkdZNNJeEiG6OYpbChKClYq3Ata6hvpdikUicgMC0kRxueqb6jMKWIqpGmcho+JGkss61FHBwmSBxSKHghqKahIL8muaf6KdWfkyR+pCgm8aG3pmepuhkunsKYvyMsqEkesyg7pAemF6nQHgUkHayZGqslxiQKnS6mFSR3HiCq1SAEJ52nLCoBIKUZUiTKqCOdPizptSCoRJ4mLPaUphVsplAmFilvqceqtyA9IcspLp+5JQAgOp5mpLepap84qP6opqVCqBEdtiS+qNQZoaYjqIQnSCHgpd6nQBxoJxIku6jxoi4lQjAhqD2q1KcjqfEiqaCdqH4gdSRXqAQgpKb7Km6pkJ6wJYeoVR76G6KeZSn/o72oMqjXJsAjGKOjHSMoUCmhKGai7CeWKeaizqkrLM4lVqREKDsghSntHp0ktiiDqmKoeiR7qPaj1aHwpncdzCpsJZUohSh3JC0iw5W0oH8pjCrApc6lVKRMJi4cJRdMIW4h6iL3LAwiXKoVHgcXn6Gfq0Sq96KLKhguNKf/mqmgzqTTKMol2yhWoh4o9SmRon+oHahCJOSoraAUL8aqIJx4qgOnIaReJEIaGCaYJlymvSSKK3Kds6LEEISkBqRBqvCfZqlZIQ8oFpjApqqgAagaqs8oESFaKMClp6UpKw8TcS6jKUqgBqd2pjKdeZibn9qdPi8HqTKVfSxvJbcZYBqfqoYqASW+K1ermZwwqBOpsCkhJU+kkShzIw==",
+     "lab": [
+      42.59,
+      -2.84,
+      16.32
+     ],
+     "luma": 0.393923282623291
+    },
+    "embedding": "0iJLr26sba2RqMKjk6YXKFklKaAJpdajjJ8ro2SmMRlSpVgo6hmLFQIqHirroqUkYATSI58c76f3KH8m3quQI7SJoyerIG0it6Gwoa+jpKZso5CkgScZJLqb+58RK2EnTSnVniAkaC2YpGgnMbDumqSUnaM6JV6k/q5SrN8SeaKGqVCYNSdHHcMo+KqRqzCkoBiepYkf8ygfKXImLZrfpaEqsCeaqgypbpxlGWEfKizKLQwixaZpoNWkKyZxJpYrvib+J4WqtpxWoXgkQCAPqsUlhyPiEkUgf6OBoOOu/iLCphAm+qLGqB+mraS/o72s8ZwrqGcjmaUpqzIoZ5JJJnwoKhzJnlIgCp1zEPMs1C3qHFOm56pWLPgdkKioIPIYoilCKVYeAq0aJI8p7CTgJOM1yhkfpyafh6GgJM6bKySCmt4lUxryIG6fkCCZKWYUC6xGJTWfr51LGPgmVhN1LHSpki3qNOkdcaZQnNEgR6jRpiGk/C07pa0lxCpXJiUpSKWgJt4iVxv3JFuoWKmDqL6meC6CoJ2n3qjEpP8hPSs8njAcu5lqJK6kb5eXHyQjLqRZFn6fSqhrKP2kFqHxp64qT6Gsn4soWiHQpKMt6KuvqUgnpyVNGtCkhRqOpioiASiSqJIrK6jUofMYcJ+jLLwfaxniqnKjPKaRq06blKUeKPAoMLBNF+EivKVQJAwsphxgpPAn8KoVLDemkRlIp4gpnqHloFCr1h1TkRGTBKnpngshbyUmIpCohqQhJEgfr6oKnn2iAyJ4JOiclJr7IdyhRo4cJWUPlSGeHc4d4h/trIqoVy3mtUGn7CMUKAQkRaAhnSso+R9QpWKloyJEo3WXMh7bpVstciUNmaet55CNqc6rLyOLqXKpwindn6GmvqgnqGwiZJqtn36qrh2jKMIpFqy+JtUm7S7gKP+lVqUCFPMWH6J7mwCl9ZZsqnAljR6VKdCoJaCrna2ozKCxoW6axCuApCmeDaM3CFIOKqZlplMppyX2pjWZrC0yIB6l+6m7LPik86eoJowJcSQ5oHskPSL8ICSoqqefnRWqeqSZoMMbyZSTpIwjFSxtJqUhpJSSoQUm3SuPnQSgDCIqI/MlxByrJDikzxzhJ3AqHaq8KkwjCxzjrSWqKCmLIbejl6TPo2KdZRwhIjkntCgfo+gleSVJqianpabeJY+ndSVIJBeoOib5ofulhqa3JuKVRywUJXQfICcRKaam2aPlI14jTKZFrBWipalpJvcrDqFKp/YdsakMsR0ojp5UKTClgJQ4HwooPS0QKOepmaZ8pLWioCRdpTSgji8npw+hjC1zGAUl/yWvqO8oUSTXKT6tfyDRIR2oAybrIwodApjXIA==",
+    "hdr": false,
+    "height": 480,
+    "lab": [
+     45.31,
+     -3.47,
+     6.79
+    ],
+    "luma": 0.4193,
+    "moment": 0.0311,
+    "motion": 18.7195,
+    "noise": 10.252,
+    "quality": 0.498,
+    "ref_score": null,
+    "samples": 9,
+    "sharpness": 2431.7995,
+    "shot_size": "medium",
+    "subject_motion": 1.149,
+    "subject_x": 0.5,
+    "subject_y": 0.579,
+    "version": 2,
+    "warmth": 6.1,
+    "width": 854
+   },
+   "height": 0,
+   "id": "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7",
+   "keep": true,
+   "last_used": "2026-12-15T12:58:42+00:00",
+   "licence": "Public domain dedication (CC0, PeerTube)",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page_url": "https://peertube.dngr.us/videos/watch/06806bb7-a441-4eed-8eef-4e11ae5221f7",
+   "query": "baseball 1950s",
+   "release_asset": "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7.mp4",
+   "runs": [
+    "49543371526"
+   ],
+   "seconds": 8.0,
+   "source": "peertube",
+   "theme": "baseball",
+   "title": "1950s ST. PETERSBURG, FLORIDA PROMOTIONAL FILM \"SUNNY STRIKES\"  BASEBALL SPRING TRAINING  90694",
+   "usage": [
+    {
+     "at": "2026-12-15T13:01:50+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      4
+     ],
+     "run": "49543371526",
+     "seconds": 1.5,
+     "slot": "2026-12-15-3",
+     "theme": "baseball",
+     "version": "2.0.0"
+    }
+   ],
+   "width": 0,
+   "window": [
+    1.0,
     8.0
    ]
   }
