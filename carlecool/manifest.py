@@ -54,7 +54,8 @@ def _clean(value):
     return value
 
 
-def build(metadata: dict, *, audio: Path | None, director_file: Path | None, features=None) -> dict:
+def build(metadata: dict, *, audio: Path | None, director_file: Path | None, features=None,
+          started: float | None = None) -> dict:
     facts = metadata.get("reel_facts") or {}
     v3r = metadata.get("v3") or {}
     plan = metadata.get("edit_plan") or []
@@ -70,7 +71,9 @@ def build(metadata: dict, *, audio: Path | None, director_file: Path | None, fea
         "configuration_version": _sha(director_file) if director_file else None,
         "director_id": facts.get("director"), "director_version": (metadata.get("creative_brief") or {}).get("director_version"),
         "creative_partner": (metadata.get("creative_brief") or {}).get("creative_partner"),
-        "track_id": str((metadata.get("track") or {}).get("id") or facts.get("track_id") or ""),
+        # audit 15 Dec: main writes the id at the TOP level ("track_id"); it was read elsewhere
+        "track_id": str(metadata.get("track_id") or (metadata.get("track") or {}).get("id")
+                        or facts.get("track_id") or ""),
         "audio_fingerprint": _sha(audio) if audio else None,
         "analysis_version": getattr(analysis, "ANALYSIS_VERSION", None),
         "excerpt_start": excerpt_start,
@@ -91,7 +94,13 @@ def build(metadata: dict, *, audio: Path | None, director_file: Path | None, fea
             "downbeats": len(getattr(features, "downbeats", ()) or ()), "kicks": len(getattr(features, "kicks", ()) or ()),
             "snares": len(getattr(features, "snares", ()) or ()), "part_scores": dict(getattr(features, "part_scores", ()) or ())},
         "planned_cuts": metadata.get("cut_times"),
-        "rendered_cuts": {"found_in_picture": val.get("cuts_found_in_picture"), "matched": val.get("cuts_matched")},
+        "planned_cut_times_s": metadata.get("cut_times"),
+        "sync_points_s": metadata.get("sync_points"),
+        "rendered_cuts": {"found_in_picture": val.get("cuts_found_in_picture"), "matched": val.get("cuts_matched"),
+                          "checked_against_audio": val.get("cuts_checked_against_audio"),
+                          "coverage": val.get("cut_measurement_coverage"),
+                          "audio_offset_vs_plan_ms": val.get("audio_offset_vs_plan_ms"),
+                          "audio_drift_ms": val.get("audio_drift_ms")},
         "motion_alignment": metadata.get("motion_sync"),
         "playback_speeds": [{"slowmo": bool(a.get("slowmo")), "speed_ramp": bool(a.get("speed_ramp"))}
                             for a in metadata.get("shot_look") or []],
@@ -107,14 +116,19 @@ def build(metadata: dict, *, audio: Path | None, director_file: Path | None, fea
         "warnings": list((metadata.get("final_quality") or {}).get("warnings") or [])
                     + list((val.get("verdict") or {}).get("violations") or []),
         "rejections": (facts.get("production_funnel") or {}).get("rejected") if isinstance(facts.get("production_funnel"), dict) else None,
-        "experiment_id": facts.get("experiment_id") or facts.get("experiment"),
         "experiment_factor": facts.get("experiment"),
         "owner_overrides": {k: os.getenv(k) for k in OVERRIDES if os.getenv(k, "").strip() not in ("", "auto")},
         "performance_group": performance_group(metadata),
         "performance_model_version": facts.get("performance_model_version"),
         "learning_applied": facts.get("learning"),
-        "processing_time": round(time.time() - STARTED, 1),
-        "render_attempts": metadata.get("render_attempts", 1),
+        # from the start of the production (main.process), not from this module's late import
+        "processing_time": round(time.time() - (started or STARTED), 1),
+        "processing_time_from": "production start" if started else "manifest import (fallback)",
+        "render_attempts": val.get("render_attempts") or metadata.get("render_attempts", 1),
+        "corrections": v3r.get("corrections") or [],
+        "export_sha256": metadata.get("sha256"),
+        "experiment_id": "-".join(str(x) for x in (facts.get("experiment") or "control", facts.get("trend_variant") or "A",
+                                                   (metadata.get("sha256") or "")[:12]) if x),
     }
     return _clean(m)
 

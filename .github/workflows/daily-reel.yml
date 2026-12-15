@@ -176,6 +176,12 @@ jobs:
       CARLECOOL_HOOK: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.hook || '' }}
       # regular slots: one video, no trend variant B
       CARLECOOL_TREND_VARIANT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'off' || '' }}
+      # Creative Engine V3 switches (audit 15 Dec: were read by the code but never set here).
+      # Repo variables only — no secret, no auth change. Learning defaults to report_only;
+      # CONTROLLED_APPLICATION also needs a model that passes performance.model_gate.
+      CARLECOOL_LEARNING: ${{ vars.CARLECOOL_LEARNING || 'report_only' }}
+      CARLECOOL_BRANDING: ${{ vars.CARLECOOL_BRANDING || '' }}
+      CARLECOOL_TWIST: ${{ vars.CARLECOOL_TWIST || '' }}
       # Song pool override without a commit: repo variable CARLECOOL_SONG_POOL=all (see data/song-pool.json)
       CARLECOOL_SONG_POOL: ${{ vars.CARLECOOL_SONG_POOL || '' }}
       CARLECOOL_SEMANTIC: ${{ vars.CARLECOOL_SEMANTIC == 'off' && 'off' || 'on' }}
