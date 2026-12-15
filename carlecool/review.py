@@ -346,7 +346,7 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             f"{tag}auf TikTok: {direct_links['tiktok']}\n"
             f"{tag}auf Instagram: {direct_links['instagram']}\n"
             f"{tag}auf TikTok & Instagram: {direct_links['both']}\n"
-            f"Ablehnen und Gründe auswählen (Mehrfachauswahl): {direct_links['discard']}\n\n"
+            f"Nicht veröffentlichen (Gründe auf der Seite wählen, Mehrfachauswahl): {direct_links['discard']}\n\n"
             "Jeder Link öffnet eine Bestätigungsseite. Erst ein zweiter Klick "
             "mit ausdrücklicher Zustimmung löst die Entscheidung aus.\n"
             "Die Ablehnung verwirft den Entwurf und meldet dein Urteil "
@@ -563,7 +563,8 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             (f"{tag} auf TikTok" if tag else "Nur TikTok", "tiktok", "/publish tiktok"),
             (f"{tag} auf Instagram" if tag else "Nur Instagram", "instagram", "/publish instagram"),
             (f"{tag} auf TikTok & Instagram" if tag else "TikTok & Instagram", "both", "/publish both"),
-            ("Ablehnen und Gründe auswählen (Mehrfachauswahl)" if direct_links else
+            # owner, 15 Dec: one button only; the reasons are ticked on the page it opens
+            ("Nicht veröffentlichen" if direct_links else
              "Ablehnen – nicht veröffentlichen", "discard", "/reject"),
         )
         choice_rows = ''.join(
@@ -572,17 +573,12 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             'border:1px solid #e4ded7;border-radius:9px;color:#202b36;'
             f'font-size:14px;font-weight:700;padding:12px 14px;text-decoration:none">{h(name)}</a>'
             f'<span style="padding-left:12px;font-size:12px;color:#5d6774">'
-            f'{("Bestätigungsseite öffnen" if (direct_links or {}).get(choice) else "Kommentar: " + command)}</span>'
+            f'{("Gründe auf der Seite wählen (Mehrfachauswahl)" if choice == "discard" else "Bestätigungsseite öffnen") if (direct_links or {}).get(choice) else "Kommentar: " + command}</span>'
             '</td></tr>' for name, choice, command in publication_options
         )
-        from .approval_links import QUICK_REASONS
-        quick = [(code, label) for code, label in QUICK_REASONS.items() if (direct_links or {}).get(f"discard-{code}")]
-        quick_rows = ('<p style="font-size:12px;font-weight:700;color:#8a2f2f;margin-top:18px">'
-                      'ABLEHNEN – GRUND ANKLICKEN</p><p style="line-height:2.4">' + ' '.join(
-                          f'<a href="{h(direct_links[f"discard-{code}"])}" style="display:inline-block;'
-                          'border:1px solid #e0c9c5;border-radius:8px;color:#8a2f2f;font-size:13px;'
-                          f'padding:7px 10px;text-decoration:none;margin:0 4px 4px 0">{h(label)}</a>'
-                          for code, label in quick) + '</p>') if quick else ''
+        # owner, 15 Dec: no reason buttons in the mail any more (they repeated the page's list);
+        # "Nicht veröffentlichen" opens the page with all reasons as checkboxes
+        quick_rows = ''
         action_area = (
             ("" if direct_links else
             f'<a href="{h(url)}" style="display:inline-block;background:#1f2937;'
