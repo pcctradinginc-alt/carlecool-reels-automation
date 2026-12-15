@@ -42,7 +42,7 @@ RIGHTS = {
     "licensed": "Licensed by the owner (CarleCool) – licence recorded per clip",
 }
 # the V2 directors and the sport director (owner, 14 Dec: hand-picked Pexels clips for sport)
-V2 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "sport")
+V2 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "sport", "visual_sampling")
 
 
 def repo() -> str:

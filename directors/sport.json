@@ -333,5 +333,134 @@
       "avg_ok": "tight rhythmic cuts (1.1–1.55 s average)",
       "special_ok": "clean cuts without added transition effects"
     }
+  },
+  "v3": {
+    "id": "sport",
+    "version": "3.0.0",
+    "identity": "HUMAN ENERGY",
+    "creative_director": "SPORT (Sanders × Romanek profile)",
+    "creative_partner": "Kim Gehrig",
+    "creative_references": [
+      "human movement as percussion",
+      "athletic authenticity and physical effort",
+      "collective energy, victory and exhaustion"
+    ],
+    "visual_identity": {
+      "mood": "physical force in hard light",
+      "texture": "precise axes, repeated movement"
+    },
+    "narrative_direction": {
+      "formats": {
+        "unfinished_action": 0.4,
+        "impossible_loop": 0.3,
+        "perfect_sync": 0.3
+      },
+      "concepts": [
+        "single action",
+        "multi-sport percussion",
+        "one athlete",
+        "effort and emotion",
+        "unfinished action"
+      ]
+    },
+    "music_interpretation": {
+      "grid": "kick",
+      "cut_on": "kick",
+      "anchor": "kick=landing/footstep, snare=contact, drop=decisive action"
+    },
+    "footage_strategy": {
+      "prompts": [
+        "an athlete pushing off the starting blocks",
+        "a ball contact in close-up",
+        "an exhausted athlete after the finish line"
+      ]
+    },
+    "camera_language": [
+      "a low angle close-up of shoes pushing off the ground",
+      "an athlete lit from behind by stadium floodlights",
+      "a tight close-up of a sweating face in hard side light"
+    ],
+    "color_palette": {
+      "source": "v2.bildwelten"
+    },
+    "hook_strategy": {
+      "openings": [
+        "unfinished_action",
+        "immediate_action",
+        "mid_action_entry"
+      ]
+    },
+    "story_structure": [
+      "anticipation",
+      "preparation",
+      "action",
+      "impact",
+      "reaction"
+    ],
+    "motion_sync": {
+      "grid": "kick",
+      "required": true
+    },
+    "editing_grammar": {
+      "techniques": [
+        "freeze",
+        "reverse"
+      ],
+      "max_effect_share": 0.15
+    },
+    "creative_twist": {
+      "rate": 0.2,
+      "types": [
+        "time_reversal",
+        "repetition_with_variation"
+      ]
+    },
+    "payoff_strategy": {
+      "payoff": "the decisive action on the drop, then the reaction"
+    },
+    "loop_strategy": {
+      "types": [
+        "motion",
+        "musical",
+        "seamless_source"
+      ]
+    },
+    "branding": {
+      "variants": [
+        "end_title",
+        "early_signature",
+        "none"
+      ]
+    },
+    "quality_gate": {
+      "cut_within_80ms": 0.9,
+      "motion_within_80ms": 0.8,
+      "median_abs_ms": 45,
+      "av_offset_frames": 1,
+      "loop_audio_frames": 1
+    },
+    "negative_rules": [
+      "a random collection of unrelated sports",
+      "a staged fitness advertisement",
+      "a static shot with no movement"
+    ],
+    "fallback_strategy": {
+      "format": "perfect_sync",
+      "concept": "movement as percussion on the kick"
+    },
+    "performance_memory": {
+      "dimensions": [
+        "platform",
+        "track",
+        "director_version",
+        "format",
+        "duration",
+        "motion_sync"
+      ]
+    },
+    "duration": [
+      7,
+      15
+    ]
   }
 }

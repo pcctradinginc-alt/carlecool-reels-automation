@@ -691,5 +691,134 @@
       "slowmo_ok": "slow-motion share (35–55 %)",
       "bw_ok": "black and white throughout the NOIR WATER world"
     }
+  },
+  "v3": {
+    "id": "woodkid",
+    "version": "3.0.0",
+    "identity": "EPIC DREAMS",
+    "creative_director": "Woodkid",
+    "creative_partner": "Fleur Fortuné",
+    "creative_references": [
+      "monumental imagery and poetic surrealism",
+      "emotional landscapes and elemental forces",
+      "human vulnerability at cinematic scale"
+    ],
+    "visual_identity": {
+      "mood": "solemn monumental scale",
+      "texture": "symmetry, silhouettes, controlled slow motion"
+    },
+    "narrative_direction": {
+      "formats": {
+        "impossible_loop": 0.5,
+        "perfect_sync": 0.5
+      },
+      "concepts": [
+        "human versus nature",
+        "from stillness to overwhelming movement",
+        "a transformation of scale",
+        "an approaching natural force"
+      ]
+    },
+    "music_interpretation": {
+      "grid": "phrase",
+      "cut_on": "phrase",
+      "anchor": "strongest musical accent"
+    },
+    "footage_strategy": {
+      "prompts": [
+        "a solitary figure in a vast volcanic landscape",
+        "ocean waves crashing in slow motion",
+        "brutalist architecture under a dramatic sky"
+      ]
+    },
+    "camera_language": [
+      "a symmetrical extreme wide shot of a lone figure",
+      "a silhouette against a vast sky",
+      "a slow tracking shot along a mountain ridge",
+      "a centred subject dwarfed by a massive structure"
+    ],
+    "color_palette": {
+      "source": "v2.bildwelten"
+    },
+    "hook_strategy": {
+      "openings": [
+        "musical_impact",
+        "unexpected_object",
+        "immediate_transformation"
+      ]
+    },
+    "story_structure": [
+      "establishing",
+      "anticipation",
+      "movement",
+      "reveal",
+      "resolution",
+      "loop_bridge"
+    ],
+    "motion_sync": {
+      "grid": "phrase",
+      "required": true
+    },
+    "editing_grammar": {
+      "techniques": [
+        "reverse",
+        "match_cut"
+      ],
+      "max_effect_share": 0.15
+    },
+    "creative_twist": {
+      "rate": 0.2,
+      "types": [
+        "time_reversal",
+        "scale_transformation"
+      ]
+    },
+    "payoff_strategy": {
+      "payoff": "the most powerful image on the strongest musical event"
+    },
+    "loop_strategy": {
+      "types": [
+        "musical",
+        "seamless_source",
+        "reverse"
+      ]
+    },
+    "branding": {
+      "variants": [
+        "end_title",
+        "early_signature",
+        "none"
+      ]
+    },
+    "quality_gate": {
+      "cut_within_80ms": 0.9,
+      "motion_within_80ms": 0.8,
+      "median_abs_ms": 45,
+      "av_offset_frames": 1,
+      "loop_audio_frames": 1
+    },
+    "negative_rules": [
+      "a random landscape slideshow",
+      "an interchangeable travel video",
+      "a cheap digital transition effect"
+    ],
+    "fallback_strategy": {
+      "format": "impossible_loop",
+      "concept": "one elemental force growing over the phrase"
+    },
+    "performance_memory": {
+      "dimensions": [
+        "platform",
+        "track",
+        "director_version",
+        "format",
+        "duration",
+        "loop"
+      ]
+    },
+    "duration": [
+      10,
+      18
+    ]
   }
 }

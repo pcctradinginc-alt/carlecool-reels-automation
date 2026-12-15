@@ -865,5 +865,133 @@
       "archive_ok": "archive / home-movie share (30–65 %)",
       "avg_ok": "shot rhythm (1.8–2.6 s average)"
     }
+  },
+  "v3": {
+    "id": "anthony_mandler",
+    "version": "3.0.0",
+    "identity": "CINEMATIC STORIES",
+    "creative_director": "Anthony Mandler",
+    "creative_partner": "Ringan Ledwidge",
+    "creative_references": [
+      "american cinematic storytelling",
+      "character-driven short-film structure",
+      "narrative misdirection and emotional resolution"
+    ],
+    "visual_identity": {
+      "mood": "nostalgic americana tension",
+      "texture": "cinematic light, faded film"
+    },
+    "narrative_direction": {
+      "formats": {
+        "impossible_loop": 0.6,
+        "perfect_sync": 0.4
+      },
+      "concepts": [
+        "someone is waiting",
+        "someone is arriving",
+        "a destination is revealed",
+        "the final image explains the first image"
+      ]
+    },
+    "music_interpretation": {
+      "grid": "downbeat",
+      "cut_on": "downbeat",
+      "anchor": "section change"
+    },
+    "footage_strategy": {
+      "prompts": [
+        "a person waiting at an american motel",
+        "a vintage car on a desert highway at dusk",
+        "a neon diner sign at night"
+      ]
+    },
+    "camera_language": [
+      "an over the shoulder shot of a person looking at a road",
+      "a cinematic character close-up in motivated light",
+      "a reaction shot of a face in a car at night",
+      "an environmental detail of a roadside motel"
+    ],
+    "color_palette": {
+      "source": "v2.bildwelten"
+    },
+    "hook_strategy": {
+      "openings": [
+        "unfinished_action",
+        "emotional_close_up",
+        "visual_contradiction"
+      ]
+    },
+    "story_structure": [
+      "hook",
+      "character",
+      "anticipation",
+      "reveal",
+      "resolution",
+      "loop_bridge"
+    ],
+    "motion_sync": {
+      "grid": "downbeat",
+      "required": false
+    },
+    "editing_grammar": {
+      "techniques": [
+        "match_cut"
+      ],
+      "max_effect_share": 0.1
+    },
+    "creative_twist": {
+      "rate": 0.2,
+      "types": [
+        "unexpected_reveal",
+        "circular_narrative"
+      ]
+    },
+    "payoff_strategy": {
+      "payoff": "the reveal that answers the opening question"
+    },
+    "loop_strategy": {
+      "types": [
+        "narrative",
+        "seamless_source",
+        "musical"
+      ]
+    },
+    "branding": {
+      "variants": [
+        "end_title",
+        "integrated_title",
+        "none"
+      ]
+    },
+    "quality_gate": {
+      "cut_within_80ms": 0.9,
+      "motion_within_80ms": 0.8,
+      "median_abs_ms": 45,
+      "av_offset_frames": 1,
+      "loop_audio_frames": 1
+    },
+    "negative_rules": [
+      "a random mix of unrelated people",
+      "an unrelated decorative montage",
+      "a generic corporate advertisement"
+    ],
+    "fallback_strategy": {
+      "format": "impossible_loop",
+      "concept": "one place, one waiting figure, one arrival"
+    },
+    "performance_memory": {
+      "dimensions": [
+        "platform",
+        "track",
+        "director_version",
+        "format",
+        "duration",
+        "opening"
+      ]
+    },
+    "duration": [
+      12,
+      20
+    ]
   }
 }
