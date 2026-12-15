@@ -146,7 +146,7 @@ def _style_line(metadata: dict) -> str:
     parts = [str(style.get("label") or "v4 default")]
     if style.get("basis"):
         parts.append(str(style["basis"]))
-    signature = metadata.get("signature") or {}
+    signature = metadata.get("signature") if isinstance(metadata.get("signature"), dict) else {}  # V3 sport: may be a bool
     for role, name in (("skater", "Skater"), ("friends", "Freunde"), ("flag", "Flagge"), ("gear", "Analog-Gear"),
                        ("woman", "Frau"), ("car", "Porsche/Klassiker"), ("americana", "Americana"),
                        ("motif", "Cover-Motiv")):
@@ -188,7 +188,7 @@ def facts_rows(metadata: dict) -> list[tuple[str, str]]:
     from collections import Counter
     style_name, _, theme_name = lineup(metadata).partition(" | ")
     style_name = style_name or str((metadata.get("style") or {}).get("label") or "–")
-    signature = metadata.get("signature") or {}
+    signature = metadata.get("signature") if isinstance(metadata.get("signature"), dict) else {}  # V3 sport: may be a bool
     seen = [name for role, name in SEEN if role in signature]
     counts = Counter(str(x.get("provider") or "unbekannt") for x in metadata.get("footage_sources", []))
     sources = " · ".join(f"{k.capitalize()} {v}" for k, v in counts.most_common()) or "nicht dokumentiert"
