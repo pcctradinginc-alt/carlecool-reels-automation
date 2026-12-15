@@ -5870,6 +5870,39 @@
         "space": "tight",
         "bpm": 86.1
       }
+    },
+    {
+      "at": "2026-12-15T13:33:41+00:00",
+      "kind": "revision",
+      "run_id": 49550110290,
+      "track_id": "2437525062",
+      "video_ids": [
+        "pxb-45261",
+        "pxb-133206",
+        "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7",
+        "nara-485327469",
+        "wm-0926eaf378e6",
+        "aTuwKsIljC"
+      ],
+      "sha256": "7013bdaa34e0b158aa7a93a4ce54e3ec37abae865fffbf7a20fcea18dd46156b",
+      "trigger": "issue_comment",
+      "style": "anthony_mandler",
+      "theme": "baseball",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "long",
+      "director": "anthony_mandler",
+      "bildwelt": "anthem",
+      "dominant_colour": "Vintage Blue",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 86.1
+      }
     }
   ]
 }
