@@ -5835,6 +5835,41 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-15T13:03:16+00:00",
+      "kind": "daily",
+      "run_id": 49543371526,
+      "track_id": "2437525062",
+      "video_ids": [
+        "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7",
+        "nara-485327469",
+        "pxb-45261",
+        "wm-0926eaf378e6",
+        "OieHsqGTIL",
+        "UhS3ZlR42g"
+      ],
+      "sha256": "c11ad62072a18f7a253189718dde014a57ffd327204f63d8819dd7a850fd89dc",
+      "trigger": "schedule",
+      "style": "anthony_mandler",
+      "theme": "baseball",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "the summers we played until dark",
+      "excerpt": "hook",
+      "length_bucket": "long",
+      "director": "anthony_mandler",
+      "bildwelt": "ride",
+      "dominant_colour": "Sunset Gold",
+      "director_version": "2.0.0",
+      "slot": "2026-12-15-3",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 86.1
+      }
     }
   ]
 }
