@@ -9518,21 +9518,388 @@
         "trend_mode": "pair",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525062",
+      "at": "2026-12-15T13:59:56.019247+00:00",
+      "video_ids": [
+        "pxb-45261",
+        "pxb-133206",
+        "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7",
+        "nara-485327469",
+        "wm-0926eaf378e6",
+        "LkmlJITgDs",
+        "aTuwKsIljC"
+      ],
+      "sha256": "7013bdaa34e0b158aa7a93a4ce54e3ec37abae865fffbf7a20fcea18dd46156b",
+      "approval_issue": 395,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b2147e1436dd352b219bd24",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 3,
+        "bpm": 86.1,
+        "coherence": 0.5232,
+        "critic": {
+          "aesthetic": [
+            "the same clip twice in a row"
+          ],
+          "re_edited": 0,
+          "score": 0.783,
+          "technical": []
+        },
+        "direction": {
+          "bildwelt": "anthem",
+          "clip_score_mean": 0.6484,
+          "clip_scores_measured": 6,
+          "colour_hex": "#527489",
+          "compliance": {
+            "archive_ok": true,
+            "archive_share": 0.507,
+            "avg_ok": true,
+            "avg_shot_s": 2.027,
+            "bw_ok": true,
+            "bw_share": 0.254,
+            "bw_target": [
+              0.1,
+              0.3
+            ],
+            "emotion_coverage": 0.0,
+            "emotion_ok": null,
+            "emotion_share": null,
+            "emotion_share_bounds": [
+              0.0,
+              1.0
+            ],
+            "identity_failed": [],
+            "identity_unverified": [],
+            "max_ok": true,
+            "max_shot_s": 2.833,
+            "min_ok": true,
+            "min_shot_s": 1.417,
+            "motion_matches": 2,
+            "people_coverage": 1.0,
+            "people_ok": null,
+            "people_share": 0.191,
+            "people_share_bounds": [
+              0.191,
+              0.191
+            ],
+            "quota_deviations": [],
+            "rule_deviations": [],
+            "shots": 11,
+            "slowmo_ok": true,
+            "slowmo_share": 0.318,
+            "special_count": 2,
+            "special_min_ok": true,
+            "special_ok": true,
+            "special_transitions": {
+              "flash": 2
+            }
+          },
+          "cut_rules": {
+            "archive": [
+              0.3,
+              0.65
+            ],
+            "avg": [
+              1.8,
+              2.6
+            ],
+            "bw": [
+              0.1,
+              0.3
+            ],
+            "emotion_min": 0.3,
+            "max": 4.5,
+            "min": 0.6,
+            "people_min": null,
+            "slowmo": [
+              0.2,
+              0.35
+            ],
+            "snap_s": 0.1,
+            "sync": "downbeat"
+          },
+          "director": "anthony_mandler",
+          "dominant_colour": "Vintage Blue",
+          "dramaturgy": {
+            "ending": "afterglow",
+            "opening": "nostalgia",
+            "payoff": "emotion"
+          },
+          "hashtags_removed": [],
+          "identity": "American Dream and Cinematic Nostalgia",
+          "theme_rule": {
+            "exclusive": [
+              "sport",
+              "animal"
+            ],
+            "require": "title",
+            "topics": [
+              "baseball"
+            ]
+          },
+          "version": "2.0.0"
+        },
+        "director": "anthony_mandler",
+        "director_version": "2.0.0",
+        "excerpt": "second",
+        "excerpt_start": 89.7,
+        "experiment": "excerpt",
+        "experiment_overrides": [],
+        "first_shot_s": 1.38,
+        "goodvibes_turn": false,
+        "hashtags": [
+          "#carlecool",
+          "#baseball",
+          "#americana",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_strategy": "music",
+        "length_bucket": "long",
+        "length_s": 22.29,
+        "library_clips": 5,
+        "library_clips_selected": 5,
+        "loop_sealed": true,
+        "music": {
+          "bpm": 86.1,
+          "drive": "groove",
+          "excerpt": "second",
+          "sound": "bright",
+          "space": "tight",
+          "tempo": "slow"
+        },
+        "opening_clip": "pxb-133206",
+        "opening_motif": "bleachers",
+        "opening_source": "pixabay",
+        "payoff": {
+          "clip": 3,
+          "motion_accent_s": 16.951,
+          "score": 1.0,
+          "slot": 8
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "coherence": 0.5232,
+          "critic_total": 0.5007,
+          "critic_weight": 0.0,
+          "director_total": 0.678,
+          "distinct": 0.5455,
+          "fresh": 0.5,
+          "moment": 0.5,
+          "narrative_total": 0.6659,
+          "opening": 0.4713,
+          "quality": 0.4733,
+          "seconds": 22.29,
+          "total": 0.678,
+          "variant": 1.0,
+          "variety": 0.5
+        },
+        "production": "manual_test",
+        "production_funnel": {
+          "accepted": 6,
+          "catalogued": 1221,
+          "downloaded": 7,
+          "library": {
+            "catalogued_director": 10,
+            "eligible": 1,
+            "reserve_locked": 1,
+            "selected": 5,
+            "with_file": 6
+          },
+          "library_rendered": 5,
+          "on_theme": 10,
+          "on_theme_left_out": {
+            "LkmlJITgDs": "look-alike cut"
+          },
+          "reachable": 24,
+          "rendered": 6,
+          "screen_time": {
+            "aTuwKsIljC": 1.42,
+            "nara-485327469": 4.25,
+            "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7": 2.79,
+            "pxb-133206": 8.17,
+            "pxb-45261": 1.42,
+            "wm-0926eaf378e6": 4.25
+          },
+          "stock": {
+            "candidates": 18,
+            "on_theme": 8
+          }
+        },
+        "question": true,
+        "reach_fx": false,
+        "roles": [
+          "car"
+        ],
+        "scenes": 11,
+        "sport_references": {
+          "observed": {
+            "action_payoff": true,
+            "documented_session": false,
+            "establishing": false,
+            "hard_cuts": true,
+            "motion_on_accent": true,
+            "reaction": false,
+            "timed_words": false
+          },
+          "references": {
+            "17-basketball": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "motion_on_accent": true,
+              "reaction": false
+            },
+            "19-training": {
+              "action_payoff": true,
+              "hard_cuts": true
+            },
+            "20-multisport": {
+              "action_payoff": true,
+              "hard_cuts": true,
+              "motion_on_accent": true,
+              "reaction": false
+            },
+            "21-baseball": {
+              "action_payoff": true,
+              "documented_session": false,
+              "establishing": false,
+              "hard_cuts": true,
+              "motion_on_accent": true,
+              "reaction": false
+            },
+            "22-football": {
+              "action_payoff": true,
+              "documented_session": false,
+              "establishing": false,
+              "hard_cuts": true,
+              "motion_on_accent": true,
+              "reaction": false
+            },
+            "23-skate": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true
+            },
+            "24-tennis": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true
+            },
+            "courtside-exchange": {
+              "establishing": false,
+              "reaction": false
+            },
+            "f1-archive-schumacher": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "f1-archive-senna": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true
+            },
+            "park-words": {
+              "action_payoff": true,
+              "hard_cuts": true,
+              "timed_words": false
+            },
+            "rain-track": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "motion_on_accent": true,
+              "reaction": false
+            },
+            "ridge-silhouette": {
+              "action_payoff": true,
+              "documented_session": false,
+              "establishing": false
+            },
+            "rope-continuity": {
+              "action_payoff": true
+            },
+            "running-coached-training": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "running-profile-stride": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "running-solitary-training": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "running-start-drive": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "running-urban-race": {
+              "action_payoff": true,
+              "documented_session": false,
+              "establishing": false,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "sport-team-reaction": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true,
+              "reaction": false
+            },
+            "stadium-solitude": {
+              "action_payoff": true,
+              "establishing": false,
+              "hard_cuts": true
+            },
+            "street-race-pan": {
+              "action_payoff": true
+            },
+            "training-pulses": {
+              "hard_cuts": true,
+              "motion_on_accent": true
+            }
+          },
+          "session": null
+        },
+        "storyboard": 0,
+        "style": "anthony_mandler",
+        "style_basis": "manual test",
+        "text_hook": false,
+        "theme": "baseball",
+        "theme_roof": "baseball",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dg-MWfozv2_/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525062",
-    "sha256": "7013bdaa34e0b158aa7a93a4ce54e3ec37abae865fffbf7a20fcea18dd46156b",
-    "at": "2026-12-15T13:59:56.019247+00:00",
-    "issue_number": 395,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b2147e1436dd352b219bd24",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
