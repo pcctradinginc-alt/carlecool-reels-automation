@@ -226,6 +226,30 @@
    "excerpt": "start"
   },
   {
+   "issue": 389,
+   "verdict": "rejected",
+   "at": "2026-12-15T04:53:52+00:00",
+   "reason": "opening",
+   "reasons": [
+    "opening",
+    "emotion",
+    "repetition"
+   ],
+   "theme": "soccer",
+   "director": "sport",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525047",
+   "excerpt": "second",
+   "scenes": [
+    5
+   ],
+   "scene_clips": [
+    "pxb-14110"
+   ]
+  },
+  {
    "issue": 390,
    "verdict": "rejected",
    "at": "2026-12-15T04:52:46+00:00",
