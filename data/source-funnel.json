@@ -2759,6 +2759,34 @@
     "OieHsqGTIL",
     "UhS3ZlR42g"
    ]
+  },
+  {
+   "at": "2026-12-15T16:05:18+00:00",
+   "counts": {
+    "coverr": {
+     "searches": 7
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "raw_hits": 15,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 14,
+     "raw_hits": 252,
+     "refetched": 12,
+     "searches": 7
+    },
+    "wikimedia": {
+     "content_excluded": 5,
+     "raw_hits": 46,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "49583343380",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
