@@ -5732,6 +5732,37 @@
         "space": "tight",
         "bpm": 76.0
       }
+    },
+    {
+      "at": "2026-12-15T01:43:16+00:00",
+      "kind": "daily",
+      "run_id": 49433808895,
+      "track_id": "2437525041",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141",
+        "o90hgeTTt3",
+        "pxb-384613",
+        "BJogaVgeBu"
+      ],
+      "sha256": "dacb1e9398cf3a9bc959778258a548c6c149b1d6b83e9d6eea2183875d7db48d",
+      "trigger": "workflow_dispatch",
+      "style": "the_blaze",
+      "theme": "road_trip_friends",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "short",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
