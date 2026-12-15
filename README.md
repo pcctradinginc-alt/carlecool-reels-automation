@@ -4,6 +4,25 @@
 
 **Never automatically publishes just because a schedule runs or an email link is clicked.** Only the authenticated repository owner can write `/publish` on an open `carlecool-review` issue, and publishing is additionally blocked by `PUBLISH_ENABLED` unless explicitly enabled.
 
+## Creative Engine V3 — six director duos (branch `feature/carlecool-creative-engine-v3`, not active on main yet)
+
+Six duos with a validated `v3` block each (`directors/*.json`, checked by `carlecool/v3.py`):
+Dexter Navy × Gordon von Steiner, Woodkid × Fleur Fortuné, Anthony Mandler × Ringan Ledwidge,
+The Blaze × Henry-Alex Rubin, Sport × Kim Gehrig and the new **Visual Sampling** duo
+(François Rousselet × Oscar Hudson: stutter, reverse, freeze, split screen, measured match cuts).
+Story-first creative brief, 20 % twist, duo length windows, beats on the audible attack,
+post-render validation (cut/motion sync, A/V offsets, loop, black or frozen frames) and
+`output/production_manifest.json`. Learning defaults to `report_only`; the V3 rotation starts only
+when the owner sets `v3_from` in `data/rotation.json`. Nothing in V3 publishes.
+
+Docs: `docs/creative-engine-v3-{baseline,architecture,directors,audio,motion-sync,visual-sampling,storytelling,performance,validation,migration,audit}.md`
+(the audit doc has the traceability matrix with what is **not** done).
+
+```bash
+SMOKE_DIRECTOR=all python3 scripts/offline_smoke.py   # one synthetic production per duo
+python3 scripts/audio_sweep.py                         # beat / loop timing at 14 tempi + edge cases
+```
+
 ## Video quality v4 — cover-led footage, beat editing, full-quality master (2026-11-19)
 
 What changed and why:
