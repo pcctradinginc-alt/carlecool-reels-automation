@@ -224,6 +224,32 @@
    "production": "manual_test",
    "track_id": "2437525035",
    "excerpt": "start"
+  },
+  {
+   "issue": 391,
+   "verdict": "rejected",
+   "at": "2026-12-15T04:51:08+00:00",
+   "reason": "coherence",
+   "reasons": [
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "repetition"
+   ],
+   "theme": "road_trip_friends",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525041",
+   "excerpt": "start",
+   "scenes": [
+    4
+   ],
+   "scene_clips": [
+    "o90hgeTTt3"
+   ]
   }
  ],
  "trend_choices": [
