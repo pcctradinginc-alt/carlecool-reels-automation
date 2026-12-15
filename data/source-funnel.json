@@ -2675,6 +2675,90 @@
    "run": "49528743443",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-15T13:01:51+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 1,
+     "content_excluded": 21,
+     "searches": 8,
+     "used": 2
+    },
+    "europeana": {
+     "raw_hits": 3,
+     "searches": 1
+    },
+    "nara": {
+     "used": 1
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "missing_cache": 2,
+     "raw_hits": 45,
+     "searches": 3,
+     "used": 1
+    },
+    "pixabay": {
+     "cap_reached": 4,
+     "content_excluded": 70,
+     "missing_cache": 5,
+     "raw_hits": 267,
+     "searches": 10,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 57,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 6,
+     "raw_hits": 53,
+     "searches": 12,
+     "used": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1220,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 8,
+     "eligible": 2,
+     "reserve_locked": 3,
+     "selected": 4,
+     "with_file": 5
+    },
+    "library_rendered": 3,
+    "on_theme": 10,
+    "on_theme_left_out": {},
+    "reachable": 14,
+    "rendered": 6,
+    "screen_time": {
+     "OieHsqGTIL": 1.42,
+     "UhS3ZlR42g": 1.38,
+     "nara-485327469": 5.63,
+     "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7": 1.5,
+     "pxb-45261": 8.17,
+     "wm-0926eaf378e6": 4.21
+    },
+    "stock": {
+     "candidates": 9,
+     "on_theme": 5
+    }
+   },
+   "run": "49543371526",
+   "theme": "baseball",
+   "used_ids": [
+    "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7",
+    "nara-485327469",
+    "pxb-45261",
+    "wm-0926eaf378e6",
+    "OieHsqGTIL",
+    "UhS3ZlR42g"
+   ]
   }
  ]
 }
