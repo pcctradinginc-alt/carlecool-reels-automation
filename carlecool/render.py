@@ -304,6 +304,57 @@ def _text_free(crop, source, text_range, src_w: int, src_h: int, out_h: int, ind
     return reframe.avoid_text(crop, fix, src_w, src_h)
 
 
+def _refine_sync(shots, before, kicks, videos, durations, *, starts=None, indices=None):
+    """Audit 16 Dec: an impulse placed on a kick from the 6 fps grid is moved to its exact frame
+    (look.refine_impulse, full frame rate). Returns (shots, output times of the sync points).
+    `videos` / `durations` are indexed by source_index unless `indices` maps shots to them."""
+    from . import look as look_mod
+    from .cinematic import Shot
+    out, points, t = list(shots), [], 0.0
+    for i, sh in enumerate(shots):
+        start = starts[i] if starts else t
+        t = start + sh.duration
+        if before[i] is not None and before[i].source_offset == sh.source_offset:
+            continue
+        inside = [k for k in kicks if start + 0.15 < k < start + sh.duration - 0.1] if starts is None else kicks
+        if not inside:
+            continue
+        kick = inside[0]
+        k = indices[i] if indices else sh.source_index
+        planned = sh.source_offset + (kick - start)
+        exact = look_mod.refine_impulse(videos[k], planned)
+        if exact is None or abs(exact - planned) > 0.25:
+            points.append(kick)
+            continue
+        room = max(0.0, durations[k] - sh.duration)
+        offset = min(max(0.0, sh.source_offset + (exact - planned)), room)
+        out[i] = Shot(sh.source_index, round(offset, 4), sh.duration)
+        points.append(kick)
+    return out, points
+
+
+def measure_sync(path: Path, points: list[float], fps: float, cuts: list[float] | None = None) -> dict | None:
+    """Audit 16 Dec: after rendering, the REAL distance between each planned picture impulse
+    and its music accent, measured in the finished video at full frame rate."""
+    from . import look as look_mod
+    if not points:
+        return None
+    errors = []
+    cuts = sorted(cuts or [])
+    for p in points:
+        lo = max([c for c in cuts if c <= p] or [0.0]) + 1.5 / fps
+        hi = min([c for c in cuts if c > p] or [p + 1.0]) - 1.5 / fps
+        found = look_mod.refine_impulse(path, p, lo=lo, hi=hi)
+        if found is not None:
+            errors.append(round((found - p) * 1000))
+    if not errors:
+        return None
+    frame_ms = 1000 / fps
+    import statistics
+    return {"points": len(errors), "median_abs_ms": int(statistics.median(abs(e) for e in errors)),
+            "within_one_frame": sum(1 for e in errors if abs(e) <= frame_ms + 1), "errors_ms": errors}
+
+
 def _text_free_moment(source, shot, source_duration: float, samples, src_w: int, src_h: int, out_h: int,
                       axial: bool, cache: dict):
     """The nearest moment of the same clip whose window can be kept free of text (or None)."""
@@ -646,6 +697,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     storyboard = look_mod.frame_exact(storyboard, total_frames, FPS)
     v2_sync = bool((look or {}).get("cut_rules"))
     motion_on_beat = None
+    sync_points: list[float] = []  # output times where a movement impulse was put on the music
     if dna and (os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic" or v2_sync):
         # Owner, 28 Nov: movement impulses in the picture land on the kicks.
         # P1 13 Dec: for every V2 director too, on the director's own grid (Dexter kick +
@@ -673,6 +725,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                            locked_now)
         motion_on_beat = sum(1 for a, b in zip(before_align, storyboard) if a.source_offset != b.source_offset)
         print(f"Motion peaks on the beat grid: {motion_on_beat} of {len(storyboard)} shots moved")
+        storyboard, sync_points = _refine_sync(storyboard, before_align, kicks, videos, source_durations)
         if (story or {}).get("sport_scores") and payoff_info.get("clip") is not None:
             from .sport_edit import align_action
             slot = payoff_info["slot"]
@@ -684,6 +737,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                    source_durations[shot.source_index])
             if aligned:
                 storyboard[slot], accent = aligned
+                refined, points = _refine_sync([storyboard[slot]], [None], [accent], [videos[storyboard[slot].source_index]],
+                                               [source_durations[storyboard[slot].source_index]], starts=[start],
+                                               indices=[0])
+                storyboard[slot] = Shot(storyboard[slot].source_index, refined[0].source_offset, refined[0].duration)
+                sync_points = [p for p in sync_points if abs(p - accent) > 1e-3] + points
                 payoff_info["motion_accent_s"] = round(accent, 3)
     if hook_base:
         # Keep the middle of the comparison edit fixed. Only the opening,
@@ -840,6 +898,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             word_layers.clear()
             break
         word_layers.append((png, start, end))
+    signature_png = None
+    if title_card and hooktext.signature_enabled():
+        signature_png = hooktext.make_signature_png(title_card[0], title_card[1], width, height,
+                                                    work / "signature.png")
     hook_png = None
     if hook_text and not word_layers:
         hook_png = hooktext.make_png(hook_text, width, height, work / "hook_text.png", sport=sport_text)
@@ -1033,6 +1095,14 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 stop = end - shot_start
                 overlays.append((["-loop", "1", "-framerate", str(FPS), "-i", str(word_png)],
                                  "format=rgba", f"overlay=0:0:enable='gte(t,{begin:.5f})*lt(t,{stop:.5f})'"))
+        if signature_png is not None and shot_start < hooktext.SIGNATURE_UNTIL - 0.05:
+            # Carl E Cool signature (owner, 16 Dec) over the first ~2 s, across the first shots
+            sig_in = hooktext.SIGNATURE_FROM - shot_start
+            sig_end = hooktext.SIGNATURE_UNTIL - shot_start
+            fade_in = f",fade=t=in:st={max(0.0, sig_in):.3f}:d=0.3:alpha=1" if sig_in >= 0 else ""
+            overlays.append((["-loop", "1", "-framerate", str(FPS), "-i", str(signature_png)],
+                             f"format=rgba{fade_in},fade=t=out:st={max(0.0, sig_end - 0.35):.3f}:d=0.35:alpha=1",
+                             f"overlay=0:0:enable='lt(t,{sig_end:.3f})'"))
         if hook_png is not None and shot_start < hook_until - 0.05:
             # Text hook over the first ~2.6 s (A/B test, 25 Nov), across the first shots.
             local_end = hook_until - shot_start
@@ -1119,12 +1189,20 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             compressed_for_email = True
         if output.stat().st_size > MAX_ATTACHMENT_BYTES:
             raise RuntimeError("Reel exceeds safe Gmail attachment limit after compression")
-    return {"duration": probe_duration(output), "scenes": len(files),
+    cut_times, acc = [], 0.0
+    for sh in storyboard[:-1]:
+        acc += sh.duration
+        cut_times.append(acc)
+    sync_check = measure_sync(output, sync_points, FPS, cut_times)
+    if sync_check:
+        print(f"Motion sync measured in the Reel: {sync_check['within_one_frame']}/{sync_check['points']} "
+              f"impulses within one frame of the beat (median {sync_check['median_abs_ms']} ms)")
+    return {"duration": probe_duration(output), "scenes": len(files), "motion_sync": sync_check,
             # which downloaded clips really appear in the Reel (26 Nov: licence log, memory)
             "used_sources": sorted({shot.source_index for shot in storyboard}),
             "resolution": f"{width}x{height}", "fps": FPS, "pace": pace, "analog": analog,
             "cover_graded": sum(1 for lut in luts if lut is not None),
-            "title_card": card is not None,
+            "title_card": card is not None, "signature": signature_png is not None,
             "cover_endcard": card is not None and card.name == "cover_card.png",
             "cover_frame_ms": cover_frame_ms,
             "motion_matched": motion_matched, "loop_sealed": loop_sealed, "opening_clip": opening,

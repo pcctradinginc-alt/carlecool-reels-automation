@@ -80,7 +80,7 @@ def align_action(shot, start, hook, accents, timeline, duration):
     """Align a distinct motion impulse. Frame differences cannot identify ball contact."""
     from statistics import median
     from .cinematic import Shot
-    from .look import TIMELINE_FPS
+    from .look import impulse_time
 
     if timeline is None or len(timeline) < 4:
         return None
@@ -91,10 +91,10 @@ def align_action(shot, start, hook, accents, timeline, duration):
     threshold = max(1.0, 1.5 * float(median(timeline)))
     # Look near the selected source window to avoid jumping to an unrelated play.
     impulses = [
-        (float(value), (i + 1) / TIMELINE_FPS)
+        (float(value), impulse_time(i))
         for i, value in enumerate(timeline)
         if value >= threshold
-        and shot.source_offset - .5 <= (i + 1) / TIMELINE_FPS <= shot.source_offset + shot.duration + .5
+        and shot.source_offset - .5 <= impulse_time(i) <= shot.source_offset + shot.duration + .5
     ]
     # A beat near the hook can be unreachable at the edge of a short source.
     for target in sorted(targets, key=lambda t: (abs(t - anchor), t)):

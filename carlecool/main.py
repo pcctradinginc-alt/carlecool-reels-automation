@@ -424,14 +424,9 @@ def _choose_song(run: "ReelRun") -> None:
     experiment_overrides: list[str] = []
     print(f"Experiment of this Reel: {experiment} (other factors at control: "
           + ", ".join(f"{k}={v}" for k, v in experiments.CONTROL.items() if k != experiment) + ")")
-    if experiment == "length" or os.getenv("CARLECOOL_LENGTH", "").strip().lower() in ("short", "long"):
-        length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model)
-        if length_choice["reason"] == "manual":
-            experiment_overrides.append("length")
-    else:
-        length_choice = {"bucket": experiments.CONTROL["length"], "target": float(config.reel_seconds),
-                         "reason": f"control (this Reel tests {experiment})"}
-    print(f"Reel length: {length_choice['bucket']} (target {length_choice['target']:.0f}s; {length_choice['reason']})")
+    length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model)
+    print(f"Reel length: {length_choice['bucket']} ({length_choice['min']:.0f}–{length_choice['max']:.0f} s, "
+          f"whole bars; {length_choice['reason']})")
     from .verdicts import avoid_excerpt
     avoid_part = avoid_excerpt(track.id)
     if fixed_start is not None:
@@ -452,11 +447,14 @@ def _choose_song(run: "ReelRun") -> None:
     if director_v2:
         journal_note(song={"track_id": str(track.id), "title": track.title}, excerpt=excerpt_choice["excerpt"])
     features = analyze_audio(str(audio), length_choice["target"], track.genre, fixed_start=fixed_start,
-                             excerpt=excerpt_choice["excerpt"])
+                             excerpt=excerpt_choice["excerpt"],
+                             window=(length_choice["min"], length_choice["max"]))
     reel_length = float(features.reel_length or length_choice["target"])
     print(f"Estimated musical features: BPM={features.bpm}, mood={features.mood}, "
           f"energy={features.energy}, analyzer={features.analyzer}, length={reel_length:.2f}s, "
           f"hook at {features.hook_at:.2f}s")
+    if getattr(features, "part_scores", ()):
+        print("Song part properties: " + ", ".join(f"{k} {v:.2f}" for k, v in features.part_scores))
     run.keep(locals(),
              "audio", "config", "director_v2", "edition", "excerpt_choice", "experiment", "experiment_overrides", "features", "theme_v2",
              "hook_batch", "length_choice", "output_dir", "perf_model", "perf_report", "previews", "profile",
@@ -896,6 +894,17 @@ def _select_stock_and_library(run: "ReelRun") -> None:
                 if video.source != "owned":
                     Path(path).unlink(missing_ok=True)
                 continue
+            if video.source != "owned" and text_screen_on():
+                from . import burnin
+                share = burnin.text_share(path)
+                if share is not None and share >= burnin.TEXT_HEAVY:
+                    # owner, 15/16 Dec: no readable text in the picture — a clip that carries
+                    # text in most keyframes (TV graphics, subtitles across the middle) is skipped
+                    quarantine.note(video.id, f"burned-in text in {share:.0%} of keyframes", video.source)
+                    print(f"Clip skipped (burned-in text in {share:.0%} of keyframes): {video.id}")
+                    funnel.note(video, "content_excluded")
+                    Path(path).unlink(missing_ok=True)
+                    continue
             if not unique(video, path):
                 continue
             if motif:
@@ -2007,6 +2016,8 @@ def _write_metadata(run: "ReelRun") -> None:
         "style": style_name, "variant": style_variant, "style_basis": style_decision.get("basis"),
         "director": directors.current(), "hook_strategy": hook_strategy,
         "excerpt": excerpt_choice["excerpt"], "excerpt_start": round(float(features.excerpt_start), 2),
+        # audit 16 Dec: the five musical properties of the part, kept per Reel for learning
+        "song_part": dict(getattr(features, "part_scores", ()) or ()),
         "trend_mode": trend_decision.get("mode"), "trend_bucket": trend_decision.get("bucket"),
         "trend_id": (trend_decision.get("chosen") or {}).get("id") if trend_decision.get("mode") == "active" else None,
         "trend_idea": (next((c for c in trend_decision.get("considered") or [] if not c["veto"]), None) or {}).get("id"),
@@ -2459,6 +2470,15 @@ def reset_attempt() -> None:
     print(f"Attempt {ATTEMPT}: started clean ({removed} files of the failed attempt removed)")
 
 
+def text_screen_on() -> bool:
+    return os.getenv("CARLECOOL_TEXT_AVOID", "on").strip().lower() not in ("off", "false", "0", "no")
+
+
+def performance_length_forced() -> bool:
+    from .performance import length_name
+    return length_name(os.getenv("CARLECOOL_LENGTH", "")) is not None
+
+
 def retry_same_theme_shorter(exc: Exception) -> bool:
     """Same theme again with the short length (fewer scenes, longer shots) — once per theme."""
     from . import direction
@@ -2466,7 +2486,7 @@ def retry_same_theme_shorter(exc: Exception) -> bool:
         return False
     if os.getenv("CARLECOOL_THEME", "").strip() and not os.getenv("CARLECOOL_THEME_PINNED"):
         return False  # a theme forced by the owner keeps its own rules
-    if os.getenv("CARLECOOL_LENGTH", "").strip().lower() in ("short", "long"):
+    if performance_length_forced():
         return False  # already short, or a length forced by the owner
     print(f"Theme '{LAST_THEME}' had too little material ({exc}); same theme again, short: "
           "fewer scenes, longer shots, other windows of the clips")
@@ -2503,7 +2523,7 @@ def retry_theme_after(exc: Exception) -> bool:
     # 29 Nov (runs 46204409547, 46240423202, 46244513010): the retry kept the long
     # length (17 shots → 11 distinct clips) and failed again. A short Reel needs far
     # fewer clips and performs better on TikTok, so the retry is short unless forced.
-    if os.getenv("CARLECOOL_LENGTH", "").strip().lower() not in ("short", "long"):
+    if not performance_length_forced():
         os.environ["CARLECOOL_LENGTH"] = "short"
         print("Retry uses the short length (fewer shots, fewer distinct clips needed)")
     # run 46241194804 hit the job limit: the retry may wait for Coverr at most 20 min

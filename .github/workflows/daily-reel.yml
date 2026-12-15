@@ -67,7 +67,7 @@ on:
         required: false
         default: auto
       length:
-        description: 'Reel length: auto / short / long'
+        description: 'Reel length: auto / very_short (6–9 s) / short (9–13 s) / narrative (14–20 s)'
         type: string
         required: false
         default: auto

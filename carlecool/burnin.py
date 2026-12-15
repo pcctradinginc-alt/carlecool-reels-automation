@@ -163,3 +163,38 @@ def plan(found: list[Band], left: float, right: float, width_frac: float, src_h:
         x = min(max(centre - width_frac / 2, a), z - width_frac)
         return Fix("shift", x=x)
     return Fix("unresolved")
+
+
+TEXT_HEAVY = 0.35  # keyframes with unremovable text: TV hurdles clip 43 %, Crotona 70 %, four clean clips 0 %
+KEYFRAMES = 40
+
+
+def text_share(path) -> float | None:
+    """Run 49619794737 (Sport | Running): a TV broadcast clip (lap clock, record graphics,
+    sponsor bug, name inserts) had text in every window — zoom, pan and a new moment could not
+    help. Screened right after the download on keyframes only (fast): the share of keyframes
+    whose centre 9:16 window holds text that cannot be zoomed away. None = not measurable."""
+    from .render import probe_dimensions
+    try:
+        src_w, src_h = probe_dimensions(path)
+    except Exception:
+        return None
+    if src_w <= 0 or src_h <= 0:
+        return None
+    h = max(2, int(round(W * src_h / src_w / 2)) * 2)
+    try:
+        proc = subprocess.run(
+            ["ffmpeg", "-v", "error", "-skip_frame", "nokey", "-i", str(path), "-vf",
+             f"scale={W}:{h},format=gray", "-fps_mode", "vfr", "-frames:v", str(KEYFRAMES),
+             "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    n = len(proc.stdout) // (W * h)
+    if proc.returncode or n < 1:
+        return None
+    frames = np.frombuffer(proc.stdout[:n * W * h], dtype=np.uint8).reshape(n, h, W).astype(np.float32) / 255.0
+    window = min(1.0, (h * 9 / 16) / W)
+    left = (1 - window) / 2
+    bad = sum(1 for f in frames
+              if plan(bands(f), left, left + window, window, 10_000, 1, 1e9).action == "unresolved")
+    return bad / n

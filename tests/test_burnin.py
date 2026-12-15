@@ -122,3 +122,23 @@ def test_unremoved_text_reaches_the_quality_warnings_and_the_mail(tmp_path):
             "text_in_picture": [{"shot": 2, "action": "unresolved"}, {"shot": 4, "action": "zoom_bottom"}]}
     row = review._quality_short(meta)
     assert "Schrift im Bild: Einstellung 2" in row and "weggezoomt/verschoben: 1" in row
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg missing")
+def test_text_heavy_clips_are_screened_after_download(tmp_path):
+    """Run 49619794737: a TV broadcast clip had text in every window — skipped up front."""
+    def clip(name, text_y):
+        d = tmp_path / name
+        d.mkdir()
+        for i in range(6):
+            _scene(1280, 720, text_y=text_y, size=34).save(d / f"{i:03d}.png")
+        out = tmp_path / f"{name}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "1", "-i", str(d / "%03d.png"),
+                        "-vf", "fps=25", "-g", "25", "-pix_fmt", "yuv420p", str(out)], check=True)
+        return out
+    assert burnin.text_share(clip("titled", 0.45)) >= burnin.TEXT_HEAVY
+    assert burnin.text_share(clip("clean", None)) == 0.0
+    from pathlib import Path
+    from carlecool import main
+    src = Path(main.__file__).read_text()
+    assert "burnin.text_share(path)" in src and "share >= burnin.TEXT_HEAVY" in src

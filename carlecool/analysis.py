@@ -15,9 +15,9 @@ import numpy as np
 
 from .music_structure import detect_structure
 
-MIN_REEL = 15.0  # owner 23 Nov: Reels between 15 and 30 s
+MIN_REEL = 6.0   # audit 16 Dec: windows 6–9 / 9–13 / 14–20 s (performance.LENGTHS)
 MAX_REEL = 30.0
-TARGET_REEL = 30.0  # ~30 s Reels in whole musical phrases
+TARGET_REEL = 30.0  # legacy default when no window is given (whole musical phrases)
 
 
 @dataclass(frozen=True)
@@ -45,6 +45,8 @@ class AudioFeatures:
     # Audit 13 Dec: snare and hi-hat hits (excerpt-relative), from band onsets (percussion_hits)
     snares: tuple[float, ...] = ()
     hats: tuple[float, ...] = ()
+    # Audit 16 Dec: five properties of the chosen song part (part_scores), (name, 0..1) pairs
+    part_scores: tuple = ()
 
 
 def _decode(path: str, rate: int) -> np.ndarray:
@@ -83,7 +85,7 @@ def choose_reel_length(bpm: float, *, target: float = TARGET_REEL, minimum: floa
     Window: target −10 s … +4 s, clamped to 15–30 s (20–30 s for the default 30 s, so a
     whole 4-bar phrase always fits).
     """
-    minimum = max(MIN_REEL, target - 10.0) if minimum is None else minimum
+    minimum = max(15.0, target - 10.0) if minimum is None else minimum
     maximum = min(MAX_REEL, target + 4.0) if maximum is None else maximum
     bar = 4 * 60.0 / max(60.0, min(200.0, bpm))
     options = [n for n in range(1, 64) if minimum - 1e-6 <= n * bar <= maximum + 1e-6]
@@ -93,6 +95,27 @@ def choose_reel_length(bpm: float, *, target: float = TARGET_REEL, minimum: floa
     phrases = [n for n in options if n % 4 == 0] or [n for n in options if n % 2 == 0] or options
     bars = min(phrases, key=lambda n: (abs(n * bar - target), -n))
     return round(bars * bar, 3), bars
+
+
+def grid_length(beat_times, start: float, bars: int, estimate: float, track_seconds: float) -> float:
+    """Audit 16 Dec: the loop length from the DETECTED beats, not from the rounded tempo.
+
+    An exact 120 BPM signal was tracked at 117.5 BPM: 8 bars computed from the tempo gave
+    16.347 s while the real 8 bars end at 16.000 s (detected: 16.022 s) — a 347 ms jump at
+    every repeat. The excerpt now ends on the detected beat `bars × 4` beats after its start;
+    the tempo estimate stays the fallback when the grid runs out (end of the track)."""
+    if bars <= 0 or len(beat_times) == 0:
+        return estimate
+    i = int(np.argmin(np.abs(np.asarray(beat_times) - start)))
+    if abs(float(beat_times[i]) - start) > 0.08:
+        return estimate  # the start is not on a detected beat
+    j = i + 4 * bars
+    if j >= len(beat_times):
+        return estimate
+    measured = float(beat_times[j]) - float(beat_times[i])
+    if not (0.9 * estimate <= measured <= 1.1 * estimate) or start + measured > track_seconds:
+        return estimate  # the tracker lost the grid in between
+    return round(measured, 3)
 
 
 def _downbeat_offset(beat_frames: np.ndarray, bass_onset: np.ndarray) -> int:
@@ -108,9 +131,64 @@ def _downbeat_offset(beat_frames: np.ndarray, bass_onset: np.ndarray) -> int:
 EXCERPTS = ("hook", "second", "start")  # owner, 28 Nov: test different parts of a song
 
 
+PART_FEATURES = ("recognisable", "rhythm", "surprise", "first_second", "loop")
+
+
+def beat_profile(y22: np.ndarray, sr: int, beat_frames: np.ndarray, onset_env: np.ndarray, hop: int = 512) -> dict:
+    """Per-beat musical description of the whole song (beat-synchronous chroma + MFCC, onset
+    strength on and between the beats) for part_scores()."""
+    import librosa
+    chroma = librosa.feature.chroma_stft(y=y22, sr=sr, hop_length=hop)
+    mfcc = librosa.feature.mfcc(y=y22, sr=sr, hop_length=hop, n_mfcc=13)
+    frames = [int(f) for f in beat_frames]
+    chroma_b = librosa.util.sync(chroma, frames, aggregate=np.median)[:, 1:len(frames)]
+    mfcc_b = librosa.util.sync(mfcc, frames, aggregate=np.mean)[:, 1:len(frames)]
+    on = [float(onset_env[min(f, len(onset_env) - 1)]) for f in frames]
+    off = [float(np.mean(onset_env[a + 1:b])) if b > a + 1 else 0.0 for a, b in zip(frames, frames[1:] + [frames[-1]])]
+    return {"chroma": chroma_b.T, "mfcc": mfcc_b.T, "on": np.array(on), "off": np.array(off),
+            "median_onset": float(np.median(onset_env) + 1e-6)}
+
+
+def _cos(a: np.ndarray, b: np.ndarray) -> float:
+    a, b = a.ravel(), b.ravel()
+    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-9))
+
+
+def part_scores(profile: dict, start_beat: int, length_beats: int) -> dict:
+    """Audit 16 Dec: five properties of a song part (each 0..1), beyond loudness.
+
+    recognisable — its first two bars come back elsewhere in the song (a sample or melody
+                   the listener will meet again: chroma similarity ≥ 0.9 at least once);
+    rhythm       — beats clearly stronger than what lies between them (groove, ghost notes);
+    surprise     — a sound change inside the first four bars (MFCC novelty);
+    first_second — onset strength of the first beat(s) against the song's median;
+    loop         — what the part ends on resembles how it begins (end flows into start)."""
+    ch, mf = profile["chroma"], profile["mfcc"]
+    n = min(len(ch), len(mf))
+    a, z = start_beat, min(n, start_beat + length_beats)
+    if z - a < 8:
+        return {k: 0.0 for k in PART_FEATURES}
+    head = ch[a:a + 8]
+    matches = 0
+    for b in range(0, n - 8, 4):
+        if abs(b - a) >= 8 and _cos(head, ch[b:b + 8]) >= 0.9:
+            matches += 1
+    recognisable = min(1.0, matches / 3)
+    on, off = profile["on"][a:z], profile["off"][a:z]
+    rhythm = float(np.clip((np.mean(on) - np.mean(off)) / (np.mean(on) + 1e-6), 0, 1))
+    seg = mf[a:min(z, a + 16)]
+    jumps = np.linalg.norm(np.diff(seg, axis=0), axis=1) if len(seg) > 1 else np.zeros(1)
+    surprise = float(np.clip((jumps.max() / (np.median(jumps) + 1e-6) - 1) / 3, 0, 1))
+    first_second = float(np.clip(np.mean(profile["on"][a:a + 2]) / (2 * profile["median_onset"]), 0, 1))
+    tail = ch[max(a, z - 4):z]
+    loop = float(np.clip(_cos(tail, ch[a:a + len(tail)]), 0, 1)) if len(tail) else 0.0
+    return {"recognisable": round(recognisable, 3), "rhythm": round(rhythm, 3), "surprise": round(surprise, 3),
+            "first_second": round(first_second, 3), "loop": round(loop, 3)}
+
+
 def _hook_start(beat_times: np.ndarray, downbeat_idx: list[int], beat_energy: np.ndarray,
                 length: float, track_seconds: float, *, lead_bars: int = 0,
-                excerpt: str = "hook") -> tuple[float, float]:
+                excerpt: str = "hook", profile: dict | None = None) -> tuple[float, float]:
     """Return (start, hook_time) in song seconds.
 
     The hook is the downbeat with the biggest energy lift (next 2 bars vs previous 2 bars,
@@ -134,6 +212,12 @@ def _hook_start(beat_times: np.ndarray, downbeat_idx: list[int], beat_energy: np
         window = beat_energy[(beat_times >= start) & (beat_times < start + length)]
         lift = float(np.mean(after) - np.mean(before))
         score = 0.6 * lift + 0.4 * float(np.mean(window)) if window.size else lift
+        if profile is not None:
+            # audit 16 Dec: the loudest lift alone did not beat the song start on TikTok —
+            # half of the score now comes from the five musical properties of the part
+            parts = part_scores(profile, start_index, int(round(length / max(1e-3, float(
+                np.median(np.diff(beat_times)))))))
+            score = 0.5 * score + 0.5 * float(np.mean(list(parts.values())))
         ranked.append((score, start, float(beat_times[beat_index])))
         if best is None or score > best[0]:
             best = (score, start, float(beat_times[beat_index]))
@@ -229,7 +313,8 @@ def percussion_hits(clip: np.ndarray, sr: int, hop: int = 256) -> tuple[tuple[fl
 
 
 def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
-                      fixed_start: float | None, excerpt: str = "hook") -> AudioFeatures:
+                      fixed_start: float | None, excerpt: str = "hook",
+                      window: tuple[float, float] | None = None) -> AudioFeatures:
     import librosa
 
     track_seconds = len(y22) / sr
@@ -257,13 +342,24 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
     per_beat = np.array([float(np.mean(rms[a:b])) if b > a else float(rms[min(a, len(rms) - 1)])
                          for a, b in zip(beat_frames, list(beat_frames[1:]) + [len(rms)])])
     beat_energy = _norm(per_beat)
-    length, _bars = choose_reel_length(bpm, target=max_seconds)
+    if window:
+        # whole bars INSIDE the requested window (audit 16 Dec: the phrase preference must not
+        # push two different length tests onto the same 20.87 s)
+        length, _bars = choose_reel_length(bpm, target=max_seconds, minimum=window[0], maximum=window[1])
+    else:
+        length, _bars = choose_reel_length(bpm, target=max_seconds)
     if length > track_seconds - 1.0:
         # Short track: the longest whole-phrase length that still fits.
-        length, _bars = choose_reel_length(bpm, target=track_seconds - 2.0, minimum=MIN_REEL,
-                                           maximum=max(MIN_REEL, track_seconds - 1.0))
+        floor = window[0] if window else 15.0
+        length, _bars = choose_reel_length(bpm, target=track_seconds - 2.0, minimum=floor,
+                                           maximum=max(floor, track_seconds - 1.0))
         if length > track_seconds:
             raise ValueError(f"Track shorter than {length}s")
+    try:
+        profile = beat_profile(y22, sr, beat_frames, onset_env, hop)
+    except Exception as exc:  # librosa feature failure → loudness-only choice, as before
+        print("Song-part profile unavailable:", type(exc).__name__)
+        profile = None
     if fixed_start is not None:
         # "Beginning" mode: first downbeat at/after the requested start.
         later = [float(beat_times[i]) for i in downbeat_idx if beat_times[i] >= fixed_start]
@@ -271,8 +367,12 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
         hook = start
     else:
         start, hook = _hook_start(beat_times, downbeat_idx, beat_energy, length, track_seconds,
-                                  excerpt=excerpt)
+                                  excerpt=excerpt, profile=profile)
+    length = grid_length(beat_times, start, _bars, length, track_seconds)
     end = start + length
+    start_beat = int(np.argmin(np.abs(beat_times - start)))
+    chosen_parts = part_scores(profile, start_beat, int(round(length / max(1e-3, float(np.median(np.diff(beat_times)))))))\
+        if profile is not None else {}
     inside = (beat_times >= start - 1e-6) & (beat_times < end - 1e-6)
     rel_beats = tuple(round(float(t - start), 4) for t in beat_times[inside])
     rel_downs = tuple(round(float(beat_times[i] - start), 4) for i in downbeat_idx
@@ -296,7 +396,7 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
         beats=rel_beats, downbeats=rel_downs, beat_energy=rel_energy,
         reel_length=length, hook_at=round(max(0.0, hook - start), 3), analyzer="librosa",
         kicks=kicks, timbre_hz=timbre_hz, percussive=percussive, dynamics=dynamics,
-        snares=snares, hats=hats,
+        snares=snares, hats=hats, part_scores=tuple(sorted(chosen_parts.items())),
     )
 
 
@@ -338,7 +438,8 @@ def _heuristic_features(y: np.ndarray, reel_seconds: float, genre: str) -> Audio
 
 
 def analyze_audio(path: str, reel_seconds: float, genre: str = "", *,
-                  fixed_start: float | None = None, excerpt: str = "hook") -> AudioFeatures:
+                  fixed_start: float | None = None, excerpt: str = "hook",
+                  window: tuple[float, float] | None = None) -> AudioFeatures:
     """Analyze a track; `reel_seconds` is the TARGET Reel length (whole phrases around it)."""
     try:
         import librosa  # noqa: F401
@@ -349,8 +450,8 @@ def analyze_audio(path: str, reel_seconds: float, genre: str = "", *,
             y22 = _decode(path, 22050)
             if excerpt == "start" and fixed_start is None:
                 fixed_start = 0.0  # the song's own opening (first downbeat)
-            return _librosa_features(y22, 22050, max(MIN_REEL, float(reel_seconds)),
-                                     genre, fixed_start, excerpt)
+            return _librosa_features(y22, 22050, max(window[0] if window else 15.0, float(reel_seconds)),
+                                     genre, fixed_start, excerpt, window)
         except ValueError as exc:
             if "shorter" in str(exc):
                 raise

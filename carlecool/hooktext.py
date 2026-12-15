@@ -146,7 +146,9 @@ def make_png(text: str, width: int, height: int, path: Path, *, sport=False) -> 
     y0 = int(height * (0.62 if sport else 0.2))
     if y0 + len(lines) * line_h > height * (1 - SAFE_BOTTOM):
         y0 = max(int(height * SAFE_TOP), int(height * (1 - SAFE_BOTTOM)) - len(lines) * line_h)
-    twin_peaks = not sport and Path(getattr(font, "path", "")).name.startswith("texgyreadventor")
+    # Owner, 16 Dec ("Es wird nicht mehr die Twin Peaks Schrift verwendet"): sports text was
+    # white capitals since #338 — every on-screen line is the green condensed Twin Peaks look
+    twin_peaks = Path(getattr(font, "path", "")).name.startswith("texgyreadventor")
     fill = TWIN_PEAKS_GREEN if twin_peaks else (255, 250, 240, 235)
     halo = GLOW if twin_peaks else (0, 0, 0, 170)
     shadow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
@@ -173,4 +175,43 @@ def make_png(text: str, width: int, height: int, path: Path, *, sport=False) -> 
     out = Image.alpha_composite(shadow, layer)
     path.parent.mkdir(parents=True, exist_ok=True)
     out.save(path)
+    return path
+
+
+# Owner, 16 Dec: a recurring, discreet Carl E Cool signature in the Twin Peaks look within the
+# first two seconds (the end title card reaches only the few who watch to the end).
+SIGNATURE_FROM, SIGNATURE_UNTIL = 0.15, 2.0
+
+
+def signature_enabled() -> bool:
+    import os
+    return os.getenv("CARLECOOL_SIGNATURE", "on").strip().lower() not in ("off", "false", "0", "no")
+
+
+def make_signature_png(artist: str, title: str, width: int, height: int, path: Path) -> Path | None:
+    """Small 'carl e cool · title' line, green condensed, just below the platform's top bar."""
+    from PIL import Image, ImageDraw, ImageFilter
+    text = " · ".join(x.strip().lower() for x in (artist, title) if x and x.strip())
+    font = _font(max(12, int(width * 0.03)))
+    if not text or font is None:
+        return None
+    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    probe = ImageDraw.Draw(layer)
+    while probe.textlength(text, font=font) * CONDENSE > width * 0.8 and font.size > 12:
+        font = _font(font.size - 2)
+    condense = CONDENSE if Path(getattr(font, "path", "")).name.startswith("texgyreadventor") else 1.0
+    w_line = int(probe.textlength(text, font=font)) + 8
+    line_h = int(font.size * 1.35)
+    line = Image.new("RGBA", (w_line, line_h), (0, 0, 0, 0))
+    ImageDraw.Draw(line).text((0, 0), text, font=font, fill=TWIN_PEAKS_GREEN[:3] + (220,))
+    line = line.resize((max(1, int(w_line * condense)), line_h), Image.LANCZOS)
+    x, y = (width - line.width) // 2, int(height * (SAFE_TOP + 0.015))
+    glow = Image.new("RGBA", line.size, GLOW)
+    glow.putalpha(line.getchannel("A").point(lambda a: int(a * GLOW[3] / 255)))
+    shadow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    shadow.alpha_composite(glow, (x, y))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(radius=max(2, width // 220)))
+    layer.alpha_composite(line, (x, y))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.alpha_composite(shadow, layer).save(path)
     return path

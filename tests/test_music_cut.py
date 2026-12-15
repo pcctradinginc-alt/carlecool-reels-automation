@@ -21,10 +21,11 @@ def test_cut_density_follows_the_song_sections():
 def test_motion_peak_is_moved_onto_the_kick():
     import numpy as np
     tl = np.full(60, 1.0)
-    tl[30] = 9.0                                    # a landing at 5.0 s in the source
+    tl[30] = 9.0                                    # a landing between 5.0 and 5.167 s in the source
     shots = [Shot(0, 0, 2.0), Shot(1, 0.0, 2.0), Shot(0, 2.0, 2.0)]
     out = look.align_motion(shots, kicks=[3.0], timelines={1: tl}, source_durations=[10, 10], locked={0, 2})
-    assert abs(out[1].source_offset - 4.0) < 0.05  # kick 1.0 s into the shot ↔ peak at 5.0 s
+    # kick 1.0 s into the shot ↔ peak at look.impulse_time(30) = 5.083 s (audit 16 Dec)
+    assert abs(out[1].source_offset - (look.impulse_time(30) - 1.0)) < 0.01
 
 
 def test_shot_match_and_direction_continuity():

@@ -35,6 +35,6 @@ def test_multi_factor_reels_do_not_decide_the_length():
 def test_main_holds_the_other_factors_at_control():
     src = Path(main.__file__).read_text()
     assert "experiments.choose(edition, hook_batch=hook_batch)" in src
-    assert 'experiments.CONTROL["length"]' in src and 'experiments.CONTROL["excerpt"]' in src
+    assert 'experiments.CONTROL["excerpt"]' in src and "length" not in experiments.FACTORS
     assert 'experiments.CONTROL["hook_strategy"]' in src and 'hook_line = ""  # control' in src
     assert '"experiment": experiment, "experiment_overrides"' in src

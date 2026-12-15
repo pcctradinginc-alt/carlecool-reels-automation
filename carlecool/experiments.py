@@ -16,10 +16,13 @@ from __future__ import annotations
 import hashlib
 import os
 
-FACTORS = ("length", "excerpt", "text_hook", "hook_strategy")
-CONTROL = {"length": "long", "excerpt": "hook", "text_hook": "none", "hook_strategy": "music"}
+# Audit 16 Dec: length left the test factors — it is a planned 40/40/20 mix of three windows
+# (performance.choose_length); comparisons of the other factors stay within one length
+# window (within_song.CONTROLS holds length_bucket).
+FACTORS = ("excerpt", "text_hook", "hook_strategy")
+CONTROL = {"excerpt": "hook", "text_hook": "none", "hook_strategy": "music"}
 # reel_facts key of each factor (what performance.py compares)
-FACT_KEY = {"length": "length_bucket", "excerpt": "excerpt", "text_hook": "text_hook",
+FACT_KEY = {"excerpt": "excerpt", "text_hook": "text_hook",
             "hook_strategy": "hook_strategy"}
 
 

@@ -173,6 +173,10 @@ def _quality_short(metadata: dict) -> str:
     if q["warnings"]:
         out.append("Hinweis: " + ", ".join(WARNINGS_DE.get(w, w.replace("text in picture: shot", "Schrift im Bild: Einstellung"))
                                            for w in q["warnings"]))
+    sync = metadata.get("motion_sync") or {}
+    if sync.get("points"):  # audit 16 Dec: measured in the finished Reel, not the plan
+        out.append(f"Bewegung auf Beat: {sync['within_one_frame']}/{sync['points']} exakt "
+                   f"(Median {sync['median_abs_ms']} ms)")
     moved = [t for t in metadata.get("text_in_picture") or [] if t.get("action") != "unresolved"]
     if moved:
         out.append(f"Schrift im Bild weggezoomt/verschoben: {len(moved)} Einstellung(en)")

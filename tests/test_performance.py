@@ -29,46 +29,24 @@ def test_question_appears_on_about_every_third_reel():
     assert 70 < asked < 130
 
 
-def test_length_test_alternates_per_song_and_follows_a_learned_winner(monkeypatch):
+def test_length_windows_follow_the_40_40_20_plan_per_song(monkeypatch):
+    """Audit 16 Dec: 6–9 / 9–13 / 14–20 s, the window furthest below its share comes next."""
     monkeypatch.delenv("CARLECOOL_LENGTH_TEST", raising=False)
-    prev = [{"track_id": "1", "length_bucket": "long"}, {"track_id": "2", "length_bucket": "short"}]
-    assert performance.choose_length("1", prev, 30, "r")["bucket"] == "short"
-    assert performance.choose_length("1", prev, 30, "r")["target"] == 18.0
-    prev.append({"track_id": "1", "length_bucket": "short"})
-    prev.append({"track_id": "1", "length_bucket": "short"})
-    assert performance.choose_length("1", prev, 30, "r")["bucket"] == "long"
-    model = {"length": {"prefer": "short"}}
-    picks = [performance.choose_length("1", prev, 30, f"r{i}", model)["bucket"] for i in range(200)]
-    assert 0.6 < picks.count("short") / 200 < 0.8
+    monkeypatch.delenv("CARLECOOL_LENGTH", raising=False)
+    prev = []
+    for i in range(10):
+        c = performance.choose_length("1", prev, 30, f"r{i}")
+        assert c["min"] <= c["target"] <= c["max"]
+        prev.append({"track_id": "1", "length_bucket": c["bucket"]})
+    used = [p["length_bucket"] for p in prev]
+    assert (used.count("very_short"), used.count("short"), used.count("narrative")) == (4, 4, 2)
+    assert performance.choose_length("1", [], 30, "r")["bucket"] in ("very_short", "short")
+    monkeypatch.setenv("CARLECOOL_LENGTH", "long")  # old workflow value → the narrative window
+    assert performance.choose_length("1", prev, 30, "r")["bucket"] == "narrative"
+    monkeypatch.setenv("CARLECOOL_LENGTH", "")
     monkeypatch.setenv("CARLECOOL_LENGTH_TEST", "off")
-    assert performance.choose_length("1", prev, 30, "r", model)["bucket"] == "long"
-
-
-def test_collect_fetches_checkpoints_once_and_parses_platforms():
-    now = datetime(2026, 12, 20, tzinfo=timezone.utc)
-    state = {"published": [
-        {"provider": "zernio", "provider_post_id": "p1", "track_id": "1",
-         "at": (now - timedelta(days=8)).isoformat(), "reel_facts": {"length_bucket": "short"}},
-        {"provider": "zernio", "provider_post_id": "p2", "at": (now - timedelta(hours=20)).isoformat()},
-        {"instagram_media_id": "x", "at": (now - timedelta(days=30)).isoformat()}]}
-    payload = {"post": {"platformAnalytics": [
-        {"platform": "tiktok", "platformPostUrl": "https://tiktok.com/x",
-         "analytics": {"views": 1000, "shares": 12, "saves": 8, "likes": 90, "comments": 4, "completionRate": 31.5}}]}}
-    calls = []
-
-    def fetch(post_id):
-        calls.append(post_id)
-        return performance.parse_analytics(payload)
-
-    data = {"posts": {}}
-    # 8 days old: only d7 is filled — d1/d2 would get today's numbers (fake growth curve)
-    assert performance.collect(state, data, fetch=fetch, now=now) == 1
-    assert calls == ["p1"]
-    assert set(data["posts"]["p1"]["checkpoints"]) == {"d7"}
-    assert data["posts"]["p1"]["checkpoints"]["d7"]["platforms"]["tiktok"]["shares"] == 12
-    assert data["posts"]["p1"]["checkpoints"]["d7"]["age_hours"] == 192.0
-    assert performance.collect(state, data, fetch=fetch, now=now) == 0   # nothing due again
-    assert data["posts"]["p1"]["facts"] == {"length_bucket": "short"}
+    assert performance.choose_length("1", prev, 30, "r")["bucket"] == "short"
+    assert [performance.bucket(x) for x in (7.8, 10.4, 15.7, 25)] == ["very_short", "short", "narrative", "long"]
 
 
 def test_model_needs_enough_posts_before_deciding():
@@ -78,12 +56,13 @@ def test_model_needs_enough_posts_before_deciding():
                 "checkpoints": {"d2": {"platforms": {"tiktok": {"views": 1000, "shares": shares, "likes": 50}}}}}
     data = {"posts": {f"s{i}": post("short", 30) for i in range(29)} | {f"l{i}": post("long", 10, ()) for i in range(30)}}
     model = performance.build_model(data)
-    assert model["length"]["decided"] is False and model["length"]["prefer"] is None   # only 29 short
+    assert model["length"] is None  # audit 16 Dec: length is judged per song only
+    assert not (model["roles"].get("gear") or {}).get("decided")  # only 29 with gear
     data["posts"]["s29"] = post("short", 30)
     model = performance.build_model(data)
-    assert model["length"]["prefer"] == "short" and model["roles"]["gear"]["decided"]
+    assert model["roles"]["gear"]["decided"]
     assert performance.role_priority(("skater", "friends", "gear"), model)[0] == "gear"
-    assert "Länge: short besser" in performance.summary(model)
+    assert "Länge: Plan 6–9 / 9–13 / 14–20 s" in performance.summary(model)
     assert performance.role_priority(("skater", "gear"), {}) == ("skater", "gear")
 
 

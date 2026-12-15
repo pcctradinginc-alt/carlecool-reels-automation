@@ -18,10 +18,10 @@ def test_documented_session_is_preferred_and_respects_exclusions():
 
 def test_motion_alignment_keeps_shot_bounds_and_ignores_distant_peak():
     timeline = [1] * 36
-    timeline[11] = 9  # 2.0 s into the source
+    timeline[11] = 9  # 1.917 s into the source (look.impulse_time(11))
     timeline[29] = 20  # a different part of the source
     shot, accent = align_action(Shot(2, 1.5, 1.2), 8, 8.5, [8.5], timeline, 6)
-    assert shot == Shot(2, 1.5, 1.2)
+    assert shot == Shot(2, 1.417, 1.2)
     assert accent == 8.5
     assert align_action(Shot(2, 1.5, 1.2), 8, 9.2, [], timeline, 6) is None
 
@@ -61,9 +61,9 @@ def test_sport_words_use_beats_and_leave_room_for_last_word():
 
 def test_second_accent_when_hook_would_run_out_of_footage():
     timeline = [1] * 12
-    timeline[2] = 9
-    aligned = align_action(Shot(0, 0, 1.5), 3, 4, [3.5], timeline, 1.5)
-    assert aligned == (Shot(0, 0, 1.5), 3.5)
+    timeline[3] = 9  # impulse at look.impulse_time(3) = 0.583 s
+    aligned = align_action(Shot(0, 0, 1.5), 3, 4, [3.5], timeline, 1.6)
+    assert aligned == (Shot(0, 0.083, 1.5), 3.5)
 
 
 def test_new_sports_footage_is_discoverable_by_focus():

@@ -382,8 +382,51 @@ def strongest_opening(pool: list[int], motion: list[float], dims: list[tuple[int
 TIMELINE_FPS = 6
 
 
+def impulse_time(index: int, fps: float = None) -> float:
+    """Audit 16 Dec: ONE time for a movement impulse, used by every sync method.
+
+    timeline[i] is the change between sampled frames i and i + 1, so the impulse lies
+    between i / fps and (i + 1) / fps: its unbiased estimate is the middle. (align_motion used
+    i / fps and align_action (i + 1) / fps — the same impulse landed 1.000 s vs 1.167 s,
+    four frames apart at 24 fps.) refine_impulse then finds the exact frame."""
+    return (index + 0.5) / (fps or TIMELINE_FPS)
+
+
+def residual_motion(frames):
+    """Subject movement between consecutive grey frames (n, h, w) → (n - 1,).
+
+    Audit 16 Dec: plain frame differences also rise for camera pans, fast zooms and light
+    changes. Each frame is normalised (mean / contrast: light changes cancel), the global
+    shift between the two frames is estimated by phase correlation and compensated (pans and
+    tilts cancel), and only what still differs — the moving subject — is measured."""
+    import numpy as np
+    f = np.asarray(frames, dtype=np.float32)
+    if len(f) < 2:
+        return np.zeros(0, dtype=np.float32)
+    mu = f.mean(axis=(1, 2), keepdims=True)
+    sd = f.std(axis=(1, 2), keepdims=True) + 1e-3
+    f = (f - mu) / sd
+    h, w = f.shape[1:]
+    my, mx = max(1, h // 8), max(1, w // 8)
+    win = np.outer(np.hanning(h), np.hanning(w)).astype(np.float32)
+    spec = np.fft.rfft2(f * win)
+    out = np.empty(len(f) - 1, dtype=np.float32)
+    for i in range(len(f) - 1):
+        cross = spec[i + 1] * np.conj(spec[i])
+        corr = np.fft.irfft2(cross / (np.abs(cross) + 1e-6), s=(h, w))
+        dy, dx = np.unravel_index(int(np.argmax(corr)), corr.shape)
+        dy = dy - h if dy > h // 2 else dy
+        dx = dx - w if dx > w // 2 else dx
+        dy, dx = int(np.clip(dy, -my, my)), int(np.clip(dx, -mx, mx))
+        moved = np.roll(f[i], (dy, dx), axis=(0, 1))
+        a = moved[my:h - my, mx:w - mx]
+        b = f[i + 1][my:h - my, mx:w - mx]
+        out[i] = float(np.abs(b - a).mean())
+    return out * 16.0  # ≈ the grey-level scale of the former plain difference
+
+
 def motion_timeline(path: Path, *, size: tuple[int, int] = (48, 84)):
-    """Grey-level change per frame step at 6 fps over the whole clip (numpy array)."""
+    """Subject movement per frame step at 6 fps over the whole clip (numpy array)."""
     import numpy as np
     w, h = size
     try:
@@ -396,7 +439,38 @@ def motion_timeline(path: Path, *, size: tuple[int, int] = (48, 84)):
     if count < 3:
         return None
     frames = np.frombuffer(p.stdout[:count * w * h], dtype=np.uint8).reshape(count, h, w).astype(np.float32)
-    return np.abs(np.diff(frames, axis=0)).mean(axis=(1, 2))
+    return residual_motion(frames)
+
+
+REFINE_BEFORE, REFINE_AFTER = 0.3, 0.3
+
+
+def refine_impulse(path: Path, around: float, *, size: tuple[int, int] = (96, 168),
+                   lo: float | None = None, hi: float | None = None) -> float | None:
+    """The impulse near `around` (seconds) at the clip's FULL frame rate (audit 16 Dec:
+    6 fps alone is a 167 ms grid). lo / hi keep the search inside one shot (a cut is not a
+    movement). None when the window cannot be decoded."""
+    import numpy as np
+    w, h = size
+    start = max(0.0, around - REFINE_BEFORE, lo if lo is not None else 0.0)
+    try:
+        fps = probe_fps(path) or 25.0
+        p = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", str(path),
+                            "-t", f"{REFINE_BEFORE + REFINE_AFTER:.3f}", "-vf", f"scale={w}:{h},format=gray",
+                            "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+    count = len(p.stdout) // (w * h)
+    if count < 3:
+        return None
+    frames = np.frombuffer(p.stdout[:count * w * h], dtype=np.uint8).reshape(count, h, w)
+    motion = residual_motion(frames)
+    times = np.array([start + impulse_time(i, fps) for i in range(len(motion))])
+    keep = times <= (hi if hi is not None else times[-1] + 1)
+    if not keep.any():
+        return None
+    best = int(np.argmax(np.where(keep, motion, -1.0)))
+    return round(float(times[best]), 4)
 
 
 def most_active(shots, timelines: dict, source_durations: list[float], locked: set[int]):
@@ -454,7 +528,7 @@ def align_motion(shots, kicks: list[float], timelines: dict, source_durations: l
         peak_idx = int(np.argmax(tl))
         if tl[peak_idx] < gain * float(np.median(tl) + 1e-6):
             continue
-        peak_t = peak_idx / TIMELINE_FPS
+        peak_t = impulse_time(peak_idx)
         offset = min(max(0.0, peak_t - rel), room)
         if abs((offset + rel) - peak_t) < 0.2:
             out[i] = Shot(sh.source_index, round(offset, 3), sh.duration)

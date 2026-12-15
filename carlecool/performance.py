@@ -42,7 +42,13 @@ PART_CAP = 3.0  # a score part counts at most 3x the platform median
 WEIGHTS = {"reach": 0.30, "watch": 0.25, "completion": 0.20, "share": 0.20, "like": 0.05}
 MIN_POSTS = 30          # per variant before anything is adjusted
 MIN_LIFT = 0.15        # +15 % median score difference
-SHORT_TARGET = 18.0   # owner 23 Nov: never shorter than 15 s
+# Audit 16 Dec: the Reels were too long (15–30 s) and the length test could not work (at
+# 92 BPM "18 s" and "30 s" both became 20.87 s). Three length windows, whole bars inside
+# each window, planned as 40 / 40 / 20 % of the production (per song, the most
+# under-represented window comes next):
+LENGTHS = {"very_short": (6.0, 9.0, 0.4), "short": (9.0, 13.0, 0.4), "narrative": (14.0, 20.0, 0.2)}
+LENGTH_ALIASES = {"long": "narrative", "xs": "very_short"}
+SHORT_TARGET = 11.0  # middle of the "short" window (retry after thin material)
 METRICS = ("views", "impressions", "reach", "likes", "comments", "shares", "saves", "reposts",
            "igReelsAvgWatchTime", "completionRate", "replays", "videoDurationSeconds", "engagementRate")
 
@@ -354,11 +360,9 @@ def _model_for(rows: list[dict]) -> dict:
     # Audit, 13 Dec: test factors are judged only on Reels that tested exactly that factor
     # (experiments.py); Reels that changed several factors at once no longer count here.
     from .experiments import rows_for
-    length = _compare(rows_for(rows, "length"),
-                      lambda f: None if "length_bucket" not in f else f["length_bucket"] == "short")
-    if length:
-        model["length"] = dict(length, prefer=("short" if length.get("lift", 0) > 0 else "long")
-                               if length.get("decided") else None)
+    # Audit 16 Dec: length is a planned 40/40/20 mix, no longer a test factor. Pooled over all
+    # Reels it would be confounded with song, footage and the tested factor, so it is judged
+    # only per song (within_song report, length_bucket per song and platform).
     for role in ("gear", "friends", "flag", "car", "americana", "skater", "woman", "friends2"):
         cmp_ = _compare(rows, lambda f, r=role: None if "roles" not in f else r in f["roles"])
         if cmp_:
@@ -414,7 +418,23 @@ def load_model(path: Path = MODEL_PATH) -> dict:
 # ---------------------------------------------------------------- applying (main.py)
 
 def bucket(length: float) -> str:
-    return "short" if float(length) <= 20 else "long"
+    length = float(length)
+    if length <= 9.25:
+        return "very_short"
+    if length <= 13.5:
+        return "short"
+    return "narrative" if length <= 20.5 else "long"
+
+
+def length_name(value: str) -> str | None:
+    v = (value or "").strip().lower()
+    v = LENGTH_ALIASES.get(v, v)
+    return v if v in LENGTHS else None
+
+
+def _length_choice(name: str, reason: str) -> dict:
+    lo, hi, _ = LENGTHS[name]
+    return {"bucket": name, "target": round((lo + hi) / 2, 2), "min": lo, "max": hi, "reason": reason}
 
 
 def _share(key: str) -> float:
@@ -423,30 +443,21 @@ def _share(key: str) -> float:
 
 def choose_length(track_id: str, previews: list[dict], long_target: float, run_key: str,
                   model: dict | None = None) -> dict:
-    """Length test: each song gets both lengths in turn; once the data shows a winner,
-    the winner is used ~70 % of the time (the other stays in to notice changes)."""
-    forced = os.getenv("CARLECOOL_LENGTH", "").strip().lower()
-    if forced in ("short", "long"):  # manual test run (workflow input `length`)
-        return {"bucket": forced, "target": SHORT_TARGET if forced == "short" else float(long_target),
-                "reason": "manual"}
+    """Length window of this Reel: 6–9 s / 9–13 s / 14–20 s planned 40 / 40 / 20 %. Per song,
+    the window furthest below its share comes next (ties: by run key); a learned preference
+    (report-only today) would take 70 %. CARLECOOL_LENGTH forces one (manual runs)."""
+    forced = length_name(os.getenv("CARLECOOL_LENGTH", ""))
+    if forced:
+        return _length_choice(forced, "manual")
     if os.getenv("CARLECOOL_LENGTH_TEST", "on").strip().lower() in ("off", "false", "0", "no"):
-        return {"bucket": "long", "target": float(long_target), "reason": "length test off"}
-    model = model or {}
-    prefer = ((model.get("length") or {}).get("prefer"))
-    if prefer in ("short", "long"):
-        chosen = prefer if _share(f"{run_key}|length") < 0.7 else ("long" if prefer == "short" else "short")
-        reason = f"learned: {prefer} performs better (70/30)"
-    else:
-        used = [p.get("length_bucket") for p in previews
-                if str(p.get("track_id")) == str(track_id) and p.get("length_bucket")]
-        shorts, longs = used.count("short"), used.count("long")
-        if shorts != longs:
-            chosen = "short" if shorts < longs else "long"
-        else:
-            chosen = "short" if _share(f"{run_key}|length") < 0.5 else "long"
-        reason = f"A/B test (this song so far: {shorts}× short, {longs}× long)"
-    return {"bucket": chosen, "target": SHORT_TARGET if chosen == "short" else float(long_target),
-            "reason": reason}
+        return _length_choice("short", "length plan off")
+    used = [p.get("length_bucket") for p in previews
+            if str(p.get("track_id")) == str(track_id) and p.get("length_bucket") in LENGTHS]
+    n = len(used) + 1
+    deficit = {k: share * n - used.count(k) for k, (_, _, share) in LENGTHS.items()}
+    order = sorted(LENGTHS, key=lambda k: (-round(deficit[k], 6), _share(f"{run_key}|{k}")))
+    counts = ", ".join(f"{used.count(k)}× {k}" for k in LENGTHS)
+    return _length_choice(order[0], f"plan 40/40/20 (this song so far: {counts})")
 
 
 def choose_excerpt(track_id: str, previews: list[dict], run_key: str, avoid: str | None = None) -> dict:
@@ -501,11 +512,7 @@ def summary(model: dict | None) -> str:
         return "Performance: noch keine Plattform-Zahlen"
     platform = model.get("platform")
     parts = [f"Performance aus {n} Post-Messungen" + (f" ({platform})" if platform else "")]
-    length = model.get("length") or {}
-    if length.get("prefer"):
-        parts.append(f"Länge: {length['prefer']} besser ({length.get('lift', 0):+.0%})")
-    else:
-        parts.append(f"Länge: Test läuft ({length.get('n_yes', 0)} kurz / {length.get('n_no', 0)} lang)")
+    parts.append("Länge: Plan 6–9 / 9–13 / 14–20 s (40/40/20), Vergleich je Song")
     good = [r for r, i in (model.get("roles") or {}).items() if i.get("decided") and i.get("lift", 0) > 0]
     if good:
         parts.append("stärker mit: " + ", ".join(good))
