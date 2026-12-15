@@ -9134,7 +9134,11 @@
     "at": "2026-12-15T13:57:44.302495+00:00",
     "issue_number": 396,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b21475cc5b3bcb9801a7885",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
