@@ -5664,6 +5664,42 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-15T00:32:07+00:00",
+      "kind": "daily",
+      "run_id": 49419450035,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pxb-339105",
+        "pxb-174228",
+        "pxb-10783",
+        "pxb-104208",
+        "pxb-14110",
+        "pxb-339103",
+        "pxb-212642",
+        "pxb-226070",
+        "OZfZXy4k4x"
+      ],
+      "sha256": "b5c2ba8ce49a65b660e637a5f9f31e49014cc613c6f21c0e331b40ff663134ff",
+      "trigger": "workflow_dispatch",
+      "style": "sport",
+      "theme": "soccer",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "long",
+      "director": "sport",
+      "bildwelt": "impact",
+      "dominant_colour": "Chalk",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
