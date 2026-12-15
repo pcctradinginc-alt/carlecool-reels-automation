@@ -2385,6 +2385,94 @@
    "run": "49437935196",
    "theme": "archive",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-15T01:42:11+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 3,
+     "content_excluded": 73,
+     "missing_cache": 61,
+     "raw_hits": 2,
+     "scene_failed": 2,
+     "searches": 8,
+     "used": 2
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "missing_cache": 6,
+     "raw_hits": 2,
+     "searches": 3,
+     "used": 1
+    },
+    "nara": {
+     "missing_cache": 4
+    },
+    "peertube": {
+     "missing_cache": 1
+    },
+    "pixabay": {
+     "cap_reached": 10,
+     "content_excluded": 49,
+     "missing_cache": 87,
+     "raw_hits": 550,
+     "scene_failed": 2,
+     "searches": 11,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 11,
+     "missing_cache": 2,
+     "raw_hits": 74,
+     "searches": 1
+    },
+    "wikimedia": {
+     "missing_cache": 2,
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1202,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 24,
+     "eligible": 4,
+     "reserve_locked": 3,
+     "selected": 7,
+     "with_file": 3
+    },
+    "library_rendered": 1,
+    "on_theme": 24,
+    "on_theme_left_out": {
+     "QiVJV8154c": "scene check",
+     "UhS3ZlR42g": "look-alike cut",
+     "axd6AAxOLk": "scene check",
+     "pxb-204326": "scene check",
+     "pxb-7270": "scene check"
+    },
+    "reachable": 21,
+    "rendered": 4,
+    "screen_time": {
+     "BJogaVgeBu": 3.83,
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141": 4.0,
+     "o90hgeTTt3": 5.84,
+     "pxb-384613": 1.92
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "run": "49433808895",
+   "theme": "road_trip_friends",
+   "used_ids": [
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141",
+    "o90hgeTTt3",
+    "pxb-384613",
+    "BJogaVgeBu"
+   ]
   }
  ]
 }
