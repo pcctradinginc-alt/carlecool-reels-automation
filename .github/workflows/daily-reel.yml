@@ -77,7 +77,7 @@ on:
         required: false
         default: ''
       hook:
-        description: 'Hook test (owner, 1 Dec): motion | emotion | music | unusual; empty = balanced rotation'
+        description: 'Hook test (owner, 1 Dec): motion | emotion | music | unusual; or a story format: unfinished_action | impossible_loop | perfect_sync; empty = rotation'
         type: string
         required: false
         default: ''

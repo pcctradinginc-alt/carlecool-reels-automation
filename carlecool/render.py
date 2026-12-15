@@ -304,6 +304,113 @@ def _text_free(crop, source, text_range, src_w: int, src_h: int, out_h: int, ind
     return reframe.avoid_text(crop, fix, src_w, src_h)
 
 
+def _accent_strengths(features) -> dict[float, float]:
+    """Musical accents with a strength: beat energy, +0.2 on a downbeat, +0.3 on a section change."""
+    beats = [float(b) for b in (getattr(features, "beats", ()) or ())]
+    energy = [float(e) for e in (getattr(features, "beat_energy", ()) or ())]
+    downs = {round(float(d), 3) for d in (getattr(features, "downbeats", ()) or ())}
+    events = [float(e) for e in (getattr(features, "structure_events", ()) or ())]
+    kicks = [float(k) for k in (getattr(features, "kicks", ()) or ())]
+    out: dict[float, float] = {}
+    for t in sorted(set(beats) | set(kicks)):
+        near = min(range(len(beats)), key=lambda i: abs(beats[i] - t)) if beats else None
+        e = energy[near] if near is not None and near < len(energy) else 0.5
+        bonus = 0.2 if round(t, 3) in downs else 0.0
+        if any(abs(t - ev) <= 0.12 for ev in events):
+            bonus += 0.3
+        out[round(t, 4)] = round(e + bonus, 4)
+    return out
+
+
+def _apply_format(name, storyboard, payoff_info, features, videos, source_durations, timelines, locked,
+                  sync_points):
+    """Audit 16 Dec: realise the Reel's story format on the storyboard (formats.py). Returns
+    (storyboard, info, sync_points); info["applied"] False = the material did not allow it."""
+    from . import formats, look as look_mod
+    info = {"format": name, "applied": False}
+    if name == "unfinished_action":
+        clip = payoff_info.get("clip")
+        if clip is None:
+            info["why_not"] = "no action payoff in this material"
+            print(f"Format {name}: not possible ({info['why_not']})")
+            return storyboard, info, sync_points
+        slot = payoff_info["slot"]
+        shot = storyboard[slot]
+        start = sum(sh.duration for sh in storyboard[:slot])
+        if payoff_info.get("motion_accent_s") is not None:
+            impulse = shot.source_offset + (float(payoff_info["motion_accent_s"]) - start)
+        else:
+            tl = timelines.get(clip)
+            if tl is None:
+                tl = look_mod.motion_timeline(videos[clip])
+            if tl is None or len(tl) < 4:
+                info["why_not"] = "action clip not measurable"
+                return storyboard, info, sync_points
+            import numpy as np
+            lo = int(max(0, shot.source_offset - 0.5) * look_mod.TIMELINE_FPS)
+            hi = int((shot.source_offset + shot.duration + 0.5) * look_mod.TIMELINE_FPS)
+            window = np.asarray(tl[lo:hi]) if hi > lo else np.asarray(tl)
+            impulse = look_mod.impulse_time(lo + int(np.argmax(window)))
+            impulse = look_mod.refine_impulse(videos[clip], impulse) or impulse
+        planned = formats.unfinished_action(storyboard, source_durations, clip, impulse,
+                                            _accent_strengths(features),
+                                            locked=set(locked) - {slot, 0})
+        if planned is None:
+            info["why_not"] = "no strong late accent / not enough footage around the action"
+            print(f"Format {name}: not possible ({info['why_not']})")
+            return storyboard, info, sync_points
+        storyboard, detail = planned
+        info.update(detail, applied=True)
+        payoff_info.update(slot=detail["resolution_slot"], motion_accent_s=detail["accent_s"])
+        sync_points = [p for p in sync_points if not (
+            sum(sh.duration for sh in storyboard[:detail["resolution_slot"]]) <= p
+            < sum(sh.duration for sh in storyboard[:detail["resolution_slot"] + 1]))] + [detail["accent_s"]]
+        print(f"Format Unfinished Action: opens on the action {formats.TEASE_GAP:.2f} s before it "
+              f"resolves; resolution in shot {detail['resolution_slot'] + 1} on the accent at {detail['accent_s']:.2f} s")
+    elif name == "impossible_loop":
+        for sh in storyboard:
+            if sh.source_index not in timelines:
+                timelines[sh.source_index] = look_mod.motion_timeline(videos[sh.source_index])
+        planned = formats.loop_opener(storyboard, source_durations, timelines,
+                                      locked=set(locked) | ({payoff_info["slot"]} if payoff_info.get("slot") is not None
+                                                            else set()))
+        if planned is None:
+            info["why_not"] = "no clip long and steady enough for both loop halves"
+            print(f"Format {name}: not possible ({info['why_not']})")
+            return storyboard, info, sync_points
+        storyboard, clip = planned
+        info.update(applied=True, clip=clip)
+        print(f"Format Impossible Loop: steady clip {clip} opens and closes the Reel")
+    elif name == "perfect_sync":
+        info.update(applied=bool(sync_points), sync_points=len(sync_points))
+        print(f"Format Perfect Sync: {len(sync_points)} movement impulses placed on the music")
+    return storyboard, info, sync_points
+
+
+def measure_loop_seam(path: Path) -> float | None:
+    """Movement across the loop seam of the finished Reel (formats.seam_ratio)."""
+    import numpy as np
+    from . import formats
+    w, h, k = 96, 168, 4
+    try:
+        tail = subprocess.run(["ffmpeg", "-v", "error", "-sseof", f"-{(k + 1) / FPS:.4f}", "-i", str(path),
+                               "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                              capture_output=True, timeout=60).stdout
+        head = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-frames:v", str(k),
+                               "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                              capture_output=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    size = w * h
+    t_frames = [np.frombuffer(tail[i * size:(i + 1) * size], dtype=np.uint8).reshape(h, w)
+                for i in range(len(tail) // size)][-k:]
+    h_frames = [np.frombuffer(head[i * size:(i + 1) * size], dtype=np.uint8).reshape(h, w)
+                for i in range(len(head) // size)][:k]
+    if len(t_frames) < k or len(h_frames) < k:
+        return None
+    return formats.seam_ratio(t_frames + h_frames)
+
+
 def _refine_sync(shots, before, kicks, videos, durations, *, starts=None, indices=None):
     """Audit 16 Dec: an impulse placed on a kick from the 6 fps grid is moved to its exact frame
     (look.refine_impulse, full frame rate). Returns (shots, output times of the sync points).
@@ -395,7 +502,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 exclude_sources: set[int] | frozenset[int] = frozenset(),
                 variant_rank: int = 0, cut_density: float = 1.0, grain_extra: int = 0,
                 emotion: list[float | None] | None = None, story: dict | None = None,
-                hook_base: list[dict] | None = None, hook_base_payoff: dict | None = None) -> dict:
+                hook_base: list[dict] | None = None, hook_base_payoff: dict | None = None,
+                story_format: str | None = None) -> dict:
     if not videos:
         raise ValueError("No licensed videos available")
     # Exclusions apply to both the regular cut and reserved signature shots.
@@ -698,6 +806,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     v2_sync = bool((look or {}).get("cut_rules"))
     motion_on_beat = None
     sync_points: list[float] = []  # output times where a movement impulse was put on the music
+    timelines: dict = {}
     if dna and (os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic" or v2_sync):
         # Owner, 28 Nov: movement impulses in the picture land on the kicks.
         # P1 13 Dec: for every V2 director too, on the director's own grid (Dexter kick +
@@ -720,9 +829,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             storyboard = look_mod.most_active(storyboard, timelines, source_durations, locked_now)
         before_align = list(storyboard)
         # keep 0.6 s of source after the shot for the next shot's dissolve tail / slow motion
+        from . import formats as formats_mod
         storyboard = look_mod.align_motion(storyboard, kicks, timelines,
                                            [max(0.0, d - 0.6) for d in source_durations] if v2_sync else source_durations,
-                                           locked_now)
+                                           locked_now,
+                                           gain=formats_mod.SYNC_GAIN if story_format == "perfect_sync" else 1.5)
         motion_on_beat = sum(1 for a, b in zip(before_align, storyboard) if a.source_offset != b.source_offset)
         print(f"Motion peaks on the beat grid: {motion_on_beat} of {len(storyboard)} shots moved")
         storyboard, sync_points = _refine_sync(storyboard, before_align, kicks, videos, source_durations)
@@ -783,6 +894,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         from . import coherence
         final_coherence = coherence.reel_coherence(storyboard, dna)
         material_coherence = coherence.pool_coherence(dna, {s.source_index for s in storyboard})
+    format_info = {"format": story_format, "applied": False} if story_format else None
+    if story_format and not hook_base:
+        storyboard, format_info, sync_points = _apply_format(
+            story_format, storyboard, payoff_info, features, videos, source_durations, timelines,
+            {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}, sync_points)
     ending_clip = None
     if (story or {}).get("ending_fit"):
         from .direction import choose_ending
@@ -790,7 +906,15 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if payoff_info.get("slot") is not None:
             locked_end.add(payoff_info["slot"])
         storyboard, ending_clip = choose_ending(storyboard, story["ending_fit"], source_durations, locked_end)
+    before_seal = list(storyboard)
     storyboard, loop_sealed = look_mod.seal_loop(storyboard, source_durations)
+    if (format_info or {}).get("format") == "unfinished_action" and format_info.get("applied"):
+        from . import formats as formats_mod
+        if not formats_mod.tease_intact(storyboard, format_info):
+            # the loop seam would have moved the opening past the action: the open question
+            # matters more than the seamless seam
+            storyboard, loop_sealed = before_seal, False
+            print("Format: loop seam left open so the opening keeps the action unresolved")
     from .grading import cover_luts
     from .grading import reference_stats
     luts = cover_luts(cover, videos, work, reference=reference_stats(ref_world))
@@ -1197,7 +1321,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     if sync_check:
         print(f"Motion sync measured in the Reel: {sync_check['within_one_frame']}/{sync_check['points']} "
               f"impulses within one frame of the beat (median {sync_check['median_abs_ms']} ms)")
+    loop_seam = measure_loop_seam(output)
+    if format_info is not None:
+        print(f"Story format: {format_info['format']} ({'applied' if format_info.get('applied') else 'fallback'})"
+              + (f"; loop seam {loop_seam}" if loop_seam is not None else ""))
     return {"duration": probe_duration(output), "scenes": len(files), "motion_sync": sync_check,
+            "story_format": format_info, "loop_seam": loop_seam,
             # which downloaded clips really appear in the Reel (26 Nov: licence log, memory)
             "used_sources": sorted({shot.source_index for shot in storyboard}),
             "resolution": f"{width}x{height}", "fps": FPS, "pace": pace, "analog": analog,

@@ -392,7 +392,7 @@ def impulse_time(index: int, fps: float = None) -> float:
     return (index + 0.5) / (fps or TIMELINE_FPS)
 
 
-def residual_motion(frames):
+def residual_motion(frames, *, normalise: bool = True):
     """Subject movement between consecutive grey frames (n, h, w) → (n - 1,).
 
     Audit 16 Dec: plain frame differences also rise for camera pans, fast zooms and light
@@ -403,9 +403,10 @@ def residual_motion(frames):
     f = np.asarray(frames, dtype=np.float32)
     if len(f) < 2:
         return np.zeros(0, dtype=np.float32)
-    mu = f.mean(axis=(1, 2), keepdims=True)
-    sd = f.std(axis=(1, 2), keepdims=True) + 1e-3
-    f = (f - mu) / sd
+    if normalise:
+        mu = f.mean(axis=(1, 2), keepdims=True)
+        sd = f.std(axis=(1, 2), keepdims=True) + 1e-3
+        f = (f - mu) / sd
     h, w = f.shape[1:]
     my, mx = max(1, h // 8), max(1, w // 8)
     win = np.outer(np.hanning(h), np.hanning(w)).astype(np.float32)
@@ -422,7 +423,7 @@ def residual_motion(frames):
         a = moved[my:h - my, mx:w - mx]
         b = f[i + 1][my:h - my, mx:w - mx]
         out[i] = float(np.abs(b - a).mean())
-    return out * 16.0  # ≈ the grey-level scale of the former plain difference
+    return out * 16.0 if normalise else out  # ≈ the grey-level scale of the former plain difference
 
 
 def motion_timeline(path: Path, *, size: tuple[int, int] = (48, 84)):

@@ -1881,6 +1881,17 @@ def _render(run: "ReelRun") -> None:
                       if direction_plan else {})
     direction_grade = list(direction_plan.get("grade") or []) if direction_plan else []
 
+    # Audit 16 Dec: the story format (formats.py) — the reason to watch to the end
+    from . import formats as formats_mod
+    forced_format = next((v for v in (os.getenv("CARLECOOL_FORMAT", ""), os.getenv("CARLECOOL_HOOK", ""))
+                          if v.strip().lower() in formats_mod.FORMATS), "")
+    if forced_format:
+        os.environ["CARLECOOL_FORMAT"] = forced_format.strip().lower()
+    format_choice = None if classic_pipeline() else formats_mod.choose(
+        edition, sport=bool((story_cfg or {}).get("sport_scores")))
+    if format_choice:
+        print(f"Story format: {format_choice['format']} ({format_choice['reason']})")
+
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         return render_reel(audio, paths, features, target or out, reel_length,
                            pace=over.pop("pace", None) or style_pkg.pace_for(profile["pace"], style_name),
@@ -1901,7 +1912,8 @@ def _render(run: "ReelRun") -> None:
                            opening_pool=opening_pool, opening_fit=opening_fit,
                            hook_text=over.pop("hook_text", hook_line),
                            ref_world=ref_world, hook_strategy=over.pop("hook_strategy", None) or hook_strategy,
-                           dna=shot_dna, variant_rank=rank, emotion=emotion, story=story_cfg, **over,
+                           dna=shot_dna, variant_rank=rank, emotion=emotion, story=story_cfg,
+                           story_format=over.pop("story_format", (format_choice or {}).get("format")), **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
                            exclude_sources=left_out,
                            soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay")})
@@ -2018,6 +2030,8 @@ def _write_metadata(run: "ReelRun") -> None:
         "excerpt": excerpt_choice["excerpt"], "excerpt_start": round(float(features.excerpt_start), 2),
         # audit 16 Dec: the five musical properties of the part, kept per Reel for learning
         "song_part": dict(getattr(features, "part_scores", ()) or ()),
+        "format": (details.get("story_format") or {}).get("format"),
+        "format_applied": bool((details.get("story_format") or {}).get("applied")),
         "trend_mode": trend_decision.get("mode"), "trend_bucket": trend_decision.get("bucket"),
         "trend_id": (trend_decision.get("chosen") or {}).get("id") if trend_decision.get("mode") == "active" else None,
         "trend_idea": (next((c for c in trend_decision.get("considered") or [] if not c["veto"]), None) or {}).get("id"),

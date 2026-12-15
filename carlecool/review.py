@@ -197,13 +197,36 @@ def facts_rows(metadata: dict) -> list[tuple[str, str]]:
     trend = (metadata.get("reel_facts") or {}).get("trend_id")
     v2_rows = director_rows(metadata)
     if v2_rows:
-        return [("THEMA", theme_name or "–")] + v2_rows + [("BILDER", sources),
+        return [("THEMA", theme_name or "–")] + v2_rows + format_row(metadata) + [("BILDER", sources),
                                                            ("QUALITÄT", _quality_short(metadata))] + _health_row()
     return [("STIL", style_name), ("THEMA", theme_name or "–"),
             ("VIDEO", f"{round(float(metadata.get('duration', 15) or 15))} s · 9:16"),
             ("IM BILD", ", ".join(seen) or "–"), ("BILDER", sources), ("SCHNITT", pace),
             ("TREND", str(trend).replace("-", " ").title() if trend else "–"),
             ("QUALITÄT", _quality_short(metadata))] + _health_row()
+
+
+def format_row(metadata: dict) -> list[tuple[str, str]]:
+    """Audit 16 Dec: the story format and whether the material allowed it."""
+    from .formats import LABELS
+    info = metadata.get("story_format") or {}
+    name = info.get("format")
+    if not name:
+        return []
+    text = LABELS.get(name, name)
+    if not info.get("applied"):
+        text += f" – nicht umsetzbar ({info.get('why_not') or 'Material'})"
+    elif name == "unfinished_action":
+        text += (f" – Einstieg in der Aktion, Auflösung in Einstellung {info['resolution_slot'] + 1} "
+                 f"bei {info['accent_s']:.1f} s")
+    elif name == "impossible_loop":
+        seam = metadata.get("loop_seam")
+        text += " – Ende fließt in den Anfang" + (f" (Naht {seam}×)" if seam is not None else "")
+    elif name == "perfect_sync":
+        sync = metadata.get("motion_sync") or {}
+        text += f" – {info.get('sync_points', 0)} Bewegungen auf dem Beat" + (
+            f", {sync['within_one_frame']}/{sync['points']} exakt" if sync.get("points") else "")
+    return [("FORMAT", text)]
 
 
 def _health_row() -> list[tuple[str, str]]:
