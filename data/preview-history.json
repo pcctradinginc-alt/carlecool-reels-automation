@@ -5801,6 +5801,40 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-15T10:36:55+00:00",
+      "kind": "daily",
+      "run_id": 49517561942,
+      "track_id": "2437525053",
+      "video_ids": [
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196830",
+        "wm-cc1e7442a04c",
+        "GkAzOWXj9j",
+        "QuqR0i6QYr",
+        "pulKMH0KHL"
+      ],
+      "sha256": "03f2a655d359be9e78d38be92914a4d9affc6adb6fd82271ce936e466b37aa33",
+      "trigger": "schedule",
+      "style": "woodkid",
+      "theme": "tennis",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "silence, then the serve",
+      "excerpt": "start",
+      "length_bucket": "long",
+      "director": "woodkid",
+      "bildwelt": "royal_color",
+      "dominant_colour": "Antique Gold",
+      "director_version": "2.0.0",
+      "slot": "2026-12-15-2",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
