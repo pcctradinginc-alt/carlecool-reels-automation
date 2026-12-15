@@ -31966,6 +31966,113 @@
      "quality": 0.465
     }
    ]
+  },
+  {
+   "at": "2026-12-15T10:36:57+00:00",
+   "run_id": 49517561942,
+   "song": "carl e cool - sleepwell",
+   "sha256": "03f2a655d359be9e78d38be92914a4d9affc6adb6fd82271ce936e466b37aa33",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · NYC Mayor's Office / Wikimedia Commons (CC BY 4.0) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark"
+   ],
+   "clips": [
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196830",
+     "provider": "europeana",
+     "title": "TENNIS NEDERLAND - JAPAN",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1196830?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-15",
+     "motif": "tennis",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4847
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196928",
+     "provider": "europeana",
+     "title": "HOGESCHOOL TENNIS",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1196928?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-15",
+     "motif": "tennis",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3828
+    },
+    {
+     "id": "wm-cc1e7442a04c",
+     "provider": "wikimedia",
+     "title": "2026-09-30 A Night at the Crotona Park Public Tennis Courts.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:2026-09-30_A_Night_at_the_Crotona_Park_Public_Tennis_Courts.webm",
+     "creator": "NYC Mayor's Office / Wikimedia Commons (CC BY 4.0)",
+     "licence": "CC BY 4.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0",
+     "used_at": "2026-12-15",
+     "motif": "tennis",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3522
+    },
+    {
+     "id": "GkAzOWXj9j",
+     "provider": "coverr",
+     "title": "Friends arriving at a tennis court",
+     "page": "https://coverr.co/videos/friends-arriving-at-a-tennis-court-gkazowxj9j",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-15",
+     "motif": "tennis",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4524
+    },
+    {
+     "id": "QuqR0i6QYr",
+     "provider": "coverr",
+     "title": "American flag in a town",
+     "page": "https://coverr.co/videos/american-flag-in-a-town",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-15",
+     "motif": "american flag",
+     "signature": true,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3513
+    },
+    {
+     "id": "pulKMH0KHL",
+     "provider": "coverr",
+     "title": "Parked Land Rover on a beach",
+     "page": "https://coverr.co/videos/parked-land-rover-on-a-beach-pulkmh0khl",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-15",
+     "motif": "land rover",
+     "signature": true,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5594
+    }
+   ]
   }
  ]
 }
