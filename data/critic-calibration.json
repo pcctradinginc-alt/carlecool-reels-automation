@@ -1,82 +1,89 @@
 {
- "n_good": 69,
- "n_bad": 33,
+ "n_good": 74,
+ "n_bad": 37,
  "min_verdicts": 20,
  "status": "not predictive",
- "median_good": 0.88,
- "median_bad": 0.887,
+ "median_good": 0.769,
+ "median_bad": 0.886,
  "plan_parts": {
   "coherence": {
-   "status": "insufficient",
-   "n": 18,
+   "status": "neutral",
+   "gap": -0.02,
+   "n": 27,
    "multiplier": 1.0
   },
   "quality": {
-   "status": "insufficient",
-   "n": 18,
+   "status": "neutral",
+   "gap": 0.002,
+   "n": 27,
    "multiplier": 1.0
   },
   "opening": {
-   "status": "insufficient",
-   "n": 18,
+   "status": "neutral",
+   "gap": 0.001,
+   "n": 27,
    "multiplier": 1.0
   },
   "variety": {
-   "status": "insufficient",
-   "n": 18,
-   "multiplier": 1.0
+   "status": "inverted",
+   "gap": -0.291,
+   "n": 27,
+   "multiplier": 0.5
   },
   "distinct": {
-   "status": "insufficient",
-   "n": 18,
-   "multiplier": 1.0
+   "status": "predictive",
+   "gap": 0.133,
+   "n": 27,
+   "multiplier": 1.5
   },
   "fresh": {
-   "status": "insufficient",
-   "n": 18,
+   "status": "neutral",
+   "gap": 0.0,
+   "n": 27,
    "multiplier": 1.0
   },
   "moment": {
-   "status": "insufficient",
-   "n": 18,
-   "multiplier": 1.0
+   "status": "predictive",
+   "gap": 0.24,
+   "n": 27,
+   "multiplier": 1.5
   }
  },
  "plan_parts_by_world": {
   "lana": {
    "coherence": {
     "status": "insufficient",
-    "n": 15,
+    "n": 19,
     "multiplier": 1.0
    },
    "quality": {
     "status": "insufficient",
-    "n": 15,
+    "n": 19,
     "multiplier": 1.0
    },
    "opening": {
     "status": "insufficient",
-    "n": 15,
+    "n": 19,
     "multiplier": 1.0
    },
    "variety": {
     "status": "insufficient",
-    "n": 15,
+    "n": 19,
     "multiplier": 1.0
    },
    "distinct": {
     "status": "insufficient",
-    "n": 15,
+    "n": 19,
     "multiplier": 1.0
    },
    "fresh": {
     "status": "insufficient",
-    "n": 15,
+    "n": 19,
     "multiplier": 1.0
    },
    "moment": {
     "status": "insufficient",
-    "n": 15,
+    "n": 19,
     "multiplier": 1.0
    }
   },
