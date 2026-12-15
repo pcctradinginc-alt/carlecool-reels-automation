@@ -11,6 +11,53 @@ def ffmpeg(*args):
     subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *args], check=True)
 
 
+# Independent audit 15 Dec: the old "moving" disc (drawbox with a t expression) stood still with
+# some FFmpeg builds. The moving body is now drawn frame by frame with numpy, it JUMPS at known
+# times (a clear movement impulse), and its movement is measured again before the test runs.
+BODY_FPS, BODY_SECONDS, BODY_W, BODY_H = 24, 8, 270, 480
+BODY_JUMPS = (1.0, 2.5, 4.0, 5.5, 7.0)   # seconds: the body moves to a new place within one frame
+
+
+def body_x(i: int) -> int:
+    k = sum(1 for t in BODY_JUMPS if i >= round(t * BODY_FPS))
+    return 30 + (k % 2) * 140                # left ↔ right
+
+
+def write_moving_body(path):
+    import numpy as np
+    rng = np.random.RandomState(7)
+    bg = (rng.rand(BODY_H // 16 + 1, BODY_W // 16 + 1, 3) * 120 + 30).repeat(16, 0).repeat(16, 1)
+    bg = bg[:BODY_H, :BODY_W].astype(np.uint8)
+    frames = []
+    for i in range(BODY_FPS * BODY_SECONDS):
+        f = bg.copy()
+        x = body_x(i)
+        f[200:280, x:x + 80] = (224, 50, 43)
+        frames.append(f.tobytes())
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
+                    '-s', f'{BODY_W}x{BODY_H}', '-r', str(BODY_FPS), '-i', '-', '-pix_fmt', 'yuv420p',
+                    '-c:v', 'libx264', '-crf', '12', str(path)], input=b''.join(frames), check=True)
+
+
+def verify_moving_body(path):
+    """Decode the clip and check that the red body really is where it should be, frame by frame."""
+    import numpy as np
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                         capture_output=True, check=True).stdout
+    n = len(raw) // (BODY_W * BODY_H * 3)
+    frames = np.frombuffer(raw[:n * BODY_W * BODY_H * 3], np.uint8).reshape(n, BODY_H, BODY_W, 3).astype(int)
+    assert n == BODY_FPS * BODY_SECONDS, n
+    xs = []
+    for f in frames:
+        red = (f[..., 0] > 180) & (f[..., 1] < 100) & (f[..., 2] < 100)
+        cols = np.where(red.any(axis=0))[0]
+        xs.append(int(cols.min()) if len(cols) else -1)
+    moves = [i for i in range(1, n) if abs(xs[i] - xs[i - 1]) > 40]
+    want = [round(t * BODY_FPS) for t in BODY_JUMPS]
+    assert moves == want, (moves, want)
+    return [round((i - 0.5) / BODY_FPS, 4) for i in moves]  # impulse = between the two frames
+
+
 # Creative Engine V3: one complete synthetic production per duo (SMOKE_DIRECTOR=<id> or "all")
 DUOS = {
     'dexter_navy': ('motorsport', 'Race car on the track (synthetic only)'),
@@ -43,10 +90,10 @@ def run_one(director, compare_variants=True):
                '-c:a', 'libmp3lame', str(root / 'assets/audio/1000.mp3'))
         ffmpeg('-f', 'lavfi', '-i', 'testsrc2=size=270x480:rate=10', '-t', '5',
                '-pix_fmt', 'yuv420p', str(root / 'assets/stock/synthetic.mp4'))
-        # a second clip with a moving disc (motion, shape, loop material for the V3 techniques)
-        ffmpeg('-f', 'lavfi', '-i', 'color=c=0x202020:size=270x480:rate=24:d=8', '-vf',
-               "drawbox=x='40+120*abs(sin(t*2.2))':y=200:w=80:h=80:color=0xE0322B@1:t=fill",
-               '-pix_fmt', 'yuv420p', str(root / 'assets/stock/synthetic_disc.mp4'))
+        # a second clip with a body that jumps at known times (motion, shape, loop material)
+        write_moving_body(root / 'assets/stock/synthetic_disc.mp4')
+        impulses = verify_moving_body(root / 'assets/stock/synthetic_disc.mp4')
+        print(f"Test body verified: jumps at {impulses} s (decoded, before the run)")
         (root / 'data/tracks.json').write_text(json.dumps([{
             'id': '1000', 'title': 'TEST AUDIO ONLY – NOT A REAL SONG',
             'permalink_url': 'https://soundcloud.com/carlecool',
@@ -77,6 +124,15 @@ def run_one(director, compare_variants=True):
                        cwd=root, env=env, check=True)
         assert (root / 'output/carlecool_1000.mp4').is_file()
         meta = json.loads((root / 'output/reel_metadata.json').read_text())
+        keep = os.getenv('SMOKE_KEEP')  # local debugging only: keep the synthetic output
+        if keep:
+            import shutil as _sh
+            Path(keep).mkdir(parents=True, exist_ok=True)
+            for _f in (root / 'output').iterdir():
+                if _f.is_file():
+                    _sh.copy(_f, Path(keep) / f"{director}_{_f.name}")
+            if (root / 'output/parts').is_dir():
+                _sh.copytree(root / 'output/parts', Path(keep) / f"{director}_parts", dirs_exist_ok=True)
         assert meta['track_id'] == '1000' and 7.9 <= meta['duration'] <= 19.6, meta['duration']  # REEL_SECONDS=15 is the target: whole phrases around it
         facts = meta.get('reel_facts') or {}
         if facts.get('style'):  # text hook only exists with a style world
@@ -102,7 +158,27 @@ def run_one(director, compare_variants=True):
         # Creative Engine V3: brief, post-render validation and manifest exist for every duo
         assert meta.get('creative_brief', {}).get('director_id') == director, meta.get('creative_brief')
         v3 = meta.get('v3') or {}
-        assert (v3.get('validation') or {}).get('verdict', {}).get('status') in ('ok', 'limited'), v3.get('validation')
+        verdict = (v3.get('validation') or {}).get('verdict', {})
+        # audit 15 Dec (P0.4): nothing is accepted blindly any more.
+        # * A failure the PIPELINE causes (sync, A/V, audio vs plan, loop, black, freeze,
+        #   clipping, silence) stops the smoke.
+        # * A failure of the MATERIAL (the duo demands motion sync, the synthetic clips gave
+        #   none on the grid) is allowed only if it reaches the owner: the mail must say
+        #   "nicht bestanden" and name it. Every gap must be named in the mail too.
+        assert verdict.get('technical') in ('passed', 'unverified', 'failed'), verdict
+        material = ('motion sync required by the duo, no movement measured',)
+        pipeline = [v for v in verdict.get('violations') or [] if not v.startswith(material)]
+        assert not pipeline, (director, pipeline, verdict)
+        from carlecool.review import v3_rows
+        tech_row = dict(v3_rows(meta)).get('TECHNIK', '')
+        if verdict.get('technical') == 'failed':
+            assert tech_row.startswith('nicht bestanden') and all(v in tech_row for v in verdict['violations']), tech_row
+            print(f"V3 {director}: TECHNICAL FAIL passed through to the mail (material): {verdict['violations']}")
+        for gap in verdict.get('unmeasured') or []:
+            assert gap in tech_row, (gap, tech_row)
+        if director == 'visual_sampling':
+            # the controlled case: the verified moving body must be found and the reel pass
+            assert verdict.get('technical') == 'passed', verdict
         assert (v3.get('opening') or {}).get('measured') is True
         manifest = json.loads((root / 'output/production_manifest.json').read_text())
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -112,7 +188,8 @@ def run_one(director, compare_variants=True):
         val = v3['validation']
         print(f"V3 {director}: duration {meta['duration']:.2f} s ({meta['reel_facts'].get('length_achieved')}), "
               f"cuts ±80 ms {val.get('cut_sync_within_80ms')}, coverage {val.get('cut_measurement_coverage')}, "
-              f"verdict {val['verdict']}, effects {[(e['kind'], e.get('verified')) for e in v3['sampling']['effects']]}, "
+              f"technical {val['verdict'].get('technical')}, gaps {val['verdict'].get('unmeasured')}, "
+              f"violations {val['verdict'].get('violations')}, effects {[(e['kind'], e.get('verified')) for e in v3['sampling']['effects']]}, "
               f"format {meta.get('story_format')}, twist {v3.get('twist')}")
         print(f"V3 {director} sync: median {val.get('median_sync_error_ms')} ms, p90 {val.get('p90_sync_error_ms')}, "
               f"max {val.get('max_sync_error_ms')}, bias {val.get('signed_sync_bias_ms')}, "
@@ -120,7 +197,8 @@ def run_one(director, compare_variants=True):
               f"{val.get('motion_events_planned')}), motion errors {(meta.get('motion_sync') or {}).get('errors_ms')}, "
               f"A/V start {val.get('av_start_offset_ms')} end {val.get('av_end_offset_ms')}, "
               f"loop {val.get('loop_audio_error_ms')} ms, corrections {len(v3.get('corrections') or [])}, "
-              f"cut bias {val.get('cut_sync_signed_bias_ms')} median {val.get('cut_sync_median_abs_ms')} n {val.get('cuts_checked_against_music')}")
+              f"cut bias {val.get('cut_sync_signed_bias_ms')} median {val.get('cut_sync_median_abs_ms')} n {val.get('cuts_checked_against_audio')}/{val.get('cuts_planned')}, "
+              f"audio vs plan {val.get('audio_offset_vs_plan_ms')} ms drift {val.get('audio_drift_ms')}")
         if not compare_variants:
             print(f'PASS: {director} synthetic end-to-end render')
             return
