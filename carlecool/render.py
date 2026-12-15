@@ -280,6 +280,56 @@ def include_person(board, people, durations, locked):
     return board, None
 
 
+def _text_free(crop, source, text_range, src_w: int, src_h: int, out_h: int, index: int,
+               report: list[dict]):
+    """Owner, 15 Dec: burned-in subtitles / captions must not be readable — zoom or pan them
+    out of the 9:16 window (burnin.py); what cannot be removed is reported."""
+    from . import burnin, reframe
+    if os.getenv("CARLECOOL_TEXT_AVOID", "on").lower() in ("off", "false", "0", "no"):
+        return crop
+    try:
+        found = burnin.shot_bands(burnin.decode(source, *text_range))
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print(f"Text check shot {index + 1} unavailable: {type(exc).__name__}")
+        return crop
+    left = min(crop.x_start, crop.x_end) / src_w
+    right = (max(crop.x_start, crop.x_end) + crop.width) / src_w
+    fix = burnin.plan(found, left, right, crop.width / src_w, src_h, out_h, FRAMED_UPSCALE_LIMIT)
+    if fix.action == "none":
+        return crop
+    report.append({"shot": index + 1, "source": Path(source).name, "action": fix.action,
+                   "kept_height": round(fix.height, 3)})
+    print(f"Text in picture, shot {index + 1}: {fix.action}"
+          + (f" (keeps {fix.height:.0%} of the height)" if fix.action.startswith("zoom") else ""))
+    return reframe.avoid_text(crop, fix, src_w, src_h)
+
+
+def _text_free_moment(source, shot, source_duration: float, samples, src_w: int, src_h: int, out_h: int,
+                      axial: bool, cache: dict):
+    """The nearest moment of the same clip whose window can be kept free of text (or None)."""
+    from . import burnin, reframe
+    from .cinematic import Shot
+    try:
+        if source not in cache:
+            cache[source] = burnin.timeline(source)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    line = cache[source]
+    latest = min(source_duration, burnin.TIMELINE_MAX_S) - shot.duration - 0.05
+    steps = int(max(0.0, latest) / 0.5)
+    for offset in sorted((k * 0.5 for k in range(steps + 1)), key=lambda o: abs(o - shot.source_offset)):
+        if abs(offset - shot.source_offset) < shot.duration:
+            continue  # the same troubled moment
+        crop = reframe.plan_crop(samples, offset, shot.duration, axial=axial)
+        left = min(crop.x_start, crop.x_end) / src_w
+        right = (max(crop.x_start, crop.x_end) + crop.width) / src_w
+        fix = burnin.plan(burnin.window(line, offset, shot.duration), left, right, crop.width / src_w,
+                          src_h, out_h, FRAMED_UPSCALE_LIMIT)
+        if fix.action != "unresolved":
+            return Shot(shot.source_index, offset, shot.duration), reframe.avoid_text(crop, fix, src_w, src_h)
+    return None
+
+
 def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output: Path,
                 length: float = 30, *, pace="medium", analog=65, cover: Path | None = None,
                 no_bookend: set[int] | frozenset[int] = frozenset(),
@@ -726,6 +776,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             dims.append((0, 0))
     samples: dict[int, object] = {}
     reframed = 0
+    text_report: list[dict] = []  # burned-in text per shot (burnin.py)
+    timelines: dict = {}
     framed = 0
     files = []
     shot_start = 0.0
@@ -834,14 +886,38 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                              last.duration + first.duration, axial=axial)
                     x = (span.x_start + span.x_end) // 2
                     crop = reframe.Crop(span.width, x, x)
+                    text_range = (last.source_offset, last.duration + first.duration)
                 else:
                     crop = reframe.plan_crop(samples[shot.source_index], shot.source_offset, shot.duration,
                                              axial=axial)
+                    text_range = (shot.source_offset, shot.duration)
+                crop = _text_free(crop, source, text_range, src_w, src_h, height, index, text_report)
+                if text_report and text_report[-1]["shot"] == index + 1 \
+                        and text_report[-1]["action"] == "unresolved" \
+                        and not (loop_sealed and index in (0, len(storyboard) - 1)):
+                    moved = _text_free_moment(source, shot, source_durations[shot.source_index],
+                                              samples[shot.source_index], src_w, src_h, height, axial,
+                                              timelines)
+                    if moved is not None:
+                        shot, crop = moved
+                        storyboard[index] = shot
+                        text_report[-1].update(action="moved", offset=round(shot.source_offset, 2))
+                        print(f"Text in picture, shot {index + 1}: moved to {shot.source_offset:.1f} s of the clip")
                 smart = [reframe.crop_filter(crop, src_h, shot.duration),
                          f"scale={width}:{height}:flags=lanczos"]
                 reframed += 1
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 print("Smart crop unavailable; centre crop:", type(exc).__name__)
+        if smart is None and src_w > 0 and src_h > 0 and not reframe.needs_reframe(src_w, src_h):
+            # portrait / near-9:16 sources get the same text check on their centre window
+            cw = min(src_w - src_w % 2, int(round(src_h * reframe.TARGET_ASPECT / 2)) * 2)
+            if cw >= 2:
+                centre = reframe.Crop(cw, (src_w - cw) // 2, (src_w - cw) // 2)
+                fixed = _text_free(centre, source, (shot.source_offset, shot.duration), src_w, src_h,
+                                   height, index, text_report)
+                if fixed != centre:
+                    smart = [reframe.crop_filter(fixed, src_h, shot.duration),
+                             f"scale={width}:{height}:flags=lanczos"]
         chain = list(smart or [f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos",
                                f"crop={width}:{height}"])
         if hdr_sources and shot.source_index in hdr_sources:
@@ -1055,6 +1131,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "payoff": payoff_info or None,
             "seamless_loop": {"audio_crossfade": round(min(LOOP_CROSSFADE, features.excerpt_start, length / 4), 3)},
             "smart_cropped_shots": reframed,
+            "text_in_picture": text_report,
             "dissolves": sum(1 for d in dissolves if d > 0), "slowmo_shots": slowed,
             "light_leaks": leaks, "film_gate": gate is not None, "punch_ins": punched, "moving_shots": zoomed, "hook_strategy": hook_strategy,
             "coherence": final_coherence, "material_coherence": material_coherence,

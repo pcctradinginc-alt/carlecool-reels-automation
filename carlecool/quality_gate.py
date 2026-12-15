@@ -36,6 +36,9 @@ def inspect_reel(path, details, expected_duration):
     distinct = len({s["source_index"] for s in plan})
     if not plan or distinct < math.ceil(len(plan) * .75):
         warnings.append("actual montage has repeated sources")
+    left = [t["shot"] for t in details.get("text_in_picture") or [] if t.get("action") == "unresolved"]
+    if left:  # owner, 15 Dec: burned-in text that neither zoom nor pan could remove
+        warnings.append("text in picture: shot " + ", ".join(str(n) for n in left))
     return {"errors": errors, "warnings": warnings, "distinct_sources": distinct,
             "shots": len(plan), "duration": duration, "resolution": [width, height]}
 

@@ -171,7 +171,11 @@ def _quality_short(metadata: dict) -> str:
     out = ["Technik ✓" if not q["errors"] else "Technik ✗",
            f"{q['distinct_sources']} verschiedene Clips in {q['shots']} Einstellungen"]
     if q["warnings"]:
-        out.append("Hinweis: " + ", ".join(WARNINGS_DE.get(w, w) for w in q["warnings"]))
+        out.append("Hinweis: " + ", ".join(WARNINGS_DE.get(w, w.replace("text in picture: shot", "Schrift im Bild: Einstellung"))
+                                           for w in q["warnings"]))
+    moved = [t for t in metadata.get("text_in_picture") or [] if t.get("action") != "unresolved"]
+    if moved:
+        out.append(f"Schrift im Bild weggezoomt/verschoben: {len(moved)} Einstellung(en)")
     return " · ".join(out)
 
 

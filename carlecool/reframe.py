@@ -35,6 +35,8 @@ class Crop:
     width: int     # crop width in source pixels (height = full source height)
     x_start: int   # left edge at the start of the shot
     x_end: int     # left edge at the end of the shot
+    height: int = 0  # kept source height (0 = full height); < full = a zoom (burnin.py)
+    y: int = 0       # top edge of the kept part
 
 
 class FrameSamples:
@@ -183,10 +185,30 @@ def axial_filter(zoom, duration: float, fps: int) -> str:
 
 def crop_filter(crop: Crop, src_h: int, duration: float) -> str:
     """FFmpeg crop with an eased pan (smoothstep) when the window moves."""
+    h, y = (crop.height or src_h), crop.y
     if crop.x_start == crop.x_end:
-        return f"crop={crop.width}:{src_h}:{crop.x_start}:0"
+        return f"crop={crop.width}:{h}:{crop.x_start}:{y}"
     d = max(duration, 0.1)
     p = f"min(max(t/{d:.3f},0),1)"
     ease = f"({p}*{p}*(3-2*{p}))"
     x = f"{crop.x_start}+({crop.x_end - crop.x_start})*{ease}"
-    return f"crop={crop.width}:{src_h}:'{x}':0"
+    return f"crop={crop.width}:{h}:'{x}':{y}"
+
+
+def avoid_text(crop: Crop, fix, src_w: int, src_h: int) -> Crop:
+    """Apply a burnin.Fix to a planned window: zoom (smaller 9:16 window around the same
+    centre, text cut off at the top or bottom) or a sideways move to text-free columns."""
+    if fix.action == "shift" and fix.x is not None:
+        x = int(min(max(0, round(fix.x * src_w)), src_w - crop.width))
+        return Crop(crop.width, x, x)
+    if fix.action not in ("zoom_bottom", "zoom_top"):
+        return crop
+    h = int(round(src_h * fix.height / 2)) * 2
+    y = int(round(src_h * fix.y))
+    y = min(max(0, y), src_h - h)
+    w = int(round(h * TARGET_ASPECT / 2)) * 2
+    shrink = (crop.width - w) // 2
+
+    def place(x):
+        return int(min(max(0, x + shrink), src_w - w))
+    return Crop(w, place(crop.x_start), place(crop.x_end), h, y)
