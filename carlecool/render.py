@@ -22,6 +22,7 @@ from .music_structure import align_to_structure
 
 
 FRAMED_UPSCALE_LIMIT = 3.0  # crop upscale beyond this → framed presentation
+OPENING_WEIGHT = 0.2  # Creative Engine V3: share of the measured opening in the storyboard choice
 NARRATIVE_WEIGHT = 0.3  # P1 13 Dec: share of the scene-function fit in the director part of the storyboard choice
 # Picture clean-up and grain (see grain_filter).
 CLEAN_UP = os.getenv("CARLECOOL_CLEANUP", "on").strip().lower() not in ("off", "false", "0", "no")
@@ -50,6 +51,18 @@ def _ffprobe_json(path: Path, entries: str) -> dict | None:
     p = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", entries,
                         "-of", "json", str(path)], capture_output=True, text=True, check=True)
     return json.loads(p.stdout)
+
+
+def count_frames(path: Path) -> int | None:
+    """Creative Engine V3: decoded video frames of a file (stream copy to null), None if unknown."""
+    import re
+    try:
+        p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-map", "0:v:0", "-c", "copy",
+                            "-f", "null", "-"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    found = re.findall(r"frame=\s*(\d+)", p.stderr)
+    return int(found[-1]) if found else None
 
 
 def probe_duration(path: Path) -> float:
@@ -242,7 +255,6 @@ def plan_intervals(features: AudioFeatures, length: float, pace: str, density: f
     hits = sorted(float(x) for x in (getattr(features, "kicks", ()) or beats or ()))
     if cuts and hits:
         # owner, 12 Dec: sync made visible: share of cuts within 80 ms of a beat / kick
-        # (the cut lands one frame early on purpose, so the window is a little wide)
         on = sum(1 for c in cuts if min(abs(c - h) for h in hits) <= 0.08)
         print(f"Music sync: {on}/{len(cuts)} cuts on a beat/kick, longest shot {max(out):.2f} s")
     return out
@@ -458,7 +470,8 @@ def measure_sync(path: Path, points: list[float], fps: float, cuts: list[float] 
         return None
     frame_ms = 1000 / fps
     import statistics
-    return {"points": len(errors), "median_abs_ms": int(statistics.median(abs(e) for e in errors)),
+    return {"points": len(errors), "planned": len(points),
+            "median_abs_ms": int(statistics.median(abs(e) for e in errors)),
             "within_one_frame": sum(1 for e in errors if abs(e) <= frame_ms + 1), "errors_ms": errors}
 
 
@@ -503,12 +516,19 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 variant_rank: int = 0, cut_density: float = 1.0, grain_extra: int = 0,
                 emotion: list[float | None] | None = None, story: dict | None = None,
                 hook_base: list[dict] | None = None, hook_base_payoff: dict | None = None,
-                story_format: str | None = None) -> dict:
+                story_format: str | None = None, v3_director: str | None = None,
+                twist: dict | None = None) -> dict:
     if not videos:
         raise ValueError("No licensed videos available")
     # Exclusions apply to both the regular cut and reserved signature shots.
     signature_slots = {role: i for role, i in (signature_slots or {}).items() if i not in exclude_sources}
     reserved = set(signature_slots.values())
+    from . import directors as _directors_mod, v3 as v3_mod
+    v3_director = v3_director or _directors_mod.current()
+    v3_cfg = v3_mod.block(v3_director)
+    techniques = v3_mod.techniques(v3_director)
+    twist = dict(twist or {"active": False, "reason": "not planned"})
+    opening_report: list[dict] = []
     base = [i for i in range(len(videos)) if i not in reserved and i not in exclude_sources]
     if not base:
         raise ValueError("No eligible regular footage remains after exclusions")
@@ -763,6 +783,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         # (variant_rank 1 = the second best, for the critic's one re-edit).
         from . import critic, coherence
         boards = []
+        _open_tl: dict = {}
         for k, suffix in enumerate(("", "|b", "|c")):
             # three different edits: other clip rotation + another emphasis of the coherence engine
             board, matched_any = make_board(seed0 + suffix, coherence.VARIANTS[k])
@@ -792,6 +813,17 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                               else round(director_part, 4), critic_weight=w)
                 if director_part is not None:
                     scored["total"] = round(w * scored["critic_total"] + (1 - w) * director_part, 4)
+            if v3_cfg:
+                # Creative Engine V3: the opening of each candidate, measured on its first frame
+                from . import opening as opening_mod
+                k0 = board[0].source_index
+                if k0 not in _open_tl:
+                    _open_tl[k0] = look_mod.motion_timeline(videos[k0])
+                op = opening_mod.candidate_score(videos[k0], board[0].source_offset, _open_tl[k0])
+                if op is not None:
+                    opening_report.append({"variant": k, **op})
+                    scored = dict(scored, opening=op["score"], before_opening=scored["total"])
+                    scored["total"] = round((1 - OPENING_WEIGHT) * scored["total"] + OPENING_WEIGHT * op["score"], 4)
             boards.append((scored["total"], k, board, matched_any, scored, dict(payoff_info), list(slot_plan)))
         boards.sort(key=lambda x: (-x[0], x[1]))
         pick = boards[min(variant_rank, len(boards) - 1)]
@@ -803,6 +835,21 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     else:
         storyboard, motion_matched = make_board(seed0)
     storyboard = look_mod.frame_exact(storyboard, total_frames, FPS)
+    planned_matches: list = []
+    if v3_cfg and ("match_cut" in techniques or twist.get("means") == "match_cut") and len(storyboard) > 3:
+        # Creative Engine V3: free shots reordered for shape / position / colour matches,
+        # measured on decoded frames (vision.py); measured again in the finished Reel below
+        from . import sampling
+        locked_mc = {0, len(storyboard) - 1} | {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
+        if payoff_info.get("slot") is not None:
+            locked_mc.add(payoff_info["slot"])
+        storyboard, planned_matches = sampling.match_order(storyboard, videos, source_durations, locked=locked_mc)
+        print(f"Match cuts planned: {len(planned_matches)} "
+              + ", ".join(f"cut {i + 1} ({s:.2f})" for i, s in planned_matches))
+        if twist.get("means") == "match_cut":
+            twist["realised"] = bool(planned_matches)
+            if not planned_matches:
+                twist["reason"] += "; no measured match in this material"
     v2_sync = bool((look or {}).get("cut_rules"))
     motion_on_beat = None
     sync_points: list[float] = []  # output times where a movement impulse was put on the music
@@ -915,6 +962,39 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # matters more than the seamless seam
             storyboard, loop_sealed = before_seal, False
             print("Format: loop seam left open so the opening keeps the action unresolved")
+    # Creative Engine V3: sampling techniques of the duo (and a twist that needs one). Never
+    # on a shot whose movement was put on the music, never on the loop seam or the format's
+    # tease / resolution: the measured sync cannot get worse.
+    sampling_plan = {"effects": {}, "skipped": {}}
+    force = twist.get("means") if twist.get("means") in ("reverse", "stutter") else None
+    if v3_cfg and (set(techniques) - {"match_cut"} or force):
+        from . import sampling
+        st_now = [sum(sh.duration for sh in storyboard[:i]) for i in range(len(storyboard))]
+        locked_fx = {0, len(storyboard) - 1} | {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
+        anchors = {i: p for i in range(len(storyboard)) for p in sync_points
+                   if st_now[i] - 1e-3 <= p < st_now[i] + storyboard[i].duration}
+        if payoff_info.get("motion_accent_s") is not None and payoff_info.get("slot") is not None:
+            locked_fx.add(payoff_info["slot"])
+        if (format_info or {}).get("resolution_slot") is not None:
+            locked_fx.add(format_info["resolution_slot"])
+        for sh in storyboard:
+            if sh.source_index not in timelines:
+                timelines[sh.source_index] = look_mod.motion_timeline(videos[sh.source_index])
+        sampling_plan = sampling.plan(storyboard, features, timelines, source_durations,
+                                      [t for t in techniques if t != "match_cut"], fps=FPS, locked=locked_fx,
+                                      max_share=float((v3_cfg.get("editing_grammar") or {}).get("max_effect_share") or 0.0),
+                                      force=force, anchors=anchors)
+        for i, eff in sorted(sampling_plan["effects"].items()):
+            print(f"Sampling, shot {i + 1}: {eff['kind']} – {eff['reason']}")
+        for t, why in sampling_plan["skipped"].items():
+            print(f"Sampling {t}: not used ({why})")
+        if force:
+            twist["realised"] = any(e["kind"] == force for e in sampling_plan["effects"].values())
+            if not twist["realised"]:
+                twist["reason"] += f"; no shot for {force}"
+    effects = sampling_plan["effects"]
+    effect_checks: list[dict] = []
+    corrections: list[dict] = []  # V3 correction passes (short parts), reported in the stats
     from .grading import cover_luts
     from .grading import reference_stats
     luts = cover_luts(cover, videos, work, reference=reference_stats(ref_world))
@@ -959,7 +1039,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     samples: dict[int, object] = {}
     reframed = 0
     text_report: list[dict] = []  # burned-in text per shot (burnin.py)
-    timelines: dict = {}
+    burn_cache: dict = {}
     framed = 0
     files = []
     shot_start = 0.0
@@ -1083,7 +1163,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                         and not (loop_sealed and index in (0, len(storyboard) - 1)):
                     moved = _text_free_moment(source, shot, source_durations[shot.source_index],
                                               samples[shot.source_index], src_w, src_h, height, axial,
-                                              timelines)
+                                              burn_cache)
                     if moved is not None:
                         shot, crop = moved
                         storyboard[index] = shot
@@ -1122,7 +1202,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             zoomed += 1 if fx["zoom"] else 0
         chain.append("setsar=1")
         speed = 1.0
-        aligned_action = payoff_info.get("motion_accent_s") is not None and index == payoff_info["slot"]
+        aligned_action = (payoff_info.get("motion_accent_s") is not None and index == payoff_info["slot"]) \
+            or index in effects  # a sampling effect keeps real time (its frame plan is exact)
         if styling["slowmo"] > 1.0 and not aligned_action:
             if shot.source_index not in fps_cache:
                 fps_cache[shot.source_index] = look_mod.probe_fps(source)
@@ -1192,6 +1273,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             whips += 1
         if grain:
             chain.append(grain_filter(grain, index))
+        if index in effects and effects[index]["kind"] != "split_screen":
+            # Creative Engine V3: the finished frames (grade, grain, flash) are sampled, so a
+            # stutter repeats the exact picture and a freeze holds it; text overlays stay steady
+            from . import sampling
+            tail_n = shot_look[index + 1]["dissolve_in"] if index + 1 < len(storyboard) else 0.0
+            chain += sampling.filters(effects[index], FPS, max(1, round((shot.duration + tail_n) * FPS)),
+                                      width, height)
         # Outgoing shot runs on under the next shot's dissolve (total length unchanged).
         tail = shot_look[index + 1]["dissolve_in"] if index + 1 < len(storyboard) else 0.0
         part = work / f"clip_{index:03}.mp4"
@@ -1201,6 +1289,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         inputs = [*loop, "-ss", f"{shot.source_offset:.3f}", "-i", str(source)]
         shot_end = shot_start + shot.duration
         overlays = []  # (input args, per-input filter, overlay options)
+        if index in effects and effects[index]["kind"] == "split_screen":
+            from . import sampling
+            eff = effects[index]
+            overlays += sampling.split_overlays(eff, source, videos[eff["partner"]], shot.source_offset, FPS,
+                                                width, height,
+                                                [f"eq=saturation={saturation:.3f}:contrast={contrast:.3f}"]
+                                                + list(style_grade or []))
         if styling["leak"] and leak is not None:
             # Warm light leak blooming in and out at the start of the shot (Lana).
             flip = "hflip," if index % 2 else ""
@@ -1264,6 +1359,35 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "-an", "-c:v", "libx264", "-preset", "ultrafast", "-qp", "0",
             "-g", str(FPS * 2), "-r", str(FPS), "-video_track_timescale", str(FPS * 1000), str(part),
         ])
+        # Creative Engine V3 correction pass: a part that came out short (source ended early,
+        # a decoder dropped frames) would shorten the whole video against the music (smoke
+        # audit: The Blaze 11.875 s for a 12.000 s plan, A/V 125 ms apart). Measured, then
+        # padded with its own last frame and logged — never silently.
+        want = max(1, round((shot.duration + tail) * FPS))
+        have = count_frames(part)
+        if have is not None and have < want:
+            padded = part.with_name(part.stem + "_pad.mp4")
+            _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(part),
+                  "-vf", f"tpad=stop_mode=clone:stop={want - have}", "-frames:v", str(want),
+                  "-an", "-c:v", "libx264", "-preset", "ultrafast", "-qp", "0", "-g", str(FPS * 2),
+                  "-r", str(FPS), "-video_track_timescale", str(FPS * 1000), str(padded)])
+            padded.replace(part)
+            corrections.append({"shot": index + 1, "frames_planned": want, "frames_rendered": have,
+                                "fix": "last frame held"})
+            print(f"Correction pass, shot {index + 1}: {have} of {want} frames rendered — "
+                  f"last frame held for {want - have}")
+        if index in effects:
+            # Creative Engine V3: did the effect really render? (decoded lossless shot)
+            from . import sampling, vision
+            n_frames = max(1, round((shot.duration + tail) * FPS))
+            part_frames = vision.frames(part, 0.0, n_frames, FPS)
+            check = sampling.verify(effects[index], part_frames, FPS)
+            if effects[index]["kind"] == "reverse":
+                src_frames = vision.frames(source, shot.source_offset, n_frames, FPS)
+                a, b = sampling.global_shift(src_frames), sampling.global_shift(part_frames)
+                check = ({"verified": None, "why": "no measurable global movement"} if abs(a) < 0.05
+                         else {"verified": bool(a * b < 0), "source_shift": round(a, 3), "rendered_shift": round(b, 3)})
+            effect_checks.append({"shot": index + 1, **effects[index], **check})
         shot_start = shot_end
         files.append(part)
     concat_path = work / "concat.txt"
@@ -1322,11 +1446,59 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         print(f"Motion sync measured in the Reel: {sync_check['within_one_frame']}/{sync_check['points']} "
               f"impulses within one frame of the beat (median {sync_check['median_abs_ms']} ms)")
     loop_seam = measure_loop_seam(output)
+    v3_report = None
+    if v3_cfg:
+        # Creative Engine V3: the finished MP4 decoded again (validation.py, opening.py)
+        from . import opening as opening_mod, sampling, validation
+        holds = []
+        for i, eff in effects.items():
+            a0 = starts[i] if i < len(starts) else 0.0
+            if eff["kind"] == "freeze":
+                holds.append((a0 + eff["hold_from_frame"] / FPS, a0 + storyboard[i].duration))
+            elif eff["kind"] == "stutter":
+                holds.append((a0, a0 + storyboard[i].duration))
+        music_events = sorted({round(float(t), 4) for t in list(getattr(features, "beats", ()) or ())
+                               + list(getattr(features, "kicks", ()) or ())
+                               + list(getattr(features, "downbeats", ()) or ())})
+        dissolve_cuts = {k for k in range(len(cut_times)) if shot_look[k + 1]["dissolve_in"] > 0}
+        try:
+            measured = validation.measure(output, fps=FPS, planned_cuts=cut_times, music_events=music_events,
+                                          motion=dict(sync_check or {}, planned=len(sync_points)),
+                                          planned_holds=holds, planned_length=float(length),
+                                          unmeasurable_cuts=dissolve_cuts, gate=v3_cfg.get("quality_gate"),
+                                          loop_seam=loop_seam,
+                                          motion_required=bool((v3_cfg.get("motion_sync") or {}).get("required")),
+                                          loop_planned=bool((format_info or {}).get("format") == "impossible_loop"
+                                                            or "loop" in str((story or {}).get("dramaturgy") or "")
+                                                            or loop_sealed),
+                                          loop_rendered=bool(loop_sealed))
+        except (OSError, subprocess.SubprocessError, ValueError) as exc:
+            measured = {"error": f"{type(exc).__name__}: {exc}"[:200], "verdict": {"status": "unmeasured",
+                                                                                   "violations": [], "unmeasured": ["all"]}}
+        first_cut = cut_times[0] if cut_times else None
+        strategy = opening_mod.strategy_of((format_info or {}).get("format"), hook_strategy,
+                                           bool(planned_matches and planned_matches[0][0] == 0))
+        opened = opening_mod.measure(output, FPS, first_cut,
+                                     (v3_cfg.get("hook_strategy") or {}).get("openings"), strategy)
+        matches = sampling.measure_matches(output, [cut_times[i] for i, _ in planned_matches if i < len(cut_times)],
+                                           FPS) if planned_matches else []
+        v3_report = {"validation": measured, "opening": opened, "opening_candidates": opening_report,
+                     "sampling": {"effects": effect_checks, "skipped": sampling_plan["skipped"]},
+                     "corrections": corrections,
+                     "match_cuts": {"planned": [{"cut": i + 1, "similarity": sc} for i, sc in planned_matches],
+                                    "measured": matches},
+                     "twist": twist}
+        ver = measured.get("verdict") or {}
+        print(f"V3 validation: {ver.get('status')}; violations {ver.get('violations') or 'none'}; "
+              f"unmeasured {ver.get('unmeasured') or 'none'}")
+        print(f"Opening (first 2 s): score {opened.get('score')} {opened.get('flags') or ''}")
     if format_info is not None:
         print(f"Story format: {format_info['format']} ({'applied' if format_info.get('applied') else 'fallback'})"
               + (f"; loop seam {loop_seam}" if loop_seam is not None else ""))
     return {"duration": probe_duration(output), "scenes": len(files), "motion_sync": sync_check,
-            "story_format": format_info, "loop_seam": loop_seam,
+            "story_format": format_info, "loop_seam": loop_seam, "v3": v3_report,
+            "sync_points": [round(p, 4) for p in sync_points],
+            "cut_times": [round(c, 4) for c in cut_times],
             # which downloaded clips really appear in the Reel (26 Nov: licence log, memory)
             "used_sources": sorted({shot.source_index for shot in storyboard}),
             "resolution": f"{width}x{height}", "fps": FPS, "pace": pace, "analog": analog,

@@ -197,13 +197,77 @@ def facts_rows(metadata: dict) -> list[tuple[str, str]]:
     trend = (metadata.get("reel_facts") or {}).get("trend_id")
     v2_rows = director_rows(metadata)
     if v2_rows:
-        return [("THEMA", theme_name or "–")] + v2_rows + format_row(metadata) + [("BILDER", sources),
+        return [("THEMA", theme_name or "–")] + v2_rows + format_row(metadata) + v3_rows(metadata) + [("BILDER", sources),
                                                            ("QUALITÄT", _quality_short(metadata))] + _health_row()
     return [("STIL", style_name), ("THEMA", theme_name or "–"),
             ("VIDEO", f"{round(float(metadata.get('duration', 15) or 15))} s · 9:16"),
             ("IM BILD", ", ".join(seen) or "–"), ("BILDER", sources), ("SCHNITT", pace),
             ("TREND", str(trend).replace("-", " ").title() if trend else "–"),
             ("QUALITÄT", _quality_short(metadata))] + _health_row()
+
+
+def v3_rows(metadata: dict) -> list[tuple[str, str]]:
+    """Creative Engine V3 block of the mail: only measured values; a missing measurement says so."""
+    brief = metadata.get("creative_brief") or {}
+    v3r = metadata.get("v3") or {}
+    if not brief and not v3r:
+        return []
+    facts = metadata.get("reel_facts") or {}
+    val = v3r.get("validation") or {}
+    rows = []
+    if brief:
+        rows.append(("DUO", f"{brief.get('creative_director')} × {brief.get('creative_partner')} · {brief.get('identity')}"))
+        if brief.get("creative_concept"):
+            rows.append(("KONZEPT", str(brief["creative_concept"])))
+    dur = metadata.get("duration")
+    req, got = facts.get("length_requested"), facts.get("length_achieved")
+    rows.append(("DAUER", ("nicht gemessen" if dur is None else f"{float(dur):.2f} s gerendert")
+                 + (f" · geplant {req}, erreicht {got}" if req else "")))
+    feats = metadata.get("audio_features") or {}
+    bpm = feats.get("bpm") or (metadata.get("reel_facts") or {}).get("bpm")
+    rows.append(("MUSIK", f"{bpm if bpm is not None else '–'} BPM · Songstelle {facts.get('excerpt', '–')} ab "
+                          f"{facts.get('excerpt_start', '–')} s · Grenzen auf erkannten Taktanfängen"))
+
+    def pct(x):
+        return "nicht gemessen" if x is None else f"{round(100 * float(x))} %"
+    if val and not val.get("error"):
+        rows.append(("SYNC", f"Schnitte ±80 ms: {pct(val.get('cut_sync_within_80ms'))} "
+                             f"({val.get('cuts_checked_against_music', 0)} geprüft, {val.get('cuts_unmeasurable', 0)} nicht messbar) · "
+                             f"Bewegung ±80 ms: {pct(val.get('motion_sync_within_80ms'))} "
+                             f"({val.get('motion_events_measured', 0)}/{val.get('motion_events_planned', 0)} gemessen) · "
+                             f"Median {val.get('median_sync_error_ms', 'nicht gemessen')} ms"))
+        loop = val.get("loop") or {}
+        state = ("verifiziert" if loop.get("verified") else "gemessen, nicht verifiziert" if loop.get("measured")
+                 else "gerendert, nicht messbar" if loop.get("rendered") else "kein Loop")
+        rows.append(("LOOP", f"{state} · Naht {loop.get('seam_ratio', '–')}× · Audio-Abweichung "
+                             f"{val.get('loop_audio_error_ms', 'nicht gemessen')} ms"))
+    elif val.get("error"):
+        rows.append(("SYNC", "Nachmessung fehlgeschlagen: " + str(val["error"])[:120]))
+    tw = v3r.get("twist") or facts.get("twist") or {}
+    if tw:
+        rows.append(("TWIST", (f"{tw.get('type')} – " + ("umgesetzt" if tw.get("realised") else
+                                                         "nicht umgesetzt (" + str(tw.get("reason")) + ")"))
+                     if tw.get("active") else f"nicht aktiv ({tw.get('reason', '–')})"))
+    eff = (v3r.get("sampling") or {}).get("effects") or []
+    if eff:
+        rows.append(("SAMPLING", " · ".join(f"E{e['shot']} {e['kind']}"
+                                            + (" ✓" if e.get("verified") else " ✗" if e.get("verified") is False else " (n. messbar)")
+                                            for e in eff)))
+    mc = (v3r.get("match_cuts") or {}).get("measured") or []
+    if mc:
+        rows.append(("MATCH CUTS", " · ".join(f"{m['cut_s']:.2f} s: {m['similarity'] if m['similarity'] is not None else 'n. messbar'}"
+                                              for m in mc)))
+    op = v3r.get("opening") or {}
+    if op.get("measured"):
+        rows.append(("ERSTE 2 S", f"{op.get('strategy')} · Score {op.get('score')} · Schärfe {op.get('sharpness')} · "
+                                  f"Bewegung {op.get('motion_first_0_5s')}" + (" · " + ", ".join(op["flags"]) if op.get("flags") else "")))
+    exp = facts.get("experiment")
+    rows.append(("EXPERIMENT", f"Faktor {exp}" if exp else "Kontrolle"))
+    ver = val.get("verdict") or {}
+    if ver:
+        rows.append(("TECHNIK", ("geprüft ✓" if ver.get("status") == "ok" else "eingeschränkt: " + "; ".join(ver.get("violations") or []))
+                     + (" · nicht gemessen: " + ", ".join(ver["unmeasured"]) if ver.get("unmeasured") else "")))
+    return rows
 
 
 def format_row(metadata: dict) -> list[tuple[str, str]]:
@@ -346,7 +410,7 @@ def variant_label(metadata: dict) -> str:
 STYLE_NAMES = {"lana": "LANA", "night": "NIGHT", "lana_goodvibes": "LANA GOODVIBES",
                # Creative Director System V2 (13 Dec 2026)
                "dexter_navy": "DEXTER NAVY", "woodkid": "WOODKID", "anthony_mandler": "ANTHONY MANDLER",
-               "the_blaze": "THE BLAZE", "sport": "SPORT"}
+               "the_blaze": "THE BLAZE", "sport": "SPORT", "visual_sampling": "VISUAL SAMPLING"}
 
 
 def mail_subject(metadata: dict) -> str:
