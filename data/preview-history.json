@@ -5939,6 +5939,41 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-15T19:02:07+00:00",
+      "kind": "daily",
+      "run_id": 49619794737,
+      "track_id": "2437525035",
+      "video_ids": [
+        "pxb-20110",
+        "pxb-254196",
+        "o3u0RaUBXk",
+        "pxb-8257",
+        "pxb-271375",
+        "pxb-8291",
+        "HruP2FwK9p"
+      ],
+      "sha256": "8b30a4b2615e3a00aa45629e16e6ecb4c129f28f443c8efc0f7a1911a08f01f4",
+      "trigger": "workflow_dispatch",
+      "style": "sport",
+      "theme": "running",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "hold your breath",
+      "excerpt": "hook",
+      "length_bucket": "long",
+      "director": "sport",
+      "bildwelt": "impact",
+      "dominant_colour": "Ember",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
