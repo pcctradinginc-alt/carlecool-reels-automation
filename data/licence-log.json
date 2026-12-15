@@ -32196,6 +32196,129 @@
      "quality": 0.396
     }
    ]
+  },
+  {
+   "at": "2026-12-15T13:33:43+00:00",
+   "run_id": 49550110290,
+   "song": "carl e cool - see clear",
+   "sha256": "7013bdaa34e0b158aa7a93a4ce54e3ec37abae865fffbf7a20fcea18dd46156b",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by jcesardelapaz, Video by Trek_Jason) · Wikimedia Commons (public domain) · U.S. National Archives (catalog.archives.gov, public domain) · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "pxb-45261",
+     "provider": "pixabay",
+     "title": "baseball, stadium, ballpark, playing-field, grass, grandstand, roof, sport, outdoor, empty, panorama, camera-pan, daytime, sky, cloud, green, blue, architecture, floodlight, sports-venue, park, turf",
+     "page": "https://pixabay.com/videos/id-45261/",
+     "creator": "jcesardelapaz",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-15",
+     "motif": "empty grandstand",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4767
+    },
+    {
+     "id": "pxb-133206",
+     "provider": "pixabay",
+     "title": "baseball, field, stadium, bleachers, sports",
+     "page": "https://pixabay.com/videos/id-133206/",
+     "creator": "Trek_Jason",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-15",
+     "motif": "bleachers",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4713
+    },
+    {
+     "id": "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7",
+     "provider": "peertube",
+     "title": "1950s ST. PETERSBURG, FLORIDA PROMOTIONAL FILM \"SUNNY STRIKES\"  BASEBALL SPRING TRAINING  90694",
+     "page": "https://peertube.dngr.us/videos/watch/06806bb7-a441-4eed-8eef-4e11ae5221f7",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-15",
+     "motif": "baseball 1950s",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.5732
+    },
+    {
+     "id": "nara-485327469",
+     "provider": "nara",
+     "title": "Exchange with Reporters En Route to the Opening Day Baseball Game and Ceremonial First Pitch in Baltimore",
+     "page": "https://catalog.archives.gov/id/485327469",
+     "creator": "U.S. National Archives",
+     "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+     "licence_url": "https://catalog.archives.gov/id/485327469",
+     "used_at": "2026-12-15",
+     "motif": "baseball",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.3765
+    },
+    {
+     "id": "wm-0926eaf378e6",
+     "provider": "wikimedia",
+     "title": "Baseball Hits an Eclipse S07FO4GH0zc.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Baseball_Hits_an_Eclipse_S07FO4GH0zc.webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Baseball_Hits_an_Eclipse_S07FO4GH0zc.webm",
+     "used_at": "2026-12-15",
+     "motif": "baseball",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4905
+    },
+    {
+     "id": "LkmlJITgDs",
+     "provider": "coverr",
+     "title": "Horse sculpture on Pont Alexandre III Bridge",
+     "page": "https://coverr.co/videos/horse-sculpture-on-pont-alexandre-iii-bridge-lkmljitgds",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-15",
+     "motif": "flag",
+     "signature": true,
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4966
+    },
+    {
+     "id": "aTuwKsIljC",
+     "provider": "coverr",
+     "title": "Parking a white Porsche",
+     "page": "https://coverr.co/videos/parking-a-white-porsche-atuwksiljc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-15",
+     "motif": "porsche",
+     "signature": true,
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4207
+    }
+   ]
   }
  ]
 }
