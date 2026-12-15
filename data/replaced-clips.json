@@ -1240,6 +1240,29 @@
      "value": 0.396
     }
    ]
+  },
+  {
+   "id": "g0cR5U9Krw",
+   "issue": 392,
+   "motif": "range rover",
+   "title": "Range rover on the road",
+   "theme": "surfing",
+   "director": "dexter_navy",
+   "at": "2026-12-15T13:35:01+00:00",
+   "embedding": "KJnirGksg6nbpn6lkCSGLWwapy3hlTsmvyVKIF4QdSvJJvqlAilpHs2jZabtqq6d8CRQqqMdDyMtJGIl+yVpnBakDymUIn0kpSQwKfsmzys6KCqmmw1wK+8mY5mOKLgmxCYFJQkqFy5OoGioiawvrC2mIixvKAkoya0grd8cXKKIIismmCQYIqsdESIOrFScRSccqfUdSy7HI1cpsJ1DoYcqvifnJI6kOygsJEysOifILFOgYaW3qiYmlqHOJMKmyyQFKfio25x8nFWHJynspK+fGh0BpqUcnqZGnaKiOSm7pDMqg4gNpXUe9KBYoYwU7ZkApASiLSF/kR0kVJwNJgGcHJUHqBGha6iJHaoklCiQFeSoqaRSKAansp7TJtQkKiXDpIaoCaxhKEIsxqnZJgg2y6ElqkYdbiKSp6cjAJY/IeCg0RonoREm8y7LKIWnP6nqIAmq/yvPq/8g5CUDKA6bsRkmMHKrOCNvpeckB4yCkLsfp6sdp0WsPiVRK9eazRy9oceiuaHEHlamlSTRJimvoDC/hE0d2SrWI5IlDiJ0Hm6n/JigJL6keqiHKBWo9yUErJAmV6VuGUYVAKY1KEucGafBlVsjdZt9ojEsWabOrVilHaILJNCclSCjpHggkCiVrU8vkaasIy8o3qYgLBWj9pT4J3kkTSgNrFEGt6TuqVQoRa4IKEsMaKJkKNUdWqXfJUoscaHzGE2kkSsArHElIydUHZWrMaaMn1KcNamWHKgk9SjboEwl+KpJJJEqlCPcKB8YvaK7ndiprCX6JSOpgKg0KQyeth7xo4Km5iWbq3ke7qQKtienHSi3KdKsUSG5KYYkPSQSJVuotqmOI08kFxh4IRMszSGqJs+sQ54iqSgkeSmPH3IU5CwzJO4mvqhgoRolOCwJogqR3SWTpikmaKUlKgipvi+TpG6lianzqemgUK1kqJwmlKUNpwAonKv1K14jRKFrqAmopow2JVSj5iIkJZYhVameKDUogiusGngkainGFSug2R0XqsojOKY5K72kZqbrpAQXYpyFnXooOxk0sbcllaeoIRIpEqYNog0sxqTipXOfJiYbJ6QmnqTGp+goB6O+rBQpACnjoh6iO6cmLHGbuiUMKOcpfqnsmQylXSGJqJWgDR8lKEknXaUJIW+shKf5KDYptpG5Fe8p8JwzK6idtigCpHmm3CECIPWndS0apPugyqi8mSCgIycQIHQkUyZ1KtUinSH/KS0aFandqoCo2CQ/pJkWOqnNmqESOifVrI4n1yUsJHgk4ynkJHeXXyzJJX+og6TuqaOgZCSYMs0lWSk7JJSbniy5GKaoAaeOpM+ojii9KQCrRKnwpAYUMqauLCYjcKcuHA==",
+   "kept_ids": [
+    "pxb-346",
+    "OD7gPk149n",
+    "xXTLsbaUBT",
+    "dG6baoLYiu",
+    "pxb-283597",
+    "pxb-368",
+    "pxb-339839",
+    "ov-08140c23-510d-487f-ae7a-1893c75f6632",
+    "KWxlobpSpf",
+    "hV3xjiORHB"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -1606,6 +1629,51 @@
   {
    "id": "OieHsqGTIL",
    "issue": 394,
+   "motif": "american flag"
+  },
+  {
+   "id": "OD7gPk149n",
+   "issue": 392,
+   "motif": "surfer"
+  },
+  {
+   "id": "xXTLsbaUBT",
+   "issue": 392,
+   "motif": "surfboard"
+  },
+  {
+   "id": "dG6baoLYiu",
+   "issue": 392,
+   "motif": "surfer"
+  },
+  {
+   "id": "pxb-283597",
+   "issue": 392,
+   "motif": "surf wave"
+  },
+  {
+   "id": "pxb-368",
+   "issue": 392,
+   "motif": "surf wave riding"
+  },
+  {
+   "id": "pxb-339839",
+   "issue": 392,
+   "motif": "surfing"
+  },
+  {
+   "id": "ov-08140c23-510d-487f-ae7a-1893c75f6632",
+   "issue": 392,
+   "motif": "kelly slater"
+  },
+  {
+   "id": "KWxlobpSpf",
+   "issue": 392,
+   "motif": "surfing barrel"
+  },
+  {
+   "id": "hV3xjiORHB",
+   "issue": 392,
    "motif": "american flag"
   }
  ]
