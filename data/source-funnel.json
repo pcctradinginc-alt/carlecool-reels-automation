@@ -2188,6 +2188,88 @@
    "run": "49393367252",
    "theme": "ocean",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-15T00:30:53+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 6,
+     "content_excluded": 21,
+     "missing_cache": 2,
+     "raw_hits": 15,
+     "searches": 8,
+     "used": 1
+    },
+    "openverse": {
+     "content_excluded": 2,
+     "download_errors": 1,
+     "raw_hits": 41,
+     "searches": 3
+    },
+    "pixabay": {
+     "cap_reached": 4,
+     "content_excluded": 56,
+     "missing_cache": 10,
+     "raw_hits": 330,
+     "scene_failed": 1,
+     "searches": 8,
+     "used": 8
+    },
+    "wikimedia": {
+     "content_excluded": 6,
+     "raw_hits": 39,
+     "searches": 11
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 9,
+    "catalogued": 1188,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 0,
+     "eligible": 0,
+     "reserve_locked": 3,
+     "selected": 3,
+     "with_file": 0
+    },
+    "library_rendered": 2,
+    "on_theme": 20,
+    "on_theme_left_out": {
+     "IeMyIRNIQ8": "look-alike cut",
+     "pxb-181252": "scene check"
+    },
+    "reachable": 18,
+    "rendered": 9,
+    "screen_time": {
+     "OZfZXy4k4x": 1.67,
+     "pxb-104208": 4.21,
+     "pxb-10783": 2.59,
+     "pxb-14110": 3.92,
+     "pxb-174228": 3.42,
+     "pxb-212642": 2.54,
+     "pxb-226070": 3.38,
+     "pxb-339103": 1.67,
+     "pxb-339105": 3.38
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "run": "49419450035",
+   "theme": "soccer",
+   "used_ids": [
+    "pxb-339105",
+    "pxb-174228",
+    "pxb-10783",
+    "pxb-104208",
+    "pxb-14110",
+    "pxb-339103",
+    "pxb-212642",
+    "pxb-226070",
+    "OZfZXy4k4x"
+   ]
   }
  ]
 }
