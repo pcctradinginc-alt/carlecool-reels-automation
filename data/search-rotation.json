@@ -14860,6 +14860,166 @@
     }
    },
    "zero": 0
+  },
+  "sport/soccer|football match": {
+   "last": "2026-12-15T00:30:52+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 2,
+     "unique_results": 2
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 1,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "sport/soccer|goalkeeper": {
+   "last": "2026-12-15T00:30:52+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 7,
+     "unique_results": 7
+    }
+   },
+   "zero": 0
+  },
+  "sport/soccer|penalty kick": {
+   "last": "2026-12-15T00:30:52+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 23,
+     "unique_results": 23
+    }
+   },
+   "zero": 0
+  },
+  "sport/soccer|soccer": {
+   "last": "2026-12-15T00:30:52+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 6,
+     "unique_results": 6
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 2,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "sport/soccer|soccer dribble": {
+   "last": "2026-12-15T00:30:52+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "sport/soccer|soccer player": {
+   "last": "2026-12-15T00:30:52+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 3,
+     "unique_results": 3
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 2,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "sport/soccer|soccer practice": {
+   "last": "2026-12-15T00:30:52+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "sport/soccer|soccer stadium": {
+   "last": "2026-12-15T00:30:52+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 3,
+     "unique_results": 3
+    },
+    "pixabay": {
+     "last_searched": "2026-12-15T00:30:52+00:00",
+     "searches": 1,
+     "selected": 1,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
   }
  }
 }
