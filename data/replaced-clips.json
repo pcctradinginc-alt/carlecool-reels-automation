@@ -1208,6 +1208,38 @@
     "pxb-274306"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "UhS3ZlR42g",
+   "issue": 394,
+   "motif": "porsche",
+   "title": "Silver Porsche on a Rainy, Winding Forest Road — Scenic Drive",
+   "theme": "baseball",
+   "director": "anthony_mandler",
+   "at": "2026-12-15T13:24:32+00:00",
+   "embedding": "Kyn7pegdgqlepSmqJiUEKXmlQKaapP4YPizkKbAo1Ss7qluqwSmgKdmp0ajKq8qnOhj+qtIlwaoZnt2Z8ic/HweklymKJI0l/Sk3q7shNignI/emqqndJ1wsvakPpIYo4yUco1go4Sv+IwuqEa0hrU2ksyV4JD0o+K6sJFYoN6HSKAymMp3bKsgmPyZBq+gaZCbioXIppSi8pTknYpncpDssrqhMH/GV1ibIJuCq3aF1qBurRKcpqwkrCqWno9secKOVJOWpsp70ovQrj6Ako5upoikWJleq3iM/o30nBSTrocem3CReKsoqkqa9oyqhwCg3JiMs0inTJWAmoKiFIGOrlRwHk3+ly6pzo3SgcSVaqECoiaRfrCyaaRW0JAgmASycJoSneqkyIRgZzKAnKJ80fqVonbgmkKgRnOWrKaobo/CpY6NbJk8mnCo+KUAkSqqPKL2Z7yosqg0dGCk9moQdoqfBKImkMRDaJiIo1KJ7JfKrk6JppWSeeCI9KlyqbaiJIgYMgSqXHgGsvyJ/Ko6xQy4TmaYo8yvwJIYoCCMnIiGn9ROZn3wpfqj8LSCpXhwwrNynSClRpHIlX6heKq4giB5+psYYy6Y0KTMoOqVereCphShtGW2KPyo7IjsehTCEpEExdCPCKGUoDqw6qE+l1KWKKGgkDis/q8IgNh8EqhggcazkqcgpvKWMI02kd6P7J5IjYKXipgenYCjgpQagyhd7oOyq/J1mpfInTSZQIwSgniE3mj2gIKqXI9wlghPTobWneauzpe2qsSTJoMSpyay7KNcrI6yCquqpmSe/o0ol5qyctDyirirSKvWt86FuK3WNcqCwLCsjXqZvqW6nmqP8JrwtXqa3pGWtBypjqFUs/KbuHSoqNC1eLDslBqkNJpygBSvJpiAkhiNVqmChSBgFKDIYFiSfqFqr/Kjgq9cmt6Dbp5Ypb6W6JpYmD63jKqUlmSmYHEWkTppkK9qkTCyAJ+ufCKUCKMEquyYNpios0SpOJvuk3yL/q00fVBQOMC4lK6qbqiOmSSN+JWQiiiQrrxgoFCTvIS4jx6ewoi4tKamGnWKf5SQ5nbof7Zg5plklUqAUrHkuQyTHpTKmCCNmKOWlMSstoq8qOabVqpOe0yMupLYmzZpTJ5mobaaWHHyszaLJoTinAaehJUslP6iYJ44fb6mcHvgfexn8K3eokC2jnw2p8ayVJEIpUx3CqhYrkCxYJhMrgaDxInIrya6qqX4m+SDFqHWn4qqHoeinRKA7rIokFKEVK1MngiraJjeivC0Tp9kn0ylMIOIg/ihmMaKpMyenKa+YESU7qESk8ajZqpWlqCiwKTUohyRZo12oh6lLFWGsgav8qA==",
+   "kept_ids": [
+    "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7",
+    "nara-485327469",
+    "pxb-45261",
+    "wm-0926eaf378e6",
+    "pxb-133206",
+    "OieHsqGTIL"
+   ],
+   "diagnosis": [
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.83,
+     "value": 13.361
+    },
+    {
+     "trait": "weak",
+     "label": "technisch / filmisch schwach",
+     "z": -1.02,
+     "value": 0.396
+    }
+   ]
   }
  ],
  "kept": [
@@ -1555,6 +1587,26 @@
    "id": "pxb-274306",
    "issue": 361,
    "motif": "brazil sao paulo"
+  },
+  {
+   "id": "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7",
+   "issue": 394,
+   "motif": "baseball 1950s"
+  },
+  {
+   "id": "nara-485327469",
+   "issue": 394,
+   "motif": "baseball"
+  },
+  {
+   "id": "pxb-45261",
+   "issue": 394,
+   "motif": "empty grandstand"
+  },
+  {
+   "id": "OieHsqGTIL",
+   "issue": 394,
+   "motif": "american flag"
   }
  ]
 }
