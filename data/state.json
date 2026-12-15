@@ -9526,7 +9526,12 @@
     "at": "2026-12-15T13:59:56.019247+00:00",
     "issue_number": 395,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b2147e1436dd352b219bd24",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
