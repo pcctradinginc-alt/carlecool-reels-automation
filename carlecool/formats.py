@@ -34,12 +34,13 @@ def _share(key: str) -> float:
     return int.from_bytes(hashlib.sha256(key.encode()).digest()[:2], "big") / 65535.0
 
 
-def choose(run_key: str, *, sport: bool) -> dict:
-    """The format of this Reel; CARLECOOL_FORMAT forces one (manual runs)."""
+def choose(run_key: str, *, sport: bool, weights: dict[str, float] | None = None) -> dict:
+    """The format of this Reel; CARLECOOL_FORMAT forces one (manual runs). `weights`: the
+    duo's plan (v3.narrative_direction.formats), else the global plan."""
     forced = os.getenv("CARLECOOL_FORMAT", "").strip().lower()
     if forced in FORMATS:
         return {"format": forced, "reason": "manual"}
-    weights = SPORT_WEIGHTS if sport else OTHER_WEIGHTS
+    weights = weights or (SPORT_WEIGHTS if sport else OTHER_WEIGHTS)
     x, acc = _share(f"{run_key}|format"), 0.0
     for name, w in weights.items():
         acc += w

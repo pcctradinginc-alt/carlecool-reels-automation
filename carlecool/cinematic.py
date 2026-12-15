@@ -17,6 +17,8 @@ class Shot:
     duration: float
 
 
+CUT_LEAD_FRAMES = 0  # Creative Engine V3: beats are on the attack now, no compensating lead
+
 def plan_cuts(duration: float, bpm: float, *, pace: str = "medium",
               beat_phase: float = 0.0) -> list[float]:
     """Plan shot boundaries on estimated beat positions (including phase).
@@ -101,7 +103,9 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
     * A cut is always placed on the hook's downbeat so picture and drop change together.
     * Very fast songs (>140 BPM) are treated in half-time: their bars are short anyway.
     * A cut snaps to the audible hit (onset) when it is within 40 ms of the tracked grid.
-    * Each cut is pulled one frame early so the new image registers with the kick.
+    * Cuts sit ON the hit (CUT_LEAD_FRAMES = 0). Until V3 each cut was pulled one frame early;
+      that lead compensated the beat tracker's ~36 ms lag. Since V3 the beats are on the
+      attack, so the old lead would put every cut ~42 ms before the sound (smoke audit).
     Falls back to the beat grid planner when no usable bar grid exists.
     """
     if pace not in ("slow", "medium", "fast"):
@@ -256,7 +260,8 @@ def plan_cuts_from_beats(duration: float, beats: tuple[float, ...] | list[float]
             # in action mode up to 90 ms: the hit, not the computed grid, is what the ear hears
             snapped.append(near if abs(near - b) <= (0.09 if action else 0.075) else b)
         boundaries = snapped
-    edges = [b - frame if b - frame > 0 else b for b in boundaries[1:]]  # one frame early
+    lead = CUT_LEAD_FRAMES * frame
+    edges = [b - lead if b - lead > 0 else b for b in boundaries[1:]]
     points = [0.0] + [e for e in edges if 0 < e < duration] + [float(duration)]
     out = [round(b - a, 4) for a, b in zip(points, points[1:]) if b - a > 1e-6]
     out[-1] = round(duration - sum(out[:-1]), 4)

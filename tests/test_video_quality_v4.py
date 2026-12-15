@@ -75,8 +75,9 @@ def test_bar_based_cuts_land_on_downbeats_and_breathe_in_calm_parts(pace):
     assert math.isclose(sum(cuts), 16.0, abs_tol=1e-3)
     assert min(cuts) >= 0.9  # no flicker
     edges = list(np.cumsum(cuts)[:-1])
-    frame = 1 / FPS
-    # every cut sits on a bar start ("the one"; half-bar only in fast pace), one frame early
+    from carlecool.cinematic import CUT_LEAD_FRAMES
+    frame = CUT_LEAD_FRAMES / FPS
+    # every cut sits on a bar start ("the one"; half-bar only in fast pace), on the beat since V3
     grid = list(downs) + ([d + 1.0 for d in downs] if pace == "fast" else [])
     # hook first: the first cut comes early (≤ FIRST_SHOT_MAX, may be a half bar)
     from carlecool.cinematic import FIRST_SHOT_MAX
@@ -265,10 +266,10 @@ def test_cuts_snap_to_the_audible_kick():
     kicks = [d + 0.03 for d in downs]  # real hit 30 ms after the tracked grid
     cuts = plan_cuts_from_beats(16.0, beats, downs, energy, pace="medium", hook_at=8.0, kicks=kicks)
     edges = list(np.cumsum(cuts)[:-1])[1:]  # the early first cut sits on a half bar
-    assert all(any(abs(e + 1 / FPS - k) < 1e-3 for k in kicks) for e in edges)
+    assert all(any(abs(e + __import__('carlecool.cinematic', fromlist=['x']).CUT_LEAD_FRAMES / 24 - k) < 1e-3 for k in kicks) for e in edges)  # V3: on the kick
     far = [d + 0.1 for d in downs]  # too far away: keep the grid
     cuts = plan_cuts_from_beats(16.0, beats, downs, energy, pace="medium", hook_at=8.0, kicks=far)
-    assert all(any(abs(e + 1 / FPS - d) < 1e-3 for d in downs) for e in np.cumsum(cuts)[:-1][1:])
+    assert all(any(abs(e + __import__('carlecool.cinematic', fromlist=['x']).CUT_LEAD_FRAMES / 24 - d) < 1e-3 for d in downs) for e in np.cumsum(cuts)[:-1][1:])
 
 
 def test_motion_matching_puts_moving_clips_on_loud_passages():

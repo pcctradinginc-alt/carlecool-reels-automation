@@ -204,6 +204,8 @@ EMOTION_PROBES = {
     "the_blaze": ("two people embracing emotionally", "friends hugging at a reunion",
                   "family members sharing a tender moment", "a joyful community dancing together",
                   "people looking each other in the eyes with emotion", "a person crying tears of joy"),
+    "visual_sampling": ("a playful repeating mechanical movement", "a surprising optical illusion",
+                        "a spinning circular object in rhythm", "a nostalgic vintage television picture"),
 }
 REFERENCE_PROMPTS = {  # visual descriptions of the reference films (no artist name: CLIP would read text)
     "sport": {"impact": ("an athlete lit from behind by stadium floodlights against deep shadows",
@@ -234,6 +236,10 @@ REFERENCE_PROMPTS = {  # visual descriptions of the reference films (no artist n
                                "a group of young men dancing together in a housing estate at dusk",
                                "a family reunion with hugs, warm natural colours, documentary film still",
                                "slow motion close-up of a face with tears of joy")},
+    "visual_sampling": {"sampler": ("a spinning vinyl record on a turntable seen from above, film still",
+                                    "rotating brass gears of a vintage machine in close-up",
+                                    "a carousel turning at night in saturated colour",
+                                    "a vintage television set glowing in a dark room")},
 }
 AUTHENTIC_PROMPTS = ("candid documentary footage of real people", "an unstaged home movie moment",
                      "handheld footage of a real event, natural light")

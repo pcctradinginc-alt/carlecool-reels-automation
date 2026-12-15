@@ -682,5 +682,130 @@
       "emotion_ok": "visible emotion (at least 50 %)",
       "avg_ok": "shot rhythm (2.0–3.0 s average)"
     }
+  },
+  "v3": {
+    "id": "the_blaze",
+    "version": "3.0.0",
+    "identity": "HUMAN MOMENTS",
+    "creative_director": "The Blaze",
+    "creative_partner": "Henry-Alex Rubin",
+    "creative_references": [
+      "documentary realism and intimate storytelling",
+      "genuine emotion and human connection",
+      "small gestures and family memories"
+    ],
+    "visual_identity": {
+      "mood": "warm documentary intimacy",
+      "texture": "natural light, handheld"
+    },
+    "narrative_direction": {
+      "formats": {
+        "impossible_loop": 0.4,
+        "perfect_sync": 0.6
+      },
+      "concepts": [
+        "returning home",
+        "unexpected kindness",
+        "friends embracing",
+        "a generational connection"
+      ]
+    },
+    "music_interpretation": {
+      "grid": "downbeat",
+      "cut_on": "downbeat",
+      "anchor": "emotional lift"
+    },
+    "footage_strategy": {
+      "prompts": [
+        "friends embracing in natural light",
+        "a family reunion at an airport",
+        "an elderly couple dancing in a kitchen"
+      ]
+    },
+    "camera_language": [
+      "an observational handheld shot of two people embracing",
+      "an intimate close-up of a real facial expression",
+      "a documentary shot of a family in natural light"
+    ],
+    "color_palette": {
+      "source": "v2.bildwelten"
+    },
+    "hook_strategy": {
+      "openings": [
+        "emotional_close_up",
+        "mid_action_entry"
+      ]
+    },
+    "story_structure": [
+      "character",
+      "anticipation",
+      "action",
+      "reaction",
+      "resolution"
+    ],
+    "motion_sync": {
+      "grid": "downbeat",
+      "required": false
+    },
+    "editing_grammar": {
+      "techniques": [
+        "freeze"
+      ],
+      "max_effect_share": 0.1
+    },
+    "creative_twist": {
+      "rate": 0.2,
+      "types": [
+        "unexpected_reveal",
+        "repetition_with_variation"
+      ]
+    },
+    "payoff_strategy": {
+      "payoff": "the emotional response, held long enough to be felt"
+    },
+    "loop_strategy": {
+      "types": [
+        "musical",
+        "narrative"
+      ]
+    },
+    "branding": {
+      "variants": [
+        "end_title",
+        "early_signature",
+        "none"
+      ]
+    },
+    "quality_gate": {
+      "cut_within_80ms": 0.9,
+      "motion_within_80ms": 0.8,
+      "median_abs_ms": 45,
+      "av_offset_frames": 1,
+      "loop_audio_frames": 1
+    },
+    "negative_rules": [
+      "a staged corporate gesture",
+      "unrelated faces in a row",
+      "an exploitative image of suffering",
+      "an aggressive fast montage"
+    ],
+    "fallback_strategy": {
+      "format": "perfect_sync",
+      "concept": "one gesture and the response to it"
+    },
+    "performance_memory": {
+      "dimensions": [
+        "platform",
+        "track",
+        "director_version",
+        "format",
+        "duration",
+        "twist"
+      ]
+    },
+    "duration": [
+      10,
+      18
+    ]
   }
 }

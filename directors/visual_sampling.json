@@ -1,0 +1,574 @@
+{
+  "_about": "Creative Engine V3 (owner brief, 16 Dec 2026): VISUAL SAMPLING. Pictures are treated like a producer treats samples: short fragments cut on the grid, repeated (stutter), reversed, frozen and joined by measured match cuts. Every field is read by production code; the v3 block by carlecool/v3.py and carlecool/sampling.py. See docs/creative-engine-v3-visual-sampling.md.",
+  "name": "visual_sampling",
+  "label": "VISUAL SAMPLING – Rousselet × Hudson",
+  "active": true,
+  "order": 6,
+  "version": "3.0.0",
+  "summary": "Bilder wie Samples: kurze Bewegungsfragmente, rhythmisch wiederholt, umgekehrt und über gemessene Form-Match-Cuts verbunden; Archiv, Mechanik, Musiktechnik und Wissenschaft.",
+  "world": "visual_sampling",
+  "variant": null,
+  "references": null,
+  "pace": "fast",
+  "always_roles": [],
+  "themes": {
+    "music_machines": {
+      "label": "Music Machines – Vinyl, Tape & Samplers",
+      "topics": [
+        "dj",
+        "studio",
+        "vintage_media"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "turntable",
+        "vinyl record",
+        "cassette tape",
+        "drum machine",
+        "synthesizer",
+        "mixing console",
+        "tape machine",
+        "reel to reel",
+        "record store",
+        "jukebox"
+      ],
+      "roles": [],
+      "archive": 2,
+      "archive_words": [
+        "phonograph",
+        "gramophone",
+        "jukebox"
+      ],
+      "lines": [
+        "everything is a sample",
+        "the world plays the beat"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      },
+      "bildwelten": [
+        "sampler"
+      ]
+    },
+    "mechanical_orchestra": {
+      "label": "Mechanical Orchestra",
+      "topics": [
+        "machinery"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "gears turning",
+        "conveyor belt",
+        "factory machine",
+        "clockwork",
+        "piston engine",
+        "printing press",
+        "escalator",
+        "assembly line",
+        "loom weaving",
+        "mechanism"
+      ],
+      "roles": [],
+      "archive": 2,
+      "archive_words": [
+        "machine",
+        "factory",
+        "industrial"
+      ],
+      "lines": [
+        "the machines keep time",
+        "mechanical orchestra"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      },
+      "bildwelten": [
+        "sampler"
+      ]
+    },
+    "archive_remix": {
+      "label": "Archive Remix – Vintage TV & Educational Films",
+      "topics": [
+        "vintage_media",
+        "dance"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "vintage television",
+        "1950s commercial",
+        "educational film",
+        "newsreel",
+        "vintage dance",
+        "film projector",
+        "retro advertisement",
+        "old tv set",
+        "industrial film",
+        "vintage radio"
+      ],
+      "roles": [],
+      "archive": 3,
+      "archive_words": [
+        "newsreel",
+        "educational film",
+        "dance"
+      ],
+      "lines": [
+        "archive remix",
+        "one movement across decades"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "bildwelten": [
+        "sampler"
+      ]
+    },
+    "infinite_motion": {
+      "label": "Infinite Motion – Carousels & Wheels",
+      "topics": [
+        "carousel",
+        "geometry"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "carousel",
+        "ferris wheel",
+        "spinning wheel",
+        "merry-go-round",
+        "spiral staircase",
+        "tunnel",
+        "rotating",
+        "kaleidoscope",
+        "escalator",
+        "revolving door"
+      ],
+      "roles": [],
+      "archive": 2,
+      "archive_words": [
+        "carousel",
+        "merry-go-round",
+        "fairground"
+      ],
+      "lines": [
+        "infinite motion",
+        "round and round"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      },
+      "bildwelten": [
+        "sampler"
+      ]
+    },
+    "cosmic_lab": {
+      "label": "Cosmic Lab – Space & Science",
+      "topics": [
+        "space",
+        "science"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "planet earth rotating",
+        "moon",
+        "rocket launch",
+        "solar eclipse",
+        "astronaut",
+        "pendulum",
+        "magnetic field",
+        "oscilloscope",
+        "water ripple",
+        "microscope"
+      ],
+      "roles": [],
+      "archive": 2,
+      "archive_words": [
+        "apollo",
+        "rocket",
+        "experiment"
+      ],
+      "lines": [
+        "one shape around the world",
+        "time moving backwards"
+      ],
+      "music": {
+        "tempo": "mid",
+        "space": "spacious"
+      },
+      "bildwelten": [
+        "sampler"
+      ]
+    }
+  },
+  "search": [
+    "turntable",
+    "vinyl record",
+    "gears turning",
+    "carousel",
+    "vintage television",
+    "rocket launch",
+    "oscilloscope",
+    "spinning wheel"
+  ],
+  "roles": {},
+  "wanted": [
+    "a spinning vinyl record on a turntable seen from above",
+    "rotating gears of a machine in close-up",
+    "a carousel turning at night",
+    "a vintage television set showing a picture",
+    "planet earth rotating in space",
+    "a circular object filling the frame",
+    "a repeating geometric pattern",
+    "an oscilloscope wave on a green screen"
+  ],
+  "unwanted": [
+    "a generic corporate advertisement",
+    "a computer generated graphic",
+    "a digital glitch effect",
+    "a stock photo of a smiling model looking into the camera",
+    "text on screen"
+  ],
+  "look": {
+    "archive_films": 3,
+    "dissolve": 0.0,
+    "dissolve_below": 0.0,
+    "light_leaks": false,
+    "gate_weave": false,
+    "home_movie_flicker": false,
+    "film_gate_share": 0.0,
+    "grain_boost": 2,
+    "chroma_shift": 1,
+    "slowmo": 1.0,
+    "slowmo_below": 0.0,
+    "step_print": false,
+    "punch_in_above": 0.95,
+    "exposure_jitter": 0.0,
+    "bw_contrast": 1.1,
+    "bw_share": 0.15
+  },
+  "grade": [
+    "eq=contrast=1.06:saturation=1.08",
+    "curves=all='0/0.02 0.5/0.5 1/0.98'"
+  ],
+  "weights": {
+    "nature": 5,
+    "studio": 30,
+    "americana": 15,
+    "skate": 10,
+    "y2k": 25,
+    "night": 15
+  },
+  "fx": {
+    "push": 0.04,
+    "drift": 0.0,
+    "flash": 0.1,
+    "flashes": 1
+  },
+  "hook_lines": [
+    "everything is a sample",
+    "the world plays the beat"
+  ],
+  "hook_strategies": [
+    "motion",
+    "unusual"
+  ],
+  "storytelling": {
+    "principle": "Das Bild ist ein Sample: Das erste Fragment fällt auf die erste Zählzeit, wird im Raster wiederholt, variiert und über Form verbunden; das Ende schließt in den Anfang.",
+    "arc": {
+      "hook": [
+        0,
+        0.1
+      ],
+      "anticipation": [
+        0.1,
+        0.4
+      ],
+      "payoff": [
+        0.4,
+        0.8
+      ],
+      "afterglow": [
+        0.8,
+        1
+      ]
+    },
+    "hold_payoff_s": 0.8,
+    "payoff_prompts": [
+      "a spinning vinyl record",
+      "a carousel turning",
+      "gears turning in a machine",
+      "planet earth rotating"
+    ]
+  },
+  "v2": {
+    "identity": "Visual Sampling",
+    "references": [
+      "François Rousselet – rhythmic montage",
+      "Oscar Hudson – practical optical illusion"
+    ],
+    "emotions": [
+      "Verspieltheit",
+      "Staunen",
+      "Rhythmus",
+      "Überraschung",
+      "Nostalgie"
+    ],
+    "palette_policy": "dominant_per_reel",
+    "bildwelten": {
+      "sampler": {
+        "label": "Sampler",
+        "palette": {
+          "Signal Red": "#E0322B",
+          "Tape Amber": "#E8A33C",
+          "Oscilloscope Green": "#3FD27C",
+          "Cathode Blue": "#2F5FD0",
+          "Bakelite Black": "#14110F",
+          "Paper White": "#EFE8DA"
+        },
+        "base": "Bakelite Black",
+        "grade": [],
+        "look": {
+          "match_transitions": true
+        },
+        "wanted": [
+          "a circular object filling the frame from above",
+          "a mechanical movement repeating in a steady rhythm",
+          "a vintage screen glowing in a dark room"
+        ]
+      }
+    },
+    "cut": {
+      "avg": [
+        0.8,
+        1.4
+      ],
+      "min": 0.25,
+      "max": 2.6,
+      "slowmo": [
+        0.0,
+        0.15
+      ],
+      "bw": [
+        0.0,
+        0.35
+      ],
+      "archive": [
+        0.15,
+        0.5
+      ],
+      "people_min": null,
+      "emotion_min": null,
+      "sync": "kick",
+      "snap_s": 0.06
+    },
+    "transitions": {
+      "allowed": [
+        "hard_cut",
+        "motion_match",
+        "zoom",
+        "flash"
+      ],
+      "special_per_20s": [
+        1,
+        3
+      ],
+      "dissolve": false
+    },
+    "dramaturgy": {
+      "opening": "motion",
+      "payoff": "energy",
+      "ending": "loop_motion"
+    },
+    "music": {
+      "tempo": [
+        "mid",
+        "fast"
+      ],
+      "drive": "groove",
+      "sound": [
+        "warm",
+        "bright"
+      ]
+    },
+    "quality_floor": {
+      "technical": 0.4
+    },
+    "scoring": {
+      "motion": 25,
+      "composition": 20,
+      "emotion": 0,
+      "light_color": 10,
+      "authenticity": 5,
+      "narrative": 5,
+      "originality": 25,
+      "technical": 10
+    },
+    "identity_checks": {
+      "avg_ok": "short sampled cuts (0.8–1.4 s average)",
+      "special_min_ok": "at least one accent per 20 s"
+    }
+  },
+  "v3": {
+    "id": "visual_sampling",
+    "version": "3.0.0",
+    "identity": "VISUAL SAMPLING",
+    "creative_director": "François Rousselet",
+    "creative_partner": "Oscar Hudson",
+    "creative_references": [
+      "rhythmic montage and archival remix",
+      "practical optical illusions and impossible loops",
+      "repetition and variation like samples"
+    ],
+    "visual_identity": {
+      "mood": "playful retro surrealism",
+      "texture": "analog media, graphic repetition"
+    },
+    "narrative_direction": {
+      "formats": {
+        "impossible_loop": 0.5,
+        "perfect_sync": 0.5
+      },
+      "concepts": [
+        "everything is a sample",
+        "one shape around the world",
+        "the world plays the beat",
+        "mechanical orchestra",
+        "objects changing identity",
+        "time moving backwards"
+      ]
+    },
+    "music_interpretation": {
+      "grid": "kick",
+      "cut_on": "subdivision",
+      "anchor": "percussion subdivision"
+    },
+    "footage_strategy": {
+      "prompts": [
+        "a spinning vinyl record seen from above",
+        "rotating gears of a vintage machine",
+        "a carousel turning at night"
+      ]
+    },
+    "camera_language": [
+      "a circular object centred and filling the frame",
+      "a top down view of a rotating object",
+      "a repeating geometric pattern in perspective"
+    ],
+    "color_palette": {
+      "source": "v2.bildwelten"
+    },
+    "hook_strategy": {
+      "openings": [
+        "match_cut_opening",
+        "unexpected_object",
+        "musical_impact"
+      ]
+    },
+    "story_structure": [
+      "hook",
+      "movement",
+      "detail",
+      "reveal",
+      "loop_bridge"
+    ],
+    "motion_sync": {
+      "grid": "kick",
+      "required": true
+    },
+    "editing_grammar": {
+      "techniques": [
+        "stutter",
+        "reverse",
+        "freeze",
+        "match_cut",
+        "split_screen"
+      ],
+      "max_effect_share": 0.5
+    },
+    "creative_twist": {
+      "rate": 0.2,
+      "types": [
+        "time_reversal",
+        "surprising_match_cut",
+        "repetition_with_variation",
+        "circular_narrative"
+      ]
+    },
+    "payoff_strategy": {
+      "payoff": "a measured match cut or stutter on the strongest accent"
+    },
+    "loop_strategy": {
+      "types": [
+        "seamless_source",
+        "match_cut",
+        "motion",
+        "musical"
+      ]
+    },
+    "branding": {
+      "variants": [
+        "end_title",
+        "corner_identity",
+        "none"
+      ]
+    },
+    "quality_gate": {
+      "cut_within_80ms": 0.9,
+      "motion_within_80ms": 0.8,
+      "median_abs_ms": 45,
+      "av_offset_frames": 1,
+      "loop_audio_frames": 1
+    },
+    "negative_rules": [
+      "a random pile of digital effects",
+      "a computer generated graphic",
+      "a low resolution blurry video"
+    ],
+    "fallback_strategy": {
+      "format": "perfect_sync",
+      "concept": "the world plays the beat"
+    },
+    "performance_memory": {
+      "dimensions": [
+        "platform",
+        "track",
+        "director_version",
+        "format",
+        "technique",
+        "duration"
+      ]
+    },
+    "duration": [
+      6,
+      13
+    ]
+  }
+}

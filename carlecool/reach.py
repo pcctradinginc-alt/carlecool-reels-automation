@@ -77,7 +77,8 @@ def music_entry_cut(intervals: list[float], kicks, downbeats, lo: float = 0.8, h
     second = intervals[0] + intervals[1]
     out = list(intervals)
     for accent in accents:
-        t = accent - 1 / 24  # one frame early, like every cut
+        from .cinematic import CUT_LEAD_FRAMES, FPS
+        t = accent - CUT_LEAD_FRAMES / FPS  # on the accent, like every cut since V3
         if t >= second - 0.6:
             break
         if max_len is not None and second - t > max_len + 1e-6:

@@ -349,7 +349,9 @@ def clip_verdicts(images, world: str | None, clip) -> list[tuple[float, str] | N
         model, preprocess, tokenizer = clip
         wanted = WANTED.get(_directors.key(world) or "") or WANTED.get(world or "", WANTED["lana"])
         # Phase 2: era / clothing / vehicle negatives of the director (e.g. modern smartphones)
-        unwanted = list(UNWANTED) + list((_directors.get(_directors.key(world)) or {}).get("unwanted") or [])
+        from . import v3 as _v3
+        unwanted = (list(UNWANTED) + list((_directors.get(_directors.key(world)) or {}).get("unwanted") or [])
+                    + _v3.negative_prompts(_directors.key(world)))  # V3: the duo's negative rules
         if PEOPLE_ALL:  # owner, 13 Dec: gym / running Reels show sportswear by nature
             unwanted = [u for u in unwanted if "sportswear" not in u and "sneakers" not in u]
         prompts = [f"a photo of {p}" for p in wanted] + unwanted

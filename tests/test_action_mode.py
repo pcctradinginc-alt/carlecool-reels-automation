@@ -22,7 +22,7 @@ def test_action_mode_cuts_faster_on_wild_song():
     t = 0.0
     for d in wild[:-1]:
         t += d
-        assert min(abs(t + 1 / 24 - b) for b in beats) < 0.02
+        assert min(abs(t + __import__('carlecool.cinematic', fromlist=['x']).CUT_LEAD_FRAMES / 24 - b) for b in beats) < 0.02  # V3: no cut lead
 
 
 def test_most_active_picks_moving_window_without_overlap():

@@ -15,6 +15,7 @@ from carlecool import (critic_audit, delivery_check, direction, director_report,
 
 BERLIN = ZoneInfo("Europe/Berlin")
 V2 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "sport")
+ACTIVE = V2 + ("visual_sampling",)  # Creative Engine V3: sixth duo (rotation only from rotation.json v3_from)
 
 
 def test_schedule_switch_preserves_existing_journal():
@@ -55,11 +56,11 @@ def test_sport_profile():
 
 
 def test_active_directors_and_history():
-    assert set(directors.active()) == set(V2) or __import__("os").getenv("CARLECOOL_DIRECTORS")
+    assert set(directors.active()) == set(ACTIVE) or __import__("os").getenv("CARLECOOL_DIRECTORS")
     for old in ("lana", "night"):
         doc = directors.get(old)
         assert doc and doc["active"] is False and doc.get("retired")
-    assert set(direction.v2_names()) == set(V2)
+    assert set(direction.v2_names()) == set(ACTIVE)
 
 
 def test_slot_times_follow_berlin_summer_and_winter_time():

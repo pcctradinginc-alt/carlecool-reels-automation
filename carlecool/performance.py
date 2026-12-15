@@ -46,7 +46,13 @@ MIN_LIFT = 0.15        # +15 % median score difference
 # 92 BPM "18 s" and "30 s" both became 20.87 s). Three length windows, whole bars inside
 # each window, planned as 40 / 40 / 20 % of the production (per song, the most
 # under-represented window comes next):
-LENGTHS = {"very_short": (6.0, 9.0, 0.4), "short": (9.0, 13.0, 0.4), "narrative": (14.0, 20.0, 0.2)}
+# Creative Engine V3: Micro 6–9 s, Short over 9–13 s, Narrative over 13–20 s (40/40/20, a starting
+# experiment, not a proven optimum). "Over": the lower bound is exclusive by one output frame.
+FRAME_S = 1 / 30
+LENGTHS = {"very_short": (6.0, 9.0, 0.4), "short": (9.0 + FRAME_S, 13.0, 0.4),
+           "narrative": (13.0 + FRAME_S, 20.0, 0.2)}
+LENGTH_LABELS = {"very_short": "Micro", "short": "Short", "narrative": "Narrative", "long": "Long"}
+MIN_DIRECTOR_OVERLAP = 1.0  # a window counts for a duo when it overlaps the duo's range by ≥ 1 s
 LENGTH_ALIASES = {"long": "narrative", "xs": "very_short"}
 SHORT_TARGET = 11.0  # middle of the "short" window (retry after thin material)
 METRICS = ("views", "impressions", "reach", "likes", "comments", "shares", "saves", "reposts",
@@ -419,11 +425,11 @@ def load_model(path: Path = MODEL_PATH) -> dict:
 
 def bucket(length: float) -> str:
     length = float(length)
-    if length <= 9.25:
+    if length <= 9.0 + FRAME_S / 2:
         return "very_short"
-    if length <= 13.5:
+    if length <= 13.0 + FRAME_S / 2:
         return "short"
-    return "narrative" if length <= 20.5 else "long"
+    return "narrative" if length <= 20.0 + FRAME_S / 2 else "long"
 
 
 def length_name(value: str) -> str | None:
@@ -432,8 +438,8 @@ def length_name(value: str) -> str | None:
     return v if v in LENGTHS else None
 
 
-def _length_choice(name: str, reason: str) -> dict:
-    lo, hi, _ = LENGTHS[name]
+def _length_choice(name: str, reason: str, windows: dict | None = None) -> dict:
+    lo, hi = (windows or {}).get(name) or LENGTHS[name][:2]
     return {"bucket": name, "target": round((lo + hi) / 2, 2), "min": lo, "max": hi, "reason": reason}
 
 
@@ -441,23 +447,76 @@ def _share(key: str) -> float:
     return int.from_bytes(hashlib.sha256(key.encode()).digest()[:2], "big") / 65535.0
 
 
+def director_windows(director: str | None) -> dict[str, tuple[float, float]]:
+    """Global windows intersected with the duo's preferred range (v3.duration); windows that
+    overlap it by less than MIN_DIRECTOR_OVERLAP drop out. Without a v3 range: the global ones."""
+    from . import v3
+    rng = v3.duration(director)
+    out = {}
+    for k, (lo, hi, _) in LENGTHS.items():
+        if rng is None:
+            out[k] = (lo, hi)
+            continue
+        a, b = max(lo, rng[0]), min(hi, rng[1])
+        if b - a >= MIN_DIRECTOR_OVERLAP - 1e-9:
+            out[k] = (round(a, 4), round(b, 4))
+    return out or {k: (lo, hi) for k, (lo, hi, _) in LENGTHS.items()}
+
+
 def choose_length(track_id: str, previews: list[dict], long_target: float, run_key: str,
-                  model: dict | None = None) -> dict:
-    """Length window of this Reel: 6–9 s / 9–13 s / 14–20 s planned 40 / 40 / 20 %. Per song,
+                  model: dict | None = None, director: str | None = None) -> dict:
+    """Length window of this Reel: 6–9 s / 9–13 s / 13–20 s planned 40 / 40 / 20 %. Per song,
     the window furthest below its share comes next (ties: by run key); a learned preference
     (report-only today) would take 70 %. CARLECOOL_LENGTH forces one (manual runs)."""
     forced = length_name(os.getenv("CARLECOOL_LENGTH", ""))
     if forced:
-        return _length_choice(forced, "manual")
+        return _length_choice(forced, "manual")  # owner override beats the duo's range
+    windows = director_windows(director)
     if os.getenv("CARLECOOL_LENGTH_TEST", "on").strip().lower() in ("off", "false", "0", "no"):
-        return _length_choice("short", "length plan off")
+        return _length_choice("short" if "short" in windows else next(iter(windows)), "length plan off",
+                              windows)
     used = [p.get("length_bucket") for p in previews
-            if str(p.get("track_id")) == str(track_id) and p.get("length_bucket") in LENGTHS]
+            if str(p.get("track_id")) == str(track_id) and p.get("length_bucket") in windows]
     n = len(used) + 1
-    deficit = {k: share * n - used.count(k) for k, (_, _, share) in LENGTHS.items()}
-    order = sorted(LENGTHS, key=lambda k: (-round(deficit[k], 6), _share(f"{run_key}|{k}")))
-    counts = ", ".join(f"{used.count(k)}× {k}" for k in LENGTHS)
-    return _length_choice(order[0], f"plan 40/40/20 (this song so far: {counts})")
+    total = sum(LENGTHS[k][2] for k in windows)
+    deficit = {k: LENGTHS[k][2] / total * n - used.count(k) for k in windows}
+    order = sorted(windows, key=lambda k: (-round(deficit[k], 6), _share(f"{run_key}|{k}")))
+    counts = ", ".join(f"{used.count(k)}× {k}" for k in windows)
+    scope = f"duo range {director}" if len(windows) < len(LENGTHS) or director else "plan 40/40/20"
+    return _length_choice(order[0], f"{scope} (this song so far: {counts})", windows)
+
+
+LEARNING_MODES = ("off", "report_only", "controlled_application")
+EXPLORATION = 0.3  # controlled application: 70 % apply the confirmed result, 30 % explore
+
+
+def learning_mode() -> str:
+    """CARLECOOL_LEARNING (default report_only): never switched on by historical data."""
+    v = os.getenv("CARLECOOL_LEARNING", "report_only").strip().lower()
+    return v if v in LEARNING_MODES else "report_only"
+
+
+def applied_model(model: dict | None, run_key: str) -> tuple[dict, dict]:
+    """(what production may use, record of it). Only results the model itself marked
+    "decided" (min_posts observations AND min_lift, per platform) are applied; everything else
+    stays report-only. Owner overrides (env inputs) are read before and win."""
+    mode = learning_mode()
+    if mode != "controlled_application" or not model:
+        return {}, {"mode": mode, "applied": []}
+    if _share(f"{run_key}|explore") < EXPLORATION:
+        return {}, {"mode": mode, "applied": [], "exploration": True}
+    keep, applied = {}, []
+    for key in ("question", "text", "length"):
+        info = model.get(key) or {}
+        if info.get("decided"):
+            keep[key] = info
+            applied.append(key)
+    roles = {r: i for r, i in (model.get("roles") or {}).items() if i.get("decided")}
+    if roles:
+        keep["roles"] = roles
+        applied += [f"role:{r}" for r in roles]
+    return keep, {"mode": mode, "applied": applied, "exploration": False,
+                  "model_version": model.get("version"), "observations": model.get("observations")}
 
 
 def choose_excerpt(track_id: str, previews: list[dict], run_key: str, avoid: str | None = None) -> dict:
@@ -512,7 +571,7 @@ def summary(model: dict | None) -> str:
         return "Performance: noch keine Plattform-Zahlen"
     platform = model.get("platform")
     parts = [f"Performance aus {n} Post-Messungen" + (f" ({platform})" if platform else "")]
-    parts.append("Länge: Plan 6–9 / 9–13 / 14–20 s (40/40/20), Vergleich je Song")
+    parts.append("Länge: Plan 6–9 / 9–13 / 13–20 s (40/40/20), Vergleich je Song")
     good = [r for r, i in (model.get("roles") or {}).items() if i.get("decided") and i.get("lift", 0) > 0]
     if good:
         parts.append("stärker mit: " + ", ".join(good))

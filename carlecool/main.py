@@ -337,6 +337,9 @@ def _choose_song(run: "ReelRun") -> None:
     if director_v2:
         from . import direction, programme
         problems = direction.validate(director_v2)
+        from . import directors as _dirs_v3, v3 as _v3
+        if (_dirs_v3.get(director_v2) or {}).get("v3") is not None:
+            problems += _v3.validate(director_v2)  # Creative Engine V3: schema of the duo block
         if problems:
             raise RuntimeError("Director profile invalid: " + "; ".join(problems))
         forced_theme = os.getenv("CARLECOOL_THEME", "").strip().lower()
@@ -417,14 +420,19 @@ def _choose_song(run: "ReelRun") -> None:
         test_hooks = hook_experiment.STRATEGIES[:batch_capacity]
     # Audit, 13 Dec: learned results are REPORTED (mail line) and never drive production
     # automatically (former CARLECOOL_PERFORMANCE_APPLY, always off, removed).
-    perf_report, perf_model = perf_model, {}
+    perf_report = perf_model if performance.learning_mode() != "off" else {}
+    # Creative Engine V3: OFF / REPORT_ONLY (default) / CONTROLLED_APPLICATION (decided results only,
+    # 70 / 30 exploration); every application is recorded in reel_facts["learning"]
+    perf_model, learning = performance.applied_model(perf_model, edition)
+    print(f"Learning: {learning['mode']}" + (f", applied {learning['applied']}" if learning.get("applied") else ""))
     # Audit, 13 Dec: ONE test factor per Reel; the others stay at their control value
     from . import experiments
     experiment = experiments.choose(edition, hook_batch=hook_batch)
     experiment_overrides: list[str] = []
     print(f"Experiment of this Reel: {experiment} (other factors at control: "
           + ", ".join(f"{k}={v}" for k, v in experiments.CONTROL.items() if k != experiment) + ")")
-    length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model)
+    length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model,
+                                              director=director_v2)
     print(f"Reel length: {length_choice['bucket']} ({length_choice['min']:.0f}–{length_choice['max']:.0f} s, "
           f"whole bars; {length_choice['reason']})")
     from .verdicts import avoid_excerpt
@@ -458,13 +466,14 @@ def _choose_song(run: "ReelRun") -> None:
     run.keep(locals(),
              "audio", "config", "director_v2", "edition", "excerpt_choice", "experiment", "experiment_overrides", "features", "theme_v2",
              "hook_batch", "length_choice", "output_dir", "perf_model", "perf_report", "previews", "profile",
-             "reel_length", "state", "test_hooks", "track", "winner")
+             "reel_length", "state", "test_hooks", "track", "winner", "learning")
 
 
 def _choose_style_and_theme(run: "ReelRun") -> None:
     """Clip memory, cover palette, director, theme, scene and search phrases."""
-    (director_v2, edition, features, output_dir, previews, profile, state, theme_v2, track) = run.take(
-        "director_v2", "edition", "features", "output_dir", "previews", "profile", "state", "theme_v2", "track")
+    (director_v2, edition, features, output_dir, previews, profile, state, theme_v2, track, excerpt_choice) = run.take(
+        "director_v2", "edition", "features", "output_dir", "previews", "profile", "state", "theme_v2", "track",
+        "excerpt_choice")
     recent = recent_video_ids(previews)
     # Owner, 6 Dec: clips of the last CLIP_LOCK_DAYS days are locked (every source); thin
     # material falls back to the clip used longest ago, never to yesterday's.
@@ -579,11 +588,40 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     direction_plan = (_direction.reel_plan(director_v2, theme, previews, edition,
                                            feedback=_director_feedback(theme, director_v2))
                       if director_v2 else {})
+    from . import v3 as v3_mod
     if direction_plan:
         print("Direction: " + _direction.summary_line(direction_plan))
         _people_gate.WANTED[director_v2] = tuple(dict.fromkeys(
-            list((directors.get(director_v2) or {}).get("wanted") or []) + direction_plan["wanted"]))
+            list((directors.get(director_v2) or {}).get("wanted") or []) + direction_plan["wanted"]
+            + v3_mod.wanted_prompts(director_v2)))
         journal_note(bildwelt=direction_plan.get("bildwelt"), dominant_colour=direction_plan.get("dominant_colour"))
+    # Creative Engine V3 (story first): format, twist, branding and the creative brief are fixed
+    # HERE, before any footage is searched; the brief's camera language / footage prompts are
+    # already in the CLIP wanted prompts above
+    creative_brief, format_choice, twist_choice, branding_choice = {}, None, None, None
+    if director_v2 and v3_mod.block(director_v2) and not classic_pipeline():
+        from . import branding as branding_mod, brief as brief_mod, formats as formats_mod, twist as twist_mod
+        forced_format = next((v for v in (os.getenv("CARLECOOL_FORMAT", ""), os.getenv("CARLECOOL_HOOK", ""))
+                              if v.strip().lower() in formats_mod.FORMATS), "")
+        if forced_format:
+            os.environ["CARLECOOL_FORMAT"] = forced_format.strip().lower()
+        twist_choice = twist_mod.choose(director_v2, edition)
+        sport_duo = director_v2 == "sport"
+        if twist_choice.get("means") == "impossible_loop" and not forced_format:
+            format_choice = {"format": "impossible_loop", "reason": "twist circular_narrative"}
+            twist_choice["realised"] = None  # judged after rendering (story_format.applied + loop)
+        else:
+            format_choice = formats_mod.choose(edition, sport=sport_duo,
+                                               weights=v3_mod.format_weights(director_v2, sport=sport_duo))
+        branding_choice = branding_mod.choose(director_v2, edition)
+        if not os.getenv("CARLECOOL_SIGNATURE"):
+            os.environ["CARLECOOL_SIGNATURE"] = "on" if branding_choice["signature"] else "off"
+        creative_brief = brief_mod.make(director_v2, track_id=str(track.id), excerpt=excerpt_choice["excerpt"],
+                                        theme=theme, format_choice=format_choice, twist=twist_choice,
+                                        run_key=edition)
+        print(f"Creative brief: {creative_brief.get('creative_concept')} | format {format_choice['format']} "
+              f"({format_choice['reason']}) | twist {twist_choice.get('type') if twist_choice.get('active') else 'none'} "
+              f"({twist_choice.get('reason')}) | branding {branding_choice['variant']}")
     from . import critic as _critic_world  # owner, 10 Dec: storyboard calibration per world
     _critic_world.WORLD = "night" if style_variant == "night" or style_name == "night" else (style_name or "")
     from . import pixabay as _pixabay_cat
@@ -684,7 +722,8 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
              "cover", "cover_choice", "direction_plan", "director_config", "goodvibes", "keep", "keywords", "kindness", "locked", "topic_rule",
              "recent", "ref_world", "required_session", "roof_theme", "scene", "scene_prompts", "song_motif",
              "sporty", "style_decision", "style_name", "style_variant", "style_words", "theme", "theme_fit",
-             "trend_signals", "used_at", "wild", "world_reel")
+             "trend_signals", "used_at", "wild", "world_reel",
+             "creative_brief", "format_choice", "twist_choice", "branding_choice")
 
 
 def _search_stock(run: "ReelRun") -> None:
@@ -1881,14 +1920,13 @@ def _render(run: "ReelRun") -> None:
                       if direction_plan else {})
     direction_grade = list(direction_plan.get("grade") or []) if direction_plan else []
 
-    # Audit 16 Dec: the story format (formats.py) — the reason to watch to the end
-    from . import formats as formats_mod
-    forced_format = next((v for v in (os.getenv("CARLECOOL_FORMAT", ""), os.getenv("CARLECOOL_HOOK", ""))
-                          if v.strip().lower() in formats_mod.FORMATS), "")
-    if forced_format:
-        os.environ["CARLECOOL_FORMAT"] = forced_format.strip().lower()
-    format_choice = None if classic_pipeline() else formats_mod.choose(
-        edition, sport=bool((story_cfg or {}).get("sport_scores")))
+    # Audit 16 Dec / Creative Engine V3: the story format and twist were fixed with the brief
+    # (before the footage); a director without a v3 block keeps the global format plan
+    format_choice, twist_choice = run.take("format_choice", "twist_choice") \
+        if "format_choice" in run else (None, None)
+    if format_choice is None and not classic_pipeline():
+        from . import formats as formats_mod
+        format_choice = formats_mod.choose(edition, sport=bool((story_cfg or {}).get("sport_scores")))
     if format_choice:
         print(f"Story format: {format_choice['format']} ({format_choice['reason']})")
 
@@ -1913,7 +1951,8 @@ def _render(run: "ReelRun") -> None:
                            hook_text=over.pop("hook_text", hook_line),
                            ref_world=ref_world, hook_strategy=over.pop("hook_strategy", None) or hook_strategy,
                            dna=shot_dna, variant_rank=rank, emotion=emotion, story=story_cfg,
-                           story_format=over.pop("story_format", (format_choice or {}).get("format")), **over,
+                           story_format=over.pop("story_format", (format_choice or {}).get("format")),
+                           v3_director=director_v2, twist=dict(twist_choice) if twist_choice else None, **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
                            exclude_sources=left_out,
                            soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay")})
@@ -2012,6 +2051,8 @@ def _write_metadata(run: "ReelRun") -> None:
         "shot_dna", "signature_info", "song_motif", "sport_session", "sporty", "style_decision", "style_name",
         "style_variant", "test_hooks", "theme", "track", "trend_decision", "trend_signals", "used_clips",
         "winner")
+    v3_state = {k: run.take(k) for k in ("length_choice", "learning", "creative_brief", "twist_choice",
+                                          "branding_choice", "director_v2", "audio") if k in run}
     caption_topics = [theme or "", themes.focus(), style_variant or "",
                       "dvids" if os.getenv("CARLECOOL_DVIDS_ONLY") else ""]
     caption_topics += [f"{v.title} {v.query or ''} {v.source}" for v in used_clips]
@@ -2032,6 +2073,16 @@ def _write_metadata(run: "ReelRun") -> None:
         "song_part": dict(getattr(features, "part_scores", ()) or ()),
         "format": (details.get("story_format") or {}).get("format"),
         "format_applied": bool((details.get("story_format") or {}).get("applied")),
+        # Creative Engine V3: requested and achieved length category kept apart
+        "length_requested": (v3_state.get("length_choice") or {}).get("bucket"),
+        "length_window": [(v3_state.get("length_choice") or {}).get("min"), (v3_state.get("length_choice") or {}).get("max")],
+        "length_achieved": performance.bucket(float(details.get("duration") or 0.0)) if details.get("duration") else None,
+        "learning": v3_state.get("learning"),
+        "twist": (details.get("v3") or {}).get("twist") or v3_state.get("twist_choice"),
+        "branding": v3_state.get("branding_choice"),
+        "opening_strategy": ((details.get("v3") or {}).get("opening") or {}).get("strategy"),
+        "v3_verdict": (((details.get("v3") or {}).get("validation") or {}).get("verdict") or {}).get("status"),
+        "director_version": (v3_state.get("creative_brief") or {}).get("director_version"),
         "trend_mode": trend_decision.get("mode"), "trend_bucket": trend_decision.get("bucket"),
         "trend_id": (trend_decision.get("chosen") or {}).get("id") if trend_decision.get("mode") == "active" else None,
         "trend_idea": (next((c for c in trend_decision.get("considered") or [] if not c["veto"]), None) or {}).get("id"),
@@ -2122,6 +2173,7 @@ def _write_metadata(run: "ReelRun") -> None:
         "trend_signals": trend_signals, "final_quality": quality, "ai_generation": ai_facts,
         "quarantine": quarantine.report(),
         "output": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), **details,
+        "creative_brief": v3_state.get("creative_brief") or None,
     }
     # Fail at render time, not at publication: a Reel whose sources or credits the
     # approval step would refuse must never reach the review mail (29 Nov, #129).
@@ -2173,6 +2225,13 @@ def _write_metadata(run: "ReelRun") -> None:
                             sport_report=(lambda d: sport_edit.reference_report(d, sport_session))
                             if "sport_references" in metadata["reel_facts"] else None)
     (output_dir / "reel_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+    if metadata.get("creative_brief") or details.get("v3"):
+        # Creative Engine V3: machine-readable production manifest (output/, never committed)
+        from . import directors as _dirs_m, manifest
+        dfile = _dirs_m.DIR / f"{v3_state.get('director_v2')}.json" if v3_state.get("director_v2") else None
+        manifest.write(metadata, output_dir / "production_manifest.json", audio=v3_state.get("audio"),
+                       director_file=dfile, features=features)
+        print("Production manifest: output/production_manifest.json")
     if details.get("opening_clip") is not None:
         print(f"Opening clip (strongest): {selected[details['opening_clip']].id}"
               f" '{selected[details['opening_clip']].title[:50]}'")

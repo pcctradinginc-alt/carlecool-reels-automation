@@ -9,6 +9,6 @@ def test_bar_grid_follows_tracked_beats_past_last_downbeat_10_dec():
     t, cuts = 0.0, []
     for d in out[:-1]:
         t += d
-        cuts.append(t + 1 / 24)  # cuts are pulled one frame early
+        cuts.append(t)  # V3: cuts sit on the beat (CUT_LEAD_FRAMES = 0)
     for c in cuts:
         assert min(abs(c - b) for b in beats) < 0.03, (c, cuts)

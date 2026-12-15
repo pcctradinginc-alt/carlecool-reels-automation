@@ -30,7 +30,7 @@ def test_question_appears_on_about_every_third_reel():
 
 
 def test_length_windows_follow_the_40_40_20_plan_per_song(monkeypatch):
-    """Audit 16 Dec: 6–9 / 9–13 / 14–20 s, the window furthest below its share comes next."""
+    """Creative Engine V3: 6–9 / over 9–13 / over 13–20 s, the window furthest below its share comes next."""
     monkeypatch.delenv("CARLECOOL_LENGTH_TEST", raising=False)
     monkeypatch.delenv("CARLECOOL_LENGTH", raising=False)
     prev = []
@@ -62,7 +62,7 @@ def test_model_needs_enough_posts_before_deciding():
     model = performance.build_model(data)
     assert model["roles"]["gear"]["decided"]
     assert performance.role_priority(("skater", "friends", "gear"), model)[0] == "gear"
-    assert "Länge: Plan 6–9 / 9–13 / 14–20 s" in performance.summary(model)
+    assert "Länge: Plan 6–9 / 9–13 / 13–20 s" in performance.summary(model)  # V3: narrative is over 13–20 s
     assert performance.role_priority(("skater", "gear"), {}) == ("skater", "gear")
 
 

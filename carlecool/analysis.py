@@ -15,7 +15,8 @@ import numpy as np
 
 from .music_structure import detect_structure
 
-MIN_REEL = 6.0   # audit 16 Dec: windows 6–9 / 9–13 / 14–20 s (performance.LENGTHS)
+MIN_REEL = 6.0   # Creative Engine V3: windows 6–9 / over 9–13 / over 13–20 s (performance.LENGTHS)
+ANALYSIS_VERSION = "3.0.0"  # recorded per Reel in production_manifest.json
 MAX_REEL = 30.0
 TARGET_REEL = 30.0  # legacy default when no window is given (whole musical phrases)
 
@@ -47,6 +48,7 @@ class AudioFeatures:
     hats: tuple[float, ...] = ()
     # Audit 16 Dec: five properties of the chosen song part (part_scores), (name, 0..1) pairs
     part_scores: tuple = ()
+    beat_correction_ms: float = 0.0  # Creative Engine V3: median shift of the beats onto the attack
 
 
 def _decode(path: str, rate: int) -> np.ndarray:
@@ -111,8 +113,24 @@ def grid_length(beat_times, start: float, bars: int, estimate: float, track_seco
         return estimate  # the start is not on a detected beat
     j = i + 4 * bars
     if j >= len(beat_times):
+        # Creative Engine V3: the grid runs out (excerpt at the end of the track): extend it
+        # with the median spacing of the excerpt's OWN detected beats, not the global tempo
+        own = np.diff(np.asarray(beat_times[i:], dtype=float))
+        if len(own) < 8:
+            return estimate
+        step = float(np.median(own))
+        measured = float(beat_times[-1]) - float(beat_times[i]) + (j - (len(beat_times) - 1)) * step
+        if 0.9 * estimate <= measured <= 1.1 * estimate and start + measured <= track_seconds:
+            return round(measured, 3)
         return estimate
-    measured = float(beat_times[j]) - float(beat_times[i])
+    spacing = np.diff(np.asarray(beat_times[i:j + 1], dtype=float))
+    step = float(np.median(spacing))
+    if np.any(np.abs(spacing[-2:] - step) > 0.1 * step):
+        # Creative Engine V3: the tracker squeezes the last beats of a track (80 BPM sweep:
+        # 0.750 → 0.604 s); an irregular end beat is replaced by the excerpt's own grid
+        measured = 4 * bars * step
+    else:
+        measured = float(beat_times[j]) - float(beat_times[i])
     if not (0.9 * estimate <= measured <= 1.1 * estimate) or start + measured > track_seconds:
         return estimate  # the tracker lost the grid in between
     return round(measured, 3)
@@ -312,6 +330,69 @@ def percussion_hits(clip: np.ndarray, sr: int, hop: int = 256) -> tuple[tuple[fl
         return (), ()
 
 
+ATTACK_BEFORE, ATTACK_AFTER = 0.08, 0.04   # search window around a tracked beat (s)
+ATTACK_SNAP = 0.06                          # a beat moves onto its own clear attack within 60 ms of the median shift
+ATTACK_MIN_BEATS, ATTACK_MAX_IQR = 8, 0.015  # correction only when it is measured on enough, consistent beats
+
+
+def attack_correction(y: np.ndarray, sr: int, beats: np.ndarray) -> tuple[np.ndarray, dict]:
+    """Creative Engine V3: the tracked beats onto the audible attack, sample-accurate.
+
+    librosa's onset envelope peaks when the STFT window has passed the hit: on synthetic
+    clicks every detected beat was 35–37 ms LATE at all 14 tested tempi (scripts/audio_sweep.py),
+    so every cut and movement impulse sat ~1 frame behind the sound. Per beat, the attack is
+    found on the percussive component's 1 ms envelope (half-rise point before the peak). The
+    MEDIAN shift is applied to every beat, and a beat with its own clear attack within
+    ATTACK_SNAP of that median moves onto it. No correction when fewer than ATTACK_MIN_BEATS
+    beats show a clear attack or the shifts scatter (IQR > 15 ms): real songs whose hits are
+    soft must not be moved by noise (an earlier bass-only detector fired early on real songs)."""
+    import librosa
+    beats = np.asarray(beats, dtype=float)
+    if len(beats) < ATTACK_MIN_BEATS:
+        return beats, {"applied": False, "why": "too few beats"}
+    try:
+        perc = librosa.effects.percussive(y, margin=2.0)
+    except Exception as exc:
+        return beats, {"applied": False, "why": f"percussive split failed: {type(exc).__name__}"}
+    step = max(1, sr // 1000)
+    n = len(perc) // step
+    env = np.sqrt(np.mean(perc[:n * step].reshape(n, step) ** 2, axis=1))
+    attacks = []
+    per_s = sr / step  # envelope points per second (step samples each: exact, no ms rounding)
+    for t in beats:
+        lo, hi = int((t - ATTACK_BEFORE) * per_s), int((t + ATTACK_AFTER) * per_s)
+        if lo < 0 or hi >= n:
+            attacks.append(None)
+            continue
+        seg = env[lo:hi]
+        p = int(np.argmax(seg))
+        base = float(seg[:p + 1].min()) if p > 0 else float(seg[0])
+        peak = float(seg[p])
+        if peak < 3.0 * base + 1e-4 or p == 0:
+            attacks.append(None)
+            continue
+        j = int(np.argmax(seg[:p + 1] >= base + 0.5 * (peak - base)))
+        attacks.append((lo + j) * step / sr)
+    shifts = np.asarray([a - t for a, t in zip(attacks, beats) if a is not None])
+    if len(shifts) < ATTACK_MIN_BEATS:
+        return beats, {"applied": False, "why": f"clear attack on {len(shifts)} beats only"}
+    med = float(np.median(shifts))
+    iqr = float(np.percentile(shifts, 75) - np.percentile(shifts, 25))
+    if iqr > ATTACK_MAX_IQR:
+        return beats, {"applied": False, "why": f"shifts scatter (IQR {iqr * 1000:.0f} ms)",
+                       "median_ms": round(med * 1000, 1)}
+    out, snapped = [], 0
+    for a, t in zip(attacks, beats):
+        if a is not None and abs(a - (t + med)) <= ATTACK_SNAP:
+            out.append(a)
+            snapped += 1
+        else:
+            out.append(t + med)
+    out = np.maximum.accumulate(np.asarray(out))
+    return out, {"applied": True, "median_ms": round(med * 1000, 1), "iqr_ms": round(iqr * 1000, 1),
+                 "measured": int(len(shifts)), "snapped": snapped}
+
+
 def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
                       fixed_start: float | None, excerpt: str = "hook",
                       window: tuple[float, float] | None = None) -> AudioFeatures:
@@ -325,12 +406,19 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
     bpm = float(np.atleast_1d(tempo)[0])
     if len(beat_frames) < 16 or not math.isfinite(bpm) or bpm <= 0:
         raise ValueError("Too few beats for confident tracking")
-    # Fold implausible octave errors into a typical Reel range.
-    while bpm < 70:
+    # Fold implausible octave errors into a typical Reel range. Creative Engine V3: the lower
+    # bound is 65, not 70 — a true 70 BPM track is tracked at 69.85 and was doubled to 139.7,
+    # so the bar length no longer matched the tracked beats (24 ms loop error, audio sweep).
+    while bpm < 65:
         bpm *= 2
     while bpm > 180:
         bpm /= 2
     beat_times = librosa.frames_to_time(beat_frames, sr=sr, hop_length=hop)
+    beat_times, correction = attack_correction(y22, sr, beat_times)
+    print("Beat timing: " + (f"moved onto the attack by {correction['median_ms']} ms "
+                             f"(IQR {correction['iqr_ms']} ms, {correction['snapped']} beats on their own hit)"
+                             if correction["applied"] else f"unchanged ({correction['why']})"))
+    shift_s = correction["median_ms"] / 1000.0 if correction["applied"] else 0.0
     # Kick/bass onsets (<150 Hz) mark the "one" in most electronic and pop music.
     mel = librosa.feature.melspectrogram(y=y22, sr=sr, hop_length=hop, n_mels=64, fmax=8000)
     low_bands = librosa.mel_frequencies(n_mels=64, fmax=8000) < 150
@@ -385,7 +473,7 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
     # onto these when the tracked grid drifts a few ms. (A bass-only detector was tried and
     # fired 1–2 frames early on the real songs.)
     onset_frames = librosa.onset.onset_detect(onset_envelope=onset_env, sr=sr, hop_length=hop, backtrack=False)
-    kick_times = librosa.frames_to_time(onset_frames, sr=sr, hop_length=hop)
+    kick_times = librosa.frames_to_time(onset_frames, sr=sr, hop_length=hop) + shift_s  # same envelope, same lag
     kicks = tuple(round(float(t - start), 4) for t in kick_times if start - 0.05 <= t < end)
     timbre_hz, percussive, dynamics = _sound_character(clip, sr)
     snares, hats = percussion_hits(clip, sr)
@@ -397,6 +485,7 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
         reel_length=length, hook_at=round(max(0.0, hook - start), 3), analyzer="librosa",
         kicks=kicks, timbre_hz=timbre_hz, percussive=percussive, dynamics=dynamics,
         snares=snares, hats=hats, part_scores=tuple(sorted(chosen_parts.items())),
+        beat_correction_ms=round(shift_s * 1000, 1),
     )
 
 
