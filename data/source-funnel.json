@@ -2350,6 +2350,41 @@
     "j9ZtGgPrC6",
     "IeMyIRNIQ8"
    ]
+  },
+  {
+   "at": "2026-12-15T01:35:33+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 1
+    },
+    "europeana": {
+     "raw_hits": 23,
+     "searches": 7
+    },
+    "peertube": {
+     "content_excluded": 3,
+     "raw_hits": 108,
+     "searches": 9
+    },
+    "pixabay": {
+     "refetched": 11
+    },
+    "prelinger": {
+     "content_excluded": 18,
+     "raw_hits": 147,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 10,
+     "quality_failed": 2,
+     "raw_hits": 68,
+     "searches": 8
+    }
+   },
+   "kind": "library",
+   "run": "49437935196",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
