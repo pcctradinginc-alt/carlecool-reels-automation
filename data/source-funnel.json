@@ -2568,6 +2568,83 @@
     "hV3xjiORHB",
     "g0cR5U9Krw"
    ]
+  },
+  {
+   "at": "2026-12-15T10:35:38+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 10,
+     "content_excluded": 41,
+     "missing_cache": 23,
+     "searches": 8,
+     "used": 3
+    },
+    "europeana": {
+     "missing_cache": 1,
+     "raw_hits": 16,
+     "searches": 1,
+     "used": 1
+    },
+    "peertube": {
+     "raw_hits": 45,
+     "searches": 3
+    },
+    "pixabay": {
+     "cap_reached": 2,
+     "content_excluded": 73,
+     "raw_hits": 381,
+     "searches": 10
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 74,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 7,
+     "raw_hits": 70,
+     "searches": 10,
+     "used": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1214,
+    "downloaded": 6,
+    "library": {
+     "catalogued_director": 53,
+     "eligible": 1,
+     "reserve_locked": 0,
+     "selected": 1,
+     "with_file": 15
+    },
+    "library_rendered": 1,
+    "on_theme": 12,
+    "on_theme_left_out": {},
+    "reachable": 33,
+    "rendered": 5,
+    "screen_time": {
+     "GkAzOWXj9j": 9.5,
+     "QuqR0i6QYr": 2.75,
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196830": 2.75,
+     "pulKMH0KHL": 1.96,
+     "wm-cc1e7442a04c": 6.46
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 11
+    }
+   },
+   "run": "49517561942",
+   "theme": "tennis",
+   "used_ids": [
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196830",
+    "wm-cc1e7442a04c",
+    "GkAzOWXj9j",
+    "QuqR0i6QYr",
+    "pulKMH0KHL"
+   ]
   }
  ]
 }
