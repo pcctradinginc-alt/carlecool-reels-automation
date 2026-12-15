@@ -444,34 +444,78 @@ def motion_timeline(path: Path, *, size: tuple[int, int] = (48, 84)):
 
 
 REFINE_BEFORE, REFINE_AFTER = 0.3, 0.3
+# Evidence an impulse needs (independent audit, 15 Dec 2026: argmax picked a "movement" from a
+# grey still and from a steady pan). Residual motion is in units of the frame's own contrast.
+MIN_CONTRAST = 3.0        # grey levels of std: below this the picture has no structure to move
+MIN_IMPULSE = 0.08        # absolute residual movement of the peak
+MIN_PROMINENCE = 4.0      # peak above the window's median, in robust noise units (MAD) ...
+MIN_RATIO = 2.0           # ... and at least twice the window's median (rendered step print / grain
+                          # gives a periodic background; smoke audit 15 Dec)
+MAX_RIVAL = 0.6           # another peak ≥ 60 % of the best, > 2 frames away → ambiguous
+MAX_RETURN = 0.5          # picture back to the earlier frame two frames later → a flash, not movement
+
+
+def impulse_evidence(frames, times) -> dict:
+    """Is there ONE clear movement impulse in these frames? {"t": seconds | None, "why": ...}.
+
+    `times` are the decoded frame timestamps; the impulse lies between frame i and i+1 (their
+    midpoint). Rejected: no structure (still / uniform), too weak, not prominent above the
+    window's own noise, two comparable peaks (ambiguous), or a picture that returns to the
+    earlier frame (flash / flicker)."""
+    import numpy as np
+    f = np.asarray(frames, dtype=np.float32)
+    if len(f) < 4 or len(times) != len(f):
+        return {"t": None, "why": "too few frames"}
+    if float(f.std(axis=(1, 2)).mean()) < MIN_CONTRAST:
+        return {"t": None, "why": "no picture structure"}
+    m = residual_motion(f)
+    b = int(np.argmax(m))
+    peak = float(m[b])
+    if peak < MIN_IMPULSE:
+        return {"t": None, "why": f"movement too weak ({peak:.3f})"}
+    med = float(np.median(m))
+    mad = 1.4826 * float(np.median(np.abs(m - med))) + 1e-3
+    if (peak - med) / mad < MIN_PROMINENCE or peak < MIN_RATIO * med:
+        return {"t": None, "why": f"not prominent ({(peak - med) / mad:.1f} MAD, {peak / max(med, 1e-6):.1f}× median)"}
+    far = [float(v) for i, v in enumerate(m) if abs(i - b) > 2]
+    if far and max(far) >= MAX_RIVAL * peak:
+        return {"t": None, "why": "ambiguous: a second comparable peak"}
+    for a, c in ((b - 1, b + 1), (b, b + 2)):
+        if 0 <= a and c < len(f):
+            back = float(residual_motion(f[[a, c]])[0])
+            if back < MAX_RETURN * peak:
+                return {"t": None, "why": "picture returns (flash / flicker)"}
+    return {"t": round(float(times[b] + times[b + 1]) / 2, 4), "why": "clear impulse",
+            "strength": round(peak, 3), "prominence_mad": round((peak - med) / mad, 1)}
 
 
 def refine_impulse(path: Path, around: float, *, size: tuple[int, int] = (96, 168),
                    lo: float | None = None, hi: float | None = None) -> float | None:
-    """The impulse near `around` (seconds) at the clip's FULL frame rate (audit 16 Dec:
-    6 fps alone is a 167 ms grid). lo / hi keep the search inside one shot (a cut is not a
-    movement). None when the window cannot be decoded."""
+    """The impulse near `around` (seconds) at the clip's FULL frame rate, from the DECODED
+    frame timestamps (audit 16 Dec: 6 fps alone is a 167 ms grid). lo / hi keep the search
+    inside one shot (a cut is not a movement). None when the window cannot be decoded or
+    holds no clear impulse (impulse_evidence) — never a guessed time."""
+    import re
     import numpy as np
     w, h = size
     start = max(0.0, around - REFINE_BEFORE, lo if lo is not None else 0.0)
+    end = around + REFINE_AFTER if hi is None else min(around + REFINE_AFTER, hi)
+    if end - start < 0.1:
+        return None
     try:
-        fps = probe_fps(path) or 25.0
-        p = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", str(path),
-                            "-t", f"{REFINE_BEFORE + REFINE_AFTER:.3f}", "-vf", f"scale={w}:{h},format=gray",
+        # -ss / -to on the INPUT with -copyts: showinfo prints the source's own timestamps
+        p = subprocess.run(["ffmpeg", "-hide_banner", "-copyts", "-ss", f"{start:.3f}", "-to", f"{end:.3f}",
+                            # a light blur: film grain differs every frame and would read as movement
+                            "-i", str(path), "-vf", f"scale={w}:{h},gblur=sigma=2,format=gray,showinfo",
                             "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, timeout=60)
     except (OSError, subprocess.SubprocessError, ValueError):
         return None
     count = len(p.stdout) // (w * h)
-    if count < 3:
+    times = [float(x) for x in re.findall(r"pts_time:\s*(-?[\d.]+)", p.stderr.decode("utf-8", "replace"))]
+    if count < 4 or len(times) < count:
         return None
     frames = np.frombuffer(p.stdout[:count * w * h], dtype=np.uint8).reshape(count, h, w)
-    motion = residual_motion(frames)
-    times = np.array([start + impulse_time(i, fps) for i in range(len(motion))])
-    keep = times <= (hi if hi is not None else times[-1] + 1)
-    if not keep.any():
-        return None
-    best = int(np.argmax(np.where(keep, motion, -1.0)))
-    return round(float(times[best]), 4)
+    return impulse_evidence(frames, times[:count])["t"]
 
 
 def most_active(shots, timelines: dict, source_durations: list[float], locked: set[int]):
