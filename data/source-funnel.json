@@ -2893,6 +2893,91 @@
     "pxb-8291",
     "HruP2FwK9p"
    ]
+  },
+  {
+   "at": "2026-12-15T21:46:19+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 7,
+     "content_excluded": 69,
+     "missing_cache": 15,
+     "raw_hits": 15,
+     "searches": 24,
+     "used": 1
+    },
+    "europeana": {
+     "missing_cache": 1,
+     "scene_failed": 2
+    },
+    "openverse": {
+     "content_excluded": 1,
+     "download_errors": 2,
+     "raw_hits": 21,
+     "searches": 2
+    },
+    "peertube": {
+     "missing_cache": 3
+    },
+    "pixabay": {
+     "cap_reached": 25,
+     "content_excluded": 188,
+     "missing_cache": 23,
+     "raw_hits": 1263,
+     "scene_failed": 5,
+     "searches": 33,
+     "used": 6
+    },
+    "wikimedia": {
+     "content_excluded": 13,
+     "missing_cache": 3,
+     "raw_hits": 143,
+     "searches": 28
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1230,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 22,
+     "eligible": 1,
+     "reserve_locked": 4,
+     "selected": 5,
+     "with_file": 10
+    },
+    "library_rendered": 2,
+    "on_theme": 21,
+    "on_theme_left_out": {
+     "jcnqRhSiGS": "look-alike cut"
+    },
+    "reachable": 27,
+    "rendered": 7,
+    "screen_time": {
+     "Iu8cjPV0F6": 1.62,
+     "pxb-104208": 2.33,
+     "pxb-158633": 1.58,
+     "pxb-174228": 1.58,
+     "pxb-226070": 0.83,
+     "pxb-339103": 2.42,
+     "pxb-339105": 2.41
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 16
+    }
+   },
+   "run": "49652087398",
+   "theme": "soccer",
+   "used_ids": [
+    "pxb-339105",
+    "pxb-174228",
+    "pxb-104208",
+    "pxb-158633",
+    "pxb-339103",
+    "pxb-226070",
+    "Iu8cjPV0F6"
+   ]
   }
  ]
 }
