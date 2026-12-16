@@ -2417,20 +2417,21 @@
    },
    "height": 0,
    "id": "BpCX1Shg1r",
-   "last_used": "2026-12-16T16:15:50+00:00",
+   "last_used": "2026-12-16T16:48:30+00:00",
    "page_url": "https://coverr.co/videos/brooklyn-sunset-bpcx1shg1r",
    "query": "american flag",
    "runs": [
     "46182582541",
     "49833170029",
-    "49842387903"
+    "49842387903",
+    "49842535222"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "basketball",
+   "theme": "american_football",
    "title": "Brooklyn sunset",
    "width": 0,
-   "checked_at": "2026-12-16T16:15:50+00:00",
+   "checked_at": "2026-12-16T16:48:30+00:00",
    "director_fit": {
     "anthony_mandler": {
      "at": "2026-12-16T15:45:48+00:00",
@@ -2504,6 +2505,20 @@
      "seconds": 0.83,
      "slot": null,
      "theme": "basketball",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-16T16:49:49+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "49842535222",
+     "seconds": 0.83,
+     "slot": null,
+     "theme": "american_football",
      "version": "2.0.0"
     }
    ],
@@ -75863,7 +75878,7 @@
    "height": 0,
    "id": "pt-f9fcf9e7-b137-4f19-9742-2a503fb32289",
    "keep": true,
-   "last_used": "2026-12-14T01:35:00+00:00",
+   "last_used": "2026-12-16T16:46:46+00:00",
    "licence": "CC BY 4.0 (PeerTube, Attribution)",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "page_url": "https://tilvids.com/videos/watch/f9fcf9e7-b137-4f19-9742-2a503fb32289",
@@ -75879,7 +75894,28 @@
    "window": [
     1.0,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-16T16:46:43+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.386,
+      "composition": 0.621,
+      "emotion": 0.0,
+      "light_color": 0.661,
+      "motion": 0.051,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.474
+     },
+     "score": 0.4086,
+     "themes": {
+      "american_football": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "pxb-104208": {
    "added": "2026-12-14T01:35:05+00:00",
@@ -90222,7 +90258,7 @@
   },
   "Iu8cjPV0F6": {
    "added": "2026-12-15T21:36:41+00:00",
-   "checked_at": "2026-12-16T16:15:50+00:00",
+   "checked_at": "2026-12-16T16:48:30+00:00",
    "director": "sport",
    "director_fit": {
     "sport": {
@@ -90316,7 +90352,7 @@
    },
    "height": 0,
    "id": "Iu8cjPV0F6",
-   "last_used": "2026-12-16T16:15:50+00:00",
+   "last_used": "2026-12-16T16:48:30+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/man-taking-photos-of-the-beach-iu8cjpv0f6",
@@ -90325,12 +90361,13 @@
     "49652087398",
     "49717890019",
     "49748088180",
-    "49842387903"
+    "49842387903",
+    "49842535222"
    ],
    "seconds": 8.0,
    "source": "coverr",
    "source_url": "https://cdn.coverr.co/videos/coverr-man-taking-photos-of-the-beach-899/1080p.mp4?download=true",
-   "theme": "basketball",
+   "theme": "american_football",
    "title": "Man taking photos of the beach",
    "usage": [
     {
@@ -90387,6 +90424,20 @@
      "seconds": 2.38,
      "slot": null,
      "theme": "basketball",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-16T16:49:49+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      3
+     ],
+     "run": "49842535222",
+     "seconds": 2.38,
+     "slot": null,
+     "theme": "american_football",
      "version": "2.0.0"
     }
    ],
@@ -90509,7 +90560,7 @@
   },
   "pxb-19512": {
    "added": "2026-12-15T21:36:00+00:00",
-   "checked_at": "2026-12-16T16:15:34+00:00",
+   "checked_at": "2026-12-16T16:48:14+00:00",
    "creator_name": "Moos-Media",
    "creator_url": "https://pixabay.com/videos/id-19512/",
    "director": "sport",
@@ -90583,20 +90634,21 @@
    },
    "height": 720,
    "id": "pxb-19512",
-   "last_used": "2026-12-16T16:15:34+00:00",
+   "last_used": "2026-12-16T16:48:14+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-19512/",
-   "query": "basketball game",
+   "query": "american football game",
    "runs": [
     "49652087398",
     "49748088180",
-    "49842387903"
+    "49842387903",
+    "49842535222"
    ],
    "seconds": 6.92,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2018/11/23/19512-302628010_medium.mp4",
-   "theme": "basketball",
+   "theme": "american_football",
    "title": "dart, dartboard, bullseye, target, center, hit, aim, precision, accuracy, throw, dart game, sport, close-up, macro, metal, score, competition, indoor, red, green",
    "width": 1280,
    "window": [
@@ -91797,7 +91849,7 @@
    "height": 0,
    "id": "pt-dcec7c82-0577-4552-a0ad-52ac7f0409fb",
    "keep": true,
-   "last_used": "2026-12-16T07:02:51+00:00",
+   "last_used": "2026-12-16T16:46:45+00:00",
    "licence": "Public domain dedication (CC0, PeerTube)",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page_url": "https://peertube.dngr.us/videos/watch/dcec7c82-0577-4552-a0ad-52ac7f0409fb",
@@ -91814,7 +91866,28 @@
    "window": [
     1.0,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-16T16:46:43+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.885,
+      "composition": 0.0,
+      "emotion": 0.914,
+      "light_color": 0.822,
+      "motion": 0.297,
+      "narrative": 0.6,
+      "originality": 0.5,
+      "technical": 0.363
+     },
+     "score": 0.4416,
+     "themes": {
+      "american_football": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "wm-f182ee6b7e7d": {
    "added": "2026-12-16T08:00:20+00:00",
@@ -92526,7 +92599,7 @@
    "height": 0,
    "id": "pt-fe1281f7-fac2-4b4f-8499-695ef18eb550",
    "keep": true,
-   "last_used": "2026-12-16T09:54:06+00:00",
+   "last_used": "2026-12-16T16:46:45+00:00",
    "licence": "Public domain dedication (CC0, PeerTube)",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page_url": "https://peertube.dngr.us/videos/watch/fe1281f7-fac2-4b4f-8499-695ef18eb550",
@@ -92543,6 +92616,45 @@
    "window": [
     1.0,
     8.0
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-16T16:46:43+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.932,
+      "composition": 0.184,
+      "emotion": 1.0,
+      "light_color": 0.774,
+      "motion": 0.472,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.355
+     },
+     "score": 0.5621,
+     "themes": {
+      "american_football": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-16T16:49:49+00:00",
+     "director": "sport",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      1,
+      4
+     ],
+     "run": "49842535222",
+     "seconds": 4.79,
+     "slot": null,
+     "theme": "american_football",
+     "version": "2.0.0"
+    }
    ]
   },
   "pl-Achievem1955": {
@@ -93143,6 +93255,155 @@
    "window": [
     0.0,
     7.01
+   ]
+  },
+  "wm-296cdfe8da76": {
+   "added": "2026-12-16T16:48:17+00:00",
+   "checked_at": "2026-12-16T16:48:17+00:00",
+   "creator_name": "Wikimedia Commons (public domain)",
+   "creator_url": "https://commons.wikimedia.org/wiki/File:Banner_tow_plane_dropping_banner.webm",
+   "director": "sport",
+   "dna": {
+    "blockiness": 1.012,
+    "camera_direction": 129.1,
+    "camera_motion": 0.44,
+    "contrast": 0.3159,
+    "edge_in": {
+     "embedding": "0CYjqp8qNaxvqJSjZSQyG7WkPyx7rXooaCb/IHGkfKAEqR+ksqYIKxibZi0XpxmkWKdtqUijr5xPrGck7h4wmA4nXyy4nhslppTfJM+OnyWHIfKs5yRQmoqmGp5PLd0ktCmoHYgrsKUdq+AiDa1iKbym1SVmpsQppbEOqqmnUSk3KAMbcyCxLDUsnKgxqugs8R2Zq9YgEitVLcglMZtwonopxyHLqVCqA6O4pTapchgPJXooLyTVqmMqRKcsJ+gjcaZUm7agf6LYKZYm7iVHIB2lJx2EKAwugqcuHUGq+SpFKuClZBcBjcUXSyUQojKtbqlCp1MfPCjfqZolBB9xKYagMSffpXkc3qrrHsMYPC6On2qmuKR9pwumjSz4Jfwny6dlqcyi2qxpLFqqoxa9K/00zCg5qg8YCKYzqk6RYR6+KOWoXCcKnSoiLJu4KsIlBJx6pwKqrivNHF8p/h46LEYmAaVtLvum4aZLqMimLR5eo7MfXR0CoaAiXChDKSYoO6laqd2gvCi0qDcfGqVFoQiwyyQcnCGXISZbJX6nDqHoKScg2iYWqU8iYCpQrNyn6CLgJGSnKKrqH5Er7qifJgWk3KhaI20lRKFvp80oCKqfrV+hJRzLKcmevB8FJ6ggMizKpkctk6QtI48paaLNI3mhL5w/LNCjTZ0vqrSrB60ip6IlYqjfKUugsJFUKeWmV6Cym7Ml5xrppayrISEVlbkgZCpbGyWZ6yoTo9EeMyc8qPipXKCannSqrqpdoEWolqHjKhGZQpzbHkMgCh74I2eqHqRgJQsllC9UnEijGSb4rt8dna7/tCwdMSmBI66pHChbIU6p1Z8LpEyrLKgjKpOkhKNgqLIkfRX9HTSqTyRUrGkrW6rMFHap1iwsmxwoLa1HH00krRlxmeKj66G1Kcoa+a1EKswaJjCAJ+sr/acLpEemfajeItosBKaeI+so5iZZLBmj+KIhqM+Y8p0eKCirJiiAILUgzaDWKVimZS0dozadEpwsocYkZiJprWsr5qlZL/yp6CURHYeeESOUHA4dEih+rRYmtR8Uro2eK6w+JPEhvqavpowiNivaIoohKhlTpDApwybYrTQqB5+xocGbNp5IKayYnKc7KhcoYKHvrBeh6RwxrBek0yn3pY2vBiL3pSkphaf9J+UgTiBZJHwndaKOKL6njyJhp0+dJiBuHzEY7SbSJKyk9KSOKb+szignGVIp6Ch4KM8ooyY0pG+TTZZrqs6gl6kVrT6sHSxUqfgqT6iIqHkq8J1sIdglo6hPJV6q7ifsKoumBh5ToBylHCKGMBgei6y+oP6k3Sw/H3ujHaoQrJUpCh3sKoIopxYHpF2RtSY2KCimbahjqA==",
+     "lab": [
+      57.57,
+      -0.38,
+      -15.82
+     ],
+     "luma": 0.5335891842842102
+    },
+    "edge_out": {
+     "embedding": "4J+ClO0hc6tplHwoKhpDKHGiJChGq9MkcyIvqB8i/SUgJPinsaGAJCSgjymBnpkhIatDnB+icCQkqnkoByTrICMj8ChwGDyiJSRbluyR1iYhJiepWCifpO4QTyKwKWinAZYaH2oqu6fRrHAYCLDVKJ+oDCpAH/kk+64Lqa2hUyv7JVcqLCTSGs8oVKQwrGUtU6CLqOcoDB1WoL4jkiPKqLwoCBhMq8unGxJFqj+e1iQvKxAqeiYPIFEqrqBmJGoiuqptow2k0qZSLPiS/xrSoW+jFCHYJJAs06mBKUKqkSqsI0Kgmqq9KDWokpgapr2rqKLRnF2oeyj0o8Io4ZiaKXyrUBwwormNEKy1KhkruTBKA5wl9KiApsudgClvnRQUxikEqqChyKw9KdCoKagULAA2IR82qMUXpxdPrHsiMynnJKYPkB2rG2UkKy3cKF+k0KK1pdmo7B/YqKkpciTuJxYq0adKnNUnHhmwoOMd4ZpUlc6i/SXUqaWkWidBLGMt4aQIrGuOOinup8KocCf+qFyrIS1voT2bvStWHCKhrKTsKu0leSjZqGScDisprJgd2CHZJPikWKl/IZwkG5nqKPWmlqGFIRMlX56XpswoAKsIruuh9qbmJkKpaCFxKcOcvZkQrOAq86n2Iakqu55rLE2buSfwJBCpcSQvrJKsy6lyo8Yo+qmAJaOecaE8KRCq0iPhKXojCx3RnmCqFaMhpx+g8if5mVqhgyK4DbMWnydFpEGb4R5fpXypYKnsIuAb/JlppdghCidfoHeVDyTTkuEdBY1iJdAmiyEIokwhtKGUriGhxakDts0VWiiQKD6ttaHvo3arTRXuqPKdMqgiKt+mH5seqTinoKD7mqUcC6jHpDkp/6hYIKuqJiyXp34ngK1mIHImyCRapbGl7xkHJJqo9KwLKKiX2jGjKfgbGJ9YIuukhqxzI6klP6zsp9UoIicZKJOj16LZoWifJpniEDqqVqkinomhE5+vAWmpry0oKJCVMQAjIDkg0Rn5rFooKqkSMQ+pcCDHFBQodiiKJsMeGSUsrHgpZxyVqzAZ9awCJ5IlTaGGpu4k/ipbKN0quiTQpV4hISyprA0rZKnti+ehYaadKCKnkZ80LJspXKbyrQqdaCj4rF8c/KALoR6szCcUprukyKoPnwcaWBxkJmEoeqQ+KK2hsKMrqCkZDqlkprOlqyMPKM2p/6VrKIGpOZ6PJLQqRIwdLMwqFypiqs4VfZ72pwso7qiQrAqsRis+qE4m35xfpBMoDKa+HIQi46R1mDaq5ColKbyjViTcqPasSyQgLeQqt5xWIWuj2Swio5irB6tMp3EoeiVGKpEp+iAunTKcyKTHKB0bH6OipQ==",
+     "lab": [
+      57.47,
+      -0.34,
+      -18.52
+     ],
+     "luma": 0.5312709808349609
+    },
+    "embedding": "hSGSoqoov6uvo34YNiHhJFCiaytprZIoNiZym3gUmyYEpn+lkKJyKjylmiyboYYcSal8qEejgiKRqrgnYiIFIVgmXStVi/EctJX9IQ8VficoIqSrqyNiGUahVYrSLCIe5CaklQosMKX7qxsl2KyCKI6l/ifVnpIoJ7FtqmqkSSlcJEYmziQNLYEqkKVbq5otjAAoqhEnOCoxKqImzhyDpzAq/xxcqseouqV5qbuofRHIKnsqzCUpp3UrGKNCJxoksqgbot6gM6VbLEUkOSVdGhemuh9bKPAtRan/JQ+qwSpVKBikCqUJHsSkJSjhpPKrJKevo+ukSyi+p+YoiyDSKQKo4CU/pR4jOqsXJEUfZy9oH8SiUKNzqD6miiuVIwwhiSGtqk+k/KyvK2OpWqHUK6w1ASceqtcIsaXXqs0fCiaTKJukciQqFJYmeCjRKuAjnpchpjaotCmYj3ModBGoKuomL6A2KTGgZaA6pWyiyyB2oLkX5J6poCyMqSi6KKUpbqgVqvSgjSjdqPugVRoPpZ6vISwPmqMatilzJKSlvqTFKfMY5iXPqXoaaCrOq2adeSGOIKSl+amCIrwmu6T7J1emn6cQIrckv6QWpwcpeKpvrlWj+KTlJ5ClHSVAKbMiLCobqZstYqYtJZsppJaoKBelYyNPKHSkASBZq3esuqyFpXon6qv6Kb6kK55JKjGp45nQIu8jAhxioCOsA5w1ptSNKyoDmWmi6CiUnE0g0SQBqPumEA6tpKSrDKvOliqnf6DJJXMiOB6sFX0gmyJPIi2oYqTqJScmxCuuoc2fFST2rgyYFq6wtXEgsijUJzesViT/lw6pVRxkqEepVKiJKfulmqM+qGwmHalXnSeolCCXqaorvaqioUOpNyztnnkpwK1iGJkl6SJjpEOmXqaFKVikq61VKhmY+i8yKaso7aS9HkSnDqyMJiUrU6jToAopjCguLOyknKF+plmd2JfYI0OsBxx+IH8dD5+2JjCoPy6EIZugNp61DQwlvR3XrPopyKppMBipxyYkJJIdwyKxG9YYvyWBrjcoZiD1rOScIKwVJdohQaJbpjkk5CoBJmon0o/MpO8qjCmHrXwqKqS/oLmcUqP/KTqlR6ggKgwqKKZbrWygxSbrrGOfuCbpoImuyyKmpkQiOKmXJJ0knSV+JYwmiqKlKbGjMCDJqLueu6J5EhyicSjEJWenR6T/J2Ws8yT+IJQpTiauKboptCZyqBKjyxT9qAYhaalBrRusdSrcqo0oMah2oRUoaqQHIGclhKZzIz6qrSkTLAyoEBnqpvSoaRlWLt0nNKuPA+2iei1pnUymhqudqiUp1yEyKwYqqBtbpH2cR5xfKiKfb6ZGqg==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     57.52,
+     -0.34,
+     -17.1
+    ],
+    "luma": 0.5323,
+    "moment": -0.0796,
+    "motion": 10.605,
+    "noise": 5.656,
+    "quality": 0.4639,
+    "ref_score": null,
+    "samples": 7,
+    "sharpness": 624.7193,
+    "shot_size": "wide",
+    "subject_motion": 2.579,
+    "subject_x": 0.494,
+    "subject_y": 0.669,
+    "version": 2,
+    "warmth": -17.17,
+    "width": 1920
+   },
+   "height": 1080,
+   "id": "wm-296cdfe8da76",
+   "keep": true,
+   "last_used": "2026-12-16T16:48:17+00:00",
+   "licence": "CC0 (Wikimedia Commons)",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Banner_tow_plane_dropping_banner.webm",
+   "query": "touchdown",
+   "release_asset": "wm-296cdfe8da76.mp4",
+   "runs": [
+    "49842535222"
+   ],
+   "seconds": 7.01,
+   "source": "wikimedia",
+   "theme": "american_football",
+   "title": "Banner tow plane dropping banner.webm",
+   "width": 1920,
+   "window": [
+    0.0,
+    7.01
+   ]
+  },
+  "wm-e1c5d7ba4bf3": {
+   "added": "2026-12-16T16:48:23+00:00",
+   "checked_at": "2026-12-16T16:48:23+00:00",
+   "creator_name": "Ryan Dickey / Wikimedia Commons (CC BY 2.0)",
+   "creator_url": "https://commons.wikimedia.org/wiki/File:Devin_Singletary_touchdown_(51394753691).webm",
+   "director": "sport",
+   "dna": {
+    "blockiness": 0.97,
+    "camera_direction": -153.5,
+    "camera_motion": 3.922,
+    "contrast": 0.4762,
+    "edge_in": {
+     "embedding": "GBW1raipc6flqkqlrab7Jw8pQKgWqfApAqc8ohScSqM5qdgDuBHyIrsnFC1sIFQf2KSYroKgQqYKoisjSK6KoeWl3iMAK08h4ayypfsg4qi/KOcWvyRPIX4jMoUjIdkhDiEPrGmnDSS4lykqVa5Vo8Qh3KE1pXciHa0arBknpKWOovaoV5yGHpUkwR4NqVOS5iAFoySeZSezITSo6qsJpjYhwyQunfasgKakoA+k0iaCnVQrwiKhqcWkD6lvKMMmVZq/nhepjinWIywtDhv2qV8nM5xqKo4oNaQLowWmUiUUp8sl35/1Kw2peqtEK2IZKqkUqBwrwynSqg0sjKWFKLsnOykkGC4nTSTvITSo3ylRKFsksahfIkUls6hnJpiswKEDH9Kqla6uJnSoh6k7lYo0eSmbmhMnrSNTI8kn1SlHJYgqVJz3KFyoMapfKaqlrqiRqCejICSmqPoKcqQRqD+qcSp4MTiqP5QcqfWmc5ifqbSfR6ZgjmIe/Sb0okAokaGxpkAZbo8CKkmrDCNuqRerXqKkFLiuMiQtpQEnKKzwo7Qo2KTonJGoaSxTqWqobSgIrXiq9p3PKGmiCaE6rO2nQij8pJMjYBAorWEjT6hwqL4oEitYID8maiYSqMImoS2mKGMuQKublu+r7qQvqo4rehEpIGYoOawMqZeuvCBcqWcYHKSWprwneqYCKPQLbJ8tFQYn8q0uqsij6h9Uo7or7pybKRiqAKujqCGZTSozq++ftSi7KXKrBKIvIKWlDKplINwfPyhKqS4oZaoapg6owyilI3eqHKgYngshp6E2ricWlqmHtFOlUCidJlkbnpc8JO6iEaY6qBensql9p++igSVDKmKfr6RFp6OvmyanrIkgM6qNrJusDaTBnMWriK3bpj4peKazqEAdhxx9JGKkWxxVKmEoUTC9KewjSycmqe2mUCr+Krkq7ZxHql0YGyvdJ5SqUydPqDGsZqlAnRugYyShKOWNDR+wJCajYioEnwclJSULqSEndyWaHI6l9yiPLB4VOiXtJ5onTSlMJFUgchuPrWWot6qGJAimfqlKJoipeaA+Jhgs8CcuHnIkcSAfp5YopCowquYo4Cmxnrwt+aQgJD0ep6fzI4QtN6hDlJIlh6UzrT8XCSxlLEew9B5Hp56lXSTTql8dninKp2YsT6WPqLSlhRolIKurOypLHcin3CVgKkwoCZ+nnaaiByp5qwsqlymRI2UkNSTqKBikkagEojymHyRQnKwqTio1JdAkkSXWrhApnqXBIomXrAlrp52peyd6LA6h4ihSq1mefacQM38j9yUtH1moeSp6JuYecSNCrWwpeiuuJ0CpWKKDGhqp7ygspqUoVKOBqg==",
+     "lab": [
+      55.43,
+      -2.89,
+      0.65
+     ],
+     "luma": 0.516431987285614
+    },
+    "edge_out": {
+     "embedding": "6aQXraQjNSAwrJ+mSahvKTspeJw1rHsozKaNq6+kyZ2hrpeokSYJInYmiSztHOceBqZZrLqgaqW1qIAmtKyPoiymEST8KXwiza0MpWObDR5EKLmhBSYyIdykM6iYH6WiWSgoqQKoIyqrpX8o3K5dpfCYH6IaKLIn764/qJ0mHxpCocOqYiUxIxYoKR5EqEglbSADHwckQCuUKjUctakIpfoh1CP5pPyoGJ6OIUujQiztJYEtdyh1qyGeKqijJ50ni5+7KUCs8yc1IUEtDxmRHIsp0aKbIisutiWjER6oYKAXpvujSBkRIQKqmqnLKGycsKl8I9Mp6SRhqKEsDB50KiYcRCN5pQ0eYJVPH7+jwSx2mnmnjKgJlIsfEKL8I/isUp3/J3+rE64AJtOr36ShpVw0PSceHNUKqRofIRunMRAkK6YnDqWDJ+eX9yRnKDSi9CLyqFuoySXmqOwoTCGkppyrFyqiMaKkSCi7qH+kSiUYpzkiU6J4ouUnuSC/IdYkpJ2TmyIlph8dJQWs2J34quui2iN5ns6u/CD/BxUmfaU5oOgrwpm3oMehkyzYphumtylzq9CstKd/HCKl1KExqrOmCyeKoWUovacXrVqlKJ1ErlcpdCohJF0f3Cgup+wm1C9HLdAuK6wdHamozql+KZkssBiNGHsnY6tCqLCsQyQkrKMo/6AVqwglFq1IKJQbpKWSKqMk3Km9qZWp4SbElvIrsJ7sKtmoY6ciokqkrSYlrGmk6CcYJSCrkBpnIGuoX6cAII8nkia3nugoGqpupD+rMSlaJUkg6qEPpEUOfZsFrZWgvKVYtCgk8ykOKIwlo6k2pEAmnarJqA6s0afxomWenhV8KXcXASdpoHaq6yyorEUlxavAqAurSybCm+2swKzWpdkcS6NHqkElFyEwojyjyKjpJpkq6jI8KoQJkyCqqX2quZz0KfYnv6JNpFIqtCj1KDCpvyjepLGpo6jQKGUmqCdqLGyoFx/0m1Qgei3ln1qlRyW6rCopxyZflLWm6iHPKKKcvii5JmOdayYkJMcksyAmqnGkMyPiI5moQ6o7GTmqO6enKFgqGioqKZcrlCVdpoIlryfiGmcsfykjmLUsHaWAoNOfDKR5KLst8p+Ro8soO6JuqmcXcCwKKtCwlaHYoRiri6EHpWohkiqhpRssYKkbKBENiSVfp2upGCWWqkSmPicLLZ4jmaGwJHcY6yQwp/olsCtnIZUmFiYcIgyi8InqqEaksyiFIKspZipoo2EWRyv4rfcagKDcKu4iTafPqAurpyVPKYqgeSqbq2ygH6iUMFYp9hmxmJCpwyeDKYosapsnrPgrQyvgIfypZKWPKICpHycaolcn0qWiqQ==",
+     "lab": [
+      53.91,
+      -1.77,
+      3.44
+     ],
+     "luma": 0.5055394172668457
+    },
+    "embedding": "MqTurMKgmaI7q06nO6U0KbUoIKBJrNUp/KdxqY6lqaNyrWWiPCV1JBEoAS0TIR4l0KYzrr6h5aVfpmolHK34oQam6CdsK8EkHK5QpqwicZraKC+irCWRmhIb3KLZnIwdpCS7qfap/SfLooYqra4apL4UHKRKnWokJa4+qwcoVKX+oyKqUSThHwYon52+qBgjkyZfow4ZkCraKfYYRatgprMi1Sb5pDer4qNznjyjkyjDmYgtWSexq+6jX6njJ1sntB7UJmyq/iifJc4tEiORpXIp5pz/KLoq5xk7CY6kYyBTpzMVxaLLJcKpgKgIK2MgRqnyoQYr3idtqgAtBaSGKwMgSyj8nbMh2iHUJJKmpit8IuSly6qNGNQkCqhnI7msspf+J1Osgq3SKAGqPqiFhWc0lSl5noYhLyDFIA8cfSSuKLcpqp6RKAWdfqLPKaSnbJxtqWypehmtpikk/BxjqaKqySqeMbGmgCQcqEml7iDhqBSgPqSroGMnoiT8FMYoFqHwoTEkEhiPKEOrnyLNqUGq7iR0HhqvPiRpIBElOaygnYEq16DeoQylRCzvp3epTCnzrESt5KlUH6mjhaUDrG6oYyeio3Ql3KXqrb+eBKcMrZMpEisrJWQgiCjeqAQmrC5uLF0vtqsUI7CpLKX3oTcsVZwBEO0nTay8qHuueYsWrDYm+B89qG8j3qt7KZ+gpqV9Jiknqaw3qyaolx8uoBgsUSBSKbaqR6jJonqY1CkYq76SICdFJ4yrhJvwksSk9qipIA4mcyajpiAoy6sspeKrjCfKI7WiuZ1xCrwYGZ7srdWg1atltNSY6ih2KPoiRqUiAUkf7ajRqMioUqkEpCWkHyH5KksWzCRcpfGtQCrJq+0ihqtAq1GrUSIiGtSqyqzdpoQkG6GJqTkcnJg7InikeqBzKD4puTF1K9IceSbTqTSoryYSKnQqCI0oqUUnoSmkKB6pISc6pBSp8qiiIeKf3SVYK4KkoRH3HcKfaS66liKkmiHzq58oyiRwmJumJyN9LOAkcChWJRMk7yY6JQAlGiBXrcCkF6m1Ic6oSKjxJIep3aPIKBUqTSndJUcqeCSnokAltSlMpj4rOSoFHc8sMqWtB9uel6VyJ/stDag5pPgltqM+rLadBSxOKkSxsxpNocyplhipqZqZ5ik5psYrIacVGzsbnBogoRepHSb6op+n0SW8Kmwk6RhyIA+lgCZ+qNUpbCrqJBsnuCQ/Jbei7aIPpJGlBSZpHNUpwSm2H8AifyjurqQlKaLaJCMdZ5ysqCir3ShqKuqgyigcrLuhSqdKMaApyyVrmPCrySiPKOco26GyrGMrGio6JEmqoqQgJoip5SVSnRQoiKSlqw==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     54.73,
+     -2.53,
+     2.43
+    ],
+    "luma": 0.5119,
+    "moment": -0.0591,
+    "motion": 27.0667,
+    "noise": 12.757,
+    "quality": 0.4057,
+    "ref_score": null,
+    "samples": 7,
+    "sharpness": 3627.3968,
+    "shot_size": "medium",
+    "subject_motion": 1.756,
+    "subject_x": 0.52,
+    "subject_y": 0.545,
+    "version": 2,
+    "warmth": 1.92,
+    "width": 1920
+   },
+   "height": 1080,
+   "id": "wm-e1c5d7ba4bf3",
+   "keep": true,
+   "last_used": "2026-12-16T16:48:23+00:00",
+   "licence": "CC BY 2.0 (Wikimedia Commons)",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Devin_Singletary_touchdown_(51394753691).webm",
+   "query": "touchdown",
+   "runs": [
+    "49842535222"
+   ],
+   "seconds": 7.0,
+   "source": "wikimedia",
+   "theme": "american_football",
+   "title": "Devin Singletary touchdown (51394753691).webm",
+   "width": 1920,
+   "window": [
+    0.0,
+    7.0
    ]
   }
  }
