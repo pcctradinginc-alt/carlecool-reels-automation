@@ -83,3 +83,18 @@ def test_rejection_is_recorded_without_a_previous_reel():
     rows = json.loads(Path(__file__).resolve().parent.parent.joinpath("data", "owner-verdicts.json")
                       .read_text())["verdicts"]
     assert all(r["verdict"] == "rejected" and "previous" not in r for r in rows)
+
+
+def test_reasons_stay_on_confirmation_page_even_when_quick_links_are_enabled(monkeypatch):
+    from carlecool.approval_links import CHOICES, QUICK_REASONS
+
+    monkeypatch.setenv("APPROVAL_REASON_LINKS", "on")
+    links = approval_links(ISSUE, META, 42, base_url="https://example.workers.dev", secret=SECRET)
+    assert "discard-theme" in links
+    for render in (review_html, review_plain_text):
+        message = render(ISSUE, META, direct_links=links)
+        assert all(message.count(links[choice]) == 1 for choice in CHOICES)
+        assert "/discard-" not in message and "GRUND ANKLICKEN" not in message
+        assert not any(label in message for label in QUICK_REASONS.values())
+        fallback = render(ISSUE, META)
+        assert "/reject sync" not in fallback and "/reject footage" not in fallback
