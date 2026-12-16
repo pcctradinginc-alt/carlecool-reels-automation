@@ -3562,6 +3562,69 @@
     "BpCX1Shg1r",
     "Iu8cjPV0F6"
    ]
+  },
+  {
+   "at": "2026-12-16T16:49:49+00:00",
+   "counts": {
+    "coverr": {
+     "searches": 8,
+     "used": 2
+    },
+    "peertube": {
+     "scene_failed": 2,
+     "used": 1
+    },
+    "pixabay": {
+     "cap_reached": 6,
+     "content_excluded": 68,
+     "raw_hits": 302,
+     "scene_failed": 1,
+     "searches": 10
+    },
+    "wikimedia": {
+     "content_excluded": 5,
+     "raw_hits": 61,
+     "searches": 10
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1257,
+    "downloaded": 8,
+    "library": {
+     "catalogued_director": 29,
+     "eligible": 3,
+     "reserve_locked": 0,
+     "selected": 3,
+     "with_file": 9
+    },
+    "library_rendered": 1,
+    "on_theme": 6,
+    "on_theme_left_out": {
+     "pt-dcec7c82-0577-4552-a0ad-52ac7f0409fb": "scene check",
+     "pt-f9fcf9e7-b137-4f19-9742-2a503fb32289": "scene check",
+     "pxb-19512": "scene check"
+    },
+    "reachable": 18,
+    "rendered": 3,
+    "screen_time": {
+     "BpCX1Shg1r": 0.83,
+     "Iu8cjPV0F6": 2.38,
+     "pt-fe1281f7-fac2-4b4f-8499-695ef18eb550": 4.79
+    },
+    "stock": {
+     "candidates": 9,
+     "on_theme": 3
+    }
+   },
+   "run": "49842535222",
+   "theme": "american_football",
+   "used_ids": [
+    "pt-fe1281f7-fac2-4b4f-8499-695ef18eb550",
+    "BpCX1Shg1r",
+    "Iu8cjPV0F6"
+   ]
   }
  ]
 }
