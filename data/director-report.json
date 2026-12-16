@@ -44,8 +44,8 @@
    }
   },
   "dexter_navy": {
-   "deliveries": 2,
-   "regular": 1,
+   "deliveries": 3,
+   "regular": 2,
    "manual_tests": 1,
    "revisions": 1,
    "one_off_tests": 0,
@@ -54,24 +54,28 @@
    "published_by_class": {
     "unknown": 1
    },
-   "discarded": 1,
-   "rejected": 1,
-   "approval_rate": 0.5,
+   "discarded": 2,
+   "rejected": 2,
+   "approval_rate": 0.333,
    "rejection_reasons": {
-    "picture_and_sound": 1,
-    "opening": 1,
-    "emotion": 1,
+    "picture_and_sound": 2,
+    "opening": 2,
+    "emotion": 2,
     "repetition": 1,
     "weak_ending": 1,
-    "missing_climax": 1
+    "missing_climax": 1,
+    "coherence": 1,
+    "footage_or_theme": 1,
+    "too_little_emotion": 1
    },
    "themes": {
     "studio": 1,
-    "surfing": 1
+    "surfing": 1,
+    "london_paris": 1
    },
-   "songs_used": 2,
+   "songs_used": 3,
    "versions": {
-    "2.0.0": 2
+    "2.0.0": 3
    },
    "platforms": {
     "tiktok": {
@@ -132,18 +136,18 @@
    "versions": {},
    "platforms": {
     "tiktok": {
-     "posts": 45,
-     "median_views": 210.0,
-     "median_completion": 0.0088,
-     "median_avg_watch_ms": 2060.0,
+     "posts": 50,
+     "median_views": 208.0,
+     "median_completion": 0.0086,
+     "median_avg_watch_ms": 2080.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 17,
-     "median_views": 20.0,
+     "posts": 18,
+     "median_views": 19.5,
      "median_completion": null,
-     "median_avg_watch_ms": 4096.0,
+     "median_avg_watch_ms": 4097.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -191,7 +195,7 @@
      "posts": 4,
      "median_views": 15.0,
      "median_completion": null,
-     "median_avg_watch_ms": 1930.0,
+     "median_avg_watch_ms": 2712.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -239,11 +243,11 @@
    }
   },
   "sport": {
-   "deliveries": 2,
+   "deliveries": 3,
    "regular": 0,
    "manual_tests": 2,
    "revisions": 0,
-   "one_off_tests": 0,
+   "one_off_tests": 1,
    "unclassified": 0,
    "published": 1,
    "published_by_class": {
@@ -259,11 +263,12 @@
    },
    "themes": {
     "soccer": 1,
-    "running": 1
+    "running": 1,
+    "basketball": 1
    },
-   "songs_used": 2,
+   "songs_used": 3,
    "versions": {
-    "2.0.0": 2
+    "2.0.0": 3
    },
    "platforms": {
     "tiktok": {
@@ -330,28 +335,31 @@
    }
   },
   "woodkid": {
-   "deliveries": 2,
-   "regular": 1,
+   "deliveries": 3,
+   "regular": 2,
    "manual_tests": 1,
    "revisions": 0,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 0,
-   "published_by_class": {},
+   "published": 1,
+   "published_by_class": {
+    "unknown": 1
+   },
    "discarded": 1,
    "rejected": 1,
-   "approval_rate": 0.0,
+   "approval_rate": 0.5,
    "rejection_reasons": {
     "opening": 1,
     "emotion": 1
    },
    "themes": {
     "equestrian": 1,
-    "tennis": 1
+    "tennis": 1,
+    "mountains_volcano": 1
    },
    "songs_used": 2,
    "versions": {
-    "2.0.0": 2
+    "2.0.0": 3
    },
    "platforms": {
     "tiktok": {
@@ -374,9 +382,9 @@
   }
  },
  "production_success": {
-  "slots": 64,
-  "delivered": 62,
-  "success_rate": 0.969,
+  "slots": 66,
+  "delivered": 64,
+  "success_rate": 0.97,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -385,16 +393,16 @@
     "success_rate": 1.0
    },
    "woodkid": {
-    "slots": 2,
-    "delivered": 1,
+    "slots": 3,
+    "delivered": 2,
     "failed_or_open": 1,
-    "success_rate": 0.5
+    "success_rate": 0.667
    },
    "dexter_navy": {
-    "slots": 2,
-    "delivered": 1,
+    "slots": 3,
+    "delivered": 2,
     "failed_or_open": 1,
-    "success_rate": 0.5
+    "success_rate": 0.667
    },
    "anthony_mandler": {
     "slots": 1,
@@ -409,15 +417,20 @@
     "delivered": 1,
     "success_rate": 1.0
    },
+   "dexter_navy/london_paris": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
    "dexter_navy/surfing": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
    },
    "woodkid/mountains_volcano": {
-    "attempts": 1,
-    "delivered": 0,
-    "success_rate": 0.0
+    "attempts": 2,
+    "delivered": 1,
+    "success_rate": 0.5
    },
    "woodkid/ocean": {
     "attempts": 1,
