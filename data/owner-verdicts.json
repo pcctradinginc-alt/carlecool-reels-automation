@@ -312,6 +312,24 @@
    "production": "regular",
    "track_id": "2437525053",
    "excerpt": "hook"
+  },
+  {
+   "issue": 408,
+   "verdict": "rejected",
+   "at": "2026-12-16T16:37:33+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion"
+   ],
+   "theme": "road_trip",
+   "director": "anthony_mandler",
+   "director_version": "2.0.0",
+   "slot": "2026-12-16-3",
+   "production": "regular",
+   "track_id": "2437525038",
+   "excerpt": "start"
   }
  ],
  "trend_choices": [
