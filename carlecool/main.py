@@ -1289,7 +1289,12 @@ def _prepare_shots(run: "ReelRun") -> None:
     from . import pixabay
     # owner, 13 Dec ("nur mit Motorsport"): a focus Reel shows the focus sport only — no
     # signature turntable / flag / car inserts from the director's world
-    if signature.enabled() and not themes.focus() and (config.coverr_key or pixabay.configured()):
+    # owner, 16 Dec (American Football Reel with a flag and a Land Rover, 0.4 s of football):
+    # a SPORT Reel shows its sport only — no flag / car / friends inserts from the director's world
+    sport_reel = run.peek("director_v2") == "sport"
+    if sport_reel:
+        print("Signature shots: off (sport Reel shows its sport only)")
+    if signature.enabled() and not themes.focus() and not sport_reel and (config.coverr_key or pixabay.configured()):
         memory = recent_video_ids(previews, limit=signature.MEMORY_REELS)
         exclude = set(memory) | set(recent) | locked | {v.id for v in selected}
         # Friends/couples, flag, car and Americana belong to BOTH worlds (owner: also in Rubin); priority order, and the
