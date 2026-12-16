@@ -6197,6 +6197,38 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-16T20:34:40+00:00",
+      "kind": "daily",
+      "run_id": 49895167754,
+      "track_id": "2437525056",
+      "video_ids": [
+        "Pj46mf4ktg",
+        "pxb-178531",
+        "pxb-284896",
+        "tHO30foset"
+      ],
+      "sha256": "b69c300d58882dc4e70aa0ff62500c9576dfd084f6f4b11250389309107d458f",
+      "trigger": "schedule",
+      "style": "the_blaze",
+      "theme": "friendship",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "excerpt": "second",
+      "length_bucket": "short",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "slot": "2026-12-16-5",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 136.0
+      }
     }
   ]
 }
