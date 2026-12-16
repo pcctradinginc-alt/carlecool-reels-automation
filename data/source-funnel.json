@@ -3090,6 +3090,35 @@
     "pxb-160217",
     "Iu8cjPV0F6"
    ]
+  },
+  {
+   "at": "2026-12-16T07:02:53+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 2,
+     "searches": 7
+    },
+    "peertube": {
+     "content_excluded": 3,
+     "raw_hits": 30,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 9,
+     "raw_hits": 250,
+     "refetched": 10,
+     "searches": 7
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "raw_hits": 44,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "49739348144",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
