@@ -6037,6 +6037,38 @@
         "space": "tight",
         "bpm": 76.0
       }
+    },
+    {
+      "at": "2026-12-16T09:11:02+00:00",
+      "kind": "daily",
+      "run_id": 49758853274,
+      "track_id": "2437525053",
+      "video_ids": [
+        "GcsQ5LO2W2",
+        "HA8MaFUo2F",
+        "pxb-221814",
+        "VpLFU1gBdL"
+      ],
+      "sha256": "9323c94e296e25d03aa2bda1a83d73338c2e99cd3e6022439f330bfcc055fb0a",
+      "trigger": "schedule",
+      "style": "dexter_navy",
+      "theme": "london_paris",
+      "trend_bucket": "signature",
+      "hook_strategy": "unusual",
+      "excerpt": "hook",
+      "length_bucket": "very_short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Deep Purple",
+      "director_version": "2.0.0",
+      "slot": "2026-12-16",
+      "music": {
+        "tempo": "mid",
+        "sound": "bright",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
