@@ -2367,7 +2367,7 @@
   },
   "BpCX1Shg1r": {
    "added": "2026-11-28T20:19:47+00:00",
-   "director": "anthony_mandler",
+   "director": "sport",
    "dna": {
     "blockiness": 0.859,
     "camera_direction": 87.8,
@@ -2417,19 +2417,20 @@
    },
    "height": 0,
    "id": "BpCX1Shg1r",
-   "last_used": "2026-12-16T15:41:10+00:00",
+   "last_used": "2026-12-16T16:15:50+00:00",
    "page_url": "https://coverr.co/videos/brooklyn-sunset-bpcx1shg1r",
    "query": "american flag",
    "runs": [
     "46182582541",
-    "49833170029"
+    "49833170029",
+    "49842387903"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "road_trip",
+   "theme": "basketball",
    "title": "Brooklyn sunset",
    "width": 0,
-   "checked_at": "2026-12-16T15:41:10+00:00",
+   "checked_at": "2026-12-16T16:15:50+00:00",
    "director_fit": {
     "anthony_mandler": {
      "at": "2026-12-16T15:45:48+00:00",
@@ -2447,6 +2448,28 @@
      "score": 0.4695,
      "themes": {
       "road_trip": true
+     },
+     "version": "2.0.0"
+    },
+    "sport": {
+     "at": "2026-12-16T16:17:18+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.282,
+      "composition": 0.705,
+      "emotion": 0.101,
+      "light_color": 0.52,
+      "motion": 0.014,
+      "narrative": 0.0,
+      "originality": 0.25,
+      "technical": 0.537
+     },
+     "rejected": {
+      "basketball": "not basketball (neither title nor search names basketball)"
+     },
+     "score": 0.3238,
+     "themes": {
+      "basketball": false
      },
      "version": "2.0.0"
     }
@@ -2467,6 +2490,20 @@
      "seconds": 1.58,
      "slot": "2026-12-16-3",
      "theme": "road_trip",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-16T16:17:18+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "49842387903",
+     "seconds": 0.83,
+     "slot": null,
+     "theme": "basketball",
      "version": "2.0.0"
     }
    ],
@@ -49582,7 +49619,7 @@
    },
    "height": 1440,
    "id": "pxb-208442",
-   "last_used": "2026-12-16T07:58:03+00:00",
+   "last_used": "2026-12-16T16:13:41+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-208442/",
@@ -49597,7 +49634,7 @@
    "width": 2560,
    "director_fit": {
     "sport": {
-     "at": "2026-12-16T07:57:58+00:00",
+     "at": "2026-12-16T16:13:35+00:00",
      "coverage": 0.9,
      "parts": {
       "authenticity": 0.45,
@@ -49628,6 +49665,21 @@
      ],
      "run": "49748088180",
      "seconds": 4.79,
+     "slot": null,
+     "theme": "basketball",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-16T16:17:18+00:00",
+     "director": "sport",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      4
+     ],
+     "run": "49842387903",
+     "seconds": 2.46,
      "slot": null,
      "theme": "basketball",
      "version": "2.0.0"
@@ -55726,7 +55778,7 @@
   },
   "pxb-205193": {
    "added": "2026-12-10T20:57:00+00:00",
-   "checked_at": "2026-12-16T08:00:28+00:00",
+   "checked_at": "2026-12-16T16:15:36+00:00",
    "creator_name": "fokus_media",
    "creator_url": "https://pixabay.com/videos/id-205193/",
    "director": "sport",
@@ -55779,7 +55831,7 @@
    },
    "height": 1440,
    "id": "pxb-205193",
-   "last_used": "2026-12-16T08:00:28+00:00",
+   "last_used": "2026-12-16T16:15:36+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-205193/",
@@ -55787,7 +55839,8 @@
    "runs": [
     "48638477208",
     "49652087398",
-    "49748088180"
+    "49748088180",
+    "49842387903"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -66511,7 +66564,7 @@
    "height": 0,
    "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_700797",
    "keep": true,
-   "last_used": "2026-12-16T07:58:00+00:00",
+   "last_used": "2026-12-16T16:13:38+00:00",
    "licence": "Public Domain Mark (Europeana)",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_700797?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
@@ -66531,7 +66584,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-16T07:57:58+00:00",
+     "at": "2026-12-16T16:13:35+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 1.0,
@@ -73030,7 +73083,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-16T07:57:58+00:00",
+     "at": "2026-12-16T16:13:35+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.555,
@@ -74087,7 +74140,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-16T07:57:58+00:00",
+     "at": "2026-12-16T16:13:35+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.548,
@@ -75439,7 +75492,7 @@
    "height": 0,
    "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191356",
    "keep": true,
-   "last_used": "2026-12-16T07:57:59+00:00",
+   "last_used": "2026-12-16T16:13:36+00:00",
    "licence": "Public Domain Mark (Europeana)",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1191356?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
@@ -75459,7 +75512,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-16T07:57:58+00:00",
+     "at": "2026-12-16T16:13:35+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 1.0,
@@ -75489,6 +75542,20 @@
      ],
      "run": "49748088180",
      "seconds": 2.38,
+     "slot": null,
+     "theme": "basketball",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-16T16:17:18+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1
+     ],
+     "run": "49842387903",
+     "seconds": 2.33,
      "slot": null,
      "theme": "basketball",
      "version": "2.0.0"
@@ -90155,7 +90222,7 @@
   },
   "Iu8cjPV0F6": {
    "added": "2026-12-15T21:36:41+00:00",
-   "checked_at": "2026-12-16T08:00:41+00:00",
+   "checked_at": "2026-12-16T16:15:50+00:00",
    "director": "sport",
    "director_fit": {
     "sport": {
@@ -90249,7 +90316,7 @@
    },
    "height": 0,
    "id": "Iu8cjPV0F6",
-   "last_used": "2026-12-16T08:00:41+00:00",
+   "last_used": "2026-12-16T16:15:50+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/man-taking-photos-of-the-beach-iu8cjpv0f6",
@@ -90257,7 +90324,8 @@
    "runs": [
     "49652087398",
     "49717890019",
-    "49748088180"
+    "49748088180",
+    "49842387903"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -90303,6 +90371,20 @@
      ],
      "run": "49748088180",
      "seconds": 0.83,
+     "slot": null,
+     "theme": "basketball",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-16T16:17:18+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      3
+     ],
+     "run": "49842387903",
+     "seconds": 2.38,
      "slot": null,
      "theme": "basketball",
      "version": "2.0.0"
@@ -90427,7 +90509,7 @@
   },
   "pxb-19512": {
    "added": "2026-12-15T21:36:00+00:00",
-   "checked_at": "2026-12-16T08:00:09+00:00",
+   "checked_at": "2026-12-16T16:15:34+00:00",
    "creator_name": "Moos-Media",
    "creator_url": "https://pixabay.com/videos/id-19512/",
    "director": "sport",
@@ -90501,14 +90583,15 @@
    },
    "height": 720,
    "id": "pxb-19512",
-   "last_used": "2026-12-16T08:00:09+00:00",
+   "last_used": "2026-12-16T16:15:34+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-19512/",
    "query": "basketball game",
    "runs": [
     "49652087398",
-    "49748088180"
+    "49748088180",
+    "49842387903"
    ],
    "seconds": 6.92,
    "source": "pixabay",
@@ -90624,7 +90707,7 @@
    "director": "sport",
    "director_fit": {
     "sport": {
-     "at": "2026-12-16T07:57:58+00:00",
+     "at": "2026-12-16T16:13:35+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.885,
@@ -90693,7 +90776,7 @@
    "height": 1920,
    "id": "wm-2302c4dab98e",
    "keep": true,
-   "last_used": "2026-12-16T07:57:59+00:00",
+   "last_used": "2026-12-16T16:13:38+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:C7F,_USS_Blue_Ridge_Sailors_Participate_in_Basketball_Game_with_New_Zealand_Defense_Forces_(963885).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:C7F,_USS_Blue_Ridge_Sailors_Participate_in_Basketball_Game_with_New_Zealand_Defense_Forces_(963885).webm",
@@ -91789,7 +91872,7 @@
    "height": 1080,
    "id": "wm-f182ee6b7e7d",
    "keep": true,
-   "last_used": "2026-12-16T08:00:20+00:00",
+   "last_used": "2026-12-16T16:13:37+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:End_of_Summer_Basketball_Jamboree_(973931).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:End_of_Summer_Basketball_Jamboree_(973931).webm",
@@ -91806,7 +91889,28 @@
    "window": [
     0.0,
     7.01
-   ]
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-16T16:13:35+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.955,
+      "composition": 0.585,
+      "emotion": 1.0,
+      "light_color": 0.626,
+      "motion": 0.768,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.466
+     },
+     "score": 0.7206,
+     "themes": {
+      "basketball": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "l8uexpcEtt": {
    "added": "2026-12-16T08:15:42+00:00",
