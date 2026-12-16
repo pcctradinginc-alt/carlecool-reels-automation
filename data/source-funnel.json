@@ -3336,6 +3336,36 @@
     "pxb-221814",
     "VpLFU1gBdL"
    ]
+  },
+  {
+   "at": "2026-12-16T09:54:09+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 1,
+     "searches": 8
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "raw_hits": 19,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 12,
+     "raw_hits": 302,
+     "refetched": 10,
+     "searches": 8
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "raw_hits": 32,
+     "refetched": 1,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "49767989724",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
