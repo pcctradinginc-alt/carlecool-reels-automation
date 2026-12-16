@@ -6134,6 +6134,36 @@
         "space": "tight",
         "bpm": 152.0
       }
+    },
+    {
+      "at": "2026-12-16T16:50:45+00:00",
+      "kind": "test",
+      "run_id": 49842535222,
+      "track_id": "2437525038",
+      "video_ids": [
+        "pt-fe1281f7-fac2-4b4f-8499-695ef18eb550",
+        "BpCX1Shg1r",
+        "Iu8cjPV0F6"
+      ],
+      "sha256": "9607a62e5379fafa6aad9c2b6d9fd27e584859232d4fb0da8ac431de361eb6e4",
+      "trigger": "workflow_dispatch",
+      "style": "sport",
+      "theme": "american_football",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "very_short",
+      "director": "sport",
+      "bildwelt": "impact",
+      "dominant_colour": "Carbon",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 152.0
+      }
     }
   ]
 }
