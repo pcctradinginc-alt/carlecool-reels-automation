@@ -24,6 +24,8 @@ displays and aircraft-only shots are excluded. The candidate must pass the
 existing licence, credit and contiguous segment checks. Rights and attribution
 stay attached to the DVIDS asset.
 
-The local stock manifest also contains two user-authorized, silent extracts
-with the app interface removed. They are reserved for homecoming reunions
-and subject to the existing reuse and owner exclusion rules.
+The local stock manifest includes silent, user-authorized reunion extracts.
+Regular family reunion runs consider these alongside archive candidates,
+subject to reuse, owner exclusions, theme and duplicate checks. The explicit
+DVIDS-only mode excludes local clips. Source timestamps in the manifest
+refer to the original recording before portrait cropping.

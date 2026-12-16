@@ -1168,14 +1168,15 @@ def _add_archive_footage(run: "ReelRun") -> None:
             archival += extra
             print(f"Homecoming fallback: {len(extra)} clips from other archives")
     from .stylegate import archive_unwanted, blocked_clips, minor_icon
-    if info_dv.get("family_reunions") and not classic_pipeline():
+    if info_dv.get("family_reunions") and not classic_pipeline() and not os.getenv("CARLECOOL_DVIDS_ONLY"):
         from .video import fallback_videos
 
         excluded = set(recent_video_ids(previews, limit=30)) | set(recent) | locked | set(blocked_clips())
         local_reunions = [v for v in fallback_videos(excluded, homecoming=True)
                           if v.path and v.id not in excluded]
         if local_reunions:
-            print(f"Homecoming: DVIDS only, {len(local_reunions)} local reunion clips not used")
+            archival.extend(local_reunions)
+            print(f"Homecoming: {len(local_reunions)} local reunion candidates")
     portrait_count = len(paths)
     portrait_paths = set(paths)
     # Landscape only fills up a thin portrait supply, and always after the portrait clips.
