@@ -1,126 +1,360 @@
-name: SPORT — restore basketball review controls
+name: CarleCool — make and review Reel
+# Owner-requested regression review 2026-11-20: test restored Creative v4 with new private Gmail approval, no automatic social posting.
+# One-time signed email approval verification: all four choices, no automatic publication.
+# Manual verification 2026-11-19: push-to-main creates ONE private v4 preview and approval issue; social publication stays gated.
+# TikTok review request 2026-11-19: send new private approval email with TikTok choice; never auto-publish.
+# Fresh review requested after Zernio cleanup: private preview and new issue only, no TikTok upload.
+# Owner-requested Instagram-only test: new private email review; publication requires separate explicit Instagram approval.
+# Security: secrets are scoped to the render and email steps only (not pip installs).
+# Owner-requested review verification with bundled FFmpeg and authorized-audio fallback; no auto-publish.
 on:
-  push:
-    branches: ['preview/sport-20261216-01']
-    paths: ['.github/workflows/daily-reel.yml']
-permissions:
-  contents: read
-  issues: write
-  actions: read
+  # Creative Director System V2 (owner brief, 13 Dec 2026): exactly five regular Reels per
+  # Berlin day at 05:17, 08:47, 12:17, 17:17 and 20:47 (carlecool/rotation.py). No push trigger: a push to
+  # main never makes a Reel. The extra times are recovery runs for delayed or failed slots;
+  # the guard lets them work only on a due slot that has no confirmed delivery.
+  schedule:
+    - cron: '17 5 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '47 8 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '17 12 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '17 17 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '47 20 * * *'
+      timezone: 'Europe/Berlin'
+    # recovery only (open due slots of the same Berlin day, never a sixth Reel)
+    - cron: '47 6 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '17 10 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '47 13 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '47 18 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '17 22 * * *'
+      timezone: 'Europe/Berlin'
+  # One-off, opt-in test run: editing this workflow starts a REAL approval email,
+  # never a social publication. The rendered video still needs owner approval.
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run = render only; review = create approval issue + Gmail mail'
+        type: choice
+        required: true
+        default: dry-run
+        options:
+          - dry-run
+          - review
+      style:
+        description: 'Manual test only (never counts as a regular slot): auto = rotation; or dexter_navy, woodkid, anthony_mandler, the_blaze, sport (old: lana, night)'
+        type: string
+        required: false
+        default: auto
+      song:
+        description: 'Optional: one song for this run (part of the title or SoundCloud track id); empty = rotation'
+        type: string
+        required: false
+        default: ''
+      theme:
+        description: 'Optional: theme of the director (e.g. motorsport); empty = automatic'
+        type: string
+        required: false
+        default: ''
+      excerpt:
+        description: 'Song part: auto / hook / second / start'
+        type: string
+        required: false
+        default: auto
+      length:
+        description: 'Reel length: auto / very_short (6–9 s) / short (9–13 s) / narrative (14–20 s)'
+        type: string
+        required: false
+        default: auto
+      pipeline:
+        description: 'classic = like Reel #73 (no Shot DNA / coherence / library); cinematic = packages A–D; empty = repo variable'
+        type: string
+        required: false
+        default: ''
+      hook:
+        description: 'Hook test (owner, 1 Dec): motion | emotion | music | unusual; or a story format: unfinished_action | impossible_loop | perfect_sync; empty = rotation'
+        type: string
+        required: false
+        default: ''
+      hook_experiment:
+        description: 'Manual hook experiment (review mode; separate test mails, never a regular slot)'
+        type: boolean
+        default: false
+      slot_run:
+        description: 'Regular slot run (recovery / external scheduler, 14 Dec): exactly like the timed run — guard, rotation, journal, daily quota; the other inputs are ignored'
+        type: boolean
+        default: false
+
 concurrency:
-  group: sport-review-49748088180
-  cancel-in-progress: false
+  group: carlecool-daily-reel
+  queue: max
+permissions:
+  contents: write
+  actions: read
+  issues: write
 jobs:
-  restore:
-    if: github.run_attempt == 1 && github.repository == 'pcctradinginc-alt/carlecool-reels-automation'
+  guard:
+    # Only a successful delivery step in a completed run counts; skipped jobs do not.
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 3
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+      date: ${{ steps.check.outputs.date }}
+      capacity: ${{ steps.check.outputs.capacity }}
+      style: ${{ steps.check.outputs.style }}
+      theme: ${{ steps.check.outputs.theme }}
+      slot: ${{ steps.check.outputs.slot }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/cache/restore@v4
-        with:
-          path: masters
-          key: carlecool-master-49748088180
-          fail-on-cache-miss: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: |
-          python -m pip install requests imageio-ffmpeg==0.6.0 numpy Pillow
+      - run: python -m pip install requests
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOOK_EXPERIMENT: ${{ inputs.mode == 'review' && inputs.hook_experiment == true }}
+          # GitHub dropped most timed runs on 14 Dec: a slot_run dispatch is treated exactly like one
+          EVENT: ${{ inputs.slot_run == true && 'schedule' || github.event_name }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # only to warn: a scheduled Reel ignores these repository variables (fixed rotation)
+          REPO_CARLECOOL_DIRECTORS: ${{ vars.CARLECOOL_DIRECTORS }}
+          REPO_CARLECOOL_STYLE: ${{ vars.CARLECOOL_STYLE }}
+        run: |
+          day=$(TZ=Europe/Berlin date +%F)
+          if [ "$EVENT" = "schedule" ]; then
+            # Creative Director System V2: earliest due Berlin slot without a confirmed
+            # delivery; its director comes from the continuous rotation (never the music).
+            python -m carlecool.rotation guard
+          elif [ "$HOOK_EXPERIMENT" = "true" ]; then
+            # manual test: four hook openings as separate test mails, no regular slot used
+            echo "capacity=4" >> "$GITHUB_OUTPUT"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          else
+            # manual dry-run / review test: never a regular slot, never counted in the journal
+            echo "date=$day" >> "$GITHUB_OUTPUT"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+  reel:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
+    # The user's own official SoundCloud podcast RSS feed and complete
+    # no-publish preview-to-Gmail flow were verified with live GitHub Actions.
+    # Human issue approval is still mandatory; publish secret stays disabled.
+    runs-on: ubuntu-24.04
+    # may wait up to 60 min for Coverr's hourly window (providers.py), plus one retry with
+    # another theme (main.py) whose wait is capped at 20 min — public repo: minutes are free
+    timeout-minutes: 140
+    # Only non-secret configuration here. Secrets are passed to the two steps that
+    # use them, never to dependency installation steps.
+    env:
+      # Owner, 27 Nov (Reel #62): AI clips were visibly AI (garbled text, nude figure) → off.
+      # Run 46241194804 was cancelled at the job limit and its buffered log was lost: live logs
+      PYTHONUNBUFFERED: '1'
+      CARLECOOL_TRENDS: 'true'
+      CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
+      # Regular slot: the director of the rotation, nothing else (repo variables are ignored)
+      CARLECOOL_STYLE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.style || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
+      CARLECOOL_DIRECTORS: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && vars.CARLECOOL_DIRECTORS || '' }}
+      CARLECOOL_REGULAR: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && '1' || '' }}
+      CARLECOOL_SLOT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.date || '' }}
+      CARLECOOL_SONG: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.song || '' }}
+      CARLECOOL_THEME: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.theme || '' }}
+      CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
+      CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
+      CARLECOOL_PIPELINE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
+      # hook batches only in the manual hook experiment, never in a regular slot
+      CARLECOOL_HOOK_BATCH_SIZE: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.capacity || '' }}
+      CARLECOOL_HOOK: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.hook || '' }}
+      # regular slots: one video, no trend variant B
+      CARLECOOL_TREND_VARIANT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'off' || '' }}
+      # Creative Engine V3 switches (audit 15 Dec: were read by the code but never set here).
+      # Repo variables only — no secret, no auth change. Learning defaults to report_only;
+      # CONTROLLED_APPLICATION also needs a model that passes performance.model_gate.
+      CARLECOOL_LEARNING: ${{ vars.CARLECOOL_LEARNING || 'report_only' }}
+      CARLECOOL_BRANDING: ${{ vars.CARLECOOL_BRANDING || '' }}
+      CARLECOOL_TWIST: ${{ vars.CARLECOOL_TWIST || '' }}
+      # Song pool override without a commit: repo variable CARLECOOL_SONG_POOL=all (see data/song-pool.json)
+      CARLECOOL_SONG_POOL: ${{ vars.CARLECOOL_SONG_POOL || '' }}
+      CARLECOOL_SEMANTIC: ${{ vars.CARLECOOL_SEMANTIC == 'off' && 'off' || 'on' }}
+      # Phase 4: full-quality master in the free Actions cache (mail carries a preview)
+      CARLECOOL_MASTER_STORE: ${{ vars.CARLECOOL_MASTER_STORE || '' }}
+      SC_ALLOW_OFFICIAL_DOWNLOADS: ${{ vars.SC_ALLOW_OFFICIAL_DOWNLOADS }}
+      AUDIO_S3_BUCKET: ${{ vars.AUDIO_S3_BUCKET }}
+      STOCK_S3_BUCKET: ${{ vars.STOCK_S3_BUCKET }}
+      AUDIO_S3_PREFIX: ${{ vars.AUDIO_S3_PREFIX }}
+      MASTER_S3_BUCKET: ${{ vars.MASTER_S3_BUCKET }}
+      S3_ENDPOINT_URL: ${{ vars.S3_ENDPOINT_URL }}
+      AWS_DEFAULT_REGION: ${{ vars.S3_REGION || 'auto' }}
+      APPROVAL_BASE_URL: ${{ vars.APPROVAL_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # History is written via the GitHub API; no git token on disk.
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install portable FFmpeg and core Python dependencies (no apt)
+        timeout-minutes: 9
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
           python scripts/setup_ffmpeg.py
-      - name: Restore verified original and send review
+      - name: Cache only public pretrained model weights (never artist media)
+        if: ${{ vars.CARLECOOL_SEMANTIC != 'off' }}
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface/hub
+            ~/.cache/torch/hub/checkpoints
+          key: carlecool-public-openclip-v1-${{ runner.os }}
+      - name: Optional free OpenCLIP model dependencies (safe fallback)
+        if: ${{ vars.CARLECOOL_SEMANTIC != 'off' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --retries 1 --timeout 45 'open_clip_torch>=3,<4' 'Pillow>=10,<13'
+      # Every scheduled run creates a NEW proposal, even when older reviews
+      # remain open. Only an explicit owner approval can ever publish.
+      - name: Use the latest Coverr usage from main
+        # 27 Nov: a dispatched run checks out the commit of its dispatch time, so a run
+        # queued behind another did not see that run's Coverr requests and was blocked.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/contents/data/provider-usage.json?ref=main" --jq .content \
+            | base64 -d > /tmp/provider-usage.json && mv /tmp/provider-usage.json data/provider-usage.json \
+            || echo "Provider usage: keeping the checked-out file"
+      - name: Restore the footage library files
+        # Package B (27 Nov): proven clips stay between runs in the free Actions cache.
+        uses: actions/cache/restore@v4
+        with:
+          path: footage-cache
+          key: footage-${{ github.run_id }}
+          restore-keys: footage-
+      - name: Use the latest footage catalogue from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # raw media type: also for files over 1 MB (1 Dec: the catalogue came back empty)
+          gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/data/footage-library.json?ref=main" \
+            > /tmp/footage-library.json \
+            && python -c "import json,sys; json.load(open(sys.argv[1]))" /tmp/footage-library.json \
+            && mv /tmp/footage-library.json data/footage-library.json \
+            || echo "Footage library: keeping the checked-out catalogue"
+      - name: Read current song hook decisions
+        if: needs.guard.outputs.capacity != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw' "repos/${GITHUB_REPOSITORY}/contents/data/performance-model.json?ref=main" > /tmp/performance-model.json
+          python -m json.tool /tmp/performance-model.json > /dev/null
+          mv /tmp/performance-model.json data/performance-model.json
+      - name: Reserve the regular slot for its director (before anything is rendered)
+        if: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python -m carlecool.production_journal reserve "${{ needs.guard.outputs.date }}" "${{ needs.guard.outputs.style }}"
+      - name: Render one Reel of the slot's Creative Director (no Instagram calls)
+        env:
+          # 14 Dec (run 49255458811): the production journal notes (theme, song, switch) need it
+          GH_TOKEN: ${{ github.token }}
+          COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
+          NARA_API_KEY: ${{ secrets.NARA_API_KEY }}
+          DVIDS_API_KEY: ${{ secrets.DVIDS_API_KEY }}
+          EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}
+          DVIDS_REFERER: ${{ vars.DVIDS_REFERER || '' }}
+          WIKIMEDIA_USER_AGENT: ${{ secrets.WIKIMEDIA_USER_AGENT || vars.WIKIMEDIA_USER_AGENT }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          SOUNDCLOUD_CLIENT_ID: ${{ secrets.SOUNDCLOUD_CLIENT_ID }}
+          SOUNDCLOUD_CLIENT_SECRET: ${{ secrets.SOUNDCLOUD_CLIENT_SECRET }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          CARLECOOL_SEARCH_ROTATION: "on"
+        run: python -m carlecool.main --mode preview
+      - name: Remember searched terms (rotation, also after a failed render)
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m carlecool.search_rotation
+      - name: Remember the source funnel (also after a failed run)
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m carlecool.funnel
+      - name: Remember provider usage (also after a failed render)
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m carlecool.providers
+      - name: Catalogue the footage library
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m carlecool.library
+      - name: Keep the footage library files
+        if: ${{ always() }}
+        uses: actions/cache/save@v4
+        with:
+          path: footage-cache
+          key: footage-${{ github.run_id }}
+      - name: Deliver private approval email
+        if: ${{ github.event_name == 'schedule' || inputs.slot_run == true || (github.event_name == 'workflow_dispatch' && inputs.mode == 'review') }}
+        env:
+          # only a regular slot is journalled; manual review tests never use the daily quota
+          CARLECOOL_PRODUCTION_DATE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.date || '' }}
+          GH_TOKEN: ${{ github.token }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
+          APPROVAL_LINK_SECRET: ${{ secrets.APPROVAL_LINK_SECRET }}
+          # owner, 14 Dec: one-click rejection reasons once the redeployed Worker knows them
+          APPROVAL_REASON_LINKS: ${{ vars.APPROVAL_REASON_LINKS || '' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: python -m carlecool.review
+      - name: Send private test email
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run' && inputs.slot_run != true }}
         env:
           GH_TOKEN: ${{ github.token }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
           APPROVAL_LINK_SECRET: ${{ secrets.APPROVAL_LINK_SECRET }}
-          APPROVAL_BASE_URL: ${{ vars.APPROVAL_BASE_URL }}
-          APPROVAL_REASON_LINKS: ${{ vars.APPROVAL_REASON_LINKS }}
-          CARLECOOL_MASTER_STORE: actions-cache
-          PUBLISH_ENABLED: 'false'
-        run: |
-          python - <<'PY'
-          import os, imaplib, hashlib, re
-          from pathlib import Path
-          from email import policy
-          from email.parser import BytesParser
-          from email.utils import make_msgid, parseaddr
-          from carlecool import mailstore, clip_review, review, delivery_check, approval_links
-          
-          source = 49748088180
-          run = int(os.environ["GITHUB_RUN_ID"])
-          track = "2437525038"
-          files = list(Path(f"masters/{source}").glob("*.mp4"))
-          if len(files) != 1 or files[0].stat().st_size != 16055671:
-              raise RuntimeError("Unexpected master")
-          master = files[0]
-          digest = hashlib.sha256(master.read_bytes()).hexdigest()
-          if master.stem != digest:
-              raise RuntimeError("Cache identity mismatch")
-          storage = dict(provider="actions-cache", path=str(master), bytes=master.stat().st_size,
-                         sha256=digest, key=f"carlecool-master-{source}")
-          address = os.environ["GMAIL_ADDRESS"].strip()
-          target = os.environ["REVIEW_EMAIL"].strip()
-          with imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=120) as conn:
-              conn.login(address, os.environ["GMAIL_APP_PASSWORD"].replace(" ", ""))
-              if conn.select(mailstore._sent_mailbox(conn), readonly=True)[0] != "OK":
-                  raise RuntimeError("Sent unavailable")
-              status, result = conn.search(None, "X-GM-RAW", '"after:1797407400 before:1797408600 filename:reel_metadata.json"')
-              if status != "OK":
-                  raise RuntimeError("Sent search failed")
-              ids = result[0].split()
-              if not 1 <= len(ids) <= 20:
-                  raise RuntimeError(f"Unexpected result count {len(ids)}")
-              found = []
-              for num in ids:
-                  ok, data = conn.fetch(num, "(BODY.PEEK[HEADER.FIELDS (FROM TO MESSAGE-ID X-CARLECOOL-RUN-ID X-CARLECOOL-SHA256)])")
-                  if ok != "OK":
-                      raise RuntimeError("Sent header unavailable")
-                  header = BytesParser(policy=policy.default).parsebytes(next(x[1] for x in data if isinstance(x,tuple)))
-                  if (header.get("X-CarleCool-Run-ID") == str(source) and
-                      re.sub(r"\s+", "", str(header.get("X-CarleCool-SHA256"))) == digest and
-                      parseaddr(header.get("To",""))[1].lower() == target.lower() and
-                      parseaddr(header.get("From",""))[1].lower() == address.lower()):
-                      found.append(header["Message-ID"])
-              if len(found) != 1:
-                  raise RuntimeError("Expected one original test mail")
-              original = dict(run_id=source, track_id=track, mail_message_id=found[0], sha256=digest, master_storage=storage)
-              meta, video = mailstore.fetch_reel_from_sent(original, Path("."), connection=conn)
-          facts = meta["reel_facts"]
-          if facts["director"] != "sport" or facts["theme"] != "basketball" or meta["output"] != f"output/carlecool_{track}.mp4":
-              raise RuntimeError("Sport draft mismatch")
-          checks = delivery_check.checklist(meta, run_id=run)
-          errors = delivery_check.hard_failures(checks)
-          if errors:
-              raise RuntimeError("Review checks failed: " + "; ".join(errors))
-          meta["delivery_check"] = checks
-          meta.pop("preview_sha256", None)
-          meta = review.prepare_delivery(meta, run)
-          print("Original SPORT basketball master, song, recipient and rights verified", flush=True)
-          repo = os.environ["GITHUB_REPOSITORY"]
-          def check_actions(url):
-              links = approval_links.approval_links(url, meta, run)
-              shots = clip_review.shots(meta)
-              clip_html, _, _ = review._clip_list(url, meta, run, video)
-              html = review.review_html(url, meta, direct_links=links, clip_html=clip_html)
-              if not shots or not all(links.get(k) and links[k] in html for k in approval_links.CHOICES):
-                  raise RuntimeError("Missing approval buttons")
-              if not all(f"/replace-{s['n']}/" in html for s in shots):
-                  raise RuntimeError("Missing replacement buttons")
-              print("Validated Instagram, TikTok, both, discard and", len(shots), "clip buttons", flush=True)
-          check_actions(f"https://github.com/{repo}/issues/1")
-          mid = make_msgid(domain="carlecool.invalid")
-          issue = review.create_review(meta, run_id=run, token=os.environ["GH_TOKEN"], repo=repo, mail_message_id=mid)
-          print("Review issue", issue["number"], flush=True)
-          check_actions(issue["html_url"])
-          if not review.send_review_email(issue["html_url"], meta, video, message_id=mid, run_id=run):
-              raise RuntimeError("Mail not sent")
-          print("SPORT review accepted by SMTP", flush=True)
-          PY
-      - uses: actions/cache/save@v4
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: python -m carlecool.review --dry-run-email
+      - name: Keep the slot open for a retry with the same director
+        if: ${{ failure() && (github.event_name == 'schedule' || inputs.slot_run == true) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m carlecool.production_journal fail "${{ needs.guard.outputs.date }}" "run ${{ github.run_id }} failed"
+      # Audit, 13 Dec: problems of this run in the summary; red when data could not be stored
+      - name: Run health
+        if: ${{ always() }}
+        run: python -m carlecool.health --check
+      # 28 Nov: AFTER the delivery step — that step writes masters/ (it ran before: nothing saved)
+      - name: Keep the full-quality master for publication
+        if: ${{ always() && vars.CARLECOOL_MASTER_STORE == 'actions-cache' }}
+        uses: actions/cache/save@v4
         with:
           path: masters
           key: carlecool-master-${{ github.run_id }}
