@@ -11393,7 +11393,11 @@
     "at": "2026-12-16T21:21:52.232531+00:00",
     "issue_number": 410,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b2300f3d7b7bb1d65e21fad",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
