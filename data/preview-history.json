@@ -6103,6 +6103,37 @@
         "space": "tight",
         "bpm": 152.0
       }
+    },
+    {
+      "at": "2026-12-16T16:18:15+00:00",
+      "kind": "test",
+      "run_id": 49842387903,
+      "track_id": "2437525038",
+      "video_ids": [
+        "pxb-208442",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191356",
+        "BpCX1Shg1r",
+        "Iu8cjPV0F6"
+      ],
+      "sha256": "d2730f56cab3dd9e1c8d2fdfa0ad89227eea5c2260b7e13b7ed88f9f1f993982",
+      "trigger": "workflow_dispatch",
+      "style": "sport",
+      "theme": "basketball",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "very_short",
+      "director": "sport",
+      "bildwelt": "impact",
+      "dominant_colour": "Carbon",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 152.0
+      }
     }
   ]
 }
