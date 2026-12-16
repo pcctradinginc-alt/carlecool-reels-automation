@@ -3625,6 +3625,42 @@
     "BpCX1Shg1r",
     "Iu8cjPV0F6"
    ]
+  },
+  {
+   "at": "2026-12-16T17:17:18+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 1
+    },
+    "europeana": {
+     "raw_hits": 37,
+     "searches": 5
+    },
+    "peertube": {
+     "content_excluded": 2,
+     "raw_hits": 93,
+     "searches": 8
+    },
+    "pixabay": {
+     "refetched": 10
+    },
+    "prelinger": {
+     "content_excluded": 35,
+     "raw_hits": 151,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 5,
+     "quality_failed": 3,
+     "raw_hits": 78,
+     "refetched": 1,
+     "searches": 10
+    }
+   },
+   "kind": "library",
+   "run": "49854047627",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
