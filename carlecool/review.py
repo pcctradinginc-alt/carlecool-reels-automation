@@ -698,7 +698,8 @@ def _clip_list(issue_url: str, metadata: dict, run_id: int, video: Path) -> tupl
 
 
 def send_review_email(issue_url: str, metadata: dict, original_path: Path | None = None,
-                      *, message_id: str | None = None, run_id: int | None = None) -> bool:
+                      *, message_id: str | None = None, run_id: int | None = None,
+                      before_send=None) -> bool:
     """Send exact hashed original + metadata privately; never upload a GitHub artifact."""
     sender = os.getenv('GMAIL_ADDRESS', '').strip()
     password = os.getenv('GMAIL_APP_PASSWORD', '').replace(' ', '')
@@ -751,6 +752,8 @@ def send_review_email(issue_url: str, metadata: dict, original_path: Path | None
     msg.add_attachment(meta_bytes, maintype='application', subtype='json', filename='reel_metadata.json')
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=40) as smtp:
         smtp.login(sender, password)
+        if before_send is not None and not before_send():
+            return False
         refused = smtp.send_message(msg)
         if refused:
             raise RuntimeError('SMTP refused review recipient')
@@ -922,25 +925,29 @@ def deliver(path: Path, *, dry_run_email=False, journal_date=None, batch=False):
                            repo=os.environ['GITHUB_REPOSITORY'])
         except Exception as cleanup_error:
             print('Warning: review issue cleanup failed:', type(cleanup_error).__name__)
-    try:
-        started = not journal_date or journal.begin(journal_date, run_id, message_id, metadata["sha256"])
-    except Exception:
-        close_issue()  # no orphaned approval issue when the journal cannot be written
-        raise
-    if not started:
-        close_issue()
-        print("Slot delivered meanwhile by another run; approval issue closed, no duplicate email")
-        return
+    # Reserve the SMTP attempt only once the message is built and login succeeded.
+    # After send_message starts, even an exception may mean Gmail accepted the mail.
+    started = False
+    duplicate = False
+
+    def before_send():
+        nonlocal started, duplicate
+        started = journal.begin(journal_date, run_id, message_id, metadata["sha256"])
+        duplicate = not started
+        return started
+
     try:
         if not send_review_email(issue['html_url'], metadata, original,
-                                 message_id=message_id, run_id=run_id):
+                                 message_id=message_id, run_id=run_id,
+                                 before_send=before_send if journal_date else None):
+            if duplicate:
+                close_issue()
+                print("Slot delivered meanwhile; approval issue closed, no duplicate email")
+                return
             raise RuntimeError('Gmail configuration is missing; no preview was sent')
     except Exception:
-        # Ambiguous SMTP result: keep the approval record for Sent reconciliation.
-        if journal_date:
-            raise
-        # Fail closed; don't leave an unservable approval issue if delivery fails.
-        close_issue()
+        if not started:
+            close_issue()
         raise
     if journal_date:
         journal.complete(journal_date, run_id)
