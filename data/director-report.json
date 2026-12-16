@@ -2,8 +2,8 @@
  "since": null,
  "directors": {
   "anthony_mandler": {
-   "deliveries": 2,
-   "regular": 1,
+   "deliveries": 3,
+   "regular": 2,
    "manual_tests": 1,
    "revisions": 1,
    "one_off_tests": 0,
@@ -12,34 +12,39 @@
    "published_by_class": {
     "unknown": 2
    },
-   "discarded": 0,
-   "rejected": 0,
-   "approval_rate": 1.0,
-   "rejection_reasons": {},
+   "discarded": 1,
+   "rejected": 1,
+   "approval_rate": 0.667,
+   "rejection_reasons": {
+    "picture_and_sound": 1,
+    "opening": 1,
+    "emotion": 1
+   },
    "themes": {
     "surf_culture": 1,
-    "baseball": 1
+    "baseball": 1,
+    "road_trip": 1
    },
-   "songs_used": 2,
+   "songs_used": 3,
    "versions": {
-    "2.0.0": 2
+    "2.0.0": 3
    },
    "platforms": {
     "tiktok": {
-     "posts": 0,
-     "median_views": null,
-     "median_completion": null,
-     "median_avg_watch_ms": null,
-     "shares_per_1000_views": null,
-     "saves_per_1000_views": null
+     "posts": 1,
+     "median_views": 8.0,
+     "median_completion": 0.0909,
+     "median_avg_watch_ms": 4700.0,
+     "shares_per_1000_views": 0.0,
+     "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 0,
-     "median_views": null,
+     "posts": 1,
+     "median_views": 16.0,
      "median_completion": null,
-     "median_avg_watch_ms": null,
-     "shares_per_1000_views": null,
-     "saves_per_1000_views": null
+     "median_avg_watch_ms": 6335.0,
+     "shares_per_1000_views": 0.0,
+     "saves_per_1000_views": 0.0
     }
    }
   },
@@ -243,32 +248,33 @@
    }
   },
   "sport": {
-   "deliveries": 3,
-   "regular": 0,
-   "manual_tests": 2,
+   "deliveries": 7,
+   "regular": 1,
+   "manual_tests": 3,
    "revisions": 0,
-   "one_off_tests": 1,
+   "one_off_tests": 3,
    "unclassified": 0,
-   "published": 1,
+   "published": 3,
    "published_by_class": {
-    "unknown": 1
+    "unknown": 3
    },
    "discarded": 1,
    "rejected": 1,
-   "approval_rate": 0.5,
+   "approval_rate": 0.75,
    "rejection_reasons": {
     "opening": 1,
     "emotion": 1,
     "repetition": 1
    },
    "themes": {
-    "soccer": 1,
-    "running": 1,
-    "basketball": 1
+    "soccer": 2,
+    "running": 2,
+    "basketball": 2,
+    "american_football": 1
    },
-   "songs_used": 3,
+   "songs_used": 4,
    "versions": {
-    "2.0.0": 3
+    "2.0.0": 7
    },
    "platforms": {
     "tiktok": {
@@ -290,17 +296,19 @@
    }
   },
   "the_blaze": {
-   "deliveries": 1,
-   "regular": 0,
+   "deliveries": 2,
+   "regular": 1,
    "manual_tests": 1,
    "revisions": 0,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 0,
-   "published_by_class": {},
+   "published": 1,
+   "published_by_class": {
+    "unknown": 1
+   },
    "discarded": 1,
    "rejected": 1,
-   "approval_rate": 0.0,
+   "approval_rate": 0.5,
    "rejection_reasons": {
     "coherence": 1,
     "footage_or_theme": 1,
@@ -309,11 +317,12 @@
     "repetition": 1
    },
    "themes": {
-    "road_trip_friends": 1
+    "road_trip_friends": 1,
+    "friendship": 1
    },
-   "songs_used": 1,
+   "songs_used": 2,
    "versions": {
-    "2.0.0": 1
+    "2.0.0": 2
    },
    "platforms": {
     "tiktok": {
@@ -382,9 +391,9 @@
   }
  },
  "production_success": {
-  "slots": 66,
-  "delivered": 64,
-  "success_rate": 0.97,
+  "slots": 69,
+  "delivered": 67,
+  "success_rate": 0.971,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -405,6 +414,18 @@
     "success_rate": 0.667
    },
    "anthony_mandler": {
+    "slots": 2,
+    "delivered": 2,
+    "failed_or_open": 0,
+    "success_rate": 1.0
+   },
+   "sport": {
+    "slots": 1,
+    "delivered": 1,
+    "failed_or_open": 0,
+    "success_rate": 1.0
+   },
+   "the_blaze": {
     "slots": 1,
     "delivered": 1,
     "failed_or_open": 0,
@@ -417,12 +438,32 @@
     "delivered": 1,
     "success_rate": 1.0
    },
+   "anthony_mandler/road_trip": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
    "dexter_navy/london_paris": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
    },
    "dexter_navy/surfing": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "sport/basketball": {
+    "attempts": 2,
+    "delivered": 0,
+    "success_rate": 0.0
+   },
+   "sport/soccer": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "the_blaze/friendship": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
