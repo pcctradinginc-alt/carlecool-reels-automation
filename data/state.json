@@ -11385,20 +11385,286 @@
         "v3_verdict": "limited",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525056",
+      "at": "2026-12-16T21:21:52.232531+00:00",
+      "video_ids": [
+        "N0MZXkwlH3",
+        "Pj46mf4ktg",
+        "d8zYW2mvia",
+        "jvLyx2PqdP",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_658381",
+        "pxb-178531",
+        "pxb-284896",
+        "pxb-363873",
+        "gE49dsHHap",
+        "AK1lsgFldp",
+        "pxb-284892",
+        "k6zJTjCpno",
+        "tHO30foset"
+      ],
+      "sha256": "b69c300d58882dc4e70aa0ff62500c9576dfd084f6f4b11250389309107d458f",
+      "approval_issue": 410,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b2300f3d7b7bb1d65e21fad",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 136.0,
+        "branding": {
+          "reason": "owner decision 16 Dec (test off)",
+          "signature": true,
+          "variant": "early_signature"
+        },
+        "coherence": 0.4141,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": 0,
+          "score": 0.74,
+          "technical": []
+        },
+        "direction": {
+          "bildwelt": "intimacy",
+          "clip_score_mean": 0.6,
+          "clip_scores_measured": 4,
+          "colour_hex": "#DEA45D",
+          "compliance": {
+            "archive_ok": true,
+            "archive_share": 0.0,
+            "avg_ok": true,
+            "avg_shot_s": 2.092,
+            "bw_ok": true,
+            "bw_share": 0.0,
+            "bw_target": [
+              0.0,
+              0.1
+            ],
+            "emotion_coverage": 1.0,
+            "emotion_ok": true,
+            "emotion_share": 0.498,
+            "emotion_share_bounds": [
+              0.498,
+              0.498
+            ],
+            "identity_failed": [
+              "people in the picture (at least 80 %) (people)"
+            ],
+            "identity_unverified": [],
+            "max_ok": true,
+            "max_shot_s": 4.0,
+            "min_ok": true,
+            "min_shot_s": 1.25,
+            "motion_matches": 0,
+            "people_coverage": 1.0,
+            "people_ok": false,
+            "people_share": 0.247,
+            "people_share_bounds": [
+              0.247,
+              0.247
+            ],
+            "quota_deviations": [
+              "slowmo target missed"
+            ],
+            "rule_deviations": [
+              "director identity missed: people in the picture (at least 80 %) (people)",
+              "quota: slowmo target missed"
+            ],
+            "shots": 5,
+            "slowmo_ok": false,
+            "slowmo_share": 0.0,
+            "special_count": 1,
+            "special_min_ok": true,
+            "special_ok": true,
+            "special_transitions": {
+              "dissolve": 1
+            }
+          },
+          "cut_rules": {
+            "archive": [
+              0.0,
+              0.25
+            ],
+            "avg": [
+              2.0,
+              3.0
+            ],
+            "bw": [
+              0.0,
+              0.1
+            ],
+            "emotion_min": 0.5,
+            "max": 5.0,
+            "min": 0.7,
+            "people_min": 0.8,
+            "slowmo": [
+              0.3,
+              0.5
+            ],
+            "snap_s": 0.1,
+            "sync": "downbeat"
+          },
+          "director": "the_blaze",
+          "dominant_colour": "Soft Amber",
+          "dramaturgy": {
+            "ending": "afterglow",
+            "opening": "single_person",
+            "payoff": "embrace"
+          },
+          "hashtags_removed": [],
+          "identity": "Human Emotion and Cinematic Intimacy",
+          "theme_rule": {
+            "exclusive": [
+              "sport",
+              "animal"
+            ],
+            "require": "title_or_query",
+            "topics": [
+              "friends"
+            ]
+          },
+          "version": "2.0.0"
+        },
+        "director": "the_blaze",
+        "director_version": "2.0.0",
+        "excerpt": "second",
+        "excerpt_start": 131.25,
+        "experiment": "hook_strategy",
+        "experiment_overrides": [],
+        "first_shot_s": 0.88,
+        "format": "impossible_loop",
+        "format_applied": true,
+        "goodvibes_turn": false,
+        "hashtags": [
+          "#carlecool",
+          "#summervibes",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_strategy": "emotion",
+        "learning": {
+          "applied": [],
+          "mode": "report_only"
+        },
+        "length_achieved": "short",
+        "length_bucket": "short",
+        "length_requested": "short",
+        "length_s": 10.44,
+        "length_window": [
+          10.0,
+          13.0
+        ],
+        "library_clips": 1,
+        "library_clips_selected": 2,
+        "loop_sealed": true,
+        "music": {
+          "bpm": 136.0,
+          "drive": "groove",
+          "excerpt": "second",
+          "sound": "bright",
+          "space": "tight",
+          "tempo": "fast"
+        },
+        "opening_clip": "Pj46mf4ktg",
+        "opening_motif": "friends embrace",
+        "opening_source": "coverr",
+        "opening_strategy": "emotional_close_up",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "before_opening": 0.6783,
+          "coherence": 0.4141,
+          "critic_total": 0.522,
+          "critic_weight": 0.3,
+          "director_total": 0.7453,
+          "distinct": 0.8,
+          "fresh": 1.0,
+          "moment": 0.5585,
+          "narrative_total": 0.618,
+          "opening": 0.9668,
+          "quality": 0.4712,
+          "seconds": 10.46,
+          "total": 0.736,
+          "variant": 1.0,
+          "variety": 0.5
+        },
+        "production": "regular",
+        "production_funnel": {
+          "accepted": 7,
+          "catalogued": 1262,
+          "downloaded": 13,
+          "library": {
+            "catalogued_director": 36,
+            "eligible": 0,
+            "reserve_locked": 2,
+            "selected": 2,
+            "with_file": 5
+          },
+          "library_rendered": 1,
+          "on_theme": 18,
+          "on_theme_left_out": {
+            "gE49dsHHap": "look-alike cut"
+          },
+          "reachable": 21,
+          "rendered": 4,
+          "screen_time": {
+            "Pj46mf4ktg": 2.58,
+            "pxb-178531": 4.0,
+            "pxb-284896": 2.63,
+            "tHO30foset": 1.25
+          },
+          "stock": {
+            "candidates": 16,
+            "on_theme": 16
+          }
+        },
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "car"
+        ],
+        "scenes": 5,
+        "slot": "2026-12-16-5",
+        "song_part": {
+          "first_second": 1.0,
+          "loop": 0.903,
+          "recognisable": 1.0,
+          "rhythm": 0.849,
+          "surprise": 0.507
+        },
+        "storyboard": 0,
+        "style": "the_blaze",
+        "style_basis": "rotation slot 2026-12-16-5",
+        "text_hook": false,
+        "theme": "friendship",
+        "theme_roof": "friendship",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "twist": {
+          "active": false,
+          "rate": 0.2,
+          "reason": "not drawn (20 % plan)"
+        },
+        "v3_verdict": "limited",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525056",
-    "sha256": "b69c300d58882dc4e70aa0ff62500c9576dfd084f6f4b11250389309107d458f",
-    "at": "2026-12-16T21:21:52.232531+00:00",
-    "issue_number": 410,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b2300f3d7b7bb1d65e21fad",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
