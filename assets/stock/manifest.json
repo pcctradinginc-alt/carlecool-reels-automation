@@ -845,6 +845,58 @@
       "reference_in_s": 66.1,
       "reference_duration_s": 7,
       "reference_sha256": "5c7ace15135cb1888b3a25961e236ac5c1b88e2682129d206c9c55a2ecfa6868"
+    },
+    {
+      "id": "homecoming-9a2cb902-surprise",
+      "file": "homecoming/9a2cb902-surprise.mp4",
+      "title": "Soldier homecoming: Surprise reunion and embrace in a decorated hallway",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "6.mov",
+      "reference_in_s": 5.2,
+      "reference_duration_s": 7.6,
+      "reference_sha256": "9a2cb9028cde884571d7cea82ed9656508328463ee784985788cd7142253a7fd"
+    },
+    {
+      "id": "homecoming-9a2cb902-welcome-sign",
+      "file": "homecoming/9a2cb902-welcome-sign.mp4",
+      "title": "Soldier homecoming: Child runs with a welcome sign and is lifted into a soldier’s arms",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "6.mov",
+      "reference_in_s": 22,
+      "reference_duration_s": 8.6,
+      "reference_sha256": "9a2cb9028cde884571d7cea82ed9656508328463ee784985788cd7142253a7fd"
+    },
+    {
+      "id": "homecoming-9a2cb902-garden",
+      "file": "homecoming/9a2cb902-garden.mp4",
+      "title": "Soldier homecoming: Sailor embraces a woman beside a garden hedge",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "6.mov",
+      "reference_in_s": 45.85,
+      "reference_duration_s": 5.4,
+      "reference_sha256": "9a2cb9028cde884571d7cea82ed9656508328463ee784985788cd7142253a7fd"
+    },
+    {
+      "id": "homecoming-9a2cb902-doorway",
+      "file": "homecoming/9a2cb902-doorway.mp4",
+      "title": "Soldier homecoming: Woman welcomes a sailor at the door with a long hug",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "6.mov",
+      "reference_in_s": 65.85,
+      "reference_duration_s": 7.3,
+      "reference_sha256": "9a2cb9028cde884571d7cea82ed9656508328463ee784985788cd7142253a7fd"
     }
   ]
 }
