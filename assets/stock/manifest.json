@@ -702,6 +702,58 @@
       "reference_in_s": 70.5,
       "reference_duration_s": 8.5,
       "reference_sha256": "7371f5bcf3596986e99d868cb49b17b30476958c575fe94d5566be4fd6222749"
+    },
+    {
+      "id": "homecoming-c5aab93c-patio",
+      "file": "homecoming/c5aab93c-patio.mp4",
+      "title": "Soldier homecoming: Surprise salute and embrace on the patio",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "1.mov",
+      "reference_in_s": 7.3,
+      "reference_duration_s": 9.3,
+      "reference_sha256": "c5aab93ce17b6ac302bb862622de4e4e271af34c784d6d3578a51181f815204c"
+    },
+    {
+      "id": "homecoming-c5aab93c-classroom",
+      "file": "homecoming/c5aab93c-classroom.mp4",
+      "title": "Soldier homecoming: Classroom reunion in front of the whiteboard",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "1.mov",
+      "reference_in_s": 25.4,
+      "reference_duration_s": 6.6,
+      "reference_sha256": "c5aab93ce17b6ac302bb862622de4e4e271af34c784d6d3578a51181f815204c"
+    },
+    {
+      "id": "homecoming-c5aab93c-sailor",
+      "file": "homecoming/c5aab93c-sailor.mp4",
+      "title": "Soldier homecoming: Sailor surprises a woman on the graduation stage",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "1.mov",
+      "reference_in_s": 43.95,
+      "reference_duration_s": 6.6,
+      "reference_sha256": "c5aab93ce17b6ac302bb862622de4e4e271af34c784d6d3578a51181f815204c"
+    },
+    {
+      "id": "homecoming-c5aab93c-red-bow",
+      "file": "homecoming/c5aab93c-red-bow.mp4",
+      "title": "Soldier homecoming: Child with red hair bows runs into a soldier’s arms at home",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "1.mov",
+      "reference_in_s": 71.4,
+      "reference_duration_s": 9,
+      "reference_sha256": "c5aab93ce17b6ac302bb862622de4e4e271af34c784d6d3578a51181f815204c"
     }
   ]
 }
