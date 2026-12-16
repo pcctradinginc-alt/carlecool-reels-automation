@@ -6,6 +6,10 @@ import subprocess
 import sys
 import tempfile
 
+# Direct execution from CI puts scripts/ on sys.path, not the package root.
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 
 def ffmpeg(*args):
     subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *args], check=True)
@@ -169,7 +173,12 @@ def run_one(director, compare_variants=True):
         material = ('motion sync required by the duo, no movement measured',)
         pipeline = [v for v in verdict.get('violations') or [] if not v.startswith(material)]
         assert not pipeline, (director, pipeline, verdict)
-        from carlecool.review import v3_rows
+        from carlecool.review import review_html, review_plain_text, v3_rows
+        # Exercise both real mail templates without SMTP, including older boolean signatures.
+        for signature in (True, False, {"gear": 1}):
+            preview = dict(meta, signature=signature)
+            assert review_plain_text("", preview).strip()
+            assert review_html("", preview).strip()
         tech_row = dict(v3_rows(meta)).get('TECHNIK', '')
         if verdict.get('technical') == 'failed':
             assert tech_row.startswith('nicht bestanden') and all(v in tech_row for v in verdict['violations']), tech_row
@@ -181,7 +190,6 @@ def run_one(director, compare_variants=True):
             assert verdict.get('technical') == 'passed', verdict
         assert (v3.get('opening') or {}).get('measured') is True
         manifest = json.loads((root / 'output/production_manifest.json').read_text())
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from carlecool.manifest import FIELDS
         assert set(FIELDS) <= set(manifest), sorted(set(FIELDS) - set(manifest))
         assert 'http' not in json.dumps(manifest)
@@ -204,7 +212,6 @@ def run_one(director, compare_variants=True):
             return
         # Three filmic variants from synthetic music and synthetic licensed stock.
         # No emails, public media artifacts, API or real song required.
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from carlecool.variant_compare import compare
         import os as _os
         old_dims = {_name: _os.environ.get(_name) for _name in ('REEL_WIDTH', 'REEL_HEIGHT')}
