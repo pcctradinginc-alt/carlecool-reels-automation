@@ -126,3 +126,55 @@ def test_invalid_gmail_identity_never_retried(monkeypatch, tmp_path):
     with pytest.raises(ValueError, match='SHA mismatch'):
         mailstore.fetch_reel_from_sent({}, tmp_path)
     assert fetch.call_count == 1
+
+
+@pytest.mark.parametrize("scenario, expected", [
+    ("format", ["close"]),
+    ("duplicate", ["login", "begin", "close"]),
+    ("ambiguous", ["login", "begin", "send"]),
+    ("success", ["login", "begin", "send", "complete"]),
+])
+def test_regular_delivery_boundary(tmp_path, monkeypatch, scenario, expected):
+    from carlecool import review, production_journal as journal
+    from unittest.mock import MagicMock
+    events = []
+    for key, value in dict(GITHUB_RUN_ID="42", GH_TOKEN="test", GITHUB_REPOSITORY="o/r",
+                           GMAIL_ADDRESS="me@example.com", GMAIL_APP_PASSWORD="fake",
+                           REVIEW_EMAIL="me@example.com").items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.delenv("CARLECOOL_OFFLINE_SMOKE", raising=False)
+    video = tmp_path / "test.mp4"
+    video.write_bytes(b"test")
+    path = tmp_path / "meta.json"
+    path.write_text(json.dumps(dict(output=str(video), resolution="1080x1920", track_id="111",
+                                    sha256=hashlib.sha256(video.read_bytes()).hexdigest())))
+    monkeypatch.setattr(review, "prepare_delivery", lambda md, *a: md)
+    monkeypatch.setattr("carlecool.delivery_check.checklist", lambda *a, **kw: [])
+    monkeypatch.setattr(review, "create_review", lambda *a, **kw: dict(number=9, html_url="https://github.com/o/r/issues/9"))
+    monkeypatch.setattr(review, "github_request", lambda *a, **kw: events.append("close"))
+    monkeypatch.setattr(review, "_remember_sent_preview", lambda *a: None)
+    monkeypatch.setattr(journal, "check", lambda date: False)
+    monkeypatch.setattr(journal, "read", lambda date: ({}, None))
+    monkeypatch.setattr(journal, "begin", lambda *a: events.append("begin") or scenario != "duplicate")
+    monkeypatch.setattr(journal, "complete", lambda *a: events.append("complete"))
+    smtp = MagicMock()
+    monkeypatch.setattr(review.smtplib, "SMTP_SSL", smtp)
+    conn = smtp.return_value.__enter__.return_value
+    conn.login.side_effect = lambda *a: events.append("login")
+
+    def send(msg):
+        events.append("send")
+        if scenario == "ambiguous":
+            raise TimeoutError("after send")
+
+    conn.send_message.side_effect = send
+    if scenario == "format":
+        monkeypatch.setattr(review, "review_plain_text", MagicMock(side_effect=TypeError("bad metadata")))
+        with pytest.raises(TypeError, match="bad metadata"):
+            review.deliver(path, journal_date="2026-12-16")
+    elif scenario == "ambiguous":
+        with pytest.raises(TimeoutError, match="after send"):
+            review.deliver(path, journal_date="2026-12-16")
+    else:
+        review.deliver(path, journal_date="2026-12-16")
+    assert events == expected
