@@ -6069,6 +6069,40 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-16T15:47:30+00:00",
+      "kind": "daily",
+      "run_id": 49833170029,
+      "track_id": "2437525038",
+      "video_ids": [
+        "QiVJV8154c",
+        "aHgwiHJPug",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_682347",
+        "pxb-284572",
+        "pxb-247675",
+        "BpCX1Shg1r"
+      ],
+      "sha256": "10dddbbbd3b64306534a654d65e26f863feaf5a3d08cdabb4bdece785f1ff1aa",
+      "trigger": "schedule",
+      "style": "anthony_mandler",
+      "theme": "road_trip",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "narrative",
+      "director": "anthony_mandler",
+      "bildwelt": "tropico",
+      "dominant_colour": "Dusty Pink",
+      "director_version": "2.0.0",
+      "slot": "2026-12-16-3",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 152.0
+      }
     }
   ]
 }
