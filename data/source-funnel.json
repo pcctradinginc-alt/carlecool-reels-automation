@@ -3896,6 +3896,41 @@
     "pxb-189733",
     "pxb-31246"
    ]
+  },
+  {
+   "at": "2026-12-16T22:19:45+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 27,
+     "raw_hits": 1,
+     "refetched": 1,
+     "searches": 6
+    },
+    "europeana": {
+     "raw_hits": 2,
+     "searches": 1
+    },
+    "peertube": {
+     "download_errors": 1,
+     "raw_hits": 34,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 8,
+     "raw_hits": 257,
+     "refetched": 11,
+     "searches": 6
+    },
+    "wikimedia": {
+     "content_excluded": 1,
+     "raw_hits": 17,
+     "searches": 1
+    }
+   },
+   "kind": "library",
+   "run": "49917599439",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
