@@ -126,7 +126,12 @@ def rank_songs(tracks, director: str, theme: str | None, previews: list[dict], r
     rejected as "Song passt nicht zum Regisseur" for THIS director come last."""
     from .verdicts import avoided_for
     avoided = avoided_for(director, "song", verdict_rows)
-    reg = [p for p in _regular(previews) if p.get("track_id")]
+    # Owner, 16 Dec ("nur noch voco babie"): a manual/test run must also see earlier manual/test
+    # runs, otherwise every test production picks the same least-used song again.
+    from .run_class import current as _current_class
+    pool = _regular(previews) if _current_class() == "regular" else \
+        [p for p in previews or [] if p.get("kind") != "revision"]
+    reg = [p for p in pool if p.get("track_id")]
     last = str(reg[-1]["track_id"]) if reg else None
     now = (now or datetime.now(timezone.utc)).astimezone(BERLIN)
     today = set()
