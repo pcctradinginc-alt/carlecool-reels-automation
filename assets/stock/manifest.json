@@ -793,6 +793,58 @@
       "reference_in_s": 66.3,
       "reference_duration_s": 5.6,
       "reference_sha256": "c5c0a8240123e7d000445888362f69195d1b079b4485c6ab0748fa9d7f4d73fb"
+    },
+    {
+      "id": "homecoming-5c7ace15-christmas",
+      "file": "homecoming/5c7ace15-christmas.mp4",
+      "title": "Soldier homecoming: Child runs to hug a sailor beside the Christmas tree",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "5.mov",
+      "reference_in_s": 8.6,
+      "reference_duration_s": 7.1,
+      "reference_sha256": "5c7ace15135cb1888b3a25961e236ac5c1b88e2682129d206c9c55a2ecfa6868"
+    },
+    {
+      "id": "homecoming-5c7ace15-rain",
+      "file": "homecoming/5c7ace15-rain.mp4",
+      "title": "Soldier homecoming: Children gather around a soldier for a group hug in the rain",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "5.mov",
+      "reference_in_s": 23.5,
+      "reference_duration_s": 10.9,
+      "reference_sha256": "5c7ace15135cb1888b3a25961e236ac5c1b88e2682129d206c9c55a2ecfa6868"
+    },
+    {
+      "id": "homecoming-5c7ace15-driveway",
+      "file": "homecoming/5c7ace15-driveway.mp4",
+      "title": "Soldier homecoming: Child runs across the lawn and is lifted into a soldier’s arms",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "5.mov",
+      "reference_in_s": 44.7,
+      "reference_duration_s": 10.6,
+      "reference_sha256": "5c7ace15135cb1888b3a25961e236ac5c1b88e2682129d206c9c55a2ecfa6868"
+    },
+    {
+      "id": "homecoming-5c7ace15-outdoor-reunion",
+      "file": "homecoming/5c7ace15-outdoor-reunion.mp4",
+      "title": "Soldier homecoming: Man and soldier share a long embrace outside a white building",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "5.mov",
+      "reference_in_s": 66.1,
+      "reference_duration_s": 7,
+      "reference_sha256": "5c7ace15135cb1888b3a25961e236ac5c1b88e2682129d206c9c55a2ecfa6868"
     }
   ]
 }
