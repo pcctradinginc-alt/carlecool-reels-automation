@@ -1,96 +1,96 @@
 {
- "at": "2026-12-15T05:03:31+00:00",
+ "at": "2026-12-16T03:43:44+00:00",
  "min_n": 40,
- "decisions": 142,
- "labelled": 125,
+ "decisions": 145,
+ "labelled": 128,
  "critic_score": {
-  "auc": 0.478,
+  "auc": 0.472,
   "ci90": [
-   0.385,
-   0.57
+   0.38,
+   0.561
   ],
-  "n_good": 74,
+  "n_good": 77,
   "n_bad": 37,
   "status": "not predictive"
  },
  "plan_total": {
-  "auc": 0.314,
+  "auc": 0.391,
   "ci90": [
-   0.15,
-   0.493
+   0.205,
+   0.59
   ],
-  "n_good": 20,
+  "n_good": 23,
   "n_bad": 7,
   "status": "insufficient"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.557,
+   "auc": 0.59,
    "ci90": [
-    0.371,
-    0.729
+    0.422,
+    0.752
    ],
-   "n_good": 20,
+   "n_good": 23,
    "n_bad": 7,
    "status": "insufficient"
   },
   "quality": {
-   "auc": 0.536,
+   "auc": 0.54,
    "ci90": [
-    0.321,
-    0.729
+    0.342,
+    0.72
    ],
-   "n_good": 20,
+   "n_good": 23,
    "n_bad": 7,
    "status": "insufficient"
   },
   "opening": {
-   "auc": 0.657,
+   "auc": 0.602,
    "ci90": [
-    0.464,
-    0.821
+    0.422,
+    0.764
    ],
-   "n_good": 20,
+   "n_good": 23,
    "n_bad": 7,
    "status": "insufficient"
   },
   "variety": {
-   "auc": 0.368,
+   "auc": 0.391,
    "ci90": [
-    0.182,
-    0.55
+    0.208,
+    0.578
    ],
-   "n_good": 20,
+   "n_good": 23,
    "n_bad": 7,
    "status": "insufficient"
   },
   "distinct": {
-   "auc": 0.725,
+   "auc": 0.643,
    "ci90": [
-    0.564,
-    0.875
+    0.475,
+    0.795
    ],
-   "n_good": 20,
+   "n_good": 23,
    "n_bad": 7,
    "status": "insufficient"
   },
   "fresh": {
-   "auc": 0.357,
+   "auc": 0.342,
    "ci90": [
-    0.225,
-    0.525
+    0.217,
+    0.488
    ],
-   "n_good": 20,
+   "n_good": 23,
    "n_bad": 7,
    "status": "insufficient"
   },
   "moment": {
-   "auc": 0.725,
+   "auc": 0.755,
    "ci90": [
-    0.543,
-    0.879
+    0.581,
+    0.901
    ],
-   "n_good": 20,
+   "n_good": 23,
    "n_bad": 7,
    "status": "insufficient"
   }
@@ -99,14 +99,14 @@
   "anthony_mandler": {
    "auc": null,
    "ci90": null,
-   "n_good": 1,
+   "n_good": 2,
    "n_bad": 0,
    "status": "insufficient"
   },
   "dexter_navy": {
-   "auc": null,
+   "auc": 0.0,
    "ci90": null,
-   "n_good": 0,
+   "n_good": 1,
    "n_bad": 1,
    "status": "insufficient"
   },
@@ -128,9 +128,9 @@
    "status": "insufficient"
   },
   "sport": {
-   "auc": null,
+   "auc": 1.0,
    "ci90": null,
-   "n_good": 0,
+   "n_good": 1,
    "n_bad": 1,
    "status": "insufficient"
   },
