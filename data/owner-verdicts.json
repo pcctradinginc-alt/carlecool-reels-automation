@@ -291,6 +291,27 @@
    "scene_clips": [
     "o90hgeTTt3"
    ]
+  },
+  {
+   "issue": 407,
+   "verdict": "rejected",
+   "at": "2026-12-16T09:14:46+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion"
+   ],
+   "theme": "london_paris",
+   "director": "dexter_navy",
+   "director_version": "2.0.0",
+   "slot": "2026-12-16",
+   "production": "regular",
+   "track_id": "2437525053",
+   "excerpt": "hook"
   }
  ],
  "trend_choices": [
