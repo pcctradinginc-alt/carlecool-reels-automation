@@ -33852,6 +33852,145 @@
      "quality": 0.3707
     }
    ]
+  },
+  {
+   "at": "2026-12-16T16:50:47+00:00",
+   "run_id": 49842535222,
+   "song": "carl e cool - voco babie",
+   "sha256": "9607a62e5379fafa6aad9c2b6d9fd27e584859232d4fb0da8ac431de361eb6e4",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Moos-Media) · Wikimedia Commons (public domain) · Ryan Dickey / Wikimedia Commons (CC BY 2.0) · PeerTube: amal (peertube.dngr.us), CC0; OpenSports (tilvids.com), CC BY 4.0"
+   ],
+   "clips": [
+    {
+     "id": "pt-fe1281f7-fac2-4b4f-8499-695ef18eb550",
+     "provider": "peertube",
+     "title": "\" TOUCHDOWN THRILLS OF 1946 \" COLLEGE FOOTBALL SPORTS HIGHLIGHTS   U.S. ARMY UNDEFEATED TEAM 92915",
+     "page": "https://peertube.dngr.us/videos/watch/fe1281f7-fac2-4b4f-8499-695ef18eb550",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-16",
+     "motif": "touchdown",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4477
+    },
+    {
+     "id": "pt-f9fcf9e7-b137-4f19-9742-2a503fb32289",
+     "provider": "peertube",
+     "title": "How to Play (American) Football: The Field",
+     "page": "https://tilvids.com/videos/watch/f9fcf9e7-b137-4f19-9742-2a503fb32289",
+     "creator": "OpenSports (tilvids.com)",
+     "licence": "CC BY 4.0 (PeerTube, Attribution)",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "used_at": "2026-12-16",
+     "motif": "american football",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4449
+    },
+    {
+     "id": "pxb-19512",
+     "provider": "pixabay",
+     "title": "dart, dartboard, bullseye, target, center, hit, aim, precision, accuracy, throw, dart game, sport, close-up, macro, metal, score, competition, indoor, red, green",
+     "page": "https://pixabay.com/videos/id-19512/",
+     "creator": "Moos-Media",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-16",
+     "motif": "american football game",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.5338
+    },
+    {
+     "id": "pt-dcec7c82-0577-4552-a0ad-52ac7f0409fb",
+     "provider": "peertube",
+     "title": "PORT ARTHUR TEXAS  1936-37 HOME MOVIE   OIL FIELDS   AFRICAN AMERICAN HIGH SCHOOL FOOTBALL  XD14624",
+     "page": "https://peertube.dngr.us/videos/watch/dcec7c82-0577-4552-a0ad-52ac7f0409fb",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-16",
+     "motif": "american football",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4544
+    },
+    {
+     "id": "wm-296cdfe8da76",
+     "provider": "wikimedia",
+     "title": "Banner tow plane dropping banner.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Banner_tow_plane_dropping_banner.webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "CC0 (Wikimedia Commons)",
+     "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "used_at": "2026-12-16",
+     "motif": "touchdown",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.4639
+    },
+    {
+     "id": "wm-e1c5d7ba4bf3",
+     "provider": "wikimedia",
+     "title": "Devin Singletary touchdown (51394753691).webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Devin_Singletary_touchdown_(51394753691).webm",
+     "creator": "Ryan Dickey / Wikimedia Commons (CC BY 2.0)",
+     "licence": "CC BY 2.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0",
+     "used_at": "2026-12-16",
+     "motif": "touchdown",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4057
+    },
+    {
+     "id": "BpCX1Shg1r",
+     "provider": "coverr",
+     "title": "Brooklyn sunset",
+     "page": "https://coverr.co/videos/brooklyn-sunset-bpcx1shg1r",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-16",
+     "motif": "american flag",
+     "signature": true,
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.4829
+    },
+    {
+     "id": "Iu8cjPV0F6",
+     "provider": "coverr",
+     "title": "Man taking photos of the beach",
+     "page": "https://coverr.co/videos/man-taking-photos-of-the-beach-iu8cjpv0f6",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-16",
+     "motif": "land rover",
+     "signature": true,
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.3707
+    }
+   ]
   }
  ]
 }
