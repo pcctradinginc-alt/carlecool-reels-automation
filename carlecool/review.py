@@ -146,7 +146,7 @@ def _style_line(metadata: dict) -> str:
     parts = [str(style.get("label") or "v4 default")]
     if style.get("basis"):
         parts.append(str(style["basis"]))
-    signature = metadata.get("signature") or {}
+    signature = metadata.get("signature") if isinstance(metadata.get("signature"), dict) else {}  # V3 sport: may be a bool
     for role, name in (("skater", "Skater"), ("friends", "Freunde"), ("flag", "Flagge"), ("gear", "Analog-Gear"),
                        ("woman", "Frau"), ("car", "Porsche/Klassiker"), ("americana", "Americana"),
                        ("motif", "Cover-Motiv")):
@@ -188,7 +188,7 @@ def facts_rows(metadata: dict) -> list[tuple[str, str]]:
     from collections import Counter
     style_name, _, theme_name = lineup(metadata).partition(" | ")
     style_name = style_name or str((metadata.get("style") or {}).get("label") or "–")
-    signature = metadata.get("signature") or {}
+    signature = metadata.get("signature") if isinstance(metadata.get("signature"), dict) else {}  # V3 sport: may be a bool
     seen = [name for role, name in SEEN if role in signature]
     counts = Counter(str(x.get("provider") or "unbekannt") for x in metadata.get("footage_sources", []))
     sources = " · ".join(f"{k.capitalize()} {v}" for k, v in counts.most_common()) or "nicht dokumentiert"
@@ -226,21 +226,33 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
     feats = metadata.get("audio_features") or {}
     bpm = feats.get("bpm") or (metadata.get("reel_facts") or {}).get("bpm")
     rows.append(("MUSIK", f"{bpm if bpm is not None else '–'} BPM · Songstelle {facts.get('excerpt', '–')} ab "
-                          f"{facts.get('excerpt_start', '–')} s · Grenzen auf erkannten Taktanfängen"))
+                          f"{facts.get('excerpt_start', '–')} s · Grenzen laut Analyse auf erkannten Taktanfängen (Plan)"))
 
     def pct(x):
         return "nicht gemessen" if x is None else f"{round(100 * float(x))} %"
     if val and not val.get("error"):
-        rows.append(("SYNC", f"Schnitte ±80 ms: {pct(val.get('cut_sync_within_80ms'))} "
-                             f"({val.get('cuts_checked_against_music', 0)} geprüft, {val.get('cuts_unmeasurable', 0)} nicht messbar) · "
+        cov = val.get("cut_measurement_coverage")
+        rows.append(("SYNC", f"Schnitte ±80 ms zum hörbaren Schlag im fertigen Video: {pct(val.get('cut_sync_within_80ms'))} "
+                             f"({val.get('cuts_checked_against_audio', val.get('cuts_checked_against_music', 0))} von "
+                             f"{(val.get('cuts_planned') or 0) - (val.get('cuts_intentionally_off_grid') or 0)} geprüft"
+                             + (f", Abdeckung {pct(cov)}" if cov is not None else "")
+                             + (f"; {val['cuts_not_found_in_picture']} im Bild nicht erkennbar" if val.get('cuts_not_found_in_picture') else "")
+                             + (f"; {val['cuts_without_audible_accent']} ohne hörbaren Akzent" if val.get('cuts_without_audible_accent') else "")
+                             + (f"; {val['cuts_intentionally_off_grid']} bewusst neben dem Schlag" if val.get('cuts_intentionally_off_grid') else "")
+                             + ") · "
                              f"Bewegung ±80 ms: {pct(val.get('motion_sync_within_80ms'))} "
                              f"({val.get('motion_events_measured', 0)}/{val.get('motion_events_planned', 0)} gemessen) · "
-                             f"Median {val.get('median_sync_error_ms', 'nicht gemessen')} ms"))
+                             f"Median {val.get('median_sync_error_ms', 'nicht gemessen')} ms"
+                             + (f" · Ton gegenüber Plan {val['audio_offset_vs_plan_ms']:+.0f} ms"
+                                if val.get('audio_offset_vs_plan_ms') is not None else " · Ton gegenüber Plan nicht gemessen")))
         loop = val.get("loop") or {}
         state = ("verifiziert" if loop.get("verified") else "gemessen, nicht verifiziert" if loop.get("measured")
                  else "gerendert, nicht messbar" if loop.get("rendered") else "kein Loop")
-        rows.append(("LOOP", f"{state} · Naht {loop.get('seam_ratio', '–')}× · Audio-Abweichung "
-                             f"{val.get('loop_audio_error_ms', 'nicht gemessen')} ms"))
+        lae = val.get("loop_audio_error_ms")
+        rows.append(("LOOP", f"{state} · Bildnaht {loop.get('seam_ratio', '–')}× · Schlag über die Naht "
+                             + ("nicht gemessen (" + str(val.get('loop_evidence') or 'keine Akzente') + ")" if lae is None
+                                else f"{lae} ms neben dem Takt")
+                             + (" · Tonende passt nicht zum Bild" if loop.get("av_end_ok") is False else "")))
     elif val.get("error"):
         rows.append(("SYNC", "Nachmessung fehlgeschlagen: " + str(val["error"])[:120]))
     tw = v3r.get("twist") or facts.get("twist") or {}
@@ -265,8 +277,19 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
     rows.append(("EXPERIMENT", f"Faktor {exp}" if exp else "Kontrolle"))
     ver = val.get("verdict") or {}
     if ver:
-        rows.append(("TECHNIK", ("geprüft ✓" if ver.get("status") == "ok" else "eingeschränkt: " + "; ".join(ver.get("violations") or []))
-                     + (" · nicht gemessen: " + ", ".join(ver["unmeasured"]) if ver.get("unmeasured") else "")))
+        # audit 15 Dec: the technical check of the delivered file and the owner's creative
+        # acceptance are two different things; gaps are named, never shown as a pass
+        tech = ver.get("technical") or ("failed" if ver.get("violations") or ver.get("status") == "limited"
+                                        else "unverified" if ver.get("unmeasured") else "passed")
+        text = {"passed": "bestanden ✓", "failed": "nicht bestanden: " + "; ".join(ver.get("violations") or []),
+                "unverified": "nicht vollständig prüfbar"}[tech]
+        if ver.get("unmeasured"):
+            text += " · Messlücken: " + ", ".join(ver["unmeasured"])
+        corr = [c for c in (v3r.get("corrections") or []) if c.get("fix")]
+        if corr:
+            text += f" · {len(corr)} Korrektur(en) mit erneuter Prüfung"
+        rows.append(("TECHNIK", text))
+        rows.append(("KREATIV", "deine Abnahme – die Technikprüfung ersetzt sie nicht"))
     return rows
 
 

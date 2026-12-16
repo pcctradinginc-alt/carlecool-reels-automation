@@ -278,6 +278,10 @@ class ReelRun:
     def __contains__(self, name: str) -> bool:
         return name in self._values
 
+    def peek(self, name: str, default=None):
+        """A value without taking it (the learning record is filled in by later stages)."""
+        return self._values.get(name, default)
+
     def take(self, *names: str):
         values = tuple(self._values[n] for n in names)
         return values if len(values) > 1 else values[0]
@@ -288,7 +292,13 @@ class ReelRun:
                 self._values[n] = scope[n]
 
 
+PRODUCTION_STARTED: float | None = None  # audit 15 Dec: the manifest's processing time starts HERE
+
+
 def process(publish: bool, *, track_id: str | None = None, creative_profile: dict | None = None) -> None:
+    global PRODUCTION_STARTED
+    import time as _time
+    PRODUCTION_STARTED = _time.time()
     run = ReelRun(publish=publish, track_id=track_id, creative_profile=creative_profile)
     _choose_song(run)
     _choose_style_and_theme(run)
@@ -414,6 +424,12 @@ def _choose_song(run: "ReelRun") -> None:
     batch_capacity = int(os.getenv("CARLECOOL_HOOK_BATCH_SIZE") or 0)
     winner = (perf_model.get("song_hooks") or {}).get(str(track.id), {}).get("strategy")
     winner = winner if winner in hook_experiment.STRATEGIES else None
+    # Audit 15 Dec: a hook winner steers production only in CONTROLLED_APPLICATION with a model
+    # that passes the gate (version, platform, age, evidence); OFF / REPORT_ONLY only report it.
+    if winner and (performance.learning_mode() != "controlled_application" or performance.model_gate(perf_model)):
+        print(f"Hook winner {winner} reported only (learning {performance.learning_mode()}"
+              + (f"; {performance.model_gate(perf_model)}" if performance.model_gate(perf_model) else "") + ")")
+        winner = None
     hook_batch = batch_capacity > 0 and not classic_pipeline() and not regular_slot()
     test_hooks = []
     if hook_batch and not winner:
@@ -424,7 +440,8 @@ def _choose_song(run: "ReelRun") -> None:
     # Creative Engine V3: OFF / REPORT_ONLY (default) / CONTROLLED_APPLICATION (decided results only,
     # 70 / 30 exploration); every application is recorded in reel_facts["learning"]
     perf_model, learning = performance.applied_model(perf_model, edition)
-    print(f"Learning: {learning['mode']}" + (f", applied {learning['applied']}" if learning.get("applied") else ""))
+    print(f"Learning: {learning['mode']}" + (f", eligible {learning['eligible']}" if learning.get("eligible") else "")
+          + (f", blocked: {learning['blocked']}" if learning.get("blocked") else ""))
     # Audit, 13 Dec: ONE test factor per Reel; the others stay at their control value
     from . import experiments
     experiment = experiments.choose(edition, hook_batch=hook_batch)
@@ -1279,6 +1296,8 @@ def _prepare_shots(run: "ReelRun") -> None:
         # Learned from platform numbers: roles that clearly help come first (also for the
         # ~40 % placement cap), roles that clearly hurt come last.
         signature.PRIORITY = performance.role_priority(signature.DEFAULT_PRIORITY, perf_model)
+        performance.note_applied(run.peek("learning"), "roles",
+                                 tuple(signature.DEFAULT_PRIORITY), tuple(signature.PRIORITY))
         theme_roles = themes.roles(style_name, style_variant, theme) if theme else None
         roles = [(role, signature.queries_for(role, style_name, style_variant, theme))
                  for role in signature.PRIORITY if role != "motif"
@@ -1592,6 +1611,10 @@ def _plan_hooks(run: "ReelRun") -> None:
     hook_line = hooktext.choose(style_name, style_variant, edition,
                                 prefer=performance.preferred(perf_model, "text"),
                                 lines=hook_lines)
+    if performance.preferred(perf_model, "text"):
+        performance.note_applied(run.peek("learning"), "text",
+                                 hooktext.choose(style_name, style_variant, edition, prefer=None, lines=hook_lines),
+                                 hook_line)
     text_mode = os.getenv("CARLECOOL_TEXT_HOOK", "test").strip().lower()
     if text_mode != "test":
         experiment_overrides.append("text_hook")
@@ -2065,6 +2088,7 @@ def _write_metadata(run: "ReelRun") -> None:
     print("Hashtags:", " ".join(caption_copy["hashtags"]))
     if performance.ask_question(perf_model, bool(caption_copy["question"])) != bool(caption_copy["question"]):
         caption_copy["question"] = (captions.QUESTIONS[0] if not caption_copy["question"] else "")
+        performance.note_applied(v3_state.get("learning"), "question", False, True)
     reel_facts = {
         "style": style_name, "variant": style_variant, "style_basis": style_decision.get("basis"),
         "director": directors.current(), "hook_strategy": hook_strategy,
@@ -2230,7 +2254,7 @@ def _write_metadata(run: "ReelRun") -> None:
         from . import directors as _dirs_m, manifest
         dfile = _dirs_m.DIR / f"{v3_state.get('director_v2')}.json" if v3_state.get("director_v2") else None
         manifest.write(metadata, output_dir / "production_manifest.json", audio=v3_state.get("audio"),
-                       director_file=dfile, features=features)
+                       director_file=dfile, features=features, started=PRODUCTION_STARTED)
         print("Production manifest: output/production_manifest.json")
     if details.get("opening_clip") is not None:
         print(f"Opening clip (strongest): {selected[details['opening_clip']].id}"
