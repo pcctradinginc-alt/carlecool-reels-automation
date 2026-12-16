@@ -6004,6 +6004,39 @@
         "space": "tight",
         "bpm": 152.0
       }
+    },
+    {
+      "at": "2026-12-16T08:18:58+00:00",
+      "kind": "daily",
+      "run_id": 49750550657,
+      "track_id": "2437525059",
+      "video_ids": [
+        "pxb-204023",
+        "pxb-34608",
+        "pxb-204326",
+        "pxb-160217",
+        "l8uexpcEtt"
+      ],
+      "sha256": "180387859d88c7930317c0c3f4db8f60fae0ea33596d3d004cb72390d5c9b12b",
+      "trigger": "schedule",
+      "style": "woodkid",
+      "theme": "mountains_volcano",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "excerpt": "hook",
+      "length_bucket": "narrative",
+      "director": "woodkid",
+      "bildwelt": "noir_water",
+      "dominant_colour": "Graphite",
+      "director_version": "2.0.0",
+      "slot": "2026-12-16-2",
+      "music": {
+        "tempo": "slow",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 76.0
+      }
     }
   ]
 }
