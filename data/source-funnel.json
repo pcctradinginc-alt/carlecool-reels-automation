@@ -2978,6 +2978,41 @@
     "pxb-226070",
     "Iu8cjPV0F6"
    ]
+  },
+  {
+   "at": "2026-12-16T02:39:50+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 2
+    },
+    "europeana": {
+     "raw_hits": 37,
+     "searches": 5
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "raw_hits": 63,
+     "searches": 6
+    },
+    "pixabay": {
+     "refetched": 9
+    },
+    "prelinger": {
+     "content_excluded": 76,
+     "raw_hits": 160,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 5,
+     "raw_hits": 55,
+     "refetched": 1,
+     "searches": 11
+    }
+   },
+   "kind": "library",
+   "run": "49699545327",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
