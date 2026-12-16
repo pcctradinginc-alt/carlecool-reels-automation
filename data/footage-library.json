@@ -9410,26 +9410,67 @@
    },
    "height": 0,
    "id": "jcnqRhSiGS",
-   "last_used": "2026-12-16T08:00:41+00:00",
+   "last_used": "2026-12-16T18:36:48+00:00",
    "page_url": "https://coverr.co/videos/us-flag-near-the-chrysler-building",
    "query": "american flag",
    "runs": [
     "46331095036",
     "49652087398",
-    "49748088180"
+    "49748088180",
+    "49871278003"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "basketball",
+   "theme": "soccer",
    "title": "US Flag near the Chrysler Building",
    "width": 0,
-   "checked_at": "2026-12-16T08:00:41+00:00",
+   "checked_at": "2026-12-16T18:36:48+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "source_url": "https://cdn.coverr.co/videos/coverr-us-flag-near-the-chrysler-building-223/1080p.mp4?download=true",
    "window": [
     0.02,
     8.0
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-16T18:39:04+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.227,
+      "composition": 0.181,
+      "emotion": 0.0,
+      "light_color": 0.512,
+      "motion": 0.188,
+      "narrative": 0.0,
+      "originality": 0.2,
+      "technical": 0.581
+     },
+     "rejected": {
+      "soccer": "not soccer (neither title nor search names soccer)"
+     },
+     "score": 0.2346,
+     "themes": {
+      "soccer": false
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-16T18:39:04+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "49871278003",
+     "seconds": 1.67,
+     "slot": "2026-12-16-4",
+     "theme": "soccer",
+     "version": "2.0.0"
+    }
    ]
   },
   "jdXnTBjNwC": {
@@ -55793,7 +55834,7 @@
   },
   "pxb-205193": {
    "added": "2026-12-10T20:57:00+00:00",
-   "checked_at": "2026-12-16T16:15:36+00:00",
+   "checked_at": "2026-12-16T18:30:24+00:00",
    "creator_name": "fokus_media",
    "creator_url": "https://pixabay.com/videos/id-205193/",
    "director": "sport",
@@ -55846,7 +55887,7 @@
    },
    "height": 1440,
    "id": "pxb-205193",
-   "last_used": "2026-12-16T16:15:36+00:00",
+   "last_used": "2026-12-16T18:31:24+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-205193/",
@@ -55855,7 +55896,8 @@
     "48638477208",
     "49652087398",
     "49748088180",
-    "49842387903"
+    "49842387903",
+    "49871278003"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -55864,7 +55906,7 @@
    "width": 2560,
    "director_fit": {
     "sport": {
-     "at": "2026-12-15T21:37:21+00:00",
+     "at": "2026-12-16T18:31:18+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.302,
@@ -55873,10 +55915,10 @@
       "light_color": 0.496,
       "motion": 0.216,
       "narrative": 0.6,
-      "originality": 0.333,
+      "originality": 0.167,
       "technical": 0.546
      },
-     "score": 0.4451,
+     "score": 0.4367,
      "themes": {
       "basketball": true
      },
@@ -66579,7 +66621,7 @@
    "height": 0,
    "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_700797",
    "keep": true,
-   "last_used": "2026-12-16T16:13:38+00:00",
+   "last_used": "2026-12-16T18:31:19+00:00",
    "licence": "Public Domain Mark (Europeana)",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_700797?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
@@ -66599,7 +66641,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-16T16:13:35+00:00",
+     "at": "2026-12-16T18:31:18+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 1.0,
@@ -73059,7 +73101,7 @@
    "height": 0,
    "id": "pt-5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e",
    "keep": true,
-   "last_used": "2026-12-14T21:56:41+00:00",
+   "last_used": "2026-12-16T18:31:26+00:00",
    "licence": "Public domain dedication (CC0, PeerTube)",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page_url": "https://peertube.dngr.us/videos/watch/5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e",
@@ -73098,7 +73140,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-16T16:13:35+00:00",
+     "at": "2026-12-16T18:31:18+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.555,
@@ -74155,7 +74197,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-16T16:13:35+00:00",
+     "at": "2026-12-16T18:31:18+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.548,
@@ -75707,7 +75749,7 @@
    "height": 0,
    "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642",
    "keep": true,
-   "last_used": "2026-12-15T21:40:19+00:00",
+   "last_used": "2026-12-16T18:33:50+00:00",
    "licence": "Public Domain Mark (Europeana)",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_617642?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
@@ -75727,7 +75769,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-15T21:40:15+00:00",
+     "at": "2026-12-16T18:33:49+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.989,
@@ -75972,7 +76014,7 @@
    },
    "height": 720,
    "id": "pxb-104208",
-   "last_used": "2026-12-15T21:40:25+00:00",
+   "last_used": "2026-12-16T18:34:01+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-104208/",
@@ -75992,7 +76034,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-15T21:40:15+00:00",
+     "at": "2026-12-16T18:33:49+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.344,
@@ -76098,7 +76140,7 @@
    },
    "height": 720,
    "id": "pxb-226070",
-   "last_used": "2026-12-15T21:40:27+00:00",
+   "last_used": "2026-12-16T18:34:02+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-226070/",
@@ -76118,7 +76160,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-15T21:40:15+00:00",
+     "at": "2026-12-16T18:33:49+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.314,
@@ -76299,7 +76341,7 @@
    "height": 0,
    "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196318",
    "keep": true,
-   "last_used": "2026-12-14T02:49:27+00:00",
+   "last_used": "2026-12-16T18:33:54+00:00",
    "licence": "Public Domain Mark (Europeana)",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1196318?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
@@ -76316,7 +76358,28 @@
    "window": [
     0.0,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-16T18:33:49+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.938,
+      "composition": 0.0,
+      "emotion": 0.886,
+      "light_color": 0.836,
+      "motion": 0.446,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.343
+     },
+     "score": 0.5096,
+     "themes": {
+      "soccer": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "pxb-12699": {
    "added": "2026-12-14T02:49:43+00:00",
@@ -76373,7 +76436,7 @@
    },
    "height": 720,
    "id": "pxb-12699",
-   "last_used": "2026-12-14T02:49:43+00:00",
+   "last_used": "2026-12-16T18:33:55+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-12699/",
@@ -76390,6 +76453,43 @@
    "window": [
     21.97,
     8.0
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-16T18:33:49+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.746,
+      "composition": 0.321,
+      "emotion": 0.993,
+      "light_color": 0.687,
+      "motion": 0.149,
+      "narrative": 0.6,
+      "originality": 0.5,
+      "technical": 0.614
+     },
+     "score": 0.4764,
+     "themes": {
+      "soccer": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-16T18:39:04+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      4
+     ],
+     "run": "49871278003",
+     "seconds": 1.67,
+     "slot": "2026-12-16-4",
+     "theme": "soccer",
+     "version": "2.0.0"
+    }
    ]
   },
   "pxb-31246": {
@@ -76935,7 +77035,7 @@
    },
    "height": 1440,
    "id": "pxb-122965",
-   "last_used": "2026-12-15T21:40:24+00:00",
+   "last_used": "2026-12-16T18:33:59+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-122965/",
@@ -76955,7 +77055,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-15T21:40:15+00:00",
+     "at": "2026-12-16T18:33:49+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.532,
@@ -86976,7 +87076,7 @@
   },
   "pxb-174228": {
    "added": "2026-12-15T00:25:38+00:00",
-   "checked_at": "2026-12-15T21:42:59+00:00",
+   "checked_at": "2026-12-16T18:36:25+00:00",
    "creator_name": "GreenCardShow",
    "creator_url": "https://pixabay.com/videos/id-174228/",
    "director": "sport",
@@ -87050,14 +87150,15 @@
    },
    "height": 720,
    "id": "pxb-174228",
-   "last_used": "2026-12-15T21:42:59+00:00",
+   "last_used": "2026-12-16T18:36:25+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-174228/",
    "query": "soccer player",
    "runs": [
     "49419450035",
-    "49652087398"
+    "49652087398",
+    "49871278003"
    ],
    "seconds": 5.77,
    "source": "pixabay",
@@ -87091,6 +87192,20 @@
      "run": "49652087398",
      "seconds": 1.58,
      "slot": null,
+     "theme": "soccer",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-16T18:39:04+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1
+     ],
+     "run": "49871278003",
+     "seconds": 2.54,
+     "slot": "2026-12-16-4",
      "theme": "soccer",
      "version": "2.0.0"
     }
@@ -87416,7 +87531,7 @@
   },
   "pxb-339105": {
    "added": "2026-12-15T00:25:06+00:00",
-   "checked_at": "2026-12-15T21:42:26+00:00",
+   "checked_at": "2026-12-16T18:35:54+00:00",
    "creator_name": "rcp24",
    "creator_url": "https://pixabay.com/videos/id-339105/",
    "director": "sport",
@@ -87490,14 +87605,15 @@
    },
    "height": 1440,
    "id": "pxb-339105",
-   "last_used": "2026-12-15T21:42:26+00:00",
+   "last_used": "2026-12-16T18:35:54+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-339105/",
    "query": "soccer player",
    "runs": [
     "49419450035",
-    "49652087398"
+    "49652087398",
+    "49871278003"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -87532,6 +87648,21 @@
      "run": "49652087398",
      "seconds": 2.42,
      "slot": null,
+     "theme": "soccer",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-16T18:39:04+00:00",
+     "director": "sport",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      5
+     ],
+     "run": "49871278003",
+     "seconds": 2.5,
+     "slot": "2026-12-16-4",
      "theme": "soccer",
      "version": "2.0.0"
     }
@@ -87598,7 +87729,7 @@
    "height": 1920,
    "id": "wm-ed25d56b7a49",
    "keep": true,
-   "last_used": "2026-12-15T21:40:19+00:00",
+   "last_used": "2026-12-16T18:33:53+00:00",
    "licence": "CC BY 4.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Sidemen_Charity_Match_2025_-_Goal_-_Zerkaa_-_Josh_Zerker_-_Joshua_Bradley.webm",
@@ -87617,7 +87748,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-15T21:40:15+00:00",
+     "at": "2026-12-16T18:33:49+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.687,
@@ -90449,7 +90580,7 @@
   },
   "pxb-158633": {
    "added": "2026-12-15T21:43:01+00:00",
-   "checked_at": "2026-12-15T21:43:01+00:00",
+   "checked_at": "2026-12-16T18:36:28+00:00",
    "creator_name": "LumJakupi",
    "creator_url": "https://pixabay.com/videos/id-158633/",
    "director": "sport",
@@ -90523,13 +90654,14 @@
    },
    "height": 1440,
    "id": "pxb-158633",
-   "last_used": "2026-12-15T21:43:01+00:00",
+   "last_used": "2026-12-16T18:36:28+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-158633/",
    "query": "soccer",
    "runs": [
-    "49652087398"
+    "49652087398",
+    "49871278003"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -90548,6 +90680,20 @@
      "run": "49652087398",
      "seconds": 1.58,
      "slot": null,
+     "theme": "soccer",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-16T18:39:04+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      3
+     ],
+     "run": "49871278003",
+     "seconds": 1.75,
+     "slot": "2026-12-16-4",
      "theme": "soccer",
      "version": "2.0.0"
     }
@@ -90759,7 +90905,7 @@
    "director": "sport",
    "director_fit": {
     "sport": {
-     "at": "2026-12-16T16:13:35+00:00",
+     "at": "2026-12-16T18:31:19+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.885,
@@ -90828,7 +90974,7 @@
    "height": 1920,
    "id": "wm-2302c4dab98e",
    "keep": true,
-   "last_used": "2026-12-16T16:13:38+00:00",
+   "last_used": "2026-12-16T18:31:21+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:C7F,_USS_Blue_Ridge_Sailors_Participate_in_Basketball_Game_with_New_Zealand_Defense_Forces_(963885).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:C7F,_USS_Blue_Ridge_Sailors_Participate_in_Basketball_Game_with_New_Zealand_Defense_Forces_(963885).webm",
@@ -91945,7 +92091,7 @@
    "height": 1080,
    "id": "wm-f182ee6b7e7d",
    "keep": true,
-   "last_used": "2026-12-16T16:13:37+00:00",
+   "last_used": "2026-12-16T18:31:25+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:End_of_Summer_Basketball_Jamboree_(973931).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:End_of_Summer_Basketball_Jamboree_(973931).webm",
@@ -91965,7 +92111,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-16T16:13:35+00:00",
+     "at": "2026-12-16T18:31:19+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.955,
@@ -93404,6 +93550,272 @@
    "window": [
     0.0,
     7.0
+   ]
+  },
+  "pxb-19507": {
+   "added": "2026-12-16T18:30:16+00:00",
+   "checked_at": "2026-12-16T18:32:59+00:00",
+   "creator_name": "Moos-Media",
+   "creator_url": "https://pixabay.com/videos/id-19507/",
+   "director": "sport",
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-16T18:31:18+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.441,
+      "composition": 0.791,
+      "emotion": 0.433,
+      "light_color": 0.753,
+      "motion": 0.092,
+      "narrative": 0.6,
+      "originality": 0.5,
+      "technical": 0.5
+     },
+     "score": 0.4925,
+     "themes": {
+      "basketball": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "dna": {
+    "blockiness": 1.035,
+    "camera_direction": 77.0,
+    "camera_motion": 0.042,
+    "contrast": 0.6129,
+    "edge_in": {
+     "embedding": "IiFaqqIoda6IJZSllKXdGHup8ynNKEkfNRgYKUKshyntnBim15zkJ+AXq6kRpKWpSqbkJRWteqwsK/woxKbPK3ipH6EgJ+miwaWcqAsf6iVuqQ6nW6xpLU+rgB1iLE4ODKRnpRunMSwvJNulNKPwJu+gHCNSJeMqwa6NKVkmBKyVKXcejqT1q/4kSaZnqwSl7iDDjaGhZiuEJnoqFirWKuGUEKi4Gwqhk5/GIZinlZ+3JHepG6jKnCuiSR6snOmptqXrIiSRCym6KJ4qDCSko00pPZluJU8o3qbHnWaot6WgnIEieqo/LQwmJCBrJZktUaUJqCwt4SmEJBIgqymXKQmmYKZEoreoL6iQK8KeFy1OKIOVjqWYKRQWDCF9Hu4pYKMhKpOc5qpwIoSZ1injnrM1lKivqWEqfBiYIaMjX6iupa4oNqGuqMgpNK4NGgivtCQ6qMws8p4fIdcirKJ3L5ytDiQJLb+gBqttmR6aV6AUrMymBqSHJKMm16FAJT2sVKj6HCosBqerqKeoVB4SLVesoSq0GbKmxCW1GG+qaSQvITakWigzpJmp6S0/Keomz593IjWmiaxSJ6KoDKgDph+cgB3fpkajvSIyoGMl3pnlrK6i0KdxJPYos6ahIl0W8ShPpoYbvZ0PIwuVnaapKowrLCespGKqKKFmq+MoliEnoXuoohy8IC8rKKH1KDGlsparKYuhwqLZK++ada7XqFkp36iZIPYjoaSboFqqdaIyIEAp2iQ4KGcpsqR9GW2o9CgJljwq5yM1JLGrRyOYJ2meCiNtKO0hza6Mp/SiFKqmq3ocuaK7tcYoHZ/oHgEsaiRyJnyiGCwGrO4dB6lQJKEkv6emqIewtqxCpJmtXZ6BFHkp9yIqpJSi6CpnoTKlQyZHqGgZQSKBocamBSn6IJ6joqHqK0clbSajK0KuX6mfoGyiLSQdJKKUPKpcmTwtKifrK38mFqbjpxUpRaZgKeCgvCRSKCmtz6Yhq/qW7yRMJwwgK6fiiQYeVCZ+HXCmoxAxL0unViV+nngevx2gJR4inZlwrZKmc6mFFmwoNKQdHWsefigwKyKrBilYJo+oRZ8wKP6XCSXRqUEnWyLhqECjXSULIOAqdaxHLi2WC6mDHRKj2acPqVMizqD4KKOOchVgJSind6hKKPomACm1Iiia4Sn+qkEeN64eqmincyNsJMapmSg9HocnshwBJnalqSUMpjii6BqiqcOXhSj7I4GhlKUoozGkWKWoKqYlbqQGJnudA6i1mBcjwqNDLOsoR6jnoiIYSSMvKb2keA7jJtedxKoKL42mdKRyKTYtaCrlqIcoQimqJl2ioyClIlwvp6KmJUWsjSR7psasGZ12LQ==",
+     "lab": [
+      44.09,
+      -2.24,
+      4.68
+     ],
+     "luma": 0.41821038722991943
+    },
+    "edge_out": {
+     "embedding": "eSIKrKcv3q4MoKSqT6ETmn2kiCiUJC6lJSJ8KT2pOyZnp+ei0KEQIegkAq1BH9ejCKenqyWtRKnHJLAn+Sk0Kxys2iRpJ4Egi6VGrjSitCavqXaq+6aXLQ2lbJwnLeWgNCn5neOkBi6iHHCmM6f2nbGmECkuHyspIK1VJBUpfae7ILYfvaGppowkn6gsrHAmoykkqCMQVCtpLYwqjYTrJ2ikRKfhoc4dpZv6IEWo1KPrJC6q/aG1qUoobYDuJbeoeAKBH30nCy3QKAompBc3oacqd6KKHLwocathI/KdlaPept4p+acTHTQnQSfUGbsvSSJXqHksQSZeIQglRipyKjAYaCRBH6SpcKu+LB0o7ylhmz+lY5/VJsIjcQ3fH1YhXaEyJoii1auQKvsOZqEBKB41pqemppQp3CIUnSslOakJo30oBSiQohEoZ6vPoh2sjSSzphctiSSrmEqJmZ9xMVuuiyXWKgmgyqAeodajrKHerO+czSfAIWocchV2H0ewPaeuqzIq5qdipDOojBohKcGtRSRxp6uffRebpayfBZobAKGh6R4LHWyocCssK02gaByrJ62i16z+KK6jtqTGqTYbASE8p08feqLbEtMjkKhDrKmm7aQ8JkcmEJw+pvGhhiylrGAk8BqtIKMdDKPsLEEuGxwCp0itH6krrFUYjqAXmMCp2COJpCUo96KnLP+mwqXiJjwoY6ccLQmlh6w4p1QnmKW6nzkmixwNoPClqx+fHZgnfiFLIfkoQSQDnbWqsSqVINYoYZ63K0qsCiGaK+KooRzvKi0kyakMqJ2lQ6qkG3+kgCkltc0n1B8sjl4qzaI1KKAeTin2pjORFqoqKb6aoqaLpTuxQiwnpG+c/R6UpFUpPyjEqMqoiC0jFkQnSSC0pYUiVCiWoH2gwCd7KHKjKaYEK/wpmCbqLI2s8aqjqkCfxyh5JlsQaKtEo3UsIiblK2snWqGapZcpRCMaKp6tWifxLN+tMaX9qRSiRRWSJkAeWaQDnO4jhyj0nlumryXKLpio8idcIHEk3aIxF78Y56fSrwCp/pxJncAljCXNABwgTSJ3LAymPaejl+YoJ5rZJ70eARUrrAQnu6fum6OkqCE0AZEljaoZLN4kWauMH9yiOabgrGuaC6DCKgwoGxm0EhqdD6ZAJgidSinlorcUTiruqj+dla3oqVKgvJTZp9WrEijaJ+EkaqD6KoCnHRkvp5YZFyTLpcWlrCLaKouMMpMCqOUdL5h5KM4iJSEsqdQnWqwoJAIkEansK+4gxKRup+ueYiixKemohSb1I16qaRciJGqk9qkYLLosFC8RqCYoMCOiKF4k46UYJ74ubaHDmqOov6d4pFysHaYzKA==",
+     "lab": [
+      29.29,
+      0.4,
+      4.78
+     ],
+     "luma": 0.276636004447937
+    },
+    "embedding": "qh7nqeEohq8DJCio9aD3HrGnoCgRKcMg/JZRKoaq/ifOjuSg36IAJbMY5qmjpAupg6eBHVSsAaxdKUsqs6W8KqiqpB00KA6XmaRSqrSYOSXDqLWqHKvHLCOrdSR2LIOOEaDwo7mnviyeJiOlZKHKJSubMiXWI/8pka50KDknYatmKVEKn6RaqsskaaYkrAmkNR67DX6fiSx+IzoqFyrTKwSdIae7IW6cIpoZJF+pBp1dJE6oTqfupNWfJog6mqaoKqi8FDQggykmK3wqgCE1nX4qNqFhIiQnMqgfId+mYKAApNwl46hMKp4m3CCVG4YuRqdoqLwtAiiiH+qcoCjbKWyiXqVTpailrqmBLOIPgCwRJrCly6WeKF0iz5voInUprR52KWefo6vOJbKf4SY2oAE2wKhMpy8rLSDEI3AjBahzqFgonJeUqCApGa7IHkCvJiOhppcrfSSuIl4g2phYMNStIp0vLNamwarIpBgbhx2irLGltqRZHjAmL5r3JXSuj6hwpHkqOaRDp42lQxgtK/mrjygAmA+kPSa0nmWptScMIcKhXyi/nEqqOi0VJ3cnR5xyKHunBKwjJbWmn6htp7+LUCAuqD2kmB19oAEmMKBirGagI6klKBYpu526IPKeViyAqrydUZxmJDQiPaY7KgssvSWwoL6pkpsjrBslwyblnZymXZxOJQkqxpfdKuCjbqJ/Kmely6ZpKUiiqK0SqV8oIqhvhwQoZ6X9o0Sqqh9SJZAp/iXmJr8o06QFmqKp8ig3llEpoxz8JuqrPiQMJ0ekXSTVKCoc36m0pEieT6rRrJmeoycItjgoyxaVkHEr4QQtJ5KghCpzq00fF6arJvwgoaZkpnmwy6hcpWesoqAMIAIr85w8p/ejuSvzpbSkfCRupTkjXCcuovulkSlGJYSjNZqOK9ElsiauK3StWqhuqPSkwpqVJQEcE6ssIXksJCNJKy4noqWxp8IldaC1KkKq6icpK82sQ6PlqwMgYiVOJmOdVaU0nXkgsyd/HGyoIh5nLyOooSTLkhUjCJlKIZQe6g2erYSnt6SHjaIouJ5DI+0iYSlwKaWqKimTJAWmAaBtKPAdpicRq3gpSB5sqPGaZSYcIGgpfKuILakeYaqVIB2jYag8qmAiZSIGKWOnkh24IqWo8KmxKKcn5iZLoEwg7CsBrSMXIa1wqfWlQBgaJdeqWyf/GScndSR7JK2oWCcCo/uiqyE6qkqauiVGJjGgzaI/pR+fm6beK4UghqRPmS0c5qg4pGom7KNCLJIpZKnCp4kchyhXKoijSiHSJSMc3aklK4qid6hgKhUssy3jqGInayrpJQGcgyQZk3MvFaZdks2qPJp+pfSsaaK+LA==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     40.52,
+     -2.01,
+     5.31
+    ],
+    "luma": 0.3832,
+    "moment": -0.0319,
+    "motion": 10.3073,
+    "noise": 8.156,
+    "quality": 0.5314,
+    "ref_score": null,
+    "samples": 10,
+    "sharpness": 1457.5534,
+    "shot_size": "detail",
+    "subject_motion": 0.565,
+    "subject_x": 0.471,
+    "subject_y": 0.494,
+    "version": 2,
+    "warmth": 4.91,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-19507",
+   "last_used": "2026-12-16T18:32:59+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-19507/",
+   "query": "basketball game",
+   "runs": [
+    "49871278003"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2018/11/23/19507-302628006_medium.mp4",
+   "theme": "basketball",
+   "title": "dart, dartboard, bullseye, target, aim, precision, accuracy, dart-throwing, sport, game, competition, close-up, macro, focus, red, green, black, white, indoor, recreation",
+   "width": 1280,
+   "window": [
+    0.03,
+    8.0
+   ]
+  },
+  "wm-94ee0ad743a1": {
+   "added": "2026-12-16T18:30:18+00:00",
+   "checked_at": "2026-12-16T18:30:18+00:00",
+   "creator_name": "Wikimedia Commons (public domain)",
+   "creator_url": "https://commons.wikimedia.org/wiki/File:Kunsan_Basketball_Tryouts_(1023746).webm",
+   "director": "sport",
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-16T18:31:19+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.822,
+      "composition": 0.77,
+      "emotion": 0.758,
+      "light_color": 0.724,
+      "motion": 0.728,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.469
+     },
+     "score": 0.7335,
+     "themes": {
+      "basketball": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "dna": {
+    "blockiness": 1.023,
+    "camera_direction": -47.6,
+    "camera_motion": 1.681,
+    "contrast": 0.5063,
+    "edge_in": {
+     "embedding": "cBnIr/we4KxWJBmskSLwLBWm6ymPqtIspKDlJsikAJlEqcOi7qHHpyMTzyrGp88NRaDTJKCk8ySDqI8oWCzqJ2kg8Sdin+iibp5qrK6pfKpbo2OoMaOoIEcqEB06LPShLCJjJYQo0yNPqpMklK6kKK4kJyJamawq+a41oEckYqNxJDulFyJWKIElAqywqlol+iYmq/2kmShvLHMs7KhZIxkrAKVWqfypLSFVoRsdvKUlJ+Ol4KLvoy0mwqs7HiSbc5qgpHgnailYKAAkDizlqrYl3SitJaqpsSbvIh+rDySxHCYkdCBjJuApCyospHIkByiBrPgvcyhVqJibuaI8KIMoeR2xpFekKalWJiud3CZHrJulW63zJ2AUcCfanRwfAaE/pWQoySQXKwyrySZLo680Yg1WqVcbBhY6J2Ys/B1CorafLyimKted36CHKkemv5t+oBuuVg2noempgZ30J0GkSJZaMg6lE6jDrbEh+x4iJwCjODEEGJgZHSopKSgSkawRHI4fDCk9JPyqVySypKefMC9TnV4iUKMMKLqoxKjfne8ll6mUKJ+YPKgDIeiq2CiwqP6lqKk1ooSXAZc1GNEjOSLBpP0n8SCIojMtKKORrbIWEiRTLE8gWxqhoqIdqykYoHwvIZcrpnuYHafLKTkjzxxGqtkiVKixqjys26coF9wmCa8QJVgjSCquLBElQiRhmmknd6RBKG6bSyt0Gwojgyn5pTisYi0upoyqvSpMG26kWhMIJtUYIqkxoQmqm5u3JI2eDKIwLTilBqV9lPGq5KfSpR8pSKpiFyQk8akYn9AMWq6ttBsrViw5IIAp0yTgJe0rtygpnwqguqSDp9slMCU/lXIcKi+EmHGonqkdrCwo/KzjmNKm8SmpoXcnGKsUoe0kfaWLpuSYhyzroMgopay0LL0pWC17GZ6oU6izrOyiNqd/nxcaOaw+oXanZqqEGBmmcqcKKBYUFaaeqW2pvipwJp+omKEoI14gRqnsJ/8mKZ8Kp6yYCCnkpH4mfiAULwGhXqMsJpYesRzMo2aeUaVlrdElw6h0qNgUqKWJnRUedCnRL/OfgqBTHXyPzaloIjMk+KjOpWYi4KamKgSnWintKPokKSYhJM2sF6xcGX+KLKIKqmGlwCuLqxMsMB/OqpUmdyUgK4Of9SrwpUCYVSeAKumYRChbp/UmpaNYK1MqJizyKb6qF6oZKwAnDCbAqOInDpSjILAng6YxKNkoY6iNp6+f2qf+JJKodJ1nJsMt1KlKo5om96hGLFoiGyYWoP4gRJsMLNWkAqnhqUUj2xigKEccJSyVJDYgoShGIX0o3alApXuoYKfwIRmxx6DwJjkjQCo1oeClFazYJg==",
+     "lab": [
+      76.46,
+      6.28,
+      0.88
+     ],
+     "luma": 0.7494847774505615
+    },
+    "edge_out": {
+     "embedding": "9J0ZrVctXCcVpjMYhieKKtsi6SzaqIcq26eNol+mESrPnkmfCyFQHQqeCSYWqVKk45HNH+olVyu4q8MnmSiZLL0hOJtgKKiYlZ+VprGofqEvp/GdeCShKoMnJafTmvChvy0HICkspSVUp2CkRq2noBagtyshLJ4nfq01pTMnIKoumFakSJ2uqnejXaqxqsokzyZqo6ujZC14LTIpiqrmp5cqEB7Lp72l7CXyp5Yla6a2K7gozqMAJ7cd16CxJM4mDKVXHDQn1ijMp4mnUiihpeYiAyAjK2+eGSlhnhir7SGSodwmK6JJJREpICbsIi6qnKAXqtUsqBk3oYUhPKTEpyYkTCIIItucBashKOajrxhXm7sYDqj0IribdiMkJMsdJCZ0HO2oOaRnLCKrT6P9Iiw2XZlEpnwrMhoFJv0bz49hnYod9ST+JSymQqvmJEmrgKDpmf+nTZolqvEknxrQLFGkNCW8Mrihg6hrpDCijJ4tKOOkPyyhpqCbJiKXJTAscqnYmFGggh4aI8+p0Z27Ib8ppy3qKeogW5z7m34jQidAItwiMKobmeKo/hM3K8AkBiQqrYmoEarvp8yldZjwHGoq5qSvIUaaTRs+prSaJBkarngmJSDPJAag6RgKpnCmQ5xuq5YprKbZIhAfkSfVKOMiGSPrrDElAqmyqu6puRm4JB6mgK7iKLgpKx3lKWwmdiF+IActfiQ1KpKhmSANFqci1x+pnqgkBZ0dldujap1KIPWgvSfGJZyk46QOKqObtpzqoLwnW6r0KyWlv6TaImokDqssJFuUu50trJwgVKfPrhKchawvtkQmbyajFrEV6yBBKdcleKW0oI+sJadeIGEqBSFZqhwt6TLoJWyrUB/NqDUgV6VHodmo+SBrKk2gDKIbpZObUKY+qLSaFywvI8IryKuOKW4k6i9AKQcYWSKZIrao4KzqgBsggSQkq52VHqVypimoHZ+mpOCh/aJXo1aeXSo/HjElnhwzpCYjpCjhpGgmhihdp/yTPClYmNybGCzIJ8Coq6OTJfsO6SHHqAckCKAMrJQj960upAijnhMkqRYgCCfoJzmg46S5KtCkaJrTGb6XMqevqWUliiWNJN4lSqa1J7CfzSSsKaioBxwoJWyg6yMCrQekhCmrqScqY5J9qOYmkyDkG5MnFSz9KtsnPC1NKNYZ6Cm9JMOenBoZqFQgTSnYIkyn16jTJ40r9CnJJQMmFSLjKSOYfiCBJA8ic6LdnuOmSaUSI0Sml6GsItEoaKnaq3YjAaTBK64qLaF+mIopGapRJ3CpWqUDolUnDJtgKPUk4i6CLByUSSxnJp4pRZWxnrQovShYoIWvr5t5oqChaSh8G9IP+aYsoQ==",
+     "lab": [
+      44.47,
+      6.51,
+      -2.84
+     ],
+     "luma": 0.41896650195121765
+    },
+    "embedding": "OaCgrAUtDhdxo8afQiaVKl0hWC1Lpg4sB6dDHoCkXCgtpnGglhnZoLykEyekqdeSkZufnxUg7SmeqrYoaCrjKyoYDCI8J9+kY6TjpiuoI6X2p7SiuCFiKTIpKKfjJbuc8CwvHQkqdyBkqBih762qobKg7SlBKSko1KwVpogmr6irnlmhGRi5qTeZbatfqxAleCZdqcCloSwLLnYqY6uBomEqWx0TquepNyjnqIkiP6SgKgkkt6RlIXcduKLeG1whXqWClF8n5yjNoxqlqSjbpzYkTyfaKu2hqyufnvOroSSDncIifKM5JzAp5yeyH2CoM5xWqgktFCT9nZQkTqcUmWkohSHTJCihH6y+KASfdKEuqOIcSqrOJDuZxic2HLyhJCQeIy2n0KSGKu2oxKCfISs2u5fCptcqfp1pIRooL6TRn7qgriRbJNOgb6YtJTOruaCPo96rjx0kqJGiXppnLhqomSMRM2SlXKkGqIuiSCFiJxSokS1Cp+8RqSZtJocq/6k+o9sc/CI1G0ypEqIjmaIqwy07KbMhVxRsIJEauyJtlEMnvKqrmR2l9J8sK8sRbSNerVWnSaybpmal2R9PHhsr5KOWoOEjRBKHpcEg/JwCrwUo6CKLJSkZDBtWpLmmHx2tqUYsPagnIzEgyB5nKnslwCLkrAkhu6dfqxOrDKRfJPmiSK/KJt0qExrmKlYhQ5sXI8YsOws6Kt2RiiZqHWsm3yRZmXsajiUTIKOlwRr6HD6iJyRTJZ+k/qb3ImaXGZtwovSFm6l9LAKoraSSnNIU4qnFIscgS6UCrBEQ+KY6rWYPQawttpUkJioqHUyefxpaKbYn9Z9SHwusnKiMHjIqHSRhqeArXTKFIiusSKOyqwUnkqkBHJCobye8KXQQOKCKo8KdkqZaqMmkOSyLIjssHatSKkMoly3xKPuicJipnySnxayJFXskXBAJqrekQ6RUna2oEaOAnoShQ6S9pJuowirBIZ0Vs6X+o/whNCd+pS0osSgcpsAedSagH4IebinsK2ClbROzIuSi6AYaqHUgMqUkrKQjfK3QplWkI6Ako1ChYCUrKXmm7pylJyOgp6XuHRyNlKkCqYAgRx7gJpcheKUXKJIakiPrJgGqBZrRIVWfJRoorUSnMyu6qe8rnyQXqP0kwyMbJbMoKivBKIElLiuBKS8gfSmjDZCd3aASo2kjCiqKIfiodqkwKi0qHiu2IBkkCZ1uKIYaWCAjKLsj854emjynBqXQJaulZ6CCJMoqPKpdqKEm/KStLKkpfaV0pesoxKcSKIWp7KgapRAoHaDsLjsmui5FKUQhkCrSJtcpC6V0pHIgbCWtgUywDJqUHq4dYybrILodGKl1Hg==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     48.46,
+     6.51,
+     -1.95
+    ],
+    "luma": 0.4613,
+    "moment": 0.0041,
+    "motion": 34.9498,
+    "noise": 7.588,
+    "quality": 0.411,
+    "ref_score": null,
+    "samples": 7,
+    "sharpness": 1066.6652,
+    "shot_size": "medium",
+    "subject_motion": 1.987,
+    "subject_x": 0.481,
+    "subject_y": 0.492,
+    "version": 2,
+    "warmth": -3.25,
+    "width": 1920
+   },
+   "height": 1080,
+   "id": "wm-94ee0ad743a1",
+   "keep": true,
+   "last_used": "2026-12-16T18:31:20+00:00",
+   "licence": "Public domain (Wikimedia Commons)",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Kunsan_Basketball_Tryouts_(1023746).webm",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Kunsan_Basketball_Tryouts_(1023746).webm",
+   "query": "basketball player",
+   "release_asset": "wm-94ee0ad743a1.mp4",
+   "runs": [
+    "49871278003"
+   ],
+   "seconds": 7.01,
+   "source": "wikimedia",
+   "theme": "basketball",
+   "title": "Kunsan Basketball Tryouts (1023746).webm",
+   "width": 1920,
+   "window": [
+    0.0,
+    7.01
+   ]
+  },
+  "wm-fe9f97765d02": {
+   "added": "2026-12-16T18:36:40+00:00",
+   "checked_at": "2026-12-16T18:36:40+00:00",
+   "creator_name": "Wikimedia Commons (public domain)",
+   "creator_url": "https://commons.wikimedia.org/wiki/File:Incirlik_LTL_Sports_Day_Soccer_Game_(1008728).webm",
+   "director": "sport",
+   "dna": {
+    "blockiness": 1.011,
+    "camera_direction": 23.4,
+    "camera_motion": 0.947,
+    "contrast": 0.4004,
+    "edge_in": {
+     "embedding": "WCj5pwkkZal0p6obBat9p3kiLClfKSYdlaMdKj6rMCTereooTialI5wav6huqVKofyRHqcgmNylyIrWmeKb6GBse8SkYLGupcqkpI7ynJhcqIWaoFiUXKfom+6TDrMId8SV5J72pni1fKvAfg6wunVyngKhtK/4oRLDQqmqkualspKMXcqjarAOmQSfcqUmiT6W8qGOZiy7BnFyg9KcDK+2auKYuodOp7yWoImMpXStnKcojGCHYKE0UCacJKO8mQCmtJ4irn6ZbINKcD6XNm2grcSVyKUEtuyDOqJ2szam1pnqmTxionlYnMqMrIaUg/p1hpZQguKM9J/EkKiQop6akESkFIWqnGJy7JaQmQimeJBQm9a//LI6hKamsJ1om5y0gndipx6zPKKcaRx1YKnEygiFEmpKhJycxKBgs1gwnpqokwim9Jhed7RZdJDiiN6b7oY6joyNLJBolEqxbKIGq/CZ3MhUa76q/o2skoiS8KWCggyijqgqhNiTmIB4tP6U/oB+gZ6d2pmesUKWvqYqmuixiKryp7qCNK92mASDPJWMqKKwfpOCqUyrzJG+iGyEmp7msxK4JGDGd66nMqTEsIyzZj0wkKKSOqrQqlh+/rwEnFygfqBKenhmjntSlTCRRIm8sOBX2obKok6o1q/cpWY4kIA8qvR/bqTEkvikSo0+nDR5oLMufvKbkJpqhwqi5KWcsCKmcGYYgJazgJxAclhfQpIylz6QznBwgBqpKozIfPymqLs6kqqjFFOoiIKZpKSUpQyciJL2iHaRVIq2smyh8nqKkmDHMqAMpW6t7sNOtc6d1soAg8JgAJzCdDSAZqEohLaxSrByrrCiCJDkorBvmkY4uWDC1rPWs8qgGrAaocZxrqMarLy5TIx6t+KjLJsQlkQNlpY+jfR+nKhil4KoHoNkrNCyaKHulhiSyHJCnB62zJ52gOg5AHzMqnKjyJ0khPh/frAmljSheoLMggTCnI+Snxqgno0Km1KVfoaolKiqZpzgkjSdMIFGeP5znK4Wm7pWUkBkm6KjsJ0UhXSlJsOkY7qeMKQgiJZ4KIBGoSihQJ0mlFCL5KFstCCOEIIom1SXBKTAmzSbxIFYn/yYbKFEkZyupKQwp/6ErpJAtZiAZqisjcSZLqZEVF53ipJipw5/WplssLycBKFEic6QQotwlXyPnFPqopSBsJailtJgtJWmkhqQKHyuZIqDDJGUo3yieJ0cVSSiHKSMo+aKfrDSseg3fo5clZCrOITgqUaEgsGIjExwhJKmhGKgIrMCl06aPKWEhHR/IkQEoWCQwMe6dXy9MFeAmjS57JJemDidMrP0rNisOLGGtmybpmkef5y07Irgj8Jxrpw==",
+     "lab": [
+      42.24,
+      -0.3,
+      3.0
+     ],
+     "luma": 0.3967406153678894
+    },
+    "edge_out": {
+     "embedding": "Eyg0oEMq3qxdqhyPl6xEJj2fBixWIk0qFCq0JaSqQiJ4q26nXKUzDxspXyO3mSyqmKVspyEj5CJ8mWMZSq0rKkakbih3Kb4jHqc1piWg7SnMpCuil6OVH4wl+5I7J+YlKyfepkAhDyu1JQgeFLCmp+SgdKQsKIKg/q3YrCoYKKU/ooigM6nbqiWl+yFxqqohlBuDqcqm0Ce5HjGqmKgLnMkoaKgsn2qooyUok4WkjCnDnsCmXItNngUf76eVK7AntyHYKm+tdKGEJVUhcZ2Wo50keRZbK+QrHqizHT+vXxx1pUUhNKTsJNkjyqThoUCrQ6sXrMQspaljIQssxiiUpxskDiY7IdGioafqngcZUiUKINGo3KhTLFEmy6ZLKH+kBi0SHMCoQaxILOkjKqc5pzc0A6ewot2iBKTQHvYo3JUjqkwowCm4Gr0ip6b2k6MoYROupasjJKgzIZ6hTacfMD+pMCnlMB8fiCjiqt2m8qEBKogiUi+CpeCqgKUDIeEpjioPI40mOaVamOWqiqnVJEmsniiBoz+p1abXKKCfrZsVKAkhmarVJJKtkShzK4QlryYlpWusBKlWoAkcCKlbpHQuoCknJkUVpaFaqKotyJmKrrspdCnGIJCghaLhqFCkrCtoKKstzZF9FwGsI57opbAoD5pon0YnZ6hxquShOyL6qPUko66/FYEqMqLLIGKWU6OSKLwlaKRUKIupRijdpjEo4iKlogoir6lqqVeb+SFupd8oiCj3KsKoMx1sKhMVzaioFTwodiczGpMjZKjrHgalxiT0Ibsj9S6hIbMpuKlqr+qlnKc1tAIbz6B2KVwOhCQDquMnvqqxqLmpAyVWBOcnkSIAKMot6DDIH5utUCF7qfSmRqTPn/ur8SunowetOZ4spbiooSm/qemfLSMeLKErsazbn0UsSjEQK76sNySuoLymZ6hBKF6caCTBockhoKUmJBSnKBwmqjCpNShJmyijKivAIE0poZ9bITSgFSfmGb8q6Shop76ihhrNIDkhZyFBLE6p1CTcGKibIydxKLujOh/CrlYOryHcIcWXCxxIqTWnMycLKn2pHympJMclnZxgIuAoKSwMo3MkbiB+JQ0mDKi9JZEm7igZKLEmvhGfJmkr2iXIJOCmSB4DI9MqL6GNp9UhZKecpAApbiYamjMskCPpIZKhkqWqpziksCgQnZOlISv7J9UZiySLJa8goChnI8gplSUELS8UDSVuKFYn0aoGrdCsNKTQJ8UprywhJzEl4JjdsGkksRTEJmqlpyMfng6lZqi/KoAhvqR0nyqh3SgPMx+oXC6FoKSemCx+oXgiXyeKpE8kiCZ5KMivqRxHJEqVWixSq8AmLhzoIg==",
+     "lab": [
+      38.06,
+      -0.14,
+      4.12
+     ],
+     "luma": 0.35342079401016235
+    },
+    "embedding": "ByZ9rP8px6z6p1cTuqvpIHukcyzYFJkqQiUGIwGpMSAdrMsemKF7Jhom5SbCpi2ouJrWqIQgDii1HN6lLqiLKBulWSirKvQdqqnDnyugHijhoFGnTyRFJwaWGaZNnnUkbCgPo3abfywtI+egvq+BoxSWpKCNJhQjj68wrIigMKahopOgnafoqXKmM6D6qrQn1Rr1qRuZMS1lJm+mUageJHspUKOpp5+pmh2XmMUddSpcI4EeTpPoIg+WRqGCLJQkYiVKKVWrD6h6JfIkupd+n1goDplJK2csFZr4AkmtLqO4qU2kp5RFIZ8lqKBgGJ2syqnqqj0qgaOupPcpviX/mz2gzyr4HQyjNahvIyMZTCpUJUykqqiUKx0krKeMJ4aghizCIu+oJK6HLL0mbKERJRU1pKfRmEOjfRnamJcoqiG8pXMoaSgjJNEaLqUpKN+g+qLFpyunnh1sJCohDqxTMNCrOSt2MbGeTp+iqMCoIiEPKagbPixWpcGmaZkOJKwjnCV0od4ZdKYcjvKq56iZoQKsgioiKI6pWpmUKSmMqKNtKMomqKZBoWSsQCmnJ7gaGCbqp0usVK6pH2SluakCqm0tiCQ2IE4nlKBfpuYtc6ZRrsIopSX1II8WNCRToJagaynpClsviaF0iYCo4Jn8pw8oZJVxoZ4lUaf6qnCkIiCbpHUltKvGKvomRailKHyhZqEdKkwqDaezGN+q7pYLonMiuCbQo3WlrqajphckS6Scpi8irihMKpCoFZ6GKKscd6g+KDwo9iVgIz8c9aAEHOeoqSkUIPidtTAmpPIlwKlJsA6oY6gWtU2jTJ7QJyOdnyKvpY0haqj9q5WsoBkLKIYiUiCKITwu8DCDps6tBaBoq+upC6h/pnmrRiywH8eqs6nXGRSkhChlpDuk8BQ/KmYpnaxenY8qgy8IKmmoniUIoh+pf6w2JpElgyFDnO0fD6SGJ6mf46BnqWWnVSMYotOlvizyIIclHaE6JU8JkiRoo7wpLClpqCElYiXWpRQh2CQBLWqm3SD3IRwk9SSeKQAJkSh4sAMcjabcIj6WhZWepFmmdygPJxwYnimcJocoLRulJvYomCWuKJyY7iKdJMsmb5y3J7YkTSZrKg0jtaGVo68qsiT5qjqX1yKco7YgR6RvpCyZ56Rmo+4qUynyoZkqhgxWJ4wfW542ojOnpSQKlvyoUSleKMagpR9MJWOkCynwJDMpYCgsLE8hfSZDKJ8n5alnrK2s6qD6oeIkXCjNHQko8qCqsM8ewBxbKAOoL6X0ltym46I3LFGfE6gTpW4D6iOUMdqkMi8aIKegPy3FHJqXAiU0qZoqiSe/KLKtUhi7ISaYDSyEpZwkCaLroA==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     43.44,
+     -2.01,
+     2.92
+    ],
+    "luma": 0.4059,
+    "moment": 0.0034,
+    "motion": 39.277,
+    "noise": 6.13,
+    "quality": 0.4444,
+    "ref_score": null,
+    "samples": 7,
+    "sharpness": 881.5632,
+    "shot_size": "medium",
+    "subject_motion": 3.13,
+    "subject_x": 0.484,
+    "subject_y": 0.5,
+    "version": 2,
+    "warmth": 2.52,
+    "width": 1920
+   },
+   "height": 1080,
+   "id": "wm-fe9f97765d02",
+   "keep": true,
+   "last_used": "2026-12-16T18:36:40+00:00",
+   "licence": "Public domain (Wikimedia Commons)",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Incirlik_LTL_Sports_Day_Soccer_Game_(1008728).webm",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Incirlik_LTL_Sports_Day_Soccer_Game_(1008728).webm",
+   "query": "soccer player",
+   "release_asset": "wm-fe9f97765d02.mp4",
+   "runs": [
+    "49871278003"
+   ],
+   "seconds": 7.01,
+   "source": "wikimedia",
+   "theme": "soccer",
+   "title": "Incirlik LTL Sports Day Soccer Game (1008728).webm",
+   "width": 1920,
+   "window": [
+    0.0,
+    7.01
    ]
   }
  }
