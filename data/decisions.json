@@ -6500,6 +6500,272 @@
    "hook_strategy": "music",
    "scenes": 6,
    "length_s": 15.6
+  },
+  {
+   "issue": 395,
+   "decision": "published",
+   "video_ids": [
+    "pxb-45261",
+    "pxb-133206",
+    "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7",
+    "nara-485327469",
+    "wm-0926eaf378e6",
+    "aTuwKsIljC"
+   ],
+   "run_id": 49550110290,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1221,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 10,
+     "eligible": 1,
+     "reserve_locked": 1,
+     "selected": 5,
+     "with_file": 6
+    },
+    "library_rendered": 5,
+    "on_theme": 10,
+    "on_theme_left_out": {
+     "LkmlJITgDs": "look-alike cut"
+    },
+    "reachable": 24,
+    "rendered": 6,
+    "screen_time": {
+     "aTuwKsIljC": 1.42,
+     "nara-485327469": 4.25,
+     "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7": 2.79,
+     "pxb-133206": 8.17,
+     "pxb-45261": 1.42,
+     "wm-0926eaf378e6": 4.25
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 8
+    }
+   },
+   "motifs": [
+    "baseball",
+    "baseball 1950s",
+    "bleachers",
+    "empty grandstand",
+    "porsche"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "baseball",
+   "opening_clip": "pxb-133206",
+   "pipeline": "cinematic",
+   "critic": 0.783,
+   "coherence": 0.5232,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row"
+    ]
+   },
+   "plan": {
+    "coherence": 0.5232,
+    "critic_total": 0.5007,
+    "critic_weight": 0.0,
+    "director_total": 0.678,
+    "distinct": 0.5455,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.6659,
+    "opening": 0.4713,
+    "quality": 0.4733,
+    "seconds": 22.29,
+    "total": 0.678,
+    "variant": 1.0,
+    "variety": 0.5
+   },
+   "archival": 3,
+   "hook_strategy": "music",
+   "scenes": 11,
+   "length_s": 22.29
+  },
+  {
+   "issue": 396,
+   "decision": "published",
+   "video_ids": [
+    "IHYl11MK6L",
+    "8oepL20YsD",
+    "f1XNhzB4B2",
+    "pxb-346",
+    "ov-08140c23-510d-487f-ae7a-1893c75f6632",
+    "pxb-368",
+    "Ta5ZQ36H3M",
+    "LkmlJITgDs",
+    "zWLVK5D3QQ"
+   ],
+   "run_id": 49550251236,
+   "production": {
+    "accepted": 9,
+    "catalogued": 1221,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 46,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 5
+    },
+    "library_rendered": 2,
+    "on_theme": 10,
+    "on_theme_left_out": {
+     "KWxlobpSpf": "look-alike cut"
+    },
+    "reachable": 23,
+    "rendered": 9,
+    "screen_time": {
+     "8oepL20YsD": 1.67,
+     "IHYl11MK6L": 3.42,
+     "LkmlJITgDs": 1.67,
+     "Ta5ZQ36H3M": 4.29,
+     "f1XNhzB4B2": 3.42,
+     "ov-08140c23-510d-487f-ae7a-1893c75f6632": 3.38,
+     "pxb-346": 1.67,
+     "pxb-368": 5.54,
+     "zWLVK5D3QQ": 1.71
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 10
+    }
+   },
+   "motifs": [
+    "flag",
+    "kelly slater",
+    "land rover",
+    "surf session",
+    "surf wave",
+    "surf wave riding",
+    "surfboard",
+    "surfing"
+   ],
+   "style": "dexter_navy",
+   "variant": null,
+   "theme": "surfing",
+   "opening_clip": "pxb-368",
+   "pipeline": "cinematic",
+   "critic": 0.783,
+   "coherence": 0.5237,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row"
+    ]
+   },
+   "plan": {
+    "coherence": 0.5237,
+    "critic_total": 0.5046,
+    "critic_weight": 0.3,
+    "director_total": 0.5906,
+    "distinct": 0.5625,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.5883,
+    "opening": 0.4393,
+    "quality": 0.5151,
+    "seconds": 26.75,
+    "total": 0.5648,
+    "variant": 2.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 16,
+   "length_s": 26.75
+  },
+  {
+   "issue": 397,
+   "decision": "published",
+   "video_ids": [
+    "pxb-20110",
+    "pxb-254196",
+    "o3u0RaUBXk",
+    "pxb-8257",
+    "pxb-271375",
+    "pxb-8291",
+    "HruP2FwK9p"
+   ],
+   "run_id": 49619794737,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1221,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 9,
+     "eligible": 9,
+     "reserve_locked": 0,
+     "selected": 9,
+     "with_file": 2
+    },
+    "library_rendered": 3,
+    "on_theme": 26,
+    "on_theme_left_out": {
+     "i4qWv380NE": "look-alike cut",
+     "pxb-8294": "scene check"
+    },
+    "reachable": 20,
+    "rendered": 7,
+    "screen_time": {
+     "HruP2FwK9p": 0.88,
+     "o3u0RaUBXk": 3.38,
+     "pxb-20110": 3.29,
+     "pxb-254196": 6.58,
+     "pxb-271375": 5.08,
+     "pxb-8257": 4.17,
+     "pxb-8291": 3.38
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "athlete battle ropes",
+    "gym at night empty",
+    "land rover",
+    "mma training",
+    "runner",
+    "running stadium",
+    "running track"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "running",
+   "opening_clip": "pxb-254196",
+   "pipeline": "cinematic",
+   "critic": 0.75,
+   "coherence": 0.4405,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "coherence": 0.4405,
+    "critic_total": 0.4576,
+    "critic_weight": 0.3,
+    "director_total": 0.6399,
+    "distinct": 0.3889,
+    "fresh": 1.0,
+    "moment": 0.5483,
+    "narrative_total": 0.5343,
+    "opening": 0.3617,
+    "quality": 0.4192,
+    "seconds": 26.75,
+    "total": 0.5852,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 18,
+   "length_s": 26.75
   }
  ]
 }
