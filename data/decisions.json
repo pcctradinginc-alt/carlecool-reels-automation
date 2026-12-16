@@ -6766,6 +6766,170 @@
    "hook_strategy": "music",
    "scenes": 18,
    "length_s": 26.75
+  },
+  {
+   "issue": 405,
+   "decision": "published",
+   "video_ids": [
+    "pxb-204023",
+    "pxb-34608",
+    "pxb-204326",
+    "pxb-160217",
+    "l8uexpcEtt"
+   ],
+   "run_id": 49750550657,
+   "production": {
+    "accepted": 8,
+    "catalogued": 1243,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 54,
+     "eligible": 1,
+     "reserve_locked": 1,
+     "selected": 2,
+     "with_file": 17
+    },
+    "library_rendered": 1,
+    "on_theme": 18,
+    "on_theme_left_out": {
+     "GMoBfhDDtI": "look-alike cut",
+     "pxb-2818": "scene check"
+    },
+    "reachable": 34,
+    "rendered": 5,
+    "screen_time": {
+     "l8uexpcEtt": 3.21,
+     "pxb-160217": 1.54,
+     "pxb-204023": 3.17,
+     "pxb-204326": 3.17,
+     "pxb-34608": 4.71
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 16
+    }
+   },
+   "motifs": [
+    "american flag",
+    "land rover",
+    "lava",
+    "mountain fog",
+    "skyline night"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "mountains_volcano",
+   "opening_clip": "pxb-204326",
+   "pipeline": "cinematic",
+   "critic": 0.735,
+   "coherence": 0.4014,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5849,
+    "coherence": 0.4014,
+    "critic_total": 0.4423,
+    "critic_weight": 0.3,
+    "director_total": 0.646,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.0,
+    "narrative_total": 0.6164,
+    "opening": 0.9069,
+    "quality": 0.4988,
+    "seconds": 15.79,
+    "total": 0.6493,
+    "variant": 0.0,
+    "variety": 0.24
+   },
+   "archival": 1,
+   "hook_strategy": "emotion",
+   "scenes": 6,
+   "length_s": 15.79
+  },
+  {
+   "issue": 407,
+   "decision": "discarded",
+   "video_ids": [
+    "GcsQ5LO2W2",
+    "HA8MaFUo2F",
+    "pxb-221814",
+    "VpLFU1gBdL"
+   ],
+   "run_id": 49758853274,
+   "production": {
+    "accepted": 8,
+    "catalogued": 1245,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 54,
+     "eligible": 1,
+     "reserve_locked": 0,
+     "selected": 1,
+     "with_file": 6
+    },
+    "library_rendered": 0,
+    "on_theme": 17,
+    "on_theme_left_out": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789372": "scene check"
+    },
+    "reachable": 24,
+    "rendered": 4,
+    "screen_time": {
+     "GcsQ5LO2W2": 2.63,
+     "HA8MaFUo2F": 2.75,
+     "VpLFU1gBdL": 1.79,
+     "pxb-221814": 1.83
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 16
+    }
+   },
+   "motifs": [
+    "american flag",
+    "land rover",
+    "london night",
+    "paris street"
+   ],
+   "style": "dexter_navy",
+   "variant": null,
+   "theme": "london_paris",
+   "opening_clip": "HA8MaFUo2F",
+   "pipeline": "cinematic",
+   "critic": 0.714,
+   "coherence": 0.3507,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.4281,
+    "coherence": 0.3507,
+    "critic_total": 0.4471,
+    "critic_weight": 0.3,
+    "director_total": 0.4199,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.0,
+    "narrative_total": 0.4408,
+    "opening": 0.7,
+    "quality": 0.4529,
+    "seconds": 9.0,
+    "total": 0.4825,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "unusual",
+   "scenes": 5,
+   "length_s": 9.0
   }
  ]
 }
