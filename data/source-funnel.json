@@ -3393,6 +3393,96 @@
    "run": "49773130836",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-16T15:45:48+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 2,
+     "content_excluded": 59,
+     "missing_cache": 22,
+     "raw_hits": 4,
+     "searches": 11,
+     "used": 3
+    },
+    "europeana": {
+     "missing_cache": 6,
+     "raw_hits": 2,
+     "searches": 1,
+     "used": 1
+    },
+    "nara": {
+     "missing_cache": 2
+    },
+    "peertube": {
+     "missing_cache": 1
+    },
+    "pixabay": {
+     "cap_reached": 2,
+     "content_excluded": 35,
+     "missing_cache": 58,
+     "raw_hits": 458,
+     "searches": 10,
+     "used": 2
+    },
+    "prelinger": {
+     "content_excluded": 7,
+     "missing_cache": 53,
+     "raw_hits": 35,
+     "scene_failed": 2,
+     "searches": 1
+    },
+    "wikimedia": {
+     "missing_cache": 1,
+     "raw_hits": 16,
+     "scene_failed": 1,
+     "searches": 2
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1250,
+    "downloaded": 20,
+    "library": {
+     "catalogued_director": 10,
+     "eligible": 16,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 6
+    },
+    "library_rendered": 2,
+    "on_theme": 33,
+    "on_theme_left_out": {
+     "pl-ThisIsMy1940_2": "scene check",
+     "pl-golden_gate_city": "scene check",
+     "wm-ad75e06157bf": "scene check"
+    },
+    "reachable": 24,
+    "rendered": 6,
+    "screen_time": {
+     "BpCX1Shg1r": 1.58,
+     "QiVJV8154c": 3.17,
+     "aHgwiHJPug": 3.21,
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_682347": 3.29,
+     "pxb-247675": 3.21,
+     "pxb-284572": 4.67
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "run": "49833170029",
+   "theme": "road_trip",
+   "used_ids": [
+    "QiVJV8154c",
+    "aHgwiHJPug",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_682347",
+    "pxb-284572",
+    "pxb-247675",
+    "BpCX1Shg1r"
+   ]
   }
  ]
 }
