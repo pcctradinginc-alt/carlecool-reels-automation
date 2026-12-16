@@ -66375,7 +66375,7 @@
    },
    "height": 2730,
    "id": "pxb-178531",
-   "last_used": "2026-12-14T21:56:39+00:00",
+   "last_used": "2026-12-16T20:24:13+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-178531/",
@@ -66395,7 +66395,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-15T01:32:09+00:00",
+     "at": "2026-12-16T20:24:10+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.456,
@@ -66415,7 +66415,23 @@
      },
      "version": "2.0.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-16T20:33:18+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      3
+     ],
+     "run": "49895167754",
+     "seconds": 4.0,
+     "slot": "2026-12-16-5",
+     "theme": "friendship",
+     "version": "2.0.0"
+    }
+   ]
   },
   "pxb-236711": {
    "added": "2026-12-12T07:06:25+00:00",
@@ -83789,7 +83805,7 @@
   },
   "AK1lsgFldp": {
    "added": "2026-12-14T21:33:33+00:00",
-   "checked_at": "2026-12-14T21:33:33+00:00",
+   "checked_at": "2026-12-16T20:30:12+00:00",
    "director": "the_blaze",
    "director_fit": {
     "the_blaze": {
@@ -83861,13 +83877,14 @@
    },
    "height": 2160,
    "id": "AK1lsgFldp",
-   "last_used": "2026-12-14T21:37:34+00:00",
+   "last_used": "2026-12-16T20:30:12+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/best-friends-walking-to-class-ak1lsgfldp",
    "query": "best friends",
    "runs": [
-    "49390771021"
+    "49390771021",
+    "49895167754"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -83882,7 +83899,7 @@
   },
   "Pj46mf4ktg": {
    "added": "2026-12-14T21:32:45+00:00",
-   "checked_at": "2026-12-14T21:32:45+00:00",
+   "checked_at": "2026-12-16T20:29:28+00:00",
    "director": "the_blaze",
    "director_fit": {
     "the_blaze": {
@@ -83954,13 +83971,14 @@
    },
    "height": 2160,
    "id": "Pj46mf4ktg",
-   "last_used": "2026-12-14T21:37:29+00:00",
+   "last_used": "2026-12-16T20:29:28+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/friends-embrace-each-other-when-they-meet-pj46mf4ktg",
    "query": "friends embrace",
    "runs": [
-    "49390771021"
+    "49390771021",
+    "49895167754"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -83971,11 +83989,27 @@
    "window": [
     9.52,
     8.0
+   ],
+   "usage": [
+    {
+     "at": "2026-12-16T20:33:18+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1
+     ],
+     "run": "49895167754",
+     "seconds": 2.58,
+     "slot": "2026-12-16-5",
+     "theme": "friendship",
+     "version": "2.0.0"
+    }
    ]
   },
   "d8zYW2mvia": {
    "added": "2026-12-14T21:32:52+00:00",
-   "checked_at": "2026-12-14T21:32:52+00:00",
+   "checked_at": "2026-12-16T20:29:37+00:00",
    "director": "the_blaze",
    "director_fit": {
     "the_blaze": {
@@ -84047,13 +84081,14 @@
    },
    "height": 2160,
    "id": "d8zYW2mvia",
-   "last_used": "2026-12-14T21:37:27+00:00",
+   "last_used": "2026-12-16T20:29:37+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/couple-laughing-together-outdoors-d8zyw2mvia",
    "query": "friends hugging",
    "runs": [
-    "49390771021"
+    "49390771021",
+    "49895167754"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -84164,7 +84199,7 @@
   },
   "k6zJTjCpno": {
    "added": "2026-12-14T21:33:52+00:00",
-   "checked_at": "2026-12-14T21:33:52+00:00",
+   "checked_at": "2026-12-16T20:30:38+00:00",
    "director": "the_blaze",
    "director_fit": {
     "the_blaze": {
@@ -84236,13 +84271,14 @@
    },
    "height": 1920,
    "id": "k6zJTjCpno",
-   "last_used": "2026-12-14T21:37:30+00:00",
+   "last_used": "2026-12-16T20:30:38+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/cozy-moments-friends-laughing-together-indoors",
    "query": "friends laughing",
    "runs": [
-    "49390771021"
+    "49390771021",
+    "49895167754"
    ],
    "seconds": 6.0,
    "source": "coverr",
@@ -84868,7 +84904,7 @@
   },
   "pxb-284892": {
    "added": "2026-12-14T21:33:41+00:00",
-   "checked_at": "2026-12-14T21:43:51+00:00",
+   "checked_at": "2026-12-16T20:30:23+00:00",
    "creator_name": "haithamsardi",
    "creator_url": "https://pixabay.com/videos/id-284892/",
    "director": "the_blaze",
@@ -84942,13 +84978,14 @@
    },
    "height": 2560,
    "id": "pxb-284892",
-   "last_used": "2026-12-14T21:43:51+00:00",
+   "last_used": "2026-12-16T20:30:23+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-284892/",
    "query": "friends sunset",
    "runs": [
-    "49390771021"
+    "49390771021",
+    "49895167754"
    ],
    "seconds": 6.2,
    "source": "pixabay",
@@ -84963,7 +85000,7 @@
   },
   "pxb-284896": {
    "added": "2026-12-14T21:32:58+00:00",
-   "checked_at": "2026-12-14T21:32:58+00:00",
+   "checked_at": "2026-12-16T20:29:47+00:00",
    "creator_name": "haithamsardi",
    "creator_url": "https://pixabay.com/videos/id-284896/",
    "director": "the_blaze",
@@ -85037,13 +85074,14 @@
    },
    "height": 2560,
    "id": "pxb-284896",
-   "last_used": "2026-12-14T21:37:37+00:00",
+   "last_used": "2026-12-16T20:29:47+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-284896/",
    "query": "friends sunset",
    "runs": [
-    "49390771021"
+    "49390771021",
+    "49895167754"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -85054,6 +85092,23 @@
    "window": [
     0.01,
     8.0
+   ],
+   "usage": [
+    {
+     "at": "2026-12-16T20:33:18+00:00",
+     "director": "the_blaze",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      4
+     ],
+     "run": "49895167754",
+     "seconds": 2.62,
+     "slot": "2026-12-16-5",
+     "theme": "friendship",
+     "version": "2.0.0"
+    }
    ]
   },
   "pxb-306053": {
@@ -85185,7 +85240,7 @@
    },
    "height": 2560,
    "id": "pxb-363873",
-   "last_used": "2026-12-14T21:33:17+00:00",
+   "last_used": "2026-12-16T20:24:16+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-363873/",
@@ -85205,7 +85260,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-15T01:32:09+00:00",
+     "at": "2026-12-16T20:24:10+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.328,
@@ -85219,6 +85274,7 @@
      },
      "score": 0.5437,
      "themes": {
+      "friendship": true,
       "road_trip_friends": true
      },
      "version": "2.0.0"
@@ -93816,6 +93872,265 @@
    "window": [
     0.0,
     7.01
+   ]
+  },
+  "N0MZXkwlH3": {
+   "added": "2026-12-16T20:29:16+00:00",
+   "checked_at": "2026-12-16T20:29:16+00:00",
+   "director": "the_blaze",
+   "dna": {
+    "blockiness": 1.006,
+    "camera_direction": -166.7,
+    "camera_motion": 0.518,
+    "contrast": 0.5366,
+    "edge_in": {
+     "embedding": "VyCToBwshq+RGjMTfiGZHtCfqC+LH2kZQiJ2ntmkl587LH8a7qKKnAYmjKEiqpWon6HULLGnIaDIoPsnDSuOK2OjTioVo0adUR19pk8hk6sBqTqqDqyUJ4qmE6jiHTgixKkxJ9cpcSRyqXOcgq6BKLCn/pxUJFer/K6WqWWkNyZinvAh9Q5hJIugR6gArGQovSibHYopbimmJICknKSooE8ng6ogquupJKnZFoEduhsiLzIneaF6EmSojykZps6g/h7DFbarYKmRKSgnFCsrpz0lzCUappSe1iHdpNcjn6L9KD6kVah/LcIhOqVipL+piqVNqWomNiGemK6nHqBQKtOmvygYqCMk0KUdJ6cn4SnKp44hKqCTKwGiUajYITsfqycpGhAlG6ZZJqmgJaHyKYM2nJ6qoJKd0CdzoFInIB0RJA2eciSyqo6rpyqgJMKp+adIqeCkPRyJJGWhCqgbLiwWOadWpPsgoaduHyqnAaFCJuYnj6l8pPCkDheKoUmhO6qfoVSj1aS3ogChXaHcJLOsaSXmIiaQrhlhJ9IftCizo2ekSqLqoUClpyh4KDsgCSeCo4qdgqhXH5Mi0CWSqVOWLqLCoRUlyCg2qf0okagvqX8oBqZ8kNMnBR9AJCiovazksCkkSxhvJigsuqR1ozSlCCfZK6yhbSYArHWecRlnGhCmeKoUKq0mCyK4oJwoV6SrJUmeTJv7ozOpz6RGp8QfJKBYHEsZg5GdoCSjpR6vpyMl1yRILPERcB/3KFQoGCfXHkSpHqWYm2uc5h9IGV6oIKBJo1KcmKtFoBohfCXLrkQgRimDtgqsMJxXpSKsrpm6mlehbixHqUSprRPVKEcrayQ5JnAyXKpYmzasM6k6HysgmKc0o72pvig8o84mWq69GkMo6R7qH68qIiY4JNOhsaeCJMofVC8PIo8lxZJ1p1Ign6vhksgUTRStHNUmwScgKGkkegdHKWensaaCpRWrjinUJicqihZ5KL+qNCUsKSKiICdEFiMk+6SMKY2kVaQaJr2knqv3oWShbpxbm3AjFCqJpYSkO6gyIRInY52fJR+eWZbwGDioPyqpqLMSxKQjKHkrXitirdKe259wn7AmVhRhINcjwqUBLO4uhqewJJsajapLrDQcfqo/KACtiJzBIlesQKRJJOwpXSRAIvcn4Kjxp9Ml6CqCJYSpe53xouilACnUpPaj3CVwJFOqRiUNnwSpnyMRKa+j7JzdJlehq56KIuaqACeQlY6cEqwtHQ8o36WHrSMr0B8VLFmbsaTQJ3WkxSolI9AlLCa9pMOarpwBMa2n/ifBIGihoS9/nPKg2aQHoncmxR9dLF+kV6EXpDShshtaHZikBKeeKQ==",
+     "lab": [
+      56.23,
+      3.4,
+      13.25
+     ],
+     "luma": 0.5343946218490601
+    },
+    "edge_out": {
+     "embedding": "vSMcF/8siK0unJyhoySnJb8i/i0knKMk0aQKo+glw6DSHAem06O3H/UmYaTXqCug6Kd2LPSrxaFPpZYo9SyILXisYywtnvOlvR54qDEpg6GJrKCrxaxVHRWmg6ojIykmU6oMJign2CdqqB+mQKbwnf6oSaCFJ0Cr37EUox4iTSxSmVcWzR1HLRcocKvGqRYqeSgVKRsrey1fKocbHKDWJNYgAaR5rCylmqZfqF2pI6HOLhgYfaJnqXIXtyQcjdunl6HzJNGoQ6eaKQ4mYCxBELokD6CEpxkp2aQCINmlQqIdKFioFqgyK3wkMyPcpMSpGZoLqs4kV6EtqAolo6iGKQiozioOoSQgdaadJb6bVCgdpjspjajtKNYcD6NYIqmlaaaPJZAkZahBKyCpUKR8Kcw1naWKqAKlxSGBpsApUKfGJzGQZZiwpXWl5igLIqao86MEq7mfviRjI7iRxKb8MA2mZar/sMOipKThqGipgKgDJnYjsKk9pRml/hwNqJanbaliphaBCCE/qYKgmqXXIQaoRxx/o7ukKShKJv6IbiARJRmomZ6PpDmoICz4KBikGCuvIpGpuakWGYikqSWnrTCnpyBEoT8Qk6QJpW8o7Z4trf8WZKTDHEcmsqFcHcCpKqaTrm0pFh5JJs4qLaFRo6KjYiFMLPClu53GqW6dlKEdFyCpqKiSLCwrQKHbKaygIqXKm82k56XoqkOqravCpmsdrxP3JkAieycLpQYkICmip1uZGSavJy6ZTyLmFKcpUSi3qrSkB6FRID8pfKRvHmCoj6hRJSoixh3up8ekOSUKrO6gYKnRtQWoTQa2qeKscCG/IJmmAi32pzCqJ6GHJ4gpU6s9JaMvu6uLm+KlZ6iTmpInvKDzpq+ozib+JJMscK2NIcmlFSAWht0o1Z7qJKyfdKfJKnYebCXFHJgoShx/qQ6iV6gWIoUXdRzFGCubpiY+EOcm/ahZK3+pyCKwnzOqJye9HiMsPpv2Jt+olCgdKGWhLRqqJGQlrKC8JKyn2417LaSmH6soG60YPSI1mgqpLCt7kuGVAKi/qFUhCZbJKa6jAanjoZelTSXQodgYV6Q3JmIsUyIjrOUjhpt1ptOLtQ9qpOWoYqv/Kq4vlasPmduktx1DrCWeUarrouCvHinjJREd+qAUKM0pXyn0H9uj+Rz/Ji8nZCx4p0AZop3Xog+iCyWbF3Gotxx2KWCpWKHDpOOiFScnK+Ik6aemlUenMyWzpxOskJ8PrG2nXqtVqHMoraWgDK4p9R75LHEjm6lQqUOjKCyPJ1GgZZ2XoxOq3aWyMTqnxqTeJlukmC47JiqcVqoFHomXs59WK8gfDZrdpGUnjKYKpISoTaLqIw==",
+     "lab": [
+      47.06,
+      0.14,
+      12.61
+     ],
+     "luma": 0.44093266129493713
+    },
+    "embedding": "AiUFKa4sd6zQEsSf0CdpJJUapC40opgd25x/HhukoqUJKvOoVqX2pXUilqYXqHqoeqVuLBuqsZV6p3Mmzia3Kn6ofCtqonKPhZ/ap34oY6oNqdmsxauMJKyeaKXwJx4kBqeTIiIq1iU1qrKkNa8iIAqpMRgDJbqqqLGMp7yWsCW+oDEYeh0RLZciEqk5rFcpDijNIg4q8CnzHPCBNqDIod8laqo0qSGgQJ7+H6Sg/Q/bLwAf6Z7FpnqmfB9Oh6ukn6Yvkbql/aTRKi4kASqypQgnpRyipjmpgR2sn6UiUaGDIdGfbKhvKQ4kLRaspDelVZf5pi0nPxN1o2ehVKKIKp6prCgMqO8VkanVKGmdWChPp2MkJqaTKUQZrKRcD8OigygCHEkguqDKKEGnaqJtKA43EaViphqjZieopmQp4p+2IVgjnyUVpa+i+Co7Jv+l4qakqi+f9RvsFxSeb6lPL+qdK6grrIYeS50wIe6nHKBjlgMmPaCtpDmmHpFLofepvqmGpwGkT5ZNpmil6J7HIbCrUCovpVudwx1mJIGfAiWVmDyjNRSBpjSovinTKluRvCkVpoKmv6AqGSed2iKqquacHCLGE2oglZCjp7Ap1p5+rTsm4KipIPco+RNdleKolKtMsHsoo50QJRUslKT3pOOkiCnMKqWkAhw5rGmgwJ1Om6+kBapBKIgpvaSlI8Ej6aUMJHGltZrApEqobyYdp1civhxvIQogcSR4pAukjiWDpjApZiXhKQkhcRpLIv0kxyfLoSKm/KQlnpggQJhwGRap66cuG6Qeq6pSpRadkSCwrq8hl5QNt8+oeCHOoHaovSXKHneh3iwxqT2pj5/7JRIoeKVYKPIwG6pXGhqtSaKsnEcoyqg/p9SmbilKpacqmK3EHPgYkyF+IM8ofiSLJLimtKUNKRwoBCJnHi4kfJHjqSWgwqtaIycejRbemHcipQ7lIoShu5hJKEum65nGoRCr+yraJxYpCyAuJ8qpTSrAKjkNZx76obYjYqNRJBqk4Kc1LVKiZ6kEouySNht4o3SlcCpNFamP1ah5p+Ql3ZoBKSag6Bi0HW6mpSejpD8a4Z8eJSsrJykArMYk6KKEpWogqiAskhOc3qSAKyQtZqmIHaIbh6kLrYuhl6vsFqWtfpkCI9CppKUaJCQokiYdIGsjuaIRnBgl9SmmoOeZ3aWfp3yjlyghICSpIijmJ3Oo2ygYpvqhUynEJ6WgtaTtI7uWuKFno6unVxhWpFymR6wpp8YoCKk0rMsqyaG1LP+gR6T4IJajXSrNJ9klkB4mpuCjzaKdMFWoqR/nKBygfi86JeCYB6d1mNcm8aCuK6emR6BwnVCgECMAl0WmqaWiJw==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     51.31,
+     1.84,
+     12.65
+    ],
+    "luma": 0.4847,
+    "moment": -0.0479,
+    "motion": 20.2662,
+    "noise": 7.086,
+    "quality": 0.4404,
+    "ref_score": null,
+    "samples": 18,
+    "sharpness": 950.3222,
+    "shot_size": "wide",
+    "subject_motion": 3.366,
+    "subject_x": 0.455,
+    "subject_y": 0.477,
+    "version": 2,
+    "warmth": 12.28,
+    "width": 1920
+   },
+   "height": 2160,
+   "id": "N0MZXkwlH3",
+   "last_used": "2026-12-16T20:29:16+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/friends-clink-glasses-together-n0mzxkwlh3",
+   "query": "friends together",
+   "runs": [
+    "49895167754"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-friends-clink-glasses-together-2267/1080p.mp4?download=true",
+   "theme": "friendship",
+   "title": "Friends clink glasses together",
+   "width": 3840,
+   "window": [
+    8.26,
+    8.0
+   ]
+  },
+  "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_658381": {
+   "added": "2026-12-16T20:29:45+00:00",
+   "checked_at": "2026-12-16T20:29:45+00:00",
+   "creator_name": "Netherlands Institute for Sound & Vision",
+   "creator_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_658381?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+   "director": "the_blaze",
+   "dna": {
+    "blockiness": 1.019,
+    "camera_direction": -105.2,
+    "camera_motion": 1.904,
+    "contrast": 0.6833,
+    "edge_in": {
+     "embedding": "GSm6rAUkrCCTpmUoSqUKH24TKSo2ooqZ9ifpKaMdYSTpDU4YDqEbpdIQY54HpFEiJR33o4KojKU9LaGgIBLlJHOmdyUoJlskPiBGKfYkAatDJLSoeSgjKPgm+yKYLOadOChEn6qksS1KpvolqhdvqJAf16PZp1goM6brrIYcNxB+rMELHSFwrqMf8qZMqh+nxCVAKZWeXzDrLl0mMqQDqLQp0ynPJiamQSMwJhAeVirKLT4lI6i7qB8ijCgkpTUqS5kiKiuqeCaPK9GotiAgJIQUOSLOJU8gR6vuI72lcSSNq6KVeaerrE4o+ZgHHecaQ6gMpNcr76qhqk8oKqZXJGghKKGCq3agjKo5JrApcSkmqMuqLCSXKXMmZhr8GCYmCilvpLCqW6U3mj8mdKHSJXc1ChjZIe+eK6dCJlmlL5jrKh4chiUJKswpuanMKK6mGKlxKC0kWxkXorokoZgDKDCiQS17NYckK61/ImqZ3qXmqrsg6yZGHdichCyUKfoqNafHJDsopZ3EoR4keKlioEOwAzB9K5clKCrNKKyVWaGREhoqXizlph4kdyPaJn+oMheFrFyYVartJiQoJqOOoPQrLh5DoCSexptjl5wsYKt5m5ccAJweJOqnxSK4qf2iw5u5rP4nDKALmRMl6qMtLwSqvSgYolCkBChLqoImE62HmX0Y8J8aJEohdxxzKcgcOaGerXMpQqnVLMUeeamfpnEkPyDxp+gowaYiIhQlJapPGZUnBCoWnHOscpNiJZodBKHTGNGoASMrH6kRJ5KnJAMlvqzrIiAqjSyxJoIj9KEfKxyrCy2BtZmkZSlBph+o2qatmmUiWapUFIwiHiPwmtwgIqlTqICogx5eJHKXsB7WHr2hOSUqH9icyJ8kn1GoSKlyoZ2pchzFqAQkJCSmodIsQqquHKCepaZyKLCgkZ7PK04p1h+5pm+ZsSxNpoemTZ6RJM6rIJwtooqmlydCpYqmHiyVqAicXadDK6gmWqilKNgXXiELnUMpYypQpSGmEqbiKNmkhCgAjQelXaV5oHkpqSdDqJcbBKwzKuKm7CEFKLQltCKYq4+krScloScjKqB8JV0pnySvK+yhACk7JFAlOal/KH4iliDnqI8s/qjKIMYcSaJBrO4mcBhhqlIoWKUMnY+qpalPIEUoEyKIos0qLyjUqZ0jSqnmJUWo2SobpCibUSo5qKUinSILKaWdmCmDJMonmyhqIKWcbRS6B8QixxyMppiMyR1ZKlgrZqjBEraXA6qOrUskXZmJLD+bJCvfHdemqyiKnIurlCBsrEKmpqkgIAqpbizDpcqj0S59Is2mdCgkpMIo5Cs9IcqmGagpJL6efKdYJGEdShzyJQ==",
+     "lab": [
+      36.45,
+      -2.21,
+      1.73
+     ],
+     "luma": 0.3502879738807678
+    },
+    "edge_out": {
+     "embedding": "3SjsrFwoVCnUI0EsPR0jHKwm4ipLpkcoVyucKIqdmKaNrXIWh532qxol8aQbpH2ggSVdpXSoeylanHcsLBnJKHWoIiyfJRsmR6TpKscnbaesoz6oOKlpkM0mtyTELOql+CTVns6p0ygppQwlzTAcHIopgJXOH/AmCKwirJUbiKXWrHEesZ9WpE4lX62Kqf6efSFYLLyoai9NMHgp15tCIpsrayXBpcYR8Z68JLeghh5sMHuTRxqZqOiXq6eIqAUoyaZHmAqaZym0JM8e4aPVqJYYu6chmbIkBa6GmHenBp6jrKyoGZhQqWQkTiEZHdkIgqFVo88o56o9rYAlmqTtHQIf5h8VqAql0afpA2skgSK8HfSpuSasIX0jSKJ9G8ocGRxdJLGlHCtxIN0ksiN7HHQ0A6MWGgQgUiF9KAekiyURKHcrWCy8J8MqqSJ5FDiq2qgNomWoGB7yorihSRRXq08pZyhkNGwpbaq/qhughCIdqu6kFR2dJZioLCZ7KHwoXqxbnyskMaa2p1UqEKtRIzKvwDApJYgq6yBFHlooralXqEErLSrPqnCbqyo6KZgcaCAxpROksqiJKTEjLaJaFwcl/Y9kpR8ljyVKqDMv56qJqpIgQZfjlQykzCcNqFmcR6k9IGIlcKh1BuUpqiI2Lr8qGCxKpTmoTCSIqQYoq6zRqYwcnqwLJuMnOCG9JNilmyjwqt8cMKfDLEqk1bBNp1UVkShlm8aY3gfeKD8lRp5nK4KkFSfXIFequ6V0Fn4eyqRwq6GjW56GJcYmaiKxndqk7aoGKfwqEiyMKymhlB39pdKmMSJ+tAgk1CWepmGiw6eHIBWmeaSNqM0lBhiCKFUl16myrMwjuKSIC/KadyBEpSmsUCiOo/WivyQQIeegHSZqpZGr0CXCqO+g4SWMmX0s1pvYJTCqTrCUIiChPySWJb4pERchoNqg2yxAIs2lzKjOHQGkAK2Zo7yewBzlDUWq9yzdogOrMqt0JyYnNqigKuAnFaeLIS0m4S3zqDqpraB6LfEkDCo6pl0jnahAGM0njCu9orofnauIKmKqHiDhIpcl7qZprB6lpid6KlsQJ6eCob8pRCwYqi0cCCZwDPyp5atYJVsnyyRpqjAsDquMKvigCh/Urg6nzyLLqmSsB6weC32m3qSbJDuZpSjzppIoX6EiHW4kY6ToGK6jzylIIgWexZ5zpYegkx6vKOgsrilTIuUoqCgXobKdn6hjKP8Z0yk7ozYZYyNNK/snZKcPKAEpFZqVJTQkuiB8KG+prBnMql+gYSthlAGh/aiurPChz6vqL3WrIhceppmk1CwaJf2mHhlQocokByemJIKqc6hMJsWdexxQCxOm/yVPIA==",
+     "lab": [
+      29.55,
+      -2.31,
+      1.81
+     ],
+     "luma": 0.2841835916042328
+    },
+    "embedding": "YST3q3wo6iRDnTwor6DzHIIkayy4o5wkPiqMKcwYu5qvJB0hs5wgqAaZp6IioXYTvx4rodakAxxfJ6soPaYJKCepFSbrH70UQ6JfKCEiK6abmz6nAqhiKLQkFCIpK+CgnSbIniycVCtDp/gjJyl1nDYmNaqaov4fxanIrNci96S+qKQeSR3LrHYkwakOrB+nxSXyKgOiXzA2MMUp4plinSMpxSgHlHihbiLLJHQUfCdIMDKd3KRpnkSipQwTpognCqSPKb+poiRkK3GonZlepRAfVqH6IJGVqaykHe2jMiQxqpYgaKSOrF8mNKAXGwofZKWGpHMrEKY/rGUlg5iNIzkUORwAqwWifKkMI7AoriL8oRqpaCP6IpohgqNRIDwlRCjZokOp6xUnHrkhVqAJkXs28yJQIcwe4SKKJLKb7SEmJcMoPSovKEIoLijiJq2rs6krJQkUSyQdpq6dZqe9IwydYC34NNgciqm5oWieshr0qb2iWifJFv6lnit0KIgteKZ0nEcfKaUZoGUllKlGGXiwLjEsJBcoJCgcJXAc6qQio+cq+iiAqCqcWCdxJgukhx3CpUUkh6cRJ+8cGyABlDQq+5vLpzEnb5EupBUtfaqtp4Ml0aPtmpqoSiFHqfgdJ6IIrmEk2KB7lSYlpBEJLkukJCw/p1mjgyQOrGsl36mLH3UmMK1vJuQjQBz4H9SekRsIrEYpH6i2LACYeKxipjcmzyHLpF0gV6RPJNodl6i6KIAlzyl3JG+rf6UWJ82fsKSioN+lVBjhJ5UX6ZdcnvadM6mWHh8oUSoLKN6e55J6HU6pQyyEttqkvSc9pFip1qZqIHejP6l9pWwgGhiyGagmNafzqMmfvqCNHtGkDyKzo/qn1iGrG+WkkiSvHA2je6Cio0OoXCVPqO+dPCiiHmgt36k1HcWhLaUbJgGh3xqmIZEpN6Rmor6oQC2Zpc2gGaUaILmo5aYLovyknxg6m3Ko3SktoS8eEKq2I7QjfabWKMWQNaK0HYEljy16puCnM6YLKyucLyUCoVqeMqS3F98m0Cr2qLYc5KsHKkOn1CV2Ih4nmKX9qV2gByjpKa8amKE3IiYq+Sk7J5+juB+Zn08iGqnPKKkmPZ5spdQoA6gNJ5iZmKZIrbSBpx+2qmAnHqm7odymUKgnJ2AmMyXJoO0m4SPGpjwTsR2KJEaeDykzoHagvSQBpFYh+4xsKIsogyxzHaMjCCXLHZiYGaK1HhMgWiayp1ig0B7vKjwpIKPOIvIljKYYrF8llqERKzmn5SdKpmuQTypMF1KpQqQmrLWiFKn2KvmmvCutowyeLC9FI/iiNyiPpcUpDChsJPysVanalCGjIBmAKHMhdCW4Ig==",
+    "hdr": false,
+    "height": 576,
+    "lab": [
+     30.82,
+     -2.23,
+     1.75
+    ],
+    "luma": 0.2963,
+    "moment": 0.0473,
+    "motion": 49.0803,
+    "noise": 11.544,
+    "quality": 0.4342,
+    "ref_score": null,
+    "samples": 9,
+    "sharpness": 2754.5327,
+    "shot_size": "medium",
+    "subject_motion": 3.833,
+    "subject_x": 0.462,
+    "subject_y": 0.578,
+    "version": 2,
+    "warmth": 1.3,
+    "width": 720
+   },
+   "height": 0,
+   "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_658381",
+   "keep": true,
+   "last_used": "2026-12-16T20:29:45+00:00",
+   "licence": "Public Domain Mark (Europeana)",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_658381?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+   "query": "friends",
+   "release_asset": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_658381.mp4",
+   "runs": [
+    "49895167754"
+   ],
+   "seconds": 8.0,
+   "source": "europeana",
+   "theme": "friendship",
+   "title": "Command transfer Commando overdracht Weeknummer 31-07",
+   "width": 0,
+   "window": [
+    1.0,
+    8.0
+   ]
+  },
+  "tHO30foset": {
+   "added": "2026-12-16T20:30:40+00:00",
+   "checked_at": "2026-12-16T20:30:40+00:00",
+   "director": "the_blaze",
+   "director_fit": {
+    "the_blaze": {
+     "at": "2026-12-16T20:33:18+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.36,
+      "composition": 0.787,
+      "emotion": 0.243,
+      "light_color": 0.738,
+      "motion": 0.33,
+      "narrative": 0.0,
+      "originality": 0.5,
+      "technical": 0.643
+     },
+     "rejected": {
+      "friendship": "not friendship (neither title nor search names friends)"
+     },
+     "score": 0.3553,
+     "themes": {
+      "friendship": false
+     },
+     "version": "2.0.0"
+    }
+   },
+   "dna": {
+    "blockiness": 1.005,
+    "camera_direction": 11.8,
+    "camera_motion": 1.061,
+    "contrast": 0.5873,
+    "edge_in": {
+     "embedding": "/x67nJooIKpjG02oJKPensMpXCRMrZyerCjurA8pvymuqvUhUBr2KgGkm6kyIbKoDquXpjutFihZob+c3CKOKpCo0i2lJgEjkarQJMMllh0qqAWqhaQdKGQji6C0Lkwoeye6p2coW6FIqfSnR5ZlK1GeIiLtImwgULIvqH2khB5xob0lBKkwMU8r7SP/qEkt4SWuGywonTBJJuMrhJ1UqMEp1COsJpmiUKTgJYmfriXhLKOr6KgOpB4oMibOKU8ahqlOJpql+ah4KtElySJgJQ8NnaUPmounhaOMJHetipLzlBOkdCAEJEOnAyDvq0KsAiiHoFag+CNdpaEmgh/gIkCTViRspkmlK6YoJMIcNi8MIOypW6VAF6aqRCMom0akkSeErDogKa8EJR4sdCGBJxc0KKxYrNioWp5hqS2cKCBeDaKoyqYypvYtaaAfmIskFyM+pYyjoikcJMSfx6RHKUkl/B1aKn2qjKp6miukBBidpLMkPKjuJl4cM5oGobyhmCUZGSulGaWzIvoO3aQQKUGtCiy3JHofFiYMEKMgqiPzEZqqmSugGfyrNiTqJmuaUCUYppei2aYqKHCl/KjapKarhh6oJyKcw6tpI98ZLiIgrhqomab/IlMjjSJmJZWkYSvUnkYvMQyUKFgopB//pVSkSSiKpKwmZCr+qJatpaSEoQ4grKoKKIugc63iKa2mK6mYJeWmTJz1ntirySALq7kmUyo3J3iiyiclqpWp4By5pNap3xx7nJOpsKvFIBepS5NnJIspmqkYJhyh3B9qI6+flaFMJ6gpcKkCpL6dOqSLrS2nWKwdtAykl6BSJ3qnNSnNqAKlAyEvrTolgaQ9JAkoVRZjjkMsAbB/qrCpSR3qo6sarSM/qWemDym7Jb0tWq9HqU4kgis8IzanqKRFI3grQacFLQYkMK+XKBAJhqkqoVOn3aOOmpgbwywXHM4ofyAHKLGsnqqKKmEhWivAn/6mECYno1QegSD5mGQp+yyVLNAdNxsIqbkqgCqxqYMl+atvLZerdiDgIBobOqg5qA2lYSn/rO+lyRqnGn2hs6WwJxwnyiYGnCsij6WSI74mPqYIKZEs4aV/rjGsgKJkJB6lmh03JCajCKdxIvIukiRqpDqiwSUrricoHyCAH8GuX6M9I/wlAa27JEYobyrdGySnnxW3Ibmmkp87pcycvZ6ZKR4T4CuxLJ2ovqimKLKsmSq/mx+elS34mHmfoCMgGy+jniXtoJwgEaW6ojmkQaUArhIoCiQPrCGmUSV7pRShpibMJuOkrCx9K1io2qhyqO6pSp1BMjKpr6RcIiMmvS3kJjEnoadEIkon5aYfLW0j7qJXp++mV6zAK2OoFqDApg==",
+     "lab": [
+      54.23,
+      4.67,
+      16.44
+     ],
+     "luma": 0.5176941156387329
+    },
+    "edge_out": {
+     "embedding": "bphVKr8qIaiql6SoIKXBnOMqfSbBraoYQCQPqtQfiilUrMCUMpgSKxalAKV5IHOnm6rOpLKulyk2IfmV9RlMLeCmqy4kJJAccaixIV8SLpecp7irv6GNKKshVxxkLgYsCiA+qfmbiKHMqn0b+pgBKIWk5aDEn1igSbI4qPilSSfqqVYimaaoL+0pYiMqqAorwyjKoGwoWjEdKAUst6a2pGgsICTYJ32cA6IyI0GWkCrOLOKqZKY/JWEnHya/KmKb1KMSHb+k96WkJ6IekyOFJb0m3aNioW2p5aajIKqtuCR6EduXL5EwH1mkyiF7qKatIilRpFeTBh7eqFMqHCZNJDuguSjLpy6pThiKmkqjEi6WnOmoQB5EJ06lnipqJYGhXgr+prwaL7AfKDQmgicZKxI0yKsurkKp+qPRqXEkqR+AJ3ikXKgWpcstQiSaJXsoQRkQpa6hOSlCH8uiEKdALlgkVqIwJpqoQKy9Hi+jhqiPqe8igqofHs6jcCgQphuhDCKipkkRrKQRGUCgkaUIKOCt8yrXJl4lVSbCHdSc7BlyJqysNirGIHumZiUdnPWfNSo5nUuZk6gPI5+mgaRQobCiwaCTKIUmIqnLHg2jRaBzrhynsqa9Hg8pHychJFGkpSmUmogsSKhyJJgg5hrvodKkmSjPo8mc0ikpqAOtrIO1oroozqlQKQqiBathLFqn5qhVKGaoR5vGopiq5CmGp84k7ikLJZajPiccqo+qOCPCppeqeCKgoFao6aoYmc+pOyN2o48k0KnyKIIlgp+RICem1yfiKjgqc6zTpriaHKYhrOmrUawbtN8iw598JB+ohylZqSimViDwrB2lA6RBJcgoEydlIBUrjK/6qHWmISYmqjoYX5iNpPeoJiMOINkuKLBtqWAnUysgJB2oU6obKxwqLqsmKh4qnK8fJ0UpQ6kwoPUWBZ9xlR+hwix+FawoHyf1Knuno6owKFmg+yhnncim+yj2oTohkSU1JUQl5io8LDCcrCSeqNgrfyiqrMIk86qcLL2qiSdFmWelCyCOp5ultykTr/GZEiU2pGyfw6CaJfwkCic3ok4kYZ4xJxQc/aKaGgQqqKEyrZioexZ0HRak0pyuJ5CUgqWiKj8uF54dpd+asiFPr8MiBBtlHgau+6O8oK0slK0TKeAocybuEj6lMRnUJpEJqCQVqMmgPJxFoPQcSyueKWGoZKQXLBitbiBLoYIWaCyOIzwjRyVdokqdaCfyqVsjXacrqtSqvaiOrsIjrB10rJigdSEwEbwh2R48oCCmPC1PLDGUYKO6pm6n5KSdMS2pt6niIUwo+i37KMAorqpfoPKXHqkbLRoiTRkDqOygDqfBKXqofaT2qg==",
+     "lab": [
+      54.43,
+      4.14,
+      16.34
+     ],
+     "luma": 0.51963871717453
+    },
+    "embedding": "F5/IJW0pCKqFG+OoVqGgpdcoqifBraEgUSixq0co4Sp4qmkhhh2/KtUdOaimDt+mRapxqcmtxCTPozYcyiNAKuOlRC08J1EgC6tdJCQjwgd5qaCqlabPI4gmThtZLh8qViYPqoonDaQuqt2kw6IlK1ci6hREJgUgXLJPp8+mTQMun3MkdKihMB8qYZ+JqfosNCdzIkcmlTAxHdMrsqSbqFgrgSUzJoGjEKYcJVCeXiYfLT+s/qc0oOkkJyWJKpKXbqipJBOlKqgwKvohYSDAJ+WTkqQTp4amO6N9HtqtLxItodWhqAQKI5ahPh8tqY+tnCcopdkhAiEgou8nbyV3IpCGRCVDouykPKYTJWwbyS+AlXGpraU1FJupNCTujRKnbyllq1seF66yIrwq0SK3Iz40K6tsrWioEqSPqCwUHBzHHUmnnKbeogQuXiMPkOsl3iXepGCkWig+FQajl6LlLC4oLZ60Ktip2qmNkzSo3KFBpRMkZaoIJsiWCh75omqmWyQMoDue2aQoITAdGKGNKcWsYCywIwIZuyVfFXYgcCY5H2+rrSnzIQuqhiaEJ5sfACgeoc2ZgKhMKdWh7ahfpR2pKws8Jwol76oxJLWRaxQ6roOmx6bLIecisyNFJ7+jcCurpAsvVJxBKPMlmRyJpE6ktiiwop8l4SqIqXStyJ/NplWe2anGKKQZjqzuKa2oGafPJZOkl5HAopuruClhq/ojjihJKN+kwChEqreqBAlkoheo9iFso4CpCasbnm+oWh0Emh4oeao4JjWWQaARIZimJaACKlcrbqWaoYKibqWTrOmnLKtDtE+gs6JQKCKoTSrEqM+cKyEcrWokIaXnIXQoRZotoG8txa/Pq4WnByL9pVkYfh9kp3eklCisIHEtALCOqM8khSo9IhSpuqaXKPgpHKg6LMqdma3NJtAX3amOpJeo+5qbHGWgIyyLHxko4yOFKNisjaoyKwWQxynDpGOnyCi7oGWcLCUeFgcoBi3+LGoa0yQBqaErWCr1qgsnsqvKLaipRSR1JQSiS6Q2pZal/CgxrqqjRCZiHaCkl6VkKbMlrybunhwghqUhI4ofKqQOKLIrdKf1ramrB6REJOmlHxYWJtagXac/KCkvfSBxpFKjwCZHrgIjWRpXEJivBqMvmcMmDa0JJ34piiopIA6oAaFdIWWoP6DFp5CmyBvuKf6bcSwULKWowKdlKQOqvClQomugRy2qIFIfmiNLI3+ftiY4qEwkuKeql0eovqryrT4oGCa0rAyl/iUephGkriRdHuykzS1CKvKng6b8qNioE6HSMWuoC6EXIogn7i6XJz4nRKhAGPMkI6kSLhOhrKMtpgSliqu9KQ2p4pl3qA==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     54.43,
+     4.43,
+     16.53
+    ],
+    "luma": 0.5197,
+    "moment": -0.053,
+    "motion": 6.9159,
+    "noise": 4.107,
+    "quality": 0.5573,
+    "ref_score": null,
+    "samples": 15,
+    "sharpness": 361.897,
+    "shot_size": "wide",
+    "subject_motion": 1.738,
+    "subject_x": 0.487,
+    "subject_y": 0.524,
+    "version": 2,
+    "warmth": 15.64,
+    "width": 1920
+   },
+   "height": 0,
+   "id": "tHO30foset",
+   "last_used": "2026-12-16T20:30:40+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/sun-setting-over-a-barley-crop-field-tho30foset",
+   "query": "land rover",
+   "runs": [
+    "49895167754"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-sun-setting-over-a-barley-crop-field-2451/1080p.mp4?download=true",
+   "theme": "friendship",
+   "title": "Sun setting over a barley crop field",
+   "usage": [
+    {
+     "at": "2026-12-16T20:33:18+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "49895167754",
+     "seconds": 1.25,
+     "slot": "2026-12-16-5",
+     "theme": "friendship",
+     "version": "2.0.0"
+    }
+   ],
+   "width": 0,
+   "window": [
+    7.09,
+    8.0
    ]
   }
  }
