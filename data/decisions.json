@@ -6930,6 +6930,343 @@
    "hook_strategy": "unusual",
    "scenes": 5,
    "length_s": 9.0
+  },
+  {
+   "issue": 408,
+   "decision": "discarded",
+   "video_ids": [
+    "QiVJV8154c",
+    "aHgwiHJPug",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_682347",
+    "pxb-284572",
+    "pxb-247675",
+    "BpCX1Shg1r"
+   ],
+   "run_id": 49833170029,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1250,
+    "downloaded": 20,
+    "library": {
+     "catalogued_director": 10,
+     "eligible": 16,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 6
+    },
+    "library_rendered": 2,
+    "on_theme": 33,
+    "on_theme_left_out": {
+     "pl-ThisIsMy1940_2": "scene check",
+     "pl-golden_gate_city": "scene check",
+     "wm-ad75e06157bf": "scene check"
+    },
+    "reachable": 24,
+    "rendered": 6,
+    "screen_time": {
+     "BpCX1Shg1r": 1.58,
+     "QiVJV8154c": 3.17,
+     "aHgwiHJPug": 3.21,
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_682347": 3.29,
+     "pxb-247675": 3.21,
+     "pxb-284572": 4.67
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "american flag",
+    "desert highway",
+    "highway",
+    "neon sign",
+    "road trip",
+    "route 66"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "road_trip",
+   "opening_clip": "QiVJV8154c",
+   "pipeline": "cinematic",
+   "critic": 0.737,
+   "coherence": 0.407,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6758,
+    "coherence": 0.417,
+    "critic_total": 0.5226,
+    "critic_weight": 0.0,
+    "director_total": 0.6758,
+    "distinct": 0.75,
+    "fresh": 1.0,
+    "moment": 0.3513,
+    "narrative_total": 0.6902,
+    "opening": 0.8285,
+    "quality": 0.4552,
+    "seconds": 19.12,
+    "total": 0.7063,
+    "variant": 1.0,
+    "variety": 0.8571
+   },
+   "archival": 7,
+   "hook_strategy": "music",
+   "scenes": 8,
+   "length_s": 19.14
+  },
+  {
+   "issue": 409,
+   "decision": "published",
+   "video_ids": [
+    "pxb-339105",
+    "pxb-174228",
+    "pxb-158633",
+    "pxb-12699",
+    "jcnqRhSiGS"
+   ],
+   "run_id": 49871278003,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1261,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 33,
+     "eligible": 5,
+     "reserve_locked": 2,
+     "selected": 7,
+     "with_file": 15
+    },
+    "library_rendered": 1,
+    "on_theme": 23,
+    "on_theme_left_out": {},
+    "reachable": 32,
+    "rendered": 5,
+    "screen_time": {
+     "jcnqRhSiGS": 1.67,
+     "pxb-12699": 1.67,
+     "pxb-158633": 1.75,
+     "pxb-174228": 2.54,
+     "pxb-339105": 2.5
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 16
+    }
+   },
+   "motifs": [
+    "american flag",
+    "soccer",
+    "soccer ball juggling",
+    "soccer player"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "soccer",
+   "opening_clip": "pxb-339105",
+   "pipeline": "cinematic",
+   "critic": 0.71,
+   "coherence": 0.3389,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.4467,
+    "coherence": 0.3389,
+    "critic_total": 0.4658,
+    "critic_weight": 0.3,
+    "director_total": 0.4385,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.4321,
+    "narrative_total": 0.3965,
+    "opening": 0.8673,
+    "quality": 0.4962,
+    "seconds": 10.13,
+    "total": 0.5308,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 10.14
+  },
+  {
+   "issue": 410,
+   "decision": "published",
+   "video_ids": [
+    "Pj46mf4ktg",
+    "pxb-178531",
+    "pxb-284896",
+    "tHO30foset"
+   ],
+   "run_id": 49895167754,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1262,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 36,
+     "eligible": 0,
+     "reserve_locked": 2,
+     "selected": 2,
+     "with_file": 5
+    },
+    "library_rendered": 1,
+    "on_theme": 18,
+    "on_theme_left_out": {
+     "gE49dsHHap": "look-alike cut"
+    },
+    "reachable": 21,
+    "rendered": 4,
+    "screen_time": {
+     "Pj46mf4ktg": 2.58,
+     "pxb-178531": 4.0,
+     "pxb-284896": 2.63,
+     "tHO30foset": 1.25
+    },
+    "stock": {
+     "candidates": 16,
+     "on_theme": 16
+    }
+   },
+   "motifs": [
+    "friends dancing outdoors",
+    "friends embrace",
+    "friends sunset",
+    "land rover"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "friendship",
+   "opening_clip": "Pj46mf4ktg",
+   "pipeline": "cinematic",
+   "critic": 0.74,
+   "coherence": 0.4141,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6783,
+    "coherence": 0.4141,
+    "critic_total": 0.522,
+    "critic_weight": 0.3,
+    "director_total": 0.7453,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.5585,
+    "narrative_total": 0.618,
+    "opening": 0.9668,
+    "quality": 0.4712,
+    "seconds": 10.46,
+    "total": 0.736,
+    "variant": 1.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "emotion",
+   "scenes": 5,
+   "length_s": 10.44
+  },
+  {
+   "issue": 411,
+   "decision": "published",
+   "video_ids": [
+    "pxb-254154",
+    "pxb-10809",
+    "zj3ptQ4AoX",
+    "lWxIsgzJom",
+    "pxb-29331",
+    "pxb-189733",
+    "pxb-31246"
+   ],
+   "run_id": 49898272682,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1265,
+    "downloaded": 9,
+    "library": {
+     "catalogued_director": 34,
+     "eligible": 4,
+     "reserve_locked": 3,
+     "selected": 7,
+     "with_file": 17
+    },
+    "library_rendered": 5,
+    "on_theme": 21,
+    "on_theme_left_out": {
+     "pxb-189731": "look-alike cut",
+     "pxb-394779": "look-alike cut"
+    },
+    "reachable": 32,
+    "rendered": 7,
+    "screen_time": {
+     "lWxIsgzJom": 2.92,
+     "pxb-10809": 1.58,
+     "pxb-189733": 2.42,
+     "pxb-254154": 1.0,
+     "pxb-29331": 1.33,
+     "pxb-31246": 0.5,
+     "zj3ptQ4AoX": 1.96
+    },
+    "stock": {
+     "candidates": 15,
+     "on_theme": 14
+    }
+   },
+   "motifs": [
+    "morning run",
+    "rowing silhouette",
+    "runner",
+    "running shoes",
+    "soccer juggling",
+    "woman running track"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "running",
+   "opening_clip": "lWxIsgzJom",
+   "pipeline": "cinematic",
+   "critic": 0.75,
+   "coherence": 0.4396,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.4973,
+    "coherence": 0.4396,
+    "critic_total": 0.483,
+    "critic_weight": 0.3,
+    "director_total": 0.5034,
+    "distinct": 0.875,
+    "fresh": 1.0,
+    "moment": 0.3237,
+    "narrative_total": 0.4883,
+    "opening": 0.8034,
+    "quality": 0.4257,
+    "seconds": 11.71,
+    "total": 0.5585,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 11.71
   }
  ]
 }
