@@ -7267,6 +7267,325 @@
    "hook_strategy": "motion",
    "scenes": 8,
    "length_s": 11.71
+  },
+  {
+   "issue": 414,
+   "decision": "published",
+   "video_ids": [
+    "G0yhOLc9CL",
+    "I9ZfrL4rTK",
+    "pxb-33035",
+    "RumYOD3gR2"
+   ],
+   "run_id": 50037819434,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1292,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 71,
+     "eligible": 0,
+     "reserve_locked": 2,
+     "selected": 2,
+     "with_file": 9
+    },
+    "library_rendered": 0,
+    "on_theme": 20,
+    "on_theme_left_out": {
+     "iYPyDjkeQV": "look-alike cut",
+     "pl-chi_000027": "scene check"
+    },
+    "reachable": 27,
+    "rendered": 4,
+    "screen_time": {
+     "G0yhOLc9CL": 1.58,
+     "I9ZfrL4rTK": 2.25,
+     "RumYOD3gR2": 3.21,
+     "pxb-33035": 1.96
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 18
+    }
+   },
+   "motifs": [
+    "palm trees",
+    "range rover",
+    "santa monica"
+   ],
+   "style": "dexter_navy",
+   "variant": null,
+   "theme": "los_angeles",
+   "opening_clip": "I9ZfrL4rTK",
+   "pipeline": "cinematic",
+   "critic": 0.916,
+   "coherence": 0.5404,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.4687,
+    "coherence": 0.5404,
+    "critic_total": 0.5359,
+    "critic_weight": 0.3,
+    "director_total": 0.4398,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.0,
+    "narrative_total": 0.5252,
+    "opening": 0.9518,
+    "quality": 0.509,
+    "seconds": 9.0,
+    "total": 0.5653,
+    "variant": 1.0,
+    "variety": 0.3
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 9.0
+  },
+  {
+   "issue": 415,
+   "decision": "published",
+   "video_ids": [
+    "pxb-43737",
+    "pxb-27197",
+    "iYPyDjkeQV"
+   ],
+   "run_id": 50037830234,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1301,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 58,
+     "eligible": 5,
+     "reserve_locked": 1,
+     "selected": 6,
+     "with_file": 22
+    },
+    "library_rendered": 2,
+    "on_theme": 23,
+    "on_theme_left_out": {
+     "pxb-385934": "look-alike cut"
+    },
+    "reachable": 40,
+    "rendered": 3,
+    "screen_time": {
+     "iYPyDjkeQV": 3.67,
+     "pxb-27197": 3.67,
+     "pxb-43737": 7.37
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "aerial countryside",
+    "american flag",
+    "header goal"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "monuments",
+   "opening_clip": "pxb-43737",
+   "pipeline": "cinematic",
+   "critic": 0.613,
+   "coherence": 0.412,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row",
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5086,
+    "coherence": 0.412,
+    "critic_total": 0.5116,
+    "critic_weight": 0.3,
+    "director_total": 0.5074,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.0,
+    "narrative_total": 0.4052,
+    "opening": 0.6504,
+    "quality": 0.4736,
+    "seconds": 14.71,
+    "total": 0.537,
+    "variant": 1.0,
+    "variety": 1.0
+   },
+   "archival": 3,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 14.7
+  },
+  {
+   "issue": 416,
+   "decision": "discarded",
+   "video_ids": [
+    "pl-cbas_00008",
+    "pxb-237638",
+    "sS432VW1xf",
+    "wV5xiLVt8D"
+   ],
+   "run_id": 50058750575,
+   "production": {
+    "accepted": 11,
+    "catalogued": 1307,
+    "downloaded": 18,
+    "library": {
+     "catalogued_director": 38,
+     "eligible": 7,
+     "reserve_locked": 0,
+     "selected": 5,
+     "with_file": 8
+    },
+    "library_rendered": 1,
+    "on_theme": 23,
+    "on_theme_left_out": {},
+    "reachable": 26,
+    "rendered": 4,
+    "screen_time": {
+     "pl-cbas_00008": 1.67,
+     "pxb-237638": 3.83,
+     "sS432VW1xf": 4.0,
+     "wV5xiLVt8D": 0.71
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 16
+    }
+   },
+   "motifs": [
+    "american flag",
+    "father son",
+    "range rover",
+    "vintage americana"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "family_homecoming",
+   "opening_clip": "pxb-237638",
+   "pipeline": "cinematic",
+   "critic": 0.723,
+   "coherence": 0.3723,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6219,
+    "coherence": 0.3723,
+    "critic_total": 0.5024,
+    "critic_weight": 0.3,
+    "director_total": 0.6731,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.3753,
+    "narrative_total": 0.742,
+    "opening": 0.9416,
+    "quality": 0.4942,
+    "seconds": 10.21,
+    "total": 0.6858,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 7,
+   "hook_strategy": "unusual",
+   "scenes": 5,
+   "length_s": 10.22
+  },
+  {
+   "issue": 417,
+   "decision": "discarded",
+   "video_ids": [
+    "3O4UUlXvy6",
+    "ToCdGm8Wgq",
+    "dvids-429926",
+    "pxb-229566",
+    "dvids-999654",
+    "dvids-468663",
+    "pxb-237644"
+   ],
+   "run_id": 50067158308,
+   "production": {
+    "accepted": 8,
+    "catalogued": 1317,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 51,
+     "eligible": 8,
+     "reserve_locked": 0,
+     "selected": 6,
+     "with_file": 12
+    },
+    "library_rendered": 3,
+    "on_theme": 25,
+    "on_theme_left_out": {},
+    "reachable": 30,
+    "rendered": 7,
+    "screen_time": {
+     "3O4UUlXvy6": 1.42,
+     "ToCdGm8Wgq": 2.83,
+     "dvids-429926": 2.79,
+     "dvids-468663": 3.83,
+     "dvids-999654": 2.12,
+     "pxb-229566": 3.17,
+     "pxb-237644": 0.71
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "coast guard homecoming",
+    "deployment homecoming",
+    "family hug",
+    "father son",
+    "mother daughter"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "family_homecoming",
+   "opening_clip": "pxb-237644",
+   "pipeline": "cinematic",
+   "critic": 0.75,
+   "coherence": 0.4409,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.7482,
+    "coherence": 0.4409,
+    "critic_total": 0.5185,
+    "critic_weight": 0.3,
+    "director_total": 0.8466,
+    "distinct": 0.875,
+    "fresh": 0.8333,
+    "moment": 0.6527,
+    "narrative_total": 0.6479,
+    "opening": 0.9029,
+    "quality": 0.468,
+    "seconds": 16.88,
+    "total": 0.7791,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 8,
+   "hook_strategy": "music",
+   "scenes": 8,
+   "length_s": 16.88
   }
  ]
 }
