@@ -635,7 +635,7 @@
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "2.mov",
       "reference_in_s": 0.15,
-      "reference_duration_s": 5.6,
+      "reference_duration_s": 5.567,
       "reference_sha256": "7371f5bcf3596986e99d868cb49b17b30476958c575fe94d5566be4fd6222749"
     },
     {
@@ -661,7 +661,7 @@
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "2.mov",
       "reference_in_s": 35.15,
-      "reference_duration_s": 5.95,
+      "reference_duration_s": 5.933,
       "reference_sha256": "7371f5bcf3596986e99d868cb49b17b30476958c575fe94d5566be4fd6222749"
     },
     {
@@ -700,20 +700,20 @@
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "2.mov",
       "reference_in_s": 70.5,
-      "reference_duration_s": 8.5,
+      "reference_duration_s": 8.467,
       "reference_sha256": "7371f5bcf3596986e99d868cb49b17b30476958c575fe94d5566be4fd6222749"
     },
     {
       "id": "homecoming-c5aab93c-patio",
       "file": "homecoming/c5aab93c-patio.mp4",
-      "title": "Soldier homecoming: Surprise salute and embrace on the patio",
+      "title": "Soldier homecoming: Hug on the patio",
       "homecoming": true,
       "license_confirmed": true,
       "commercial_social_allowed": true,
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "1.mov",
-      "reference_in_s": 7.3,
-      "reference_duration_s": 9.3,
+      "reference_in_s": 12.1,
+      "reference_duration_s": 4.4,
       "reference_sha256": "c5aab93ce17b6ac302bb862622de4e4e271af34c784d6d3578a51181f815204c"
     },
     {
@@ -752,7 +752,7 @@
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "1.mov",
       "reference_in_s": 71.4,
-      "reference_duration_s": 9,
+      "reference_duration_s": 4.367,
       "reference_sha256": "c5aab93ce17b6ac302bb862622de4e4e271af34c784d6d3578a51181f815204c"
     },
     {
@@ -784,27 +784,27 @@
     {
       "id": "homecoming-c5c0a824-hallway",
       "file": "homecoming/c5c0a824-hallway.mp4",
-      "title": "Soldier homecoming: Athlete runs down a hallway and hugs a soldier",
+      "title": "Soldier homecoming: Close-up of an athlete embracing a soldier",
       "homecoming": true,
       "license_confirmed": true,
       "commercial_social_allowed": true,
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "3.mov",
-      "reference_in_s": 66.3,
-      "reference_duration_s": 5.6,
+      "reference_in_s": 68.6,
+      "reference_duration_s": 3,
       "reference_sha256": "c5c0a8240123e7d000445888362f69195d1b079b4485c6ab0748fa9d7f4d73fb"
     },
     {
       "id": "homecoming-5c7ace15-christmas",
       "file": "homecoming/5c7ace15-christmas.mp4",
-      "title": "Soldier homecoming: Child runs to hug a sailor beside the Christmas tree",
+      "title": "Soldier homecoming: Sailor bends down to hug a child",
       "homecoming": true,
       "license_confirmed": true,
       "commercial_social_allowed": true,
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "5.mov",
-      "reference_in_s": 8.6,
-      "reference_duration_s": 7.1,
+      "reference_in_s": 11.75,
+      "reference_duration_s": 3.767,
       "reference_sha256": "5c7ace15135cb1888b3a25961e236ac5c1b88e2682129d206c9c55a2ecfa6868"
     },
     {
@@ -834,42 +834,29 @@
       "reference_sha256": "5c7ace15135cb1888b3a25961e236ac5c1b88e2682129d206c9c55a2ecfa6868"
     },
     {
-      "id": "homecoming-5c7ace15-outdoor-reunion",
-      "file": "homecoming/5c7ace15-outdoor-reunion.mp4",
-      "title": "Soldier homecoming: Man and soldier share a long embrace outside a white building",
-      "homecoming": true,
-      "license_confirmed": true,
-      "commercial_social_allowed": true,
-      "licence": "User-confirmed permission for edited social-media use and repository storage",
-      "reference_recording": "5.mov",
-      "reference_in_s": 66.1,
-      "reference_duration_s": 7,
-      "reference_sha256": "5c7ace15135cb1888b3a25961e236ac5c1b88e2682129d206c9c55a2ecfa6868"
-    },
-    {
       "id": "homecoming-9a2cb902-surprise",
       "file": "homecoming/9a2cb902-surprise.mp4",
-      "title": "Soldier homecoming: Surprise reunion and embrace in a decorated hallway",
+      "title": "Soldier homecoming: Hug in a decorated hallway",
       "homecoming": true,
       "license_confirmed": true,
       "commercial_social_allowed": true,
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "6.mov",
-      "reference_in_s": 5.2,
-      "reference_duration_s": 7.6,
+      "reference_in_s": 8.65,
+      "reference_duration_s": 4.067,
       "reference_sha256": "9a2cb9028cde884571d7cea82ed9656508328463ee784985788cd7142253a7fd"
     },
     {
       "id": "homecoming-9a2cb902-welcome-sign",
       "file": "homecoming/9a2cb902-welcome-sign.mp4",
-      "title": "Soldier homecoming: Child runs with a welcome sign and is lifted into a soldier’s arms",
+      "title": "Soldier homecoming: Soldier lifts a child into a hug",
       "homecoming": true,
       "license_confirmed": true,
       "commercial_social_allowed": true,
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "6.mov",
-      "reference_in_s": 22,
-      "reference_duration_s": 8.6,
+      "reference_in_s": 26.82,
+      "reference_duration_s": 3.767,
       "reference_sha256": "9a2cb9028cde884571d7cea82ed9656508328463ee784985788cd7142253a7fd"
     },
     {
@@ -925,19 +912,6 @@
       "reference_sha256": "ff0dfe1eb13a28a64996da001530c09377ce98f1c651f75d4ce1bce9637d29ce"
     },
     {
-      "id": "homecoming-ff0dfe1e-two-children",
-      "file": "homecoming/ff0dfe1e-two-children.mp4",
-      "title": "Soldier homecoming: Two children hug a returning soldier at the front door",
-      "homecoming": true,
-      "license_confirmed": true,
-      "commercial_social_allowed": true,
-      "licence": "User-confirmed permission for edited social-media use and repository storage",
-      "reference_recording": "7.mov",
-      "reference_in_s": 57.3,
-      "reference_duration_s": 5.2,
-      "reference_sha256": "ff0dfe1eb13a28a64996da001530c09377ce98f1c651f75d4ce1bce9637d29ce"
-    },
-    {
       "id": "homecoming-ff0dfe1e-school-corridor",
       "file": "homecoming/ff0dfe1e-school-corridor.mp4",
       "title": "Soldier homecoming: Student runs down the school corridor into a soldier’s arms",
@@ -959,21 +933,21 @@
       "commercial_social_allowed": true,
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "7.mov",
-      "reference_in_s": 76.1,
-      "reference_duration_s": 6.6,
+      "reference_in_s": 77.25,
+      "reference_duration_s": 5.367,
       "reference_sha256": "ff0dfe1eb13a28a64996da001530c09377ce98f1c651f75d4ce1bce9637d29ce"
     },
     {
       "id": "homecoming-ff0dfe1e-school-desks",
       "file": "homecoming/ff0dfe1e-school-desks.mp4",
-      "title": "Soldier homecoming: Child races between classroom desks and leaps into a uniformed adult’s arms",
+      "title": "Soldier homecoming: Close-up of an emotional hug in class",
       "homecoming": true,
       "license_confirmed": true,
       "commercial_social_allowed": true,
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "7.mov",
-      "reference_in_s": 89.8,
-      "reference_duration_s": 9.8,
+      "reference_in_s": 92.55,
+      "reference_duration_s": 6.933,
       "reference_sha256": "ff0dfe1eb13a28a64996da001530c09377ce98f1c651f75d4ce1bce9637d29ce"
     },
     {
@@ -986,20 +960,20 @@
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "8.mov",
       "reference_in_s": 14.2,
-      "reference_duration_s": 6.5,
+      "reference_duration_s": 6.467,
       "reference_sha256": "4fd1c64224a13e2088426e10f31ec2e812473acc931b20585d6765066bbc29a0"
     },
     {
       "id": "homecoming-4fd1c642-bouquet",
       "file": "homecoming/4fd1c642-bouquet.mp4",
-      "title": "Soldier homecoming: Soldier surprises a woman with flowers at her office and embraces her",
+      "title": "Soldier homecoming: Office hug with a bouquet",
       "homecoming": true,
       "license_confirmed": true,
       "commercial_social_allowed": true,
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "8.mov",
-      "reference_in_s": 41.9,
-      "reference_duration_s": 10.8,
+      "reference_in_s": 44.35,
+      "reference_duration_s": 8.233,
       "reference_sha256": "4fd1c64224a13e2088426e10f31ec2e812473acc931b20585d6765066bbc29a0"
     },
     {
@@ -1025,7 +999,7 @@
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "10.mov",
       "reference_in_s": 39.95,
-      "reference_duration_s": 4.8,
+      "reference_duration_s": 4.767,
       "reference_sha256": "28708e16c52a62ad0d61e7bd6f6f2e6faad1e142347320ce5b50ca893793ad2c"
     },
     {
@@ -1055,19 +1029,6 @@
       "reference_sha256": "28708e16c52a62ad0d61e7bd6f6f2e6faad1e142347320ce5b50ca893793ad2c"
     },
     {
-      "id": "homecoming-28708e16-white-shirt",
-      "file": "homecoming/28708e16-white-shirt.mp4",
-      "title": "Soldier homecoming: Man in a white shirt welcomes a soldier with open arms",
-      "homecoming": true,
-      "license_confirmed": true,
-      "commercial_social_allowed": true,
-      "licence": "User-confirmed permission for edited social-media use and repository storage",
-      "reference_recording": "10.mov",
-      "reference_in_s": 90.2,
-      "reference_duration_s": 10.4,
-      "reference_sha256": "28708e16c52a62ad0d61e7bd6f6f2e6faad1e142347320ce5b50ca893793ad2c"
-    },
-    {
       "id": "homecoming-cf652b2b-glass-door",
       "file": "homecoming/cf652b2b-glass-door.mp4",
       "title": "Soldier homecoming: Soldier embraces a loved one at the glass front door",
@@ -1077,7 +1038,7 @@
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "11.mov",
       "reference_in_s": 23.5,
-      "reference_duration_s": 10.9,
+      "reference_duration_s": 7.2,
       "reference_sha256": "cf652b2bd7677a89d0b0424b2a7086cf61da7c098d46a1d384fa741db6030c58"
     },
     {
@@ -1090,20 +1051,20 @@
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "11.mov",
       "reference_in_s": 43.3,
-      "reference_duration_s": 10.6,
+      "reference_duration_s": 10.567,
       "reference_sha256": "cf652b2bd7677a89d0b0424b2a7086cf61da7c098d46a1d384fa741db6030c58"
     },
     {
       "id": "homecoming-cf652b2b-class-visit",
       "file": "homecoming/cf652b2b-class-visit.mp4",
-      "title": "Soldier homecoming: Uniformed visitor surprises a student with a hug in class",
+      "title": "Soldier homecoming: Hug in the classroom",
       "homecoming": true,
       "license_confirmed": true,
       "commercial_social_allowed": true,
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "11.mov",
-      "reference_in_s": 60.8,
-      "reference_duration_s": 8.4,
+      "reference_in_s": 63.08,
+      "reference_duration_s": 5.967,
       "reference_sha256": "cf652b2bd7677a89d0b0424b2a7086cf61da7c098d46a1d384fa741db6030c58"
     },
     {
@@ -1116,7 +1077,7 @@
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "11.mov",
       "reference_in_s": 77.75,
-      "reference_duration_s": 6.1,
+      "reference_duration_s": 6,
       "reference_sha256": "cf652b2bd7677a89d0b0424b2a7086cf61da7c098d46a1d384fa741db6030c58"
     },
     {
@@ -1181,8 +1142,47 @@
       "licence": "User-confirmed permission for edited social-media use and repository storage",
       "reference_recording": "12.mov",
       "reference_in_s": 81.85,
-      "reference_duration_s": 10.5,
+      "reference_duration_s": 10.467,
       "reference_sha256": "6ed8a6d813b4a1fb701e4fc89539c338362bef8fe7d9ce8b9d39d91aafe3160a"
+    },
+    {
+      "id": "homecoming-c15dacc9-dartboard",
+      "file": "homecoming/c15dacc9-dartboard.mp4",
+      "title": "Soldier homecoming: Two men hug in a living room",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "Ohne Titel.mov",
+      "reference_in_s": 3.9,
+      "reference_duration_s": 8,
+      "reference_sha256": "c15dacc9688860021c001f1c0d8f608bcd80f91bfd0d169be52e4947996a57b0"
+    },
+    {
+      "id": "homecoming-c15dacc9-lobby",
+      "file": "homecoming/c15dacc9-lobby.mp4",
+      "title": "Soldier homecoming: Soldier hugs a woman in a brightly lit lobby",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "Ohne Titel.mov",
+      "reference_in_s": 30,
+      "reference_duration_s": 5.5,
+      "reference_sha256": "c15dacc9688860021c001f1c0d8f608bcd80f91bfd0d169be52e4947996a57b0"
+    },
+    {
+      "id": "homecoming-c15dacc9-night",
+      "file": "homecoming/c15dacc9-night.mp4",
+      "title": "Soldier homecoming: Outdoor reunion under streetlights at night",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "Ohne Titel.mov",
+      "reference_in_s": 43.65,
+      "reference_duration_s": 8.6,
+      "reference_sha256": "c15dacc9688860021c001f1c0d8f608bcd80f91bfd0d169be52e4947996a57b0"
     }
   ]
 }
