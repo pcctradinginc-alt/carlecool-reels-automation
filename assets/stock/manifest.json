@@ -1066,6 +1066,58 @@
       "reference_in_s": 90.2,
       "reference_duration_s": 10.4,
       "reference_sha256": "28708e16c52a62ad0d61e7bd6f6f2e6faad1e142347320ce5b50ca893793ad2c"
+    },
+    {
+      "id": "homecoming-cf652b2b-glass-door",
+      "file": "homecoming/cf652b2b-glass-door.mp4",
+      "title": "Soldier homecoming: Soldier embraces a loved one at the glass front door",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "11.mov",
+      "reference_in_s": 23.5,
+      "reference_duration_s": 10.9,
+      "reference_sha256": "cf652b2bd7677a89d0b0424b2a7086cf61da7c098d46a1d384fa741db6030c58"
+    },
+    {
+      "id": "homecoming-cf652b2b-gift-box",
+      "file": "homecoming/cf652b2b-gift-box.mp4",
+      "title": "Soldier homecoming: Uniformed service member emerges from a large gift box for a surprise hug",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "11.mov",
+      "reference_in_s": 43.3,
+      "reference_duration_s": 10.6,
+      "reference_sha256": "cf652b2bd7677a89d0b0424b2a7086cf61da7c098d46a1d384fa741db6030c58"
+    },
+    {
+      "id": "homecoming-cf652b2b-class-visit",
+      "file": "homecoming/cf652b2b-class-visit.mp4",
+      "title": "Soldier homecoming: Uniformed visitor surprises a student with a hug in class",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "11.mov",
+      "reference_in_s": 60.8,
+      "reference_duration_s": 8.4,
+      "reference_sha256": "cf652b2bd7677a89d0b0424b2a7086cf61da7c098d46a1d384fa741db6030c58"
+    },
+    {
+      "id": "homecoming-cf652b2b-round-table",
+      "file": "homecoming/cf652b2b-round-table.mp4",
+      "title": "Soldier homecoming: Soldier kneels to hug a child beside a round table",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "11.mov",
+      "reference_in_s": 77.75,
+      "reference_duration_s": 6.1,
+      "reference_sha256": "cf652b2bd7677a89d0b0424b2a7086cf61da7c098d46a1d384fa741db6030c58"
     }
   ]
 }
