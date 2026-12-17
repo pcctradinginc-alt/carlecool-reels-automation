@@ -17733,6 +17733,206 @@
     }
    },
    "zero": 1
+  },
+  "visual_sampling/cosmic_lab|astronaut": {
+   "last": "2026-12-17T11:19:48+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 1,
+     "unique_results": 1
+    },
+    "pixabay": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 1,
+     "total_results": 28,
+     "unique_results": 28
+    }
+   },
+   "zero": 0
+  },
+  "visual_sampling/cosmic_lab|magnetic field": {
+   "last": "2026-12-17T11:19:48+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "visual_sampling/cosmic_lab|microscope": {
+   "last": "2026-12-17T11:19:48+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 26,
+     "unique_results": 26
+    }
+   },
+   "zero": 0
+  },
+  "visual_sampling/cosmic_lab|moon": {
+   "last": "2026-12-17T11:19:48+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 3,
+     "unique_results": 3
+    },
+    "pixabay": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "visual_sampling/cosmic_lab|oscilloscope": {
+   "last": "2026-12-17T11:19:48+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    }
+   },
+   "zero": 1
+  },
+  "visual_sampling/cosmic_lab|pendulum": {
+   "last": "2026-12-17T11:19:48+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 1,
+     "total_results": 16,
+     "unique_results": 16
+    }
+   },
+   "zero": 0
+  },
+  "visual_sampling/cosmic_lab|planet earth rotating": {
+   "last": "2026-12-17T11:19:48+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 98
+    }
+   },
+   "zero": 0
+  },
+  "visual_sampling/cosmic_lab|rocket launch": {
+   "last": "2026-12-17T11:19:48+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "visual_sampling/cosmic_lab|solar eclipse": {
+   "last": "2026-12-17T11:19:48+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
+  },
+  "visual_sampling/cosmic_lab|water ripple": {
+   "last": "2026-12-17T11:19:48+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-17T11:19:48+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 50
+    }
+   },
+   "zero": 0
   }
  }
 }
