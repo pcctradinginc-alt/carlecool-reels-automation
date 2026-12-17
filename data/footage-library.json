@@ -9220,7 +9220,7 @@
   },
   "iYPyDjkeQV": {
    "added": "2026-11-27T20:18:44+00:00",
-   "director": "dexter_navy",
+   "director": "woodkid",
    "dna": {
     "blockiness": 0.958,
     "camera_direction": -49.8,
@@ -9270,7 +9270,7 @@
    },
    "height": 0,
    "id": "iYPyDjkeQV",
-   "last_used": "2026-12-17T11:29:20+00:00",
+   "last_used": "2026-12-17T12:25:37+00:00",
    "page_url": "https://coverr.co/videos/usa-flag",
    "query": "american flag",
    "runs": [
@@ -9281,14 +9281,15 @@
     "49381722613",
     "49390771021",
     "50037815303",
-    "50037819434"
+    "50037819434",
+    "50037830234"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "los_angeles",
+   "theme": "monuments",
    "title": "USA Flag ",
    "width": 0,
-   "checked_at": "2026-12-17T11:29:20+00:00",
+   "checked_at": "2026-12-17T12:25:37+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "source_url": "https://cdn.coverr.co/videos/coverr-usa-flag-4487/1080p.mp4?download=true",
@@ -9317,6 +9318,28 @@
       "cosmic_lab": false
      },
      "version": "3.0.0"
+    },
+    "woodkid": {
+     "at": "2026-12-17T12:27:51+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.278,
+      "composition": 0.201,
+      "emotion": 0.094,
+      "light_color": 0.874,
+      "motion": 0.43,
+      "narrative": 0.0,
+      "originality": 0.1,
+      "technical": 0.505
+     },
+     "rejected": {
+      "monuments": "not monuments (neither title nor search names architecture, sculpture)"
+     },
+     "score": 0.3275,
+     "themes": {
+      "monuments": false
+     },
+     "version": "2.0.0"
     }
    },
    "usage": [
@@ -9333,6 +9356,20 @@
      "slot": "2026-12-17",
      "theme": "cosmic_lab",
      "version": "3.0.0"
+    },
+    {
+     "at": "2026-12-17T12:27:51+00:00",
+     "director": "woodkid",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "50037830234",
+     "seconds": 3.67,
+     "slot": "2026-12-17-3",
+     "theme": "monuments",
+     "version": "2.0.0"
     }
    ]
   },
@@ -32688,6 +32725,24 @@
       "new_york": true
      },
      "version": "2.0.0"
+    },
+    "woodkid": {
+     "at": "2026-12-17T12:22:21+00:00",
+     "coverage": 0.88,
+     "parts": {
+      "authenticity": 0.45,
+      "composition": 0.074,
+      "light_color": 0.839,
+      "motion": 0.368,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.482
+     },
+     "score": 0.4999,
+     "themes": {
+      "monuments": true
+     },
+     "version": "2.0.0"
     }
    }
   },
@@ -40719,6 +40774,24 @@
       "cosmic_lab": true
      },
      "version": "3.0.0"
+    },
+    "woodkid": {
+     "at": "2026-12-17T12:22:21+00:00",
+     "coverage": 0.88,
+     "parts": {
+      "authenticity": 0.45,
+      "composition": 0.036,
+      "light_color": 0.901,
+      "motion": 0.0,
+      "narrative": 1.0,
+      "originality": 0.333,
+      "technical": 0.623
+     },
+     "score": 0.4652,
+     "themes": {
+      "monuments": true
+     },
+     "version": "2.0.0"
     }
    }
   },
@@ -43360,7 +43433,7 @@
    },
    "height": 1280,
    "id": "pxb-149927",
-   "last_used": "2026-12-09T00:08:48+00:00",
+   "last_used": "2026-12-17T12:22:29+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-149927/",
@@ -43372,7 +43445,27 @@
    "source": "pixabay",
    "theme": "stadium",
    "title": "rain, path, street, night",
-   "width": 720
+   "width": 720,
+   "director_fit": {
+    "woodkid": {
+     "at": "2026-12-17T12:22:21+00:00",
+     "coverage": 0.88,
+     "parts": {
+      "authenticity": 0.45,
+      "composition": 0.529,
+      "light_color": 0.822,
+      "motion": 0.123,
+      "narrative": 0.6,
+      "originality": 0.5,
+      "technical": 0.606
+     },
+     "score": 0.5628,
+     "themes": {
+      "monuments": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "pxb-157352": {
    "added": "2026-12-08T22:49:16+00:00",
@@ -43428,7 +43521,7 @@
    },
    "height": 1280,
    "id": "pxb-157352",
-   "last_used": "2026-12-17T11:08:09+00:00",
+   "last_used": "2026-12-17T12:22:27+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-157352/",
@@ -43459,6 +43552,24 @@
       "cosmic_lab": true
      },
      "version": "3.0.0"
+    },
+    "woodkid": {
+     "at": "2026-12-17T12:22:21+00:00",
+     "coverage": 0.88,
+     "parts": {
+      "authenticity": 0.45,
+      "composition": 0.387,
+      "light_color": 0.716,
+      "motion": 0.424,
+      "narrative": 0.6,
+      "originality": 0.5,
+      "technical": 0.633
+     },
+     "score": 0.5309,
+     "themes": {
+      "monuments": true
+     },
+     "version": "2.0.0"
     }
    },
    "usage": [
@@ -43532,7 +43643,7 @@
    },
    "height": 720,
    "id": "pxb-18386",
-   "last_used": "2026-12-16T15:33:46+00:00",
+   "last_used": "2026-12-17T12:22:26+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-18386/",
@@ -43579,6 +43690,24 @@
      "score": 0.585,
      "themes": {
       "road_trip": true
+     },
+     "version": "2.0.0"
+    },
+    "woodkid": {
+     "at": "2026-12-17T12:22:21+00:00",
+     "coverage": 0.88,
+     "parts": {
+      "authenticity": 0.45,
+      "composition": 0.428,
+      "light_color": 0.601,
+      "motion": 0.372,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.515
+     },
+     "score": 0.5556,
+     "themes": {
+      "monuments": true
      },
      "version": "2.0.0"
     }
@@ -53125,7 +53254,7 @@
    },
    "height": 720,
    "id": "pxb-27197",
-   "last_used": "2026-12-16T15:33:35+00:00",
+   "last_used": "2026-12-17T12:22:22+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-27197/",
@@ -53156,8 +53285,42 @@
       "road_trip": true
      },
      "version": "2.0.0"
+    },
+    "woodkid": {
+     "at": "2026-12-17T12:22:21+00:00",
+     "coverage": 0.88,
+     "parts": {
+      "authenticity": 0.45,
+      "composition": 0.516,
+      "light_color": 0.588,
+      "motion": 0.51,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.539
+     },
+     "score": 0.5932,
+     "themes": {
+      "monuments": true
+     },
+     "version": "2.0.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-17T12:27:51+00:00",
+     "director": "woodkid",
+     "opening": false,
+     "payoff": true,
+     "positions": [
+      3
+     ],
+     "run": "50037830234",
+     "seconds": 3.67,
+     "slot": "2026-12-17-3",
+     "theme": "monuments",
+     "version": "2.0.0"
+    }
+   ]
   },
   "y7iLwkx1Lk": {
    "added": "2026-12-10T11:41:01+00:00",
@@ -62574,7 +62737,7 @@
    "height": 0,
    "id": "pt-3cb94323-b445-4c6b-afc2-96d2a4ec720a",
    "keep": true,
-   "last_used": "2026-12-11T15:51:13+00:00",
+   "last_used": "2026-12-17T12:22:28+00:00",
    "licence": "Public domain dedication (CC0, PeerTube)",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page_url": "https://diode.zone/videos/watch/3cb94323-b445-4c6b-afc2-96d2a4ec720a",
@@ -62591,7 +62754,28 @@
    "window": [
     0.0,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "woodkid": {
+     "at": "2026-12-17T12:22:21+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.386,
+      "composition": 0.844,
+      "emotion": 0.0,
+      "light_color": 0.652,
+      "motion": 0.0,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.514
+     },
+     "score": 0.5691,
+     "themes": {
+      "monuments": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "pxb-189990": {
    "added": "2026-12-11T15:50:50+00:00",
@@ -63615,7 +63799,28 @@
    "window": [
     8.03,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "woodkid": {
+     "at": "2026-12-17T12:22:21+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.231,
+      "composition": 0.266,
+      "emotion": 0.049,
+      "light_color": 0.646,
+      "motion": 0.307,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.594
+     },
+     "score": 0.4542,
+     "themes": {
+      "monuments": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "pxb-190805": {
    "added": "2026-12-11T18:16:54+00:00",
@@ -77131,7 +77336,7 @@
    },
    "height": 1080,
    "id": "pxb-43737",
-   "last_used": "2026-12-14T02:49:30+00:00",
+   "last_used": "2026-12-17T12:22:24+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-43737/",
@@ -77148,6 +77353,45 @@
    "window": [
     0.26,
     8.0
+   ],
+   "director_fit": {
+    "woodkid": {
+     "at": "2026-12-17T12:22:21+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.272,
+      "composition": 0.522,
+      "emotion": 0.124,
+      "light_color": 0.677,
+      "motion": 0.877,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.557
+     },
+     "score": 0.5769,
+     "themes": {
+      "monuments": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-17T12:27:51+00:00",
+     "director": "woodkid",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      1,
+      4
+     ],
+     "run": "50037830234",
+     "seconds": 7.38,
+     "slot": "2026-12-17-3",
+     "theme": "monuments",
+     "version": "2.0.0"
+    }
    ]
   },
   "wm-162688db3e8e": {
@@ -93692,7 +93936,28 @@
    "window": [
     0.0,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "woodkid": {
+     "at": "2026-12-17T12:22:22+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.689,
+      "composition": 0.601,
+      "emotion": 0.429,
+      "light_color": 0.801,
+      "motion": 0.84,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.349
+     },
+     "score": 0.6524,
+     "themes": {
+      "monuments": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "pl-lets_talk_turkey": {
    "added": "2026-12-16T15:40:16+00:00",
@@ -97683,6 +97948,448 @@
    "window": [
     0.0,
     7.0
+   ]
+  },
+  "IJzqJ9WWGS": {
+   "added": "2026-12-17T12:24:44+00:00",
+   "checked_at": "2026-12-17T12:24:44+00:00",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 1.107,
+    "camera_direction": 51.8,
+    "camera_motion": 0.026,
+    "contrast": 0.5372,
+    "edge_in": {
+     "embedding": "dibfo1sidJ+apJekTaQkpyQoCayvnR8oCiJspeikKywsq2ymKyIVm2Oc+6edpWsj+KePpomosKUVIK0ooCf0K4+kcSx6iIwpl6R9qR2kRaQ2Ip+sqp4mJOyps6npLBEqlykOoCAreZo5oZQpNiI9JKCjeaVvo6osDbDro52gTR1io82fd6X/o3ImQKwXqacqup78nwwl6y7+KhAq1ZzIKyEopx/aqcUVFSAEnIYjwKFwLBikV5NWkmUo8R0WJZajtKLrJGumXyQonWIokqCwJIMoPCrZIEkkohmKnbaslCpRG6elwCi2IJwf05sZqNIjmx+toCgpGitKqjInGihQIM+gXyiyGe6d3qS6KTAqEiyMJUEkCyMhpwGlFyaLKV4kHalGHkEeXZaKKdCqShQZLLM0KaT4qxAkQSc3pA+ohBgVJpMkpaDsHM4oAi9JpHQrfqx0qPOcDypVJWcoWqt0HXWk1ih4MhiohqFEqjqrsyK8qfsiNK1gJ4eVaqrCJF8MGK4VrIGkQhGOq5aOiqj5KIkeiC1OI/oieCTwKFIXTCSLo5endyqwqSAoAqDFJFEo7Chuq4igXan8IVio2yRgITKi3gEkJlspvyA0JD8q/arMrVMjbqJeqPqkEiXvJfMnFCnuIX4uDq45KsOZ+yjWnIMrRaPdJVgpECkXqVWnMqmbqOukVLADKZeoqaHLK4KpTCkWoHoqnyA5KFeoii4Uq+ghz6GCpaenOyb8qhuqdi1NoaWlIyhPqOEk8KzjqWqnuSK2pIeoGagZKjMolqf4qLenCqeiKyQsh6XFof+ie6k8rGioDKq0tIGlyiZSLLepUibsJTAonqgzqUmohKUuJx2pPSTLKJKocq1tJ82l36lapEEpCqRinQKgNyCXGmCnIR3lnE4noC1BjVkfBZUDlvapzKVTKMWpKDBHLY4i1ii7p8imzaO1KPChNixkoY4lKyDTKNylKqwCGQegjCjMn1imLydYJ2AkuKkKKvsjQC4cldUpPydNJ38meioIp1SoqqetLB4sWSsmJa2krCMJqrMfOKTVrpsmTSkcqdOkWJ0Fp9gonaI2p3mgFaQRKAClDCSJKAcedqoArYEszCK7neOlSBs5LFgqFyVJLNwrWKAjIrsoaaLhraOsGabQp/qmfadSGH0trqvFqooq5ypPnhMstSUcLZupUR7eph2jVKEorCuq0CV3JIqp1CbxJe8rMCyYKAIiGZ3op6omM62SKNYe7p0XI/cIwqnVqsig6a3TqJ0m8Ki/rg+lBKhtqRCsSynoHU0eFCazKpqoxqy0qAWqa6a+KTqi3Kr7IBKiLSi+os0oW6jOHDcssaQVKr0mTCTrng6aA6IxJ0MqYaIPqQ==",
+     "lab": [
+      52.04,
+      -0.31,
+      0.72
+     ],
+     "luma": 0.4962489604949951
+    },
+    "edge_out": {
+     "embedding": "3yYGpgwmGJxBpOiiQaM3pjMoRqthHCYnLiJepBenvisAq8umOyEtIRikG6jVp/wkY6jVp9uoUadPG6MpDCg2LPKkqCymoY8pfaHuqH6i+qGHJESsqZCQJgWqVKr/K/gomSnbowkqkJnporEp4hkyJLOgBKUQpxYtUa8ll1akWR8woVGjOKnwpFEnqKt0qZEqzaPmFF8k7S31KTYqhhwpLJ8omZnRqu2cgyAuoMAaKaP5KiehLhcZnewnoiUxJYGde6RCI+WmlCSlmzgnf59uJPEndivdGCAofCE1nGOrByr/HLaleibIITggD6DaqB4nlJsanMIl0ioUrMglMygjIZyhKymQF0wdFKdiKbEoFypjJakmnCIoqHekKiWqKoQjX6eAFS8elhrUKFSrqRq1KvM0yJ2cq74nRSXBpS+l0ZntJloiiaOxnZcnHDCAoVkrVqxnqNiNNCoVIpco2qsTI2ulDioBM0KmTJ/GqcurEyQvqyckL62zIzuT+6pcJFQhdK0RrBCl45vOqxKfyaluKRMkaC5qJeScHSX4KNwcUB+/oz+mqCpiqjAocRqkJGgomCkxrKyjbakcI+yoJiVRJCukIpeAJWEofyTvIlkqaql4rTElEqF2qEOh5CIaJecl+yhNHrkutq4gKaMabiiulVUrq6EEJeUnRSlzqdmoKageqKij6q8KKfqo/CBjK1KpNik8onEqbyBDKd6m7S64q8wlv5kEprKncSTVqlSp8S0Po2aj1yd6qE4hQawSqQGo9SNmozCpdqh+KSkoEad/qcaoBKedKrcrUSCDptWgCqc9rE+m2Kf0tCeoNSaaLHWoJiQuJWwmYKdZqLGpEqOrKDiqsh8eKBqp5qzAI8KkNKnYovYpCKZLnaWf/JtsoIammRTtnagm9ixFFt8hUZW4oASshaQHKLyonS/pLFMh8ieopiOkGqX3KZWcwywfpTUo1CXDJ66mvqoOHJ2klCigGXKmEicoKO8iyaiDKGUklS4YoHIphCd7JlIjPyppqFOpAKe0LMArQisCHuujziX2qb0e+qRBr7gmvCdbqe6kd5xgp80oaaOhpwWhOqO7JfWmRSLPKIQd16nkrGgs5yI8ob+UrwiJLDIq+ieaKuAqkJ3oGqgomqOirbysXqWfp8yp3KYaF14s9aqlq6Io0ygCl7YsRyT7LFOmDiJrpuqjsqTdqwap6CgtJZWonCStJ9cq6Sw3KA8jyZuqpv8nS6zhJEwg7qAjIVEkM6mfqi+iIq7GqPUkQakxrzWmOqdwqKSqiSm9H6YhJSYaKg6pK6xXqdCqTqGImOKhzqyeGJ2kgSjqoa8qKaY1HXwsDaQZKgspYyajnG+gvJxzIkMrUKL4pg==",
+     "lab": [
+      52.85,
+      -0.56,
+      0.88
+     ],
+     "luma": 0.5040825009346008
+    },
+    "embedding": "SyYxpSIim6HSpCah+KKppxQoRqtFnU4o7yO9pGulVSsVq1GmDSNCGfCcp6j9paEiD6fnp36oE6X2HHkoKigDLESkiSykkRsp8qRkqXCkTaSMI3GsyZukIi2qpqmsLCUqginWnNgrxZqBo6opRiB6JECil6QPp9Yszq8eopKiMhqWoLqgkqdjpEIoPKxLqckqeaA9nLgkfi5/KnspvJP7K8Mo8RufqbmdbR1uoSUhYZ9QLFehBJxglFAoaB5IJS2i06LuIimmwyOOoDgo6J0HIwMotSlAJDEmEx2znResGis+Hn6lZSi0HDcgkJ30p/UlwAszobUmLSspq5wkyCjRHXag8ijllsOVOaW/KW4pCCwsJTgk7COMqEWk4SVUKtIihahSnZ4gapgxKQSrshvLK9A0gaStq5IkmSW+pH+ngBcAJo0iiKLojyAoUy8yo5YrQ6yCqCGdzSn6JAgof6shmgqlCCm2MnyodJ/UqVeq4iLSqVck0qwtJpEWDqtXJuIUL64OrBKlyxTHq7wQ3Kg4Kbch+y0lI7sdPSRfKYEXmSJgpP6nUio+qhwojpkFIz4oESnzq8+jpammIxmosyNDJK2kyplGJ+UorCOTI04qH6oKrh0inKK5qJSkBiTdJSEoeyg+ICUvRK6+KSoNqyjmnTMr2qNpJZcoDCpLqSCoHql4qCClL7AvKV+oupfeK/ap9imnoX8qHyBiKC+oMy5/qoEk355jpQuoDie1qrGpOC3MosSkJSggqKEjy6w6qcWmHSAYoRio7qf+KYAokKfwqOqnWabNK/srhx9go8ujVKhlrLqmb6nRtLOmQyePLLOowySZJqQnh6cyqcGojKU5J0epjCMSKAOpLq1zJYakOKnCo/YoHqUxnxOgnx5wm/SmpRChnrInkC0KFf0fm5ncn6mqSKMhKAiqUzA1LSUZUSilp3al16V9KQOeGizkoaIlMB5TKZGlMqw7GrOhrSgSnaGl9iZ9JtMhxKktKVkkNi+VoykqKCcgJkUmfSr/pl+o5Ke2LC8sdSv6JF2l2yQaqkoc46TJrrQlfSm0qZuk3JqppoopS6AnqJOgAaMiKCemYCTfKLUhHqoPrYMsJiSSneehZZgzLCoqyiV/KyorvJuZIeMo5p4Mrnush6VbpnCoN6cnG/Usv6vcqm8qeyqlm0YsTyUhLSupPiQbph2kDaEgrC6qJyeVJGSpqCacJqIrcSwPKZ0iuJ3cp2Qlq6zfJ0oe1p0EJNoQk6j7qv6dz60oqR4mialjrqOlMag1qZ+rhSilIAch+CXNKpSoxay4qK6piqV8JpiisKuhHI+jFijopBgpD6iWixss5aQoKlQozyTDmmiaVKRlJ88qIKOjqA==",
+    "hdr": false,
+    "height": 3412,
+    "lab": [
+     52.73,
+     -0.54,
+     0.87
+    ],
+    "luma": 0.503,
+    "moment": -0.0786,
+    "motion": 2.2249,
+    "noise": 3.385,
+    "quality": 0.4972,
+    "ref_score": null,
+    "samples": 12,
+    "sharpness": 213.737,
+    "shot_size": "medium",
+    "subject_motion": 0.502,
+    "subject_x": 0.512,
+    "subject_y": 0.574,
+    "version": 2,
+    "warmth": 0.76,
+    "width": 1920
+   },
+   "height": 1920,
+   "id": "IJzqJ9WWGS",
+   "last_used": "2026-12-17T12:24:44+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/statue-of-liberty-ijzqj9wwgs",
+   "query": "monument",
+   "runs": [
+    "50037830234"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-statue-of-liberty-5426/1080p.mp4?download=true",
+   "theme": "monuments",
+   "title": "Statue of Liberty",
+   "width": 1080,
+   "window": [
+    3.06,
+    8.0
+   ]
+  },
+  "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_786920": {
+   "added": "2026-12-17T12:24:59+00:00",
+   "checked_at": "2026-12-17T12:24:59+00:00",
+   "creator_name": "Netherlands Institute for Sound & Vision",
+   "creator_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_786920?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 0.901,
+    "camera_direction": 15.6,
+    "camera_motion": 0.239,
+    "contrast": 0.4564,
+    "edge_in": {
+     "embedding": "P6XpqwIsoqUUpZGXEZ/yoocPACkqJQ6o1SX+nDgk0aHkK2yodCQXJA4oZqlmIQomF6fEpH6nayazI7YqhKlkLEqo6SSdm8alnCqAJpWkvSo2IGepoKkHIzcXKiGYmQSmryi/oUOfByhtEs6m9CivJX2hpqbSJD6loZ8Jq3WAmKfKIHEnbSFPqGkoqKitqyao1SmWJLYNhjDgLc+ebqLwpP0kFChlJ2ujwCpuH6Gm2CnNLnKm0KDApdeobxpoHi4bWKF2KO2n3qgPH/iiKKq0qAolpadUgwOnhBjfnrajeiXUqtWYl6Vdq3QdwKYwI8Ol06XUHo8o76JDqbucqiFRIqEi+yHRokwj8aX5olcrNKluJm6iYCZWjnYiRikvGSwqyiiNpkCnlKDkHtkoCiHvJJw21acmKhkhHCdOnJsjaSSooMoo0idfIuggMyYRKFOubKiSGDMeJKBqGdUkwqCKJMcm1ynHM1AmtyRCJ96ow6hlpA0etCQsHXmf4yjkINAqjp2aF7ymRKjrp9yeO6tLpGas4S/PAEahCycfl6Il75wnJCwl0Z7an/KosRy9Ik6pDZsDoaIhZSh/JFYhIyXFo68obBnzHDokWaSjIogoHKwAqUckWCYomtWq4Z6Tpg+f+61msBslkqvvJBmrXSftLrwUlCqQrtahaSitqxYmDaGtHU8c26/2qEin6p7OI8ok6R/UINssfqCdK3wYsqBgqJMmNiQ4ph+oOR3OIGwinawrIfgg/yjGo3MoCCQPKxUiPJ5qKLgikKaiKTWciyklJICkoiOHpLagAaF2KkihB4zUobakUi2itoCouiHpqs4kEJipIDuoySUjqHIhTBcBLIMjLyXnpQAbKydoHNGkxKhvohesvSQSqQuUDCkTJEgc5B+Sn1WkASi5JN2mU5t7h5Qtc6vaISWmtSuOpFupRxqhH5ghBqn4puWsOCrOqVElVh59KLWgGyPnogMeNaV9oPephiPzIMidL6nEqtikkht4HUikc51VKDWoiyuYFFClwRt/IXCkaiTZIaCRFqOHqMGk2Skwq4eg+6pdKigexxz1nUegaqsHnsOjkCitJFIQsKBqkkskxiogqHikwqOfpE8l2Kd/KVuiKKroIKerCqWiKrkjUKmPqZugkaSEqqox2BRxpnAewqfEI9kqNiZxJJkpoCb3qQail58TKRioqSVzKNyiui72ozyprKd/k7UjxSb+JC2exCFXJnyg+yiNJ1QnQiMrpvOqmKX8J0ujrZMuHVQgrae2rLUlUpmWKqSoVp1+nmOnjSinJdSmK6qtqQITIp3Aq/6exiu1JIYZSyuzILCdHiXUHBkmIyBFJR2t16dMmdCpYidsKTUnoBpvJQ==",
+     "lab": [
+      14.91,
+      -0.17,
+      3.87
+     ],
+     "luma": 0.15155570209026337
+    },
+    "edge_out": {
+     "embedding": "kyb9K5IqE6rRJ9YLHqhNop2WIikQoPkk7yZjJQspDil8J1anpyHaJP2nIaZIl/kgRJ5cJ/ulbyXKqegshh9wKESo4yrpoDMkDCdVIA6kPqBBK/2qxKhSKcCiaqjAG1qiNCVcIIUgDKKKppqoh6DTqLcfcpjFqy0am6/mnv4k0CjtGbwb8SjrLv0bLKp7rAclAyeEJuOZyS77KBQoAamepe4lByUIqXYe7yRbKNYofSofMKWX9KBmpj6kOqB4opgicqoxKuumCyqbLKCicqhPppmgEylPJlWsO6PlIGglZCQjq0CmVychqCigZqUjn50kJ6b6nconZaSEqoSkTiI4HfuXryj4pmSbKKwyJBOhmCZFoUGq1CVvJAap+CjCpfqpiCi4pzalvpxpIicnVCa8JAQ26KMeIkcmZxrmKLej4h0TINEoXyVpKUMViy7NK+gnQ6d9HZMo+B6Vn5oeT6QDK6SmeSu+MFEiLJklqCGjLyeWpZAp7i0Zkgek0S04H+kthqIbpVMhViDSHqKcV6HdppCtljJmqVEpfCjYIQ2kuqQPJWKl0hjZok6peiOnLJ+gfydokB4ayaLNobKfCyicoigmpqa2K0EZcyB4oekm1qrfqpEmNSgQJoKhHBxspT2iJCvYrV8l06DSGdYgRaUgML+nrZ9zr5maKCR6rIep7abEk7WVUKapIXej06KHoSeXViUUpGkqRJyjJGuohSb4mdwoSaTZp9cj5SWMpUckdJH3nDgm9yMToZ8gGqWEKbIl8SdVJQoQE6X4Jxadkh3yI98iz6j5HK8lk6y1Jusc8oGNJE6otaYLtvmiZyhMIrYmZqIqEcKkFKPMqREXWSd8IR0pGKrCpJqp8qIanaUmIyZNJSucEinJpzOnjiotIx2pHiWdIpim7yfkpdAXpR4YIyYqbamRJzKm36oKpBspl6K0qsMjXx42nvucsCcBpyAodKKhKRqsNqigECgd0CjOpOQmQCtoqPeaDqXgnxgcN6jgJigdB6IwKPah1SzAolCsFqBrMHyobyONpBogZKRDqnmjcC21K2ekl621KV8cRig1JGYj4J9KoRCq154hIccjVpTrGDAtdSOxJf0qvKkSpdyYdKfKLI0f06DxJZikJKUTIX+k76mArB6l4aSerL0xCKOXpNup6qzeKGgh5KBBHeojgBWfo0uikCQ6D6oevSDZqIGp/ihZoPiptKP6JZykmCcSJYaSkCodncyhqSyYHQYgWihHqjKoRqp1LP+jERpnphqh6KOdITwnhiVPLtGjOSoSpGaqRCz4KZypoqanqkWhBh+ppSmkSyQNIhmp/iu1JzwqWaVOpbQifaIMLLOneamLqCKoOykhKRcowRCHIQ==",
+     "lab": [
+      54.36,
+      -0.74,
+      6.37
+     ],
+     "luma": 0.5170497298240662
+    },
+    "embedding": "2pyWHDEr6iBXm90R356xIw0huinHoPiiVibQGy4pXiS0Jdal5yaHKs+e8KUnGb8mW6UKoPmjcycRokAowqd2K+2oZSXQnbeVCCtbLC6kNiWqG6Sp0akoJs0ViKA5mcKiwSXOoS6f9iEHGM6nMZzsoA8czqMkpsEhJaEWqBIhJR8dEt8lLCSVm1skIagVrCykUCVCJU+dKjHYLwAidaZQnQEpXCVyoh6kiyeflikdyCltLsejI6YQpJ2o0CCRGDsnkadAKPiomhbtKOyj3KknoaQl66R+HA2mWqM0oKqbYCc5qJOg/qHnqR0WdKTPGRkkDaaun9cl2qVVqNyehSFrHt4hSSVFqC0epqd/FG8pKJ8/oMSmGim2HvSktCbjoTIkPCv8ozSnLp77IWAkshhII682jKFHJ7AkKidoJ10epyV3pIkpeidCKfmA5i0xKT2pnalsJE0mHBHrpF8gnaVPKwGl4SkYNBgmdB1YnfWm1aC0p+AgtSraJ2+luyznJ/Eu56ZgntqjRqdPHDand6ckpTSt0TDfmgokpSXuI9khHhqlH+CSWCBLGdWlBhzQJDeorCR+pY8kUKiNlOcjLiO8owwhYKDyIl4iAaSWF3snN6sWqTglwSWwHn6niyA3qLukK6srsBgo4ajvIQelkiEUL5+lJSWkrjKiZyUVrCWmxqBvJqUb2qqNI5+lPpydl/khRCZmmsgsnp9vKb2dpxyIEdkoyp7lpG4VT6OMpY8i1ap/IswjCilJpMsjwCH7KgodwyBSJyyVx6DjK4+mvSTlIOImGaPppPecBK5sJjoRIaQxKemlMiu3trehOCxWoPch7RqAF+mW3CStqH4gwSZIJ/Akvai2oOOeUSnmHCIdTqc8mqCokCrYo5ynxCoUIhemox+fpT2lIihLn9WooCU+lSctRasYIV2ceytvlr6k95b+oXAn+6sDqGWojipwqXElFSLnKP2pmqKmHWGjlB6joCWYGSoUo4Mi06ntp9eYH6lLJWKbiJ56J1imxiwRHguqSBlPKyeleSI9JXEgBad/qRKiniqenfSj6a4ZLDKkViK3mmwiwafSqfippiKFIqcZoKICIC0sfyhmmdIhJ6eupRaak6gEK/uTIKlFojIbf6g2KLAWLqfgrG+iCqCSrJ4wSp73pomptqkXKN4oCiEcHdooUSX7qGscJBqMJBOkLSjdjXWh/S0ron+p06hEJt0lxCn7JTchVShHHOWk6yj/JB0iQCUJqU+ljaWSK0qZ66WhpBOkJ6TGqrAezaLLK6mmvSPFpKWkgCocKD2n+qinquKmFZcjqLKkoSw8nVCGai1opqkcIyG/oa4meiArJlKuGKwepfmlkCYzKeMoioYyJA==",
+    "hdr": false,
+    "height": 576,
+    "lab": [
+     23.22,
+     -0.38,
+     5.77
+    ],
+    "luma": 0.2269,
+    "moment": 0.0383,
+    "motion": 36.2046,
+    "noise": 5.301,
+    "quality": 0.4517,
+    "ref_score": null,
+    "samples": 9,
+    "sharpness": 554.3372,
+    "shot_size": "medium",
+    "subject_motion": 3.963,
+    "subject_x": 0.472,
+    "subject_y": 0.579,
+    "version": 2,
+    "warmth": 5.69,
+    "width": 720
+   },
+   "height": 0,
+   "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_786920",
+   "keep": true,
+   "last_used": "2026-12-17T12:24:59+00:00",
+   "licence": "Public Domain Mark (Europeana)",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_786920?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+   "query": "palace",
+   "release_asset": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_786920.mp4",
+   "runs": [
+    "50037830234"
+   ],
+   "seconds": 8.0,
+   "source": "europeana",
+   "theme": "monuments",
+   "title": "Baby Show at the Palace of Public Industry Babyshow in het paleis voor volksvlijt Weeknummer 22-12",
+   "width": 0,
+   "window": [
+    0.0,
+    8.0
+   ]
+  },
+  "kHbsZq9r5R": {
+   "added": "2026-12-17T12:24:37+00:00",
+   "checked_at": "2026-12-17T12:24:37+00:00",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 1.006,
+    "camera_direction": -150.7,
+    "camera_motion": 0.576,
+    "contrast": 0.6301,
+    "edge_in": {
+     "embedding": "6SLVKT6ls6pfGVCYtKBkoKwnRSxApE6hpaQOJRelohA7LrYnUKMmqdMoAaZooTel05sHp16obh7pJUcoZ6UrJvekHijDpZGhdqOaqFyjR5AYIT8ddqy/pkYj9KNULkgqkaKdKAEl+qhFmzIpqR9jLJufd6hmpVApIrJTpXOhnqUaHnmlZiPxqDYpTJ3Dq0gpmiiUqBeolqR7JZalpacLpKomlqn3p2yl6yagJZ0goRjxJDGggKS0oEycoxiUH5ghXqbhoF8jexBhLBwpgCdFqJ4f+ioBnwwhGCVBJcOopaA8KbAkcqjgLPeNUyfRpssiTxg3p/ihFBjpqBcosiYOmU+eCaSwI0Wog5uxFKEqRi3IKZulVKYQomciGasVqC0ihRiOpE6ZJq6VIumZLaXcoSk3t6o+oQkkMaR3Ga+lNiIvpTAmRiDJqTko5i3Qlp+hXquqpjAgshn0KFqgW6xpoxygOihGsA+pbp8kpy6kbypzqQghgipPoBmlOyAcqH+c+6sFqd6qMaRoJeamXKa3JLOkiTDZnDAmx6QFI6smUSfrpFupHZRHpkagnps5JWWmLirVo52jH6oIKA6jIKgWrPmTGKIMogyVJCh3I7goeRkzrHahQawrGOkpD6iAKdUjeKcSrkQlYCBuJtklRh4YMEsizha/qO8l0KXCq4Equ6ilp6kaYKmmo8kjfqTwoDAfGSM6I18nUqDMpHSouafhp8skNytGpVkaMiYOqE6kKaL0JEmbaCFhGcam/Z48JD+ZSBc7pCgkMaOSoxSrfKMnJ3OXEySjJSOcCqf7qAQgC6IQrf0mA6Mtt18kiqnzoYQnxCjvKJMkwapGptGipKCIltYlsyeiJlGh0K0Mo5atXij1pg4oyKZkJFykpCLLGfqjI6eOpLahmpLKo26dvKA/qHEMtKoYIUwgayG6qECok5milJ8YmKXoHosmjKMqm7wdRCyfIAiTXajjodajbpoOpkys/KQ2JgunmqcLpqSgNS9sKy+J5iOLHUQmkphmH72hHaiOK4KesKXYnDmlw6luJHYoWqj5HuwmI6wEmMGkHarjpcSipCcJoV6WMKk9Kcgl3Z0nIK0tISeRq4WdkiizKEsiHKgmLBgoE6aUKB8aMCFmHxCmIyQXqiKc2qqsJDArHaCdo+MYe6kOIc6hKiUzlqIZiiQiFQWm9qiprMOnOSLzJMeqFylNJPSbI5a6HguqkibdFEyd5yxkKXolz53SJKIhIKhmqU2mbiOcJWuo5JtroZkkIqZ+qDwnDSdtJu6WAaPqoFKZkKkQqSAqAqfhnbWmEKh2MHumWisLHuOdoiz3qhAcNaByJP+hdRxcKZqmqKhnITOrOB8tK1yp9aStoA==",
+     "lab": [
+      71.28,
+      -0.94,
+      -1.6
+     ],
+     "luma": 0.6921848654747009
+    },
+    "edge_out": {
+     "embedding": "LCYNK9gdlKrwoCekuxh2mEMnsCtPp/misqMQJhakFhh+LTImBKQaqAYm4KV7nlalaaSloBOp8iAsJ4UmzqXdJMikSSlUpImZPKLAqB4MdxohGy6RWK07piwhAaYYL74pr6QHKiMmhaoSHJ4oxyUDLfoOdai7oQEogbKrpIubCqcxji+kLyR9p9Qqh6CAq3MojCaAqZaoNpAiKtugY6hVqAckTacMqb6k2iVOJ4gfG5mcJGKYFKKopFGd9BaeIiIj2ad4o4sk6xXcLPcmACcspY0f0CpJpa8fWSZ8JZioq6TcJpEo46ebK7cfJygcpdEn+aCfpWGkpBnlp6IlJyasIniVe54EIgOoQKPiIyAqEi1gKe2n+qc6oQkkfapdqVsi25S2oX6fmK2DIlQkjaWOpe02EKmIpGIhxaWSoHOkEptCpnkkLSFrqdMoyy7bnQ2ew6lSp00j851YKdWZ2Kw8nMajBiiSsBqpAxjAqIWikSptqrwfCConnWykNCJ7p2WloqxLqJ6qDpt7JW6ntaRdIY2gQzDsoS8lIp7+JNIjVihwosGmIJtTo/yXw56NJi6nDykJoLKZuKq4KRCjsqh2rDCbq6WspOWh4yXcI3QpxBywrHWZFKuxGQApOKglKYwkbqlSrdkliCElJtkkJBSbMNokBBVCqBoojqh+qwcsm6nZqA0dDKj+pKglpKRCkyuaQiP0JBUnnZ3Dpcqof6SqqR4ioCvDotkkWygCqQikEaK2JDGhQiKEn7ekaRO0He2WlB59n2UmLJoZpIqr4KS7IXmipZr9JQUVRKeBqPQU9aOgrdEl+KXytlglhKh4pGMpJitAKAQm6amNpyykkqGfoPgl+CboJ6qlqKx+pX2ufSihpmsp5KgoJlSkkSVeG/Cen6WPpGulu6CEpR+av6FmpyyhRarAIxInmYo4qZ+lD6EMpG6U36KaCs4nHZz/oNmVCSt9GwIg06k3pVKkkxvCptas+ZxWJoKmE6inoEqfmi4SK3AeaSEjIW0n4qRcGASgv6gPLDSgxKW5nnejAqlpHzIoUKlsJGQpHqxmpKimgKlUpsKl1iRIFU0ceql1KUwnRxwDJaEtnShorC6h6yh7KiAiI6hmLBcnb6Z1KoccXCG4ILmlAiP1qiajxaodJVQqqaSopMshcqkwIQ2kKyWsFu0PkSWZGiOoK6kmrdym2CBAJbSr7Sj4JiOWUZkVHtqp6iZzllsfjC3CKc4h7ZxFIu4gpKg8qjemVSImKK+oZaOBpHkj7aeZpwAoYCbxKBecMaaLpcicQaoIqNcq06h+nrqlvqPqLFumSCpJHIWh9yxEqpQlNaNPJnCgDZg8Kp+nq6hglAKrBB1CK9yqCacIoQ==",
+     "lab": [
+      71.01,
+      -0.96,
+      -1.59
+     ],
+     "luma": 0.6894528269767761
+    },
+    "embedding": "5SXCKR+cNarxn6OhihShmZEndCwlpqeh2aN4JRyl5xckLXcmIaSzqKYnxaVEnVulEaACpZqoSSLKJPgmsaRGJSmm0yhKpSiYjqOrqCyccxkAHOMVaqzLphAi26XtLuApD6QXKaMmtKkuFlooSSQfLRWeaqhWo5QobbKMpTWg4KY1GGykfiS7pk4q6KCxqyMpgidSqYqoGaAYKg2hZagAp+QkIKm9qD+lKCbxJnUfqRlQJfKcOaQ0pAmcjBe3INIiKacEowojux1+LPknZifppnYg4SpMo2wg3SQ5J2KoNKSdJ4onraifK54dISihpcEoS6ENpYakIRz0qHsmbSeDHwif56CjJCeo8KKQIJEqIC26KQGnq6dkoKcjGqvQqIEjOpDpojkRY61XI3YevKU+pvQ2XaoRpZMijqXyn/CkfBn5pYYk5CGzqeUo8C6gnsKcOap0pjcj6Z32KPSeuKxwHDqiQiiZsCSpkBB+qBShcCrwqdcg1ykAoaOkgSC9p7ekZKz7qHCq2Z8pJfCmKabjIyqfcTDzoSAloaAGJTQkbSjupJ2opJZNpBien57GJoimmCmnoWuhw6p5KSakOKhwrLucaqNvpEShNCeVJFopAxWnrM+eXKuPFYspKai6KTckAKh3rVcmXyD+JUwljx9/MNwkExwBqEYoWaivq6MqAqmiqAIZbKjKpV8ld6VOlkyWiiEjJcUny5+6pfyoCKcdqdIkMys4pE8irSh8qK+jcpUvJYOcgCFhmX6lWITPIASa/RyKoA8mLaAdo82raqReI5ii1wvpJRIUMaWhqO8W5aOwrTclSKf5tvol+ahuo4MoVSrNKDUlf6qHp8ukEKJ7n4AlkSZUJ/GjGq11pDWu9Sgap+goQqiZJSmkDSWQGHKhGaY8pZSl3Jw6pceejqAlqD2g0qruHTolxiOCqeqm05+Lo56YpqSiGMYmgaBnoXUUyyulF1AbOqlzpJmjbBbxpTKscqGMJS6m16fbpHSgbi/LKjIeAyIdJCUnFKIhIFaiTai1LESg2qWznfKkqqh9IZEoUaitIxQpjKt7o4amm6mdpdGkUyW6FxUeaam4Ka4loQ2gIc8tbCjUq0egvyg+Krkg36dxLAYouaaIKfIUdyFAH+2lkSLCqhahtao8JQwqKqSLo30gZ6nzIFakziXwksaXhCS+I32nB6krreymQyDDJairECkIJ/eYzpt1IbipciZWl/GYOi2uKXUklJ0qJFEhd6gsquelwiNSJ8GoUaRNpVcl8KZ3poAnqyd0KBeeMqbxpd2XlqkDqH0qo6iAn3enYaUKLtem2Sm7GJ2h2yzgqiAjW6LFJRuhwxRQKqynKqleFB6rOBqbK4OqfaYdoQ==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     71.11,
+     -0.94,
+     -1.61
+    ],
+    "luma": 0.6905,
+    "moment": -0.0783,
+    "motion": 5.1528,
+    "noise": 9.42,
+    "quality": 0.5105,
+    "ref_score": null,
+    "samples": 11,
+    "sharpness": 1544.6666,
+    "shot_size": "detail",
+    "subject_motion": 0.043,
+    "subject_x": 0.487,
+    "subject_y": 0.61,
+    "version": 2,
+    "warmth": -1.8,
+    "width": 1920
+   },
+   "height": 1080,
+   "id": "kHbsZq9r5R",
+   "last_used": "2026-12-17T12:24:37+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/the-statue-of-liberty-khbszq9r5r",
+   "query": "monument",
+   "runs": [
+    "50037830234"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-the-statue-of-liberty-401/1080p.mp4?download=true",
+   "theme": "monuments",
+   "title": "The Statue of Liberty ",
+   "width": 1920,
+   "window": [
+    0.01,
+    8.0
+   ]
+  },
+  "nara-155386285": {
+   "added": "2026-12-17T12:25:05+00:00",
+   "checked_at": "2026-12-17T12:25:05+00:00",
+   "creator_name": "U.S. National Archives",
+   "creator_url": "https://catalog.archives.gov/id/155386285",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 0.995,
+    "camera_direction": 5.2,
+    "camera_motion": 1.698,
+    "contrast": 0.6288,
+    "edge_in": {
+     "embedding": "PKIxqjumb6yKoJWPiKj0oM8ZRi2KJiCbNqjJJ56paB4oIGwhdCz+qGapxSqUoPgnMKg6oAunH6gRLO8nPKjfpcWpNSn/JYOMQqadKqIl/KhilhWp2iwaKBAqhqAqmTcpqBwhlTMrmCympEqlG63Aph+lo6QQpRoiYavdqBAmgqyMpuQn8idOqTkmpxxrqyqprCbDo5yj9S4qKUEqfqtCn6sfwCRPnGSfX6cSqFmlCy0SLWssqKjAn2Sg2KuZIg4tsJ93LA0hPyRbppcoYCS3oOmk95o3LTktXZekqqyqop0QphqPz6kDqDgjoymvIGoW8SK9I6en3hEeqIwp2qeXmA0ZOSDFGaSlVqCopL6nHTCHpiOoj6w4J2wkq5xxIEOdJC3RKDAlf65uKw+k7wv1IZM0uCUWJR+jASGvKiGoySAtp/MpCRo/K8SisRraKu2aHaQqBYmoSSl6nhAeaqgXKXig0CUFNc6TsB6dqgum9aFIpX4dTC7fpGWqiwoXHJIv9yQIoAomI6gfIimkvKNYpPysFTGPqCSslyjBH7AVDpu+HuAlkiXLn1+rSCLhqI+lj6UmqEelH6nupUeo66Tipd4hMqZUqRUneKCapiSrKqURrTAfBBs3KfShsSefodmfdafQqlIjMabNHPmglal/KwIorSSgqmeh4KVrq3WrMJdwJJood6lUKQgqb6vxpEgpgaVhJBIrtKSZKOgh+ClDpYso9Z9wGGmn958aJd6guKwZLK8psiZLKR8ijiBiqTWgHCTlKUeopikRJdaktJ6KKiorKKTQnOIl8SVXpFUXyx+qqlkiIZuctKSpKiVbqB8pvoyZIeQhap8xqpWe8SPSJ3EZE6ghmjUsdC9nqMKl6qxCqImhkKSsoLmh0SvhJquqT6hZqKKlPSkZp4cgwRSZJF4lGa5CJGgQBCq4gH2ojKhfD3IhI6+1Kb8cESq5q0UpWKFaKQEmx6srGyymHhqYJsiiZ6QOI/8co558ql8cbaL3KEMm7RlpHy4nmCowqaMV06IoKkKpZaJoGfegJiQYoHoqbSFdnVUjIa9gJxifJ6UbqASmBJnjmAQdjShsKA4d1BpyoosgHyRnhAUrQCGynvYqA5AFppCgSBJ3HIQuMqlALHuphixXpNicGCnlrIEWp6ckIs+iYBhYKRUo7yr4ouigL5xhqEOoaBxEIEyl6BvAo/OpQC5kIXqkxKUqjxOlPSHJKlggzx8vpVUemAkpJv4mkKgJpKUo5SQLLH+jtiQNqLwouhslrP+h76hQKummBiWuqZ8hbyr1IKKleqk6qnIQNSm9L7id5SxJKAQpSzBGpZcXJKiPp+UqtCIZHDuw5aDaoYum9qdhKT0GiCn3pg==",
+     "lab": [
+      41.76,
+      6.84,
+      -2.45
+     ],
+     "luma": 0.3991052508354187
+    },
+    "edge_out": {
+     "embedding": "xCOxoLOoSBRNJUUdCa6lI82XvSBLpG2WBaXdqYmoPKjiq0ulxixWqR4dQiw6HGIqKKvuqRaonCZeozIrMK1Wp2+kqSsUJ+0gRaalICymeaL4oWiqbSyyKcInQQ8GnPcdYiUWGIiUniw/pz6hSq23ktuimSfZI+ImGqryqCAdrqRTqZ+jOgsYsPskOaNeqpQfEiCSIgUhCC3BKH0o/6XIkr2YHiAPJEeiyqY+oGepPCsnKVAsAyAVqJkdeCY8JJsoaSGOLOareya0kxIldyVVIo4lLie9MIQseimPrcWtHqNvodikiiLhK+SjMiMoqEIoTafSpEClfKP8GsEpBCOzIy4i2SFMrbMmZqrQqiekOiiVqIinba04Jtulk6ghJKYnGiaGnEeaULDKKEAk7SJkngs0iQ/CJLGe+JpZogSkkqYvolYkio4lKF+oS6mALVMcxyKFILAiOiIepZqeC6jnKt+e/yLBNPyoVKe4qMqtTSQVpIkmzxIYqScgkJM9JaAx5STcIUsozJ3AICMh9CZrq50gdClQqEqqjx8BKV2hryhulbAmsigYE6qneKVaKJClJCnIlr+rNJ94H+abTKyBoXUm9Zt+oD4rFSRAqnMcpKR1sSilD6Sso5yl/aSrrGeZDCz/KtAca6KiKXWlHJ4gJCcqpaN2q4oqNR5dqlOfvqQhpYYTvqzuLC4hAKATJTsl8SS6FmksZ5N3KDkkgy2BJL0lhaXyJuanfSlsJZIcWKxrIOomLSwVK+umJSUFIceiOZZxKKKltyYoKbKh/KfqJkIspykxpG0mt65LqQSkASBSrWwekKIStPqgPijIqLcmP6aLHsclQ6nXqFchXCXLIkgqc6oUl9IsIS8CqpcigR1YqUOoTaE1ps+lbCosqEOrqJK3qXskzyF6qW4mvpj0KSknD6wAJeMpUDAlIeyuhao8oxecv6bhKT6nvyi5qREr9ZtlqBsqGagXJLeZuqFHJCSlHSqGmCCYHqeUo6IlxyZEJu6iiSduoysj4CrroR+aFqklI+OhQagpJGGlvZztpdEpryhzJz0nsa5KLGCdgyHCqDqlg5nqLX6o7SbvKHIl2Z15pKijSSR4oBkhVyMIp3wi7CaLJUwkESpXG5st/RSWJy0oHCZ6paujnSUYIAWp3KmVIUamoCPtKCajzClfpI8soyTpqDYod6WdKU+peqLHoqimEprpIlChcxz2qG+lu4gzKpYonSClJiEoOxlJpXIldZzioZWao6F8LmidMy4KqOklainqp4AgD6iCLGqoPqihreQfMyVQJlMovh3wKLAiUybmJYaQeCnnoYkiGzAWH4CpBJ/sq5krryhGoKmuHKC0j/qpjaErIxUiRSgFqQ==",
+     "lab": [
+      32.57,
+      10.37,
+      -8.32
+     ],
+     "luma": 0.31018364429473877
+    },
+    "embedding": "Dh7IH+ypFKp4HJSZuqs0oO2ZFCjuH+ukOKmqoZOqsZ/DoZyf6yt2pmyh1SrKpHMphakxp/GkbKQxKBsqKKrsp4mnmiqdKJIStqhHKpYgK6hWoo6o9S03KUYq9Jy8pRIoiiN9HWok5CzMo+2hfq3sGzOfEaN1FXkigKsFqS4isamlquUhJyMrq54ilaVkq62m3yTJHiMSSC4cKqoom6oCpaIX2yUnnjqd8qYgoeCm/iuOK0ctCaHDojYTsKgVJeQseKJdK2mo7iWVoPAkAiWdmhgdUhmYLn0sTiVsrH6sVaTTpHOkx6ajmPchmSRpotMkKZ8HnU2ba50ankssE6I4JOogySg7qrog56cRqbMVQi2VqGOlmK3tKYgljppkIEAhGy10JKYey69KKQ0kFpd1HyQ1553sJ9UKLJ06JxKmEqYOo/EqNB6WKRmk8KaALJklGqGTIDKn7idloTYbNKovLNCj+CkMNSoW+aCQqMCpaqJspQceqyv+qHCmOh9xGmYxnCJLIBQi2qJOFAKNMaJPqNWoVy6RqhysribyJXSUYCWEkN8k0R5goJ+pC6N+IaKoAB+BnpepaqkYlGGgM6hhqbgoL5/Ppm0puCPcqOuahaY/sNKU5RLPG+anKiQqqoyeSieUpGEmc6HbJEWlxA41KoApRSG1pPwk3qBlqymr6ZywDhsir6gpK10nOKXoHIUog5l4JYMrK6I6JoIhPCtWmuclrpAsFTqqVCN3JUiXNq1aKeklCCvPKDCNoya2pKmmiY4qKoWnjidBJmyiA6esKbco4yTvouUmBKEOqFoW4x4+rakbUAEstcuoEyV2o6MkHaYwJdsl/aINqYYgGSUsIucko6UrnRgthy/qqK+kWahHqn6nWqFEqR2kVCyLHb+scan2pYEeZCHtp8GeTxuXKEwhkq2/JbkmsC6rJoWszKnKoaQXfKtOKgKeQigEqnoorBVyDX4mZakVJaKjMpQymtahlCh2IK2a4KX9qNKXaiJ+KFIn4iEKAR4mXClBqQ8gyabZKm+od6csHwCgRyJokh0rWSJzJKodvq5TKi2iCqXro6mlIqEpKqaYeCfcJLUmmRJCpWyhPSnJozEiiSFHGJopJJDHIWKZnSbPHSwu6qgULFOamSkVoxKkWislpgYD6KZtIA6oxx4nKDworCmJpxYmlZnqqk2cMxnxJ7CpqKFHoiKqFSrcJi2hLqQZo8egzBskLJkoFCQzIfkfZaUFHnAmZqijpTQethnGKxIhbCwPqBwoOh++rZGZ36bVK7mpCyKIq6QiNChxJiGfz6gqolOkKii/LJ2dzizBH6wkZDDuoCql46RtqiUtzSjuIASwqRiUG2uq3JkrKOAkrykKpw==",
+    "hdr": false,
+    "height": 480,
+    "lab": [
+     37.3,
+     8.25,
+     -4.92
+    ],
+    "luma": 0.3561,
+    "moment": 0.0135,
+    "motion": 30.8363,
+    "noise": 13.631,
+    "quality": 0.3799,
+    "ref_score": null,
+    "samples": 9,
+    "sharpness": 4363.8417,
+    "shot_size": "medium",
+    "subject_motion": 1.98,
+    "subject_x": 0.462,
+    "subject_y": 0.491,
+    "version": 2,
+    "warmth": -6.57,
+    "width": 720
+   },
+   "height": 0,
+   "id": "nara-155386285",
+   "keep": true,
+   "last_used": "2026-12-17T12:25:05+00:00",
+   "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
+   "licence_url": "https://catalog.archives.gov/id/155386285",
+   "page_url": "https://catalog.archives.gov/id/155386285",
+   "query": "cathedral",
+   "release_asset": "nara-155386285.mp4",
+   "runs": [
+    "50037830234"
+   ],
+   "seconds": 8.0,
+   "source": "nara",
+   "theme": "monuments",
+   "title": "Trip to Hawaii. Arrival and then a Visit to St. Andrews Cathedral and Governor Residence in Honolulu",
+   "width": 0,
+   "window": [
+    1.0,
+    8.0
+   ]
+  },
+  "pxb-385934": {
+   "added": "2026-12-17T12:25:07+00:00",
+   "checked_at": "2026-12-17T12:25:07+00:00",
+   "creator_name": "TatianaTz",
+   "creator_url": "https://pixabay.com/videos/id-385934/",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 0.937,
+    "camera_direction": 155.8,
+    "camera_motion": 1.616,
+    "contrast": 0.155,
+    "edge_in": {
+     "embedding": "KCL9IvCvJalepJwm76KmJAKhh6xgLGEm6qHoJqKqqizJJt4rISJSqhUpuaeApWOdqqcMqH2pnateKLYsBCeYH5MplSZaIHcpohwisK+a5KtkJTWovipHIZyl2KKzKfqZmhihJPwhnxV0IaAqgqunJ3eduiKIJtOmM6kgqeqoYSB1oQUhZydJqKGne6zLq7QpjSGUolgX3SRNrWIsjCVLITEtviElHiEmJiVInVIpz6aYK0YixKf6pWskPR9DLIwnKaufpQse2qIppSEoDyS6pZojDCuVIC4t0aKLndqrkCSEqd4kg6dnKEinTyRHpQkY4CebEMYphCu/qcKk16P9mlurVCPeId0asJ0RJfgpPiMEoSyfDyjQKCSieqYHFY8o0qjQIZ0l8hNIKHKqUaS/pok1TJoBqSwlLCtKnwOjJCt8pLgsF6Q/JJyndyznLA0l0KaQqbwa3yYUoi6ivKg7LJ4nYSYHMOIZHR+uIEifTKSqqQUlway9pSwjpCGhJlyrzKgjp2UayKP/qiYmBCVhIWioWS1qqR2kz6A0JukeIKKWpZinHCmsrAcp76DhKJ0pByX3qhCmK6YiICOnOyVlGVapxaXdpM0kKChVqPgq26ToozwqvZkSKLInlSp9KI0iOSWiqQEv4qqsHpCp26BjjPstQqPzLJMnzirLqyWa4aeHoskpL7GLE32qjSYuKdgkkSXuo0YYKCZMJq0YVzBmqQUdViPKpKymOyRHIIii7yTrImkoV5AeJLImNKstprYkMyBVoiyj5ZkVJDOZL6ytoiyqMaKMJlcn2i0CqFEibxiJqiGk+ymJtcSnV6iYLJgktymFIq8qcBMLp4Ctsp5+KBOlaiIJK+klO612GueoIK6aHjAtrJ+DJyyoTCXeHBClJBaapBWFCiScpkAhEqS8HJysvKRhJCSr1S+JLIurlqa/pHCSo6ZWJ0aouCrRpfUlzKC+pqAiYRasphGotaZJJFQhSRm5oWIpGJ86KlmmBypIHZkmZydwIJoqEStzluymbBuwLkArEp2apFMg3KRboz4lbZYppO6kZyilqmsewqqBp3cntyl7pdijDSDvKDCsnaHVHRcqFalhpswo6CDho6Me2CeRISAh+ZkPLdegZKACJx8oV6hiqj+k1qlqnp4tmKpWKC4oTafwqmsltSIXJJUpVCs7JHKkaKr4HFymt6BPqWUcE6jEonWoAygUFWcq9x3KK2AkmCjWqYomfayiJDGkE6BanqYpe6qSqaortasOHpQgS5lbr9UVUB9ip5OpFSXSK5spci3yJjweZqwZrNEgnqXSKcYiEKqNFmKriCwXqU0UWaLdpG4lfCOFKYUkZhJwqHyqdKrkKcAqViYLqw==",
+     "lab": [
+      49.98,
+      -9.74,
+      -19.66
+     ],
+     "luma": 0.44121721386909485
+    },
+    "edge_out": {
+     "embedding": "dyaWKDqvd6p5oagkk6S0IbeVj63PK8MiJKSuKEOr9SxEJ0Yr9pwOq1goOamcphQhmqhEpmiqaqySKCIsPSdjImMpMCbbnScpXRUlsNGeS6siIoiovyr+HuSkP6TYKnGeXZ29J4YgxSNFIGAsA6ycJzmh5CKWJsmR9KrEqOWnnh9Tk5Ui1SajpzCkVay+q1YqfCKEnesIGhw6rqIsdiZdGGktmQ0eHmImeSVWor8nAKYrKjagZ6cQqNElch8zLL4nlqrIpm4MCaWJoZcnOChSpXcmlCn1Hdgss6RfnTCsdiTyqZUoSKhYKM6mPCQZp1Of1yaFm84pwioYqtCgA6I4Gv+p2CQvIeacPaI7IowppyN0n2SiiyKBKLUc+aPFHtInBqhwIa4ivBXnKRiqo6OGppU14KArqnAnPCpcnFKgZynCpBMsG50HJB2o+yteLM0o9KiUqWWeECi0ob2jW6kHLA4pcCUoL5KbxCDwH9qc6qDIqe4geawypl8kOCPhJHyrO6YJqG0YAaVuq1shFyeqHdyp1yu9qgalZqBWJfceWqXNovypSyiFrA0qI5v/KIwnrSX6qc+nIqKXHz+owyZvGtimBaa0oMUiEibPqIorlqUCpn4q76GkKK8lrCoLKXEhdCb0qqwvr6qwHPWqOwEyHcYt8aGRLbckxCu+q/gf0abMpgYsErF1F3+qZiUJKPMcaCZ8oXWTSCePI40ceTCmp3QgyCEYpIKo9CTuI7qhYyN+JDYnwSJBJC4ib6pBpuQksJhkowSgCZkvIaMXcqtinEqoSaQrKFUnWy3Gpx8mORHHqYKkTSmUtaylKadpLJoo0SjqIc8qOqHeqJutEKAPKKymJyDvKT8nDa0ZH6erEq5AGA4tNqR3Jfqo3SgaIgqeBJOepKCgYCO9p1ghc53rIZetCqUJJtaqxi7WLAusfactpqOcuKW3J82myim/pSQmNZaXpqUgPJHWp0WoZqOqJA0i1x55pDopaZwdKbWofCpCGR0lHCe7jqUp6ij0GZ2lNpcML6sq4J1jpQUcP6Vlnskmm51knGCkKydYq2sgkaripWAnkypLqbulEyJ0KFurT6K+n1AqIql1pKIppx4EpTqc0ye5IrQf3B3ZLPSfWaX2IgspDanbqcSmnKkTmTQtUKkGKQwpGaNmqVwlxCEBJdMoIiqpI3qg1qsKGq6nZaXnqI4agqn4pV2oBCarI28rOB5KK/0hWimcqGYlU62RI9Sku6Q+nfcomakQq/0qdKobGkWZOZ/Yr8qbjB/4pKaogSQULAIpBy0pIggmrazZq8odxqK6Jv0ixalOICKqDS0NqnOe/52fpTgi/SU8KtYnVxx/qIeq0as3KCIn3CGarA==",
+     "lab": [
+      50.09,
+      -9.8,
+      -19.91
+     ],
+     "luma": 0.44191011786460876
+    },
+    "embedding": "hybeJ8mupqjgpZUiQqCCIRuZx61JLE0ltaC/J3uqDC37JVErE5BSqiso3qeep3yUfKdypdapfKtEKKkr2iWmInYpVSjQlM8o8ZoHsGqcaKoqI4WoACkGIBGl0KJnK3mfCJzlJcgcZiFrIy8sg6stKIGkBCQTJdedDKsTqlKoMiF0oNwhISdYqaikjKycqxkqaSLFoTYLVyLNrZosICXpGVYtuYpdHAEniiVzowUoNaa8Kg+gZad/qB4lkh/rK9YnWKo+p5kgdqFkomMo5SX8oLskvikjIrksQKWAnImsAiV2qoUnDKdzKNynqyX4puSYEiUYlfgpgSqjqU2gSJ6pnPyqBib8IGugNqWeI1IpeiQJnMijgiSyKA+ZLqT1HQgpLae/IM4gSJu6KfeqGaQrqKg1jJxhqgIldiqrkq6UbinOpkQsFqFRI/CmTSx7LOImjKriqZ2fQCfjn4aekKg7LP8oIiXeL92QESLGGimd4p5FqRck4qz8pG8kbSIXJkasLqibptIb5qFUq9whpiZ2HCSplSy4qsWiHqEBJekbmqPPo4qpTCe5rKUpu5hSKGUoHifFqUSoaqAIHFOn8CbGl6+nC6RiowshlCVyqcYrC6ZoqHMqu6NYKbAmaSpNKScjVimVqbov1KpdIrWqoZvWIbAt6KDTLAslPiucq8EWLaaLpBUrQbFUGSqqHia6KKkVeiUqnLwYzyaUI6odmTADqIMhOSTIoNeoWiUcIRqhKyT/I/8mrCF6JBAk96lrqOUkbR1+pEKfpptcHCwaFKs1oE6pPKRBKO4nxyzppr0kMxofqtSkHCintR+n6KYxLIYprClaI/oqopyXqOCscqBjJ3imcCGmKS0oEq3RHp+rja6BGgctWqH5JESoxCfQItahlyBBpUqi1iNZpygkb5rIIJmt6KSbJP+rty4uLZ+rHacUp1SYo6dhKLqnACpIpoknJp2eowEgKpi4pjKoE6UEJo4j/B0/oZMo7Bb0KXWohis9FbokEijTH+AoBCoiHcukAaAWL/4rSBjdpI8dz6FhoGMlf5tUpQ2kACU4q/IhVKmvpmQo7Clyp0mnOiReKbmro6G4nfsqJ6esoxwq3x1epLiZMigbIwIXGw6SLE6cXKTUJLkpPqgfqrmmU6r/olItyKi3KJ0nB6PxqMUkAiPUJMwoTSmnJkSiDawbmN6lZaRsqlIbAKhwpBSoSSZvIgYsESC+Kg4m8Cg6qKUlCK2MJICkTaYxnu8oG6nwqi4rQarVFFGdY6LCrxyUUB9bpeaoICbTKhwqLy3VInkkQ6y5q62fcaIWKUsknKrZIJqqxSx4qX0Zm6DypA8kByP6KPImFxFhp/+pkKqpKIEnoCLuqw==",
+    "hdr": false,
+    "height": 2560,
+    "lab": [
+     49.59,
+     -9.69,
+     -19.85
+    ],
+    "luma": 0.4371,
+    "moment": -0.0525,
+    "motion": 15.4385,
+    "noise": 7.661,
+    "quality": 0.4731,
+    "ref_score": null,
+    "samples": 7,
+    "sharpness": 1174.0486,
+    "shot_size": "medium",
+    "subject_motion": 2.826,
+    "subject_x": 0.499,
+    "subject_y": 0.548,
+    "version": 2,
+    "warmth": -21.79,
+    "width": 1440
+   },
+   "height": 2560,
+   "id": "pxb-385934",
+   "last_used": "2026-12-17T12:25:07+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-385934/",
+   "query": "marble statue",
+   "runs": [
+    "50037830234"
+   ],
+   "seconds": 7.53,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2026/10/29/385934_medium.mp4",
+   "theme": "monuments",
+   "title": "neptune, statue, ocean, waves, water, sea, sculpture, monument, stone, seagull, marble, horizon, maritime, rock, grandiose, majesty, power, voyage, turquoise, bird",
+   "width": 1440,
+   "window": [
+    0.0,
+    7.53
+   ]
+  },
+  "pxb-56536": {
+   "added": "2026-12-17T12:25:01+00:00",
+   "checked_at": "2026-12-17T12:25:01+00:00",
+   "creator_name": "caelan",
+   "creator_url": "https://pixabay.com/videos/id-56536/",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 1.035,
+    "camera_direction": 56.0,
+    "camera_motion": 0.503,
+    "contrast": 0.3518,
+    "edge_in": {
+     "embedding": "9hq/LSCqtyZVqmIlkh1jAZYl36iYJLgozCDcn6eoXiLBqPiUHR+9JYOcu6hBp6cCYq0EKF6eQalnJwYqrKTRnk2jWiZKqAsl+qa9qeEieqAYnw2rBiymmXIl5KWsKOoh2yqbqIklhZ8erGkPKCbxnb6nS5+1JvUU07HlqZyXf6S7FlslqBsBpDApvahvq2YqKyxNrkMqNS2lKZgknaFiErwsnyRwqPgivJJPImsm6iEwHEofxKprps0hFqtIJpYqYiY0KsUg9yNWLAOll52wJWqtah9lK1EebqdKJ0+pmqJ6qGEjvKpYpWIiN6W8ptEqOyHjno2jsijprNQloJBwIHqkcCKIIMUjsKtHJminE5wKJQ6jYJ1HK+kjsSa0JlolrykgmtWqJax4KcWooxzNosk0PKqRqoqo2RzMIt4oEKQMKdQqIR1JGoYqvinyKpMrwa1pqposbqN8KD6bSKUUKYmelKdiMnylPygvKAYi4R1SpoYnCrBfIkQkISp8oYCpkaLBq52jTCVdrLao5CMEKPapIjAGqkScqyK+EQ6eTCRDJEwqwp7frLceB5nhKXupZSldquapLKYpJLUld6PnKKIo/Ap8JICpe6HIp1ctEBmQo5YrMh95KEuoxqKpJkupsCs3pbEpairdJFmlRCA+MXulmariKbmlWx5uq7ypjKuKIh8hva7VKh8gGKUMJUEhFKQNqzegEKJ6pyWhHi0VpP8e/6lzHIgnfZeSHEkgnR4pHwak6ZBSKweo357XoaYp/id1pp8RH5iZKKalfKGiKB8nI6sposEmzyqbqIMkvhYcKHarhK3OtMIktSyBp4AcyiuGpf0iPatRqUKqFScIKSqk0awXKoqouR5LGqmkgCrxlhkrBSY0mnSl/5nlqu6qEazmpe2o8imopPumIyOMJw0olahWKPocASoQIPoiLqolpWYgI62sK1AiiiCHqaOkrZxRjImkvCcgrMWkTZcKJaQqziChJA8odiJTJuakdS2moIyZZqq7pjAgIytTIAEDHqiaMSonJylYI4Yk0SiumFUlPaw9KBAnXKUhH7MhoakXI78hOakopUKlwqRKJEYszyb+KHkmiSHTKKErW5tSqQqoJZ5MLNIjD6UfIsosQaJBnmEhACoLlKkZ26yfGE8tfyOxpMwkIq29JWMo0pqgKRsljCBmKAapjqfRl92draI2IOepvR8+E4QqnCXxJGOgnBwIrK0qryeXoi0jY6UzqAuogawbpxKqcxjxI4QlBZKfq1AoEaRZrf8hm6fJIx2hQCi8rLynXSmvJ5kn8aVLhNuqb6wQKyOJD6gun1+l8jBCpg0tnZ7SqGEiciTIKU6kkagXJT0lbiOIKMmp0yXZpw==",
+     "lab": [
+      64.98,
+      -11.9,
+      -27.62
+     ],
+     "luma": 0.5831451416015625
+    },
+    "edge_out": {
+     "embedding": "rJpyLi2s8KWEqKcj5qOqJMgZRyHHJMaaeZK6rNWqViVeqcIjSylrJ9+hoyVpIE+nUKyUIzyrKhwUK64sU6lTpQ2lxSEFpssgyaDbqkOdjKajpJSlviVcJ58e5STULLOiOqbYotKcLqWMrA2kaJ7QqsWmlSkpJYsoabGjpFQpAajNHV4hNCw/JLqZVKrYqvstmCfOr90oqSnFKhGiU502J+Mt5yiYp3mp1KbKJ2okDShJKDElO6rJpVkoCapDLdAn5SVjKYgoJafdJz0d6yNxK2KqsCu4J+Mrr6KhJLCmtY5mqXEpYSXBKROoDqG9qi8mLSe5GZ4koSUsrDUj7aR/omkoS6BFKREaY6mmKT6k3KG4Jyin06YzKowdCymzKTgndys3nYyrIqwoKVOo1iU0qeE0WquhqAWsY6OjKJ4oeqQqLNMm5idjBuwrNanaJ1MjXaw5qmsq3BT9IcohOyRjJFscdhQcMXip/iZuKnwUoiXFoj0pn6rUoAuhQybjoROkvqIGoI2sGimsqDOsyyadIAWsyS4fpterhhlRKFIhoCRqJQklfaPNoeScDhbrKXqn2iVkHXipdKmHKfwoUqCAKtOeZSH6oKKowKlyqgUwiKodrL0pqaT2KmusMKE4LZOn/ijXIDspHieEIEGkR5/2L5SmR6HhJfmWlSjXqgcjYKy6J6ojCa/xIBoR/aCnqGedDKeqp9Uk8aMzl4idKimJpXCV5qkJHTgiT5jHJm2lWpMoGVSkW6DrLESppqPQH2UpVSNAqDSodSFFlVunbihXHnInz6VtGQGlKqapqdciiaMrEaIco67ktNoWHCjKJIypqSShqH8mWazGqemqhySAIowehKr9H8iqHap8peKoXCvCJwgmGKZGoD6VkCijqMasQw0Hqr2mHiuwFwaosyj9HqYhqaoUKRwoWK0PJwumbqTDpVMeb6m/JGEoZR8xp5skkyc6npyoWiL1q8al6yPLIt0pnqTmHE0qjqWtJRsl0qDyIw4hsKzSrCMYTywkq2OlZqVXMHQohSXCJLcdJyWVogor2KkXKaKekhsKphqRrKoeKbGlxqTgFnCcQSgfJDwqriiDJsmlNqR0JhUmPSJcqyKrbqoFLpcpU6WDKsUstp2mJEkMvi1SDRwRPJtpnecnlSWCI08pd6+fnvEh8ybqJgMnByMMJWCoeai+JKWpNB2Iq/it65+GI2MnjqPCJTolJCziqowqSygBCVgkGqjxpTglpKxjqUmrW6J/JOslnSxkqGMnLZ6oqMQjKyPBK7Ih2iNaqierVyOkIgkoT6l5JNCpi6hLLsmXzx4OpSsfZjAdqLYs2iTgqKCnfiNOKbQh+yjWnJ4lzZiSITepQyc8pw==",
+     "lab": [
+      72.86,
+      -14.29,
+      -30.78
+     ],
+     "luma": 0.6511538028717041
+    },
+    "embedding": "p5wpLWqsah0nq40iXp4NInIll55vIXokHRjMqnepSh6SqEQgxic9KOmkWaGaoMCiP62IJ4ynwqRfKbor06i6oX6mwyYhpbUlvqf+qmGUq6OfoReqsSlDI3skT6BWKE+gCCcXpaYmBRUcrIqYRyRApyCplCIBKAsnH7LBqAUlkKieHzATfyh1J0Io3KoOrGEskCoMr/Ip7yxKLEIjm6MzHjYtrCdaqTOk8Z9oIm4kdyV6KMkjEqsnplwk2asqK8AoOCI5KWMlHKPzKGKgKxK6KUWsXCVvKBYdRqYkKAmlxqFHquooMqOpnCakaqC1qcIociJhoRoigSiIrP4gPpWljJ2g0RsGKKEgjKqPKZ2mBSEoJquoNqYPK58h4yiDJ1koSyxVlRasZqtWKHqoaBhqnEc1PKk9qY2qHQ5SJY4oIqSXKtMniCUNIjEr8iVmK5cmFK0SqfYrjJ1fJoEgw54nKQogS6EmMhCoCimXKIck8iNlpxMn+a70oQsggynXoOCpd6ImqB+qwSbGqa6qrSFvJP6rbjBAqk2m9yFSIx8i3iOzJ3Ip1o0tqhid3xdxKC6maiiup1+qrKSbJ7ookI25KAsiPpodG0ipWqZgqjovgKYUqU8qvp3AKfOrTpkSK8OoICk3plYq4ykEIRKg/53jMAalcKXmKKKe/SQNrHmkL6yAJs+cR6+rKRMkZ6U4lsacxaYwqAGe+Z8xpDKnvSzapbgc3KhFIvckXyGDHVygoh8nJAKirJ8PLNmomaBuneAnFyZ9pQ2hwCG+JPelniFxJOMke6k3HqQjGSMTqr0hhJ8SnZOm2a5Mtb4gtCqXonGj6yl+pz4jSqvTqv+nqiR6KEEdm6ogKIOnpqeiovGo4ylBIAUob4BOmZ2enSGdqbisI6c3qOan4Ct7lW2pLyhqIzYp+annJycfKaNYIWgdPqfTqK8c3KwOKY8muSB8qFaVzyEungqnnydzrPClgyMSIFkrsR58HMgpWJ+JJmwijSlcotYdi6ogrBUm4ytTqYSmo6iTMSolhyKMJPUkACcQGicnC6kjKlohGKm/oHQjMakJKaChC6kUnSSiqSSBJh8rZidfKE6a0AgBJmopAhgeqQGpeaYOLV4nMaZjKKUs+ZS1lVAgVSzalLKczadlnBMtCiV0mfMiNa7kmHwpHSJiJa4kYiJrKNuoPKdTImGgtp/epVusYyP9nCUnbyTxJHgdNSiHqd0r2CesGvQhOaILpkSkSKwjqU+qMqSjJ+sk8yNMqRQo96VgrAcji5rJKDqWCiaRqqOnOyfDJJ4m/qjKDBOqJKrzKnsJbqWqoWIW7TAcpUgtGBwMqbqg/id0KuKlg6HQIL8jdSEHJACqPiSNpg==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     69.59,
+     -13.75,
+     -28.48
+    ],
+    "luma": 0.6237,
+    "moment": -0.0664,
+    "motion": 15.3234,
+    "noise": 5.452,
+    "quality": 0.4648,
+    "ref_score": null,
+    "samples": 19,
+    "sharpness": 664.4121,
+    "shot_size": "medium",
+    "subject_motion": 2.571,
+    "subject_x": 0.712,
+    "subject_y": 0.575,
+    "version": 2,
+    "warmth": -31.23,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-56536",
+   "last_used": "2026-12-17T12:25:01+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-56536/",
+   "query": "classical sculpture",
+   "runs": [
+    "50037830234"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2020/11/16/56536-480624558_medium.mp4",
+   "theme": "monuments",
+   "title": "statue, sculpture, classical-art, ancient, mythology, greek, roman, male-figure, stone, drapery, monument, historic, culture, art, outdoor, low-angle, blue-sky, cloud, weathered",
+   "width": 1280,
+   "window": [
+    6.19,
+    8.0
    ]
   }
  }
