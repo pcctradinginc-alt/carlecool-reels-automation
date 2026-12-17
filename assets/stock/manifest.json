@@ -975,6 +975,45 @@
       "reference_in_s": 89.8,
       "reference_duration_s": 9.8,
       "reference_sha256": "ff0dfe1eb13a28a64996da001530c09377ce98f1c651f75d4ce1bce9637d29ce"
+    },
+    {
+      "id": "homecoming-4fd1c642-child",
+      "file": "homecoming/4fd1c642-child.mp4",
+      "title": "Soldier homecoming: Soldier kisses a smiling child on the cheek",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "8.mov",
+      "reference_in_s": 14.2,
+      "reference_duration_s": 6.5,
+      "reference_sha256": "4fd1c64224a13e2088426e10f31ec2e812473acc931b20585d6765066bbc29a0"
+    },
+    {
+      "id": "homecoming-4fd1c642-bouquet",
+      "file": "homecoming/4fd1c642-bouquet.mp4",
+      "title": "Soldier homecoming: Soldier surprises a woman with flowers at her office and embraces her",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "8.mov",
+      "reference_in_s": 41.9,
+      "reference_duration_s": 10.8,
+      "reference_sha256": "4fd1c64224a13e2088426e10f31ec2e812473acc931b20585d6765066bbc29a0"
+    },
+    {
+      "id": "homecoming-4fd1c642-red-shirt",
+      "file": "homecoming/4fd1c642-red-shirt.mp4",
+      "title": "Soldier homecoming: Woman in red turns around and hugs a soldier in the kitchen",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "8.mov",
+      "reference_in_s": 80.25,
+      "reference_duration_s": 7.7,
+      "reference_sha256": "4fd1c64224a13e2088426e10f31ec2e812473acc931b20585d6765066bbc29a0"
     }
   ]
 }
