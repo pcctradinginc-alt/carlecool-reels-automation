@@ -1,22 +1,46 @@
-name: Recover two missed morning Reels
+name: CarleCool — check overdue Reel deliveries
 on:
-  push:
-    branches: [fix/reel-watchdog-20261217]
-    paths: [.github/workflows/reel-watchdog.yml]
+  schedule:
+    - cron: '8,28,48 5-23 * * *'
+      timezone: Europe/Berlin
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - CarleCool — make and review Reel
+      - CarleCool — build the footage library (off-peak)
+      - CarleCool — collect performance and learn (read-only on platforms)
+      - CarleCool — tidy review issues
+    types: [completed]
+    branches: [main]
 permissions:
-  actions: write
   contents: read
+  actions: write
+concurrency:
+  group: carlecool-check-overdue
+  cancel-in-progress: false
 jobs:
-  recover:
-    if: github.run_attempt == 1
+  check:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_repository.full_name == github.repository &&
+        (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')))
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - name: Ask the main workflow to check due slots twice
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            carlecool
+            data/rotation.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'requests>=2.32,<3'
+      - name: Check production journal and request regular slots
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          test "$(TZ=Europe/Berlin date +%F)" = 2026-12-17
-          for slot in 1 2; do
-            gh workflow run daily-reel.yml --repo "$GITHUB_REPOSITORY" --ref main -f slot_run=true
-          done
+        run: python -m carlecool.reel_watchdog
