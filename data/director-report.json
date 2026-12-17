@@ -31,37 +31,37 @@
    },
    "platforms": {
     "tiktok": {
-     "posts": 1,
-     "median_views": 8.0,
-     "median_completion": 0.0909,
-     "median_avg_watch_ms": 4700.0,
+     "posts": 2,
+     "median_views": 119.0,
+     "median_completion": 0.0535,
+     "median_avg_watch_ms": 3715.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 1,
-     "median_views": 16.0,
+     "posts": 2,
+     "median_views": 11.5,
      "median_completion": null,
-     "median_avg_watch_ms": 6335.0,
+     "median_avg_watch_ms": 4773.5,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
    }
   },
   "dexter_navy": {
-   "deliveries": 3,
-   "regular": 2,
+   "deliveries": 4,
+   "regular": 3,
    "manual_tests": 1,
    "revisions": 1,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 1,
+   "published": 2,
    "published_by_class": {
-    "unknown": 1
+    "unknown": 2
    },
    "discarded": 2,
    "rejected": 2,
-   "approval_rate": 0.333,
+   "approval_rate": 0.5,
    "rejection_reasons": {
     "picture_and_sound": 2,
     "opening": 2,
@@ -76,20 +76,21 @@
    "themes": {
     "studio": 1,
     "surfing": 1,
-    "london_paris": 1
+    "london_paris": 1,
+    "los_angeles": 1
    },
-   "songs_used": 3,
+   "songs_used": 4,
    "versions": {
-    "2.0.0": 3
+    "2.0.0": 4
    },
    "platforms": {
     "tiktok": {
-     "posts": 0,
-     "median_views": null,
-     "median_completion": null,
-     "median_avg_watch_ms": null,
-     "shares_per_1000_views": null,
-     "saves_per_1000_views": null
+     "posts": 1,
+     "median_views": 235.0,
+     "median_completion": 0.0,
+     "median_avg_watch_ms": 1600.0,
+     "shares_per_1000_views": 0.0,
+     "saves_per_1000_views": 0.0
     },
     "instagram": {
      "posts": 0,
@@ -141,18 +142,18 @@
    "versions": {},
    "platforms": {
     "tiktok": {
-     "posts": 50,
+     "posts": 51,
      "median_views": 208.0,
      "median_completion": 0.0086,
-     "median_avg_watch_ms": 2080.0,
+     "median_avg_watch_ms": 2130.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 18,
-     "median_views": 19.5,
+     "posts": 19,
+     "median_views": 19.0,
      "median_completion": null,
-     "median_avg_watch_ms": 4097.0,
+     "median_avg_watch_ms": 4096.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -189,10 +190,10 @@
    "versions": {},
    "platforms": {
     "tiktok": {
-     "posts": 26,
-     "median_views": 204.0,
-     "median_completion": 0.0046,
-     "median_avg_watch_ms": 1780.0,
+     "posts": 27,
+     "median_views": 205.0,
+     "median_completion": 0.0045,
+     "median_avg_watch_ms": 1770.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
@@ -296,9 +297,9 @@
    }
   },
   "the_blaze": {
-   "deliveries": 2,
+   "deliveries": 5,
    "regular": 1,
-   "manual_tests": 1,
+   "manual_tests": 4,
    "revisions": 0,
    "one_off_tests": 0,
    "unclassified": 0,
@@ -306,23 +307,65 @@
    "published_by_class": {
     "unknown": 1
    },
-   "discarded": 1,
-   "rejected": 1,
-   "approval_rate": 0.5,
+   "discarded": 3,
+   "rejected": 3,
+   "approval_rate": 0.25,
    "rejection_reasons": {
-    "coherence": 1,
+    "opening": 3,
+    "emotion": 3,
+    "coherence": 2,
+    "repetition": 2,
+    "picture_and_sound": 2,
     "footage_or_theme": 1,
-    "opening": 1,
-    "emotion": 1,
-    "repetition": 1
+    "too_little_dynamics": 1
    },
    "themes": {
+    "family_homecoming": 3,
     "road_trip_friends": 1,
     "friendship": 1
    },
-   "songs_used": 2,
+   "songs_used": 4,
    "versions": {
-    "2.0.0": 2
+    "2.0.0": 5
+   },
+   "platforms": {
+    "tiktok": {
+     "posts": 0,
+     "median_views": null,
+     "median_completion": null,
+     "median_avg_watch_ms": null,
+     "shares_per_1000_views": null,
+     "saves_per_1000_views": null
+    },
+    "instagram": {
+     "posts": 0,
+     "median_views": null,
+     "median_completion": null,
+     "median_avg_watch_ms": null,
+     "shares_per_1000_views": null,
+     "saves_per_1000_views": null
+    }
+   }
+  },
+  "visual_sampling": {
+   "deliveries": 1,
+   "regular": 1,
+   "manual_tests": 0,
+   "revisions": 0,
+   "one_off_tests": 0,
+   "unclassified": 0,
+   "published": 0,
+   "published_by_class": {},
+   "discarded": 0,
+   "rejected": 0,
+   "approval_rate": null,
+   "rejection_reasons": {},
+   "themes": {
+    "cosmic_lab": 1
+   },
+   "songs_used": 1,
+   "versions": {
+    "3.0.0": 1
    },
    "platforms": {
     "tiktok": {
@@ -344,19 +387,19 @@
    }
   },
   "woodkid": {
-   "deliveries": 3,
-   "regular": 2,
+   "deliveries": 4,
+   "regular": 3,
    "manual_tests": 1,
    "revisions": 0,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 1,
+   "published": 2,
    "published_by_class": {
-    "unknown": 1
+    "unknown": 2
    },
    "discarded": 1,
    "rejected": 1,
-   "approval_rate": 0.5,
+   "approval_rate": 0.667,
    "rejection_reasons": {
     "opening": 1,
     "emotion": 1
@@ -364,11 +407,12 @@
    "themes": {
     "equestrian": 1,
     "tennis": 1,
-    "mountains_volcano": 1
+    "mountains_volcano": 1,
+    "monuments": 1
    },
-   "songs_used": 2,
+   "songs_used": 3,
    "versions": {
-    "2.0.0": 3
+    "2.0.0": 4
    },
    "platforms": {
     "tiktok": {
@@ -391,9 +435,9 @@
   }
  },
  "production_success": {
-  "slots": 69,
-  "delivered": 67,
-  "success_rate": 0.971,
+  "slots": 72,
+  "delivered": 70,
+  "success_rate": 0.972,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -402,16 +446,16 @@
     "success_rate": 1.0
    },
    "woodkid": {
-    "slots": 3,
-    "delivered": 2,
+    "slots": 4,
+    "delivered": 3,
     "failed_or_open": 1,
-    "success_rate": 0.667
+    "success_rate": 0.75
    },
    "dexter_navy": {
-    "slots": 3,
-    "delivered": 2,
+    "slots": 4,
+    "delivered": 3,
     "failed_or_open": 1,
-    "success_rate": 0.667
+    "success_rate": 0.75
    },
    "anthony_mandler": {
     "slots": 2,
@@ -426,6 +470,12 @@
     "success_rate": 1.0
    },
    "the_blaze": {
+    "slots": 1,
+    "delivered": 1,
+    "failed_or_open": 0,
+    "success_rate": 1.0
+   },
+   "visual_sampling": {
     "slots": 1,
     "delivered": 1,
     "failed_or_open": 0,
@@ -448,6 +498,11 @@
     "delivered": 1,
     "success_rate": 1.0
    },
+   "dexter_navy/los_angeles": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
    "dexter_navy/surfing": {
     "attempts": 1,
     "delivered": 1,
@@ -464,6 +519,16 @@
     "success_rate": 1.0
    },
    "the_blaze/friendship": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "visual_sampling/cosmic_lab": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "woodkid/monuments": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
