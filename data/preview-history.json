@@ -6360,6 +6360,37 @@
         "space": "spacious",
         "bpm": 99.4
       }
+    },
+    {
+      "at": "2026-12-17T13:14:41+00:00",
+      "kind": "daily",
+      "run_id": 50058750575,
+      "track_id": "2437525050",
+      "video_ids": [
+        "pl-cbas_00008",
+        "pxb-237638",
+        "sS432VW1xf",
+        "wV5xiLVt8D"
+      ],
+      "sha256": "ceb192bab5bb0c62d785f58f18aa01b5b02398e0040888acd88065225f10407c",
+      "trigger": "workflow_dispatch",
+      "style": "the_blaze",
+      "theme": "family_homecoming",
+      "trend_bucket": "signature",
+      "hook_strategy": "unusual",
+      "excerpt": "second",
+      "length_bucket": "short",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 92.3
+      }
     }
   ]
 }
