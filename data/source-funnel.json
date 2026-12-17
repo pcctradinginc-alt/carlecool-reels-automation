@@ -4068,6 +4068,86 @@
     "iYPyDjkeQV",
     "RumYOD3gR2"
    ]
+  },
+  {
+   "at": "2026-12-17T11:31:05+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 4,
+     "content_excluded": 48,
+     "missing_cache": 12,
+     "searches": 8,
+     "used": 3
+    },
+    "europeana": {
+     "raw_hits": 5,
+     "searches": 1
+    },
+    "nara": {
+     "missing_cache": 6
+    },
+    "peertube": {
+     "missing_cache": 4
+    },
+    "pixabay": {
+     "cap_reached": 5,
+     "content_excluded": 60,
+     "missing_cache": 12,
+     "raw_hits": 450,
+     "searches": 10,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 6,
+     "missing_cache": 16,
+     "raw_hits": 75,
+     "scene_failed": 1,
+     "searches": 1
+    },
+    "wikimedia": {
+     "raw_hits": 14,
+     "searches": 2
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1292,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 71,
+     "eligible": 0,
+     "reserve_locked": 2,
+     "selected": 2,
+     "with_file": 9
+    },
+    "library_rendered": 0,
+    "on_theme": 20,
+    "on_theme_left_out": {
+     "iYPyDjkeQV": "look-alike cut",
+     "pl-chi_000027": "scene check"
+    },
+    "reachable": 27,
+    "rendered": 4,
+    "screen_time": {
+     "G0yhOLc9CL": 1.58,
+     "I9ZfrL4rTK": 2.25,
+     "RumYOD3gR2": 3.21,
+     "pxb-33035": 1.96
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 18
+    }
+   },
+   "run": "50037819434",
+   "theme": "los_angeles",
+   "used_ids": [
+    "G0yhOLc9CL",
+    "I9ZfrL4rTK",
+    "pxb-33035",
+    "RumYOD3gR2"
+   ]
   }
  ]
 }
