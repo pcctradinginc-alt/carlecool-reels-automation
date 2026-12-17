@@ -6263,6 +6263,39 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-17T11:21:03+00:00",
+      "kind": "daily",
+      "run_id": 50037815303,
+      "track_id": "2437525053",
+      "video_ids": [
+        "pxb-157352",
+        "pxb-41878",
+        "pxb-161450",
+        "iYPyDjkeQV",
+        "RumYOD3gR2"
+      ],
+      "sha256": "6cf7af30661f11a7061435c7165044d1b5514a42752263e805a073d3cfbe7b74",
+      "trigger": "workflow_dispatch",
+      "style": "visual_sampling",
+      "theme": "cosmic_lab",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "very_short",
+      "director": "visual_sampling",
+      "bildwelt": "sampler",
+      "dominant_colour": "Cathode Blue",
+      "director_version": "3.0.0",
+      "slot": "2026-12-17",
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
