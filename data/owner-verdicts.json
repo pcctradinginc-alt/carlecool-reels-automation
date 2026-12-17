@@ -369,6 +369,35 @@
    "production": "manual_test",
    "track_id": "2437525062",
    "excerpt": "start"
+  },
+  {
+   "issue": 420,
+   "verdict": "rejected",
+   "at": "2026-12-17T15:47:42+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics",
+    "no_story"
+   ],
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525059",
+   "excerpt": "hook",
+   "scenes": [
+    1
+   ],
+   "scene_clips": [
+    "pxb-34475"
+   ]
   }
  ],
  "trend_choices": [
