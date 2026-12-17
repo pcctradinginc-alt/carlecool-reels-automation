@@ -1263,6 +1263,52 @@
     "hV3xjiORHB"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "iuz1PC0pOG",
+   "issue": 419,
+   "motif": "mother daughter",
+   "title": "A mom wins a game of UNO against her daughter",
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "at": "2026-12-17T15:28:42+00:00",
+   "embedding": "4CbJLIkxaqY5pF6o2htLHhcaiiUWqc6laCT7KnInGqROnH6pfKg1mhEbqJ0vpk4br6fhqtGq8p0EqOQmg5+BLOWliSsRJ76gZ5rvLLIjIBlCmU2qCR1HJjMe0J1Pmm8ovikqoikl7CvIpNoh5q9jpvKpwimZnt+gVKveJEWjnqmCIqcjJiBLL6kp86j2rJwrjCQVpB2eHy1uqp4pw6jkqTAo06avoUAcTyNbI6ikRZZyHd6keB1BqlacBCB5GgggEaeiJ+SfUKSjKnwcBp/IpJudWqAaLTSjuqkmHq8qVKlFpYgfYybloSKbGSyfmGowXKdAoaSXJij4p7CVRiikKngiZR1KpzGlNqBHKX4YVqgDIRMiN6YzGF+l/Ca6ok4lait7HxKgzKTuJ/QZJKN2pFQ2iKUyowkoC5V0pQAqUZbYlnUowRnqKIAhgC0dJAcOX5LvJjordaWGKrQm+KJUJM2l4SkVK08cqioWHz6r1hxspnSYFi9WKMGjASr0ICcvYxwimESh8SNpEl6ha6J9m3itFCyVnNGli5y1p68jq6BOHKuen5htH1qoyKB1Kaeo4CFCpk2oXC0vIxeWe6Xjp4qmjxvsJiMiwqdBm5csAqjDqFKmwysUF9ydeycvozcgqiuPro0mWp+pJmQe0plEJTEo3CYDrqugjaj1rBOqwx/vJiupJ65EpmYiLpzhKV2kAiUPKEQjESQepEqo0irRqbYoxylvpcgdridsp+ojOipZJ/seFZ1AKd+peqgPJEifdyjqJA0rEqVjJfyeXRoYJoen76W4KOsjvq/6qAGkraErLdykTaxXtrcmLCIkploseKF1IjUkXqoloUqkCqU6IU4X5qY9pHCpEKXrHWcoTyAjpdihHCijqkKr0yn1KL8cPahGJGmjYR1xqOAcoB80oiEptqxXJNMnBSwAKfio+JwZq5qih50GJ7Qcy6DOKM6h1ZS/KlilR6ScqRUl6CBgKVSpein6JNUdCp60KiCjGzC6oFScg51SHkgo6KQCogalRKLVMVMSfSd9pBmiVh+dpiSYOCgZKjMVALCJozwgtCDlJUkjMCSmo4ijh6tdI+keCacDnz0jjSS9q60ZbCawoD0iaiNDKO8gK6VeJkygABrnJBCmFasHqQckEZ1lKTcuox9WqPwPzKgsphAnDiitIU8pi6LYoQUmkycJqiWrJZ/tpmupWSxfHKypaKYwFkWtO50FpOCd1yoOHzikI6JSKe8jHaSpqAio3qbWKDmpA6z0paEnmKQvKXMmZSOaIJ6kbSDPpoqozyqnKQ+m9ailquQbPSfyFyehAia6JuUZoy3LH+OUiyhUJEQqSifcKYujV6AIJiKaBSCEooSkjaShng==",
+   "kept_ids": [
+    "pxb-5628",
+    "pxb-3139",
+    "pxb-10874",
+    "pl-MotherTa1952",
+    "nara-29790",
+    "nara-4504588",
+    "A6sagPNY1X",
+    "WtNCIHL75C",
+    "ORvl6BhGkH",
+    "pl-MemberOfTheF",
+    "dvids-921109",
+    "dvids-146197",
+    "dvids-316441",
+    "wm-4866c25209dd"
+   ],
+   "diagnosis": [
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": 2.13,
+     "value": 57.7519
+    },
+    {
+     "trait": "blurry",
+     "label": "unscharf",
+     "z": -1.88,
+     "value": 1521.8988
+    },
+    {
+     "trait": "blocky",
+     "label": "Kompressionsartefakte",
+     "z": 1.09,
+     "value": 1.086
+    }
+   ]
   }
  ],
  "kept": [
@@ -1675,6 +1721,21 @@
    "id": "hV3xjiORHB",
    "issue": 392,
    "motif": "american flag"
+  },
+  {
+   "id": "pl-MemberOfTheF",
+   "issue": 419,
+   "motif": "vintage americana"
+  },
+  {
+   "id": "dvids-146197",
+   "issue": 419,
+   "motif": "homecoming"
+  },
+  {
+   "id": "dvids-316441",
+   "issue": 419,
+   "motif": "coast guard homecoming"
   }
  ]
 }
