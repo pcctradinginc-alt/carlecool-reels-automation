@@ -112,6 +112,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # owner, 17 Dec: queued runs must see the history the previous run wrote, not the
+          # commit at dispatch time (two Homecoming runs got the same song and clips)
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -198,6 +201,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # owner, 17 Dec: latest main, so a queued run sees the previous run's history
+          ref: main
           # History is written via the GitHub API; no git token on disk.
           persist-credentials: false
       - uses: actions/setup-python@v5
