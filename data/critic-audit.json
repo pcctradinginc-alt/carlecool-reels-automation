@@ -1,97 +1,97 @@
 {
- "at": "2026-12-17T15:04:23+00:00",
+ "at": "2026-12-17T20:34:42+00:00",
  "min_n": 40,
- "decisions": 155,
- "labelled": 138,
+ "decisions": 158,
+ "labelled": 140,
  "critic_score": {
-  "auc": 0.489,
+  "auc": 0.488,
   "ci90": [
-   0.405,
-   0.572
+   0.403,
+   0.571
   ],
   "n_good": 83,
-  "n_bad": 41,
+  "n_bad": 43,
   "status": "not predictive"
  },
  "plan_total": {
-  "auc": 0.37,
+  "auc": 0.342,
   "ci90": [
-   0.216,
-   0.564
+   0.196,
+   0.499
   ],
   "n_good": 29,
-  "n_bad": 11,
+  "n_bad": 13,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.602,
+   "auc": 0.578,
    "ci90": [
-    0.439,
-    0.749
+    0.432,
+    0.721
    ],
    "n_good": 29,
-   "n_bad": 11,
+   "n_bad": 13,
    "status": "not predictive"
   },
   "quality": {
-   "auc": 0.583,
+   "auc": 0.56,
    "ci90": [
-    0.433,
-    0.724
+    0.422,
+    0.708
    ],
    "n_good": 29,
-   "n_bad": 11,
+   "n_bad": 13,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.48,
+   "auc": 0.427,
    "ci90": [
-    0.31,
-    0.661
+    0.265,
+    0.599
    ],
    "n_good": 29,
-   "n_bad": 11,
+   "n_bad": 13,
    "status": "not predictive"
   },
   "variety": {
-   "auc": 0.371,
+   "auc": 0.391,
    "ci90": [
-    0.223,
-    0.541
+    0.239,
+    0.538
    ],
    "n_good": 29,
-   "n_bad": 11,
+   "n_bad": 13,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.627,
+   "auc": 0.615,
    "ci90": [
-    0.473,
-    0.763
+    0.467,
+    0.743
    ],
    "n_good": 29,
-   "n_bad": 11,
+   "n_bad": 13,
    "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.392,
+   "auc": 0.422,
    "ci90": [
-    0.276,
-    0.5
+    0.312,
+    0.544
    ],
    "n_good": 29,
-   "n_bad": 11,
+   "n_bad": 13,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.641,
+   "auc": 0.618,
    "ci90": [
-    0.495,
-    0.798
+    0.456,
+    0.771
    ],
    "n_good": 29,
-   "n_bad": 11,
+   "n_bad": 13,
    "status": "not predictive"
   }
  },
@@ -131,14 +131,14 @@
    "auc": 0.667,
    "ci90": null,
    "n_good": 3,
-   "n_bad": 1,
+   "n_bad": 2,
    "status": "insufficient"
   },
   "the_blaze": {
-   "auc": 0.333,
+   "auc": 0.25,
    "ci90": null,
    "n_good": 1,
-   "n_bad": 3,
+   "n_bad": 4,
    "status": "insufficient"
   },
   "woodkid": {
