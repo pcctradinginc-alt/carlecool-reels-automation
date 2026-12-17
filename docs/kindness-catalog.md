@@ -55,3 +55,17 @@ Zwei aktive Clips für LANA im Thema `warm`. Beide sind stumm und in H.264 mit 7
 | ca. 32–54 | Lkw an einer Kreuzung | Ausgeschieden. Wechselnde Textblöcke verdecken die Handlung, die Personen bleiben zu klein. |
 | ca. 54–68 | Blaue Kostüme hinter einer Fensterfront | Ausgeschieden. Fensterrahmen verdecken die Reaktionen, Schrift im Hintergrund und unruhige Kameraführung. |
 | 72,60–80,10 | [Human Kindness · Pannenhilfe](../assets/stock/kindness/221a8801-push.mp4) | 7,50 s. Der Ausschnitt folgt dem Helfer beim Anschieben des Wagens. Ende vor dem vorbeifahrenden Auto. Kennzeichen im Hintergrund sind unscharf und nicht lesbar. |
+
+## 5.mov · 17.12.2026
+
+[Heartwarming · Eine Frau nimmt einen Welpen in den Arm](../assets/stock/kindness/ffa65a22-puppy.mp4) · 38,68–45,85 s · 7,17 s · aktiv für LANA im Thema `warm`.
+
+Der Hochformatausschnitt folgt dem Aufheben des Welpen. Die frühere Texteinblendung entfällt durch den Einstieg, der beschriftete Pullover bleibt außerhalb des Bilds. Die Schatten wurden wegen des Gegenlichts aufgehellt. Der Kameraschwenk beim Aufstehen bleibt kurz sichtbar. H.264, 720 × 1280, 30 fps, stumm. Texterkennung über alle 215 Bilder und visuelle Stichproben ergaben keine lesbare Schrift.
+
+| Quellzeit ca. | Weitere Motive | Grund für die Auslassung |
+| --- | --- | --- |
+| 0–2 s | Parkplatz | Fortsetzung der Pannenhilfe aus 4.mov ohne eigenständige Handlung |
+| 2–11 s | Übergabe am Müllwagen | Text über der Bildmitte verdeckt die Übergabe |
+| 11–23 s | Tier am Zebrastreifen | Nachtaufnahme mit blendenden Scheinwerfern und kleinem Motiv am unteren Rand |
+| 23–38,68 s | Ankunft in der Küche | Einblendung und langer Vorlauf bis zur Begegnung |
+| 45,85–60 s | Polizist und Kinder auf dem Sportplatz | Kurze wechselnde Einstellungen, Schrift auf Uniform und Trikots direkt an den Personen |
