@@ -4220,6 +4220,38 @@
     "pxb-27197",
     "iYPyDjkeQV"
    ]
+  },
+  {
+   "at": "2026-12-17T13:08:38+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 1
+    },
+    "europeana": {
+     "raw_hits": 37,
+     "searches": 5
+    },
+    "peertube": {
+     "raw_hits": 60,
+     "searches": 5
+    },
+    "pixabay": {
+     "refetched": 11
+    },
+    "prelinger": {
+     "content_excluded": 52,
+     "raw_hits": 151,
+     "searches": 3
+    },
+    "wikimedia": {
+     "raw_hits": 5,
+     "searches": 12
+    }
+   },
+   "kind": "library",
+   "run": "50057258603",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
