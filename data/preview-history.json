@@ -6490,6 +6490,39 @@
         "space": "tight",
         "bpm": 76.0
       }
+    },
+    {
+      "at": "2026-12-17T15:37:12+00:00",
+      "kind": "revision",
+      "run_id": 50088457623,
+      "track_id": "2437525059",
+      "video_ids": [
+        "pxb-34475",
+        "g7AUbr2VpA",
+        "dvids-921109",
+        "pl-MemberOfTheF",
+        "0HKg4vnrb9"
+      ],
+      "sha256": "566103341f5b6afe60acc679bfc0a92903c0e4bb03cd814ebf7567612c7d85b1",
+      "trigger": "issue_comment",
+      "style": "the_blaze",
+      "theme": "family_homecoming",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "finally home",
+      "excerpt": "hook",
+      "length_bucket": "narrative",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "slow",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 76.0
+      }
     }
   ]
 }
