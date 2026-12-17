@@ -1014,6 +1014,58 @@
       "reference_in_s": 80.25,
       "reference_duration_s": 7.7,
       "reference_sha256": "4fd1c64224a13e2088426e10f31ec2e812473acc931b20585d6765066bbc29a0"
+    },
+    {
+      "id": "homecoming-28708e16-blue-star",
+      "file": "homecoming/28708e16-blue-star.mp4",
+      "title": "Soldier homecoming: Close-up of a smiling child with glasses embracing a soldier",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "10.mov",
+      "reference_in_s": 39.95,
+      "reference_duration_s": 4.8,
+      "reference_sha256": "28708e16c52a62ad0d61e7bd6f6f2e6faad1e142347320ce5b50ca893793ad2c"
+    },
+    {
+      "id": "homecoming-28708e16-striped-top",
+      "file": "homecoming/28708e16-striped-top.mp4",
+      "title": "Soldier homecoming: Woman in stripes embraces a soldier",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "10.mov",
+      "reference_in_s": 55.6,
+      "reference_duration_s": 6.6,
+      "reference_sha256": "28708e16c52a62ad0d61e7bd6f6f2e6faad1e142347320ce5b50ca893793ad2c"
+    },
+    {
+      "id": "homecoming-28708e16-backpack",
+      "file": "homecoming/28708e16-backpack.mp4",
+      "title": "Soldier homecoming: Student wearing a backpack rushes to hug a soldier",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "10.mov",
+      "reference_in_s": 68.8,
+      "reference_duration_s": 10.5,
+      "reference_sha256": "28708e16c52a62ad0d61e7bd6f6f2e6faad1e142347320ce5b50ca893793ad2c"
+    },
+    {
+      "id": "homecoming-28708e16-white-shirt",
+      "file": "homecoming/28708e16-white-shirt.mp4",
+      "title": "Soldier homecoming: Man in a white shirt welcomes a soldier with open arms",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "10.mov",
+      "reference_in_s": 90.2,
+      "reference_duration_s": 10.4,
+      "reference_sha256": "28708e16c52a62ad0d61e7bd6f6f2e6faad1e142347320ce5b50ca893793ad2c"
     }
   ]
 }
