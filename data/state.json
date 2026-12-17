@@ -11670,7 +11670,12 @@
     "at": "2026-12-17T12:35:23.691375+00:00",
     "issue_number": 414,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b23d7104af5b26b872ca88c",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
