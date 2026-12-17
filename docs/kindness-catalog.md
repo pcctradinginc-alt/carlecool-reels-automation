@@ -22,7 +22,9 @@ Dokumentarische Rettungsszene. Geeignet für Zusammenhalt in einer Notsituation.
 
 7,30 s · 720 × 1280 · 30 fps · H.264 · stumm. Bewegter Ausschnitt mit 540 × 960 Quellpixeln, Kontrast leicht erhöht, Sättigung reduziert. Fahrzeugschrift oberhalb und Warnwestenaufdruck unterhalb des Ausschnitts. Texterkennung über alle 219 Einzelbilder und Sichtkontrolle von Stichproben und Treffern ergaben keine erkennbare Schrift.
 
-**Status** · Rechtebestätigung für diese Serie ausstehend. Kein Eintrag im aktiven Manifest.
+**Freigabe** · Der Nutzer hat für die Serie Heartwarming / Human Kindness die Rechte zur Bearbeitung, Speicherung im Repo und kommerziellen Social-Media-Nutzung sowie die nötigen Einwilligungen bestätigt.
+
+[Clip ansehen](../assets/stock/kindness/c0f201cb-truck.mp4) · Im [Manifest](../assets/stock/manifest.json) als Kandidat für LANA im Thema `warm` geführt. Die regulären Stil- und Wiederholungsprüfungen gelten weiterhin.
 
 Schnitt zum Wiederherstellen aus der Originaldatei (SHA-256 `c0f201cb050bc766f8f5079d1c13b0d3591d4325a275edd7e02e98fe74d31583`)
 

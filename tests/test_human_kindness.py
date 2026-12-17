@@ -15,3 +15,22 @@ def test_kindness_scores_require_visible_action_and_respect_exclusions(monkeypat
 
     monkeypatch.setattr(storytelling, "emotion_scores", scores)
     assert human_moments.kindness_scores([{}] * 4, None, {3}) == [0.1, None, None, None]
+
+
+def test_kindness_stock_is_reserved_and_requires_both_permissions(tmp_path, monkeypatch):
+    import json
+    from carlecool.video import fallback_videos
+
+    monkeypatch.chdir(tmp_path)
+    stock = tmp_path / "assets" / "stock"
+    stock.mkdir(parents=True)
+    (stock / "help.mp4").touch()
+    clips = [
+        dict(id=str(i), file="help.mp4", kindness=True, license_confirmed=rights,
+             commercial_social_allowed=social)
+        for i, (rights, social) in enumerate([(True, True), (False, True), (True, False)])
+    ]
+    (stock / "manifest.json").write_text(json.dumps({"clips": clips}), encoding="utf-8")
+    assert [v.id for v in fallback_videos(set(), kindness=True)] == ["0"]
+    assert not fallback_videos(set())
+    assert not fallback_videos(set(), homecoming=True)

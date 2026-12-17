@@ -1183,6 +1183,25 @@
       "reference_in_s": 43.65,
       "reference_duration_s": 8.6,
       "reference_sha256": "c15dacc9688860021c001f1c0d8f608bcd80f91bfd0d169be52e4947996a57b0"
+    },
+    {
+      "id": "kindness-c0f201cb-truck",
+      "file": "kindness/c0f201cb-truck.mp4",
+      "title": "Human Kindness: Bystanders support a man climbing out of a damaged truck",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "rescue",
+        "teamwork",
+        "helping hands"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "1(1).mov",
+      "reference_sha256": "c0f201cb050bc766f8f5079d1c13b0d3591d4325a275edd7e02e98fe74d31583",
+      "reference_in_s": 18.5,
+      "reference_duration_s": 7.3
     }
   ]
 }

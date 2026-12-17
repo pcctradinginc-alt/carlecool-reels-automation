@@ -763,6 +763,10 @@ def _search_stock(run: "ReelRun") -> None:
         apply_coverr_plan()
     candidates = gather_videos(config.coverr_key, features.mood, recent, wanted=(150 if _people_gate.PEOPLE_ALL else 60), keywords=keywords,
                                max_lanes=len(keywords), exact=style_pkg.search_ladders(style_words))
+    # Documentary rescues are unsuitable for the California Good Vibes lane.
+    if theme == "warm" and run.take("kindness"):
+        from .video import fallback_videos
+        candidates.extend(fallback_videos(recent, kindness=True))
     focus_family = themes.focus_plan(edition)[0] if themes.focus() else None
     candidates = [
         v for v in candidates

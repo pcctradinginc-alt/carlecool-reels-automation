@@ -447,11 +447,11 @@ def search_coverr(key: str, mood: str, recent: set[str], session=None, wanted=8,
     return found[:wanted]
 
 
-def fallback_videos(recent: set[str], *, homecoming: bool = False) -> list[Video]:
+def fallback_videos(recent: set[str], *, homecoming: bool = False, kindness: bool = False) -> list[Video]:
     manifest = json.loads(Path("assets/stock/manifest.json").read_text(encoding="utf-8"))
     videos = []
     for item in manifest.get("clips", []):
-        if bool(item.get("homecoming")) != homecoming:
+        if bool(item.get("homecoming")) != homecoming or bool(item.get("kindness")) != kindness:
             continue
         if not item.get("license_confirmed") or not item.get("commercial_social_allowed"):
             continue
