@@ -33,3 +33,13 @@ ffmpeg -ss 18.5 -i '1(1).mov' -t 7.3 \
   -vf "setpts=PTS-STARTPTS,fps=30,crop=540:960:'376-60*clip((t-1.6)/1.8,0,1)+117*clip((t-4)/2.5,0,1)':356,scale=720:1280:flags=lanczos,eq=contrast=1.03:saturation=0.86,setsar=1" \
   -threads 5 -an -map_metadata -1 -c:v libx264 -preset fast -crf 18 -movflags +faststart c0f201cb-truck.mp4
 ```
+
+## 3.mov · 17.12.2026
+
+Quelle der Kindness-Serie, SHA-256 `2a5022e437da4ee9204df425d87985093d72875ad66dcb7182ae4dcff17d4b7e`. Alle drei Szenen bleiben außerhalb des aktiven Manifests.
+
+| Quellzeit ca. | Motiv | Schnittprüfung |
+| --- | --- | --- |
+| 0–11 s | Heartwarming · Umarmung auf der Tribüne | Schrift auf dem Trikot und NY-Monogramm auf der Kappe direkt an den Gesichtern. Ein engerer Ausschnitt verliert die Umarmung. |
+| 11–23 s | Heartwarming · Zwei Menschen gehen Arm in Arm über den Zebrastreifen | Längere Fassung des Motivs aus `1(1).mov`. Im Ausschnitt mit 252 × 448 Quellpixeln ist der Taschenaufdruck zeitweise sichtbar. Bei 198 × 352 fehlen selbst für eine kurze Nahaufnahme genügend Details. |
+| 23–37,28 s | Human Kindness · Heuballen auf der Straße | Beim Kameraschwenk verdecken Innenraum und Ladefläche die Handlung. Der Mann mit dem Ballen kommt erst kurz vor Ende klar ins Bild. Reifenbeschriftung und Shirtaufdruck erschweren den Zuschnitt zusätzlich. |
