@@ -1271,6 +1271,26 @@
       "reference_sha256": "ffa65a22ae37508d8987af5057e450be6fec2a4c7336320d7f1101a568b2ccc5",
       "reference_in_s": 38.68,
       "reference_duration_s": 7.167
+    },
+    {
+      "id": "kindness-92ae3dc6-wave",
+      "file": "kindness/92ae3dc6-wave.mp4",
+      "title": "Heartwarming: Child and adult wave to each other through a glass door",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "waving",
+        "child",
+        "farewell",
+        "doorway"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "7.mov",
+      "reference_sha256": "92ae3dc6efff01929bec3f5948164e318aefd35dc493edc6720751d215346770",
+      "reference_in_s": 15.58,
+      "reference_duration_s": 8.9
     }
   ]
 }

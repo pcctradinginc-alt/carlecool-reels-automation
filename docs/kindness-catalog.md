@@ -69,3 +69,25 @@ Der Hochformatausschnitt folgt dem Aufheben des Welpen. Die frühere Texteinblen
 | 11–23 s | Tier am Zebrastreifen | Nachtaufnahme mit blendenden Scheinwerfern und kleinem Motiv am unteren Rand |
 | 23–38,68 s | Ankunft in der Küche | Einblendung und langer Vorlauf bis zur Begegnung |
 | 45,85–60 s | Polizist und Kinder auf dem Sportplatz | Kurze wechselnde Einstellungen, Schrift auf Uniform und Trikots direkt an den Personen |
+
+## 7.mov · 17.12.2026
+
+[Heartwarming · Gegenseitiges Winken an der Glastür](../assets/stock/kindness/92ae3dc6-wave.mp4) · 15,58–24,48 s · 8,90 s · aktiv für LANA im Thema `warm`.
+
+Ein Kind winkt an der Glastür, die Person am Auto winkt zurück. Der Bildausschnitt folgt den Gesten, die Schatten im Innenraum sind leicht aufgehellt. H.264, 720 × 1280, 30 fps, stumm. Texterkennung über alle 267 Bilder und Sichtkontrolle von Stichproben ergaben keine lesbare Schrift.
+
+| Quellzeit ca. | Weitere Motive | Grund für die Auslassung |
+| --- | --- | --- |
+| 0–15 s | Hilfe beim Fahrradfahren | Shirtaufdrucke vorn und hinten. Der enge Ausschnitt würde den stützenden Griff ausblenden. |
+| 25–41 s | Nachtaufnahme im Schnee | Text am oberen Rand, kontrastarme Überwachungsaufnahme und keine sichtbare Reaktion einer zweiten Person |
+| 41–56 s | Bewegung auf verschneiter Straße | Weite Perspektive und keine klar erkennbare gegenseitige Hilfe |
+
+## 8.mov · 17.12.2026
+
+Quelle `b11cf9032968e70dc8215ed4f483dcf9762c1997ef1fe0bdd626352aba3eb691` (SHA-256). Keine aktive Übernahme.
+
+| Quellzeit ca. | Motiv | Grund für die Auslassung |
+| --- | --- | --- |
+| 0–6 s | Person mit Kettensäge an einem umgestürzten Baum | Kurzer Ausschnitt ohne sichtbare Begegnung oder Reaktion |
+| 6–21 s | Zwei Personen spielen mit Schlägern | Rückenaufdruck und Wandbeschriftung, keine klare Hilfsgeste |
+| 21–32 s | Person schiebt einen Transporter | Schrift direkt über dem Kopf und neben den Händen am Fahrzeug. Beim Zoom gehen die Kontaktpunkte verloren. |
