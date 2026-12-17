@@ -4148,6 +4148,78 @@
     "pxb-33035",
     "RumYOD3gR2"
    ]
+  },
+  {
+   "at": "2026-12-17T12:27:52+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 107,
+     "missing_cache": 7,
+     "raw_hits": 4,
+     "searches": 10,
+     "used": 1
+    },
+    "europeana": {
+     "raw_hits": 11,
+     "searches": 1
+    },
+    "nara": {
+     "missing_cache": 2
+    },
+    "pixabay": {
+     "cap_reached": 13,
+     "content_excluded": 32,
+     "missing_cache": 69,
+     "raw_hits": 442,
+     "searches": 10,
+     "used": 2
+    },
+    "prelinger": {
+     "content_excluded": 6,
+     "missing_cache": 4,
+     "raw_hits": 75,
+     "searches": 1
+    },
+    "wikimedia": {
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1301,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 58,
+     "eligible": 5,
+     "reserve_locked": 1,
+     "selected": 6,
+     "with_file": 22
+    },
+    "library_rendered": 2,
+    "on_theme": 23,
+    "on_theme_left_out": {
+     "pxb-385934": "look-alike cut"
+    },
+    "reachable": 40,
+    "rendered": 3,
+    "screen_time": {
+     "iYPyDjkeQV": 3.67,
+     "pxb-27197": 3.67,
+     "pxb-43737": 7.37
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "run": "50037830234",
+   "theme": "monuments",
+   "used_ids": [
+    "pxb-43737",
+    "pxb-27197",
+    "iYPyDjkeQV"
+   ]
   }
  ]
 }
