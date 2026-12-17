@@ -1118,6 +1118,71 @@
       "reference_in_s": 77.75,
       "reference_duration_s": 6.1,
       "reference_sha256": "cf652b2bd7677a89d0b0424b2a7086cf61da7c098d46a1d384fa741db6030c58"
+    },
+    {
+      "id": "homecoming-6ed8a6d8-orange",
+      "file": "homecoming/6ed8a6d8-orange.mp4",
+      "title": "Soldier homecoming: Student in orange jumps up from a desk to embrace a uniformed visitor",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "12.mov",
+      "reference_in_s": 3.1,
+      "reference_duration_s": 10.4,
+      "reference_sha256": "6ed8a6d813b4a1fb701e4fc89539c338362bef8fe7d9ce8b9d39d91aafe3160a"
+    },
+    {
+      "id": "homecoming-6ed8a6d8-red-gown",
+      "file": "homecoming/6ed8a6d8-red-gown.mp4",
+      "title": "Soldier homecoming: Woman in a red gown embraces a uniformed man carrying flowers in the garden",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "12.mov",
+      "reference_in_s": 33.9,
+      "reference_duration_s": 7.8,
+      "reference_sha256": "6ed8a6d813b4a1fb701e4fc89539c338362bef8fe7d9ce8b9d39d91aafe3160a"
+    },
+    {
+      "id": "homecoming-6ed8a6d8-blue-dress",
+      "file": "homecoming/6ed8a6d8-blue-dress.mp4",
+      "title": "Soldier homecoming: Woman in a blue dress embraces a soldier on the track",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "12.mov",
+      "reference_in_s": 55.8,
+      "reference_duration_s": 6.6,
+      "reference_sha256": "6ed8a6d813b4a1fb701e4fc89539c338362bef8fe7d9ce8b9d39d91aafe3160a"
+    },
+    {
+      "id": "homecoming-6ed8a6d8-proposal",
+      "file": "homecoming/6ed8a6d8-proposal.mp4",
+      "title": "Soldier homecoming: Soldier kneels for a surprise proposal on the running track",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "12.mov",
+      "reference_in_s": 69.6,
+      "reference_duration_s": 8.1,
+      "reference_sha256": "6ed8a6d813b4a1fb701e4fc89539c338362bef8fe7d9ce8b9d39d91aafe3160a"
+    },
+    {
+      "id": "homecoming-6ed8a6d8-staircase",
+      "file": "homecoming/6ed8a6d8-staircase.mp4",
+      "title": "Soldier homecoming: Woman covers her mouth in surprise and hugs a service member by the stairs",
+      "homecoming": true,
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "12.mov",
+      "reference_in_s": 81.85,
+      "reference_duration_s": 10.5,
+      "reference_sha256": "6ed8a6d813b4a1fb701e4fc89539c338362bef8fe7d9ce8b9d39d91aafe3160a"
     }
   ]
 }
