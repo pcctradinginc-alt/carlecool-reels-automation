@@ -10985,7 +10985,7 @@
    },
    "height": 0,
    "id": "pl-MemberOfTheF",
-   "last_used": "2026-12-17T14:21:57+00:00",
+   "last_used": "2026-12-17T14:58:52+00:00",
    "licence": "Public domain (Prelinger Archives)",
    "licence_url": "http://creativecommons.org/licenses/publicdomain/",
    "page_url": "https://archive.org/details/MemberOfTheF",
@@ -11006,6 +11006,43 @@
    "window": [
     0.0,
     8.0
+   ],
+   "director_fit": {
+    "the_blaze": {
+     "at": "2026-12-17T14:58:51+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.861,
+      "composition": 0.814,
+      "emotion": 0.745,
+      "light_color": 0.666,
+      "motion": 0.654,
+      "narrative": 1.0,
+      "originality": 0.333,
+      "technical": 0.379
+     },
+     "score": 0.768,
+     "themes": {
+      "family_homecoming": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-17T15:09:50+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "50075673321",
+     "seconds": 1.54,
+     "slot": null,
+     "theme": "family_homecoming",
+     "version": "2.0.0"
+    }
    ]
   },
   "pl-Sagaofth1957": {
@@ -13399,7 +13436,7 @@
    },
    "height": 1080,
    "id": "wm-4866c25209dd",
-   "last_used": "2026-12-17T14:14:53+00:00",
+   "last_used": "2026-12-17T14:58:56+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:B-ROLL_-_USS_Rushmore_Homecoming_(1018563).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:B-ROLL_-_USS_Rushmore_Homecoming_(1018563).webm",
@@ -13423,7 +13460,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:14:47+00:00",
+     "at": "2026-12-17T14:58:51+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.663,
@@ -70993,7 +71030,7 @@
    "height": 0,
    "id": "dvids-921109",
    "keep": true,
-   "last_used": "2026-12-13T11:04:33+00:00",
+   "last_used": "2026-12-17T14:58:58+00:00",
    "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
    "licence_url": "https://www.dvidshub.net/about/copyright",
    "page_url": "https://www.dvidshub.net/video/921109/emu-10g-deployment-homecoming",
@@ -71014,7 +71051,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:14:47+00:00",
+     "at": "2026-12-17T14:58:52+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.637,
@@ -71312,7 +71349,7 @@
    "height": 0,
    "id": "dvids-316441",
    "keep": true,
-   "last_used": "2026-12-13T00:55:04+00:00",
+   "last_used": "2026-12-17T14:58:57+00:00",
    "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
    "licence_url": "https://www.dvidshub.net/about/copyright",
    "page_url": "https://www.dvidshub.net/video/316441/healy-homecoming",
@@ -71351,7 +71388,7 @@
      "version": "2.0.0"
     },
     "the_blaze": {
-     "at": "2026-12-17T14:14:47+00:00",
+     "at": "2026-12-17T14:58:52+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.731,
@@ -71369,7 +71406,23 @@
      },
      "version": "2.0.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-17T15:09:50+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1
+     ],
+     "run": "50075673321",
+     "seconds": 3.54,
+     "slot": null,
+     "theme": "family_homecoming",
+     "version": "2.0.0"
+    }
+   ]
   },
   "dvids-468663": {
    "added": "2026-12-13T00:54:57+00:00",
@@ -99019,7 +99072,7 @@
   },
   "WtNCIHL75C": {
    "added": "2026-12-17T13:11:00+00:00",
-   "checked_at": "2026-12-17T13:11:00+00:00",
+   "checked_at": "2026-12-17T15:07:17+00:00",
    "director": "the_blaze",
    "dna": {
     "blockiness": 0.987,
@@ -99070,13 +99123,14 @@
    },
    "height": 2160,
    "id": "WtNCIHL75C",
-   "last_used": "2026-12-17T13:11:00+00:00",
+   "last_used": "2026-12-17T15:07:17+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/family-at-thanksgiving-wtncihl75c",
    "query": "family reunion",
    "runs": [
-    "50058750575"
+    "50058750575",
+    "50075673321"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -99145,7 +99199,7 @@
    "height": 0,
    "id": "nara-4504588",
    "keep": true,
-   "last_used": "2026-12-17T14:14:48+00:00",
+   "last_used": "2026-12-17T14:58:54+00:00",
    "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
    "licence_url": "https://catalog.archives.gov/id/4504588",
    "page_url": "https://catalog.archives.gov/id/4504588",
@@ -99165,7 +99219,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:14:47+00:00",
+     "at": "2026-12-17T14:58:52+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.961,
@@ -99187,7 +99241,7 @@
   },
   "pxb-10874": {
    "added": "2026-12-17T13:10:31+00:00",
-   "checked_at": "2026-12-17T14:21:33+00:00",
+   "checked_at": "2026-12-17T15:07:01+00:00",
    "creator_name": "Life-Of-Vids",
    "creator_url": "https://pixabay.com/videos/id-10874/",
    "director": "the_blaze",
@@ -99240,7 +99294,7 @@
    },
    "height": 720,
    "id": "pxb-10874",
-   "last_used": "2026-12-17T14:21:33+00:00",
+   "last_used": "2026-12-17T15:07:01+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-10874/",
@@ -99248,7 +99302,8 @@
    "runs": [
     "50058750575",
     "50067158308",
-    "50067181673"
+    "50067181673",
+    "50075673321"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -99576,7 +99631,7 @@
   },
   "pxb-3139": {
    "added": "2026-12-17T13:10:28+00:00",
-   "checked_at": "2026-12-17T14:21:31+00:00",
+   "checked_at": "2026-12-17T15:06:57+00:00",
    "creator_name": "Life-Of-Vids",
    "creator_url": "https://pixabay.com/videos/id-3139/",
    "director": "the_blaze",
@@ -99629,7 +99684,7 @@
    },
    "height": 720,
    "id": "pxb-3139",
-   "last_used": "2026-12-17T14:21:31+00:00",
+   "last_used": "2026-12-17T15:06:57+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-3139/",
@@ -99637,7 +99692,8 @@
    "runs": [
     "50058750575",
     "50067158308",
-    "50067181673"
+    "50067181673",
+    "50075673321"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -99652,7 +99708,7 @@
   },
   "pxb-5628": {
    "added": "2026-12-17T13:10:19+00:00",
-   "checked_at": "2026-12-17T14:21:22+00:00",
+   "checked_at": "2026-12-17T15:06:54+00:00",
    "creator_name": "Coverr-Free-Footage",
    "creator_url": "https://pixabay.com/videos/id-5628/",
    "director": "the_blaze",
@@ -99705,7 +99761,7 @@
    },
    "height": 720,
    "id": "pxb-5628",
-   "last_used": "2026-12-17T14:21:22+00:00",
+   "last_used": "2026-12-17T15:06:54+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-5628/",
@@ -99713,7 +99769,8 @@
    "runs": [
     "50058750575",
     "50067158308",
-    "50067181673"
+    "50067181673",
+    "50075673321"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -99728,7 +99785,7 @@
   },
   "A6sagPNY1X": {
    "added": "2026-12-17T13:55:00+00:00",
-   "checked_at": "2026-12-17T13:55:00+00:00",
+   "checked_at": "2026-12-17T15:07:11+00:00",
    "director": "the_blaze",
    "dna": {
     "blockiness": 1.03,
@@ -99779,13 +99836,14 @@
    },
    "height": 1080,
    "id": "A6sagPNY1X",
-   "last_used": "2026-12-17T13:55:00+00:00",
+   "last_used": "2026-12-17T15:07:11+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/children-playing-in-the-park-a6sagpny1x",
    "query": "father son",
    "runs": [
-    "50067158308"
+    "50067158308",
+    "50075673321"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -99854,7 +99912,7 @@
    "height": 0,
    "id": "nara-29790",
    "keep": true,
-   "last_used": "2026-12-17T13:54:34+00:00",
+   "last_used": "2026-12-17T14:59:00+00:00",
    "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
    "licence_url": "https://catalog.archives.gov/id/29790",
    "page_url": "https://catalog.archives.gov/id/29790",
@@ -99874,7 +99932,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:14:47+00:00",
+     "at": "2026-12-17T14:58:52+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.646,
@@ -99951,7 +100009,7 @@
    "height": 0,
    "id": "pl-MotherTa1952",
    "keep": true,
-   "last_used": "2026-12-17T14:14:49+00:00",
+   "last_used": "2026-12-17T14:58:58+00:00",
    "licence": "Public domain (Prelinger Archives)",
    "licence_url": "http://creativecommons.org/licenses/publicdomain/",
    "page_url": "https://archive.org/details/MotherTa1952",
@@ -99971,7 +100029,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:14:47+00:00",
+     "at": "2026-12-17T14:58:52+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.821,
@@ -100115,6 +100173,301 @@
    "width": 1440,
    "window": [
     0.06,
+    8.0
+   ]
+  },
+  "ORvl6BhGkH": {
+   "added": "2026-12-17T15:07:24+00:00",
+   "checked_at": "2026-12-17T15:07:24+00:00",
+   "director": "the_blaze",
+   "dna": {
+    "blockiness": 0.983,
+    "camera_direction": 83.8,
+    "camera_motion": 0.282,
+    "contrast": 0.4415,
+    "edge_in": {
+     "embedding": "jSiKLjwwzKJupWGhFB6rHQUkaaibnOihJyXZnyIaexxhpHedcKkbq+8d7KaUn5OntauyqRylLCWtocEkgaHVK9KogywuIrWhtiABHXAnBZjpl1Oo0aafJvmi9KRupJeZNSwUpGwkhi72nMsprqcAoHSpKKF+JrMqMasCIk6kCazjKfecb6KoMSMtZ6Isq6QqFSr1oYgf6SyELT4oxaUgmEqlJSgXGwIj7ya+o9cnKaYUoQmdTCVwqBqkHaOaKz0qRaYPJq6h0yVoKGeiV6k0KhKmc6UjLQery5m6J2igc6gMrFyoR6Lrpi8m1ymTFFYtpqG5n6goSSBcq6sqUCWBKpWkLqQGqhirFKs4KRimeawpEg8gLKQkoUyleiDMobMoZyq0J3aoLKgdJJqgXpu/HeM06qbSFPAqkyO5pngr/ajdpHioZqK9kEeizSDNmispNawep4gvX5T9p3Gk3K0lLYel/yR6LNeh+yXpJSqsoaXuop0hLinbHTaaNB2vo+SqRSVZqEYnzRWWqqioBKePpFGrqB+XJKMiXJiEJOUmNKnAJkgq0qbirVSkliFYKaKakSX3onaroyheKBwfuCHkrOSf+SZZJ14qNavTKvCkp6PRrsegTScEKVCmGyHSKaGkKS/SqRwkWqJClYwnBQ48LGCmm6xvsPSY5agrq4usfKarHvYmqBjLIoAmaiZqK7KsNyFJHKOlgiShIU2m56lVKe6lZCNTpKMpNywDHl4b+KjjjnucVRkUqdUkKKg9qO6cwyT8qBEbUZrKKOGl1qRiJJIoqKkontgoMSHZobSr6Kb8Lmkp46rntFYdMBb2qc0u0qVtIlodXyd3pJYYOKHkGcQUMih9I+usSiqHngYrgCbNqbcgPqOupSqqaBHEJv4oIJd3HJerYyjvJl6WBh49oraeSauYJtCgAyl8KTYkBSpoqpUe0qxKJwcf+KnAqAYhbKshIsGqaiMtqGOla5i4pmCt8yQFKzAlLirCKV2ZRSfIp+cjW56xqmciKCKAIFOhAaRLMZWrIyp2pyelxqaJn5upO5uIqDygrKrUp6siHKbAKS6keKUfqIeoaKraluQcfp1UJs4ZBqF/oe8l4J2mKBshOBuaJfMmsyI6KhaubpzQn/CmEplsrNuqJKrDqzQv8irGKoIoUashnE4hvyU6G7ilXySkqBarEaJ7rDapwBo5rISjaSrIHyKq5ykqIYmpXaQcG6wgnyWXpRSaPyQgK8+k75sPp76q5CJrqDCsdiXlobWe7qKVKQ0b+SfjJeEb8yc7qk6kJChaL/un06k2p9IYFaePLzokVKFyKKImLDAlqMkinaBrmuiRT6cmKMupjKjRK8claq/YmZ4lqZYZrA==",
+     "lab": [
+      35.05,
+      11.44,
+      20.54
+     ],
+     "luma": 0.3278677463531494
+    },
+    "edge_out": {
+     "embedding": "BSRpMBEwr6ZCmwGl1Sf8p1cjmaghID0VKiWqqOMlAJXhozQhBKpCoyQjByLJIiQFWaz9qIGn2Saspp8njymhKL2owCy7KC8oKSasJlcjXaU4odmmo6tHKj2pnKJJIWakeCVHFicgiC5joMgpoahNJWWmG6jAmjooa6mMH+oj/qdiJDwesKf4LusrWKpsqq4k3Cp0n/sgrCmCLBEsh53FF+qk9yAIKpIpMySmnxkr0auOpyuksJ/FnpQnXxx6LrMk9qgzKBilRCC+JCKnXqFDK3enNSNMLWStdqjyJR6cl6F1q5mnHKN2JlMWgCkoqMYuIpofmykhxBxZpBMsTidKKAmmp6QPqy+owqowEOygc6ZKmcSlJ6pAJf6ny5qSH1EofypuJ+CkbJw3nh+k+qWRp7c1DiH2nJwpDyn3poQqEajrInep3JwqpGugVSktqC8h6axpmWwtXKdUHhmGLK2ULE4PQZzfJz2iFCfuJEukrao0nPMgtKOvJbkoiya5pB6tAijRolIppaREpR2rLaqFo0OtVyb/ncmmRCLIHyUpFRxRJIImp6igrIEjxp52KSGfLSv+HjumayjyKk4lciEOrKacWyXQn40m2quWKY2kHh6IrXch0igjJWKnJyUeJpqoay+TqSEqc6PrpKkqxxmMLX+qtqYDrLemIKdsqseuupjlpWEiA6HTpwEYUZ9HKCOq0qfeIO6ndSXzI7Sms64nK0Gq6yS5pDcoQyz9HVmiQaZ/IU0mGCEcqYglxajep+qbFyuoqFKkKyXjJQ2kt6ZIIJMl0aUHnxctoKjmn1GpLaH0LAkoH626tfekQ6NlqMwui6J5pMwgKydiqOuknqm1pA4bjCiioHKuCSGFHnot0STLqKGdK6ONnKWmYihJJU0lgaWBHlCqQSKhGzkjcyFupDeiKqGnJUAeAi62KCQtPR6BrLqkrKwEK3ysc6xwqgUi8qmMKDCpjp4Jo9+lcR9coyqqf6ZWLAmnfizCJJEUBqRLq1AmqaYZrDAX3yaRok2qV5neMBWoHCqCpV8km6Sdoc2jACKcq6epQKpZqsiYcx8lJicjW5g7obepsKlyodwddh6CHIWfgqUBJQojLZ1NpzieiJ7nnjYmkR1+KFGuGaSLqHQg/SDMpH6oOacLp8EqOCnbKrQnIKnrHI6lGCL6nR2jYSGrIUSpjKG3rc+q0CXlnMch4SKQKCilbSxYmwUcraidpJAq2ClDpLcoEicrKyCkbBivnUumxZ7FkMensyarHridr6JzI9Uo+5WZJawljh9+qGyeSSkXL1cfuqaLpGQY3pAoqVSgAqAeJmYoHS3hp5ok06OjHeKn76aIKFaoBqg/K0yiia5gI9kkvRADrA==",
+     "lab": [
+      37.75,
+      12.43,
+      22.46
+     ],
+     "luma": 0.3527059257030487
+    },
+    "embedding": "eCRBME8wkqT4ojuniyc5pfcg6qX1FlUanSU6pZUkwx7Xpb0aEKqmpxAj9p0LIjqcXay2qe6nxyUPqEApOyW1KTColiwEJxQicyQOIvIl058LovSly6rZKLCoe6Qvm1+dzig8D6si2i5HoKko6alKJB+ln6XiHRYobanIICEga6nEJk4g/KUSMJcsRqnfqkgp/ytGpcUfMiqvLaoqFaQIGb2mbiTvJ+4nFiURpAopDKpCpjugOR2dpGAmqqHcLfYncKiAJ2yhTSCmI7Km5KY0LLKnwZkhLXCr2KTFJlgPGqBCrMSln6SCI7ogDiobqBcu0qAgoPAlVJhzpWgsZSf6KDGjf6Q9rI6p86tZJBajV6o8nNGfqqiHFlqkLyJIHb4pMyrBJzao3aUikDmj9aX3ppU1WZ0QpAgqbSWdp+YrmqccHq+p3ppLleGkXylbplon0Kt3nk8u3qNjoDKiK611LdyfnxbZKNChGShWJFeosaoCBGQjVCEgJ74nIiKvpuOrhCYdqBUoV6A5qLyqEKl4pAus/iGJoNOknyKvIxUpYaN9IlYn26gHrZEYRaBAKSuaYSlMEGWoJSilKrEkvCNTrAameSSBlnkoC6zDK4+kFqGErpojYimhJSGoqSQ4J4Coey8pqu8pbJ3RosgoRhxeLWyoWqhHrROjKqnfqnitv6CgpWghHqIZpfIkHh3kKQWsSaT5I4OnNicvHoynY62gKjWpHiV+pF8oQCyXHOShBafrHmgkNiHAqI0nYqfPqLeb2SjSqA+jbRpCKDCgfaY/H2siRaidmvQrmqMSn4aq4KHALnQoA6yXtYah2KD0pzYvY6VsouUiJCdZqD+eM6e6odkfHihcmwStCyk+HHAsLCWAqd0X8qSVoHSmOSbeJOkn8J3MHQirdCTeI8cltCMBokmhcKcHJuOb8C5YKQErjiQPrF2fJq2NKRCq76qOqYAhEKpbKBuq1p2ZpumnxBhbpXKsnKF9K7SjpSy1JtAcTyBkq10nmqbPqvidXyaBnGOpB6BKMV2pAyvvpk8f6KRlndmkwB8WqkanlKkQqhoVBBqIJVkhx6BTocCpCKnqnyQfGx1cH8Gdn5y0np0kWBXznYoXBiAIHmQma54KKgav856ZpCIaLB/xpxCqnahpqaMtpCkqK+koZaoEIBakPyOaGduiAyY0FTOqaKV6rdKqsCL0p4IcDycwKJWo5yuAHbCgiaY8ojsnnyhfokInSSTbK4+g7golncWodJzvm+CpiCOhlMYaHpIXIiEnSR6rKPAkvyLcqp+BZChxL+uaS6m6pVCapI8TI3IgBxk0J+ooji4oqOojZZ3jkMWlb6d4KMmoB6jqK9WalK/DI84jnJWqrA==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     36.28,
+     12.26,
+     21.8
+    ],
+    "luma": 0.3389,
+    "moment": -0.0451,
+    "motion": 9.026,
+    "noise": 6.18,
+    "quality": 0.5119,
+    "ref_score": null,
+    "samples": 17,
+    "sharpness": 814.1581,
+    "shot_size": "medium",
+    "subject_motion": 1.405,
+    "subject_x": 0.57,
+    "subject_y": 0.555,
+    "version": 2,
+    "warmth": 19.35,
+    "width": 1920
+   },
+   "height": 2160,
+   "id": "ORvl6BhGkH",
+   "last_used": "2026-12-17T15:07:24+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/mom-drawing-on-a-pumpkin-orvl6bhgkh",
+   "query": "mother daughter",
+   "runs": [
+    "50075673321"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-mom-drawing-on-a-pumpkin-7257/1080p.mp4?download=true",
+   "theme": "family_homecoming",
+   "title": "Mom drawing on a pumpkin",
+   "width": 3840,
+   "window": [
+    0.02,
+    8.0
+   ]
+  },
+  "dvids-146197": {
+   "added": "2026-12-17T15:07:32+00:00",
+   "checked_at": "2026-12-17T15:07:32+00:00",
+   "creator_name": "Aaron Drobnack, 1st Special Operations Wing",
+   "creator_url": "https://www.dvidshub.net/video/146197/operation-homecoming",
+   "director": "the_blaze",
+   "director_fit": {
+    "the_blaze": {
+     "at": "2026-12-17T15:09:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.837,
+      "composition": 0.728,
+      "emotion": 0.701,
+      "light_color": 0.706,
+      "motion": 0.701,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.431
+     },
+     "score": 0.7588,
+     "themes": {
+      "family_homecoming": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "dna": {
+    "blockiness": 1.026,
+    "camera_direction": -8.3,
+    "camera_motion": 2.198,
+    "contrast": 0.4266,
+    "edge_in": {
+     "embedding": "QajVKpAqYaMTpwufHCjnKbOYqyo1J4Ed8KXcJlmCCClbqhwm7pwYKvgnwiZqJLmHv6FnJzGhqyRuJCCZJq0iKkaogCqXKJkZdpbXKAGZjaRpHG6kDKS8nJ0kip2FJ0gVkxYDIC6mcC5dJBMrsqxcKd+pE6sFqEEkcSXhJYWYIif1psEeTqiAqH0pdieyqpAql6CMpHsW7S0pJh0rdZnpJc4kExwqrD6ixKL+nQSr1xZAKzgb2aWSpB4ZDilFnh4opqVJJ3apUyWSqhIlFiTbI9OfhqZ4KwksvKCtIC4t6qCqp62pwiwvJ5+o0CAbn5cpaKmrJT6o+KQ8ItIsTKcqorOoKyZFoDyiOKhAIf0nHqWppX8pO51GJ0yolyZvGHwmnyyXo0ut2J0+KZAoKBkZp4gzbx9IqpuZmyJ1Iqelxh6kKKAsLKmTK4+afTClHJIo45zCJFMuISPBokKkiqNEMZqqvykCM7uhjqiFo0SknyRfpfwjwy/qKQIofCtZI0MtcKnzpEid6CH/nQWlZCemp0StnicJKTWZXSAmKh6gjyViqOmmJyVhqmAlaaVqntekZSRqpsukzarHorqYnCMgqUypKCiaI6gnUqnVIDMlm54yqw+e1ijLJZQoFShvmpyfn6UXrKEodagiGu6iW6CiJXUurhyRKf8YBp6yqrquviRWqRgOSyzsLJQp3atMKW+a3iUmKPshWyKroKEgYqQkJfgp4yBYI5+f8padrcIiwCgzKmapTagPEf6gEyfjK6aoJCVwJASf5hwKK36qrKRRKukeXJizkFapeJiiIXSX+6bNI1Ul6iySs50kIC2BopYZeCQVHLwpG6Uyox6ozhPEJEehS6Lun0gqCS2PEF+igaXDpjmtISvGoUylyCRVG7SopiKDpogooSgpCrSitSGGqHOba6JmHs8mRzR8GgAZ05Z1qXclQbDEIOcpbig3HbSkJxr8GMsgCakEp4SibynUJXipXikpJYgs7yDbH04jmp+lLFoqMRt+m9clV58joTCoISZtL3uaqp3SH+AokauFoQEeIqOXoD0rrLCNLMcqNCAsquogbylxrlWkI6c+JXypLKFsHHQn4yUzqJgrGpfxnXmnq6rQIQ8pFyCOoBIogqmApiCPSiUUoGigXR0mm0ErQYzJpXGqhaTWHM0m26BSo3IZNyXLJxOilaS+lEGsSKT3rByigS1JJ6UjCacIJzshpaQSkjkp+CUFqrwhZCnBFiMkKKiLI6woQaGjKtQmdigMpCGkYaP7qEOgS6ZxIEKlyiOBIZGrzZyuJfuiaqWQqr0e3adcNA2qoicJHK4ilieBpU8fViGAqSAsFC5SIAKtfqlzJqwp/ByoKZUg46BkJg==",
+     "lab": [
+      40.89,
+      -1.48,
+      -1.74
+     ],
+     "luma": 0.38047438859939575
+    },
+    "edge_out": {
+     "embedding": "8SVJKz0o9hnvqHklmB1/KEihTSbupFSfy6ZFJEskeilhsBcl+plsJ/MaACZmpbyk46eKIhGiyhh/nvOh462eLAWiLSwWIXUlmSaZKo+bcKGpKK2mJ6hoJWglg5v0oA+sDRm7JsukHy1KooUtWqroKoClSaEjqs8pgqnhKqCM0Cf3qDslx6T+IzgpMym8qIsoWx3Mo4Ie+CkjLRoqlSQ/GjufIydfqlwpdR2rqPirdCFGKNgkLadaq1okIyT6psEnoKjjHYMYdyq9pHom+x5VKiyo9KYgLTUjnKa8ISAsCCFeH/2qiSlpJ2KkbijBnM2QQaQkpPgWMqg1He0s2KoHptWa/58AJycUKqplIJUeISWWHFkojJjJn+ikMpz2HkwhMy2IqFas1iMGK1mlNaEdIGkxax+ZqqyfqaabJgSoFyH/Kw0rkqYLJsAcKy5HJgAsY6LRJwIviaIWJhWkWqlrMPYcpyolMrUonqmEm/ypUp4mpbQcDy7uKFEohimOHn0vSqnkpXogeSYmDUGhISPloiWuMyUAIFKlvCk2JwCg0Jc3n6umKCBBrEUfIByZJcGlSyRTpHqn46qiqR0mLSZCqkGj6yYxKP6joaO8o2spMh3nqwwhjikrJr0q5Rovphqo/SgMKDybWqvNJAwZ4SD7KPIuAyymKPOUQKi7qMKs7SL7qrCg1ScYLmkoyapMLVOnlB/olV4iTaSKpQ2ojaHloccqECdDI0gnnBm8riKPdSivKa2qrR7sF+elzx3KJomoWCZBq1icPSQvKjaidajYKFIpoB0dKB+ZoasNpGakJqHpKDUoISR0sSklJC0cpdcktSh9oOsp8aqPpUiA8CATFxikQ6B6ocUpNyxkpB6pfSRSqcCqvChrlhEmI57xpN6iAqDQoQIenSSlqMEjqqA7ofklyqX1JeQoqjS7olErIiC9qAkhea3XIRwoLSZooGKpfh9pHHWgO6lukx4dsSaHpQqpNCoDJ4gntZ5VIIwc5yfCIP4sKiVCoAcj2p1gqr6mzRVbL7CcoqQpIMoil6j8nYonWaDPmW0oq7FGLAEmsaMkpA+kcCfJqpOiKqsAHN2jcJYaJ2UoGaGEqassRyTPG8ipS6gambwku40eJAkpzaneqRodXJvanFGZXSj5qmygDibtqPqpCKoqJXQjmqVzIbQXuyiOJP8h1625o2usRpmJrAujKyxcLBscGhd0LOcOzqWEIdonnCuDrTIoESdnnuEkWaimJa4oW5OFHmEjEyqDqdIJgqkfrFOeP6IFKS0fMCNgmtOpEJ5uKGAlW6gDohoDWqeANa2rrSaUIwCh3iZUpBchWKNGoVErRy19IkutFKL9mW0klZ46JsWjP5wQHw==",
+     "lab": [
+      39.46,
+      -0.99,
+      -2.17
+     ],
+     "luma": 0.3691328465938568
+    },
+    "embedding": "exxYK94o66KbqHiYQSUuKemacCiYGzOOP6K2JlchESoHr+EkFp8dKL4k3iRGoTGlqKK2JLSknyMpIf+gLq1xLCOnnCvvJGMhIyRzK6sY9aSGJ3Sk5abMHNskDKHPJY2oE5qYGfYE1SwmFj8tc6xFKvqnnKdcqRolBqFVKC8IISaGqZkhgqTOpCUqBij+qRgrfpufo5MUUS15KK4r+CO6IwkkFSfwqoyPwaG0oLmr6B3WKsYksaM0qekdByiIoqon7KkIIi2mDypPqNQmACaCJ2ekV6dnLLsph6amImQsa5+9nX+pPizMJUKmwCTBogMmBKghIf+hPKX0JX4txah6o/2lcB12kimgiqjkH7MiTiAhocIocZ77H+Sk2iHGlo0iQi2WphKtWSUPK/gVfR+LoHcyTyGVq3IKUqKpJoKlsB0GK48qPahEKKuZmi5KJmgs+KTlJqkuN4OfInydyqnEMIelCCjBMg8fF6pxpBeompngpV0eoy6fKdwltCkvJHgvEKlUo08UiCfJGZ6jjSdXp02uFyTzJlykQiigJ3Kj3CJBpLKnGSeBqhQkdBqpIu2j7xzMpJ6n36pxpVcYUCbqqaqmGScNJVweB6ffn8gofYFIqyYbdiimJPEpuCMrosOhMSKUHM0iQ6pbIfCgQhcxJrEueyjtKE4X4KT9qVatXiJWq1KVkyrdLQcpBqvLLEKlmhoRJTkjyp8rqMmjARu4IrIq9yeVJWkj/Z1LrmgigikAKTGrE6RGHCaiiiRFKX2pSyNSpUSk4B+wKailC6jLKTInASHTJCGmL6VtnGuoIKV/IRgomSmCslMl1yxdn30i+ycvmlUpn6khqLGjHCLnHfagwRGIp3YorS7qobqmk6G0qYyshSm6pT8iKBlgHBmochoWoT8kNCkhqGkgpSIUpOoeAqRmJVIp4TTboS4p7R3dp3IgfK+6HlYqZih1nsuo9x7qoCCeSqqNpkidZigJkq2qICrtJf8odiGxJPcjJSVhKHssNSU0oTAnbpz0qf2kkiLrLtqQKJtFI6skvauOomYksqIupkgqlbHUK3ooPZiVpy4NVSoRrbai5qmzI5el2ZV0IZYmMBUcqv8sNhOtHQqoeKk0HBUpdh3GFcElxafxpZiUxCPnpQ6igyJNqRsbDCF+pvOqKaopJDIlDaSnIeGR7SlXJS2khKkdo0etJBXlrMumbiyRK94kGaRuKvsho6aHHXIprynSrB8mrSipnx4ip6hSIrMmNKGkJ94l4SkdqCSi7ah4q++gtaTRJ4ilvSfAHRuqVqChKN+iC6mnqMCYvqetNHqsZCiFI5IjICm6nw4m1aJ9qEosty0qIuOti6dSIvQnMJAPKeynNBN4IQ==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     41.11,
+     -1.43,
+     -2.08
+    ],
+    "luma": 0.383,
+    "moment": -0.0022,
+    "motion": 24.9416,
+    "noise": 8.246,
+    "quality": 0.4546,
+    "ref_score": null,
+    "samples": 8,
+    "sharpness": 1497.089,
+    "shot_size": "medium",
+    "subject_motion": 1.965,
+    "subject_x": 0.511,
+    "subject_y": 0.484,
+    "version": 2,
+    "warmth": -2.37,
+    "width": 1280
+   },
+   "height": 0,
+   "id": "dvids-146197",
+   "keep": true,
+   "last_used": "2026-12-17T15:07:32+00:00",
+   "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+   "licence_url": "https://www.dvidshub.net/about/copyright",
+   "page_url": "https://www.dvidshub.net/video/146197/operation-homecoming",
+   "query": "homecoming",
+   "release_asset": "dvids-146197.mp4",
+   "runs": [
+    "50075673321"
+   ],
+   "seconds": 8.0,
+   "source": "dvids",
+   "theme": "family_homecoming",
+   "title": "Operation Homecoming",
+   "usage": [
+    {
+     "at": "2026-12-17T15:09:50+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": true,
+     "positions": [
+      4
+     ],
+     "run": "50075673321",
+     "seconds": 4.0,
+     "slot": null,
+     "theme": "family_homecoming",
+     "version": "2.0.0"
+    }
+   ],
+   "width": 0,
+   "window": [
+    0.98,
+    8.0
+   ]
+  },
+  "iuz1PC0pOG": {
+   "added": "2026-12-17T15:07:03+00:00",
+   "checked_at": "2026-12-17T15:07:03+00:00",
+   "director": "the_blaze",
+   "director_fit": {
+    "the_blaze": {
+     "at": "2026-12-17T15:09:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.773,
+      "composition": 0.672,
+      "emotion": 1.0,
+      "light_color": 0.486,
+      "motion": 0.825,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.522
+     },
+     "score": 0.8252,
+     "themes": {
+      "family_homecoming": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "dna": {
+    "blockiness": 1.086,
+    "camera_direction": -105.0,
+    "camera_motion": 1.03,
+    "contrast": 0.72,
+    "edge_in": {
+     "embedding": "3yqLrRcya5RXpHasVadHJ54lFyQKqCiozhXOoqcV96Pjrnaj7aeHplihnKX3q8iih6zQoveklh4XikknJazMKtGoxS1tJ8qheKWwKWIm4B5jkT+sLSHUn7qnVqKJF5IoVimGqkws8Ry3oWKe96YRp5CmeCZHKRwrTqi1JXClxahrJJWkZqX0LjsmJaiMqSsnyZkGqC6lzS8qInwnNKpzpx4qAiO1IZYjeyW6KLuk3yBlKRKnMR4rqt6fxKlAI4WhD6YuHbAk/qIcJ/Ok4p0sn1GinyCbK5KokajopF8qvqxQpRgVeKDhqnCkaShWFMUwe6eIqnYhCRlPqCGmgCkgKoUh2CPCqEAiZ6oOJJEouaUJJd+pxKiyHhmoBiKWpfUoji0vJhGf1abAI0UgbKCNpM8zsqlUqU0o6RBZoRogvaNIJd+i66U1KKInMSxQKf4k1wUqJZgerKW5KHcolCTfJoohIiO1MYYh6yUgqBGthCZQnBGkkS2VKGalGyaJpNIuFoDEnYYguCNcoW6hNqOeF+anXSi7qripkKJHmOeaUxq5J/OeAydEHhemLSeWKXClF6SmpJGqzSheJ++hOKrooF6ok5V9KKkg9Kc9Ik4olahHppWPiijUp1qeTyjNoDWpfR0mqXmaf6hxKCWjtiOpJQ0kiipEr7ii+6iKqaAlAqWPIluqLbCDJbEom5zdKiifjBfrKxEoZJWNqv2q0CyNqmEn7yzvneIgEiu8o04oUS7qJDii0CXnJNIiz6h9IBkliCpnH5co46j2I/KmfyxvolapVKqVJ8Whwajoo/unWigtLsmgbanbsxUnLiXgIG0n1pGLJbUcp6orJjilWqnfKo8kJqiVpB+pv6tkJvMrah7FGdemOyp1qqipSSXonNMoLxigJj+fSyfNocgYNiS3qRcsKK5ZJeChJDOSJXisRaLbq84fTagNovea6KB7JMykQisALROgkKQGqXaacyeDHSGnAiz4GteD7aguJXemRzBoq9QjJCVlGo4nlKgTpmMlLaryLjygvCcdqQ+p+ShCqcCnxiVwp0qnv66aJsogZqLNJg+Uj6XMpNojtKcJnKujCKKEnI0pSSkorKapPSzlonOjeCbIKFsiTZgNLLkh1iA1pu6j4K1Gq/OhMyaJIdktsiY6ofymu6vJqCguUCfDJsKg2KhmHfIj16RKoYqsZKE2qFGhKyzKJHSp6aWbHiSpYiYEJNOaTSWQJqygqiI+GJEhcalrqzasa6JnLJqnEK3gnJ0VaqaaLTAsmxiQqNukah6OpWKoWSjSK8mor61RqcEYMSnisScggqXpKIyoCyz9JTWY5iclopEq0yo2K3arOSCGI1IcFiCNGc2ihKXSJg==",
+     "lab": [
+      27.99,
+      9.96,
+      10.9
+     ],
+     "luma": 0.2704651653766632
+    },
+    "edge_out": {
+     "embedding": "ZyBdLkMwb5IUqBmmfx1jKX4oIRsQrDCnsCEyHuEchKSIrFMgpqmeoqGhFqv/qCoZIar7qGKm8CciJbwrVaqoKo6o+SzjJcmkwhcFKP8dSiWrnmuqLyEHpxog8KUcojQqFS0Bo0MoHyIHp4ck7Kico52mwCrUop4m9asoJV+kbqqtJ+aeGaaoLsgsqaGhq2wqQCPspUWcwC8OHGordKWDqA8sTyMzEPWeXCTGJAulH6Q8IKynICWWpIuna6OAJOMdtJ+UpPIf36fGKxYgKqauJQyrg6nPLD+t56W7IOks0arElYIbu6GcqkEl7yrGId4sySGOplwZ1RngrH6kbyy3K2scTiTaqbulFKBUJXIox6zlJ+qQ36dNqV6ohRmgI7gm5Cy2JVmY0hwuIAUdH6gJI/YzZqoGqcUlkwpYqL4paJSSILWgy6JlKRcj8i3DJdkpayd6KQ4rqqfVK2gp3ajNL0ml2ypJMU+f7aSvKI+pJSLqIGio1S2tKt6Wzidlml8ukh0Wp38o9aRZmSykr6rgKXWruiraqJOlTJ+jHRAdW6ilG7ymVSfJoiuoZKg8JHOdxCHwqUGpNigdKZAGLKshpgkdeqM5KESgZ6Z+llUrRaHuqU2j0SdyqPikNynAIUSkwSpzqo0nq6GjInYmTiVaLIid4aEEsIIoOKefq1qlh5jhJJGrWa6nFcUWEY5DKA+q1phqKf0mNpiIqIGqXiuSF+4oIimsp5EomipkoTwm3STYHfyhXJ1fKUAi6al/IviijSj7oQ2ezKjuIrmoZJmkJ96lLayEI5kinKe0qUmllKGlMUeg8ZgDtAImVSmHp7AnSaAEJlgoF6pJn8yl06M2Gbgk2KLemUSqF6jckNUpeyFZqF6tBiyYqN2p7yKnJG8k1yZFH5yilqKmFZigrKXbpUsqv66zovol3S6YKDytHSa3qlAh+6dhJfEXcZhIKo+oZZr3I8+mOB3XFIUluyXHJKGomysRnJ4i65IUIqep9i8Uq5qnviRZHU0p1alyJV2pKZthMnajmCjImJypOCZzqGmkBClmLEKhjrChHNgh2iEUKLukXKw0rUCgQqyDjkUiN6hopEgdDB9JqKuhPSiMJ2yei6CnKWMp1J5ZLE2nEiJHGwan+KrOrF0hv6lSo4cubCpzpJ2jOKWWpM4ppR6kIrAhK6vmoWSq/609mNmm6KFRoEafJixHnoem4CPVKS2s/JbDFNei+yxPnVkMnhfzJkmiAajjqfSm2aDGKBysrKp8nXQl+KQpLdonyiW+H86kjihFrfqpAyvPKimmhKz0qY0l7B/9J2QjHKcAn7OnaDBclTIjZiViJFEtoSN2LKKqDCAsJo+m96qGIFqgU6hMGw==",
+     "lab": [
+      35.62,
+      11.43,
+      12.83
+     ],
+     "luma": 0.3408675789833069
+    },
+    "embedding": "4CbJLIkxaqY5pF6o2htLHhcaiiUWqc6laCT7KnInGqROnH6pfKg1mhEbqJ0vpk4br6fhqtGq8p0EqOQmg5+BLOWliSsRJ76gZ5rvLLIjIBlCmU2qCR1HJjMe0J1Pmm8ovikqoikl7CvIpNoh5q9jpvKpwimZnt+gVKveJEWjnqmCIqcjJiBLL6kp86j2rJwrjCQVpB2eHy1uqp4pw6jkqTAo06avoUAcTyNbI6ikRZZyHd6keB1BqlacBCB5GgggEaeiJ+SfUKSjKnwcBp/IpJudWqAaLTSjuqkmHq8qVKlFpYgfYybloSKbGSyfmGowXKdAoaSXJij4p7CVRiikKngiZR1KpzGlNqBHKX4YVqgDIRMiN6YzGF+l/Ca6ok4lait7HxKgzKTuJ/QZJKN2pFQ2iKUyowkoC5V0pQAqUZbYlnUowRnqKIAhgC0dJAcOX5LvJjordaWGKrQm+KJUJM2l4SkVK08cqioWHz6r1hxspnSYFi9WKMGjASr0ICcvYxwimESh8SNpEl6ha6J9m3itFCyVnNGli5y1p68jq6BOHKuen5htH1qoyKB1Kaeo4CFCpk2oXC0vIxeWe6Xjp4qmjxvsJiMiwqdBm5csAqjDqFKmwysUF9ydeycvozcgqiuPro0mWp+pJmQe0plEJTEo3CYDrqugjaj1rBOqwx/vJiupJ65EpmYiLpzhKV2kAiUPKEQjESQepEqo0irRqbYoxylvpcgdridsp+ojOipZJ/seFZ1AKd+peqgPJEifdyjqJA0rEqVjJfyeXRoYJoen76W4KOsjvq/6qAGkraErLdykTaxXtrcmLCIkploseKF1IjUkXqoloUqkCqU6IU4X5qY9pHCpEKXrHWcoTyAjpdihHCijqkKr0yn1KL8cPahGJGmjYR1xqOAcoB80oiEptqxXJNMnBSwAKfio+JwZq5qih50GJ7Qcy6DOKM6h1ZS/KlilR6ScqRUl6CBgKVSpein6JNUdCp60KiCjGzC6oFScg51SHkgo6KQCogalRKLVMVMSfSd9pBmiVh+dpiSYOCgZKjMVALCJozwgtCDlJUkjMCSmo4ijh6tdI+keCacDnz0jjSS9q60ZbCawoD0iaiNDKO8gK6VeJkygABrnJBCmFasHqQckEZ1lKTcuox9WqPwPzKgsphAnDiitIU8pi6LYoQUmkycJqiWrJZ/tpmupWSxfHKypaKYwFkWtO50FpOCd1yoOHzikI6JSKe8jHaSpqAio3qbWKDmpA6z0paEnmKQvKXMmZSOaIJ6kbSDPpoqozyqnKQ+m9ailquQbPSfyFyehAia6JuUZoy3LH+OUiyhUJEQqSifcKYujV6AIJiKaBSCEooSkjaShng==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     35.31,
+     13.11,
+     12.33
+    ],
+    "luma": 0.3378,
+    "moment": 0.0389,
+    "motion": 57.7519,
+    "noise": 8.425,
+    "quality": 0.4487,
+    "ref_score": null,
+    "samples": 24,
+    "sharpness": 1521.8988,
+    "shot_size": "medium",
+    "subject_motion": 4.403,
+    "subject_x": 0.436,
+    "subject_y": 0.525,
+    "version": 2,
+    "warmth": 9.71,
+    "width": 1920
+   },
+   "height": 1152,
+   "id": "iuz1PC0pOG",
+   "last_used": "2026-12-17T15:07:03+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/a-mom-wins-a-game-of-uno-against-her-daughter-iuz1pc0pog",
+   "query": "mother daughter",
+   "runs": [
+    "50075673321"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-a-mom-wins-a-game-of-uno-against-her-daughter-2219/1080p.mp4?download=true",
+   "theme": "family_homecoming",
+   "title": "A mom wins a game of UNO against her daughter",
+   "usage": [
+    {
+     "at": "2026-12-17T15:09:50+00:00",
+     "director": "the_blaze",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      3,
+      5
+     ],
+     "run": "50075673321",
+     "seconds": 6.71,
+     "slot": null,
+     "theme": "family_homecoming",
+     "version": "2.0.0"
+    }
+   ],
+   "width": 2048,
+   "window": [
+    2.26,
     8.0
    ]
   }
