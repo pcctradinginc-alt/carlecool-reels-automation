@@ -348,6 +348,27 @@
    "production": "manual_test",
    "track_id": "2437525050",
    "excerpt": "second"
+  },
+  {
+   "issue": 417,
+   "verdict": "rejected",
+   "at": "2026-12-17T14:14:33+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion",
+    "repetition",
+    "too_little_dynamics"
+   ],
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525062",
+   "excerpt": "start"
   }
  ],
  "trend_choices": [
