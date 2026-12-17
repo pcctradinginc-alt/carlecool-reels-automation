@@ -7586,6 +7586,257 @@
    "hook_strategy": "music",
    "scenes": 8,
    "length_s": 16.88
+  },
+  {
+   "issue": 418,
+   "decision": "revision",
+   "video_ids": [
+    "3O4UUlXvy6",
+    "ToCdGm8Wgq",
+    "dvids-429926",
+    "pxb-229566",
+    "dvids-468663",
+    "dvids-418276",
+    "pxb-237644"
+   ],
+   "run_id": 50067181673,
+   "production": {
+    "accepted": 8,
+    "catalogued": 1321,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 55,
+     "eligible": 10,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 14
+    },
+    "library_rendered": 3,
+    "on_theme": 26,
+    "on_theme_left_out": {},
+    "reachable": 32,
+    "rendered": 7,
+    "screen_time": {
+     "3O4UUlXvy6": 1.54,
+     "ToCdGm8Wgq": 2.79,
+     "dvids-418276": 1.54,
+     "dvids-429926": 2.79,
+     "dvids-468663": 1.42,
+     "pxb-229566": 4.0,
+     "pxb-237644": 2.88
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 16
+    }
+   },
+   "motifs": [
+    "coast guard homecoming",
+    "deployment homecoming",
+    "family hug",
+    "father son",
+    "mother daughter"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "family_homecoming",
+   "opening_clip": "pxb-237644",
+   "pipeline": "cinematic",
+   "critic": 0.748,
+   "coherence": 0.4348,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.7592,
+    "coherence": 0.4348,
+    "critic_total": 0.5114,
+    "critic_weight": 0.3,
+    "director_total": 0.8653,
+    "distinct": 0.875,
+    "fresh": 0.8333,
+    "moment": 0.6507,
+    "narrative_total": 0.7319,
+    "opening": 0.9029,
+    "quality": 0.4404,
+    "seconds": 16.96,
+    "total": 0.7879,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 9,
+   "hook_strategy": "music",
+   "scenes": 8,
+   "length_s": 16.95
+  },
+  {
+   "issue": 420,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-34475",
+    "g7AUbr2VpA",
+    "dvids-921109",
+    "pl-MemberOfTheF",
+    "0HKg4vnrb9"
+   ],
+   "run_id": 50088457623,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1324,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 59,
+     "eligible": 5,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 16
+    },
+    "library_rendered": 2,
+    "on_theme": 20,
+    "on_theme_left_out": {
+     "aE5qAYzGcL": "scene check",
+     "fEIcGAUXCK": "scene check",
+     "pxb-14476": "scene check",
+     "pxb-86867": "scene check"
+    },
+    "reachable": 34,
+    "rendered": 5,
+    "screen_time": {
+     "0HKg4vnrb9": 1.54,
+     "dvids-921109": 2.79,
+     "g7AUbr2VpA": 2.29,
+     "pl-MemberOfTheF": 5.17,
+     "pxb-34475": 4.0
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 15
+    }
+   },
+   "motifs": [
+    "deployment homecoming",
+    "family reunion",
+    "usa flag",
+    "vintage americana",
+    "welcome home"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "family_homecoming",
+   "opening_clip": "g7AUbr2VpA",
+   "pipeline": "cinematic",
+   "critic": 0.916,
+   "coherence": 0.5405,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.6857,
+    "coherence": 0.5405,
+    "critic_total": 0.5436,
+    "critic_weight": 0.3,
+    "director_total": 0.7466,
+    "distinct": 0.7143,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.6553,
+    "opening": 0.9187,
+    "quality": 0.5048,
+    "seconds": 15.79,
+    "total": 0.7323,
+    "variant": 1.0,
+    "variety": 0.5
+   },
+   "archival": 7,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 15.79
+  },
+  {
+   "issue": 421,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-120447",
+    "pxb-242741",
+    "pxb-65653",
+    "pxb-8292",
+    "pxb-33783"
+   ],
+   "run_id": 50110980397,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1325,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 37,
+     "eligible": 6,
+     "reserve_locked": 1,
+     "selected": 7,
+     "with_file": 23
+    },
+    "library_rendered": 2,
+    "on_theme": 24,
+    "on_theme_left_out": {
+     "pxb-8294": "scene check"
+    },
+    "reachable": 41,
+    "rendered": 5,
+    "screen_time": {
+     "pxb-120447": 2.12,
+     "pxb-242741": 1.71,
+     "pxb-33783": 1.71,
+     "pxb-65653": 2.88,
+     "pxb-8292": 1.67
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "gym training sweat",
+    "runner",
+    "running shoes",
+    "running track"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "running",
+   "opening_clip": "pxb-8292",
+   "pipeline": "cinematic",
+   "critic": 0.729,
+   "coherence": 0.387,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5066,
+    "coherence": 0.387,
+    "critic_total": 0.4561,
+    "critic_weight": 0.3,
+    "director_total": 0.5282,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.4242,
+    "narrative_total": 0.4738,
+    "opening": 0.6564,
+    "quality": 0.4567,
+    "seconds": 10.08,
+    "total": 0.5366,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 10.09
   }
  ]
 }
