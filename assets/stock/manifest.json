@@ -1202,6 +1202,55 @@
       "reference_sha256": "c0f201cb050bc766f8f5079d1c13b0d3591d4325a275edd7e02e98fe74d31583",
       "reference_in_s": 18.5,
       "reference_duration_s": 7.3
+    },
+    {
+      "id": "kindness-221a8801-trampoline",
+      "file": "kindness/221a8801-trampoline.mp4",
+      "title": "Heartwarming: One child helps another climb onto a trampoline",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "human kindness",
+        "children",
+        "teamwork",
+        "backyard"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "4.mov",
+      "reference_sha256": "221a8801fd09cc33bf6bc7c82d80e78c17c97e47eca93bfd92171fd69c9df752",
+      "reference_in_s": 3,
+      "reference_duration_s": 10.2,
+      "reference_segments_s": [
+        [
+          3,
+          10.4
+        ],
+        [
+          11.6,
+          14.4
+        ]
+      ]
+    },
+    {
+      "id": "kindness-221a8801-push",
+      "file": "kindness/221a8801-push.mp4",
+      "title": "Human Kindness: A man helps push a stalled SUV across a parking lot",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "roadside help",
+        "pushing a car",
+        "teamwork"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "4.mov",
+      "reference_sha256": "221a8801fd09cc33bf6bc7c82d80e78c17c97e47eca93bfd92171fd69c9df752",
+      "reference_in_s": 72.6,
+      "reference_duration_s": 7.5
     }
   ]
 }

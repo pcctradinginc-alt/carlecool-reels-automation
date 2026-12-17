@@ -43,3 +43,15 @@ Quelle der Kindness-Serie, SHA-256 `2a5022e437da4ee9204df425d87985093d72875ad66d
 | 0–11 s | Heartwarming · Umarmung auf der Tribüne | Schrift auf dem Trikot und NY-Monogramm auf der Kappe direkt an den Gesichtern. Ein engerer Ausschnitt verliert die Umarmung. |
 | 11–23 s | Heartwarming · Zwei Menschen gehen Arm in Arm über den Zebrastreifen | Längere Fassung des Motivs aus `1(1).mov`. Im Ausschnitt mit 252 × 448 Quellpixeln ist der Taschenaufdruck zeitweise sichtbar. Bei 198 × 352 fehlen selbst für eine kurze Nahaufnahme genügend Details. |
 | 23–37,28 s | Human Kindness · Heuballen auf der Straße | Beim Kameraschwenk verdecken Innenraum und Ladefläche die Handlung. Der Mann mit dem Ballen kommt erst kurz vor Ende klar ins Bild. Reifenbeschriftung und Shirtaufdruck erschweren den Zuschnitt zusätzlich. |
+
+## 4.mov · 17.12.2026
+
+Zwei aktive Clips für LANA im Thema `warm`. Beide sind stumm und in H.264 mit 720 × 1280 Pixeln und 30 Bildern pro Sekunde gespeichert. Die Texterkennung lief über alle 531 Bilder. In den Sichtproben war keine Schrift lesbar.
+
+| Quellzeit in Sekunden | Motiv | Auswahl und Schnitt |
+| --- | --- | --- |
+| 3,00–10,40 und 11,60–14,40 | [Heartwarming · Hilfe am Trampolin](../assets/stock/kindness/221a8801-trampoline.mp4) | 10,20 s. Ein Kind hilft dem anderen aufs Trampolin. Untertitel durch einen nachgeführten Ausschnitt oberhalb der Textzeile entfernt. Kameraschwenk herausgeschnitten. |
+| ca. 16–32 | Schnee vor dem Haus | Ausgeschieden. Überwachungsperspektive, lange leere Einstellung und keine klare Interaktion. |
+| ca. 32–54 | Lkw an einer Kreuzung | Ausgeschieden. Wechselnde Textblöcke verdecken die Handlung, die Personen bleiben zu klein. |
+| ca. 54–68 | Blaue Kostüme hinter einer Fensterfront | Ausgeschieden. Fensterrahmen verdecken die Reaktionen, Schrift im Hintergrund und unruhige Kameraführung. |
+| 72,60–80,10 | [Human Kindness · Pannenhilfe](../assets/stock/kindness/221a8801-push.mp4) | 7,50 s. Der Ausschnitt folgt dem Helfer beim Anschieben des Wagens. Ende vor dem vorbeifahrenden Auto. Kennzeichen im Hintergrund sind unscharf und nicht lesbar. |
