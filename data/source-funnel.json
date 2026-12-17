@@ -4680,6 +4680,27 @@
     "pxb-8292",
     "pxb-33783"
    ]
+  },
+  {
+   "at": "2026-12-17T19:05:46+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 14,
+     "raw_hits": 1,
+     "refetched": 3,
+     "searches": 7
+    },
+    "pixabay": {
+     "content_excluded": 7,
+     "raw_hits": 265,
+     "refetched": 9,
+     "searches": 7
+    }
+   },
+   "kind": "library",
+   "run": "50132438334",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
