@@ -1,0 +1,22 @@
+name: Recover two missed morning Reels
+on:
+  push:
+    branches: [fix/reel-watchdog-20261217]
+    paths: [.github/workflows/reel-watchdog.yml]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  recover:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Ask the main workflow to check due slots twice
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(TZ=Europe/Berlin date +%F)" = 2026-12-17
+          for slot in 1 2; do
+            gh workflow run daily-reel.yml --repo "$GITHUB_REPOSITORY" --ref main -f slot_run=true
+          done
