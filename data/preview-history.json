@@ -6328,6 +6328,38 @@
         "space": "tight",
         "bpm": 152.0
       }
+    },
+    {
+      "at": "2026-12-17T12:29:05+00:00",
+      "kind": "daily",
+      "run_id": 50037830234,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pxb-43737",
+        "pxb-27197",
+        "iYPyDjkeQV"
+      ],
+      "sha256": "6b9febe7dff8585558ae6583b471735cbfba8a4d8cf1caf5cf31af7a00b0b7a1",
+      "trigger": "schedule",
+      "style": "woodkid",
+      "theme": "monuments",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "some things are built to outlive us",
+      "excerpt": "second",
+      "length_bucket": "narrative",
+      "director": "woodkid",
+      "bildwelt": "royal_color",
+      "dominant_colour": "Antique Gold",
+      "director_version": "2.0.0",
+      "slot": "2026-12-17-3",
+      "music": {
+        "tempo": "mid",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "spacious",
+        "bpm": 99.4
+      }
     }
   ]
 }
