@@ -398,6 +398,27 @@
    "scene_clips": [
     "pxb-34475"
    ]
+  },
+  {
+   "issue": 421,
+   "verdict": "rejected",
+   "at": "2026-12-17T18:14:45+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "repetition"
+   ],
+   "theme": "running",
+   "director": "sport",
+   "director_version": "2.0.0",
+   "slot": "2026-12-17-4",
+   "production": "regular",
+   "track_id": "2437525047",
+   "excerpt": "second"
   }
  ],
  "trend_choices": [
