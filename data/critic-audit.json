@@ -1,98 +1,98 @@
 {
- "at": "2026-12-17T05:48:39+00:00",
+ "at": "2026-12-17T15:04:23+00:00",
  "min_n": 40,
- "decisions": 151,
- "labelled": 134,
+ "decisions": 155,
+ "labelled": 138,
  "critic_score": {
-  "auc": 0.477,
+  "auc": 0.489,
   "ci90": [
-   0.392,
-   0.565
+   0.405,
+   0.572
   ],
-  "n_good": 81,
-  "n_bad": 39,
+  "n_good": 83,
+  "n_bad": 41,
   "status": "not predictive"
  },
  "plan_total": {
-  "auc": 0.428,
+  "auc": 0.37,
   "ci90": [
-   0.259,
-   0.613
+   0.216,
+   0.564
   ],
-  "n_good": 27,
-  "n_bad": 9,
-  "status": "insufficient"
+  "n_good": 29,
+  "n_bad": 11,
+  "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.588,
+   "auc": 0.602,
    "ci90": [
-    0.424,
-    0.745
+    0.439,
+    0.749
    ],
-   "n_good": 27,
-   "n_bad": 9,
-   "status": "insufficient"
+   "n_good": 29,
+   "n_bad": 11,
+   "status": "not predictive"
   },
   "quality": {
-   "auc": 0.597,
+   "auc": 0.583,
    "ci90": [
-    0.436,
-    0.757
+    0.433,
+    0.724
    ],
-   "n_good": 27,
-   "n_bad": 9,
-   "status": "insufficient"
+   "n_good": 29,
+   "n_bad": 11,
+   "status": "not predictive"
   },
   "opening": {
-   "auc": 0.543,
+   "auc": 0.48,
    "ci90": [
-    0.362,
-    0.72
+    0.31,
+    0.661
    ],
-   "n_good": 27,
-   "n_bad": 9,
-   "status": "insufficient"
+   "n_good": 29,
+   "n_bad": 11,
+   "status": "not predictive"
   },
   "variety": {
-   "auc": 0.319,
+   "auc": 0.371,
    "ci90": [
-    0.167,
-    0.481
+    0.223,
+    0.541
    ],
-   "n_good": 27,
-   "n_bad": 9,
-   "status": "insufficient"
+   "n_good": 29,
+   "n_bad": 11,
+   "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.663,
+   "auc": 0.627,
    "ci90": [
-    0.521,
-    0.784
+    0.473,
+    0.763
    ],
-   "n_good": 27,
-   "n_bad": 9,
-   "status": "insufficient"
+   "n_good": 29,
+   "n_bad": 11,
+   "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.358,
+   "auc": 0.392,
    "ci90": [
-    0.241,
-    0.479
+    0.276,
+    0.5
    ],
-   "n_good": 27,
-   "n_bad": 9,
-   "status": "insufficient"
+   "n_good": 29,
+   "n_bad": 11,
+   "status": "not predictive"
   },
   "moment": {
-   "auc": 0.751,
+   "auc": 0.641,
    "ci90": [
-    0.597,
-    0.881
+    0.495,
+    0.798
    ],
-   "n_good": 27,
-   "n_bad": 9,
-   "status": "insufficient"
+   "n_good": 29,
+   "n_bad": 11,
+   "status": "not predictive"
   }
  },
  "critic_score_by_director": {
@@ -104,9 +104,9 @@
    "status": "insufficient"
   },
   "dexter_navy": {
-   "auc": 0.5,
+   "auc": 0.75,
    "ci90": null,
-   "n_good": 1,
+   "n_good": 2,
    "n_bad": 2,
    "status": "insufficient"
   },
@@ -135,16 +135,16 @@
    "status": "insufficient"
   },
   "the_blaze": {
-   "auc": 0.0,
+   "auc": 0.333,
    "ci90": null,
    "n_good": 1,
-   "n_bad": 1,
+   "n_bad": 3,
    "status": "insufficient"
   },
   "woodkid": {
    "auc": 0.0,
    "ci90": null,
-   "n_good": 1,
+   "n_good": 2,
    "n_bad": 1,
    "status": "insufficient"
   }
