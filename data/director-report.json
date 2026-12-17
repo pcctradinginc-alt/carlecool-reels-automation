@@ -249,8 +249,8 @@
    }
   },
   "sport": {
-   "deliveries": 7,
-   "regular": 1,
+   "deliveries": 8,
+   "regular": 2,
    "manual_tests": 3,
    "revisions": 0,
    "one_off_tests": 3,
@@ -259,32 +259,35 @@
    "published_by_class": {
     "unknown": 3
    },
-   "discarded": 1,
-   "rejected": 1,
-   "approval_rate": 0.75,
+   "discarded": 2,
+   "rejected": 2,
+   "approval_rate": 0.6,
    "rejection_reasons": {
-    "opening": 1,
-    "emotion": 1,
-    "repetition": 1
+    "opening": 2,
+    "emotion": 2,
+    "repetition": 2,
+    "picture_and_sound": 1,
+    "coherence": 1,
+    "footage_or_theme": 1
    },
    "themes": {
+    "running": 3,
     "soccer": 2,
-    "running": 2,
     "basketball": 2,
     "american_football": 1
    },
    "songs_used": 4,
    "versions": {
-    "2.0.0": 7
+    "2.0.0": 8
    },
    "platforms": {
     "tiktok": {
-     "posts": 0,
-     "median_views": null,
-     "median_completion": null,
-     "median_avg_watch_ms": null,
-     "shares_per_1000_views": null,
-     "saves_per_1000_views": null
+     "posts": 1,
+     "median_views": 232.0,
+     "median_completion": 0.0079,
+     "median_avg_watch_ms": 1760.0,
+     "shares_per_1000_views": 0.0,
+     "saves_per_1000_views": 4.3103
     },
     "instagram": {
      "posts": 0,
@@ -297,36 +300,38 @@
    }
   },
   "the_blaze": {
-   "deliveries": 5,
+   "deliveries": 6,
    "regular": 1,
-   "manual_tests": 4,
-   "revisions": 0,
+   "manual_tests": 5,
+   "revisions": 1,
    "one_off_tests": 0,
    "unclassified": 0,
    "published": 1,
    "published_by_class": {
     "unknown": 1
    },
-   "discarded": 3,
-   "rejected": 3,
-   "approval_rate": 0.25,
+   "discarded": 4,
+   "rejected": 4,
+   "approval_rate": 0.2,
    "rejection_reasons": {
-    "opening": 3,
-    "emotion": 3,
-    "coherence": 2,
+    "opening": 4,
+    "emotion": 4,
+    "coherence": 3,
+    "picture_and_sound": 3,
+    "footage_or_theme": 2,
     "repetition": 2,
-    "picture_and_sound": 2,
-    "footage_or_theme": 1,
-    "too_little_dynamics": 1
+    "too_little_dynamics": 2,
+    "too_little_emotion": 1,
+    "no_story": 1
    },
    "themes": {
-    "family_homecoming": 3,
+    "family_homecoming": 4,
     "road_trip_friends": 1,
     "friendship": 1
    },
-   "songs_used": 4,
+   "songs_used": 5,
    "versions": {
-    "2.0.0": 5
+    "2.0.0": 6
    },
    "platforms": {
     "tiktok": {
@@ -435,9 +440,9 @@
   }
  },
  "production_success": {
-  "slots": 72,
-  "delivered": 70,
-  "success_rate": 0.972,
+  "slots": 73,
+  "delivered": 71,
+  "success_rate": 0.973,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -464,8 +469,8 @@
     "success_rate": 1.0
    },
    "sport": {
-    "slots": 1,
-    "delivered": 1,
+    "slots": 2,
+    "delivered": 2,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
@@ -508,10 +513,20 @@
     "delivered": 1,
     "success_rate": 1.0
    },
-   "sport/basketball": {
+   "sport/american_football": {
     "attempts": 2,
     "delivered": 0,
     "success_rate": 0.0
+   },
+   "sport/basketball": {
+    "attempts": 3,
+    "delivered": 0,
+    "success_rate": 0.0
+   },
+   "sport/running": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
    },
    "sport/soccer": {
     "attempts": 1,
