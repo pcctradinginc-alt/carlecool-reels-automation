@@ -3931,6 +3931,29 @@
    "run": "49917599439",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-17T02:28:37+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 26,
+     "refetched": 3,
+     "searches": 11
+    },
+    "europeana": {
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 4,
+     "raw_hits": 550,
+     "refetched": 9,
+     "searches": 11
+    }
+   },
+   "kind": "library",
+   "run": "49958328287",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
