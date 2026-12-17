@@ -11662,21 +11662,296 @@
         "v3_verdict": "limited",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525038",
+      "at": "2026-12-17T12:35:23.691375+00:00",
+      "video_ids": [
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1005767",
+        "G0yhOLc9CL",
+        "pxb-5715",
+        "pxb-33889",
+        "I9ZfrL4rTK",
+        "pl-chi_000027",
+        "pxb-268331",
+        "wm-1f96744753e6",
+        "pxb-21116",
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1236847",
+        "pxb-32858",
+        "pxb-33035",
+        "pxb-33548",
+        "iYPyDjkeQV",
+        "RumYOD3gR2"
+      ],
+      "sha256": "602dc5e99319f4f76f5b79b5a621e58f787d0d2f5beac2b693cdf8510812c4c8",
+      "approval_issue": 414,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b23d7104af5b26b872ca88c",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 4,
+        "bpm": 152.0,
+        "branding": {
+          "reason": "owner decision 16 Dec (test off)",
+          "signature": true,
+          "variant": "early_signature"
+        },
+        "coherence": 0.5404,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": 0,
+          "score": 0.916,
+          "technical": []
+        },
+        "direction": {
+          "bildwelt": "urban",
+          "clip_score_mean": 0.4172,
+          "clip_scores_measured": 4,
+          "colour_hex": "#245BFF",
+          "compliance": {
+            "archive_ok": false,
+            "archive_share": 0.0,
+            "avg_ok": true,
+            "avg_shot_s": 1.8,
+            "bw_ok": false,
+            "bw_share": 0.0,
+            "bw_target": [
+              0.05,
+              0.15
+            ],
+            "emotion_coverage": 1.0,
+            "emotion_ok": null,
+            "emotion_share": 0.0,
+            "emotion_share_bounds": [
+              0.0,
+              0.0
+            ],
+            "identity_failed": [],
+            "identity_unverified": [],
+            "max_ok": true,
+            "max_shot_s": 3.208,
+            "min_ok": true,
+            "min_shot_s": 1.583,
+            "motion_matches": 1,
+            "people_coverage": 1.0,
+            "people_ok": null,
+            "people_share": 0.0,
+            "people_share_bounds": [
+              0.0,
+              0.0
+            ],
+            "quota_deviations": [
+              "slowmo target missed",
+              "bw target missed",
+              "archive target missed"
+            ],
+            "rule_deviations": [
+              "quota: slowmo target missed",
+              "quota: bw target missed",
+              "quota: archive target missed"
+            ],
+            "shots": 5,
+            "slowmo_ok": false,
+            "slowmo_share": 0.176,
+            "special_count": 1,
+            "special_min_ok": true,
+            "special_ok": true,
+            "special_transitions": {
+              "flash": 1
+            }
+          },
+          "cut_rules": {
+            "archive": [
+              0.1,
+              0.3
+            ],
+            "avg": [
+              1.3,
+              1.8
+            ],
+            "bw": [
+              0.05,
+              0.15
+            ],
+            "emotion_min": null,
+            "max": 3.5,
+            "min": 0.35,
+            "people_min": null,
+            "slowmo": [
+              0.2,
+              0.3
+            ],
+            "snap_s": 0.09,
+            "sync": "kick"
+          },
+          "director": "dexter_navy",
+          "dominant_colour": "Electric Blue",
+          "dramaturgy": {
+            "ending": "loop_motion",
+            "opening": "motion",
+            "payoff": "energy"
+          },
+          "hashtags_removed": [],
+          "identity": "Urban Psychedelic Realism",
+          "theme_rule": {
+            "exclusive": [
+              "sport",
+              "animal"
+            ],
+            "require": "title_or_query",
+            "topics": [
+              "los_angeles"
+            ]
+          },
+          "version": "2.0.0"
+        },
+        "director": "dexter_navy",
+        "director_version": "2.0.0",
+        "excerpt": "hook",
+        "excerpt_start": 5.63,
+        "experiment": "text_hook",
+        "experiment_overrides": [],
+        "first_shot_s": 0.92,
+        "format": "impossible_loop",
+        "format_applied": true,
+        "goodvibes_turn": false,
+        "hashtags": [
+          "#carlecool",
+          "#americana",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_strategy": "music",
+        "learning": {
+          "applied": [],
+          "mode": "report_only"
+        },
+        "length_achieved": "very_short",
+        "length_bucket": "very_short",
+        "length_requested": "very_short",
+        "length_s": 9.0,
+        "length_window": [
+          8.0,
+          9.0
+        ],
+        "library_clips": 0,
+        "library_clips_selected": 2,
+        "loop_sealed": true,
+        "music": {
+          "bpm": 152.0,
+          "drive": "sparse",
+          "excerpt": "hook",
+          "sound": "warm",
+          "space": "tight",
+          "tempo": "fast"
+        },
+        "opening_clip": "I9ZfrL4rTK",
+        "opening_motif": "palm trees",
+        "opening_source": "coverr",
+        "opening_strategy": "musical_impact",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "before_opening": 0.4687,
+          "coherence": 0.5404,
+          "critic_total": 0.5359,
+          "critic_weight": 0.3,
+          "director_total": 0.4398,
+          "distinct": 0.8,
+          "fresh": 1.0,
+          "moment": 0.0,
+          "narrative_total": 0.5252,
+          "opening": 0.9518,
+          "quality": 0.509,
+          "seconds": 9.0,
+          "total": 0.5653,
+          "variant": 1.0,
+          "variety": 0.3
+        },
+        "production": "regular",
+        "production_funnel": {
+          "accepted": 7,
+          "catalogued": 1292,
+          "downloaded": 15,
+          "library": {
+            "catalogued_director": 71,
+            "eligible": 0,
+            "reserve_locked": 2,
+            "selected": 2,
+            "with_file": 9
+          },
+          "library_rendered": 0,
+          "on_theme": 20,
+          "on_theme_left_out": {
+            "iYPyDjkeQV": "look-alike cut",
+            "pl-chi_000027": "scene check"
+          },
+          "reachable": 27,
+          "rendered": 4,
+          "screen_time": {
+            "G0yhOLc9CL": 1.58,
+            "I9ZfrL4rTK": 2.25,
+            "RumYOD3gR2": 3.21,
+            "pxb-33035": 1.96
+          },
+          "stock": {
+            "candidates": 18,
+            "on_theme": 18
+          }
+        },
+        "question": false,
+        "reach_fx": false,
+        "roles": [
+          "car"
+        ],
+        "scenes": 5,
+        "slot": "2026-12-17-2",
+        "song_part": {
+          "first_second": 1.0,
+          "loop": 0.837,
+          "recognisable": 1.0,
+          "rhythm": 0.915,
+          "surprise": 0.345
+        },
+        "storyboard": 0,
+        "style": "dexter_navy",
+        "style_basis": "rotation slot 2026-12-17-2",
+        "text_hook": false,
+        "theme": "los_angeles",
+        "theme_roof": "los_angeles",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "twist": {
+          "active": true,
+          "means": "stutter",
+          "rate": 0.2,
+          "realised": true,
+          "reason": "drawn (20 % plan)",
+          "type": "repetition_with_variation"
+        },
+        "v3_verdict": "limited",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DhDMQ5fhHOm/",
+        "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7720250702093929761"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525038",
-    "sha256": "602dc5e99319f4f76f5b79b5a621e58f787d0d2f5beac2b693cdf8510812c4c8",
-    "at": "2026-12-17T12:35:23.691375+00:00",
-    "issue_number": 414,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b23d7104af5b26b872ca88c",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
