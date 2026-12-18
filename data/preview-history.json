@@ -6719,6 +6719,38 @@
         "space": "tight",
         "bpm": 99.4
       }
+    },
+    {
+      "at": "2026-12-18T08:34:19+00:00",
+      "kind": "revision",
+      "run_id": 50256729420,
+      "track_id": "2437525044",
+      "video_ids": [
+        "yOYwX5jYPo",
+        "pxb-35931",
+        "pxb-83868",
+        "pxb-1332"
+      ],
+      "sha256": "5b96ade18eb8d158b4c1482430c23e4110205a0fcc93a980210d21f571a9fbb8",
+      "trigger": "issue_comment",
+      "style": "the_blaze",
+      "theme": "kindness",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "this is what matters",
+      "excerpt": "hook",
+      "length_bucket": "narrative",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "mid",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 99.4
+      }
     }
   ]
 }
