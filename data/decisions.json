@@ -7916,6 +7916,247 @@
    "hook_strategy": "music",
    "scenes": 6,
    "length_s": 13.0
+  },
+  {
+   "issue": 429,
+   "decision": "published",
+   "video_ids": [
+    "pxb-107140",
+    "pxb-122750",
+    "j9ZtGgPrC6",
+    "IeMyIRNIQ8"
+   ],
+   "run_id": 50276158986,
+   "production": {
+    "accepted": 8,
+    "catalogued": 1348,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 14,
+     "eligible": 4,
+     "reserve_locked": 3,
+     "selected": 6,
+     "with_file": 4
+    },
+    "library_rendered": 2,
+    "on_theme": 25,
+    "on_theme_left_out": {},
+    "reachable": 22,
+    "rendered": 4,
+    "screen_time": {
+     "IeMyIRNIQ8": 1.75,
+     "j9ZtGgPrC6": 1.29,
+     "pxb-107140": 2.63,
+     "pxb-122750": 1.29
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 18
+    }
+   },
+   "motifs": [
+    "american flag",
+    "land rover",
+    "multitrack recorder",
+    "recording studio"
+   ],
+   "style": "visual_sampling",
+   "variant": null,
+   "theme": "music_machines",
+   "opening_clip": "pxb-122750",
+   "pipeline": "cinematic",
+   "critic": 0.732,
+   "coherence": 0.3961,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5287,
+    "coherence": 0.3961,
+    "critic_total": 0.4743,
+    "critic_weight": 0.0,
+    "director_total": 0.5287,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.0749,
+    "narrative_total": 0.574,
+    "opening": 0.766,
+    "quality": 0.4257,
+    "seconds": 6.96,
+    "total": 0.5762,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 6.96
+  },
+  {
+   "issue": 430,
+   "decision": "revision",
+   "video_ids": [
+    "pxb-83868",
+    "pxb-139550",
+    "pxb-221548",
+    "5b9zhLvhKH"
+   ],
+   "run_id": 50282479319,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1350,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 66,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 16
+    },
+    "library_rendered": 0,
+    "on_theme": 18,
+    "on_theme_left_out": {
+     "hgTEvjcJuP": "scene check",
+     "pxb-1019": "scene check",
+     "pxb-385268": "scene check",
+     "pxb-960": "scene check"
+    },
+    "reachable": 34,
+    "rendered": 4,
+    "screen_time": {
+     "5b9zhLvhKH": 4.58,
+     "pxb-139550": 0.83,
+     "pxb-221548": 0.71,
+     "pxb-83868": 6.13
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 18
+    }
+   },
+   "motifs": [
+    "american flag",
+    "land rover",
+    "street life",
+    "volunteers"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "kindness",
+   "opening_clip": "pxb-83868",
+   "pipeline": "cinematic",
+   "critic": 0.765,
+   "coherence": 0.4771,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5569,
+    "coherence": 0.4771,
+    "critic_total": 0.5082,
+    "critic_weight": 0.3,
+    "director_total": 0.5777,
+    "distinct": 0.8333,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.4496,
+    "opening": 0.8766,
+    "quality": 0.4956,
+    "seconds": 12.25,
+    "total": 0.6208,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 12.24
+  },
+  {
+   "issue": 431,
+   "decision": "discarded",
+   "video_ids": [
+    "pt-94eff084-a49c-4631-849f-8fed43a8185f",
+    "lxzEzmUG1M",
+    "pxb-117949",
+    "pxb-72883"
+   ],
+   "run_id": 50287506461,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1350,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 83,
+     "eligible": 8,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 15
+    },
+    "library_rendered": 2,
+    "on_theme": 26,
+    "on_theme_left_out": {
+     "pl-cus_00003_s3": "scene check"
+    },
+    "reachable": 33,
+    "rendered": 4,
+    "screen_time": {
+     "lxzEzmUG1M": 1.38,
+     "pt-94eff084-a49c-4631-849f-8fed43a8185f": 1.42,
+     "pxb-117949": 4.25,
+     "pxb-72883": 1.42
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 18
+    }
+   },
+   "motifs": [
+    "brooklyn",
+    "city lights car",
+    "subway",
+    "usa flag"
+   ],
+   "style": "dexter_navy",
+   "variant": null,
+   "theme": "new_york",
+   "opening_clip": "pxb-117949",
+   "pipeline": "cinematic",
+   "critic": 0.735,
+   "coherence": 0.4029,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.4572,
+    "coherence": 0.4029,
+    "critic_total": 0.5461,
+    "critic_weight": 0.3,
+    "director_total": 0.4191,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.0565,
+    "narrative_total": 0.4009,
+    "opening": 0.986,
+    "quality": 0.5524,
+    "seconds": 8.46,
+    "total": 0.563,
+    "variant": 0.0,
+    "variety": 1.0
+   },
+   "archival": 4,
+   "hook_strategy": "motion",
+   "scenes": 5,
+   "length_s": 8.47
   }
  ]
 }
