@@ -6654,6 +6654,38 @@
         "space": "tight",
         "bpm": 99.4
       }
+    },
+    {
+      "at": "2026-12-18T07:55:22+00:00",
+      "kind": "revision",
+      "run_id": 50251056492,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pxb-4700",
+        "pxb-83868",
+        "pxb-50322",
+        "2tYwe5S42T",
+        "KKfaJuCI5B"
+      ],
+      "sha256": "f216cc5a129bb434c0a631d719d13e6c1803028a3742b7803aee56fdc12276a4",
+      "trigger": "issue_comment",
+      "style": "the_blaze",
+      "theme": "kindness",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "excerpt": "hook",
+      "length_bucket": "narrative",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "mid",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 99.4
+      }
     }
   ]
 }
