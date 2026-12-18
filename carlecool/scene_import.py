@@ -1,0 +1,343 @@
+"""Private, authorized URL -> silent portrait scenes. No publishing or public media cache."""
+
+import hashlib
+import ipaddress
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+import requests
+
+from . import (
+    directors,
+    library,
+    owner_footage,
+    quarantine,
+    scene_store,
+    scene_vision,
+    semantic,
+    shot_analysis,
+    stylegate,
+)
+from .video import Video
+
+MAX_SOURCE = 4_000_000_000
+
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def source(job):
+    if (
+        job.get("download_authorized") is not True
+        or job.get("consent") is not True
+        or job.get("rights") not in owner_footage.RIGHTS
+    ):
+        raise ValueError("Confirm download, rights and consent")
+    if job["rights"] == "licensed":
+        proof = urlsplit(job.get("licence_url", ""))
+        if (
+            not job.get("licence", "").strip()
+            or proof.scheme != "https"
+            or not proof.hostname
+        ):
+            raise ValueError("Missing licence evidence")
+    url = job["url"]
+    u = urlsplit(url)
+    if (
+        u.scheme != "https"
+        or not u.hostname
+        or u.username is not None
+        or u.port
+        or "\\" in url
+    ):
+        raise ValueError("Invalid source")
+    if u.hostname in {"www.youtube.com", "m.youtube.com", "youtube.com", "youtu.be"}:
+        vid = (
+            u.path[1:]
+            if u.hostname == "youtu.be"
+            else u.path[8:]
+            if u.path.startswith("/shorts/")
+            else parse_qs(u.query).get("v", [""])[0]
+            if u.path == "/watch"
+            else ""
+        )
+        if not re.fullmatch(r"[a-zA-Z0-9_-]{11}", vid):
+            raise ValueError("Single YouTube video required")
+        return "youtube", "https://www.youtube.com/watch?v=" + vid
+    hosts = os.getenv("SCENE_MEDIA_HOSTS", "").lower().split(",")
+    if u.hostname not in hosts or u.hostname != u.netloc.lower():
+        raise ValueError("Direct media host not approved")
+    return "direct", url
+
+
+def download(kind, url, path):
+    if kind == "youtube":
+        # No shell, playlist, login cookies, user config, or inherited cloud credentials.
+        env = {k: os.environ[k] for k in ("PATH", "LANG", "HOME") if k in os.environ}
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "yt_dlp",
+                "--ignore-config",
+                "--no-playlist",
+                "--no-progress",
+                "--no-cache-dir",
+                "--max-filesize",
+                str(MAX_SOURCE),
+                "-f",
+                "bv[height<=1080]/b[height<=1080]/bv[height<=2160]/b[height<=2160]",
+                "-o",
+                str(path),
+                "--",
+                url,
+            ],
+            env=env,
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=3600,
+        )
+    else:
+        for record in socket.getaddrinfo(urlsplit(url).hostname, 443):
+            if not ipaddress.ip_address(record[4][0]).is_global:
+                raise ValueError("Non-public address")
+        with requests.get(
+            url, stream=True, allow_redirects=False, timeout=(10, 60)
+        ) as response:
+            if response.status_code != 200:
+                raise ValueError("Direct download refused or redirected")
+            with path.open("wb") as out:
+                for chunk in response.iter_content(1024 * 1024):
+                    if out.tell() + len(chunk) > MAX_SOURCE:
+                        raise ValueError("File exceeds budget")
+                    out.write(chunk)
+    if not path.is_file() or path.stat().st_size > MAX_SOURCE:
+        raise ValueError("No media within budget")
+    with path.open("rb") as f:
+        head = f.read(12)
+    if head[4:8] != b"ftyp" and not head.startswith(bytes.fromhex("1a45dfa3")):
+        raise ValueError("Expected MP4, MOV or WebM")
+
+
+def analyze(src, job, work, existing, clip, predict, publish):
+    info = owner_footage.probe(src)
+    if min(info["width"], info["height"]) < 720 or not 23.5 <= info["fps"] <= 120:
+        raise ValueError("Invalid resolution or frame rate")
+    if not 2 <= info["duration"] <= 7200:
+        raise ValueError("Duration outside 2s-2h")
+    with src.open("rb") as stream:
+        origin = hashlib.file_digest(stream, "sha256").hexdigest()
+    marks = [e["marks"] for e in existing.values()]
+    stats = Counter()
+    piece = work / "scene.mp4"
+    for window in scene_vision.windows(src, info["duration"]):
+        stats["windows"] += 1
+        if not window:
+            stats["short"] += 1
+            continue
+        start, length = window
+        cid = "scene-" + digest(f"{origin}:{start}:{length}".encode())[:32]
+        if cid in existing:
+            stats["duplicate"] += 1
+            continue
+        reason = scene_vision.portrait(src, start, length, piece)
+        if reason:
+            stats[reason] += 1
+            continue
+        if piece.stat().st_size > scene_store.MAX_BYTES or quarantine.file_issue(piece):
+            stats["invalid"] += 1
+            continue
+        signature = scene_vision.fingerprints(piece)
+        if scene_vision.duplicate(signature, marks):
+            stats["duplicate"] += 1
+            continue
+        dna = shot_analysis.analyze(piece, clip=clip)
+        if (dna.get("quality") or 0) < library.MIN_QUALITY:
+            stats["quality"] += 1
+            continue
+        route = predict(dna)
+        if not route:
+            stats["off_topic_or_graphics"] += 1
+            continue
+        director, theme, score = route
+        spec = directors.get(director)["themes"][theme]
+        words = spec.get("words") or []
+        title = theme.replace("_", " ") + " " + " ".join(map(str, words[:2]))
+        # Public production logs may include Video fields. Keep source URLs and
+        # evidence only in the private manifest; use its stable reference externally.
+        ref = "urn:carlecool:private:" + cid
+        video = Video(
+            cid,
+            "upload",
+            title=title.strip(),
+            page_url=ref,
+            licence_url=ref,
+            licence=owner_footage.RIGHTS[job["rights"]],
+            query=theme.replace("_", " "),
+            width=720,
+            height=1280,
+            duration=dna["duration"],
+            vertical=True,
+        )
+        if stylegate.blocked_words(video) or quarantine.rights_issue(video):
+            stats["policy"] += 1
+            continue
+        entry = {
+            k: getattr(video, k) for k in library.FIELDS if getattr(video, k, None)
+        }
+        entry.update(
+            private_scene=True,
+            consent=True,
+            id=cid,
+            director=director,
+            theme=theme,
+            seconds=dna["duration"],
+            dna=dna,
+            marks=signature,
+            match=score,
+            film_offset=start,
+            sha256=digest(piece.read_bytes()),
+            source_hash=origin,
+            added=library._now(),
+            checked_at=library._now(),
+            runs=[],
+        )
+        publish(cid, entry, piece)
+        marks.append(signature)
+        stats["accepted"] += 1
+    return dict(stats)
+
+
+def run(job, client, bucket):
+    kind, url = source(job)
+    req = dict(job, url=url)
+    key = digest(json.dumps(req, sort_keys=True).encode())
+    prefix = scene_store.PREFIX
+    existing = scene_store.catalog(client, bucket)
+    with tempfile.TemporaryDirectory() as td:
+        work = Path(td)
+        src = work / "source.media"
+        download(kind, url, src)
+        clip = semantic.load_clip()
+        if not clip:
+            raise RuntimeError("CLIP unavailable")
+        predict = scene_vision.classifier(clip, job)
+        index = {
+            "clips": {},
+            "request": {k: v for k, v in req.items() if k != "url"},
+            "source": url.split("?")[0] if kind == "direct" else url,
+        }
+
+        def publish(cid, entry, piece):
+            client.upload_file(
+                str(piece),
+                bucket,
+                prefix + "clips/" + cid + ".mp4",
+                ExtraArgs={"ContentType": "video/mp4"},
+            )
+            index["clips"][cid] = entry
+
+        stats = analyze(src, job, work, existing, clip, predict, publish)
+        index["stats"] = stats
+        if index["clips"]:
+            # Separate immutable batches so reruns cannot replace old manifests.
+            index_key = (
+                prefix
+                + "index/"
+                + key
+                + "-"
+                + digest(json.dumps(index["clips"]).encode())[:16]
+                + ".json"
+            )
+            client.put_object(
+                Bucket=bucket,
+                Key=index_key,
+                Body=json.dumps(index).encode(),
+                ContentType="application/json",
+            )
+            if (
+                scene_store.read_json(client, bucket, index_key)["clips"].keys()
+                != index["clips"].keys()
+            ):
+                raise RuntimeError("Index verification failed")
+        return stats
+
+
+def requests_for_run(client, bucket):
+    raw = os.getenv("REQUEST", "").strip()
+    if raw:
+        if re.fullmatch(r"[a-zA-Z0-9_-]{1,80}\.json", raw):
+            return [
+                scene_store.read_json(
+                    client, bucket, scene_store.PREFIX + "inbox/" + raw
+                )
+            ]
+        return [json.loads(raw)]
+    names = (Path(os.environ["RUNNER_TEMP"]) / "added.txt").read_text().splitlines()
+    jobs = []
+    for name in sorted(names):
+        if re.fullmatch(r"data/scene-inbox/[a-zA-Z0-9_-]{1,80}\.json", name):
+            path = Path(name)
+            if path.is_symlink() or path.stat().st_size > 8192:
+                raise ValueError("Invalid ticket")
+            item = json.loads(path.read_text())
+            if "inbox" in item:
+                key = item["inbox"]
+                if not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}\.json", key):
+                    raise ValueError("Invalid inbox name")
+                item = scene_store.read_json(
+                    client, bucket, scene_store.PREFIX + "inbox/" + key
+                )
+            elif source(item)[0] != "youtube":
+                raise ValueError("Use private inbox for direct links")
+            jobs.append(item)
+    return jobs
+
+
+def main():
+    if (
+        not os.getenv("STOCK_S3_BUCKET")
+        or os.getenv("CARLECOOL_PRIVATE_SCENES") != "on"
+    ):
+        print(
+            "::error::Configure STOCK_S3_BUCKET and CARLECOOL_PRIVATE_SCENES=on (private bucket only)"
+        )
+        return 1
+    client, bucket = scene_store.store()
+    try:
+        jobs = requests_for_run(client, bucket)
+    except Exception as exc:  # noqa: BLE001 - never echo private URLs
+        print("::error::Invalid or inaccessible request", type(exc).__name__)
+        return 1
+    if not jobs:
+        print("::error::No new request found")
+        return 1
+    failed = False
+    for i, job in enumerate(jobs, 1):
+        try:
+            stats = run(job, client, bucket)
+            msg = json.dumps(stats)
+            failed |= not (stats.get("accepted") or stats.get("duplicate"))
+        except Exception as exc:  # noqa: BLE001 - prevent signed URLs in logs
+            # URLs, metadata and cloud errors may contain private credentials.
+            msg = "Import failed: " + type(exc).__name__
+            failed = True
+        print(f"Request {i}: {msg}", flush=True)
+        if os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+                print(f"- Request {i}: {msg}", file=out)
+    return int(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
