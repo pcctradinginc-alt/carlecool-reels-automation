@@ -1,0 +1,267 @@
+"""Frame-level cuts, portrait reframing, OCR and semantic routing for owner media."""
+
+import csv
+import io
+import itertools
+import re
+import subprocess
+from functools import lru_cache
+
+import cv2
+import numpy as np
+
+from . import directors, shot_analysis
+
+
+def windows(src, duration):
+    # Decode once at low resolution. Use timestamps, including for variable frame rate.
+    result = subprocess.run(
+        [
+            "ffmpeg",
+            "-nostdin",
+            "-v",
+            "error",
+            "-protocol_whitelist",
+            "file",
+            "-i",
+            str(src),
+            "-an",
+            "-vf",
+            "scale=256:-2,select='gt(scene,0.28)',metadata=print:file=-",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        check=True,
+        timeout=3600,
+    )
+    cuts = (
+        [0.0]
+        + [float(t) for t in re.findall(rb"pts_time:([0-9.]+)", result.stdout)]
+        + [duration]
+    )
+    for a, b in itertools.pairwise(cuts):
+        if b - a < 2.25:
+            yield None
+            continue
+        n = int(np.ceil((b - a) / 12))
+        for x in range(n):
+            start = a + x * (b - a) / n + 0.10
+            yield round(start, 3), round((b - a) / n - 0.20, 3)
+
+
+@lru_cache(maxsize=1)
+def languages():
+    result = subprocess.check_output(
+        ["tesseract", "--list-langs"], text=True, timeout=15
+    )
+    return "eng+deu" if "deu" in result.split() else "eng"
+
+
+def text_zones(frame):
+    h, w = frame.shape[:2]
+    img = cv2.resize(frame, (540, round(h * 540 / w)))
+    result = subprocess.run(
+        ["tesseract", "stdin", "stdout", "-l", languages(), "--psm", "11", "tsv"],
+        input=cv2.imencode(".png", img)[1].tobytes(),
+        capture_output=True,
+        timeout=20,
+        check=True,
+    )
+    for row in csv.DictReader(
+        io.StringIO(result.stdout.decode()), delimiter="\t", quoting=csv.QUOTE_NONE
+    ):
+        if float(row["conf"]) >= 45 and sum(c.isalnum() for c in row["text"]) >= 2:
+            yield (
+                int(row["top"]) / len(img),
+                (int(row["top"]) + int(row["height"])) / len(img),
+            )
+
+
+def frames(src, start, length):
+    cap = cv2.VideoCapture(str(src))
+    try:
+        cap.set(cv2.CAP_PROP_POS_MSEC, start * 1000)
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        for i in range(round(fps * length)):
+            ok, frame = cap.read()
+            if not ok:
+                break
+            yield i, fps, frame
+    finally:
+        cap.release()
+
+
+def track(src, start, length):
+    # Follow coherent foreground movement. A temporal median suppresses sudden camera jumps.
+    xs, prev = [], None
+    for i, fps, frame in frames(src, start, length):
+        h, w = frame.shape[:2]
+        if i % max(1, round(fps / 6)):
+            continue
+        g = cv2.cvtColor(cv2.resize(frame, (160, 90)), cv2.COLOR_BGR2GRAY)
+        x = 0.5
+        if prev is not None:
+            weights = np.maximum(
+                cv2.absdiff(prev, g)[10:80].astype(float) - 24, 0
+            ).mean(axis=0)
+            if weights.sum() > 25:
+                x = np.average(np.linspace(0, 1, len(weights)), weights=weights)
+            elif xs:
+                x = xs[-1][1]
+        xs.append((i, x))
+        prev = g
+    if not xs:
+        raise ValueError("No frames")
+    smoothed = np.array(
+        [np.median([v for _, v in xs[max(0, j - 3) : j + 4]]) for j in range(len(xs))]
+    )
+    return np.array(xs)[:, 0], smoothed, h, w, min(fps, 60)
+
+
+def portrait(src, start, length, dest):
+    indices, centers, h, w, fps = track(src, start, length)
+    for zoom in (1.0, 0.78):
+        ch = int(min(h, w * 16 / 9) * zoom) // 2 * 2
+        cw = int(ch * 9 / 16) // 2 * 2
+        if cw < 300:
+            return "crop too small"
+        y = (h - ch) // 2
+        cmd = [
+            "ffmpeg",
+            "-nostdin",
+            "-v",
+            "error",
+            "-y",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "bgr24",
+            "-s",
+            f"{cw}x{ch}",
+            "-r",
+            str(fps),
+            "-i",
+            "-",
+            "-an",
+            "-vf",
+            "scale=720:1280:flags=lanczos,setsar=1",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "17",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            str(dest),
+        ]
+        blocked = False
+        count = 0
+        with subprocess.Popen(
+            cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL
+        ) as enc:
+            for i, rate, frame in frames(src, start, length):
+                if i / rate < count / fps - 0.00001:
+                    continue
+                x = int(np.clip(np.interp(i, indices, centers) * w - cw / 2, 0, w - cw))
+                crop = frame[y : y + ch, x : x + cw]
+                sample = (
+                    count % max(1, round(fps / 3)) == 0 or i == round(rate * length) - 1
+                )
+                if sample and any(text_zones(crop)):
+                    blocked = True
+                    break
+                enc.stdin.write(crop.tobytes())
+                count += 1
+        if blocked:
+            dest.unlink(missing_ok=True)
+            continue
+        if enc.returncode or count < fps * (length - 0.15):
+            raise ValueError("Incomplete scene")
+        return None
+    return "text"
+
+
+def fingerprints(path):
+    cap = cv2.VideoCapture(str(path))
+    try:
+        marks = []
+        for f in (0.2, 0.5, 0.8):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, int(f * cap.get(cv2.CAP_PROP_FRAME_COUNT)))
+            ok, img = cap.read()
+            if not ok:
+                raise ValueError("Cannot fingerprint")
+            gray = cv2.resize(
+                cv2.cvtColor(img, cv2.COLOR_BGR2GRAY),
+                (9, 8),
+                interpolation=cv2.INTER_AREA,
+            )
+            marks.append(np.packbits(gray[:, 1:] > gray[:, :-1]).tobytes().hex())
+        return marks
+    finally:
+        cap.release()
+
+
+def duplicate(marks, known):
+    return any(
+        len(other) == 3
+        and all(
+            (int(a, 16) ^ int(b, 16)).bit_count() <= 4 for a, b in zip(marks, other)
+        )
+        for other in known
+    )
+
+
+def classifier(clip, job):
+    import torch
+
+    model, _, tokenize = clip
+    routes = []
+    prompts = []
+    for director, config in directors.load_all().items():
+        if job.get("director") and job["director"] != director:
+            continue
+        for theme, info in (config.get("themes") or {}).items():
+            if job.get("theme") and job["theme"] != theme:
+                continue
+            words = info.get("words") or info.get("search") or []
+            if not isinstance(words, list):
+                words = []
+            routes.append((director, theme))
+            prompts.append(
+                "cinematic footage of "
+                + theme.replace("_", " ")
+                + ", "
+                + ", ".join(map(str, words[:4]))
+            )
+    if not routes:
+        raise ValueError("Unknown director or theme")
+    prompts += [
+        "a visible watermark or a large advertising logo",
+        "a text title card with subtitles",
+        "a blank background, out of focus, no subject",
+        "a screenshot of a website",
+        "a presenter speaking to the camera in a studio",
+    ]
+    with torch.inference_mode():
+        vectors = torch.cat(
+            [model.encode_text(batch) for batch in tokenize(prompts).split(32)]
+        )
+        vectors = torch.nn.functional.normalize(vectors.float(), dim=-1).cpu().numpy()
+
+    def predict(dna):
+        if not dna.get("embedding"):
+            raise ValueError("Missing visual embedding")
+        scores = vectors @ shot_analysis.decode_embedding(dna["embedding"])
+        idx = int(np.argmax(scores))
+        if idx >= len(routes) or scores[idx] < 0.19:
+            return None
+        return (*routes[idx], round(float(scores[idx]), 4))
+
+    return predict
