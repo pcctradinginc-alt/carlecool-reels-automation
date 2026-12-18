@@ -12929,7 +12929,12 @@
     "at": "2026-12-18T20:50:54.017502+00:00",
     "issue_number": 434,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b259cb1c4d8d4e98511a40d",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
