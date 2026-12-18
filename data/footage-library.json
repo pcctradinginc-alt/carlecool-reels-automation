@@ -67716,7 +67716,7 @@
    "height": 0,
    "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_700797",
    "keep": true,
-   "last_used": "2026-12-17T17:22:57+00:00",
+   "last_used": "2026-12-18T16:53:12+00:00",
    "licence": "Public Domain Mark (Europeana)",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_700797?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
@@ -67736,7 +67736,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:22:56+00:00",
+     "at": "2026-12-18T16:53:05+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 1.0,
@@ -74635,7 +74635,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-17T17:22:56+00:00",
+     "at": "2026-12-18T16:53:05+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.555,
@@ -75713,7 +75713,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:22:56+00:00",
+     "at": "2026-12-18T16:53:05+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.548,
@@ -76708,7 +76708,28 @@
    "window": [
     0.0,
     7.01
-   ]
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-18T16:53:05+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.558,
+      "composition": 0.402,
+      "emotion": 0.274,
+      "light_color": 0.89,
+      "motion": 0.014,
+      "narrative": 1.0,
+      "originality": 0.333,
+      "technical": 0.487
+     },
+     "score": 0.4129,
+     "themes": {
+      "basketball": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_976310": {
    "added": "2026-12-13T21:59:07+00:00",
@@ -77139,7 +77160,7 @@
    "height": 0,
    "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191356",
    "keep": true,
-   "last_used": "2026-12-16T16:13:36+00:00",
+   "last_used": "2026-12-18T16:53:06+00:00",
    "licence": "Public Domain Mark (Europeana)",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1191356?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
@@ -77159,7 +77180,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-16T16:13:35+00:00",
+     "at": "2026-12-18T16:53:05+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 1.0,
@@ -77204,6 +77225,21 @@
      "run": "49842387903",
      "seconds": 2.33,
      "slot": null,
+     "theme": "basketball",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-18T16:57:02+00:00",
+     "director": "sport",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      6
+     ],
+     "run": "50341793285",
+     "seconds": 2.71,
+     "slot": "2026-12-18-4",
      "theme": "basketball",
      "version": "2.0.0"
     }
@@ -92959,7 +92995,7 @@
    "director": "sport",
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:22:56+00:00",
+     "at": "2026-12-18T16:53:05+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.885,
@@ -93028,7 +93064,7 @@
    "height": 1920,
    "id": "wm-2302c4dab98e",
    "keep": true,
-   "last_used": "2026-12-17T17:22:59+00:00",
+   "last_used": "2026-12-18T16:53:15+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:C7F,_USS_Blue_Ridge_Sailors_Participate_in_Basketball_Game_with_New_Zealand_Defense_Forces_(963885).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:C7F,_USS_Blue_Ridge_Sailors_Participate_in_Basketball_Game_with_New_Zealand_Defense_Forces_(963885).webm",
@@ -93055,7 +93091,7 @@
    "director": "sport",
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:22:56+00:00",
+     "at": "2026-12-18T16:53:05+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.903,
@@ -93124,7 +93160,7 @@
    "height": 1080,
    "id": "wm-6c8d3b4867a6",
    "keep": true,
-   "last_used": "2026-12-17T17:23:01+00:00",
+   "last_used": "2026-12-18T16:53:11+00:00",
    "licence": "CC BY 3.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Team_Possible_-_KEB_%EA%B9%80%EC%A7%80%EC%98%81_%EC%84%A0%EC%88%98,_LG_%EC%A0%95%EC%B0%BD%EC%98%81_%EC%84%A0%EC%88%98_%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D.webm",
@@ -93142,6 +93178,22 @@
    "window": [
     0.0,
     7.01
+   ],
+   "usage": [
+    {
+     "at": "2026-12-18T16:57:02+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "50341793285",
+     "seconds": 0.83,
+     "slot": "2026-12-18-4",
+     "theme": "basketball",
+     "version": "2.0.0"
+    }
    ]
   },
   "wm-caea689a10a9": {
@@ -94146,7 +94198,7 @@
    "height": 1080,
    "id": "wm-f182ee6b7e7d",
    "keep": true,
-   "last_used": "2026-12-17T17:23:03+00:00",
+   "last_used": "2026-12-18T16:53:14+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:End_of_Summer_Basketball_Jamboree_(973931).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:End_of_Summer_Basketball_Jamboree_(973931).webm",
@@ -94166,7 +94218,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:22:56+00:00",
+     "at": "2026-12-18T16:53:05+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.955,
@@ -94184,7 +94236,23 @@
      },
      "version": "2.0.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-18T16:57:02+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      3
+     ],
+     "run": "50341793285",
+     "seconds": 0.88,
+     "slot": "2026-12-18-4",
+     "theme": "basketball",
+     "version": "2.0.0"
+    }
+   ]
   },
   "l8uexpcEtt": {
    "added": "2026-12-16T08:15:42+00:00",
@@ -95754,7 +95822,7 @@
    "director": "sport",
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:22:56+00:00",
+     "at": "2026-12-18T16:53:05+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.822,
@@ -95823,7 +95891,7 @@
    "height": 1080,
    "id": "wm-94ee0ad743a1",
    "keep": true,
-   "last_used": "2026-12-17T17:22:58+00:00",
+   "last_used": "2026-12-18T16:53:09+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:Kunsan_Basketball_Tryouts_(1023746).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:Kunsan_Basketball_Tryouts_(1023746).webm",
@@ -95840,6 +95908,23 @@
    "window": [
     0.0,
     7.01
+   ],
+   "usage": [
+    {
+     "at": "2026-12-18T16:57:02+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1,
+      5
+     ],
+     "run": "50341793285",
+     "seconds": 3.96,
+     "slot": "2026-12-18-4",
+     "theme": "basketball",
+     "version": "2.0.0"
+    }
    ]
   },
   "wm-fe9f97765d02": {
@@ -103706,7 +103791,7 @@
    "height": 1080,
    "id": "wm-5472a2ed9a3d",
    "keep": true,
-   "last_used": "2026-12-18T12:44:40+00:00",
+   "last_used": "2026-12-18T16:53:07+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:NSF_Diego_Garcia_hosts_basketball_game_(989713).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:NSF_Diego_Garcia_hosts_basketball_game_(989713).webm",
@@ -103723,6 +103808,43 @@
    "window": [
     0.0,
     7.01
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-18T16:53:05+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.862,
+      "composition": 0.861,
+      "emotion": 0.831,
+      "light_color": 0.544,
+      "motion": 0.718,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.557
+     },
+     "score": 0.7437,
+     "themes": {
+      "basketball": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-18T16:57:02+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      4
+     ],
+     "run": "50341793285",
+     "seconds": 1.71,
+     "slot": "2026-12-18-4",
+     "theme": "basketball",
+     "version": "2.0.0"
+    }
    ]
   }
  }
