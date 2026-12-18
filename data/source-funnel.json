@@ -5106,6 +5106,81 @@
    "run": "50295854227",
    "theme": "archive",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-18T16:57:02+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 22,
+     "missing_cache": 4,
+     "searches": 8
+    },
+    "europeana": {
+     "scene_failed": 1,
+     "used": 1
+    },
+    "openverse": {
+     "content_excluded": 3,
+     "raw_hits": 40,
+     "searches": 2
+    },
+    "peertube": {
+     "missing_cache": 1
+    },
+    "pixabay": {
+     "cap_reached": 10,
+     "content_excluded": 63,
+     "missing_cache": 4,
+     "raw_hits": 322,
+     "searches": 8
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "raw_hits": 49,
+     "searches": 12,
+     "used": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1355,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 38,
+     "eligible": 10,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 20
+    },
+    "library_rendered": 5,
+    "on_theme": 16,
+    "on_theme_left_out": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_700797": "scene check"
+    },
+    "reachable": 38,
+    "rendered": 5,
+    "screen_time": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191356": 2.71,
+     "wm-5472a2ed9a3d": 1.71,
+     "wm-6c8d3b4867a6": 0.83,
+     "wm-94ee0ad743a1": 3.96,
+     "wm-f182ee6b7e7d": 0.88
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 6
+    }
+   },
+   "run": "50341793285",
+   "theme": "basketball",
+   "used_ids": [
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191356",
+    "wm-94ee0ad743a1",
+    "wm-f182ee6b7e7d",
+    "wm-6c8d3b4867a6",
+    "wm-5472a2ed9a3d"
+   ]
   }
  ]
 }
