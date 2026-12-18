@@ -4912,6 +4912,82 @@
     "QEYI0ESuiE",
     "pxb-3415"
    ]
+  },
+  {
+   "at": "2026-12-18T10:45:49+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 114,
+     "missing_cache": 36,
+     "raw_hits": 2,
+     "searches": 14,
+     "used": 2
+    },
+    "europeana": {
+     "missing_cache": 2,
+     "raw_hits": 1,
+     "searches": 1
+    },
+    "peertube": {
+     "missing_cache": 3
+    },
+    "pixabay": {
+     "cap_reached": 13,
+     "content_excluded": 50,
+     "missing_cache": 53,
+     "raw_hits": 646,
+     "searches": 14,
+     "used": 2
+    },
+    "prelinger": {
+     "content_excluded": 20,
+     "missing_cache": 2,
+     "raw_hits": 74,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "missing_cache": 5,
+     "raw_hits": 9,
+     "searches": 2
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 8,
+    "catalogued": 1348,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 14,
+     "eligible": 4,
+     "reserve_locked": 3,
+     "selected": 6,
+     "with_file": 4
+    },
+    "library_rendered": 2,
+    "on_theme": 25,
+    "on_theme_left_out": {},
+    "reachable": 22,
+    "rendered": 4,
+    "screen_time": {
+     "IeMyIRNIQ8": 1.75,
+     "j9ZtGgPrC6": 1.29,
+     "pxb-107140": 2.63,
+     "pxb-122750": 1.29
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 18
+    }
+   },
+   "run": "50276158986",
+   "theme": "music_machines",
+   "used_ids": [
+    "pxb-107140",
+    "pxb-122750",
+    "j9ZtGgPrC6",
+    "IeMyIRNIQ8"
+   ]
   }
  ]
 }
