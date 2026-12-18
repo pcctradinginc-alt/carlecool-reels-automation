@@ -1804,6 +1804,253 @@
       "reference_sha256": "d6d3996a72d0ad730ff941fd1e52bea3c62199be4adb00a27c945ae38e669da4",
       "reference_in_s": 58.17,
       "reference_duration_s": 15
+    },
+    {
+      "id": "kindness-b9c71732-ducklings",
+      "file": "kindness/b9c71732-ducklings.mp4",
+      "title": "Heartwarming: Ducklings rejoin a duck on the grass",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "ducklings",
+        "animals",
+        "family"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "11.mov",
+      "reference_sha256": "b9c71732843bd64d7443027ff2985f46e3cd1c242343a68d9021814c69d23c73",
+      "reference_in_s": 7.83,
+      "reference_duration_s": 13.667
+    },
+    {
+      "id": "kindness-b9c71732-bus",
+      "file": "kindness/b9c71732-bus.mp4",
+      "title": "Human Kindness: Bus driver leaves the seat to help passengers",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "bus",
+        "public transport",
+        "assistance"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "11.mov",
+      "reference_sha256": "b9c71732843bd64d7443027ff2985f46e3cd1c242343a68d9021814c69d23c73",
+      "reference_in_s": 70.15,
+      "reference_duration_s": 14.4
+    },
+    {
+      "id": "kindness-cbb1c567-platform",
+      "file": "kindness/cbb1c567-platform.mp4",
+      "title": "Human Kindness: Worker assists passengers at the train door",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "platform",
+        "train",
+        "assistance"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "12.mov",
+      "reference_sha256": "cbb1c56798ca4a8cecb3e95966f3f9ec135e52335e5dd36a25c71e5d4398c538",
+      "reference_in_s": 5.8,
+      "reference_duration_s": 11.8
+    },
+    {
+      "id": "kindness-cbb1c567-train",
+      "file": "kindness/cbb1c567-train.mp4",
+      "title": "Human Kindness: Passengers push against a train together",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "train",
+        "teamwork",
+        "rescue"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "12.mov",
+      "reference_sha256": "cbb1c56798ca4a8cecb3e95966f3f9ec135e52335e5dd36a25c71e5d4398c538",
+      "reference_in_s": 22.95,
+      "reference_duration_s": 15.967
+    },
+    {
+      "id": "kindness-b466ca60-blindfold",
+      "file": "kindness/b466ca60-blindfold.mp4",
+      "title": "Heartwarming: A blindfold comes off for a surprise in the car",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "blindfold",
+        "surprise",
+        "reunion"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "111.mov",
+      "reference_sha256": "b466ca60c675015f11aa1546ef8732389e6cf9481fa91704927b3d7f87ebf4d2",
+      "reference_in_s": 2.52,
+      "reference_duration_s": 13.7
+    },
+    {
+      "id": "kindness-b466ca60-window",
+      "file": "kindness/b466ca60-window.mp4",
+      "title": "Heartwarming: Emotional reactions at the car window",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "window",
+        "reunion",
+        "joy"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "111.mov",
+      "reference_sha256": "b466ca60c675015f11aa1546ef8732389e6cf9481fa91704927b3d7f87ebf4d2",
+      "reference_in_s": 16.3,
+      "reference_duration_s": 6.533
+    },
+    {
+      "id": "kindness-b466ca60-candles",
+      "file": "kindness/b466ca60-candles.mp4",
+      "title": "Heartwarming: A surprise birthday cake arrives with lit candles",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "candles",
+        "celebration",
+        "surprise"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "111.mov",
+      "reference_sha256": "b466ca60c675015f11aa1546ef8732389e6cf9481fa91704927b3d7f87ebf4d2",
+      "reference_in_s": 26.36,
+      "reference_duration_s": 9.3
+    },
+    {
+      "id": "kindness-b466ca60-birthday",
+      "file": "kindness/b466ca60-birthday.mp4",
+      "title": "Heartwarming: An emotional embrace at a birthday party",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "birthday",
+        "celebration",
+        "embrace"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "111.mov",
+      "reference_sha256": "b466ca60c675015f11aa1546ef8732389e6cf9481fa91704927b3d7f87ebf4d2",
+      "reference_in_s": 36.16,
+      "reference_duration_s": 11.767
+    },
+    {
+      "id": "kindness-b466ca60-hallway",
+      "file": "kindness/b466ca60-hallway.mp4",
+      "title": "Heartwarming: Two women reunite in the hallway",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "hallway",
+        "reunion",
+        "embrace"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "111.mov",
+      "reference_sha256": "b466ca60c675015f11aa1546ef8732389e6cf9481fa91704927b3d7f87ebf4d2",
+      "reference_in_s": 54.39,
+      "reference_duration_s": 9.067
+    },
+    {
+      "id": "kindness-24457fd2-kitchen",
+      "file": "kindness/24457fd2-kitchen.mp4",
+      "title": "Heartwarming: A man covers a woman's eyes for a kitchen surprise",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "kitchen",
+        "reunion",
+        "surprise"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "112.mov",
+      "reference_sha256": "24457fd280128bb06324296ca71127b62497517f5739b67cefd65272957cd4cd",
+      "reference_in_s": 6.29,
+      "reference_duration_s": 9.367
+    },
+    {
+      "id": "kindness-24457fd2-hug",
+      "file": "kindness/24457fd2-hug.mp4",
+      "title": "Heartwarming: A long embrace by the refrigerator",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "hug",
+        "reunion",
+        "embrace"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "112.mov",
+      "reference_sha256": "24457fd280128bb06324296ca71127b62497517f5739b67cefd65272957cd4cd",
+      "reference_in_s": 17.33,
+      "reference_duration_s": 15.3
+    },
+    {
+      "id": "kindness-24457fd2-yard",
+      "file": "kindness/24457fd2-yard.mp4",
+      "title": "Heartwarming: Two women hug and laugh in the garden",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "yard",
+        "reunion",
+        "joy"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "112.mov",
+      "reference_sha256": "24457fd280128bb06324296ca71127b62497517f5739b67cefd65272957cd4cd",
+      "reference_in_s": 47.26,
+      "reference_duration_s": 7.167
+    },
+    {
+      "id": "kindness-24457fd2-bedroom",
+      "file": "kindness/24457fd2-bedroom.mp4",
+      "title": "Heartwarming: A woman in bed smiles at a visitor",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "bedroom",
+        "surprise",
+        "joy"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "112.mov",
+      "reference_sha256": "24457fd280128bb06324296ca71127b62497517f5739b67cefd65272957cd4cd",
+      "reference_in_s": 84.63,
+      "reference_duration_s": 8.367
     }
   ]
 }

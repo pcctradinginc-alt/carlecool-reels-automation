@@ -1,6 +1,6 @@
 # Heartwarming und Human Kindness
 
-Stand 18.12.2026 · 35 aktive Clips · LANA im Thema `warm`
+Stand 18.12.2026 · 48 aktive Clips · LANA im Thema `warm`
 
 **Schnittregel für diese Serie**  
 Schrift auf Kleidung, Fahrzeugen, Schildern und Gegenständen gehört zum Motiv und darf sichtbar bleiben. Eingeblendete Untertitel, Aufkleber und Texttafeln durch Kürzen oder Verschieben des Bildausschnitts entfernen. Vorrang haben die Handlung und die beteiligten Personen. Leichte Unschärfe, Handkamera, Nachtaufnahmen und kurze Einstellungen sind zulässig. Beim Schlägerspiel, den Bürokostümen, der Hilfe beim Anziehen und am umgestürzten Auto bleibt die volle Bildbreite vor einem unscharfen Hintergrund erhalten.
@@ -38,6 +38,19 @@ Start ab Beginn der Quelle, Dauer des fertigen Clips. Aufnahmen mit identischer 
 | 8.mov | 6,35 | 14,30 | Heartwarming | [Gemeinsames Schlägerspiel](../assets/stock/kindness/b11cf903-rackets.mp4) |
 | 8.mov | 21,32 | 10,80 | Human Kindness | [Transporter anschieben](../assets/stock/kindness/b11cf903-van.mp4) |
 | 9.mov | 8,20 | 9,23 | Human Kindness | [Eine Person hält einem Reh ein Kitz entgegen](../assets/stock/kindness/5da03ce7-fawn.mp4) |
+| 11.mov | 7,83 | 13,67 | Heartwarming | [Entenküken laufen zur Ente auf die Wiese](../assets/stock/kindness/b9c71732-ducklings.mp4) |
+| 11.mov | 70,15 | 14,40 | Human Kindness | [Busfahrer steht auf und hilft Fahrgästen](../assets/stock/kindness/b9c71732-bus.mp4) |
+| 12.mov | 5,80 | 11,80 | Human Kindness | [Hilfe an der Zugtür](../assets/stock/kindness/cbb1c567-platform.mp4) |
+| 12.mov | 22,95 | 15,97 | Human Kindness | [Fahrgäste drücken gemeinsam gegen den Zug](../assets/stock/kindness/cbb1c567-train.mp4) |
+| 111.mov | 2,52 | 13,70 | Heartwarming | [Überraschung mit Augenbinde im Auto](../assets/stock/kindness/b466ca60-blindfold.mp4) |
+| 111.mov | 16,30 | 6,53 | Heartwarming | [Wiedersehensfreude am Autofenster](../assets/stock/kindness/b466ca60-window.mp4) |
+| 111.mov | 26,36 | 9,30 | Heartwarming | [Geburtstagsüberraschung mit Kerzen](../assets/stock/kindness/b466ca60-candles.mp4) |
+| 111.mov | 36,16 | 11,77 | Heartwarming | [Umarmung beim Geburtstagsfest](../assets/stock/kindness/b466ca60-birthday.mp4) |
+| 111.mov | 54,39 | 9,07 | Heartwarming | [Zwei Frauen begrüßen sich im Flur](../assets/stock/kindness/b466ca60-hallway.mp4) |
+| 112.mov | 6,29 | 9,37 | Heartwarming | [Überraschung in der Küche](../assets/stock/kindness/24457fd2-kitchen.mp4) |
+| 112.mov | 17,33 | 15,30 | Heartwarming | [Lange Umarmung am Kühlschrank](../assets/stock/kindness/24457fd2-hug.mp4) |
+| 112.mov | 47,26 | 7,17 | Heartwarming | [Umarmung und Lachen im Garten](../assets/stock/kindness/24457fd2-yard.mp4) |
+| 112.mov | 84,63 | 8,37 | Heartwarming | [Freude über Besuch am Bett](../assets/stock/kindness/24457fd2-bedroom.mp4) |
 | 114.mov | 10,52 | 10,20 | Heartwarming | [Überraschung beim Abendessen](../assets/stock/kindness/d7a64bea-dinner.mp4) |
 | 114.mov | 21,13 | 7,40 | Heartwarming | [Umarmung am Restauranttisch](../assets/stock/kindness/d7a64bea-restaurant.mp4) |
 | 114.mov | 29,62 | 9,90 | Heartwarming | [Begrüßung und Umarmung auf der Veranda](../assets/stock/kindness/d7a64bea-porch.mp4) |
@@ -57,4 +70,7 @@ Alle aktiven Dateien sind stumme H.264-Videos mit 720 × 1280 Pixeln und 30 Bild
 - **2** · Der Clip am Zebrastreifen beginnt nach der Kreismarkierung. Im Klinikzimmer bleibt der untere Text außerhalb des Ausschnitts. Die anschließenden Einblendungen und die beschriftete Basketballmontage entfallen.
 - **4 und 5** · Untertitel am Trampolin entfernt. Die Fortsetzung der Pannenhilfe ist kein eigener Clip. Zentral eingeblendete Texte am Lkw und bei der Müllabfuhr sowie die schlecht erkennbare Nachtaufnahme am Zebrastreifen entfallen.
 - **7 bis 9** · Der Nachtclip beginnt unterhalb der Textzeile. Der Transporter und die Fahrradlektion behalten die Aufdrucke. Beim Kitz beginnt der Clip nach dem Kameraschwenk.
+- **Erneute Uploads** · `7 22.28.38.mov`, `8 22.29.34.mov` und `9(1).mov` stimmen laut SHA-256 mit 7, 8 und 9 überein und werden jeweils nur einmal geführt.
+- **11 und 12** · Die Nachtsequenz mit starkem Blitzlicht entfällt. Beim gemeinsamen Schieben am Zug bleibt die Gruppe in voller Bildbreite sichtbar.
+- **111 und 112** · Die Gartenumarmung zeigt den Ausschnitt oberhalb der Textzeile vor unscharfem Hintergrund. Die Küchenaufnahmen lassen die kurz verdeckte Kamera aus.
 - **114 und 117** · Reaktion und Umarmung beim Essen sind separate Einstellungen. Die kurze Filmszene mit Werbeeinblendung, flüchtige Übergänge und angeschnittene Folgeszenen entfallen.
