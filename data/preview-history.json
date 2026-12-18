@@ -6940,6 +6940,40 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-18T21:55:12+00:00",
+      "kind": "daily",
+      "run_id": 50387091653,
+      "track_id": "2437525041",
+      "video_ids": [
+        "pl-cbas_00008",
+        "dvids-429926",
+        "pxb-229566",
+        "dvids-999654",
+        "pxb-237644",
+        "HruP2FwK9p"
+      ],
+      "sha256": "a3d099a1d130c37ab2649a370f2ab0d2e0fd62836a859151d4346c455bdb62c5",
+      "trigger": "workflow_dispatch",
+      "style": "the_blaze",
+      "theme": "family_homecoming",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "the hug you waited a year for",
+      "excerpt": "second",
+      "length_bucket": "narrative",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
