@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -45,6 +46,15 @@ def test_no_public_fallback(monkeypatch):
     assert imp.main() == 1
 
 
+# The general offline suite only ships a portable ffmpeg. The dedicated workflow
+# installs all three system tools and always exercises the media tests.
+media = pytest.mark.skipif(
+    any(not shutil.which(tool) for tool in ("tesseract", "ffmpeg", "ffprobe")),
+    reason="needs scene-import workflow media dependencies",
+)
+
+
+@media
 def test_ocr():
     img = np.zeros((960, 540, 3), np.uint8)
     cv2.putText(
@@ -78,6 +88,7 @@ class FakeStore:
         ]
 
 
+@media
 def test_import_and_render(tmp_path, monkeypatch):
     src = tmp_path / "fixture.mp4"
     subprocess.run(
@@ -181,6 +192,7 @@ def test_public_and_private_tickets(monkeypatch, tmp_path):
     assert imp.requests_for_run(client, "test") == [JOB]
 
 
+@media
 def test_subtitles_crop_or_reject(tmp_path):
     path = tmp_path / "text.mp4"
     out = tmp_path / "out.mp4"
@@ -203,3 +215,25 @@ def test_subtitles_crop_or_reject(tmp_path):
         writer.release()
         assert vision.portrait(path, 0, 1, out) == expected
         assert out.exists() == (expected is None)
+
+
+def test_classifier_routes_and_rejects_graphics():
+    torch = pytest.importorskip("torch")
+
+    class Model:
+        @staticmethod
+        def encode_text(batch):
+            return batch
+
+    def tokenize(prompts):
+        assert "running" in prompts[0]
+        return torch.eye(len(prompts))
+
+    classify = vision.classifier((Model(), None, tokenize), JOB)
+    vectors = np.eye(6)
+    assert classify({"embedding": imp.shot_analysis._b64(vectors[0])}) == (
+        "sport",
+        "running",
+        1.0,
+    )
+    assert classify({"embedding": imp.shot_analysis._b64(vectors[1])}) is None
