@@ -2,19 +2,19 @@
  "since": null,
  "directors": {
   "anthony_mandler": {
-   "deliveries": 3,
-   "regular": 2,
+   "deliveries": 4,
+   "regular": 3,
    "manual_tests": 1,
-   "revisions": 1,
+   "revisions": 2,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 2,
+   "published": 3,
    "published_by_class": {
-    "unknown": 2
+    "unknown": 3
    },
    "discarded": 1,
    "rejected": 1,
-   "approval_rate": 0.667,
+   "approval_rate": 0.75,
    "rejection_reasons": {
     "picture_and_sound": 1,
     "opening": 1,
@@ -23,11 +23,12 @@
    "themes": {
     "surf_culture": 1,
     "baseball": 1,
-    "road_trip": 1
+    "road_trip": 1,
+    "california_skate": 1
    },
-   "songs_used": 3,
+   "songs_used": 4,
    "versions": {
-    "2.0.0": 3
+    "2.0.0": 4
    },
    "platforms": {
     "tiktok": {
@@ -440,8 +441,8 @@
   }
  },
  "production_success": {
-  "slots": 73,
-  "delivered": 71,
+  "slots": 74,
+  "delivered": 72,
   "success_rate": 0.973,
   "directors": {
    "unknown": {
@@ -463,8 +464,8 @@
     "success_rate": 0.75
    },
    "anthony_mandler": {
-    "slots": 2,
-    "delivered": 2,
+    "slots": 3,
+    "delivered": 3,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
@@ -489,6 +490,11 @@
   },
   "themes": {
    "anthony_mandler/baseball": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "anthony_mandler/california_skate": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
