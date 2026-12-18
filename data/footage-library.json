@@ -3747,7 +3747,7 @@
   },
   "HruP2FwK9p": {
    "added": "2026-11-29T14:53:01+00:00",
-   "director": "sport",
+   "director": "the_blaze",
    "dna": {
     "blockiness": 1.052,
     "camera_direction": 52.0,
@@ -3797,19 +3797,20 @@
    },
    "height": 0,
    "id": "HruP2FwK9p",
-   "last_used": "2026-12-15T18:57:31+00:00",
+   "last_used": "2026-12-18T21:51:05+00:00",
    "page_url": "https://coverr.co/videos/hand-on-a-steering-wheel-hrup2fwk9p",
    "query": "land rover",
    "runs": [
     "46269475322",
-    "49619794737"
+    "49619794737",
+    "50387091653"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "running",
+   "theme": "family_homecoming",
    "title": "Hand on a steering wheel",
    "width": 0,
-   "checked_at": "2026-12-15T18:57:31+00:00",
+   "checked_at": "2026-12-18T21:51:05+00:00",
    "director_fit": {
     "sport": {
      "at": "2026-12-15T19:00:48+00:00",
@@ -3832,6 +3833,28 @@
       "running": false
      },
      "version": "2.0.0"
+    },
+    "the_blaze": {
+     "at": "2026-12-18T21:54:01+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.611,
+      "composition": 0.759,
+      "emotion": 0.703,
+      "light_color": 0.788,
+      "motion": 0.966,
+      "narrative": 0.0,
+      "originality": 0.25,
+      "technical": 0.584
+     },
+     "rejected": {
+      "family_homecoming": "not family_homecoming (neither title nor search names family, homecoming)"
+     },
+     "score": 0.5998,
+     "themes": {
+      "family_homecoming": false
+     },
+     "version": "2.0.0"
     }
    },
    "licence": "Coverr License (free for commercial use)",
@@ -3850,6 +3873,20 @@
      "seconds": 0.88,
      "slot": null,
      "theme": "running",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-18T21:54:01+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      4
+     ],
+     "run": "50387091653",
+     "seconds": 4.58,
+     "slot": null,
+     "theme": "family_homecoming",
      "version": "2.0.0"
     }
    ],
@@ -11009,7 +11046,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:58:51+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.861,
@@ -13436,7 +13473,7 @@
    },
    "height": 1080,
    "id": "wm-4866c25209dd",
-   "last_used": "2026-12-17T14:58:56+00:00",
+   "last_used": "2026-12-18T21:46:39+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:B-ROLL_-_USS_Rushmore_Homecoming_(1018563).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:B-ROLL_-_USS_Rushmore_Homecoming_(1018563).webm",
@@ -13460,7 +13497,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:58:51+00:00",
+     "at": "2026-12-18T21:46:33+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.663,
@@ -50050,7 +50087,7 @@
    },
    "height": 0,
    "id": "pl-cbas_00008",
-   "last_used": "2026-12-17T13:05:18+00:00",
+   "last_used": "2026-12-18T21:46:41+00:00",
    "licence": "Public domain (California Revealed)",
    "licence_url": "http://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://archive.org/details/cbas_00008",
@@ -50083,7 +50120,7 @@
      "version": "2.0.0"
     },
     "the_blaze": {
-     "at": "2026-12-17T13:05:17+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 0.7,
      "parts": {
       "authenticity": 1.0,
@@ -50112,6 +50149,20 @@
      ],
      "run": "50058750575",
      "seconds": 1.67,
+     "slot": null,
+     "theme": "family_homecoming",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-18T21:54:01+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "50387091653",
+     "seconds": 2.0,
      "slot": null,
      "theme": "family_homecoming",
      "version": "2.0.0"
@@ -71226,7 +71277,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:14:47+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.919,
@@ -71318,7 +71369,7 @@
    "height": 0,
    "id": "dvids-429926",
    "keep": true,
-   "last_used": "2026-12-17T14:14:50+00:00",
+   "last_used": "2026-12-18T21:46:44+00:00",
    "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
    "licence_url": "https://www.dvidshub.net/about/copyright",
    "page_url": "https://www.dvidshub.net/video/429926/127th-wing-deployment-homecoming",
@@ -71339,7 +71390,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:14:47+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.921,
@@ -71383,6 +71434,20 @@
      ],
      "run": "50067181673",
      "seconds": 2.79,
+     "slot": null,
+     "theme": "family_homecoming",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-18T21:54:01+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      3
+     ],
+     "run": "50387091653",
+     "seconds": 0.71,
      "slot": null,
      "theme": "family_homecoming",
      "version": "2.0.0"
@@ -71466,7 +71531,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:58:52+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.637,
@@ -71803,7 +71868,7 @@
      "version": "2.0.0"
     },
     "the_blaze": {
-     "at": "2026-12-17T14:58:52+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.731,
@@ -71934,7 +71999,7 @@
      "version": "2.0.0"
     },
     "the_blaze": {
-     "at": "2026-12-17T14:14:47+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.793,
@@ -72041,7 +72106,7 @@
    "height": 0,
    "id": "dvids-999654",
    "keep": true,
-   "last_used": "2026-12-17T14:14:51+00:00",
+   "last_used": "2026-12-18T21:46:43+00:00",
    "licence": "Public domain – U.S. DoD visual information via DVIDS (no usage restriction marked). The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
    "licence_url": "https://www.dvidshub.net/about/copyright",
    "page_url": "https://www.dvidshub.net/video/999654/coast-guard-cutter-william-hart-returns-home-following-48-day-operation-blue-pacific-patrol-oceania",
@@ -72081,7 +72146,7 @@
      "version": "2.0.0"
     },
     "the_blaze": {
-     "at": "2026-12-17T14:14:47+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.871,
@@ -72111,6 +72176,20 @@
      ],
      "run": "50067158308",
      "seconds": 2.12,
+     "slot": null,
+     "theme": "family_homecoming",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-18T21:54:01+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      5
+     ],
+     "run": "50387091653",
+     "seconds": 2.5,
      "slot": null,
      "theme": "family_homecoming",
      "version": "2.0.0"
@@ -100045,7 +100124,7 @@
   },
   "WtNCIHL75C": {
    "added": "2026-12-17T13:11:00+00:00",
-   "checked_at": "2026-12-17T15:07:17+00:00",
+   "checked_at": "2026-12-18T21:50:11+00:00",
    "director": "the_blaze",
    "dna": {
     "blockiness": 0.987,
@@ -100096,14 +100175,15 @@
    },
    "height": 2160,
    "id": "WtNCIHL75C",
-   "last_used": "2026-12-17T15:07:17+00:00",
+   "last_used": "2026-12-18T21:50:11+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/family-at-thanksgiving-wtncihl75c",
    "query": "family reunion",
    "runs": [
     "50058750575",
-    "50075673321"
+    "50075673321",
+    "50387091653"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -100172,7 +100252,7 @@
    "height": 0,
    "id": "nara-4504588",
    "keep": true,
-   "last_used": "2026-12-17T14:58:54+00:00",
+   "last_used": "2026-12-18T21:46:36+00:00",
    "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
    "licence_url": "https://catalog.archives.gov/id/4504588",
    "page_url": "https://catalog.archives.gov/id/4504588",
@@ -100192,7 +100272,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:58:52+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.961,
@@ -100214,7 +100294,7 @@
   },
   "pxb-10874": {
    "added": "2026-12-17T13:10:31+00:00",
-   "checked_at": "2026-12-17T15:07:01+00:00",
+   "checked_at": "2026-12-18T21:49:50+00:00",
    "creator_name": "Life-Of-Vids",
    "creator_url": "https://pixabay.com/videos/id-10874/",
    "director": "the_blaze",
@@ -100253,7 +100333,7 @@
     "moment": -0.0136,
     "motion": 8.3976,
     "noise": 10.598,
-    "quality": 0.4754,
+    "quality": 0.4454,
     "ref_score": null,
     "samples": 24,
     "sharpness": 2140.8264,
@@ -100267,7 +100347,7 @@
    },
    "height": 720,
    "id": "pxb-10874",
-   "last_used": "2026-12-17T15:07:01+00:00",
+   "last_used": "2026-12-18T21:49:50+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-10874/",
@@ -100276,7 +100356,8 @@
     "50058750575",
     "50067158308",
     "50067181673",
-    "50075673321"
+    "50075673321",
+    "50387091653"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -100291,7 +100372,7 @@
   },
   "pxb-229566": {
    "added": "2026-12-17T13:10:46+00:00",
-   "checked_at": "2026-12-17T14:21:43+00:00",
+   "checked_at": "2026-12-18T21:49:52+00:00",
    "creator_name": "iddea_photo",
    "creator_url": "https://pixabay.com/videos/id-229566/",
    "director": "the_blaze",
@@ -100344,7 +100425,7 @@
    },
    "height": 2560,
    "id": "pxb-229566",
-   "last_used": "2026-12-17T14:21:43+00:00",
+   "last_used": "2026-12-18T21:49:52+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-229566/",
@@ -100352,7 +100433,8 @@
    "runs": [
     "50058750575",
     "50067158308",
-    "50067181673"
+    "50067181673",
+    "50387091653"
    ],
    "seconds": 6.56,
    "source": "pixabay",
@@ -100410,6 +100492,20 @@
      ],
      "run": "50067181673",
      "seconds": 4.0,
+     "slot": null,
+     "theme": "family_homecoming",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-18T21:54:01+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1
+     ],
+     "run": "50387091653",
+     "seconds": 2.92,
      "slot": null,
      "theme": "family_homecoming",
      "version": "2.0.0"
@@ -100530,7 +100626,7 @@
   },
   "pxb-237643": {
    "added": "2026-12-17T13:11:06+00:00",
-   "checked_at": "2026-12-17T13:11:06+00:00",
+   "checked_at": "2026-12-18T21:50:19+00:00",
    "creator_name": "iddea_photo",
    "creator_url": "https://pixabay.com/videos/id-237643/",
    "director": "the_blaze",
@@ -100583,13 +100679,14 @@
    },
    "height": 2560,
    "id": "pxb-237643",
-   "last_used": "2026-12-17T13:11:06+00:00",
+   "last_used": "2026-12-18T21:50:19+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-237643/",
    "query": "family reunion",
    "runs": [
-    "50058750575"
+    "50058750575",
+    "50387091653"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -100604,7 +100701,7 @@
   },
   "pxb-3139": {
    "added": "2026-12-17T13:10:28+00:00",
-   "checked_at": "2026-12-17T15:06:57+00:00",
+   "checked_at": "2026-12-18T21:49:47+00:00",
    "creator_name": "Life-Of-Vids",
    "creator_url": "https://pixabay.com/videos/id-3139/",
    "director": "the_blaze",
@@ -100657,7 +100754,7 @@
    },
    "height": 720,
    "id": "pxb-3139",
-   "last_used": "2026-12-17T15:06:57+00:00",
+   "last_used": "2026-12-18T21:49:47+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-3139/",
@@ -100666,7 +100763,8 @@
     "50058750575",
     "50067158308",
     "50067181673",
-    "50075673321"
+    "50075673321",
+    "50387091653"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -100681,7 +100779,7 @@
   },
   "pxb-5628": {
    "added": "2026-12-17T13:10:19+00:00",
-   "checked_at": "2026-12-17T15:06:54+00:00",
+   "checked_at": "2026-12-18T21:49:43+00:00",
    "creator_name": "Coverr-Free-Footage",
    "creator_url": "https://pixabay.com/videos/id-5628/",
    "director": "the_blaze",
@@ -100734,7 +100832,7 @@
    },
    "height": 720,
    "id": "pxb-5628",
-   "last_used": "2026-12-17T15:06:54+00:00",
+   "last_used": "2026-12-18T21:49:43+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-5628/",
@@ -100743,7 +100841,8 @@
     "50058750575",
     "50067158308",
     "50067181673",
-    "50075673321"
+    "50075673321",
+    "50387091653"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -100885,7 +100984,7 @@
    "height": 0,
    "id": "nara-29790",
    "keep": true,
-   "last_used": "2026-12-17T14:59:00+00:00",
+   "last_used": "2026-12-18T21:46:41+00:00",
    "licence": "Public domain – U.S. National Archives (use restriction: Unrestricted). This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.",
    "licence_url": "https://catalog.archives.gov/id/29790",
    "page_url": "https://catalog.archives.gov/id/29790",
@@ -100905,7 +101004,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:58:52+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.646,
@@ -100982,7 +101081,7 @@
    "height": 0,
    "id": "pl-MotherTa1952",
    "keep": true,
-   "last_used": "2026-12-17T14:58:58+00:00",
+   "last_used": "2026-12-18T21:46:37+00:00",
    "licence": "Public domain (Prelinger Archives)",
    "licence_url": "http://creativecommons.org/licenses/publicdomain/",
    "page_url": "https://archive.org/details/MotherTa1952",
@@ -101002,7 +101101,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T14:58:52+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.821,
@@ -101024,7 +101123,7 @@
   },
   "pxb-237644": {
    "added": "2026-12-17T13:55:05+00:00",
-   "checked_at": "2026-12-17T14:21:58+00:00",
+   "checked_at": "2026-12-18T21:50:43+00:00",
    "creator_name": "iddea_photo",
    "creator_url": "https://pixabay.com/videos/id-237644/",
    "director": "the_blaze",
@@ -101098,14 +101197,15 @@
    },
    "height": 2560,
    "id": "pxb-237644",
-   "last_used": "2026-12-17T14:21:58+00:00",
+   "last_used": "2026-12-18T21:50:43+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-237644/",
    "query": "father son",
    "runs": [
     "50067158308",
-    "50067181673"
+    "50067181673",
+    "50387091653"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -101138,6 +101238,21 @@
      ],
      "run": "50067181673",
      "seconds": 2.88,
+     "slot": null,
+     "theme": "family_homecoming",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-18T21:54:01+00:00",
+     "director": "the_blaze",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      6
+     ],
+     "run": "50387091653",
+     "seconds": 2.92,
      "slot": null,
      "theme": "family_homecoming",
      "version": "2.0.0"
@@ -101229,7 +101344,7 @@
    "director": "the_blaze",
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-17T15:09:50+00:00",
+     "at": "2026-12-18T21:46:34+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.837,
