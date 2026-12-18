@@ -7837,6 +7837,85 @@
    "hook_strategy": "music",
    "scenes": 6,
    "length_s": 10.09
+  },
+  {
+   "issue": 423,
+   "decision": "published",
+   "video_ids": [
+    "4Gl3dZyOeS",
+    "s0MKqrDjq0",
+    "wm-69b37e91de29",
+    "T0Ug9xVKEc",
+    "s73ov6lXzt"
+   ],
+   "run_id": 50160090095,
+   "production": {
+    "accepted": 8,
+    "catalogued": 1337,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 24,
+     "eligible": 4,
+     "reserve_locked": 0,
+     "selected": 6,
+     "with_file": 16
+    },
+    "library_rendered": 2,
+    "on_theme": 14,
+    "on_theme_left_out": {},
+    "reachable": 32,
+    "rendered": 5,
+    "screen_time": {
+     "4Gl3dZyOeS": 2.54,
+     "T0Ug9xVKEc": 2.58,
+     "s0MKqrDjq0": 2.79,
+     "s73ov6lXzt": 2.54,
+     "wm-69b37e91de29": 2.54
+    },
+    "stock": {
+     "candidates": 16,
+     "on_theme": 10
+    }
+   },
+   "motifs": [
+    "land rover",
+    "skateboarder",
+    "skateboarding",
+    "usa flag",
+    "wikimedia:skater"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "california_skate",
+   "opening_clip": "s0MKqrDjq0",
+   "pipeline": "cinematic",
+   "critic": 0.896,
+   "coherence": 0.491,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.5313,
+    "coherence": 0.491,
+    "critic_total": 0.5081,
+    "critic_weight": 0.3,
+    "director_total": 0.5412,
+    "distinct": 0.8333,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.442,
+    "opening": 0.768,
+    "quality": 0.4747,
+    "seconds": 13.0,
+    "total": 0.5786,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 13.0
   }
  ]
 }
