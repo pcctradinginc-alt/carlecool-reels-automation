@@ -6845,6 +6845,38 @@
         "space": "tight",
         "bpm": 99.4
       }
+    },
+    {
+      "at": "2026-12-18T12:08:50+00:00",
+      "kind": "daily",
+      "run_id": 50287506461,
+      "track_id": "2437525062",
+      "video_ids": [
+        "pt-94eff084-a49c-4631-849f-8fed43a8185f",
+        "lxzEzmUG1M",
+        "pxb-117949",
+        "pxb-72883"
+      ],
+      "sha256": "19481c56ae5ef9f7d1d04631ac33d80c77c2672df5127582dfcda8dc97c616f7",
+      "trigger": "schedule",
+      "style": "dexter_navy",
+      "theme": "new_york",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "second",
+      "length_bucket": "very_short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Sodium Orange",
+      "director_version": "2.0.0",
+      "slot": "2026-12-18-3",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 86.1
+      }
     }
   ]
 }
