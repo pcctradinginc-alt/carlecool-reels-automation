@@ -1,105 +1,105 @@
 {
- "at": "2026-12-17T20:34:42+00:00",
+ "at": "2026-12-18T05:17:49+00:00",
  "min_n": 40,
- "decisions": 158,
- "labelled": 140,
+ "decisions": 159,
+ "labelled": 141,
  "critic_score": {
-  "auc": 0.488,
+  "auc": 0.492,
   "ci90": [
-   0.403,
-   0.571
+   0.409,
+   0.572
   ],
-  "n_good": 83,
+  "n_good": 84,
   "n_bad": 43,
   "status": "not predictive"
  },
  "plan_total": {
-  "auc": 0.342,
+  "auc": 0.351,
   "ci90": [
-   0.196,
-   0.499
+   0.215,
+   0.513
   ],
-  "n_good": 29,
+  "n_good": 30,
   "n_bad": 13,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.578,
+   "auc": 0.587,
    "ci90": [
-    0.432,
-    0.721
+    0.433,
+    0.736
    ],
-   "n_good": 29,
+   "n_good": 30,
    "n_bad": 13,
    "status": "not predictive"
   },
   "quality": {
-   "auc": 0.56,
+   "auc": 0.564,
    "ci90": [
-    0.422,
-    0.708
+    0.423,
+    0.697
    ],
-   "n_good": 29,
+   "n_good": 30,
    "n_bad": 13,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.427,
+   "auc": 0.436,
    "ci90": [
-    0.265,
-    0.599
+    0.272,
+    0.605
    ],
-   "n_good": 29,
+   "n_good": 30,
    "n_bad": 13,
    "status": "not predictive"
   },
   "variety": {
-   "auc": 0.391,
+   "auc": 0.401,
    "ci90": [
-    0.239,
-    0.538
+    0.263,
+    0.547
    ],
-   "n_good": 29,
+   "n_good": 30,
    "n_bad": 13,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.615,
+   "auc": 0.623,
    "ci90": [
-    0.467,
-    0.743
+    0.485,
+    0.756
    ],
-   "n_good": 29,
+   "n_good": 30,
    "n_bad": 13,
    "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.422,
+   "auc": 0.41,
    "ci90": [
-    0.312,
-    0.544
+    0.296,
+    0.535
    ],
-   "n_good": 29,
+   "n_good": 30,
    "n_bad": 13,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.618,
+   "auc": 0.626,
    "ci90": [
-    0.456,
-    0.771
+    0.478,
+    0.777
    ],
-   "n_good": 29,
+   "n_good": 30,
    "n_bad": 13,
    "status": "not predictive"
   }
  },
  "critic_score_by_director": {
   "anthony_mandler": {
-   "auc": 0.5,
+   "auc": 0.667,
    "ci90": null,
-   "n_good": 2,
+   "n_good": 3,
    "n_bad": 1,
    "status": "insufficient"
   },
