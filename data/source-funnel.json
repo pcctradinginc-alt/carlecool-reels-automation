@@ -5181,6 +5181,39 @@
     "wm-6c8d3b4867a6",
     "wm-5472a2ed9a3d"
    ]
+  },
+  {
+   "at": "2026-12-18T18:55:43+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 34,
+     "raw_hits": 3,
+     "refetched": 1,
+     "searches": 7
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "raw_hits": 40,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 12,
+     "raw_hits": 260,
+     "refetched": 10,
+     "searches": 7
+    },
+    "prelinger": {
+     "refetched": 1
+    },
+    "wikimedia": {
+     "raw_hits": 5,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "50364867838",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
