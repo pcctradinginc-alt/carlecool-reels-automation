@@ -480,6 +480,53 @@
         "tempo": "slow",
         "space": "spacious"
       }
+    },
+    "homecoming_kindness": {
+      "label": "Homecoming & Kindness (mix)",
+      "rotation": "off",
+      "_about": "Owner, 18 Dec: one Reel mixing Family Reunion & Homecoming with Human Kindness. Manual runs only (theme=homecoming_kindness).",
+      "topics": [
+        "family",
+        "homecoming",
+        "kindness",
+        "everyday"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "family reunion",
+        "homecoming",
+        "welcome home",
+        "family hug",
+        "helping hand",
+        "helping neighbor",
+        "kindness",
+        "sharing food",
+        "laughing together"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "homecoming",
+        "family"
+      ],
+      "dvids_queries": [
+        "homecoming"
+      ],
+      "lines": [
+        "finally home",
+        "small things, big hearts",
+        "this is what matters"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "space": "spacious"
+      }
     }
   },
   "search": [

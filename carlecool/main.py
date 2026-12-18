@@ -354,7 +354,9 @@ def _choose_song(run: "ReelRun") -> None:
             raise RuntimeError("Director profile invalid: " + "; ".join(problems))
         forced_theme = os.getenv("CARLECOOL_THEME", "").strip().lower()
         excluded = [t.strip() for t in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",") if t.strip()]
-        if forced_theme and forced_theme in programme.theme_candidates(director_v2):
+        # a theme with "rotation": "off" (e.g. homecoming_kindness) can still be chosen by hand
+        if forced_theme and (forced_theme in programme.theme_candidates(director_v2) or
+                             forced_theme in ((_dirs_v3.get(director_v2) or {}).get("themes") or {})):
             theme_v2 = forced_theme
         else:
             producible = None
