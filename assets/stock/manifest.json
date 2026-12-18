@@ -1291,6 +1291,519 @@
       "reference_sha256": "92ae3dc6efff01929bec3f5948164e318aefd35dc493edc6720751d215346770",
       "reference_in_s": 15.58,
       "reference_duration_s": 8.9
+    },
+    {
+      "id": "kindness-2a5022e4-stadium",
+      "file": "kindness/2a5022e4-stadium.mp4",
+      "title": "Heartwarming: Hug in the stadium stands",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "stadium"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "3 21.47.17.mov",
+      "reference_sha256": "2a5022e437da4ee9204df425d87985093d72875ad66dcb7182ae4dcff17d4b7e",
+      "reference_in_s": 0.12,
+      "reference_duration_s": 7.8
+    },
+    {
+      "id": "kindness-2a5022e4-crossing",
+      "file": "kindness/2a5022e4-crossing.mp4",
+      "title": "Heartwarming: Pair walking arm in arm across a crosswalk",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "crossing"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "3 21.47.17.mov",
+      "reference_sha256": "2a5022e437da4ee9204df425d87985093d72875ad66dcb7182ae4dcff17d4b7e",
+      "reference_in_s": 11.12,
+      "reference_duration_s": 11.467
+    },
+    {
+      "id": "kindness-2a5022e4-hay",
+      "file": "kindness/2a5022e4-hay.mp4",
+      "title": "Human Kindness: Helping clear hay bales from the road",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "hay"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "3 21.47.17.mov",
+      "reference_sha256": "2a5022e437da4ee9204df425d87985093d72875ad66dcb7182ae4dcff17d4b7e",
+      "reference_in_s": 29.18,
+      "reference_duration_s": 7.967
+    },
+    {
+      "id": "kindness-221a8801-shovel",
+      "file": "kindness/221a8801-shovel.mp4",
+      "title": "Human Kindness: Clearing snow from a walkway",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "shovel",
+        "snow"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "4.mov",
+      "reference_sha256": "221a8801fd09cc33bf6bc7c82d80e78c17c97e47eca93bfd92171fd69c9df752",
+      "reference_in_s": 23.98,
+      "reference_duration_s": 7.267
+    },
+    {
+      "id": "kindness-221a8801-office",
+      "file": "kindness/221a8801-office.mp4",
+      "title": "Heartwarming: Dancing in blue costumes in an office",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "office"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "4.mov",
+      "reference_sha256": "221a8801fd09cc33bf6bc7c82d80e78c17c97e47eca93bfd92171fd69c9df752",
+      "reference_in_s": 54.24,
+      "reference_duration_s": 13.567
+    },
+    {
+      "id": "kindness-ffa65a22-officer",
+      "file": "kindness/ffa65a22-officer.mp4",
+      "title": "Heartwarming: Police officer greets children at a baseball field",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "officer"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "5 22.16.51.mov",
+      "reference_sha256": "ffa65a22ae37508d8987af5057e450be6fec2a4c7336320d7f1101a568b2ccc5",
+      "reference_in_s": 46.68,
+      "reference_duration_s": 13.167
+    },
+    {
+      "id": "kindness-92ae3dc6-bike",
+      "file": "kindness/92ae3dc6-bike.mp4",
+      "title": "Human Kindness: Child steadies another child learning to ride a bike",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "bike"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "7.mov",
+      "reference_sha256": "92ae3dc6efff01929bec3f5948164e318aefd35dc493edc6720751d215346770",
+      "reference_in_s": 3.21,
+      "reference_duration_s": 11.2
+    },
+    {
+      "id": "kindness-92ae3dc6-snow",
+      "file": "kindness/92ae3dc6-snow.mp4",
+      "title": "Heartwarming: Nighttime footsteps through fresh snow",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "snow"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "7.mov",
+      "reference_sha256": "92ae3dc6efff01929bec3f5948164e318aefd35dc493edc6720751d215346770",
+      "reference_in_s": 25.32,
+      "reference_duration_s": 15.267
+    },
+    {
+      "id": "kindness-92ae3dc6-glide",
+      "file": "kindness/92ae3dc6-glide.mp4",
+      "title": "Heartwarming: Gliding along a snowy street",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "glide",
+        "snow"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "7.mov",
+      "reference_sha256": "92ae3dc6efff01929bec3f5948164e318aefd35dc493edc6720751d215346770",
+      "reference_in_s": 42.28,
+      "reference_duration_s": 9.967
+    },
+    {
+      "id": "kindness-b11cf903-tree",
+      "file": "kindness/b11cf903-tree.mp4",
+      "title": "Human Kindness: Clearing a fallen tree after an ice storm",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "tree",
+        "snow"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "8.mov",
+      "reference_sha256": "b11cf9032968e70dc8215ed4f483dcf9762c1997ef1fe0bdd626352aba3eb691",
+      "reference_in_s": 0.1,
+      "reference_duration_s": 5.833
+    },
+    {
+      "id": "kindness-b11cf903-rackets",
+      "file": "kindness/b11cf903-rackets.mp4",
+      "title": "Heartwarming: Two players sharing a racket game",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "rackets"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "8.mov",
+      "reference_sha256": "b11cf9032968e70dc8215ed4f483dcf9762c1997ef1fe0bdd626352aba3eb691",
+      "reference_in_s": 6.35,
+      "reference_duration_s": 14.3
+    },
+    {
+      "id": "kindness-b11cf903-van",
+      "file": "kindness/b11cf903-van.mp4",
+      "title": "Human Kindness: Pushing a van on the road",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "van"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "8.mov",
+      "reference_sha256": "b11cf9032968e70dc8215ed4f483dcf9762c1997ef1fe0bdd626352aba3eb691",
+      "reference_in_s": 21.32,
+      "reference_duration_s": 10.8
+    },
+    {
+      "id": "kindness-5da03ce7-fawn",
+      "file": "kindness/5da03ce7-fawn.mp4",
+      "title": "Human Kindness: A person holds a fawn up to an adult deer",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "fawn"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "9.mov",
+      "reference_sha256": "5da03ce7122a4d7a789ccfc89f4438e3df3f3d88b36e1ea67274091c17828c4b",
+      "reference_in_s": 8.2,
+      "reference_duration_s": 9.233
+    },
+    {
+      "id": "kindness-c0f201cb-escalator",
+      "file": "kindness/c0f201cb-escalator.mp4",
+      "title": "Human Kindness: People help a fallen passenger on an escalator",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "escalator"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "1 21.00.37.mov",
+      "reference_sha256": "c0f201cb050bc766f8f5079d1c13b0d3591d4325a275edd7e02e98fe74d31583",
+      "reference_in_s": 39,
+      "reference_duration_s": 13.367
+    },
+    {
+      "id": "kindness-c0f201cb-overturned",
+      "file": "kindness/c0f201cb-overturned.mp4",
+      "title": "Human Kindness: Bystanders gather to help at an overturned car",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "overturned"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "1 21.00.37.mov",
+      "reference_sha256": "c0f201cb050bc766f8f5079d1c13b0d3591d4325a275edd7e02e98fe74d31583",
+      "reference_in_s": 59,
+      "reference_duration_s": 14.167
+    },
+    {
+      "id": "kindness-6d6071a9-collect",
+      "file": "kindness/6d6071a9-collect.mp4",
+      "title": "Human Kindness: Pedestrians and officers help at a crossing",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "collect"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "2 21.21.08.mov",
+      "reference_sha256": "6d6071a917f5f071d0aec0dd45f543bf5cce5693cdfeb69365079586df83f5a5",
+      "reference_in_s": 18.05,
+      "reference_duration_s": 9.133
+    },
+    {
+      "id": "kindness-6d6071a9-support",
+      "file": "kindness/6d6071a9-support.mp4",
+      "title": "Human Kindness: Companions support a woman in a hospital room",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "support"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "2 21.21.08.mov",
+      "reference_sha256": "6d6071a917f5f071d0aec0dd45f543bf5cce5693cdfeb69365079586df83f5a5",
+      "reference_in_s": 29.3,
+      "reference_duration_s": 6.833
+    },
+    {
+      "id": "kindness-6d6071a9-aid",
+      "file": "kindness/6d6071a9-aid.mp4",
+      "title": "Human Kindness: Uniformed adult helps a child get dressed",
+      "kindness": true,
+      "tags": [
+        "human kindness",
+        "aid"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "2 21.21.08.mov",
+      "reference_sha256": "6d6071a917f5f071d0aec0dd45f543bf5cce5693cdfeb69365079586df83f5a5",
+      "reference_in_s": 57.22,
+      "reference_duration_s": 15.7
+    },
+    {
+      "id": "kindness-6d6071a9-surprise",
+      "file": "kindness/6d6071a9-surprise.mp4",
+      "title": "Heartwarming: Surprised guests by the fireplace",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "surprise"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "2 21.21.08.mov",
+      "reference_sha256": "6d6071a917f5f071d0aec0dd45f543bf5cce5693cdfeb69365079586df83f5a5",
+      "reference_in_s": 74.28,
+      "reference_duration_s": 5.733
+    },
+    {
+      "id": "kindness-6d6071a9-embrace",
+      "file": "kindness/6d6071a9-embrace.mp4",
+      "title": "Heartwarming: Two women reunite and hug by the fireplace",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "embrace"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "2 21.21.08.mov",
+      "reference_sha256": "6d6071a917f5f071d0aec0dd45f543bf5cce5693cdfeb69365079586df83f5a5",
+      "reference_in_s": 82.08,
+      "reference_duration_s": 11.967
+    },
+    {
+      "id": "kindness-d7a64bea-dinner",
+      "file": "kindness/d7a64bea-dinner.mp4",
+      "title": "Heartwarming: A dinner guest reacts to a surprise",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "dinner"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "114.mov",
+      "reference_sha256": "d7a64bea65017751e59da66814f3929ad583df81300147b9a440bca347fbb371",
+      "reference_in_s": 10.52,
+      "reference_duration_s": 10.2
+    },
+    {
+      "id": "kindness-d7a64bea-restaurant",
+      "file": "kindness/d7a64bea-restaurant.mp4",
+      "title": "Heartwarming: Friends hug across a restaurant table",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "restaurant"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "114.mov",
+      "reference_sha256": "d7a64bea65017751e59da66814f3929ad583df81300147b9a440bca347fbb371",
+      "reference_in_s": 21.13,
+      "reference_duration_s": 7.4
+    },
+    {
+      "id": "kindness-d7a64bea-porch",
+      "file": "kindness/d7a64bea-porch.mp4",
+      "title": "Heartwarming: A smiling welcome and hug on the porch",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "porch"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "114.mov",
+      "reference_sha256": "d7a64bea65017751e59da66814f3929ad583df81300147b9a440bca347fbb371",
+      "reference_in_s": 29.62,
+      "reference_duration_s": 9.9
+    },
+    {
+      "id": "kindness-d7a64bea-family",
+      "file": "kindness/d7a64bea-family.mp4",
+      "title": "Heartwarming: A series of family hugs outside the house",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "family"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "114.mov",
+      "reference_sha256": "d7a64bea65017751e59da66814f3929ad583df81300147b9a440bca347fbb371",
+      "reference_in_s": 40.65,
+      "reference_duration_s": 13.233
+    },
+    {
+      "id": "kindness-d7a64bea-costume",
+      "file": "kindness/d7a64bea-costume.mp4",
+      "title": "Heartwarming: A visitor dances with costumed mascots",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "costume"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "114.mov",
+      "reference_sha256": "d7a64bea65017751e59da66814f3929ad583df81300147b9a440bca347fbb371",
+      "reference_in_s": 59.52,
+      "reference_duration_s": 7.133
+    },
+    {
+      "id": "kindness-d6d3996a-greeting",
+      "file": "kindness/d6d3996a-greeting.mp4",
+      "title": "Heartwarming: Guests greet each other with hugs",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "greeting"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "117.mov",
+      "reference_sha256": "d6d3996a72d0ad730ff941fd1e52bea3c62199be4adb00a27c945ae38e669da4",
+      "reference_in_s": 0.12,
+      "reference_duration_s": 10.967
+    },
+    {
+      "id": "kindness-d6d3996a-cake",
+      "file": "kindness/d6d3996a-cake.mp4",
+      "title": "Heartwarming: A smiling guest with a candlelit dessert",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "cake"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "117.mov",
+      "reference_sha256": "d6d3996a72d0ad730ff941fd1e52bea3c62199be4adb00a27c945ae38e669da4",
+      "reference_in_s": 11.46,
+      "reference_duration_s": 13
+    },
+    {
+      "id": "kindness-d6d3996a-gift",
+      "file": "kindness/d6d3996a-gift.mp4",
+      "title": "Heartwarming: Child receives a gift and hugs a woman",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "gift"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "117.mov",
+      "reference_sha256": "d6d3996a72d0ad730ff941fd1e52bea3c62199be4adb00a27c945ae38e669da4",
+      "reference_in_s": 34.4,
+      "reference_duration_s": 15.167
+    },
+    {
+      "id": "kindness-d6d3996a-baby",
+      "file": "kindness/d6d3996a-baby.mp4",
+      "title": "Heartwarming: A man lifts a baby in the kitchen",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "baby"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "117.mov",
+      "reference_sha256": "d6d3996a72d0ad730ff941fd1e52bea3c62199be4adb00a27c945ae38e669da4",
+      "reference_in_s": 49.96,
+      "reference_duration_s": 6.667
+    },
+    {
+      "id": "kindness-d6d3996a-garden",
+      "file": "kindness/d6d3996a-garden.mp4",
+      "title": "Heartwarming: Adults take turns holding a baby outside",
+      "kindness": true,
+      "tags": [
+        "heartwarming",
+        "garden"
+      ],
+      "license_confirmed": true,
+      "commercial_social_allowed": true,
+      "licence": "User-confirmed permission for edited social-media use and repository storage",
+      "reference_recording": "117.mov",
+      "reference_sha256": "d6d3996a72d0ad730ff941fd1e52bea3c62199be4adb00a27c945ae38e669da4",
+      "reference_in_s": 58.17,
+      "reference_duration_s": 15
     }
   ]
 }

@@ -1,93 +1,60 @@
 # Heartwarming und Human Kindness
 
-Heartwarming umfasst Nähe und Trost. Für Human Kindness muss konkrete Hilfe erkennbar sein. Untertitel, Aufdrucke und andere Schrift im gesamten Schnitt durch Kürzen oder Vergrößern ausschließen. Bei fehlenden Bilddetails, unpassender Perspektive oder unvollständiger Handlung die Szene aussortieren.
+Stand 18.12.2026 · 35 aktive Clips · LANA im Thema `warm`
 
-## 1(1).mov · 17.12.2026
+**Schnittregel für diese Serie**  
+Schrift auf Kleidung, Fahrzeugen, Schildern und Gegenständen gehört zum Motiv und darf sichtbar bleiben. Eingeblendete Untertitel, Aufkleber und Texttafeln durch Kürzen oder Verschieben des Bildausschnitts entfernen. Vorrang haben die Handlung und die beteiligten Personen. Leichte Unschärfe, Handkamera, Nachtaufnahmen und kurze Einstellungen sind zulässig. Beim Schlägerspiel, den Bürokostümen, der Hilfe beim Anziehen und am umgestürzten Auto bleibt die volle Bildbreite vor einem unscharfen Hintergrund erhalten.
 
-| Quellzeit ca. | Motiv | Entscheidung |
-| --- | --- | --- |
-| 0–4 s | Begleitung über den Zebrastreifen | Zu kurz, Beschriftung der Tasche und Straße im Motiv |
-| 4–6 s | Übergabe einer Tüte | Schnitt vor der vollständigen Übergabe |
-| 6–9 s | Ladenkasse | Produkte und Schrift auf dem T-Shirt dominieren |
-| 9–11 s | Umarmung | Schrift direkt über den Köpfen, zu kurz |
-| 11–14 s | Leitplanke | Sehr kurz und mit farbigem Übergang |
-| 14–31 s | Helfer am Lkw | **Human Kindness** · 18,50–25,80 s · mehrere Hände stützen einen Mann beim Ausstieg |
-| 31–53 s | Rolltreppe, zwei Perspektiven | Distanz und geringe Detailzeichnung der Überwachungskamera |
-| 53–83 s | Umgekipptes Auto und Kreuzung | Totale von oben, beim Hochformat geht der Zusammenhang verloren |
-| 83–102 s | Dashcam | Aufdrucke und Markierungen, Bewegung am Bildrand, unscharfe Personen |
+Der Nutzer hat für diese Serie die Rechte zur Bearbeitung, Speicherung im Repo und kommerziellen Social-Media-Nutzung sowie die nötigen Einwilligungen bestätigt. Die automatische Auswahl verwendet das [Manifest](../assets/stock/manifest.json) mit den bisherigen Stil- und Wiederholungsprüfungen. Vor Veröffentlichung den fertigen Schnitt prüfen. Für leichte, unbeschwerte Beiträge die Unfallszenen auslassen.
 
-### kindness-c0f201cb-truck
+## Aktive Clips
 
-Dokumentarische Rettungsszene. Geeignet für Zusammenhalt in einer Notsituation. Für ruhige, unbeschwerte Szenen aussparen. Die Vorlage ist weich und bleibt nach dem Zuschnitt sichtbar dokumentarisch.
+Start ab Beginn der Quelle, Dauer des fertigen Clips. Aufnahmen mit identischer SHA-256-Prüfsumme sind nur einmal aufgenommen. Die Tabelle verwendet die zuletzt gelieferten Dateinamen. Die erste Aufnahme hieß zuvor `1(1).mov`. Beim Trampolin wurden 3,00–10,40 und 11,60–14,40 s verbunden.
 
-7,30 s · 720 × 1280 · 30 fps · H.264 · stumm. Bewegter Ausschnitt mit 540 × 960 Quellpixeln, Kontrast leicht erhöht, Sättigung reduziert. Fahrzeugschrift oberhalb und Warnwestenaufdruck unterhalb des Ausschnitts. Texterkennung über alle 219 Einzelbilder und Sichtkontrolle von Stichproben und Treffern ergaben keine erkennbare Schrift.
+| Quelle | Start (s) | Dauer (s) | Thema | Szene und Clip |
+| --- | ---: | ---: | --- | --- |
+| 1 21.00.37.mov | 18,50 | 7,30 | Human Kindness | [Helfer stützen einen Mann beim Ausstieg aus dem Lkw](../assets/stock/kindness/c0f201cb-truck.mp4) |
+| 1 21.00.37.mov | 39,00 | 13,37 | Human Kindness | [Hilfe nach einem Sturz auf der Rolltreppe](../assets/stock/kindness/c0f201cb-escalator.mp4) |
+| 1 21.00.37.mov | 59,00 | 14,17 | Human Kindness | [Gemeinsame Hilfe am umgekippten Auto](../assets/stock/kindness/c0f201cb-overturned.mp4) |
+| 2 21.21.08.mov | 18,05 | 9,13 | Human Kindness | [Passanten und Einsatzkräfte helfen am Zebrastreifen](../assets/stock/kindness/6d6071a9-collect.mp4) |
+| 2 21.21.08.mov | 29,30 | 6,83 | Human Kindness | [Beistand im Klinikzimmer](../assets/stock/kindness/6d6071a9-support.mp4) |
+| 2 21.21.08.mov | 57,22 | 15,70 | Human Kindness | [Ein Uniformierter hilft einem Kind beim Anziehen](../assets/stock/kindness/6d6071a9-aid.mp4) |
+| 2 21.21.08.mov | 74,28 | 5,73 | Heartwarming | [Überraschte Gäste am Kamin](../assets/stock/kindness/6d6071a9-surprise.mp4) |
+| 2 21.21.08.mov | 82,08 | 11,97 | Heartwarming | [Wiedersehen und Umarmung am Kamin](../assets/stock/kindness/6d6071a9-embrace.mp4) |
+| 3 21.47.17.mov | 0,12 | 7,80 | Heartwarming | [Umarmung auf der Tribüne](../assets/stock/kindness/2a5022e4-stadium.mp4) |
+| 3 21.47.17.mov | 11,12 | 11,47 | Heartwarming | [Paar überquert Arm in Arm die Straße](../assets/stock/kindness/2a5022e4-crossing.mp4) |
+| 3 21.47.17.mov | 29,18 | 7,97 | Human Kindness | [Heuballen von der Straße räumen](../assets/stock/kindness/2a5022e4-hay.mp4) |
+| 4.mov | 3,00 + 11,60 | 10,20 | Heartwarming | [Hilfe am Trampolin](../assets/stock/kindness/221a8801-trampoline.mp4) |
+| 4.mov | 23,98 | 7,27 | Human Kindness | [Schneeräumen vor dem Haus](../assets/stock/kindness/221a8801-shovel.mp4) |
+| 4.mov | 54,24 | 13,57 | Heartwarming | [Blaue Kostüme im Büro](../assets/stock/kindness/221a8801-office.mp4) |
+| 4.mov | 72,60 | 7,50 | Human Kindness | [Pannenhilfe auf dem Parkplatz](../assets/stock/kindness/221a8801-push.mp4) |
+| 5 22.16.51.mov | 38,68 | 7,17 | Heartwarming | [Eine Frau nimmt einen Welpen in den Arm](../assets/stock/kindness/ffa65a22-puppy.mp4) |
+| 5 22.16.51.mov | 46,68 | 13,17 | Heartwarming | [Polizist mit Kindern am Baseballplatz](../assets/stock/kindness/ffa65a22-officer.mp4) |
+| 7.mov | 3,21 | 11,20 | Human Kindness | [Ein Kind hilft beim Fahrradfahrenlernen](../assets/stock/kindness/92ae3dc6-bike.mp4) |
+| 7.mov | 15,58 | 8,90 | Heartwarming | [Gegenseitiges Winken an der Glastür](../assets/stock/kindness/92ae3dc6-wave.mp4) |
+| 7.mov | 25,32 | 15,27 | Heartwarming | [Spuren im Neuschnee bei Nacht](../assets/stock/kindness/92ae3dc6-snow.mp4) |
+| 7.mov | 42,28 | 9,97 | Heartwarming | [Gleiten auf verschneiter Straße](../assets/stock/kindness/92ae3dc6-glide.mp4) |
+| 8.mov | 0,10 | 5,83 | Human Kindness | [Umgestürzter Baum nach Eisregen](../assets/stock/kindness/b11cf903-tree.mp4) |
+| 8.mov | 6,35 | 14,30 | Heartwarming | [Gemeinsames Schlägerspiel](../assets/stock/kindness/b11cf903-rackets.mp4) |
+| 8.mov | 21,32 | 10,80 | Human Kindness | [Transporter anschieben](../assets/stock/kindness/b11cf903-van.mp4) |
+| 9.mov | 8,20 | 9,23 | Human Kindness | [Eine Person hält einem Reh ein Kitz entgegen](../assets/stock/kindness/5da03ce7-fawn.mp4) |
+| 114.mov | 10,52 | 10,20 | Heartwarming | [Überraschung beim Abendessen](../assets/stock/kindness/d7a64bea-dinner.mp4) |
+| 114.mov | 21,13 | 7,40 | Heartwarming | [Umarmung am Restauranttisch](../assets/stock/kindness/d7a64bea-restaurant.mp4) |
+| 114.mov | 29,62 | 9,90 | Heartwarming | [Begrüßung und Umarmung auf der Veranda](../assets/stock/kindness/d7a64bea-porch.mp4) |
+| 114.mov | 40,65 | 13,23 | Heartwarming | [Mehrere Umarmungen vor dem Haus](../assets/stock/kindness/d7a64bea-family.mp4) |
+| 114.mov | 59,52 | 7,13 | Heartwarming | [Eine Besucherin tanzt mit Maskottchen](../assets/stock/kindness/d7a64bea-costume.mp4) |
+| 117.mov | 0,12 | 10,97 | Heartwarming | [Gäste begrüßen sich mit Umarmungen](../assets/stock/kindness/d6d3996a-greeting.mp4) |
+| 117.mov | 11,46 | 13,00 | Heartwarming | [Lächeln beim Dessert mit Kerze](../assets/stock/kindness/d6d3996a-cake.mp4) |
+| 117.mov | 34,40 | 15,17 | Heartwarming | [Kind bekommt ein Geschenk und umarmt eine Frau](../assets/stock/kindness/d6d3996a-gift.mp4) |
+| 117.mov | 49,96 | 6,67 | Heartwarming | [Ein Mann hebt ein Baby in der Küche hoch](../assets/stock/kindness/d6d3996a-baby.mp4) |
+| 117.mov | 58,17 | 15,00 | Heartwarming | [Erwachsene nehmen im Garten abwechselnd ein Baby auf den Arm](../assets/stock/kindness/d6d3996a-garden.mp4) |
 
-**Freigabe** · Der Nutzer hat für die Serie Heartwarming / Human Kindness die Rechte zur Bearbeitung, Speicherung im Repo und kommerziellen Social-Media-Nutzung sowie die nötigen Einwilligungen bestätigt.
+## Schnitt und Sichtung
 
-[Clip ansehen](../assets/stock/kindness/c0f201cb-truck.mp4) · Im [Manifest](../assets/stock/manifest.json) als Kandidat für LANA im Thema `warm` geführt. Die regulären Stil- und Wiederholungsprüfungen gelten weiterhin.
+Alle aktiven Dateien sind stumme H.264-Videos mit 720 × 1280 Pixeln und 30 Bildern pro Sekunde. Alle Dateien wurden vollständig dekodiert. Die Sichtprüfung umfasst Anfang, Ende und Stichproben im Verlauf. Kurze Einblendungen zwischen den Prüfbildern sind möglich.
 
-Schnitt zum Wiederherstellen aus der Originaldatei (SHA-256 `c0f201cb050bc766f8f5079d1c13b0d3591d4325a275edd7e02e98fe74d31583`)
-
-```bash
-ffmpeg -ss 18.5 -i '1(1).mov' -t 7.3 \
-  -vf "setpts=PTS-STARTPTS,fps=30,crop=540:960:'376-60*clip((t-1.6)/1.8,0,1)+117*clip((t-4)/2.5,0,1)':356,scale=720:1280:flags=lanczos,eq=contrast=1.03:saturation=0.86,setsar=1" \
-  -threads 5 -an -map_metadata -1 -c:v libx264 -preset fast -crf 18 -movflags +faststart c0f201cb-truck.mp4
-```
-
-## 3.mov · 17.12.2026
-
-Quelle der Kindness-Serie, SHA-256 `2a5022e437da4ee9204df425d87985093d72875ad66dcb7182ae4dcff17d4b7e`. Alle drei Szenen bleiben außerhalb des aktiven Manifests.
-
-| Quellzeit ca. | Motiv | Schnittprüfung |
-| --- | --- | --- |
-| 0–11 s | Heartwarming · Umarmung auf der Tribüne | Schrift auf dem Trikot und NY-Monogramm auf der Kappe direkt an den Gesichtern. Ein engerer Ausschnitt verliert die Umarmung. |
-| 11–23 s | Heartwarming · Zwei Menschen gehen Arm in Arm über den Zebrastreifen | Längere Fassung des Motivs aus `1(1).mov`. Im Ausschnitt mit 252 × 448 Quellpixeln ist der Taschenaufdruck zeitweise sichtbar. Bei 198 × 352 fehlen selbst für eine kurze Nahaufnahme genügend Details. |
-| 23–37,28 s | Human Kindness · Heuballen auf der Straße | Beim Kameraschwenk verdecken Innenraum und Ladefläche die Handlung. Der Mann mit dem Ballen kommt erst kurz vor Ende klar ins Bild. Reifenbeschriftung und Shirtaufdruck erschweren den Zuschnitt zusätzlich. |
-
-## 4.mov · 17.12.2026
-
-Zwei aktive Clips für LANA im Thema `warm`. Beide sind stumm und in H.264 mit 720 × 1280 Pixeln und 30 Bildern pro Sekunde gespeichert. Die Texterkennung lief über alle 531 Bilder. In den Sichtproben war keine Schrift lesbar.
-
-| Quellzeit in Sekunden | Motiv | Auswahl und Schnitt |
-| --- | --- | --- |
-| 3,00–10,40 und 11,60–14,40 | [Heartwarming · Hilfe am Trampolin](../assets/stock/kindness/221a8801-trampoline.mp4) | 10,20 s. Ein Kind hilft dem anderen aufs Trampolin. Untertitel durch einen nachgeführten Ausschnitt oberhalb der Textzeile entfernt. Kameraschwenk herausgeschnitten. |
-| ca. 16–32 | Schnee vor dem Haus | Ausgeschieden. Überwachungsperspektive, lange leere Einstellung und keine klare Interaktion. |
-| ca. 32–54 | Lkw an einer Kreuzung | Ausgeschieden. Wechselnde Textblöcke verdecken die Handlung, die Personen bleiben zu klein. |
-| ca. 54–68 | Blaue Kostüme hinter einer Fensterfront | Ausgeschieden. Fensterrahmen verdecken die Reaktionen, Schrift im Hintergrund und unruhige Kameraführung. |
-| 72,60–80,10 | [Human Kindness · Pannenhilfe](../assets/stock/kindness/221a8801-push.mp4) | 7,50 s. Der Ausschnitt folgt dem Helfer beim Anschieben des Wagens. Ende vor dem vorbeifahrenden Auto. Kennzeichen im Hintergrund sind unscharf und nicht lesbar. |
-
-## 5.mov · 17.12.2026
-
-[Heartwarming · Eine Frau nimmt einen Welpen in den Arm](../assets/stock/kindness/ffa65a22-puppy.mp4) · 38,68–45,85 s · 7,17 s · aktiv für LANA im Thema `warm`.
-
-Der Hochformatausschnitt folgt dem Aufheben des Welpen. Die frühere Texteinblendung entfällt durch den Einstieg, der beschriftete Pullover bleibt außerhalb des Bilds. Die Schatten wurden wegen des Gegenlichts aufgehellt. Der Kameraschwenk beim Aufstehen bleibt kurz sichtbar. H.264, 720 × 1280, 30 fps, stumm. Texterkennung über alle 215 Bilder und visuelle Stichproben ergaben keine lesbare Schrift.
-
-| Quellzeit ca. | Weitere Motive | Grund für die Auslassung |
-| --- | --- | --- |
-| 0–2 s | Parkplatz | Fortsetzung der Pannenhilfe aus 4.mov ohne eigenständige Handlung |
-| 2–11 s | Übergabe am Müllwagen | Text über der Bildmitte verdeckt die Übergabe |
-| 11–23 s | Tier am Zebrastreifen | Nachtaufnahme mit blendenden Scheinwerfern und kleinem Motiv am unteren Rand |
-| 23–38,68 s | Ankunft in der Küche | Einblendung und langer Vorlauf bis zur Begegnung |
-| 45,85–60 s | Polizist und Kinder auf dem Sportplatz | Kurze wechselnde Einstellungen, Schrift auf Uniform und Trikots direkt an den Personen |
-
-## 7.mov · 17.12.2026
-
-[Heartwarming · Gegenseitiges Winken an der Glastür](../assets/stock/kindness/92ae3dc6-wave.mp4) · 15,58–24,48 s · 8,90 s · aktiv für LANA im Thema `warm`.
-
-Ein Kind winkt an der Glastür, die Person am Auto winkt zurück. Der Bildausschnitt folgt den Gesten, die Schatten im Innenraum sind leicht aufgehellt. H.264, 720 × 1280, 30 fps, stumm. Texterkennung über alle 267 Bilder und Sichtkontrolle von Stichproben ergaben keine lesbare Schrift.
-
-| Quellzeit ca. | Weitere Motive | Grund für die Auslassung |
-| --- | --- | --- |
-| 0–15 s | Hilfe beim Fahrradfahren | Shirtaufdrucke vorn und hinten. Der enge Ausschnitt würde den stützenden Griff ausblenden. |
-| 25–41 s | Nachtaufnahme im Schnee | Text am oberen Rand, kontrastarme Überwachungsaufnahme und keine sichtbare Reaktion einer zweiten Person |
-| 41–56 s | Bewegung auf verschneiter Straße | Weite Perspektive und keine klar erkennbare gegenseitige Hilfe |
-
-## 8.mov · 17.12.2026
-
-Quelle `b11cf9032968e70dc8215ed4f483dcf9762c1997ef1fe0bdd626352aba3eb691` (SHA-256). Keine aktive Übernahme.
-
-| Quellzeit ca. | Motiv | Grund für die Auslassung |
-| --- | --- | --- |
-| 0–6 s | Person mit Kettensäge an einem umgestürzten Baum | Kurzer Ausschnitt ohne sichtbare Begegnung oder Reaktion |
-| 6–21 s | Zwei Personen spielen mit Schlägern | Rückenaufdruck und Wandbeschriftung, keine klare Hilfsgeste |
-| 21–32 s | Person schiebt einen Transporter | Schrift direkt über dem Kopf und neben den Händen am Fahrzeug. Beim Zoom gehen die Kontaktpunkte verloren. |
+- **1 und 3** · Die längere Aufnahme des Paars am Zebrastreifen kommt aus 3. Kurze Anschnitte der ersten Montage und die Dashcam mit grafischer Markierung entfallen.
+- **2** · Der Clip am Zebrastreifen beginnt nach der Kreismarkierung. Im Klinikzimmer bleibt der untere Text außerhalb des Ausschnitts. Die anschließenden Einblendungen und die beschriftete Basketballmontage entfallen.
+- **4 und 5** · Untertitel am Trampolin entfernt. Die Fortsetzung der Pannenhilfe ist kein eigener Clip. Zentral eingeblendete Texte am Lkw und bei der Müllabfuhr sowie die schlecht erkennbare Nachtaufnahme am Zebrastreifen entfallen.
+- **7 bis 9** · Der Nachtclip beginnt unterhalb der Textzeile. Der Transporter und die Fahrradlektion behalten die Aufdrucke. Beim Kitz beginnt der Clip nach dem Kameraschwenk.
+- **114 und 117** · Reaktion und Umarmung beim Essen sind separate Einstellungen. Die kurze Filmszene mit Werbeeinblendung, flüchtige Übergänge und angeschnittene Folgeszenen entfallen.
