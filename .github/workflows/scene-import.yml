@@ -47,7 +47,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BEFORE: ${{ github.event.before }}
           ENABLED: ${{ vars.CARLECOOL_PRIVATE_SCENES }}
-          HAS_STORAGE: ${{ vars.STOCK_S3_BUCKET != '' && secrets.AWS_ACCESS_KEY_ID != '' && secrets.AWS_SECRET_ACCESS_KEY != '' }}
+          # free GitHub storage (private repo releases) or an S3/R2 bucket
+          HAS_STORAGE: ${{ (vars.CARLECOOL_SCENE_STORE == 'github' && vars.FOOTAGE_REPO != '' && secrets.FOOTAGE_TOKEN != '') || (vars.STOCK_S3_BUCKET != '' && secrets.AWS_ACCESS_KEY_ID != '' && secrets.AWS_SECRET_ACCESS_KEY != '') }}
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
@@ -80,6 +81,9 @@ jobs:
           OMP_THREAD_LIMIT: '1'
           SCENE_MEDIA_HOSTS: ${{ vars.SCENE_MEDIA_HOSTS }}
           REQUEST: ${{ inputs.request }}
+          CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
+          FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
+          FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
           STOCK_S3_BUCKET: ${{ vars.STOCK_S3_BUCKET }}
           S3_ENDPOINT_URL: ${{ vars.S3_ENDPOINT_URL }}
           AWS_DEFAULT_REGION: ${{ vars.S3_REGION || 'auto' }}

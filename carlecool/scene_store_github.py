@@ -1,0 +1,193 @@
+"""Private scene storage in GitHub Releases of a PRIVATE repository (no extra provider, no fee).
+
+Owner, 18 Dec: "kostenloser GitHub-Speicher" instead of S3/R2. This class speaks the few
+boto3 calls scene_store / scene_import use, so both stores share one code path:
+
+    get_object, put_object, upload_file, download_file, get_paginator("list_objects_v2")
+
+Mapping of an S3 key ``scene-import/v1/<folder>/<name>`` to GitHub:
+  * one release per folder (tag ``scenes-v1-<folder>``), the file is a release asset;
+  * clips are spread over 16 releases by the first hex digit of the scene id
+    (``scenes-v1-clips-0`` … ``-f``): GitHub allows 1,000 assets per release, each < 2 GiB.
+
+Safety: the repository must report ``private: true`` or every call is refused; the token is
+sent to api.github.com / uploads.github.com only, never to the signed download host the API
+redirects to, and no URL is ever printed (signed links stay out of the logs).
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+API = "https://api.github.com"
+UPLOADS = "https://uploads.github.com"
+PREFIX = "scene-import/v1/"
+REPO = re.compile(r"[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}")
+NAME = re.compile(r"[A-Za-z0-9_.-]{1,200}")
+MAX_ASSET = 2 * 1024**3 - 1
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):  # the token must not follow a redirect
+        return None
+
+
+class GitHubReleases:
+    def __init__(self, repo: str, token: str, *, opener=None):
+        if not REPO.fullmatch(repo or ""):
+            raise ValueError("FOOTAGE_REPO must be owner/name")
+        if not token:
+            raise ValueError("FOOTAGE_TOKEN missing")
+        self.repo, self._token = repo, token
+        self._open = opener or urllib.request.build_opener(_NoRedirect).open
+        self._releases: dict[str, dict] = {}
+        self._assets: dict[str, dict[str, dict]] = {}
+        info = self._json("GET", f"/repos/{repo}")
+        if info.get("private") is not True:
+            raise PermissionError("The footage repository must be private")
+
+    # ---- HTTP -------------------------------------------------------------------------------
+    def _request(self, method, url, *, data=None, headers=None, auth=True):
+        h = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+             "User-Agent": "carlecool-scene-store"}
+        if auth:
+            h["Authorization"] = f"Bearer {self._token}"
+        h.update(headers or {})
+        req = urllib.request.Request(url, data=data, method=method, headers=h)
+        try:
+            return self._open(req, timeout=300)
+        except urllib.error.HTTPError as exc:
+            if exc.code in (301, 302, 303, 307, 308):
+                return exc  # the caller reads Location
+            raise RuntimeError(f"GitHub storage: HTTP {exc.code} on {method}") from None
+
+    def _json(self, method, path, body=None):
+        data = None if body is None else json.dumps(body).encode()
+        with self._request(method, API + path, data=data,
+                           headers={"Content-Type": "application/json"} if data else None) as r:
+            raw = r.read()
+        return json.loads(raw) if raw else {}
+
+    # ---- key mapping ------------------------------------------------------------------------
+    @staticmethod
+    def locate(key: str) -> tuple[str, str]:
+        if not key.startswith(PREFIX):
+            raise ValueError("Key outside the scene store")
+        folder, _, name = key[len(PREFIX):].partition("/")
+        if folder not in ("clips", "index", "inbox") or not NAME.fullmatch(name) or "/" in name:
+            raise ValueError("Invalid scene store key")
+        tag = f"scenes-v1-{folder}"
+        if folder == "clips":
+            m = re.fullmatch(r"scene-([0-9a-f])[0-9a-f]{31}\.mp4", name)
+            if not m:
+                raise ValueError("Invalid clip name")
+            tag += "-" + m.group(1)
+        return tag, name
+
+    def _release(self, tag: str, create: bool) -> dict | None:
+        if tag in self._releases:
+            return self._releases[tag]
+        try:
+            rel = self._json("GET", f"/repos/{self.repo}/releases/tags/{tag}")
+        except RuntimeError as exc:
+            if "HTTP 404" not in str(exc):
+                raise
+            if not create:
+                return None
+            rel = self._json("POST", f"/repos/{self.repo}/releases",
+                             {"tag_name": tag, "name": tag, "prerelease": True,
+                              "body": "Private scene storage (carlecool). Do not make this repository public."})
+        self._releases[tag] = rel
+        return rel
+
+    def _list(self, tag: str) -> dict[str, dict]:
+        if tag in self._assets:
+            return self._assets[tag]
+        rel = self._release(tag, create=False)
+        assets: dict[str, dict] = {}
+        page = 1
+        while rel:
+            batch = self._json("GET", f"/repos/{self.repo}/releases/{rel['id']}/assets?per_page=100&page={page}")
+            for a in batch:
+                assets[a["name"]] = a
+            if len(batch) < 100:
+                break
+            page += 1
+        self._assets[tag] = assets
+        return assets
+
+    def _fetch(self, key: str) -> bytes:
+        tag, name = self.locate(key)
+        asset = self._list(tag).get(name)
+        if not asset:
+            raise FileNotFoundError("No such scene store object")
+        r = self._request("GET", f"{API}/repos/{self.repo}/releases/assets/{asset['id']}",
+                          headers={"Accept": "application/octet-stream"})
+        location = r.headers.get("Location") if hasattr(r, "headers") else None
+        if location:
+            r.close()
+            if urllib.parse.urlparse(location).scheme != "https":
+                raise RuntimeError("GitHub storage: unexpected redirect")
+            r = self._request("GET", location, auth=False)  # signed link: no token
+        with r:
+            return r.read()
+
+    def _upload(self, key: str, data, size: int, content_type: str) -> None:
+        if size > MAX_ASSET:
+            raise ValueError("File too large for a release asset")
+        tag, name = self.locate(key)
+        rel = self._release(tag, create=True)
+        old = self._list(tag).get(name)
+        if old:  # S3 semantics: a put replaces the object
+            self._request("DELETE", f"{API}/repos/{self.repo}/releases/assets/{old['id']}").close()
+        url = f"{UPLOADS}/repos/{self.repo}/releases/{rel['id']}/assets?" + urllib.parse.urlencode({"name": name})
+        with self._request("POST", url, data=data,
+                           headers={"Content-Type": content_type, "Content-Length": str(size)}) as r:
+            asset = json.loads(r.read())
+        if asset.get("name") != name or int(asset.get("size", -1)) != size:
+            raise RuntimeError("GitHub storage: upload verification failed")
+        self._assets.setdefault(tag, {})[name] = asset
+
+    # ---- the boto3 subset -------------------------------------------------------------------
+    def get_object(self, Bucket, Key):
+        return {"Body": io.BytesIO(self._fetch(Key))}
+
+    def put_object(self, Bucket, Key, Body, ContentType="application/octet-stream", **_):
+        body = Body if isinstance(Body, bytes) else Body.encode()
+        self._upload(Key, body, len(body), ContentType)
+
+    def upload_file(self, Filename, Bucket, Key, ExtraArgs=None):
+        path = Path(Filename)
+        with path.open("rb") as fh:
+            self._upload(Key, fh, path.stat().st_size,
+                         (ExtraArgs or {}).get("ContentType", "application/octet-stream"))
+
+    def download_file(self, Bucket, Key, Filename):
+        Path(Filename).write_bytes(self._fetch(Key))
+
+    def get_paginator(self, name):
+        if name != "list_objects_v2":
+            raise NotImplementedError(name)
+        store = self
+
+        class _Pages:
+            @staticmethod
+            def paginate(Bucket, Prefix):
+                folder = Prefix[len(PREFIX):].rstrip("/") if Prefix.startswith(PREFIX) else ""
+                tags = ([f"scenes-v1-clips-{h}" for h in "0123456789abcdef"] if folder == "clips"
+                        else [f"scenes-v1-{folder}"] if folder in ("index", "inbox") else [])
+                keys = [PREFIX + folder + "/" + n for t in tags for n in sorted(store._list(t))]
+                yield {"Contents": [{"Key": k} for k in keys]}
+        return _Pages()
+
+
+def from_env() -> tuple[GitHubReleases, str]:
+    repo = os.getenv("FOOTAGE_REPO", "").strip()
+    return GitHubReleases(repo, os.getenv("FOOTAGE_TOKEN", "")), repo

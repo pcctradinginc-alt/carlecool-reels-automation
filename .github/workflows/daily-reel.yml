@@ -193,6 +193,8 @@ jobs:
       SC_ALLOW_OFFICIAL_DOWNLOADS: ${{ vars.SC_ALLOW_OFFICIAL_DOWNLOADS }}
       AUDIO_S3_BUCKET: ${{ vars.AUDIO_S3_BUCKET }}
       CARLECOOL_PRIVATE_SCENES: ${{ vars.CARLECOOL_PRIVATE_SCENES }}
+      CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
+      FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
       STOCK_S3_BUCKET: ${{ vars.STOCK_S3_BUCKET }}
       AUDIO_S3_PREFIX: ${{ vars.AUDIO_S3_PREFIX }}
       MASTER_S3_BUCKET: ${{ vars.MASTER_S3_BUCKET }}
@@ -292,6 +294,7 @@ jobs:
           SOUNDCLOUD_CLIENT_SECRET: ${{ secrets.SOUNDCLOUD_CLIENT_SECRET }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}  # private scene storage (GitHub releases)
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           CARLECOOL_SEARCH_ROTATION: "on"
