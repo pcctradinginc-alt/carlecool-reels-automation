@@ -7005,6 +7005,37 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-18T22:18:28+00:00",
+      "kind": "daily",
+      "run_id": 50396476482,
+      "track_id": "2437525050",
+      "video_ids": [
+        "ToCdGm8Wgq",
+        "dvids-468663",
+        "pxb-28543"
+      ],
+      "sha256": "921e1a6995174110122af2488df167f18812dd9e9b2aa0ba1fcdd27552f984d0",
+      "trigger": "workflow_dispatch",
+      "style": "the_blaze",
+      "theme": "homecoming_kindness",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "finally home",
+      "excerpt": "second",
+      "length_bucket": "short",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 92.3
+      }
     }
   ]
 }
