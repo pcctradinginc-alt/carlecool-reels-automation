@@ -6782,6 +6782,38 @@
         "space": "tight",
         "bpm": 99.4
       }
+    },
+    {
+      "at": "2026-12-18T10:47:08+00:00",
+      "kind": "daily",
+      "run_id": 50276158986,
+      "track_id": "2437525056",
+      "video_ids": [
+        "pxb-107140",
+        "pxb-122750",
+        "j9ZtGgPrC6",
+        "IeMyIRNIQ8"
+      ],
+      "sha256": "fc8b04affadc98097751e3996aa3c70ed01bbd73ae93e005d87e413bb79197d7",
+      "trigger": "workflow_dispatch",
+      "style": "visual_sampling",
+      "theme": "music_machines",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "very_short",
+      "director": "visual_sampling",
+      "bildwelt": "sampler",
+      "dominant_colour": "Tape Amber",
+      "director_version": "3.0.0",
+      "slot": "2026-12-18-2",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 136.0
+      }
     }
   ]
 }
