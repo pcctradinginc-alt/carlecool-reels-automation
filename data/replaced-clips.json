@@ -1600,6 +1600,34 @@
     "IeMyIRNIQ8"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "pxb-205216",
+   "issue": 435,
+   "motif": "laughing together",
+   "title": "woman, grandmother, girl, family, baking, cake, cake decorating, homemade, desse",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T21:57:07+00:00",
+   "embedding": "8KEuMwQvgSj0pkGmsqWaHJGm5KiEqvenRaYfKWUnKKxyrKcmr51nH1AmpaipnGSh7aumrE4UuphMqFshXqvIK52qvi4YFz6lr6k0K+4oYyBSHoKsQbDjpogXk5Z2ntsk2idXoaGoLCoYo9cstKV7p96rbSb6JSql4aJCJxylZyQAoLQlkKIvNG4sqaAQq6AkZSJwIhOhTyocGW8s66X7qSMhV6i2p24sv5nHooWrSx10o1sh0yToqH+ndCkFKDkoLg/Apq6mSaVCpxEo8aKTJJ4iq6OrLA8oSqS7m3Mq9aJ/HE+qBSWHqOki2yybpKgt/qKGp52jZhnMrTCluxkHKTMmCqTXpYWqDhS2Jo8ePaz8pBIsgaBbpY+iayjYpq4hwSqIJoEl2qCWKCaox6lsnP4xXxeCI0wodSvRHugpuiyTEkUlFSq/KSQhPyggK3YwqChKI/YofinvJqaqIqlzJ0+pRym3q8WsQiXWqZkofChtpFumzihKpISZIyc4JLUw1qchp/ejFSUzqkus9qWwJ3yqtKEmqVyXKyj0Gxio9aUEIgysoiyGn7MYUxglJDehCSZ8qMimXyCRqfwQuiILqGIiCCQuJGaC1qxuKDUsR6eSsEoiMix5JAipnSfbozgUCyZzrGYtAIsjHfupyBr8rRIgnhBmnzYkRqIPq7uqxqUxJrMq56Cfo3aopazJKbQUVihzKh0pOSHCpoGo/6ggKgQhlSX6JuIk0SaKFQ+iRKzvEfimB6b8p+ihZ6iSIRakfZuYJGWp4iFoJZuseKrbnMedxKv0J+CjDrFopvakDqhOLrElFK0AsjcoqiAtInUsk6y8KugoOiUHqw0q3aYunasqBycVJvSlwiRJIyWiYYYVq3qpiijyplGkcy0VKRGptRWMH9qdRyMcnMSlGR/gEyokkaKzKqEhoavjJ1QonCq4quqh9B1LJw2cex8yn+qn/5qOGXCnlKZvI8MeDapWKLKpoy45K4onyqgzKQ4kUielohijTSC0pSiZtqDQJi2nY5x9Mhyf6KhNoxmNq6mkpbEQnip2Lk8oZqsnoz8myaabJoyjOSMOp5ik+6mrJDQkeagrpWwhbSF4oxYqCypapCCg0BqVpFQlqBtQqU6mnKi7ob2lfSdfrL0YYKYKqAsuaqmNKtGpwqaGKsYoOx2KpIYUZqc2rY6nj6k0qX4YECbhJmeLFSFHoakcYya1LKcqSKYspZ4h0CqUJt0jB6gXJeGifqaQpowgJiHsI26iNKXIqFgmN6xtL7uWHiiZKaCVPagOpQSoiC26JC0lH6kXqBcnbKc5pdQh1SimJk8gJStIIFKVoSZdJpYoexTRJ/etzqRmJBmR6K1/GVAotigVpg==",
+   "kept_ids": [
+    "pxb-35018",
+    "nara-33506",
+    "pxb-73228",
+    "pxb-372896",
+    "pxb-131389",
+    "jRL2myofgF",
+    "pxb-292155",
+    "pxb-170911"
+   ],
+   "diagnosis": [
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.22,
+     "value": 11.837
+    }
+   ]
   }
  ],
  "kept": [
@@ -2097,6 +2125,21 @@
    "id": "BJogaVgeBu",
    "issue": 428,
    "motif": "american flag"
+  },
+  {
+   "id": "pxb-73228",
+   "issue": 435,
+   "motif": "helping neighbor"
+  },
+  {
+   "id": "pxb-372896",
+   "issue": 435,
+   "motif": "kindness"
+  },
+  {
+   "id": "jRL2myofgF",
+   "issue": 435,
+   "motif": "street life"
   }
  ]
 }
