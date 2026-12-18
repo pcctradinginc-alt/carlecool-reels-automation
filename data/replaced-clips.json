@@ -1465,7 +1465,20 @@
     "nara-33506",
     "2tYwe5S42T"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": 2.35,
+     "value": 47.1182
+    }
+   ]
   },
   {
    "id": "KKfaJuCI5B",
@@ -1533,7 +1546,14 @@
     "pxb-960",
     "OZfZXy4k4x"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    }
+   ]
   },
   {
    "id": "pxb-35931",
