@@ -17528,71 +17528,79 @@
   },
   "eu-2051906_data_euscreenXL_https___www_openbeelden_nl_media_885": {
    "added": "2026-12-03T23:39:29+00:00",
-   "checked_at": "2026-12-03T23:39:29+00:00",
+   "checked_at": "2026-12-18T10:43:24+00:00",
    "creator_name": "Netherlands Institute for Sound & Vision",
    "creator_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_885?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
-   "director": "lana",
+   "director": "visual_sampling",
    "dna": {
-    "blockiness": 1.028,
-    "camera_direction": 31.2,
-    "camera_motion": 1.018,
-    "contrast": 0.5309,
+    "blockiness": 1.041,
+    "camera_direction": 56.9,
+    "camera_motion": 0.903,
+    "contrast": 0.4553,
     "edge_in": {
-     "embedding": "9aEHqFMi3CMaDQqZBqKiJFQr9ptdqRcspxl+JsEgFh1oKJsmvKgiIFipxCEFqpskx5xlppyoryFDpUunS6wlLEqlGqALoSQSXSbDqJKoAplWGsKnxatCKfolxKIxJlgagyi/pROlsC3GJYGj86YZqNsCPKj8Ihmkbqu6pxSTJamQGZ0XsqR+qashPYnqq7KpiR9lKGWYAC5sLWMobBd6p5oplilWqXqqACa2I5YgeCWyJomreZm3nxCjgiYCJgMg56BGKlOruRIuLMSSUyQaHdcm4R8pGXUr6KT0oEGfFaUsoyckz6MHlxMoUajCFVQAXqQzpkwqgCA1rFAiYSYbIiOooqT8rNWp6KfFpROl4CydG8SmHyipKIIk4KdfmhMqMqDJqEaoDa1wKBooSigcJGw2I5zwJ1AlqainqEChdiRgoX4lmiKXHzof6yJyqvahiawNpK6kHi0znSMpwKYoL8KmWibHMi2qnahWqM8lLRximqwoGS9HIZ2cNSweJkkor6pCqFcoqCZ1ovkouQ4losiu+y4DJA4bRygJoq4n7aGyoVgktialo/6pXKVvJhmnIikNpDskG6S+IK2kyaT7q0cpE5KpqSciyqVwqP0lJ6nYpp2ggqlNKESgQqVuo/YcmikUrpcrj58eohYhCqgHLOikwyu2INAj/qHqq3ukJiAokekfpqkcIz6kS4zvJLgf2KOvJUEpWaYJK7klGrFUHLsd9yQzI7wkf6ABoOUokqB/ouunZyXhKAaoDKRzKo6laSm3pMyekqRFiMyfdicpJX2qBRoCItoN9C4dIGcZZ6rArBeqgyhwtkchQChxKJqqj6XxKLYWg6a+pZuj2aNsovUdB6C3FWoZRS47KAKsYxMhqs2neyeWiqeouZ3Xp7Ok86bnorCqrhUon4WmQyN7o1cu2aapJLAhYqHtLXapACdsKz+LsJ2zHg+lUyClpMUbN62DKJGhhhY3niyouKNIIY8iHSeKIe0f+aELmeAmjqK4qISj+5SlKr2ncy8OokqqkSgGMKgT7ZkEn6ollCIFJ90o1BwUokkWH6xQJjwZfSlvnj2llibXpOukTikaKmwoDCZ7oHMqsyloJ6EoTyWQIhknuiSpI4qh5SCapiWnEB1uKmkZDavyqWkqbCe+phkke6QTFIipr6gnIVgfYSRqplQqmZ2aoQsr9KCuJ5okdiGBpuYfFi67qg2o6Z40qJMfOiUVH7UmvCigKPYMNygGKD4YZR2Ip0KlxCQZKdsqoKWEphGl0KfyrE4bcqPpH/unrSEQm9iXIiw1pA6sRSAvrAwqDCkHKj8bRimQpWmk2SwuKI0ksCWlFfsQMygqJJitsakJJGgcbyR9Id0laCUDJw==",
+     "embedding": "6qQxqmojuSj9keogoqIppTQc2pxkI5wiEp4qJZweuKLeqbIkIyXTow+lMqfHqAOgC56rHHepzpp4pJwkQ6TLJxys/yQ7K1gh2CLCpWEpP6o7D2OpyCM4KsAn2iMRKhykvywTKvsmpSdLJDwl7y5KJ5mkM6TtJh2kjSAWq6EcayV8JX2maip7poGmXo2Bqj+o8CosLS0g4y/pLgklcSHbpLopTSvMqLWd2ChnJnamtSkQKhSsL6hbJU2paSm0oy4oi6CKKiKqXShYoJsk9KbnnEMppqfHqxaogqR5pC8jYKALqgooTKY0kwUispDmKiksfaWjpIgpQqRNrEwleSM0JKukG6SvrBAe+6lGJE8lvqQRpPysTqbYn8ahxR8uKN0qISkJl16oiqm0I8UtaaI0KIU19CTWIgukXyU6IfuW4CV3K10pfiTsKGIcECKvJZGuT6qRIlckpSkMpJKc1Kp0qIgj2i5mM8YedalHncAadajuq++oei+yIJMgUytZJWuo9KOCnMgll5sRpQQdeanoHpKsUjGLJrClmCT0oysdLh+AGMErEilOLB6i3hn9JskhxCYdo2UlIamZI/EkGSe6IoknBpQMrMAoU6JRknEs4qrlGZkeMyLgo++qk6KYqk0hS6z9qdgpTpcFm1wsTJa3MB+lcZ3HrBglMSiAqhOsOCSPIBwpuqwZpnwhBSIiJG0eiyb5oUkkUprZLdkodKhgqWqjNx99nYmRnBumJ4UkaKwrKHQpPiNap3eqh6EqJMcgF57+pcwrxh87KrgoTqEspLklPSOAo/ElFyYQpbGhcSk8LvGo2CiStZGpKCneqpmlGqG5og+tsKWEqIAi0iSIpoIl2qfIq7KupqutpmcmMCido3age6AnoUCmVRxDHLmcZSE2ITKrzyiXpo+sWyLfJSIsN6xzJ2Agdp+/K7oe4yZxpAIi2KnImqykJyyxGJqhkqJOKJ2reqcMKZwm6ihHovqpjyosprsb3qyuKcakY60LpDSrHSVDJawg8ywErL2rPaXdKmyO6yYNn1cnT6KVpzqiPij8p4OqyK3kHSSoZCikKoojZKudpByszqeOpdum6KPTKRom/icBK04glCXxoeWkXqVTGRoSYyOXCokoeqr9q4gkdZiSrC0kmyegoyEr/aCPpb+pIatGHGApJyJoKJsdECOlo3qgVCd/KYIkhymZqEshtCgZpEufrh25KssrGiozJj4bxB7JHBynxyFynaKdViFPod+ogKCzJvqk9aCJIKsqb6vAFIgUk6YGJT0ktqI/pQ4kaC3enx2ohB1Fpu2hgqcHHngg0inbpyKjeirNGvQoOChHpc8nbyfAJBWtl6Y/qIymYSeppf8kuqNlKQ==",
      "lab": [
-      61.47,
-      -1.53,
-      1.15
+      18.75,
+      -1.74,
+      1.42
      ],
-     "luma": 0.5889966487884521
+     "luma": 0.1853666454553604
     },
     "edge_out": {
-     "embedding": "PRhvqnstCaMWpMEnSaktHXGneirqJiukpSWRpXYqGg7iqT0kx5pdmQwdF61FqYacT6XZoDGrKSZlndgd9CsNJSihk5+WJYAigyITK8citCpnouSkGKu3K14nM6NkMPqiyibLoPgoQSlHIXAiTSz6pveYTyPWG0ErN6g6qyymDarjIJAVLyghrHaUjBmEq2UY2yGXKO+oxi3NMHclASU+pdkm9h1QqQejMpw4KyepVCgdLGSqJ6b/p60WsJo5o98qdR5wGbSo8ypbKkqZtSEJoMIimZ+qpDUjGaeOI/ukUiIJqr6in5qhqRAsF6ewqFwro6yIoyUqJ6QxKDimAqNMKQkphqChrIGqQqklKa4mp6kzIyipJiUtKW2j9ai0Hkkr0ixslxwgHxHwJ7QreSm1KkE1qp16H4ucCSXXKd0pf55+JQIj9SaCm7Qp0DAfJ1mfcqwHHaaiGCT7mr8gGaX8pPQcIyksMSGjB649pnyVHaL1KEkmbRtIpesOtiQILOgjCalApmYlBSeQpP6mWqCJIEOtNDAkKC0oSpl6JKuizhzQlJWiqyfXonmoc6d4LPSZJiOIpMkl8poWJLQkbyRHHqsquSiCJSElA58dKLstmadQqEOldSALH22pp6qHqiKli6ERpqIsHCgOkywnmiK1MJWkACkdpDoV3wmBq0Gh3aXVDfMoR7Fbp/MjQqZNJjemFyGboqoo36VrLbQh3rGaKJgfOh+/qF0ovadYIv+fMKjDKMIeL6A/KDKhcahKJ1cph51plK6gDaiOJcMlPxbtKcqqyyS3JzYgJjCgKRmgGCA4JU+sMCxItaSpnyD8J1+seSG6JIKp1JpxqkcmSKgKoxSV4aclp2SmAiMvo4+scqItIeWkVC7SoLYe4iWTJSglvB0Nnuyl9yqXH2ShGyYMmksooqKaqdqnbqqToXKis6KIKQMlvKTEkBgoWymTn3oa+qn3KcWYsahkFZ6jhScyH/Oq9y2Opv6lA6zNKCUmCagoJJEnESGonFKfrixSHB2owR+zLbumUKDsKc0lh6dGpyEorabsqFCpHqovKUkiMBrKpQAtUqQ8oZ+rVSlMJUgofqVFKSwtxyT0ppAmoyJDKsimhaPxJcCoCaAKo7qgJ6dhH16k7CVhrvwWOZ7jqT8l86uCJjGsMqIfFwQiwxS8JY0rXCWyKkUseaXnFpGRKytfqd0ijix6JTOYjqbqHZUnziVMq6OchCVZKCKodCnnIcIhoSHlqgKpiqWeJcMokKIdqPycRqO8qSEeASglJ3ol5CIZHZqfyCz1HcWqc6F+o+enAybPLUGoMyrVIPGnyywDJkii2Cr0Htwh3hxnJ/6oD6qenfKkGh3EIymlFqVaHw==",
+     "embedding": "mKUAsXwrSSMEJYAhKKajJlgoa6NBIucomiU0KgEpCSIwKnkgfKWjmWqktJo/qEGcICh1mr+h6KAWKnonXqWMJ6upQCdbnMggoSeCoAKkmyU7JummhabBK4YkWxnVIDmkoxfTHIoojC08nn+gMJpeICifs6XPEsyk9JuRqrCiz6eyKDubgp2MrCAhYJr3q4esTilhLMak8TC9LkkqAaicIqEqGyUZpYagcJvhoE4hQimOK+QkT6UNoqegJyRYI1ceYqUFLb6ppJvDKwWpXZiRJz8o4J0eF0mlKKsUoQ0nqR0jpWolrJ9KreMnzKGnFwUoMqupIAiSPCH5oEwqpyXwIECjBp83qHOnfqmVnz8hFyZ+pWCnjx9qIEuoXafrIAooiirroPKrEqbWJl8or6uqmws2tSkrpRSYkyDQo/0nRSjFIhctECF5H9wlRi1+KMKr1qr2laylKyi5pX6ZPquNLEoUaCyLMzankKg1pZCo/BRBqlMndCj9Ilap1yw2KRMsaBVwDPqeTagspBUS2Z8wpxGqRC9toSwg7qSGGHsdHyVJqLMpNSWNIJCka6kQAYeq9SGlD1Yot5ztIa8jlR71p10nyKGkpRYqR6ErIo8gvajBqKejWqhPJvGju5WCq3Qe+JoSr5QpXqoUm+OcsBjcMEMjeSBUomkj8573qyenkCMnKrkrGKbmorodMaRIlpAl1yPup7OgbCZtK3gkB6gjp1slsKF6oqao/KgJoW2cQ6nsnwcfSikqpm2g86MKnq4iOx4sFV6ofyT9FOWjwBnoJrgYZaRqpGAh+yzyKTAgu6j/GPGXIi8QttOoAiWeo1mooh3/ol2ll6LvqmalOCTUJ5gic6ltp36qfClGJyaj9aXipJqo9igIJQ0csChYqL0hCiMgpqesPCj8nIYgLyXul2sqIqZEJOMkEClfKfClkyB9FdMlkqltHDqs2SyxqrKgwafLLJGnIqiRoKCoEBwzHHCreJ8VKQGTNqd5oNce9SrbJiOg0aWsJCERLiy/IQ2p26D5IBMbC6BHJr6mfiaGpdUmXJE2qduRLKzwJTwi8CBCGnwgx6QvoQGp6SRyJ5cl8yPGqC8spCcmKu0oraMxJrkkpqAPKrkrj6XDnaiZa6AxLHOoa6gVrLknpaHFqFws4aM4psMRZJhXKYcpkSiUqOIpVCUUqRYfLiwqJI6lPygaI1wYTCmZn6WkNB3gH2CbgigTHQQj/ymJJw4WLSfAHeAn0iD9qCei+qdkG9Khnqznoa8cfx8usNmlmKRmKDym1CSuqgelJykemY2mbRZvrXkp6CFyMOcj+yojpN2iPS9GJVgf0CmnnDYmgiQ8IauvIar+oyGjsBhTKGked6RGJw==",
      "lab": [
-      30.93,
-      -1.98,
-      1.55
+      39.32,
+      -1.58,
+      1.23
      ],
-     "luma": 0.2882837951183319
+     "luma": 0.3638550341129303
     },
-    "embedding": "WqWiJFgnYiCZIo0gbpWsJHUoDip9pdcmhRcxHOkojBRaqOYqc6jcpaGlNafhqBQj2RmmG4yoHhxXICgc06i1KaSkhhnKJUAjSih4oNmdeiimJOqqT63OKWon3Bv9LlagdSeUIqSexiuXKO6fJaDjqhKkpiY1p5MmZaq0qwEgMJzjI6CmpI1Fqronj4JCrUsQoycoJe6okC2bKlMqUyFCpPAlLyUVqv+mASAAKQSmLSsaKCqqzqAopiihqiEKJTEphR8mKSqslCkfKUakdaJxnyMojiixobwmTKR0IympvCEmq9IoNxZQqjQos6lbpCgkaqWqoTkqgqQnrA6d3RU0KtafAKS7qnCpdqcbI+ihvyvmnrSnZiC1J30hiaS3IEAppysGrA6niKx8KQwpoCr9mPw1MKMqH20hZqgAHh+OwSgzGHghgSnKJMYnLyxgpG2efawPIxogZywJnM0hAqAxLo2nSSpNMZmpzqkIoqYo1BVUp+SdfS7Kn/qgVio5KQUmoqgsqPojmyL7pYWiMiHhodKu4TAXpD0hEiaVJ7ogKiQFopihTyZlHIeliqfJKrOjeSaBq8AnzqqeJsMdDiSAqMMqL56nof+WVY/Gl+wmFaXvpzUe6qPzFm+kFajZqSglEClJrCEt9KUoo84oIKhoMCuqrCyWpeUh9CRBrfylT6jWIA4nWa6zG+UZ0yLYKHakICZYmQooIaeDKk4os7AAFSggWyDsJY0kpJrLHwoo8KaEI8MmXCVqnSWr9qDLKEAlRSOpABecRaM5oFiWMSYYI8mnf6YmJYMlFTALnZmZXRhAqOGrOy4FtpaeCSyeKIiqbiBPKbelnKUmpmajiqVvoMIiw6VWoUqh/SxRIruquBlIoWSqwinapVehrCgUpVYkIaDnDkynUCv4nIWkqCNUHkUto6gKJwwnRqpgLXynbiC8JloibaqQJJSavCRkIjAgnKrMJ2qn7aSGoKKoJg9/nFuk4it7ohimnKrOJc4plakupw2dgCO5KqwUvS8WppWsqiSNMNqpvZwZIFYpz6ivl24kUZgNoXumAaoRoosfaiELIzgk3iIeqB+rmis/KT6g2ySxIw4sRSgcK4ooNCEbJyyiToM8IpGmhiUVpTSeyaIXJr2kTKmUrQgl3SMcqTGmWKsNJZKr36UlHwglIRt0Jb0qR6HEnwgsGanXkQYfix26poSekS2Nps6kg6QwpYUU8KJKoZAjASqhKR6igSkSKKImeCFoqVGhnKCEGJ8kFKVLpdKhK6ddrKagYZpwJi6ndQ8bKSkhoC/aI1asFCAuqmej3Ca3Ks2m3CmCnTuk4y2WJx8iL51ynI8kKiKMKXynPKgFFBAcIJ86Jmwe+CQyow==",
+    "embedding": "+qQVrTctQh4Um7QeNZprGjshvpS8IBQiVicnKNQin5zFJO8hq59uoeSclphwqJiVrxvIJNymmCJ5m3IpxKJlKXaqJSgzJekkRCRZpfwUah06JACqBqlcLAoieKCEKCWhoyl+JisngCvBHPcgyCgdnouiG6RqJMwYe5VHq14fRZ5NJEaXFSQkq5okeJ77rK6laSvALMKjADEXLkIoMKMzoQorcyQtpcqh6iFWI2kTcirCLCyiBaebnYSlGh2YH6slN6G2LI+oCSfeKAKnjZpnAIQnCZ8qmHimR6ekpREgr52lqW8kxB6ZqhiXh5vJIh0mq6ZIH/AiHBhsqi4kHCFfImeiNJW5qJaiJajGInweGRFjn9qqraAiCaak/aPWIzQpSimZouSpsBQUJ5Qqz6EUIc42YyTLpCIZlBq9mwEmZyScJd8oVyiCJmkjVi07KC2tpKpmIHYlCCg5oBcjIKr4J7Qi5y01NCGkfajioZGmi6KOq2UYpi3Gmn6k3ip4KTgrDaSAnF4caKSTpjGcOKbanAGsSTIhn6OIPoKOHKIiVyKKo7Ul7CZZJGim5KUTJeqluSNfn4QhjKa5JFkhtSKUoykq+JP1pYYpnZ+kn3gpCapAqlyVFRnCI4qlRJShqJ+a8RyVresoSaa0H+AkThnDMZyaVBgDrMMZEJD7rCWqGqA8Jc0olazapTIjbx/BI/6mTSGqpjwi5xtALMccaapspuAhXJq5ngSmXKHAHbAei6x3JIAn6Sb7n2Wp+J1KEiImIZ1bpqqhjSSKIbAcBqECGSWSrpmpn1UkLCzFJISSB6C+KMakiSzYtmWmeyZKqLOgXBgyoqSol6KvqWmczaA2JUIlwKlyqIytdCQjokycXqQPopinFR7opQ+hLCl0oaOdnySqpgOsGCnqnN+V2SDSJqcrz6t8JJ8g3ymXKdcfAyGPpAUiSqiPDxypQCzMoOmaGaiVKqCpsKOjoJEXwiHDHoqrySVfGMKguadfIC8g2B3LJUikwASaJnYi0Szvo/yqmp22LQ+iw5x2GcIfjqSzpvKboyXsFNWlW6p5lzeOAyWkIEElaKZQotWpBiHaJUqkzh6NG8IqQCmiKWAnmBguG2KTjaV9KSUnUpfaokUhxqemJ7AAfaiBrB4jbqChqlIttaa1pg+nnqQwJogpZSa8gRwnMiWqpGugpSURJBqkfygVlA4IeCqIpEOiuZ06JOYbhCiKGqoYvihsJhANRCSEIPUlUSQOqHOdOKbnKAeleqmAozQk56gtqv0PsaUCLLGmwh9Rp/ijPCzCIFKmmx9ErIMiSx1kLRedoyNmopelcS5/JbYkzCcWokskVR2dJpKtDqmpEZKohppPJzwkSpoeIw==",
     "hdr": false,
     "height": 240,
     "lab": [
-     49.04,
-     -1.75,
-     1.33
+     31.69,
+     -1.73,
+     1.38
     ],
-    "luma": 0.4655,
-    "motion": 40.1967,
-    "noise": 8.212,
-    "quality": 0.5262,
-    "ref_score": 0.3803,
+    "luma": 0.3043,
+    "moment": 0.0103,
+    "motion": 63.0033,
+    "noise": 6.85,
+    "quality": 0.4359,
+    "ref_score": null,
     "samples": 9,
-    "sharpness": 1442.0784,
+    "sharpness": 1058.5391,
     "shot_size": "medium",
-    "subject_motion": 2.828,
-    "subject_x": 0.512,
-    "subject_y": 0.453,
+    "subject_motion": 4.516,
+    "subject_x": 0.482,
+    "subject_y": 0.49,
     "version": 2,
-    "warmth": 0.98,
+    "warmth": 1.03,
     "width": 320
    },
    "height": 0,
    "id": "eu-2051906_data_euscreenXL_https___www_openbeelden_nl_media_885",
-   "last_used": "2026-12-03T23:39:29+00:00",
+   "last_used": "2026-12-18T10:43:24+00:00",
    "licence": "Public Domain Mark (Europeana)",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_885?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
-   "query": "beach house",
+   "query": "gramophone",
    "runs": [
-    "47203610104"
+    "47203610104",
+    "50276158986"
    ],
    "seconds": 8.0,
    "source": "europeana",
-   "theme": "dynasty",
+   "theme": "music_machines",
    "title": "Holidays in Holland Holiday in the Netherlands Vakantie in Nederland Weeknummer 37-34 Week number 37-34",
-   "width": 0
+   "width": 0,
+   "keep": true,
+   "release_asset": "eu-2051906_data_euscreenXL_https___www_openbeelden_nl_media_885.mp4",
+   "window": [
+    0.0,
+    8.0
+   ]
   },
   "pl-cahuca_000016": {
    "added": "2026-12-03T23:39:16+00:00",
@@ -24937,71 +24945,78 @@
   },
   "pxb-38388": {
    "added": "2026-12-06T14:03:12+00:00",
-   "checked_at": "2026-12-06T14:03:12+00:00",
+   "checked_at": "2026-12-18T10:43:38+00:00",
    "creator_name": "Matthias_Groeneveld",
    "creator_url": "https://pixabay.com/videos/id-38388/",
-   "director": "night",
+   "director": "visual_sampling",
    "dna": {
-    "blockiness": 1.318,
+    "blockiness": 1.325,
     "camera_direction": -111.9,
-    "camera_motion": 0.002,
-    "contrast": 0.839,
+    "camera_motion": 0.003,
+    "contrast": 0.8391,
     "edge_in": {
-     "embedding": "VZ+TKaYvnaVApOCsEZn6JtCjzCeaoIikISgZq+cdMiH1pksdrqYhLBUlEKi1oJuoUKg0qKKlaiVMKPspQyxELVOqnisAIGqfeqahJ9qg6KgJp1qlYZ0eIEsmJqwpLmQkoh9vIqko7ilanUah/qZlrT6l/JFUqZksQ7OaqVuhmo49oUajB6tEKKIreaVMrNAqDijOKQAbwyz4LDAloqUuJV4UrKUmIZYqyicOo0ugNiUILWIexqlbKGKpVJw4mV8hWaMeJNelWqYKnAEoFyRhma+kTCRXl/avLRvME0MlVKiLI1UR0CGyJqelJBzMp6QhHqQcqNohgh3Bq20pLKScKB2c0xtGI3moUqW8IfMj3SuqHQimMph3KRcgvSM7IwuWJCXIrCeq55eeKI0kJSGJJk81OqJhqs+ba5w7K1IsAZVSJ7Wp4Z3YpzAsYBdRKHIlCqCmqS2q8yGaLI8eH6ViqKuoIihwLA6pVKmdqDym/yYMJUwn7yixqQmiXaE4oDKsYKyDnc8g66CYqBGc6ZoSo6OsWC5uqcwcLioBpHsibZmZINmljSGpqZio2p03KmaRnJhFrJ0h+6G6J5ghUBz1qhoWA6lmKQWey6hsI4EqEx4Qp0ejpCcfGyekS5oPJzujbaE1rrwcGKNsoIWnRxSOpfoj4KhUKk8YQSdMrPCrCSeCo52kzK+5qDkcmqyjJbSetSb5n+ijzCR8IWmjq69MqQkjVyX0maOc/xQbHBqco6KxJu2mvyI5K92oDaHPKeql6x3Sj6AoOagwJO6nFaZDJBwXl5niKFUgF6/QqV0pd6C0KM6a/61XtZomsJ8anhYsUKgMKC+kVx1XqAcfSKfUH4Ekk6EIoqqtpa4BpK0onxgWoX0mmSmjqQ2kxiNVKGMWbaYipguiYim1oCGhxyRMqRanr6wCJewk7CQ1MDcowKAMqqYmxqgaJ1yYUykfIBgkeyr+J0KoX6VuoiMjCCRjIuSrP6Q5oAqclhm+qs0n2S4QqeQlXScuEXwhtyq0m2IZcaVnLQUayaJxHKMda6fWpFmndx8mqlwixqERLcegDp2JJRul3CZvLFcgy6lFIKOghakjKYwrl6nko2Cl4R79ET4VIatxKcqlqKdaouQoqaXvp+KmLidGq4gmuh73KN0oLCZZnzuoEqIkmt4s1CaMGTWorxoXKfQj7i4DreKsP6jVo7mpPyaLJgery5UnK9ealivUpi0jNyZPLJEllR4bLBWiNSj7quOqFqhoIaehzaaQqyuVKatarE2gCR3lH96nFaDTov6XEyt2KG+tbKiFpwoh96llLdenN7BwpFwkAy9jpE4rN6YVlUMnACUkJ1IsnalLp8ukrqoEJpKmmqI8pQ==",
-     "lab": [
-      47.23,
-      1.25,
-      3.9
-     ],
-     "luma": 0.4646003544330597
-    },
-    "edge_out": {
-     "embedding": "8hfAJ1AveaTAoZGsBhfYJjSkrigMn96kJSgNqoOgxR2bpssacafJK0Ula6mWn8GnSKk/qS6mfiWcKBIpqyuBLVCqGiyXFyGM/aYQKFuhwKkzp1mmtp4BIioov6oRLjwljx/zIicp9CoOlN+ge6i1rFem+BACqrgsTrOkqAyhWZwWnACkgqrQKCwsdqVkrJwqKil1Kt6eHi1kLUknuaU/JIMY+aJ7HTgqBicmoMqjVyXjLLwfcakKKJyoc6IjoZ8cn6N/ItelF6hbodEozyNGnaikbyTkGhKwWB0YGL8nsahTIcMWZCSWI8OmySEJqBEgwaVjpnIjwB0HrPgop6R5KL2eCxyrIvmoMKR5JHQlwCsvHRWj0aNmKjQjfST/IfKd/CDorGKru50aKJ0lxiBTKBk1waAkq8AcGJQvK3MsyxylJ12osqE5qKAspxn4Jo0mRZwKqbSqTCQdLVaeyKTzp5yoMCiCK9aoeqc1qVynRCY5JGQnPiivqbWleKMwmYis06yronEfnKQ+pwyQq5dUn76s+y3HqIIRMyoAomYjgqSfIPOlLBwIqhGp56I2KicOp5yXrF4kdKKFJfEhqiEfrFmMMKknKn6gS6n9I1sqKAUXp92hwiZjHTilTgqMJU+kcKOVrpwgJKTgmUaoRJgDp+8fY6jrKSGhOyZkrHuqvSYQpCyl1K5iqDEcqqwTJnGdFyfMnEihtSQUGeqjsq+Gqk8jiCZQjj6b7ZWFm3qIyKDqKBKnASJcKyGp2qARKrikhR5eHrAokahuIwepbqZFJHIVwaDoKEUjqq52qLwpDKEWKNeIKq4gtQsmu6Aso/orLqgBKPOkACL/p4oif6i1JLUmeKKhpD2uI650oTAnhQxwpMkkDyqwqiilQyReKB+au6YYqA6g6ClaoKqhdSScqE+ltazDJQUnxiQFMK8nIKAYqiEnLqi7J/wdWyreHkckRioIKIqouKJnnuQiNyaGIoSsIqPjng+dNSFDqh0o8y7gqbYiASfIFJskyynFnwkk4KT7LcwQBpwXHyMfh6Z0obumaiHfqmAiI6A/LZedtKLDJXKkqCWlLMQh36msIZqkVKh9KeAryahQo96kRSSwmB2Ga6orKXCmB6gQo4wmaacVqOKnfSdlqz0okCD0KB0pcSXCmrqnxqG8kdQsqyUuHCeogyHSKE4kXy7RrOis8aeKoOGq8CW1JgarqRx1K3ygeiy+pxsisSSDLW4mTx3hKymiMye+qiSqLKitJZ6ii6iIq2+YVqtQrHWfW56zH/qmfKFVo3uZiipqKBWuAqqjqA8lZKkuLdqlPbBOoCIjbS+io4Ir36U/nk4noSQfJkYsjaqHqDmgh6ufJiantaS6pA==",
+     "embedding": "kRv0KMMvb6ItpHes+ZwTJ+ShfSiioYOmNClKqkaUBB3ipyIZP6hXK5UlMamHnhqoWKmNqB2mxCVIKPAoHCzCLWiq6CtuHPeVNaeSKCWftqnkpnymqKPzIL4nDqtULoEkbyABJLopASngmPugb6ekrLSlZxhYqd4sRrOzqESg6hqinZqlOaouKcQrHKVhrGkqziiqKskbBi3qLEwmHaYuI4kQlaMQH7QqgyfOogmkoSQBLSggg6meJs6ow6Puns0gvKLZIj2m1qeSoagoUyLvnPSjWyQLDzqw/RxzFgknzqgTIJUXMCRQJfulZCORqA0YsqU0pnAfaB8PrLMpw6SqKOiaeB+zHvKo8qRlJKAmICwbDuGk56LsKYAj2SQFIH2dtSCnrBCrUpxPKDsl6BQaKAY1+KHiqvKSH5+oKmEsNg57J6ioHqPPpssshhQ7Jv4lep4gqd+qfSTTLO2btKTRp+yoFyf0KcSoTqaRqR2nhyYzJbAmZCc4qfOleqQcDdKs0qyEoLke76IXpjedsRkaouOsji2lqU0TrylmpBskw6P2Igum5B1UqQqpPaHIKbyfdqCCrPkj/KNKJmQiCRkQrOuUhKn/KeChJKlBJKYq7hKNqIqihyfhIBKmE5n/JQqiv6SJrqYd26PVkXim6JpJqCwgU6kXKhWhsCVgrFuqZScipXmkAq+cqUId4qxqJh6fNyc1nVCfGCQnGTGkdK9FqpghDyiJlQiRPZp5HvKSiKL7KDqoLiOzK8qo8ZzVKd2kkCC1G9wpLqhPIi+p76U/JTkVdJ00KVkksq4sqTYq4KE6KBGV+60Ota8mnqPUngQsYageKaKkDyFiqNwjiajOI8kl7qTYoRSuX67+o2Eo85WRpKIlSimBqmek7yURKU6Z+6aBp2ChlilcoGSgNSRWqTGmmKwmJRkoyCEXMNInt56sqdMm6aenJi8ctSpFFLwjIioZJ2mob6QYoRUilCaDIrCsmKTYnpShziHsqTYosS5vqWQhPCawGPgktCo0oCgiT6S3LdyVx5+HH8YfradJo7CmnSCOqmci/Z2OLdKf76HHJlOjFCcDLfYk0alUIc+j1ajDKfQrv6iApNOjYSPTFxKHJqptKQOnTKjGoTQoL6d+qCaobijAqqUoPh7fKCkoZyQfnHemDKQymMUsVSZOFfinHCO5KCwkfS4AraOsFqjTm9iqjSQRKMqqGgmiK2eOWCwfqEYiNidpLe4kOpoQLNyhACg1q1CqQKjoJnyj6afXq32bPqsmrGWhIJusHIynhKJYpHmbfyoNKEquHap2qEgjnqlULTamM7DnoZQhSS8dpaArFqZYnmonRyQWJ1QsMaq7qNSi3apiJj2oS6XSpA==",
      "lab": [
       47.31,
       1.23,
       3.89
      ],
-     "luma": 0.4653022289276123
+     "luma": 0.4653240442276001
     },
-    "embedding": "aBsHK5svHKMEpKusX5MvJw2htScXoJemEClnqZ6dPI6epyMYJ6jrKyEm+KgknjGoxagTqVWlRyYGJyQpMixULZSq4StBGaGXsaaFJ4yZMqnpprqmSaUaIMQnM6tKLtQkmB/rIegpZiiWnFqbZKc0rGyjTBjtqXAsR7M1qMOhEprtm9Sk96p9KREs4KQ9rMYq/ChvKnkZ0Sz0LGwm+6XzIVSbLaQgHVUqGyjooXej/ySpLJoYYqmRKF+oEKLxnEMjS6TeIVKmt6bKntwpbyNrg/ijriNjFhOwuh2XGPAmrKkoIIgQDiTjJcCnniBIqKgeuaNXp3YhJCGxqzIpZKS7KOOVlSEZIWmoL6RwIE0l2iuUGximYqKaKbMjZSG2IWGfoiFGrBSqEaJuKEgl4R48KEQ15KPzqs8Z26CxKi4sQhwRJzWptqMAqKwspxX6Jmcl2ZyIqfuqQiSvLPyYfaQapzqo+SVZKi2pWqeWqXGm0CauJcQmJSiNqWCjdaFTGJKs3qykn3aTCqMqp7ebkhYIozKsAS5dqTYYSSkJogIlRKKVImOmph55qPuonaNcKnSZp5xVrFskdqMrJu4jrRmiq1MchKn2KXKh+qgkJHYqdRblpkmhTyf1HkKmExV0J4eltaEprkockqHLn6OnD5hip2Igx6j4KWOeDSg9rDmqJygQox6kVa/WqTkd7KyqJOCfZCcfnUGioCWLGyekfK/Pqc0ixSWdloSOG55uDqidgqRuKHKoKCF6K1ipfJ8/Ke2kqCKVGJ8p2qiDIX+ojKaWJSMcwZtGKXshMq+ZqPMpvKQ4KMieS65MtewnMqBnnwssEah8KMqjcyBdqLgj96cNJB4lnqW3oVKugK6CpLAn4BtupH0j5ikFqnah1ibzKPWQg6cHpzGiWylwoligEySnqB6nnaw0JSYnWiAtMHImOqAaqhEmi6fQJv0anCp6G3QiPyqHJsGoMKRMoXcjiSfWI3iryJ77lbKiYSIzqvcniS6RqTchJCYaGtIjMSuLoJsaBqTTLWKTAKByHHUhtaf4oQamkRqjqrYdSp5ULayg+ZsvJxWlcCYULW4lt6kUIrmg0ai9Kcwrn6jqpCmk0RxkGrMQA6t9KXymkacPpEInBKUDqICosChTq5Ao5CDqKJUnjSRZnhKmT6N3nLEsgCYnkzWoeCJ0KE8kSS7mrM6szKfjnIKq5CSOJqCqHI0DLPwUMiyBp54k9CbwLOokqBv9KsegKiiHqjGqWai2JUqkSaj+qzyScKuGq0egd5PzIJSnPqSEpfCc+CouKCGupam8p9MhlKlrLFKlKrAqolwjJi8kpfAr0aW8jMgnhSQhKDosU6rAqAakkqp3JQ2oxqQ1pQ==",
+    "edge_out": {
+     "embedding": "QR/4KqcvZ53AomWsIaGIJx2f+yc9njmnWymWp0+g9aMqqJIbAqlgK5slPKkdma+mdamdqaalHSeBJlAoEyymLBWqeyy1nDcXWKcDKP4biai1pumnQ6eaGjQo/6p8LpMmwB1OHqEqcCZ1HGSY7KhxqmOaTh/tqTssXbPEpaekvZweIJyl1qliKhUsb6BArIcq0CkCK/uYES0fLbomAKWzEqSchqE0mugqKSlAokSh1CJeLLCgdKlLKHqncqVPnoskzKQSHtClo6ePnlYr6yKRDMCiNiPnFiCwTx7kBtkoDKqOGX+PQiTMJQKooCGvqOGYgqOnpjEhFiKVqwYpXqM/KMkhayJJH1ioLaKtGfQmqSvrFNamQKTYKQEjSyCxIq6izRQErHqqdaU4KMEkgR9HKRo1HKQLq30VgKHxKi4shCRtJlyp0KTvpjAtUBh/Jh4mXZZlqkWr2iWOLG+enqMnpn+m/CQQKE6pmKadql2nqSc1JCEnxiaNqWCiWKG1IISso6xdn9OiTqPFpcOd8JsrpMWqVy2eqKqXzSj6oDsnXKUPJnKobiH0p5qoCaXsKsehoKE0rIkltaSfJW8k8pkTrFMezKnVKoWii6g9Jaoqrp1ap62egicmHWmnBxzSKHSnwaNnrvQU+p83n2aoh5qsqP4gTKlMKtuiKShArOmoPycIpcqcCq+gquMVNa2cImGfNyhKnRqjKia6laCleK/uqfIiAifjmTIYZ6HPkjqcYaQGKQaoJRVgK5Wp2p6VKDGjlSNnH/0pK6kqIsCo4qQsJuQbRKAgKgEfta6ppxkqD6chKP+eGK4itRMoWp6xoQ8sOKl8KHSjCCKdqJEm+qbbJpIlhKeHobCuUq6wo50mTyHcphogvSkBqrGg8CgGKRIaIKh/p/OhzilInfqiJiMNp06lgaxaJP4mFRZSMJ4ii5pRqi4jcaZwJuAdZSxrlC8hrSmtJjaonZ55pEYiHSmHJA6sExOUHq6iwSU/qn0mDy5+qfsVWyUOGxsjNCsXoqEc6qP6LcmfbJ2lHcwkGalsoCOluBevqsyfTxyOLXWfoIMYKJOlZCWtLbwmq6nGIQOiwqiFKv4r/Kc8o4SjJR04IGoIP6p6KSalkqfrpdMkraSrpz2pfCmbq9UpGyWGKUIl/iFmooWky6UumkcsASZtnMCmpyU6J3QkjC2qrJOsxac5hHeqWCbgJUWqrB/mKzcVQyxRqC4mpih/Ld4lABuIKmqgFCmoqbupXacwKECkvKg7rIuY2atZqkyfiqBSHiOlOKeWpvqdvyokJq6uYKpup+0iLqkqLCiiD7Cbnh8jQC/epj4siaQPFbMoEySsKKYsiqokqb6kTaqrJG2oVKVcpA==",
+     "lab": [
+      47.17,
+      1.17,
+      3.92
+     ],
+     "luma": 0.4639531970024109
+    },
+    "embedding": "aBsHK5svHKMEpKusX5MvJw2htScXoJemEClnqZ6dPI6epyMYJ6jrKyEm+KgknjGoxagTqVWlRyYGJyQpMixULZSq4StBGaGXsaaFJ4yZMqnpprqmSaUaIMQnM6tKLtQkmB/rIegpZiiWnFqbZKc0rGyjTBjtqXAsR7M1qMOhEprtm9Sk96p9KREs4KQ9rMYq/ChvKnkZ0Sz0LGwm+6XzIVSbLaQgHVUqGyjooXej/ySpLJkYYqmRKF+oEKLxnEMjS6TeIVKmt6bKntwpbyNpg/ijriNjFhOwuh2XGPAmrKkoIIkQDiTjJcCnniBIqKgeuaNXp3YhJCGxqzIpZKS7KOOVlSEZIWmoL6RwIE0l2iuUGximYqKaKbMjZSG2IWGfoiFGrBSqEaJuKEgl4R48KEQ15KPzqs8Z26CxKi4sQhwRJzWptqMAqKwsqBX6Jmcl2JyIqfuqQiSvLPyYfaQapzqo+SVZKi2pWqeWqXGm0CauJcQmJSiNqWCjdaFTGJKs3qykn3aTCqMqp7ebkhYIozKsAS5dqTYYSSkJogIlRKKVImOmph55qPuonaNcKnSZp5xVrFskdqMrJu4jrRmiq1MchKn2KXKh+qgkJHYqdRblpkmhTyf1HkKmExV0J4eltaEprkockqHLn6OnD5hip2Igx6j4KWOeDSg9rDmqJygQox6kVa/WqTkd7KyqJOCfZCcfnUGioCWLGyekfK/Pqc0ixSWdloOOG55uDqidg6RuKHKoKCF6K1ipfJ8/Ke2kqCKVGJ8p2qiDIX+ojKaWJSMcwZtGKXshMq+ZqPMpvKQ4KMieS65MtewnMqBnnwssEah8KMqjcyBdqLgj96cNJB4lnqW3oVKugK6CpLAn4RtupH0j5ikFqnah1ibzKPSQg6cHpzGiWylwoligEySnqB6nnaw0JSYnWiAtMHImOqAaqhEmi6fQJv0anCp6G3QiPyqHJsGoMKRMoXcjiSfWI3iryJ77lbKiYSIzqvcniS6RqTchJCYaGtIjMSuLoJsaBqTTLWKTAKByHHUhtaf4oQamkRqjqrYdSp5ULayg+ZsvJxWlcCYULW4lt6kUIrmg0ai9Kcwrn6jqpCmk0RxkGrMQA6t9KXymkacPpEInBKUDqICosChTq5Ao5CDqKJUnjSRZnhKmT6N3nLEsgCYnkzWoeCJ0KE8kSS7mrM6szKfjnIKq5CSOJqCqHI0DLPwUMiyBp54k9CbwLOokqBv9KsegKiiHqjGqWai2JUmkSaj+qzyScKuGq0egeJPzIJSnPqSEpfCc+CouKCGupam8p9MhlKlrLFKlKrAqolwjJi8kpfAr0aW8jMgnhSQhKDosU6rAqAakkqp3JQ2oxqQ1pQ==",
     "hdr": false,
     "height": 1440,
     "lab": [
-     47.25,
-     1.21,
-     3.91
+     47.24,
+     1.22,
+     3.9
     ],
     "luma": 0.4647,
-    "motion": 1.2804,
-    "noise": 5.004,
-    "quality": 0.6212,
-    "ref_score": 0.4071,
+    "moment": -0.0527,
+    "motion": 1.3671,
+    "noise": 4.985,
+    "quality": 0.4595,
+    "ref_score": null,
     "samples": 18,
-    "sharpness": 442.7284,
+    "sharpness": 440.9933,
     "shot_size": "medium",
-    "subject_motion": 0.156,
-    "subject_x": 0.533,
+    "subject_motion": 0.163,
+    "subject_x": 0.534,
     "subject_y": 0.473,
     "version": 2,
-    "warmth": 3.67,
+    "warmth": 3.66,
     "width": 2560
    },
    "height": 1440,
    "id": "pxb-38388",
-   "last_used": "2026-12-06T14:03:12+00:00",
+   "last_used": "2026-12-18T10:43:38+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-38388/",
-   "query": "cassette spinning",
+   "query": "turntable",
    "runs": [
-    "47658086973"
+    "47658086973",
+    "50276158986"
    ],
    "seconds": 8.0,
    "source": "pixabay",
-   "theme": "drive",
-   "title": "record, record player, vinyl, turntable, retro, spinning, disco, playing, equipment, black",
-   "width": 2560
+   "theme": "music_machines",
+   "title": "record, record player, vinyl, turntable, retro, spinning, disco, playing, equipment, black, music, needle, close-up, grooves, audio, nostalgia, sound, stylus, vintage, analog",
+   "width": 2560,
+   "source_url": "https://cdn.pixabay.com/video/2020/05/07/38388-418005845_medium.mp4",
+   "window": [
+    4.18,
+    8.0
+   ]
   },
   "pxb-9005": {
    "added": "2026-12-06T14:03:23+00:00",
@@ -38442,8 +38457,8 @@
   },
   "j9ZtGgPrC6": {
    "added": "2026-12-08T07:42:00+00:00",
-   "checked_at": "2026-12-15T00:52:16+00:00",
-   "director": "woodkid",
+   "checked_at": "2026-12-18T10:43:53+00:00",
+   "director": "visual_sampling",
    "dna": {
     "blockiness": 1.105,
     "camera_direction": 112.4,
@@ -38493,7 +38508,7 @@
    },
    "height": 0,
    "id": "j9ZtGgPrC6",
-   "last_used": "2026-12-15T00:52:16+00:00",
+   "last_used": "2026-12-18T10:43:53+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/united-states-flag-in-the-sky",
@@ -38503,11 +38518,12 @@
     "49255458811",
     "49363467876",
     "49393367252",
-    "49429998920"
+    "49429998920",
+    "50276158986"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "equestrian",
+   "theme": "music_machines",
    "title": "United States flag in the sky ",
    "width": 0,
    "source_url": "https://cdn.coverr.co/videos/coverr-united-states-flag-in-the-sky-1325/1080p.mp4?download=true",
@@ -38537,6 +38553,27 @@
       "equestrian": false
      },
      "version": "2.0.0"
+    },
+    "visual_sampling": {
+     "at": "2026-12-18T10:45:49+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.227,
+      "composition": 0.5,
+      "light_color": 0.277,
+      "motion": 0.717,
+      "narrative": 0.0,
+      "originality": 0.143,
+      "technical": 0.56
+     },
+     "rejected": {
+      "music_machines": "not music_machines (neither title nor search names dj, studio, vintage_media)"
+     },
+     "score": 0.4101,
+     "themes": {
+      "music_machines": false
+     },
+     "version": "3.0.0"
     }
    },
    "usage": [
@@ -38553,6 +38590,20 @@
      "slot": null,
      "theme": "equestrian",
      "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-18T10:45:49+00:00",
+     "director": "visual_sampling",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "50276158986",
+     "seconds": 1.29,
+     "slot": "2026-12-18-2",
+     "theme": "music_machines",
+     "version": "3.0.0"
     }
    ]
   },
@@ -50792,6 +50843,24 @@
       "studio": true
      },
      "version": "2.0.0"
+    },
+    "visual_sampling": {
+     "at": "2026-12-18T10:33:58+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.45,
+      "composition": 0.0,
+      "light_color": 0.877,
+      "motion": 0.069,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.748
+     },
+     "score": 0.3772,
+     "themes": {
+      "music_machines": true
+     },
+     "version": "3.0.0"
     }
    },
    "usage": [
@@ -53768,7 +53837,7 @@
    },
    "height": 0,
    "id": "pt-b16caaa1-db30-45de-9aaa-4a6e4d367184",
-   "last_used": "2026-12-12T19:40:14+00:00",
+   "last_used": "2026-12-18T10:34:13+00:00",
    "licence": "Public domain dedication (CC0, PeerTube)",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page_url": "https://peertube.dngr.us/videos/watch/b16caaa1-db30-45de-9aaa-4a6e4d367184",
@@ -53780,7 +53849,27 @@
    "source": "peertube",
    "theme": "street",
    "title": "“ CONCRETE FINISHING ” 1970s CEMENT INDUSTRY TRADE SKILLS EDUCATIONAL FILM    XD97815",
-   "width": 0
+   "width": 0,
+   "director_fit": {
+    "visual_sampling": {
+     "at": "2026-12-18T10:33:58+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.85,
+      "composition": 0.478,
+      "light_color": 0.346,
+      "motion": 0.159,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.498
+     },
+     "score": 0.4372,
+     "themes": {
+      "music_machines": true
+     },
+     "version": "3.0.0"
+    }
+   }
   },
   "pxb-110751": {
    "added": "2026-12-10T11:45:33+00:00",
@@ -58547,7 +58636,7 @@
    },
    "height": 720,
    "id": "pxb-107140",
-   "last_used": "2026-12-17T11:08:23+00:00",
+   "last_used": "2026-12-18T10:34:14+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-107140/",
@@ -58586,7 +58675,7 @@
      "version": "2.0.0"
     },
     "visual_sampling": {
-     "at": "2026-12-17T11:08:07+00:00",
+     "at": "2026-12-18T10:33:58+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.489,
@@ -58599,7 +58688,8 @@
      },
      "score": 0.5571,
      "themes": {
-      "cosmic_lab": true
+      "cosmic_lab": true,
+      "music_machines": true
      },
      "version": "3.0.0"
     }
@@ -58619,6 +58709,21 @@
      "slot": null,
      "theme": "studio",
      "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-18T10:45:49+00:00",
+     "director": "visual_sampling",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      4
+     ],
+     "run": "50276158986",
+     "seconds": 2.62,
+     "slot": "2026-12-18-2",
+     "theme": "music_machines",
+     "version": "3.0.0"
     }
    ]
   },
@@ -64080,6 +64185,24 @@
       "elegance": true
      },
      "version": "2.0.0"
+    },
+    "visual_sampling": {
+     "at": "2026-12-18T10:33:58+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.427,
+      "composition": 0.396,
+      "light_color": 0.441,
+      "motion": 0.0,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.438
+     },
+     "score": 0.3635,
+     "themes": {
+      "music_machines": true
+     },
+     "version": "3.0.0"
     }
    }
   },
@@ -67014,7 +67137,7 @@
    },
    "height": 1440,
    "id": "pxb-9595",
-   "last_used": "2026-12-12T06:16:55+00:00",
+   "last_used": "2026-12-18T10:34:12+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-9595/",
@@ -67031,7 +67154,27 @@
    "window": [
     8.07,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "visual_sampling": {
+     "at": "2026-12-18T10:33:58+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.375,
+      "composition": 0.614,
+      "light_color": 0.618,
+      "motion": 0.189,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.467
+     },
+     "score": 0.4725,
+     "themes": {
+      "music_machines": true
+     },
+     "version": "3.0.0"
+    }
+   }
   },
   "wm-0350eb18cdb5": {
    "added": "2026-12-12T06:17:36+00:00",
@@ -68710,7 +68853,7 @@
    "height": 1080,
    "id": "wm-470a9bde7f7a",
    "keep": true,
-   "last_used": "2026-12-12T11:19:31+00:00",
+   "last_used": "2026-12-18T10:34:06+00:00",
    "licence": "CC BY 3.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Free-to-use-compact-cassette-playing-in-revox-b-710-5-min-video-background-no-sound_1080p.webm",
@@ -68726,7 +68869,27 @@
    "window": [
     0.0,
     6.96
-   ]
+   ],
+   "director_fit": {
+    "visual_sampling": {
+     "at": "2026-12-18T10:33:58+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.582,
+      "composition": 0.935,
+      "light_color": 0.372,
+      "motion": 0.0,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.493
+     },
+     "score": 0.4776,
+     "themes": {
+      "music_machines": true
+     },
+     "version": "3.0.0"
+    }
+   }
   },
   "wm-504daacf3d27": {
    "added": "2026-12-12T11:20:08+00:00",
@@ -68858,7 +69021,7 @@
    "height": 1080,
    "id": "wm-97cea2ccadf4",
    "keep": true,
-   "last_used": "2026-12-12T20:54:31+00:00",
+   "last_used": "2026-12-18T10:34:08+00:00",
    "licence": "CC BY 3.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Video-background-free-to-use-compact-cassette-playing-5-min-no-sound_1080p.webm",
@@ -68874,7 +69037,27 @@
    "window": [
     0.0,
     7.0
-   ]
+   ],
+   "director_fit": {
+    "visual_sampling": {
+     "at": "2026-12-18T10:33:58+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.414,
+      "composition": 0.751,
+      "light_color": 0.288,
+      "motion": 0.0,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.453
+     },
+     "score": 0.42,
+     "themes": {
+      "music_machines": true
+     },
+     "version": "3.0.0"
+    }
+   }
   },
   "pt-185611a7-f2b5-4230-925e-8fd12a0e44ec": {
    "added": "2026-12-12T11:54:14+00:00",
@@ -69658,6 +69841,24 @@
       "new_york": true
      },
      "version": "2.0.0"
+    },
+    "visual_sampling": {
+     "at": "2026-12-18T10:33:58+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.855,
+      "composition": 0.381,
+      "light_color": 0.56,
+      "motion": 0.746,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.303
+     },
+     "score": 0.5668,
+     "themes": {
+      "music_machines": true
+     },
+     "version": "3.0.0"
     }
    }
   },
@@ -71914,7 +72115,7 @@
    },
    "height": 1440,
    "id": "pxb-122750",
-   "last_used": "2026-12-14T18:48:17+00:00",
+   "last_used": "2026-12-18T10:34:05+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-122750/",
@@ -71951,8 +72152,42 @@
       "studio": true
      },
      "version": "2.0.0"
+    },
+    "visual_sampling": {
+     "at": "2026-12-18T10:33:58+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.204,
+      "composition": 0.387,
+      "light_color": 0.454,
+      "motion": 0.699,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.454
+     },
+     "score": 0.528,
+     "themes": {
+      "music_machines": true
+     },
+     "version": "3.0.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-18T10:45:49+00:00",
+     "director": "visual_sampling",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1
+     ],
+     "run": "50276158986",
+     "seconds": 1.29,
+     "slot": "2026-12-18-2",
+     "theme": "music_machines",
+     "version": "3.0.0"
+    }
+   ]
   },
   "pxb-216020": {
    "added": "2026-12-13T02:14:53+00:00",
@@ -73317,10 +73552,10 @@
   },
   "pxb-8437": {
    "added": "2026-12-13T07:03:15+00:00",
-   "checked_at": "2026-12-13T07:03:15+00:00",
+   "checked_at": "2026-12-18T10:43:49+00:00",
    "creator_name": "Matthias_Groeneveld",
    "creator_url": "https://pixabay.com/videos/id-8437/",
-   "director": "lana",
+   "director": "visual_sampling",
    "dna": {
     "blockiness": 0.763,
     "camera_direction": -0.2,
@@ -73356,8 +73591,8 @@
     "moment": -0.0289,
     "motion": 2.567,
     "noise": 3.602,
-    "quality": 0.53,
-    "ref_score": 0.5387,
+    "quality": 0.4555,
+    "ref_score": null,
     "samples": 17,
     "sharpness": 229.5581,
     "shot_size": "medium",
@@ -73370,18 +73605,19 @@
    },
    "height": 720,
    "id": "pxb-8437",
-   "last_used": "2026-12-13T07:03:15+00:00",
+   "last_used": "2026-12-18T10:43:49+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-8437/",
    "query": "turntable",
    "runs": [
-    "49067856110"
+    "49067856110",
+    "50276158986"
    ],
    "seconds": 8.0,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2017/03/19/8437-209165711_medium.mp4",
-   "theme": "hollywood",
+   "theme": "music_machines",
    "title": "turntable, vinyl record, record player, stylus, tonearm, playback, rotation, record groove, music, sound, analog, close-up, macro, retro, vintage, black, warm light, low light, cartridge, home audio, ",
    "width": 1280,
    "window": [
@@ -97214,7 +97450,27 @@
    "window": [
     1.0,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "visual_sampling": {
+     "at": "2026-12-18T10:33:59+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.769,
+      "composition": 0.357,
+      "light_color": 0.311,
+      "motion": 0.141,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.39
+     },
+     "score": 0.3903,
+     "themes": {
+      "music_machines": true
+     },
+     "version": "3.0.0"
+    }
+   }
   },
   "pxb-136854": {
    "added": "2026-12-17T03:33:17+00:00",
@@ -102796,6 +103052,154 @@
    "width": 1280,
    "window": [
     12.73,
+    8.0
+   ]
+  },
+  "pxb-38391": {
+   "added": "2026-12-18T10:43:25+00:00",
+   "checked_at": "2026-12-18T10:43:25+00:00",
+   "creator_name": "Matthias_Groeneveld",
+   "creator_url": "https://pixabay.com/videos/id-38391/",
+   "director": "visual_sampling",
+   "dna": {
+    "blockiness": 0.673,
+    "camera_direction": -17.3,
+    "camera_motion": 0.003,
+    "contrast": 0.7148,
+    "edge_in": {
+     "embedding": "OCLgIq8uChJkn7StcKIMmfokiCVuo2coVSsxJ5UcaCh7JeiloqWSJJSot6C7pXSsUaX1p7yrZyNQK04laJdMKEimWypRIU0c16LJJVohsiT6HtembaCiJJgkr6BGKKkmGygRKgyhay2ynY0hEyrFqZGkxKHzpFym+a14FjKisRmBkUyj8qWsLGcnDxUPrBAs5SuVJ5mjUTDuIqgjHKkvoEYoTZxjqvIoXSeUGMwln6FiL5OrHKJnqKugJaXeJKymdB4KKaORzSb+KTok1KecJKem3JZ/Jr+rj51pJGoodageqE6ZkqYEqiqj+SWCnvstjqnfJCsfkyNNrHcr/Z1WJ1SnBSRVqrWg5apXnRspvKaZKAmc+qEVIeKfVCO+pkQmlaN8rMKqiqJ5K6OlkCh1JuE1F6eQIp0kW6S9KNsq2R7AGoMfKRcxmfkfjzC4IpisCqVkJR0S8KXxKvkcUaKurYOkzijLM32ov6UPlSmm2ya4p98k6y25ovmooSbqHqEik6cQoPcmP6AHJGqoqqWFIQytRzG2KYEn/iSyHzmjXyC3HIool6a3rGCk2h8KKv+gRypTq0Si7Jp2HgcloRpHrlUjCaR9Iguh86ggJ6MoE6w0qXefkKcWIOAaOxgRH4ooWSURrw6UE6XzHEMNB6cJo/qgK6UtrNqe6SAPrAIreaAaqacjhqodKVUln6RmJgKhPZ08JYIonCJmKtuonK6rouQiLCoKpBGXfiFfqAWgMKkoIfgeiaDIKmwgZaWLKwyhZx+jKH2nZqP4KBSrLiUUJ7On26gNEtIpmKrGIXKlvZ/5rcWj6x/qtVwiLym2m94cPZcPGMuh3KQSnO2oYCIsLK4iRqWhqESu+iLopf8CtCZEqQmoUSgKpoqkCiibJo6Zfp2uHfanOZbUJpYlySE5pBYpmqxIJ6sslaOQJmyfPqMbpTomAqv8kJuYoSlMIrQopidqKUukXal3EiMfgiJoJGepQyVeJDcoQScOJrMll6dILLUmRZwun0EbSiyHo+4V+Z8bMD6iIBATJvelMKPZpEYgWShRoIUnSK2IJ4kkMSXTHcwouyRdJtWChKK6IwQeW5zSoQkpliF2qCcnriS2KWueOR2wK7ajuR30KIqp/qjZH42jAJhbrlMm1KMPq5onwyEGqUelnKpvlN4o6ij/nkYfGqf6IWOmYCWXqQOsSJQ9rYWsIixiJXynDKftDGCt/SkdnNYglif2ofgar5+yKjqgNSFyqkCmPKj3KZ8pVqcgmYwZ1aRKKm0n2SCcJ+uoOyUQKPQc8RtQKhmntqfsqSMkYqarqripVaxFJXyojyxUomsocyijHfAncx+BnRCsZaavKI0gWCW+JWuMOKS1HQ==",
+     "lab": [
+      39.68,
+      0.55,
+      14.45
+     ],
+     "luma": 0.380884051322937
+    },
+    "edge_out": {
+     "embedding": "tCXWI9wuJIsYn7WthqL8nO4kyyVuofcoBSwNJgkeCigFIvmkbqX2JOOnUKCNpamshKRJqAmsRiRGK64kAZ0mKBym4yryIREfOaQNJSohPiSSHRWnE5uKJKYk96EMKCMm2icoKkqf1C3OoYch3ilJqRmikKGJpKekC68pFy2kwhpTH5qj9KRVLcYmfRAKrFQseCuYJ7SiLjDtJR8jtKghodInkJ5+qpIoSycyiDMm96FYL3+rE6TJqGmgCaX8JEynix40KUaX1CcxKvUjKaeuJPWl7ZmfJlWslZ+MIygpL6gcqLGdlqYkqqSfdyYjn00ukKkpJCkY4iNvrGYrMp4OJ76mrSRWqmCgc6s9nHcp16aBKFCfkaK1Hm2gyCDJpoIlx6FTrIOqG6RAKx2mlCg0Js01oaexIQQkz6R5KeoqxR3fiGUgOhyCnIkgnjCeJDGsC6RbJWKS/qVHK6IhoaLercaieSiZM8unfaZqn5qm7Casp6ol6S1Yon+oLCZ1GlkhT6ZgoAcnCaBvJG+oGqVOIk6sGTEbKcwmGSVtHmqhdx2IH7MnS6bCrIakPyBlKsuhnSnAqhCjvR3mCpEl1xr9rRwiAaSdJdafz6hTJpYoqatyqW2dUqfJIpkNmZceH9UopCWgruOd2KXeF0GL9KY7pP+eNqbWrC6hHRoKrBYrCaIUqG4iy6p4KXYlmqRLJgOiHZwAJS0oWiNYKVypL6+UoywjdCpQpPqUXiP9poueY6j4IGQeTKHmKuMfJqWLK0ygViBhKE2nRaXJKCKr0CX5Ji2oG6ktG7kp46s8IPylGaGKrgKkGZ7WtfcjASmWmescvBS1GYejOKR2l3OpkiCfLPUiaqYeqBOueiN7peGgOCfYqeKnTShPpmykvCcQJb4XvKDWIFyoRBTtJQ8lBSI2olMpqawiJoIszaQ5J6ShaqEQpbwmOatdmD4agSmfIC0o+SW7KeClhanSkCch+CNfI0KpEiXDJDEoYyeKJsQmP6VALJ8mihc4oJsZZCyio/8frKIUMGmkuJI2JbKm9aNTpEIeRChunB8nXK1NKEMkHSUUHqookCQ4JomeIKJdIqkbMp0oor0pByLip6knWCMsKiih1BmKK6Ki+hwzKcyqUqjXGEaka5eWrjom1qELq/gmQCL0qOuk5aoUgdgofSk3mgQXBae1I4emNSTSqRysephwrTOsfSy3JAuo/6Wml3GtRSrokbcg5CZ0oNIe5J+6KrKdwSMNqvWnQKgFKmMpl6VplPIc0aRBKu8nOiD6J6eocyMzJm8g/JOcKo+nLqgWqvkks6VjqmmpeKwEJkGpjiy3nu0nJSgdHMQnHiKFoMSrfafpKA0jJSWdJcAW36Q9Gg==",
+     "lab": [
+      39.69,
+      0.63,
+      14.37
+     ],
+     "luma": 0.3809642791748047
+    },
+    "embedding": "yiMAKG4uKCChn6iteKOKnL0kISX+oJUofyuOJq8iVCjUJOylTqUJJRKocZz8pE+sEqVVqLCr3SGDKiAmhpP3KNSlsirQIFsZ26NFJtMgtySfGSin06FUJFokWaN+KIonyCaVKdeZDS3AnmgfeilYqR+lCKGepRqmpK6Ild6hsh6FEkijZKSyLFsmuJv6qwksaCuuJ3OhUDAtIyUkDqkzoCQo1Jj/qXsoIiaQGRImB6LDL1erBKQTqNOiy6RWJaOmvCBEKWyWXyWqKdckV6c6JN2lDZ26JRasOqJ2IhApI6g3qCGWR6R0q76hTyfWnpgtvKlZIxEc9CI4rD0rhhTDJ9imbiQIqt+dq6oWlYspBKewKC2cMaIbIa6fGyTnpUgll6SkrLCqcqTvKrymbSi5Jfc16qdzIVEkOaQ4KW8qthwXmckgSRp5mlAghDBqI/as0qGDJdaZGaPOKkQg86GYrVChayjkMyaopqXInqumcCblp2wkFS42ol6oySZCGA0jd6Y4nNwnr58XJLuoYaVLITmsSDFFKWonBSSDHqGh2h5EGzEmaaVxrJOkrB/KKTKipCmMq22kthM+GQwljhY8rmkhvaQ3JDCgdagpJn0o8quKqX+ZsqaJIKuXtRCQHQIpZiUrr0+WXqV8HR8dnKXUnAygiaWtrM2f9xb5q1Yr657Rp4YizKqVKAAk4qTAJdihiZ/1I0UoVyTqKY6p964YpJQj0ymDoxKgaiEnp3SgdqmDHt8gK6ApKhse16SpK6mhJiAEKPylraRIKUWrhyXBJzuowqgiF+spH6yIILuk5qHhrRyk4R0BtnMj6yiPl7WZxhxfFlKhqaS4FWypciAZLN0ixKUGqCGu1SAipoad5iUQqdynmSgwplalmSjJJQEYFZ3wHoqndI0DJhImgiHFog8pu6yPJqAs2KJRJ2OhsaKapvcmrKrbnEWCOCrLIdsoICc5KSClNKlsBgkfhiSwJNKoMiaSJGMoiSYAJvIlQaX4K/Il1JilndoahSwPohAS5KD0L3CkuY3HJaann6Gso5kemyjwkrMnBq3hJ4ojnCRdH24oMyWtJpabp6ASIgUSOp6io0cpXSJ/qMEnFSJDKUOa5hr/K36khBtUKXqqXqgDIaGkGJ3BrogmW6FaqhcoEiNbqWCkqKo3ltgoSylSniQeQ6cJJNWl9SaZqSKsaholrUmseyz+Jcqn/Kb1DwutzymXmGogbCdwoEwfGKGUKrih3iNnqimnRKh/KdQoIKYanIwdkqRdKgIoVyJRJ0moECRHJ5MbyQyVKVeoV6fvqakkk6VpqwipaazcJR2pkysto7QnzCiiG1IozyFDn5KrOqekJy4hoSUAJi0QS6SuFw==",
+    "hdr": false,
+    "height": 1440,
+    "lab": [
+     39.66,
+     0.58,
+     14.39
+    ],
+    "luma": 0.3808,
+    "moment": 0.0391,
+    "motion": 1.3238,
+    "noise": 8.539,
+    "quality": 0.5366,
+    "ref_score": null,
+    "samples": 22,
+    "sharpness": 1376.6794,
+    "shot_size": "medium",
+    "subject_motion": 0.186,
+    "subject_x": 0.463,
+    "subject_y": 0.37,
+    "version": 2,
+    "warmth": 14.27,
+    "width": 2560
+   },
+   "height": 1440,
+   "id": "pxb-38391",
+   "last_used": "2026-12-18T10:43:25+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-38391/",
+   "query": "vinyl record",
+   "runs": [
+    "50276158986"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2020/05/07/38391-418005852_medium.mp4",
+   "theme": "music_machines",
+   "title": "turntable, vinyl record, record player, spinning, music, retro, vintage, nostalgia, rock and roll, singer, portrait, photograph, wall collage, memorabilia, music player, audio, needle, record platter,",
+   "width": 2560,
+   "window": [
+    9.17,
+    8.0
+   ]
+  },
+  "pxb-70593": {
+   "added": "2026-12-18T10:42:57+00:00",
+   "checked_at": "2026-12-18T10:42:57+00:00",
+   "creator_name": "mootlak",
+   "creator_url": "https://pixabay.com/videos/id-70593/",
+   "director": "visual_sampling",
+   "dna": {
+    "blockiness": 1.038,
+    "camera_direction": -109.2,
+    "camera_motion": 0.163,
+    "contrast": 0.3588,
+    "edge_in": {
+     "embedding": "HSjmsFMkqaSkrK6q2qItIVigF599pdMrIyCrqX0lJipXo0yf85VCo40tlxCwlYylG6pSqhynTqPXKOUkTCp+Il2qAytVK7oil6cjI80nFKSJJbSpbCRUJBgam6B1KAMnHqQaKsMe2S2SpzgAfCjXqmgY4iZpqhUokrG/loKTpiRroaolKaRJKasoxqkBrM8slCq5p5CjzKFKLjSfYarhoq0iTaqBJIcR7Z5cmDOmwSORLo0idSWspqwdA5sQIMOg+Sm+KnMjrJqLKAsns5gzm2uoRxaiJQ4oRR4ZJwes6ycZqNEluqg+KSmjFSWdqaEt1KkbqYUeQ5Vbp4mc3SPbJtGZEqJEoUCjVKQVobmlMCe+mcYm5KCcqgKqFCUTqm8lDS4SrUmrFKhWJbShhSSBp001TpGzqZ6eFqe4nL+WSqh5q8ohMibDIvmfFi97KPQcpCErJLMYOaaPIqahe5wJoIemix5ZqACsYydSpGqshpigKfKlKyomJQ2cP6NgJm+tnKkEoCYsKKlTlvWl1CGRJHmp1i75qailVyK6JA4pSycTqJUnVyhLmvSp3CkvKywkJSbip/mjyCFDHKOjMqScrN6lgp5ZJOAeLqlLKDslmiRnr5qpKyXxn1ScYKXdpLGa8KAHphIsU6X8mNwnmyV4LsAs+Kt2phCj/6EArFOqnKFMFD4bJKx7rJElMqu1HoOhLyhEKjqevxz4INokAy4bqnCil5yZpUYo8qG+Inwg7KiAJ08oBCM2qN0T66ArIC2lCib5nZMtWxgwK4UoDKR6J2mgE6uqLLgnIytKJOqokaYWrhulqq1TtVwq1CnUIm8soKuRKSEpCS50m+EoQaDJqzKnbqdRolGp6iPRoRAssSOBlOAlcZxkpaCphCrKHm4s8KnUHS+sGSmDplcZ0ZDbqsyZOK2LIpEm5KgfKvSoWRzIrE0fF6RjnjYjzKQqptIgng4BpJUkraeSI0ol2Z38p1Ox1hhnpWMntKDwJh+ixy4lJRmkvaFHJYadVBzVHkykD6GwLRGoLSj5oAMcaKjupPSkLpApLIAl8pQsI72mtaXgJxeo6iaaLZGsBqhgJzsmRx/lnPMgi56Fq2kh9ifopUkkAaBLJMmfiasHKIMiQZSYmVWi56UGofumP608Kbsuv5gBpHCllKoOE6ElJyoNpmcd+ypgoawbICrCqEkasCjMI5wlJyhWJf6pYob9KnMsYSk2mLgfA6D5oEYlCayXIEapvxkrqayogakOqjwmjih2rOsaZKpGLiglw6ffKbWpYRt2qScnqSibJPqliKtWJmEiOyjkqbSmdqngJ0YkNC6mJkOp/qFhoRYeACUrobst5qqwKL6dLKzcnBAlx53oIw==",
+     "lab": [
+      12.54,
+      -0.17,
+      -1.43
+     ],
+     "luma": 0.12818284332752228
+    },
+    "edge_out": {
+     "embedding": "tqnDsL4mj5FypKGo3CK0BwgjzSMLHmkaLR0Fo88iTZ2jMASoZh9pGmwnciWYp42km6WAFV6lUR9kK50knagEKBGlGCVgJw8ocRU+oTki7aj2KLmod60bJbwgyqFAJPQkdSWJLNkhDiuKoUUmyylRpd8fXSXel3MmXqvXpKuVeZzAkR8j6JgzrYAmYaairT4mwyRIKmaWOKTrJPcgbKF8okkkAR5sKpcY1yHkINsc3SWjLCQarKSMI4Sl0qjtIygo2xJsKDeg3qHGJymlHaOInFeoPKX/otMh3BpPoByneSSsERMoPqACLJkZMZ+1pKMrx6BZj8+dbCPsqAunMCjlIdMeQBxpqsEo76PVHIMnpSuhJiSmSaRGn7yioqEcpYYkYil7q2apxaqXKTQkFR8onIs3752Uo5UkECLPpG4f7iI9qlsf+h0wHZ6exyeSLIqsNaYQJzilVaRtp3OhEKQ0rMQhYCVUrEGpvSgoHvKmiSkioiEoJpyqp0KkHyb+Hf+ldKoFGuKU76AjEmOkFySwIxKmDzH7pOClJyT1G4gepBuYFqso7SQMqK+p6KT6KcknoSG1qj8hIaPRJEYgWqfIoh4pmZ4vogQmEaV9HYYpn6DbrIAb1SPOo4KpA6QBqLMdh6DssN0pN6bNIZGaih2DLkeliJ9arUQfdyijre0YgaGPJy4mBKstqhEcPaQGJTwkBqo3Gd+jeyGCoJgjkigzqMOXsSbuGB2kmiD+pI2ev6YEJp2eKxiCJqwkMaWjKWQgPSQbmjghwRUkJ/GlE6QbImAmIydMJFCnvC6eoySY2KTfr7ySEaSPt5MUfSYwJ4Yq3aFVF4UijiYeGocfExt7JtofMpU8nUCnrCg/qggow6KrJKWl0SRxoC8c4yNJGPQmt6nvpimlZiLsnu0hyBqIqS0jgahilemkJqn8oAan6qU5pFiQdqy9DVug0iAHIt4kmCWcqAqmi5CaI+AmnSAYIk+xpyguKISg0iBkIj8kKTBiKboab59eHdsk/CPSkNSimaCJo3YlAp5bg8ockaaYoR6nDyf/JLkkR6r0K2ikH6fRpBiaeCWcKR2nGJPon98ozyB+kR0dtKTpm8agRySqCMQksqgELFQU56LoKi4kbpwCIQWgDKZBp9ccbKc7l4ou/6jDn8esB6l4IH4kXieYpEQkkyjwpZopDiUyJBelDCjrJRWlciCNqCSq3yUrp2YnUycuFc4YsJsimsEgIaSMn00cBaeRH7AeiqUdIpEZhiVhIZYMRqZIoiyki6c1LEGk3SijKLIqjSQaKMilaJq/pdOgriEcMDqlQiDwGZsmkSq2nA6mCim4F8oTPSg0qG8ds6fJJOAdEKVnIg4jXRzGJg==",
+     "lab": [
+      15.65,
+      -0.7,
+      0.75
+     ],
+     "luma": 0.1568620204925537
+    },
+    "embedding": "PiDfsOMnbqdDrAWqv6NaJLSW1iAhpfgphCP6qIwluymlD3ykeaA/nxstlwjTmKmkDKnuqoqo4p/JKMUkZyjyJn6qjSr0KZgkN6X4ICInI6aaJQqsv5QAJuCY66UGKEQlQ6LzKdgYzC6mpbAjOihzqyqeyST5qHIpqrEAnJwc5iCpokwlcqOjJw4qO6l2rEMsmivBo0ajqR6yLquSt6mLpVkjD6lRJfocfQyEoRqkoiX0LUgjBiJYpo+Zs56NJA2iCCk+K8QZ36C0KEgoeR8Moh+oY5t3JOIfnxz+JJmpYiewpoAk7qYdJdijtSTgqDYt2qnTp4AdJotIqB8dOSCAJcuTHaBdogmktKQ1oiCj0ykflsciF53Eqaep8CEuqeYl4CysrAmsNKhzKNqYvSNopw82cp2cqTif8qLfmXAhvqRiqa2dKyhwJdabeS6GKZilAxi6I9AezKA7ImadTZVYmummGx4FH+ur7ydiph6s6pgGJ4Gejyl2GtKcyJj3JlCtuKoMnQYshKjKon2nGyHSIXGp7i8ZqkWkSyEiJnMoJyO3pi4mGCcWo0GqgSkJK+YjsCSEqf2guRqvEZWfJaE3rPGefqBIJRMcsKanKOkk4yJ1r0ao6R2xoYGliaRvo0ceEZ2HqegrSKcxGXsmNCaxLlYsyqv0pzykyJt1rLmqMKQdHzcSUqwJrEckbqpXJW+i2yLGKc2ktR1nE2gYGy10qXSlvyAGo00mRKBTHyCYjaikKHEohSLypYKgwaQnJYSgYSN/m/4sUR9mKhglfqGiJfai2akGLHUlXSYlHpOpNKV4ruGm7q0VtiMp9ShIIvQrZKqaKc8o3i1yicQoOaI0qYalEadCn2SqkBtOo0IsiiLFE64ktRcGpYioWyrtHyMsVqhInpmr2CjqpMkeUh/GqRuVMK2FI+Ik2KiaKFipShxhrB0dA6nfHGgkH6N/phUiWRP2nxYkKqXiGp4llBVWpASxAh39oQEm+ZgPKG+jkDBcIoGhkKGnJN0cIyCUIb6h1aR/LYmicSU1o+0fDagCp06o2iKMKJknYKMuI3ulwqU4JWumxih3LQmsJaheI6YkPRk/o1MlOJ8jqoMhEyh+pQoka6LTJ+EKpKojKDARpaD8GKShUKeHn+iiCq0zKZQvsZ+jpASmGalrHrYm5yrdpVAeTitjHz8k1ivPqNGjUChuJBIkWiabJEWrO5UKKkMqyChsmpCb053iHfslU6pgITKo5Y5KqXemMqkXp2IfbChwqgcZcKnVLFMkEKj6KISp2Bg1pXIprCgAISGmWqleIWcbCyU8pbCnnqo4J7wiVC7bJ2Cnoh1FnP0d8CfeoPcsJ6tpKHkSeqtlHYkky6H9JQ==",
+    "hdr": false,
+    "height": 1440,
+    "lab": [
+     14.4,
+     -0.5,
+     -0.17
+    ],
+    "luma": 0.1452,
+    "moment": -0.0866,
+    "motion": 10.5014,
+    "noise": 3.616,
+    "quality": 0.4711,
+    "ref_score": null,
+    "samples": 22,
+    "sharpness": 227.7416,
+    "shot_size": "medium",
+    "subject_motion": 3.074,
+    "subject_x": 0.478,
+    "subject_y": 0.399,
+    "version": 2,
+    "warmth": -0.27,
+    "width": 2560
+   },
+   "height": 1440,
+   "id": "pxb-70593",
+   "last_used": "2026-12-18T10:42:57+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-70593/",
+   "query": "vinyl record",
+   "runs": [
+    "50276158986"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2021/04/10/70593-537102238_medium.mp4",
+   "theme": "music_machines",
+   "title": "vinyl record, turntable, stylus, tonearm, record player, rotation, spinning, music, audio, analog, playback, groove, close-up, retro, black, red, hi-fi, equipment, record, player, vinyl, needle, home ",
+   "width": 2560,
+   "window": [
+    10.35,
     8.0
    ]
   }
