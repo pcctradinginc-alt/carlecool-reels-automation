@@ -1365,6 +1365,83 @@
      "value": 9.27
     }
    ]
+  },
+  {
+   "id": "pxb-381248",
+   "issue": 424,
+   "motif": "sharing food",
+   "title": "sizzling bacon, cooked bacon, grilled bacon, crispy bacon, bacon strips, bacon c",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T07:50:00+00:00",
+   "embedding": "HSXyqcAqmSmWrR2rNqfbHWkj5KjdqWmp/iQFqvAojyf9qBWbFBpnKH8gWybfpo8SwqUQrOyqPRhorE0md6jXJuujXi/EIlWpXqt5rE4nnKv7m6Wmdak4GJUfTCeXKyopGBzFpRQjzaIzqn8nv61JKp0kGyTPKGgu2a5YqGORDieHJFWij6gKq6OkXCiBqDUo6igGLrMgXqrVLF4UUaGjqj6TXKmjqGSkQyLHqd6moKRHqP+tjiCeoS0eIKjEJPYo9Bi4qCceeCcspByfMCgHKlmn7CtrpCKkmafZIOUqjafGqNcpGqyGLOIoPCLQqA4pZJx6pKspBSvSpawsLKqIpMuj4iSknPqgQSKrJjkk/CwjoC+qjKe+oC0duCpoKvgrIyFBocOoraWRHC6rBCWRpQE2vatup6kgMSUGIkslEqzIE0OseaMxKT8qJCzcK6kr2iF6IUAkYCT7IeAcuyXXKpsdN4mWLTGqmKiMknihPiInI96gaaRjmTYn66OImG6qnqg4I/skzihaJbyoJShspv6o96UoqnSplyRVHMYp8ZlBHQyu9RqgJzelQ6hKLKYk6R/IIY6nu6GKJ3gmxZY5pq8nQCh5lpMiLKuCK5QpLSbbqjiiXqlHocGkwySzosek9qYynjgsMylwIlYfGRQSKGGeZahoHxAohJaBqDocrJFFm1kgKi3Nq1gelKrFJIuuyx0rJMmo26WnnBGY5KvqpkKmFikdqNUUjyT2qNUqeamspcOe7ia2pBsr5hyqmTunlCTVpoEk86WlIryg5aOYo7+eGJaXLIAoF663JGwfIqJDMLAi2qn+tVkkdCabGCUuGSxJLA4pOpFlosYqEKpKoQmpzSj0KeaopqISpKgs0aJBJWQmwCDRpzQYfyPUIJ2k76BWnQ2p2Spdoq2pmCKIIr2lu6cqp48sRS0KIDiaSih2rfMaraXkoE0doCi5Jx0gIylxoQ6iKqgwq84hPae7JQqeFaA0G46VpCpaGiul3y+PI0ilyiIJJmql86pBpOmRn6m/K10lVaM2pZEl+6dzocOrfh4jq0QkwqjBmQmmXicNIPEomiR7F3Im1yuxoZMqGhxDpXWoxSpzBUwtkCOZnQ2nlqASqR+lcqm4KEMmHasNnHwoYKdGH90mI61jqIOtzqTrKYWkHCqfpIGm3SXPma+geikcpySpCyjLqXeon6BgJwshMKWbnMgOmKJNLBctgCwGqpophKaQIGAkBaasqm0gxyNQrr6o3KHYJzaGNiQNKD0mK6oSp2ofciBcLBGk7KaLoF8dqClOLBQkBaWIqpWjgpioq54rK5KfimepBi6GIzqdoaUdpbSdOJ0NKYqq7ihTIM6fLySJGnerr6bQow==",
+   "kept_ids": [
+    "pxb-35018",
+    "nara-33506",
+    "pxb-50322",
+    "pxb-372896",
+    "pxb-131389",
+    "jRL2myofgF",
+    "pxb-292155",
+    "pxb-3415"
+   ],
+   "diagnosis": [
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 2.65,
+     "value": 15.54
+    }
+   ]
+  },
+  {
+   "id": "pxb-11606",
+   "issue": 424,
+   "motif": "helping hand",
+   "title": "garlic, scallion, chopping, knife, cutting-board, mortar, grinding, slicing, foo",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T07:50:00+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-35018",
+    "nara-33506",
+    "pxb-50322",
+    "pxb-372896",
+    "pxb-131389",
+    "jRL2myofgF",
+    "pxb-292155",
+    "pxb-3415"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "QEYI0ESuiE",
+   "issue": 424,
+   "motif": "laughing together",
+   "title": "Friends laughing in the park",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T07:50:00+00:00",
+   "embedding": "iCyYLUksWSyGpJ2pxCJyJMcUOCVfHCSdHyT8I1qmviJIruCpKaGWnZWkaCalpYekcqqUKwqXhyGeH34oualqKFuiHCrwK9+paqhAJlqfVqL7JD0TOyqTozkiTSSFn6klgB0HJr8lZi6wpNcmpK1Xp1ujjimkKrEpoK4Xp58n+KWbKQSdvyEaKZ+lH6Xsq0glxyh2rM4p+ClEqLUl+qiBoBooW6jiGV0mqiXWIoIp26tTJqCpyCCHJy+hs6VlpokqWKLOmaSoBKRhJWwoa6oPqAid4Ssdq1Ske6jPKjAoaqgRnuAmfgiiJuMipSiMGBktHZ/+Jvsp5Zr3pfwoFiQDJD+qDqDSDyOs86k+Fy+oT6n/lu2oVxnQKTgk+qHHJ0MoIS0KLGSlHq8iKpCibaZ5pMczc6s5oXQck6J7J12mIx/TnbQliyKeKeUmDqxLLqEf/Z2DI66eQ6WyGdgsHZ7gMLsh9J1jMuQpCxwOKXIle6ebqKKi2DGvrKWMFKToIZExLKjoo3MijhoSJKCqjKiFHJ6pUym8p46miyb0pKMkuigKpS+pHKeHpnqqw6YJK2CnQSSkK3ioTp4yJOUljKkMpxOlwyhuKcImv6tbmAMush6KqRMgox5rEcOqjyiEooig5Cn5qgAolp2kI0WkFahLrYGc6ikEEK8QKJzsqxKkdiYNJJaqfax8pfIpcSW0IBmnLyuQJIallp1Imuync6XcpLOmVSqMqcYcdSWspq+jsKk3o5AlPSivKY8lqah5H4OleSGaoK0l4KTkJiCkd6ccJHOliCGFKe8Z47FkqyYkWKQkK1Gj+ajSs5yOsihUqOKsrSm1IWwqTqnapwqrxhwMqwaVfKqdIHIwiiumJf0oESXyqhOkap9AqlKrn6OMKbAoi6uUKI+sXy0+JfYdEBjmJzapuKiXJjMpoiVUo0qeZif9KPagPqw2JAEp2JoGJpul+6R4KJImvqcFp22gYqY6GwGdOSotKQkeTyKPKAcczidOKMgoOaQjH1UlmSjLrAUomKA2MqOppKO5pSCa9SrnnaafrZqtqkArSK8rnZMj+6DcGOKncCroKuskJqzwG04o7qUqoFqiPiTcJWuYCB96iw8eu6IPnVWkNRZZKTGa2R7cJBih+KjrqU2sTCStJSkpG6Z5pdYdFqh7JO2kXSi8JyEmHB2ToOqoGDALqZEoeKVmrTus4ykvqK2Vt6JwJnIphihHpwEoCR3eq+SmlqSipFwm4aFco+Yn7KW7JAWm2iUWH2USXJ03mUqoHaLqqkilwam4p7SfW6sfL5oosKGypLWkeSifpEeoWqrAJvek/iwKKAGqTSuFJCEpXyGQKFyv46fpKc+lzCdfIpgqHadDpA==",
+   "kept_ids": [
+    "pxb-35018",
+    "nara-33506",
+    "pxb-50322",
+    "pxb-372896",
+    "pxb-131389",
+    "jRL2myofgF",
+    "pxb-292155",
+    "pxb-3415"
+   ],
+   "diagnosis": [
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 2.69,
+     "value": 15.9
+    }
+   ]
   }
  ],
  "kept": [
@@ -1807,6 +1884,16 @@
    "id": "pxb-275523",
    "issue": 422,
    "motif": "skateboarding"
+  },
+  {
+   "id": "nara-33506",
+   "issue": 424,
+   "motif": "apollo"
+  },
+  {
+   "id": "pxb-3415",
+   "issue": 424,
+   "motif": "american flag"
   }
  ]
 }
