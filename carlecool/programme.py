@@ -81,7 +81,14 @@ def choose_theme(director: str, previews: list[dict], run_key: str, exclude=(), 
         ready = [t for t in pool if t not in waiting or (stock(t) or 0) >= 12]
         pool = ready or pool
     used = Counter(p.get("theme") for p in mine)
-    return min(pool, key=lambda t: (used[t], _tie(run_key, director, "theme", t)))
+    # owner, 19 Dec ("mach mehr davon", Woodkid ballet Reel #434): a theme may carry a
+    # "weight" (default 1); weight 3 comes about three times as often in the rotation
+    def weight(t):
+        try:
+            return max(0.1, float(info.get(t, {}).get("weight", 1)))
+        except (TypeError, ValueError):
+            return 1.0
+    return min(pool, key=lambda t: (used[t] / weight(t), _tie(run_key, director, "theme", t)))
 
 
 def music_fit(wants: dict, classes: dict) -> float | None:
