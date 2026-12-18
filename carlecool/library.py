@@ -49,6 +49,9 @@ def load(path: Path | None = None) -> dict:
 
 def save(data: dict, path: Path | None = None) -> None:
     path = path or PATH
+    # Private entries live only in the per-run overlay, never in the public JSON.
+    if "clips" in data:
+        data = dict(data, clips={k: v for k, v in data["clips"].items() if not v.get("private_scene")})
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -65,6 +68,10 @@ def shelf(director: str | None) -> str | None:
 
 
 def file_for(clip_id: str) -> Path:
+    if str(clip_id).startswith("scene-"):
+        from .scene_store import ID, local
+        if ID.fullmatch(str(clip_id)):
+            return local(str(clip_id))
     safe = "".join(ch for ch in str(clip_id) if ch.isalnum() or ch in "-_.")[:120]
     return CACHE / f"{safe}.mp4"
 
@@ -271,6 +278,12 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
     what unlocked clips cannot, and then the clip used longest ago comes first.
     `prefer`: clips the owner kept in a "replace" revision come first (lock does not apply)."""
     from .history import oldest_first
+    if os.getenv("CARLECOOL_PRIVATE_SCENES") == "on":
+        from .scene_store import hydrate
+        try:
+            hydrate(data, director, theme, exclude, prefer, locked, limit)
+        except Exception as exc:
+            print("::warning::Private scene selection failed:", type(exc).__name__)
     if prefer:
         pool = candidates(data, director=director, theme=theme, exclude=set(exclude) - set(prefer),
                           limit=max(limit * 4, 40), plan=plan)
