@@ -4812,6 +4812,39 @@
    "run": "50201376103",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-18T02:47:51+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 2,
+     "raw_hits": 1,
+     "refetched": 1,
+     "searches": 7
+    },
+    "europeana": {
+     "raw_hits": 17,
+     "searches": 1
+    },
+    "peertube": {
+     "content_excluded": 3,
+     "raw_hits": 45,
+     "searches": 3
+    },
+    "pixabay": {
+     "raw_hits": 350,
+     "refetched": 11,
+     "searches": 7
+    },
+    "wikimedia": {
+     "raw_hits": 29,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "50211116329",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
