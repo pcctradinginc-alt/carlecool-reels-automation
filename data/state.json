@@ -12921,21 +12921,276 @@
         "instagram": "https://www.instagram.com/reel/DhFnHEKiz7O/",
         "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7720599358760127777"
       }
+    },
+    {
+      "track_id": "2437525059",
+      "at": "2026-12-18T20:50:54.017502+00:00",
+      "video_ids": [
+        "6KsQvucOAY",
+        "pxb-782",
+        "0s8CYLJdFd",
+        "pxb-241800",
+        "pxb-50473",
+        "cLmjdsvlnF",
+        "TDFa6r4OLK",
+        "pxb-33978",
+        "pxb-31236",
+        "pxb-21827"
+      ],
+      "sha256": "1b5643dbafe4331ca516baad8707ddab206847f6e9fa9bd6e9899d5cda278c4b",
+      "approval_issue": 434,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b259cb1c4d8d4e98511a40d",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 0,
+        "bpm": 76.0,
+        "branding": {
+          "reason": "owner decision 16 Dec (test off)",
+          "signature": true,
+          "variant": "early_signature"
+        },
+        "coherence": 0.4278,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": 0,
+          "score": 0.745,
+          "technical": []
+        },
+        "direction": {
+          "bildwelt": "noir_water",
+          "clip_score_mean": 0.7605,
+          "clip_scores_measured": 3,
+          "colour_hex": "#4D5052",
+          "compliance": {
+            "archive_ok": true,
+            "archive_share": 0.0,
+            "avg_ok": true,
+            "avg_shot_s": 3.183,
+            "bw_ok": true,
+            "bw_share": 1.0,
+            "bw_target": [
+              1.0,
+              1.0
+            ],
+            "emotion_coverage": 1.0,
+            "emotion_ok": null,
+            "emotion_share": 0.801,
+            "emotion_share_bounds": [
+              0.801,
+              0.801
+            ],
+            "identity_failed": [],
+            "identity_unverified": [],
+            "max_ok": true,
+            "max_shot_s": 4.792,
+            "min_ok": true,
+            "min_shot_s": 3.167,
+            "motion_matches": 0,
+            "people_coverage": 1.0,
+            "people_ok": null,
+            "people_share": 0.0,
+            "people_share_bounds": [
+              0.0,
+              0.0
+            ],
+            "quota_deviations": [],
+            "rule_deviations": [],
+            "shots": 5,
+            "slowmo_ok": true,
+            "slowmo_share": 0.505,
+            "special_count": 1,
+            "special_min_ok": true,
+            "special_ok": true,
+            "special_transitions": {
+              "dissolve": 1
+            }
+          },
+          "cut_rules": {
+            "archive": [
+              0.0,
+              0.2
+            ],
+            "avg": [
+              2.5,
+              3.5
+            ],
+            "bw": null,
+            "emotion_min": null,
+            "max": 5.0,
+            "min": 0.9,
+            "people_min": null,
+            "slowmo": [
+              0.35,
+              0.55
+            ],
+            "snap_s": 0.12,
+            "sync": "phrase"
+          },
+          "director": "woodkid",
+          "dominant_colour": "Graphite",
+          "dramaturgy": {
+            "ending": "calm",
+            "opening": "composition",
+            "payoff": "monumental"
+          },
+          "hashtags_removed": [],
+          "identity": "Monumental Cinematic Romanticism",
+          "theme_rule": {
+            "exclusive": [
+              "sport",
+              "animal"
+            ],
+            "require": "title",
+            "topics": [
+              "ballet",
+              "dance"
+            ]
+          },
+          "version": "2.0.0"
+        },
+        "director": "woodkid",
+        "director_version": "2.0.0",
+        "excerpt": "start",
+        "excerpt_start": 1.46,
+        "experiment": "excerpt",
+        "experiment_overrides": [],
+        "first_shot_s": 3.12,
+        "format": "impossible_loop",
+        "format_applied": true,
+        "goodvibes_turn": false,
+        "hashtags": [
+          "#carlecool",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental",
+          "#producerlife"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_strategy": "music",
+        "learning": {
+          "applied": [],
+          "mode": "report_only"
+        },
+        "length_achieved": "narrative",
+        "length_bucket": "narrative",
+        "length_requested": "narrative",
+        "length_s": 15.93,
+        "length_window": [
+          13.0333,
+          18.0
+        ],
+        "library_clips": 0,
+        "library_clips_selected": 0,
+        "loop_sealed": true,
+        "music": {
+          "bpm": 76.0,
+          "drive": "sparse",
+          "excerpt": "start",
+          "sound": "warm",
+          "space": "tight",
+          "tempo": "slow"
+        },
+        "opening_clip": "pxb-31236",
+        "opening_motif": "ballet",
+        "opening_source": "pixabay",
+        "opening_strategy": "musical_impact",
+        "payoff": {
+          "clip": 7,
+          "score": 0.5542,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "before_opening": 0.6811,
+          "coherence": 0.4278,
+          "critic_total": 0.5249,
+          "critic_weight": 0.3,
+          "director_total": 0.748,
+          "distinct": 0.8,
+          "fresh": 1.0,
+          "moment": 0.6991,
+          "narrative_total": 0.5488,
+          "opening": 0.8903,
+          "quality": 0.5321,
+          "seconds": 15.92,
+          "total": 0.7229,
+          "variant": 1.0,
+          "variety": 0.0
+        },
+        "production": "regular",
+        "production_funnel": {
+          "accepted": 6,
+          "catalogued": 1356,
+          "downloaded": 10,
+          "library": {
+            "catalogued_director": 72,
+            "eligible": 0,
+            "reserve_locked": 0,
+            "selected": 0,
+            "with_file": 24
+          },
+          "library_rendered": 0,
+          "on_theme": 17,
+          "on_theme_left_out": {
+            "pxb-50473": "look-alike cut"
+          },
+          "reachable": 42,
+          "rendered": 3,
+          "screen_time": {
+            "6KsQvucOAY": 3.17,
+            "pxb-31236": 9.49,
+            "pxb-33978": 3.25
+          },
+          "stock": {
+            "candidates": 18,
+            "on_theme": 17
+          }
+        },
+        "question": false,
+        "reach_fx": false,
+        "roles": [],
+        "scenes": 5,
+        "slot": "2026-12-18-5",
+        "song_part": {
+          "first_second": 1.0,
+          "loop": 0.879,
+          "recognisable": 0.0,
+          "rhythm": 0.901,
+          "surprise": 0.403
+        },
+        "storyboard": 0,
+        "style": "woodkid",
+        "style_basis": "rotation slot 2026-12-18-5",
+        "text_hook": false,
+        "theme": "ballet_dance",
+        "theme_roof": "ballet_dance",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "twist": {
+          "active": false,
+          "rate": 0.2,
+          "reason": "not drawn (20 % plan)"
+        },
+        "v3_verdict": "limited",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DhGpyI8zEFP/",
+        "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7720749485579586849"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525059",
-    "sha256": "1b5643dbafe4331ca516baad8707ddab206847f6e9fa9bd6e9899d5cda278c4b",
-    "at": "2026-12-18T20:50:54.017502+00:00",
-    "issue_number": 434,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b259cb1c4d8d4e98511a40d",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
