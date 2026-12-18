@@ -1442,6 +1442,54 @@
      "value": 15.9
     }
    ]
+  },
+  {
+   "id": "pxb-50322",
+   "issue": 425,
+   "motif": "helping neighbor",
+   "title": "unconscious, unresponsive, woman, man, collapse, overdose, pill, medication, fir",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T08:17:19+00:00",
+   "embedding": "g6VcKqIvYaB7q2eoIhLEJ7ykUCxBpZAdviHLKi6p8Jj+oP2mhifOm1ef+KXXISWg/aqGIFSkBp9kpEslVKO2LNWm5im0Jh6jUac0qvCdYSRbo6qmMqQ9KNUeeaPTH1mgvSrxJ6UkFSuAm+Wj06wRGiGjt5QyIcMgpazPq1Igg6SqnRcgsieYm7UYBZuMrEYmkClUpq8hby6OKN8oK6soqEoifaYPHf0OEhmjooeUqCWrJ1WhYScKqH2oxR2kKdgojpWwKLAZyKD5JWkiaaQEnWEdZxp/LqUu2qjYFoys8SNLqhii+hvcJzqjACueJMAjMqpZnHYqTSL9pGUovZ6fIAapeR4RpzelRKe8JS2m1KN/JX+iZKKcHoWcN51LI0yZ1Ci8JOio86rvKTUh5Knpo04266j0nj6hhhwvj8snUyUvpRklkqGiKFckSCmZJgGp1CO/pHYr46ThIGYgZqjgMlWpiCPRLbOkxifopNOk/6VjJHAnOixcIWKkdaPep6QpfSBIqVSoip0BnRmrL6QlpI2x7CzTHo2j7qKEIUgZjaAZJyOoFaVcHeusuCeEKi6mxRyjof2pjhvelbemEKFzHJwhJQ1FKJij8KqLqzspraa8rMgmySqLEUik7aPbJGalHSsJru4k86WSKf6pgqF3q5WhDigBqICmc6GMrCap7BrAJ2OgoKxonPgpXaQTLPmpVqH3KngnK5l2pXClliWOqaAl7SnCp0WiNSVmooCl2ikIJW0hOSHToRmp5KKskZMLBRsmIGEq4Y67J+mi/6UcIpypkpWRIzMX1qp9qEOhqaiuHvug2qdTtnocISVlp4+nTSiwkgskwKUIpKCmBZimFz8meKRfGzcv0C1JoKKm7J1Opp0lVqATpvWrgyFUJu0jOacxIEel0SX2ncIm6RgeKZ0ft6qyAvebDy4UJ7idJinvpveYHK4WKIunQysPIPil1JxiKs6piaScqFukBBwan2uoIy2GKVQphx43nCedmhz/JN8oqyKkoUYhXyr0pUKsySVzLxcd9SJcqLYkWSWVmxMg6CPGr6EoWLGtnjQp9ohyHkCZHibEmQGkb6hVJYIjB5cmKeWdHCyjJ8Ej3CNEHO2ZWKMgIoAb26XmJzCl7qRmpacjLCg3pvyoZ6KLpIAvpabznv4cGae7oOImCSjNoSYd0yjanuelrKPlov+oeCB2qjSo1Cxqn0CjS552KUEoRyVopoKe3ylIJzuTxCIoI2QlxaMnpnEYhaJkIGWm16BTplwo8x3gKRMmb6CoqISnmRzPmYim1SceLXmkXZ92puif9yKpMOcceyn1KqOn/C0RJQeoH6bJn/ElXKAZKBWs7KYjKAGoWiTQoCIeaCRvpA==",
+   "kept_ids": [
+    "pxb-4700",
+    "yOYwX5jYPo",
+    "pxb-35931",
+    "pxb-83868",
+    "pxb-7713",
+    "hgTEvjcJuP",
+    "pxb-129422",
+    "pxb-1019",
+    "pxb-960",
+    "nara-33506",
+    "2tYwe5S42T"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "KKfaJuCI5B",
+   "issue": 425,
+   "motif": "land rover",
+   "title": "Airplane flying through clouds",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T08:17:19+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-4700",
+    "yOYwX5jYPo",
+    "pxb-35931",
+    "pxb-83868",
+    "pxb-7713",
+    "hgTEvjcJuP",
+    "pxb-129422",
+    "pxb-1019",
+    "pxb-960",
+    "nara-33506",
+    "2tYwe5S42T"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -1894,6 +1942,21 @@
    "id": "pxb-3415",
    "issue": 424,
    "motif": "american flag"
+  },
+  {
+   "id": "pxb-4700",
+   "issue": 425,
+   "motif": "helping neighbor"
+  },
+  {
+   "id": "pxb-83868",
+   "issue": 425,
+   "motif": "street life"
+  },
+  {
+   "id": "2tYwe5S42T",
+   "issue": 425,
+   "motif": "flag"
   }
  ]
 }
