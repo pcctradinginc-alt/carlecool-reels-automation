@@ -1,6 +1,6 @@
 # Heartwarming und Human Kindness
 
-Stand 18.12.2026 · 48 aktive Clips · LANA im Thema `warm`
+Stand 18.12.2026 · 66 aktive Clips · LANA im Thema `warm`
 
 **Schnittregel für diese Serie**  
 Schrift auf Kleidung, Fahrzeugen, Schildern und Gegenständen gehört zum Motiv und darf sichtbar bleiben. Eingeblendete Untertitel, Aufkleber und Texttafeln durch Kürzen oder Verschieben des Bildausschnitts entfernen. Vorrang haben die Handlung und die beteiligten Personen. Leichte Unschärfe, Handkamera, Nachtaufnahmen und kurze Einstellungen sind zulässig. Beim Schlägerspiel, den Bürokostümen, der Hilfe beim Anziehen und am umgestürzten Auto bleibt die volle Bildbreite vor einem unscharfen Hintergrund erhalten.
@@ -61,6 +61,24 @@ Start ab Beginn der Quelle, Dauer des fertigen Clips. Aufnahmen mit identischer 
 | 117.mov | 34,40 | 15,17 | Heartwarming | [Kind bekommt ein Geschenk und umarmt eine Frau](../assets/stock/kindness/d6d3996a-gift.mp4) |
 | 117.mov | 49,96 | 6,67 | Heartwarming | [Ein Mann hebt ein Baby in der Küche hoch](../assets/stock/kindness/d6d3996a-baby.mp4) |
 | 117.mov | 58,17 | 15,00 | Heartwarming | [Erwachsene nehmen im Garten abwechselnd ein Baby auf den Arm](../assets/stock/kindness/d6d3996a-garden.mp4) |
+| 113.mov | 14,55 | 4,33 | Heartwarming | [Freudiges Winken in der Einfahrt](../assets/stock/kindness/422a8605-driveway.mp4) |
+| 113.mov | 21,64 | 7,37 | Heartwarming | [Zwei Frauen begrüßen sich vor dem Haus](../assets/stock/kindness/422a8605-welcome.mp4) |
+| 113.mov | 29,66 | 8,13 | Human Kindness | [Wasser für einen Jungvogel](../assets/stock/kindness/422a8605-water.mp4) |
+| 113.mov | 45,68 | 8,50 | Human Kindness | [Jungvogel öffnet den Schnabel für Wassertropfen](../assets/stock/kindness/422a8605-beak.mp4) |
+| 113.mov | 57,56 | 9,97 | Heartwarming | [Begrüßung und Überraschung mit Surfbrett](../assets/stock/kindness/422a8605-board.mp4) |
+| 113.mov | 71,00 | 9,67 | Heartwarming | [Dankbare Umarmung neben dem Surfbrett](../assets/stock/kindness/422a8605-thanks.mp4) |
+| 118.mov | 1,30 | 13,93 | Human Kindness | [Kind bekommt Besuch von einem kostümierten Helden](../assets/stock/kindness/52750d7a-doorbell.mp4) |
+| 118.mov | 27,23 | 7,53 | Heartwarming | [Staunen am Tisch mit Pizzakartons](../assets/stock/kindness/52750d7a-pizza.mp4) |
+| 118.mov | 35,27 | 5,00 | Heartwarming | [Jubel vor Publikum](../assets/stock/kindness/52750d7a-stage.mp4) |
+| 118.mov | 46,84 | 16,00 | Heartwarming | [Wiedersehen mit Baby auf der Wiese](../assets/stock/kindness/52750d7a-sprinkler.mp4) |
+| 118.mov | 63,58 | 10,47 | Heartwarming | [Begegnung vor dem weißen Pickup](../assets/stock/kindness/52750d7a-pickup.mp4) |
+| 118.mov | 77,32 | 5,27 | Heartwarming | [Überraschte Reaktion am Fenster](../assets/stock/kindness/52750d7a-reaction.mp4) |
+| 1115.mov | 5,72 | 13,07 | Heartwarming | [Wiedersehen auf der Terrasse am Wasser](../assets/stock/kindness/13dbd7a8-terrace.mp4) |
+| 1115.mov | 32,87 | 6,10 | Heartwarming | [Übergabe des Autoschlüssels](../assets/stock/kindness/13dbd7a8-keys.mp4) |
+| 1115.mov | 41,43 | 10,47 | Heartwarming | [Freude hinter dem Lenkrad](../assets/stock/kindness/13dbd7a8-wheel.mp4) |
+| 1115.mov | 52,56 | 7,23 | Heartwarming | [Überraschungsbesuch im Garten](../assets/stock/kindness/13dbd7a8-lawn.mp4) |
+| 1115.mov | 62,76 | 9,90 | Heartwarming | [Überraschte Reaktion auf den Besuch](../assets/stock/kindness/13dbd7a8-joy.mp4) |
+| 1115.mov | 73,75 | 5,63 | Heartwarming | [Umarmung beim Gartenfest](../assets/stock/kindness/13dbd7a8-outdoors.mp4) |
 
 ## Schnitt und Sichtung
 
@@ -74,3 +92,6 @@ Alle aktiven Dateien sind stumme H.264-Videos mit 720 × 1280 Pixeln und 30 Bild
 - **11 und 12** · Die Nachtsequenz mit starkem Blitzlicht entfällt. Beim gemeinsamen Schieben am Zug bleibt die Gruppe in voller Bildbreite sichtbar.
 - **111 und 112** · Die Gartenumarmung zeigt den Ausschnitt oberhalb der Textzeile vor unscharfem Hintergrund. Die Küchenaufnahmen lassen die kurz verdeckte Kamera aus.
 - **114 und 117** · Reaktion und Umarmung beim Essen sind separate Einstellungen. Die kurze Filmszene mit Werbeeinblendung, flüchtige Übergänge und angeschnittene Folgeszenen entfallen.
+- **113 und 1115** · Für die Begrüßung in der Einfahrt und die Überraschung auf der Wiese bleibt die volle Breite erhalten. Beim Jungvogel zeigen die beiden Ausschnitte die erste Annäherung und die spätere Nahaufnahme.
+- **118** · Den bewegten orangefarbenen Fokusrahmen am Pickup retuschiert. Kleine Retuschespuren sind möglich. Die Reaktion am Fenster beginnt nach dem mittigen Text und endet vor dem Wechsel zur Browseransicht. Die untere Textzeile liegt außerhalb des Ausschnitts.
+- **Überschneidungen** · `114(1).mov` und `117(1).mov` sind identisch mit 114 und 117. Die verwertbaren Szenen aus `xxxx.mov` und `1112121.mov` sind in 117 und 118 enthalten. Werbeunterbrechung und Bedienoberfläche entfallen.
