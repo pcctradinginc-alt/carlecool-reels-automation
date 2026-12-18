@@ -101894,6 +101894,306 @@
     1.0,
     8.0
    ]
+  },
+  "pt-d889b189-3f0c-409b-ac3f-c92161a6abae": {
+   "added": "2026-12-18T02:47:10+00:00",
+   "checked_at": "2026-12-18T02:47:10+00:00",
+   "creator_name": "Quercus (peertube.dc.pini.fr)",
+   "creator_url": "https://peertube.dc.pini.fr/videos/watch/d889b189-3f0c-409b-ac3f-c92161a6abae",
+   "director": "anthony_mandler",
+   "dna": {
+    "blockiness": 1.052,
+    "camera_direction": -69.9,
+    "camera_motion": 0.906,
+    "contrast": 0.5052,
+    "edge_in": {
+     "embedding": "I5unrGQiORq2HGOgeqkiK18aSxm7KJIp2CALImqj1SkkqSYcUCNuJ9cesyiXJfSkzCn9HwUkBiWIpSyh3qmxKmmqCSywpdqkAR6Zq1Gj8SigqNooxyF/m18gi5uMKNonryjZpNACCSzKpoWo1Kh9LSqniCkMmp4qlBnlqmMmHKnUomWkPaTmnDio8ag7qRamMyfxKOCmLCjEKV2eSSjYpyIkwSoLqFyjOiT3G1sfsSMYK8wjm6TDpbmg+SaIJzmlkh5OHIaktCmlLGCjTKIypt0loiptK2ArxxhdKISoNSSDJyGaM529KxwaG6vCHBSrQSK0rYeY9pcrqc0tNSlYIjQlDqUeJr4jXa3mo+EjySiVKbwh7Cn/qDKrG5s1pXQq9SOtKEqlqAYJKOEl96mPKQM1uYwapYcWnyZVlQoiKygTpWqcFKJVqMWZMqjhLGmdTJUIJOMdxh9hIqYUKqn8LbmkTyiQM3KhK62CrNunRCwLKhqMwiqYqIihnCaBFBwclKSmHuCitKb8JVGnHqF9GcuuLSkRJgWi3qlkpIapHaF2o2QasKlUoLOhdCk4KGOoPioZppcmS6gUGWWr5STHKPgqo6XfpIYoY6JgLAYrNydKrail0iXOqXEmKxtcGQAdBxz8lfcufKxJI7kgAiEpJ78jwKcsq7cPQ6k8qTKpqydVh+ojeRyJHXgXKyAYJoskKJ1MmlQih6Z4HPyjVa2VIoooqyaiKHIpMx8bqBsoyKD7JCmjvimJIBQgFacWIjQlKCiypFKcRJtVKLWgvSRjpyAhFqjwJqqpOzEwq7gigqEOrQydfKQCteUjXZ3pIDyhGaWqKeYmU6RsHuSp3iZAIT4oDKiYqR8p8DMYqk2crpNaIGOpyaYrInesZCJnK9On7qWTnzCo/aWlqUql2aNJp0Yh8Klno5gs5SaRLNirSKLFF/6n9q27JcGmrykkp3KotqZxKHmnmKR2phukEKpFpGmqqinwGLYhs6cXqhCmUZ1BqiIm7CdFmhOo9xyEKomqxKbqLLemECk/qW4kfiLWpegZYZ6Oq3agFa4bJCegN6d6HQKpKyg4LBqkuiipJI0r1auDHcAqYiNPp8QaxiXuKm2oQqrJKQWoq6e6D8amXBwpHXIoZiCNqVMAixxup98txiaWqiyhUKgEpd0htCU3qXAjUyU3GPGmtSwkrPWg1ip/IvChryrCJ0ogkanNKVkqgJ4tqHElRSiuKZgpfCqhJ3gieiVKD9qsKR2EI04prSl7oeMsg6MbqIArXRxPKHmgQ6Czp4SdhaKYKpGknavkn0aj+SSDL0AkgzE9KBoscCb2HpWkBqkJJOMl+Sa+GTCwQqO5oMmkfyaSmAcqkZi1Gw==",
+     "lab": [
+      47.04,
+      1.24,
+      2.49
+     ],
+     "luma": 0.43442586064338684
+    },
+    "edge_out": {
+     "embedding": "j6NGr74oCagGptGg0KXDKvIi8ifcJRIsliSCnMaYUypCqjSdoqLPJqudaygsKIimBStoJXQhaidLp6seXhkrK5SsRCxJoW2hPKGPqwwgKCgpqDsoAiVoJKGazqCYKHUoASr3n3kh3iYtpEGqyaldLxiq8ilMIPcqXKsQrBAqw6gLGtynLqErEN6j+qd2qZmg7Cg8J/2kvyj2KEgl+SU8piUe3Cv7pTUdlic0KICj0iCTKJ0dmqQboXajwx+dJZaoFp1xHaGkMSicLHSoHaHHGqQkpSihK9or96KfKD6pDCGbHuWe7h9jKf8c9KcZGsemjyd3rdEglJotqj4trCgSJfIlzhgxJoIl2ayDHR4cRSJLJ66m9iY9q2WqcJbqotcqPiUiJYWkXSXWKDcoiqhBKtc09yCcpOmg7CR/IFohrCXao8ygaCAmoiyiSaZeLCqWeCWYJpwgISWUJCShvKkdLY+cWSoaNEacuqyMrMmnUyrjKoeObyzBoTSk1CVslleot6GxIcymmqf+JHKo/aTanSKsKydjJscZtqmhpCyqWaQvnrUi7aQLJiodSimyKFqnnCqMqvGVxKcJJG2r7CLgKUIqr6ixqC8nBKAJLOcsfijYrBuo2yYMqQ4lax53nKojgR7Jojgw66jPHUsm3CMlJdklPKXOq5CetKl2qYmpDyWflH4mhKP6IGqfdaJnKVofLKcEo9CcnqhjI6OoA65TKOAqlio5IekozRmspEImkR0+JjCVOyrZmKciYKhloDUiLhiMpBUl26GKKn2bWJ9fp2MhAasnJoKoHjGNq20lxKKVqJmhKqzVtPUl55ggFUqiEZ+dKfYbraUIpXOnNSVcHy8lDKhPqpui0DPtqtChMSU0IgynZ6mSHSKrMCc9K9OkEaIsIyyloJ0eqLel3aGJpzGY8akBo5wrPaddKzusm5pHpyao8q4MJ4alDCi7pW2pXqfSIgOolqZKqBqjnKiwIb2qHSznnRQkuqSxqHSneKAepGAmkSUjI0qmYKPqJK2rMqf6LhMbuCZ2qWIiFBzYpnygmyAvrPOjwaz2FFAcGqU4I5CnWCWbLCyc4CL/J8YrAqvRJHsp4B2rpYiYCydGKtipZKXEKOKpeJu6I0erax1XpmQa5CMQqDmQ2yIOqQswSCiZq7+Y7KqVoYkmHim7qNWebCQoKbaliSynrCAmlittKMoZnyl+JzghN6p/KvkkByHrp00jKCcBJaUqJCmbKcWc5yUEoAqqYhA5nY4irCrQnxot4ZzRqUcsExyzKZSkmacVqO4UbaX4J0Gjl62em+SZNyNbLZolHTEcJMQr4SYeJkMfb6jfICgjJygaJnWveKQmGhseCigjnv0nJSDpnQ==",
+     "lab": [
+      44.46,
+      0.93,
+      3.86
+     ],
+     "luma": 0.4096108376979828
+    },
+    "embedding": "B6XYrREqIyBJo7+jfqGwLGMlRSDjIDEriCLWmp6lPyt3rDmV3Zo7KYOhOSg1KVml3yhQFsIkiiYuqZYeLaRyKp6rEiw7olegpZ6RrBucbCgOqLUmYyEWGESZqKQIKWMoMCohoqAlhyk4qAOpz6pfLVmnlCouoAcsf6nfq0UoPamelg6lTqN5Ghml76gKqdOXYyiHJhGoKSmqKgUkkib4picdkSk6qOUdlihRJrgkKCS/J38lfKSqpI6k7SSxJMyo7CK4ELKdqymoK+WiLqH2pRImCiveLCwslRxNKo2qJh/hIiUgCJzWKbidPKmCnTqqqyd7rdMgEiA0qDstXCfjIYsk0qTrJuMcpqxUmZokDymxKJgZKCkIqVqrW6HSpsIqUySZKRmo1SLaKIccY6kkKcw0Wx2Cpz0mjyVzHucY9CQ9p3ShDp6npWQR8KhLLLuklB7gjWagGRwTJOQeFqmjLOumGylaNOIXO6w2rEmlqSo2K8yk6CmoptKbcRuoJLolP6H8FXCifaU1IZ2lSqXLml+sgigAJZ2Vk6ctoB6pzR40nuIj5akmHj2c/CmkKBip8ynYp+4esKhuICSq9iSCKsMrlaTVoEMpxqRRLD8rQiXOrMymJiiAqIQd2w1THUoZTycKJUEvh6nhE7EkXB1xJtQoraIErSKibaoLqcintyWgHWgkcp6SIxshvxiLKWKh0qQtovQcTadvHqmo26xfIV4rOygMJhwpvR9Koh0nJp8WJnajvimLG3Aj56iIFc4m5yRypZwYRqSiKvgRih5LpKUh76oAJo6p/TBRqf4iNaRLrLqio6vKtIImZhB9Gi0kOaQJKhYYtxF0mdCoSSYAHeEmL6VKqjMnLzQWpR6n/CEiG0SlwaikIoisQyYULBSm4qX4oUOpD6C6qWmi0J05pBokFqynopAsTBzfLH6rpJt3noCoda7vIz6l8yVHqAKorajOKDep7qWppa6iDakKoB2pwCm+AZAfAacCqeCkXoz2piwnbSf8oAyodCPaKUmqD6h+LbGi9SnOqfUkmxLGpwUjjqS9qvSdVq1MImakTaeplMqqWyebKjycDyjXJGormaqSHO0pXh5Wp4QhyiQpKRGo7agVK+KnvaEsGcmpp5uHFool5CTuqUee6Z6+qeEsOySFq/6gran0mCoWKCqFp1IkcyEmHs+oqypxqy0ipimvKLCgvCsAIseGh6lNK4sqgSJIp5Mk8yZiKa4p0ygoKA4lVydKoj6s6qJGIx0oUSgIoE0tZqbhqekqEBNJKVCc3aPbqc6bKacFLCqmwKxznSGjxyXqLoskzzGDJggsjCiRneigDalwIcoeOiXqIRqwLKXyoyqkiiUXIk8oCKD1Gw==",
+    "hdr": false,
+    "height": 480,
+    "lab": [
+     46.26,
+     1.47,
+     3.1
+    ],
+    "luma": 0.4279,
+    "moment": 0.0179,
+    "motion": 37.3906,
+    "noise": 11.345,
+    "quality": 0.4686,
+    "ref_score": null,
+    "samples": 9,
+    "sharpness": 2443.8665,
+    "shot_size": "medium",
+    "subject_motion": 2.927,
+    "subject_x": 0.482,
+    "subject_y": 0.591,
+    "version": 2,
+    "warmth": 2.81,
+    "width": 848
+   },
+   "height": 0,
+   "id": "pt-d889b189-3f0c-409b-ac3f-c92161a6abae",
+   "keep": true,
+   "last_used": "2026-12-18T02:47:10+00:00",
+   "licence": "Public domain dedication (CC0, PeerTube)",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page_url": "https://peertube.dc.pini.fr/videos/watch/d889b189-3f0c-409b-ac3f-c92161a6abae",
+   "query": "boxing",
+   "release_asset": "pt-d889b189-3f0c-409b-ac3f-c92161a6abae.mp4",
+   "runs": [
+    "50211116329"
+   ],
+   "seconds": 8.0,
+   "source": "peertube",
+   "theme": "boxing_history",
+   "title": "20231116_Kick-Boxing 1",
+   "width": 0,
+   "window": [
+    1.0,
+    8.0
+   ]
+  },
+  "pt-f8ac1cec-9d02-4d23-9f47-cf75899f7924": {
+   "added": "2026-12-18T02:47:14+00:00",
+   "checked_at": "2026-12-18T02:47:14+00:00",
+   "creator_name": "amal (peertube.dngr.us)",
+   "creator_url": "https://peertube.dngr.us/videos/watch/f8ac1cec-9d02-4d23-9f47-cf75899f7924",
+   "director": "anthony_mandler",
+   "dna": {
+    "blockiness": 1.049,
+    "camera_direction": 7.2,
+    "camera_motion": 0.883,
+    "contrast": 0.6912,
+    "edge_in": {
+     "embedding": "VR4VsTYQmCnBIf0kHKZdKl0oUaQPGv6b0STXEU2hNSVrq1Af86m4qLOkvCgaINelDixlpTOqphStor0sthDIIuGpTib/G3mgOCsVIbKgbiixqWudEaq4HjAlPZ1DLAwiyyaCqK0jFyUeJeodhqOvHjGkgyFNqsEn+qsOrB0mZ5/dnhulICXYqSeNaqoUqYSkpCiHKx6qfioxL7kptiUdp58mBCqerJykvilhKkYpfypXLbYixKiIp+WrrCrUKCCoLCjnJJQWriytK/Smhaj2qQ2kSCmepCKkmAZbKIOozKDiqBChnid9pWUnDa3OIVuqiSKqqjAnRBc9rIIpgiLiJkEmOqWuocKkKaU2KCMo1ilpJ5uYUCS0okCq+6QeovEp1yWMI1GqMx+aJ5sb1qPpJvo0YicJqfUiLKY9psAYyaUxGDQlHSo4IxwkRqZzLdGqFajHKE2g3SMcIwyVY6eEKamfZi1BNoKokKMurQqlSSbXIy6luCoAp5mZESrsJgWifqYcmTMlL6IYpHuqz6rSqEuogi5Dpn4YD6b2oVidNST4Gx4ogg1QKV0PmCMVobKq+iglpwwgP6uvIamjXyLAHAkrHKCWp0IqkCCYHo0tLRdmp0Mh8CEgpMykPKi6qSwjiiYLoIIq9aMAqI0oH5rwMPQc0aRWrhmrRqQUqQIj+yO6mrwoUqY4pCiiAqQBJJyouxwTqnAleKmDKXOlPKsrpwck0Z99HP4j3xybKEshVqw8JhogbaTSKBWlISCPnsilriaOqBerLqC3KtYkviAgoAAiqqkHI02fSSlsJxAce6UyJVGkKRz+tJKgYiQaplUbNaedIxWoyyT5oKkbbRM6mToX8ajAqW+jIifcpDupASjToJupBqjyHWasXyX8J2qldSdWqbSt9pwxpZWpixu6k4wtKKuVqY8s+yk5LLegGJkTJ6obBymUIQisPSyznyAhgqLwJyust6NfmV8c2CS2qI2Jhyrpq1GmeKkipYejBahQHX+oIaTlIk2kKi/QI6OpyiNBLYAlmyjtod4kZaTDoZsp3qMyHqyoyaeUKFet+ByMoYGjTB+8KeUQuim0FTom+aZZoBErnyt+KIkf1SPVJzogJ6REKhOllJ3UpUeYI6ZHJvMkiCi0pyeoi6O4qO0oSqUopxWo8arxKAAoESj8m/0nZ4q+oN2olxgOjQottCkZIpAjEy2bnr8hXqETKrko5is7qEwl3icEKM4msCYmLB2jACKuqI6qyp1bKXkoNyJcjk8njanWrTIjESGSKiKYJqgdqzYl9yrSpEGhQaOEq3mlCRemlKkhVC0kqsshByCgIG0puykGJJ2irCRyKq+sdagFH5SoxCKloiMfPBpWIg==",
+     "lab": [
+      33.65,
+      -0.54,
+      -0.1
+     ],
+     "luma": 0.32859185338020325
+    },
+    "edge_out": {
+     "embedding": "G6ymGkwo6Sb5IPIi2SUdG4Em9SaWGQYeiKI3nO+h8BxOK2gjZ6iuqW+kaR0qH6kUzCFmkQmfXyd5ItssU6zOKR+sCBJdIF0b5ykmqr8hNh80lVQayaf0KTMkpSRGLoqePCqknQ8pQR4YKNQgxyrXG/qnSCcFq5ER4q3Mn+4k2iZ5KDWoqxvoreOkKxoxrOAhDygeLSscKzHRK5ukqCedodUoN6GHp3adwJvZIxQZdik8LlUjcKEPqCeaASrvJe4bUqUqJUmUMyjaK6um5qJkGdcYh556lqirVqn6m5qs06Tmpz+Et6iqqCeZVqMRlTOsNalnIRwrtKfhrIekU51pmXqlbZ9vptgm/KWpKd0nPC3Nn+KkmRQjpOSf5ajEpVspBB1yo2OidxaEpvYXsyGTH8o13qWPptYpxiZqGRCkwySJJv4qNCnnJekhZqzxJhisWKw7JwIqNCafqAURLZp5KiCQNyxVMzWqKqHhHjikfqlFqRAk7y/7pDukuyk+KLEUA5x5pCooEaRho8mjwqc3IdmlSjCsIp6gAqW2KDQmaiVyJv4rbyiIqr2nliQcHXOoGChYqF8omSCRJ5gjgiEiqYUrHB5dnM4nyCSypLMqqJ7QGwQoEyhYHNukB6jZoxufECrhrlQgAR0hpxSmDKfhLQmo86YTrb6kv6cxrEojsyGgpAsosq4vpzGiuKWUoZYnEqObpl0hvJAeLmOTAKuRotuhSBqVqFGm8aZwIF2jPqPyIC4qgxp7IrKrYheeI/qZlJztpZqVXCN+JlCorpK7nLKhp6cKHMYlMywZITSm+6vEJFygpi3UtcCoeCi2nawkLKINntao+Z74ooAhtJz/KOUjZCL8qJgs5aQTGvurnSK2lgel9STRoYmqVylYkFcl6iEpnw+qUChZpg6mCCC+KIYuBq3ppTkkoaYoLEibgylCJJgq66oXn7So4ycfpksk+yZ+p5yr1CIAqF0cXiALKmCrGSYeozKanaiup9ClXSDgJtSgLKdBH0wpFi/1JmKoKSdfLAKmPyUXHtAjvqa1HX4Z7yM1KCKUmaRUpZSmlSl5o3Og7CHvIf2p5ymYpDaqcKVmJRQqtSuiLGmiwiV9pBEo+hlNKJgo/KluobihvKkGLPyfqqjLqIYj7ZrcqnQvGxHymo6otaGNKPUhUBsMJxYpsCkPqoYheqRToSUm4h2jLISp8iqVoTchWiY3oZqfqSYQHPcf4SKAGY4YYCnTJwGkuaRNqj0g6qH8LWecYygAp+OcOqkCrE+lhKq/K/qMoCZoI8SmQioxII2pbiF8qDuc9KhsIwWczycdoocgkS7PqKAoGSzEptsa16UNKW+wAqwpKV2qQ5sHJSoo6KLVoQ==",
+     "lab": [
+      55.7,
+      -0.29,
+      0.8
+     ],
+     "luma": 0.5387013554573059
+    },
+    "embedding": "f6UIrWsm/ia8JDgivaCrJ3QmCSSjmG6jiSSiIAIBZx4wHf8lEqltqRqjASQkFE+d8SYKpNimSyTFHC4sYqhTJyOs5SHbGbYerympocihwSb8oOucvKlZJXomwpvELbEh6ikCoscmTiV6JAKSriQvoqanDBigqBIoEq90rFUgS51oHaimWSCXqL8coqfnq4eZfikVLH+ooy6fL0MkECSdpkwnFyXoqYOgfidPKQco2ym0Ln+caahMptOnvSjuJtKeDJ5aJC0QGipOLLCmZabxouKhMBzHommlLqRLHY6rHhfRqFcMRaKUq6kjSKokIn+rlaHYqPgo952GrSQl+iVxIZiWp6DFpjejhajwKBQpwyoUH+illiLGpYWnFqrCpZcp/CTDnZ6o/aLdIMglIJ2BJ/81aiHUptkk/aBipRGdcZ4pi68oKCq+Dc4mDaOFK3moW6l/JzMiryIco4IQqqhUKxskqy0ONe6n86XOqgWk0x/xoH6jli4LqHWi2irRKCEkNaP6ou4lG6SEpselTatFpUGqgDDxpIUdYqENHFElNSSuIRYqeSRRG32hqh5sJHqpoiaVpQwn9qErKGIZnyIRoJ0rgZ+vpVIo5SOKnoot/aUbpm0kHiFYnVymA6auqJYftSUBrSonh41dp44ia51zMJOleZ/srT+nw6bnqw0eg4shoi4pRq0tpOehDaWPGl6fEyGhp5knXag/K5qgXaxyp6oljRSEoqiYAp2TJxQaNKoWKWMndyOmJdupWRjMJSGgtx+OpjiidhhFKQ+lZSFAnSSZ/6qHIIsgjizLJM+gSKoknsulQisHtm2kKiSQo+Eh6KhoGyqpkhxqobgfdaCzJConbqGVp60m0xwyHqarYCIdnEmq4xDypG+qcypVIIOhJSg3qYGs+idKoUGp4yXaEvotdqwIpnkpCyJGLCKoRybSmTYmb6Q5nLmqtSxboKseiIA6IiKrLp/WpEwdkSK9mF+p7Sa+pFaj8qhqpKSl3aGgKB6nl6FBJHcfYC9AIb+pmB8oLBAflCkdEnkk1aZqnv0oliCRmTao4KaSJtmqByUDoKmiLxtuJGenPyghIB+eqaWBIWsr8Su3KVqkRSO6JVwjAKDgKNUbfaPtnE+fXKhUKS2cUqJarDqeXaBZqWovfZHRoxKi+aj/KHUoySGpGMklBCQtqACn/qC7obspjigpJVGk1CzEpVegJaNIJisozSuJpdYixihyI3ogpyU2K76gpiA9qDWlKR0RLHIgOSTdpKskpKlCrSMoVJ4CLA6lxpN4qC4kVSqiFCCokqUcrAIVkqR5KTOeuiyDpiMjpyx4oLEkHisuIBMkThuFKfKunal5JGmqlh7GJBYjNpgQFg==",
+    "hdr": false,
+    "height": 480,
+    "lab": [
+     43.05,
+     -0.43,
+     0.54
+    ],
+    "luma": 0.4159,
+    "moment": 0.0498,
+    "motion": 66.4036,
+    "noise": 10.099,
+    "quality": 0.4646,
+    "ref_score": null,
+    "samples": 9,
+    "sharpness": 2040.1976,
+    "shot_size": "medium",
+    "subject_motion": 4.776,
+    "subject_x": 0.483,
+    "subject_y": 0.55,
+    "version": 2,
+    "warmth": 0.45,
+    "width": 854
+   },
+   "height": 0,
+   "id": "pt-f8ac1cec-9d02-4d23-9f47-cf75899f7924",
+   "keep": true,
+   "last_used": "2026-12-18T02:47:14+00:00",
+   "licence": "Public domain dedication (CC0, PeerTube)",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page_url": "https://peertube.dngr.us/videos/watch/f8ac1cec-9d02-4d23-9f47-cf75899f7924",
+   "query": "boxing 1950s",
+   "release_asset": "pt-f8ac1cec-9d02-4d23-9f47-cf75899f7924.mp4",
+   "runs": [
+    "50211116329"
+   ],
+   "seconds": 8.0,
+   "source": "peertube",
+   "theme": "boxing_history",
+   "title": "\"MONARCHS OF THE RING\" 1940s BOXING w/ JACK DEMPSEY, JOE LOUIS, GENE TUNNEY MAX SCHMELING 72352B",
+   "width": 0,
+   "window": [
+    1.0,
+    8.0
+   ]
+  },
+  "wm-06f668698f72": {
+   "added": "2026-12-18T02:45:50+00:00",
+   "checked_at": "2026-12-18T02:45:50+00:00",
+   "creator_name": "Wikimedia Commons (public domain)",
+   "creator_url": "https://commons.wikimedia.org/wiki/File:Men_Boxing_(1891)_Best_Quality.webm",
+   "director": "anthony_mandler",
+   "dna": {
+    "blockiness": 0.753,
+    "camera_direction": -54.2,
+    "camera_motion": 0.034,
+    "contrast": 0.5144,
+    "edge_in": {
+     "embedding": "haY/sK4VG6SeJ1QhwKYXpRifo6JopAcn75nYpwOkJpVFMc+gpZrnpnIkyKF/qJujMiZ+nK6dM5jukakdbqx6JQyViycwnCEsdxUwKC2iGCZeJzWlJqpzppSZ3aBYp1khsimpHNWc7ii2pVAgRqzqE2enWx47HQal8iqhG0AkIpxSnUqoeiLlJ/og+ChDsXQeQ6ajKVmiTrQIoWyoNaXHmaYo9CbEnzqmJZ8FKV6RW5y3Hrge+KaJJy2osKVqKY6p7xCKl0MmOZ4sJE8cRCrWnNOmKiRzrEoqNyqbJjcmICNXpdekpR4BrLmnnZWQpNgsb6ilHz0ohJEHKGAQGqYkJgek/Z3cn6gq6ickqe4fjamQJnChF6YYIoqlDKtOKRujuSxkIUymiBmJJSmXXRhFKOw0BSHmpccq2iGbna4mNiHEq7+ZJaY/J9IowasNIjyl/6gaIIibcyOXHhekMJuwqUWnMijqodAkBCiyobgj3h8aoVqdqhIhoFkoqZ8ppaos26mfGeGjUKQCqBYrxKZMpigcKSyvqGKRE6WXk24lfKWFJtWoJJqApUWoMyLUFFUjEKj8IMkWZi7mJ4Qn6iZOp40lDag9KaEhMJvpklOo4KdMqV0joaxnKOaZ3STvI8IhuaMEt7UfwSczISulipiYKjWHB6QUqp4nXypDsWWoASYbqIkkfh8bIBmfw6JJKeaks6fUIwClA54boWQkhillqPskDqRqoTimAiVQqYkexyocJ6cpO5V8pSekyaMLKnGpBqeZqYglaKTqosGpgSbPpDMhS6D7pLkdAhVVo0UocCSarZkYP6vktH6hwyPWIfSe46ASKuUf8x/Vl/IhjKKjKeMkqSafnRIsuit+pO4d5ikGrO8hwKogJ8MoRR3sJeUgFSkGoYwqyxfBHyIrkBtwmfwhjSEhKU+mPqs/pIulX5UbmfGncR1NpJkpJ6A6KfIlwSM9J6WdThi+ICohgRvZJV0lupD9p10jVKLgpHYnFSk1pYSpdZo7GOomh6I4quakzabiK32os6EailyIVB4ZqRYlHiDfJWUnga06qEEoDawHpZmgISPOIn4hoqoRmNUox6OlItIkZiWCK7moMSUzJPuoQqeOKpAhQ6DooAGs3CbTpMAi7iRHJ2Wo/KlWqGCioSibqBalvKSlJj8n6yMRIkaROZr8J2MmaRb5GSmoviCdIF6nsiZwpdMcvSAqq8Yq2ijepyahFywsH5welKZtIOUn+ylBJ/agDqRNK2WnainIJ+yhBKd3rjoe1anIp8amnB+WIUEaqSN/pHepwyn1JPghIKTeL2SpCKYDKL4maS0dI7If5KUXIKUUraXQqlwqPCTPlUuY0Syqpt+gOye5Hg==",
+     "lab": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "luma": 0.0
+    },
+    "edge_out": {
+     "embedding": "r6xqrMyn2h41HZgptSUCK6wJ+ShvnBupPJwTI9mn052WoD8qmadHqYwnmSvinzOkaSbOnKKnFhNeKJ0o4anJI+CqtSjLKHCWZSiMqCMliSNVpvCgFKnQKh2YNaY4KgUlKyjwiaMnCiwGKEEk5yRHIDyLmyhJrV6YfKzKrG8oYB40KMCkyye+nyUobqjgqhcoWyjSKPmjUzAnKcGeqCXqIXcsYyTAomank6EMKSymCisBKssmXqmRkrKoVCruKCGpPikfG1skiCVfK8Ignho3qmah+hyTI6omtqEmF4KpQxhyp88nrB5OoUUehx3TntSvbasXpxUpQaR1rkAoT6rMJGskcJognQgklqBDK1klai3KJ/comp/eoQOnraUMJ14laSLroxyijh8VKZAorSKepGw0r6f9rOUjs6DxpRwo6iMtnkEmmChRKJ4iSa1PJamsj6zYJP4nZxkQoHQbO54nKQGgAC0LNM6qxKS8qX+i96wuJEuaBS8ZqC6goCjkLVesX6RmG/wgqJ9Eqb2px6tPp8Ku+S3fpRKpV4vWKN4c4yWmnJosHSwoH5cg0ik2pYippaEXpHQin6Z2KOGe6yThnNknMaJdqbUqQxm8I0QraKiDpF0h4CiNqIIc16UyIt+e6Bmlq/goR6I3p2+k0aZlMFuohY7/p5KptaffquMhtRR2qVgrXa+Wqyoa46NSIOOpniMOn5sc2KMYK+GQaKpCnzCkEiGVqECf7qd7Gi4fnaqNHRooXqdPqRConabInVYluBbQoBgfkSgZnVWki5wGqB8kVhyNJREhwTADLPOhJqswKnGpfix0tJmk3yQ5phik+B8ZpIGrjSlOqT6nuaUZo2YZlSXApXsshyf3np6o3Z8GnbKql6uZqDStxysGEQYmDiSGqLKoIiw3mxQlKg1fI10uRqiTpXsovCtHKrKh5if7oaAmpa31H+GrtirIAcmduKj6GkuqZaTbl3CeNKUAnCGsaiTLqzuIcqzUJVQfUqycGVaki6cLKbak/C3/JJOpeysYLHgmfyuUHfYpb6lRoUYiZCWzpLaqWpt8qNmpWasQqEipbiVhLCyoIS2TpHqsERZRo4csGy1ALIAiESlyoe8kk6WAKQkckZ9ro/qoS6wLKw6nIqiwnbKlO6lhHWgv76lalwyiBSAwJV8nRyQCH5cqRidSpmCdXyQnIYMhspbhLruodym7pkidoSVoKhcoBiwepgqUFSY0HcGjgyTrJg8e4KW6qYyozSOfJAooVypvnl0odadhrHgV5KIKKJaYlp6Upn6nQC2bphclt6L4qOqkVCBeHjOh8y02qjEcmy3hpRUpoypFptehQB8qJhuvLapBJTmk/6q1ISadRahNKQ==",
+     "lab": [
+      20.71,
+      0.0,
+      -0.0
+     ],
+     "luma": 0.20735718309879303
+    },
+    "embedding": "4qq4rVmmyyYQJecnRR0OKwoXKSjRoASnqZ/3JIGnNB3pI1goV6muqoslFik3pRCmayZPpuamcxpVJJApvaonKIerVSh0JMgQPyiUp6sZdCTQpI6hN6s1KTscoqV5KlsnUCnFoKEkKyvVJIggN5kdIOOlViUErGmdhKkOq9UoJZViKD6kGCdAlFkoPqUSrawaaigTLLamzCzCKyeY3yYGHRwsOChIptujHaDSKjAa0CqfK5Mm4KlMmPmrGip6KCyqrSiLIxAlAyjbK2AV7R3pqG2c6B4nou0inJBcJKOkmh4EqFYj2iKIqL0iE6bvglmtx6ntpvYpoJi/raco5KjRJ8Ug8KVQmKglDZrTKAcoyCsXKC8l0hxbn9CozKgsI+kiKiV6nh+mkR8rJmspQSFQoq41YZ0PrEUodBjyo5gn4xxrpEsnpSYxJmQk2634KJusMKwKJMkn8CCZpcqi457zJpijqixHNJepbKULq7ideqpRFMalSi/AqPGdDSdhKpGnqKYzGREkwaSiqHyo2KqSp36tbi4+pqKo8J7BJs0haCE2l0YqLSrwoWaZsSh6oLuqGhs0pSok9aP6Jx2jVifZpPoo16blqLcqvSIoJKUoBaRlpCojaiCdpAsU/Kd4IWqW8qY7sNgpgZGJqEmgtaY/MA+liKB6qAWkAagSrRgekCSLpgss7a3kqiaSm6ePJoOpTRsqoxeY/p7GKmweMqw8ooWh8RgNqAAXsaRTnB2gPqvEIg8mjKaEpxSpB6ZcH6Yh1iA5p8UbRCjUJLyknZSgpWcm+qNnIpObzDDIKXekPastJICpLSqztd2ZaSPgoBKmCaRvJIaqviiBp0ybeKR8noIg3CEHpp4p3CtKn/WlGR9joa+oIKvZnzesTSvkIcgmMCeNp1yp6Socm54k04zam10t0ammFCUmrShJLCyoCiPgo9cj5au3Fj+qOSohDs6ea6jkJAus8qHOnbUYAp1boEGnviX5qXCcZqt7JOUb8amcIoynqKUdKA6l8C3VJEasjikHLdwkmyoYnZoo0qnFpWQjFyAqJFCnbKjsqMGoPapxoxOrriO8K0WoDColpJiofaIcoWYrFS0ULIIhiCjOFnciyqO1LF8ihqMkpres26oCK3Wo8Kdgot2kVKmopFUuEKaMoReeMaRNKOgo0yQ9HCIpeScMo7ii/iaeIOkZjyJILCyomSlCpuIY3CUqKj0qCizUp84bSimTIEeaTiblKCwMRqADpx6nfiM7KdMfMSgFplUlzagjrY2iYaVpI84eypgzpoKnpysTpeoU54z9qXia1KBqKpieEyxSqAUmVC7ipDYq0ikXpM+gXxjoJBauD6qGIyOmeaOUECyanaUWKQ==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     17.64,
+     0.0,
+     0.0
+    ],
+    "luma": 0.1762,
+    "moment": 0.0389,
+    "motion": 31.6413,
+    "noise": 5.631,
+    "quality": 0.4505,
+    "ref_score": null,
+    "samples": 6,
+    "sharpness": 656.1674,
+    "shot_size": "medium",
+    "subject_motion": 2.555,
+    "subject_x": 0.373,
+    "subject_y": 0.5,
+    "version": 2,
+    "warmth": 0.0,
+    "width": 1440
+   },
+   "height": 1080,
+   "id": "wm-06f668698f72",
+   "keep": true,
+   "last_used": "2026-12-18T02:45:50+00:00",
+   "licence": "Public domain (Wikimedia Commons)",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Men_Boxing_(1891)_Best_Quality.webm",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Men_Boxing_(1891)_Best_Quality.webm",
+   "query": "boxing",
+   "release_asset": "wm-06f668698f72.mp4",
+   "runs": [
+    "50211116329"
+   ],
+   "seconds": 6.96,
+   "source": "wikimedia",
+   "theme": "boxing_history",
+   "title": "Men Boxing (1891) Best Quality.webm",
+   "width": 1440,
+   "window": [
+    0.0,
+    6.96
+   ]
+  },
+  "wm-7b041a761673": {
+   "added": "2026-12-18T02:45:59+00:00",
+   "checked_at": "2026-12-18T02:45:59+00:00",
+   "creator_name": "Wikimedia Commons (public domain)",
+   "creator_url": "https://commons.wikimedia.org/wiki/File:The_Boxing_Cats_(Prof._Welton%27s)_(1894)_Best_Picture_Quality_Available.webm",
+   "director": "anthony_mandler",
+   "dna": {
+    "blockiness": 0.953,
+    "camera_direction": -90.0,
+    "camera_motion": 0.589,
+    "contrast": 0.5702,
+    "edge_in": {
+     "embedding": "xx/TrCIkliqlE0AnOp9tJwYlVKc1qMKcbybyKHEVHBwvow+jZRjvlXKqOBh6qJGmgxrinF+pfKNwqZQocqm2KBSsWirRpiCdViVWGpMkuSctqvSceaxPK2qjK6UQLAIjEiz5pysnXCqLkOwaxxjBqSumVagBqZ4lQK4wrEMcVCTvKRmphiYbKBMmBKp8q+OgZyhRLcmg7i9/LrwrJikNqnUreirKpT2krZmgIqgpMComLNUivKUDplCnjig3Kc6kp6UvjMsgASzFK2GgRaUJnNSgOiRZpryluaUpKAUlWKPSqZ4aryUYrxwczaceE9Sj+aRbJDwlWidgrQUtXxldIpGjIKiKqTunPKhVKCIjaS3voICoQJiLp2eozakIKG4sGSRzqEqrDSKbnEAdDSAlKfw0eyQgqlEgNaNLJBOhqKRQpIwSPCg2IIMq5Sn0Kxql9KsUKVoh3CSbpPYZqawFLbcg+ivENAms+RW0pVaiIaWzpRytxSqup8ikjCpSKLErXqgvGH+gCiGRqRSaSaqAoCKuni9wrUofXyLUpoaa1CfFpTMnmCrspLElTieQIsGiVCZuqyMkpKjhKLUe7CPgplaasw2HmDsnWqEGIakoZCStq70NZqA6oQSoHqmaoj4ZOCExrWcnFx0qHjsrwqRyMPGodiJ1qbOl16h7qxyZuaSAl0YmCRTbIackTKO+Ir+oEqD8qMIltKh3KU2lNqm4qUyh4CeSmY0oZCdPIRMgFqyfJgAiU6FgJJOppKQfH6qk0yd6ozEiYyEQKPWk2p8AIwEcv6o8KQkkgiyoohCkoaVpJgWnVCkFtamaGydjpqAapKpXIPipkCdSow4kfZ0iLJwpj6jJqwuodiTYo8SrvSqFoWep2KD0paKs8ibxJlEjuSS6nweuUixzp0keViT2qXApSbC9oOMjESvDKckJNyCiqz0nACJYHeukzCyLIMIfoajrKpKpjx7RqJqWRCbEqmqlIyl+otmlFyEXJ2ymmhnKpbCmGqPfohom1S6VphirmyhuL7AoNCoOqy0qbKSgHD4iPyg1Lmmn76yipEKk1p1wlPCcrKCUJYIjtJwvJ0ej8KQMKUElzysdKQMlHCSxmdwizqDAJ/6hUyGMqYIkE6nTJFifKSCArHIcdaG0qIwj6JCyqfol/KvRIuQfOitzpPchsx/Mq4KmsyXzmxUsASsroJylEylGpEsjBaT4LNAnyivVp2Io+iH0Itsn8CdyJKmnvCYfo8aiqpjaKHSdz5okplUqtKaMrNcpQKVdKoWQTx42q7sem5w2pm+Ta6boqEkfZKBBKVgbXifcpd4cSC4nJK4mVigwHbYe8x6+Kaqvs6WWKa2jRynzIn4k/yXTJA==",
+     "lab": [
+      28.06,
+      -0.69,
+      1.92
+     ],
+     "luma": 0.27213746309280396
+    },
+    "edge_out": {
+     "embedding": "LScpsOOflywxJI4mC567KCgpoqUcHGujxaOHHpCgxiJ8oGAk7KVDJSmr8SH9oFClkSralcqiNSdtqR8oVa3VJRepsie7qBKVWimSFdokmyg7qdKRGKb+JOGYN6fnK1GY6SjOpzAryCcjIGEju501F5SiuajSq7AkBab1qlehJKGgJ2SqwiRApeUmManxqvgQ5CgOLnGkGy14KcEohyeMoSImwCl+p36nOCjlILorIClUKTokTanTluWrdylaKZCrQKO8lJclQSupLBwZsiHMp0ikMCWaqK4o2KHrIMCZLaT2qAid3SFkqXAl3qkuITOnGqklqJwegCjbrHos2BnTIiilP6gcqUuoE6WcKIEZKSuDJQgfnSZvqEKhN6cGEQgtRpsKqFmfLyVmHUUgB6VuKVg1tiHwquAdNheeqSOSh5UDpTYpeSUCJ4AlSCUELN2hrKwoKxosMCjmpR0UaatZMIEi2SqnNEeo5hTGpAyYfh19pmyq0CjVqhejBysoKPYiZajjHzUUzJwErOAf76jIoWqrvy1SrqYQspjQp+GKiyj6pUskZSPepe6b7iMHpjimfypkquApf6hyJgWkoyIEoLuhR6A6pFaKfCVBJSwrlSdnp3IkgZ07q4SfTqofqfYe+SDCrAYqtx6+JDoo4p9LMsilRygtoAsXfKvxqtghuBxElSIo4RTEIn0lWhpvpr2kNyhhp6ekOaW7JC2jaqyPql6ejJ8snI8kRyAZIWKoIh0bH9ol1qRtJ/ynk6GCqPWkHijMmp8YAqDUJZ+o1Ik3m80gc6T5JSGjWjEVpL6iG6zOKFakky1dtVuQLB8SnsQUHKRZGsytriQyqGCkY6lyK7wnIaaQqLemFiv9p9+tciSFJGil8aEhoqepXyZCGdQjNRu8qI6sGCacnW+lGCm6rLcqsa36qEMnjiqHLAuoKCJMpfqiCaidnqGjEy57nJYdLauLKMKpuCgFqJYkBSYmpZKjhCdXmjihzhFxGeWmDyihH2+jtBxOmo+evizXnrqqnCeRLb4q5ikap00q8aSRHCAXDinwLGKrD6q6pmynF5wloOKkqCjKKZenTya7IQKnkafAJ9cmUixNLCQhyR4wIcYh7pOeJzSkciAjnSohmqUnI3emTiYFqHGmYKb4I/cpURqjqfWkpaOyJEwsNCUZqvMoC5qbpvIh4Sy2pTQslydUKbGg8SvsoVSgO6BTKdUddSpspb2C4KCVJ9ii3ym8KeWm2hgHJeKdkCS5KCuaWCfKpUspqqZ1q6AoLSC4KZknmxDyn1Yk7iZWqHMnVAucoBQkk6dLLKKjEy2apiYaDih8KPEoHCnBpISP/SbXJxWufaleJRCfnCpknvMhmiF6Kg==",
+     "lab": [
+      37.51,
+      -0.58,
+      2.12
+     ],
+     "luma": 0.3593846261501312
+    },
+    "embedding": "qiTCsEEk/yzxE5YniKOUKWwos6g6pEggMx9YJ6OicSJOqEMamqZ8EkOpySWipHOoSib3osSnVyJIqcAqYqxjKcCpzih6pTQehyj1I8YjPSeFqoOcuKuFKO6hk6FxK8CUTyvHqOEoGigEFhMcHpmloWyjWqPEq4klJ61zqtCbAwwjJ/apZyeBnGwl6av+qvWgRyheLs6lNi4qLdEosyjlp7QmgynMqGelbSP2Jr4osyndK0MloKg4qDSrkih8KfOohBBCI3YjQiwELA2KWBNUo8qi0yVsqPWiI6UfKf8lC6Y+qBagWSOerNOWtKngGdanbqZFpuMk3SZmrW4tggwhKX+XhqmNqPOmtKeXKKElEir3I0qiriJzpfSof6beG8YrAiVKpEipUxWon2CfAJCjJVc1aCVUqgQlh6ArogoO0KA5pSolzCcqHJcn5R4uLPWoSKsqKHMofSjnpbCbWKxpLK4TQCyLNYmpIR/qqcigwJSwplasIis9qZulnyoqJnkoBKkmHqqZGiMXquykPahInQWt8C8QrBEiup70pdCawiIfphcmwSZWpuoi6yPPHCik1ijjqlskvam9Jqmh8iF7n22h8pibov4lpiAGJv8rTCasqjqYGZhdpUakIasmpkWNTiAfqysp7qBHHmgryqIFMZij6aUcqQmmDKv9qnIeCCNLpF4mnBxPnPwhDaOYlielViDTqLKg26h/J1ulva2JqNEIwhgMHHcmLSXtJdWh26pkEe4jVaRHKManPKMknd2hNCnJnvqgdhYpKSmbBR2pHSUeRajAJrijoi/opVSgsqjBJjac3ihdtQ2ZhCRUoUUeM6lEIParxCaQpJ6b6Zy2KPcmmamJqgeoECkKpbes3CsOnXOn6aVRpIeraSQSJBaeDiQwmaOtOie2pLmcDCi0qyorf65fp+IpGSleLS2iPZ8ZqDkVASFDH9yksixxog8jpKicKTKsEhzmp3CdvCQJqIidHSh7qMKgvBu9IZGksh42nhmnw5XemksiOy6WExmrUCXvLwcnaikRqNEnGZ9LIHWWGCgOLo+o8KmUqCKp3ZyxHkahEiXoKmgffZiYIgymAabNJWUoOizRKXEkeiHsnycfTqJMKgmkbx0+oigXGKi3Iv2beCWMqOkdjp32oRIew5mEqgQZiquJI0onpikKp4Mi/yELqDOhkCoFpmAsEyspHhwTWipZnvIeFaLYK50mUir+pjQkzCPgJG8iBCXBKnil2BwEF2KkMx00KcQjDRgIpl8pDqLNrGAozx9tKJojSaJ0qh8hcyVrpW0iqqBppvwghKOVKN+HvSdlpNsZAiu4JF0qXio5HOecaSTeKV6tCaRmKPykbikInc8l+5FFJw==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     29.68,
+     -0.58,
+     1.93
+    ],
+    "luma": 0.2872,
+    "moment": 0.0373,
+    "motion": 32.7498,
+    "noise": 10.245,
+    "quality": 0.4615,
+    "ref_score": null,
+    "samples": 7,
+    "sharpness": 1845.1033,
+    "shot_size": "medium",
+    "subject_motion": 2.564,
+    "subject_x": 0.475,
+    "subject_y": 0.645,
+    "version": 2,
+    "warmth": 1.81,
+    "width": 1440
+   },
+   "height": 1080,
+   "id": "wm-7b041a761673",
+   "keep": true,
+   "last_used": "2026-12-18T02:45:59+00:00",
+   "licence": "Public domain (Wikimedia Commons)",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:The_Boxing_Cats_(Prof._Welton%27s)_(1894)_Best_Picture_Quality_Available.webm",
+   "page_url": "https://commons.wikimedia.org/wiki/File:The_Boxing_Cats_(Prof._Welton%27s)_(1894)_Best_Picture_Quality_Available.webm",
+   "query": "boxing",
+   "release_asset": "wm-7b041a761673.mp4",
+   "runs": [
+    "50211116329"
+   ],
+   "seconds": 7.0,
+   "source": "wikimedia",
+   "theme": "boxing_history",
+   "title": "The Boxing Cats (Prof. Welton's) (1894) Best Picture Quality Available.webm",
+   "width": 1440,
+   "window": [
+    0.0,
+    7.0
+   ]
   }
  }
 }
