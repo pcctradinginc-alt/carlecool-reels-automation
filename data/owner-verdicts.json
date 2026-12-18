@@ -419,6 +419,23 @@
    "production": "regular",
    "track_id": "2437525047",
    "excerpt": "second"
+  },
+  {
+   "issue": 431,
+   "verdict": "rejected",
+   "at": "2026-12-18T12:24:03+00:00",
+   "reason": "opening",
+   "reasons": [
+    "opening",
+    "emotion"
+   ],
+   "theme": "new_york",
+   "director": "dexter_navy",
+   "director_version": "2.0.0",
+   "slot": "2026-12-18-3",
+   "production": "regular",
+   "track_id": "2437525062",
+   "excerpt": "second"
   }
  ],
  "trend_choices": [
