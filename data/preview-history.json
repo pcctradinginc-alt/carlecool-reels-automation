@@ -7199,6 +7199,39 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-19T09:04:11+00:00",
+      "kind": "daily",
+      "run_id": 50464131706,
+      "track_id": "2437525041",
+      "video_ids": [
+        "pxb-172173",
+        "pxb-338716",
+        "pxb-216959",
+        "pxb-386544",
+        "pxb-3755"
+      ],
+      "sha256": "9ec965e01f038db48582211bb890c4070c68f59d7b7bc85d4e444eb1423d66f3",
+      "trigger": "workflow_dispatch",
+      "style": "the_blaze",
+      "theme": "mediterranean",
+      "trend_bucket": "signature",
+      "hook_strategy": "unusual",
+      "excerpt": "second",
+      "length_bucket": "narrative",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "slot": "2026-12-19-2",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
