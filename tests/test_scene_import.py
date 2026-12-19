@@ -312,3 +312,14 @@ def test_download_problem_is_a_fixed_category_without_urls():
     assert imp.download_problem("ERROR: [youtube] x: Sign in to confirm you're not a bot. https://x") == "bot_check"
     assert imp.download_problem("ERROR: Video unavailable") == "unavailable"
     assert imp.download_problem("weird https://secret.example/sig=1") == "other"
+
+
+def test_staged_source_must_be_the_requested_video():
+    url = "https://www.youtube.com/watch?v=1CzKq-mvSDs"
+    assert imp.staged_name({}, "youtube", url) is None
+    assert imp.staged_name({"stored": "source-1CzKq-mvSDs.mp4"}, "youtube", url) == "source-1CzKq-mvSDs.mp4"
+    for bad in ("source-QhF6OIDhKbg.mp4", "../source-1CzKq-mvSDs.mp4", "source-1CzKq-mvSDs.exe"):
+        with pytest.raises(ValueError):
+            imp.staged_name({"stored": bad}, "youtube", url)
+    with pytest.raises(ValueError):
+        imp.staged_name({"stored": "source-1CzKq-mvSDs.mp4"}, "direct", "https://cdn.example.org/v.mp4")

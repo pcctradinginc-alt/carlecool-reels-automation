@@ -97,6 +97,32 @@ def download_problem(stderr):
     return "other"
 
 
+# YouTube answers GitHub's datacenter addresses with a bot check (19 Dec, run
+# 50469386166: "bot_check"). The owner then downloads the authorised video on
+# their own machine (scripts/stage_youtube_source.sh) into the private inbox; the
+# import reads it from there. Provenance stays the YouTube URL of the request.
+STAGED = re.compile(r"source-([A-Za-z0-9_-]{11})\.(mp4|webm)")
+
+
+def staged_name(job, kind, url):
+    name = job.get("stored")
+    if name is None:
+        return None
+    m = STAGED.fullmatch(str(name))
+    if not m or kind != "youtube" or not url.endswith("v=" + m.group(1)):
+        raise ValueError("Staged source must be source-<YouTube id>.mp4 of the requested video")
+    return name
+
+
+def check_media(path):
+    if not path.is_file() or path.stat().st_size > MAX_SOURCE:
+        raise ValueError("No media within budget")
+    with path.open("rb") as f:
+        head = f.read(12)
+    if head[4:8] != b"ftyp" and not head.startswith(bytes.fromhex("1a45dfa3")):
+        raise ValueError("Expected MP4, MOV or WebM")
+
+
 def download(kind, url, path):
     if kind == "youtube":
         # No shell, playlist, login cookies, user config, or inherited cloud credentials.
@@ -143,12 +169,7 @@ def download(kind, url, path):
                     if out.tell() + len(chunk) > MAX_SOURCE:
                         raise ValueError("File exceeds budget")
                     out.write(chunk)
-    if not path.is_file() or path.stat().st_size > MAX_SOURCE:
-        raise ValueError("No media within budget")
-    with path.open("rb") as f:
-        head = f.read(12)
-    if head[4:8] != b"ftyp" and not head.startswith(bytes.fromhex("1a45dfa3")):
-        raise ValueError("Expected MP4, MOV or WebM")
+    check_media(path)
 
 
 # Owner, 19 Dec: "unser eigenes kleines Szenenarchiv" — only the most relevant scenes of a
@@ -306,7 +327,12 @@ def run(job, client, bucket):
     with tempfile.TemporaryDirectory() as td:
         work = Path(td)
         src = work / "source.media"
-        download(kind, url, src)
+        stored = staged_name(job, kind, url)
+        if stored:
+            client.download_file(bucket, prefix + "inbox/" + stored, str(src))
+            check_media(src)
+        else:
+            download(kind, url, src)
         clip = semantic.load_clip()
         if not clip:
             raise RuntimeError("CLIP unavailable")
