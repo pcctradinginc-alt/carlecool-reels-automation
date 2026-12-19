@@ -1,6 +1,8 @@
 # Heartwarming und Human Kindness
 
-Stand 18.12.2026 · 66 aktive Clips · LANA im Thema `warm`
+Stand 19.12.2026 · 66 aktive Clips · THE BLAZE und LANA
+
+THE BLAZE berücksichtigt bei `kindness` die Kindness-Clips, bei `family_homecoming` die Homecoming-Clips und bei `homecoming_kindness` beide Serien abwechselnd. Frische eigene Clips kommen vor der externen Auswahl zum Zug. Themenprüfung, Quoten pro Quelle und Bildprüfung entscheiden über den finalen Schnitt. LANA verwendet die Serie weiterhin bei `warm`.
 
 **Schnittregel für diese Serie**  
 Schrift auf Kleidung, Fahrzeugen, Schildern und Gegenständen gehört zum Motiv und darf sichtbar bleiben. Eingeblendete Untertitel, Aufkleber und Texttafeln durch Kürzen oder Verschieben des Bildausschnitts entfernen. Vorrang haben die Handlung und die beteiligten Personen. Leichte Unschärfe, Handkamera, Nachtaufnahmen und kurze Einstellungen sind zulässig. Beim Schlägerspiel, den Bürokostümen, der Hilfe beim Anziehen und am umgestürzten Auto bleibt die volle Bildbreite vor einem unscharfen Hintergrund erhalten.
