@@ -9214,6 +9214,166 @@
    "hook_strategy": "music",
    "scenes": 6,
    "length_s": 15.94
+  },
+  {
+   "issue": 460,
+   "decision": "published",
+   "video_ids": [
+    "pxb-241800",
+    "pxb-110442",
+    "pxb-31236",
+    "pxb-276973"
+   ],
+   "run_id": 50532026369,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1461,
+    "downloaded": 10,
+    "library": {
+     "catalogued_director": 111,
+     "eligible": 1,
+     "reserve_locked": 3,
+     "selected": 4,
+     "with_file": 47
+    },
+    "library_rendered": 1,
+    "on_theme": 18,
+    "on_theme_left_out": {
+     "pxb-237456": "scene check"
+    },
+    "reachable": 64,
+    "rendered": 4,
+    "screen_time": {
+     "pxb-110442": 4.67,
+     "pxb-241800": 4.92,
+     "pxb-276973": 4.75,
+     "pxb-31236": 4.75
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 14
+    }
+   },
+   "motifs": [
+    "american flag",
+    "ballet",
+    "choreography"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "pxb-110442",
+   "pipeline": "cinematic",
+   "critic": 0.744,
+   "coherence": 0.4248,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6186,
+    "coherence": 0.4248,
+    "critic_total": 0.5339,
+    "critic_weight": 0.3,
+    "director_total": 0.6549,
+    "distinct": 0.6667,
+    "fresh": 1.0,
+    "moment": 0.2117,
+    "narrative_total": 0.6495,
+    "opening": 0.7783,
+    "quality": 0.4932,
+    "seconds": 19.08,
+    "total": 0.6505,
+    "variant": 2.0,
+    "variety": 1.0
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 19.09
+  },
+  {
+   "issue": 461,
+   "decision": "published",
+   "video_ids": [
+    "se6A6GqTIm",
+    "pxb-129483",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_672896",
+    "h8ECpzuC2j",
+    "wm-09a41a94630d"
+   ],
+   "run_id": 50532243612,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1451,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 100,
+     "eligible": 5,
+     "reserve_locked": 2,
+     "selected": 6,
+     "with_file": 17
+    },
+    "library_rendered": 0,
+    "on_theme": 17,
+    "on_theme_left_out": {},
+    "reachable": 34,
+    "rendered": 5,
+    "screen_time": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_672896": 1.75,
+     "h8ECpzuC2j": 2.63,
+     "pxb-129483": 1.75,
+     "se6A6GqTIm": 2.58,
+     "wm-09a41a94630d": 1.75
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 10
+    }
+   },
+   "motifs": [
+    "alley",
+    "city street",
+    "sneakers",
+    "spray paint",
+    "street"
+   ],
+   "style": "dexter_navy",
+   "variant": null,
+   "theme": "street_culture",
+   "opening_clip": "h8ECpzuC2j",
+   "pipeline": "cinematic",
+   "critic": 0.726,
+   "coherence": 0.3808,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5336,
+    "coherence": 0.3966,
+    "critic_total": 0.4378,
+    "critic_weight": 0.3,
+    "director_total": 0.5747,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.3496,
+    "narrative_total": 0.4911,
+    "opening": 0.6252,
+    "quality": 0.4046,
+    "seconds": 10.46,
+    "total": 0.5519,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 10.44
   }
  ]
 }
