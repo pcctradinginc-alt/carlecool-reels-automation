@@ -517,6 +517,25 @@
     "pl-DateWith1950_2",
     "pxb-221536"
    ]
+  },
+  {
+   "issue": 441,
+   "verdict": "rejected",
+   "at": "2026-12-19T06:39:15+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion"
+   ],
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525041",
+   "excerpt": "hook"
   }
  ],
  "trend_choices": [
