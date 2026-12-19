@@ -6044,6 +6044,58 @@
     "pxb-41246",
     "pxb-79"
    ]
+  },
+  {
+   "at": "2026-12-19T10:40:44+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 2,
+     "content_excluded": 11,
+     "missing_cache": 10,
+     "raw_hits": 1,
+     "searches": 8
+    },
+    "pixabay": {
+     "cap_reached": 6,
+     "content_excluded": 56,
+     "missing_cache": 36,
+     "raw_hits": 609,
+     "scene_failed": 2,
+     "searches": 14
+    },
+    "wikimedia": {
+     "content_excluded": 1,
+     "raw_hits": 9,
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 4,
+    "catalogued": 1407,
+    "downloaded": 8,
+    "library": {
+     "catalogued_director": 93,
+     "eligible": 0,
+     "reserve_locked": 1,
+     "selected": 1,
+     "with_file": 15
+    },
+    "on_theme": 16,
+    "on_theme_left_out": {
+     "pxb-1258": "scene check",
+     "pxb-172": "look-alike cut",
+     "pxb-86256": "scene check"
+    },
+    "reachable": 33,
+    "stock": {
+     "candidates": 18,
+     "on_theme": 15
+    }
+   },
+   "run": "50475777618",
+   "theme": "ballet_dance",
+   "used_ids": []
   }
  ]
 }
