@@ -7519,6 +7519,39 @@
         "space": "tight",
         "bpm": 76.0
       }
+    },
+    {
+      "at": "2026-12-19T21:17:49+00:00",
+      "kind": "daily",
+      "run_id": 50532243612,
+      "track_id": "2437525056",
+      "video_ids": [
+        "se6A6GqTIm",
+        "pxb-129483",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_672896",
+        "h8ECpzuC2j",
+        "wm-09a41a94630d"
+      ],
+      "sha256": "e5c0ebf2f3618479e63c7b5a4b587a1cddbd4688809d6ae8921d9822587c755a",
+      "trigger": "schedule",
+      "style": "dexter_navy",
+      "theme": "street_culture",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Neon Magenta",
+      "director_version": "2.0.0",
+      "slot": "2026-12-19-5",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 136.0
+      }
     }
   ]
 }
