@@ -231,8 +231,18 @@ def _title_on_theme(video) -> bool:
         return False
 
 
+# owner, 19 Dec: on a dance / ballet theme a solo dancer reads as "a lone model posing" and a
+# fast routine as "a fast montage" — implied by the theme when the title names the dance
+DANCE_IMPLIED = ("posing", "montage", "fashion model", "catwalk", "lookbook")
+
+
 def _theme_implied(prompt: str) -> bool:
-    return any(w in (prompt or "").lower() for w in THEME_IMPLIED)
+    p = (prompt or "").lower()
+    if any(w in p for w in THEME_IMPLIED):
+        return True
+    from . import theme_gate
+    topics = set((theme_gate.TOPIC or {}).get("topics") or ())
+    return bool(topics & {"ballet", "dance"}) and any(w in p for w in DANCE_IMPLIED)
 
 
 def rank_candidates(candidates: list[Video], cover: Path | None, workdir: Path, *,

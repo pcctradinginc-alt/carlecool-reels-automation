@@ -613,6 +613,16 @@
         "ride"
       ],
       "words": [
+        "ballet performance",
+        "dance stage",
+        "dancer spotlight",
+        "retro dance",
+        "vintage dance",
+        "charleston",
+        "swing dancing",
+        "dance hall",
+        "dancer sunset",
+        "dance theater",
         "ballet dancer",
         "ballerina",
         "contemporary dance",
@@ -620,10 +630,35 @@
         "dance studio",
         "dancer slow motion",
         "ballet",
-        "modern dance"
+        "modern dance",
+        "ballet class",
+        "ballet rehearsal",
+        "pointe shoes",
+        "pirouette",
+        "tutu",
+        "ballet studio",
+        "ballet barre",
+        "dancer",
+        "dancers",
+        "dance rehearsal",
+        "dance class",
+        "choreography",
+        "dance",
+        "dancing",
+        "people dancing",
+        "group dancing",
+        "dance spin",
+        "tango",
+        "flamenco",
+        "salsa",
+        "waltz",
+        "ballroom dance",
+        "tap dance",
+        "jazz dance",
+        "swing dance"
       ],
       "roles": [],
-      "archive": 0,
+      "archive": 1,
       "years": [
         1950,
         1985
@@ -636,7 +671,13 @@
         "sound": "warm"
       },
       "rotation": "off",
-      "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance)."
+      "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance).",
+      "archive_words": [
+        "ballet",
+        "ballerina",
+        "dancers",
+        "dance"
+      ]
     }
   },
   "search": [

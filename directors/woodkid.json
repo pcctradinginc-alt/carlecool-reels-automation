@@ -235,6 +235,14 @@
       ],
       "people": "all",
       "words": [
+        "dancer black white",
+        "dancer shadow",
+        "dancer smoke",
+        "dancer stage",
+        "dancer spotlight",
+        "dance theater",
+        "ballet performance",
+        "dancer fog",
         "ballet",
         "ballerina",
         "ballet dancer",
@@ -242,10 +250,36 @@
         "dancer slow motion",
         "dance studio",
         "dancer silhouette",
-        "ballet slow motion"
+        "ballet slow motion",
+        "ballet class",
+        "ballet rehearsal",
+        "pointe shoes",
+        "pirouette",
+        "tutu",
+        "ballet studio",
+        "ballet barre",
+        "modern dance",
+        "dancer",
+        "dancers",
+        "dance rehearsal",
+        "dance class",
+        "choreography",
+        "dance",
+        "dancing",
+        "people dancing",
+        "group dancing",
+        "dance spin",
+        "tango",
+        "flamenco",
+        "salsa",
+        "waltz",
+        "ballroom dance",
+        "tap dance",
+        "jazz dance",
+        "swing dance"
       ],
       "roles": [],
-      "archive": 0,
+      "archive": 1,
       "lines": [
         "the body as a prayer",
         "move like no one is watching"
@@ -253,7 +287,13 @@
       "music": {
         "tempo": "slow",
         "space": "spacious"
-      }
+      },
+      "archive_words": [
+        "ballet",
+        "ballerina",
+        "dancers",
+        "dance"
+      ]
     },
     "monuments": {
       "label": "Monumental Architecture & Classical Sculpture",
