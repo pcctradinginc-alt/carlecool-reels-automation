@@ -54,19 +54,19 @@
    }
   },
   "dexter_navy": {
-   "deliveries": 6,
-   "regular": 4,
+   "deliveries": 7,
+   "regular": 5,
    "manual_tests": 2,
    "revisions": 1,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 3,
+   "published": 4,
    "published_by_class": {
-    "unknown": 3
+    "unknown": 4
    },
    "discarded": 3,
    "rejected": 3,
-   "approval_rate": 0.5,
+   "approval_rate": 0.571,
    "rejection_reasons": {
     "opening": 3,
     "emotion": 3,
@@ -84,11 +84,12 @@
     "london_paris": 1,
     "los_angeles": 1,
     "new_york": 1,
-    "ballet_dance": 1
+    "ballet_dance": 1,
+    "street_culture": 1
    },
-   "songs_used": 5,
+   "songs_used": 6,
    "versions": {
-    "2.0.0": 6
+    "2.0.0": 7
    },
    "platforms": {
     "tiktok": {
@@ -152,7 +153,7 @@
      "posts": 52,
      "median_views": 208.0,
      "median_completion": 0.0087,
-     "median_avg_watch_ms": 2180.0,
+     "median_avg_watch_ms": 2100.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
@@ -411,25 +412,25 @@
    }
   },
   "woodkid": {
-   "deliveries": 7,
+   "deliveries": 9,
    "regular": 4,
-   "manual_tests": 2,
+   "manual_tests": 4,
    "revisions": 0,
    "one_off_tests": 1,
    "unclassified": 0,
-   "published": 4,
+   "published": 5,
    "published_by_class": {
-    "unknown": 4
+    "unknown": 5
    },
    "discarded": 1,
    "rejected": 1,
-   "approval_rate": 0.8,
+   "approval_rate": 0.833,
    "rejection_reasons": {
     "opening": 1,
     "emotion": 1
    },
    "themes": {
-    "ballet_dance": 3,
+    "ballet_dance": 5,
     "equestrian": 1,
     "tennis": 1,
     "mountains_volcano": 1,
@@ -437,7 +438,7 @@
    },
    "songs_used": 5,
    "versions": {
-    "2.0.0": 7
+    "2.0.0": 9
    },
    "platforms": {
     "tiktok": {
@@ -460,8 +461,8 @@
   }
  },
  "production_success": {
-  "slots": 83,
-  "delivered": 80,
+  "slots": 84,
+  "delivered": 81,
   "success_rate": 0.964,
   "directors": {
    "unknown": {
@@ -477,10 +478,10 @@
     "success_rate": 0.8
    },
    "dexter_navy": {
-    "slots": 5,
-    "delivered": 4,
+    "slots": 6,
+    "delivered": 5,
     "failed_or_open": 1,
-    "success_rate": 0.8
+    "success_rate": 0.833
    },
    "anthony_mandler": {
     "slots": 4,
@@ -539,6 +540,11 @@
     "success_rate": 1.0
    },
    "dexter_navy/new_york": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "dexter_navy/street_culture": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
