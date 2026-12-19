@@ -7263,6 +7263,40 @@
         "space": "tight",
         "bpm": 92.3
       }
+    },
+    {
+      "at": "2026-12-19T13:05:42+00:00",
+      "kind": "daily",
+      "run_id": 50486443322,
+      "track_id": "2437525044",
+      "video_ids": [
+        "pxb-95069",
+        "pxb-14037",
+        "pxb-149450",
+        "pxb-215482",
+        "pxb-135157",
+        "pxb-18386"
+      ],
+      "sha256": "38c447aabb897c6d95066caf1d97d7695d6d66aff9a75d6efd27130f642a037f",
+      "trigger": "workflow_dispatch",
+      "style": "visual_sampling",
+      "theme": "infinite_motion",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "short",
+      "director": "visual_sampling",
+      "bildwelt": "sampler",
+      "dominant_colour": "Oscilloscope Green",
+      "director_version": "3.0.0",
+      "slot": "2026-12-19-3",
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 99.4
+      }
     }
   ]
 }
