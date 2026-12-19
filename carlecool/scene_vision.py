@@ -63,6 +63,12 @@ def languages():
 
 
 def text_zones(frame):
+    for _, top, _, bottom in text_boxes(frame):
+        yield top, bottom
+
+
+def text_boxes(frame):
+    """Readable text as (left, top, right, bottom), each a fraction of the frame."""
     h, w = frame.shape[:2]
     img = cv2.resize(frame, (540, round(h * 540 / w)))
     result = subprocess.run(
@@ -77,9 +83,79 @@ def text_zones(frame):
     ):
         if float(row["conf"]) >= 45 and sum(c.isalnum() for c in row["text"]) >= 2:
             yield (
+                int(row["left"]) / img.shape[1],
                 int(row["top"]) / len(img),
+                (int(row["left"]) + int(row["width"])) / img.shape[1],
                 (int(row["top"]) + int(row["height"])) / len(img),
             )
+
+
+# Owner, 19 Dec: "entferne eingeblendete Schrift durch Zuschnitt oder Zoom". Many
+# Creative Commons stage films carry a channel logo in a corner for the whole film;
+# three quarters of all scenes were rejected for it. A logo is text at the same place
+# in many frames across the film; the 9:16 crop is then placed around it.
+LOGO_SAMPLES = 16
+LOGO_SHARE = 0.4    # seen in at least this share of the samples
+LOGO_PAD = 0.015
+
+
+def _overlap(a, b):
+    return min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1])
+
+
+def persistent_boxes(samples, share=LOGO_SHARE, pad=LOGO_PAD):
+    """Boxes (per sampled frame) that recur at the same place -> merged, padded zones."""
+    flat = [(k, b) for k, boxes in enumerate(samples) for b in boxes]
+    zones = []
+    for k, box in flat:
+        grown = (box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad)
+        seen = {j for j, other in flat if _overlap(grown, other)}
+        if len(seen) >= max(3, share * len(samples)):
+            zones.append(grown)
+    merged = []
+    for z in zones:
+        for i, m in enumerate(merged):
+            if _overlap(z, m):
+                merged[i] = (min(z[0], m[0]), min(z[1], m[1]), max(z[2], m[2]), max(z[3], m[3]))
+                break
+        else:
+            merged.append(z)
+    return [tuple(round(min(1, max(0, v)), 4) for v in m) for m in merged]
+
+
+def watermarks(src, duration, samples=LOGO_SAMPLES):
+    cap = cv2.VideoCapture(str(src))
+    found = []
+    try:
+        for k in range(samples):
+            cap.set(cv2.CAP_PROP_POS_MSEC, duration * (k + 0.5) / samples * 1000)
+            ok, frame = cap.read()
+            found.append(list(text_boxes(frame)) if ok else [])
+    finally:
+        cap.release()
+    return persistent_boxes(found)
+
+
+def placements(w, h, cw, ch, avoid):
+    """(y, allowed x intervals) for a crop of cw x ch that never covers an avoided zone,
+    vertical positions ordered from centred to the edges."""
+    out = []
+    for y in sorted({(h - ch) // 2, 0, h - ch}, key=lambda v: abs(v - (h - ch) // 2)):
+        free = [(0, w - cw)]
+        for x0, y0, x1, y1 in avoid:
+            if y1 * h <= y or y0 * h >= y + ch:
+                continue
+            lo, hi = x0 * w - cw, x1 * w  # crop left edge in (lo, hi) would cover the zone
+            free = [part for a, b in free
+                    for part in ((a, min(b, int(np.floor(lo)))), (max(a, int(np.ceil(hi))), b))
+                    if part[0] <= part[1]]
+        if free:
+            out.append((y, free))
+    return out
+
+
+def nearest(x, free):
+    return min((min(max(x, a), b) for a, b in free), key=lambda v: abs(v - x))
 
 
 def frames(src, start, length):
@@ -123,14 +199,20 @@ def track(src, start, length):
     return np.array(xs)[:, 0], smoothed, h, w, min(fps, 60)
 
 
-def portrait(src, start, length, dest):
+def portrait(src, start, length, dest, avoid=()):
     indices, centers, h, w, fps = track(src, start, length)
-    for zoom in (1.0, 0.78):
+    for zoom in (1.0, 0.78, 0.64):
         ch = int(min(h, w * 16 / 9) * zoom) // 2 * 2
         cw = int(ch * 9 / 16) // 2 * 2
         if cw < 300:
             return "crop too small"
-        y = (h - ch) // 2
+        places = placements(w, h, cw, ch, avoid)
+        if not places:
+            continue  # zoom further so the crop fits beside the logo
+        y, free = places[0]
+        # one side of the logo for the whole scene: no jump across it mid-shot
+        want = float(np.median(centers)) * w - cw / 2
+        free = [min(free, key=lambda part: abs(min(max(want, part[0]), part[1]) - want))]
         cmd = [
             "ffmpeg",
             "-nostdin",
@@ -172,7 +254,7 @@ def portrait(src, start, length, dest):
             for i, rate, frame in frames(src, start, length):
                 if i / rate < count / fps - 0.00001:
                     continue
-                x = int(np.clip(np.interp(i, indices, centers) * w - cw / 2, 0, w - cw))
+                x = nearest(int(np.clip(np.interp(i, indices, centers) * w - cw / 2, 0, w - cw)), free)
                 crop = frame[y : y + ch, x : x + cw]
                 sample = (
                     count % max(1, round(fps / 3)) == 0 or i == round(rate * length) - 1
