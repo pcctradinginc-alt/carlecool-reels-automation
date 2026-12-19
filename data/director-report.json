@@ -54,19 +54,19 @@
    }
   },
   "dexter_navy": {
-   "deliveries": 5,
+   "deliveries": 6,
    "regular": 4,
-   "manual_tests": 1,
+   "manual_tests": 2,
    "revisions": 1,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 2,
+   "published": 3,
    "published_by_class": {
-    "unknown": 2
+    "unknown": 3
    },
    "discarded": 3,
    "rejected": 3,
-   "approval_rate": 0.4,
+   "approval_rate": 0.5,
    "rejection_reasons": {
     "opening": 3,
     "emotion": 3,
@@ -83,11 +83,12 @@
     "surfing": 1,
     "london_paris": 1,
     "los_angeles": 1,
-    "new_york": 1
+    "new_york": 1,
+    "ballet_dance": 1
    },
    "songs_used": 5,
    "versions": {
-    "2.0.0": 5
+    "2.0.0": 6
    },
    "platforms": {
     "tiktok": {
@@ -255,19 +256,19 @@
    }
   },
   "sport": {
-   "deliveries": 9,
-   "regular": 2,
+   "deliveries": 10,
+   "regular": 3,
    "manual_tests": 4,
    "revisions": 0,
    "one_off_tests": 3,
    "unclassified": 0,
-   "published": 3,
+   "published": 4,
    "published_by_class": {
-    "unknown": 3
+    "unknown": 4
    },
    "discarded": 3,
    "rejected": 3,
-   "approval_rate": 0.5,
+   "approval_rate": 0.571,
    "rejection_reasons": {
     "opening": 3,
     "emotion": 3,
@@ -280,14 +281,14 @@
    },
    "themes": {
     "running": 3,
+    "basketball": 3,
     "soccer": 2,
-    "basketball": 2,
     "american_football": 1,
     "ballet_dance": 1
    },
    "songs_used": 4,
    "versions": {
-    "2.0.0": 9
+    "2.0.0": 10
    },
    "platforms": {
     "tiktok": {
@@ -309,29 +310,30 @@
    }
   },
   "the_blaze": {
-   "deliveries": 11,
+   "deliveries": 12,
    "regular": 3,
-   "manual_tests": 8,
-   "revisions": 8,
+   "manual_tests": 9,
+   "revisions": 10,
    "one_off_tests": 0,
    "unclassified": 0,
    "published": 2,
    "published_by_class": {
     "unknown": 2
    },
-   "discarded": 7,
-   "rejected": 7,
-   "approval_rate": 0.222,
+   "discarded": 8,
+   "rejected": 8,
+   "approval_rate": 0.2,
    "rejection_reasons": {
-    "emotion": 7,
+    "emotion": 8,
+    "opening": 7,
     "coherence": 6,
-    "opening": 6,
-    "picture_and_sound": 5,
+    "picture_and_sound": 6,
     "repetition": 3,
+    "too_little_dynamics": 3,
     "no_story": 3,
     "footage_or_theme": 2,
-    "too_little_dynamics": 2,
-    "too_little_emotion": 1
+    "too_little_emotion": 2,
+    "off_theme": 1
    },
    "themes": {
     "family_homecoming": 5,
@@ -339,11 +341,12 @@
     "road_trip_friends": 1,
     "friendship": 1,
     "homecoming_kindness": 1,
-    "mediterranean": 1
+    "mediterranean": 1,
+    "ballet_dance": 1
    },
-   "songs_used": 7,
+   "songs_used": 8,
    "versions": {
-    "2.0.0": 11
+    "2.0.0": 12
    },
    "platforms": {
     "tiktok": {
@@ -408,9 +411,9 @@
    }
   },
   "woodkid": {
-   "deliveries": 6,
+   "deliveries": 7,
    "regular": 4,
-   "manual_tests": 1,
+   "manual_tests": 2,
    "revisions": 0,
    "one_off_tests": 1,
    "unclassified": 0,
@@ -426,15 +429,15 @@
     "emotion": 1
    },
    "themes": {
-    "ballet_dance": 2,
+    "ballet_dance": 3,
     "equestrian": 1,
     "tennis": 1,
     "mountains_volcano": 1,
     "monuments": 1
    },
-   "songs_used": 4,
+   "songs_used": 5,
    "versions": {
-    "2.0.0": 6
+    "2.0.0": 7
    },
    "platforms": {
     "tiktok": {
@@ -457,9 +460,9 @@
   }
  },
  "production_success": {
-  "slots": 82,
-  "delivered": 79,
-  "success_rate": 0.963,
+  "slots": 83,
+  "delivered": 80,
+  "success_rate": 0.964,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -486,10 +489,10 @@
     "success_rate": 1.0
    },
    "sport": {
-    "slots": 3,
-    "delivered": 2,
+    "slots": 4,
+    "delivered": 3,
     "failed_or_open": 1,
-    "success_rate": 0.667
+    "success_rate": 0.75
    },
    "the_blaze": {
     "slots": 3,
@@ -546,14 +549,14 @@
     "success_rate": 1.0
    },
    "sport/american_football": {
-    "attempts": 2,
+    "attempts": 4,
     "delivered": 0,
     "success_rate": 0.0
    },
    "sport/basketball": {
-    "attempts": 4,
-    "delivered": 0,
-    "success_rate": 0.0
+    "attempts": 5,
+    "delivered": 1,
+    "success_rate": 0.2
    },
    "sport/running": {
     "attempts": 1,
