@@ -438,6 +438,30 @@
    "excerpt": "second"
   },
   {
+   "issue": 439,
+   "verdict": "rejected",
+   "at": "2026-12-19T06:24:49+00:00",
+   "reason": "coherence",
+   "reasons": [
+    "coherence",
+    "emotion",
+    "no_story"
+   ],
+   "theme": "homecoming_kindness",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525050",
+   "excerpt": "second",
+   "scenes": [
+    11
+   ],
+   "scene_clips": [
+    "dvids-468663"
+   ]
+  },
+  {
    "issue": 440,
    "verdict": "rejected",
    "at": "2026-12-19T06:23:01+00:00",
