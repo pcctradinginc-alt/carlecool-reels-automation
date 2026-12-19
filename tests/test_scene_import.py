@@ -323,3 +323,99 @@ def test_staged_source_must_be_the_requested_video():
             imp.staged_name({"stored": bad}, "youtube", url)
     with pytest.raises(ValueError):
         imp.staged_name({"stored": "source-1CzKq-mvSDs.mp4"}, "direct", "https://cdn.example.org/v.mp4")
+
+
+def test_commons_and_direct(monkeypatch, tmp_path):
+    page = "https://commons.wikimedia.org/wiki/File:Running%20test.webm"
+    media_url = "https://upload.wikimedia.org/wikipedia/commons/a/a1/Running_test.webm"
+    assert imp.source(dict(JOB, url=page + "?uselang=de")) == ("commons", page)
+    assert imp.source(dict(JOB, url=media_url)) == ("direct", media_url)
+    info = {"url": media_url, "size": 20, "mime": "video/webm",
+            "extmetadata": {"LicenseShortName": {"value": "CC BY 4.0"}}}
+
+    class Reply:
+        status_code = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def json(self):
+            return {"query": {"pages": [{"imageinfo": [info]}]}}
+
+    def api(url, **kw):
+        assert url == "https://commons.wikimedia.org/w/api.php"
+        assert not kw["allow_redirects"] and kw["params"]["titles"] == "File:Running test.webm"
+        return Reply()
+
+    monkeypatch.setattr(imp.requests, "get", api)
+    assert imp.scene_commons.resolve(page, 25) == (media_url, {"LicenseShortName": "CC BY 4.0"})
+    with pytest.raises(ValueError):
+        imp.scene_commons.resolve(page, 10)
+    info["url"] = "https://untrusted.invalid/video.webm"
+    with pytest.raises(ValueError):
+        imp.scene_commons.resolve(page, 25)
+    for url in ["file:///tmp/film.mp4", page.replace("File:", "File:A%7CFile:"),
+                media_url.replace("/a/a1/", "/%2e%2e/"), page.replace(".webm", ".png")]:
+        with pytest.raises(ValueError):
+            imp.source(dict(JOB, url=url))
+    monkeypatch.setenv("SCENE_MEDIA_HOSTS", "cdn.example.org")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+    monkeypatch.delenv("REQUEST", raising=False)
+    ticket = Path("data/scene-inbox/job.json")
+    ticket.parent.mkdir(parents=True)
+    (tmp_path / "added.txt").write_text(str(ticket))
+    direct = dict(JOB, url="https://cdn.example.org/video.mp4", public_url=True)
+    for job in [direct, dict(JOB, url=page)]:
+        ticket.write_text(json.dumps(job))
+        assert imp.requests_for_run(None, "") == [job]
+    for job in [dict(direct, public_url=False), dict(direct, url=direct["url"] + "?secret=s")]:
+        ticket.write_text(json.dumps(job))
+        with pytest.raises(ValueError):
+            imp.requests_for_run(None, "")
+
+
+@media
+def test_local_file_and_commons_round_trip(tmp_path, monkeypatch):
+    from carlecool.scene_store_github import GitHubReleases
+    from test_scene_store_github import make
+
+    src = tmp_path / "private name.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "testsrc2=size=1280x720:rate=24:duration=5", "-c:v", "libx264",
+                    "-preset", "ultrafast", str(src)], check=True)
+    original = src.read_bytes()
+    monkeypatch.setattr(imp.semantic, "load_clip", lambda: True)
+    monkeypatch.setattr(vision, "classifier", lambda *_: lambda dna: ("sport", "running", 0.33))
+    monkeypatch.setattr(vision, "describer", lambda _: lambda dna: {"description": "runner"})
+    real = imp.shot_analysis.analyze
+    monkeypatch.setattr(imp.shot_analysis, "analyze", lambda piece, clip: real(piece))
+    job = {k: v for k, v in JOB.items() if k != "url"}
+    monkeypatch.setattr(imp, "download", lambda *_: pytest.fail("local download"))
+    gh, client = make()
+    with pytest.raises(ValueError):
+        imp.run(dict(job, consent=False), client, "test", local_file=src)
+    assert imp.run(job, client, "test", local_file=src)["accepted"] == 1
+    assert src.read_bytes() == original
+    fresh = GitHubReleases(client.repo, "t0ken", opener=gh.open)
+    clips = store.catalog(fresh, "test")
+    assert len(clips) == 1 and src.name not in json.dumps(clips)
+    entry = next(iter(clips.values()))
+    assert entry["provenance"]["source_url"] == "urn:carlecool:local"
+    monkeypatch.setattr(store, "runtime", lambda: (fresh, "test", clips))
+    monkeypatch.setattr(store, "local", lambda cid: tmp_path / (cid + ".mp4"))
+    data = {"clips": {}}
+    store.hydrate(data, "sport", "running", set(), set(), set(), 4)
+    assert set(data["clips"]) == set(clips)
+    page = "https://commons.wikimedia.org/wiki/File:Run.mp4"
+    monkeypatch.setattr(imp.scene_commons, "resolve", lambda *_: ("resolved", {}))
+
+    def download(kind, url, dest):
+        assert (kind, url) == ("direct", "resolved")
+        dest.write_bytes(original)
+
+    monkeypatch.setattr(imp, "download", download)
+    assert imp.run(dict(job, url=page), fresh, "test")["duplicate"] == 1

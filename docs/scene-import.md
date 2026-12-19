@@ -1,5 +1,58 @@
 # Private scene imports
 
+## Schnellstart für den Videoimport
+
+**Wikimedia Commons.** In [Private scene import](https://github.com/pcctradinginc-alt/carlecool-reels-automation/actions/workflows/scene-import.yml)
+auf **Run workflow** gehen, Branch **main** wählen. In **request** das folgende Beispiel
+mit echten Angaben einfügen. Die beiden Bestätigungen nur bei geklärten Rechten setzen.
+
+```json
+{"url":"https://commons.wikimedia.org/wiki/File:NAME.webm","rights":"licensed","licence":"CC BY 4.0","licence_url":"https://commons.wikimedia.org/wiki/File:NAME.webm","attribution":"Name, Werktitel, Quelle, Lizenz","download_authorized":true,"consent":true,"director":"sport","theme":"running"}
+```
+
+Die Dateiseite muss zu einem einzelnen Originalvideo in WebM, MP4 oder MOV führen.
+Der Import fragt die Commons-API nach Dateiadresse und Metadaten und speichert
+verfügbare Lizenzangaben zusätzlich im privaten Index. Die Angaben ersetzen keine
+Prüfung. Bei der Veröffentlichung die erforderlichen Credits und Änderungshinweise
+selbst ergänzen. Für automatische Themenwahl director und theme weglassen.
+
+**Direktlink.** Originale von upload.wikimedia.org im Pfad /wikipedia/commons/a/ab/Name.webm
+werden direkt akzeptiert. Für andere vertrauenswürdige Hosts in den
+[Actions-Variablen](https://github.com/pcctradinginc-alt/carlecool-reels-automation/settings/variables/actions)
+SCENE_MEDIA_HOSTS auf die exakten Hostnamen setzen, z. B. cdn.example.org,video.example.org.
+Im Beispiel nur die URL und Rechteangaben ersetzen. Keine Weiterleitungen.
+Bei einem öffentlichen Git-Ticket für einen Direktlink zusätzlich `"public_url":true` setzen.
+Nur öffentliche Angaben in Git und Actions eintragen. Private oder signierte URLs
+ausschließlich über die private Inbox unten oder als lokale Datei verarbeiten.
+
+**Eigene Datei am Mac.** [Projekt als ZIP](https://github.com/pcctradinginc-alt/carlecool-reels-automation/archive/refs/heads/main.zip)
+laden und entpacken. [Homebrew](https://brew.sh) wird vorausgesetzt. Terminal öffnen,
+`bash ` mit Leerzeichen eingeben, **Szenenimport.command** aus dem entpackten Ordner
+ins Terminal ziehen und Enter drücken. Alternativ im Projektordner starten.
+
+```bash
+bash Szenenimport.command
+```
+
+Beim ersten Start installiert das Skript fehlende Werkzeuge und eine separate
+Python-Umgebung unter ~/Library/Application Support/CarleCool. Für Modell und
+Werkzeuge mehrere GB freien Platz einplanen. Den Film im Finder auswählen,
+Rechte angeben, Profil und Thema eingeben oder mit Enter automatisch wählen.
+Nur bei geklärten Rechten mit JA bestätigen. Einen [fein eingeschränkten Token](https://github.com/settings/personal-access-tokens/new)
+nur für **carlecool-footage** mit **Contents → Read and write** verdeckt eingeben.
+Der Token wird vom Programm nicht gespeichert. Das Actions-Secret steht auf dem
+Mac nicht automatisch zur Verfügung. Niemals einen Token in den Chat eingeben.
+Der Film bleibt auf dem Mac. Nur ausgewählte Clips und Index werden hochgeladen.
+Die lokale Datei wird über ihren SHA-256-Wert im privaten Index zugeordnet.
+Bei einem YouTube-Botcheck eine zulässig vorliegende lokale Kopie auswählen.
+
+**Kontrolle.** Auf [private Releases](https://github.com/pcctradinginc-alt/carlecool-footage/releases)
+nach scenes-v1-clips-* und scenes-v1-index schauen. Pro Film werden standardmäßig
+bis zu 40 passende Clips von 3–12 Sekunden gespeichert. Bei 0 neuen Clips
+die Zähler für Duplikate, Qualität, Text und Themenbezug prüfen. Die Freigabe
+für eine Veröffentlichung erfolgt separat.
+
+
 Send the source URL, permission to retrieve it, rights basis and confirmation that identifiable
 people agreed to commercial social use. Optionally add the director and theme.
 For licensed footage also include the licence name and HTTPS evidence. The owner or a
@@ -47,7 +100,7 @@ itself for public inputs. Treat workflow inputs, commits and logs as public.
 For chat-triggered imports add one new data/scene-inbox/UNIQUE-NAME.json per job
 on main. Never commit private links, tokens, personal details or private licences.
 Prefer a reference such as {"inbox":"run-001.json"} for private inputs.
-Only a new file triggers processing. To repeat a failed job use manual dispatch.
+Only a new ticket file triggers processing. To repeat a failed job use manual dispatch.
 The public ticket form is limited to public YouTube URLs. Never use a public ticket
 without approval to make its contents public.
 
@@ -73,7 +126,7 @@ The runner accepts up to 4 GB and two hours, at least 720 px on the short side,
 
 ## Result and limitations
 
-FFmpeg detects hard cuts. Scenes below 2.25 s are skipped, longer ones divided
+FFmpeg detects hard cuts. Scenes below 3.2 s are skipped, longer ones divided
 into windows up to 12 s. Motion guides horizontal framing. OCR samples around
 three frames per second, tries a tighter crop, then rejects remaining detected
 text. No erasure of watermarks. Text, logos, cuts and subjects can be missed.
