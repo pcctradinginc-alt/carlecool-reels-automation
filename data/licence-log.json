@@ -43024,6 +43024,113 @@
      "quality": 0.474
     }
    ]
+  },
+  {
+   "at": "2026-12-19T22:33:12+00:00",
+   "run_id": 50540946641,
+   "song": "carl e cool - hardcorevibes",
+   "sha256": "b7842125a43bcfa1d1d5be028e02ca1a16409d551a564a8a89761a2fdf7dbc94",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by Vimeo-Free-Videos, Video by monirulislam_bd, Video by JayShawflybydrones, Video by doitboy)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-782",
+     "provider": "pixabay",
+     "title": "dance, experimental, performance, art, music, creative, style, person, moving, rhythm, 139148456",
+     "page": "https://pixabay.com/videos/id-782/",
+     "creator": "Vimeo-Free-Videos",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-19",
+     "motif": "dance studio",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.6311
+    },
+    {
+     "id": "pxb-211761",
+     "provider": "pixabay",
+     "title": "fire, flame, fire-performer, fire-dancing, fire-juggling, torch, fire-poi, burning, smoke, night, darkness, glow, performance, movement, swinging, outdoor, bokeh, close-up, orange, dramatic",
+     "page": "https://pixabay.com/videos/id-211761/",
+     "creator": "monirulislam_bd",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-19",
+     "motif": "swing dance",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5177
+    },
+    {
+     "id": "scene-7c2c5b031101d84623b5f6eb9f29e846",
+     "provider": "upload",
+     "title": "ballet dance ballet ballerina",
+     "page": "urn:carlecool:private:scene-7c2c5b031101d84623b5f6eb9f29e846",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-7c2c5b031101d84623b5f6eb9f29e846",
+     "used_at": "2026-12-19",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5256
+    },
+    {
+     "id": "pxb-161531",
+     "provider": "pixabay",
+     "title": "breakdance, street-dance, street-performer, acrobatics, handstand, dance, performance, audience, crowd, street, nighttime, urban, ecuador, culture, entertainment, man, shirtless, choreography, storefr",
+     "page": "https://pixabay.com/videos/id-161531/",
+     "creator": "JayShawflybydrones",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-19",
+     "motif": "choreography",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5154
+    },
+    {
+     "id": "scene-f93a8dcd71eeb1f2d4bb6149a2e268cb",
+     "provider": "upload",
+     "title": "ballet dance ballet ballerina",
+     "page": "urn:carlecool:private:scene-f93a8dcd71eeb1f2d4bb6149a2e268cb",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-f93a8dcd71eeb1f2d4bb6149a2e268cb",
+     "used_at": "2026-12-19",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5125
+    },
+    {
+     "id": "pxb-41244",
+     "provider": "pixabay",
+     "title": "astana, ballet theatre, theatre, architecture, exterior, building, kazakhstan, capital, landmark, culture, performing arts, column, facade, glass, modern, cityscape, aerial view, blue sky, signage, pl",
+     "page": "https://pixabay.com/videos/id-41244/",
+     "creator": "doitboy",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-19",
+     "motif": "ballet",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.4324
+    }
+   ]
   }
  ]
 }
