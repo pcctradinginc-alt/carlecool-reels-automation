@@ -7391,6 +7391,39 @@
         "space": "tight",
         "bpm": 86.1
       }
+    },
+    {
+      "at": "2026-12-19T17:37:40+00:00",
+      "kind": "daily",
+      "run_id": 50511162209,
+      "track_id": "2437525035",
+      "video_ids": [
+        "scene-6a0e08855c41eca7b7cbe88fba12f291",
+        "wm-94ee0ad743a1",
+        "wm-f182ee6b7e7d",
+        "wm-6c8d3b4867a6",
+        "wm-5472a2ed9a3d"
+      ],
+      "sha256": "60c37de00ba68582281b89a79f439ce674e0bb06a7c41148bd9de43d5bc43c45",
+      "trigger": "workflow_dispatch",
+      "style": "sport",
+      "theme": "basketball",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "short",
+      "director": "sport",
+      "bildwelt": "impact",
+      "dominant_colour": "Chalk",
+      "director_version": "2.0.0",
+      "slot": "2026-12-19-4",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
