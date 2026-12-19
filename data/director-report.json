@@ -284,12 +284,12 @@
    },
    "platforms": {
     "tiktok": {
-     "posts": 2,
-     "median_views": 231.5,
-     "median_completion": 0.0137,
-     "median_avg_watch_ms": 1750.0,
+     "posts": 3,
+     "median_views": 231.0,
+     "median_completion": 0.0079,
+     "median_avg_watch_ms": 1740.0,
      "shares_per_1000_views": 0.0,
-     "saves_per_1000_views": 2.1552
+     "saves_per_1000_views": 0.0
     },
     "instagram": {
      "posts": 0,
@@ -302,10 +302,10 @@
    }
   },
   "the_blaze": {
-   "deliveries": 7,
+   "deliveries": 10,
    "regular": 2,
-   "manual_tests": 5,
-   "revisions": 6,
+   "manual_tests": 8,
+   "revisions": 7,
    "one_off_tests": 0,
    "unclassified": 0,
    "published": 1,
@@ -327,23 +327,24 @@
     "no_story": 1
    },
    "themes": {
-    "family_homecoming": 4,
+    "family_homecoming": 5,
+    "kindness": 2,
     "road_trip_friends": 1,
     "friendship": 1,
-    "kindness": 1
+    "homecoming_kindness": 1
    },
-   "songs_used": 6,
+   "songs_used": 7,
    "versions": {
-    "2.0.0": 7
+    "2.0.0": 10
    },
    "platforms": {
     "tiktok": {
-     "posts": 0,
-     "median_views": null,
-     "median_completion": null,
-     "median_avg_watch_ms": null,
-     "shares_per_1000_views": null,
-     "saves_per_1000_views": null
+     "posts": 1,
+     "median_views": 229.0,
+     "median_completion": 0.0233,
+     "median_avg_watch_ms": 1790.0,
+     "shares_per_1000_views": 0.0,
+     "saves_per_1000_views": 0.0
     },
     "instagram": {
      "posts": 0,
@@ -398,19 +399,19 @@
    }
   },
   "woodkid": {
-   "deliveries": 4,
-   "regular": 3,
+   "deliveries": 5,
+   "regular": 4,
    "manual_tests": 1,
    "revisions": 0,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 2,
+   "published": 3,
    "published_by_class": {
-    "unknown": 2
+    "unknown": 3
    },
    "discarded": 1,
    "rejected": 1,
-   "approval_rate": 0.667,
+   "approval_rate": 0.75,
    "rejection_reasons": {
     "opening": 1,
     "emotion": 1
@@ -419,11 +420,12 @@
     "equestrian": 1,
     "tennis": 1,
     "mountains_volcano": 1,
-    "monuments": 1
+    "monuments": 1,
+    "ballet_dance": 1
    },
    "songs_used": 3,
    "versions": {
-    "2.0.0": 4
+    "2.0.0": 5
    },
    "platforms": {
     "tiktok": {
@@ -446,8 +448,8 @@
   }
  },
  "production_success": {
-  "slots": 78,
-  "delivered": 75,
+  "slots": 79,
+  "delivered": 76,
   "success_rate": 0.962,
   "directors": {
    "unknown": {
@@ -457,10 +459,10 @@
     "success_rate": 1.0
    },
    "woodkid": {
-    "slots": 4,
-    "delivered": 3,
+    "slots": 5,
+    "delivered": 4,
     "failed_or_open": 1,
-    "success_rate": 0.75
+    "success_rate": 0.8
    },
    "dexter_navy": {
     "slots": 5,
@@ -565,6 +567,11 @@
     "success_rate": 1.0
    },
    "visual_sampling/music_machines": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "woodkid/ballet_dance": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
