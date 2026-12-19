@@ -7297,6 +7297,37 @@
         "space": "tight",
         "bpm": 99.4
       }
+    },
+    {
+      "at": "2026-12-19T14:10:10+00:00",
+      "kind": "daily",
+      "run_id": 50495873979,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pxb-130341",
+        "Rjr31SwfQ8",
+        "pxb-142030",
+        "pxb-142032"
+      ],
+      "sha256": "3fa7caf214667ab21f3fa55bcfbd22c67c36be42b0f92bcbf183a9a15efe7840",
+      "trigger": "workflow_dispatch",
+      "style": "dexter_navy",
+      "theme": "ballet_dance",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "very_short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Acid Green",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
