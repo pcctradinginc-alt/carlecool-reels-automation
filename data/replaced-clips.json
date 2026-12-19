@@ -1811,6 +1811,50 @@
      "value": 18.3547
     }
    ]
+  },
+  {
+   "id": "pxb-4592",
+   "issue": 458,
+   "motif": "american flag",
+   "title": "san antonio, river walk, river, sightseeing boat, boat, pedestrian, promenade, a",
+   "theme": "ballet_dance",
+   "director": "the_blaze",
+   "at": "2026-12-19T19:39:33+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-389767",
+    "pxb-47682",
+    "pxb-384656",
+    "pxb-6888",
+    "pxb-91607",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787078",
+    "wm-b917a2556db2",
+    "pxb-3560",
+    "pxb-132777"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "pxb-191735",
+   "issue": 458,
+   "motif": "range rover",
+   "title": "forest, mountain, aerial, drone, autumn, foliage, fog, cloud, mist, landscape, n",
+   "theme": "ballet_dance",
+   "director": "the_blaze",
+   "at": "2026-12-19T19:39:33+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-389767",
+    "pxb-47682",
+    "pxb-384656",
+    "pxb-6888",
+    "pxb-91607",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787078",
+    "wm-b917a2556db2",
+    "pxb-3560",
+    "pxb-132777"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -2373,6 +2417,16 @@
    "id": "wm-b917a2556db2",
    "issue": 455,
    "motif": "party dancing"
+  },
+  {
+   "id": "pxb-389767",
+   "issue": 458,
+   "motif": "ballet dancer"
+  },
+  {
+   "id": "pxb-91607",
+   "issue": 458,
+   "motif": "dance spin"
   }
  ]
 }
