@@ -6465,6 +6465,78 @@
     "pxb-384665",
     "pxb-148231"
    ]
+  },
+  {
+   "at": "2026-12-19T17:36:26+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 22,
+     "missing_cache": 2,
+     "searches": 24
+    },
+    "peertube": {
+     "missing_cache": 1,
+     "scene_failed": 6
+    },
+    "pixabay": {
+     "cap_reached": 22,
+     "content_excluded": 196,
+     "missing_cache": 7,
+     "raw_hits": 926,
+     "scene_failed": 5,
+     "searches": 28
+    },
+    "upload": {
+     "used": 1
+    },
+    "wikimedia": {
+     "content_excluded": 11,
+     "missing_cache": 4,
+     "raw_hits": 114,
+     "searches": 32,
+     "used": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1444,
+    "downloaded": 8,
+    "library": {
+     "catalogued_director": 52,
+     "eligible": 17,
+     "reserve_locked": 0,
+     "selected": 6,
+     "with_file": 31
+    },
+    "library_rendered": 5,
+    "on_theme": 23,
+    "on_theme_left_out": {
+     "pxb-19507": "scene check"
+    },
+    "reachable": 49,
+    "rendered": 5,
+    "screen_time": {
+     "scene-6a0e08855c41eca7b7cbe88fba12f291": 1.71,
+     "wm-5472a2ed9a3d": 1.71,
+     "wm-6c8d3b4867a6": 2.5,
+     "wm-94ee0ad743a1": 3.37,
+     "wm-f182ee6b7e7d": 0.88
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 6
+    }
+   },
+   "run": "50511162209",
+   "theme": "basketball",
+   "used_ids": [
+    "scene-6a0e08855c41eca7b7cbe88fba12f291",
+    "wm-94ee0ad743a1",
+    "wm-f182ee6b7e7d",
+    "wm-6c8d3b4867a6",
+    "wm-5472a2ed9a3d"
+   ]
   }
  ]
 }
