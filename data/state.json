@@ -14980,7 +14980,12 @@
     "at": "2026-12-19T20:47:10.486850+00:00",
     "issue_number": 460,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b26ed511a7be307d8328866",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
