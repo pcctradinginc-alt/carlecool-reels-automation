@@ -7070,6 +7070,38 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-19T06:37:12+00:00",
+      "kind": "revision",
+      "run_id": 50454233766,
+      "track_id": "2437525041",
+      "video_ids": [
+        "g7AUbr2VpA",
+        "dvids-429926",
+        "dvids-418276",
+        "pxb-31238",
+        "pxb-206136"
+      ],
+      "sha256": "6a0c8678b90febd2ee7500c5541209b19dc22306195ac941bb3aa35b441762a4",
+      "trigger": "issue_comment",
+      "style": "the_blaze",
+      "theme": "family_homecoming",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "excerpt": "hook",
+      "length_bucket": "narrative",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
