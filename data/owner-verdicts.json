@@ -436,6 +436,36 @@
    "production": "regular",
    "track_id": "2437525062",
    "excerpt": "second"
+  },
+  {
+   "issue": 440,
+   "verdict": "rejected",
+   "at": "2026-12-19T06:23:01+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion"
+   ],
+   "theme": "summer_holidays",
+   "director": "anthony_mandler",
+   "director_version": "2.0.0",
+   "slot": "2026-12-19",
+   "production": "regular",
+   "track_id": "2437525053",
+   "excerpt": "start",
+   "scenes": [
+    7,
+    12,
+    16
+   ],
+   "scene_clips": [
+    "pl-MotherTa1952",
+    "pl-DateWith1950_2",
+    "pxb-221536"
+   ]
   }
  ],
  "trend_choices": [
