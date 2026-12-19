@@ -15254,7 +15254,11 @@
     "at": "2026-12-19T21:24:01.530644+00:00",
     "issue_number": 461,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b26f5f478cee8f472edb508",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
