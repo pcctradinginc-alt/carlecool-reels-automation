@@ -8973,6 +8973,247 @@
    "hook_strategy": "music",
    "scenes": 7,
    "length_s": 9.73
+  },
+  {
+   "issue": 453,
+   "decision": "published",
+   "video_ids": [
+    "pxb-130341",
+    "Rjr31SwfQ8",
+    "pxb-142030",
+    "pxb-142032"
+   ],
+   "run_id": 50495873979,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1417,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 94,
+     "eligible": 1,
+     "reserve_locked": 1,
+     "selected": 2,
+     "with_file": 16
+    },
+    "library_rendered": 0,
+    "on_theme": 15,
+    "on_theme_left_out": {},
+    "reachable": 33,
+    "rendered": 4,
+    "screen_time": {
+     "Rjr31SwfQ8": 1.71,
+     "pxb-130341": 1.67,
+     "pxb-142030": 2.46,
+     "pxb-142032": 2.54
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 13
+    }
+   },
+   "motifs": [
+    "club dancing",
+    "dancer",
+    "street dance"
+   ],
+   "style": "dexter_navy",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "pxb-142032",
+   "pipeline": "cinematic",
+   "critic": 0.739,
+   "coherence": 0.4123,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6396,
+    "coherence": 0.3935,
+    "critic_total": 0.5036,
+    "critic_weight": 0.3,
+    "director_total": 0.6979,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.7195,
+    "narrative_total": 0.6619,
+    "opening": 0.918,
+    "quality": 0.4699,
+    "seconds": 8.38,
+    "total": 0.6953,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 8.38
+  },
+  {
+   "issue": 457,
+   "decision": "published",
+   "video_ids": [
+    "scene-6a0e08855c41eca7b7cbe88fba12f291",
+    "wm-94ee0ad743a1",
+    "wm-f182ee6b7e7d",
+    "wm-6c8d3b4867a6",
+    "wm-5472a2ed9a3d"
+   ],
+   "run_id": 50511162209,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1444,
+    "downloaded": 8,
+    "library": {
+     "catalogued_director": 52,
+     "eligible": 17,
+     "reserve_locked": 0,
+     "selected": 6,
+     "with_file": 31
+    },
+    "library_rendered": 5,
+    "on_theme": 23,
+    "on_theme_left_out": {
+     "pxb-19507": "scene check"
+    },
+    "reachable": 49,
+    "rendered": 5,
+    "screen_time": {
+     "scene-6a0e08855c41eca7b7cbe88fba12f291": 1.71,
+     "wm-5472a2ed9a3d": 1.71,
+     "wm-6c8d3b4867a6": 2.5,
+     "wm-94ee0ad743a1": 3.37,
+     "wm-f182ee6b7e7d": 0.88
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 6
+    }
+   },
+   "motifs": [
+    "basketball",
+    "basketball game",
+    "basketball player",
+    "basketball training"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "basketball",
+   "opening_clip": null,
+   "pipeline": "cinematic",
+   "critic": 0.757,
+   "coherence": 0.4574,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "loop jumps at the restart"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6367,
+    "coherence": 0.4574,
+    "critic_total": 0.5016,
+    "critic_weight": 0.3,
+    "director_total": 0.6945,
+    "distinct": 0.7143,
+    "fresh": 1.0,
+    "moment": 0.6034,
+    "narrative_total": 0.6797,
+    "opening": 0.783,
+    "quality": 0.4327,
+    "seconds": 10.17,
+    "total": 0.666,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 6,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 10.15
+  },
+  {
+   "issue": 459,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-91607",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787078",
+    "pxb-64985",
+    "pxb-134208"
+   ],
+   "run_id": 50530704461,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1447,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 97,
+     "eligible": 2,
+     "reserve_locked": 3,
+     "selected": 6,
+     "with_file": 24
+    },
+    "library_rendered": 1,
+    "on_theme": 11,
+    "on_theme_left_out": {
+     "pxb-3560": "look-alike cut",
+     "wm-48841cc8c89b": "look-alike cut",
+     "wm-b917a2556db2": "look-alike cut"
+    },
+    "reachable": 42,
+    "rendered": 4,
+    "screen_time": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787078": 5.0,
+     "pxb-134208": 1.42,
+     "pxb-64985": 1.58,
+     "pxb-91607": 7.96
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 6
+    }
+   },
+   "motifs": [
+    "american flag",
+    "dance",
+    "dance spin",
+    "range rover"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "pxb-91607",
+   "pipeline": "cinematic",
+   "critic": 0.8,
+   "coherence": 0.5654,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.684,
+    "coherence": 0.5654,
+    "critic_total": 0.5327,
+    "critic_weight": 0.3,
+    "director_total": 0.7489,
+    "distinct": 0.8333,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.7174,
+    "opening": 0.8745,
+    "quality": 0.4583,
+    "seconds": 15.96,
+    "total": 0.7221,
+    "variant": 1.0,
+    "variety": 0.5
+   },
+   "archival": 3,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 15.94
   }
  ]
 }
