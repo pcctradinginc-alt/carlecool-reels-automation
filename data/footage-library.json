@@ -62455,7 +62455,7 @@
   },
   "pxb-172": {
    "added": "2026-12-11T13:14:54+00:00",
-   "checked_at": "2026-12-19T06:45:19+00:00",
+   "checked_at": "2026-12-19T10:39:41+00:00",
    "creator_name": "Republica",
    "creator_url": "https://pixabay.com/videos/id-172/",
    "director": "dexter_navy",
@@ -62508,14 +62508,15 @@
    },
    "height": 720,
    "id": "pxb-172",
-   "last_used": "2026-12-19T06:45:19+00:00",
+   "last_used": "2026-12-19T10:39:41+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-172/",
    "query": "contemporary dance",
    "runs": [
     "48783013839",
-    "50455481842"
+    "50455481842",
+    "50475777618"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -67716,7 +67717,7 @@
    },
    "height": 2730,
    "id": "pxb-178531",
-   "last_used": "2026-12-16T20:24:13+00:00",
+   "last_used": "2026-12-19T10:38:26+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-178531/",
@@ -67770,6 +67771,25 @@
       "technical": 0.684
      },
      "score": 0.5701,
+     "themes": {
+      "ballet_dance": true
+     },
+     "version": "2.0.0"
+    },
+    "dexter_navy": {
+     "at": "2026-12-19T10:38:22+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.456,
+      "composition": 0.278,
+      "emotion": 0.461,
+      "light_color": 0.009,
+      "motion": 0.654,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.684
+     },
+     "score": 0.4949,
      "themes": {
       "ballet_dance": true
      },
@@ -106210,7 +106230,7 @@
   },
   "eAwYEa5E9x": {
    "added": "2026-12-19T06:45:47+00:00",
-   "checked_at": "2026-12-19T06:45:47+00:00",
+   "checked_at": "2026-12-19T10:40:05+00:00",
    "director": "dexter_navy",
    "dna": {
     "blockiness": 1.089,
@@ -106261,13 +106281,14 @@
    },
    "height": 2160,
    "id": "eAwYEa5E9x",
-   "last_used": "2026-12-19T06:45:47+00:00",
+   "last_used": "2026-12-19T10:40:05+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/man-dancing-on-the-beach-eawyea5e9x",
    "query": "dancer",
    "runs": [
-    "50455481842"
+    "50455481842",
+    "50475777618"
    ],
    "seconds": 6.67,
    "source": "coverr",
@@ -106282,7 +106303,7 @@
   },
   "pxb-1258": {
    "added": "2026-12-19T06:45:14+00:00",
-   "checked_at": "2026-12-19T06:45:14+00:00",
+   "checked_at": "2026-12-19T10:39:37+00:00",
    "creator_name": "Vimeo-Free-Videos",
    "creator_url": "https://pixabay.com/videos/id-1258/",
    "director": "dexter_navy",
@@ -106335,13 +106356,14 @@
    },
    "height": 720,
    "id": "pxb-1258",
-   "last_used": "2026-12-19T06:45:14+00:00",
+   "last_used": "2026-12-19T10:39:37+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-1258/",
    "query": "contemporary dance",
    "runs": [
-    "50455481842"
+    "50455481842",
+    "50475777618"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -106356,7 +106378,7 @@
   },
   "pxb-142032": {
    "added": "2026-12-19T06:46:20+00:00",
-   "checked_at": "2026-12-19T06:46:20+00:00",
+   "checked_at": "2026-12-19T10:40:18+00:00",
    "creator_name": "Matthias_Groeneveld",
    "creator_url": "https://pixabay.com/videos/id-142032/",
    "director": "dexter_navy",
@@ -106409,13 +106431,14 @@
    },
    "height": 1440,
    "id": "pxb-142032",
-   "last_used": "2026-12-19T06:46:20+00:00",
+   "last_used": "2026-12-19T10:40:18+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-142032/",
    "query": "street dance",
    "runs": [
-    "50455481842"
+    "50455481842",
+    "50475777618"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -106543,7 +106566,7 @@
   },
   "pxb-35239": {
    "added": "2026-12-19T06:46:16+00:00",
-   "checked_at": "2026-12-19T06:46:16+00:00",
+   "checked_at": "2026-12-19T10:40:14+00:00",
    "creator_name": "jimkuehnel",
    "creator_url": "https://pixabay.com/videos/id-35239/",
    "director": "dexter_navy",
@@ -106596,13 +106619,14 @@
    },
    "height": 720,
    "id": "pxb-35239",
-   "last_used": "2026-12-19T06:46:16+00:00",
+   "last_used": "2026-12-19T10:40:14+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-35239/",
    "query": "street dance",
    "runs": [
-    "50455481842"
+    "50455481842",
+    "50475777618"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -106617,10 +106641,10 @@
   },
   "pxb-44461": {
    "added": "2026-12-19T06:46:12+00:00",
-   "checked_at": "2026-12-19T07:49:13+00:00",
+   "checked_at": "2026-12-19T10:40:11+00:00",
    "creator_name": "moshehar",
    "creator_url": "https://pixabay.com/videos/id-44461/",
-   "director": "the_blaze",
+   "director": "dexter_navy",
    "dna": {
     "blockiness": 0.996,
     "camera_direction": -4.7,
@@ -106670,14 +106694,15 @@
    },
    "height": 720,
    "id": "pxb-44461",
-   "last_used": "2026-12-19T07:49:13+00:00",
+   "last_used": "2026-12-19T10:40:11+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-44461/",
    "query": "ballet dancer",
    "runs": [
     "50455481842",
-    "50457343234"
+    "50457343234",
+    "50475777618"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -106692,7 +106717,7 @@
   },
   "pxb-86256": {
    "added": "2026-12-19T06:45:24+00:00",
-   "checked_at": "2026-12-19T06:45:24+00:00",
+   "checked_at": "2026-12-19T10:39:45+00:00",
    "creator_name": "lumosajans",
    "creator_url": "https://pixabay.com/videos/id-86256/",
    "director": "dexter_navy",
@@ -106745,13 +106770,14 @@
    },
    "height": 1440,
    "id": "pxb-86256",
-   "last_used": "2026-12-19T06:45:24+00:00",
+   "last_used": "2026-12-19T10:39:45+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-86256/",
    "query": "dancer",
    "runs": [
-    "50455481842"
+    "50455481842",
+    "50475777618"
    ],
    "seconds": 8.0,
    "source": "pixabay",
