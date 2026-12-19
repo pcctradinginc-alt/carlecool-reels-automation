@@ -508,6 +508,40 @@
         "tempo": "mid",
         "sound": "bright"
       }
+    },
+    "ballet_dance": {
+      "label": "Dance – Street & Club Movement",
+      "topics": [
+        "ballet",
+        "dance"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "dancer",
+        "street dance",
+        "contemporary dance",
+        "dance crew",
+        "breakdance",
+        "dancer silhouette",
+        "dance studio",
+        "ballet dancer"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "move like no one is watching"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove"
+      },
+      "rotation": "off",
+      "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance)."
     }
   },
   "search": [

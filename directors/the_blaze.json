@@ -527,6 +527,41 @@
         "sound": "warm",
         "space": "spacious"
       }
+    },
+    "ballet_dance": {
+      "label": "Dance – Moving Together",
+      "topics": [
+        "ballet",
+        "dance"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "dancing together",
+        "friends dancing",
+        "contemporary dance",
+        "ballet dancer",
+        "dancer",
+        "dance studio",
+        "people dancing",
+        "dancer slow motion"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "move like no one is watching",
+        "together in motion"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "rotation": "off",
+      "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance)."
     }
   },
   "search": [

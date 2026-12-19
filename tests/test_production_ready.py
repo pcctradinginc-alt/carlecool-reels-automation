@@ -15,12 +15,15 @@ def test_the_render_step_has_the_token_for_the_journal():
     assert "GH_TOKEN: ${{ github.token }}" in step
 
 
-def test_manual_tests_lock_their_clips_only_briefly():
+def test_manual_tests_lock_their_clips_for_ten_days_too():
+    # owner, 19 Dec: every used clip is locked for 10 days, test productions included
     now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
     at = (now - timedelta(days=4)).isoformat()
+    old = (now - timedelta(days=11)).isoformat()
     previews = [{"at": at, "video_ids": ["a"], "trigger": "workflow_dispatch", "run_id": 1},
-                {"at": at, "video_ids": ["b"], "slot": "2026-12-10-1"}]
-    assert history.locked_video_ids(previews, now=now) == {"b"}
+                {"at": at, "video_ids": ["b"], "slot": "2026-12-10-1"},
+                {"at": old, "video_ids": ["c"], "trigger": "workflow_dispatch", "run_id": 2}]
+    assert history.locked_video_ids(previews, now=now) == {"a", "b"}
 
 
 def test_locked_clips_stay_as_reserve_behind_fresh_ones():

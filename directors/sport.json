@@ -148,6 +148,40 @@
         "drive": "groove",
         "sound": "dark"
       }
+    },
+    "ballet_dance": {
+      "label": "Dance – Athletic Movement",
+      "topics": [
+        "ballet",
+        "dance"
+      ],
+      "require": "title",
+      "exclusive": [
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "ballet dancer",
+        "breakdance",
+        "contemporary dance",
+        "dance training",
+        "ballerina",
+        "dancer jump",
+        "dance studio",
+        "dancer slow motion"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "power and grace"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove",
+        "sound": "dark"
+      },
+      "rotation": "off",
+      "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance)."
     }
   },
   "search": [

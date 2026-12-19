@@ -595,6 +595,48 @@
         "space": "spacious"
       },
       "era": "vintage"
+    },
+    "ballet_dance": {
+      "label": "Dance – Ballet & Contemporary",
+      "topics": [
+        "ballet",
+        "dance"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "anthem",
+        "ride"
+      ],
+      "words": [
+        "ballet dancer",
+        "ballerina",
+        "contemporary dance",
+        "dancer silhouette",
+        "dance studio",
+        "dancer slow motion",
+        "ballet",
+        "modern dance"
+      ],
+      "roles": [],
+      "archive": 0,
+      "years": [
+        1950,
+        1985
+      ],
+      "lines": [
+        "the body as a prayer"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "rotation": "off",
+      "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance)."
     }
   },
   "search": [

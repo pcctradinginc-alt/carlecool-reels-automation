@@ -70,7 +70,7 @@ def recent_video_ids(previews: list[dict], *, limit: int = 6) -> set[str]:
 # any review mail is now locked for CLIP_LOCK_DAYS calendar days (all sources). When the
 # material is too thin, the clip used LONGEST AGO is taken first (see oldest_first).
 CLIP_LOCK_DAYS = 10
-TEST_LOCK_DAYS = 2  # manual / one-off test productions (run_class) lock their clips only briefly
+TEST_LOCK_DAYS = 10  # owner, 19 Dec: every used clip is locked for 10 days, tests included
 
 
 def clip_lock_days() -> int:
