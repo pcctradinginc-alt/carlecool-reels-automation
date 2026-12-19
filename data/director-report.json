@@ -2,33 +2,37 @@
  "since": null,
  "directors": {
   "anthony_mandler": {
-   "deliveries": 4,
-   "regular": 3,
-   "manual_tests": 1,
-   "revisions": 2,
+   "deliveries": 6,
+   "regular": 4,
+   "manual_tests": 2,
+   "revisions": 3,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 3,
+   "published": 4,
    "published_by_class": {
-    "unknown": 3
+    "unknown": 4
    },
-   "discarded": 1,
-   "rejected": 1,
-   "approval_rate": 0.75,
+   "discarded": 2,
+   "rejected": 2,
+   "approval_rate": 0.667,
    "rejection_reasons": {
-    "picture_and_sound": 1,
-    "opening": 1,
-    "emotion": 1
+    "picture_and_sound": 2,
+    "opening": 2,
+    "emotion": 2,
+    "coherence": 1,
+    "footage_or_theme": 1
    },
    "themes": {
     "surf_culture": 1,
     "baseball": 1,
     "road_trip": 1,
-    "california_skate": 1
+    "california_skate": 1,
+    "summer_holidays": 1,
+    "ballet_dance": 1
    },
-   "songs_used": 4,
+   "songs_used": 6,
    "versions": {
-    "2.0.0": 4
+    "2.0.0": 6
    },
    "platforms": {
     "tiktok": {
@@ -87,20 +91,20 @@
    },
    "platforms": {
     "tiktok": {
-     "posts": 1,
-     "median_views": 235.0,
-     "median_completion": 0.0,
-     "median_avg_watch_ms": 1600.0,
+     "posts": 2,
+     "median_views": 242.0,
+     "median_completion": 0.0097,
+     "median_avg_watch_ms": 1560.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 0,
-     "median_views": null,
+     "posts": 1,
+     "median_views": 9.0,
      "median_completion": null,
-     "median_avg_watch_ms": null,
-     "shares_per_1000_views": null,
-     "saves_per_1000_views": null
+     "median_avg_watch_ms": 5335.0,
+     "shares_per_1000_views": 0.0,
+     "saves_per_1000_views": 0.0
     }
    }
   },
@@ -144,18 +148,18 @@
    "versions": {},
    "platforms": {
     "tiktok": {
-     "posts": 51,
-     "median_views": 208.5,
-     "median_completion": 0.0086,
-     "median_avg_watch_ms": 2130.0,
+     "posts": 52,
+     "median_views": 208.0,
+     "median_completion": 0.0087,
+     "median_avg_watch_ms": 2180.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 19,
-     "median_views": 19.0,
+     "posts": 20,
+     "median_views": 19.5,
      "median_completion": null,
-     "median_avg_watch_ms": 4096.0,
+     "median_avg_watch_ms": 4097.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -192,18 +196,18 @@
    "versions": {},
    "platforms": {
     "tiktok": {
-     "posts": 27,
-     "median_views": 205.0,
-     "median_completion": 0.0045,
-     "median_avg_watch_ms": 1770.0,
+     "posts": 28,
+     "median_views": 204.5,
+     "median_completion": 0.0046,
+     "median_avg_watch_ms": 1780.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 4,
-     "median_views": 15.0,
+     "posts": 5,
+     "median_views": 18.5,
      "median_completion": null,
-     "median_avg_watch_ms": 2712.0,
+     "median_avg_watch_ms": 3128.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -251,9 +255,9 @@
    }
   },
   "sport": {
-   "deliveries": 8,
+   "deliveries": 9,
    "regular": 2,
-   "manual_tests": 3,
+   "manual_tests": 4,
    "revisions": 0,
    "one_off_tests": 3,
    "unclassified": 0,
@@ -261,26 +265,29 @@
    "published_by_class": {
     "unknown": 3
    },
-   "discarded": 2,
-   "rejected": 2,
-   "approval_rate": 0.6,
+   "discarded": 3,
+   "rejected": 3,
+   "approval_rate": 0.5,
    "rejection_reasons": {
-    "opening": 2,
-    "emotion": 2,
+    "opening": 3,
+    "emotion": 3,
     "repetition": 2,
-    "picture_and_sound": 1,
-    "coherence": 1,
-    "footage_or_theme": 1
+    "picture_and_sound": 2,
+    "coherence": 2,
+    "footage_or_theme": 2,
+    "too_little_emotion": 1,
+    "too_little_dynamics": 1
    },
    "themes": {
     "running": 3,
     "soccer": 2,
     "basketball": 2,
-    "american_football": 1
+    "american_football": 1,
+    "ballet_dance": 1
    },
    "songs_used": 4,
    "versions": {
-    "2.0.0": 8
+    "2.0.0": 9
    },
    "platforms": {
     "tiktok": {
@@ -302,40 +309,41 @@
    }
   },
   "the_blaze": {
-   "deliveries": 10,
-   "regular": 2,
+   "deliveries": 11,
+   "regular": 3,
    "manual_tests": 8,
-   "revisions": 7,
+   "revisions": 8,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 1,
+   "published": 2,
    "published_by_class": {
-    "unknown": 1
+    "unknown": 2
    },
-   "discarded": 4,
-   "rejected": 4,
-   "approval_rate": 0.2,
+   "discarded": 7,
+   "rejected": 7,
+   "approval_rate": 0.222,
    "rejection_reasons": {
-    "opening": 4,
-    "emotion": 4,
-    "coherence": 3,
-    "picture_and_sound": 3,
+    "emotion": 7,
+    "coherence": 6,
+    "opening": 6,
+    "picture_and_sound": 5,
+    "repetition": 3,
+    "no_story": 3,
     "footage_or_theme": 2,
-    "repetition": 2,
     "too_little_dynamics": 2,
-    "too_little_emotion": 1,
-    "no_story": 1
+    "too_little_emotion": 1
    },
    "themes": {
     "family_homecoming": 5,
     "kindness": 2,
     "road_trip_friends": 1,
     "friendship": 1,
-    "homecoming_kindness": 1
+    "homecoming_kindness": 1,
+    "mediterranean": 1
    },
    "songs_used": 7,
    "versions": {
-    "2.0.0": 10
+    "2.0.0": 11
    },
    "platforms": {
     "tiktok": {
@@ -357,15 +365,15 @@
    }
   },
   "visual_sampling": {
-   "deliveries": 2,
-   "regular": 2,
+   "deliveries": 3,
+   "regular": 3,
    "manual_tests": 0,
    "revisions": 0,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 1,
+   "published": 2,
    "published_by_class": {
-    "unknown": 1
+    "unknown": 2
    },
    "discarded": 0,
    "rejected": 0,
@@ -373,11 +381,12 @@
    "rejection_reasons": {},
    "themes": {
     "cosmic_lab": 1,
-    "music_machines": 1
+    "music_machines": 1,
+    "infinite_motion": 1
    },
-   "songs_used": 2,
+   "songs_used": 3,
    "versions": {
-    "3.0.0": 2
+    "3.0.0": 3
    },
    "platforms": {
     "tiktok": {
@@ -399,48 +408,48 @@
    }
   },
   "woodkid": {
-   "deliveries": 5,
+   "deliveries": 6,
    "regular": 4,
    "manual_tests": 1,
    "revisions": 0,
-   "one_off_tests": 0,
+   "one_off_tests": 1,
    "unclassified": 0,
-   "published": 3,
+   "published": 4,
    "published_by_class": {
-    "unknown": 3
+    "unknown": 4
    },
    "discarded": 1,
    "rejected": 1,
-   "approval_rate": 0.75,
+   "approval_rate": 0.8,
    "rejection_reasons": {
     "opening": 1,
     "emotion": 1
    },
    "themes": {
+    "ballet_dance": 2,
     "equestrian": 1,
     "tennis": 1,
     "mountains_volcano": 1,
-    "monuments": 1,
-    "ballet_dance": 1
+    "monuments": 1
    },
-   "songs_used": 3,
+   "songs_used": 4,
    "versions": {
-    "2.0.0": 5
+    "2.0.0": 6
    },
    "platforms": {
     "tiktok": {
-     "posts": 1,
-     "median_views": 238.0,
-     "median_completion": 0.0,
-     "median_avg_watch_ms": 1390.0,
+     "posts": 2,
+     "median_views": 245.5,
+     "median_completion": 0.0037,
+     "median_avg_watch_ms": 1585.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 1,
-     "median_views": 14.0,
+     "posts": 2,
+     "median_views": 10.0,
      "median_completion": null,
-     "median_avg_watch_ms": 5375.0,
+     "median_avg_watch_ms": 5767.5,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -448,9 +457,9 @@
   }
  },
  "production_success": {
-  "slots": 79,
-  "delivered": 76,
-  "success_rate": 0.962,
+  "slots": 82,
+  "delivered": 79,
+  "success_rate": 0.963,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -471,8 +480,8 @@
     "success_rate": 0.8
    },
    "anthony_mandler": {
-    "slots": 3,
-    "delivered": 3,
+    "slots": 4,
+    "delivered": 4,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
@@ -483,14 +492,14 @@
     "success_rate": 0.667
    },
    "the_blaze": {
-    "slots": 2,
-    "delivered": 2,
+    "slots": 3,
+    "delivered": 3,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
    "visual_sampling": {
-    "slots": 2,
-    "delivered": 2,
+    "slots": 3,
+    "delivered": 3,
     "failed_or_open": 0,
     "success_rate": 1.0
    }
@@ -507,6 +516,11 @@
     "success_rate": 1.0
    },
    "anthony_mandler/road_trip": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "anthony_mandler/summer_holidays": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
@@ -561,7 +575,22 @@
     "delivered": 1,
     "success_rate": 1.0
    },
+   "the_blaze/mediterranean": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "visual_sampling/archive_remix": {
+    "attempts": 2,
+    "delivered": 0,
+    "success_rate": 0.0
+   },
    "visual_sampling/cosmic_lab": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "visual_sampling/infinite_motion": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
