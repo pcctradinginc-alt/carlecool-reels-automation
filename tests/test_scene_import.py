@@ -222,6 +222,25 @@ def test_subtitles_crop_or_reject(tmp_path):
         assert out.exists() == (expected is None)
 
 
+@media
+def test_text_in_a_720p_film_is_reported_as_text(tmp_path):
+    path = tmp_path / "title.mp4"
+    out = tmp_path / "out.mp4"
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 24, (1280, 720))
+    for _ in range(24):
+        frame = np.zeros((720, 1280, 3), np.uint8)
+        cv2.putText(frame, "TITLE", (500, 380), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 4)
+        writer.write(frame)
+    writer.release()
+    assert vision.portrait(path, 0, 1, out) == "text" and not out.exists()
+    small = tmp_path / "small.mp4"
+    writer = cv2.VideoWriter(str(small), cv2.VideoWriter_fourcc(*"mp4v"), 24, (640, 360))
+    for _ in range(24):
+        writer.write(np.zeros((360, 640, 3), np.uint8))
+    writer.release()
+    assert vision.portrait(small, 0, 1, out) == "crop too small"
+
+
 def test_classifier_routes_and_rejects_graphics():
     torch = pytest.importorskip("torch")
 

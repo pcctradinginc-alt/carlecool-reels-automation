@@ -234,7 +234,8 @@ def portrait(src, start, length, dest, avoid=()):
         ch = int(min(h, w * 16 / 9) * zoom) // 2 * 2
         cw = int(ch * 9 / 16) // 2 * 2
         if cw < 300:
-            return "crop too small"
+            # a smaller zoom is only tried after text or a logo blocked the larger one
+            return "text" if zoom < 1.0 else "crop too small"
         places = placements(w, h, cw, ch, avoid)
         if not places:
             continue  # zoom further so the crop fits beside the logo
