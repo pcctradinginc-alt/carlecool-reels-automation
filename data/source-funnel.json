@@ -5675,6 +5675,56 @@
     "pl-DateWith1950_2",
     "pxb-221536"
    ]
+  },
+  {
+   "at": "2026-12-19T06:46:49+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 1,
+     "content_excluded": 14,
+     "missing_cache": 10,
+     "raw_hits": 1,
+     "searches": 8
+    },
+    "pixabay": {
+     "cap_reached": 6,
+     "content_excluded": 54,
+     "missing_cache": 16,
+     "raw_hits": 609,
+     "scene_failed": 2,
+     "searches": 14
+    },
+    "wikimedia": {
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 4,
+    "catalogued": 1373,
+    "downloaded": 8,
+    "library": {
+     "catalogued_director": 88,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 15
+    },
+    "on_theme": 15,
+    "on_theme_left_out": {
+     "pxb-1258": "scene check",
+     "pxb-268221": "look-alike cut",
+     "pxb-86256": "scene check"
+    },
+    "reachable": 33,
+    "stock": {
+     "candidates": 18,
+     "on_theme": 15
+    }
+   },
+   "run": "50455481842",
+   "theme": "ballet_dance",
+   "used_ids": []
   }
  ]
 }
