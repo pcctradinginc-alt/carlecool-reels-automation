@@ -107,6 +107,25 @@ def download_problem(stderr):
     return "other"
 
 
+# YouTube answers GitHub's datacenter addresses with a bot check (19 Dec, run
+# 50469386166: "bot_check"). The owner then downloads the authorised video on
+# their own machine (scripts/stage_youtube_source.sh) into the private inbox; the
+# import reads it from there. Provenance stays the YouTube URL of the request.
+STAGED = re.compile(r"source-([A-Za-z0-9_-]{11})\.(mp4|webm)")
+
+
+def staged_name(job, kind, url):
+    name = job.get("stored")
+    if name is None:
+        return None
+    m = STAGED.fullmatch(str(name))
+    if not m or kind != "youtube" or not url.endswith("v=" + m.group(1)):
+        raise ValueError("Staged source must be source-<YouTube id>.mp4 of the requested video")
+    return name
+
+
+
+
 def download(kind, url, path):
     if kind == "youtube":
         # No shell, playlist, login cookies, user config, or inherited cloud credentials.
@@ -331,7 +350,11 @@ def run(job, client, bucket, *, local_file=None):
     with tempfile.TemporaryDirectory() as td:
         work = Path(td)
         src = local_file if local_file is not None else work / "source.media"
-        if kind == "commons":
+        stored = staged_name(job, kind, url) if kind == "youtube" else None
+        if stored:
+            client.download_file(bucket, prefix + "inbox/" + stored, str(src))
+            validate_media(src)
+        elif kind == "commons":
             download("direct", media_url, src)
         elif kind != "local":
             download(kind, url, src)
