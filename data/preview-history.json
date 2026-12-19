@@ -7328,6 +7328,38 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-19T15:15:37+00:00",
+      "kind": "daily",
+      "run_id": 50497166590,
+      "track_id": "2437525038",
+      "video_ids": [
+        "zx3dE8H1jc",
+        "c9RQy20aBK",
+        "pxb-122709",
+        "pxb-17351",
+        "wm-b917a2556db2"
+      ],
+      "sha256": "7ea03563be7b8aca2953aa35795889f8288b3b54619afa3cca2f3522c7c90016",
+      "trigger": "workflow_dispatch",
+      "style": "the_blaze",
+      "theme": "ballet_dance",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "narrative",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 152.0
+      }
     }
   ]
 }
