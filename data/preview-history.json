@@ -7102,6 +7102,39 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-19T06:59:02+00:00",
+      "kind": "daily",
+      "run_id": 50456253129,
+      "track_id": "2437525041",
+      "video_ids": [
+        "pxb-145761",
+        "pxb-1630",
+        "nTTeIJ9gD5",
+        "pxb-268221",
+        "fAZYofXzS9"
+      ],
+      "sha256": "1bde83be6700922f659cc06bb29cc96c1db6be1a5c13a39d5c8e79080de8b4dc",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "ballet_dance",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "the body as a prayer",
+      "excerpt": "start",
+      "length_bucket": "narrative",
+      "director": "anthony_mandler",
+      "bildwelt": "ride",
+      "dominant_colour": "Sunset Gold",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
