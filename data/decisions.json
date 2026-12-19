@@ -8234,6 +8234,745 @@
    "hook_strategy": "music",
    "scenes": 5,
    "length_s": 15.93
+  },
+  {
+   "issue": 438,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-139400",
+    "nara-33506",
+    "pxb-118868",
+    "9y7tfQligy"
+   ],
+   "run_id": 50389220291,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1363,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 68,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 1,
+     "with_file": 17
+    },
+    "library_rendered": 1,
+    "on_theme": 18,
+    "on_theme_left_out": {
+     "asVS6gX11c": "scene check",
+     "hgTEvjcJuP": "scene check",
+     "pxb-1019": "scene check",
+     "pxb-385268": "scene check",
+     "pxb-960": "scene check"
+    },
+    "reachable": 35,
+    "rendered": 4,
+    "screen_time": {
+     "9y7tfQligy": 1.33,
+     "nara-33506": 1.92,
+     "pxb-118868": 3.08,
+     "pxb-139400": 8.41
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 18
+    }
+   },
+   "motifs": [
+    "american flag",
+    "apollo",
+    "land rover",
+    "volunteers"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "kindness",
+   "opening_clip": "pxb-139400",
+   "pipeline": "cinematic",
+   "critic": 0.729,
+   "coherence": 0.3876,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5262,
+    "coherence": 0.3876,
+    "critic_total": 0.4661,
+    "critic_weight": 0.3,
+    "director_total": 0.552,
+    "distinct": 0.8333,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.4928,
+    "opening": 0.9467,
+    "quality": 0.506,
+    "seconds": 14.75,
+    "total": 0.6103,
+    "variant": 1.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 14.74
+  },
+  {
+   "issue": 439,
+   "decision": "discarded",
+   "video_ids": [
+    "ToCdGm8Wgq",
+    "dvids-468663",
+    "pxb-28543"
+   ],
+   "run_id": 50396476482,
+   "production": {
+    "accepted": 8,
+    "catalogued": 1363,
+    "downloaded": 17,
+    "library": {
+     "catalogued_director": 68,
+     "eligible": 4,
+     "reserve_locked": 3,
+     "selected": 7,
+     "with_file": 17
+    },
+    "library_rendered": 1,
+    "on_theme": 23,
+    "on_theme_left_out": {
+     "pxb-42420": "scene check",
+     "pxb-50319": "look-alike cut"
+    },
+    "reachable": 35,
+    "rendered": 3,
+    "screen_time": {
+     "ToCdGm8Wgq": 5.17,
+     "dvids-468663": 0.71,
+     "pxb-28543": 4.33
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 16
+    }
+   },
+   "motifs": [
+    "coast guard homecoming",
+    "family hug",
+    "porsche"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "homecoming_kindness",
+   "opening_clip": "ToCdGm8Wgq",
+   "pipeline": "cinematic",
+   "critic": 0.615,
+   "coherence": 0.4175,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row",
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5741,
+    "coherence": 0.4175,
+    "critic_total": 0.5181,
+    "critic_weight": 0.3,
+    "director_total": 0.5981,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.37,
+    "narrative_total": 0.5244,
+    "opening": 0.7252,
+    "quality": 0.4956,
+    "seconds": 10.21,
+    "total": 0.6043,
+    "variant": 2.0,
+    "variety": 0.5
+   },
+   "archival": 9,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 10.22
+  },
+  {
+   "issue": 440,
+   "decision": "discarded",
+   "video_ids": [
+    "pg9EfqvVl1",
+    "pxb-225599",
+    "ds9Sq9nOUP",
+    "pl-MotherTa1952",
+    "pl-DateWith1950_2",
+    "pxb-221536"
+   ],
+   "run_id": 50447133127,
+   "production": {
+    "accepted": 8,
+    "catalogued": 1366,
+    "downloaded": 17,
+    "library": {
+     "catalogued_director": 30,
+     "eligible": 7,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 22
+    },
+    "library_rendered": 1,
+    "on_theme": 24,
+    "on_theme_left_out": {
+     "11HBktj6GE": "look-alike cut",
+     "eu-051906_data_euscreenXL_https___www_openbeelden_nl_media_2839": "scene check",
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141": "scene check"
+    },
+    "reachable": 40,
+    "rendered": 6,
+    "screen_time": {
+     "ds9Sq9nOUP": 3.67,
+     "pg9EfqvVl1": 1.79,
+     "pl-DateWith1950_2": 2.0,
+     "pl-MotherTa1952": 2.08,
+     "pxb-221536": 1.88,
+     "pxb-225599": 3.62
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "family beach",
+    "land rover",
+    "picnic",
+    "vintage americana",
+    "vintage summer"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "summer_holidays",
+   "opening_clip": "ds9Sq9nOUP",
+   "pipeline": "cinematic",
+   "critic": 0.748,
+   "coherence": 0.436,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6666,
+    "coherence": 0.4678,
+    "critic_total": 0.5266,
+    "critic_weight": 0.3,
+    "director_total": 0.7266,
+    "distinct": 0.8571,
+    "fresh": 1.0,
+    "moment": 0.3255,
+    "narrative_total": 0.7615,
+    "opening": 0.8796,
+    "quality": 0.4747,
+    "seconds": 15.04,
+    "total": 0.7092,
+    "variant": 0.0,
+    "variety": 0.2
+   },
+   "archival": 6,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 15.05
+  },
+  {
+   "issue": 441,
+   "decision": "discarded",
+   "video_ids": [
+    "g7AUbr2VpA",
+    "dvids-429926",
+    "dvids-418276",
+    "pxb-31238",
+    "pxb-206136"
+   ],
+   "run_id": 50454233766,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1373,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 72,
+     "eligible": 3,
+     "reserve_locked": 1,
+     "selected": 7,
+     "with_file": 18
+    },
+    "library_rendered": 2,
+    "on_theme": 18,
+    "on_theme_left_out": {
+     "aE5qAYzGcL": "scene check",
+     "dvids-999654": "scene check",
+     "fEIcGAUXCK": "scene check",
+     "pxb-14476": "scene check",
+     "pxb-86867": "scene check"
+    },
+    "reachable": 36,
+    "rendered": 5,
+    "screen_time": {
+     "dvids-418276": 5.0,
+     "dvids-429926": 2.92,
+     "g7AUbr2VpA": 4.88,
+     "pxb-206136": 0.88,
+     "pxb-31238": 1.96
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 14
+    }
+   },
+   "motifs": [
+    "american flag",
+    "deployment homecoming",
+    "family reunion",
+    "range rover"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "family_homecoming",
+   "opening_clip": "g7AUbr2VpA",
+   "pipeline": "cinematic",
+   "critic": 0.891,
+   "coherence": 0.4766,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.6587,
+    "coherence": 0.4766,
+    "critic_total": 0.5158,
+    "critic_weight": 0.3,
+    "director_total": 0.72,
+    "distinct": 0.8333,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.6513,
+    "opening": 0.9187,
+    "quality": 0.469,
+    "seconds": 15.62,
+    "total": 0.7107,
+    "variant": 1.0,
+    "variety": 0.5
+   },
+   "archival": 7,
+   "hook_strategy": "emotion",
+   "scenes": 6,
+   "length_s": 15.61
+  },
+  {
+   "issue": 443,
+   "decision": "published",
+   "video_ids": [
+    "gWiacTMJwm",
+    "dKlR4aQV86",
+    "pxb-142029",
+    "pxb-4644"
+   ],
+   "run_id": 50460495337,
+   "production": {
+    "accepted": 8,
+    "catalogued": 1385,
+    "downloaded": 9,
+    "library": {
+     "catalogued_director": 47,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 26
+    },
+    "library_rendered": 0,
+    "on_theme": 13,
+    "on_theme_left_out": {
+     "pxb-231806": "look-alike cut"
+    },
+    "reachable": 44,
+    "rendered": 4,
+    "screen_time": {
+     "dKlR4aQV86": 6.71,
+     "gWiacTMJwm": 3.92,
+     "pxb-142029": 3.04,
+     "pxb-4644": 1.96
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 13
+    }
+   },
+   "motifs": [
+    "american flag",
+    "ballerina",
+    "contemporary dance",
+    "dancer slow motion"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "dKlR4aQV86",
+   "pipeline": "cinematic",
+   "critic": 0.92,
+   "coherence": 0.5511,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.6234,
+    "coherence": 0.5511,
+    "critic_total": 0.5176,
+    "critic_weight": 0.3,
+    "director_total": 0.6688,
+    "distinct": 0.8333,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.6455,
+    "opening": 0.898,
+    "quality": 0.4107,
+    "seconds": 15.62,
+    "total": 0.6783,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 15.61
+  },
+  {
+   "issue": 444,
+   "decision": "discarded",
+   "video_ids": [
+    "KJR8jcGFNU",
+    "xoXGcHCwsN",
+    "pxb-1678",
+    "Tp3zn94KJw"
+   ],
+   "run_id": 50461915994,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1385,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 37,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 19
+    },
+    "library_rendered": 0,
+    "on_theme": 13,
+    "on_theme_left_out": {
+     "pxb-34411": "look-alike cut"
+    },
+    "reachable": 33,
+    "rendered": 4,
+    "screen_time": {
+     "KJR8jcGFNU": 1.75,
+     "Tp3zn94KJw": 1.67,
+     "pxb-1678": 1.67,
+     "xoXGcHCwsN": 3.38
+    },
+    "stock": {
+     "candidates": 14,
+     "on_theme": 13
+    }
+   },
+   "motifs": [
+    "ballerina",
+    "ballet dancer",
+    "dance training"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "xoXGcHCwsN",
+   "pipeline": "cinematic",
+   "critic": 0.746,
+   "coherence": 0.4304,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6492,
+    "coherence": 0.4304,
+    "critic_total": 0.5125,
+    "critic_weight": 0.3,
+    "director_total": 0.7078,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.635,
+    "narrative_total": 0.6776,
+    "opening": 0.9252,
+    "quality": 0.4636,
+    "seconds": 8.46,
+    "total": 0.7044,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 8.45
+  },
+  {
+   "issue": 446,
+   "decision": "published",
+   "video_ids": [
+    "pxb-172173",
+    "pxb-338716",
+    "pxb-216959",
+    "pxb-386544",
+    "pxb-3755"
+   ],
+   "run_id": 50464131706,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1391,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 75,
+     "eligible": 0,
+     "reserve_locked": 2,
+     "selected": 2,
+     "with_file": 18
+    },
+    "library_rendered": 0,
+    "on_theme": 20,
+    "on_theme_left_out": {
+     "nara-404524398": "look-alike cut",
+     "pxb-204023": "look-alike cut",
+     "pxb-79635": "look-alike cut"
+    },
+    "reachable": 36,
+    "rendered": 5,
+    "screen_time": {
+     "pxb-172173": 3.92,
+     "pxb-216959": 2.08,
+     "pxb-338716": 2.63,
+     "pxb-3755": 2.0,
+     "pxb-386544": 5.0
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 18
+    }
+   },
+   "motifs": [
+    "amalfi",
+    "american flag",
+    "greek island",
+    "italy coast"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "mediterranean",
+   "opening_clip": "pxb-338716",
+   "pipeline": "cinematic",
+   "critic": 0.904,
+   "coherence": 0.5102,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.4948,
+    "coherence": 0.5102,
+    "critic_total": 0.5266,
+    "critic_weight": 0.3,
+    "director_total": 0.4812,
+    "distinct": 0.8571,
+    "fresh": 1.0,
+    "moment": 0.0,
+    "narrative_total": 0.5914,
+    "opening": 0.966,
+    "quality": 0.5257,
+    "seconds": 15.62,
+    "total": 0.589,
+    "variant": 0.0,
+    "variety": 0.2
+   },
+   "archival": 1,
+   "hook_strategy": "unusual",
+   "scenes": 7,
+   "length_s": 15.62
+  },
+  {
+   "issue": 449,
+   "decision": "published",
+   "video_ids": [
+    "LTkLUjOy6A",
+    "pxb-32938",
+    "pxb-41246",
+    "pxb-79"
+   ],
+   "run_id": 50475760236,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1403,
+    "downloaded": 8,
+    "library": {
+     "catalogued_director": 76,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 24
+    },
+    "library_rendered": 0,
+    "on_theme": 17,
+    "on_theme_left_out": {},
+    "reachable": 42,
+    "rendered": 4,
+    "screen_time": {
+     "LTkLUjOy6A": 2.54,
+     "pxb-32938": 7.66,
+     "pxb-41246": 2.58,
+     "pxb-79": 2.54
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "american flag",
+    "ballerina",
+    "ballet",
+    "contemporary dance"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "pxb-32938",
+   "pipeline": "cinematic",
+   "critic": 0.619,
+   "coherence": 0.4272,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row",
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5698,
+    "coherence": 0.4013,
+    "critic_total": 0.5466,
+    "critic_weight": 0.3,
+    "director_total": 0.5798,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.2762,
+    "narrative_total": 0.5391,
+    "opening": 0.9497,
+    "quality": 0.4841,
+    "seconds": 15.33,
+    "total": 0.6458,
+    "variant": 2.0,
+    "variety": 1.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 15.32
+  },
+  {
+   "issue": 451,
+   "decision": "published",
+   "video_ids": [
+    "pxb-95069",
+    "pxb-14037",
+    "pxb-149450",
+    "pxb-215482",
+    "pxb-135157",
+    "pxb-18386"
+   ],
+   "run_id": 50486443322,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1412,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 25,
+     "eligible": 1,
+     "reserve_locked": 5,
+     "selected": 6,
+     "with_file": 11
+    },
+    "library_rendered": 6,
+    "on_theme": 23,
+    "on_theme_left_out": {
+     "MY36yvTG8F": "look-alike cut",
+     "pxb-204165": "look-alike cut"
+    },
+    "reachable": 29,
+    "rendered": 6,
+    "screen_time": {
+     "pxb-135157": 2.46,
+     "pxb-14037": 0.92,
+     "pxb-149450": 1.88,
+     "pxb-18386": 2.67,
+     "pxb-215482": 0.58,
+     "pxb-95069": 1.21
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "concrete tunnel",
+    "elevated subway",
+    "empty amusement park night",
+    "fluorescent corridor",
+    "vintage television",
+    "woman mirror vintage"
+   ],
+   "style": "visual_sampling",
+   "variant": null,
+   "theme": "infinite_motion",
+   "opening_clip": "pxb-95069",
+   "pipeline": "cinematic",
+   "critic": 0.733,
+   "coherence": 0.3966,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5335,
+    "coherence": 0.5054,
+    "critic_total": 0.5039,
+    "critic_weight": 0.0,
+    "director_total": 0.5335,
+    "distinct": 0.8571,
+    "fresh": 1.0,
+    "moment": 0.1575,
+    "narrative_total": 0.5967,
+    "opening": 0.8516,
+    "quality": 0.417,
+    "seconds": 9.71,
+    "total": 0.5971,
+    "variant": 0.0,
+    "variety": 0.2
+   },
+   "archival": 2,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 9.73
   }
  ]
 }
