@@ -7457,6 +7457,37 @@
         "space": "tight",
         "bpm": 152.0
       }
+    },
+    {
+      "at": "2026-12-19T19:44:25+00:00",
+      "kind": "revision",
+      "run_id": 50530704461,
+      "track_id": "2437525038",
+      "video_ids": [
+        "pxb-91607",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787078",
+        "pxb-64985",
+        "pxb-134208"
+      ],
+      "sha256": "4a922d73b922f11825c110814ac6cadd3c2718e6c8fd6b80a2e5727eb3ea0581",
+      "trigger": "issue_comment",
+      "style": "the_blaze",
+      "theme": "ballet_dance",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "narrative",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 152.0
+      }
     }
   ]
 }
