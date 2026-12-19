@@ -68212,7 +68212,7 @@
    "height": 0,
    "id": "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_700797",
    "keep": true,
-   "last_used": "2026-12-18T16:53:12+00:00",
+   "last_used": "2026-12-19T17:32:17+00:00",
    "licence": "Public Domain Mark (Europeana)",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "page_url": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_700797?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
@@ -68232,7 +68232,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-18T16:53:05+00:00",
+     "at": "2026-12-19T17:32:15+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 1.0,
@@ -77254,7 +77254,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-18T16:53:05+00:00",
+     "at": "2026-12-19T17:32:16+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.558,
@@ -78089,7 +78089,7 @@
    "height": 0,
    "id": "pt-f9fcf9e7-b137-4f19-9742-2a503fb32289",
    "keep": true,
-   "last_used": "2026-12-17T17:20:57+00:00",
+   "last_used": "2026-12-19T17:30:08+00:00",
    "licence": "CC BY 4.0 (PeerTube, Attribution)",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "page_url": "https://tilvids.com/videos/watch/f9fcf9e7-b137-4f19-9742-2a503fb32289",
@@ -78108,7 +78108,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:20:51+00:00",
+     "at": "2026-12-19T17:29:56+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.386,
@@ -93549,13 +93549,13 @@
   },
   "pxb-19512": {
    "added": "2026-12-15T21:36:00+00:00",
-   "checked_at": "2026-12-17T17:19:56+00:00",
+   "checked_at": "2026-12-19T17:28:59+00:00",
    "creator_name": "Moos-Media",
    "creator_url": "https://pixabay.com/videos/id-19512/",
    "director": "sport",
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:20:51+00:00",
+     "at": "2026-12-19T17:29:55+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.427,
@@ -93564,10 +93564,10 @@
       "light_color": 0.76,
       "motion": 0.007,
       "narrative": 0.6,
-      "originality": 0.167,
+      "originality": 0.143,
       "technical": 0.493
      },
-     "score": 0.4403,
+     "score": 0.4391,
      "themes": {
       "american_football": true,
       "basketball": true
@@ -93624,7 +93624,7 @@
    },
    "height": 720,
    "id": "pxb-19512",
-   "last_used": "2026-12-17T17:20:53+00:00",
+   "last_used": "2026-12-19T17:29:58+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-19512/",
@@ -93634,7 +93634,8 @@
     "49748088180",
     "49842387903",
     "49842535222",
-    "50110980397"
+    "50110980397",
+    "50511162209"
    ],
    "seconds": 6.92,
    "source": "pixabay",
@@ -93750,7 +93751,7 @@
    "director": "sport",
    "director_fit": {
     "sport": {
-     "at": "2026-12-18T16:53:05+00:00",
+     "at": "2026-12-19T17:32:16+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.885,
@@ -93846,7 +93847,7 @@
    "director": "sport",
    "director_fit": {
     "sport": {
-     "at": "2026-12-18T16:53:05+00:00",
+     "at": "2026-12-19T17:32:16+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.903,
@@ -93915,7 +93916,7 @@
    "height": 1080,
    "id": "wm-6c8d3b4867a6",
    "keep": true,
-   "last_used": "2026-12-18T16:53:11+00:00",
+   "last_used": "2026-12-19T17:32:22+00:00",
    "licence": "CC BY 3.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Team_Possible_-_KEB_%EA%B9%80%EC%A7%80%EC%98%81_%EC%84%A0%EC%88%98,_LG_%EC%A0%95%EC%B0%BD%EC%98%81_%EC%84%A0%EC%88%98_%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D.webm",
@@ -93946,6 +93947,21 @@
      "run": "50341793285",
      "seconds": 0.83,
      "slot": "2026-12-18-4",
+     "theme": "basketball",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-19T17:36:25+00:00",
+     "director": "sport",
+     "opening": true,
+     "payoff": true,
+     "positions": [
+      0,
+      4
+     ],
+     "run": "50511162209",
+     "seconds": 2.5,
+     "slot": "2026-12-19-4",
      "theme": "basketball",
      "version": "2.0.0"
     }
@@ -94859,7 +94875,7 @@
    "height": 0,
    "id": "pt-dcec7c82-0577-4552-a0ad-52ac7f0409fb",
    "keep": true,
-   "last_used": "2026-12-17T17:20:52+00:00",
+   "last_used": "2026-12-19T17:29:57+00:00",
    "licence": "Public domain dedication (CC0, PeerTube)",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page_url": "https://peertube.dngr.us/videos/watch/dcec7c82-0577-4552-a0ad-52ac7f0409fb",
@@ -94879,7 +94895,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:20:51+00:00",
+     "at": "2026-12-19T17:29:55+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.885,
@@ -94955,7 +94971,7 @@
    "height": 1080,
    "id": "wm-f182ee6b7e7d",
    "keep": true,
-   "last_used": "2026-12-18T16:53:14+00:00",
+   "last_used": "2026-12-19T17:32:24+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:End_of_Summer_Basketball_Jamboree_(973931).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:End_of_Summer_Basketball_Jamboree_(973931).webm",
@@ -94975,7 +94991,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-18T16:53:05+00:00",
+     "at": "2026-12-19T17:32:16+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.955,
@@ -95006,6 +95022,20 @@
      "run": "50341793285",
      "seconds": 0.88,
      "slot": "2026-12-18-4",
+     "theme": "basketball",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-19T17:36:25+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      6
+     ],
+     "run": "50511162209",
+     "seconds": 0.88,
+     "slot": "2026-12-19-4",
      "theme": "basketball",
      "version": "2.0.0"
     }
@@ -95645,7 +95675,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:20:52+00:00",
+     "at": "2026-12-19T17:29:56+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.932,
@@ -96360,7 +96390,7 @@
    "height": 1080,
    "id": "wm-296cdfe8da76",
    "keep": true,
-   "last_used": "2026-12-17T17:20:55+00:00",
+   "last_used": "2026-12-19T17:30:06+00:00",
    "licence": "CC0 (Wikimedia Commons)",
    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page_url": "https://commons.wikimedia.org/wiki/File:Banner_tow_plane_dropping_banner.webm",
@@ -96380,7 +96410,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:20:51+00:00",
+     "at": "2026-12-19T17:29:56+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.411,
@@ -96476,7 +96506,7 @@
   },
   "pxb-19507": {
    "added": "2026-12-16T18:30:16+00:00",
-   "checked_at": "2026-12-17T17:24:52+00:00",
+   "checked_at": "2026-12-19T17:34:20+00:00",
    "creator_name": "Moos-Media",
    "creator_url": "https://pixabay.com/videos/id-19507/",
    "director": "sport",
@@ -96550,7 +96580,7 @@
    },
    "height": 720,
    "id": "pxb-19507",
-   "last_used": "2026-12-17T17:24:52+00:00",
+   "last_used": "2026-12-19T17:34:20+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-19507/",
@@ -96558,7 +96588,8 @@
    "runs": [
     "49871278003",
     "49898272682",
-    "50110980397"
+    "50110980397",
+    "50511162209"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -96579,7 +96610,7 @@
    "director": "sport",
    "director_fit": {
     "sport": {
-     "at": "2026-12-18T16:53:05+00:00",
+     "at": "2026-12-19T17:32:16+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.822,
@@ -96648,7 +96679,7 @@
    "height": 1080,
    "id": "wm-94ee0ad743a1",
    "keep": true,
-   "last_used": "2026-12-18T16:53:09+00:00",
+   "last_used": "2026-12-19T17:32:20+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:Kunsan_Basketball_Tryouts_(1023746).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:Kunsan_Basketball_Tryouts_(1023746).webm",
@@ -96679,6 +96710,21 @@
      "run": "50341793285",
      "seconds": 3.96,
      "slot": "2026-12-18-4",
+     "theme": "basketball",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-19T17:36:25+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1,
+      5
+     ],
+     "run": "50511162209",
+     "seconds": 3.38,
+     "slot": "2026-12-19-4",
      "theme": "basketball",
      "version": "2.0.0"
     }
@@ -102221,13 +102267,13 @@
   },
   "pxb-19600": {
    "added": "2026-12-17T17:19:58+00:00",
-   "checked_at": "2026-12-17T17:19:58+00:00",
+   "checked_at": "2026-12-19T17:29:02+00:00",
    "creator_name": "OrcaTec",
    "creator_url": "https://pixabay.com/videos/id-19600/",
    "director": "sport",
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:20:51+00:00",
+     "at": "2026-12-19T17:29:55+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.494,
@@ -102236,10 +102282,10 @@
       "light_color": 0.895,
       "motion": 0.483,
       "narrative": 0.6,
-      "originality": 0.5,
+      "originality": 0.333,
       "technical": 0.48
      },
-     "score": 0.4738,
+     "score": 0.4655,
      "themes": {
       "american_football": true
      },
@@ -102295,13 +102341,14 @@
    },
    "height": 1440,
    "id": "pxb-19600",
-   "last_used": "2026-12-17T17:20:59+00:00",
+   "last_used": "2026-12-19T17:30:03+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-19600/",
    "query": "american football game",
    "runs": [
-    "50110980397"
+    "50110980397",
+    "50511162209"
    ],
    "seconds": 6.17,
    "source": "pixabay",
@@ -103406,7 +103453,7 @@
    "height": 0,
    "id": "pt-5211e86d-6421-442e-b1d8-d3e983ebd3b9",
    "keep": true,
-   "last_used": "2026-12-18T01:33:46+00:00",
+   "last_used": "2026-12-19T17:30:00+00:00",
    "licence": "CC BY 4.0 (PeerTube, Attribution)",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "page_url": "https://tilvids.com/videos/watch/5211e86d-6421-442e-b1d8-d3e983ebd3b9",
@@ -103422,7 +103469,28 @@
    "window": [
     1.0,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-19T17:29:55+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.485,
+      "composition": 0.529,
+      "emotion": 0.181,
+      "light_color": 0.462,
+      "motion": 0.273,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.571
+     },
+     "score": 0.4502,
+     "themes": {
+      "american_football": true
+     },
+     "version": "2.0.0"
+    }
+   }
   },
   "pt-d889b189-3f0c-409b-ac3f-c92161a6abae": {
    "added": "2026-12-18T02:47:10+00:00",
@@ -104786,7 +104854,7 @@
    "height": 1080,
    "id": "wm-5472a2ed9a3d",
    "keep": true,
-   "last_used": "2026-12-18T16:53:07+00:00",
+   "last_used": "2026-12-19T17:32:18+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:NSF_Diego_Garcia_hosts_basketball_game_(989713).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:NSF_Diego_Garcia_hosts_basketball_game_(989713).webm",
@@ -104806,7 +104874,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-18T16:53:05+00:00",
+     "at": "2026-12-19T17:32:16+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.862,
@@ -104837,6 +104905,20 @@
      "run": "50341793285",
      "seconds": 1.71,
      "slot": "2026-12-18-4",
+     "theme": "basketball",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-19T17:36:25+00:00",
+     "director": "sport",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      3
+     ],
+     "run": "50511162209",
+     "seconds": 1.71,
+     "slot": "2026-12-19-4",
      "theme": "basketball",
      "version": "2.0.0"
     }
