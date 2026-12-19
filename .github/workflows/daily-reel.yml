@@ -1,95 +1,7 @@
-name: CarleCool — make and review Reel
-# Owner-requested regression review 2026-11-20: test restored Creative v4 with new private Gmail approval, no automatic social posting.
-# One-time signed email approval verification: all four choices, no automatic publication.
-# Manual verification 2026-11-19: push-to-main creates ONE private v4 preview and approval issue; social publication stays gated.
-# TikTok review request 2026-11-19: send new private approval email with TikTok choice; never auto-publish.
-# Fresh review requested after Zernio cleanup: private preview and new issue only, no TikTok upload.
-# Owner-requested Instagram-only test: new private email review; publication requires separate explicit Instagram approval.
-# Security: secrets are scoped to the render and email steps only (not pip installs).
-# Owner-requested review verification with bundled FFmpeg and authorized-audio fallback; no auto-publish.
+name: Ballet private review 2026-12-19
 on:
-  # Creative Director System V2 (owner brief, 13 Dec 2026): exactly five regular Reels per
-  # Berlin day at 05:17, 08:47, 12:17, 17:17 and 20:47 (carlecool/rotation.py). No push trigger: a push to
-  # main never makes a Reel. The extra times are recovery runs for delayed or failed slots;
-  # the guard lets them work only on a due slot that has no confirmed delivery.
-  schedule:
-    - cron: '17 5 * * *'
-      timezone: 'Europe/Berlin'
-    - cron: '47 8 * * *'
-      timezone: 'Europe/Berlin'
-    - cron: '17 12 * * *'
-      timezone: 'Europe/Berlin'
-    - cron: '17 17 * * *'
-      timezone: 'Europe/Berlin'
-    - cron: '47 20 * * *'
-      timezone: 'Europe/Berlin'
-    # recovery only (open due slots of the same Berlin day, never a sixth Reel)
-    - cron: '47 6 * * *'
-      timezone: 'Europe/Berlin'
-    - cron: '17 10 * * *'
-      timezone: 'Europe/Berlin'
-    - cron: '47 13 * * *'
-      timezone: 'Europe/Berlin'
-    - cron: '47 18 * * *'
-      timezone: 'Europe/Berlin'
-    - cron: '17 22 * * *'
-      timezone: 'Europe/Berlin'
-  # One-off, opt-in test run: editing this workflow starts a REAL approval email,
-  # never a social publication. The rendered video still needs owner approval.
-  workflow_dispatch:
-    inputs:
-      mode:
-        description: 'dry-run = render only; review = create approval issue + Gmail mail'
-        type: choice
-        required: true
-        default: dry-run
-        options:
-          - dry-run
-          - review
-      style:
-        description: 'Manual test only (never counts as a regular slot): auto = rotation; or dexter_navy, woodkid, anthony_mandler, the_blaze, sport (old: lana, night)'
-        type: string
-        required: false
-        default: auto
-      song:
-        description: 'Optional: one song for this run (part of the title or SoundCloud track id); empty = rotation'
-        type: string
-        required: false
-        default: ''
-      theme:
-        description: 'Optional: theme of the director (e.g. motorsport); empty = automatic'
-        type: string
-        required: false
-        default: ''
-      excerpt:
-        description: 'Song part: auto / hook / second / start'
-        type: string
-        required: false
-        default: auto
-      length:
-        description: 'Reel length: auto / very_short (6–9 s) / short (9–13 s) / narrative (14–20 s)'
-        type: string
-        required: false
-        default: auto
-      pipeline:
-        description: 'classic = like Reel #73 (no Shot DNA / coherence / library); cinematic = packages A–D; empty = repo variable'
-        type: string
-        required: false
-        default: ''
-      hook:
-        description: 'Hook test (owner, 1 Dec): motion | emotion | music | unusual; or a story format: unfinished_action | impossible_loop | perfect_sync; empty = rotation'
-        type: string
-        required: false
-        default: ''
-      hook_experiment:
-        description: 'Manual hook experiment (review mode; separate test mails, never a regular slot)'
-        type: boolean
-        default: false
-      slot_run:
-        description: 'Regular slot run (recovery / external scheduler, 14 Dec): exactly like the timed run — guard, rotation, journal, daily quota; the other inputs are ignored'
-        type: boolean
-        default: false
-
+  push:
+    branches: [preview/ballet-cb7be9c6]
 concurrency:
   group: carlecool-daily-reel
   queue: max
@@ -99,6 +11,7 @@ permissions:
   issues: write
 jobs:
   guard:
+    if: github.event.created && !github.event.deleted && github.run_attempt == 1
     # Only a successful delivery step in a completed run counts; skipped jobs do not.
     runs-on: ubuntu-24.04
     timeout-minutes: 3
@@ -165,15 +78,15 @@ jobs:
       CARLECOOL_TRENDS: 'true'
       CARLECOOL_COVER_MATCH: 'true' # Creative v3: enable safe, local album-art palette ranking
       # Regular slot: the director of the rotation, nothing else (repo variables are ignored)
-      CARLECOOL_STYLE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.style || inputs.style || vars.CARLECOOL_STYLE || 'auto' }}
+      CARLECOOL_STYLE: woodkid
       CARLECOOL_DIRECTORS: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && vars.CARLECOOL_DIRECTORS || '' }}
       CARLECOOL_REGULAR: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && '1' || '' }}
       CARLECOOL_SLOT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.date || '' }}
       CARLECOOL_SONG: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.song || '' }}
-      CARLECOOL_THEME: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.theme || '' }}
+      CARLECOOL_THEME: ballet_dance
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
-      CARLECOOL_PIPELINE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
+      CARLECOOL_PIPELINE: cinematic
       # hook batches only in the manual hook experiment, never in a regular slot
       CARLECOOL_HOOK_BATCH_SIZE: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.capacity || '' }}
       CARLECOOL_HOOK: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.hook || '' }}
@@ -326,7 +239,7 @@ jobs:
           path: footage-cache
           key: footage-${{ github.run_id }}
       - name: Deliver private approval email
-        if: ${{ github.event_name == 'schedule' || inputs.slot_run == true || (github.event_name == 'workflow_dispatch' && inputs.mode == 'review') }}
+        if: ${{ github.event_name == 'schedule' || inputs.slot_run == true || github.event_name == 'push' }}
         env:
           # only a regular slot is journalled; manual review tests never use the daily quota
           CARLECOOL_PRODUCTION_DATE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.date || '' }}
