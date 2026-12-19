@@ -1628,6 +1628,78 @@
      "value": 11.837
     }
    ]
+  },
+  {
+   "id": "pxb-229566",
+   "issue": 437,
+   "motif": "mother daughter",
+   "title": "mother, daughter, child, girl, family, woman, holding, embrace, affection, mothe",
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "at": "2026-12-19T06:28:28+00:00",
+   "embedding": "PCsjLMIxVCcVpzyqziVOI+Am4Cozoi2ZoZxMnnCny6D2rqKpQaeCpZiVxqY3pJ4iMqtiJvGl7Z/xmT4n/a2SKQqoiisLKYmkA6XLLk6fAqk0oqKocKgRqDYjhqQEnBooRaEHpcclkS/eoncruClmnMmW3Cm7JMOW4qgNLHaovCD9oBmoCaMKLKssHimLqo0qOSIvrMASaC5YrEErOqjwHOamkSIcpekocielo8GmLSF6J0Sm7aXnpPGfricmGV4m1ab/n3ymh6ccqS0j9hwFplgdDylyKfaobxnNJn8k7angpCKZzSXRqOOgviyDpZgwYamVp5yVfCTQp+khqh6zJyOnnimgIpCpEaXbKe4naKp3pdgdi5+QIHGmOiaBorIkdSomJiaq5awNJs8ZoqjbpykzuaQ5q/If9p2AKKoiuSKDqd4mhqFwJSQkNypzKq8u8qWsJvYvXSBcJ2YhjKeNMBmqnyRKL1KpFZ1Hp70lXStZpbonXS2mKTolFSSBIpAwj6U1JMwY5aDbplqnUiLRHduqkSTOqGqoiyHMJMaa/Km6oNaqnCe9qYylwyhcI86dkicDqBGthKqwqM4hHJ7horGkE5R+KOAkWJbppZQo9Zk3rTiePSE3Fn0dGhvuJ2Kk8i3UqCIlaKbUop0k16TTqJ4rvBuiLDAqOqWKqiuvcB9dG8ooNhlwKvskTq22LQQbfCsZLHAq26SMrRepBSxhKecWgClVoT8gkStTpL4kNCyFJrKg3yTJo6aoNiT2pleiHiOkKEeee6i4IsGsWKZgpJsWEKS4JM2pUqz1qmegoKoYLyIn56M3s2Er9yfmmrSqcKg+HgcqF6o/pFShVpkMq5UcgiUYJ54sGJ6KJdEMpZhKqOAiHikIrCSkiwJEqI8l4CUDKPOkiSpvITGkUSh+oWApnaTNJiioKDDoIPSoMqNjq1KWsaxhHDsaxKBrJCilryVZKI0O2qgoHnKlRRhep4OR3iv3KfAlMiHlI5ajDTFKK9ER5yUqpnwo0igkqPCmR6ANM5Sf/JTajBuU86D1oGGj3So4qqgj7LBoLCkotqFJqeonpCjQrLWqd6nlnSAlQKDLo+wonCfPqQIr4SkJnD+kpqNNIh0WwaLpHMEmNalGpeenSCVHqmQoOBqXo/YpzyRwHg6syqheJ94tnCd2JdgfHqgEJ8Gn06V9qIyf/6YZqG+qOy2sJbmmihO8K3atVaC9opaaQCNLpxOmAZ7XIVsjQazSqZomaSANJWOZfqbep0yjr6oSKGAnfSJcqIGo9iA6Jf6oUCkvKbSmUqqXqSOljKbpqXqqZqyWJCSc1y0jpGsjmKnNpXwdQidpKMurmasYLM8gNqQKIF2ofJJoqA==",
+   "kept_ids": [
+    "pl-cbas_00008",
+    "pxb-5628",
+    "pxb-3139",
+    "pxb-10874",
+    "pl-MotherTa1952",
+    "nara-29790",
+    "dvids-429926",
+    "nara-4504588",
+    "WtNCIHL75C",
+    "dvids-999654",
+    "pxb-237643",
+    "wm-4866c25209dd",
+    "HruP2FwK9p"
+   ],
+   "diagnosis": [
+    {
+     "trait": "weak",
+     "label": "technisch / filmisch schwach",
+     "z": -1.14,
+     "value": 0.3784
+    }
+   ]
+  },
+  {
+   "id": "pxb-237644",
+   "issue": 437,
+   "motif": "father son",
+   "title": "father, daughter, piggyback, embrace, family, affection, parenthood, child, girl",
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "at": "2026-12-19T06:28:28+00:00",
+   "embedding": "zihrMNMonCSGID2oASpSpDiYWihkqH8qeKCiqmMixioZsBKdCSX+HNgebqfOmxWcKKHEpKOonaarKGQl2KmdLTOM9SSWJ9cptySfLyYZF6WdqGmshp98qMaov6cGHE4rrCnlJnCoDi1zIAEsEypaozmb0phRIikkuibjKiIl9iIlnyqefKVrMfIoHaJtq5em+ijKpwcdoimWqgklgKcRqSSdpaeLqHMtDi2fpgefUqf7JBOkUSlPqYqk7SweKagmcQdhpaeIZJBroxkYcSHukfUjuSAEqagi0gGkniAt6aKVqciofBm8KRocQCeKrCoomikUqsUopyDxqbMqth0dJsWpAipeox2o8xcRI78pOpRUp5sqtigwIF4kUil2JICi6yghLeypkqpjKSmoXqkwpxAx9KnJrCMoXqBCnZeo3A7ZJqssdCe1pFOkaixzrW8oYaffJOsuBCIPKJOoZqRMMWOoRSiGLFCojBgIpfGmhKL+mN8juyb2KM0lfSufqG8pUaQRqG2lHZ8lqkip0B9cHxGx8yUFoaCoyCswIMGXHCkpKTOsbJV+Huak2yh2JbsiPCpdp7ap2aojqj0kmyV6qO6g9CWLKQIhxqr6JWiklaKsrjoiLSN4K4Wi16SFJoOpKirSqYQlb6pnoA6ilKXcIz4deqFxkjkoXKFtq9KuX6c3premOCiLK9imSq0RKt0pzSPbLCGkfqTdq4+ouCscLByJryo9KQwoMyYyqsya5C9JHHyo+R9hoKwfp5e/KVsoViiMKRsmuqiynGyojiaBgUQkehkdJdKsKbGjCb+hlpSzMRiflqMhsayo6S1HJvUnnyYlI5cmc6yUqiyUmSgPoaucH6dUKvsrKLAXoTslSh74pTqqRygYnHOpzh7Qo/WhQJ7ipH+giCh1pZasX4nlKCsc+qsIKgSrVyi5JUQqr6OOq1khirCYImmg/aGYJkmZIJmAqoaiEqyQp4qlAqd2FqGhfikXl9op76i1pvElaaZFKOUo/pvFqVCgGCkwqg4XexznMruixZ2+p++lNShHI1QfGCZ9qpUlcLG+KrogTCn7pq4hjyc0qy2m2aD1oq2kVanaII4pUCnxJ1MoxaYqoFKjoCYRLNSilCA7I/Ac4aMjqMwqm6H+rI4kWiJ0HAahWCsuJgypZqn6HwQrdyhbJmanBaruHnqoYigKqwYjsZY2oUQirCiVn8yl/yg6K7onvqQrnymkBaUhrUKl/yVeIUEdt6xZm7Qp9CZEG0cjMSByKKQkK6vFKrQk3qQFKB2iESpnKO2XESy0JRCofB1ppKqg3aSWLtGZa6RSJgKX9SvLJXkow6bsFc0qvizLpAauoazRIREdPqEkKOUp6xDJHg==",
+   "kept_ids": [
+    "pl-cbas_00008",
+    "pxb-5628",
+    "pxb-3139",
+    "pxb-10874",
+    "pl-MotherTa1952",
+    "nara-29790",
+    "dvids-429926",
+    "nara-4504588",
+    "WtNCIHL75C",
+    "dvids-999654",
+    "pxb-237643",
+    "wm-4866c25209dd",
+    "HruP2FwK9p"
+   ],
+   "diagnosis": [
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": -2.49,
+     "value": 5.9988
+    },
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 1.73,
+     "value": 17.42
+    }
+   ]
   }
  ],
  "kept": [
@@ -2140,6 +2212,26 @@
    "id": "jRL2myofgF",
    "issue": 435,
    "motif": "street life"
+  },
+  {
+   "id": "pl-cbas_00008",
+   "issue": 437,
+   "motif": "vintage americana"
+  },
+  {
+   "id": "dvids-429926",
+   "issue": 437,
+   "motif": "deployment homecoming"
+  },
+  {
+   "id": "dvids-999654",
+   "issue": 437,
+   "motif": "coast guard homecoming"
+  },
+  {
+   "id": "HruP2FwK9p",
+   "issue": 437,
+   "motif": "land rover"
   }
  ]
 }
