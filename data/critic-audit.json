@@ -1,106 +1,106 @@
 {
- "at": "2026-12-19T05:07:58+00:00",
+ "at": "2026-12-19T14:08:48+00:00",
  "min_n": 40,
- "decisions": 163,
- "labelled": 144,
+ "decisions": 172,
+ "labelled": 153,
  "critic_score": {
-  "auc": 0.493,
+  "auc": 0.513,
   "ci90": [
-   0.416,
-   0.576
+   0.436,
+   0.593
   ],
-  "n_good": 86,
-  "n_bad": 44,
+  "n_good": 90,
+  "n_bad": 49,
   "status": "not predictive"
  },
  "plan_total": {
-  "auc": 0.371,
+  "auc": 0.325,
   "ci90": [
-   0.223,
-   0.516
+   0.205,
+   0.463
   ],
-  "n_good": 32,
-  "n_bad": 14,
+  "n_good": 36,
+  "n_bad": 19,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.589,
+   "auc": 0.605,
    "ci90": [
-    0.442,
-    0.719
+    0.478,
+    0.722
    ],
-   "n_good": 32,
-   "n_bad": 14,
+   "n_good": 36,
+   "n_bad": 19,
    "status": "not predictive"
   },
   "quality": {
-   "auc": 0.52,
+   "auc": 0.485,
    "ci90": [
-    0.371,
-    0.672
+    0.355,
+    0.614
    ],
-   "n_good": 32,
-   "n_bad": 14,
+   "n_good": 36,
+   "n_bad": 19,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.422,
+   "auc": 0.389,
    "ci90": [
-    0.279,
-    0.592
+    0.268,
+    0.538
    ],
-   "n_good": 32,
-   "n_bad": 14,
+   "n_good": 36,
+   "n_bad": 19,
    "status": "not predictive"
   },
   "variety": {
-   "auc": 0.374,
+   "auc": 0.4,
    "ci90": [
-    0.228,
-    0.516
+    0.278,
+    0.53
    ],
-   "n_good": 32,
-   "n_bad": 14,
+   "n_good": 36,
+   "n_bad": 19,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.623,
+   "auc": 0.61,
    "ci90": [
-    0.503,
-    0.758
+    0.501,
+    0.733
    ],
-   "n_good": 32,
-   "n_bad": 14,
+   "n_good": 36,
+   "n_bad": 19,
    "status": "validated"
   },
   "fresh": {
-   "auc": 0.415,
+   "auc": 0.452,
    "ci90": [
-    0.306,
-    0.533
+    0.338,
+    0.561
    ],
-   "n_good": 32,
-   "n_bad": 14,
+   "n_good": 36,
+   "n_bad": 19,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.641,
+   "auc": 0.559,
    "ci90": [
-    0.498,
-    0.786
+    0.422,
+    0.692
    ],
-   "n_good": 32,
-   "n_bad": 14,
+   "n_good": 36,
+   "n_bad": 19,
    "status": "not predictive"
   }
  },
  "critic_score_by_director": {
   "anthony_mandler": {
-   "auc": 0.667,
+   "auc": 0.75,
    "ci90": null,
-   "n_good": 3,
-   "n_bad": 1,
+   "n_good": 4,
+   "n_bad": 2,
    "status": "insufficient"
   },
   "dexter_navy": {
@@ -129,29 +129,32 @@
   },
   "sport": {
    "auc": 0.667,
-   "ci90": null,
+   "ci90": [
+    0.333,
+    1.0
+   ],
    "n_good": 3,
-   "n_bad": 2,
+   "n_bad": 3,
    "status": "insufficient"
   },
   "the_blaze": {
-   "auc": 0.25,
+   "auc": 0.643,
    "ci90": null,
-   "n_good": 1,
-   "n_bad": 4,
+   "n_good": 2,
+   "n_bad": 7,
    "status": "insufficient"
   },
   "visual_sampling": {
    "auc": null,
    "ci90": null,
-   "n_good": 1,
+   "n_good": 2,
    "n_bad": 0,
    "status": "insufficient"
   },
   "woodkid": {
    "auc": 0.0,
    "ci90": null,
-   "n_good": 3,
+   "n_good": 4,
    "n_bad": 1,
    "status": "insufficient"
   }
