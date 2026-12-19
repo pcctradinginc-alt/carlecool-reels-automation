@@ -219,6 +219,9 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             stats["below_rank"] += 1
         del kept[limit:]
 
+    logos = scene_vision.watermarks(src, info["duration"])
+    if logos:
+        stats["logo_zones"] = len(logos)
     for window in scene_vision.windows(src, info["duration"]):
         stats["windows"] += 1
         if not window:
@@ -230,7 +233,7 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
         if cid in existing:
             stats["duplicate"] += 1
             continue
-        reason = scene_vision.portrait(src, start, length, piece)
+        reason = scene_vision.portrait(src, start, length, piece, avoid=logos)
         if reason:
             stats[reason] += 1
             piece.unlink(missing_ok=True)

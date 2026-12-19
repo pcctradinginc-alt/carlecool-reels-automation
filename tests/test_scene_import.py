@@ -272,9 +272,10 @@ def test_only_the_most_relevant_scenes_are_kept(tmp_path, monkeypatch):
     windows = [(float(i * 10), 8.0) for i in range(12)]
     monkeypatch.setattr(vision, "windows", lambda p, d: iter(windows))
 
-    def portrait(p, start, length, out):
+    def portrait(p, start, length, out, avoid=()):
         out.write_bytes(f"scene {start}".encode())
     monkeypatch.setattr(vision, "portrait", portrait)
+    monkeypatch.setattr(vision, "watermarks", lambda p, d: [])
     monkeypatch.setattr(vision, "fingerprints", lambda p: [p.read_bytes().hex()[:16]] * 3)
     monkeypatch.setattr(vision, "duplicate", lambda sig, known: False)
     monkeypatch.setattr(imp.quarantine, "file_issue", lambda p: None)
@@ -419,3 +420,39 @@ def test_local_file_and_commons_round_trip(tmp_path, monkeypatch):
 
     monkeypatch.setattr(imp, "download", download)
     assert imp.run(dict(job, url=page), fresh, "test")["duplicate"] == 1
+
+
+def test_persistent_logo_is_found_and_transient_text_is_not():
+    logo = (0.86, 0.03, 0.97, 0.09)
+    samples = [[logo] for _ in range(14)] + [[], [(0.1, 0.8, 0.9, 0.9)]]  # one subtitle, once
+    zones = vision.persistent_boxes(samples)
+    assert len(zones) == 1 and zones[0][0] < 0.86 and zones[0][2] > 0.97
+    assert vision.persistent_boxes([[logo]] * 2 + [[]] * 14) == []
+
+
+def test_crop_is_placed_beside_a_corner_logo():
+    w, h = 1920, 1080
+    cw, ch = 606, 1080                       # full-height 9:16 crop
+    logo = [(0.86, 0.02, 0.98, 0.10)]
+    (y, free), *_ = vision.placements(w, h, cw, ch, logo)
+    x = vision.nearest(w - cw, free)         # subject at the right edge
+    assert x + cw <= 0.86 * w                # crop ends left of the logo
+    assert vision.nearest(100, free) == 100  # elsewhere nothing changes
+    zoomed = vision.placements(w, h, 388, 690, [(0.0, 0.0, 1.0, 0.10)])  # logo bar on top
+    assert zoomed and zoomed[0][0] >= 0.10 * h  # a lower crop avoids it
+
+
+@media
+def test_logo_film_keeps_scenes(tmp_path):
+    src = tmp_path / "logo.mp4"
+    writer = cv2.VideoWriter(str(src), cv2.VideoWriter_fourcc(*"mp4v"), 24, (1280, 720))
+    for i in range(24 * 6):
+        frame = np.full((720, 1280, 3), 40, np.uint8)
+        cv2.circle(frame, (300 + i * 3, 380), 90, (200, 180, 160), -1)  # moving subject
+        cv2.putText(frame, "VEIKKO TV", (1040, 50), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (255, 255, 255), 3)
+        writer.write(frame)
+    writer.release()
+    logos = vision.watermarks(src, 6)
+    assert logos and logos[0][0] > 0.7
+    out = tmp_path / "out.mp4"
+    assert vision.portrait(src, 0.5, 4, out, avoid=logos) is None and out.exists()
