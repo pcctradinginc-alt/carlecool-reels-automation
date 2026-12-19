@@ -6804,6 +6804,55 @@
     "pxb-161531",
     "pxb-41244"
    ]
+  },
+  {
+   "at": "2026-12-19T23:34:27+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 130,
+     "missing_cache": 8,
+     "raw_hits": 3,
+     "searches": 35
+    },
+    "peertube": {
+     "raw_hits": 44,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 70,
+     "missing_cache": 21,
+     "raw_hits": 1960,
+     "searches": 43
+    },
+    "wikimedia": {
+     "content_excluded": 2,
+     "raw_hits": 18,
+     "searches": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 4,
+    "catalogued": 1465,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 113,
+     "eligible": 10,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 44
+    },
+    "on_theme": 25,
+    "on_theme_left_out": {},
+    "reachable": 62,
+    "stock": {
+     "candidates": 18,
+     "on_theme": 15
+    }
+   },
+   "run": "50548557668",
+   "theme": "step_knot",
+   "used_ids": []
   }
  ]
 }
