@@ -13188,6 +13188,276 @@
         "instagram": "https://www.instagram.com/reel/DhGpyI8zEFP/",
         "tiktok": "https://www.tiktok.com/@carl_e_cool/video/7720749485579586849"
       }
+    },
+    {
+      "track_id": "2437525041",
+      "at": "2026-12-19T08:48:14.035375+00:00",
+      "video_ids": [
+        "gWiacTMJwm",
+        "JyPjWKTflI",
+        "dKlR4aQV86",
+        "pxb-142029",
+        "pxb-142039",
+        "pxb-41244",
+        "pxb-157584",
+        "pxb-4644",
+        "pxb-231806"
+      ],
+      "sha256": "1fc1411ee4c30e91c82a94191aaa6472d1c022f81f8ae7415d6a1baa76d417c3",
+      "approval_issue": 443,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b2644d08612022ce1ce1f45",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 0,
+        "bpm": 123.0,
+        "branding": {
+          "reason": "owner decision 16 Dec (test off)",
+          "signature": true,
+          "variant": "early_signature"
+        },
+        "coherence": 0.5511,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": 0,
+          "score": 0.92,
+          "technical": []
+        },
+        "direction": {
+          "bildwelt": "anthem",
+          "clip_score_mean": 0.6531,
+          "clip_scores_measured": 4,
+          "colour_hex": "#527489",
+          "compliance": {
+            "archive_ok": false,
+            "archive_share": 0.0,
+            "avg_ok": true,
+            "avg_shot_s": 2.604,
+            "bw_ok": true,
+            "bw_share": 0.195,
+            "bw_target": [
+              0.1,
+              0.3
+            ],
+            "emotion_coverage": 0.0,
+            "emotion_ok": null,
+            "emotion_share": null,
+            "emotion_share_bounds": [
+              0.0,
+              1.0
+            ],
+            "identity_failed": [],
+            "identity_unverified": [],
+            "max_ok": true,
+            "max_shot_s": 3.917,
+            "min_ok": true,
+            "min_shot_s": 1.958,
+            "motion_matches": 3,
+            "people_coverage": 1.0,
+            "people_ok": null,
+            "people_share": 0.749,
+            "people_share_bounds": [
+              0.749,
+              0.749
+            ],
+            "quota_deviations": [
+              "archive / home-movie share (30–65 %) (archive)",
+              "slowmo target missed"
+            ],
+            "rule_deviations": [
+              "quota: archive / home-movie share (30–65 %) (archive)",
+              "quota: slowmo target missed"
+            ],
+            "shots": 6,
+            "slowmo_ok": false,
+            "slowmo_share": 0.125,
+            "special_count": 2,
+            "special_min_ok": true,
+            "special_ok": true,
+            "special_transitions": {
+              "dissolve": 2
+            }
+          },
+          "cut_rules": {
+            "archive": [
+              0.3,
+              0.65
+            ],
+            "avg": [
+              1.8,
+              2.6
+            ],
+            "bw": [
+              0.1,
+              0.3
+            ],
+            "emotion_min": 0.3,
+            "max": 4.5,
+            "min": 0.6,
+            "people_min": null,
+            "slowmo": [
+              0.2,
+              0.35
+            ],
+            "snap_s": 0.1,
+            "sync": "downbeat"
+          },
+          "director": "anthony_mandler",
+          "dominant_colour": "Vintage Blue",
+          "dramaturgy": {
+            "ending": "afterglow",
+            "opening": "nostalgia",
+            "payoff": "emotion"
+          },
+          "hashtags_removed": [],
+          "identity": "American Dream and Cinematic Nostalgia",
+          "theme_rule": {
+            "exclusive": [
+              "sport",
+              "animal"
+            ],
+            "require": "title",
+            "topics": [
+              "ballet",
+              "dance"
+            ]
+          },
+          "version": "2.0.0"
+        },
+        "director": "anthony_mandler",
+        "director_version": "2.0.0",
+        "excerpt": "hook",
+        "excerpt_start": 124.87,
+        "experiment": "text_hook",
+        "experiment_overrides": [],
+        "first_shot_s": 0.83,
+        "format": "perfect_sync",
+        "format_applied": false,
+        "goodvibes_turn": false,
+        "hashtags": [
+          "#carlecool",
+          "#gymvibes",
+          "#summervibes",
+          "#vinyl",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "the body as a prayer",
+        "hook_strategy": "music",
+        "learning": {
+          "applied": [],
+          "mode": "report_only"
+        },
+        "length_achieved": "narrative",
+        "length_bucket": "narrative",
+        "length_requested": "narrative",
+        "length_s": 15.61,
+        "length_window": [
+          13.0333,
+          20.0
+        ],
+        "library_clips": 0,
+        "library_clips_selected": 0,
+        "loop_sealed": true,
+        "music": {
+          "bpm": 123.0,
+          "drive": "sparse",
+          "excerpt": "hook",
+          "sound": "warm",
+          "space": "tight",
+          "tempo": "mid"
+        },
+        "opening_clip": "dKlR4aQV86",
+        "opening_motif": "dancer slow motion",
+        "opening_source": "coverr",
+        "opening_strategy": "musical_impact",
+        "payoff": {
+          "clip": 0,
+          "score": 0.5,
+          "slot": 4
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "before_opening": 0.6234,
+          "coherence": 0.5511,
+          "critic_total": 0.5176,
+          "critic_weight": 0.3,
+          "director_total": 0.6688,
+          "distinct": 0.8333,
+          "fresh": 0.5,
+          "moment": 0.5,
+          "narrative_total": 0.6455,
+          "opening": 0.898,
+          "quality": 0.4107,
+          "seconds": 15.62,
+          "total": 0.6783,
+          "variant": 0.0,
+          "variety": 0.5
+        },
+        "production": "manual_test",
+        "production_funnel": {
+          "accepted": 8,
+          "catalogued": 1385,
+          "downloaded": 9,
+          "library": {
+            "catalogued_director": 47,
+            "eligible": 0,
+            "reserve_locked": 0,
+            "selected": 0,
+            "with_file": 26
+          },
+          "library_rendered": 0,
+          "on_theme": 13,
+          "on_theme_left_out": {
+            "pxb-231806": "look-alike cut"
+          },
+          "reachable": 44,
+          "rendered": 4,
+          "screen_time": {
+            "dKlR4aQV86": 6.71,
+            "gWiacTMJwm": 3.92,
+            "pxb-142029": 3.04,
+            "pxb-4644": 1.96
+          },
+          "stock": {
+            "candidates": 18,
+            "on_theme": 13
+          }
+        },
+        "question": true,
+        "reach_fx": false,
+        "roles": [
+          "flag"
+        ],
+        "scenes": 6,
+        "song_part": {
+          "first_second": 1.0,
+          "loop": 0.478,
+          "recognisable": 1.0,
+          "rhythm": 0.896,
+          "surprise": 0.63
+        },
+        "storyboard": 0,
+        "style": "anthony_mandler",
+        "style_basis": "manual test",
+        "text_hook": true,
+        "theme": "ballet_dance",
+        "theme_roof": "ballet_dance",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "twist": {
+          "active": false,
+          "rate": 0.2,
+          "reason": "not drawn (20 % plan)"
+        },
+        "v3_verdict": "limited",
+        "variant": null
+      }
     }
   ],
   "pending": null,
