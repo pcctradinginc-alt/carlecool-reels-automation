@@ -41138,6 +41138,145 @@
      "quality": 0.6336
     }
    ]
+  },
+  {
+   "at": "2026-12-19T10:32:54+00:00",
+   "run_id": 50475760236,
+   "song": "carl e cool - ducktales (da da da ddd)",
+   "sha256": "c679675bee00f07da68962c557a25e800228530c36ae186924f42a0639abc080",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by Keren_Shteimberg, Video by cami_snapshot, Video by Stuck1, Video by doitboy, Video by DistillVideos)"
+   ],
+   "clips": [
+    {
+     "id": "LTkLUjOy6A",
+     "provider": "coverr",
+     "title": "Dancing in a Flamenco skirt",
+     "page": "https://coverr.co/videos/dancing-in-a-flamenco-skirt-ltklujoy6a",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-19",
+     "motif": "ballerina",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.4394
+    },
+    {
+     "id": "pxb-123748",
+     "provider": "pixabay",
+     "title": "dance, dancer, contemporary-dance, improvisation, movement, body-language, rhythm, performance, solo, male-dancer, choreography, expressive, studio, spotlight, dramatic-lighting, shadow, gray-shirt, a",
+     "page": "https://pixabay.com/videos/id-123748/",
+     "creator": "Keren_Shteimberg",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-19",
+     "motif": "ballet dancer",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.2773
+    },
+    {
+     "id": "pxb-123749",
+     "provider": "pixabay",
+     "title": "contemporary dance, dancer, male dancer, solo dance, floorwork, improvisation, movement, body rhythm, body awareness, performance, stage, spotlight, shadow, darkness, theater, artistic, expressive, fl",
+     "page": "https://pixabay.com/videos/id-123749/",
+     "creator": "Keren_Shteimberg",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-19",
+     "motif": "ballet dancer",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4955
+    },
+    {
+     "id": "pxb-384658",
+     "provider": "pixabay",
+     "title": "dance, ballet, contemporary, choreography, studio, black-and-white, performer, movement, artistic, photography, camera, floorwork, expressive, art, pose, creative, performing-arts, person, action, dyn",
+     "page": "https://pixabay.com/videos/id-384658/",
+     "creator": "cami_snapshot",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-19",
+     "motif": "ballet",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.407
+    },
+    {
+     "id": "kK11CxUXYC",
+     "provider": "coverr",
+     "title": "A guy dancing in a field of grass",
+     "page": "https://coverr.co/videos/a-guy-dancing-in-a-field-of-grass-kk11cxuxyc",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-19",
+     "motif": "ballerina",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5002
+    },
+    {
+     "id": "pxb-32938",
+     "provider": "pixabay",
+     "title": "dance, celebrate, fun, celebration, happy, dancing, girl, festive, colorful, laughing, young, people, person",
+     "page": "https://pixabay.com/videos/id-32938/",
+     "creator": "Stuck1",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-19",
+     "motif": "contemporary dance",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "close",
+     "quality": 0.5448
+    },
+    {
+     "id": "pxb-41246",
+     "provider": "pixabay",
+     "title": "ballet theater, astana ballet theatre, astana, kazakhstan, architecture, theater, building, facade, column, landmark, cityscape, urban, aerial, drone, exterior, culture, performing arts, modern, white",
+     "page": "https://pixabay.com/videos/id-41246/",
+     "creator": "doitboy",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-19",
+     "motif": "ballet",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.4845
+    },
+    {
+     "id": "pxb-79",
+     "provider": "pixabay",
+     "title": "american flag, united states, usa, flag, waving, wind, breeze, sky, cloud, patriotic, national symbol, stars and stripes, red, white, fabric, close-up, outdoors, freedom, independence, nation, movemen",
+     "page": "https://pixabay.com/videos/id-79/",
+     "creator": "DistillVideos",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-19",
+     "motif": "american flag",
+     "signature": true,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4427
+    }
+   ]
   }
  ]
 }
