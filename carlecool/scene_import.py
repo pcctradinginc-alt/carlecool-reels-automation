@@ -79,11 +79,29 @@ def source(job):
     return "direct", url
 
 
+DOWNLOAD_PROBLEMS = (
+    ("bot_check", ("not a bot", "sign in to confirm", "429", "too many requests")),
+    ("age_or_login", ("age", "members-only", "private video", "login")),
+    ("unavailable", ("unavailable", "removed", "does not exist", "copyright")),
+    ("format", ("requested format", "no video formats")),
+    ("size", ("max-filesize", "larger than max")),
+    ("js_runtime", ("javascript runtime", "n challenge", "signature")),
+)
+
+
+def download_problem(stderr):
+    text = (stderr or "").lower()
+    for name, needles in DOWNLOAD_PROBLEMS:
+        if any(n in text for n in needles):
+            return name
+    return "other"
+
+
 def download(kind, url, path):
     if kind == "youtube":
         # No shell, playlist, login cookies, user config, or inherited cloud credentials.
         env = {k: os.environ[k] for k in ("PATH", "LANG", "HOME") if k in os.environ}
-        subprocess.run(
+        result = subprocess.run(
             [
                 sys.executable,
                 "-m",
@@ -102,11 +120,15 @@ def download(kind, url, path):
                 url,
             ],
             env=env,
-            check=True,
+            check=False,
             stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
             timeout=3600,
         )
+        if result.returncode:
+            # Only a fixed category reaches the log: yt-dlp output can carry URLs.
+            raise RuntimeError("YouTube download failed: " + download_problem(result.stderr))
     else:
         for record in socket.getaddrinfo(urlsplit(url).hostname, 443):
             if not ipaddress.ip_address(record[4][0]).is_global:
@@ -143,7 +165,7 @@ def max_per_source():
         return MAX_PER_SOURCE
 
 
-def analyze(src, job, work, existing, clip, predict, publish):
+def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     info = owner_footage.probe(src)
     if min(info["width"], info["height"]) < 720 or not 23.5 <= info["fps"] <= 120:
         raise ValueError("Invalid resolution or frame rate")
@@ -246,7 +268,23 @@ def analyze(src, job, work, existing, clip, predict, publish):
             checked_at=library._now(),
             runs=[],
         )
-        kept.append((score, dna.get("quality") or 0, cid, entry, piece, signature))
+        if describe:
+            entry["catalog"] = describe(dna)
+        # owner, 19 Dec: provenance per clip — source, timestamps in the film, licence
+        # evidence and attribution (private index only; Video fields stay generic)
+        entry["provenance"] = {
+            "source_url": job.get("url"),
+            "start_s": round(start, 2),
+            "end_s": round(start + length, 2),
+            "rights": job.get("rights"),
+            "licence": job.get("licence") or owner_footage.RIGHTS[job["rights"]],
+            "licence_url": job.get("licence_url"),
+            "attribution": str(job.get("attribution") or "")[:200] or None,
+        }
+        # strongest first: relevance to the director's theme, then the "moment" (peak of
+        # action / emotion inside the clip), then picture quality
+        rank = score + 0.05 * (dna.get("moment") or 0) + 0.05 * (dna.get("quality") or 0)
+        kept.append((round(rank, 6), dna.get("quality") or 0, cid, entry, piece, signature))
         marks.append(signature)  # no near-duplicate of a kept candidate either
         if len(kept) > 2 * cap:  # bounded disk use on long films
             trim(cap)
@@ -288,7 +326,8 @@ def run(job, client, bucket):
             )
             index["clips"][cid] = entry
 
-        stats = analyze(src, job, work, existing, clip, predict, publish)
+        describe = scene_vision.describer(clip)
+        stats = analyze(src, dict(job, url=index["source"]), work, existing, clip, predict, publish, describe)
         index["stats"] = stats
         if index["clips"]:
             # Separate immutable batches so reruns cannot replace old manifests.
@@ -370,6 +409,8 @@ def main():
         except Exception as exc:  # noqa: BLE001 - prevent signed URLs in logs
             # URLs, metadata and cloud errors may contain private credentials.
             msg = "Import failed: " + type(exc).__name__
+            if str(exc).startswith("YouTube download failed: "):
+                msg += " (" + str(exc).split(": ", 1)[1] + ")"  # fixed category only
             failed = True
         print(f"Request {i}: {msg}", flush=True)
         if os.getenv("GITHUB_STEP_SUMMARY"):

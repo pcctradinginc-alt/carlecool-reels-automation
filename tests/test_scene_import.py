@@ -284,10 +284,26 @@ def test_only_the_most_relevant_scenes_are_kept(tmp_path, monkeypatch):
     monkeypatch.setattr(imp.shot_analysis, "analyze", dna)
     # scene i has relevance 0.20 + i/100; scenes 10 and 11 would rank best but are still pictures
     predict = lambda d: ("sport", "running", round(0.20 + d["relevance"] / 100, 4))
-    published = []
-    stats = imp.analyze(src, JOB, tmp_path, {}, object(), predict,
-                        lambda cid, entry, piece: published.append(entry["match"]))
+    published, entries = [], []
+    job = dict(JOB, attribution="MN Dance Company")
+
+    def publish(cid, entry, piece):
+        published.append(entry["match"])
+        entries.append(entry)
+    describe = lambda d: {"description": "Close-up of a solo dancer", "keywords": ["solo dancer"],
+                          "emotion": "longing", "emotion_score": 0.3}
+    stats = imp.analyze(src, job, tmp_path, {}, object(), predict, publish, describe)
+    first = entries[0]
+    assert first["catalog"]["emotion"] == "longing"
+    assert first["provenance"]["source_url"] == JOB["url"] and first["provenance"]["attribution"] == "MN Dance Company"
+    assert first["provenance"]["end_s"] - first["provenance"]["start_s"] == 8.0
     assert sorted(published, reverse=True) == [0.29, 0.28, 0.27]      # the three most relevant moving scenes
     assert stats["accepted"] == 3 and stats["still"] == 2 and stats["below_rank"] == 7
     assert stats["relevant_candidates"] == 10
     assert not list(tmp_path.glob("scene-*.mp4"))                        # no leftovers on disk
+
+
+def test_download_problem_is_a_fixed_category_without_urls():
+    assert imp.download_problem("ERROR: [youtube] x: Sign in to confirm you're not a bot. https://x") == "bot_check"
+    assert imp.download_problem("ERROR: Video unavailable") == "unavailable"
+    assert imp.download_problem("weird https://secret.example/sig=1") == "other"
