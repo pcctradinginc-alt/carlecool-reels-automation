@@ -123,6 +123,10 @@ def test_import_and_render(tmp_path, monkeypatch):
     monkeypatch.setattr(
         vision, "classifier", lambda clip, job: lambda dna: ("sport", "running", 0.33)
     )
+    monkeypatch.setattr(
+        vision, "describer", lambda clip: lambda dna: {"description": "runner", "keywords": ["runner"],
+                                                       "emotion": "power", "emotion_score": 0.3}
+    )
     real = imp.shot_analysis.analyze
     monkeypatch.setattr(imp.shot_analysis, "analyze", lambda piece, clip: real(piece))
     stats = imp.run(JOB, client, "test")
@@ -130,6 +134,7 @@ def test_import_and_render(tmp_path, monkeypatch):
     clips = store.catalog(client, "test")
     cid, entry = next(iter(clips.items()))
     assert entry["film_offset"] == 0.1 and entry["dna"]["quality"] >= 0.35
+    assert entry["catalog"]["emotion"] == "power" and entry["provenance"]["start_s"] == 0.1
     assert imp.run(JOB, client, "test")["duplicate"] == 1
     assert vision.duplicate(entry["marks"], [entry["marks"]])
     monkeypatch.setattr(store, "runtime", lambda: (client, "test", clips))
