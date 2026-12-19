@@ -1,96 +1,96 @@
 {
- "at": "2026-12-19T19:51:06+00:00",
+ "at": "2026-12-19T23:01:12+00:00",
  "min_n": 40,
- "decisions": 175,
- "labelled": 156,
+ "decisions": 177,
+ "labelled": 158,
  "critic_score": {
-  "auc": 0.509,
+  "auc": 0.502,
   "ci90": [
-   0.433,
-   0.584
+   0.427,
+   0.578
   ],
-  "n_good": 92,
+  "n_good": 94,
   "n_bad": 50,
   "status": "not predictive"
  },
  "plan_total": {
-  "auc": 0.328,
+  "auc": 0.335,
   "ci90": [
-   0.204,
-   0.45
+   0.224,
+   0.458
   ],
-  "n_good": 38,
+  "n_good": 40,
   "n_bad": 20,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.57,
+   "auc": 0.561,
    "ci90": [
-    0.446,
-    0.675
+    0.445,
+    0.696
    ],
-   "n_good": 38,
+   "n_good": 40,
    "n_bad": 20,
    "status": "not predictive"
   },
   "quality": {
-   "auc": 0.485,
+   "auc": 0.479,
    "ci90": [
-    0.368,
-    0.614
+    0.36,
+    0.592
    ],
-   "n_good": 38,
+   "n_good": 40,
    "n_bad": 20,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.391,
+   "auc": 0.393,
    "ci90": [
-    0.254,
-    0.521
+    0.266,
+    0.525
    ],
-   "n_good": 38,
+   "n_good": 40,
    "n_bad": 20,
    "status": "not predictive"
   },
   "variety": {
-   "auc": 0.376,
+   "auc": 0.384,
    "ci90": [
-    0.266,
-    0.492
+    0.272,
+    0.508
    ],
-   "n_good": 38,
+   "n_good": 40,
    "n_bad": 20,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.593,
+   "auc": 0.588,
    "ci90": [
-    0.482,
-    0.719
+    0.463,
+    0.709
    ],
-   "n_good": 38,
+   "n_good": 40,
    "n_bad": 20,
    "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.482,
+   "auc": 0.49,
    "ci90": [
-    0.372,
-    0.589
+    0.381,
+    0.585
    ],
-   "n_good": 38,
+   "n_good": 40,
    "n_bad": 20,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.57,
+   "auc": 0.555,
    "ci90": [
-    0.441,
-    0.686
+    0.445,
+    0.671
    ],
-   "n_good": 38,
+   "n_good": 40,
    "n_bad": 20,
    "status": "not predictive"
   }
@@ -104,12 +104,12 @@
    "status": "insufficient"
   },
   "dexter_navy": {
-   "auc": 0.778,
+   "auc": 0.667,
    "ci90": [
-    0.333,
+    0.25,
     1.0
    ],
-   "n_good": 3,
+   "n_good": 4,
    "n_bad": 3,
    "status": "insufficient"
   },
@@ -157,7 +157,7 @@
   "woodkid": {
    "auc": 0.0,
    "ci90": null,
-   "n_good": 4,
+   "n_good": 5,
    "n_bad": 1,
    "status": "insufficient"
   }
