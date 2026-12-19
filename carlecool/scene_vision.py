@@ -62,11 +62,6 @@ def languages():
     return "eng+deu" if "deu" in result.split() else "eng"
 
 
-def text_zones(frame):
-    for _, top, _, bottom in text_boxes(frame):
-        yield top, bottom
-
-
 def text_boxes(frame):
     """Readable text as (left, top, right, bottom), each a fraction of the frame."""
     h, w = frame.shape[:2]
@@ -97,6 +92,40 @@ def text_boxes(frame):
 LOGO_SAMPLES = 16
 LOGO_SHARE = 0.4    # seen in at least this share of the samples
 LOGO_PAD = 0.015
+
+
+# Owner, 19 Dec: "entferne eingeblendete Schrift". One OCR hit anywhere in a scene used
+# to reject it, so jersey numbers, bag brands and texture misreads threw away clean
+# scenes (9 of 9 in a skate film). Overlaid text (titles, subtitles, banners, title
+# cards) stays still in the frame; text is only overlay when the same box is read in
+# OVERLAY_RUN consecutive samples (3 per second), or in the last two of a scene.
+OVERLAY_RUN = 3
+OVERLAY_IOU = 0.5
+
+
+def _iou(a, b):
+    w = min(a[2], b[2]) - max(a[0], b[0])
+    h = min(a[3], b[3]) - max(a[1], b[1])
+    if w <= 0 or h <= 0:
+        return 0.0
+    inter = w * h
+    return inter / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter)
+
+
+def still_text(samples, run=OVERLAY_RUN, iou=OVERLAY_IOU):
+    """True if a box of the latest sample sits at the same place in the run before it."""
+    if len(samples) < run:
+        return False
+    for box in samples[-1]:
+        current, found = box, 1
+        for earlier in reversed(samples[-run:-1]):
+            match = max(earlier, key=lambda b: _iou(current, b), default=None)
+            if match is None or _iou(current, match) < iou:
+                break
+            current, found = match, found + 1
+        if found >= run:
+            return True
+    return False
 
 
 def _overlap(a, b):
@@ -248,6 +277,7 @@ def portrait(src, start, length, dest, avoid=()):
         ]
         blocked = False
         count = 0
+        seen = []
         with subprocess.Popen(
             cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL
         ) as enc:
@@ -259,11 +289,14 @@ def portrait(src, start, length, dest, avoid=()):
                 sample = (
                     count % max(1, round(fps / 3)) == 0 or i == round(rate * length) - 1
                 )
-                if sample and any(text_zones(crop)):
-                    blocked = True
-                    break
+                if sample:
+                    seen.append(list(text_boxes(crop)))
+                    if still_text(seen):
+                        blocked = True
+                        break
                 enc.stdin.write(crop.tobytes())
                 count += 1
+        blocked = blocked or still_text(seen, run=2)
         if blocked:
             dest.unlink(missing_ok=True)
             continue
