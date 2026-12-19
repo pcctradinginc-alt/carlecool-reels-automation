@@ -20575,8 +20575,8 @@
   },
   "LviCUH3V0W": {
    "added": "2026-12-05T16:43:03+00:00",
-   "checked_at": "2026-12-19T06:54:07+00:00",
-   "director": "anthony_mandler",
+   "checked_at": "2026-12-19T13:56:08+00:00",
+   "director": "woodkid",
    "dna": {
     "blockiness": 1.02,
     "camera_direction": 58.7,
@@ -20626,14 +20626,15 @@
    },
    "height": 2160,
    "id": "LviCUH3V0W",
-   "last_used": "2026-12-19T06:54:07+00:00",
+   "last_used": "2026-12-19T13:56:08+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/silhouette-of-a-girl-dancing-lvicuh3v0w",
    "query": "ballerina",
    "runs": [
     "47542932703",
-    "50456253129"
+    "50456253129",
+    "50495232414"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -67932,19 +67933,19 @@
      "version": "2.0.0"
     },
     "woodkid": {
-     "at": "2026-12-19T10:27:23+00:00",
+     "at": "2026-12-19T13:55:27+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.456,
       "composition": 0.278,
       "emotion": 0.461,
-      "light_color": 0.731,
+      "light_color": 0.728,
       "motion": 0.654,
       "narrative": 1.0,
       "originality": 0.5,
       "technical": 0.684
      },
-     "score": 0.5701,
+     "score": 0.5695,
      "themes": {
       "ballet_dance": true
      },
@@ -102682,7 +102683,7 @@
   },
   "pxb-134776": {
    "added": "2026-12-17T19:03:41+00:00",
-   "checked_at": "2026-12-17T19:03:41+00:00",
+   "checked_at": "2026-12-19T13:56:32+00:00",
    "creator_name": "sharkolot",
    "creator_url": "https://pixabay.com/videos/id-134776/",
    "director": "woodkid",
@@ -102735,13 +102736,14 @@
    },
    "height": 1439,
    "id": "pxb-134776",
-   "last_used": "2026-12-17T19:03:41+00:00",
+   "last_used": "2026-12-19T13:56:32+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-134776/",
-   "query": "ballerina",
+   "query": "ballet",
    "runs": [
-    "50132438334"
+    "50132438334",
+    "50495232414"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -102980,8 +102982,8 @@
   },
   "yMREHfhF1p": {
    "added": "2026-12-17T19:05:06+00:00",
-   "checked_at": "2026-12-19T08:11:56+00:00",
-   "director": "sport",
+   "checked_at": "2026-12-19T13:56:23+00:00",
+   "director": "woodkid",
    "dna": {
     "blockiness": 0.975,
     "camera_direction": -21.7,
@@ -103031,14 +103033,15 @@
    },
    "height": 1080,
    "id": "yMREHfhF1p",
-   "last_used": "2026-12-19T08:11:56+00:00",
+   "last_used": "2026-12-19T13:56:23+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/dancer-wearing-flamenco-shoes-ymrehfhf1p",
-   "query": "dancer slow motion",
+   "query": "ballerina",
    "runs": [
     "50132438334",
-    "50461915994"
+    "50461915994",
+    "50495232414"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -106835,10 +106838,10 @@
   },
   "pxb-44461": {
    "added": "2026-12-19T06:46:12+00:00",
-   "checked_at": "2026-12-19T10:40:11+00:00",
+   "checked_at": "2026-12-19T13:56:15+00:00",
    "creator_name": "moshehar",
    "creator_url": "https://pixabay.com/videos/id-44461/",
-   "director": "dexter_navy",
+   "director": "woodkid",
    "dna": {
     "blockiness": 0.996,
     "camera_direction": -4.7,
@@ -106888,15 +106891,16 @@
    },
    "height": 720,
    "id": "pxb-44461",
-   "last_used": "2026-12-19T10:40:11+00:00",
+   "last_used": "2026-12-19T13:56:15+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-44461/",
-   "query": "ballet dancer",
+   "query": "ballet",
    "runs": [
     "50455481842",
     "50457343234",
-    "50475777618"
+    "50475777618",
+    "50495232414"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -107795,10 +107799,10 @@
   },
   "pxb-237456": {
    "added": "2026-12-19T08:12:07+00:00",
-   "checked_at": "2026-12-19T08:12:07+00:00",
+   "checked_at": "2026-12-19T13:56:29+00:00",
    "creator_name": "RuslanSikunov",
    "creator_url": "https://pixabay.com/videos/id-237456/",
-   "director": "sport",
+   "director": "woodkid",
    "dna": {
     "blockiness": 1.034,
     "camera_direction": 92.0,
@@ -107848,13 +107852,14 @@
    },
    "height": 1280,
    "id": "pxb-237456",
-   "last_used": "2026-12-19T08:12:07+00:00",
+   "last_used": "2026-12-19T13:56:29+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-237456/",
    "query": "ballet dancer",
    "runs": [
-    "50461915994"
+    "50461915994",
+    "50495232414"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -110134,6 +110139,78 @@
    "width": 3840,
    "window": [
     3.06,
+    8.0
+   ]
+  },
+  "RNyw2htNw7": {
+   "added": "2026-12-19T13:56:17+00:00",
+   "checked_at": "2026-12-19T13:56:17+00:00",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 1.045,
+    "camera_direction": -88.3,
+    "camera_motion": 0.051,
+    "contrast": 0.7037,
+    "edge_in": {
+     "embedding": "6KEDMEIp7CZyqdSilJlFJcWlbJ2aoRgd6yIlqBmloI3wrFUlGCM/KB6ok6p/ogWU4ahQpamlralmJF0l56yIJGohnyvcJN4kYCPaKegik5pYqbGoeSwjKFwj8aFfLAsqDyUtpYUqjKZnquQle69UB7CTviodK5ssVLBJJO6kJKsVqL2khJriLVIpxanUqegq7SiwJUeWJiwkq7kvn6CcJtwpUylepVocJh2EKFypKySVHvakuximqauifKjAJqQlwqcumtUoDB3jKGCo1agsImcQACRNK9KtMaJCIPWoPKSxpfoV9qdsJlIkeizwJbGuniWoHVIo0CtzqewlRCq5KNOo7ybXmWYe5qioJTCoS6Q8JZyoB6HfJcwohiw8JguTTylYpQslaagOJRyjEaXcqLwzFqb5qDucm5Ytp9ehoCf4lIYo2aIPjpMosJzXJP0oKiE6Kp8qNiceKLIVd6JdMWUeCiOsMMugBCx6GrOn+KkerAAf1xt4pp2Z+CS4lRqGYBbrJGqcACf9pGWd3qKtIScmNyx6pK+pcqZ9KSEl8CD9JLKknqaynNiiniusKdolTSBbJiugmitJKpcfuoYep0UboK2PIFkXrCbGKbMpOqXGrROiWy1XqC0oZyk4KIykLSouHMoun6mBIdiksSZ2pzgoNyr3pjQszSjUqf6tVyjCItEjmK2AIGakBqjRLJWkRCJToAqhbKMYp7mmey2JpM4oHBbWI16oShzkpGUoSKohoymmcir3pweotiJoH4ujJid9oRUsUKoOIzYolJzxmo8EPiNHKHqm0azqnUIiRyjEKfWsP629s1YksZxIpPUhDyiMp+ad2KpkrMQgNBznqWihr6lJKUUj4a8IFpWg5Ss8JX2p1yGapIgZSR//ID2hJ5/OjcUohyRtJaKs4iQvFDGkmxDoKkaoRKdmHQawfKvQqVkbFSESK5GpdyVKICmhvyKlJjydhyg1pqynM5fNKF0sKCyAJMUoEBxkp+Oj7S0wIucmVKA9H/4ZgilFq+AalCRiM6MqfSlGp+WYTyH4o0EZuhwEGo6rSas+qA8lsByLJgIh5KAOJvynViBNJ3apQqCQJFcnAKdkrjGZ8QJFD1cck5tTJk+oBB3xKvwlJqpsplAgSBA3rA8gqCgurN4sMKOzqMgq6iW/mtksDymxIkqmx6X4K58e9ycvqewgIKx/q4SsiyuQGnypuaILLbyqgRN8KdKjxiuJoXuZFCDnIj8q66sOrRYogqw/IJCk5qanppkq/hhssC2kaqWgq8SkeaoTol4eiCyvEs6tyaxmII+mD6KrLBuqy6//HjonuSr/ok0sqaYuJG0o1KFuKXKsk5oOHS+oAqmNJ4Kpjht8HA==",
+     "lab": [
+      43.38,
+      11.78,
+      18.28
+     ],
+     "luma": 0.4233465790748596
+    },
+    "edge_out": {
+     "embedding": "3qUaK02sdygKqGqfEaX2KUAizpHxIkymWpERnV6gNJkGrFYo+CSrG56h+KitnGuonagap8SkMpk6I3co+qj8KDEYDSYRpKwj6x0iKd4cEBxWpj6jzitXo0gjq57aJncpuiY9oY4siiNdqagp9q4dJYuotigbLRstC67IoZskdavIqbGiyoy2K/OUR6yMqVIoHyVeKM2mdisvl70tIpjwoHcpWim+rNmlc5sVIKWmHSmMKEmi7KBhBFQVm6DJHdMlc6kkqPcpgCXSJvalNKq+H2aprB3SJw6xUqeYI4CkJqRvH+0nRCAoKGwmRykSoh+x6iIvpFImRizsocMpTijdoE6oiR/xpQOhZ6SjEOagxx7FHSOqhaIFKSwjlCs0Inmj2CrNp9Eal67kK4Oojqxpn/gzoKUEpbskyRY7qbKmKSmqppYoq5qCGrcjiqvJJXSokqLnJOUmoCbrIUgp1Z0OMhifS57EMROq/SyCmymg1B8IqSUlaKwSrPCj5CeHJyqqJyIjJ38jZy0XqX8abqNCINknkSqZqrKpYaW4Jv8lzA89KF8kXaBlnJ8dwScXLI8nMBg2KwyqFyzgJYOe4Kj1ql8XGKfdJ1SpNycqJjks96MKrJOpKyuUpxUifSogpd4QDSn3ITUtp6djJvukpqLgKTIsyiUIqxwsMCaMqeSsySbLK2UYpKPAnu+kuqsiK9qmSyTgoQ6lE6l8rCSkfyvSorAl9SoJJLmYEyilof4lFaoHl+ugISC5GZIiBKShIwupeCNSpAQsEKqlHMkkvyTKoKilah2pKmShmahEKLAdGSsgKnOqSKoAtIahs6Gap5IjiSdjpBcevqjYqr0d5h3tI9+n36bBKj6pwa40GCSnGirRmJGj7CCOqm2hWAmWn2CovqI/KLUmKaiVE4usMSWVomeiLSj6KOObGRySHHSwAKB8qLqDKKhTLWio5aEbp4Skc6T6mXOiHSSNqsykRBoHHGss4SkWIE0kMKi3pLql5yn8JWAmBqlBoeQc3yeJqYukzJAiMjkpCyv8nUIjRCMkqDcivyj3JgSsoqsWn0IpbybzJqMiqZ0cpCqeriK+KG+kqJxxKRYnG6YLsC8klqKlJVAfIqIEJSuqNB0VKamfI6e6oVYW4Cifqa4lVSejrBos8RgLqa0jrCQ4pv4oZSczKe4o/aogJu+WOiphFvGmna2kqvyoTylfp3emy6GbKbioJyB2JOilbSdNKDyjeSI9JGgq2a1iq84mUqy1pHEV/5gRpyAl/qSysrwiaqUQo7GeP6k5qNslVy42HX2u2KyTCPyj24a4pWaqcK5FpeMkAC19HMItz6dCHNAoISWkKMqtIqKspx2lUamFnDOoV6I4IQ==",
+     "lab": [
+      46.56,
+      15.71,
+      24.41
+     ],
+     "luma": 0.4468696713447571
+    },
+    "embedding": "TKdTLPYfLCHMqaSo8ZJSKH+YgiXal5qkShbPqUAhYKRkrNQlZCQTItqhsqrPGUih/6jZp3ujp6MfKHgnkqfhJ9+e9yqxJGMgSSHbLCwl6x8jojio/iyVHLmdPJRnJzYpKCjzo1cqgiT5qU4nua+iHTqpdys6Kg0sELFcpeIdiau6qPKiEKGoLQkjf6yQqvgqYyl1KGWeUC2lpwsuKKfaniwm+yUeqWel4yFkHqyoSiblKsGm5qIMpF+kFKUtHTgoZ6mTpQwnECRhJZOjFqdbIDyjrqJMKUOwQ6VSm9enHaY/ouclvJwvJFAgICufniuvVCF3nNcoESthqFcmwiiQIzSoBia5pxyRnahcJFOiTRwjHeioNaJDKd4kayraJE+ikChxqNcmfqwOJfiYCauso8w05KWgqCodAyVeqPWcNibMomIqb6CVkj0nBKVjJ2wkEqUFKKkooSXOJ6snFqn1MCWaQCalMQymoSxCGtqlw6GNqskgpp2JqdalcyX+JH0aiR2oIE6cJip6qKsen6i3FyArPSxQqDWoGJjrJMYlgCEpJYkhk6XulFGkmCjnKMUkOSDlJTmoDSvMKKUgD6aBpkIkA6hDJHGi1B7SJHQu0KNYrLWmMyw0pqwZIiaUIVel7ieVpuQsV6imJMumWB72kXAqXCsVrNgq4ymQqjmt9iW+KG4VRayVGBakH6sALEkSviWHntGcjaVQqpSm0i3bon4qqSj4JQSiayaRCysn86gUoJQc1CZbpbSivKB7HWClsCEBIhEtYapnIMYk6RdfEt6kjSP8KH+azqtXJcGeQiliKw6sM6zOtN6XHx8pqNgdISn4pa8eR6xlrCEi4SOmmh2lSKV6KcAc8K7VGr4idCdtmJioeyK3qSybLiV/HDKohKerIFEnLyGcITus1yNqol4X0CRSK5GaBZ2tJLGuQ6e0qeKR/qcuLOWntJ3iojukO5mjIP2g3x9/qWCktZJeKSgrKCqrGm8fiaPOp3alzyysI48ll6bNosScvCjTqGqn6h2/MoAmCyujoCUi5yLrpuEiLSbrDuyoeqw6oGMlViHJKgUcZaT+IkakNRCXIsykI6RYKEIoq6GQrgMeD6PyJLMfgJ3YJSmp0AtDKIWUxKkSmVcj/CQAq2QUJifVqmcuxyBRqGwmIhYipIorZSYIKYglgqk1KLGjfiw+piyo7KtlqrapmivwqFinKZcfKX6odCQSJuWlfyZMKGGk2qSGJZsouawqrEkn9avumy6o+qeNp4UpNKOTsbOWz6RpqWmlTadrpZUezyzrJVOu1a0to02nEaJ0qSmoEa53ndkiQi2GnKAto6dyITkqfSUMKvCu3KX6pLClsKBSILSiuaXbIA==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     41.52,
+     14.14,
+     20.34
+    ],
+    "luma": 0.4021,
+    "moment": 0.0363,
+    "motion": 25.7119,
+    "noise": 6.255,
+    "quality": 0.4321,
+    "ref_score": null,
+    "samples": 8,
+    "sharpness": 869.2916,
+    "shot_size": "medium",
+    "subject_motion": 2.803,
+    "subject_x": 0.478,
+    "subject_y": 0.507,
+    "version": 2,
+    "warmth": 17.51,
+    "width": 1920
+   },
+   "height": 720,
+   "id": "RNyw2htNw7",
+   "last_used": "2026-12-19T13:56:17+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/dancing-silhouette-against-a-desert-sunset",
+   "query": "dancer silhouette",
+   "runs": [
+    "50495232414"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/user-ai-generation-0MDLZ15KcLdr/1080p.mp4?download=true",
+   "theme": "ballet_dance",
+   "title": "Dancing Silhouette Against a Desert Sunset",
+   "width": 1280,
+   "window": [
+    0.0,
     8.0
    ]
   }
