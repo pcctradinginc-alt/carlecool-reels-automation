@@ -5844,6 +5844,69 @@
    "run": "50457343234",
    "theme": "ballet_dance",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-19T08:13:31+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 31,
+     "missing_cache": 10,
+     "raw_hits": 1,
+     "searches": 8,
+     "used": 3
+    },
+    "pixabay": {
+     "cap_reached": 2,
+     "content_excluded": 69,
+     "missing_cache": 34,
+     "raw_hits": 359,
+     "searches": 9,
+     "used": 1
+    },
+    "wikimedia": {
+     "content_excluded": 6,
+     "raw_hits": 29,
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1385,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 37,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 19
+    },
+    "library_rendered": 0,
+    "on_theme": 13,
+    "on_theme_left_out": {
+     "pxb-34411": "look-alike cut"
+    },
+    "reachable": 33,
+    "rendered": 4,
+    "screen_time": {
+     "KJR8jcGFNU": 1.75,
+     "Tp3zn94KJw": 1.67,
+     "pxb-1678": 1.67,
+     "xoXGcHCwsN": 3.38
+    },
+    "stock": {
+     "candidates": 14,
+     "on_theme": 13
+    }
+   },
+   "run": "50461915994",
+   "theme": "ballet_dance",
+   "used_ids": [
+    "KJR8jcGFNU",
+    "xoXGcHCwsN",
+    "pxb-1678",
+    "Tp3zn94KJw"
+   ]
   }
  ]
 }
