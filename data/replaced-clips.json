@@ -1700,6 +1700,53 @@
      "value": 17.42
     }
    ]
+  },
+  {
+   "id": "nTTeIJ9gD5",
+   "issue": 442,
+   "motif": "dancer slow motion",
+   "title": "Woman sprays perfume whilst dancing",
+   "theme": "ballet_dance",
+   "director": "anthony_mandler",
+   "at": "2026-12-19T07:51:41+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "LviCUH3V0W",
+    "pxb-145761",
+    "pxb-1630",
+    "pxb-29313",
+    "pxb-268221",
+    "pxb-384658",
+    "pxb-142039"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "fAZYofXzS9",
+   "issue": 442,
+   "motif": "modern dance",
+   "title": "Woman dancing on the street",
+   "theme": "ballet_dance",
+   "director": "anthony_mandler",
+   "at": "2026-12-19T07:51:41+00:00",
+   "embedding": "0CgHnmww56mkp7KsfiQ1I98oAyrZqroidykYqy+liB3XrR2kIKX7nMClZqdmpwumYKwZJb+rlSWnKJ4nMqKYHISnDyvrKMsk+KJvKDwgWwDHIUulQiEkJV8kdacqJEkeUSTupC4pEy0ro92VsaE2KwGrqRwCGw8sULDdnaWhO6mDpW2pC5tjKF8mHqmzq5QmbSV1preoOC1LGbIoCq0wIl4jw6KFoD4k7CeZKVglTZkELcqpLaZ1JVsiCZ/WngedqafHoFWlFKDcFWUiXSEHJScmiCi3mfioPZpNIMemlQN+jdgpjqCTHDUU9CEDopcxh6yKpJUlw6CxpYYrhqFfJqylnSRQJxWfB6rkKXMp0xoNI/2llqExJdudxR+EowqJYCwqoO2Y66zpoFenRahTpL80jqpNqLgkhhWOKOmlpiCJJ+WgiaCnnLkoCxXQJwwpoqkLhxYr1aWIKRkosKY5LI6e/iauM4SlrSB0KoilCynMql6dNi2UnvKj0RwcoV0utKrAq9gisp2TJpWdCqMhITIiHp9qKCmsHiMSpnkmVaLfIz2mF6XmIuersSI9KVolsyjKqGOo9SvbJhKdaB5zqCcjYKFoKD4gWKRHpM8va6S0q2Mm2An0JKmluh2qJCKoBqlUrqeomKjdp9Aq46RPrmwfuC1lq7QT16Gyqxag96E1DUGsqK0QKVYksqWUIw0pCKfjJuQlSqgnpy2qISyjpbUrRCTKoGCmzCYBp8iiPCTno1ampibKKQWq6aQupa6Ztia4H9Uh7qm2KX2ooR7UJo+nb5reJnOcyKyIJamlP5nULFmsxKnDtD2k+CplqnywWaTZIFKme64qp3WoNSBLobMh3xqVp00nrKUHqLosZZxKoPygPiXFqyoeUihiKL+nHRxFpc4o5ClTokiohyacnd0pIK6KKXYjzCgNKtGrJ6UMqZylSKp5JIAhzSGnplicbSTuKL0ojQ09ppehBRgwnteKJymwoWYlsacyJkugBC7BH8AqEaBNpNkfdybsJOWfeKnVMLijPiYfp0SgjSqtlxgkxiaUqgUnza3pJ0QkFh0vKySpaaolquIog6JaJ6Qri5nGmkElOCjLndynWCM1miGmQRlCJHIk8qksKH4s56ccIr8QBalirHEg5CFWqAUuhSp8pWQlN6r6qHwtmCagplSo0KcZH0upbCSSpWujAKePrGqqOSyxpfiYIKdgKGSstCtuoGghpSUqnUEqEqq3KAkg3qmjqeIk26goK7imJKBMqM8koavRH88oUKTeqcARYKXwpOUkPigKLYGoW6xUpoWnAiRjrUOqgqizKVqe9S9fH4cloySKGQIr/CkAKBGqaKf4om+pYiJ5pcqRhZwqHw==",
+   "kept_ids": [
+    "LviCUH3V0W",
+    "pxb-145761",
+    "pxb-1630",
+    "pxb-29313",
+    "pxb-268221",
+    "pxb-384658",
+    "pxb-142039"
+   ],
+   "diagnosis": [
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 4.36,
+     "value": 6.65
+    }
+   ]
   }
  ],
  "kept": [
@@ -2232,6 +2279,21 @@
    "id": "HruP2FwK9p",
    "issue": 437,
    "motif": "land rover"
+  },
+  {
+   "id": "pxb-145761",
+   "issue": 442,
+   "motif": "dance studio"
+  },
+  {
+   "id": "pxb-1630",
+   "issue": 442,
+   "motif": "contemporary dance"
+  },
+  {
+   "id": "pxb-268221",
+   "issue": 442,
+   "motif": "dance studio"
   }
  ]
 }
