@@ -8157,6 +8157,83 @@
    "hook_strategy": "motion",
    "scenes": 5,
    "length_s": 8.47
+  },
+  {
+   "issue": 434,
+   "decision": "published",
+   "video_ids": [
+    "6KsQvucOAY",
+    "pxb-33978",
+    "pxb-31236"
+   ],
+   "run_id": 50382746008,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1356,
+    "downloaded": 10,
+    "library": {
+     "catalogued_director": 72,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 24
+    },
+    "library_rendered": 0,
+    "on_theme": 17,
+    "on_theme_left_out": {
+     "pxb-50473": "look-alike cut"
+    },
+    "reachable": 42,
+    "rendered": 3,
+    "screen_time": {
+     "6KsQvucOAY": 3.17,
+     "pxb-31236": 9.49,
+     "pxb-33978": 3.25
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "ballerina",
+    "ballet",
+    "ballet dancer"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "pxb-31236",
+   "pipeline": "cinematic",
+   "critic": 0.745,
+   "coherence": 0.4278,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6811,
+    "coherence": 0.4278,
+    "critic_total": 0.5249,
+    "critic_weight": 0.3,
+    "director_total": 0.748,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.6991,
+    "narrative_total": 0.5488,
+    "opening": 0.8903,
+    "quality": 0.5321,
+    "seconds": 15.92,
+    "total": 0.7229,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 15.93
   }
  ]
 }
