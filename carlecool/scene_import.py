@@ -129,6 +129,20 @@ def download(kind, url, path):
         raise ValueError("Expected MP4, MOV or WebM")
 
 
+# Owner, 19 Dec: "unser eigenes kleines Szenenarchiv" — only the most relevant scenes of a
+# film are kept: a still picture is no scene, and of the scenes that pass every gate only
+# the best MAX_PER_SOURCE (relevance to the director's theme, then visual quality) are stored.
+MIN_MOTION = 1.0        # mean grey difference between samples; below = a still picture
+MAX_PER_SOURCE = 40
+
+
+def max_per_source():
+    try:
+        return max(1, int(os.getenv("SCENE_MAX_PER_SOURCE") or MAX_PER_SOURCE))
+    except ValueError:
+        return MAX_PER_SOURCE
+
+
 def analyze(src, job, work, existing, clip, predict, publish):
     info = owner_footage.probe(src)
     if min(info["width"], info["height"]) < 720 or not 23.5 <= info["fps"] <= 120:
@@ -139,7 +153,16 @@ def analyze(src, job, work, existing, clip, predict, publish):
         origin = hashlib.file_digest(stream, "sha256").hexdigest()
     marks = [e["marks"] for e in existing.values()]
     stats = Counter()
-    piece = work / "scene.mp4"
+    cap = max_per_source()
+    kept = []  # (match, quality, cid, entry, piece, signature) — published at the end
+
+    def trim(limit):
+        kept.sort(key=lambda c: (-c[0], -c[1], c[2]))
+        for cand in kept[limit:]:
+            cand[4].unlink(missing_ok=True)
+            stats["below_rank"] += 1
+        del kept[limit:]
+
     for window in scene_vision.windows(src, info["duration"]):
         stats["windows"] += 1
         if not window:
@@ -147,27 +170,37 @@ def analyze(src, job, work, existing, clip, predict, publish):
             continue
         start, length = window
         cid = "scene-" + digest(f"{origin}:{start}:{length}".encode())[:32]
+        piece = work / (cid + ".mp4")
         if cid in existing:
             stats["duplicate"] += 1
             continue
         reason = scene_vision.portrait(src, start, length, piece)
         if reason:
             stats[reason] += 1
+            piece.unlink(missing_ok=True)
             continue
         if piece.stat().st_size > scene_store.MAX_BYTES or quarantine.file_issue(piece):
             stats["invalid"] += 1
+            piece.unlink(missing_ok=True)
             continue
         signature = scene_vision.fingerprints(piece)
         if scene_vision.duplicate(signature, marks):
             stats["duplicate"] += 1
+            piece.unlink(missing_ok=True)
             continue
         dna = shot_analysis.analyze(piece, clip=clip)
         if (dna.get("quality") or 0) < library.MIN_QUALITY:
             stats["quality"] += 1
+            piece.unlink(missing_ok=True)
+            continue
+        if dna.get("motion") is not None and dna["motion"] < MIN_MOTION:
+            stats["still"] += 1
+            piece.unlink(missing_ok=True)
             continue
         route = predict(dna)
         if not route:
             stats["off_topic_or_graphics"] += 1
+            piece.unlink(missing_ok=True)
             continue
         director, theme, score = route
         spec = directors.get(director)["themes"][theme]
@@ -191,6 +224,7 @@ def analyze(src, job, work, existing, clip, predict, publish):
         )
         if stylegate.blocked_words(video) or quarantine.rights_issue(video):
             stats["policy"] += 1
+            piece.unlink(missing_ok=True)
             continue
         entry = {
             k: getattr(video, k) for k in library.FIELDS if getattr(video, k, None)
@@ -212,9 +246,16 @@ def analyze(src, job, work, existing, clip, predict, publish):
             checked_at=library._now(),
             runs=[],
         )
+        kept.append((score, dna.get("quality") or 0, cid, entry, piece, signature))
+        marks.append(signature)  # no near-duplicate of a kept candidate either
+        if len(kept) > 2 * cap:  # bounded disk use on long films
+            trim(cap)
+    trim(cap)
+    for score, _, cid, entry, piece, _ in kept:
         publish(cid, entry, piece)
-        marks.append(signature)
+        piece.unlink(missing_ok=True)
         stats["accepted"] += 1
+    stats["relevant_candidates"] = stats["accepted"] + stats["below_rank"]
     return dict(stats)
 
 

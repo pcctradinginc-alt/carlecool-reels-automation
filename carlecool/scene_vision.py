@@ -248,6 +248,13 @@ def classifier(clip, job):
         "a blank background, out of focus, no subject",
         "a screenshot of a website",
         "a presenter speaking to the camera in a studio",
+        # owner, 19 Dec ("nur relevante Szenen"): what long performance / dance films
+        # also contain and the archive must not keep
+        "a person being interviewed, a talking head",
+        "an audience sitting in theatre seats",
+        "performers bowing to applause at the curtain call",
+        "end credits or a logo on a black screen",
+        "an empty stage or an empty room with nobody in it",
     ]
     with torch.inference_mode():
         vectors = torch.cat(

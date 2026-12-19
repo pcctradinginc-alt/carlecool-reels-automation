@@ -230,10 +230,64 @@ def test_classifier_routes_and_rejects_graphics():
         return torch.eye(len(prompts))
 
     classify = vision.classifier((Model(), None, tokenize), JOB)
-    vectors = np.eye(6)
+    vectors = np.eye(11)  # one route + ten rejection prompts
     assert classify({"embedding": imp.shot_analysis._b64(vectors[0])}) == (
         "sport",
         "running",
         1.0,
     )
     assert classify({"embedding": imp.shot_analysis._b64(vectors[1])}) is None
+
+
+def test_classifier_rejects_audience_bows_interviews_and_credits():
+    torch = pytest.importorskip("torch")
+    seen = []
+
+    class Model:
+        @staticmethod
+        def encode_text(batch):
+            return batch
+
+    def tokenize(prompts):
+        seen.extend(prompts)
+        return torch.eye(len(prompts))
+
+    classify = vision.classifier((Model(), None, tokenize), JOB)
+    for i, prompt in enumerate(seen[1:], 1):  # every negative prompt wins -> scene rejected
+        assert classify({"embedding": imp.shot_analysis._b64(np.eye(len(seen))[i])}) is None, prompt
+    assert any("audience" in p for p in seen) and any("bowing" in p for p in seen)
+
+
+def test_only_the_most_relevant_scenes_are_kept(tmp_path, monkeypatch):
+    """Owner, 19 Dec: a long film yields only its best scenes; still pictures never count."""
+    monkeypatch.setenv("SCENE_MAX_PER_SOURCE", "3")
+    src = tmp_path / "source.media"
+    src.write_bytes(b"film")
+    monkeypatch.setattr(imp.owner_footage, "probe", lambda p: {"width": 1920, "height": 1080, "fps": 25, "duration": 600})
+    windows = [(float(i * 10), 8.0) for i in range(12)]
+    monkeypatch.setattr(vision, "windows", lambda p, d: iter(windows))
+
+    def portrait(p, start, length, out):
+        out.write_bytes(f"scene {start}".encode())
+    monkeypatch.setattr(vision, "portrait", portrait)
+    monkeypatch.setattr(vision, "fingerprints", lambda p: [p.read_bytes().hex()[:16]] * 3)
+    monkeypatch.setattr(vision, "duplicate", lambda sig, known: False)
+    monkeypatch.setattr(imp.quarantine, "file_issue", lambda p: None)
+    monkeypatch.setattr(imp.quarantine, "rights_issue", lambda v: None)
+    monkeypatch.setattr(imp.stylegate, "blocked_words", lambda v: [])
+
+    def dna(piece, clip=None):
+        start = float(piece.read_bytes().split()[1])
+        i = int(start // 10)
+        return {"quality": 0.6, "duration": 8.0, "motion": 0.2 if i in (10, 11) else 5.0, "embedding": "x",
+                "relevance": i}
+    monkeypatch.setattr(imp.shot_analysis, "analyze", dna)
+    # scene i has relevance 0.20 + i/100; scenes 10 and 11 would rank best but are still pictures
+    predict = lambda d: ("sport", "running", round(0.20 + d["relevance"] / 100, 4))
+    published = []
+    stats = imp.analyze(src, JOB, tmp_path, {}, object(), predict,
+                        lambda cid, entry, piece: published.append(entry["match"]))
+    assert sorted(published, reverse=True) == [0.29, 0.28, 0.27]      # the three most relevant moving scenes
+    assert stats["accepted"] == 3 and stats["still"] == 2 and stats["below_rank"] == 7
+    assert stats["relevant_candidates"] == 10
+    assert not list(tmp_path.glob("scene-*.mp4"))                        # no leftovers on disk
