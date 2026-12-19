@@ -7036,6 +7036,40 @@
         "space": "tight",
         "bpm": 92.3
       }
+    },
+    {
+      "at": "2026-12-19T05:28:24+00:00",
+      "kind": "daily",
+      "run_id": 50447133127,
+      "track_id": "2437525053",
+      "video_ids": [
+        "pg9EfqvVl1",
+        "pxb-225599",
+        "ds9Sq9nOUP",
+        "pl-MotherTa1952",
+        "pl-DateWith1950_2",
+        "pxb-221536"
+      ],
+      "sha256": "349b0864227d75a7646d74473d1ecb6ad8e7144ea8ba15ef3098ef8bf75d2bf6",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "summer_holidays",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "narrative",
+      "director": "anthony_mandler",
+      "bildwelt": "anthem",
+      "dominant_colour": "Vintage Blue",
+      "director_version": "2.0.0",
+      "slot": "2026-12-19",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
