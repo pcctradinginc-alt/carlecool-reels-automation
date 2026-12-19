@@ -13,6 +13,9 @@ import numpy as np
 from . import directors, shot_analysis
 
 
+MIN_SCENE = 3.2  # camera take long enough for a clip of at least 3.0 s (0.1 s trimmed each side)
+
+
 def windows(src, duration):
     # Decode once at low resolution. Use timestamps, including for variable frame rate.
     result = subprocess.run(
@@ -42,7 +45,7 @@ def windows(src, duration):
         + [duration]
     )
     for a, b in itertools.pairwise(cuts):
-        if b - a < 2.25:
+        if b - a < MIN_SCENE:  # owner, 19 Dec: every clip 3–12 s
             yield None
             continue
         n = int(np.ceil((b - a) / 12))
@@ -248,6 +251,13 @@ def classifier(clip, job):
         "a blank background, out of focus, no subject",
         "a screenshot of a website",
         "a presenter speaking to the camera in a studio",
+        # owner, 19 Dec ("nur relevante Szenen"): what long performance / dance films
+        # also contain and the archive must not keep
+        "a person being interviewed, a talking head",
+        "an audience sitting in theatre seats",
+        "performers bowing to applause at the curtain call",
+        "end credits or a logo on a black screen",
+        "an empty stage or an empty room with nobody in it",
     ]
     with torch.inference_mode():
         vectors = torch.cat(
@@ -265,3 +275,47 @@ def classifier(clip, job):
         return (*routes[idx], round(float(scores[idx]), 4))
 
     return predict
+
+
+# Owner, 19 Dec: every clip is catalogued with a concrete description, keywords and an
+# emotion. Zero-shot against the clip's own visual embedding (OpenCLIP, local, no paid API):
+# the labels are what the picture most resembles, not a free-text caption.
+EMOTIONS = ("joy", "euphoria", "tenderness", "longing", "melancholy", "tension", "power",
+            "calm", "triumph", "loneliness")
+MOTIFS = ("a solo dancer", "two dancers in a duet", "a group of dancers", "a ballerina on pointe",
+          "a leap in the air", "a fast spin", "a slow graceful movement", "hands and arms in close-up",
+          "feet and shoes in close-up", "a face in close-up", "a silhouette against the light",
+          "a dark stage with a spotlight", "a dance studio with mirrors", "an outdoor landscape",
+          "a city street", "water or rain", "smoke or haze", "black and white footage",
+          "warm golden light", "cold blue light", "a runner", "an athlete", "a crowd", "a car")
+SHOTS = {"wide": "wide shot", "medium": "medium shot", "close": "close-up"}
+
+
+def describer(clip):
+    """dna -> {"description", "keywords", "emotion", "emotion_score"} from the embedding."""
+    import torch
+
+    model, _, tokenize = clip
+    prompts = [f"footage with a feeling of {e}" for e in EMOTIONS] + [f"footage of {m}" for m in MOTIFS]
+    with torch.inference_mode():
+        vectors = torch.cat([model.encode_text(batch) for batch in tokenize(prompts).split(32)])
+        vectors = torch.nn.functional.normalize(vectors.float(), dim=-1).cpu().numpy()
+    emo_v, motif_v = vectors[: len(EMOTIONS)], vectors[len(EMOTIONS):]
+
+    def describe(dna):
+        emb = shot_analysis.decode_embedding(dna["embedding"])
+        emo = emo_v @ emb
+        mot = motif_v @ emb
+        e = int(np.argmax(emo))
+        top = [MOTIFS[i] for i in np.argsort(-mot)[:4]]
+        shot = SHOTS.get(str(dna.get("shot_size") or ""), "shot")
+        movement = ("fast movement" if (dna.get("motion") or 0) > 12
+                    else "calm movement" if (dna.get("motion") or 0) > 3 else "little movement")
+        light = ("dark" if (dna.get("luma") or 0.5) < 0.25 else "bright" if (dna.get("luma") or 0.5) > 0.65 else "")
+        description = f"{shot.capitalize()} of {top[0]}, {top[1]}; {movement}{', ' + light if light else ''}, " \
+                      f"mood: {EMOTIONS[e]}"
+        keywords = [m.removeprefix("a ").removeprefix("an ").removeprefix("two ") for m in top] + [EMOTIONS[e]]
+        return {"description": description, "keywords": keywords, "emotion": EMOTIONS[e],
+                "emotion_score": round(float(emo[e]), 4)}
+
+    return describe

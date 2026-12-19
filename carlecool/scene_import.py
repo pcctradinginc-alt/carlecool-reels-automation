@@ -79,11 +79,29 @@ def source(job):
     return "direct", url
 
 
+DOWNLOAD_PROBLEMS = (
+    ("bot_check", ("not a bot", "sign in to confirm", "429", "too many requests")),
+    ("age_or_login", ("age", "members-only", "private video", "login")),
+    ("unavailable", ("unavailable", "removed", "does not exist", "copyright")),
+    ("format", ("requested format", "no video formats")),
+    ("size", ("max-filesize", "larger than max")),
+    ("js_runtime", ("javascript runtime", "n challenge", "signature")),
+)
+
+
+def download_problem(stderr):
+    text = (stderr or "").lower()
+    for name, needles in DOWNLOAD_PROBLEMS:
+        if any(n in text for n in needles):
+            return name
+    return "other"
+
+
 def download(kind, url, path):
     if kind == "youtube":
         # No shell, playlist, login cookies, user config, or inherited cloud credentials.
         env = {k: os.environ[k] for k in ("PATH", "LANG", "HOME") if k in os.environ}
-        subprocess.run(
+        result = subprocess.run(
             [
                 sys.executable,
                 "-m",
@@ -102,11 +120,15 @@ def download(kind, url, path):
                 url,
             ],
             env=env,
-            check=True,
+            check=False,
             stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
             timeout=3600,
         )
+        if result.returncode:
+            # Only a fixed category reaches the log: yt-dlp output can carry URLs.
+            raise RuntimeError("YouTube download failed: " + download_problem(result.stderr))
     else:
         for record in socket.getaddrinfo(urlsplit(url).hostname, 443):
             if not ipaddress.ip_address(record[4][0]).is_global:
@@ -129,7 +151,21 @@ def download(kind, url, path):
         raise ValueError("Expected MP4, MOV or WebM")
 
 
-def analyze(src, job, work, existing, clip, predict, publish):
+# Owner, 19 Dec: "unser eigenes kleines Szenenarchiv" — only the most relevant scenes of a
+# film are kept: a still picture is no scene, and of the scenes that pass every gate only
+# the best MAX_PER_SOURCE (relevance to the director's theme, then visual quality) are stored.
+MIN_MOTION = 1.0        # mean grey difference between samples; below = a still picture
+MAX_PER_SOURCE = 40
+
+
+def max_per_source():
+    try:
+        return max(1, int(os.getenv("SCENE_MAX_PER_SOURCE") or MAX_PER_SOURCE))
+    except ValueError:
+        return MAX_PER_SOURCE
+
+
+def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     info = owner_footage.probe(src)
     if min(info["width"], info["height"]) < 720 or not 23.5 <= info["fps"] <= 120:
         raise ValueError("Invalid resolution or frame rate")
@@ -139,7 +175,16 @@ def analyze(src, job, work, existing, clip, predict, publish):
         origin = hashlib.file_digest(stream, "sha256").hexdigest()
     marks = [e["marks"] for e in existing.values()]
     stats = Counter()
-    piece = work / "scene.mp4"
+    cap = max_per_source()
+    kept = []  # (match, quality, cid, entry, piece, signature) — published at the end
+
+    def trim(limit):
+        kept.sort(key=lambda c: (-c[0], -c[1], c[2]))
+        for cand in kept[limit:]:
+            cand[4].unlink(missing_ok=True)
+            stats["below_rank"] += 1
+        del kept[limit:]
+
     for window in scene_vision.windows(src, info["duration"]):
         stats["windows"] += 1
         if not window:
@@ -147,27 +192,37 @@ def analyze(src, job, work, existing, clip, predict, publish):
             continue
         start, length = window
         cid = "scene-" + digest(f"{origin}:{start}:{length}".encode())[:32]
+        piece = work / (cid + ".mp4")
         if cid in existing:
             stats["duplicate"] += 1
             continue
         reason = scene_vision.portrait(src, start, length, piece)
         if reason:
             stats[reason] += 1
+            piece.unlink(missing_ok=True)
             continue
         if piece.stat().st_size > scene_store.MAX_BYTES or quarantine.file_issue(piece):
             stats["invalid"] += 1
+            piece.unlink(missing_ok=True)
             continue
         signature = scene_vision.fingerprints(piece)
         if scene_vision.duplicate(signature, marks):
             stats["duplicate"] += 1
+            piece.unlink(missing_ok=True)
             continue
         dna = shot_analysis.analyze(piece, clip=clip)
         if (dna.get("quality") or 0) < library.MIN_QUALITY:
             stats["quality"] += 1
+            piece.unlink(missing_ok=True)
+            continue
+        if dna.get("motion") is not None and dna["motion"] < MIN_MOTION:
+            stats["still"] += 1
+            piece.unlink(missing_ok=True)
             continue
         route = predict(dna)
         if not route:
             stats["off_topic_or_graphics"] += 1
+            piece.unlink(missing_ok=True)
             continue
         director, theme, score = route
         spec = directors.get(director)["themes"][theme]
@@ -191,6 +246,7 @@ def analyze(src, job, work, existing, clip, predict, publish):
         )
         if stylegate.blocked_words(video) or quarantine.rights_issue(video):
             stats["policy"] += 1
+            piece.unlink(missing_ok=True)
             continue
         entry = {
             k: getattr(video, k) for k in library.FIELDS if getattr(video, k, None)
@@ -212,9 +268,32 @@ def analyze(src, job, work, existing, clip, predict, publish):
             checked_at=library._now(),
             runs=[],
         )
+        if describe:
+            entry["catalog"] = describe(dna)
+        # owner, 19 Dec: provenance per clip — source, timestamps in the film, licence
+        # evidence and attribution (private index only; Video fields stay generic)
+        entry["provenance"] = {
+            "source_url": job.get("url"),
+            "start_s": round(start, 2),
+            "end_s": round(start + length, 2),
+            "rights": job.get("rights"),
+            "licence": job.get("licence") or owner_footage.RIGHTS[job["rights"]],
+            "licence_url": job.get("licence_url"),
+            "attribution": str(job.get("attribution") or "")[:200] or None,
+        }
+        # strongest first: relevance to the director's theme, then the "moment" (peak of
+        # action / emotion inside the clip), then picture quality
+        rank = score + 0.05 * (dna.get("moment") or 0) + 0.05 * (dna.get("quality") or 0)
+        kept.append((round(rank, 6), dna.get("quality") or 0, cid, entry, piece, signature))
+        marks.append(signature)  # no near-duplicate of a kept candidate either
+        if len(kept) > 2 * cap:  # bounded disk use on long films
+            trim(cap)
+    trim(cap)
+    for score, _, cid, entry, piece, _ in kept:
         publish(cid, entry, piece)
-        marks.append(signature)
+        piece.unlink(missing_ok=True)
         stats["accepted"] += 1
+    stats["relevant_candidates"] = stats["accepted"] + stats["below_rank"]
     return dict(stats)
 
 
@@ -247,7 +326,8 @@ def run(job, client, bucket):
             )
             index["clips"][cid] = entry
 
-        stats = analyze(src, job, work, existing, clip, predict, publish)
+        describe = scene_vision.describer(clip)
+        stats = analyze(src, dict(job, url=index["source"]), work, existing, clip, predict, publish, describe)
         index["stats"] = stats
         if index["clips"]:
             # Separate immutable batches so reruns cannot replace old manifests.
@@ -329,6 +409,8 @@ def main():
         except Exception as exc:  # noqa: BLE001 - prevent signed URLs in logs
             # URLs, metadata and cloud errors may contain private credentials.
             msg = "Import failed: " + type(exc).__name__
+            if str(exc).startswith("YouTube download failed: "):
+                msg += " (" + str(exc).split(": ", 1)[1] + ")"  # fixed category only
             failed = True
         print(f"Request {i}: {msg}", flush=True)
         if os.getenv("GITHUB_STEP_SUMMARY"):

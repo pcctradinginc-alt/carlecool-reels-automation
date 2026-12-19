@@ -99,7 +99,7 @@ def test_import_and_render(tmp_path, monkeypatch):
             "-f",
             "lavfi",
             "-i",
-            "testsrc2=size=1280x720:rate=24:duration=3",
+            "testsrc2=size=1280x720:rate=24:duration=5",
             "-f",
             "lavfi",
             "-i",
@@ -114,7 +114,7 @@ def test_import_and_render(tmp_path, monkeypatch):
         ],
         check=True,
     )
-    assert list(vision.windows(src, 4)) == [(0.1, 2.8), None]
+    assert list(vision.windows(src, 6)) == [(0.1, 4.8), None]
     client = FakeStore()
     monkeypatch.setattr(
         imp, "download", lambda kind, url, path: path.write_bytes(src.read_bytes())
@@ -123,6 +123,10 @@ def test_import_and_render(tmp_path, monkeypatch):
     monkeypatch.setattr(
         vision, "classifier", lambda clip, job: lambda dna: ("sport", "running", 0.33)
     )
+    monkeypatch.setattr(
+        vision, "describer", lambda clip: lambda dna: {"description": "runner", "keywords": ["runner"],
+                                                       "emotion": "power", "emotion_score": 0.3}
+    )
     real = imp.shot_analysis.analyze
     monkeypatch.setattr(imp.shot_analysis, "analyze", lambda piece, clip: real(piece))
     stats = imp.run(JOB, client, "test")
@@ -130,6 +134,7 @@ def test_import_and_render(tmp_path, monkeypatch):
     clips = store.catalog(client, "test")
     cid, entry = next(iter(clips.items()))
     assert entry["film_offset"] == 0.1 and entry["dna"]["quality"] >= 0.35
+    assert entry["catalog"]["emotion"] == "power" and entry["provenance"]["start_s"] == 0.1
     assert imp.run(JOB, client, "test")["duplicate"] == 1
     assert vision.duplicate(entry["marks"], [entry["marks"]])
     monkeypatch.setattr(store, "runtime", lambda: (client, "test", clips))
@@ -230,10 +235,80 @@ def test_classifier_routes_and_rejects_graphics():
         return torch.eye(len(prompts))
 
     classify = vision.classifier((Model(), None, tokenize), JOB)
-    vectors = np.eye(6)
+    vectors = np.eye(11)  # one route + ten rejection prompts
     assert classify({"embedding": imp.shot_analysis._b64(vectors[0])}) == (
         "sport",
         "running",
         1.0,
     )
     assert classify({"embedding": imp.shot_analysis._b64(vectors[1])}) is None
+
+
+def test_classifier_rejects_audience_bows_interviews_and_credits():
+    torch = pytest.importorskip("torch")
+    seen = []
+
+    class Model:
+        @staticmethod
+        def encode_text(batch):
+            return batch
+
+    def tokenize(prompts):
+        seen.extend(prompts)
+        return torch.eye(len(prompts))
+
+    classify = vision.classifier((Model(), None, tokenize), JOB)
+    for i, prompt in enumerate(seen[1:], 1):  # every negative prompt wins -> scene rejected
+        assert classify({"embedding": imp.shot_analysis._b64(np.eye(len(seen))[i])}) is None, prompt
+    assert any("audience" in p for p in seen) and any("bowing" in p for p in seen)
+
+
+def test_only_the_most_relevant_scenes_are_kept(tmp_path, monkeypatch):
+    """Owner, 19 Dec: a long film yields only its best scenes; still pictures never count."""
+    monkeypatch.setenv("SCENE_MAX_PER_SOURCE", "3")
+    src = tmp_path / "source.media"
+    src.write_bytes(b"film")
+    monkeypatch.setattr(imp.owner_footage, "probe", lambda p: {"width": 1920, "height": 1080, "fps": 25, "duration": 600})
+    windows = [(float(i * 10), 8.0) for i in range(12)]
+    monkeypatch.setattr(vision, "windows", lambda p, d: iter(windows))
+
+    def portrait(p, start, length, out):
+        out.write_bytes(f"scene {start}".encode())
+    monkeypatch.setattr(vision, "portrait", portrait)
+    monkeypatch.setattr(vision, "fingerprints", lambda p: [p.read_bytes().hex()[:16]] * 3)
+    monkeypatch.setattr(vision, "duplicate", lambda sig, known: False)
+    monkeypatch.setattr(imp.quarantine, "file_issue", lambda p: None)
+    monkeypatch.setattr(imp.quarantine, "rights_issue", lambda v: None)
+    monkeypatch.setattr(imp.stylegate, "blocked_words", lambda v: [])
+
+    def dna(piece, clip=None):
+        start = float(piece.read_bytes().split()[1])
+        i = int(start // 10)
+        return {"quality": 0.6, "duration": 8.0, "motion": 0.2 if i in (10, 11) else 5.0, "embedding": "x",
+                "relevance": i}
+    monkeypatch.setattr(imp.shot_analysis, "analyze", dna)
+    # scene i has relevance 0.20 + i/100; scenes 10 and 11 would rank best but are still pictures
+    predict = lambda d: ("sport", "running", round(0.20 + d["relevance"] / 100, 4))
+    published, entries = [], []
+    job = dict(JOB, attribution="MN Dance Company")
+
+    def publish(cid, entry, piece):
+        published.append(entry["match"])
+        entries.append(entry)
+    describe = lambda d: {"description": "Close-up of a solo dancer", "keywords": ["solo dancer"],
+                          "emotion": "longing", "emotion_score": 0.3}
+    stats = imp.analyze(src, job, tmp_path, {}, object(), predict, publish, describe)
+    first = entries[0]
+    assert first["catalog"]["emotion"] == "longing"
+    assert first["provenance"]["source_url"] == JOB["url"] and first["provenance"]["attribution"] == "MN Dance Company"
+    assert first["provenance"]["end_s"] - first["provenance"]["start_s"] == 8.0
+    assert sorted(published, reverse=True) == [0.29, 0.28, 0.27]      # the three most relevant moving scenes
+    assert stats["accepted"] == 3 and stats["still"] == 2 and stats["below_rank"] == 7
+    assert stats["relevant_candidates"] == 10
+    assert not list(tmp_path.glob("scene-*.mp4"))                        # no leftovers on disk
+
+
+def test_download_problem_is_a_fixed_category_without_urls():
+    assert imp.download_problem("ERROR: [youtube] x: Sign in to confirm you're not a bot. https://x") == "bot_check"
+    assert imp.download_problem("ERROR: Video unavailable") == "unavailable"
+    assert imp.download_problem("weird https://secret.example/sig=1") == "other"
