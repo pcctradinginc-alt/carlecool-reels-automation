@@ -99,7 +99,7 @@ def test_import_and_render(tmp_path, monkeypatch):
             "-f",
             "lavfi",
             "-i",
-            "testsrc2=size=1280x720:rate=24:duration=3",
+            "testsrc2=size=1280x720:rate=24:duration=5",
             "-f",
             "lavfi",
             "-i",
@@ -114,7 +114,7 @@ def test_import_and_render(tmp_path, monkeypatch):
         ],
         check=True,
     )
-    assert list(vision.windows(src, 4)) == [(0.1, 2.8), None]
+    assert list(vision.windows(src, 6)) == [(0.1, 4.8), None]
     client = FakeStore()
     monkeypatch.setattr(
         imp, "download", lambda kind, url, path: path.write_bytes(src.read_bytes())
