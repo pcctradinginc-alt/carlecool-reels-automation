@@ -7424,6 +7424,39 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-19T19:11:32+00:00",
+      "kind": "revision",
+      "run_id": 50527284098,
+      "track_id": "2437525038",
+      "video_ids": [
+        "pxb-389767",
+        "pxb-91607",
+        "wm-b917a2556db2",
+        "pxb-4592",
+        "pxb-191735"
+      ],
+      "sha256": "4f6ab4d62a86f4d5e9c3a277055e56743f595ec657532acfbb6a252157d748f0",
+      "trigger": "issue_comment",
+      "style": "the_blaze",
+      "theme": "ballet_dance",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "move like no one is watching",
+      "excerpt": "hook",
+      "length_bucket": "narrative",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 152.0
+      }
     }
   ]
 }
