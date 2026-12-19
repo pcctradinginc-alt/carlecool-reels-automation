@@ -6650,6 +6650,85 @@
     "pxb-31236",
     "pxb-276973"
    ]
+  },
+  {
+   "at": "2026-12-19T21:16:33+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 1,
+     "content_excluded": 107,
+     "missing_cache": 110,
+     "raw_hits": 13,
+     "searches": 10,
+     "used": 2
+    },
+    "europeana": {
+     "raw_hits": 8,
+     "searches": 2,
+     "used": 1
+    },
+    "nara": {
+     "missing_cache": 4
+    },
+    "pixabay": {
+     "cap_reached": 1,
+     "content_excluded": 47,
+     "missing_cache": 122,
+     "raw_hits": 707,
+     "searches": 16,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 3,
+     "missing_cache": 8,
+     "raw_hits": 70,
+     "searches": 1
+    },
+    "wikimedia": {
+     "missing_cache": 1,
+     "raw_hits": 32,
+     "searches": 3,
+     "used": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1451,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 100,
+     "eligible": 5,
+     "reserve_locked": 2,
+     "selected": 6,
+     "with_file": 17
+    },
+    "library_rendered": 0,
+    "on_theme": 17,
+    "on_theme_left_out": {},
+    "reachable": 34,
+    "rendered": 5,
+    "screen_time": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_672896": 1.75,
+     "h8ECpzuC2j": 2.63,
+     "pxb-129483": 1.75,
+     "se6A6GqTIm": 2.58,
+     "wm-09a41a94630d": 1.75
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 10
+    }
+   },
+   "run": "50532243612",
+   "theme": "street_culture",
+   "used_ids": [
+    "se6A6GqTIm",
+    "pxb-129483",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_672896",
+    "h8ECpzuC2j",
+    "wm-09a41a94630d"
+   ]
   }
  ]
 }
