@@ -5523,6 +5523,37 @@
     "dvids-468663",
     "pxb-28543"
    ]
+  },
+  {
+   "at": "2026-12-19T01:18:37+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 1,
+     "searches": 8
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "raw_hits": 15,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 8,
+     "raw_hits": 300,
+     "refetched": 9,
+     "searches": 8
+    },
+    "prelinger": {
+     "refetched": 2
+    },
+    "wikimedia": {
+     "raw_hits": 4,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "50423789209",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
