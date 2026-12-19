@@ -488,6 +488,69 @@
         "tempo": "slow",
         "sound": "warm"
       }
+    },
+    "step_knot": {
+      "label": "Step & Knoten-Tanz",
+      "topics": [
+        "ballet",
+        "dance"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "step dance",
+        "stepping",
+        "step team",
+        "step show",
+        "stomp",
+        "body percussion",
+        "tap dance",
+        "tap dancer",
+        "tap dancing",
+        "irish dance",
+        "clogging",
+        "drill team",
+        "marching dancers",
+        "dancers feet",
+        "contact improvisation",
+        "contact dance",
+        "formation dance",
+        "human knot",
+        "intertwined dancers",
+        "acro dance",
+        "acrobatic dance",
+        "dance lift",
+        "dance formation",
+        "group dancing",
+        "dancers black white",
+        "dance rehearsal",
+        "choreography",
+        "contemporary dance",
+        "modern dance",
+        "dancer shadow",
+        "dancer silhouette",
+        "dancer slow motion",
+        "dance crew",
+        "dancers",
+        "dance"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "every step a heartbeat",
+        "tied together",
+        "we move as one"
+      ],
+      "music": {
+        "tempo": "slow",
+        "space": "spacious"
+      },
+      "rotation": "off",
+      "_about": "Owner, 19 Dec: step dance and knot dance (bodies intertwined, formations), Woodkid look like Reel #434."
     }
   },
   "search": [
