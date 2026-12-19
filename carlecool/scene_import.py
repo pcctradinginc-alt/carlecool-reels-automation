@@ -20,6 +20,7 @@ from . import (
     library,
     owner_footage,
     quarantine,
+    scene_commons,
     scene_store,
     scene_vision,
     semantic,
@@ -35,7 +36,7 @@ def digest(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def source(job):
+def validate_rights(job):
     if (
         job.get("download_authorized") is not True
         or job.get("consent") is not True
@@ -50,6 +51,10 @@ def source(job):
             or not proof.hostname
         ):
             raise ValueError("Missing licence evidence")
+
+
+def source(job):
+    validate_rights(job)
     url = job["url"]
     u = urlsplit(url)
     if (
@@ -73,6 +78,11 @@ def source(job):
         if not re.fullmatch(r"[a-zA-Z0-9_-]{11}", vid):
             raise ValueError("Single YouTube video required")
         return "youtube", "https://www.youtube.com/watch?v=" + vid
+    if u.hostname == scene_commons.COMMONS:
+        scene_commons.title(url)
+        return "commons", url.split("#")[0].split("?")[0]
+    if u.hostname == scene_commons.UPLOAD:
+        return "direct", scene_commons.original(url)
     hosts = os.getenv("SCENE_MEDIA_HOSTS", "").lower().split(",")
     if u.hostname not in hosts or u.hostname != u.netloc.lower():
         raise ValueError("Direct media host not approved")
@@ -81,7 +91,7 @@ def source(job):
 
 DOWNLOAD_PROBLEMS = (
     ("bot_check", ("not a bot", "sign in to confirm", "429", "too many requests")),
-    ("age_or_login", ("age", "members-only", "private video", "login")),
+    ("age_or_login", ("age-restricted", "confirm your age", "members-only", "private video", "login")),
     ("unavailable", ("unavailable", "removed", "does not exist", "copyright")),
     ("format", ("requested format", "no video formats")),
     ("size", ("max-filesize", "larger than max")),
@@ -134,7 +144,8 @@ def download(kind, url, path):
             if not ipaddress.ip_address(record[4][0]).is_global:
                 raise ValueError("Non-public address")
         with requests.get(
-            url, stream=True, allow_redirects=False, timeout=(10, 60)
+            url, stream=True, allow_redirects=False, timeout=(10, 60),
+            headers=scene_commons.HEADERS
         ) as response:
             if response.status_code != 200:
                 raise ValueError("Direct download refused or redirected")
@@ -143,6 +154,10 @@ def download(kind, url, path):
                     if out.tell() + len(chunk) > MAX_SOURCE:
                         raise ValueError("File exceeds budget")
                     out.write(chunk)
+    validate_media(path)
+
+
+def validate_media(path):
     if not path.is_file() or path.stat().st_size > MAX_SOURCE:
         raise ValueError("No media within budget")
     with path.open("rb") as f:
@@ -297,16 +312,29 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     return dict(stats)
 
 
-def run(job, client, bucket):
-    kind, url = source(job)
+def run(job, client, bucket, *, local_file=None):
+    # Local files are passed only by the interactive CLI, never from a JSON ticket.
+    if local_file is None:
+        kind, url = source(job)
+    else:
+        validate_rights(job)
+        local_file = Path(local_file).resolve(strict=True)
+        validate_media(local_file)
+        kind, url = "local", "urn:carlecool:local"
+    if kind == "commons":
+        media_url, metadata = scene_commons.resolve(url, MAX_SOURCE)
+        job = dict(job, commons_metadata=metadata)
     req = dict(job, url=url)
     key = digest(json.dumps(req, sort_keys=True).encode())
     prefix = scene_store.PREFIX
     existing = scene_store.catalog(client, bucket)
     with tempfile.TemporaryDirectory() as td:
         work = Path(td)
-        src = work / "source.media"
-        download(kind, url, src)
+        src = local_file if local_file is not None else work / "source.media"
+        if kind == "commons":
+            download("direct", media_url, src)
+        elif kind != "local":
+            download(kind, url, src)
         clip = semantic.load_clip()
         if not clip:
             raise RuntimeError("CLIP unavailable")
@@ -378,8 +406,11 @@ def requests_for_run(client, bucket):
                 item = scene_store.read_json(
                     client, bucket, scene_store.PREFIX + "inbox/" + key
                 )
-            elif source(item)[0] != "youtube":
-                raise ValueError("Use private inbox for direct links")
+            else:
+                kind, url = source(item)
+                if kind == "direct" and (item.get("public_url") is not True
+                                         or urlsplit(url).query or urlsplit(url).fragment):
+                    raise ValueError("Use private inbox for private or signed direct links")
             jobs.append(item)
     return jobs
 
