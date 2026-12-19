@@ -13458,20 +13458,294 @@
         "v3_verdict": "limited",
         "variant": null
       }
+    },
+    {
+      "track_id": "2437525041",
+      "at": "2026-12-19T09:14:26.274424+00:00",
+      "video_ids": [
+        "pxb-204023",
+        "pxb-134252",
+        "nara-404524398",
+        "pxb-79635",
+        "pxb-172173",
+        "pxb-280333",
+        "pxb-103312",
+        "pxb-262658",
+        "pxb-338716",
+        "pxb-32754",
+        "pxb-280332",
+        "pxb-125029",
+        "pxb-216959",
+        "pxb-386544",
+        "pxb-3755"
+      ],
+      "sha256": "9ec965e01f038db48582211bb890c4070c68f59d7b7bc85d4e444eb1423d66f3",
+      "approval_issue": 446,
+      "provider": "zernio",
+      "target": "tiktok",
+      "provider_post_id": "6b264af591f203cf0f27b5c5",
+      "platform_status": {
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 1,
+        "bpm": 123.0,
+        "branding": {
+          "reason": "owner decision 16 Dec (test off)",
+          "signature": true,
+          "variant": "early_signature"
+        },
+        "coherence": 0.5102,
+        "critic": {
+          "aesthetic": [],
+          "re_edited": 0,
+          "score": 0.904,
+          "technical": []
+        },
+        "direction": {
+          "bildwelt": "intimacy",
+          "clip_score_mean": 0.3954,
+          "clip_scores_measured": 5,
+          "colour_hex": "#DEA45D",
+          "compliance": {
+            "archive_ok": true,
+            "archive_share": 0.0,
+            "avg_ok": true,
+            "avg_shot_s": 2.232,
+            "bw_ok": true,
+            "bw_share": 0.045,
+            "bw_target": [
+              0.0,
+              0.1
+            ],
+            "emotion_coverage": 1.0,
+            "emotion_ok": false,
+            "emotion_share": 0.0,
+            "emotion_share_bounds": [
+              0.0,
+              0.0
+            ],
+            "identity_failed": [
+              "people in the picture (at least 80 %) (people)",
+              "visible emotion (at least 50 %) (emotion)"
+            ],
+            "identity_unverified": [],
+            "max_ok": true,
+            "max_shot_s": 5.0,
+            "min_ok": true,
+            "min_shot_s": 0.708,
+            "motion_matches": 1,
+            "people_coverage": 1.0,
+            "people_ok": false,
+            "people_share": 0.0,
+            "people_share_bounds": [
+              0.0,
+              0.0
+            ],
+            "quota_deviations": [
+              "slowmo target missed"
+            ],
+            "rule_deviations": [
+              "director identity missed: people in the picture (at least 80 %) (people)",
+              "director identity missed: visible emotion (at least 50 %) (emotion)",
+              "quota: slowmo target missed"
+            ],
+            "shots": 7,
+            "slowmo_ok": false,
+            "slowmo_share": 0.261,
+            "special_count": 1,
+            "special_min_ok": true,
+            "special_ok": true,
+            "special_transitions": {
+              "dissolve": 1
+            }
+          },
+          "cut_rules": {
+            "archive": [
+              0.0,
+              0.25
+            ],
+            "avg": [
+              2.0,
+              3.0
+            ],
+            "bw": [
+              0.0,
+              0.1
+            ],
+            "emotion_min": 0.5,
+            "max": 5.0,
+            "min": 0.7,
+            "people_min": 0.8,
+            "slowmo": [
+              0.3,
+              0.5
+            ],
+            "snap_s": 0.1,
+            "sync": "downbeat"
+          },
+          "director": "the_blaze",
+          "dominant_colour": "Soft Amber",
+          "dramaturgy": {
+            "ending": "afterglow",
+            "opening": "single_person",
+            "payoff": "embrace"
+          },
+          "hashtags_removed": [],
+          "identity": "Human Emotion and Cinematic Intimacy",
+          "theme_rule": {
+            "exclusive": [
+              "sport",
+              "animal"
+            ],
+            "require": "title_or_query",
+            "topics": [
+              "mediterranean"
+            ]
+          },
+          "version": "2.0.0"
+        },
+        "director": "the_blaze",
+        "director_version": "2.0.0",
+        "excerpt": "second",
+        "excerpt_start": 79.98,
+        "experiment": "hook_strategy",
+        "experiment_overrides": [],
+        "first_shot_s": 1.96,
+        "format": "impossible_loop",
+        "format_applied": true,
+        "goodvibes_turn": false,
+        "hashtags": [
+          "#carlecool",
+          "#summervibes",
+          "#vinyl",
+          "#beatmaker",
+          "#instrumental"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_strategy": "unusual",
+        "learning": {
+          "applied": [],
+          "mode": "report_only"
+        },
+        "length_achieved": "narrative",
+        "length_bucket": "narrative",
+        "length_requested": "narrative",
+        "length_s": 15.62,
+        "length_window": [
+          13.0333,
+          18.0
+        ],
+        "library_clips": 0,
+        "library_clips_selected": 2,
+        "loop_sealed": true,
+        "music": {
+          "bpm": 123.0,
+          "drive": "sparse",
+          "excerpt": "second",
+          "sound": "dark",
+          "space": "tight",
+          "tempo": "mid"
+        },
+        "opening_clip": "pxb-338716",
+        "opening_motif": "amalfi",
+        "opening_source": "pixabay",
+        "opening_strategy": "unusual_perspective",
+        "payoff": {
+          "clip": 13,
+          "score": 0.1218,
+          "slot": 4
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "before_opening": 0.4948,
+          "coherence": 0.5102,
+          "critic_total": 0.5266,
+          "critic_weight": 0.3,
+          "director_total": 0.4812,
+          "distinct": 0.8571,
+          "fresh": 1.0,
+          "moment": 0.0,
+          "narrative_total": 0.5914,
+          "opening": 0.966,
+          "quality": 0.5257,
+          "seconds": 15.62,
+          "total": 0.589,
+          "variant": 0.0,
+          "variety": 0.2
+        },
+        "production": "regular",
+        "production_funnel": {
+          "accepted": 7,
+          "catalogued": 1391,
+          "downloaded": 15,
+          "library": {
+            "catalogued_director": 75,
+            "eligible": 0,
+            "reserve_locked": 2,
+            "selected": 2,
+            "with_file": 18
+          },
+          "library_rendered": 0,
+          "on_theme": 20,
+          "on_theme_left_out": {
+            "nara-404524398": "look-alike cut",
+            "pxb-204023": "look-alike cut",
+            "pxb-79635": "look-alike cut"
+          },
+          "reachable": 36,
+          "rendered": 5,
+          "screen_time": {
+            "pxb-172173": 3.92,
+            "pxb-216959": 2.08,
+            "pxb-338716": 2.63,
+            "pxb-3755": 2.0,
+            "pxb-386544": 5.0
+          },
+          "stock": {
+            "candidates": 18,
+            "on_theme": 18
+          }
+        },
+        "question": false,
+        "reach_fx": true,
+        "roles": [
+          "flag"
+        ],
+        "scenes": 7,
+        "slot": "2026-12-19-2",
+        "song_part": {
+          "first_second": 1.0,
+          "loop": 0.795,
+          "recognisable": 1.0,
+          "rhythm": 0.914,
+          "surprise": 0.506
+        },
+        "storyboard": 0,
+        "style": "the_blaze",
+        "style_basis": "rotation slot 2026-12-19-2",
+        "text_hook": false,
+        "theme": "mediterranean",
+        "theme_roof": "mediterranean",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "twist": {
+          "active": true,
+          "means": "stutter",
+          "rate": 0.2,
+          "realised": true,
+          "reason": "drawn (20 % plan)",
+          "type": "repetition_with_variation"
+        },
+        "v3_verdict": "limited",
+        "variant": null
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525041",
-    "sha256": "9ec965e01f038db48582211bb890c4070c68f59d7b7bc85d4e444eb1423d66f3",
-    "at": "2026-12-19T09:14:26.274424+00:00",
-    "issue_number": 446,
-    "target": "tiktok",
-    "provider": "zernio",
-    "provider_post_id": "6b264af591f203cf0f27b5c5",
-    "platform_status": {
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
