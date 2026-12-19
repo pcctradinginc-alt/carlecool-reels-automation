@@ -7135,6 +7135,38 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-19T08:04:10+00:00",
+      "kind": "revision",
+      "run_id": 50460495337,
+      "track_id": "2437525041",
+      "video_ids": [
+        "gWiacTMJwm",
+        "dKlR4aQV86",
+        "pxb-142029",
+        "pxb-4644"
+      ],
+      "sha256": "1fc1411ee4c30e91c82a94191aaa6472d1c022f81f8ae7415d6a1baa76d417c3",
+      "trigger": "issue_comment",
+      "style": "anthony_mandler",
+      "theme": "ballet_dance",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "the body as a prayer",
+      "excerpt": "hook",
+      "length_bucket": "narrative",
+      "director": "anthony_mandler",
+      "bildwelt": "anthem",
+      "dominant_colour": "Vintage Blue",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
