@@ -305,12 +305,10 @@ def requests_for_run(client, bucket):
 
 
 def main():
-    if (
-        not os.getenv("STOCK_S3_BUCKET")
-        or os.getenv("CARLECOOL_PRIVATE_SCENES") != "on"
-    ):
+    if not scene_store.configured():
         print(
-            "::error::Configure STOCK_S3_BUCKET and CARLECOOL_PRIVATE_SCENES=on (private bucket only)"
+            "::error::Configure private storage (FOOTAGE_REPO + FOOTAGE_TOKEN with "
+            "CARLECOOL_SCENE_STORE=github, or STOCK_S3_BUCKET) and CARLECOOL_PRIVATE_SCENES=on"
         )
         return 1
     client, bucket = scene_store.store()

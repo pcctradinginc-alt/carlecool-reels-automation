@@ -13,14 +13,33 @@ ID = re.compile(r"scene-[0-9a-f]{32}")
 MAX_BYTES = 480_000_000
 
 
+def backend():
+    """"github" (private repo releases, free) when CARLECOOL_SCENE_STORE=github, else "s3"."""
+    return "github" if os.getenv("CARLECOOL_SCENE_STORE", "").strip().lower() == "github" else "s3"
+
+
+def configured():
+    """Private storage set up AND switched on by the owner (CARLECOOL_PRIVATE_SCENES=on)."""
+    if os.getenv("CARLECOOL_PRIVATE_SCENES") != "on":
+        return False
+    if backend() == "github":
+        return bool(os.getenv("FOOTAGE_REPO") and os.getenv("FOOTAGE_TOKEN"))
+    return bool(os.getenv("STOCK_S3_BUCKET"))
+
+
 def store():
+    if not configured():
+        raise RuntimeError(
+            "Set FOOTAGE_REPO + FOOTAGE_TOKEN (CARLECOOL_SCENE_STORE=github) or STOCK_S3_BUCKET, "
+            "and confirm private storage with CARLECOOL_PRIVATE_SCENES=on"
+        )
+    if backend() == "github":
+        from .scene_store_github import from_env
+
+        return from_env()
     import boto3
 
-    bucket = os.environ.get("STOCK_S3_BUCKET")
-    if not bucket or os.getenv("CARLECOOL_PRIVATE_SCENES") != "on":
-        raise RuntimeError(
-            "Set STOCK_S3_BUCKET and confirm private storage with CARLECOOL_PRIVATE_SCENES=on"
-        )
+    bucket = os.environ["STOCK_S3_BUCKET"]
     from botocore.config import Config
 
     return boto3.client(

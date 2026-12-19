@@ -8,6 +8,28 @@ not monitor chats. Never assume that someone else's compilation is cleared.
 
 ## One-time setup
 
+### Free: private GitHub repository (recommended)
+
+Clips are stored as release assets of the PRIVATE repository
+`pcctradinginc-alt/carlecool-footage` (no extra provider, no storage fee for release
+assets; up to 1,000 files per release, each below 2 GiB; clips are spread over 16
+releases). The code refuses to read or write if that repository is not private.
+
+1. Actions variables (already set): `CARLECOOL_SCENE_STORE=github`,
+   `FOOTAGE_REPO=pcctradinginc-alt/carlecool-footage`.
+2. Create a fine-grained personal access token: repository access *only*
+   carlecool-footage, permission *Contents: Read and write*, nothing else.
+   Save it as the Actions secret `FOOTAGE_TOKEN` of carlecool-reels-automation.
+3. After checking that carlecool-footage is private, set `CARLECOOL_PRIVATE_SCENES=on`.
+
+The token is passed only to the render step of the daily workflow and to the import
+step; it never follows the signed download redirect, and no URL is logged.
+A private inbox file can be added with
+`gh release upload scenes-v1-inbox run-001.json -R pcctradinginc-alt/carlecool-footage`
+(create the release once with `gh release create scenes-v1-inbox -R … --prerelease`).
+
+### Alternative: S3 / R2 bucket
+
 Use an access-controlled **private** S3 or R2 bucket without public read access.
 Use the existing Actions variables STOCK_S3_BUCKET, S3_ENDPOINT_URL (for R2),
 S3_REGION and secrets AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY. Grant ListBucket
