@@ -112347,7 +112347,7 @@
   },
   "pxb-384656": {
    "added": "2026-12-19T16:24:21+00:00",
-   "checked_at": "2026-12-19T19:35:20+00:00",
+   "checked_at": "2026-12-19T23:34:15+00:00",
    "creator_name": "cami_snapshot",
    "creator_url": "https://pixabay.com/videos/id-384656/",
    "director": "woodkid",
@@ -112400,19 +112400,20 @@
    },
    "height": 1280,
    "id": "pxb-384656",
-   "last_used": "2026-12-19T19:35:20+00:00",
+   "last_used": "2026-12-19T23:34:15+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-384656/",
-   "query": "dancer black white",
+   "query": "dancers black white",
    "runs": [
     "50508910749",
-    "50527900788"
+    "50527900788",
+    "50548557668"
    ],
    "seconds": 5.53,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2026/10/23/384656_medium.mp4",
-   "theme": "ballet_dance",
+   "theme": "step_knot",
    "title": "dance, studio, photographer, breakdance, choreography, freestyle, performance, black-and-white, movement, art, expression, capturing, dancer, passion, talent, energetic, posing, dynamic, people, urban",
    "width": 720,
    "window": [
@@ -113200,7 +113201,7 @@
   },
   "pxb-33210": {
    "added": "2026-12-19T19:34:44+00:00",
-   "checked_at": "2026-12-19T19:34:44+00:00",
+   "checked_at": "2026-12-19T23:33:53+00:00",
    "creator_name": "michaelmep",
    "creator_url": "https://pixabay.com/videos/id-33210/",
    "director": "woodkid",
@@ -113253,18 +113254,19 @@
    },
    "height": 1440,
    "id": "pxb-33210",
-   "last_used": "2026-12-19T19:34:44+00:00",
+   "last_used": "2026-12-19T23:33:53+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-33210/",
    "query": "step dance",
    "runs": [
-    "50527900788"
+    "50527900788",
+    "50548557668"
    ],
    "seconds": 8.0,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2020/03/04/33210-396487849_medium.mp4",
-   "theme": "ballet_dance",
+   "theme": "step_knot",
    "title": "irish dance, step dance, folk dance, dance, footwork, dancer, shoe, leg, stage, performance, tradition, ireland, irish culture, rhythm, movement, purple light, theatrical lighting, black background, l",
    "width": 2560,
    "window": [
@@ -113274,7 +113276,7 @@
   },
   "pxb-43723": {
    "added": "2026-12-19T19:35:23+00:00",
-   "checked_at": "2026-12-19T19:35:23+00:00",
+   "checked_at": "2026-12-19T23:34:17+00:00",
    "creator_name": "8682001",
    "creator_url": "https://pixabay.com/videos/id-43723/",
    "director": "woodkid",
@@ -113327,18 +113329,19 @@
    },
    "height": 720,
    "id": "pxb-43723",
-   "last_used": "2026-12-19T19:35:23+00:00",
+   "last_used": "2026-12-19T23:34:17+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-43723/",
    "query": "modern dance",
    "runs": [
-    "50527900788"
+    "50527900788",
+    "50548557668"
    ],
    "seconds": 8.0,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2020/07/03/43723-436797188_medium.mp4",
-   "theme": "ballet_dance",
+   "theme": "step_knot",
    "title": "woman, dancer, dance, brunette, long-hair, hair, hair-whip, movement, fashion, black-shirt, red-lipstick, makeup, jeans, studio, portrait, performance, expressive, turning, arm-movement, casual-style,",
    "width": 1280,
    "window": [
@@ -113421,21 +113424,22 @@
    ],
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-19T22:19:25+00:00",
+     "at": "2026-12-19T23:33:17+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.955,
       "composition": 0.0,
       "emotion": 1.0,
-      "light_color": 0.86,
+      "light_color": 0.764,
       "motion": 0.061,
       "narrative": 1.0,
       "originality": 0.5,
       "technical": 0.525
      },
-     "score": 0.5499,
+     "score": 0.5326,
      "themes": {
-      "ballet_dance": true
+      "ballet_dance": true,
+      "step_knot": true
      },
      "version": "2.0.0"
     }
@@ -114184,6 +114188,80 @@
    "window": [
     0.02,
     8.0
+   ]
+  },
+  "pxb-35234": {
+   "added": "2026-12-19T23:34:19+00:00",
+   "checked_at": "2026-12-19T23:34:19+00:00",
+   "creator_name": "jimkuehnel",
+   "creator_url": "https://pixabay.com/videos/id-35234/",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 0.999,
+    "camera_direction": 101.2,
+    "camera_motion": 3.183,
+    "contrast": 0.651,
+    "edge_in": {
+     "embedding": "USpqLl4tx6jzq8epc5XFKLGMUaXbox6kT6jnFg6v96X6qooWBChWqOskSSYRpI+mKyYlI2CnaSjIp3QkPq95Kp+ivyp8JfEm5ak2KI2gYhmSJEmnlCSmJM4ZLB/Xo+AicCkQIuEnUCp1olEo4a/WndGoqaC6JyMgFaZgoAsqf6nCqHupJJgcsJAP+5pAqtMoWCq0qMkUTaVYHPYlD5o3qJChSKdNpI2SEyBKInGa1yp9K1IdhCDfqmmL0KVMHtcoRKWaKAOp+SpHIXYn2qCAJXyqHqLgMGgrIal1pDuhp6nSqAmcMKJZngCmOCRQI1imNakAJb8nlqImqYQmzCJ+qDaqcidOobynQqnXoTmtSRjAIv6qmquEJV2jo6DZp3uddSufLrqe241UJdioFaICEVg0/yaFIjAk8CA0IwCmRiImmcIqiyE9mSgeXLAvLMyrRqhVoWcueyYYpSwsE6VLL/cZKiscLsQoMysDqSYoNx/so6OoayUnrC6fKyIYJC+ibJ4BGGgTnxnTqMuo0ZyJnpWuC6ImpqakGCIjI1GfX5muIA+YQ4NXrOKjCCEaLOgl5iZ0JoGowirHJD4Vt6bnn+0hDRkCJjukq6MCqsAqyKaWqo4n0SVvpBSgfxrGlzinZCwVKwQoex0rKNaq5KRfqSoooSlopwEm86k/quqg9ibqHrojm637pTUorR39J/qn5ZztJzEiviGRLD6o7KiaJM+kUh2kns4heCjspQYjIJz8KeUnJpmVLIKrNSE1Jc6idyfFoYqjXCC4KW8MkKgQJqcekadxKF0jhzEiqp6n/B8QI9agPqhXtBef+KgTrCekfqCFn1sl9q2EpIyi5CUspDykayXVJPQpZTH8npKuiCj1qAyZ4STqqfumSSXtKLSf9yBZHhSpD6FLouWsQyJmJ8Mq1ql+KVEgeS+dJYSNGyionPWgRK1BLrGMxKjupriiZqUype0pjCb1qR2gMKh8H6Ck+i0rK94mIZ2WqHumDy8QnLcrWibAJ5cj7CM/rlSoLattL84a8KXWoFQsAyfXpxijsydGsOop+hytqXkhHinFozQozx4DKvIopCkeLe6AH5n6nmUbQyqDIRgqa6SNJOSVDiJ1KYijSqduKzUV6p27HvUgTClVLEmmMSeGqt8d/KYimJcofp/QpZgquStDJJIhACU8JLWgep2PqJyhNx9Yo1upuilaHxyorCnwmbksUx4OKL8oSSj7ocqorqtcIaokDadDpnYm2yWLqj8pCy4bqQMmhCHkqe4hpo1WKV6mzqDcpYUnCioBIvAqoajfIEigTyKUMLshTiD1oryf5i4PpQIk1q27pfAtSCZEKAWu0antoDSbJysTIUih0qCNoQ==",
+     "lab": [
+      49.89,
+      13.74,
+      8.67
+     ],
+     "luma": 0.4729316532611847
+    },
+    "edge_out": {
+     "embedding": "LSxdLzQto6hFq2ms8B5hKOcZYqjYot+hQ6chJRawjKX2rbOh2SbDq+IkPilRoI6nSqZKotmnQidEqSsc46yhK6ep7ClLJZwlAaugJQIhnKcVJqSpvCCznSQl0R3coSIk8isjEHUrtikyqbQp2K00IzOjMSAKKM4ohapjHwImvqCnqcifG5B4rOaRxiOVqcYmXid2qFElBwyZISQU3Z8Hp2Kk46bupRUcfSFWJJ+gYCoJK+wlaJnuqVYVR5qMJ3Qii6W8H5SoNixRI+comJqDJBen9JdCL7Avs6QKoZkdL6hspKyhIaKforqlViS0GZioy6mKJLEngaI+qsMobqMGqROtNiQeI2ipwalvmUCteh1iIkWpAaehKlGd6KEBo5GZqyeULqEbuacmJryofaQspJQzKidfpSkk7hU9orekciCZIegqsSVKIZ0lpLBiKwCcCKm4ql4tRSfyHLkoA6XLMBMocimcMGkppy1NqEYff4QyIdenFaCerHkaO5yTJY4iKqXbldYg5CAipQyqY6SfoImwoakhpZenJZwYITQg45T9F80eB6EHq7+mKh9PKrYhbyipJJiruy3JJPmlXqfSApAlZJ/NIvSkz6BSpuQr8qH+qHwo0SLEnzQKK6NxH0ilXS7VLEYsUSkOK36rG6V3qTQttyqKpl0hUKuTqRUiiCLVJ6Wap6vppmsomB1BH3epfJo+KpUkWKbbKBCm9ajyKAmlyCcXF+ifVimrneYk46N+JRQH/Z/gKi+rviS4HaobEigyozCkryULJkGnCJyflN6dAavRKEkkyS8Rre+l65tZJGekV6yUsyck06i2qIaqIh5HpSigq61KoRGgVBg6j3iidihWI00t/DFioO6vgysjqW4oUChHqSqpXSMcKIqfQSidI92pIiWEpL+n6SGcKs0rBql2KEUl0y4iKTKmbyLtIV8ZKq0KLUwcTqbWqBeid6TnHKklMCizqKaiEaHCILKbYi0ZKREpiSN+ps+nei/KJs0p6icMG4wnPipxrSip16hrL/Eez6PoqH0saCfco3yjMiitrwcqaY0oppimUSNtpn4maRwzKnQknyxTLEuimB3npUEbbieWIcEqz6cGmjgm1CgXHJCqS6ePKfwhAqfSHAoVWSlZLcCmrCnOqJAoDx6ZH7QpsqZjpdMs/yigHDslCiWRJXKk5SHNo+6QMJlCoQCnSi5MoBKmJifepTQsvyHLKTQoLySUonWgeabiKb0ptqurpp+jq5iprNslYC/pqVEiiiRcqPEiHBUELFqiEKWtp44heCqQJKEmL6p5oeOlpKFjLbEoiqWWGvOj/C4THx6hTqwqqbcscyYKJr+ryKjTm4ob/ysxIkELQSKVog==",
+     "lab": [
+      48.23,
+      12.14,
+      9.73
+     ],
+     "luma": 0.4540852904319763
+    },
+    "embedding": "hSv9LugtL6orqyqr4x9LKHoY3aRjloqkUqkJJASv3qSbrFaNXCYgqxck4yZnotukTxjPGMOnbyinpOYf7a2rKx2oHCumJncmCaoXKNMcvaXbI8KorwnkH3McvRc2oxojgSpSIaoq5iviqLgp5K0nIv2m0RrUJuImJqqUlHIp1qhNqZikEBj0rU4SbBk/qncnWClpqDkjz5mIGdckOqCiqBOlG6b1psWc4SOSIpqd/CqKLHIeapceq+ma26JuJB8n56YCJYapXCyfH+Ao0pyNJY+qQZ9VMJ0uVKfRozQQGKgHqLihIpGwoean8iSuHQWoq6sCIwUlZqDhqMQlpKPIqMCqwiXFGmqoJalpo5WtpB5EJJCpwam0KBSkxJ+GpGCgSCofL2EcqqGaIYGpqp4QoEk0YCeUnCQkjR0sIRKk8iL5HPoqciPQlnQhOrFGK7imYqjkp0Mu2iQ+m90qN6XWLqchVSoSMOQo3CoAqdEkXxl7m++oOp6JrO2cZSLaJ0gegZ3clHsjAiGGqKip76LYm6avNqfhnsyiNB0ZJU8euJ83lUKY1hViqgKlYxqhKkUnoySTJ+KoMS32JQGc7qbanLwlIhVaJAOdiKBfp1YrKaS2qRIpYSTcoxgdZQY1mB2oxiy0Kp4qzCY5KsmqZaeXqQYr9ymCpYQhdKo+qhqcSSWJJGIedqxwpR8ow6C7JJymtaFBKowiDJ51KwKmb6rEJi+juiYsmFEb9CgipUcl5qWJKIYiDJwmLAyrsB+3JQOZ3ycqoX2mCCSVKXqkB6LGJEEjoqrVKYEm0zCBqxSnNxmiJzOfNKxJtL6TtabHqzOn5Q2IpLwivqzVoYCeRh+fn7WltickIRIs+TGGoO+uaynBqmwjqSanqj+oTyPdKYGh/iJMJOWoMhjCoROsSSIQKToszamcKuMhVC1oKTGiiCSeFMuh2qwDLiqY9aT7qD2j0KNAoooo2iVZqHufXqamHdKYcy37KZInjB44qKCnaC6UIqIqSibFJJklnCjhrWGpsKsgMNKZOKG2pyIsYCZIqFCjYScTsIkqS5VxqMCdSigAp4Yo+x19KyQokSuwLL6h/5lNpNYe+igvJZIrKKajHQkjQiPfJYCprabLKiseCaKuIoUckyhsLHCmkCnxqh0dFqP/CR4p0qFgpp0svCobI38g2yWmJDukxp5HpVmacSQgn7GooSy2oCKoySg9msIrJSK9KRIpDyZfom6ltajpJ6AocanMpTIkQCHmqoEoBS59qAomYR6Opg4ko5MnLDmmv6EXqfwkmiuNJDEqyanln3mhJSIaLrEm8xtjnlKirS89mK8cgq3jp1ctjCZpKDet5qiIFjIcfyt1Jb4WYBsIoQ==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     49.56,
+     12.99,
+     9.25
+    ],
+    "luma": 0.4684,
+    "moment": 0.0244,
+    "motion": 38.2344,
+    "noise": 12.938,
+    "quality": 0.4104,
+    "ref_score": null,
+    "samples": 6,
+    "sharpness": 3502.0927,
+    "shot_size": "medium",
+    "subject_motion": 1.73,
+    "subject_x": 0.488,
+    "subject_y": 0.521,
+    "version": 2,
+    "warmth": 6.65,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-35234",
+   "last_used": "2026-12-19T23:34:19+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-35234/",
+   "query": "acrobatic dance",
+   "runs": [
+    "50548557668"
+   ],
+   "seconds": 6.34,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2020/04/07/35234-407130641_medium.mp4",
+   "theme": "step_knot",
+   "title": "acrobat, street-performance, performer, woman, flexibility, balance, leg-extension, high-kick, gymnastics, dance, circus, audience, spectator, outdoor, festival, live-show, entertainment, red-costume,",
+   "width": 1280,
+   "window": [
+    0.0,
+    6.34
    ]
   }
  }
