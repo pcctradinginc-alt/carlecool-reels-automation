@@ -60,7 +60,7 @@ def test_ocr():
     cv2.putText(
         img, "SUBTITLE", (40, 720), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 4
     )
-    assert list(vision.text_zones(img))
+    assert list(vision.text_boxes(img))
 
 
 class FakeStore:
@@ -428,6 +428,30 @@ def test_persistent_logo_is_found_and_transient_text_is_not():
     zones = vision.persistent_boxes(samples)
     assert len(zones) == 1 and zones[0][0] < 0.86 and zones[0][2] > 0.97
     assert vision.persistent_boxes([[logo]] * 2 + [[]] * 14) == []
+
+
+def test_only_text_that_stays_in_place_counts_as_overlay():
+    sub = (0.2, 0.8, 0.8, 0.88)
+    jitter = (0.21, 0.79, 0.8, 0.885)
+    assert vision.still_text([[sub], [jitter], [sub]])              # subtitle held
+    assert not vision.still_text([[sub], [], [sub]])                # misread, twice
+    number = [[(0.1 + k * 0.08, 0.3, 0.16 + k * 0.08, 0.36)] for k in range(4)]
+    assert not vision.still_text(number)                            # moving jersey
+    assert not vision.still_text([[sub], [sub]])                    # too few samples
+    assert vision.still_text([[], [sub], [sub]], run=2)             # end of a scene
+
+
+@media
+def test_moving_text_keeps_the_scene(tmp_path):
+    path = tmp_path / "jersey.mp4"
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 24, (540, 960))
+    for i in range(48):
+        frame = np.zeros((960, 540, 3), np.uint8)
+        cv2.putText(frame, "No 24", (20 + i * 9, 300 + (i % 2) * 260), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 4)
+        writer.write(frame)
+    writer.release()
+    out = tmp_path / "out.mp4"
+    assert vision.portrait(path, 0, 2, out) is None and out.exists()
 
 
 def test_crop_is_placed_beside_a_corner_logo():
