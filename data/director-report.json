@@ -371,8 +371,8 @@
    }
   },
   "visual_sampling": {
-   "deliveries": 3,
-   "regular": 3,
+   "deliveries": 4,
+   "regular": 4,
    "manual_tests": 0,
    "revisions": 0,
    "one_off_tests": 0,
@@ -381,18 +381,24 @@
    "published_by_class": {
     "unknown": 2
    },
-   "discarded": 0,
-   "rejected": 0,
-   "approval_rate": 1.0,
-   "rejection_reasons": {},
+   "discarded": 1,
+   "rejected": 1,
+   "approval_rate": 0.667,
+   "rejection_reasons": {
+    "picture_and_sound": 1,
+    "coherence": 1,
+    "opening": 1,
+    "emotion": 1
+   },
    "themes": {
     "cosmic_lab": 1,
     "music_machines": 1,
-    "infinite_motion": 1
+    "infinite_motion": 1,
+    "mechanical_orchestra": 1
    },
-   "songs_used": 3,
+   "songs_used": 4,
    "versions": {
-    "3.0.0": 3
+    "3.0.0": 4
    },
    "platforms": {
     "tiktok": {
@@ -452,18 +458,18 @@
    },
    "platforms": {
     "tiktok": {
-     "posts": 2,
-     "median_views": 245.5,
-     "median_completion": 0.0037,
-     "median_avg_watch_ms": 1585.0,
+     "posts": 3,
+     "median_views": 252.0,
+     "median_completion": 0.0075,
+     "median_avg_watch_ms": 1780.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 2,
-     "median_views": 10.0,
+     "posts": 3,
+     "median_views": 14.0,
      "median_completion": null,
-     "median_avg_watch_ms": 5767.5,
+     "median_avg_watch_ms": 5375.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -471,8 +477,8 @@
   }
  },
  "production_success": {
-  "slots": 88,
-  "delivered": 85,
+  "slots": 89,
+  "delivered": 86,
   "success_rate": 0.966,
   "directors": {
    "unknown": {
@@ -512,8 +518,8 @@
     "success_rate": 1.0
    },
    "visual_sampling": {
-    "slots": 3,
-    "delivered": 3,
+    "slots": 4,
+    "delivered": 4,
     "failed_or_open": 0,
     "success_rate": 1.0
    }
@@ -620,6 +626,11 @@
     "success_rate": 1.0
    },
    "visual_sampling/infinite_motion": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "visual_sampling/mechanical_orchestra": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
