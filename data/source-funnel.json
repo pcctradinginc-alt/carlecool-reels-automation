@@ -6930,6 +6930,41 @@
     "pxb-384665",
     "scene-f93a8dcd71eeb1f2d4bb6149a2e268cb"
    ]
+  },
+  {
+   "at": "2026-12-20T00:59:44+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 2
+    },
+    "europeana": {
+     "content_excluded": 1,
+     "download_errors": 1,
+     "raw_hits": 4,
+     "searches": 2
+    },
+    "peertube": {
+     "content_excluded": 2,
+     "download_errors": 1,
+     "raw_hits": 45,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 6,
+     "raw_hits": 350,
+     "refetched": 10,
+     "searches": 8
+    },
+    "wikimedia": {
+     "content_excluded": 1,
+     "raw_hits": 3,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "50561750402",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
