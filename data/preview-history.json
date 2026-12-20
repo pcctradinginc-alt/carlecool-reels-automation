@@ -7709,6 +7709,36 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-20T07:25:59+00:00",
+      "kind": "revision",
+      "run_id": 50595856812,
+      "track_id": "2437525050",
+      "video_ids": [
+        "pxb-389767",
+        "pxb-142039",
+        "pxb-229"
+      ],
+      "sha256": "4f88559099ff09c0511bf728432e7dec4c5110223b5036e86e2311d8a1c0f89a",
+      "trigger": "issue_comment",
+      "style": "woodkid",
+      "theme": "step_knot",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "short",
+      "director": "woodkid",
+      "bildwelt": "noir_water",
+      "dominant_colour": "Graphite",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 92.3
+      }
     }
   ]
 }
