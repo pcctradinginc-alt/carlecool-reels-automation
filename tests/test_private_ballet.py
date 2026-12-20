@@ -38,3 +38,13 @@ def test_montage_keeps_quick_inserts():
         assert windows[0][0] == 0
         assert abs(sum(windows[-1]) - duration) < .002
         assert all(3 <= length <= 12 for _, length in windows)
+
+
+def test_curated_windows():
+    cuts = [[0, 3.44], [3.48, 3.48], [13.46, 3.32]]
+    assert list(camera.montage_windows(16.81, cuts)) == list(map(tuple, cuts))
+    try:
+        list(camera.montage_windows(16.81, [[15, 4]]))
+    except ValueError:
+        return
+    raise AssertionError("Out-of-range cut accepted")

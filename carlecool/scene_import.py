@@ -223,7 +223,7 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     if logos:
         stats["logo_zones"] = len(logos)
     from .camera_batch import CameraJob, montage_windows
-    windows = (montage_windows(info["duration"]) if isinstance(job, CameraJob)
+    windows = (montage_windows(info["duration"], job.get("windows")) if isinstance(job, CameraJob)
                else scene_vision.windows(src, info["duration"]))
     for window in windows:
         stats["windows"] += 1

@@ -50,6 +50,8 @@ def import_camera(item, client, bucket):
     validate_rights(item)
     if item["theme"] != "ballet_dance" or item["rights"] != "own-recording":
         raise ValueError("Unexpected camera collection")
+    if item.get("verify_only") is True:
+        return verify(item, client, bucket, {})
     key = scene_store.PREFIX + "inbox/" + item["sha256"] + ".mov"
     with tempfile.TemporaryDirectory() as td:
         path = Path(td) / "camera.mov"
@@ -66,20 +68,25 @@ def import_camera(item, client, bucket):
         del existing
         job = {k: v for k, v in item.items() if k != "parts"}
         stats = run(CameraJob(job), client, bucket, local_file=path)
-        index = scene_store.catalog(client, bucket)
-        ids = {cid for cid, e in index.items() if e.get("shared_ballet")
-               and e.get("source_hash") == item["sha256"]}
-        if not ids:
-            raise RuntimeError("No matching cuts")
-        scene_store.runtime.cache_clear()
-        for director, theme in ROUTES:
-            data = {}
-            scene_store.hydrate(data, director, theme, set(index) - ids,
-                                set(), set(), 12)
-            if not ids.intersection(data.get("clips", {})):
-                raise RuntimeError("Private scene unavailable")
-        stats["verified_directors"] = len(ROUTES)
-        return stats
+        return verify(item, client, bucket, stats)
+
+
+def verify(item, client, bucket, stats):
+    index = scene_store.catalog(client, bucket)
+    ids = {cid for cid, e in index.items() if e.get("shared_ballet")
+           and e.get("source_hash") == item["sha256"]}
+    if not ids:
+        raise RuntimeError("No matching cuts")
+    scene_store.runtime.cache_clear()
+    for director, theme in ROUTES:
+        data = {}
+        scene_store.hydrate(data, director, theme, set(index) - ids,
+                            set(), set(), 12)
+        if not ids.intersection(data.get("clips", {})):
+            raise RuntimeError("Private scene unavailable")
+    stats["accepted"] = len(ids)
+    stats["verified_directors"] = len(ROUTES)
+    return stats
 
 
 ROUTES = {(name, "ballet_dance") for name in (
@@ -87,8 +94,16 @@ ROUTES = {(name, "ballet_dance") for name in (
 )} | {("visual_sampling", "archive_remix")}
 
 
-def montage_windows(duration):
+def montage_windows(duration, windows=None):
     """Preserve intentional edits in pre-cut owner montages, including quick inserts."""
+    if windows:
+        if len(windows) > 40:
+            raise ValueError("Too many edit points")
+        for start, length in windows:
+            if not (0 <= start and 3 <= length <= 12 and start + length <= duration):
+                raise ValueError("Invalid edit points")
+            yield start, length
+        return
     count = max(1, round(duration / 6))
     for i in range(count):
         yield round(i * duration / count, 3), round(duration / count, 3)
