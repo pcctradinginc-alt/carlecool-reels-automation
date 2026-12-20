@@ -7678,6 +7678,37 @@
         "space": "tight",
         "bpm": 92.3
       }
+    },
+    {
+      "at": "2026-12-20T06:31:37+00:00",
+      "kind": "daily",
+      "run_id": 50585322604,
+      "track_id": "2437525041",
+      "video_ids": [
+        "pxb-78700",
+        "wm-700867b46b0a",
+        "wm-85f72ed0d081"
+      ],
+      "sha256": "89e2d8fb75b21ad809e1a71796c33fa78227475fb6f4f7f5d0c93f2e2fbb2296",
+      "trigger": "workflow_dispatch",
+      "style": "woodkid",
+      "theme": "motorsport",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "hook",
+      "length_bucket": "short",
+      "director": "woodkid",
+      "bildwelt": "royal_color",
+      "dominant_colour": "Antique Gold",
+      "director_version": "2.0.0",
+      "slot": "2026-12-20",
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
