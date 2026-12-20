@@ -11587,6 +11587,29 @@
       }
      },
      "valid": true
+    },
+    "d7": {
+     "fetched": "2026-12-20T23:31:36+00:00",
+     "age_hours": 170.4,
+     "platforms": {
+      "tiktok": {
+       "views": 212.0,
+       "impressions": 0.0,
+       "reach": 194.0,
+       "likes": 1.0,
+       "comments": 0.0,
+       "shares": 0.0,
+       "saves": 0.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 1520.0,
+       "completionRate": 0.0043,
+       "replays": 0.0,
+       "videoDurationSeconds": 20.792,
+       "engagementRate": 0.52,
+       "url": "https://www.tiktok.com/@carl_e_cool/video/7718898766710934823?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+      }
+     },
+     "valid": true
     }
    }
   },
@@ -18726,6 +18749,45 @@
       }
      },
      "valid": true
+    },
+    "d2": {
+     "fetched": "2026-12-20T23:31:36+00:00",
+     "age_hours": 50.7,
+     "platforms": {
+      "instagram": {
+       "views": 96.0,
+       "impressions": 96.0,
+       "reach": 83.0,
+       "likes": 3.0,
+       "comments": 0.0,
+       "shares": 0.0,
+       "saves": 0.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 4831.0,
+       "completionRate": 0.0,
+       "replays": 0.0,
+       "videoDurationSeconds": 15.0,
+       "engagementRate": 3.13,
+       "url": "https://www.instagram.com/reel/DhGpyI8zEFP/"
+      },
+      "tiktok": {
+       "views": 252.0,
+       "impressions": 0.0,
+       "reach": 241.0,
+       "likes": 2.0,
+       "comments": 0.0,
+       "shares": 2.0,
+       "saves": 0.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 1870.0,
+       "completionRate": 0.0111,
+       "replays": 0.0,
+       "videoDurationSeconds": 15.936,
+       "engagementRate": 1.66,
+       "url": "https://www.tiktok.com/@carl_e_cool/video/7720749485579586849?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+      }
+     },
+     "valid": true
     }
    }
   },
@@ -20807,7 +20869,47 @@
     "v3_verdict": "limited",
     "variant": null
    },
-   "checkpoints": {}
+   "checkpoints": {
+    "d1": {
+     "fetched": "2026-12-20T23:31:37+00:00",
+     "age_hours": 26.7,
+     "platforms": {
+      "instagram": {
+       "views": 58.0,
+       "impressions": 58.0,
+       "reach": 54.0,
+       "likes": 0.0,
+       "comments": 0.0,
+       "shares": 0.0,
+       "saves": 0.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 1864.0,
+       "completionRate": 0.0,
+       "replays": 0.0,
+       "videoDurationSeconds": 19.0,
+       "engagementRate": 0.0,
+       "url": "https://www.instagram.com/reel/DhJOIcVzQFO/"
+      },
+      "tiktok": {
+       "views": 2.0,
+       "impressions": 0.0,
+       "reach": 0.0,
+       "likes": 0.0,
+       "comments": 0.0,
+       "shares": 1.0,
+       "saves": 0.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 3520.0,
+       "completionRate": 0.0,
+       "replays": 0.0,
+       "videoDurationSeconds": 19.042,
+       "engagementRate": 50.0,
+       "url": "https://www.tiktok.com/@carl_e_cool/video/7721119601538420001?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+      }
+     },
+     "valid": true
+    }
+   }
   },
   "6b26f5f478cee8f472edb508": {
    "track_id": "2437525056",
@@ -21062,7 +21164,31 @@
     "v3_verdict": "limited",
     "variant": null
    },
-   "checkpoints": {}
+   "checkpoints": {
+    "d1": {
+     "fetched": "2026-12-20T23:31:37+00:00",
+     "age_hours": 26.1,
+     "platforms": {
+      "tiktok": {
+       "views": 2.0,
+       "impressions": 0.0,
+       "reach": 2.0,
+       "likes": 0.0,
+       "comments": 0.0,
+       "shares": 0.0,
+       "saves": 0.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 2490.0,
+       "completionRate": 0.0,
+       "replays": 0.0,
+       "videoDurationSeconds": 10.475,
+       "engagementRate": 0.0,
+       "url": "https://www.tiktok.com/@carl_e_cool/video/7721129115226574113?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+      }
+     },
+     "valid": true
+    }
+   }
   },
   "6b27820abd483ea36163b87a": {
    "track_id": "2437525041",
@@ -22500,7 +22626,7 @@
    "checkpoints": {}
   }
  },
- "updated": "2026-12-20T20:02:51+00:00",
+ "updated": "2026-12-20T23:31:37+00:00",
  "migrations": [
   {
    "at": "2026-11-27T23:04:28+00:00",
@@ -23929,6 +24055,50 @@
   },
   {
    "at": "2026-12-20T20:02:51+00:00",
+   "checkpoint_fix": [
+    "6aff5a099bf46160e3a48a54: d7 invalid (age 555.7 h)",
+    "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
+    "6b0183de64bcc19e79622762: d2 invalid (age 62.2 h)",
+    "6b0497b5fb25be015e55e8a3: d1 invalid (age 51.7 h)",
+    "6b05def5dc51748fc788e9d0: d7 invalid (age 213.9 h)",
+    "6b05e3e85ce5573158c81c34: d7 invalid (age 213.6 h)",
+    "6b070dbba050ad974cf36aba: d7 invalid (age 192.4 h)",
+    "6b0ab395c21cd7a8a4e1a28b: d2 invalid (age 66.4 h)",
+    "6b0ad24493f9d536ae63e81c: d2 invalid (age 64.2 h)",
+    "6b0afd403c0400ed206c18db: d2 invalid (age 61.1 h)",
+    "6b0afe80c4fad7ded057231a: d2 invalid (age 61.0 h)",
+    "6b0c3704e84b4bf12fc448de: d1 invalid (age 38.8 h)",
+    "6b0c3704e84b4bf12fc448de: d2 invalid (age 98.5 h)",
+    "6b0c45ef13f80100cf24049f: d1 invalid (age 37.8 h)",
+    "6b0c45ef13f80100cf24049f: d2 invalid (age 97.4 h)",
+    "6b0d676062998356538c73d1: d2 invalid (age 76.8 h)",
+    "6b0dcf05c56e6b17e57004be: d2 invalid (age 69.4 h)",
+    "6b0dd3fa5778d6aa0485fbdb: d2 invalid (age 69.1 h)",
+    "6b0de7caaa47cbe145359345: d2 invalid (age 67.7 h)",
+    "6b0e93c489fe5517d1c56ff0: d1 invalid (age 55.5 h)",
+    "6b152909b0d4551435f8a3ca: d1 invalid (age 36.5 h)",
+    "6b15298cb0d4551435f8a63a: d1 invalid (age 36.5 h)",
+    "6b16a6f5dd6ee2dbc7144a80: d2 invalid (age 62.5 h)",
+    "6b178c6291ef156bc3e14090: d2 invalid (age 62.8 h)",
+    "6b17a3dc60e42ca6529ef4e9: d2 invalid (age 61.2 h)",
+    "6b17a46518a7c7c95e14bc21: d2 invalid (age 61.1 h)",
+    "6b186dc7ef8e62ee300a0c10: d2 invalid (age 61.4 h)",
+    "6b186e38dac4c299e142431d: d2 invalid (age 61.3 h)",
+    "6b1874a3de2756f638cebead: d2 invalid (age 60.9 h)",
+    "6b18de730d1d1aade95dc882: d1 invalid (age 38.8 h)",
+    "6b18df2fdd933b10347d853b: d1 invalid (age 38.7 h)",
+    "6b18dfafe1843565e28ea4e5: d1 invalid (age 38.7 h)",
+    "6b1a4b0d198e4e959c4f161b: d2 invalid (age 65.3 h)",
+    "6b1a544b4d9d51b4d4c80b15: d2 invalid (age 64.6 h)",
+    "6b1abfe68d69df236a58876c: d1 invalid (age 38.8 h)",
+    "6b1d0fa414dabe6dbc130322: d2 invalid (age 67.9 h)",
+    "6b1d102239efd753bf6773c3: d2 invalid (age 67.8 h)",
+    "6b1fdd98935148228dc7a237: d1 invalid (age 39.5 h)",
+    "6b1fde399b8c7c9c109132b0: d1 invalid (age 39.4 h)"
+   ]
+  },
+  {
+   "at": "2026-12-20T23:31:37+00:00",
    "checkpoint_fix": [
     "6aff5a099bf46160e3a48a54: d7 invalid (age 555.7 h)",
     "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
