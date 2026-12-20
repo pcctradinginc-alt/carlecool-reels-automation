@@ -85606,10 +85606,10 @@
   },
   "pxb-339828": {
    "added": "2026-12-14T20:05:47+00:00",
-   "checked_at": "2026-12-14T20:05:47+00:00",
+   "checked_at": "2026-12-20T12:34:04+00:00",
    "creator_name": "TonyDias7",
    "creator_url": "https://pixabay.com/videos/id-339828/",
-   "director": "anthony_mandler",
+   "director": "the_blaze",
    "director_fit": {
     "anthony_mandler": {
      "at": "2026-12-14T20:10:09+00:00",
@@ -85680,18 +85680,19 @@
    },
    "height": 1440,
    "id": "pxb-339828",
-   "last_used": "2026-12-14T20:05:47+00:00",
+   "last_used": "2026-12-20T12:34:04+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-339828/",
-   "query": "surfer",
+   "query": "surfboard friends",
    "runs": [
-    "49363511682"
+    "49363511682",
+    "50624733829"
    ],
    "seconds": 8.0,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2026/03/12/339828_medium.mp4",
-   "theme": "surf_culture",
+   "theme": "surf_friends",
    "title": "beach, sea, nature, ocean, seashore, coast, sand, shore, water, scenery, seascape, wave, waves, scenic, australia, surfer, surfboard, surf, surfing, sport",
    "usage": [
     {
@@ -92324,10 +92325,10 @@
   },
   "pxb-339839": {
    "added": "2026-12-15T08:53:26+00:00",
-   "checked_at": "2026-12-15T08:53:26+00:00",
+   "checked_at": "2026-12-20T12:34:26+00:00",
    "creator_name": "TonyDias7",
    "creator_url": "https://pixabay.com/videos/id-339839/",
-   "director": "dexter_navy",
+   "director": "the_blaze",
    "director_fit": {
     "dexter_navy": {
      "at": "2026-12-15T08:57:21+00:00",
@@ -92398,18 +92399,19 @@
    },
    "height": 1440,
    "id": "pxb-339839",
-   "last_used": "2026-12-15T08:53:26+00:00",
+   "last_used": "2026-12-20T12:34:26+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-339839/",
-   "query": "surfing",
+   "query": "surfing friends",
    "runs": [
-    "49499782091"
+    "49499782091",
+    "50624733829"
    ],
    "seconds": 8.0,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2026/03/12/339839_medium.mp4",
-   "theme": "surfing",
+   "theme": "surf_friends",
    "title": "surfer, nature, sea, beach, surfboard, ocean, surf, surfing, water, waves, sand, summer, sport",
    "usage": [
     {
@@ -116370,6 +116372,558 @@
    "width": 0,
    "window": [
     0.0,
+    8.0
+   ]
+  },
+  "1mooOOGvoq": {
+   "added": "2026-12-20T12:33:43+00:00",
+   "checked_at": "2026-12-20T12:33:43+00:00",
+   "director": "the_blaze",
+   "director_fit": {
+    "the_blaze": {
+     "at": "2026-12-20T12:37:30+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.593,
+      "composition": 0.457,
+      "emotion": 0.671,
+      "light_color": 0.808,
+      "motion": 0.547,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.56
+     },
+     "score": 0.6795,
+     "themes": {
+      "surf_friends": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "dna": {
+    "blockiness": 0.991,
+    "camera_direction": 154.6,
+    "camera_motion": 2.703,
+    "contrast": 0.0744,
+    "edge_in": {
+     "embedding": "FSVPpY8hTKr3opmocKpZKCUoiqqHFbsd9SDNolynKCZ0Iz6quSXyqDMpEqZIqM2mzyMkqWOsWyb3Hacsv6knJMaeEibkJiGczCQFrAkhDKuaIYWoAyOrJQGof6DSKfmjZh0VJz4T6yQ0qHko1a+0Hl2gviohKSCp/rDOiIkhPqdakwoo451xKVMnM60zq14jSCCiJVekbC3Um5IqShXgqNcoq6IgpYQgOSHonnec/5hSLB6o+aAkjGuYuRyQJNodCJA2os2slB0TKZchziXJHuIuFBiFop8dHqaIJIsTqqGtp9MiqJfPqdaaT6EvnWgsHKaZqwcoMqjWoZ8cpCWfKJ2qQyhqozMkaZ2eIt4eti1co2ioKKY6LEclI6cvHbQqPiotEZ6pdyFYIU2pxKNeqQg2zqPwqfedFSjNGHEhZp5vqFEmdR7klyEdsytGILggk6tqpvqqpidNqMQlOqrPMMkjCyppLcsobKcYpBol7iHgqpEZL6pOqegi2B1/KLqES6rNGhUrr5kOrFOnM6BXJ2Ghvi5ul12oyCOyIj8muBgrmeIiQqA5rYCexSRAKr4jkSjWpMKlkqCWqLifBSIWoYioe6QUnJkpwBWaqUUs/afYr3Ul0Kq8Kn6RTizjpCKiIaQxqnotT63Xo0ekICWFIEEs4yXfqzCgJyAyq2YkT6gZrJsjPxt9qCUfQaH6nqamf6dFJKeeTCbiLGOnLivoqzCkaCV7pjOppyamGnuloCbtnAsr5iX6JsGlbKniKBAolyCipMCmNKFHojknLB36KZ6tganXKcglMy13ITcj/afYrlmftRoKtkyoRCtFKP8n6iowI9EoUigMq6SlyaBnJFopfRrwptItAqrfpeGkYqmoGFOOgahCo/MaEyr0qc0sIwDNmReh0yqkpHWihSOPKPkLQKqdmoMoAiN4Je6qayNbq34cvKEGKRqp96fMIHQobB/ZK+KmAqbVpC6oRaioIEmkdSgqJIwd/Z96KuIhcTDMIpQkRSPInHckDid/p7YhcaRjLBseX6vrpTomVCWkqDKfmyxeqRGRlagLJhImCawjntopgyTqp6GlZ6gdJNeeuiiYqSQVgCRuqGUptKWJIbEiG6dyoYWYoSZiJnMtc6bGKSyahqrsrIqlyKmIokSrkqjcJPmkI6FkKO8fhyibqb4oYCUDonWlYqCTpe+puqCHH4eoVyl8JE2obRtRI5ssISolKu8qaSsQKM8dJB5pJQEgRKAsqFSoq54GIp8cVqpNJNIUmqCzr7olFZyiHqCmKCggKTwmES2gIy4qPKSsqomLsCKaKjqj8qvjH6gZui9GJ7uYe6Onpe4XsBjCI1StCqyfnmaojpJGpNqmlqKHIg==",
+     "lab": [
+      21.33,
+      -6.35,
+      1.39
+     ],
+     "luma": 0.19474440813064575
+    },
+    "edge_out": {
+     "embedding": "yiX9q1OmWabmoKymcqiOKXUoeKutIlajIiAqJYaoDSkEKX6lHyLbqRkpBKUOq3SdOCKyoA6s5yDTH4AscqbVHdCg+CAoJticvCZ6q0UgSaw8nkKjhJxenrSmVYjvJDWkkaXmJ88keCYHqLcpta0RKG+l9CobJwmsQLA4oNAep6QCKWsnxiMGIJMoUKuXq7qaW5c2KBSnzC1IpdkmHR2YqjkoAaYWofwleiA9qLKeUYL5LGqii6I1oe6jJSXkI+WelKIHoTSs5x2lKZgkuyCEIm8smaYGo2oeXaUanyMi0yTgmAcokaAnqQMjAiUmjzsskKiDq2IgCR92qR0O7h8mKWSqMSXnns0bbSWNnMkcIy1CqAKod6HNLBUh3KQvIJIqtirwJdGo+indKNyoI6Mhqwk2ZaKgp0yhHCifofcl+x+YplIjI5vjFDaZSC1uJdoTSqwQpI+o6x1vqNInaqprLiEnIynAL2cnMaQLne0ik5vhq6MjlqyWqIQfoygIKbukl6xvGRIpXZg/rFajR5tzKZ8l0S9+pi+pRSQznokgbqAAoS6PqKQnrZChmid/JsgayCkCq6CgxKarqRygqKJkmHofyaELqeUlJBTRq0AsCalLr1qWMKnLK9MgBC0vpVGjpaRdrdktjK3epFmoDZ0jK5Us+yWnp9qjbyaXq/IaEJ72qgwijqbgprEjJiZ9JMykrKUVn8matCgXK/CmxSwBpOigYCgVG4SlxiYpHS2niCWGIcwoPigMJusSgag5JXYqRCQhIxOqtZUwoyAoQpx2KjKsDaiUKNQh2C1AIQAli6jYrVQZBioNtpyoDyp3JgQrXCynFqogpSpPqESsWJ4zI6InayR6pTguDK5OprwdHKqvnAsjTKrlJZKejSyJqrwsPJ2/pDykqiZAocqeCxpOJcSla6d+mfEhfyDToa2rEJ0qqBAUAqacKFWm16aLo4cnXhtFLBOcZqXkp+Om66UvJ7OepCLCKMyaBB/lKegbyzAnIAUflZ7Snn4SdibOpuChp43dK3OejatfpsEQmyEJolScsC2PqduheqjTJxYkC6yUpAso0ydbpE6lY6ixGIacKimGrCsg/iYpl4IrJiBaFE6Y5Ka/n+UltyQKKLEt5KVqK+enIKctrPaoT6sOqGqnlKLwKeapa6O5Ki8klx0fpmwoAienF2+mAKKHp0us3aQ/oQ2qaig7IJaoViTgn34qRyaPJ60m0Cc7KZ2YHqEIJRQjaaM4oK+mhiW0IhAgn6n0I4CmDatpr1eZDB2SoGCnsCZMK70l6CzdJIAq06Xcqy8h9COyLdGR6qhjokEhbi55HbinhBzmptWgrybXJk2rAqxRpZSjUaRAqEqfCaKIoA==",
+     "lab": [
+      21.6,
+      -6.32,
+      1.51
+     ],
+     "luma": 0.19719713926315308
+    },
+    "embedding": "Xh8wqOShraj0oQqnOqtBKFwkkKpaJOKf/CGNGQenDSnyKH2oBCeMqNopdqVnqJKcUSeYp0is4CU8JmYs3KrVGoscCRuwJdKfKSfeq6Mc5ar8JL2mGiIAI3WjZ6F6KNijNJnUKBghDyF1p8cnI6+QHvmkTShiJc6qqq/6pfgZXqc2JJEon5m+nXUlA6xZq0ohiSIPJV6l0i12pO8oy5dOqjgmtaPDoQ8a6CAppscTPx3gLOekqKFyH2OjwyFHJygh7aC7oeCr/xrEKEMhCCEKHaMtq6Rwo24km6UhmJ6criE9pk8gwp7WqNgY+50qkRApt6VwqyUmKKbgoRmZPyJLJqyquSQNpB0j4SBvIjkdyy2ypcemPaQCLDoikqecG0ApwSpSIwyp3iJ+JwCoHqD9qTY2D6bfqMOfaygloSaKSCJ3py4jvhxyoZuXVywoKH8XT6uAo6qpNyWCqbgkcao2MMcjzSl2Mb4mnKc5oS4leiN7qf8kTKwaqn8cnSddKaEkz6jVkikoNRP5qy+oxRePJ5+huS7TnKun0CCBIBQmEyDJnjEit5herEGeLCV+KSCcJygvqQqilRikqeWhTR7ulKOg4KWppIAqQSaSqDIs5qcfr4MkfakkK9uXYSwrqC2kiKmjrBEuja0PpsemaB9bJaEr1yJeqaSj6yZZq2wdqKUFq2omdZ3To0MkpCF4nC+izqR6HdAdOSSiLPCmTC51qlWUdyF1paOpjyGBHJWoix1NHqspvifqJZ+Sb6gvKNIqHSQvDGmoLB1jGRsmtw8LKlms5qcYKDsbCS0iHfokWagsrgEYgyo5to+qxCtPKKEjZixrIBsm8iqbqfWo1KFrKGwphCBkpZEvzqtYpW2mnalgncGOkKiCICqZByzgqSksXaKZpZSeZin2o+mk4pnrJ+KiZKidmfYmSShMnTGrxSI7qWEf6KT0KfeoqaSVEiYmnh0aLAilGqXtpi2ozam+H8yiJiQAJQQg+qRgKXkNSDBaJlshtBt2moQeFiVcppAd/6JgJImeCKzgoqUf2JrUp3wZGCtJq8KhqKWcJJ4gmaoypCsprSagqe6kJaggIF6VFig/qmGCdCWqpSMq5KNli/4gsaWioy4iKSdtKVUu/KW0Kmmjd6pCrD+laasppaCl7qlVKNuop6EtKnUhLChpqdopGCg5pZ6nIpoeoROq6p1ri4OpHiopGHWnyRUQn94r6SfOKl4poSjyKYsSShj8JBgi6p8Bpk+mmZn2GK4epKkRJHae96UQsLwerKCVFainjyo3KmEjMy25I2cp2KXVq6sdbh6YLdWdoqeTGbscLi9sHmSkNJkMprYcKCGNKcyt/qs7pRKpeJzEoY2joKDzIQ==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     21.32,
+     -6.43,
+     1.28
+    ],
+    "luma": 0.1946,
+    "moment": -0.0055,
+    "motion": 7.8207,
+    "noise": 3.544,
+    "quality": 0.4576,
+    "ref_score": null,
+    "samples": 10,
+    "sharpness": 289.6651,
+    "shot_size": "medium",
+    "subject_motion": 2.134,
+    "subject_x": 0.497,
+    "subject_y": 0.552,
+    "version": 2,
+    "warmth": -0.01,
+    "width": 1920
+   },
+   "height": 2160,
+   "id": "1mooOOGvoq",
+   "last_used": "2026-12-20T12:33:43+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/surfers-paddling-in-the-ocean-1moooogvoq",
+   "query": "surfing",
+   "runs": [
+    "50624733829"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-surfers-paddling-in-the-ocean-5207/1080p.mp4?download=true",
+   "theme": "surf_friends",
+   "title": "Surfers paddling in the ocean",
+   "usage": [
+    {
+     "at": "2026-12-20T12:37:30+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1
+     ],
+     "run": "50624733829",
+     "seconds": 2.79,
+     "slot": "2026-12-20-3",
+     "theme": "surf_friends",
+     "version": "2.0.0"
+    }
+   ],
+   "width": 3840,
+   "window": [
+    2.06,
+    8.0
+   ]
+  },
+  "66JX3bWLsX": {
+   "added": "2026-12-20T12:33:54+00:00",
+   "checked_at": "2026-12-20T12:33:54+00:00",
+   "director": "the_blaze",
+   "director_fit": {
+    "the_blaze": {
+     "at": "2026-12-20T12:37:30+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.385,
+      "composition": 0.249,
+      "emotion": 0.288,
+      "light_color": 0.87,
+      "motion": 0.514,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.504
+     },
+     "score": 0.5068,
+     "themes": {
+      "surf_friends": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "dna": {
+    "blockiness": 0.972,
+    "camera_direction": 96.0,
+    "camera_motion": 1.033,
+    "contrast": 0.2539,
+    "edge_in": {
+     "embedding": "sCb7oacUkBJVJNOpEqR9Jk4nG6jrIG8l1CMNkTGopSwlpmaeJBi7pookBqShqUooU592poys4Z98JeIoA6MYJBWr0SlpIEkjRZ+lqAgikKW/IgGnkaT0n9cbF6SCLRolDyaLnzsle6cmJvEg3KolGkKr1ScnJFqqAbBTqBIeOqkAoKweE6kxoBAooKucqBEfpyCtJ5qo9DBlI3Iso6diqM0pS6dBHvYoMCgMqH0l754rLImpWyDPHNqpChM5JyskHqzpopGkqCihFBsf0xhkJyImdBz1KActlKgooOmgAySGpwCkJKN8pbQkdSjKIWMmVCOfpKApkCBxAjohxqIcDFOm9Cgup/GoEKBuA28o9y10qB6rDiFjKWufwRuCHn8sQiU1KOirRCWAKJGp7KdrpXc11KGxq8ylpynWHg4oiCrDqEKZTyEuJYQdhC+aKZUpQq64qdSqtSMgGpQj+6pRLnIlcilrMW2nPKIvpgigpxXupacmQ65XpQiZkieoKF6p+qm7lFUkOCDupZybiKoHJimr8zBhqHenSqgTmyqj5qR9oNOcE6FYp2ij1yi2KGkNLya4qfmh66x3GP+k+KJfI8MofSacpIYoRigLrMMo66RLrzokM5wTLCAkHSuzoXOcJCkSoJAvZazapJKmDaY0Kh0rmiXxqXKnECmbqKii4ZusqMcf26U2HN6kjRKqKvelJyDkH1UpDChdKuSp+S3SlGSYQSrCIoqq7iNvqnUghSHsJtQnfSl1JTomJ6zlpXcoSiY8lu2lnCRSnfgfK6pTKcisaaT7Kd+bjC2jo38eDKYMrKakBqh9tRysTCkeLJ8pGCxcIVsOoJtAq3yp1KGBKJOZsJ1EpCEqWqqPj/Ak9qojoc8qzKj+FZOoMSk5IG4pb6hJqfWkXChyovOgTCDqHmylHaQcoJKqyC3XKB2qR6DiHgMlWKTEKr2o1iNApa0p5KSYLrigUKgJqO6pLKQNnyWlQSkXJkMejJUhIuCmVC4HJlIgtic1IsgnNCCfFZSTWKckJsUotqK2oPSf5CGeqcEn6ByfrKyhVKm2KDugJ6axpWEoIh0lqMOkJaaTJWelxCXAqDYejZ51IgEohSdhKHihsCIMIWuknxwkKZQsPqjkJ0qkJBlVr2+lPKyLrD8rh5vNJbGowyXulTUr4ShNICUpISUsJmWhuZpiIc2nxR+XrdOoQyuAKLSmTKyLISEquA8umm8olCRSJeIfuaQLLV8i/x+znwalOKSdmRihyKqZIp+oj6nSsNOX2yVCrX+pICjsFHMkMishJ6glYKcYrTWodSXELxid3BZTG0eljSv1Hhal5xfCl/InrxhlJRejgavjq/OjnClqname6KdmqQ==",
+     "lab": [
+      27.67,
+      -6.37,
+      -6.76
+     ],
+     "luma": 0.24810630083084106
+    },
+    "edge_out": {
+     "embedding": "Jx/oiEefjabrJOOmYaiTKEoPw6XCJqAkECCAJHWoAythKLaoPKO3qDAhIabDpyIoQKSQIb2qKCOvKV0slyAUl5ysbyFrm3Mf7hfhqRQlwqfUHDKpPaZDpAYfrqOSLrAooB6BnSEouKajJl8cjaf1IV6pwyW/JXynh6+jqHIfzatio2Qhg6IeqEUkMKlVqlejax4MJu6pxS9wInYqjCC6pFAo4qewHbMjaSeopisG259fK/KpGaBHHBSozSIoHZslW6suo0apuSB2qEcmxaApILUncSOrKEws7aTFFAimHiZLpZihcBSaJakkcyb+JFKkLiZ+oKEopiIrnjcjCSGynQ2kgyQdpZ+nBCPUIJAo+iwuq4qrFigDJDAYFyWJIWgrFx0QLGOpHpyNJgumWaKRooY2A6H7qCUhaSqWnJ4mdit9qCWknB8jIqmQ4yyRJp4mhqxZqeGqhovmIimKRqs7LLImKitnMeocg6kwqaEgWKOJqH8lHK/mqnCiKygcLbudjal1qCUj0hkpHesX7KeCIvqmKjFdqVerFpHApaCgsKidpLygMSMSo+OlaCHXJyKjMRjOqn8j2ajtoB+oLxowJ08o+x/qpAIntyR5rIQo/6nUrM0dYyROJoSlYyxDpHKXrCSxq4UvYqpOmn6qN6H2KHElNR5Xq8mkFy1VqryZPqDEqHGaWqilpMAhZiXHIEKlzqM6j9Us8iBUKeOjJC9YImIcdifyoA2oABKVpSaeP52EKAEf+SQUJxQpJagnJG8oKR44HgOhzBbiJH6jO6buKcOpcx3aIXEhpSuxqE0je6imrGwUUqWLthSs9StBLD0lXCnTmyuknqQpqFypSQwKLOIcICiooVIrj6iBHZIf0qq7p40nSKh5ICGkaihpIGQo5KqLplEjUyhOlkMavp25GjOmrp3rmqmphaSeJ/qrJRObI2op7IqwIram0SXtpIomV6KeK6kgNKUdqkCp96T2IWWe/CpYIiokcaj1oFGV8ihHJc8cEib5kv0pUR+ZpPOhfqDJl/Ul7KR4nymh1yIjqPwoiKThrCIQxKqXKX4dt6QFqWQnbSfwqZupHqBlJuua2CSomJsk16gcpmglDyZTJ9Ec+hsDJtckNiUZJnEsq6lUKu6pV5o9sJ+fMqYGqWIsMJpiKLmjiKTAm8sqGRiynjwhCyu3HA2nCKhXGwyoxKXxq92o7CstqE8QJag9onYpVCK8nxQpUKY/pMQd+6AeKxAYb6KuoZmoKSR2J5Wl1qnfHhipqqcQsOggoqAMrF2pWCklDusaBSrJKmIjsaWmrW+keiCCMISmNSLgo8+dFitNpGykmp2unwUpZx8DKMimU6q7qWajNCllJrkkCZxXpA==",
+     "lab": [
+      41.19,
+      -4.04,
+      -4.35
+     ],
+     "luma": 0.3841385245323181
+    },
+    "embedding": "ryKSpJ0SSKWuJSKo46cUJ6skgKbqJOgkix6NHQKo/itWJFKoBInmp08m0qaFqSUop5/QpLqsbiQ5KKMrSYh0IDqrriW3GCkRV5ryqo8mgaZ9Fu6nsyDToQskv6UtLa0myCVQoBQnLqiYIdoeBavTJWqoTCg+J+Gqv6+EpBceBqo9IeggQajdo6YmBawRqjag15bcJzqpqzA6H84pxp6lqJsoy6m0mYoouCeBo+QlFKTGLKup5hwDIP6oWyQ3J7oiCqwepZ+lmSY4oPSaOZPVI4sp5pesKaYstKaJonukiyHDpr2gaKGlkRglySXnIbOVNSUWpTkp5yQ0o7YcXJmgHBmnLCaQok+m7h+GlCcpGS4ZqZmqKCevKH6bnxYFITIsGCVJKcuqlZJjKH2ooKTCqBQ29aPUqR6lNirioCIkFio6qWANmh91JTkcCS5MKYklmK1DqkipnyMdmeYa/amwLY8onSrTMfeg6KUKoyAeVhVnqLwn9K2ZqF6axSjJKlye6qn5obAjLCHipCgV6ag3Jh6ovDAoqG2p7KTdnWabcaBwoRScGR5sqXydoSZUKNUUfiaLqpcWM6froIWlupd7GX0pvyB5pnUo1Sj6q6AqWKgGr5kfCRV5K5YKPyxBo0ihaCCoqkYwmKwuo7Wp86VrKE8rOCQPq3mmASoRqmiYJKF5qYwXHaico0WgLBkqKCimPqFFGqMqGSj6KmWopy2FEHcC+yfeHoaqKCDYqB6ekh4GJR4nPSiKJfklGKp2GCIpaiW1IIOg1h+dkJGNjKgeKZesbqPJKFGZLiwvo5wlwqjRrcifXAwZtp6szSocLFEpPCySHRMZDKBJqkWpKaCNKWQigiBnoaIsh6r9kQMgzqkrpvYomKjGH76l2ilfmxYquqn2qBWboCjLoWAaEQ3yIj+koqPclNipICkGJsCrmqAJIFAn7aUOKP+oaSP+oW0pn6LcLY+kQqA9qKKow6Z7IEKeeiksJYQc6aSyHT+cMS2NJrgehiUSIKsogCR9ocCboKN5JKojBqddpJWcfCbWqOkl8iQdrDylsaqHKGie36cQqPAmYCQuqemmRaVLIpeioybxqIkb26NxnZ0m0iQ9JZGZRyQoHg4hbSHEKCItrKdpK8SnEJ9Jr1imXqlhq7ssOKJKKFqlsRxHkbgpcSgvHbwoFSj3ISOl5qIWISypU5wXrJqpfyzvIyqmtakxoFkrHpB7DcQnlBGkHzseiZ0pLJYhRZ0dmQ2mIaC6HvKfuatBHPWow6iOsFQiNRorrdOoJCnGI70haivpKEgibaXIrdCl/CIcL02gIiL0n7KegCvrH+OkbZxZoS8nUxxVKFKlL6yPqa6l9yehIcsaIqSgpA==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     31.68,
+     -5.61,
+     -6.3
+    ],
+    "luma": 0.288,
+    "moment": -0.048,
+    "motion": 17.4893,
+    "noise": 5.338,
+    "quality": 0.4037,
+    "ref_score": null,
+    "samples": 11,
+    "sharpness": 771.8448,
+    "shot_size": "medium",
+    "subject_motion": 2.606,
+    "subject_x": 0.404,
+    "subject_y": 0.471,
+    "version": 2,
+    "warmth": -7.42,
+    "width": 1920
+   },
+   "height": 2160,
+   "id": "66JX3bWLsX",
+   "last_used": "2026-12-20T12:33:54+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/a-surfer-paddling-in-the-ocean-66jx3bwlsx",
+   "query": "surfer",
+   "runs": [
+    "50624733829"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-a-surfer-paddling-in-the-ocean-1314/1080p.mp4?download=true",
+   "theme": "surf_friends",
+   "title": "A surfer paddling in the ocean",
+   "usage": [
+    {
+     "at": "2026-12-20T12:37:30+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "50624733829",
+     "seconds": 1.42,
+     "slot": "2026-12-20-3",
+     "theme": "surf_friends",
+     "version": "2.0.0"
+    }
+   ],
+   "width": 3840,
+   "window": [
+    2.21,
+    8.0
+   ]
+  },
+  "pxb-128761": {
+   "added": "2026-12-20T12:34:47+00:00",
+   "checked_at": "2026-12-20T12:34:47+00:00",
+   "creator_name": "Roy-Images",
+   "creator_url": "https://pixabay.com/videos/id-128761/",
+   "director": "the_blaze",
+   "dna": {
+    "blockiness": 0.943,
+    "camera_direction": -52.7,
+    "camera_motion": 0.502,
+    "contrast": 0.5492,
+    "edge_in": {
+     "embedding": "fhwUm/qpSKnfImEitaUXG0WmMZdpKz8nWSAcJ/SlPyWfofgVhaBEp6IlvKqypaekOZNHKRestaTAKpoqvCwMpGyi8SGEIZ6Y3yOfqK4kBKmnIZCg2iPYIaaj0qi1Ke4fLSYdpHMkNaQEoU6SH7AAIjWl2iDeKtwn/Ktqq0GcUqY4JowjnKjPp2ufXacVqQGrkil2LIWpAy+EqLYl3yB2qLErLpQCoQUlSCgxEVosoyVKL5etciAMJEQmvSQ1KRgm76pKnkGsdKR5oGeoFiS0qHwkyCdNKWgsEae6om6uGyOklwoq4CYMIwclKKGeIUWsWSSxqU0thqJ1qlSm3Sg6ouEhASDWoRCoDiTcIqsnTC7PrMCr/yYEKbKlVqR6nTss6inDLb2ltx/OJ/GiFyk3p1o1nKhIJLOmjCGQn/ucJRwbq7MhwCezA66jySgpJGAsLqs0rEegfCgdpo8cyKhYLh+abClCMYWg0qRWp3YjCyecpRcf3yQNrDKoTSeoKvqnx6SVqCoYbZ2YqFIc8aLvIwGueS0qp6ipD6J1I36gnyVEHdinkCLQrEYjtSUsIqEjJCivqJQmkaVgpommPiZnp2UscyUfn8IrSyQ1qGsq7qa/rVOovSGcJuyehyzbqTkY8yS4Hq8x7qudmvKs4aaTI+EnZii6rDWleS0XqaEpg6fvp2Eb0qtGosuliCmqoQuneqjwIukpryVgLMkfVC4kIo4mCCheICKhoiSgoZaoCijQmiokyieKJMknlqYZKNck2KjuoMegFyJTISolxaTFKIepDqwlK5KZXS7GpcEmJ6SvrcikSChbtRyk1Su4KU8qSRCIJnAowQkqonyjhp3sK8kpRij6pkssnytqIMUoxKt+q4cp86GIJXesZSvZIukhNqk7qVooNywTpuclyCL9I1Uf4iS2Fqyki6cFLFSqnZ/UoTwlXqmNJo6m46ZIC4ghrKQxLp2c0CY+raaoOqg/JAYogxmkG+oiTqMvHbkalyg1pHsqDymkHMmf/ip5oiCkoyJAJUmkKavNqP0aF6ggI7wm4CaxF9KooKGsodgdRKgIqGcnyikGJVCoEx3OJJ0n+KB0pR6kaKa5JRGfCCUlqZ2icxwfIzgj7SdPIycrRKlqK22hu6cLrS2ofKbYrLQqgKVWLEionKFVGiSlWyQpHR4s2ieiKJ+pxCKkpGqjDyOKq1cezyyfoV+oRqnnIcktraVFKdEkpKiclj8UECcgJGcjkKieFXmnYh5PJAUsr6TiIh+jUaUurxYmr6Cfo++rQSzAI7mnPC2lI72ozKk/rRyoGSNsLLAdUCy+p8YlJSx0pVCoGqbWqU4nWyj1KOGot6l/InEewxWqKKMlvRsypg==",
+     "lab": [
+      58.27,
+      -3.97,
+      -13.78
+     ],
+     "luma": 0.5443192720413208
+    },
+    "edge_out": {
+     "embedding": "VxpgoPqlYabbIyWjGKUBIlelhZr4KxkouqS9IcCmiirXKJogEJ+3qGEm0qTppyUmW5lun9aqY6E+LTsr6yjUpNih/iUQI5wckSR4rDUXkaijG+GnC5ghpz8lpaKXLP0j4SKTIEMoURzEI1og7aZwIvuksyAmJ7mjZ65RqawgXqrrJ9YjZqbjqBEoFKr6qlOrwCBhKPyo/ywflLgmJyPvpacoMKmyHDAknSU8qI0lFR8aLA2qToWtI9KkuShnJzoocaoTGeyphxD5oYSkCKUBHUMpCyVeKVssy6iYpyOoWST7l5Uo6KUYIQUePSc4J++kehzVp5gqc454qH4j+Rlym02Z+SQdldwV2JzXpN0pEi2+piWqLiJyICid3BhqoCErhZsJLCilC6EPK8McGaAFpt41M6Tcp6ehuSQ0HLGdmSXgqEYl1CalJMWeyC7+J1glCKz/qe6pVJo3KGugx6qwLQkqJSyfM0ykTKiupVghUSXvp9MaOLAmqsOZuyiIKYmmEqQVpyAjpQwwHYSeVpo6I1+nDTDzpnqotKT6Iimgtx84oAKVeifuqB8k1aDaKXqbSiLZqkwk3yU8pKujqihjGr4qtaQipicrYyoyqncsSaxsruAmhyg2LN+XICzaFk0iwKcxrDIuT6bUpJCsSiRzJo8rDZ2IqgmkdSz7qlYZ9Z+WpColmajrqNCc4CqMJDEidp3SHe0rVybsLO6dDTCxIrkTqyMCHZesdh+soA6l4yZpJbUmhiTMHC0lfqCyFuArcqHWocYmrpmyJSmidqI+KbiqcKXFKbaevi61qJQlNakGsLQkOSPitW+oNSuzKcQqHCqQHpUoRqnRpuCq2Z4DLAwno5rRlfosrqZ+nSgfEK01qXQhcqiPKK+pwyyhGzMkcKNeq6UjcCTgot+kZ6L/JNMjeKCBqK6l/iD7n2SuFKBZnkInQhqsJUOmdicyp1UltxxmK8+lIpnBqRek6aTfm+IdOSnsoqMlMqggpbkhmSp2Iawk2Sa4ohIn4CgSIPuiaqXHH6QaAqgrpBmk0h/ulQwrDKOfqMGnyaiRKOkgr6iNq+AjGqTtpLmqVyDGKRUruqWgqqImV6a7pKWf9CQzlBAikBwwHGEiXyAFKBwsTagMK4GouqPsrtqkzphdqkMuzqL6I7ekvqNVHQsjLidPIp0nWSVdJbqfaqQOn+2oX6PfnQijbCy6l/CmL6vrGw4sZ6WnHV+dFKe/HB8W1qQ1KZkiTyIkIlOhzSF9KZ4q1Kx4JJgaD6X7rzgjz5/HqE2p1CpxIdgQ0iwRKywepKkqrMKjHx2dLtUgVSu+p8QhKixMpWWnFJH1qEIl/CJIKEiriKpdoymkpiQpJSwhqCRDqA==",
+     "lab": [
+      49.45,
+      -2.77,
+      -14.78
+     ],
+     "luma": 0.4592571258544922
+    },
+    "embedding": "Px6Jp0qk+qc5HjudGqVrihylDqDvKpciraM5I12oXihCGzIYmJ54pywoN6iEpYEZXJTVIDepAKbFLAErkSuzoUqkqx9KHGOXMiWYqWAlK6jLG7OcbSRbngkoG6ggLMAkcSfEpHwoSaOSIQKeFa7jIO2hJhjMKjKhyq2oqt+WyaoxKF4crqZypx0ii6pNqmmsoSP/KqGooy32pvciLiA4qFIo9qCcGT8kFir9FoEqGyX+Le+saB7BIbQY9ieVJz4k6anSHBir9h2Qpc6o8ZZupR8m6iITKn8sM6kiorCrNyAZGAQjzp0aJxcljyRMJa6ojBIdqZEsCZopqVcbqSDdH70mNSOiFZelH52boxYqHSvPqJOqmyX7I2Si+px5pMYqTir1K82kNB5kKVEgDSAvqTM2b6TMnDilEh5eoEUg1CLQqjkmYiYynT+ZASutJPkplapnqpqmS5z/gX+g+KrqL/MjXCxJMoebD6Ybp+4lqiUYo4cke6szqUKjiiihKW2r6qTqp+QlWp8Wn72dlKa5HdCq1i5EqMyoqKM4Ju2gLBsKoFGc4yIXqS0NbBztKeqULiVVqH4lGBGopZyjaSOMncwsMiKWo9srSyfvp9criKn7rZGh0CoCK+KZVSt1qD0QZx2UplAwGqhEo3Osz53QmSIpLyWArTWn2CtOqpUkb6WknXckRaxvpiSQ7ig+H5UcjKLbJeArricoLQGX8i4jKKYgrScLj6WoyiHIoWCkyiVcIKclxiVjIewpo6RqF/8pPKVfpXYbbR+DIyMe1aHeKDyrZKmdKWWiGzBOpK8luKj3rp6bOZ81tiSnHyx0KWYqESjRJL0kR6hPpmKn/RJdLJwngSUdpOUtSylVoBUnuqtfqmkjzacMJm6r9itKJMMizqEgqS0iKSfAnr2iaKO/JL4j1SMUqESlYaaTKWmuvZ9HFq8iaaJQKM6mWRwNqKIgk6XJLFCl3iLDqzulxKTkILom5yXymE4lcp/Wo/YcuikfnlwpFilzHO0djyk/I8AVVZppJrqhM6qTp/4gjZLqH5ApSyPlqDangafvJ6shNahSrBUk8COaGYeqeh0hJogqx6Rop58bLqPGJ/2lqCPTpLGT8xGKHpkfSSL7J3sqwKdiLBKkCJ9NrumkJhVOrIkt+6S/JU2eeaSwIgMixSbGG8woQiTwJ8WmlpwOpFmoLp+zppWdtyzon+SoBapMJyQs6aJpJDmgJqiTnsagU5uDKCwijRrZnZWobBdkKHUqHqqtH8WUIaWysA4loqGHpiWrRSjPGYikBCx0KXKoM6qprC6j+R67KqMRhyyepdAk4in9p0ugj6G6pkcnWCZrKCiqQKlBn9yXjyjvJcgn7x+KqA==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     54.77,
+     -2.42,
+     -13.24
+    ],
+    "luma": 0.5135,
+    "moment": 0.0004,
+    "motion": 41.424,
+    "noise": 5.689,
+    "quality": 0.4568,
+    "ref_score": null,
+    "samples": 5,
+    "sharpness": 574.7469,
+    "shot_size": "medium",
+    "subject_motion": 4.927,
+    "subject_x": 0.514,
+    "subject_y": 0.493,
+    "version": 2,
+    "warmth": -13.72,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-128761",
+   "last_used": "2026-12-20T12:34:47+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-128761/",
+   "query": "surfer",
+   "runs": [
+    "50624733829"
+   ],
+   "seconds": 5.48,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2022/08/22/128761-742053609_medium.mp4",
+   "theme": "surf_friends",
+   "title": "surfer, surfing, surfboard, wave, ocean, sea, water, watersport, sport, riding, balance, breaking-wave, foam, whitewater, swell, outdoors, recreation, action, blue, nature",
+   "width": 1280,
+   "window": [
+    0.0,
+    5.48
+   ]
+  },
+  "pxb-186841": {
+   "added": "2026-12-20T12:35:08+00:00",
+   "checked_at": "2026-12-20T12:35:08+00:00",
+   "creator_name": "JD_Studio",
+   "creator_url": "https://pixabay.com/videos/id-186841/",
+   "director": "the_blaze",
+   "dna": {
+    "blockiness": 1.043,
+    "camera_direction": 100.5,
+    "camera_motion": 0.128,
+    "contrast": 0.3257,
+    "edge_in": {
+     "embedding": "jCi1KWIntCAfFeUkWRxUnlAiF6vDFGIoPqTUpCOp1SYcqR+qKamXps8nH6svqQKm2qDLqTqqRKfJLScqCiWFIlqpnCfNoZ6c550BIf0pmKQ7GU6nMik1qXgfYxywLPIo3SsHp9ilrKYUJRIlrKlXpu8cOCVmKS6ixLH1pjelhK3wKFkl/6jtKKAnpqqfqfuk1qQBKoul8y1RhUQhtaJBpBcoOplBoW0o+CbnJKQs3qN5LJuuFZEpqAimOCVWJtuo16jYpGCq9io9JhesYaS3ooIbXCj+Kkwn96gkqO+tMiNYoZGcqCVKFNwqmpV9p+Chfikwqv0qliaJpxscGilRILAc7yYtI32qjKm4E/qaKS3CpZCfRyRlKRanuKoLGO4tDSRBKHKpiyZeLEWmXibYqIo0+qXoqP2nlyGbpwId2qVxp8MfaSisJvYkZS2rDkAu8qj4qrcg3CCnJ+4gIRKOLlsocCjEL3WrnKQKomAbnyLgpocqZ63jqTom4iI5J+asQ6xbo+YreymdHiCb5KSuKH2t5CpnrDqoSagfKE8kbZWdGKoZ86O1qw4mbp3gLF4aiCS4q0yfrCxNHMQgdiXIpU8qTiqRoh4s2CT3oCgqUKPtrUAikysZLIsn/iRepMQftyTxphwxIRhHoQ6oOqURqVsoH50hrNKe3CCfqewsa6y6k3mfCat8qWskkCFeKJitbyZhItoqgiyULTCsNyg7JDOiiaCqKBio6imzqHaawiy9JnIlMCb9p/8k3ajjpK2jyxwEpNQq0aTPJJKkIKW2IQ+t3afjKgMoliw2J5SW2qWFq3SeLKmMtBqWAC2FJngqDiWpKE4sa6jDl/eg+CDuKyKhvqEqJ4QrFhwPoXKW+qXnreEmTBl1oQioySfEIC8bdZ5gpaqbSSlpIFmgaqDMJXIl9JnHqMGpJSNULfirmZ3tp+in7yMVKrmo8B4UqEugM6qtK0io86ZIqfsekycckgApaib8kfckxqTZJgKjWCc/IYopdSl7o5EgXisCo4Yl+hS5LRsfmqgGqBIqPSzqI7Uq5ZkypPWjzKU2IpYfzBlpqpgjm6jYJYSov6sqLIcjvaUupNyc4aOOJWKk5x1umDyc0SlAJAwduCnfJkYrHpaqJ6uoeCPZr22tWRwQqj8snqfOJ8iYSpxto3cmUilSJA4iMJ/7JYGmrRQXkainPaD6J/ekjS62KBupV659JgYuq6I+q9gka6n+qA4jOycJLB4lmyejoU6oeqXepL4g+6gzpeyqT6j8sOAoHCM2rqCq3SlnqZao5ClPLROomqDOqVepNx3yKT6kbSEhprMhtSpyKUYXASLaE3+mBSEDKMGrX6p1oTApBCxIJE0hBCUVqg==",
+     "lab": [
+      71.84,
+      -3.11,
+      -9.37
+     ],
+     "luma": 0.6894645690917969
+    },
+    "edge_out": {
+     "embedding": "AyEhMAecQB+3pU6nQ6KkIoKgLqmGIhIosaCmoFqn8CiTqh6o6arXqO0m+6UFqmEZBqSBpiGrCKRzLSsnGiS0F3+oGSiLHbQknqU5p8omeh/roRan7qCxqQgqEqWzL1AhdpsyoJKbBanOKTSZpiV4pV2odSmvKEuiwrGDIyOjeq19mDMkZaOCK24p1qkxqJakwaKmHO6o2C/DJMgoHqlVpsUoLKaKoGEqcCkCINQoCKQlKVuuTxx0piecCyA6IBWcAKtOIK2oHCdgHb2qK59VKJqf5iepK14oQ54mqQOl8iQ0pRKoDaLNn1ooXyk7p6MbqypQp8MqCSkkqTAoHyiOm2qiWCN0J6errqrkIaOksSzypk+qYKGIFxapT6DBIAku3B6lKyuoJKkmLTCe3RSKq4E0HaicqXykGCGMqSIhwiDHqC0gOyg7KP8nwDCbJQ4seqqiqk6mNyPrJzAmQyOSLH0qHihgLu+qV6qkqYaa5JuaqLmce7Cpo8AcUynyKBusLasaoMAnIyxmI4miA6RhJLaerDCOpNmhbaJ9JMubUBucoGkgZ5/2o0QooaHnLOWnxpzXqgml0pk4JQifVikZqVwqKiQ7FUEoEiPsongpoqk8sKckNCd2Kh6dVCjEIYmd756lHqow+pfLnbGolB33KKMoM6QSrnifRSYxqIcndKmdqW6eIqSRq/ickB3nKfmssSUII1Ip7ys7JA2tpC5tIQKnnB33KE6mtSl3qRUoKyRFKcclpCKjpDmVR6WVo+8bXpwDqdApQqa2oSAR1qaJoCet1KkAJzok0isCH72braRuqsOie6yHtH4fUCsVJucpmCnTHAcpcadvozyg9Cf0I8igd5oGHiEom60SoP8l4aIsr5koL6JNIrOZJCvMKJYeVqCaoSqjICghINWjkZlqKiMkwZkRrA6pUaUbKNapByRynBSWbJHKmK2quY3Ep6ihL6YjK6GmTauZqc+mO5b/nJ4ZMSuJI1IkxagPKDkiVCpxJKwqrxzZoRMn3itRqSwikqm7LEYcValdH7Kjtysmol4rIqTdqjmgOKSRJHkTwqa5qSug2KcMKGqmp6hxKa0kJKCYqhklaqfjrDyoyykdKKSj2yiXKUScTCXaKHItJqYVJOqnNSm5sDGhTZvnqY8uFqlmnBAiJ6teIO4hHSXOoDIj9qCSKqijVqUop9qo0pt3JPiqHy4RJzOpGKyQJuAsU6oKqxMo7pVVpJUnPqFILWUmfiRMoCGkyKBAJPYY/qzBmpWncKYosJQlDZhTrVOqcCnSqJmlqCd+K38m96QEpEypSiEMLJWon6DCpEIUliuiHzgeUqExHuKjz6GTKWulH6lFpxAo3SS0KaWghBmjqw==",
+     "lab": [
+      76.82,
+      -3.03,
+      -10.28
+     ],
+     "luma": 0.7400984764099121
+    },
+    "embedding": "aCaYKMIQnp8znYKgTBm+nrMaZ6pYnKgl9aLCou2otSh0qmWrmapiqcIoFqnlqDeaeZtMqTSrNqKyKccoKSpbJi+mwSkOorUf15hrqaIkYqYSoFKnoyL5pSEmIKSNLZcm2iVBpg2V9qnFJ3kfL6h0pb+XCicaJuSiz7FJIG2OhaxlJ7EklKg1K3wpsKqGqZKgZJeyJQenSi43HIwkB6gbqfsmOaRYp1kpwChgIHQpK6kULEKtVJALqLiUxBgRKDWjyKnkorSqlSXdIzWr9iDRIHMm9ingKhInF6jxpByocSQrn6+k16EDp2EkHByqpJkmpirsqw8sHib6qa8nTyhHHoKjCiaUIOGoLKpBEomfnSvNpLyjRKF/IWaonamvGMssTSDSKASojp+KLEqn3SJurMs00acfqjClbiUPq1UhbgTaqhIjOCQ5Jl8lEjBXJDAsLqnGrI0daSA9nQcm25VOL4EpmSg3Mfyqjp8ap4iiMCWKqFokyqwjqWSfSCXZJU+s+azpoLgmZCl7IWKkoqYGKPioay/CqE6oXantJk+kd5wCnEYcaKlRrHsnXZ7XLNkf5SR1rJOjnCUOnjGnqChYqVApMCkZnRUrQiVRo1YrG6kYsNAgvijRLM4jKCTFIRag0iO+pcgxw5Q9oEuqXAtQqEIsMaD9rCqYPSCFqf0n9ao5qlIisKt5qBij0x5kKguteB48IjwqeixEKlKsFS1VJtWhnCGwKMKlqymbqKAkWSqFKNEowyYQoaOY9qf4mQ4iuAXypx8nq6Q8kpSh96k/pZ2tsapCKSkkWTBZHJghn6UWrTqWu6nPtMGN2iuoKngrdCopKKgoh6VAn7WazBmIKTmOYhQKIDwrGaWDoQ0gP6IsrfAqzqHQoe6mCishJ1Ik0x8FpbWkzyjQHiyllyIpKJEjfiElqZCplB6kK8Osi5JKqg6lYKPEJQerJ6UHp3yepKSOKxSqNahfqc2kKRxlIIYhbCmcoo4mIqV3JiocWyxWHy4pzCIvoOwebSv4nqgkdqNFLtWe0KpZnxAmLix6ozgmhyTCqv2gk6HTHj0k/6RErH4adag1JISna6vWKM0leqH4ql8d3aVlqbugNCVIIVedkioRJSWhWCm6JagrhqRJIB2jyiIesC+ldKS8qdgriqj3EnIkEajrmoqW7yblI78mgSB2K2uP26MBqRepYZqkJXmomS6qKL6ra6w2KbMt5aJyppImmx/Vp3MkSSKhLLoi3CCroIGno6XHlgUmMqzUISipuqHMr9wo9CGFrRir4ymvpR+mUyjlLKCc5KVQqwqopSZeH2Wm76XRo9SexiluJGwkzCHhHumYKBx+KbqnjaiPo5sjwiSKJI+ZOCAxqA==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     74.31,
+     -3.12,
+     -9.99
+    ],
+    "luma": 0.7139,
+    "moment": -0.0217,
+    "motion": 13.2398,
+    "noise": 3.239,
+    "quality": 0.493,
+    "ref_score": null,
+    "samples": 18,
+    "sharpness": 211.3873,
+    "shot_size": "medium",
+    "subject_motion": 2.291,
+    "subject_x": 0.49,
+    "subject_y": 0.661,
+    "version": 2,
+    "warmth": -10.61,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-186841",
+   "last_used": "2026-12-20T12:35:08+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-186841/",
+   "query": "surf beach friends",
+   "runs": [
+    "50624733829"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2023/10/28/186841-879056516_medium.mp4",
+   "theme": "surf_friends",
+   "title": "sea, surf, waves, beach, sports, holiday, landscape",
+   "width": 1280,
+   "window": [
+    7.04,
+    8.0
+   ]
+  },
+  "pxb-306298": {
+   "added": "2026-12-20T12:34:51+00:00",
+   "checked_at": "2026-12-20T12:34:51+00:00",
+   "creator_name": "TonyDias7",
+   "creator_url": "https://pixabay.com/videos/id-306298/",
+   "director": "the_blaze",
+   "dna": {
+    "blockiness": 1.059,
+    "camera_direction": 92.6,
+    "camera_motion": 0.025,
+    "contrast": 0.2644,
+    "edge_in": {
+     "embedding": "RCPBLwarQSionQ+oSqUDmjeir6usE4wkiijLp2QgIygQqQUiKKfDIqwo1Kl6p+kiJKT2qXunoKR9LN8cPClzJamm0yyhJy6ktSaMqOwgeKQOIS+mIKSakJon35tRMFEn6Suyqmkp66buoTyp4a1qoCakwheYIuWjQrBdqbMdSav0GKwQH6z7pagoF6xapjisoSgxlT6W5jCKqBwln6P7qFUmx5zUoyAkJiYeIfMvj6NfLd6rxRwDJGAkhyQEJTslyKtQKBeqLilDqJGpByAPoZ4h9ZymLQAtfqBcp02sM6CyJeeYkihmKM0m/CTsnvKgFyQMpwotzZSVqrYgVqR2KpsneysOoryqPqwopHqbfi4Dqnis8yVOJXankKSRoEMrJKbzJyYinarRKt4f/CQ/HC01C6Tmny6fjKBCH94leiNQrLmpOBe7nZ4YRqhuKo4ngazjqP6oMo+LH9IoXZrjL0MpSyw0LCalBqFpo7IhpSh9pAyeaq/mpGGfCymGHWSlxaNBlhYi/RfJHJMhRKayo4yrTim9oRAWKaYdKoyluJlfIJwg3SgDqS8TeyVALCoeuST2rBOgqpjxnKildBtsneYs/hNknYEtpiGonP8sg6s9rH+VfiWVLOiiaiQjnegUIKleJQ8wm5p0IzasS6KhrPklWZxyruegwCldpi8kyaqbpMMnKZ9bFZ6g2aMVIwap4yRfK3As3yu2KfmqLykpKrSeWyq3JkWowSjipO+loyiwoGEojiFKGlIkmah2FuAm65dvoIAbLChDKDYgjh0jJRSe2aJWJUmkHieOJ/cTUaYzrY+lbKsxtUabBSrCKaCdfik0JZ8kJKZko8ShyCgbKyAmLJ9+oV4u/SCxIe0na6u5rGomqKzPIYqs7yhIKtMovqk5rIolOCfvmk6gZhpWIxkiWynapAEhKyigLvKm6CWfHDQkwaQaKRWqgKAqqPgmP6dDLSUgRRrzqGeacqh2JUUnNCiTGMUmoaJfJFul+yuBHgonTCnpJrgKoiyTI/EeDKMNKrql4awXp2UilJEzqJsjO6XXpnKkdB+/KfsWMagrrAUgASm6JlmobagaIygo1qdjp2yfoanCqqipyyiWHkydjSnNFQSlrSUiKjspzqjrLH4ZN5uor/6p0J0DqX4iVKgfJkQqUqfEoNckYSetINYpmqXrJUul9yjFqp2rwyG9rCil4CjAJ7usU6yUKnUuv5ecIEel6aX2HuaUwaSFKBcknJcEodOoXht+kjcp3qvMp58k6abdrkcmA6j5qCarjh0wml2lZSwIKzskIaidqxGnhiHQKc4aPiGVGi8m5COqoIyW5ZzVoiwoJaAqFoahmqpfpjYkKCvMKKgrHiF7qw==",
+     "lab": [
+      53.09,
+      -10.88,
+      -8.61
+     ],
+     "luma": 0.4802633821964264
+    },
+    "edge_out": {
+     "embedding": "bSF8Mdypx6NIpLqnQanLIayjwqrZISggYye4qHOkCSoGqJAYP6nnotAoUqi3qFsqP6bvqhGqqqb0K1YmrSh9Iy2hny1RIQedvidEq0oiA6XfIK+qfKHwnJsm3JWoMIUbECpBqpUlpahZo4Ooia6rIlelXSDUnS6l4rDTqBKdQqpGpN0jX6o7qdAp1601poSrkShsqEcawTF/qHEnjxwXqhEmeKYAIR8kJiaSoPosdaP0LXupXJzUHoCbYxxoJGsmKausJKGrLSWZo4yoMSS9Hr4kA6WaKossCB0DovWreqLVHy6lPiYRI2UVCifdo6mkriN4pb8qFx0gqnMdzqXqKskk3iqqpdulcawXpsWMKi+kpYmoXRkcJZmiUaKhoFAqOarUG3mhCaqDK3ah6SZCIAs1P6QIqHqgIybMIhMl0yROqgSlxyXlG6khr6NSKgId5qlppWKotZvhksMk/aENMEUnICvlKyiomZiCINOhZScio0ybD68qnXOgEiqbGVKfhZ3+l3Mns5kyH4eg56XmoWqsYyi4Hheho6doKYGdZBQyIdgd5CfPp1+YBx4yLa4lySXNrLOjvKKwn2meKyLSoHQt3qH7pK4sGhXspqotx6fTrkAigiCkLDCi7xA9o9GcjqyCJKstBqq1HnSsf6BurFQoSqOfriekHyo4puSW/KoIqO4oXZnaogSi3aNVKseiZpVpK6QsCCxQJmmqYi7BJASm7CorHSGp6CJrpI6fwyVVnospIB4Fp3acvKWPH40kFhzAGhIduCELJmWjG6WTJHKhXJUTI4whM6URKYGj2qJOryihE6sRtfaTAyctKnYhDSzQJVElKKaqqN6g3ykwK8onJiBCpe0u1KhOGqSeNaxvqpYop6thGwyseycMKqIo1ac+rA4lTCcQo9ioExcFJl8mByAkqB8omif8LcmqTyMEJv0fMwtAJhSqLxO7oM8kIYwxLdghqRCMo8ihH6WdI5IhwipiIaMoOKaLKVqpmCy4FogYPyilIr0hYSyAHVwm56OuI2+Ve6v6oW0cqCT7pmQYAKEErMGeBB7aK2IcpKl/qxQbLpznH5OlS6e8IGwnSqhmq+qceqivrMmm4CkbJiKf9CKGJeajQR2RLHUgaqmYKFmc6KQprwupoaIaozceEagaFKUrWKuJqBsplCdIJsclkJ0eJ4MZYB9RqtyqpSc3rmKqdSonKBmthKkGKAstbxxpJ2KMX5jiJHGhZ6aoJ9qU+5fOoeuotqD4HaQkW6t+ptsgg6fyrromXaWVqNapQyREJk4fpSqDK4MoPqgjqncdOab1Kc8ZwZ+Fm6gW1ilfFkmVUBlgntgo558DBayhVKsMqDGhAypAKlQr3yK9rA==",
+     "lab": [
+      53.31,
+      -12.45,
+      -9.51
+     ],
+     "luma": 0.47960078716278076
+    },
+    "embedding": "FCRiMEKnNieHpVmooKNNG9iLG6rEnoAj3ySjqUOgcyiEq6cfrqklGLsnOqfLqGQk3qi/qjWqZKb8LDQk8CgNJmmnhS45J8iggCLFpn4lX6JJH3mq66MypdEjmIG8MHsooivpqUYnGKjHnWWo5630pFioLiIpGLmj9bGjqa4c1Kisls0Ucauoinwrn6xGppyroySgni+gOjGMpqsnNqXAp5AkN6HXpR4pUSawl44ujKY5Lfyr7SHAoCoTZiC0Ickj7aphKM2pESyYovGniySZIeoZS6CZK9QsHZ7qosWrVqOiFP2gfSWHGRohuSjgpKmlfyQGpWMrORKyquEgK6KWKzklkCrBpYeqH60kpLMgKy6+qEysGRYuI4mkpKJMljEqEKjIJYmkwqpqK1ChiCViIPU0taNxqLChoxiZGFIllB/CqWKp45yUn6MhORt8KQ0pKawSqc+paSGFI5Ao0ZkxMJkqRyppKcOoQKSVp3yd+ic5pSCiYa/1o8SUqyjcI32mX6aFHJMoIyInoj8CBqc4oZqraCrrpb+aHKSzKbyj7hRKITIj9iguqm+VGSbdLGUhqiI/rIinVqMRHcSkpyIIm0MsgY+3odwrwBYWpNEthqrwrfMY2iPnKx6ZHiXzmMgdzqleKJUvDKYYHx2r16Tsqb4ngqFEruWfripHppcjMawjpqMlB6Hjnv0h76W0KdapqyBzK/EqISwiKNqr5izKKACm4ytNJ0GoxSmto3ml8ChWnbcnbxoWpHoS7aiipNMme5xKocgixSaGJKQXDZ5YJW6lKabJKIEiSR6sIsWifaIRrfOm56z7tMKKzic2KbkkSSslJY4huaaxpZClQyn9KTYmiqSKpFUskaIRJZEggKtvrEcqa6z8nLeswilZKSMqX6ixqk8iFCk9orSj8iL/ISCUViYQp0clkCRXLiqnrSXZHhMigyBsKaanq5rno+Ak/aQALgIe+aJgp+ShjKcWJ/UkQSoeHloljaOEKIum5i36mXQoBiVNJPqRgCxDnmkhX6I4K4EcratZqMwjoSS3qDEjEKXUpvUhiB1fJGoh5qjxqXslHySQI+Sm7KZyJq0nH6gDqhShP6hZrBimWCkTJEmj7ybvHNylQCRhKxUnV6oRKlqgqxrcr9OqGxz7peudkKeXIRks5qjdni4mlCgRJbcpkaYAJzimzictrJuqzx8orZ2oOykxKTqsBKyGKnIuaKAvoEucmqJyFKSbT6fqKPAOGxtZpFSqOSE8pEkoqavrqdIfh6REruQlFKgqqtSq+R76oi6jMyzUKyonN6g4rHGlAKDxKPQcuKaSoMMhLik5nhuOdaSQiVQmhqGAHt+eC6pqqQMmoSkGKXUpFpf1rA==",
+    "hdr": false,
+    "height": 1440,
+    "lab": [
+     53.91,
+     -11.11,
+     -8.33
+    ],
+    "luma": 0.488,
+    "moment": -0.0373,
+    "motion": 11.2086,
+    "noise": 4.745,
+    "quality": 0.4976,
+    "ref_score": null,
+    "samples": 24,
+    "sharpness": 438.2621,
+    "shot_size": "medium",
+    "subject_motion": 2.762,
+    "subject_x": 0.467,
+    "subject_y": 0.649,
+    "version": 2,
+    "warmth": -10.55,
+    "width": 2560
+   },
+   "height": 1440,
+   "id": "pxb-306298",
+   "last_used": "2026-12-20T12:34:51+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-306298/",
+   "query": "surfers beach",
+   "runs": [
+    "50624733829"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2025/09/25/306298_medium.mp4",
+   "theme": "surf_friends",
+   "title": "ocean, sport, waves, surf, nature, surfing, sea, surfer, beach, water, seascape, surfboard, splash, outdoors, man",
+   "width": 2560,
+   "window": [
+    15.35,
+    8.0
+   ]
+  },
+  "pxb-394859": {
+   "added": "2026-12-20T12:34:04+00:00",
+   "checked_at": "2026-12-20T12:34:04+00:00",
+   "creator_name": "u_df1t3f8la3",
+   "creator_url": "https://pixabay.com/videos/id-394859/",
+   "director": "the_blaze",
+   "director_fit": {
+    "the_blaze": {
+     "at": "2026-12-20T12:37:30+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.48,
+      "composition": 0.216,
+      "emotion": 0.505,
+      "light_color": 0.802,
+      "motion": 0.251,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.591
+     },
+     "score": 0.5585,
+     "themes": {
+      "surf_friends": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "dna": {
+    "blockiness": 1.017,
+    "camera_direction": 174.6,
+    "camera_motion": 0.152,
+    "contrast": 0.5913,
+    "edge_in": {
+     "embedding": "ECbnLJOpR6TVIXqo7qX2HWcmVKugnwyeFiQ0nNmmUCuIFDAdHqY4o94hCqwXqrcgJaQ+HEerYqYjJW4QpSjFI7CoxCbXIPuenaT7rUQkMarJpnSppiC/o06eUJhNL3UbdSL6Gu8ncahJIoEo06j7pAyqJSFdJcemX7Clqo8qGar+HMAfu6iApv4daahMqS8o1SjcnnIi3zDHpb4o2KadqlAtDB2fDG8oSidCpQYq/qRPLCMSzqEfoaMjs511KPARiqwwoZyr0CB+k5kejiW2JlMpoJRAGcMpR6n8ILCmiSTXoTShQqU4HLEWTigtkwUg6ihUrUknkiRvqIwaAaRdJxSsKCvPqC6m/qUgoHOf9Cz7qSeRFSRdJ++kn5eqKOosM6XnGFeFSiUfKwGq1BmHoYQ1aqRlqgaoNSiwox0lxSpgqI6hLCQ1KBMiBSiXkPcrhq3iq72qmiDWoUwoQ6rDLGcc2igeMImg6iIJpNCeaSJ2rQ4nP66Zn88eJSgvGRWlkayNkjyDuCFEFLGO86VWIPihCjC8pJ+l8qvzoMujpqGvKMqguR1UrGKVHSmXKyEogSlRrXOmp60dGBCscRheptgk+yPUJywrcp80rL4nQSCprrAq9aJOLUcpVChpJJmofBubprMv5KlUmpurCqSfrMYovSPDo8ImOidNqTYmNB+VqZ8qdKmlHIyqT6WALHOqMBhkpQosfiiMI+ymYihGnjQjCiRPpB6mjiOfJPWmEiXzIf0qSSt3JoUhYKxQoHUjahdopVkdSxyfoB4V3KvBJgGpcKiTJocg1Sf/odwdVKKEr4Wli6WJtVukVyT8LLwsuCf6JXsnW6JTqXWo6KRqKJIj5SpQqUQqixzmlwCm+a3QnKos/KqVJo6scimEI8wqY6lhqQyl/SBLpeylzSGuHe2iIaYxJU6pFZ+DKcSmwIkYp++n1qYVKbimyKXkqEYmbZ0GLGifeqYypKmrmiRPJoCpGiYnJVYf2CK/JaKpKC78ptgNPiWqo54lSymOJGcn9qjwJvUiGqVVIr8k8hBGpxgSrCl4rEOotKfqHpAmyqh2o9klNSOZnd4gf6fDKI2kBxPNqXQhgqVjpc4iNyf3Jzqf/SnrouONjhytJM4r3aoTjo8lSqFyr4qkf6yFqAQp2afwIpOe5iA8qAQsqiMdny4gX6LLJCemeaT4p7+q0ab6rMenyieAKxCpmqxbJ0wuCJV5JM8Z8CnTKNKjqRZQKm2gyRz7pcGdu5eAkxucoaivGL+nKKc3sA0iVymFqCStESmIKo0okywRKUsrOKAPrJanbJesLCkjmKS1I7qlyCmVIImgpCgamSQsKxXMI3kNmayVqKMaDZFzoCsd5CTSpw==",
+     "lab": [
+      52.68,
+      -8.77,
+      -1.75
+     ],
+     "luma": 0.4901393949985504
+    },
+    "edge_out": {
+     "embedding": "GSgxpTOgGA5hmVGmPCThnrYjTapdoIwlkh9No9Wo9yiNq0GdJKeWouQozalYqsCkRqTDHNKpw6UjK7QgwyZoJrymLCmsIoyhcKLYrKIkgKodpdamww8dp/Qi8ZtGLZgmtilQoVAkTqlsH58m4arZp3eqPR0wJiKm9bH8qtgmDarjIvYiA6kbHz0pDqwTqKmeQiExICSnUTGAIn0pMaS7rN4pFIrTpfMrCiWrmzAqFaTCLOaoqR1YqYWWmaP7JwWi0KvAmXWqoin5HbKotSV8JtkgFSIWKBYoo6kEKAypRB5XkHqkFqTQqb8aByoOIFQk7CSvrF8mWyA2qrWjNiO5JoqiaynFpIaoEagjoAMiNizvq6mhuJWmKNantRYvlxMqVhznIUYeBiQ3KoWqMqU6q5c0e59Wqzur5ybRp0wpLCl1qOmeJCSWmBkoWCu2m8MsbqvVrU+mlyb8npklJalBLUgpNiZNMoymR54yptsgvCZKrKwlEK0/qgqkriV5IIKsEK5joYAkliD8pZedCKkiJRej9S/WoWCfEqnRH0mioCJ+IfSj1B2vq6ac4CUQKVkhayiMq9Oq5KvcmeerxCMTqysfRCfBKJ8oNJpMq3Qqn6Zhrg0kgSM3Lm0rfSYuo4OoTydBG7cw7KkkoEap5qSgq/IpSJuCqCCdhCQUqDkmaacCqsclCamjHE+oa6JWLcCrPKW7HdIoziqZJTKqZSzoj+kh6CDgJwaoVyrOorejWymPJFspTCk1IAQX46tqqYoqaSAdpcelKCTRpXaYG6d5JeGszaseK5okZy2oogoofhwprxikW6ybtLWdQiZOKxctzCoaJ0YWjSQ5p26jXqkJJ9Il7CVQqfMp6yk8GoqfHKwLqD0tQqrYJbyqfSijIxwr/KgOqCGoECabpZCiSx9GJIydMh0iJCCobyUZKdqlDiG6qG0d3aeyKfmosJ9ipAInnKU6L66qcaTTphCmBhe9JxanGiptJ2wHmyQMKMOlgDC8n48paiBSo1Cc2ik4J2UqrqgHK4UVWaj8omQlqyU5pdwg2CaHqsqlTqT+jMcmcKObqDInCCJhnGMay6oQKc0k5x9ZqoucnaJkoa6hUyMzJSsevinGqF+jTSQJIGQrEqn1lTMjM5dVsF6j96zrq+kpyKRRlwOhbiAJnEch+ySznSwm+aWPKm2pDqTDqmup0qOcpQWotCqkLPeqUKzPJY0sH6a1GliXUCkEHbOdMxnsK0WUehoApWqlwxxOHcQiLqwRpYekLKnpsAMnCyS+q3irFyg7FswdryztKiAmWqafrS6mPiBliUsi9p7MJrUULyrTKOYl/h3JGS4jIJy9JUmfp6saqM+R7KPOIFKfsyVgqA==",
+     "lab": [
+      53.06,
+      -8.4,
+      -2.86
+     ],
+     "luma": 0.49445635080337524
+    },
+    "embedding": "OyQHKgOo1xSHk/OpIaN6lWskFqvKHDIckx4To4CklypkpHmMgqjypaMoaasTqWIgCaVYkYurdqZ4K/Ucsih9JKeo/yX6ISOke6DWrAEn96kPqP6mLBixoYgmKKFQL8MgkCarpEEnQagII1MlYqmFoLOqoCBeKnipkrH6qZcoA6uZIOAcl6lRpLElNaojqdkgJifjGaaf0jCCoSoo66eUq0ErThEOoKco0SkKoFos76ZLLbClAJqlpA6cBSFrJ3AYmatkjJCpcScBoV6kviQjJgMowh2wJoUoKKnXHBWohiKSoF2hO6OYImEeeiiDG3sjJCf1rP8nMSPEqI8dn6FiJdym4SjRpNyo2qZ9o4Ym6CyDqpajLiFFKOeoAx8WIRctY6IaI6oSdSCuKvSpxaHApqk16qTPqY+oJiiDpE8nnyosqTSecSTXJaYjDSi3kdgqi62qrCmqQyNgoD0na6nRLM4oGypdMRakJKRco1Ia9SR4rNMml66apLUY2indGqKrVK1wn9Ik0R4DpY+fJagbGMMUKy8cpuekm6ptAkChyovtJ7Ka/x6Vq2WajicuLNUi/icIrcSmFaylm3eq/ht8qBAlMyhhJqoqXJvPqzEps6MUro0o+h1tLdcpAilLHnmo5CCZpAEw5ajknAaqPp7Hq04pLB0gqPog6iYkqZYjVp8fpyQpkKgwiGGlGaTJLJSqB50hod0q0CmEJsSnGiyRFtwktiThJUKoCiYCmGKoPiIdIQEqTimGI00jyKvrpRUoRiIKpQyaBiCvpPWYeKhPKASr/6nHKUohiSYjnRsfAKL5rqOhsKuttXmk5CacK3ksdipRIFkjipucqI6kO6eTJyUkVyrhqYMqsJ1en7adv6yopr8rgas/JBOrcCk7Jc0q0ak4qHClfZFzpEWht5iBlGmelRloIgypOaZVKtCmlht7p4akmaXEKYSpmZgKqRUniaVBLECn3KY7p+OoPiA1JpemEynXJSoiIyJGJq2nsy00FA8lfyWOo24l3ygyJjEp2KgIKvcgSqeSGc8kOxfSpk4jSChKq8alj6ZTJlEn+qR+ptEk+xhkmg8eAqs7KLMWMRzBqQ+PYqEqnkyknCNCKGCjSCgkpSyeyYREJeEsn6lbJagjHxwXsPWmeKzaqlAsyqZCIO+RGZB3o78pMSa7nsEk4qR9Jnul1aU1pyKrr6WQqUioUCvCK8qp2aySJG8tNKa4mSOe7SXvI6OhppysLIkeMB/jpACjmqBKGEceVqrgmLOmKaizsBkk4yYRqiusQCn1JRIniCyhKesoq6HmrMKorZ/0KUqgVRxbJ7Kg7SgwJKMf6iM3FmMpFKDZJIyeEqwZp42V4SM9FbUh3SV4pw==",
+    "hdr": false,
+    "height": 2560,
+    "lab": [
+     52.76,
+     -8.46,
+     -2.64
+    ],
+    "luma": 0.4914,
+    "moment": -0.024,
+    "motion": 10.5148,
+    "noise": 4.474,
+    "quality": 0.5122,
+    "ref_score": null,
+    "samples": 10,
+    "sharpness": 371.8127,
+    "shot_size": "medium",
+    "subject_motion": 2.011,
+    "subject_x": 0.448,
+    "subject_y": 0.294,
+    "version": 2,
+    "warmth": -4.33,
+    "width": 1440
+   },
+   "height": 2560,
+   "id": "pxb-394859",
+   "last_used": "2026-12-20T12:34:04+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-394859/",
+   "query": "surfing",
+   "runs": [
+    "50624733829"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2026/12/10/394859_medium.mp4",
+   "theme": "surf_friends",
+   "title": "surfing, ocean, waves, surfboards, sea, water, surf, outdoors, nature, adventure, coastline, beach, recreation, wave, surfboards, blue, sport, aquatic, movement, sky",
+   "usage": [
+    {
+     "at": "2026-12-20T12:37:30+00:00",
+     "director": "the_blaze",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      4
+     ],
+     "run": "50624733829",
+     "seconds": 4.29,
+     "slot": "2026-12-20-3",
+     "theme": "surf_friends",
+     "version": "2.0.0"
+    }
+   ],
+   "width": 1440,
+   "window": [
+    2.74,
     8.0
    ]
   }
