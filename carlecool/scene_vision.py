@@ -152,12 +152,12 @@ def persistent_boxes(samples, share=LOGO_SHARE, pad=LOGO_PAD):
     return [tuple(round(min(1, max(0, v)), 4) for v in m) for m in merged]
 
 
-def watermarks(src, duration, samples=LOGO_SAMPLES):
+def watermarks(src, duration, samples=LOGO_SAMPLES, *, offset=0.0):
     cap = cv2.VideoCapture(str(src))
     found = []
     try:
         for k in range(samples):
-            cap.set(cv2.CAP_PROP_POS_MSEC, duration * (k + 0.5) / samples * 1000)
+            cap.set(cv2.CAP_PROP_POS_MSEC, (offset + duration * (k + 0.5) / samples) * 1000)
             ok, frame = cap.read()
             found.append(list(text_boxes(frame)) if ok else [])
     finally:

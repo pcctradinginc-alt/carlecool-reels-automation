@@ -237,6 +237,11 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             stats["duplicate"] += 1
             continue
         reason = scene_vision.portrait(src, start, length, piece, avoid=logos)
+        if reason == "text" and logos and isinstance(job, CameraJob) and job.get("windows"):
+            # A different shot (e.g. dressing-room signage) can obscure the whole
+            # source mask. Re-evaluate the selected take with the identical OCR gate.
+            local_zones = scene_vision.watermarks(src, length, offset=start)
+            reason = scene_vision.portrait(src, start, length, piece, avoid=local_zones)
         if reason:
             stats[reason] += 1
             piece.unlink(missing_ok=True)
