@@ -641,6 +641,25 @@
    "production": "regular",
    "track_id": "2437525059",
    "excerpt": "second"
+  },
+  {
+   "issue": 472,
+   "verdict": "rejected",
+   "at": "2026-12-20T20:41:55+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion"
+   ],
+   "theme": "mechanical_orchestra",
+   "director": "visual_sampling",
+   "director_version": "3.0.0",
+   "slot": "2026-12-20-5",
+   "production": "regular",
+   "track_id": "2437525047",
+   "excerpt": "start"
   }
  ],
  "trend_choices": [
