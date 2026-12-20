@@ -1,5 +1,5 @@
 {
-  "observations": 62,
+  "observations": 63,
   "min_posts": 30,
   "min_lift": 0.15,
   "length": null,
@@ -8,27 +8,27 @@
       "n_yes": 4,
       "n_no": 10,
       "posts_yes": 5,
-      "posts_no": 54,
+      "posts_no": 55,
       "decided": false
     },
     "friends": {
       "n_yes": 9,
       "n_no": 10,
       "posts_yes": 12,
-      "posts_no": 47,
+      "posts_no": 48,
       "decided": false
     },
     "flag": {
       "n_yes": 8,
       "n_no": 10,
-      "posts_yes": 13,
+      "posts_yes": 14,
       "posts_no": 46,
       "decided": false
     },
     "car": {
-      "n_yes": 7,
+      "n_yes": 8,
       "n_no": 11,
-      "posts_yes": 12,
+      "posts_yes": 13,
       "posts_no": 47,
       "decided": false
     },
@@ -36,28 +36,28 @@
       "n_yes": 2,
       "n_no": 11,
       "posts_yes": 2,
-      "posts_no": 57,
+      "posts_no": 58,
       "decided": false
     },
     "skater": {
       "n_yes": 7,
       "n_no": 10,
       "posts_yes": 9,
-      "posts_no": 50,
+      "posts_no": 51,
       "decided": false
     },
     "woman": {
       "n_yes": 10,
       "n_no": 10,
       "posts_yes": 25,
-      "posts_no": 34,
+      "posts_no": 35,
       "decided": false
     },
     "friends2": {
       "n_yes": 0,
       "n_no": 11,
       "posts_yes": 0,
-      "posts_no": 59,
+      "posts_no": 60,
       "decided": false
     }
   },
@@ -65,272 +65,277 @@
     "n_yes": 6,
     "n_no": 11,
     "posts_yes": 13,
-    "posts_no": 49,
+    "posts_no": 50,
     "decided": false
   },
   "text": {
     "n_yes": 2,
-    "n_no": 2,
+    "n_no": 3,
     "posts_yes": 2,
-    "posts_no": 2,
+    "posts_no": 3,
     "decided": false,
     "prefer": null
   },
   "styles": {
     "lana": {
       "n": 30,
-      "median_relative": 1.003
+      "median_relative": 0.996
     },
     "rubin": {
       "n": 3,
-      "median_relative": 1.238
+      "median_relative": 1.226
     },
     "night": {
       "n": 17,
-      "median_relative": 0.983
+      "median_relative": 0.976
     }
   },
   "report": {
     "pipeline": {
       "cinematic": {
-        "n": 49,
-        "median_relative": 0.983,
+        "n": 50,
+        "median_relative": 0.996,
         "enough": true
       }
     },
     "director": {
       "night": {
         "n": 14,
-        "median_relative": 0.967,
+        "median_relative": 0.96,
         "enough": false
       },
       "lana": {
         "n": 26,
-        "median_relative": 0.945,
+        "median_relative": 0.938,
         "enough": false
       },
       "dexter_navy": {
         "n": 2,
-        "median_relative": 1.107,
+        "median_relative": 1.099,
         "enough": false
       },
       "anthony_mandler": {
-        "n": 1,
-        "median_relative": 1.19,
+        "n": 2,
+        "median_relative": 1.406,
         "enough": false
       },
       "sport": {
         "n": 3,
-        "median_relative": 1.335,
+        "median_relative": 1.328,
         "enough": false
       },
       "woodkid": {
         "n": 2,
-        "median_relative": 0.919,
+        "median_relative": 0.911,
         "enough": false
       },
       "the_blaze": {
         "n": 1,
-        "median_relative": 1.514,
+        "median_relative": 1.5,
         "enough": false
       }
     },
     "theme": {
       "drive": {
         "n": 2,
-        "median_relative": 0.876,
+        "median_relative": 0.872,
         "enough": false
       },
       "family": {
         "n": 1,
-        "median_relative": 1.142,
+        "median_relative": 1.132,
         "enough": false
       },
       "quiet": {
         "n": 1,
-        "median_relative": 1.024,
+        "median_relative": 1.015,
         "enough": false
       },
       "hamptons": {
         "n": 4,
-        "median_relative": 0.996,
+        "median_relative": 0.988,
         "enough": false
       },
       "skate": {
         "n": 3,
-        "median_relative": 0.873,
+        "median_relative": 0.867,
         "enough": false
       },
       "studio": {
         "n": 9,
-        "median_relative": 1.039,
+        "median_relative": 1.03,
         "enough": false
       },
       "projects": {
         "n": 2,
-        "median_relative": 1.257,
+        "median_relative": 1.248,
         "enough": false
       },
       "royals": {
         "n": 1,
-        "median_relative": 1.176,
+        "median_relative": 1.166,
         "enough": false
       },
       "yosemite": {
         "n": 1,
-        "median_relative": 1.691,
+        "median_relative": 1.675,
         "enough": false
       },
       "minimal": {
         "n": 3,
-        "median_relative": 0.818,
+        "median_relative": 0.812,
         "enough": false
       },
       "dynasty": {
         "n": 1,
-        "median_relative": 1.055,
+        "median_relative": 1.046,
         "enough": false
       },
       "diner": {
         "n": 1,
-        "median_relative": 0.564,
+        "median_relative": 0.561,
         "enough": false
       },
       "sportsday": {
         "n": 11,
-        "median_relative": 0.916,
+        "median_relative": 0.909,
         "enough": false
       },
       "stadium": {
         "n": 2,
-        "median_relative": 1.033,
+        "median_relative": 1.025,
         "enough": false
       },
       "warm": {
         "n": 2,
-        "median_relative": 1.142,
+        "median_relative": 1.133,
         "enough": false
       },
       "surfing": {
         "n": 1,
-        "median_relative": 0.788,
+        "median_relative": 0.783,
         "enough": false
       },
       "baseball": {
         "n": 1,
-        "median_relative": 1.19,
+        "median_relative": 1.18,
         "enough": false
       },
       "running": {
         "n": 2,
-        "median_relative": 1.191,
+        "median_relative": 1.184,
         "enough": false
       },
       "mountains_volcano": {
         "n": 1,
-        "median_relative": 0.812,
+        "median_relative": 0.806,
         "enough": false
       },
       "soccer": {
         "n": 1,
-        "median_relative": 1.349,
+        "median_relative": 1.337,
         "enough": false
       },
       "friendship": {
         "n": 1,
-        "median_relative": 1.514,
+        "median_relative": 1.5,
         "enough": false
       },
       "los_angeles": {
         "n": 1,
-        "median_relative": 1.426,
+        "median_relative": 1.414,
         "enough": false
       },
       "monuments": {
         "n": 1,
-        "median_relative": 1.025,
+        "median_relative": 1.016,
+        "enough": false
+      },
+      "california_skate": {
+        "n": 1,
+        "median_relative": 1.632,
         "enough": false
       }
     },
     "hook_strategy": {
       "motion": {
         "n": 2,
-        "median_relative": 0.958,
+        "median_relative": 0.951,
         "enough": false
       },
       "unusual": {
         "n": 2,
-        "median_relative": 1.172,
+        "median_relative": 1.164,
         "enough": false
       },
       "emotion": {
         "n": 3,
-        "median_relative": 0.812,
+        "median_relative": 0.806,
         "enough": false
       }
     },
     "excerpt": {
       "start": {
         "n": 2,
-        "median_relative": 1.069,
+        "median_relative": 1.06,
         "enough": false
       },
       "second": {
         "n": 1,
-        "median_relative": 1.19,
+        "median_relative": 1.18,
         "enough": false
       }
     },
     "trend_bucket": {
       "trend": {
         "n": 23,
-        "median_relative": 0.954,
+        "median_relative": 0.946,
         "enough": false
       },
       "signature": {
-        "n": 26,
-        "median_relative": 1.032,
+        "n": 27,
+        "median_relative": 1.03,
         "enough": false
       }
     },
     "trend_id": {
       "retro-youth-culture": {
         "n": 3,
-        "median_relative": 0.952,
+        "median_relative": 0.944,
         "enough": false
       },
       "satisfying-analog-loop": {
         "n": 11,
-        "median_relative": 0.937,
+        "median_relative": 0.93,
         "enough": false
       },
       "cinematic-escapism": {
         "n": 2,
-        "median_relative": 1.016,
+        "median_relative": 1.008,
         "enough": false
       },
       "nostalgic-memory-edit": {
         "n": 7,
-        "median_relative": 1.055,
+        "median_relative": 1.046,
         "enough": false
       }
     },
     "trend_variant": {
       "B": {
         "n": 23,
-        "median_relative": 0.954,
+        "median_relative": 0.946,
         "enough": false
       }
     },
     "emotional_payoff": {
       "present": {
         "n": 18,
-        "median_relative": 1.051,
+        "median_relative": 1.043,
         "enough": false
       },
       "absent": {
-        "n": 31,
-        "median_relative": 0.954,
+        "n": 32,
+        "median_relative": 0.958,
         "enough": true
       }
     }
@@ -519,7 +524,7 @@
       }
     },
     "tiktok": {
-      "observations": 62,
+      "observations": 63,
       "min_posts": 30,
       "min_lift": 0.15,
       "length": null,
@@ -528,27 +533,27 @@
           "n_yes": 4,
           "n_no": 10,
           "posts_yes": 5,
-          "posts_no": 54,
+          "posts_no": 55,
           "decided": false
         },
         "friends": {
           "n_yes": 9,
           "n_no": 10,
           "posts_yes": 12,
-          "posts_no": 47,
+          "posts_no": 48,
           "decided": false
         },
         "flag": {
           "n_yes": 8,
           "n_no": 10,
-          "posts_yes": 13,
+          "posts_yes": 14,
           "posts_no": 46,
           "decided": false
         },
         "car": {
-          "n_yes": 7,
+          "n_yes": 8,
           "n_no": 11,
-          "posts_yes": 12,
+          "posts_yes": 13,
           "posts_no": 47,
           "decided": false
         },
@@ -556,28 +561,28 @@
           "n_yes": 2,
           "n_no": 11,
           "posts_yes": 2,
-          "posts_no": 57,
+          "posts_no": 58,
           "decided": false
         },
         "skater": {
           "n_yes": 7,
           "n_no": 10,
           "posts_yes": 9,
-          "posts_no": 50,
+          "posts_no": 51,
           "decided": false
         },
         "woman": {
           "n_yes": 10,
           "n_no": 10,
           "posts_yes": 25,
-          "posts_no": 34,
+          "posts_no": 35,
           "decided": false
         },
         "friends2": {
           "n_yes": 0,
           "n_no": 11,
           "posts_yes": 0,
-          "posts_no": 59,
+          "posts_no": 60,
           "decided": false
         }
       },
@@ -585,281 +590,286 @@
         "n_yes": 6,
         "n_no": 11,
         "posts_yes": 13,
-        "posts_no": 49,
+        "posts_no": 50,
         "decided": false
       },
       "text": {
         "n_yes": 2,
-        "n_no": 2,
+        "n_no": 3,
         "posts_yes": 2,
-        "posts_no": 2,
+        "posts_no": 3,
         "decided": false,
         "prefer": null
       },
       "styles": {
         "lana": {
           "n": 30,
-          "median_relative": 1.003
+          "median_relative": 0.996
         },
         "rubin": {
           "n": 3,
-          "median_relative": 1.238
+          "median_relative": 1.226
         },
         "night": {
           "n": 17,
-          "median_relative": 0.983
+          "median_relative": 0.976
         }
       },
       "report": {
         "pipeline": {
           "cinematic": {
-            "n": 49,
-            "median_relative": 0.983,
+            "n": 50,
+            "median_relative": 0.996,
             "enough": true
           }
         },
         "director": {
           "night": {
             "n": 14,
-            "median_relative": 0.967,
+            "median_relative": 0.96,
             "enough": false
           },
           "lana": {
             "n": 26,
-            "median_relative": 0.945,
+            "median_relative": 0.938,
             "enough": false
           },
           "dexter_navy": {
             "n": 2,
-            "median_relative": 1.107,
+            "median_relative": 1.099,
             "enough": false
           },
           "anthony_mandler": {
-            "n": 1,
-            "median_relative": 1.19,
+            "n": 2,
+            "median_relative": 1.406,
             "enough": false
           },
           "sport": {
             "n": 3,
-            "median_relative": 1.335,
+            "median_relative": 1.328,
             "enough": false
           },
           "woodkid": {
             "n": 2,
-            "median_relative": 0.919,
+            "median_relative": 0.911,
             "enough": false
           },
           "the_blaze": {
             "n": 1,
-            "median_relative": 1.514,
+            "median_relative": 1.5,
             "enough": false
           }
         },
         "theme": {
           "drive": {
             "n": 2,
-            "median_relative": 0.876,
+            "median_relative": 0.872,
             "enough": false
           },
           "family": {
             "n": 1,
-            "median_relative": 1.142,
+            "median_relative": 1.132,
             "enough": false
           },
           "quiet": {
             "n": 1,
-            "median_relative": 1.024,
+            "median_relative": 1.015,
             "enough": false
           },
           "hamptons": {
             "n": 4,
-            "median_relative": 0.996,
+            "median_relative": 0.988,
             "enough": false
           },
           "skate": {
             "n": 3,
-            "median_relative": 0.873,
+            "median_relative": 0.867,
             "enough": false
           },
           "studio": {
             "n": 9,
-            "median_relative": 1.039,
+            "median_relative": 1.03,
             "enough": false
           },
           "projects": {
             "n": 2,
-            "median_relative": 1.257,
+            "median_relative": 1.248,
             "enough": false
           },
           "royals": {
             "n": 1,
-            "median_relative": 1.176,
+            "median_relative": 1.166,
             "enough": false
           },
           "yosemite": {
             "n": 1,
-            "median_relative": 1.691,
+            "median_relative": 1.675,
             "enough": false
           },
           "minimal": {
             "n": 3,
-            "median_relative": 0.818,
+            "median_relative": 0.812,
             "enough": false
           },
           "dynasty": {
             "n": 1,
-            "median_relative": 1.055,
+            "median_relative": 1.046,
             "enough": false
           },
           "diner": {
             "n": 1,
-            "median_relative": 0.564,
+            "median_relative": 0.561,
             "enough": false
           },
           "sportsday": {
             "n": 11,
-            "median_relative": 0.916,
+            "median_relative": 0.909,
             "enough": false
           },
           "stadium": {
             "n": 2,
-            "median_relative": 1.033,
+            "median_relative": 1.025,
             "enough": false
           },
           "warm": {
             "n": 2,
-            "median_relative": 1.142,
+            "median_relative": 1.133,
             "enough": false
           },
           "surfing": {
             "n": 1,
-            "median_relative": 0.788,
+            "median_relative": 0.783,
             "enough": false
           },
           "baseball": {
             "n": 1,
-            "median_relative": 1.19,
+            "median_relative": 1.18,
             "enough": false
           },
           "running": {
             "n": 2,
-            "median_relative": 1.191,
+            "median_relative": 1.184,
             "enough": false
           },
           "mountains_volcano": {
             "n": 1,
-            "median_relative": 0.812,
+            "median_relative": 0.806,
             "enough": false
           },
           "soccer": {
             "n": 1,
-            "median_relative": 1.349,
+            "median_relative": 1.337,
             "enough": false
           },
           "friendship": {
             "n": 1,
-            "median_relative": 1.514,
+            "median_relative": 1.5,
             "enough": false
           },
           "los_angeles": {
             "n": 1,
-            "median_relative": 1.426,
+            "median_relative": 1.414,
             "enough": false
           },
           "monuments": {
             "n": 1,
-            "median_relative": 1.025,
+            "median_relative": 1.016,
+            "enough": false
+          },
+          "california_skate": {
+            "n": 1,
+            "median_relative": 1.632,
             "enough": false
           }
         },
         "hook_strategy": {
           "motion": {
             "n": 2,
-            "median_relative": 0.958,
+            "median_relative": 0.951,
             "enough": false
           },
           "unusual": {
             "n": 2,
-            "median_relative": 1.172,
+            "median_relative": 1.164,
             "enough": false
           },
           "emotion": {
             "n": 3,
-            "median_relative": 0.812,
+            "median_relative": 0.806,
             "enough": false
           }
         },
         "excerpt": {
           "start": {
             "n": 2,
-            "median_relative": 1.069,
+            "median_relative": 1.06,
             "enough": false
           },
           "second": {
             "n": 1,
-            "median_relative": 1.19,
+            "median_relative": 1.18,
             "enough": false
           }
         },
         "trend_bucket": {
           "trend": {
             "n": 23,
-            "median_relative": 0.954,
+            "median_relative": 0.946,
             "enough": false
           },
           "signature": {
-            "n": 26,
-            "median_relative": 1.032,
+            "n": 27,
+            "median_relative": 1.03,
             "enough": false
           }
         },
         "trend_id": {
           "retro-youth-culture": {
             "n": 3,
-            "median_relative": 0.952,
+            "median_relative": 0.944,
             "enough": false
           },
           "satisfying-analog-loop": {
             "n": 11,
-            "median_relative": 0.937,
+            "median_relative": 0.93,
             "enough": false
           },
           "cinematic-escapism": {
             "n": 2,
-            "median_relative": 1.016,
+            "median_relative": 1.008,
             "enough": false
           },
           "nostalgic-memory-edit": {
             "n": 7,
-            "median_relative": 1.055,
+            "median_relative": 1.046,
             "enough": false
           }
         },
         "trend_variant": {
           "B": {
             "n": 23,
-            "median_relative": 0.954,
+            "median_relative": 0.946,
             "enough": false
           }
         },
         "emotional_payoff": {
           "present": {
             "n": 18,
-            "median_relative": 1.051,
+            "median_relative": 1.043,
             "enough": false
           },
           "absent": {
-            "n": 31,
-            "median_relative": 0.954,
+            "n": 32,
+            "median_relative": 0.958,
             "enough": true
           }
         }
       }
     }
   },
-  "observations_all": 71,
+  "observations_all": 72,
   "compare_at": "d2",
-  "built_at": "2026-12-19T23:00:27+00:00",
+  "built_at": "2026-12-20T04:56:12+00:00",
   "within_song": {
     "instagram": {
       "relative": {
@@ -1179,13 +1189,13 @@
       "relative": {
         "length_bucket": {
           "long": {
-            "songs": 7,
-            "lift": -0.189,
+            "songs": 8,
+            "lift": -0.243,
             "interval_90": [
-              -0.381,
-              0.007
+              -0.382,
+              -0.076
             ],
-            "same_direction": "5/7",
+            "same_direction": "6/8",
             "clean_pairs": 1,
             "enough_songs": true,
             "recommend": null
@@ -1194,8 +1204,8 @@
             "songs": 2,
             "lift": -0.193,
             "interval_90": [
-              -0.31,
-              -0.056
+              -0.309,
+              -0.057
             ],
             "same_direction": "2/2",
             "clean_pairs": 0,
@@ -1203,23 +1213,23 @@
             "recommend": null
           },
           "short": {
-            "songs": 8,
-            "lift": 0.143,
+            "songs": 9,
+            "lift": 0.232,
             "interval_90": [
-              -0.058,
-              0.516
+              -0.007,
+              0.614
             ],
-            "same_direction": "5/8",
+            "same_direction": "6/9",
             "clean_pairs": 1,
             "enough_songs": true,
             "recommend": null
           },
           "very_short": {
             "songs": 1,
-            "lift": 0.183,
+            "lift": 0.18,
             "interval_90": [
-              0.183,
-              0.183
+              0.18,
+              0.18
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1230,10 +1240,10 @@
         "excerpt": {
           "hook": {
             "songs": 7,
-            "lift": -0.034,
+            "lift": -0.035,
             "interval_90": [
-              -0.108,
-              0.249
+              -0.107,
+              0.473
             ],
             "same_direction": "4/7",
             "clean_pairs": 2,
@@ -1242,10 +1252,10 @@
           },
           "second": {
             "songs": 8,
-            "lift": -0.049,
+            "lift": -0.051,
             "interval_90": [
               -0.226,
-              0.208
+              0.191
             ],
             "same_direction": "4/8",
             "clean_pairs": 1,
@@ -1254,10 +1264,10 @@
           },
           "start": {
             "songs": 7,
-            "lift": -0.007,
+            "lift": -0.006,
             "interval_90": [
-              -0.193,
-              0.208
+              -0.233,
+              0.205
             ],
             "same_direction": "4/7",
             "clean_pairs": 3,
@@ -1268,10 +1278,10 @@
         "hook_strategy": {
           "emotion": {
             "songs": 6,
-            "lift": 0.027,
+            "lift": -0.003,
             "interval_90": [
-              -0.31,
-              0.322
+              -0.309,
+              0.321
             ],
             "same_direction": "3/6",
             "clean_pairs": 2,
@@ -1280,9 +1290,9 @@
           },
           "motion": {
             "songs": 7,
-            "lift": -0.108,
+            "lift": -0.107,
             "interval_90": [
-              -0.163,
+              -0.178,
               -0.026
             ],
             "same_direction": "6/7",
@@ -1292,10 +1302,10 @@
           },
           "music": {
             "songs": 9,
-            "lift": 0.211,
+            "lift": 0.253,
             "interval_90": [
-              -0.047,
-              0.448
+              -0.045,
+              0.447
             ],
             "same_direction": "6/9",
             "clean_pairs": 4,
@@ -1304,10 +1314,10 @@
           },
           "unusual": {
             "songs": 9,
-            "lift": 0.089,
+            "lift": 0.087,
             "interval_90": [
-              -0.193,
-              0.185
+              -0.192,
+              0.154
             ],
             "same_direction": "5/9",
             "clean_pairs": 2,
@@ -1318,24 +1328,24 @@
         "text_hook": {
           "False": {
             "songs": 8,
-            "lift": -0.053,
+            "lift": 0.043,
             "interval_90": [
-              -0.185,
+              -0.184,
               0.336
             ],
-            "same_direction": "4/8",
+            "same_direction": "5/8",
             "clean_pairs": 0,
             "enough_songs": true,
             "recommend": null
           },
           "True": {
             "songs": 8,
-            "lift": 0.056,
+            "lift": -0.041,
             "interval_90": [
               -0.251,
-              0.227
+              0.226
             ],
-            "same_direction": "4/8",
+            "same_direction": "5/8",
             "clean_pairs": 0,
             "enough_songs": true,
             "recommend": null
@@ -1344,10 +1354,10 @@
         "opening_source": {
           "coverr": {
             "songs": 8,
-            "lift": -0.009,
+            "lift": 0.045,
             "interval_90": [
               -0.146,
-              0.307
+              0.306
             ],
             "same_direction": "4/8",
             "clean_pairs": 1,
@@ -1356,10 +1366,10 @@
           },
           "owned": {
             "songs": 1,
-            "lift": 0.051,
+            "lift": 0.049,
             "interval_90": [
-              0.051,
-              0.051
+              0.049,
+              0.049
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1368,9 +1378,9 @@
           },
           "pixabay": {
             "songs": 8,
-            "lift": 0.009,
+            "lift": -0.015,
             "interval_90": [
-              -0.13,
+              -0.154,
               0.171
             ],
             "same_direction": "4/8",
@@ -1380,10 +1390,10 @@
           },
           "prelinger": {
             "songs": 2,
-            "lift": 0.365,
+            "lift": 0.364,
             "interval_90": [
               0.011,
-              0.842
+              0.839
             ],
             "same_direction": "2/2",
             "clean_pairs": 0,
@@ -1394,10 +1404,22 @@
         "theme": {
           "baseball": {
             "songs": 1,
-            "lift": -0.133,
+            "lift": -0.134,
             "interval_90": [
-              -0.133,
-              -0.133
+              -0.134,
+              -0.134
+            ],
+            "same_direction": "1/1",
+            "clean_pairs": 0,
+            "enough_songs": false,
+            "recommend": null
+          },
+          "california_skate": {
+            "songs": 1,
+            "lift": 0.842,
+            "interval_90": [
+              0.842,
+              0.842
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1406,10 +1428,10 @@
           },
           "diner": {
             "songs": 1,
-            "lift": -0.463,
+            "lift": -0.462,
             "interval_90": [
-              -0.463,
-              -0.463
+              -0.462,
+              -0.462
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1418,10 +1440,10 @@
           },
           "drive": {
             "songs": 2,
-            "lift": -0.203,
+            "lift": -0.201,
             "interval_90": [
-              -0.213,
-              -0.193
+              -0.21,
+              -0.192
             ],
             "same_direction": "2/2",
             "clean_pairs": 0,
@@ -1442,10 +1464,10 @@
           },
           "family": {
             "songs": 1,
-            "lift": -0.182,
+            "lift": -0.184,
             "interval_90": [
-              -0.182,
-              -0.182
+              -0.184,
+              -0.184
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1454,10 +1476,10 @@
           },
           "friendship": {
             "songs": 1,
-            "lift": 0.641,
+            "lift": 0.638,
             "interval_90": [
-              0.641,
-              0.641
+              0.638,
+              0.638
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1469,7 +1491,7 @@
             "lift": 0.013,
             "interval_90": [
               -0.153,
-              0.752
+              0.753
             ],
             "same_direction": "2/4",
             "clean_pairs": 0,
@@ -1478,10 +1500,10 @@
           },
           "los_angeles": {
             "songs": 1,
-            "lift": 0.564,
+            "lift": 0.56,
             "interval_90": [
-              0.564,
-              0.564
+              0.56,
+              0.56
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1490,9 +1512,9 @@
           },
           "minimal": {
             "songs": 2,
-            "lift": -0.067,
+            "lift": -0.066,
             "interval_90": [
-              -0.271,
+              -0.269,
               0.194
             ],
             "same_direction": "1/2",
@@ -1502,10 +1524,10 @@
           },
           "monuments": {
             "songs": 1,
-            "lift": 0.011,
+            "lift": 0.01,
             "interval_90": [
-              0.011,
-              0.011
+              0.01,
+              0.01
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1514,10 +1536,10 @@
           },
           "mountains_volcano": {
             "songs": 1,
-            "lift": -0.262,
+            "lift": -0.261,
             "interval_90": [
-              -0.262,
-              -0.262
+              -0.261,
+              -0.261
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1528,7 +1550,7 @@
             "songs": 2,
             "lift": 0.16,
             "interval_90": [
-              -0.108,
+              -0.107,
               0.508
             ],
             "same_direction": "1/2",
@@ -1538,10 +1560,10 @@
           },
           "quiet": {
             "songs": 1,
-            "lift": 0.03,
+            "lift": 0.029,
             "interval_90": [
-              0.03,
-              0.03
+              0.029,
+              0.029
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1562,10 +1584,10 @@
           },
           "running": {
             "songs": 2,
-            "lift": 0.242,
+            "lift": 0.243,
             "interval_90": [
               0.001,
-              0.542
+              0.544
             ],
             "same_direction": "2/2",
             "clean_pairs": 0,
@@ -1576,7 +1598,7 @@
             "songs": 2,
             "lift": -0.097,
             "interval_90": [
-              -0.163,
+              -0.162,
               -0.026
             ],
             "same_direction": "2/2",
@@ -1586,10 +1608,10 @@
           },
           "soccer": {
             "songs": 1,
-            "lift": 0.427,
+            "lift": 0.423,
             "interval_90": [
-              0.427,
-              0.427
+              0.423,
+              0.423
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1598,22 +1620,22 @@
           },
           "sportsday": {
             "songs": 6,
-            "lift": 0.044,
+            "lift": -0.002,
             "interval_90": [
-              -0.166,
-              0.192
+              -0.193,
+              0.153
             ],
-            "same_direction": "4/6",
+            "same_direction": "3/6",
             "clean_pairs": 1,
             "enough_songs": true,
             "recommend": null
           },
           "stadium": {
             "songs": 2,
-            "lift": 0.109,
+            "lift": 0.076,
             "interval_90": [
-              -0.053,
-              0.299
+              -0.107,
+              0.296
             ],
             "same_direction": "1/2",
             "clean_pairs": 0,
@@ -1622,10 +1644,10 @@
           },
           "studio": {
             "songs": 3,
-            "lift": 0.038,
+            "lift": 0.012,
             "interval_90": [
               -0.012,
-              0.228
+              0.227
             ],
             "same_direction": "2/3",
             "clean_pairs": 0,
@@ -1634,10 +1656,10 @@
           },
           "surfing": {
             "songs": 1,
-            "lift": -0.358,
+            "lift": -0.356,
             "interval_90": [
-              -0.358,
-              -0.358
+              -0.356,
+              -0.356
             ],
             "same_direction": "1/1",
             "clean_pairs": 1,
@@ -1646,10 +1668,10 @@
           },
           "warm": {
             "songs": 2,
-            "lift": 0.153,
+            "lift": 0.152,
             "interval_90": [
-              -0.061,
-              0.416
+              -0.062,
+              0.414
             ],
             "same_direction": "1/2",
             "clean_pairs": 0,
@@ -1658,10 +1680,10 @@
           },
           "yosemite": {
             "songs": 1,
-            "lift": 0.842,
+            "lift": 0.839,
             "interval_90": [
-              0.842,
-              0.842
+              0.839,
+              0.839
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1671,13 +1693,13 @@
         },
         "director": {
           "anthony_mandler": {
-            "songs": 1,
-            "lift": -0.258,
+            "songs": 2,
+            "lift": 0.168,
             "interval_90": [
-              -0.258,
-              -0.258
+              -0.259,
+              0.842
             ],
-            "same_direction": "1/1",
+            "same_direction": "1/2",
             "clean_pairs": 0,
             "enough_songs": false,
             "recommend": null
@@ -1686,8 +1708,8 @@
             "songs": 2,
             "lift": 0.006,
             "interval_90": [
-              -0.358,
-              0.575
+              -0.356,
+              0.572
             ],
             "same_direction": "1/2",
             "clean_pairs": 0,
@@ -1698,7 +1720,7 @@
             "songs": 10,
             "lift": 0.022,
             "interval_90": [
-              -0.138,
+              -0.153,
               0.194
             ],
             "same_direction": "6/10",
@@ -1708,10 +1730,10 @@
           },
           "night": {
             "songs": 6,
-            "lift": 0.01,
+            "lift": 0.009,
             "interval_90": [
               -0.158,
-              0.149
+              0.091
             ],
             "same_direction": "3/6",
             "clean_pairs": 0,
@@ -1720,10 +1742,10 @@
           },
           "sport": {
             "songs": 3,
-            "lift": 0.427,
+            "lift": 0.423,
             "interval_90": [
               0.001,
-              0.542
+              0.544
             ],
             "same_direction": "3/3",
             "clean_pairs": 0,
@@ -1732,10 +1754,10 @@
           },
           "the_blaze": {
             "songs": 1,
-            "lift": 0.641,
+            "lift": 0.638,
             "interval_90": [
-              0.641,
-              0.641
+              0.638,
+              0.638
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -1746,8 +1768,8 @@
             "songs": 2,
             "lift": -0.164,
             "interval_90": [
-              -0.31,
-              0.011
+              -0.309,
+              0.01
             ],
             "same_direction": "1/2",
             "clean_pairs": 0,
@@ -1759,13 +1781,13 @@
       "watch": {
         "length_bucket": {
           "long": {
-            "songs": 7,
-            "lift": -0.442,
+            "songs": 8,
+            "lift": -0.494,
             "interval_90": [
-              -0.556,
-              -0.151
+              -0.586,
+              -0.264
             ],
-            "same_direction": "7/7",
+            "same_direction": "8/8",
             "clean_pairs": 1,
             "enough_songs": true,
             "recommend": "less"
@@ -1783,16 +1805,16 @@
             "recommend": null
           },
           "short": {
-            "songs": 8,
-            "lift": 0.625,
+            "songs": 9,
+            "lift": 0.691,
             "interval_90": [
-              0.094,
-              0.978
+              0.178,
+              1.181
             ],
-            "same_direction": "7/8",
+            "same_direction": "8/9",
             "clean_pairs": 1,
             "enough_songs": true,
-            "recommend": null
+            "recommend": "more"
           },
           "very_short": {
             "songs": 1,
@@ -1813,7 +1835,7 @@
             "lift": -0.014,
             "interval_90": [
               -0.236,
-              0.265
+              0.37
             ],
             "same_direction": "4/7",
             "clean_pairs": 2,
@@ -1848,9 +1870,9 @@
         "hook_strategy": {
           "emotion": {
             "songs": 6,
-            "lift": -0.069,
+            "lift": -0.101,
             "interval_90": [
-              -0.24,
+              -0.266,
               0.505
             ],
             "same_direction": "3/6",
@@ -1860,7 +1882,7 @@
           },
           "motion": {
             "songs": 7,
-            "lift": -0.184,
+            "lift": -0.215,
             "interval_90": [
               -0.428,
               -0.04
@@ -1887,7 +1909,7 @@
             "lift": 0.116,
             "interval_90": [
               -0.04,
-              0.255
+              0.196
             ],
             "same_direction": "5/9",
             "clean_pairs": 2,
@@ -1900,7 +1922,7 @@
             "songs": 8,
             "lift": -0.077,
             "interval_90": [
-              -0.262,
+              -0.259,
               0.178
             ],
             "same_direction": "5/8",
@@ -1913,7 +1935,7 @@
             "lift": 0.083,
             "interval_90": [
               -0.151,
-              0.354
+              0.349
             ],
             "same_direction": "5/8",
             "clean_pairs": 0,
@@ -1924,7 +1946,7 @@
         "opening_source": {
           "coverr": {
             "songs": 8,
-            "lift": 0.09,
+            "lift": 0.17,
             "interval_90": [
               -0.194,
               0.282
@@ -1948,9 +1970,9 @@
           },
           "pixabay": {
             "songs": 8,
-            "lift": -0.057,
+            "lift": -0.103,
             "interval_90": [
-              -0.204,
+              -0.221,
               0.241
             ],
             "same_direction": "6/8",
@@ -1978,6 +2000,18 @@
             "interval_90": [
               0.023,
               0.023
+            ],
+            "same_direction": "1/1",
+            "clean_pairs": 0,
+            "enough_songs": false,
+            "recommend": null
+          },
+          "california_skate": {
+            "songs": 1,
+            "lift": 3.319,
+            "interval_90": [
+              3.319,
+              3.319
             ],
             "same_direction": "1/1",
             "clean_pairs": 0,
@@ -2178,21 +2212,21 @@
           },
           "sportsday": {
             "songs": 6,
-            "lift": 0.012,
+            "lift": -0.032,
             "interval_90": [
               -0.186,
-              0.113
+              0.065
             ],
-            "same_direction": "3/6",
+            "same_direction": "4/6",
             "clean_pairs": 1,
             "enough_songs": true,
             "recommend": null
           },
           "stadium": {
             "songs": 2,
-            "lift": 0.147,
+            "lift": 0.108,
             "interval_90": [
-              -0.09,
+              -0.15,
               0.445
             ],
             "same_direction": "1/2",
@@ -2202,7 +2236,7 @@
           },
           "studio": {
             "songs": 3,
-            "lift": 0.037,
+            "lift": -0.009,
             "interval_90": [
               -0.144,
               0.421
@@ -2251,13 +2285,13 @@
         },
         "director": {
           "anthony_mandler": {
-            "songs": 1,
-            "lift": 0.042,
+            "songs": 2,
+            "lift": 1.121,
             "interval_90": [
               0.042,
-              0.042
+              3.319
             ],
-            "same_direction": "1/1",
+            "same_direction": "2/2",
             "clean_pairs": 0,
             "enough_songs": false,
             "recommend": null
@@ -2291,7 +2325,7 @@
             "lift": 0.029,
             "interval_90": [
               -0.213,
-              0.283
+              0.253
             ],
             "same_direction": "3/6",
             "clean_pairs": 0,
@@ -2344,13 +2378,13 @@
     "tiktok": {
       "7d": {
         "clicks": 0,
-        "views": 4789,
+        "views": 4399,
         "status": "partial",
         "per_1000_views": null
       },
       "28d": {
         "clicks": 0,
-        "views": 18894,
+        "views": 17992,
         "status": "partial",
         "per_1000_views": null
       }
@@ -2358,13 +2392,13 @@
     "instagram": {
       "7d": {
         "clicks": 0,
-        "views": 262,
+        "views": 203,
         "status": "partial",
         "per_1000_views": null
       },
       "28d": {
         "clicks": 0,
-        "views": 793,
+        "views": 773,
         "status": "partial",
         "per_1000_views": null
       }
