@@ -7739,6 +7739,38 @@
         "space": "tight",
         "bpm": 92.3
       }
+    },
+    {
+      "at": "2026-12-20T10:18:28+00:00",
+      "kind": "daily",
+      "run_id": 50610759392,
+      "track_id": "2437525059",
+      "video_ids": [
+        "scene-a33701af0f23ff98c7d1908257c934a2",
+        "scene-964a498cae84e6546ffd1ed44894ea32",
+        "pl-chi_000027",
+        "CY42HAIDv4"
+      ],
+      "sha256": "1b303e16f89cc7eb90a88f59edb4e083867abd11dc8e665f96311c29ed488300",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "classic_hollywood",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "short",
+      "director": "anthony_mandler",
+      "bildwelt": "tropico",
+      "dominant_colour": "Dusty Pink",
+      "director_version": "2.0.0",
+      "slot": "2026-12-20-2",
+      "music": {
+        "tempo": "slow",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 76.0
+      }
     }
   ]
 }
