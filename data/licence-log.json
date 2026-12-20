@@ -43751,6 +43751,129 @@
      "quality": 0.3561
     }
    ]
+  },
+  {
+   "at": "2026-12-20T07:26:01+00:00",
+   "run_id": 50595856812,
+   "song": "carl e cool - ducktales (da da da ddd)",
+   "sha256": "4f88559099ff09c0511bf728432e7dec4c5110223b5036e86e2311d8a1c0f89a",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by u_nur2qxjj08, Video by 3632036, Video by Matthias_Groeneveld, Video by MarandaP, Video by ninosouza, Video by NASA-Imagery, Video by wowfactorfilms)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-389767",
+     "provider": "pixabay",
+     "title": "ballet, dancer, ballet barre, dance studio, graceful, poise, exercise, fitness, ballet shoes, stretching, elegant, ballet routine, flexibility, ballet pose, training, ballet practice, coordination, mo",
+     "page": "https://pixabay.com/videos/id-389767/",
+     "creator": "u_nur2qxjj08",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "choreography",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4163
+    },
+    {
+     "id": "pxb-33977",
+     "provider": "pixabay",
+     "title": "river dance, girl, irish, public, street performance, dance, group tap dance",
+     "page": "https://pixabay.com/videos/id-33977/",
+     "creator": "3632036",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "tap dance",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5755
+    },
+    {
+     "id": "pxb-142039",
+     "provider": "pixabay",
+     "title": "percussion, steel drum, drummer, music, dance, dancer, exercise, group, promenade, seaside, ocean, sunset, spain, gran canaria, outdoor, rhythm, performance, celebration, tourist, movement, leisure",
+     "page": "https://pixabay.com/videos/id-142039/",
+     "creator": "Matthias_Groeneveld",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "tap dancer",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4235
+    },
+    {
+     "id": "pxb-21909",
+     "provider": "pixabay",
+     "title": "voladores de papantla, ritual, traditional dance, pole, rope, aerial performance, acrobat, performer, traditional costume, mexican culture, ceremony, festival, descent, rotation, height, blue sky, out",
+     "page": "https://pixabay.com/videos/id-21909/",
+     "creator": "MarandaP",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "acrobatic dance",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.4836
+    },
+    {
+     "id": "pxb-26726",
+     "provider": "pixabay",
+     "title": "party, music, dance, club, celebration, lights, spotlight, sound, celebrate, woman, musician, elderly, live-music, instrument, adult, nightlife, concert, festival, stage, gathering",
+     "page": "https://pixabay.com/videos/id-26726/",
+     "creator": "ninosouza",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "acro dance",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5561
+    },
+    {
+     "id": "pxb-229",
+     "provider": "pixabay",
+     "title": "space-shuttle, launch, rocket, spacecraft, liftoff, propulsion, rocket-engine, exhaust, flame, smoke, smoke-plume, booster, spaceflight, astronautics, exploration, launchpad, florida, cape-canaveral, ",
+     "page": "https://pixabay.com/videos/id-229/",
+     "creator": "NASA-Imagery",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "american flag",
+     "signature": true,
+     "used": true,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.5632
+    },
+    {
+     "id": "pxb-28039",
+     "provider": "pixabay",
+     "title": "porsche spyder, vintage porsche, porsche, classic, car",
+     "page": "https://pixabay.com/videos/id-28039/",
+     "creator": "wowfactorfilms",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "porsche",
+     "signature": true,
+     "used": false,
+     "library": false,
+     "shot_size": null,
+     "quality": 0.6987
+    }
+   ]
   }
  ]
 }
