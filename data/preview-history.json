@@ -7838,6 +7838,39 @@
         "space": "tight",
         "bpm": 152.0
       }
+    },
+    {
+      "at": "2026-12-20T20:22:37+00:00",
+      "kind": "daily",
+      "run_id": 50673359078,
+      "track_id": "2437525047",
+      "video_ids": [
+        "pxb-177415",
+        "pxb-112403",
+        "wm-34fac3c53ee5",
+        "pt-a6c752af-b6ab-4620-bfba-ea5992cafd10"
+      ],
+      "sha256": "c9a5b7b66baa9fd7c4a1c728c414a24178d4de94b395d475f3c1725b62a6837c",
+      "trigger": "workflow_dispatch",
+      "style": "visual_sampling",
+      "theme": "mechanical_orchestra",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "mechanical orchestra",
+      "excerpt": "start",
+      "length_bucket": "very_short",
+      "director": "visual_sampling",
+      "bildwelt": "sampler",
+      "dominant_colour": "Paper White",
+      "director_version": "3.0.0",
+      "slot": "2026-12-20-5",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
