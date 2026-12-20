@@ -9997,6 +9997,84 @@
    "hook_strategy": "music",
    "scenes": 9,
    "length_s": 12.74
+  },
+  {
+   "issue": 472,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-177415",
+    "pxb-112403",
+    "wm-34fac3c53ee5",
+    "pt-a6c752af-b6ab-4620-bfba-ea5992cafd10"
+   ],
+   "run_id": 50673359078,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1484,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 33,
+     "eligible": 3,
+     "reserve_locked": 2,
+     "selected": 5,
+     "with_file": 11
+    },
+    "library_rendered": 1,
+    "on_theme": 22,
+    "on_theme_left_out": {},
+    "reachable": 29,
+    "rendered": 4,
+    "screen_time": {
+     "pt-a6c752af-b6ab-4620-bfba-ea5992cafd10": 0.83,
+     "pxb-112403": 2.54,
+     "pxb-177415": 1.67,
+     "wm-34fac3c53ee5": 1.71
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "clockwork",
+    "escalator",
+    "piston engine",
+    "printing press"
+   ],
+   "style": "visual_sampling",
+   "variant": null,
+   "theme": "mechanical_orchestra",
+   "opening_clip": "pxb-112403",
+   "pipeline": "cinematic",
+   "critic": 0.726,
+   "coherence": 0.3795,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6598,
+    "coherence": 0.3795,
+    "critic_total": 0.423,
+    "critic_weight": 0.0,
+    "director_total": 0.6598,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.0,
+    "narrative_total": 0.576,
+    "opening": 0.8634,
+    "quality": 0.4515,
+    "seconds": 6.75,
+    "total": 0.7005,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 5,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 6.76
   }
  ]
 }
