@@ -589,6 +589,39 @@
    "production": "manual_test",
    "track_id": "2437525038",
    "excerpt": "start"
+  },
+  {
+   "issue": 462,
+   "verdict": "rejected",
+   "at": "2026-12-20T07:25:11+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "off_theme",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics"
+   ],
+   "theme": "ballet_dance",
+   "director": "woodkid",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525044",
+   "excerpt": "start",
+   "scenes": [
+    1,
+    3,
+    5
+   ],
+   "scene_clips": [
+    "pxb-211761",
+    "pxb-161531",
+    "pxb-41244"
+   ]
   }
  ],
  "trend_choices": [
