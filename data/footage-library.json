@@ -103013,7 +103013,7 @@
   },
   "pxb-134776": {
    "added": "2026-12-17T19:03:41+00:00",
-   "checked_at": "2026-12-19T13:56:32+00:00",
+   "checked_at": "2026-12-20T01:54:13+00:00",
    "creator_name": "sharkolot",
    "creator_url": "https://pixabay.com/videos/id-134776/",
    "director": "woodkid",
@@ -103066,14 +103066,15 @@
    },
    "height": 1439,
    "id": "pxb-134776",
-   "last_used": "2026-12-19T13:56:32+00:00",
+   "last_used": "2026-12-20T01:54:13+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-134776/",
    "query": "ballet",
    "runs": [
     "50132438334",
-    "50495232414"
+    "50495232414",
+    "50561299136"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -112348,7 +112349,7 @@
   },
   "pxb-384656": {
    "added": "2026-12-19T16:24:21+00:00",
-   "checked_at": "2026-12-20T00:43:44+00:00",
+   "checked_at": "2026-12-20T01:54:08+00:00",
    "creator_name": "cami_snapshot",
    "creator_url": "https://pixabay.com/videos/id-384656/",
    "director": "woodkid",
@@ -112401,16 +112402,17 @@
    },
    "height": 1280,
    "id": "pxb-384656",
-   "last_used": "2026-12-20T00:43:44+00:00",
+   "last_used": "2026-12-20T01:54:08+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-384656/",
-   "query": "dancer black white",
+   "query": "choreography",
    "runs": [
     "50508910749",
     "50527900788",
     "50548557668",
-    "50554479736"
+    "50554479736",
+    "50561299136"
    ],
    "seconds": 5.53,
    "source": "pixabay",
@@ -113055,7 +113057,7 @@
   },
   "pxb-227859": {
    "added": "2026-12-19T19:35:51+00:00",
-   "checked_at": "2026-12-19T19:35:51+00:00",
+   "checked_at": "2026-12-20T01:54:26+00:00",
    "creator_name": "xtrovarts",
    "creator_url": "https://pixabay.com/videos/id-227859/",
    "director": "woodkid",
@@ -113108,13 +113110,14 @@
    },
    "height": 1440,
    "id": "pxb-227859",
-   "last_used": "2026-12-19T19:35:51+00:00",
+   "last_used": "2026-12-20T01:54:26+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-227859/",
    "query": "dancer",
    "runs": [
-    "50527900788"
+    "50527900788",
+    "50561299136"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -113465,7 +113468,7 @@
    ],
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-20T00:36:10+00:00",
+     "at": "2026-12-20T01:48:02+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.955,
@@ -114526,6 +114529,80 @@
    "window": [
     0.0,
     7.01
+   ]
+  },
+  "pt-6b6c4511-a09e-41b1-b602-74ca252ab243": {
+   "added": "2026-12-20T01:54:10+00:00",
+   "checked_at": "2026-12-20T01:54:10+00:00",
+   "creator_name": "DI MONDO Nathalie (tube-arts-lettres-sciences-humaines.apps.education.fr)",
+   "creator_url": "https://tube-arts-lettres-sciences-humaines.apps.education.fr/videos/watch/6b6c4511-a09e-41b1-b602-74ca252ab243",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 1.072,
+    "camera_direction": 1.6,
+    "camera_motion": 0.302,
+    "contrast": 0.3532,
+    "edge_in": {
+     "embedding": "f6sFrpGlfaiepBIo4JkqK94lPY8JpB0gv6QwpkKnCKHWLwuo4iVVqBAlECbWqaAbw6CBotWlNSSep8Yo96E8JPCjDJ/1mWQrcSkKoO2hqamKJQ6r0qKnKLqmopfFHzymzyWUIFQmWSqXoW4okatWJUOpoBQOo26kfqvrqAorip62GWgZNiSCn/8mjyHqraKgwZxGGAmUhCQRLFCnGaYIo+0lnJ6sna+nG5F8pqmksx+sLPQmAqjxJXSqhSfbJiUflRw5JY2W6KrFId2hiyRBI8akcR+bp2gqcCKgkcsixyaYiuwoFqXMolkaPqQOpyonGazLqWIRziMFqjcY+QMWJNmonyL7JK0pCSD+IRqjby1IKLCj7ifALFgkpqYCINYkFikspwejV6gJJzGhgiEqHgY3OB3IJ4MaGpc/p/QrDCdcmzKiDaHnJCWlVBwiKmmsjKrFKEqpvSB+qAkma6ubIxkoRygOMg2q4BvaHdIg2R9ZqvwkrbDQp2QkFiwgHRkqDaf+oNeSvR3Do9mnVB+RnRImKS4BnxOhHSYOqEyax6NPJDydDqBBq8Siiha2n/uVSyLmqjUdyyzDJQclCqKnHzUlD6XpoIGfSiO3pqkriqjFqj0rMqwNJu0XqyY/pKKRMax1skGdp6kOp5kiRqKJLYIeySMcJqQk4CfrrUuiGRsyma4Yp6ceHfueIR3+Hc8gdJ4OAXem6ia5GTqksDAPHFUn0ydSBYSp2SZTpjGl16DYJFKhZBpTKIWepqJ8JnMo1iFZKfkiISROJGOp5qF3IQUhTp5Apqkh6qiwlZ8hoBk7ryycl6kHt8+h2SE4ouknpJx4oBuYNaQrqXanD6hvLJGihBLHI8Uic6RapbgsyB8CoWqX0xlzJtijKSWfqo8ozaRVqb4dfyMrJyohaCioIQ+hLqWOJxSdtSjXpiWurptgmj2lIK52JY0nS6FZpO6cBSKUHkElUKKUqIygaBGZJSwpZpSxJQImY5+PKF0XfCqmogmoeRPPpWyU3iW5pTcZ0SLKqGSmFKfspT6gaCCFqaumiiqFpSco0q1fH0UlJ6G7posZlJoGqA8YVh8VpkgpOCRDpDygmCSeJrCcQaV5JCujh6lDKdsW3J1NJL4mAagDIEqocJsDqameJqiKJYcnkhmZoaOsK6baHBmirSHdlugiVSO8KG8pOCoTJRKpPxb3IIulUyV3qNGoCaWpqQChgyImoLagqiUzKy2lyCJ3GtukSh5epeGkUCTgJUSp2xTNKh4phKjArSioyKCWJQOebiSCKwMoQx3WKTIlqJx4qJ6mDyRHJNGhTawCoV8ogy/amxwkBy16pjUkaijLHmetd6rcp5yjUKV6pG4lnCUVIg==",
+     "lab": [
+      25.15,
+      2.37,
+      -27.18
+     ],
+     "luma": 0.20855112373828888
+    },
+    "edge_out": {
+     "embedding": "UqhAJj6tcxxqEMSk0Rs7J7IgWh9tIpglyaVkISSnGpltLd+gJChqpa8i3ycCqLCZZCFVITWcOii/Iv4nv6KumAel4KVwIaQojSd2Ie8dp6WtIqerdqsVKPad06SaJU0a9iVWITmZUqRKo40mZiMiHbSoNiLSGnYZ3q5gpIsoPKW7nR4iFST5os4ZJaWVrKelHp0sowehOyqiKimkDJ0LlwYpTaI5pNuigaALp86ptaVpLdUf6Ja0ITuodib7IlChyCAzG7efzaoLJGsjVKcDnZWUcaXnpyUkjCEBnsIrXBeMlOQm8B+AKDkgX6JHoBcbf6c7ot6ivyCzqfAjxyZMJ1Cmv5mXoNgohAltICkl5i1nl30jUiXVI4KZ1SAAk5skYSufpaKkbJh5JcihCJOcHGw3cJxiJuMaHBcupWyb+yRNJn6jhpCZKA+kuCn5J6uuF62sIHeoXxzvqUchGanYIEagByVlMNCpfZ7wpW0b85QZrF4airLupm4lsikLHqepxqbioxicn6WEKP+l+xpZCWAe2S+GoMCnsSMNqCMWiaSUmMOarJzuqzUkzaKjKa+p5ybLp8IlaSkuIGcdGyPZjcSQvKOLGAMiCyX+qrgmgql7pRAn1KVzIAEl2yhDqSUkGq2Rr3ch9qiMo0ekY6VMLQEl2R/CqjQkziWWrEolg5oEJZsewajEqNgdqSc0JlYiBCWFmlsoeSUaIAgkGDKHpC6lVhc5odCnUSRMJZ+X0qupJGMjjpktJAQdiKTRKbAoTBh9I+UjuKQAlgGpniKAH30FuSTgnYMkgKYQJa8h5qR3sGUcnKlvty2kPqLbpFejT56roLwlWiImAO+hh6LZKUof7iLKJDYmxaz4o+wsBKrcq4WmFR+YKDidQJbNjyIlCpyMp6QevJ+2HycnkCDXoYSnw5kIocmj66QhKGatTyJ1EVEmcajjI2wbHB5Rp3AgTqDzpqmiKJzPpJOmhKaynjwlCaSTooIe6qE3JMIccCujKYqdCZzBpfId+iJdp8QduKPRoaaOtASjHjAmHiJmnQUnzinxJagiaa7+JFwiHqhlqkikUKSwoA+lr6aFI+aeAiaDojcpM6LMpVUk2iINHbUkgKZBKQ4kmCGyKXGhsqWyoFuohKkcqqgmGaPQJZ4wpaVdHAaqsJkxnhIkCCOmln4koibdl2wogyY8IP2nUKBIIKkbvyeDqISovaWipCQsD6Lhpo2Sn54iKECdUpktncQat6SfleUhHScvKnOjlabPKYcnkakyrWymJiD6I5KeNCUvKrAgGCCxJ2onrpUkqDcdZaPboC+p4a0YoFwp0i4SoTsnoyynp4OSJSggIkSom6miH4qmNB0wINslhZ1kIA==",
+     "lab": [
+      29.09,
+      3.38,
+      -31.43
+     ],
+     "luma": 0.2393770068883896
+    },
+    "embedding": "Mqh3oimqI6oQp8qdTJoDKM8d25rloIge5ZwfpnSiuaBwKySkJin1oIUlAiVWqeCdFh5SpNCovyA9pbopjamOGvukACRBHNMmaiJ0o6Si1qonJdqqF6kpKSScoqSwJxsfKSjrIiInZStYqlcow6tWJAupZJhQJcoepq7MqK8pkqAUlWUQxyPCKwwmfqVYrUKcjCWrpPmhoSjTLLSN1J8hoo8ltZghpSelUJUBo+ipOCESL7cn56NVG1ak0xFnIvUkPyCDJJyjFaGXKCEb86A9mouiBSWJplsowKZUJB4j1STWpzEpcKWZFn6fkyV3oYQpVag5pRkk/iMtqu8pnBmWJCyp4pU7pDskYKNvJIgcoCzrI7Wg0yWOKO8cJZftDRIlKSZ+GV6lmqwFIRyjIqB2JoU3f533FcMmoZhcodwkwJ3MGR6auKICnBmhtaa7KEOpMKk9JUGoq6A7qPYoQqUnK8spxSgqM8ipTxUoE8EcAh4QqS0g7a93qlAm0Sk5JyUnFaNPpZMb9CPboHWqZSS9oVujsiwkpRylqSaIpoeYGR1RISQhs6KYqSyYDBsPJDQOnCZvogij+i3BJTciM5psG7OjdJdcIvMj3R62pqsraKpOrP4pgqY8JogididBokOds6rwrtQlRqhFnEYYKaO5LpEpmSR0qGAgJB9YrXcdTKOznEWdJ6zlpLQhcRywJOch5hHSo9KcTSGSI0ikFjHCopWVqCgSJRinkynUnzGcX6vTI9anZ57MJu+i0KWdKO4pMCPeInQmNaJDJ2qsfaSYIXKctp5bICgdNaxJmM8kPaSyriuho6yIt92Z6CRYo20gA50CBjolDyWBqJGoNaPIKd6ifBRCJJ2jZRpgpCMmVxg2q1WgLRMlJrykYCUZo8UkzKBupm0beyHpJfChXCaHJoKbnaRAKHeipRzqJpOtKZYKpPGTfKwQJYMlQaZ3px8kDyRzoLulvRovpeSWpKTon+8kVCQJJFabH6ERn3YhEC6VHU4kpxXloUGkNCx7pjqidpHtKdiS5KQYIvEk1BuSpjac4iklKDUnd65XkzwhDqhzp4MY5CCnnn+VjJm2HfIl8iDcooMlSSQsphso7aTHn9qfdahUKd2iXx2mJpkdnKWzGmCmtpg3rHSe36GCJSgvNqBzIwSlg6CfIYkg2yF0ISidsyQbov0g+imwJiikcaUDHeymXiTtqWSlbRQolvopBSi4oc0gZCUnHwKhqyVxm8mfYp3Mo8Gk36F8IO6gKic1JQgqn59dqU+kD6XHLIymkiHcKZklviQjKa2XVBWPqkeg9B6SqxcNhq0gm58lli/5Ff4mESw+pgQkRymLIMWrjKgzpeOmCCDTJbcmliS8IQ==",
+    "hdr": false,
+    "height": 576,
+    "lab": [
+     32.36,
+     2.88,
+     -27.51
+    ],
+    "luma": 0.2775,
+    "moment": -0.0038,
+    "motion": 24.4086,
+    "noise": 4.497,
+    "quality": 0.4479,
+    "ref_score": null,
+    "samples": 9,
+    "sharpness": 366.3564,
+    "shot_size": "medium",
+    "subject_motion": 3.239,
+    "subject_x": 0.513,
+    "subject_y": 0.668,
+    "version": 2,
+    "warmth": -28.09,
+    "width": 1280
+   },
+   "height": 0,
+   "id": "pt-6b6c4511-a09e-41b1-b602-74ca252ab243",
+   "keep": true,
+   "last_used": "2026-12-20T01:54:10+00:00",
+   "licence": "CC BY 4.0 (PeerTube, Attribution)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page_url": "https://tube-arts-lettres-sciences-humaines.apps.education.fr/videos/watch/6b6c4511-a09e-41b1-b602-74ca252ab243",
+   "query": "ballerina",
+   "runs": [
+    "50561299136"
+   ],
+   "seconds": 8.0,
+   "source": "peertube",
+   "theme": "ballet_dance",
+   "title": "Ballerina",
+   "width": 0,
+   "window": [
+    1.0,
+    8.0
    ]
   }
  }
