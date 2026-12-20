@@ -139,8 +139,10 @@ def to_video(entry: dict):
     kw = {k: entry.get(k) for k in FIELDS if k in entry and k not in ("id", "source")}
     kw = {k: v for k, v in kw.items() if v is not None}
     width, height = int(entry.get("width") or 0), int(entry.get("height") or 0)
+    scene = tuple(str(k) for k in ((entry.get("catalog") or {}).get("keywords") or ()))
     return Video(str(entry["id"]), str(entry.get("source") or "coverr"), path=str(path),
-                 vertical=height > width > 0, duration=float(entry.get("seconds") or 0), **kw)
+                 vertical=height > width > 0, duration=float(entry.get("seconds") or 0),
+                 scene_keywords=scene, **kw)
 
 
 # Owner, 10 Dec (run 48553209896): sports themes take only library clips catalogued

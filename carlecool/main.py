@@ -2100,13 +2100,15 @@ def _write_metadata(run: "ReelRun") -> None:
     caption_topics = [theme or "", themes.focus(), style_variant or "",
                       "dvids" if os.getenv("CARLECOOL_DVIDS_ONLY") else ""]
     caption_topics += [f"{v.title} {v.query or ''} {v.source}" for v in used_clips]
-    caption_copy = captions.variant(style_name, style_variant, edition, topics=caption_topics)
+    caption_copy = captions.variant(style_name, style_variant, edition, topics=caption_topics,
+                                    scene_keywords=[k for v in used_clips for k in getattr(v, "scene_keywords", ())],
+                                    arm=captions.hashtag_arm(edition))
     from . import theme_gate as _tag_gate
     conflicts = _tag_gate.hashtag_conflicts(caption_copy["hashtags"])
     if conflicts:  # V2: no #equestrian on a motorsport Reel (theme coherence of the caption)
         print("Hashtags off theme, removed:", " ".join(conflicts))
         caption_copy = dict(caption_copy, hashtags=[t for t in caption_copy["hashtags"] if t not in conflicts])
-    print("Hashtags:", " ".join(caption_copy["hashtags"]))
+    print(f"Hashtags ({caption_copy['arm']}):", " ".join(caption_copy["hashtags"]))
     if performance.ask_question(perf_model, bool(caption_copy["question"])) != bool(caption_copy["question"]):
         caption_copy["question"] = (captions.QUESTIONS[0] if not caption_copy["question"] else "")
         performance.note_applied(v3_state.get("learning"), "question", False, True)
@@ -2137,6 +2139,8 @@ def _write_metadata(run: "ReelRun") -> None:
         "bpm": features.bpm,
         "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "openverse", "nara", "dvids", "peertube", "europeana", "jfklibrary")),
         "question": bool(caption_copy["question"]), "hashtags": caption_copy["hashtags"],
+        # owner, 20 Dec: hashtag test (captions.HASHTAG_ARMS), compared in performance.py
+        "hashtag_arm": caption_copy["arm"], "hashtag_content": caption_copy["content_tags"],
         "theme": theme,
         # audit, 13 Dec: the one factor this Reel tests (performance compares only these Reels)
         "experiment": experiment, "experiment_overrides": sorted(set(experiment_overrides)),
