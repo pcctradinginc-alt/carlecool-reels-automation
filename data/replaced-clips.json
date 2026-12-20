@@ -1939,7 +1939,14 @@
     "pxb-389767",
     "pxb-35234"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 1.59,
+     "value": 15.2
+    }
+   ]
   }
  ],
  "kept": [
