@@ -7614,6 +7614,38 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-20T03:08:20+00:00",
+      "kind": "daily",
+      "run_id": 50567500494,
+      "track_id": "2437525053",
+      "video_ids": [
+        "pxb-384656",
+        "scene-7ad933a1eee3a24da5cd50df0b70a72a",
+        "pxb-148231",
+        "pxb-48071"
+      ],
+      "sha256": "095e4b93a503eb77cd7d27ee8384b89fc835ef555cbf4f8a570f6881833d0288",
+      "trigger": "workflow_dispatch",
+      "style": "woodkid",
+      "theme": "ballet_dance",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "move like no one is watching",
+      "excerpt": "start",
+      "length_bucket": "narrative",
+      "director": "woodkid",
+      "bildwelt": "royal_color",
+      "dominant_colour": "Antique Gold",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
