@@ -9374,6 +9374,547 @@
    "hook_strategy": "music",
    "scenes": 6,
    "length_s": 10.44
+  },
+  {
+   "issue": 462,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-211761",
+    "pxb-161531",
+    "pxb-41244"
+   ],
+   "run_id": 50540946641,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1470,
+    "downloaded": 6,
+    "library": {
+     "catalogued_director": 117,
+     "eligible": 4,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 50
+    },
+    "library_rendered": 0,
+    "on_theme": 18,
+    "on_theme_left_out": {},
+    "reachable": 68,
+    "rendered": 3,
+    "screen_time": {
+     "pxb-161531": 8.25,
+     "pxb-211761": 4.88,
+     "pxb-41244": 6.08
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 14
+    }
+   },
+   "motifs": [
+    "ballet",
+    "choreography",
+    "swing dance"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "pxb-161531",
+   "pipeline": "cinematic",
+   "critic": 0.597,
+   "coherence": 0.3735,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row",
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6649,
+    "coherence": 0.3777,
+    "critic_total": 0.4961,
+    "critic_weight": 0.3,
+    "director_total": 0.7372,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.4945,
+    "narrative_total": 0.6741,
+    "opening": 0.9022,
+    "quality": 0.5009,
+    "seconds": 19.21,
+    "total": 0.7124,
+    "variant": 0.0,
+    "variety": 0.3
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 19.23
+  },
+  {
+   "issue": 463,
+   "decision": "revision",
+   "video_ids": [
+    "scene-7c2c5b031101d84623b5f6eb9f29e846",
+    "pxb-43723",
+    "pxb-384665",
+    "scene-f93a8dcd71eeb1f2d4bb6149a2e268cb"
+   ],
+   "run_id": 50554479736,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1470,
+    "downloaded": 6,
+    "library": {
+     "catalogued_director": 118,
+     "eligible": 4,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 48
+    },
+    "library_rendered": 2,
+    "on_theme": 19,
+    "on_theme_left_out": {},
+    "reachable": 66,
+    "rendered": 4,
+    "screen_time": {
+     "pxb-384665": 5.88,
+     "pxb-43723": 2.96,
+     "scene-7c2c5b031101d84623b5f6eb9f29e846": 2.96,
+     "scene-f93a8dcd71eeb1f2d4bb6149a2e268cb": 3.88
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 15
+    }
+   },
+   "motifs": [
+    "ballet",
+    "ballet dance",
+    "modern dance"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "pxb-384665",
+   "pipeline": "cinematic",
+   "critic": 0.885,
+   "coherence": 0.4615,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.6824,
+    "coherence": 0.4615,
+    "critic_total": 0.4983,
+    "critic_weight": 0.3,
+    "director_total": 0.7613,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.5949,
+    "narrative_total": 0.6437,
+    "opening": 0.7881,
+    "quality": 0.4448,
+    "seconds": 15.67,
+    "total": 0.7035,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 15.68
+  },
+  {
+   "issue": 464,
+   "decision": "revision",
+   "video_ids": [
+    "pxb-384656",
+    "scene-7ad933a1eee3a24da5cd50df0b70a72a",
+    "pxb-148231",
+    "pxb-48071"
+   ],
+   "run_id": 50567500494,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1474,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 119,
+     "eligible": 2,
+     "reserve_locked": 0,
+     "selected": 1,
+     "with_file": 49
+    },
+    "library_rendered": 1,
+    "on_theme": 19,
+    "on_theme_left_out": {},
+    "reachable": 67,
+    "rendered": 4,
+    "screen_time": {
+     "pxb-148231": 5.42,
+     "pxb-384656": 3.88,
+     "pxb-48071": 2.08,
+     "scene-7ad933a1eee3a24da5cd50df0b70a72a": 3.67
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "ballet dance",
+    "choreography",
+    "dance studio",
+    "dancer spotlight"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "pxb-148231",
+   "pipeline": "cinematic",
+   "critic": 0.611,
+   "coherence": 0.4063,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row",
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6787,
+    "coherence": 0.4063,
+    "critic_total": 0.5059,
+    "critic_weight": 0.3,
+    "director_total": 0.7528,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.686,
+    "narrative_total": 0.7494,
+    "opening": 0.9445,
+    "quality": 0.4454,
+    "seconds": 15.04,
+    "total": 0.7319,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 15.05
+  },
+  {
+   "issue": 466,
+   "decision": "published",
+   "video_ids": [
+    "pxb-78700",
+    "wm-700867b46b0a",
+    "wm-85f72ed0d081"
+   ],
+   "run_id": 50585322604,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1467,
+    "downloaded": 9,
+    "library": {
+     "catalogued_director": 112,
+     "eligible": 1,
+     "reserve_locked": 4,
+     "selected": 4,
+     "with_file": 36
+    },
+    "library_rendered": 1,
+    "on_theme": 6,
+    "on_theme_left_out": {
+     "ppURFfx7lL": "look-alike cut",
+     "wm-3b9be999bd48": "look-alike cut"
+    },
+    "reachable": 42,
+    "rendered": 3,
+    "screen_time": {
+     "pxb-78700": 7.8,
+     "wm-700867b46b0a": 1.96,
+     "wm-85f72ed0d081": 1.96
+    },
+    "stock": {
+     "candidates": 6,
+     "on_theme": 1
+    }
+   },
+   "motifs": [
+    "ayrton senna",
+    "michael schumacher",
+    "racing driver"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "motorsport",
+   "opening_clip": "pxb-78700",
+   "pipeline": "cinematic",
+   "critic": 0.757,
+   "coherence": 0.4563,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "weak opening: the first two seconds hardly move"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6717,
+    "coherence": 0.4563,
+    "critic_total": 0.4328,
+    "critic_weight": 0.3,
+    "director_total": 0.7741,
+    "distinct": 0.75,
+    "fresh": 1.0,
+    "moment": 0.1153,
+    "narrative_total": 0.7407,
+    "opening": 0.7227,
+    "quality": 0.3669,
+    "seconds": 11.71,
+    "total": 0.6819,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 7,
+   "hook_strategy": "motion",
+   "scenes": 4,
+   "length_s": 11.71
+  },
+  {
+   "issue": 467,
+   "decision": "published",
+   "video_ids": [
+    "pxb-389767",
+    "pxb-142039",
+    "pxb-229"
+   ],
+   "run_id": 50595856812,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1470,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 116,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 0,
+     "with_file": 40
+    },
+    "library_rendered": 0,
+    "on_theme": 7,
+    "on_theme_left_out": {
+     "pxb-21909": "look-alike cut"
+    },
+    "reachable": 58,
+    "rendered": 3,
+    "screen_time": {
+     "pxb-142039": 2.54,
+     "pxb-229": 3.83,
+     "pxb-389767": 3.83
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 7
+    }
+   },
+   "motifs": [
+    "american flag",
+    "choreography",
+    "tap dancer"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "step_knot",
+   "opening_clip": "pxb-389767",
+   "pipeline": "cinematic",
+   "critic": 0.893,
+   "coherence": 0.4819,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.5602,
+    "coherence": 0.4819,
+    "critic_total": 0.4941,
+    "critic_weight": 0.3,
+    "director_total": 0.5885,
+    "distinct": 0.75,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.4995,
+    "opening": 0.7045,
+    "quality": 0.4733,
+    "seconds": 10.21,
+    "total": 0.5891,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 4,
+   "length_s": 10.22
+  },
+  {
+   "issue": 469,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-a33701af0f23ff98c7d1908257c934a2",
+    "scene-964a498cae84e6546ffd1ed44894ea32",
+    "pl-chi_000027",
+    "CY42HAIDv4"
+   ],
+   "run_id": 50610759392,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1472,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 47,
+     "eligible": 4,
+     "reserve_locked": 3,
+     "selected": 7,
+     "with_file": 28
+    },
+    "library_rendered": 3,
+    "on_theme": 22,
+    "on_theme_left_out": {
+     "11HBktj6GE": "look-alike cut",
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1235883": "scene check"
+    },
+    "reachable": 46,
+    "rendered": 4,
+    "screen_time": {
+     "CY42HAIDv4": 5.12,
+     "pl-chi_000027": 3.21,
+     "scene-964a498cae84e6546ffd1ed44894ea32": 1.54,
+     "scene-a33701af0f23ff98c7d1908257c934a2": 2.75
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 15
+    }
+   },
+   "motifs": [
+    "classic hollywood",
+    "palm trees",
+    "vintage americana"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "classic_hollywood",
+   "opening_clip": "CY42HAIDv4",
+   "pipeline": "cinematic",
+   "critic": 0.74,
+   "coherence": 0.4145,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.589,
+    "coherence": 0.4178,
+    "critic_total": 0.4806,
+    "critic_weight": 0.3,
+    "director_total": 0.6354,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.1991,
+    "narrative_total": 0.5205,
+    "opening": 0.6993,
+    "quality": 0.4589,
+    "seconds": 12.62,
+    "total": 0.6111,
+    "variant": 0.0,
+    "variety": 0.24
+   },
+   "archival": 4,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 12.61
+  },
+  {
+   "issue": 470,
+   "decision": "published",
+   "video_ids": [
+    "1mooOOGvoq",
+    "66JX3bWLsX",
+    "pxb-394859",
+    "scene-96a0713ff870ff21da12cf61c893d968"
+   ],
+   "run_id": 50624733829,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1489,
+    "downloaded": 10,
+    "library": {
+     "catalogued_director": 111,
+     "eligible": 14,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 38
+    },
+    "library_rendered": 1,
+    "on_theme": 29,
+    "on_theme_left_out": {
+     "pxb-339828": "look-alike cut",
+     "scene-6cf327faa7473bf9afad70e7bfbb3aa1": "look-alike cut"
+    },
+    "reachable": 56,
+    "rendered": 4,
+    "screen_time": {
+     "1mooOOGvoq": 2.79,
+     "66JX3bWLsX": 1.42,
+     "pxb-394859": 4.29,
+     "scene-96a0713ff870ff21da12cf61c893d968": 2.79
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 15
+    }
+   },
+   "motifs": [
+    "surf friends",
+    "surfer",
+    "surfing"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "surf_friends",
+   "opening_clip": "pxb-394859",
+   "pipeline": "cinematic",
+   "critic": 0.915,
+   "coherence": 0.5385,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.5849,
+    "coherence": 0.5385,
+    "critic_total": 0.5018,
+    "critic_weight": 0.3,
+    "director_total": 0.6205,
+    "distinct": 0.8,
+    "fresh": 0.6667,
+    "moment": 0.3884,
+    "narrative_total": 0.5362,
+    "opening": 0.7742,
+    "quality": 0.481,
+    "seconds": 11.29,
+    "total": 0.6228,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 5,
+   "length_s": 11.31
   }
  ]
 }
