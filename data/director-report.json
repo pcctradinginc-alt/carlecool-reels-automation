@@ -258,19 +258,19 @@
    }
   },
   "sport": {
-   "deliveries": 10,
-   "regular": 3,
+   "deliveries": 11,
+   "regular": 4,
    "manual_tests": 4,
    "revisions": 0,
    "one_off_tests": 3,
    "unclassified": 0,
-   "published": 4,
+   "published": 5,
    "published_by_class": {
-    "unknown": 4
+    "unknown": 5
    },
    "discarded": 3,
    "rejected": 3,
-   "approval_rate": 0.571,
+   "approval_rate": 0.625,
    "rejection_reasons": {
     "opening": 3,
     "emotion": 3,
@@ -282,7 +282,7 @@
     "too_little_dynamics": 1
    },
    "themes": {
-    "running": 3,
+    "running": 4,
     "basketball": 3,
     "soccer": 2,
     "american_football": 1,
@@ -290,7 +290,7 @@
    },
    "songs_used": 4,
    "versions": {
-    "2.0.0": 10
+    "2.0.0": 11
    },
    "platforms": {
     "tiktok": {
@@ -471,8 +471,8 @@
   }
  },
  "production_success": {
-  "slots": 87,
-  "delivered": 84,
+  "slots": 88,
+  "delivered": 85,
   "success_rate": 0.966,
   "directors": {
    "unknown": {
@@ -500,10 +500,10 @@
     "success_rate": 1.0
    },
    "sport": {
-    "slots": 4,
-    "delivered": 3,
+    "slots": 5,
+    "delivered": 4,
     "failed_or_open": 1,
-    "success_rate": 0.75
+    "success_rate": 0.8
    },
    "the_blaze": {
     "slots": 4,
@@ -570,7 +570,7 @@
     "success_rate": 1.0
    },
    "sport/american_football": {
-    "attempts": 4,
+    "attempts": 6,
     "delivered": 0,
     "success_rate": 0.0
    },
@@ -580,8 +580,8 @@
     "success_rate": 0.2
    },
    "sport/running": {
-    "attempts": 1,
-    "delivered": 1,
+    "attempts": 2,
+    "delivered": 2,
     "success_rate": 1.0
    },
    "sport/soccer": {
