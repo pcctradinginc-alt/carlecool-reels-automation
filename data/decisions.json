@@ -9915,6 +9915,88 @@
    "hook_strategy": "motion",
    "scenes": 5,
    "length_s": 11.31
+  },
+  {
+   "issue": 471,
+   "decision": "published",
+   "video_ids": [
+    "pxb-8257",
+    "lWxIsgzJom",
+    "pxb-277693",
+    "scene-359a1aeef1cc678913fea55f3de158cb",
+    "90aK15oPbO",
+    "pxb-33781",
+    "pxb-189730"
+   ],
+   "run_id": 50657021486,
+   "production": {
+    "accepted": 9,
+    "catalogued": 1495,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 54,
+     "eligible": 16,
+     "reserve_locked": 0,
+     "selected": 4,
+     "with_file": 36
+    },
+    "library_rendered": 1,
+    "on_theme": 33,
+    "on_theme_left_out": {},
+    "reachable": 54,
+    "rendered": 7,
+    "screen_time": {
+     "90aK15oPbO": 2.41,
+     "lWxIsgzJom": 0.79,
+     "pxb-189730": 1.62,
+     "pxb-277693": 1.62,
+     "pxb-33781": 3.12,
+     "pxb-8257": 1.58,
+     "scene-359a1aeef1cc678913fea55f3de158cb": 1.58
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "runner",
+    "running",
+    "running race",
+    "running shoes"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "running",
+   "opening_clip": "90aK15oPbO",
+   "pipeline": "cinematic",
+   "critic": 0.882,
+   "coherence": 0.4556,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.6472,
+    "coherence": 0.4556,
+    "critic_total": 0.4777,
+    "critic_weight": 0.3,
+    "director_total": 0.7199,
+    "distinct": 0.8889,
+    "fresh": 1.0,
+    "moment": 0.4727,
+    "narrative_total": 0.7315,
+    "opening": 0.815,
+    "quality": 0.412,
+    "seconds": 12.75,
+    "total": 0.6808,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 2,
+   "hook_strategy": "music",
+   "scenes": 9,
+   "length_s": 12.74
   }
  ]
 }
