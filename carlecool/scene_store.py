@@ -89,6 +89,7 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit):
     """Bound downloads per selection. Keep the existing theme, history and quality gates."""
     if not limit or not director or not theme:
         return
+    from .camera_batch import ROUTES
     client, bucket, clips = runtime()
     matches = [
         (cid, e)
@@ -97,8 +98,9 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit):
         and e.get("private_scene") is True
         and (cid not in exclude or cid in prefer)
         and e.get("consent") is True
-        and e["director"] == director
-        and e["theme"] == theme
+        and ((e["director"] == director and e["theme"] == theme)
+             or (e.get("shared_ballet") is True and e["theme"] == "ballet_dance"
+                 and (director, theme) in ROUTES))
         and e["source"] == "upload"
     ]
     matches.sort(

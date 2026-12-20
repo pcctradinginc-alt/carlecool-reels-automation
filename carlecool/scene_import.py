@@ -222,7 +222,10 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     logos = scene_vision.watermarks(src, info["duration"])
     if logos:
         stats["logo_zones"] = len(logos)
-    for window in scene_vision.windows(src, info["duration"]):
+    from .camera_batch import CameraJob, montage_windows
+    windows = (montage_windows(info["duration"]) if isinstance(job, CameraJob)
+               else scene_vision.windows(src, info["duration"]))
+    for window in windows:
         stats["windows"] += 1
         if not window:
             stats["short"] += 1
@@ -335,7 +338,9 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
 
 
 def run(job, client, bucket, *, local_file=None):
-    # Local files are passed only by the interactive CLI, never from a JSON ticket.
+    from .camera_batch import CameraJob, import_camera
+    if isinstance(job, CameraJob) and local_file is None:
+        return import_camera(job, client, bucket)
     if local_file is None:
         kind, url = source(job)
     else:
@@ -372,6 +377,11 @@ def run(job, client, bucket, *, local_file=None):
         }
 
         def publish(cid, entry, piece):
+            if isinstance(job, CameraJob) and job.get("sha256") == entry["source_hash"]:
+                entry["shared_ballet"] = True
+                entry["title"] = job["title"][:120]
+                entry["camera_id"] = job["id"]
+                entry["provenance"]["source_url"] = "urn:sha256:" + job["sha256"]
             client.upload_file(
                 str(piece),
                 bucket,
@@ -381,7 +391,9 @@ def run(job, client, bucket, *, local_file=None):
             index["clips"][cid] = entry
 
         describe = scene_vision.describer(clip)
-        stats = analyze(src, dict(job, url=index["source"]), work, existing, clip, predict, publish, describe)
+        analysis_job = CameraJob(job) if isinstance(job, CameraJob) else dict(job)
+        analysis_job["url"] = index["source"]
+        stats = analyze(src, analysis_job, work, existing, clip, predict, publish, describe)
         index["stats"] = stats
         if index["clips"]:
             # Separate immutable batches so reruns cannot replace old manifests.
@@ -425,6 +437,10 @@ def requests_for_run(client, bucket):
             if path.is_symlink() or path.stat().st_size > 8192:
                 raise ValueError("Invalid ticket")
             item = json.loads(path.read_text())
+            if set(item) == {"camera_batch"}:
+                from .camera_batch import jobs as camera_jobs
+                jobs.extend(camera_jobs(client, item["camera_batch"]))
+                continue
             if "inbox" in item:
                 key = item["inbox"]
                 if not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}\.json", key):
