@@ -1855,6 +1855,91 @@
     "pxb-132777"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "cLmjdsvlnF",
+   "issue": 465,
+   "motif": "dancer slow motion",
+   "title": "Dancing and singing in the forest",
+   "theme": "step_knot",
+   "director": "woodkid",
+   "at": "2026-12-20T07:22:26+00:00",
+   "embedding": "5CProrUt4qOJqZmqFad4o0enZSqMIS0g+hquKumjeCBrp96q1ykyHiSm96UUq6aimqkarJCk1IBpJ9QpsiFCJ2GlyyVvKRSkuqlsKTEoCKJGqA2qhypkKLyhPilso+EcbCdeJEgozinQmBQoh6jyGUUhzCaDrEim8LCKKVYeYCG1HQOk1iqfItspwpssrJQh5CjDKPWhtSLsLXYoz6vaGlakuJl3pUEiyx+bJhelkSHyn76tAKadn9iamKLWn8Ypl6h0JiCnGiTaKU4kfSD8JCQhNSh9I0WsLqJbIbioHhyPopYVuCZ9oA+fdi2AJTwobqSnolUqbCjXpyCkqxhwJkEZvKEioHWm4qg/JoKpVyN9pVOqxqYkKMWm7SfdomAmAynPpXanJKoyI5ugKJuZILQ1UqZQqb2YjiTXmDgg3aNDJMyq5RxkJpMpXy6yKYiYPCzrHQ2oaqJ9JhcqLKpGKR2oqCQRMTOs8qkZp60g9yWeqkOiiS5xF4GnZ53rppClAqboozYV/6GFJQ2gGpYYnlSrlCwCKCsahiKTpp+dWapBIeckD6eHomWqDCWQLPGluKCNoiKqHKccIFEeZKT1qe8ppqIAltGfFqO3pkkuOaezJTCkPSgTLTGq4ST4mwcbXiX3ry8rFaFBjhmkFxp1pwCm7KXXJhahfSMtrGQkvp9yIbIgbwVmFzciiaHDK5ycPyAjKdEkQqeeIUifPqBWp5gcayljo4KlqSjDosakYi8+KYao/iZjK0elL6R6ms4khqUCp8IpsRawJ+KkxCTeH3qom55jJBYou6oNq+ul5qd2Ikal9aq1tVMg2yquq02t8iasIL4owqx5myGclZpJFDEfmagAIUmpoinRpWctHh4/qluiEiCjH8Wcj6EGosqotxvFHz6qyysnpEAoeSi6JyapFaSIKfgnBSigpi2jkRwpqc0ezKqMKTcm3Cm+Jh4gTBIeo7si5qt9qRibJKn8JFypXyeIK+4mnaXYmTeq0ifyKMKjqaTjGSgnrSi/p4WqjyOsMGejtSBmKDoceyYZIlAowiqTsTkpPrB4K42c+59UnLgkG6p2JRahna0GnFUnWxy5KLQgjqCGKM4kbSmrpWiou55Tnfigp5gRoi2o1Ki5KY6hXhzOrIaolSdmKsQwc52rqMIpoKgHIMIpPyikIewgHiWFKrcf4y0Pql+ro6DTKxunPCSyoEGpdyLoKRWoXiquEtGYjylpHmgpCaYfJjOhuaXpqkEB86oeJ8aoSp7nqAspWaQurXQjnxtwJ9UiqRlypKKhfqT4JEas4aoGoK+poRVRsDkkOCrZKMKoniuGI4AlVKpWHoOp4CVRJX6tg6f9IEeeHikjqimhPaWTpg==",
+   "kept_ids": [
+    "0s8CYLJdFd",
+    "pxb-33210",
+    "pxb-185786",
+    "scene-fd41cecba37a208a8486f98a4eefc1b8",
+    "pxb-33209",
+    "pxb-33681",
+    "TDFa6r4OLK",
+    "pxb-1678",
+    "0SOg5pTA8L",
+    "pxb-389767",
+    "pxb-35234"
+   ],
+   "diagnosis": [
+    {
+     "trait": "brightness",
+     "label": "Helligkeit fällt aus dem Reel",
+     "z": -2.23,
+     "value": 0.2164
+    },
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.16,
+     "value": 10.342
+    }
+   ]
+  },
+  {
+   "id": "scene-a3201d3ef313ef2f5823501f95086aaa",
+   "issue": 465,
+   "motif": "step knot",
+   "title": "step knot step dance stepping",
+   "theme": "step_knot",
+   "director": "woodkid",
+   "at": "2026-12-20T07:22:26+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "0s8CYLJdFd",
+    "pxb-33210",
+    "pxb-185786",
+    "scene-fd41cecba37a208a8486f98a4eefc1b8",
+    "pxb-33209",
+    "pxb-33681",
+    "TDFa6r4OLK",
+    "pxb-1678",
+    "0SOg5pTA8L",
+    "pxb-389767",
+    "pxb-35234"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "Vyw6p87xgY",
+   "issue": 465,
+   "motif": "dance rehearsal",
+   "title": "Dancing in an abandoned building",
+   "theme": "step_knot",
+   "director": "woodkid",
+   "at": "2026-12-20T07:22:26+00:00",
+   "embedding": "dCYtKLaYlarxoOCq1yFaKXqdzCj3IuYayBcbKBWosCF+p72lwyhumWkctCgSn7CleCShJEwXvSB6If2mWRzGKxch+SgjKd6f3qn4JlqdCiT2oiWmByuUJT2hECi7rJ0k5ygkJtUqlSwxnycZy64lKQeprCi1JDEkT7JkpqMhIZzLI1Og6SQBMAIkf6uprGMuZyhMqRkogCnIKnQtsKbhInQpd6Awm66ZwiPkKKGqtqczJ+WhPaicn/MaWqW+HRknFKpwEqWWXh49J0QgOqRaIXGk1BujJDysMKimJeGnaJ6XpoWk1yo1pyCk9SycGkSsoiktrDog/iobqmWiqyY8IkoqXCiapfqdKKnEISulDiKboBimJqECEHqouSnOKDwikSdgIM2Zo5bmJPUYHaiHI4A1o6WFrHcoOaBsKB4o8qGVJrOk1qNIoywiXChOKU8hzKIAmn2YJR79KE8r4pxpKtqgPxtrMd2lAh5YqLcgLxsdFUaiGDQSqfkhvRkTkO6W6QypKLoa7CFBIZCmyaQ5pFUpICu/Jm0leiN4p+GerKdAJAaolaWqpBahmSJHLC0krqWKHDChxhhcJrSpHqWblVSW2ycDImUj4KzQEBgu66j+qGaYlyMiFGSZ4yNbKlMm3yzorOIpDqg3HSKoPCFWLCcnnxytrSsf55+prLurWJU+KEGn2q00KN2hnBk/LMCkAiWNJt8p7qQfpo2mNqjCCUYq1SynIIWkzya9pHCNKCrCK86hkyXUJCobsKhNIS+lUqTsGoogCqnWIg+YnB36JV2iPqnvJhgolZmerJmelY+wqG6n2aeDtRcl8iUspiIn0pthkhsobKUbGOih86LyI9ugLaYJppCbVy8qlz6e26SGrDaqVCKpqdKicChVnKulqaCpJGWj3yuRIkGl4xgxIBQkkKpNKBIqnK05qAMkaR54rLemlqcqKaIb7SBRm/wk6iYnqrAUCqoVqBKk6Zr4I+WqtirBLDaeMidppJkTuatZKDkU5qX6IiYnliNJqtGowRozMtEdtCgvHk8irCNLqmWitCz7KBgpKKm1oTeUg5sLJp4pnKeQKeEn6ZyrJ/QhjqlTFhWeoCyDpcOi8CoyIjqplZ3nJE6oYqEho6OrwKgvoUEn7iORrPOh+SZQHTwuOZt3qFsqiqYjhQIpLyzgnISUmZd/GNumuScvpkwev6HXJ1gQ5imsHWWew6h2ISomQyTynsgkmCTyHVYkaKkypISb7B7epR4moKj0Gf+rfqFJm+woXasaFVooBJV7JpageKUgqoMf+qCeKosic67Epvyo9CQjq1yg8CyvJauiWjB1JuclFqmNF0ShOSZQJPquJyAbI/snKimKIWMb3ZzEow==",
+   "kept_ids": [
+    "0s8CYLJdFd",
+    "pxb-33210",
+    "pxb-185786",
+    "scene-fd41cecba37a208a8486f98a4eefc1b8",
+    "pxb-33209",
+    "pxb-33681",
+    "TDFa6r4OLK",
+    "pxb-1678",
+    "0SOg5pTA8L",
+    "pxb-389767",
+    "pxb-35234"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -2427,6 +2512,11 @@
    "id": "pxb-91607",
    "issue": 458,
    "motif": "dance spin"
+  },
+  {
+   "id": "pxb-185786",
+   "issue": 465,
+   "motif": "intertwined dancers"
   }
  ]
 }
