@@ -7410,6 +7410,45 @@
     "pl-chi_000027",
     "CY42HAIDv4"
    ]
+  },
+  {
+   "at": "2026-12-20T12:23:21+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 1
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "download_errors": 1,
+     "raw_hits": 25,
+     "searches": 9
+    },
+    "peertube": {
+     "content_excluded": 6,
+     "raw_hits": 120,
+     "refetched": 1,
+     "searches": 8
+    },
+    "pixabay": {
+     "refetched": 10
+    },
+    "prelinger": {
+     "content_excluded": 44,
+     "quality_failed": 2,
+     "raw_hits": 94,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 3,
+     "quality_failed": 1,
+     "raw_hits": 31,
+     "searches": 12
+    }
+   },
+   "kind": "library",
+   "run": "50622183933",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
