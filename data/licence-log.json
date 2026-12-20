@@ -43131,6 +43131,113 @@
      "quality": 0.4324
     }
    ]
+  },
+  {
+   "at": "2026-12-20T00:46:32+00:00",
+   "run_id": 50554479736,
+   "song": "carl e cool - nastro azzuro",
+   "sha256": "5dd7af19a2af4b77f4ff1458d4928a7e18937aff2921ec0a76a82577bc8415ae",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by cami_snapshot, Video by 8682001, Video by u_d9oj5ke1xu)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-384656",
+     "provider": "pixabay",
+     "title": "dance, studio, photographer, breakdance, choreography, freestyle, performance, black-and-white, movement, art, expression, capturing, dancer, passion, talent, energetic, posing, dynamic, people, urban",
+     "page": "https://pixabay.com/videos/id-384656/",
+     "creator": "cami_snapshot",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "dancer black white",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4023
+    },
+    {
+     "id": "scene-7c2c5b031101d84623b5f6eb9f29e846",
+     "provider": "upload",
+     "title": "ballet dance ballet ballerina",
+     "page": "urn:carlecool:private:scene-7c2c5b031101d84623b5f6eb9f29e846",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-7c2c5b031101d84623b5f6eb9f29e846",
+     "used_at": "2026-12-20",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5256
+    },
+    {
+     "id": "pxb-43723",
+     "provider": "pixabay",
+     "title": "woman, dancer, dance, brunette, long-hair, hair, hair-whip, movement, fashion, black-shirt, red-lipstick, makeup, jeans, studio, portrait, performance, expressive, turning, arm-movement, casual-style,",
+     "page": "https://pixabay.com/videos/id-43723/",
+     "creator": "8682001",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "modern dance",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4407
+    },
+    {
+     "id": "pxb-384665",
+     "provider": "pixabay",
+     "title": "studio, dance, ballet, contemporary, choreography, photographer, cameras, performance, artistic, man, black, standing, floor, crew, posing, creative, movement, practice, space, interior",
+     "page": "https://pixabay.com/videos/id-384665/",
+     "creator": "cami_snapshot",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "ballet",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3092
+    },
+    {
+     "id": "pxb-210230",
+     "provider": "pixabay",
+     "title": "woman, headphone, music, dance, listening, smile, enjoyment, red-sweater, wired-headphone, over-ear, rhythm, movement, portrait, studio, casualwear, female, leisure, entertainment, dark-background, ge",
+     "page": "https://pixabay.com/videos/id-210230/",
+     "creator": "u_d9oj5ke1xu",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "dance studio",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.411
+    },
+    {
+     "id": "scene-f93a8dcd71eeb1f2d4bb6149a2e268cb",
+     "provider": "upload",
+     "title": "ballet dance ballet ballerina",
+     "page": "urn:carlecool:private:scene-f93a8dcd71eeb1f2d4bb6149a2e268cb",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-f93a8dcd71eeb1f2d4bb6149a2e268cb",
+     "used_at": "2026-12-20",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5125
+    }
+   ]
   }
  ]
 }
