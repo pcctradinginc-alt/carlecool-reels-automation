@@ -114385,7 +114385,7 @@
   },
   "pxb-74491": {
    "added": "2026-12-20T00:57:45+00:00",
-   "checked_at": "2026-12-20T00:57:45+00:00",
+   "checked_at": "2026-12-20T02:23:08+00:00",
    "creator_name": "geancartier",
    "creator_url": "https://pixabay.com/videos/id-74491/",
    "director": "dexter_navy",
@@ -114438,13 +114438,14 @@
    },
    "height": 1440,
    "id": "pxb-74491",
-   "last_used": "2026-12-20T00:57:45+00:00",
+   "last_used": "2026-12-20T02:23:08+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-74491/",
    "query": "paris night",
    "runs": [
-    "50561750402"
+    "50561750402",
+    "50569467195"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -114602,6 +114603,80 @@
    "width": 0,
    "window": [
     1.0,
+    8.0
+   ]
+  },
+  "pxb-34311": {
+   "added": "2026-12-20T02:22:55+00:00",
+   "checked_at": "2026-12-20T02:22:55+00:00",
+   "creator_name": "caelan",
+   "creator_url": "https://pixabay.com/videos/id-34311/",
+   "director": "dexter_navy",
+   "dna": {
+    "blockiness": 0.994,
+    "camera_direction": 180.0,
+    "camera_motion": 1.159,
+    "contrast": 0.9391,
+    "edge_in": {
+     "embedding": "yaD0LaulpyoopZmqkqJgIXUlWCpxn3soQ6iGrHMn5B7brguqJqtaKI+pqagZJKSkoKduobSowKdppPMfuaqRozGruC24mD4rQqXfo/McsCijHj+tPykIIAyhFCc3EKUiDiPbq96ddi53pl4sCKsQoaOoiKQhI5cpV7HLp8wkfCkWI6ikuanlq+Eo4R8CqggpRJ9+qdOoyC7ALBIigKY/qjGkUCM3pgISVCVAon+kEijfpEyrraJTof4oP6k+nYUfOqXCIFanJCaDJGoaEiUgp0occSogGGoknR/9J+8dTSqHIJmkb6Rcp8GlhalZJykvDam+qiOsYy19rHIeOiuSI6SiLii4pV+nHCbSIC8bgaUlKiIgDp/5KN+knylYKkUjC6YNo/Im/qxLIwSojKWIHGMzmyhhpcMsi6RgqIInKqcGJn4oGRAYJCEexi1likIsdCPjqWQoCaLao40lBqoLIjmncCWOMKAoM6b+J0GmkywqKbOonSr9jf6jCizTKwsvVKV5HNqixiKjqDCotJhmKRwkfyvQJCCpgCUzmlMqLa0lKHmq+aQioMiojylPpOGprSZZrFqkKJ+kHPeoRiiyqZKbNqZ6JOgipZpcqqkhvaHZrA2kgiman86mtadum1mfhSqYIgstX6heqegdIqLdqIoVbCCCqPiqW6cBqkStRiXjJ0mgcbCdLJumKyjkK8ykC6hKKZQl7qhkoOCmjqnCIQ8r7CCHI88ochmpq2wexSzGIsKnaJk6qSAb6COAItckrKSWoJWVGiT7LMYm+qZ8G9qc/KpTLCYpcqUjoWqn6aWAr4eoi6hss1UqZhriKowsKKqVJdCmAq04nSYk3iTRonul4h3OqAeomSVKH8EoASGrpY2pIyWPqrKpjandD6Say65KqNgdphtgomchIiIqKYqi6x5HKDIgLbKuJsMmm5wDquSeHKSPLKkirSBDqNsoBixiLGMk4B02Jgon8KPjCM8eri28J9UmoB3QmLilAy6DHzMZhimdrF4ogSjjrGukCSVJMPkgPh5EGJWeRSllJvYffag3rYYqASaRrXUgOBpOpXqpviJNLnAjkabwLpwoTxgXJTUfLzARq34rqir5G4ckl6agK7qlIBEpJo4lRaG0I7KjwikZqYql9x7Jn7ax+CL/p6YoxB9RpL0qWCLwIS8oQhy8KDehWqVcnueVdKb0rVwfISBUqDygXqqCJXuoXiV4J2ko0SboKRCouChyJyoohiEapJWoIJw0p9oeK5oNpTOifSC+rUCkWSYZpYsgEBb+qL2iwSskLaiq7KqionqoU5vqplEsKKwLLQweTyzZpAMtgR29o4ohOqjuJR+oUaWSpVglIhjjIUGce5WapQ==",
+     "lab": [
+      49.06,
+      0.45,
+      -3.87
+     ],
+     "luma": 0.4818003177642822
+    },
+    "edge_out": {
+     "embedding": "4aVDLmSofSyOpv2qzCDmnz8o8ixxGTMolqjKptAiZCjjrZGo56ucIringqIpKH4d4aMJqGqoFagFqfYnm6tGpyCmXyxcmQAtAqh2qIsVjiqFnlCrGiwyJN6UKyk3nJMiHCE1qeYpeiyvosEs2aXaoJOpLSSmpOgqXLCxnnYf+51SFuOml6yupMAiEab6qG4ltaDWqlCodi3CLTUqoZjLqkelICbWpqkkRR8Gpooa6ZQRqCmmxKOXnzgoEKtGK6Mkgqg+nCudlykmJoyiTaMvqOWYZiwYpSIh+KE/Jt+iIyxmIV6qEqVJqbqlwKbTnqAuQagprPuqRywbrBkpICyHKbmnaKM5qS2o6ovfGWAiIKjMKnUm1ZIuJMqjCCxFKDWc4R3Sn0kliayDnzmoEKN9li80nRs4pVEpp6RipwIm1R2WFh8qjQ6uKPsavC3KIzkrKyitoo0oW6XmoesnN6lHqYce2SgqMhIlG6RtKX6a5iryJMycTCpkoEuh9Cb2J9csSKvUIyilYB0Rpxas9JxhKO6o5i0SKGGhpiIEHGwpVarBE96p36qJIoakeCSWmbmqdyBMqyWlQp7IokiqqiiipyGYIKbMo+WdEiHQpH+cJhV4rbeovSy5pxqokakModqlgysIJqstHKLZqDgiVyOFJcilyCLApRioqqD6qKumrJ1Intkhx7CFLEKiiiwSKaqlKIwZK1IhLKV7pIYXZ6Nco0QsOSfKINAn7h2mqCUkYSz3oDipEBkKqmWe5Jxunu8nkKZRocqlnBnHKd+gR6OHnEoQVqzuKkQp4qvBo3GkB58rrCOrEKk0tAUrXaGXKb0onqJOKMKgRKkxqKqdByGroGigFKAdITWoJKcgJOaejyK4of2cUKQerOCk+asCJrCoaa2npi2idx0VH76iEiddJTiiBRNaKPMkxbNuJ3oi7Kb/q5OkN6f1LRshRB7fqEAqIyXULJ8lbR9iIGwo5iAEo0EmGCziKfQkCSExp+Wl7i29IGYgkCkhqx8ltioPqaKneSVzLmwmJp92JRQVYiiKEyQhGazDrhIqlyX+qWkedZlBqpGlqyU2K8CnpaCJLBqPOJDjKAUoLjCUqsIqLysBJe4hDqpjKmmmWyUHoZspcaR6Ih2fFygyqVWn1BsHIquxCaUso00f4idyoeMp6xo9JC4qpx2BJTipdxTnIJEgrKYaqzihECRBpeCmzapIKB6n2yxxGcYdoCabJIOs4yg8KyUhTyZwpd2qDqazphAnVR7Yo/6kBCXGrIqfZhqRotCirSX/qMqkAClUL0KsuayBJeCnvyUvrdYqeKsJK90dXyccqIwqRiTZJ0SVeKpNKE6nTJ9opvKchaeLG40e25Ejog==",
+     "lab": [
+      46.54,
+      0.3,
+      -3.63
+     ],
+     "luma": 0.4554558992385864
+    },
+    "embedding": "OKFjLl2q5itapnOrTaAGITwnaSxfG5QoWqrcqjgm0SW5ru6nXqvxJsWoUaS5JEUZOqJGqPOokKcHpfAlwalAoJWpXy2NGdYsN6VyqKohVSixAWis9itVIAWUZichpOEjgCUGqsgleC24piMtjKTYoUCopJm5oGkpGbH+pKshJBlYISShyKlFp0YoypfqqfskXJ1Rqeml8i7pLOUoL6Vkq7mgkSWvprGU+h1ppa8hcCJ+oyup16WGF1MmeannJTEmcqhpImKkxSd8JykafBx4p++grSk1oVsmT50jJ7uYmCrsI+ipDqFQqQGnRqnQI4IuYaiRq06slyvDrI0jiCvFJ/miyiAyqS6pgiSqHbYgzabIKXgovaNkJu2l2CkvKGQi+I13nJklHa3JG3qlg4+7IA40TSIynpUpkaLIpjskFqA/IagplpkbJ1AL3i2HIOcsSSa/pZgnkZ99okUmXqv9oqKhnioxMrsjBqX+KMCkgysrJqalqSVWpJqkHyo6K/MuSqhlISug8SEJp52qNaIZKAej6i2EJ0KnBiQ2GBwpbqzOJPWpUak3HGCoVydkkPqpciQhrEqmAKEkoACqtSY/p9keeqTVHNEg7B0tqTYW6B/orGCmVSoxlranlacdGFelMSwMJwUu2qVIqTghAp1tHEWkuRsUpf2ozKXpqf6r+CHLJD0Wy7AQLZ0aUSofKAiln6M6KoUjc6kcpc+kNKUNF7UqrSYaH3onph95qnIgXi0ym62oqCBuqayipx+pINYl46aEpEyhbSLdK+EauKRMlFKcFqz8KtAoTKiypb2pkpRxriOorqkUtD0quCH7KcEpMKlfJoyl9audpyokFybTpkuYR6O2nVSoeaMuIBUjzxk9pOan8iCfq22nH6pyJNumtq4tp1keNiAHojehliRVKWCe8yAyJksdkLNVJhMfCaKgqqqeeaVLLYYkox+8pqUn3ySKLPckyR4FI5EoURNinP8jQC2SKHAnQSBzpGGivy6CGTaWtSg9rMomtikNqx6o2yPrL5EfMaWBJFyk6CgOGi8jfKu9rg0qXSMgrHwiHR5cqOaknSQpLWOjvqQkLosmriBjHYwmRzAgrNgspSqIItQitqehKR6lRB41JMope5xoIgme9SfkppmndxqBHsSxvJwKqDEk5hSiGGgpfiPPIcEpchJbKISnCpt9oXEdqqdxq8KfjSUkp6GmBqkEJPOnDCp9KPMlUiSrJnmrSSg4KcgkxyQkp/iod6ajphUktCESo+KhUJ1ErPmkFiWgoNMgGCPaqPmdxiuJLbSqJKxdG/CoQyG0n+0rmKvqK6sh3ytmpmos8iJ+IJIhgahaKHao8KVVp4IlLKagndwghBbHpQ==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     47.09,
+     0.34,
+     -4.44
+    ],
+    "luma": 0.4617,
+    "moment": -0.0316,
+    "motion": 23.1387,
+    "noise": 10.731,
+    "quality": 0.4934,
+    "ref_score": null,
+    "samples": 24,
+    "sharpness": 2585.1851,
+    "shot_size": "medium",
+    "subject_motion": 3.302,
+    "subject_x": 0.485,
+    "subject_y": 0.543,
+    "version": 2,
+    "warmth": -4.51,
+    "width": 1280
+   },
+   "height": 720,
+   "id": "pxb-34311",
+   "last_used": "2026-12-20T02:22:55+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-34311/",
+   "query": "montmartre",
+   "runs": [
+    "50569467195"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2020/03/26/34311-400974329_medium.mp4",
+   "theme": "london_paris",
+   "title": "paris, france, cityscape, panorama, viewpoint, montmartre, tourist, crowd, travel, urban, architecture, rooftop, skyline, people, terrace, sightseeing, daylight, sunny, camera-pan, europe",
+   "width": 1280,
+   "window": [
+    10.15,
     8.0
    ]
   }
