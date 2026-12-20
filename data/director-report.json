@@ -36,10 +36,10 @@
    },
    "platforms": {
     "tiktok": {
-     "posts": 2,
-     "median_views": 119.0,
-     "median_completion": 0.0535,
-     "median_avg_watch_ms": 3715.0,
+     "posts": 3,
+     "median_views": 230.0,
+     "median_completion": 0.0198,
+     "median_avg_watch_ms": 4310.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
@@ -412,9 +412,9 @@
    }
   },
   "woodkid": {
-   "deliveries": 9,
+   "deliveries": 11,
    "regular": 4,
-   "manual_tests": 4,
+   "manual_tests": 6,
    "revisions": 0,
    "one_off_tests": 1,
    "unclassified": 0,
@@ -430,15 +430,15 @@
     "emotion": 1
    },
    "themes": {
-    "ballet_dance": 5,
+    "ballet_dance": 7,
     "equestrian": 1,
     "tennis": 1,
     "mountains_volcano": 1,
     "monuments": 1
    },
-   "songs_used": 5,
+   "songs_used": 6,
    "versions": {
-    "2.0.0": 9
+    "2.0.0": 11
    },
    "platforms": {
     "tiktok": {
