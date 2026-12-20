@@ -7251,6 +7251,80 @@
     "Vyw6p87xgY",
     "pxb-389767"
    ]
+  },
+  {
+   "at": "2026-12-20T06:30:22+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 39,
+     "searches": 8
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "raw_hits": 2,
+     "searches": 1
+    },
+    "openverse": {
+     "content_excluded": 1,
+     "raw_hits": 20,
+     "searches": 1
+    },
+    "pixabay": {
+     "content_excluded": 74,
+     "missing_cache": 5,
+     "raw_hits": 361,
+     "searches": 11,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 69,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "raw_hits": 44,
+     "searches": 10,
+     "used": 2
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1467,
+    "downloaded": 9,
+    "library": {
+     "catalogued_director": 112,
+     "eligible": 1,
+     "reserve_locked": 4,
+     "selected": 4,
+     "with_file": 36
+    },
+    "library_rendered": 1,
+    "on_theme": 6,
+    "on_theme_left_out": {
+     "ppURFfx7lL": "look-alike cut",
+     "wm-3b9be999bd48": "look-alike cut"
+    },
+    "reachable": 42,
+    "rendered": 3,
+    "screen_time": {
+     "pxb-78700": 7.8,
+     "wm-700867b46b0a": 1.96,
+     "wm-85f72ed0d081": 1.96
+    },
+    "stock": {
+     "candidates": 6,
+     "on_theme": 1
+    }
+   },
+   "run": "50585322604",
+   "theme": "motorsport",
+   "used_ids": [
+    "pxb-78700",
+    "wm-700867b46b0a",
+    "wm-85f72ed0d081"
+   ]
   }
  ]
 }
