@@ -7640,6 +7640,78 @@
    "run": "50662203662",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-20T20:21:24+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 62,
+     "missing_cache": 8,
+     "raw_hits": 2,
+     "searches": 10
+    },
+    "europeana": {
+     "raw_hits": 4,
+     "searches": 1
+    },
+    "peertube": {
+     "used": 1
+    },
+    "pixabay": {
+     "cap_reached": 6,
+     "content_excluded": 39,
+     "missing_cache": 37,
+     "raw_hits": 584,
+     "searches": 13,
+     "used": 2
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 70,
+     "searches": 1
+    },
+    "wikimedia": {
+     "raw_hits": 19,
+     "searches": 1,
+     "used": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1484,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 33,
+     "eligible": 3,
+     "reserve_locked": 2,
+     "selected": 5,
+     "with_file": 11
+    },
+    "library_rendered": 1,
+    "on_theme": 22,
+    "on_theme_left_out": {},
+    "reachable": 29,
+    "rendered": 4,
+    "screen_time": {
+     "pt-a6c752af-b6ab-4620-bfba-ea5992cafd10": 0.83,
+     "pxb-112403": 2.54,
+     "pxb-177415": 1.67,
+     "wm-34fac3c53ee5": 1.71
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "run": "50673359078",
+   "theme": "mechanical_orchestra",
+   "used_ids": [
+    "pxb-177415",
+    "pxb-112403",
+    "wm-34fac3c53ee5",
+    "pt-a6c752af-b6ab-4620-bfba-ea5992cafd10"
+   ]
   }
  ]
 }
