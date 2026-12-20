@@ -7325,6 +7325,91 @@
     "wm-700867b46b0a",
     "wm-85f72ed0d081"
    ]
+  },
+  {
+   "at": "2026-12-20T10:17:09+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 7,
+     "content_excluded": 41,
+     "missing_cache": 27,
+     "searches": 9,
+     "used": 1
+    },
+    "europeana": {
+     "content_excluded": 3,
+     "raw_hits": 6,
+     "scene_failed": 1,
+     "searches": 2
+    },
+    "nara": {
+     "missing_cache": 6
+    },
+    "peertube": {
+     "missing_cache": 6
+    },
+    "pixabay": {
+     "cap_reached": 4,
+     "content_excluded": 62,
+     "missing_cache": 28,
+     "raw_hits": 582,
+     "searches": 14
+    },
+    "prelinger": {
+     "content_excluded": 14,
+     "missing_cache": 15,
+     "raw_hits": 53,
+     "searches": 1,
+     "used": 1
+    },
+    "upload": {
+     "used": 2
+    },
+    "wikimedia": {
+     "content_excluded": 1,
+     "raw_hits": 8,
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1472,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 47,
+     "eligible": 4,
+     "reserve_locked": 3,
+     "selected": 7,
+     "with_file": 28
+    },
+    "library_rendered": 3,
+    "on_theme": 22,
+    "on_theme_left_out": {
+     "11HBktj6GE": "look-alike cut",
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1235883": "scene check"
+    },
+    "reachable": 46,
+    "rendered": 4,
+    "screen_time": {
+     "CY42HAIDv4": 5.12,
+     "pl-chi_000027": 3.21,
+     "scene-964a498cae84e6546ffd1ed44894ea32": 1.54,
+     "scene-a33701af0f23ff98c7d1908257c934a2": 2.75
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 15
+    }
+   },
+   "run": "50610759392",
+   "theme": "classic_hollywood",
+   "used_ids": [
+    "scene-a33701af0f23ff98c7d1908257c934a2",
+    "scene-964a498cae84e6546ffd1ed44894ea32",
+    "pl-chi_000027",
+    "CY42HAIDv4"
+   ]
   }
  ]
 }
