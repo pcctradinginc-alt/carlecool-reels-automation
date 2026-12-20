@@ -43238,6 +43238,129 @@
      "quality": 0.5125
     }
    ]
+  },
+  {
+   "at": "2026-12-20T03:08:21+00:00",
+   "run_id": 50567500494,
+   "song": "carl e cool - sleepwell",
+   "sha256": "095e4b93a503eb77cd7d27ee8384b89fc835ef555cbf4f8a570f6881833d0288",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by cami_snapshot, Video by Engin_Akyurt, Video by michaelmep, Video by Joko_Narimo, Video by jamesmalec) · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "pt-14799990-8c23-47a0-b984-e2598acd0b25",
+     "provider": "peertube",
+     "title": "AMERICAN SAMOA 1931 TRAVELOGUE TUTUILA  COPRA HARVEST 46374",
+     "page": "https://peertube.dngr.us/videos/watch/14799990-8c23-47a0-b984-e2598acd0b25",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-20",
+     "motif": "tutu",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4326
+    },
+    {
+     "id": "pxb-384656",
+     "provider": "pixabay",
+     "title": "dance, studio, photographer, breakdance, choreography, freestyle, performance, black-and-white, movement, art, expression, capturing, dancer, passion, talent, energetic, posing, dynamic, people, urban",
+     "page": "https://pixabay.com/videos/id-384656/",
+     "creator": "cami_snapshot",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "dance studio",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4023
+    },
+    {
+     "id": "pxb-24452",
+     "provider": "pixabay",
+     "title": "disco ball, mirror ball, nightclub, disco, party, dance, music, colored light, green light, blue light, purple light, reflection, sparkle, rotation, hanging, ceiling, nightlife, celebration, illuminat",
+     "page": "https://pixabay.com/videos/id-24452/",
+     "creator": "Engin_Akyurt",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "dance rehearsal",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.329
+    },
+    {
+     "id": "pxb-33209",
+     "provider": "pixabay",
+     "title": "irish dance, dancer, traditional dance, stage performance, hard shoe, footwork, tap dance, dance shoe, close-up, rhythm, movement, stage, theater, purple light, blue light, folk culture, irish traditi",
+     "page": "https://pixabay.com/videos/id-33209/",
+     "creator": "michaelmep",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "dancer stage",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4774
+    },
+    {
+     "id": "scene-7ad933a1eee3a24da5cd50df0b70a72a",
+     "provider": "upload",
+     "title": "ballet dance ballet ballerina",
+     "page": "urn:carlecool:private:scene-7ad933a1eee3a24da5cd50df0b70a72a",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-7ad933a1eee3a24da5cd50df0b70a72a",
+     "used_at": "2026-12-20",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.51
+    },
+    {
+     "id": "pxb-148231",
+     "provider": "pixabay",
+     "title": "traditional-dance, indonesian-dance, javanese-dance, dance, performer, festival, culture, stage, audience, parasol, umbrella, costume, red, yellow, outdoor, choreography, hand-gesture, group, live-per",
+     "page": "https://pixabay.com/videos/id-148231/",
+     "creator": "Joko_Narimo",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "choreography",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4946
+    },
+    {
+     "id": "pxb-48071",
+     "provider": "pixabay",
+     "title": "dancer, dance, bollywood, stage performance, choreography, trio, costume, sequin, gold, red, spotlight, performer, smile, hand gesture, rhythmic movement, stage lighting, entertainment, bollywood danc",
+     "page": "https://pixabay.com/videos/id-48071/",
+     "creator": "jamesmalec",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-20",
+     "motif": "dancer spotlight",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3368
+    }
+   ]
   }
  ]
 }
