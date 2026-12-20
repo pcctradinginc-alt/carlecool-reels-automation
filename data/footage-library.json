@@ -112272,7 +112272,7 @@
   },
   "pxb-210230": {
    "added": "2026-12-19T16:24:40+00:00",
-   "checked_at": "2026-12-19T19:35:32+00:00",
+   "checked_at": "2026-12-20T00:43:49+00:00",
    "creator_name": "u_d9oj5ke1xu",
    "creator_url": "https://pixabay.com/videos/id-210230/",
    "director": "woodkid",
@@ -112325,14 +112325,15 @@
    },
    "height": 720,
    "id": "pxb-210230",
-   "last_used": "2026-12-19T19:35:32+00:00",
+   "last_used": "2026-12-20T00:43:49+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-210230/",
    "query": "dance studio",
    "runs": [
     "50508910749",
-    "50527900788"
+    "50527900788",
+    "50554479736"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -112347,7 +112348,7 @@
   },
   "pxb-384656": {
    "added": "2026-12-19T16:24:21+00:00",
-   "checked_at": "2026-12-19T23:34:15+00:00",
+   "checked_at": "2026-12-20T00:43:44+00:00",
    "creator_name": "cami_snapshot",
    "creator_url": "https://pixabay.com/videos/id-384656/",
    "director": "woodkid",
@@ -112400,20 +112401,21 @@
    },
    "height": 1280,
    "id": "pxb-384656",
-   "last_used": "2026-12-19T23:34:15+00:00",
+   "last_used": "2026-12-20T00:43:44+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-384656/",
-   "query": "dancers black white",
+   "query": "dancer black white",
    "runs": [
     "50508910749",
     "50527900788",
-    "50548557668"
+    "50548557668",
+    "50554479736"
    ],
    "seconds": 5.53,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2026/10/23/384656_medium.mp4",
-   "theme": "step_knot",
+   "theme": "ballet_dance",
    "title": "dance, studio, photographer, breakdance, choreography, freestyle, performance, black-and-white, movement, art, expression, capturing, dancer, passion, talent, energetic, posing, dynamic, people, urban",
    "width": 720,
    "window": [
@@ -113276,7 +113278,7 @@
   },
   "pxb-43723": {
    "added": "2026-12-19T19:35:23+00:00",
-   "checked_at": "2026-12-19T23:34:17+00:00",
+   "checked_at": "2026-12-20T00:43:46+00:00",
    "creator_name": "8682001",
    "creator_url": "https://pixabay.com/videos/id-43723/",
    "director": "woodkid",
@@ -113329,24 +113331,63 @@
    },
    "height": 720,
    "id": "pxb-43723",
-   "last_used": "2026-12-19T23:34:17+00:00",
+   "last_used": "2026-12-20T00:43:46+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-43723/",
    "query": "modern dance",
    "runs": [
     "50527900788",
-    "50548557668"
+    "50548557668",
+    "50554479736"
    ],
    "seconds": 8.0,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2020/07/03/43723-436797188_medium.mp4",
-   "theme": "step_knot",
+   "theme": "ballet_dance",
    "title": "woman, dancer, dance, brunette, long-hair, hair, hair-whip, movement, fashion, black-shirt, red-lipstick, makeup, jeans, studio, portrait, performance, expressive, turning, arm-movement, casual-style,",
    "width": 1280,
    "window": [
     0.01,
     8.0
+   ],
+   "director_fit": {
+    "woodkid": {
+     "at": "2026-12-20T00:45:29+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.632,
+      "composition": 0.625,
+      "emotion": 0.784,
+      "light_color": 0.67,
+      "motion": 0.532,
+      "narrative": 1.0,
+      "originality": 0.25,
+      "technical": 0.424
+     },
+     "score": 0.6325,
+     "themes": {
+      "ballet_dance": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-20T00:45:29+00:00",
+     "director": "woodkid",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      5
+     ],
+     "run": "50554479736",
+     "seconds": 2.96,
+     "slot": null,
+     "theme": "ballet_dance",
+     "version": "2.0.0"
+    }
    ]
   },
   "wm-48841cc8c89b": {
@@ -113424,7 +113465,7 @@
    ],
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-19T23:33:17+00:00",
+     "at": "2026-12-20T00:36:10+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.955,
