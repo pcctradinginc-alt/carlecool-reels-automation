@@ -7138,6 +7138,53 @@
     "pxb-148231",
     "pxb-48071"
    ]
+  },
+  {
+   "at": "2026-12-20T04:11:47+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 4,
+     "content_excluded": 130,
+     "missing_cache": 8,
+     "raw_hits": 3,
+     "searches": 35
+    },
+    "pixabay": {
+     "cap_reached": 1,
+     "content_excluded": 67,
+     "missing_cache": 20,
+     "raw_hits": 1960,
+     "searches": 43
+    },
+    "wikimedia": {
+     "content_excluded": 2,
+     "raw_hits": 18,
+     "searches": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 4,
+    "catalogued": 1472,
+    "downloaded": 9,
+    "library": {
+     "catalogued_director": 116,
+     "eligible": 10,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 46
+    },
+    "on_theme": 26,
+    "on_theme_left_out": {},
+    "reachable": 64,
+    "stock": {
+     "candidates": 18,
+     "on_theme": 16
+    }
+   },
+   "run": "50574006991",
+   "theme": "step_knot",
+   "used_ids": []
   }
  ]
 }
