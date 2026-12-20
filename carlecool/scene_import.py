@@ -482,6 +482,13 @@ def main():
         except Exception as exc:  # noqa: BLE001 - prevent signed URLs in logs
             # URLs, metadata and cloud errors may contain private credentials.
             msg = "Import failed: " + type(exc).__name__
+            if isinstance(job, dict) and job.get("windows"):
+                import traceback
+                msg += " " + " ".join(
+                    f"{f.name}:{f.lineno}" for f in traceback.extract_tb(exc.__traceback__)
+                    if Path(f.filename).name in {"camera_batch.py", "scene_import.py",
+                                                 "scene_store_github.py", "scene_vision.py"}
+                )
             if str(exc).startswith("YouTube download failed: "):
                 msg += " (" + str(exc).split(": ", 1)[1] + ")"  # fixed category only
             failed = True

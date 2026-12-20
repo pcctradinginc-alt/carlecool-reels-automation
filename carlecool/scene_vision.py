@@ -361,6 +361,14 @@ def classifier(clip, job):
             )
     if not routes:
         raise ValueError("Unknown director or theme")
+    if job.get("windows") and job.get("theme") == "ballet_dance" and job.get("director"):
+        for prompt in (
+            "black and white dancers practicing at a ballet barre in a crowded studio",
+            "ballet students doing jumps and leg extensions in a dance class",
+            "backstage ballet dancers stretching and warming up on the rehearsal floor",
+        ):
+            routes.append((job["director"], job["theme"]))
+            prompts.append(prompt)
     prompts += [
         "a visible watermark or a large advertising logo",
         "a text title card with subtitles",

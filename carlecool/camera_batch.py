@@ -76,6 +76,7 @@ def verify(item, client, bucket, stats):
     ids = {cid for cid, e in index.items() if e.get("shared_ballet")
            and e.get("source_hash") == item["sha256"]}
     if not ids:
+        print("No matching cuts:", json.dumps(stats), flush=True)
         raise RuntimeError("No matching cuts")
     scene_store.runtime.cache_clear()
     for director, theme in ROUTES:
