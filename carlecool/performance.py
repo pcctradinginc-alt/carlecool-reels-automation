@@ -362,6 +362,33 @@ def build_model(data: dict) -> dict:
     return model
 
 
+HASHTAG_ARMS = ("control", "content")  # captions.HASHTAG_ARMS
+TAG_MIN_POSTS = 5   # a single hashtag is listed from this many test posts on
+
+
+def hashtag_report(rows: list[dict]) -> dict:
+    """Owner, 20 Dec: which hashtags work. Only Reels of the hashtag test (random set per
+    Reel) count; older Reels tied tags to style and theme. Views and relative score per
+    set, and per single tag (report only, an association, not a proof)."""
+    test = [r for r in rows if r["facts"].get("hashtag_arm") in HASHTAG_ARMS]
+    if not test:
+        return {}
+    arms, tags = {}, {}
+    for r in test:
+        arms.setdefault(r["facts"]["hashtag_arm"], []).append(r)
+        for t in r["facts"].get("hashtags") or ():
+            if str(t).lower() != "#carlecool":
+                tags.setdefault(str(t).lower(), []).append(r["relative"])
+    out = {"hashtag_arm": {a: {"n": len(v), "median_relative": round(statistics.median([r["relative"] for r in v]), 3),
+                               "median_views": round(statistics.median([r["parts"]["reach"] for r in v])),
+                               "enough": len(v) >= MIN_POSTS} for a, v in arms.items()}}
+    listed = {t: {"n": len(v), "median_relative": round(statistics.median(v), 3)}
+              for t, v in tags.items() if len(v) >= TAG_MIN_POSTS}
+    if listed:
+        out["hashtag"] = dict(sorted(listed.items(), key=lambda x: -x[1]["median_relative"]))
+    return out
+
+
 def _model_for(rows: list[dict]) -> dict:
     model = {"observations": len(rows), "min_posts": MIN_POSTS, "min_lift": MIN_LIFT,
              "length": None, "roles": {}, "question": None, "text": None, "styles": {}}
@@ -406,6 +433,11 @@ def _model_for(rows: list[dict]) -> dict:
     if emotional:
         report["emotional_payoff"] = {k: {"n": len(v), "median_relative": round(statistics.median(v), 3),
                                          "enough": len(v) >= MIN_POSTS} for k, v in emotional.items()}
+    report.update(hashtag_report(rows))
+    hashtags = _compare(rows, lambda f: None if f.get("hashtag_arm") not in HASHTAG_ARMS
+                        else f["hashtag_arm"] == "content")
+    if hashtags:  # report only: the owner decides which hashtag set stays
+        model["hashtags"] = hashtags
     model["report"] = report
     for world in ("lana", "rubin", "night"):  # report only
         vals = [r["relative"] for r in rows
@@ -627,6 +659,12 @@ def summary(model: dict | None) -> str:
     if model.get("music_interest"):
         from .clicks import summary as click_summary
         parts.append(click_summary(model["music_interest"]))
+    arms = (model.get("report") or {}).get("hashtag_arm") or {}
+    if arms:
+        names = {"content": "Inhalt", "control": "Kontrolle"}
+        parts.append("Hashtag-Test: " + " / ".join(
+            f"{names.get(a, a)} {i['n']} Posts, Median {i['median_views']} Views"
+            for a, i in sorted(arms.items())))
     if model.get("within_song"):
         from .within_song import summary as within
         parts.append(within(model, platform or "tiktok"))

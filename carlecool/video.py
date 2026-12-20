@@ -42,6 +42,7 @@ class Video:
     sport_session: str = ""  # explicit session shared by multiple angles
     sport_profile: str = ""  # restrict reference footage to its matching sports director
     archival: bool = False  # owned footage that IS archive material (own home movies; manifest "archive")
+    scene_keywords: tuple[str, ...] = ()  # private scene archive: catalogue motifs (caption hashtags)
 
 
 from .keywords import select_keywords
