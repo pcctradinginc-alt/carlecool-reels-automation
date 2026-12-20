@@ -622,6 +622,25 @@
     "pxb-161531",
     "pxb-41244"
    ]
+  },
+  {
+   "issue": 469,
+   "verdict": "rejected",
+   "at": "2026-12-20T12:24:02+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion"
+   ],
+   "theme": "classic_hollywood",
+   "director": "anthony_mandler",
+   "director_version": "2.0.0",
+   "slot": "2026-12-20-2",
+   "production": "regular",
+   "track_id": "2437525059",
+   "excerpt": "second"
   }
  ],
  "trend_choices": [
