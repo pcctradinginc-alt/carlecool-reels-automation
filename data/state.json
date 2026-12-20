@@ -16633,7 +16633,11 @@
     "at": "2026-12-20T18:54:25.725724+00:00",
     "issue_number": 471,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b28246597da2356ff54e8bf",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
