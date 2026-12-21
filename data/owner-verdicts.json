@@ -660,6 +660,24 @@
    "production": "regular",
    "track_id": "2437525047",
    "excerpt": "start"
+  },
+  {
+   "issue": 478,
+   "verdict": "rejected",
+   "at": "2026-12-21T18:47:43+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "off_theme"
+   ],
+   "theme": "soccer",
+   "director": "sport",
+   "director_version": "2.0.0",
+   "slot": "2026-12-21-4",
+   "production": "regular",
+   "track_id": "2437525053",
+   "excerpt": "second"
   }
  ],
  "trend_choices": [
