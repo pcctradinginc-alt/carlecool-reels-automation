@@ -46016,6 +46016,113 @@
      "quality": 0.4544
     }
    ]
+  },
+  {
+   "at": "2026-12-21T20:31:08+00:00",
+   "run_id": 50889438617,
+   "song": "carl e cool - do ya",
+   "sha256": "f1af87f4e2053c52197c3ff14ec18204f85fd3d1bae6096987c31a5a78291305",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by agcomunicacion1) · File:Michael Schumacher Berkedip.jpg : Michael Schumacher by Andy Whittle deriva / Wikimedia Commons (CC BY 4.0) · Unknown authorUnknown author / Wikimedia via Openverse (CC BY 2.0) · PeerTube: yPhil (exode.me), CC BY 4.0"
+   ],
+   "clips": [
+    {
+     "id": "scene-d19498b2a5472c165c7363910200371f",
+     "provider": "upload",
+     "title": "motorsport team pit crew motorsport team",
+     "page": "urn:carlecool:private:scene-d19498b2a5472c165c7363910200371f",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-d19498b2a5472c165c7363910200371f",
+     "used_at": "2026-12-21",
+     "motif": "motorsport team",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3573
+    },
+    {
+     "id": "scene-28e0f1c505024a0547b4bcae610018ac",
+     "provider": "upload",
+     "title": "motorsport team pit crew motorsport team",
+     "page": "urn:carlecool:private:scene-28e0f1c505024a0547b4bcae610018ac",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-28e0f1c505024a0547b4bcae610018ac",
+     "used_at": "2026-12-21",
+     "motif": "motorsport team",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3595
+    },
+    {
+     "id": "pxb-112922",
+     "provider": "pixabay",
+     "title": "race track, motor racing, circuit, asphalt, track curve, red-white curb, grass, cloud, blue sky, outdoor, empty track, panoramic view, camera pan, daylight, motorsport venue, pit building, safety barr",
+     "page": "https://pixabay.com/videos/id-112922/",
+     "creator": "agcomunicacion1",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-21",
+     "motif": "pit crew",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "wide",
+     "quality": 0.5466
+    },
+    {
+     "id": "wm-454e8d7701c3",
+     "provider": "wikimedia",
+     "title": "Michael Schumacher Berkedip (Cropped).jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Michael_Schumacher_Berkedip_(Cropped).jpg",
+     "creator": "File:Michael Schumacher Berkedip.jpg : Michael Schumacher by Andy Whittle deriva / Wikimedia Commons (CC BY 4.0)",
+     "licence": "CC BY 4.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0",
+     "used_at": "2026-12-21",
+     "motif": "Michael Schumacher",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "close",
+     "quality": 0.4189
+    },
+    {
+     "id": "pt-652881cf-d56a-4ba0-bd5f-ab30571ec07e",
+     "provider": "peertube",
+     "title": "President Grand Prix gameplay demo",
+     "page": "https://exode.me/videos/watch/652881cf-d56a-4ba0-bd5f-ab30571ec07e",
+     "creator": "yPhil (exode.me)",
+     "licence": "CC BY 4.0 (PeerTube, Attribution)",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "used_at": "2026-12-21",
+     "motif": "grand prix",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "wide",
+     "quality": 0.4303
+    },
+    {
+     "id": "ov-3826b33e-7dd6-4769-8e4d-aebd0fd1df6d",
+     "provider": "openverse",
+     "title": "Michael Schumacher Bernie Ecclestone September 1991",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=20316596",
+     "creator": "Unknown authorUnknown author / Wikimedia via Openverse (CC BY 2.0)",
+     "licence": "CC BY 2.0 (via Openverse)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+     "used_at": "2026-12-21",
+     "motif": "Michael Schumacher",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4283
+    }
+   ]
   }
  ]
 }
