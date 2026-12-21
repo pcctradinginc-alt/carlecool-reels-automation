@@ -7965,6 +7965,40 @@
         "space": "spacious",
         "bpm": 99.4
       }
+    },
+    {
+      "at": "2026-12-21T12:28:40+00:00",
+      "kind": "daily",
+      "run_id": 50792890222,
+      "track_id": "2437525041",
+      "video_ids": [
+        "scene-a4c3d10da555cb79beaced3882a0f147",
+        "scene-7cc11ffe59f930660c84e93fb4054237",
+        "aE5qAYzGcL",
+        "HkfxGAIYxD",
+        "H6ggiqhnFD",
+        "RPyaCPcY3M"
+      ],
+      "sha256": "e3755c9aebb43f5621520b5309c509fa53b9388ac88a1f16b946657d9e3af8e9",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "family_archives",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "short",
+      "director": "anthony_mandler",
+      "bildwelt": "anthem",
+      "dominant_colour": "Vintage Blue",
+      "director_version": "2.0.0",
+      "slot": "2026-12-21-3",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
