@@ -16220,50 +16220,83 @@
    "zero": 0
   },
   "dexter_navy/photography|american flag": {
-   "last": "2026-12-16T04:39:05+00:00",
+   "last": "2026-12-21T05:51:22+00:00",
    "providers": {
     "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 1,
-     "total_results": 50,
-     "unique_results": 47
+     "total_results": 100,
+     "unique_results": 82
     }
    },
    "zero": 0
   },
   "dexter_navy/photography|camera flash": {
-   "last": "2026-12-16T04:39:05+00:00",
+   "last": "2026-12-21T05:51:22+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 0,
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 1,
-     "total_results": 50,
-     "unique_results": 50
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
   },
   "dexter_navy/photography|film camera": {
-   "last": "2026-12-16T04:39:05+00:00",
+   "last": "2026-12-21T05:51:22+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 0,
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 4,
+     "selected": 0,
+     "total_results": 200,
+     "unique_results": 200
+    }
+   },
+   "zero": 0
+  },
+  "dexter_navy/photography|flag": {
+   "last": "2026-12-21T05:51:22+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 96
+    }
+   },
+   "zero": 0
+  },
+  "dexter_navy/photography|flash photography": {
+   "last": "2026-12-21T05:51:22+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 0,
+     "unique_results": 0
+    },
+    "pixabay": {
+     "last_searched": "2026-12-21T05:51:22+00:00",
      "searches": 2,
      "selected": 0,
      "total_results": 100,
@@ -16272,148 +16305,115 @@
    },
    "zero": 0
   },
-  "dexter_navy/photography|flag": {
-   "last": "2026-12-16T04:39:05+00:00",
-   "providers": {
-    "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
-     "selected": 0,
-     "total_results": 50,
-     "unique_results": 49
-    }
-   },
-   "zero": 0
-  },
-  "dexter_navy/photography|flash photography": {
-   "last": "2026-12-16T04:39:05+00:00",
-   "providers": {
-    "coverr": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
-     "selected": 0,
-     "total_results": 0,
-     "unique_results": 0
-    },
-    "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
-     "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
-    }
-   },
-   "zero": 0
-  },
   "dexter_navy/photography|paparazzi flash": {
-   "last": "2026-12-16T04:39:05+00:00",
+   "last": "2026-12-21T05:51:22+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 0,
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
-     "selected": 1,
-     "total_results": 50,
-     "unique_results": 50
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
+     "selected": 2,
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
   },
   "dexter_navy/photography|photographer flash": {
-   "last": "2026-12-16T04:39:05+00:00",
+   "last": "2026-12-21T05:51:22+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 0,
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
-     "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
+     "selected": 1,
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
   },
   "dexter_navy/photography|photographer night": {
-   "last": "2026-12-16T04:39:05+00:00",
+   "last": "2026-12-21T05:51:22+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 2,
-     "unique_results": 2
+     "total_results": 4,
+     "unique_results": 4
     },
     "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
   },
   "dexter_navy/photography|street photographer": {
-   "last": "2026-12-16T04:39:05+00:00",
+   "last": "2026-12-21T05:51:22+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 1,
-     "unique_results": 1
+     "total_results": 2,
+     "unique_results": 2
     },
     "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 1,
-     "total_results": 50,
-     "unique_results": 50
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
   },
   "dexter_navy/photography|street photography": {
-   "last": "2026-12-16T04:39:05+00:00",
+   "last": "2026-12-21T05:51:22+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 1,
-     "unique_results": 1
+     "total_results": 2,
+     "unique_results": 2
     },
     "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
-     "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
+     "selected": 1,
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
   },
   "dexter_navy/photography|usa flag": {
-   "last": "2026-12-16T04:39:05+00:00",
+   "last": "2026-12-21T05:51:22+00:00",
    "providers": {
     "pixabay": {
-     "last_searched": "2026-12-16T04:39:05+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-21T05:51:22+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 50,
-     "unique_results": 45
+     "total_results": 100,
+     "unique_results": 78
     }
    },
    "zero": 0
