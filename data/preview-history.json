@@ -8064,6 +8064,38 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-21T20:31:07+00:00",
+      "kind": "daily",
+      "run_id": 50889438617,
+      "track_id": "2437525047",
+      "video_ids": [
+        "scene-d19498b2a5472c165c7363910200371f",
+        "scene-28e0f1c505024a0547b4bcae610018ac",
+        "pxb-112922",
+        "ov-3826b33e-7dd6-4769-8e4d-aebd0fd1df6d"
+      ],
+      "sha256": "f1af87f4e2053c52197c3ff14ec18204f85fd3d1bae6096987c31a5a78291305",
+      "trigger": "schedule",
+      "style": "the_blaze",
+      "theme": "motorsport_team",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "narrative",
+      "director": "the_blaze",
+      "bildwelt": "intimacy",
+      "dominant_colour": "Soft Amber",
+      "director_version": "2.0.0",
+      "slot": "2026-12-21-5",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
