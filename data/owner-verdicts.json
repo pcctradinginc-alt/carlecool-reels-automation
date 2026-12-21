@@ -678,6 +678,34 @@
    "production": "regular",
    "track_id": "2437525053",
    "excerpt": "second"
+  },
+  {
+   "issue": 479,
+   "verdict": "rejected",
+   "at": "2026-12-21T20:43:03+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "off_theme",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics",
+    "too_little_variety",
+    "no_story",
+    "wrong_imagery",
+    "weak_ending",
+    "missing_climax"
+   ],
+   "theme": "motorsport_team",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": "2026-12-21-5",
+   "production": "regular",
+   "track_id": "2437525047",
+   "excerpt": "second"
   }
  ],
  "trend_choices": [
