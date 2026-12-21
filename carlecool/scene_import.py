@@ -479,6 +479,22 @@ def requests_for_run(client, bucket):
     return jobs
 
 
+# owner, 21 Dec: failed imports said only "ValueError"; these fixed messages carry no
+# URL, token or cloud text and may be logged
+SAFE_ERRORS = frozenset({
+    "Confirm download, rights and consent", "Missing licence evidence", "Invalid source",
+    "Single YouTube video required", "Direct media host not approved",
+    "Staged source must be source-<YouTube id>.mp4 of the requested video", "Non-public address",
+    "Direct download refused or redirected", "File exceeds budget", "No media within budget",
+    "Expected MP4, MOV or WebM", "Invalid resolution or frame rate", "Duration outside 2s-2h",
+    "Invalid ticket", "Invalid inbox name", "Use private inbox for private or signed direct links",
+    "No matching cuts", "Private scene unavailable", "Archive verification failed",
+    "Invalid scene id", "Private clip integrity check failed", "FOOTAGE_REPO must be owner/name",
+    "FOOTAGE_TOKEN missing", "File too large for a release asset", "No frames", "Invalid active image",
+    "Incomplete scene", "Cannot fingerprint", "Unknown director or theme", "Missing visual embedding",
+})
+
+
 def main():
     if not scene_store.configured():
         print(
@@ -513,6 +529,8 @@ def main():
                     if Path(f.filename).name in {"camera_batch.py", "scene_import.py",
                                                  "scene_store_github.py", "scene_vision.py"}
                 )
+            if str(exc) in SAFE_ERRORS:  # fixed texts only, never URLs or cloud messages
+                msg += " (" + str(exc) + ")"
             if str(exc).startswith("YouTube download failed: "):
                 msg += " (" + str(exc).split(": ", 1)[1] + ")"  # fixed category only
             failed = True
