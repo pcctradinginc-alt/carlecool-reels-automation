@@ -1947,6 +1947,51 @@
      "value": 15.2
     }
    ]
+  },
+  {
+   "id": "pxb-384661",
+   "issue": 473,
+   "motif": "street photography",
+   "title": "cameras, photography, group, community, people, hands, colorful jacket, street, ",
+   "theme": "photography",
+   "director": "dexter_navy",
+   "at": "2026-12-21T05:57:44+00:00",
+   "embedding": "saXWLGMubCYyq8GpBSfRIGQieSRvo2sh0xZrIfuq1CiqGiwnsBkKJk6eXR/PpRCmraR5rGulFCNhL2wigqgPKf2opSk0JT4iEqjAJ3iknCBHmhGf0iakJr0lEqIBKJkq4CWQI2We7S6QJlskpqpqJHOmcRqxqN8q7bEOqbOjbahWIoGnGh9aqosm5aCnrNyivSj4orMblicrLq8jNKlAnUelyqMiqacppySUouWlP6cMqPalVKVSppan4qOeKIklkqaEI66f+iiJJ3ofRqV0n7OmN5j+LNSlqacqIrckUhpql2wcFKV2GZ+bQCg+JY8pJZCHpCMlSaQvrZYrcyFAmcepECmDIYaovqUxKNGdtCWlIk+gaai9oByk66anpbAn4hWyIxGs+a49GPilwaZKJtA12aRqqjUeWqAknbEqYBeYohco6KP6n3ukCh1KKGisgabWqHUsEZzlKdkkKaulMESiPRYkMasc5pjCm8gdQ6jWos0j5CoOpM8jpCQpE+8u1Zx2nSYpDSi+pKGlc6ZRJlispyrLKEkjBhZOniInNarjoIejSaU2sMarMKFRKtWh+BS/qm2o3y12KIeld6PlnqooR6WVKskjdahBqyErOqitoVAhq5udmeWg8KjMI/ymqCyCrZGhDaeYJCMJYx7wqJ4p7CCIqG2lRKinrBaqyyR9JPukSaZCJ4gn16SjJlupgyFvKR0ckAusk9Wk26iOpVumJR2HoyaXUyeqnIeizyl1KaYiAZ4/LaGZjxwBJOQcCyP0IE0kyqSiJ7mnBahfGREWd6fvHEspYa6YrIOgHKxqqfiima3XtfYaAyUnqi0VzqXiozoQOp19oAmoBqlKoKggMKiBDD2jGS3MkmuqxKH1p+me2hJiqqSorSAYJNihw6W9n8CqvipNoTKpTiSLJu0niZpyoaAnhiukLF0osCYtlGwaJqh8KSen+CtGHYIb8aQemYmUxSDhqHWlB6EiFeiatiWPKKYqNxyrGr+iyC3zmywmDSDGov2lsitspNCXl6VqMJolVqhyI4Ue0KR4qPIWMJvppqsperHFJoolnyS6I7Me1SWhCbmibo0gJYsdrp5RKsAj7Ck0oXEr7ykmJcKnSaWLIH2kkJ3hHWyt+aUJJo4imCZlGy+lQCiZHWEsVgOfIdkjKqCOoP8oCiivJI2mYRoSIeGpjqHsq0iqqKQSpwSohyubqRuksRJZIUMgZJonH3SmtyWXJrskcabaKZEd6KXAqa4b9RVZjyiphqTOqd4WTIw9Kh4ogyHKprKj5yUVqKgg8yUBKy+lmqBJqOGaYhmhMWmn3puoGyMkMzCJkmQp0KX/oCcq45fAKratwqH3GoMhm6U9kzOrHJwfqw==",
+   "kept_ids": [
+    "JWzPJNkx7d",
+    "pxb-21811",
+    "qFsnkvWD54",
+    "pxb-7012",
+    "pxb-370344",
+    "pxb-7013",
+    "scene-3b9841a32dd7647433be7ac0e99738ad",
+    "WC8ayiEEH2",
+    "2FQl41Kv9c",
+    "pxb-184218",
+    "pxb-259191",
+    "scene-fcd9270307db09ac06c1c91e61227835",
+    "2Fq1pFdPP8"
+   ],
+   "diagnosis": [
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": -2.27,
+     "value": 30.8415
+    },
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 1.68,
+     "value": 6.21
+    },
+    {
+     "trait": "blocky",
+     "label": "Kompressionsartefakte",
+     "z": 1.36,
+     "value": 1.098
+    }
+   ]
   }
  ],
  "kept": [
@@ -2524,6 +2569,21 @@
    "id": "pxb-185786",
    "issue": 465,
    "motif": "intertwined dancers"
+  },
+  {
+   "id": "pxb-21811",
+   "issue": 473,
+   "motif": "paparazzi flash"
+  },
+  {
+   "id": "pxb-7012",
+   "issue": 473,
+   "motif": "photographer flash"
+  },
+  {
+   "id": "scene-fcd9270307db09ac06c1c91e61227835",
+   "issue": 473,
+   "motif": "photography"
   }
  ]
 }
