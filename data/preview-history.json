@@ -7903,6 +7903,38 @@
         "space": "tight",
         "bpm": 92.3
       }
+    },
+    {
+      "at": "2026-12-21T06:03:44+00:00",
+      "kind": "revision",
+      "run_id": 50738813885,
+      "track_id": "2437525050",
+      "video_ids": [
+        "2Fq1pFdPP8",
+        "pxb-234920",
+        "pxb-328740",
+        "PiBfpdhVOX",
+        "lSMeNMYcxF"
+      ],
+      "sha256": "7d0df0c3e5b4ad6cc34878b745c3c1bf581373b97c442aa433f1f90c6e23d19a",
+      "trigger": "issue_comment",
+      "style": "dexter_navy",
+      "theme": "photography",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "excerpt": "hook",
+      "length_bucket": "very_short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Deep Purple",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 92.3
+      }
     }
   ]
 }
