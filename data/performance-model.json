@@ -952,7 +952,7 @@
   },
   "observations_all": 75,
   "compare_at": "d2",
-  "built_at": "2026-12-20T23:31:37+00:00",
+  "built_at": "2026-12-21T05:35:29+00:00",
   "within_song": {
     "instagram": {
       "relative": {
@@ -2557,13 +2557,13 @@
     "tiktok": {
       "7d": {
         "clicks": 0,
-        "views": 5449,
-        "status": "partial",
-        "per_1000_views": null
+        "views": 4551,
+        "status": "ok",
+        "per_1000_views": 0.0
       },
       "28d": {
         "clicks": 0,
-        "views": 19042,
+        "views": 18814,
         "status": "partial",
         "per_1000_views": null
       }
@@ -2571,9 +2571,9 @@
     "instagram": {
       "7d": {
         "clicks": 0,
-        "views": 534,
-        "status": "partial",
-        "per_1000_views": null
+        "views": 452,
+        "status": "ok",
+        "per_1000_views": 0.0
       },
       "28d": {
         "clicks": 0,
