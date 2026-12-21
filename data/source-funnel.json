@@ -2,76 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-13T12:21:18+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 98,
-     "missing_cache": 9,
-     "raw_hits": 3,
-     "searches": 35
-    },
-    "europeana": {
-     "content_excluded": 3,
-     "missing_cache": 2,
-     "raw_hits": 20,
-     "searches": 1
-    },
-    "nara": {
-     "content_excluded": 1
-    },
-    "openverse": {
-     "download_errors": 3,
-     "raw_hits": 29,
-     "searches": 3
-    },
-    "peertube": {
-     "content_excluded": 2,
-     "download_errors": 4,
-     "raw_hits": 30,
-     "searches": 2
-    },
-    "pixabay": {
-     "content_excluded": 44,
-     "missing_cache": 49,
-     "raw_hits": 2585,
-     "searches": 57
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "missing_cache": 1,
-     "raw_hits": 74,
-     "searches": 1
-    },
-    "wikimedia": {
-     "missing_cache": 1,
-     "raw_hits": 2,
-     "searches": 12
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 5,
-    "catalogued": 1025,
-    "downloaded": 11,
-    "library": {
-     "catalogued_director": 778,
-     "eligible": 1,
-     "reserve_locked": 6,
-     "selected": 0,
-     "with_file": 156
-    },
-    "on_theme": 18,
-    "reachable": 174,
-    "stock": {
-     "candidates": 18,
-     "on_theme": 11
-    }
-   },
-   "run": "49102284969",
-   "theme": "sportsday",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-13T13:30:29+00:00",
    "counts": {
     "coverr": {
@@ -7722,6 +7652,78 @@
     "pxb-7012",
     "pxb-384661",
     "scene-fcd9270307db09ac06c1c91e61227835"
+   ]
+  },
+  {
+   "at": "2026-12-21T11:58:28+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 3,
+     "content_excluded": 90,
+     "missing_cache": 9,
+     "raw_hits": 2,
+     "searches": 8
+    },
+    "europeana": {
+     "raw_hits": 17,
+     "searches": 1
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "download_errors": 1,
+     "raw_hits": 44,
+     "searches": 3
+    },
+    "pixabay": {
+     "cap_reached": 3,
+     "content_excluded": 62,
+     "missing_cache": 14,
+     "raw_hits": 509,
+     "searches": 16,
+     "used": 2
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 71,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "raw_hits": 53,
+     "searches": 10
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1508,
+    "downloaded": 9,
+    "library": {
+     "catalogued_director": 126,
+     "eligible": 7,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 52
+    },
+    "library_rendered": 0,
+    "on_theme": 15,
+    "on_theme_left_out": {},
+    "reachable": 70,
+    "rendered": 2,
+    "screen_time": {
+     "pxb-143431": 8.63,
+     "pxb-28436": 3.62
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 8
+    }
+   },
+   "run": "50792886700",
+   "theme": "athletics",
+   "used_ids": [
+    "pxb-143431",
+    "pxb-28436"
    ]
   }
  ]
