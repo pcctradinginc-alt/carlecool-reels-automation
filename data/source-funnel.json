@@ -2,82 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-13T17:11:55+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 38,
-     "searches": 35
-    },
-    "europeana": {
-     "content_excluded": 8,
-     "download_errors": 1,
-     "raw_hits": 10,
-     "searches": 3,
-     "used": 1
-    },
-    "openverse": {
-     "raw_hits": 20,
-     "searches": 1
-    },
-    "owned": {
-     "cap_reached": 3,
-     "used": 4
-    },
-    "pixabay": {
-     "content_excluded": 51,
-     "raw_hits": 2758,
-     "searches": 68
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "raw_hits": 74,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 5,
-     "raw_hits": 36,
-     "searches": 12
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 8,
-    "catalogued": 1043,
-    "downloaded": 11,
-    "library": {
-     "catalogued_director": 796,
-     "eligible": 18,
-     "reserve_locked": 0,
-     "selected": 1,
-     "with_file": 156
-    },
-    "library_rendered": 1,
-    "on_theme": 28,
-    "reachable": 181,
-    "rendered": 5,
-    "screen_time": {
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1245942": 8.62,
-     "sport-f1-19-01": 4.25,
-     "sport-f1-19-03": 1.33,
-     "sport-f1-19-06": 4.21,
-     "sport-f1-19-07": 3.88
-    },
-    "stock": {
-     "candidates": 25,
-     "on_theme": 10
-    }
-   },
-   "run": "49130893189",
-   "theme": "sportsday",
-   "used_ids": [
-    "sport-f1-19-06",
-    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1245942",
-    "sport-f1-19-03",
-    "sport-f1-19-01",
-    "sport-f1-19-07"
-   ]
-  },
-  {
    "at": "2026-12-13T18:24:45+00:00",
    "counts": {
     "coverr": {
@@ -7761,6 +7685,85 @@
     "pxb-339103",
     "pxb-212642",
     "wm-fe9f97765d02"
+   ]
+  },
+  {
+   "at": "2026-12-21T20:29:48+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 7,
+     "searches": 8
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "raw_hits": 4,
+     "searches": 1
+    },
+    "openverse": {
+     "raw_hits": 20,
+     "searches": 1,
+     "used": 1
+    },
+    "pixabay": {
+     "cap_reached": 1,
+     "content_excluded": 73,
+     "missing_cache": 2,
+     "raw_hits": 467,
+     "searches": 16,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 5,
+     "raw_hits": 72,
+     "searches": 1
+    },
+    "upload": {
+     "used": 2
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "raw_hits": 34,
+     "scene_failed": 1,
+     "searches": 12
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1523,
+    "downloaded": 6,
+    "library": {
+     "catalogued_director": 115,
+     "eligible": 12,
+     "reserve_locked": 0,
+     "selected": 4,
+     "with_file": 38
+    },
+    "library_rendered": 2,
+    "on_theme": 14,
+    "on_theme_left_out": {
+     "wm-454e8d7701c3": "scene check"
+    },
+    "reachable": 43,
+    "rendered": 4,
+    "screen_time": {
+     "ov-3826b33e-7dd6-4769-8e4d-aebd0fd1df6d": 1.71,
+     "pxb-112922": 5.26,
+     "scene-28e0f1c505024a0547b4bcae610018ac": 1.71,
+     "scene-d19498b2a5472c165c7363910200371f": 4.88
+    },
+    "stock": {
+     "candidates": 5,
+     "on_theme": 2
+    }
+   },
+   "run": "50889438617",
+   "theme": "motorsport_team",
+   "used_ids": [
+    "scene-d19498b2a5472c165c7363910200371f",
+    "scene-28e0f1c505024a0547b4bcae610018ac",
+    "pxb-112922",
+    "ov-3826b33e-7dd6-4769-8e4d-aebd0fd1df6d"
    ]
   }
  ]
