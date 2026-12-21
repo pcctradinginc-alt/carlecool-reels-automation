@@ -228,6 +228,24 @@ def track(src, start, length):
     return np.array(xs)[:, 0], smoothed, h, w, min(fps, 60)
 
 
+def fit_letterbox(src, start, length, dest, rows):
+    """Retain the complete active image on a blurred portrait background."""
+    top, height = rows
+    if not (type(top) is int and type(height) is int and top >= 0 and height >= 300):
+        raise ValueError("Invalid active image")
+    filters = (f"crop=iw:{height}:0:{top},fps=30,split=2[base][shot];"
+               "[base]scale=180:320:force_original_aspect_ratio=increase,"
+               "crop=180:320,gblur=sigma=12,scale=720:1280,setsar=1[bg];"
+               "[shot]scale=720:1280:force_original_aspect_ratio=decrease:"
+               "force_divisible_by=2,setsar=1[fg];"
+               "[bg][fg]overlay=(W-w)/2:(H-h)/2:shortest=1,setsar=1")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(start),
+                    "-t", str(length), "-i", str(src), "-an", "-filter_complex", filters,
+                    "-c:v", "libx264", "-threads", "2", "-preset", "veryfast",
+                    "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                    str(dest)], check=True, timeout=180)
+
+
 def portrait(src, start, length, dest, avoid=(), *, allow_text=False):
     indices, centers, h, w, fps = track(src, start, length)
     for zoom in (1.0, 0.78, 0.64):

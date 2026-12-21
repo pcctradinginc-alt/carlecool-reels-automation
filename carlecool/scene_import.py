@@ -244,7 +244,10 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
         if cid in existing:
             stats["duplicate"] += 1
             continue
-        if reviewed:
+        if reviewed and job.get("active_rows"):
+            scene_vision.fit_letterbox(src, start, length, piece, job["active_rows"])
+            reason = None
+        elif reviewed:
             reason = scene_vision.portrait(src, start, length, piece, allow_text=True)
         else:
             reason = scene_vision.portrait(src, start, length, piece, avoid=logos)
