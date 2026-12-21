@@ -77259,7 +77259,7 @@
    "height": 1440,
    "id": "wm-454e8d7701c3",
    "keep": true,
-   "last_used": "2026-12-14T07:36:19+00:00",
+   "last_used": "2026-12-21T20:22:21+00:00",
    "licence": "CC BY 4.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Michael_Schumacher_Berkedip_(Cropped).jpg",
@@ -77293,6 +77293,25 @@
      "score": 0.4534,
      "themes": {
       "motorsport": true
+     },
+     "version": "2.0.0"
+    },
+    "the_blaze": {
+     "at": "2026-12-21T20:22:17+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.712,
+      "composition": 0.075,
+      "emotion": 0.555,
+      "light_color": 0.827,
+      "motion": 0.101,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.514
+     },
+     "score": 0.5932,
+     "themes": {
+      "motorsport_team": true
      },
      "version": "2.0.0"
     }
@@ -84139,7 +84158,7 @@
    "height": 0,
    "id": "pt-652881cf-d56a-4ba0-bd5f-ab30571ec07e",
    "keep": true,
-   "last_used": "2026-12-14T21:48:22+00:00",
+   "last_used": "2026-12-21T20:22:21+00:00",
    "licence": "CC BY 4.0 (PeerTube, Attribution)",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "page_url": "https://exode.me/videos/watch/652881cf-d56a-4ba0-bd5f-ab30571ec07e",
@@ -84158,7 +84177,7 @@
    ],
    "director_fit": {
     "the_blaze": {
-     "at": "2026-12-14T21:48:16+00:00",
+     "at": "2026-12-21T20:22:17+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.386,
@@ -87628,7 +87647,7 @@
   },
   "pxb-112922": {
    "added": "2026-12-14T21:52:52+00:00",
-   "checked_at": "2026-12-14T21:52:52+00:00",
+   "checked_at": "2026-12-21T20:27:20+00:00",
    "creator_name": "agcomunicacion1",
    "creator_url": "https://pixabay.com/videos/id-112922/",
    "director": "the_blaze",
@@ -87681,13 +87700,14 @@
    },
    "height": 1440,
    "id": "pxb-112922",
-   "last_used": "2026-12-14T21:52:52+00:00",
+   "last_used": "2026-12-21T20:27:20+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-112922/",
    "query": "pit crew",
    "runs": [
-    "49390771021"
+    "49390771021",
+    "50889438617"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -87698,6 +87718,45 @@
    "window": [
     5.05,
     8.0
+   ],
+   "director_fit": {
+    "the_blaze": {
+     "at": "2026-12-21T20:29:48+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.232,
+      "composition": 0.577,
+      "emotion": 0.05,
+      "light_color": 0.733,
+      "motion": 0.445,
+      "narrative": 1.0,
+      "originality": 0.333,
+      "technical": 0.629
+     },
+     "score": 0.4103,
+     "themes": {
+      "motorsport_team": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-21T20:29:48+00:00",
+     "director": "the_blaze",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      3,
+      5
+     ],
+     "run": "50889438617",
+     "seconds": 5.25,
+     "slot": "2026-12-21-5",
+     "theme": "motorsport_team",
+     "version": "2.0.0"
+    }
    ]
   },
   "pxb-120110": {
@@ -120250,6 +120309,117 @@
    "window": [
     0.0,
     7.01
+   ]
+  },
+  "ov-3826b33e-7dd6-4769-8e4d-aebd0fd1df6d": {
+   "added": "2026-12-21T20:27:40+00:00",
+   "checked_at": "2026-12-21T20:27:40+00:00",
+   "creator_name": "Unknown authorUnknown author / Wikimedia via Openverse (CC BY 2.0)",
+   "creator_url": "https://commons.wikimedia.org/w/index.php?curid=20316596",
+   "director": "the_blaze",
+   "director_fit": {
+    "the_blaze": {
+     "at": "2026-12-21T20:29:48+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.899,
+      "composition": 0.673,
+      "emotion": 0.981,
+      "light_color": 0.746,
+      "motion": 0.193,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.531
+     },
+     "score": 0.8081,
+     "themes": {
+      "motorsport_team": true
+     },
+     "version": "2.0.0"
+    }
+   },
+   "dna": {
+    "blockiness": 0.962,
+    "camera_direction": 16.3,
+    "camera_motion": 0.049,
+    "contrast": 0.7878,
+    "edge_in": {
+     "embedding": "9ylDsg2tKKZopDKlASRnKdwkWSgGoMshhKWIH/usligpr9Kmm6ifowqmySyzrAIdUqv+mUgoiSfKJa2nzKsToVaiuCjOKCkmCavlLE8obpyYpt2rIyw/IHQgxqfFIYMn4Si6qV8aCyVvIFYrVyjIKQCneiJMrM0h9a9TqUEdC6mwqYOSVSLHLHmhhKFnqxyl/Sn7pgqXpCphnE2apiCarA8lQiKNnR4o+KnoqEml6KSkqfykMKtVpAAaqqS3JyccEKUeLG6ngZ5EJEMjSyHaJ6arxZgcKEQxO6nxqNAo1qakISkoKKIWofUcT58vJ2QtOiPnmYoovynaqkwrJKMAmc+aGCXhqlmqvCTTqsQkGCqAHekiGa2togCl2SV2Igcg7R6zJgmpKaUUK7uYeKfXnBAwex1orJcfsCSqmfQmsqQEJzsp75qDKs+bpSoDpFAqKamcGpEmKSg1J3YhAK2ir1yonCaUNCck/qkdrVWk6qjTnFaqvjDCoSSnuSqYJSuqvp2fqNMckybBpBcqMasSpEqsBCzJGXqteSmwqWWfiCwMKoWl9aQrq10cmCVFqAwqs6XloI6tZa0rEeKpUSHurIMnkwicpbOckKM+qAQqWKwcqpymd6B/KLuh6KWlp6ccrSi5ptQrd6xqJEMlXx/LoxubHSjzqNElKyxlqzqpCihuqqgilpqkJJgoXaydK42c8qHSJ58eWqZRqEqoYyhcLA0qnSbULCKgvyDWpCeoNy0UoAaoCpA0K1Sgb5waKoqYmSw5KW6m7CR3IdygWpiooa8noKUCIfAZdy48rGukW6Q0FeqomKgOsLwb6yhiKJotLB3zKL0nkaeBo8CsaKWVIzOmtaEBqAMd3iqtFbci0yBDrcalUaApqQUI7igsJj+tEKcvISMhgyZmodKlLx3ZK88pha6RKa6lkKcZK5GqZKAhrYSpia4hLbQjvqXwJG8p/5r8qEAkMqg+Hk6ib6EgJ/6smSw/I1MkQp4tKJUkZCcgpFSaVSlspPgjWq7WqlGrI6epL/smhxxfIo2kViJtqCMoQiBEqcqkw6lsKe2MkiabKDkdAakSHxQqMSEUGAuYISOQHyeodCh5KKImlSXUppyogSSzplsbQio9l4wsSSVfKAsV4ywFpoQgUi5mnT+ofahaJFareKrgqH+oJiW6FTMUNalCnYKXAapPK0etSBxwI0Cp35rJJvmWdyrAKukeyqUsJecfGCpNLccc/KsNmWskv6Z/paWiVyKeqZClaqBqq98gliTcqpyjjpMAIoUXSCn0qByqUigYKBCtYKASKL8kwI8uLa+iZ6QuJSEn+TAjIEMsDa2TqK0u5R96KNKsoikeKYinrR3DJQipE5suJg==",
+     "lab": [
+      49.35,
+      3.12,
+      -6.16
+     ],
+     "luma": 0.4721754193305969
+    },
+    "edge_out": {
+     "embedding": "kCles0Gt1KXlI+cgUSeZIcudsCk9FZwl3KYrow6tByoLsP4YL6iDqxSmvCowrTYevaknpJ8mJSm9J2SpD63Ho5KifSYAJPIpLquYKnAacqeipCWmWi1eHYMp9AYfnOEphiY9pzeg6ycoF7MqdCQWLEWl9R4pqUwlEa4noRwf+abbqFKnTSbKKKIfY6D4qnKmEyh+o0aoyCi6JECjUSJsp9onvyMFoPInpqh0qXujyKJ0o7GkTqaQoxYgC6lvJUEoYKhBKOWqQaSVKW8S4SJWJs+qoKFyKKkvu6jWqBAlHKuHFqYj/qVAJIYkb6RNJugs0RVTohoocCJnq1cs4iBxIqCmHyl8q8WngyZeq0Yoxyg5mLEqWa0CoMCSyyZJI64h3yNUJIWriqlmKFym86VVnzkugKSrqSYmCCmdHeUnlp8lKSItwh74JnqhNCzSn+UpxKZLmgYmYik5KT2m2KyUrpsfEyioNNUmbKkdrGupfqlfJOmnNjHWomQejCVTGXGpxJvxqUmkCCFtqHYiKqgeHfCqBymJHRysxCvIp2gdiSxXKHKkiqZirEggKSUDplkr7KLTpveuKq+moPWpLSUnrfOflqALoqaM6qSiqfMlc6xnrDmkMaUTKfsj0yK2o26ieBjunZkmDqzcIJ4hNaWCGm0n1yhmom8lVSz1qlqqAiQ3qa4cjJzKJsQn4qxGKb6kjKDeJp4gEaVLpf2odCYlKIQoRCgQLNCjuySzqE6k1iw7H+2oOCMcKrIa06W2K64iKSnaKNigXCKMITkkvh7Bn9IrIqCjJnaPLikEoP6Rc59iKXerWJ82riGiJColJqktdCZqKhUliagaIjyqUJ97JCSgtaFcpf0luCNxI7GkySjkrRuhbKV7qGkUyyHeIrys/KLapm6cdioeoDGjoiBMKH4sCK0HKzCqZi9EKe+NayM9rVqnta+jLKynrxfqI/AoB6A3otygoqdopECd0KK3IXGsgCpmJ7qiOKTCKhclBCIIpCGkXivJqSGktK2+rH6rbKQvMEAmKRSLHfaggaNkqZUopqHko6+hJKjgLSIoriV3HjskCKxuG74pWiPYFj6mIyHSJNalRClqE6wn8SYPpw2trCiqoPAg/yqpH4wuRB2sJqCjxCmpIo2ghC70myuqJqeHJIar/Kirq96nXihhJcIW8KZ5ks+phKuBKiqv7aO9nFCobh+KJ5en/SpGJ/8m8KFXJkMc8SioKjQiIqouH04myaR+kycYoSFSpuycL5+UqMkkqxjWrLsOmaBxJgIpzCvWqgOlFB4UKC+rAZuNJaAmRp6EMTyd3R1uJ4ojKDAOJdUqUa2gqnwutyZfKNytninNJ06nsprCIB6rwBwlKg==",
+     "lab": [
+      49.6,
+      3.16,
+      -5.9
+     ],
+     "luma": 0.4752735495567322
+    },
+    "embedding": "KiomswOt96VDkredBCdFJrIcLyo4nqwlVKZYogOtIykSsFOhtafPqSmmNSwHrVMhdapZoIUnTimaJdqobqwHpBWklijPJuooMKxBK0UkS6WkpXmpiCx2IHsm1aCOHlApPiiFqHKg7SYzF58qXCUvK72lPh5ArFklBbDtpq8gCadNqTaiOCOrKzKdq6FDq+ijwCgKpVOlxCkaJEydxiAgqnglxyRWoGMoKKqwqTqktaMYpr6iKancotYc2Kg5J5ckH6eqKhqpt6G9J1ogIyLhJ96rdKHaKFMwdal+qPcmdKnuIJQkuabJoIIj16J3JgAtDx2fn3omuicqq0ksD55UHQ2iYCiCqwep8ibXq5om9CjXlEcoR60qoSyZmibOIU4gcSJlJvWqEKjDKT2gx6aanQYv+qACq6AjfCaYGJEmb6IWKKArbpNWKWWazSvLoSorEacPD1clEynOKImisqyMrpqgdielNAEnE6rYrJuoJKkCHwGqQDE+oxSfMymnIZKqf6KxqV6QYyTSpT0nJaq3mzisDyuxH8KszCpaqKieGCwmKbqk0qZarNgaRiUjpgIr8aSrpVyum65JnI2q1yIordQgfJ0wpCye06OaqKoot6wXrCymEqI0KO4em5WcprucKSRgo5oqBazaIC0kjp/VCgsmwCfGpX0lXCxAq22pVCYrqkciNZqEJsMo2KySKiWkW6AsKL8frKawpuuoPSjSKqUoWSh+LECkxCQyp/mkLy2YHIapcyDHKhSfcqH7Kgwe4SrfKOqllCSPItYcY57eoMcpuqOaJWwWNS3uqNuefKKnJRKqlqcDrxqX1CmtJx8ujyQOKqgnYKhBk22rDqS+JKCk46LKp6MiLilYHKAF9CZ1rZ2kU6QXqSQX/iacJPaswqSsnaGZoykAnxekYx+7KvQroa2PKbun6Cq7KfymDQODreaoAa/cLPKdYaAhJfUoRpgypIoeYafOmvae5KPqJNSspyzHJLWXRZ6HKfckOSVcpb6ggipTqCaaA66MrJ2rkqY2MIAm3B0AIJOiRBxZqZQmAx4CqIajuagiLJojkiU2JQEgF6s7G9gqNyDOHcukOSM9I+Wm+CgwJNcmKCb+pT2scyd6pWUffiurGWQtuCIVJ3ygDytiofuabC5UmgWpmKh4JEGrNKmuqSmn6SU8In+VzKibG/uky6rGKm6uqp4wI1qpRg9XKCal5Cp+KZIhfaL2JO8j0ykELO4ivapqmtYlh6ZxosOfBiP3qLKjkaB6qQQjoCEirD2fuqEIJJgkWip5qgapziWUJzascqBnJv0kG5+UMBeg859UJ7MllTBIJBMs/qw/qcEuQya8KFithCoAKaamuJmmJH+pPBnJKA==",
+    "hdr": false,
+    "height": 1440,
+    "lab": [
+     49.46,
+     3.12,
+     -6.06
+    ],
+    "luma": 0.4735,
+    "moment": 0.0289,
+    "motion": 16.67,
+    "noise": 13.622,
+    "quality": 0.4283,
+    "ref_score": null,
+    "samples": 5,
+    "sharpness": 3923.7362,
+    "shot_size": "medium",
+    "subject_motion": 0.947,
+    "subject_x": 0.483,
+    "subject_y": 0.432,
+    "version": 2,
+    "warmth": -6.68,
+    "width": 1920
+   },
+   "height": 1440,
+   "id": "ov-3826b33e-7dd6-4769-8e4d-aebd0fd1df6d",
+   "keep": true,
+   "last_used": "2026-12-21T20:27:40+00:00",
+   "licence": "CC BY 2.0 (via Openverse)",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page_url": "https://commons.wikimedia.org/w/index.php?curid=20316596",
+   "query": "Michael Schumacher",
+   "runs": [
+    "50889438617"
+   ],
+   "seconds": 5.0,
+   "source": "openverse",
+   "theme": "motorsport_team",
+   "title": "Michael Schumacher Bernie Ecclestone September 1991",
+   "usage": [
+    {
+     "at": "2026-12-21T20:29:48+00:00",
+     "director": "the_blaze",
+     "opening": false,
+     "payoff": true,
+     "positions": [
+      2
+     ],
+     "run": "50889438617",
+     "seconds": 1.71,
+     "slot": "2026-12-21-5",
+     "theme": "motorsport_team",
+     "version": "2.0.0"
+    }
+   ],
+   "width": 1920,
+   "window": [
+    0.0,
+    5.0
    ]
   }
  }
