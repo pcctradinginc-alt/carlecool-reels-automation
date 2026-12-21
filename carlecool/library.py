@@ -179,7 +179,8 @@ def v2_fit(entry: dict, director: str, theme: str | None, plan: dict | None, rul
 
 
 def candidates(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
-               limit: int, diagnostics: dict | None = None, plan: dict | None = None) -> list:
+               limit: int, diagnostics: dict | None = None, plan: dict | None = None,
+               used_at: dict | None = None) -> list:
     """Best library clips for this Reel (file present, not excluded, not blocked / discarded).
 
     V2 directors read the WHOLE library (old LANA / NIGHT shelves included): a clip qualifies
@@ -259,16 +260,23 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
         score += 0.02 * max(0, min(3, creators.get(e.get("creator_name"), 0) - 1))  # Phase 2: clips of the same producer / series fit together
         pool.append((score, video))
     pool.sort(key=lambda x: -x[0])
+    if used_at and any(entries[v.id].get("shared_ballet") for _, v in pool):
+        from .scene_store import rotate_sources
+        ranked = {v.id: (score, v) for score, v in pool}
+        ordered = rotate_sources([(v.id, entries[v.id]) for _, v in pool], used_at, (), ())
+        pool = [ranked[cid] for cid, _ in ordered]
     # one clip per search motif first (variety), then the rest by score
     counts["eligible"] = len(pool)
     chosen, motifs, deferred = [], set(), []
     for score, v in pool:
-        if v.query and v.query in motifs:
+        entry = entries.get(v.id, {})
+        motif = entry.get("source_hash") if entry.get("shared_ballet") else v.query
+        if motif and motif in motifs:
             deferred.append(v)
             counts["motif_deferred"] += 1
             continue
         chosen.append(v)
-        motifs.add(v.query)
+        motifs.add(motif)
     return finish((chosen + deferred)[:limit])
 
 
@@ -283,7 +291,7 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
     if os.getenv("CARLECOOL_PRIVATE_SCENES") == "on":
         from .scene_store import hydrate
         try:
-            hydrate(data, director, theme, exclude, prefer, locked, limit)
+            hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=used_at)
         except Exception as exc:
             print("::warning::Private scene selection failed:", type(exc).__name__)
     if prefer:
@@ -297,7 +305,7 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
                                       plan=plan)
         return kept + rest
     fresh = candidates(data, director=director, theme=theme, exclude=set(exclude) | set(locked),
-                       limit=limit, diagnostics=diagnostics, plan=plan)
+                       limit=limit, diagnostics=diagnostics, plan=plan, used_at=used_at)
     if len(fresh) >= limit or not locked:
         return fresh
     reserve = candidates(data, director=director, theme=theme,

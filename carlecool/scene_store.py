@@ -85,7 +85,26 @@ def local(cid):
     return Path(scratch().name) / (cid + ".mp4")
 
 
-def hydrate(data, director, theme, exclude, prefer, locked, limit):
+def rotate_sources(matches, used_at, prefer, locked):
+    """Offer one cut per approved source first, oldest use first within each priority."""
+    last = {}
+    for cid, entry in matches:
+        source = entry.get("source_hash")
+        if source and entry.get("shared_ballet"):
+            last[source] = max(last.get(source, ""), used_at.get(cid) or "")
+    ranks = {}
+    seen = set()
+    for cid, entry in matches:
+        source = entry.get("source_hash")
+        if entry.get("shared_ballet") and source:
+            ranks[cid] = (cid not in prefer, cid in locked, source in seen, last[source])
+            seen.add(source)
+    slots = iter(sorted((pair for pair in matches if pair[0] in ranks),
+                        key=lambda pair: ranks[pair[0]]))
+    return [next(slots) if cid in ranks else (cid, entry) for cid, entry in matches]
+
+
+def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None):
     """Bound downloads per selection. Keep the existing theme, history and quality gates."""
     if not limit or not director or not theme:
         return
@@ -111,6 +130,7 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit):
             pair[0],
         )
     )
+    matches = rotate_sources(matches, used_at or {}, prefer, locked)
     for cid, e in matches[: min(24, limit * 2)]:
         path = local(cid)
         if not path.exists():

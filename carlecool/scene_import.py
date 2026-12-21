@@ -199,6 +199,13 @@ def max_per_source():
         return MAX_PER_SOURCE
 
 
+def owner_reviewed(job, origin):
+    from .camera_batch import CameraJob
+    return (isinstance(job, CameraJob) and job.get("owner_reviewed") is True
+            and job.get("sha256") == origin and job.get("consent") is True
+            and job.get("rights") == "own-recording" and job.get("theme") == "ballet_dance")
+
+
 def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     info = owner_footage.probe(src)
     if min(info["width"], info["height"]) < 720 or not 23.5 <= info["fps"] <= 120:
@@ -219,10 +226,11 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             stats["below_rank"] += 1
         del kept[limit:]
 
-    logos = scene_vision.watermarks(src, info["duration"])
+    from .camera_batch import CameraJob, montage_windows
+    reviewed = owner_reviewed(job, origin)
+    logos = [] if reviewed else scene_vision.watermarks(src, info["duration"])
     if logos:
         stats["logo_zones"] = len(logos)
-    from .camera_batch import CameraJob, montage_windows
     windows = (montage_windows(info["duration"], job.get("windows")) if isinstance(job, CameraJob)
                else scene_vision.windows(src, info["duration"]))
     for window in windows:
@@ -236,7 +244,10 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
         if cid in existing:
             stats["duplicate"] += 1
             continue
-        reason = scene_vision.portrait(src, start, length, piece, avoid=logos)
+        if reviewed:
+            reason = scene_vision.portrait(src, start, length, piece, allow_text=True)
+        else:
+            reason = scene_vision.portrait(src, start, length, piece, avoid=logos)
         if reason == "text" and logos and isinstance(job, CameraJob) and job.get("windows"):
             # A different shot (e.g. dressing-room signage) can obscure the whole
             # source mask. Re-evaluate the selected take with the identical OCR gate.
@@ -256,15 +267,18 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             piece.unlink(missing_ok=True)
             continue
         dna = shot_analysis.analyze(piece, clip=clip)
-        if (dna.get("quality") or 0) < library.MIN_QUALITY:
+        if not reviewed and (dna.get("quality") or 0) < library.MIN_QUALITY:
             stats["quality"] += 1
             piece.unlink(missing_ok=True)
             continue
-        if dna.get("motion") is not None and dna["motion"] < MIN_MOTION:
+        if not reviewed and dna.get("motion") is not None and dna["motion"] < MIN_MOTION:
             stats["still"] += 1
             piece.unlink(missing_ok=True)
             continue
         route = predict(dna)
+        if not route and reviewed:
+            # The owner supplied the category. Zero denotes no automatic match.
+            route = ("sport", "ballet_dance", 0.0)
         if not route:
             stats["off_topic_or_graphics"] += 1
             piece.unlink(missing_ok=True)

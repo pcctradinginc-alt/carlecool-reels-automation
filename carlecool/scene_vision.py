@@ -228,7 +228,7 @@ def track(src, start, length):
     return np.array(xs)[:, 0], smoothed, h, w, min(fps, 60)
 
 
-def portrait(src, start, length, dest, avoid=()):
+def portrait(src, start, length, dest, avoid=(), *, allow_text=False):
     indices, centers, h, w, fps = track(src, start, length)
     for zoom in (1.0, 0.78, 0.64):
         ch = int(min(h, w * 16 / 9) * zoom) // 2 * 2
@@ -290,7 +290,7 @@ def portrait(src, start, length, dest, avoid=()):
                 sample = (
                     count % max(1, round(fps / 3)) == 0 or i == round(rate * length) - 1
                 )
-                if sample:
+                if sample and not allow_text:
                     seen.append(list(text_boxes(crop)))
                     if still_text(seen):
                         blocked = True
