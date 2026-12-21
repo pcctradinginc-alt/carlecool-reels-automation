@@ -17449,21 +17449,300 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/DhNhuNfBIR-/"
       }
+    },
+    {
+      "track_id": "2437525041",
+      "at": "2026-12-21T15:43:15.324692+00:00",
+      "video_ids": [
+        "WN9EWqJBWF",
+        "pxb-228129",
+        "pxb-86867",
+        "msXtB5fPV5",
+        "Li6EdoG7T4",
+        "yphv71PfGm",
+        "aE5qAYzGcL",
+        "JbjuVA3IWC",
+        "nara-4504588",
+        "HkfxGAIYxD",
+        "pl-MotherTa1952_2_s2",
+        "eu-_91660_SMVK_EM_video_3256521",
+        "nara-4504853",
+        "pt-dcec7c82-0577-4552-a0ad-52ac7f0409fb",
+        "MLXh1amZaw",
+        "pxb-231806"
+      ],
+      "sha256": "5e816dd020074dea11330b59f8807eb00df689a47dccf050d6970d347db90770",
+      "approval_issue": 477,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b2949162c01038507d5682d",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 5,
+        "bpm": 123.0,
+        "branding": {
+          "reason": "owner decision 16 Dec (test off)",
+          "signature": true,
+          "variant": "early_signature"
+        },
+        "coherence": 0.4804,
+        "critic": {
+          "aesthetic": [
+            "the same clip twice in a row"
+          ],
+          "re_edited": 0,
+          "score": 0.766,
+          "technical": []
+        },
+        "direction": {
+          "bildwelt": "anthem",
+          "clip_score_mean": 0.6004,
+          "clip_scores_measured": 4,
+          "colour_hex": "#527489",
+          "compliance": {
+            "archive_ok": true,
+            "archive_share": 0.301,
+            "avg_ok": true,
+            "avg_shot_s": 2.167,
+            "bw_ok": true,
+            "bw_share": 0.151,
+            "bw_target": [
+              0.1,
+              0.3
+            ],
+            "emotion_coverage": 0.0,
+            "emotion_ok": null,
+            "emotion_share": null,
+            "emotion_share_bounds": [
+              0.0,
+              1.0
+            ],
+            "identity_failed": [],
+            "identity_unverified": [],
+            "max_ok": true,
+            "max_shot_s": 3.917,
+            "min_ok": true,
+            "min_shot_s": 1.958,
+            "motion_matches": 2,
+            "people_coverage": 1.0,
+            "people_ok": null,
+            "people_share": 0.0,
+            "people_share_bounds": [
+              0.0,
+              0.0
+            ],
+            "quota_deviations": [
+              "slowmo target missed"
+            ],
+            "rule_deviations": [
+              "quota: slowmo target missed"
+            ],
+            "shots": 6,
+            "slowmo_ok": false,
+            "slowmo_share": 0.151,
+            "special_count": 1,
+            "special_min_ok": true,
+            "special_ok": true,
+            "special_transitions": {
+              "dissolve": 1
+            }
+          },
+          "cut_rules": {
+            "archive": [
+              0.3,
+              0.65
+            ],
+            "avg": [
+              1.8,
+              2.6
+            ],
+            "bw": [
+              0.1,
+              0.3
+            ],
+            "emotion_min": 0.3,
+            "max": 4.5,
+            "min": 0.6,
+            "people_min": null,
+            "slowmo": [
+              0.2,
+              0.35
+            ],
+            "snap_s": 0.1,
+            "sync": "downbeat"
+          },
+          "director": "anthony_mandler",
+          "dominant_colour": "Vintage Blue",
+          "dramaturgy": {
+            "ending": "afterglow",
+            "opening": "nostalgia",
+            "payoff": "emotion"
+          },
+          "hashtags_removed": [],
+          "identity": "American Dream and Cinematic Nostalgia",
+          "theme_rule": {
+            "exclusive": [
+              "sport",
+              "animal"
+            ],
+            "require": "title_or_query",
+            "topics": [
+              "family",
+              "dynasty"
+            ]
+          },
+          "version": "2.0.0"
+        },
+        "director": "anthony_mandler",
+        "director_version": "2.0.0",
+        "excerpt": "hook",
+        "excerpt_start": 124.87,
+        "experiment": "text_hook",
+        "experiment_overrides": [],
+        "first_shot_s": 0.83,
+        "format": "impossible_loop",
+        "format_applied": true,
+        "goodvibes_turn": false,
+        "hashtag_arm": "content",
+        "hashtag_content": [
+          "#summervibes",
+          "#vintagefilm"
+        ],
+        "hashtags": [
+          "#carlecool",
+          "#summervibes",
+          "#vintagefilm",
+          "#producerlife"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "the family summer house",
+        "hook_strategy": "music",
+        "learning": {
+          "applied": [],
+          "mode": "report_only"
+        },
+        "length_achieved": "short",
+        "length_bucket": "short",
+        "length_requested": "short",
+        "length_s": 13.0,
+        "length_window": [
+          12.0,
+          13.0
+        ],
+        "library_clips": 2,
+        "library_clips_selected": 7,
+        "loop_sealed": true,
+        "music": {
+          "bpm": 123.0,
+          "drive": "sparse",
+          "excerpt": "hook",
+          "sound": "warm",
+          "space": "tight",
+          "tempo": "mid"
+        },
+        "opening_clip": "aE5qAYzGcL",
+        "opening_motif": "pool party",
+        "opening_source": "coverr",
+        "opening_strategy": "musical_impact",
+        "payoff": {
+          "clip": null,
+          "score": null,
+          "slot": 4
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "before_opening": 0.6787,
+          "coherence": 0.4804,
+          "critic_total": 0.4964,
+          "critic_weight": 0.3,
+          "director_total": 0.7568,
+          "distinct": 0.8333,
+          "fresh": 0.5,
+          "moment": 0.5,
+          "narrative_total": 0.6979,
+          "opening": 0.9439,
+          "quality": 0.4859,
+          "seconds": 13.0,
+          "total": 0.7317,
+          "variant": 1.0,
+          "variety": 0.5
+        },
+        "production": "manual_test",
+        "production_funnel": {
+          "accepted": 5,
+          "catalogued": 1510,
+          "downloaded": 16,
+          "library": {
+            "catalogued_director": 63,
+            "eligible": 8,
+            "reserve_locked": 0,
+            "selected": 7,
+            "with_file": 37
+          },
+          "library_rendered": 2,
+          "on_theme": 21,
+          "on_theme_left_out": {
+            "HkfxGAIYxD": "scene check",
+            "Li6EdoG7T4": "scene check",
+            "msXtB5fPV5": "scene check",
+            "pxb-228129": "scene check",
+            "pxb-86867": "scene check"
+          },
+          "reachable": 54,
+          "rendered": 4,
+          "screen_time": {
+            "MLXh1amZaw": 1.96,
+            "aE5qAYzGcL": 5.16,
+            "nara-4504853": 3.92,
+            "pxb-231806": 1.96
+          },
+          "stock": {
+            "candidates": 17,
+            "on_theme": 13
+          }
+        },
+        "question": true,
+        "reach_fx": true,
+        "roles": [
+          "car",
+          "flag"
+        ],
+        "scenes": 6,
+        "song_part": {
+          "first_second": 1.0,
+          "loop": 0.841,
+          "recognisable": 1.0,
+          "rhythm": 0.896,
+          "surprise": 0.63
+        },
+        "storyboard": 0,
+        "style": "anthony_mandler",
+        "style_basis": "manual test",
+        "text_hook": true,
+        "theme": "family_archives",
+        "theme_roof": "family_archives",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "twist": {
+          "active": false,
+          "rate": 0.2,
+          "reason": "unexpected_reveal: no renderer in this version",
+          "type": "unexpected_reveal"
+        },
+        "v3_verdict": "unverified",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DhN078fvsar/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525041",
-    "sha256": "5e816dd020074dea11330b59f8807eb00df689a47dccf050d6970d347db90770",
-    "at": "2026-12-21T15:43:15.324692+00:00",
-    "issue_number": 477,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b2949162c01038507d5682d",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
