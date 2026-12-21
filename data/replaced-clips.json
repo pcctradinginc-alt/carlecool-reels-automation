@@ -1992,6 +1992,34 @@
      "value": 1.098
     }
    ]
+  },
+  {
+   "id": "RPyaCPcY3M",
+   "issue": 476,
+   "motif": "home movie 1960s",
+   "title": "A man using his phone at home late at night",
+   "theme": "family_archives",
+   "director": "anthony_mandler",
+   "at": "2026-12-21T12:57:39+00:00",
+   "embedding": "CivLqHcsgqSypOCob6SLpkucWSEIqIqoLSheHf0nLyRjrkSpbClEKZAok6Usq9uhtKlvIliOzCOlofUjAy7gKLio0SrdJGKl8aLXK4yelyGWoCyo9yuIHjUouiVoKH0o0CnYKMUkAShKoj6i5pA6JW6lNSCRoDeorLF0IjcafyQspT4lGKR3MOUqkaAJqy4i2CU6rBcTSzBJKnUpR6sKpZIlSiNioLIgCCfzIzirwqIXK0ugvKU9J2gdYab8JKsnuqQtoVKkyqyqoWAiDaKbH2kn7iNzpsisCBwyoMAX46Lhp7CgQinfJFClpiZQp9UtmCWhqaemJSjkqaeeR6KUJFoY0SYEqaGj/ZkAJeOTtaq9p5smmp9jDTEidSQoJoMq4yyhpDGkyp4gKLyoY6QPp5kypp0kpmec6SXjJwglw6MjJWukhSVxJh2iDC1uKY2qAir3GXOmXxOaKgMojynRpp8kTSzgM0wnRaBnoKck46gXpRylmTLUmbkjXCmDqYapOaEcqCmghyEVrAes3KY/DoenYC2EqUIivZ01qPEo/ylImwygRqVvK4uZuZ/pKf+hNB30rHWruxmVp86jjx1Gnc6nMSmmKOIkVqqMJQEtLKpwqR+CYSqekIemSSQto0oVSqgRrUotO6ZbI9eooiRIrJicoyo4rYOcX6gIq5Sm6q8hGlCi3arrJTCiraxiJZsVICC9pCcsSqxspd2qnaULrIUmVSyFHYarHi1kozMhK6UmKdslDCcUJoOndaX8LLEgMaBXJsAoYKA7JqgUMRy3KLOoAKa9JZgqFrOcpSknJCdTIK+t6K2gsiglmCfypsol2CWrJa8p6aRin6gl/SUJLRelX6UTp4YXHqe3JnmH4inypoqopiSkpVKk8SS4IBueeK2XKLAcfyWokYkfg6PVp+UlXq1QKlMoc6cuKi0l2aU5q4Wi6Kr3pDysjR5BpP+l+Cgynl+kbRNjqcei/6Z0KO2kRyaRKS2X2qV0Jyakma21Ju0dXp+pJkUluCsgrKijxaQrMV6lOqfAFOAo/yonoxqWGicUoOgo4qyApsYdnqTMqS0mtqYSK90og6y1ILengKgPoFMYuKTToBsVMB7Gn6ihEycYI1iiNqsQI1KtFJguKCAmSKjPrG+hS6BbKJEx3qjrHJQubqABoEMlJC1jIfckdp1KKl+j8CbbJFypFSj9q0SH0Cl8Ka+oGp6Wj3cmWCu/rPkm+hnvKc0ocKi4GroV56ZCpSiVCqixJGGpxKRZp2EnFKhAGuIqHJ93LCmg7qcaqYYY9aZ2KWGgbamaqwQRTynzq+6pf6YGIzulFyzZKOqiOSCPmEOViiS0JiSqpqAEKIWp8Sr/JA4pDZ9apw==",
+   "kept_ids": [
+    "scene-a4c3d10da555cb79beaced3882a0f147",
+    "pg9EfqvVl1",
+    "scene-7cc11ffe59f930660c84e93fb4054237",
+    "pl-MotherTa1952_2_s2",
+    "aE5qAYzGcL",
+    "pxb-1630",
+    "HkfxGAIYxD",
+    "nara-78819",
+    "H6ggiqhnFD",
+    "nara-4504853",
+    "Oh7ejkAYBZ",
+    "pt-dcec7c82-0577-4552-a0ad-52ac7f0409fb",
+    "nara-4504588",
+    "jvLyx2PqdP",
+    "eu-_91660_SMVK_EM_video_3256521"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -2584,6 +2612,31 @@
    "id": "scene-fcd9270307db09ac06c1c91e61227835",
    "issue": 473,
    "motif": "photography"
+  },
+  {
+   "id": "scene-a4c3d10da555cb79beaced3882a0f147",
+   "issue": 476,
+   "motif": "family archives"
+  },
+  {
+   "id": "scene-7cc11ffe59f930660c84e93fb4054237",
+   "issue": 476,
+   "motif": "family archives"
+  },
+  {
+   "id": "aE5qAYzGcL",
+   "issue": 476,
+   "motif": "pool party"
+  },
+  {
+   "id": "HkfxGAIYxD",
+   "issue": 476,
+   "motif": "home movie"
+  },
+  {
+   "id": "H6ggiqhnFD",
+   "issue": 476,
+   "motif": "pool party"
   }
  ]
 }
