@@ -8031,6 +8031,39 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-21T17:37:45+00:00",
+      "kind": "daily",
+      "run_id": 50855317941,
+      "track_id": "2437525053",
+      "video_ids": [
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642",
+        "pxb-174226",
+        "pxb-339103",
+        "pxb-212642",
+        "wm-fe9f97765d02"
+      ],
+      "sha256": "b6ef5c647f9ab0ff72107f18ffead8017b8cf7322fd2d158f87538b675041c8d",
+      "trigger": "schedule",
+      "style": "sport",
+      "theme": "soccer",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "excerpt": "second",
+      "length_bucket": "short",
+      "director": "sport",
+      "bildwelt": "impact",
+      "dominant_colour": "Carbon",
+      "director_version": "2.0.0",
+      "slot": "2026-12-21-4",
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
