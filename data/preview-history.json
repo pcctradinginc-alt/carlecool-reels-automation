@@ -7999,6 +7999,38 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-21T13:44:53+00:00",
+      "kind": "revision",
+      "run_id": 50805175132,
+      "track_id": "2437525041",
+      "video_ids": [
+        "aE5qAYzGcL",
+        "nara-4504853",
+        "MLXh1amZaw",
+        "pxb-231806"
+      ],
+      "sha256": "5e816dd020074dea11330b59f8807eb00df689a47dccf050d6970d347db90770",
+      "trigger": "issue_comment",
+      "style": "anthony_mandler",
+      "theme": "family_archives",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "the family summer house",
+      "excerpt": "hook",
+      "length_bucket": "short",
+      "director": "anthony_mandler",
+      "bildwelt": "anthem",
+      "dominant_colour": "Vintage Blue",
+      "director_version": "2.0.0",
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
