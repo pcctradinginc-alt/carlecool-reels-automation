@@ -504,7 +504,9 @@ def main():
         except Exception as exc:  # noqa: BLE001 - prevent signed URLs in logs
             # URLs, metadata and cloud errors may contain private credentials.
             msg = "Import failed: " + type(exc).__name__
-            if isinstance(job, dict) and job.get("windows"):
+            if re.fullmatch(r"GitHub storage: HTTP [0-9]{3} on (GET|POST|DELETE)", str(exc)):
+                msg += " " + str(exc)
+            if isinstance(job, dict) and (job.get("windows") or job.get("collection_check") or job.get("selection_review")):
                 import traceback
                 msg += " " + " ".join(
                     f"{f.name}:{f.lineno}" for f in traceback.extract_tb(exc.__traceback__)

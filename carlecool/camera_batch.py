@@ -25,7 +25,11 @@ class CameraJob(dict):
 
 
 def jobs(client, sha):
-    items = json.loads(blob(client, sha))["items"]
+    manifest = json.loads(blob(client, sha))
+    client._camera_index_cache = {}
+    items = manifest.get("items", [])
+    if "selection_review" in manifest:
+        items.append({"selection_review": manifest["selection_review"]})
     if not 1 <= len(items) <= 50:
         raise ValueError("Invalid batch")
     return [CameraJob(item) for item in items]
@@ -47,6 +51,8 @@ def restore(client, item, path):
 def import_camera(item, client, bucket):
     from .scene_import import run, validate_media, validate_rights
 
+    if isinstance(item, CameraJob) and "selection_review" in item:
+        return review_selection(item["selection_review"], client, bucket)
     validate_rights(item)
     if item["theme"] != "ballet_dance" or item["rights"] != "own-recording":
         raise ValueError("Unexpected camera collection")
@@ -68,6 +74,8 @@ def import_camera(item, client, bucket):
         del existing
         job = {k: v for k, v in item.items() if k != "parts"}
         stats = run(CameraJob(job), client, bucket, local_file=path)
+        if item.get("collection_check") is True:
+            return stats
         return verify(item, client, bucket, stats)
 
 
@@ -108,3 +116,50 @@ def montage_windows(duration, windows=None):
     count = max(1, round(duration / 6))
     for i in range(count):
         yield round(i * duration / count, 3), round(duration / count, 3)
+
+
+def review_selection(rows, client, bucket):
+    """Apply private editorial titles and check real candidate selection for each source."""
+    from . import library, theme_gate
+
+    titles = {row["sha256"]: row["title"] for row in rows}
+    if not titles or len(titles) != len(rows) or any(
+        not re.fullmatch("[a-f0-9]{64}", key) or not 1 <= len(title) <= 120
+        for key, title in titles.items()
+    ):
+        raise ValueError("Invalid source list")
+    body = json.dumps({"clips": {}, "selection_titles": titles}).encode()
+    key = scene_store.PREFIX + "index/titles-" + hashlib.sha256(body).hexdigest() + ".json"
+    try:
+        existing = scene_store.read_json(client, bucket, key)
+    except FileNotFoundError:
+        client.put_object(Bucket=bucket, Key=key, Body=body, ContentType="application/json")
+    else:
+        if existing.get("selection_titles") != titles:
+            raise ValueError("Title manifest mismatch")
+
+    scene_store.runtime.cache_clear()
+    _, _, index = scene_store.runtime()
+    ids = {sha: {cid for cid, e in index.items() if e.get("shared_ballet")
+                 and e.get("source_hash") == sha and e.get("title") == titles[sha]}
+           for sha in titles}
+    original = theme_gate.TOPIC
+    failures = []
+    try:
+        for director, theme in sorted(ROUTES):
+            theme_gate.TOPIC = theme_gate.topic_rule(director, theme)
+            data = {}
+            for group in ids.values():
+                if group:
+                    scene_store.hydrate(data, director, theme, set(index) - group,
+                                        set(), set(), 1)
+            candidates = library.candidates(data, director=director, theme=theme,
+                                             exclude=set(), limit=len(index) + 1)
+            selected = {video.id for video in candidates}
+            missing = [i for i, group in enumerate(ids.values(), 1) if not group & selected]
+            if missing:
+                failures.append((director, missing))
+    finally:
+        theme_gate.TOPIC = original
+    return {"accepted": 0 if failures else len(ids), "cuts": sum(map(len, ids.values())),
+            "verified_directors": len(ROUTES) - len(failures), "unavailable": failures}

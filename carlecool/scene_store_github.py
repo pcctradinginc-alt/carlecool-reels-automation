@@ -18,6 +18,7 @@ redirects to, and no URL is ever printed (signed links stay out of the logs).
 from __future__ import annotations
 
 import io
+import time
 import json
 import os
 import re
@@ -61,12 +62,24 @@ class GitHubReleases:
             h["Authorization"] = f"Bearer {self._token}"
         h.update(headers or {})
         req = urllib.request.Request(url, data=data, method=method, headers=h)
-        try:
-            return self._open(req, timeout=300)
-        except urllib.error.HTTPError as exc:
-            if exc.code in (301, 302, 303, 307, 308):
-                return exc  # the caller reads Location
-            raise RuntimeError(f"GitHub storage: HTTP {exc.code} on {method}") from None
+        for attempt in range(4):
+            try:
+                return self._open(req, timeout=300)
+            except urllib.error.HTTPError as exc:
+                if exc.code in (301, 302, 303, 307, 308):
+                    return exc
+                headers = exc.headers or {}
+                limited = exc.code == 429 or (exc.code == 403 and (
+                    headers.get("Retry-After") or headers.get("X-RateLimit-Remaining") == "0"))
+                if attempt == 3 or not (limited or (method == "GET" and exc.code in (502, 503, 504))):
+                    raise RuntimeError(f"GitHub storage: HTTP {exc.code} on {method}") from None
+                delay = int(headers.get("Retry-After") or (60 if limited else 2) * 2**attempt)
+                if limited and headers.get("X-RateLimit-Remaining") == "0":
+                    delay = max(delay, int(headers.get("X-RateLimit-Reset") or 0) - int(time.time()) + 2)
+                exc.close()
+                if hasattr(data, "seek"):
+                    data.seek(0)
+                time.sleep(min(delay, 3605))
 
     def _json(self, method, path, body=None):
         data = None if body is None else json.dumps(body).encode()

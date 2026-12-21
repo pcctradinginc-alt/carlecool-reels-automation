@@ -59,12 +59,27 @@ def read_json(client, bucket, key):
 
 def catalog(client, bucket):
     clips = {}
+    titles = {}
     for page in client.get_paginator("list_objects_v2").paginate(
         Bucket=bucket, Prefix=PREFIX + "index/"
     ):
         for obj in page.get("Contents", []):
             if obj["Key"].endswith(".json"):
-                clips.update(read_json(client, bucket, obj["Key"])["clips"])
+                # Index batches are immutable and content-addressed. Reuse reads
+                # only within this client, while still listing newly added batches.
+                cache = getattr(client, "_camera_index_cache", None)
+                if cache is None or obj["Key"] not in cache:
+                    batch = read_json(client, bucket, obj["Key"])
+                    if cache is not None:
+                        cache[obj["Key"]] = batch
+                else:
+                    batch = cache[obj["Key"]]
+                clips.update({k: dict(v) for k, v in batch["clips"].items()})
+                titles.update(batch.get("selection_titles", {}))
+    for entry in clips.values():
+        title = titles.get(entry.get("source_hash"))
+        if title and entry.get("shared_ballet") and entry.get("consent") is True:
+            entry["title"] = title
     return clips
 
 
