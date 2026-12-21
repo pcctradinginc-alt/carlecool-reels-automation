@@ -146,6 +146,17 @@ def variant(style: str | None, variant_name: str | None, run_key: str, topics=()
 SPOTIFY_LINE = "🟢 on Spotify"  # owner, 30 Nov: "nur das grüne Symbol, on Spotify, artist - songname"
 
 
+SOUNDCLOUD_LINE = "🟠 on SoundCloud"
+
+
+def _short_url(url: str) -> str:
+    """Readable song link without scheme, tracking query or trailing slash."""
+    u = str(url or "").split("?", 1)[0].split("#", 1)[0].rstrip("/")
+    for p in ("https://", "http://", "www.", "m."):
+        u = u[len(p):] if u.startswith(p) else u
+    return u if u.startswith("soundcloud.com/") else ""
+
+
 def links() -> dict:
     """Owner's public streaming links (data/links.json)."""
     import json
@@ -156,12 +167,15 @@ def links() -> dict:
         return {}
 
 
-def head(song_label: str, chosen: dict) -> str:
+def head(song_label: str, chosen: dict, soundcloud_url: str = "") -> str:
     if links().get("spotify_artist"):
         # owner, 29 Nov: links in TikTok / Instagram captions are not clickable, so no URL.
         # Owner, 30 Nov: one line "🟢 on Spotify: artist - song" (replaces the 🎧 line,
         # so the song name is not shown twice).
         text = f"{SPOTIFY_LINE}: {song_label}\n"
+        if _short_url(soundcloud_url):
+            # owner, 21 Dec: the song's SoundCloud link right below the Spotify line
+            text += f"{SOUNDCLOUD_LINE}: {_short_url(soundcloud_url)}\n"
     else:
         text = f"🎧 {song_label}\n"
     text += f"{chosen['search_line']}\n"

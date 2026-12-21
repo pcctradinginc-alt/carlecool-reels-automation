@@ -39,7 +39,7 @@ def caption_for(track, videos, copy: dict | None = None) -> str:
     given), hashtags, then ONE compact credits line at the very end (owner, 29 Nov:
     "Quellen schlichter und kleiner" — below the fold, the text stays readable)."""
     from . import captions
-    caption = captions.head(song_label(track.title), copy) if copy else f"🎧 {song_label(track.title)}\n"
+    caption = captions.head(song_label(track.title), copy, getattr(track, "permalink_url", "") or "") if copy else f"🎧 {song_label(track.title)}\n"
     if any(v.source == "ai" for v in videos):
         caption += "✨ Enthält KI-generierte Filmszenen (LTX-2.3)\n"
     tags = captions.tail(copy) if copy else "#carlecool #instrumental #electronic #rap #producer"
