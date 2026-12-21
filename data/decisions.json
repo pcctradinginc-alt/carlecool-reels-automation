@@ -10075,6 +10075,247 @@
    "hook_strategy": "music",
    "scenes": 5,
    "length_s": 6.76
+  },
+  {
+   "issue": 474,
+   "decision": "revision",
+   "video_ids": [
+    "2Fq1pFdPP8",
+    "pxb-234920",
+    "pxb-328740",
+    "PiBfpdhVOX",
+    "lSMeNMYcxF"
+   ],
+   "run_id": 50738813885,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1500,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 113,
+     "eligible": 2,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 28
+    },
+    "library_rendered": 1,
+    "on_theme": 18,
+    "on_theme_left_out": {
+     "L3dwdVcq3t": "scene check",
+     "P0FGC8gfkp": "scene check",
+     "pxb-129513": "scene check",
+     "pxb-222279": "scene check"
+    },
+    "reachable": 46,
+    "rendered": 5,
+    "screen_time": {
+     "2Fq1pFdPP8": 1.29,
+     "PiBfpdhVOX": 1.25,
+     "lSMeNMYcxF": 2.58,
+     "pxb-234920": 1.25,
+     "pxb-328740": 2.62
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 16
+    }
+   },
+   "motifs": [
+    "flag",
+    "flash photography",
+    "mountain peak",
+    "photographer night",
+    "range rover"
+   ],
+   "style": "dexter_navy",
+   "variant": null,
+   "theme": "photography",
+   "opening_clip": "2Fq1pFdPP8",
+   "pipeline": "cinematic",
+   "critic": 0.909,
+   "coherence": 0.5213,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.5237,
+    "coherence": 0.5213,
+    "critic_total": 0.5286,
+    "critic_weight": 0.3,
+    "director_total": 0.5216,
+    "distinct": 0.8333,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.5979,
+    "opening": 0.8814,
+    "quality": 0.5248,
+    "seconds": 9.0,
+    "total": 0.5952,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 0,
+   "hook_strategy": "emotion",
+   "scenes": 6,
+   "length_s": 9.0
+  },
+  {
+   "issue": 475,
+   "decision": "published",
+   "video_ids": [
+    "pxb-143431",
+    "pxb-28436"
+   ],
+   "run_id": 50792886700,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1508,
+    "downloaded": 9,
+    "library": {
+     "catalogued_director": 126,
+     "eligible": 7,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 52
+    },
+    "library_rendered": 0,
+    "on_theme": 15,
+    "on_theme_left_out": {},
+    "reachable": 70,
+    "rendered": 2,
+    "screen_time": {
+     "pxb-143431": 8.63,
+     "pxb-28436": 3.62
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 8
+    }
+   },
+   "motifs": [
+    "athlete",
+    "range rover"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "athletics",
+   "opening_clip": "pxb-143431",
+   "pipeline": "cinematic",
+   "critic": 0.602,
+   "coherence": 0.3846,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row",
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6374,
+    "coherence": 0.3846,
+    "critic_total": 0.477,
+    "critic_weight": 0.3,
+    "director_total": 0.7061,
+    "distinct": 0.75,
+    "fresh": 1.0,
+    "moment": 0.3671,
+    "narrative_total": 0.5235,
+    "opening": 0.8369,
+    "quality": 0.4165,
+    "seconds": 12.25,
+    "total": 0.6773,
+    "variant": 0.0,
+    "variety": 0.6667
+   },
+   "archival": 3,
+   "hook_strategy": "music",
+   "scenes": 4,
+   "length_s": 12.26
+  },
+  {
+   "issue": 477,
+   "decision": "published",
+   "video_ids": [
+    "aE5qAYzGcL",
+    "nara-4504853",
+    "MLXh1amZaw",
+    "pxb-231806"
+   ],
+   "run_id": 50805175132,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1510,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 63,
+     "eligible": 8,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 37
+    },
+    "library_rendered": 2,
+    "on_theme": 21,
+    "on_theme_left_out": {
+     "HkfxGAIYxD": "scene check",
+     "Li6EdoG7T4": "scene check",
+     "msXtB5fPV5": "scene check",
+     "pxb-228129": "scene check",
+     "pxb-86867": "scene check"
+    },
+    "reachable": 54,
+    "rendered": 4,
+    "screen_time": {
+     "MLXh1amZaw": 1.96,
+     "aE5qAYzGcL": 5.16,
+     "nara-4504853": 3.92,
+     "pxb-231806": 1.96
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 13
+    }
+   },
+   "motifs": [
+    "american flag",
+    "family",
+    "pool party",
+    "range rover"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "family_archives",
+   "opening_clip": "aE5qAYzGcL",
+   "pipeline": "cinematic",
+   "critic": 0.766,
+   "coherence": 0.4804,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6787,
+    "coherence": 0.4804,
+    "critic_total": 0.4964,
+    "critic_weight": 0.3,
+    "director_total": 0.7568,
+    "distinct": 0.8333,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.6979,
+    "opening": 0.9439,
+    "quality": 0.4859,
+    "seconds": 13.0,
+    "total": 0.7317,
+    "variant": 1.0,
+    "variety": 0.5
+   },
+   "archival": 5,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 13.0
   }
  ]
 }
