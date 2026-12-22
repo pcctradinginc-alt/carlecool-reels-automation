@@ -1,10 +1,10 @@
 {
   "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
   "name": "dexter_navy",
-  "label": "DEXTER NAVY – Urban Psychedelic Realism",
+  "label": "DEXTER NAVY × GORDON VON STEINER",
   "active": true,
   "order": 1,
-  "version": "2.0.0",
+  "version": "3.1.0",
   "summary": "Euphorie, Freiheit, Jugend und urbane Energie: echte Street Photography, ungewöhnliche Perspektiven, schnelle musikalische Schnitte und eine dominante Neonfarbe pro Video.",
   "world": "dexter_navy",
   "variant": null,
@@ -873,7 +873,7 @@
   },
   "v3": {
     "id": "dexter_navy",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "YOUTH CULTURE",
     "creative_director": "Dexter Navy",
     "creative_partner": "Gordon von Steiner",
@@ -999,5 +999,36 @@
       8,
       14
     ]
+  },
+  "theme_groups": {
+    "urban_life": {
+      "label": "URBAN LIFE",
+      "motifs": [
+        "street_culture",
+        "nightlife_dj",
+        "studio",
+        "tokyo",
+        "new_york",
+        "london_paris",
+        "los_angeles",
+        "night_driving",
+        "motorsport"
+      ]
+    },
+    "youth_culture": {
+      "label": "YOUTH CULTURE",
+      "motifs": [
+        "skate_bmx",
+        "streetball",
+        "surfing",
+        "rooftop_friends"
+      ]
+    },
+    "visual_experiments": {
+      "label": "VISUAL EXPERIMENTS",
+      "motifs": [
+        "photography"
+      ]
+    }
   }
 }

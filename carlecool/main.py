@@ -365,6 +365,10 @@ def _choose_song(run: "ReelRun") -> None:
         forced_theme = edit["theme"] if edit else os.getenv("CARLECOOL_THEME", "").strip().lower()
         excluded = [t.strip() for t in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",") if t.strip()]
         # a theme with "rotation": "off" (e.g. homecoming_kindness) can still be chosen by hand
+        if director_v2 == "diamond_visuals" and forced_theme and forced_theme not in programme.theme_candidates(director_v2):
+            raise ValueError("Diamond Visuals supports only grace_grit and street_sports")
+        requested_group = (forced_theme if forced_theme in _dirs_v3.theme_groups(director_v2)
+                           and forced_theme not in (_dirs_v3.get(director_v2) or {}).get("themes", {}) else None)
         if forced_theme and (forced_theme in programme.theme_candidates(director_v2) or
                              forced_theme in ((_dirs_v3.get(director_v2) or {}).get("themes") or {})):
             theme_v2 = forced_theme
@@ -373,14 +377,18 @@ def _choose_song(run: "ReelRun") -> None:
             if os.getenv("CARLECOOL_MATERIAL_CHECK", "on").lower() not in ("off", "0", "false"):
                 from . import material
                 from .history import locked_video_ids
-                open_themes = [t for t in programme.theme_candidates(director_v2) if t not in excluded]
+                open_themes = [t for t in programme.theme_candidates(director_v2) if t not in excluded
+                               and (not requested_group or t in _dirs_v3.theme_groups(director_v2)[requested_group]["motifs"])]
+                if not open_themes:
+                    raise RuntimeError(f"{director_v2}: no theme left to choose")
                 producible, measured = material.feasible_themes(director_v2, open_themes, locked_video_ids(previews))
                 journal_note(material_check={t: v["total"] for t, v in measured.items()})
             theme_v2 = programme.choose_theme(director_v2, previews, edition_key, exclude=excluded,
-                                              producible=producible)
+                                              producible=producible, requested_group=requested_group)
         print(f"Creative Director: {director_v2} (v{direction.version(director_v2)}) · theme {theme_v2}"
               + (f" (switched from {', '.join(excluded)} for lack of material)" if excluded else ""))
         journal_note(director=director_v2, director_version=direction.version(director_v2), theme=theme_v2,
+                     theme_group=(_dirs_v3.theme_group(director_v2, theme_v2) or {}).get("id"),
                      **({"events": [{"theme_switch": {"from": excluded, "to": theme_v2,
                                                       "reason": "too little on-theme material"}}]} if excluded else {}))
     if track_id is None and edit:
@@ -617,7 +625,8 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     # Owner, 26 Nov: ONE theme per Reel (search words, roles, archive share, text line).
     theme = (theme_v2 if director_v2 else
              themes.choose(style_name, style_variant, previews, edition, features) if themes_enabled() else None)
-    if (remembered_scene and directors.current() == remembered_scene[0] and not os.getenv("CARLECOOL_THEME")
+    if (remembered_scene and directors.current() == remembered_scene[0] and not directors.theme_groups(director_v2)
+            and not os.getenv("CARLECOOL_THEME")
             and remembered_scene[1] not in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",")):
         theme = remembered_scene[1]
     # Owner, 11 Dec: one world per Reel — a merged theme (Old Money Hamptons, Wild West ...)
@@ -2242,6 +2251,8 @@ def _write_metadata(run: "ReelRun") -> None:
         # owner, 20 Dec: hashtag test (captions.HASHTAG_ARMS), compared in performance.py
         "hashtag_arm": caption_copy["arm"], "hashtag_content": caption_copy["content_tags"],
         "theme": theme,
+        "theme_group": (directors.theme_group(directors.current(), roof_theme) or {}).get("id"),
+        "theme_group_label": (directors.theme_group(directors.current(), roof_theme) or {}).get("label"),
         # audit, 13 Dec: the one factor this Reel tests (performance compares only these Reels)
         "experiment": experiment, "experiment_overrides": sorted(set(experiment_overrides)),
         "theme_roof": roof_theme,  # owner, 11 Dec: theme = the world of this Reel, roof = rotation theme

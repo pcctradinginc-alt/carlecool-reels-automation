@@ -15,10 +15,10 @@ def test_grace_grit_private_category_and_manual_theme():
     for director in grace_grit.DIRECTORS:
         cfg = directors.get(director)["themes"]["grace_grit"]
         assert cfg["mix"] == {"ballet": .7, "hiphop": .3}
-        assert cfg["rotation"] == "off"
+        assert cfg["rotation"] == "on"
         assert cfg["private_only"] is True
     cfg = directors.get("visual_sampling")["themes"]["grace_grit"]
-    assert cfg["rotation"] == "off" and cfg["mix"] == {"ballet": .7, "hiphop": .3}
+    assert cfg["rotation"] == "on" and cfg["mix"] == {"ballet": .7, "hiphop": .3}
     rule = theme_gate.topic_rule("visual_sampling", "grace_grit")
     assert theme_gate.topic_reason("Ballet dance – Pointe rehearsal", "", rule) is None
     assert theme_gate.topic_reason("Hip-hop street culture – Rap performance", "", rule) is None

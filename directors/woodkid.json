@@ -1,10 +1,10 @@
 {
   "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
   "name": "woodkid",
-  "label": "WOODKID – Monumental Cinematic Romanticism",
+  "label": "WOODKID × FLEUR FORTUNÉ",
   "active": true,
   "order": 2,
-  "version": "2.0.0",
+  "version": "3.1.0",
   "summary": "Erhabenheit, Würde und romantische Tragik: Zentralperspektive, Symmetrie, langsame kontrollierte Bewegung. Pro Video genau eine Bildwelt – ROYAL COLOR oder NOIR WATER.",
   "world": "woodkid",
   "variant": null,
@@ -876,7 +876,7 @@
   },
   "v3": {
     "id": "woodkid",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "EPIC DREAMS",
     "creative_director": "Woodkid",
     "creative_partner": "Fleur Fortuné",
@@ -1002,5 +1002,34 @@
       10,
       18
     ]
+  },
+  "theme_groups": {
+    "ballet_elegance": {
+      "label": "BALLET & ELEGANCE",
+      "motifs": [
+        "ballet_dance",
+        "elegance"
+      ]
+    },
+    "monumental_world": {
+      "label": "MONUMENTAL WORLD",
+      "motifs": [
+        "monuments",
+        "ocean",
+        "mountains_volcano",
+        "classic_cars"
+      ]
+    },
+    "beauty_of_movement": {
+      "label": "BEAUTY OF MOVEMENT",
+      "motifs": [
+        "motorsport",
+        "boxing",
+        "athletics",
+        "swimming",
+        "equestrian",
+        "tennis"
+      ]
+    }
   }
 }

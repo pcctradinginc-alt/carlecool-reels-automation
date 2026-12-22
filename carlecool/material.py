@@ -72,8 +72,53 @@ def pixabay_count(director: str, theme: str, locked: set[str], session=None) -> 
     return len(seen)
 
 
+def grace_grit_count(director: str, locked: set[str]) -> dict:
+    from . import grace_grit, scene_store, theme_gate
+    counts = {"ballet": 0, "hiphop": 0}
+    rule = _rule(director, grace_grit.THEME)
+    try:
+        if scene_store.configured():
+            _, _, index = scene_store.runtime()
+            for cid, entry in index.items():
+                group = grace_grit.group(entry)
+                if (group and cid not in locked and scene_store.ID.fullmatch(cid)
+                        and entry.get("source") == "upload"
+                        and str(entry.get("licence") or "unknown") != "unknown"
+                        and not theme_gate.topic_reason(str(entry.get("title") or ""),
+                                                        str(entry.get("query") or ""), rule)):
+                    counts[group] += 1
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"GRACE & GRIT catalogue unavailable ({type(exc).__name__})")
+    total = sum(counts.values())
+    return {"library": total, "pixabay": None, "total": total, "known": True,
+            "private_groups": counts, "ready": min(counts.values()) >= 2}
+
+
 def estimate(director: str, theme: str, locked: set[str], *, data: dict | None = None, session=None) -> dict:
+    if theme == "grace_grit":
+        return grace_grit_count(director, locked)
     lib = library_count(director, theme, locked, data)
+    if director == "diamond_visuals" and theme == "street_sports":
+        # The private basketball archive already exists; no stock-only bias at preflight.
+        from . import scene_store, theme_gate
+        try:
+            if scene_store.configured():
+                _, _, index = scene_store.runtime()
+                rule = _rule(director, theme)
+                cached = (data or {}).get("clips", {})
+                lib += sum(1 for cid, entry in index.items()
+                           if cid not in locked and cid not in cached
+                           and scene_store.ID.fullmatch(cid)
+                           and entry.get("private_scene") is True
+                           and entry.get("consent") is True
+                           and entry.get("source") == "upload"
+                           and entry.get("theme") == "basketball_archive"
+                           and ["visual_sampling", "basketball_archive"] in entry.get("shared_archive_routes", ())
+                           and str(entry.get("licence") or "unknown") != "unknown"
+                           and not theme_gate.topic_reason(str(entry.get("title") or ""),
+                                                           str(entry.get("query") or ""), rule))
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(f"STREET SPORTS catalogue unavailable ({type(exc).__name__})")
     pxb = pixabay_count(director, theme, locked, session)
     return {"library": lib, "pixabay": pxb, "total": lib + (pxb or 0), "known": pxb is not None or lib > 0}
 
@@ -90,10 +135,12 @@ def feasible_themes(director: str, themes: list[str], locked: set[str], *, data:
     found = {t: estimate(director, t, locked, data=data, session=session) for t in themes}
     if not any(v["known"] for v in found.values()):
         return list(themes), found  # nothing measurable: the normal rotation decides
-    ok = [t for t in themes if found[t]["total"] >= MIN_CLIPS]
-    if not ok:
-        best = max(found[t]["total"] for t in themes)
-        ok = [t for t in themes if found[t]["total"] == best]
+    # Private-only GRACE & GRIT needs both worlds, not twelve arbitrary stock hits.
+    eligible = [t for t in themes if found[t].get("ready", True)]
+    ok = [t for t in eligible if found[t].get("ready", found[t]["total"] >= MIN_CLIPS)]
+    if not ok and eligible:
+        best = max(found[t]["total"] for t in eligible)
+        ok = [t for t in eligible if found[t]["total"] == best]
     print("Material check: " + ", ".join(f"{t} {v['total']} (library {v['library']}, pixabay {v['pixabay']})"
                                          for t, v in found.items())
           + f" → producible: {', '.join(ok)}")
