@@ -44,6 +44,8 @@ def prepare_replacement(old: dict, ids: list[str], issue_number: int) -> Path:
     """`/revise replace n,m`: same song, director and theme; the chosen clips are blocked,
     the other clips of the Reel are preferred. Returns the metadata file to deliver
     (variant B stays variant B)."""
+    if (old.get("reel_facts") or {}).get("director") == "the_blaze":
+        raise ValueError("The Blaze has been removed; no replacement videos can be produced")
     block_clips(ids, old, issue_number)
     try:  # owner, 10 Dec: learn from the replaced clips (look-alikes, motifs)
         from . import replaced

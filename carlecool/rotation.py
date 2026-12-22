@@ -19,8 +19,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 BERLIN = ZoneInfo("Europe/Berlin")
-ORDER = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze")
-ORDER_V3 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "visual_sampling")
+ORDER = ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals")
+ORDER_V3 = ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals", "visual_sampling")
 FIVE_FROM = date(2026, 12, 15)
 LEGACY_TIMES = (time(5, 17), time(12, 17), time(17, 17))
 SLOT_TIMES = (time(5, 17), time(8, 47), time(12, 17), time(17, 17), time(20, 47))

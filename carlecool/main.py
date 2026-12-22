@@ -192,6 +192,8 @@ def v2_director(previews: list[dict] | None = None, run_key: str = "") -> str | 
     with style "auto": the least used active v2 director (never the music)."""
     from . import direction, directors
     wanted = os.getenv("CARLECOOL_STYLE", "auto").strip().lower()
+    if wanted == "the_blaze":
+        raise ValueError("The Blaze has been removed; choose an active director")
     if wanted not in ("", "auto"):
         return wanted if direction.is_v2(wanted) else None
     if previews is None:
@@ -702,7 +704,6 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     goodvibes = storytelling.goodvibes_turn(director_config, features) and not classic_pipeline()
     kindness = not classic_pipeline() and (
         (directors.current() == "lana" and (theme == "warm" or (theme == "california" and goodvibes)))
-        or (directors.current() == "the_blaze" and theme in ("kindness", "homecoming_kindness"))
     )
     scene_prompts = scene.get("archive_prompts") if scene.get("scene_reject") else None
     if director_v2 and topic_rule and not classic_pipeline():
@@ -836,13 +837,6 @@ def _search_stock(run: "ReelRun") -> None:
     if len(fresh) < 16:  # ranking must not pull stale clips in front of fresh ones
         candidates = ([v for v in candidates if v.id not in long_memory]
                       + oldest_first([v for v in candidates if v.id in long_memory], used_at))
-    if (directors.current() == "the_blaze" and not classic_pipeline()
-            and not os.getenv("CARLECOOL_DVIDS_ONLY")
-            and theme in ("kindness", "family_homecoming", "homecoming_kindness")):
-        from .human_moments import blaze_stock
-        excluded = long_memory | (set(recent) - keep) | set(_people_gate.blocked_clips())
-        local = blaze_stock(theme, edition, excluded)
-        candidates = local + candidates
     if prerank:
         print(f"Pre-download ranking kept {len(prerank)} of the candidate clips")
     run.keep(locals(), "candidates", "focus_family", "long_memory", "prerank", "style_fit")
@@ -923,7 +917,7 @@ def _select_stock_and_library(run: "ReelRun") -> None:
         try:
             pool = grace_grit.pool(footage_library, stock_limit,
                 (set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent)) - keep,
-                keep, locked, used_at, run.take("direction_plan") or None)
+                keep, locked, used_at, run.take("direction_plan") or None, director=directors.current())
         except (RuntimeError, ValueError, OSError) as exc:
             raise QualityTooLow("GRACE & GRIT private archive: " + str(exc)) from exc
     else:

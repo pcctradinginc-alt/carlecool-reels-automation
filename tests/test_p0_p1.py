@@ -11,7 +11,7 @@ from carlecool import (calibration, direction, director_report, director_scoring
 
 
 # ---------------------------------------------------------------- 3 coverage
-def _plan(name="the_blaze"):
+def _plan(name="diamond_visuals"):
     return direction.reel_plan(name, None, [], "t")
 
 
@@ -69,7 +69,7 @@ def test_every_director_has_binding_identity_checks():
 
 def test_a_missed_identity_feature_is_a_reported_deviation():
     sel = [SimpleNamespace(source="pexels") for _ in range(8)]
-    rep = direction.compliance(_plan("the_blaze"), _details(8), sel, [None] * 8,
+    rep = direction.compliance(_plan("diamond_visuals"), _details(8), sel, [None] * 8,
                                people={i: False for i in range(8)})
     assert any("people in the picture" in x for x in rep["identity_failed"])
     assert direction.hard_failures(rep) == []  # owner, 14 Dec: reported, never a stop

@@ -47,7 +47,7 @@ on:
           - dry-run
           - review
       style:
-        description: 'Manual test only (never counts as a regular slot): auto = rotation; or dexter_navy, woodkid, anthony_mandler, the_blaze, sport (old: lana, night)'
+        description: 'Manual test only (never counts as a regular slot): auto = rotation; or dexter_navy, woodkid, anthony_mandler, diamond_visuals, sport, visual_sampling (old: lana, night)'
         type: string
         required: false
         default: auto

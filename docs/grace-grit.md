@@ -1,7 +1,7 @@
 # GRACE & GRIT
 
 Manual theme for the Visual Sampling director (François Rousselet × Oscar Hudson).
-Select director `visual_sampling`, theme `grace_grit` in the normal preview workflow.
+Select director `visual_sampling` or `diamond_visuals`, theme `grace_grit` in the normal preview workflow.
 It does not change automatic theme rotation. All existing standalone ballet, hip-hop
 and basketball themes remain available.
 

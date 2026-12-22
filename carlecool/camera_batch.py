@@ -104,7 +104,7 @@ def verify(item, client, bucket, stats):
 
 
 ROUTES = {(name, "ballet_dance") for name in (
-    "sport", "woodkid", "the_blaze", "dexter_navy", "anthony_mandler"
+    "sport", "woodkid", "diamond_visuals", "dexter_navy", "anthony_mandler"
 )} | {("visual_sampling", "archive_remix")}
 
 
@@ -172,7 +172,7 @@ def review_selection(rows, client, bucket):
 
 # Licensed, owner-reviewed compilations are separate from the ballet collection.
 ARCHIVE_THEMES = {"hiphop_archive", "basketball_archive"}
-ARCHIVE_DIRECTORS = {"sport", "woodkid", "the_blaze", "dexter_navy", "anthony_mandler", "visual_sampling"}
+ARCHIVE_DIRECTORS = {"sport", "woodkid", "diamond_visuals", "dexter_navy", "anthony_mandler", "visual_sampling"}
 
 
 def licensed_archive(item):
@@ -188,10 +188,10 @@ def licensed_archive(item):
 def archive_routes(theme):
     routes = {(name, theme) for name in ARCHIVE_DIRECTORS}
     if theme == "hiphop_archive":
-        routes.add(("dexter_navy", "street_culture"))
+        routes |= {("dexter_navy", "street_culture"), ("diamond_visuals", "street_culture")}
     elif theme == "basketball_archive":
         routes |= {("sport", "basketball"), ("anthony_mandler", "basketball_history"),
-                   ("the_blaze", "team_sports")}
+                   ("diamond_visuals", "streetball")}
     else:
         raise ValueError("Unexpected camera collection")
     return sorted(routes)

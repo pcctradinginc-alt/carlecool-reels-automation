@@ -15,7 +15,7 @@ from carlecool import (brief, branding, manifest, opening, performance, review, 
 from carlecool.analysis import AudioFeatures
 from carlecool.cinematic import Shot
 
-DUOS = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "sport", "visual_sampling")
+DUOS = ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals", "sport", "visual_sampling")
 FFMPEG = shutil.which("ffmpeg") is not None
 
 
@@ -51,7 +51,7 @@ def test_duos_make_different_production_decisions():
     assert "stutter" in tech["visual_sampling"] and "stutter" not in tech["woodkid"]
     assert v3.format_weights("sport", sport=True)["unfinished_action"] == pytest.approx(0.4)
     assert "unfinished_action" not in v3.format_weights("woodkid", sport=False)
-    assert v3.negative_prompts("the_blaze") != v3.negative_prompts("woodkid")
+    assert v3.negative_prompts("diamond_visuals") != v3.negative_prompts("woodkid")
 
 
 # ------------------------------------------------------------------ lengths

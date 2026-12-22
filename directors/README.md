@@ -21,7 +21,7 @@ Each file here is one Creative Director: everything that makes its Reels.
 
 ## Creative Director System V2 (13 Dec 2026)
 
-Active: `dexter_navy`, `woodkid`, `anthony_mandler`, `the_blaze`, `sport` (`lana` / `night` retired, kept
+Active: `dexter_navy`, `woodkid`, `anthony_mandler`, `diamond_visuals`, `sport` (`lana` / `night` retired, kept
 for history). Their files add a `v2` block: identity, references, emotions, palette policy,
 `bildwelten` (palette hex, base colour, grade, B/W range, search extras), `cut` (avg / min /
 max shot, slow-motion, B/W, archive, people and emotion shares, sync grid), `transitions`

@@ -5,7 +5,7 @@
 | dexter_navy | Dexter Navy × Gordon von Steiner | YOUTH CULTURE | 8–14 s | freeze, match_cut | loop .4 / sync .6 |
 | woodkid | Woodkid × Fleur Fortuné | EPIC DREAMS | 10–18 s | reverse, match_cut | .5 / .5 |
 | anthony_mandler | Anthony Mandler × Ringan Ledwidge | CINEMATIC STORIES | 12–20 s | match_cut | loop .6 / sync .4 |
-| the_blaze | The Blaze × Henry-Alex Rubin | HUMAN MOMENTS | 10–18 s | freeze | .4 / .6 |
+| diamond_visuals | Diamond Visuals × Pietro Biz Biasia × Tyrus | STREET EDITORIAL | 8–16 s | match_cut, freeze, split_screen | .35 / .65 |
 | sport | Sport × Kim Gehrig | HUMAN ENERGY | 7–15 s | freeze, reverse | unfinished .4 / loop .3 / sync .3 |
 | visual_sampling | François Rousselet × Oscar Hudson | VISUAL SAMPLING | 6–13 s | stutter, reverse, freeze, match_cut, split_screen (≤ 50 % of shots) | .5 / .5 |
 

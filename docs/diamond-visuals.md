@@ -1,0 +1,15 @@
+# CARL E COOL – Street Editorial (22 Dec 2026)
+
+Original in-house director profile, not a collaboration or endorsement. References describe broad craft principles; do not reproduce existing videos, shots, music, graphics or choreography.
+
+## Research and translation
+
+- **Diamond Visuals:** Chicago DIY filmmaker since 2015, Lyrical Lemonade director since 2024. The Land, Lunch Break Freestyle Series, Judah Weston & IsoKeys – RA TA DIA (official directing credit). Authentic artist-centred, location-led performance and direct camera presence are the creative foundation. Sources: https://blog.lyricallemonade.com/p/director/diamond-visuals/ ; https://www.youtube.com/watch?v=mk28QAQkzis
+- **Pietro Biz Biasia:** Milan-raised director/editor/visual artist. Nike HO24 Y2K Global, New Balance The Nod, A$AP Twelvyy As I Am. Rapid edits, cinematic composition, experimental media and improvisation in post are documented by portfolio/interviews. Translate to short rhythmic phrases, graphic composition, scale changes and restricted visual accents. Sources: https://www.pietrobizbiasia.com/biography ; https://londonalley.com/directors/pietro-biz-biasia/ ; https://shots.net/news/view/pietro-biz-biasia-shooting-from-scratch ; https://lbbonline.com/news/pietro-biz-biasia
+- **Tyrus:** UK director/editor/photographer rooted in music youth culture with experimental fashion/sports films. Skepta Cops & Robbers, Nike DN8, Nike Go Slawn or Go Home; the surveillance concept in Cops & Robbers illustrates playful high-concept framing, not a sequence to imitate. Translate to movement-led hooks, strong perspective, visual contradiction and a payoff. Sources: https://parkpictures.com/director/tyrus ; https://ground-work.co/director/tyrus-hill/ ; https://shotsmag.slateprod.io/news/view/park-pictures-london-signs-tyrus
+
+The profile is based on credited work, portfolios and interviews, not a frame-by-frame viewing of the source films. Settings are original editorial design choices: 8–16s, 0.9–1.6s average cuts, kick grid, selective match cuts/freezes/split screen, maximum effect share 25%, no dissolve; concrete/ink/chalk/amber/cobalt palette. Street performance, skate, streetball, studio and nightlife are normal themes. Ballet, licensed hip-hop and basketball archive and GRACE & GRIT are manually selectable; approved archival assets remain shared. Text in owner footage is not an exclusion merely for being text. Existing library rights, consent, content and quality gates remain.
+
+## GRACE & GRIT
+
+Both Visual Sampling and Diamond Visuals use the same private scene source and final screen-time verifier (70% ballet / 30% hip-hop, existing ±12 percentage-point tolerance). Visual Sampling treats movement as samples, repetitions and visual geometry; Diamond treats the material as contrasting performance and fashion editorial, strong gestures and energetic accent cuts. Manual until an actual render is verified; no stock substitutes. Normal Director rotation is unchanged except diamond_visuals takes The Blaze's former position. Historical delivery/feedback records remain untouched.

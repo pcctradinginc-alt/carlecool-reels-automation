@@ -6,7 +6,8 @@ the 70/30 target; the final timeline must still contain both groups.
 from __future__ import annotations
 
 THEME = "grace_grit"
-DIRECTOR = "visual_sampling"
+DIRECTOR = "visual_sampling"  # original route, also used to recognize legacy catalogues
+DIRECTORS = frozenset({DIRECTOR, "diamond_visuals"})
 TARGET = 0.70
 TOLERANCE = 0.12
 
@@ -22,7 +23,9 @@ def group(entry):
     return None
 
 
-def pool(data, limit, exclude, prefer, locked, used_at, plan):
+def pool(data, limit, exclude, prefer, locked, used_at, plan, director=DIRECTOR):
+    if director not in DIRECTORS:
+        raise ValueError("GRACE & GRIT is not available for this director")
     from . import library, scene_store
 
     _, _, index = scene_store.runtime()
@@ -33,16 +36,16 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan):
         eligible = {cid for cid, entry in index.items() if group(entry) == kind}
         # Only the selected category is hydrated (the other category cannot crowd it out).
         block = set(index) - eligible
-        scene_store.hydrate(data, DIRECTOR, THEME, block | set(exclude),
+        scene_store.hydrate(data, director, THEME, block | set(exclude),
                             set(prefer) & eligible, locked, count, used_at=used_at, plan=plan)
         # Reuse the normal candidate/history/licence gates on this private category only.
         scoped = {"clips": {cid: entry for cid, entry in data.get("clips", {}).items()
                              if cid in eligible}}
-        fresh = library.candidates(scoped, director=DIRECTOR, theme=THEME,
+        fresh = library.candidates(scoped, director=director, theme=THEME,
                                    exclude=set(exclude) | (set(locked) - set(prefer)),
                                    limit=count, plan=plan, used_at=used_at)
         if len(fresh) < count:
-            fresh += library.candidates(scoped, director=DIRECTOR, theme=THEME,
+            fresh += library.candidates(scoped, director=director, theme=THEME,
                                         exclude=set(exclude) | {v.id for v in fresh},
                                         limit=count - len(fresh), plan=plan, used_at=used_at)
         if len(fresh) < 2:

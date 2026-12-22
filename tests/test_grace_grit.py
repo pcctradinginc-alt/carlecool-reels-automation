@@ -12,6 +12,11 @@ def test_grace_grit_private_category_and_manual_theme():
     assert grace_grit.group(dict(hiphop, consent=False)) is None
     assert grace_grit.group(dict(hiphop, theme="basketball_archive")) is None
     assert grace_grit.group(dict(ballet, private_scene=False)) is None
+    for director in grace_grit.DIRECTORS:
+        cfg = directors.get(director)["themes"]["grace_grit"]
+        assert cfg["mix"] == {"ballet": .7, "hiphop": .3}
+        assert cfg["rotation"] == "off"
+        assert cfg["private_only"] is True
     cfg = directors.get("visual_sampling")["themes"]["grace_grit"]
     assert cfg["rotation"] == "off" and cfg["mix"] == {"ballet": .7, "hiphop": .3}
     rule = theme_gate.topic_rule("visual_sampling", "grace_grit")
