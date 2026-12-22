@@ -2,87 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-14T01:38:40+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 52,
-     "missing_cache": 3,
-     "raw_hits": 13,
-     "searches": 35
-    },
-    "europeana": {
-     "content_excluded": 2,
-     "raw_hits": 15,
-     "searches": 1,
-     "used": 1
-    },
-    "peertube": {
-     "raw_hits": 15,
-     "searches": 1,
-     "used": 1
-    },
-    "pixabay": {
-     "content_excluded": 57,
-     "missing_cache": 13,
-     "raw_hits": 3160,
-     "searches": 67,
-     "used": 2
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "missing_cache": 1,
-     "raw_hits": 75,
-     "searches": 1
-    },
-    "wikimedia": {
-     "missing_cache": 1,
-     "raw_hits": 19,
-     "searches": 10,
-     "used": 2
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1057,
-    "downloaded": 7,
-    "library": {
-     "catalogued_director": 812,
-     "eligible": 17,
-     "reserve_locked": 0,
-     "selected": 0,
-     "with_file": 162
-    },
-    "library_rendered": 0,
-    "on_theme": 22,
-    "on_theme_left_out": {},
-    "reachable": 176,
-    "rendered": 6,
-    "screen_time": {
-     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642": 4.25,
-     "pt-f9fcf9e7-b137-4f19-9742-2a503fb32289": 1.42,
-     "pxb-104208": 2.83,
-     "pxb-226070": 6.75,
-     "wm-0cae0a602544": 4.21,
-     "wm-3eac2defb58d": 2.83
-    },
-    "stock": {
-     "candidates": 14,
-     "on_theme": 5
-    }
-   },
-   "run": "49184993697",
-   "theme": "sportsday",
-   "used_ids": [
-    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642",
-    "pt-f9fcf9e7-b137-4f19-9742-2a503fb32289",
-    "pxb-104208",
-    "wm-0cae0a602544",
-    "wm-3eac2defb58d",
-    "pxb-226070"
-   ]
-  },
-  {
    "at": "2026-12-14T02:52:54+00:00",
    "counts": {
     "coverr": {
@@ -7634,6 +7553,46 @@
     "pxb-185786",
     "scene-c9bc4a6e16fca5b286142b4e4af1c63d"
    ]
+  },
+  {
+   "at": "2026-12-22T14:18:20+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 1
+    },
+    "europeana": {
+     "raw_hits": 6,
+     "refetched": 4,
+     "searches": 5
+    },
+    "nara": {
+     "refetched": 1
+    },
+    "peertube": {
+     "content_excluded": 8,
+     "raw_hits": 124,
+     "refetched": 1,
+     "searches": 9
+    },
+    "pixabay": {
+     "refetched": 4
+    },
+    "prelinger": {
+     "content_excluded": 64,
+     "raw_hits": 130,
+     "refetched": 1,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 10,
+     "raw_hits": 47,
+     "searches": 9
+    }
+   },
+   "kind": "library",
+   "run": "51074492838",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
