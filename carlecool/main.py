@@ -1562,6 +1562,11 @@ def _direct(run: "ReelRun") -> None:
     # a creative-quota drop never goes below what the quality minimum needs (+1 reserve for the
     # later theme / coherence checks); only the image-quality floor may go down to keep_min.
     quota_floor = max(keep_min, needed_distinct(planned_shots, reel_length) + 1)
+    mix_groups: dict = {}
+    if run.take("theme") == "grace_grit":
+        from . import grace_grit
+        entries = run.take("footage_library").get("clips", {})
+        mix_groups = {i: grace_grit.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
 
     def drop(candidates, why, limit=None, floor=None):
         n = 0
@@ -1570,6 +1575,9 @@ def _direct(run: "ReelRun") -> None:
                 break
             if i in left:
                 continue
+            if mix_groups and floor is None and not grace_grit.keeps_mix(
+                    i, mix_groups, [j for j in usable if j not in left], max(planned_shots + 2, quota_floor)):
+                continue  # a quota never empties one of the two worlds
             left.add(i)
             n += 1
             print(f"Director {director_v2}: left out {selected[i].id} ({why}; score {scores[i]['score']})")

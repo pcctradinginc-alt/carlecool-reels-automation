@@ -974,6 +974,19 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # matters more than the seamless seam
             storyboard, loop_sealed = before_seal, False
             print("Format: loop seam left open so the opening keeps the action unresolved")
+    if mix_groups and not hook_base and not grace_grit.ratio(storyboard, mix_groups)["ok"]:
+        # The story format, the ending and the loop seam change clips after the first balance
+        # (run 51162360283: 44 % ballet). Same cut times; opening, ending and payoff stay.
+        locked_mix = {0, len(storyboard) - 1} | {s for s in (
+            payoff_info.get("slot"), (format_info or {}).get("resolution_slot")) if s is not None}
+        before_mix = list(storyboard)
+        storyboard = grace_grit.balance(storyboard, source_durations, mix_groups, base, locked_mix, reuse=True)
+        t = 0.0
+        for old, new in zip(before_mix, storyboard):
+            if old != new:  # the movement placed on the music went with the old take
+                sync_points = [p for p in sync_points if not t <= p < t + old.duration]
+            t += old.duration
+        print("GRACE & GRIT rebalanced after format and loop:", grace_grit.ratio(storyboard, mix_groups))
     # Creative Engine V3: sampling techniques of the duo (and a twist that needs one). Never
     # on a shot whose movement was put on the music, never on the loop seam or the format's
     # tease / resolution: the measured sync cannot get worse.
