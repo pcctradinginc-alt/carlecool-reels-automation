@@ -2,90 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-14T02:52:54+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 35,
-     "missing_cache": 3,
-     "raw_hits": 17,
-     "searches": 35
-    },
-    "europeana": {
-     "content_excluded": 1,
-     "raw_hits": 19,
-     "searches": 1,
-     "used": 1
-    },
-    "nara": {
-     "used": 1
-    },
-    "peertube": {
-     "raw_hits": 15,
-     "searches": 1
-    },
-    "pixabay": {
-     "content_excluded": 58,
-     "missing_cache": 13,
-     "raw_hits": 3160,
-     "searches": 66,
-     "used": 3
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "missing_cache": 1,
-     "raw_hits": 75,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 2,
-     "missing_cache": 1,
-     "raw_hits": 13,
-     "searches": 11,
-     "used": 1
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 7,
-    "catalogued": 1063,
-    "downloaded": 7,
-    "library": {
-     "catalogued_director": 818,
-     "eligible": 18,
-     "reserve_locked": 0,
-     "selected": 0,
-     "with_file": 162
-    },
-    "library_rendered": 0,
-    "on_theme": 28,
-    "on_theme_left_out": {},
-    "reachable": 180,
-    "rendered": 6,
-    "screen_time": {
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196318": 1.29,
-     "nara-32793": 2.54,
-     "pxb-12699": 6.79,
-     "pxb-31246": 5.08,
-     "pxb-43737": 2.54,
-     "wm-d66d04547e82": 2.54
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 10
-    }
-   },
-   "run": "49193248719",
-   "theme": "sportsday",
-   "used_ids": [
-    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196318",
-    "pxb-43737",
-    "pxb-12699",
-    "nara-32793",
-    "pxb-31246",
-    "wm-d66d04547e82"
-   ]
-  },
-  {
    "at": "2026-12-14T04:09:43+00:00",
    "counts": {
     "coverr": {
@@ -7593,6 +7509,86 @@
    "run": "51074492838",
    "theme": "archive",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-22T15:30:59+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 3,
+     "content_excluded": 85,
+     "missing_cache": 5,
+     "raw_hits": 2,
+     "searches": 8,
+     "used": 3
+    },
+    "europeana": {
+     "missing_cache": 2,
+     "raw_hits": 13,
+     "searches": 1
+    },
+    "nara": {
+     "missing_cache": 1
+    },
+    "pixabay": {
+     "cap_reached": 1,
+     "content_excluded": 74,
+     "missing_cache": 12,
+     "raw_hits": 304,
+     "searches": 15
+    },
+    "prelinger": {
+     "content_excluded": 15,
+     "raw_hits": 72,
+     "searches": 1
+    },
+    "upload": {
+     "used": 2
+    },
+    "wikimedia": {
+     "content_excluded": 5,
+     "missing_cache": 1,
+     "raw_hits": 23,
+     "searches": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1535,
+    "downloaded": 9,
+    "library": {
+     "catalogued_director": 138,
+     "eligible": 15,
+     "reserve_locked": 0,
+     "selected": 3,
+     "with_file": 61
+    },
+    "library_rendered": 2,
+    "on_theme": 22,
+    "on_theme_left_out": {},
+    "reachable": 70,
+    "rendered": 5,
+    "screen_time": {
+     "MVjSuYAXox": 2.83,
+     "QIdEIyWGzv": 2.83,
+     "SsuGLqRNWe": 4.29,
+     "scene-7dfcacc085432d7f2a1d31caac297d6a": 4.21,
+     "scene-efc3d73e17d3e75f87b38fb843e5eac7": 2.79
+    },
+    "stock": {
+     "candidates": 9,
+     "on_theme": 7
+    }
+   },
+   "run": "51063586369",
+   "theme": "equestrian",
+   "used_ids": [
+    "scene-efc3d73e17d3e75f87b38fb843e5eac7",
+    "scene-7dfcacc085432d7f2a1d31caac297d6a",
+    "SsuGLqRNWe",
+    "MVjSuYAXox",
+    "QIdEIyWGzv"
+   ]
   }
  ]
 }
