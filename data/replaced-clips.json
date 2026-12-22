@@ -2077,7 +2077,20 @@
     "pxb-12847",
     "pxb-275593"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": -1.79,
+     "value": 26.7631
+    }
+   ]
   }
  ],
  "kept": [
