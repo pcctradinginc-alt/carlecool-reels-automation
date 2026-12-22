@@ -1,0 +1,79 @@
+{
+  "note": "Ein-Szenen-Test (carlecool/edit_test.py). Takes am Bild geprueft: ein durchgehender Take, kein Text, Skater im Bild.",
+  "from": "2026-12-23",
+  "slots": [
+    2,
+    3
+  ],
+  "director": "anthony_mandler",
+  "theme": "california_skate",
+  "target": 10,
+  "takes": [
+    {
+      "id": "scene-ec884a2861d3a03a2d662fc2b2b04aa9",
+      "start": 1.3,
+      "end": 11.55,
+      "fps": 29.97
+    },
+    {
+      "id": "scene-8659e6bbcde4f563c5314a326831185f",
+      "start": 0,
+      "end": 10.8,
+      "fps": 29.97
+    },
+    {
+      "id": "scene-b21376664edfc04a8e0195ef6ea4521e",
+      "start": 0,
+      "end": 9.95,
+      "fps": 29.97
+    },
+    {
+      "id": "scene-4c72d98ba463ede4764f5330aefce981",
+      "start": 0,
+      "end": 9.95,
+      "fps": 29.97
+    },
+    {
+      "id": "scene-f502e473bb76b5e80372305c247303b1",
+      "start": 0,
+      "end": 9.95,
+      "fps": 29.97
+    },
+    {
+      "id": "scene-5e9f3005d890ec40b1a548b4fd97e436",
+      "start": 0,
+      "end": 6.6,
+      "fps": 29.97
+    },
+    {
+      "id": "scene-bdc888b8450fc23c6ab5795212c89681",
+      "start": 0.8,
+      "end": 8.1,
+      "fps": 29.97
+    },
+    {
+      "id": "scene-b353eb14bf04ba21bae7eee7bc754332",
+      "start": 0,
+      "end": 7.4,
+      "fps": 29.97
+    },
+    {
+      "id": "scene-b7b3f41c537c76c4c9ab74eca78ff17d",
+      "start": 0.8,
+      "end": 7.3,
+      "fps": 29.97
+    },
+    {
+      "id": "scene-39595c915b10c1f5fb41bc0c8a262722",
+      "start": 2.1,
+      "end": 8.55,
+      "fps": 29.97
+    },
+    {
+      "id": "scene-adb79cc275ab554eeb537f0df0a8c0fa",
+      "start": 0.7,
+      "end": 7.2,
+      "fps": 29.97
+    }
+  ]
+}

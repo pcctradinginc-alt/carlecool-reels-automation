@@ -119,6 +119,33 @@ def rotate_sources(matches, used_at, prefer, locked):
     return [next(slots) if cid in ranks else (cid, entry) for cid, entry in matches]
 
 
+def hydrate_ids(data, ids):
+    """Make exactly these approved scenes available (same consent and SHA-256 checks)."""
+    client, bucket, clips = runtime()
+    for cid in ids:
+        e = clips.get(cid)
+        if not e or not ID.fullmatch(cid) or e.get("private_scene") is not True or e.get("consent") is not True:
+            raise ValueError("Scene not approved in the private catalogue")
+        fetch(client, bucket, cid, e)
+        data.setdefault("clips", {}).setdefault(cid, dict(e))
+
+
+def fetch(client, bucket, cid, e):
+    path = local(cid)
+    if path.exists():
+        return path
+    tmp = path.with_suffix(".part")
+    client.download_file(bucket, PREFIX + "clips/" + cid + ".mp4", str(tmp))
+    if (
+        tmp.stat().st_size > MAX_BYTES
+        or hashlib.sha256(tmp.read_bytes()).hexdigest() != e["sha256"]
+    ):
+        tmp.unlink()
+        raise ValueError("Private clip integrity check failed")
+    tmp.replace(path)
+    return path
+
+
 def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None):
     """Bound downloads per selection. Keep the existing theme, history and quality gates."""
     if not limit or not director or not theme:
@@ -147,15 +174,5 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None)
     )
     matches = rotate_sources(matches, used_at or {}, prefer, locked)
     for cid, e in matches[: min(24, limit * 2)]:
-        path = local(cid)
-        if not path.exists():
-            tmp = path.with_suffix(".part")
-            client.download_file(bucket, PREFIX + "clips/" + cid + ".mp4", str(tmp))
-            if (
-                tmp.stat().st_size > MAX_BYTES
-                or hashlib.sha256(tmp.read_bytes()).hexdigest() != e["sha256"]
-            ):
-                tmp.unlink()
-                raise ValueError("Private clip integrity check failed")
-            tmp.replace(path)
+        fetch(client, bucket, cid, e)
         data.setdefault("clips", {}).setdefault(cid, dict(e))

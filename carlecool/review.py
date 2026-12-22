@@ -491,6 +491,9 @@ def director_rows(metadata: dict) -> list[tuple[str, str]]:
     devs = comp.get("rule_deviations") or [f"quota: {x}" for x in comp.get("quota_deviations") or []]
     if devs:
         rows.append(("ABWEICHUNG", "Director-Regel nicht erreicht (gemeldet, nicht blockierend): " + ", ".join(devs)))
+    if facts.get("edit_arm"):
+        rows.append(("TEST", "Ein-Szenen-Test, Paar " + str(facts["edit_pair"]) + ": "
+                     + ("eine Szene ohne Schnitt" if facts["edit_arm"] == "one_scene" else "Montage (Vergleich)")))
     if facts.get("material_fallback"):
         rows.append(("MATERIAL", str(facts["material_fallback"])))
     if checks:

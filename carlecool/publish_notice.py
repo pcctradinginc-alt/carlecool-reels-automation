@@ -8,6 +8,7 @@ import os
 import smtplib
 from urllib.parse import urlparse
 
+from . import post_limit
 from .approve import resolve_publish_target
 from .review import github_request
 
@@ -43,6 +44,10 @@ def describe(state, issue, target, outcomes, ai_unconfirmed=False):
     pending = state.get("pending") or {}
     if pending.get("issue_number") == issue:
         return "Veröffentlichung ungeklärt", "Ein Upload wurde reserviert oder gestartet. Bitte Zernio prüfen; keine automatische Wiederholung."
+    if "failure" in (outcomes.get("preflight"), outcomes.get("publish")):
+        limit = post_limit.notice(state, issue, target)
+        if limit:
+            return f"Limit erreicht ({post_limit.MAX_POSTS} Posts in 24 Stunden)", limit
     for key, reason in (
         ("preflight", "Veröffentlichungsziel oder Zugang nicht freigegeben."),
         ("source", "Freigabe oder Original-Referenz konnte nicht bestätigt werden."),

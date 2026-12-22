@@ -95,6 +95,10 @@ def director_for(day: date, number: int) -> str:
     position = number - 1 - int(number > SPORT_SLOT)
     start = v3_from()
     if start is not None and day >= start:
+        from . import edit_test
+        tested = edit_test.director(day, number)  # one-scene test: both slots of a pair
+        if tested:
+            return tested
         free = DAILY_REELS - 1
         return ORDER_V3[((day - start).days * free + position) % len(ORDER_V3)]
     return ORDER[((day - FIVE_FROM).days + position) % len(ORDER)]

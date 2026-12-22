@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 
+from . import post_limit
 from .config import Settings
 from .instagram import Instagram
 from .review import decode_issue_data, github_request
@@ -155,6 +156,7 @@ def publish_via_zernio(issue_number: int, approval: dict, metadata: dict,
         raise RuntimeError('Unresolved publication; reconcile before sending another')
     if is_already_attempted_sha(state, approval['sha256']):
         raise RuntimeError('These exact approved video bytes were previously published or attempted; no blind retry')
+    post_limit.check(state, target)
     client = Zernio(os.environ['ZERNIO_API_KEY'])
     ids = {'instagram': os.getenv('ZERNIO_INSTAGRAM_ACCOUNT_ID', ''),
            'tiktok': os.getenv('ZERNIO_TIKTOK_ACCOUNT_ID', '')}
@@ -283,6 +285,7 @@ def publish(issue_number: int, run_id: int, directory: Path, *, target: str = 'i
         raise RuntimeError('Reel bytes were previously published or attempted; no duplicate post')
     if len(set(approval['video_ids'])) < 5:
         raise RuntimeError('Require 5 unique licensed clips for automatic posting')
+    post_limit.check(state, target)
     # Verify assigned Instagram asset before recording a pending publication.
     client = Instagram(settings.ig_user_id, settings.ig_access_token, settings.graph_version)
     client.verify_access()
@@ -325,6 +328,7 @@ def main():
     target = resolve_publish_target(args.command)
     if args.preflight:
         ensure_target_ready(target)
+        post_limit.check(load_state(), target)
         print('Allowed publication destination:', target)
         return
     if args.inspect:
