@@ -6,7 +6,7 @@ from carlecool.video import Video
 def test_theme_words_are_searchable_and_in_style():
     from carlecool import theme_gate
     for key, group in themes.THEMES.items():
-        assert 3 <= sum(not info.get("tracks") for info in group.values()) <= 22  # 10 Dec: nature (yosemite + minimal); 9 Dec: sportsday; 8 Dec: yosemite without song binding; 6 Dec: master list themes (+ modern Hamptons, ranch, retro cowgirl); 7-8 Dec: cabin, seadream
+        assert 2 <= sum(not info.get("tracks") for info in group.values()) <= 22  # 22 Dec: Diamond Visuals has two on purpose; 10 Dec: nature (yosemite + minimal); 9 Dec: sportsday; 8 Dec: yosemite without song binding; 6 Dec: master list themes (+ modern Hamptons, ranch, retro cowgirl); 7-8 Dec: cabin, seadream
         for name, info in group.items():
             # V2: a theme's own topic (Tokyo, Formula 1 ...) is exempt from the V1 place / car
             # block list while that theme is made; synthetic looks etc. stay blocked

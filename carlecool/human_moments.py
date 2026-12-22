@@ -66,7 +66,7 @@ def kindness_scores(dna, model, excluded):
             for i, (positive, negative) in enumerate(zip(action, neutral))]
 
 
-def blaze_stock(theme, edition, excluded):
+def owner_stock(theme, edition, excluded):
     """Offer fresh owner footage before thumbnail-ranked stock, under normal selection caps."""
     from itertools import zip_longest
     from random import Random
@@ -85,6 +85,6 @@ def blaze_stock(theme, edition, excluded):
                 and not (v.homecoming and (archive_unwanted(v) or minor_icon(v)))]
         rng.shuffle(pool)
         pools.append(pool)
-        print(f"THE BLAZE {theme}: {len(pool)} fresh local {group} candidates")
+        print(f"Own clips first, {theme}: {len(pool)} fresh local {group} candidates")
     # Both collections count as owned. Alternate them before the shared source cap.
     return [v for pair in zip_longest(*pools) for v in pair if v is not None]

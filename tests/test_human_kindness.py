@@ -36,9 +36,9 @@ def test_kindness_stock_is_reserved_and_requires_both_permissions(tmp_path, monk
     assert not fallback_videos(set(), homecoming=True)
 
 
-def test_blaze_stock_routes_and_interleaves_approved_collections(tmp_path, monkeypatch):
+def test_owner_stock_routes_and_interleaves_approved_collections(tmp_path, monkeypatch):
     import json
-    from carlecool.human_moments import blaze_stock
+    from carlecool.human_moments import owner_stock
     from carlecool import theme_gate
     monkeypatch.setattr(theme_gate, 'clip_reason', lambda v: 'off topic' if v.id == 'k4' else None)
 
@@ -52,10 +52,10 @@ def test_blaze_stock_routes_and_interleaves_approved_collections(tmp_path, monke
              for name in ("k1", "k2", "k3", "k4", "h1", "h2", "h3", "other")]
     (stock / "manifest.json").write_text(json.dumps({"clips": clips}), encoding="utf-8")
 
-    assert [v.id for v in blaze_stock("kindness", "1", {"k2"})] == ["k1"]
-    assert [v.id for v in blaze_stock("family_homecoming", "1", {"h1"})] == ["h2"]
-    mixed = blaze_stock("homecoming_kindness", "2", set())
+    assert [v.id for v in owner_stock("kindness", "1", {"k2"})] == ["k1"]
+    assert [v.id for v in owner_stock("family_homecoming", "1", {"h1"})] == ["h2"]
+    mixed = owner_stock("homecoming_kindness", "2", set())
     assert {v.id for v in mixed} == {"k1", "k2", "h1", "h2"}
     assert [v.homecoming for v in mixed] == [False, True, False, True]
-    assert not blaze_stock("mediterranean", "3", set())
-    assert not blaze_stock("kindness", "4", {"k1", "k2"})
+    assert not owner_stock("mediterranean", "3", set())
+    assert not owner_stock("kindness", "4", {"k1", "k2"})

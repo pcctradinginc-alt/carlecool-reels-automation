@@ -596,6 +596,242 @@
       },
       "era": "vintage"
     },
+    "family_homecoming": {
+      "label": "Family Reunion & Homecoming",
+      "topics": [
+        "family",
+        "homecoming"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "family reunion",
+        "homecoming",
+        "airport reunion",
+        "coming home",
+        "family hug",
+        "father son",
+        "mother daughter",
+        "grandparents",
+        "welcome home"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "homecoming",
+        "family"
+      ],
+      "dvids_queries": [
+        "homecoming"
+      ],
+      "lines": [
+        "finally home",
+        "the hug you waited a year for"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "space": "spacious"
+      },
+      "bildwelten": [
+        "anthem"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "kindness": {
+      "label": "Human Kindness & Everyday Happiness",
+      "topics": [
+        "kindness",
+        "everyday"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "helping hand",
+        "helping neighbor",
+        "volunteers",
+        "sharing food",
+        "kindness",
+        "street life",
+        "laughing together",
+        "acts of kindness"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "small things, big hearts",
+        "this is what matters"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "bildwelten": [
+        "anthem"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "friendship": {
+      "label": "Friendship & Brotherhood",
+      "topics": [
+        "friends"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "friends hugging",
+        "friends laughing",
+        "best friends",
+        "brotherhood",
+        "friends together",
+        "group of friends",
+        "friends sunset",
+        "friends embrace"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "friends"
+      ],
+      "lines": [
+        "the ones who stay",
+        "brothers, not by blood"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "bildwelten": [
+        "ride",
+        "tropico"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "surf_friends": {
+      "label": "Surfing with Friends",
+      "topics": [
+        "surfing"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "surfing friends",
+        "surfers beach",
+        "surfer",
+        "surfing",
+        "surf trip",
+        "surfboard friends",
+        "surfing together",
+        "surf beach friends"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "the same wave, the same friends",
+        "salt in our hair"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "bright"
+      },
+      "bildwelten": [
+        "tropico"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "road_trip_friends": {
+      "label": "Road Trips with Friends",
+      "topics": [
+        "travel",
+        "friends"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "road trip friends",
+        "friends car",
+        "friends van",
+        "convertible friends",
+        "friends driving",
+        "coastal road trip",
+        "road trip",
+        "friends road trip van"
+      ],
+      "roles": [],
+      "archive": 1,
+      "lines": [
+        "windows down, hearts open",
+        "no map, just us"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "bildwelten": [
+        "ride",
+        "tropico"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "running": {
+      "label": "Running & Marathon Finish",
+      "topics": [
+        "running"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "marathon",
+        "marathon finish",
+        "runners",
+        "running together",
+        "finish line",
+        "runner celebration",
+        "running race",
+        "marathon runners"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "marathon"
+      ],
+      "lines": [
+        "the last mile is yours",
+        "we ran it together"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      },
+      "bildwelten": [
+        "anthem"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
     "ballet_dance": {
       "label": "Dance – Ballet & Contemporary",
       "topics": [
@@ -1179,7 +1415,13 @@
       "label": "MEMORIES",
       "motifs": [
         "summer_holidays",
-        "family_archives"
+        "family_archives",
+        "family_homecoming",
+        "kindness",
+        "friendship",
+        "surf_friends",
+        "road_trip_friends",
+        "running"
       ]
     }
   }

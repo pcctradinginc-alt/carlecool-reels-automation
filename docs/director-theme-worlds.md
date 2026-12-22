@@ -18,7 +18,7 @@ Reference names are internal creative profiles, not attribution or an actual col
 
 - **AMERICAN DREAM** (`american_dream`): ranch_rodeo, surf_culture, california_skate, road_trip, classic_hollywood
 - **VINTAGE SPORTS** (`vintage_sports`): vintage_motorsport, baseball, american_football, basketball_history, classic_tennis, boxing_history
-- **MEMORIES** (`memories`): summer_holidays, family_archives
+- **MEMORIES** (`memories`): summer_holidays, family_archives, family_homecoming, kindness, friendship, surf_friends, road_trip_friends, running
 
 ## DIAMOND VISUALS × PIETRO BIZ BIASIA × TYRUS
 
