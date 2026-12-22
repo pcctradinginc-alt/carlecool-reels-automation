@@ -2,115 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-13T22:04:20+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 110,
-     "missing_cache": 3,
-     "raw_hits": 27,
-     "searches": 37
-    },
-    "europeana": {
-     "content_excluded": 1,
-     "raw_hits": 20,
-     "scene_failed": 2,
-     "searches": 1,
-     "used": 3
-    },
-    "nara": {
-     "used": 1
-    },
-    "openverse": {
-     "searches": 1
-    },
-    "owned": {
-     "used": 5
-    },
-    "pixabay": {
-     "content_excluded": 41,
-     "missing_cache": 11,
-     "raw_hits": 2014,
-     "searches": 51,
-     "used": 4
-    },
-    "prelinger": {
-     "content_excluded": 14,
-     "missing_cache": 1,
-     "raw_hits": 75,
-     "searches": 1,
-     "used": 1
-    },
-    "wikimedia": {
-     "content_excluded": 1,
-     "missing_cache": 1,
-     "raw_hits": 31,
-     "searches": 6,
-     "used": 1
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 15,
-    "catalogued": 1049,
-    "downloaded": 18,
-    "library": {
-     "catalogued_director": 801,
-     "eligible": 13,
-     "reserve_locked": 0,
-     "selected": 7,
-     "with_file": 156
-    },
-    "library_rendered": 6,
-    "on_theme": 45,
-    "on_theme_left_out": {
-     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_976310": "scene check",
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1254372": "scene check"
-    },
-    "reachable": 188,
-    "rendered": 15,
-    "screen_time": {
-     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_173585": 1.71,
-     "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73882": 1.67,
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252728": 1.67,
-     "nara-76144": 1.71,
-     "pl-supervisors_picnic": 1.71,
-     "pxb-148198": 1.67,
-     "pxb-170258": 1.71,
-     "pxb-202104": 1.71,
-     "pxb-27539": 1.67,
-     "sport-21-01": 1.71,
-     "sport-24-01": 1.71,
-     "sport-24-02": 1.67,
-     "sport-ridge-profile": 1.71,
-     "sport-ridge-wide": 2.25,
-     "wm-8347691bf8f7": 2.5
-    },
-    "stock": {
-     "candidates": 32,
-     "on_theme": 32
-    }
-   },
-   "run": "49161922767",
-   "theme": "sportsday",
-   "used_ids": [
-    "sport-24-02",
-    "sport-21-01",
-    "sport-24-01",
-    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_173585",
-    "nara-76144",
-    "sport-ridge-wide",
-    "sport-ridge-profile",
-    "pxb-27539",
-    "eu-51906_data_euscreenXL_https___www_openbeelden_nl_media_73882",
-    "pl-supervisors_picnic",
-    "pxb-202104",
-    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1252728",
-    "pxb-148198",
-    "pxb-170258",
-    "wm-8347691bf8f7"
-   ]
-  },
-  {
    "at": "2026-12-13T23:15:18+00:00",
    "counts": {
     "coverr": {
@@ -7677,6 +7568,85 @@
     "pxb-171435",
     "nara-125849580",
     "scene-9c7814c41346ea1dc929c3541734526e"
+   ]
+  },
+  {
+   "at": "2026-12-22T11:51:31+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 41,
+     "missing_cache": 56,
+     "raw_hits": 3,
+     "searches": 10,
+     "used": 1
+    },
+    "europeana": {
+     "missing_cache": 2,
+     "searches": 3,
+     "used": 1
+    },
+    "nara": {
+     "content_excluded": 1,
+     "missing_cache": 2
+    },
+    "pixabay": {
+     "cap_reached": 4,
+     "content_excluded": 38,
+     "missing_cache": 130,
+     "raw_hits": 707,
+     "scene_failed": 1,
+     "searches": 16,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 1,
+     "raw_hits": 72,
+     "searches": 1
+    },
+    "upload": {
+     "used": 1
+    },
+    "wikimedia": {
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1517,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 114,
+     "eligible": 6,
+     "reserve_locked": 1,
+     "selected": 6,
+     "with_file": 29
+    },
+    "library_rendered": 2,
+    "on_theme": 25,
+    "on_theme_left_out": {
+     "pxb-1257": "scene check"
+    },
+    "reachable": 47,
+    "rendered": 4,
+    "screen_time": {
+     "FHbyqqS1VM": 1.75,
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141": 2.58,
+     "pxb-142035": 2.63,
+     "scene-13ef0f2c66b0687ac6c1f7120705946e": 1.75
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 18
+    }
+   },
+   "run": "51044545137",
+   "theme": "nightlife_dj",
+   "used_ids": [
+    "scene-13ef0f2c66b0687ac6c1f7120705946e",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141",
+    "FHbyqqS1VM",
+    "pxb-142035"
    ]
   }
  ]
