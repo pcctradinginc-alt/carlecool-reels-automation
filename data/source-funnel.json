@@ -2,66 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-14T00:25:39+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 19,
-     "missing_cache": 3,
-     "searches": 35
-    },
-    "europeana": {
-     "content_excluded": 3,
-     "raw_hits": 6,
-     "searches": 2
-    },
-    "peertube": {
-     "raw_hits": 15,
-     "searches": 1
-    },
-    "pixabay": {
-     "content_excluded": 59,
-     "missing_cache": 13,
-     "raw_hits": 2783,
-     "searches": 67
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "missing_cache": 1,
-     "raw_hits": 75,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 1,
-     "missing_cache": 1,
-     "raw_hits": 39,
-     "searches": 10
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 5,
-    "catalogued": 1055,
-    "downloaded": 6,
-    "library": {
-     "catalogued_director": 810,
-     "eligible": 15,
-     "reserve_locked": 0,
-     "selected": 1,
-     "with_file": 162
-    },
-    "on_theme": 20,
-    "on_theme_left_out": {},
-    "reachable": 174,
-    "stock": {
-     "candidates": 12,
-     "on_theme": 5
-    }
-   },
-   "run": "49177830995",
-   "theme": "sportsday",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-14T01:38:40+00:00",
    "counts": {
     "coverr": {
@@ -7622,6 +7562,78 @@
    "run": "51050192783",
    "theme": "ballet_dance",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-22T14:18:05+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 1,
+     "content_excluded": 48,
+     "missing_cache": 28,
+     "raw_hits": 3,
+     "searches": 35
+    },
+    "europeana": {
+     "raw_hits": 7,
+     "searches": 3
+    },
+    "nara": {
+     "content_excluded": 1
+    },
+    "pixabay": {
+     "content_excluded": 63,
+     "missing_cache": 83,
+     "raw_hits": 2588,
+     "searches": 56,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 72,
+     "searches": 1
+    },
+    "upload": {
+     "scene_failed": 1,
+     "used": 1
+    },
+    "wikimedia": {
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1532,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 133,
+     "eligible": 5,
+     "reserve_locked": 2,
+     "selected": 4,
+     "with_file": 58
+    },
+    "library_rendered": 1,
+    "on_theme": 24,
+    "on_theme_left_out": {
+     "scene-a371f2733d4a8986edc7e59450cff980": "scene check"
+    },
+    "reachable": 76,
+    "rendered": 2,
+    "screen_time": {
+     "pxb-185786": 6.71,
+     "scene-c9bc4a6e16fca5b286142b4e4af1c63d": 3.38
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "run": "51050237990",
+   "theme": "ballet_dance",
+   "used_ids": [
+    "pxb-185786",
+    "scene-c9bc4a6e16fca5b286142b4e4af1c63d"
+   ]
   }
  ]
 }
