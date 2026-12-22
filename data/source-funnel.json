@@ -2,108 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-14T06:34:43+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 93,
-     "missing_cache": 5,
-     "raw_hits": 3,
-     "searches": 36,
-     "used": 1
-    },
-    "europeana": {
-     "content_excluded": 5,
-     "missing_cache": 2,
-     "raw_hits": 44,
-     "scene_failed": 1,
-     "searches": 3
-    },
-    "openverse": {
-     "searches": 1
-    },
-    "owned": {
-     "used": 3
-    },
-    "peertube": {
-     "used": 1
-    },
-    "pixabay": {
-     "cap_reached": 2,
-     "content_excluded": 43,
-     "missing_cache": 16,
-     "raw_hits": 2547,
-     "searches": 62,
-     "used": 6
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "missing_cache": 1,
-     "raw_hits": 75,
-     "scene_failed": 1,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 6,
-     "missing_cache": 1,
-     "raw_hits": 23,
-     "searches": 6
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 13,
-    "catalogued": 1084,
-    "downloaded": 15,
-    "library": {
-     "catalogued_director": 832,
-     "eligible": 13,
-     "reserve_locked": 0,
-     "selected": 7,
-     "with_file": 162
-    },
-    "library_rendered": 5,
-    "on_theme": 46,
-    "on_theme_left_out": {
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1194328": "scene check",
-     "pl-Paradeof1941": "scene check"
-    },
-    "reachable": 195,
-    "rendered": 11,
-    "screen_time": {
-     "NfYrLuwUi4": 1.75,
-     "pt-a6fb1b49-f4ce-4706-b36d-704c6dd9502f": 1.71,
-     "pxb-116341": 1.67,
-     "pxb-208442": 1.71,
-     "pxb-213622": 1.67,
-     "pxb-2343": 2.29,
-     "pxb-339840": 1.67,
-     "pxb-46449": 1.71,
-     "sport-21-01": 1.67,
-     "sport-track-effort": 1.67,
-     "sport-track-rain": 2.54
-    },
-    "stock": {
-     "candidates": 33,
-     "on_theme": 33
-    }
-   },
-   "run": "49218492692",
-   "theme": "sportsday",
-   "used_ids": [
-    "sport-track-rain",
-    "pxb-2343",
-    "sport-21-01",
-    "pxb-208442",
-    "pxb-339840",
-    "NfYrLuwUi4",
-    "pxb-213622",
-    "pxb-46449",
-    "pxb-116341",
-    "sport-track-effort",
-    "pt-a6fb1b49-f4ce-4706-b36d-704c6dd9502f"
-   ]
-  },
-  {
    "at": "2026-12-14T07:49:01+00:00",
    "counts": {
     "coverr": {
@@ -7598,6 +7496,78 @@
     "scene-b701a1721e31e99ecb100a4e3f9ae5d3",
     "scene-ce978843fbb5a27e9233898673870aea",
     "scene-c406c965acbbe994f671074e2cdf1e45"
+   ]
+  },
+  {
+   "at": "2026-12-22T18:17:26+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 47,
+     "missing_cache": 15,
+     "raw_hits": 2,
+     "searches": 8,
+     "used": 1
+    },
+    "owned": {
+     "used": 1
+    },
+    "pixabay": {
+     "content_excluded": 60,
+     "missing_cache": 21,
+     "raw_hits": 529,
+     "searches": 13
+    },
+    "upload": {
+     "scene_failed": 1,
+     "used": 4
+    },
+    "wikimedia": {
+     "raw_hits": 5,
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 8,
+    "catalogued": 1538,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 64,
+     "eligible": 13,
+     "reserve_locked": 0,
+     "selected": 10,
+     "with_file": 38
+    },
+    "library_rendered": 4,
+    "on_theme": 54,
+    "on_theme_left_out": {
+     "scene-b2fe877c0afabe950a8b1ac5453f405a": "look-alike cut",
+     "scene-e390d5168707289ff2c98aeacb4fbd8b": "scene check"
+    },
+    "reachable": 79,
+    "rendered": 6,
+    "screen_time": {
+     "kindness-6d6071a9-support": 3.79,
+     "ppURFfx7lL": 1.79,
+     "scene-29f4d0697ac36973484b69d612b21959": 0.92,
+     "scene-7094e6f4e1ffa7eab067694a4d9c8fd3": 3.58,
+     "scene-88f814879ac69ee7e725e2cf2fd38478": 1.92,
+     "scene-a6f4e1e2063179dfbae30ac21efb36b9": 2.75
+    },
+    "stock": {
+     "candidates": 41,
+     "on_theme": 41
+    }
+   },
+   "run": "51131886613",
+   "theme": "kindness",
+   "used_ids": [
+    "scene-29f4d0697ac36973484b69d612b21959",
+    "scene-88f814879ac69ee7e725e2cf2fd38478",
+    "scene-a6f4e1e2063179dfbae30ac21efb36b9",
+    "scene-7094e6f4e1ffa7eab067694a4d9c8fd3",
+    "kindness-6d6071a9-support",
+    "ppURFfx7lL"
    ]
   }
  ]
