@@ -8415,6 +8415,39 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-22T20:57:22+00:00",
+      "kind": "daily",
+      "run_id": 51164128539,
+      "track_id": "2437525044",
+      "video_ids": [
+        "scene-ca9e781061d5b2a903a00cfb5034eb43",
+        "scene-1762a13213cb8baff32d53b2657fe5f1",
+        "scene-70ef5380de09a7c92a20acec124ddafc",
+        "scene-96c9eb315ae60411c0490c4f224b1450"
+      ],
+      "sha256": "011057908f12908807868a724bd1204dcaf983988d3847585827a8364904344e",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "basketball_history",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "the court remembers",
+      "excerpt": "second",
+      "length_bucket": "short",
+      "director": "anthony_mandler",
+      "bildwelt": "anthem",
+      "dominant_colour": "Vintage Blue",
+      "director_version": "3.1.0",
+      "slot": "2026-12-22-5",
+      "music": {
+        "tempo": "mid",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "spacious",
+        "bpm": 99.4
+      }
     }
   ]
 }
