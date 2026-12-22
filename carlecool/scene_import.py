@@ -210,12 +210,15 @@ def owner_reviewed(job, origin):
 
 def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     info = owner_footage.probe(src)
-    if min(info["width"], info["height"]) < 720 or not MIN_SOURCE_FPS <= info["fps"] <= 120:
+    with src.open("rb") as stream:
+        origin = hashlib.file_digest(stream, "sha256").hexdigest()
+    reviewed = owner_reviewed(job, origin)
+    # Owner-reviewed originals can be framed without excluding lower-resolution footage.
+    min_side = 480 if reviewed and job.get("active_rows") else 720
+    if min(info["width"], info["height"]) < min_side or not MIN_SOURCE_FPS <= info["fps"] <= 120:
         raise ValueError("Invalid resolution or frame rate")
     if not 2 <= info["duration"] <= 7200:
         raise ValueError("Duration outside 2s-2h")
-    with src.open("rb") as stream:
-        origin = hashlib.file_digest(stream, "sha256").hexdigest()
     marks = [e["marks"] for e in existing.values()]
     stats = Counter()
     cap = max_per_source()
@@ -229,7 +232,6 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
         del kept[limit:]
 
     from .camera_batch import CameraJob, montage_windows
-    reviewed = owner_reviewed(job, origin)
     logos = [] if reviewed else scene_vision.watermarks(src, info["duration"])
     if logos:
         stats["logo_zones"] = len(logos)
