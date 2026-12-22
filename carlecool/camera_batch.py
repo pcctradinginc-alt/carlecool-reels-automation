@@ -174,7 +174,15 @@ def review_selection(rows, client, bucket):
 ARCHIVE_THEMES = {"hiphop_archive", "basketball_archive"}
 # Owner, 22 Dec: dance clips of other creators, used with permission, are recorded as
 # "licensed" with their evidence instead of as the owner's own recording.
-LICENSED_THEMES = ARCHIVE_THEMES | {"ballet_dance"}
+# The same delivery brought friends, New York, tennis and athletics: each scene is offered
+# only to the directors and themes named here, and their own topic rules still apply.
+THEME_ROUTES = {
+    "friendship": (("anthony_mandler", "friendship"), ("dexter_navy", "rooftop_friends")),
+    "new_york": (("dexter_navy", "new_york"), ("dexter_navy", "street_culture")),
+    "tennis": (("woodkid", "tennis"),),
+    "athletics": (("woodkid", "athletics"),),
+}
+LICENSED_THEMES = ARCHIVE_THEMES | {"ballet_dance"} | set(THEME_ROUTES)
 ARCHIVE_DIRECTORS = {"sport", "woodkid", "diamond_visuals", "dexter_navy", "anthony_mandler", "visual_sampling"}
 
 
@@ -189,6 +197,8 @@ def licensed_archive(item):
 
 
 def archive_routes(theme):
+    if theme in THEME_ROUTES:
+        return sorted(THEME_ROUTES[theme])
     routes = {(name, theme) for name in ARCHIVE_DIRECTORS if name != "diamond_visuals"}
     if theme == "hiphop_archive":
         routes |= {("dexter_navy", "street_culture"), ("diamond_visuals", "grace_grit")}
