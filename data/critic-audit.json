@@ -1,97 +1,97 @@
 {
- "at": "2026-12-21T17:55:32+00:00",
+ "at": "2026-12-22T02:09:44+00:00",
  "min_n": 40,
- "decisions": 189,
- "labelled": 167,
+ "decisions": 191,
+ "labelled": 169,
  "critic_score": {
-  "auc": 0.524,
+  "auc": 0.527,
   "ci90": [
-   0.445,
-   0.602
+   0.447,
+   0.605
   ],
   "n_good": 100,
-  "n_bad": 53,
+  "n_bad": 55,
   "status": "not predictive"
  },
  "plan_total": {
-  "auc": 0.342,
+  "auc": 0.347,
   "ci90": [
-   0.232,
-   0.461
+   0.243,
+   0.459
   ],
   "n_good": 46,
-  "n_bad": 23,
+  "n_bad": 25,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.601,
+   "auc": 0.605,
    "ci90": [
-    0.491,
-    0.724
+    0.499,
+    0.723
    ],
    "n_good": 46,
-   "n_bad": 23,
+   "n_bad": 25,
    "status": "not predictive"
   },
   "quality": {
-   "auc": 0.464,
+   "auc": 0.484,
    "ci90": [
-    0.347,
-    0.578
+    0.37,
+    0.6
    ],
    "n_good": 46,
-   "n_bad": 23,
+   "n_bad": 25,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.396,
+   "auc": 0.391,
    "ci90": [
-    0.279,
-    0.522
+    0.288,
+    0.511
    ],
    "n_good": 46,
-   "n_bad": 23,
+   "n_bad": 25,
    "status": "not predictive"
   },
   "variety": {
-   "auc": 0.41,
+   "auc": 0.397,
    "ci90": [
     0.31,
-    0.521
+    0.498
    ],
    "n_good": 46,
-   "n_bad": 23,
+   "n_bad": 25,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.576,
+   "auc": 0.581,
    "ci90": [
-    0.466,
-    0.686
+    0.473,
+    0.69
    ],
    "n_good": 46,
-   "n_bad": 23,
+   "n_bad": 25,
    "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.459,
+   "auc": 0.449,
    "ci90": [
-    0.359,
-    0.551
+    0.352,
+    0.534
    ],
    "n_good": 46,
-   "n_bad": 23,
+   "n_bad": 25,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.576,
+   "auc": 0.585,
    "ci90": [
-    0.46,
-    0.692
+    0.478,
+    0.696
    ],
    "n_good": 46,
-   "n_bad": 23,
+   "n_bad": 25,
    "status": "not predictive"
   }
  },
@@ -134,23 +134,23 @@
    "status": "insufficient"
   },
   "sport": {
-   "auc": 0.8,
+   "auc": 0.6,
    "ci90": [
-    0.4,
+    0.3,
     1.0
    ],
    "n_good": 5,
-   "n_bad": 3,
+   "n_bad": 4,
    "status": "insufficient"
   },
   "the_blaze": {
-   "auc": 0.708,
+   "auc": 0.741,
    "ci90": [
-    0.375,
+    0.444,
     1.0
    ],
    "n_good": 3,
-   "n_bad": 8,
+   "n_bad": 9,
    "status": "insufficient"
   },
   "visual_sampling": {
