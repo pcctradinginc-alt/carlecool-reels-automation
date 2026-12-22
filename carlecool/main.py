@@ -903,6 +903,7 @@ def _select_stock_and_library(run: "ReelRun") -> None:
     from . import quarantine  # 4 Dec: broken files and unclear rights never reach a Reel
     quarantine.reset()
     from . import library
+    from .scene_store import source_of
     footage_library = library.load()
     if run.take("edit_take"):
         from .scene_store import hydrate_ids
@@ -921,7 +922,8 @@ def _select_stock_and_library(run: "ReelRun") -> None:
             # avoids the last few Reels (~3 days); fresh stock still avoids the last 30.
             exclude=(set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent)) - keep,
             limit=int(stock_limit * library.LIBRARY_SHARE), diagnostics=library_diag)):
-        motif = motif_of(video)
+        # private scenes share one search word per import: count them by original film
+        motif = source_of(footage_library["clips"].get(video.id) or {}) or motif_of(video)
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
             library_diag["post_motif_cap"] = library_diag.get("post_motif_cap", 0) + 1
             continue
