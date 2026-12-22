@@ -2,101 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-13T20:46:49+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 97,
-     "missing_cache": 26,
-     "raw_hits": 27,
-     "searches": 38
-    },
-    "europeana": {
-     "content_excluded": 2,
-     "missing_cache": 2,
-     "raw_hits": 12,
-     "searches": 3,
-     "used": 1
-    },
-    "nara": {
-     "missing_cache": 1
-    },
-    "owned": {
-     "cap_reached": 12,
-     "used": 6
-    },
-    "peertube": {
-     "missing_cache": 1
-    },
-    "pixabay": {
-     "content_excluded": 45,
-     "missing_cache": 40,
-     "raw_hits": 2611,
-     "searches": 63,
-     "used": 3
-    },
-    "wikimedia": {
-     "content_excluded": 5,
-     "missing_cache": 1,
-     "raw_hits": 72,
-     "searches": 9,
-     "used": 1
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 12,
-    "catalogued": 1048,
-    "downloaded": 14,
-    "library": {
-     "catalogued_director": 247,
-     "eligible": 0,
-     "reserve_locked": 7,
-     "selected": 4,
-     "with_file": 64
-    },
-    "library_rendered": 3,
-    "on_theme": 44,
-    "on_theme_left_out": {
-     "sport-23-02": "look-alike cut",
-     "wm-f6878e6dfcb8": "look-alike cut"
-    },
-    "reachable": 101,
-    "rendered": 11,
-    "screen_time": {
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1215711": 2.62,
-     "pxb-20104": 4.21,
-     "pxb-242741": 2.5,
-     "pxb-45261": 1.25,
-     "sport-17-01": 1.29,
-     "sport-17-02": 2.58,
-     "sport-17-03": 1.21,
-     "sport-23-01": 1.29,
-     "sport-park-bar": 1.21,
-     "sport-park-rope": 1.29,
-     "wm-fe6943747146": 1.33
-    },
-    "stock": {
-     "candidates": 37,
-     "on_theme": 37
-    }
-   },
-   "run": "49150842146",
-   "theme": "stadium",
-   "used_ids": [
-    "sport-park-rope",
-    "sport-park-bar",
-    "sport-23-01",
-    "pxb-20104",
-    "sport-17-03",
-    "sport-17-02",
-    "sport-17-01",
-    "pxb-45261",
-    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1215711",
-    "pxb-242741",
-    "wm-fe6943747146"
-   ]
-  },
-  {
    "at": "2026-12-13T21:45:13+00:00",
    "counts": {
     "coverr": {
@@ -7684,6 +7589,42 @@
    },
    "kind": "library",
    "run": "50961791607",
+   "theme": "library",
+   "used_ids": []
+  },
+  {
+   "at": "2026-12-22T04:12:29+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 1,
+     "searches": 8
+    },
+    "europeana": {
+     "refetched": 3
+    },
+    "nara": {
+     "refetched": 1
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "raw_hits": 15,
+     "refetched": 1,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 8,
+     "raw_hits": 300,
+     "refetched": 6,
+     "searches": 8
+    },
+    "wikimedia": {
+     "content_excluded": 2,
+     "raw_hits": 19,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "50968995625",
    "theme": "library",
    "used_ids": []
   }
