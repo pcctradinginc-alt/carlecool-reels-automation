@@ -18,6 +18,7 @@ def _reset():
 def test_theme_is_in_the_daily_choice_with_a_binding_rule(theme):
     info = directors.get("anthony_mandler")["themes"][theme]
     assert info.get("rotation") != "off"
+    assert directors.theme_group("anthony_mandler", theme)["id"] == "memories"
     assert set(info["bildwelten"]) <= set(directors.get("anthony_mandler")["v2"]["bildwelten"])
     rule = theme_gate.topic_rule("anthony_mandler", theme)
     assert theme_gate.topic_reason("Horses in the mountains", "", rule)
