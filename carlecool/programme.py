@@ -74,8 +74,11 @@ def choose_theme(director: str, previews: list[dict], run_key: str, exclude=(), 
         blocked.add(mine[-1]["theme"])
     if reg and reg[-1].get("theme"):
         blocked.add(reg[-1]["theme"])
-    pool = [t for t in names if t not in blocked] or names
-    info = (directors.get(director) or {}).get("themes") or {}
+    profile = directors.get(director) or {}
+    weighted = profile.get("theme_rotation") == "weighted"
+    # With only two themes a strict no-repeat rule forces 50:50 regardless of weights.
+    pool = names if weighted else ([t for t in names if t not in blocked] or names)
+    info = profile.get("themes") or {}
     waiting = [t for t in pool if info[t].get("rotation") == "when_ready"]
     if waiting and stock is not None:
         ready = [t for t in pool if t not in waiting or (stock(t) or 0) >= 12]
@@ -88,6 +91,13 @@ def choose_theme(director: str, previews: list[dict], run_key: str, exclude=(), 
             return max(0.1, float(info.get(t, {}).get("weight", 1)))
         except (TypeError, ValueError):
             return 1.0
+    if weighted:
+        # Largest deficit relative to the configured proportions (count only current themes).
+        active = theme_candidates(director)
+        total = sum(used[t] for t in active) + 1
+        mass = sum(weight(t) for t in active)
+        return min(pool, key=lambda t: (used[t] - total * weight(t) / mass,
+                                        _tie(run_key, director, "theme", t)))
     return min(pool, key=lambda t: (used[t] / weight(t), _tie(run_key, director, "theme", t)))
 
 

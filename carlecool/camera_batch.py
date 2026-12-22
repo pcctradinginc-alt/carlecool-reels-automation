@@ -104,8 +104,8 @@ def verify(item, client, bucket, stats):
 
 
 ROUTES = {(name, "ballet_dance") for name in (
-    "sport", "woodkid", "diamond_visuals", "dexter_navy", "anthony_mandler"
-)} | {("visual_sampling", "archive_remix")}
+    "sport", "woodkid", "dexter_navy", "anthony_mandler"
+)} | {("visual_sampling", "archive_remix"), ("diamond_visuals", "grace_grit")}
 
 
 def montage_windows(duration, windows=None):
@@ -186,12 +186,12 @@ def licensed_archive(item):
 
 
 def archive_routes(theme):
-    routes = {(name, theme) for name in ARCHIVE_DIRECTORS}
+    routes = {(name, theme) for name in ARCHIVE_DIRECTORS if name != "diamond_visuals"}
     if theme == "hiphop_archive":
-        routes |= {("dexter_navy", "street_culture"), ("diamond_visuals", "street_culture")}
+        routes |= {("dexter_navy", "street_culture"), ("diamond_visuals", "grace_grit")}
     elif theme == "basketball_archive":
         routes |= {("sport", "basketball"), ("anthony_mandler", "basketball_history"),
-                   ("diamond_visuals", "streetball")}
+                   ("diamond_visuals", "street_sports")}
     else:
         raise ValueError("Unexpected camera collection")
     return sorted(routes)

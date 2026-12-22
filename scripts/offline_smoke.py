@@ -67,7 +67,7 @@ DUOS = {
     'dexter_navy': ('motorsport', 'Race car on the track (synthetic only)'),
     'woodkid': ('ocean', 'Ocean waves at dusk (synthetic only)'),
     'anthony_mandler': ('road_trip', 'Desert highway road trip (synthetic only)'),
-    'diamond_visuals': ('street_culture', 'Street dancers on a city street (synthetic only)'),
+    'diamond_visuals': ('street_sports', 'Basketball players on a city court (synthetic only)'),
     'sport': ('running', 'Runner on the running track (synthetic only)'),
     'visual_sampling': ('mechanical_orchestra', 'Gears turning in a machine (synthetic only)'),
 }

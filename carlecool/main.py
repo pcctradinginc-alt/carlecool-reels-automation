@@ -365,6 +365,8 @@ def _choose_song(run: "ReelRun") -> None:
         forced_theme = edit["theme"] if edit else os.getenv("CARLECOOL_THEME", "").strip().lower()
         excluded = [t.strip() for t in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",") if t.strip()]
         # a theme with "rotation": "off" (e.g. homecoming_kindness) can still be chosen by hand
+        if director_v2 == "diamond_visuals" and forced_theme and forced_theme not in programme.theme_candidates(director_v2):
+            raise ValueError("Diamond Visuals supports only grace_grit and street_sports")
         if forced_theme and (forced_theme in programme.theme_candidates(director_v2) or
                              forced_theme in ((_dirs_v3.get(director_v2) or {}).get("themes") or {})):
             theme_v2 = forced_theme
@@ -374,6 +376,8 @@ def _choose_song(run: "ReelRun") -> None:
                 from . import material
                 from .history import locked_video_ids
                 open_themes = [t for t in programme.theme_candidates(director_v2) if t not in excluded]
+                if not open_themes:
+                    raise RuntimeError(f"{director_v2}: no theme left to choose")
                 producible, measured = material.feasible_themes(director_v2, open_themes, locked_video_ids(previews))
                 journal_note(material_check={t: v["total"] for t, v in measured.items()})
             theme_v2 = programme.choose_theme(director_v2, previews, edition_key, exclude=excluded,
@@ -617,7 +621,8 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     # Owner, 26 Nov: ONE theme per Reel (search words, roles, archive share, text line).
     theme = (theme_v2 if director_v2 else
              themes.choose(style_name, style_variant, previews, edition, features) if themes_enabled() else None)
-    if (remembered_scene and directors.current() == remembered_scene[0] and not os.getenv("CARLECOOL_THEME")
+    if (remembered_scene and directors.current() == remembered_scene[0] and director_v2 != "diamond_visuals"
+            and not os.getenv("CARLECOOL_THEME")
             and remembered_scene[1] not in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",")):
         theme = remembered_scene[1]
     # Owner, 11 Dec: one world per Reel — a merged theme (Old Money Hamptons, Wild West ...)

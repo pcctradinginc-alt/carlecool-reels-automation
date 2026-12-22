@@ -4,375 +4,14 @@
   "label": "DIAMOND VISUALS – Diamond Visuals × Pietro Biz Biasia × Tyrus",
   "active": true,
   "order": 4,
-  "version": "3.0.0",
-  "summary": "Street-rooted performance, graphic contrast and kinetic editorial: authentic music culture meets fashion and athletic movement. Original CARL E COOL montage.",
+  "version": "3.1.0",
+  "summary": "GRACE & GRIT (60%) and STREET SPORTS (40%). Ballet and old-school hip-hop contrast or streetball, basketball, skateboarding and BMX with streetwear editorial energy.",
   "world": "diamond_visuals",
   "variant": null,
   "references": null,
   "pace": "fast",
   "always_roles": [],
   "themes": {
-    "street_culture": {
-      "label": "Streetwear, Street Culture & Graphic Editorial",
-      "topics": [
-        "street_culture",
-        "graffiti",
-        "fashion"
-      ],
-      "require": "title_or_query",
-      "exclusive": [
-        "sport",
-        "animal"
-      ],
-      "people": "all",
-      "words": [
-        "graffiti",
-        "street art",
-        "spray paint",
-        "streetwear",
-        "sneakers",
-        "street fashion",
-        "city street",
-        "alley",
-        "mural",
-        "street youth"
-      ],
-      "roles": [],
-      "archive": 1,
-      "archive_words": [
-        "street",
-        "graffiti"
-      ],
-      "lines": [
-        "move your own way",
-        "made of rhythm"
-      ],
-      "music": {
-        "tempo": "mid",
-        "drive": "groove"
-      },
-      "bildwelten": [
-        "street_editorial"
-      ]
-    },
-    "streetball": {
-      "label": "Streetball",
-      "topics": [
-        "basketball"
-      ],
-      "require": "title",
-      "exclusive": [
-        "sport",
-        "animal"
-      ],
-      "people": "all",
-      "words": [
-        "streetball",
-        "street basketball",
-        "basketball court",
-        "basketball dunk",
-        "basketball night",
-        "playing basketball",
-        "basketball hoop",
-        "basketball game"
-      ],
-      "roles": [],
-      "archive": 1,
-      "archive_words": [
-        "basketball"
-      ],
-      "lines": [
-        "pov: the court never sleeps",
-        "one more game"
-      ],
-      "music": {
-        "tempo": "mid",
-        "drive": "groove"
-      },
-      "bildwelten": [
-        "street_editorial"
-      ]
-    },
-    "skate_bmx": {
-      "label": "Skateboarding & BMX",
-      "topics": [
-        "skateboarding",
-        "bmx"
-      ],
-      "require": "title",
-      "exclusive": [
-        "sport",
-        "animal"
-      ],
-      "people": "all",
-      "words": [
-        "skateboarding",
-        "skateboarder",
-        "skatepark",
-        "kickflip",
-        "skate trick",
-        "bmx",
-        "bmx trick",
-        "street skateboarding",
-        "skateboard night",
-        "skater city"
-      ],
-      "roles": [],
-      "archive": 1,
-      "archive_words": [
-        "skateboard",
-        "skateboarding"
-      ],
-      "lines": [
-        "pov: the city is your skatepark",
-        "no plans, just wheels"
-      ],
-      "music": {
-        "tempo": "fast",
-        "drive": "groove"
-      },
-      "bildwelten": [
-        "street_editorial"
-      ]
-    },
-    "studio": {
-      "label": "Recording Studio & Underground Music",
-      "topics": [
-        "studio",
-        "dj"
-      ],
-      "require": "title_or_query",
-      "exclusive": [
-        "sport",
-        "animal"
-      ],
-      "people": "all",
-      "words": [
-        "recording studio",
-        "music producer",
-        "microphone",
-        "mixing console",
-        "synthesizer",
-        "drum machine",
-        "headphones",
-        "vinyl records",
-        "producer beat making",
-        "studio night"
-      ],
-      "roles": [],
-      "archive": 1,
-      "lines": [
-        "pov: one more take at 4 am",
-        "where it starts"
-      ],
-      "music": {
-        "tempo": "mid",
-        "drive": "groove",
-        "sound": "dark"
-      },
-      "bildwelten": [
-        "street_editorial"
-      ]
-    },
-    "nightlife_dj": {
-      "label": "Urban Nightlife, DJ Culture & Dancing",
-      "topics": [
-        "nightlife",
-        "dj",
-        "dance"
-      ],
-      "require": "title_or_query",
-      "exclusive": [
-        "sport",
-        "animal"
-      ],
-      "people": "all",
-      "words": [
-        "dj",
-        "turntables",
-        "nightclub",
-        "club lights",
-        "dance floor",
-        "dancing night",
-        "party crowd",
-        "neon lights",
-        "underground club",
-        "breakdance"
-      ],
-      "roles": [],
-      "archive": 1,
-      "lines": [
-        "pov: 3 am and nobody wants to leave",
-        "the night is the plan"
-      ],
-      "music": {
-        "tempo": "fast",
-        "sound": "bright",
-        "drive": "groove"
-      },
-      "bildwelten": [
-        "street_editorial"
-      ]
-    },
-    "ballet_dance": {
-      "label": "Dance – Street & Club Movement",
-      "topics": [
-        "ballet",
-        "dance"
-      ],
-      "require": "title",
-      "exclusive": [
-        "sport",
-        "animal"
-      ],
-      "people": "all",
-      "words": [
-        "parade dancers",
-        "majorettes",
-        "dance parade",
-        "step dance",
-        "tap dancing",
-        "stepping",
-        "irish dance",
-        "drill team",
-        "street dance",
-        "hip hop dance",
-        "breakdance",
-        "breakdancer",
-        "dance crew",
-        "club dancing",
-        "party dancing",
-        "night club dance",
-        "dancing in the street",
-        "dance battle",
-        "krump",
-        "voguing",
-        "house dance",
-        "dance floor",
-        "neon dancer",
-        "dancer",
-        "contemporary dance",
-        "dancer silhouette",
-        "dance studio",
-        "ballet dancer",
-        "people dancing",
-        "ballet",
-        "ballerina",
-        "ballet class",
-        "ballet rehearsal",
-        "pointe shoes",
-        "pirouette",
-        "tutu",
-        "ballet studio",
-        "ballet barre",
-        "modern dance",
-        "dancers",
-        "dance rehearsal",
-        "dance class",
-        "choreography",
-        "dance",
-        "dancing",
-        "group dancing",
-        "dancer slow motion",
-        "dance spin",
-        "tango",
-        "flamenco",
-        "salsa",
-        "waltz",
-        "ballroom dance",
-        "tap dance",
-        "jazz dance",
-        "swing dance"
-      ],
-      "roles": [],
-      "archive": 0,
-      "lines": [
-        "move like no one is watching"
-      ],
-      "music": {
-        "tempo": "fast",
-        "drive": "groove"
-      },
-      "rotation": "off",
-      "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance).",
-      "bildwelten": [
-        "street_editorial"
-      ]
-    },
-    "hiphop_archive": {
-      "label": "Hip-Hop & Urban Music Archive",
-      "topics": [
-        "hiphop"
-      ],
-      "require": "title",
-      "exclusive": [
-        "sport",
-        "animal"
-      ],
-      "people": "all",
-      "rotation": "off",
-      "words": [
-        "hip hop performance",
-        "rap music video",
-        "hip hop street culture",
-        "urban music performance",
-        "hip hop concert",
-        "hip hop dancers",
-        "rap performance",
-        "urban music culture"
-      ],
-      "roles": [],
-      "archive": 0,
-      "archive_words": [],
-      "lines": [
-        "from the streets",
-        "feel the rhythm"
-      ],
-      "music": {
-        "tempo": "mid",
-        "drive": "groove"
-      },
-      "bildwelten": [
-        "street_editorial"
-      ]
-    },
-    "basketball_archive": {
-      "label": "Basketball Archive",
-      "topics": [
-        "basketball"
-      ],
-      "require": "title",
-      "exclusive": [
-        "sport",
-        "animal"
-      ],
-      "people": "all",
-      "rotation": "off",
-      "words": [
-        "basketball game",
-        "basketball highlights",
-        "basketball players",
-        "basketball dunk",
-        "basketball court",
-        "basketball team",
-        "basketball shot",
-        "basketball dribble"
-      ],
-      "roles": [],
-      "archive": 0,
-      "archive_words": [],
-      "lines": [
-        "one more game",
-        "beat the clock"
-      ],
-      "music": {
-        "tempo": "fast",
-        "drive": "groove"
-      },
-      "bildwelten": [
-        "street_editorial"
-      ]
-    },
     "grace_grit": {
       "label": "GRACE & GRIT – Ballet × Old-School Hip-Hop",
       "topics": [
@@ -386,7 +25,7 @@
         "animal"
       ],
       "people": "all",
-      "rotation": "off",
+      "rotation": "on",
       "words": [
         "ballet dancer",
         "ballet rehearsal",
@@ -425,18 +64,71 @@
         "ballet": 0.7,
         "hiphop": 0.3
       },
-      "private_only": true
+      "private_only": true,
+      "weight": 3
+    },
+    "street_sports": {
+      "label": "STREET SPORTS – Basketball, Streetball, Skateboarding & BMX",
+      "topics": [
+        "basketball",
+        "skateboarding",
+        "bmx"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "street basketball",
+        "skateboarding",
+        "bmx",
+        "streetball",
+        "basketball court",
+        "basketball dunk",
+        "basketball night",
+        "playing basketball",
+        "basketball hoop",
+        "basketball game",
+        "skateboarder",
+        "skatepark",
+        "kickflip",
+        "skate trick",
+        "bmx trick",
+        "street skateboarding",
+        "skateboard night",
+        "skater city"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "basketball",
+        "skateboard",
+        "skateboarding"
+      ],
+      "lines": [
+        "the street is the arena",
+        "movement is language"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      },
+      "bildwelten": [
+        "street_editorial"
+      ],
+      "rotation": "on",
+      "weight": 2
     }
   },
   "search": [
-    "street dance",
-    "streetwear",
-    "hip hop performance",
-    "skateboard",
+    "street basketball",
+    "skateboarding",
+    "bmx",
     "basketball court",
-    "recording studio",
-    "city street",
-    "ballet rehearsal"
+    "ballet rehearsal",
+    "hip hop performance"
   ],
   "roles": {},
   "wanted": [
@@ -662,7 +354,7 @@
   },
   "v3": {
     "id": "diamond_visuals",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "STREET EDITORIAL",
     "creative_director": "Diamond Visuals",
     "creative_partner": "Pietro Biz Biasia × Tyrus",
@@ -798,5 +490,6 @@
       8,
       16
     ]
-  }
+  },
+  "theme_rotation": "weighted"
 }
