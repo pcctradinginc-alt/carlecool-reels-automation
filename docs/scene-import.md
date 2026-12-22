@@ -122,7 +122,7 @@ and/or theme for automatic OpenCLIP matching across available profiles.
 Only a single video per ticket. No playlists, login cookies or access bypass.
 If YouTube blocks the runner, supply a permitted direct MP4 or WebM instead.
 The runner accepts up to 4 GB and two hours, at least 720 px on the short side,
-23.5–120 fps. Timeout is 150 minutes. Use shorter inputs for long compilations.
+16–120 fps (early films run at 16–20 fps). Timeout is 150 minutes. Use shorter inputs for long compilations.
 
 ## Result and limitations
 
