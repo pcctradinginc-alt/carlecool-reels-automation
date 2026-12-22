@@ -544,3 +544,42 @@ def test_licensed_archive_is_reviewed_only_for_exact_private_bytes():
     assert not licensed_archive(job)
     assert len({d for d, t in archive_routes("basketball_archive")}) == 6
     assert ("sport", "basketball") in archive_routes("basketball_archive")
+
+
+def test_licensed_dance_needs_the_same_evidence_and_exact_bytes(monkeypatch):
+    from carlecool import camera_batch as batch
+    from carlecool.scene_import import owner_reviewed
+    good = {"theme": "ballet_dance", "director": "woodkid", "rights": "licensed",
+            "licence": "Permission of the creator", "licence_url": "https://example.org/permission",
+            "owner_reviewed": True, "download_authorized": True, "consent": True, "sha256": "a" * 64}
+    assert batch.licensed_archive(batch.CameraJob(good)) and owner_reviewed(batch.CameraJob(good), "a" * 64)
+    assert not batch.licensed_archive(good)                                   # never from public input
+    assert not owner_reviewed(batch.CameraJob(good), "b" * 64)
+    monkeypatch.setattr(batch, "restore", lambda *_: pytest.fail("must stop before the file"))
+    for change in ({"licence_url": ""}, {"licence": ""}, {"consent": False}, {"download_authorized": False},
+                   {"owner_reviewed": False}, {"theme": "motorsport"}):
+        with pytest.raises(ValueError):
+            batch.import_camera(batch.CameraJob(dict(good, **change)), None, "test")
+
+
+def test_licensed_theme_scenes_reach_only_their_named_directors(monkeypatch):
+    from carlecool import camera_batch as batch, directors, grace_grit
+    for theme, routes in batch.THEME_ROUTES.items():
+        assert batch.archive_routes(theme) == sorted(routes)
+        for director, target in routes:
+            assert directors.get(director)["themes"][target].get("rotation") != "off"
+    cid = "scene-" + "c" * 32
+    entry = dict(private_scene=True, consent=True, source="upload", director="anthony_mandler",
+                 theme="friendship", title="Friends on a rooftop", source_hash="s", sha256="x",
+                 dna={"quality": 0.8}, shared_archive_routes=[list(r) for r in batch.archive_routes("friendship")])
+    assert grace_grit.group(entry) is None
+    monkeypatch.setattr(store, "runtime", lambda: (None, "test", {cid: entry}))
+    monkeypatch.setattr(store, "fetch", lambda *_: None)
+
+    def offered(director, theme):
+        data = {}
+        store.hydrate(data, director, theme, set(), set(), set(), 4)
+        return cid in data.get("clips", {})
+    assert offered("anthony_mandler", "friendship") and offered("dexter_navy", "rooftop_friends")
+    assert not offered("woodkid", "ballet_dance") and not offered("dexter_navy", "new_york")
+    assert not offered("diamond_visuals", "grace_grit") and not offered("diamond_visuals", "street_sports")
