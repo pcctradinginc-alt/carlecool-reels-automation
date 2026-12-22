@@ -787,6 +787,34 @@
    "production": "manual_test",
    "track_id": "2437525053",
    "excerpt": "hook"
+  },
+  {
+   "issue": 494,
+   "verdict": "rejected",
+   "at": "2026-12-22T21:30:00+00:00",
+   "reason": "off_theme",
+   "reasons": [
+    "off_theme"
+   ],
+   "theme": "ballet_dance",
+   "director": "woodkid",
+   "director_version": "3.1.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525035",
+   "excerpt": "hook",
+   "scenes": [
+    0,
+    2,
+    9,
+    10
+   ],
+   "scene_clips": [
+    "Rjr31SwfQ8",
+    "pxb-142032",
+    "pxb-33005",
+    "pxb-275593"
+   ]
   }
  ],
  "trend_choices": [
