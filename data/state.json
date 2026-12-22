@@ -18015,21 +18015,292 @@
       "platform_post_urls": {
         "instagram": "https://www.instagram.com/reel/DhQTqW4hvsH/"
       }
+    },
+    {
+      "track_id": "2437525038",
+      "at": "2026-12-22T21:33:19.180372+00:00",
+      "video_ids": [
+        "scene-77df607c065625983e947062961e88d5",
+        "scene-fe8f9d9e042f91794efb0985a63631e3",
+        "scene-58212f2bbe8b4513dfe583b12c2f5445",
+        "scene-46978b0d2deea76ca6de2a9952805e95",
+        "scene-692cd9be7ed7d3c9c5e9e419f3a215cc",
+        "scene-d1f73503cbe148c70e748d98964fc052",
+        "scene-2b5120147a3efa3ba507bdb313c63c0f",
+        "scene-7eceefc54fdc9238021c93b99f83a9a9",
+        "scene-ed2e05c2f96e03dcc3ba9ef61e532ee1",
+        "scene-b79e3a9ecd3c0e6943df43616c14b9f7",
+        "scene-595871b189ac38c817092bdef9135370",
+        "scene-2c334c5fd813b444430e2211d8c04760",
+        "scene-eaa7c2637369449164e7e54c7a64d6ee",
+        "scene-ef68eb944d28560945897a717b3d6e0d"
+      ],
+      "sha256": "a53581f599651ba42778ff32062f3b74abcf20edf14b65f1106245ba6ca41e15",
+      "approval_issue": 499,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b2aeca23c7a0020a7dd61be",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 0,
+        "bpm": 152.0,
+        "branding": {
+          "reason": "owner decision 16 Dec (test off)",
+          "signature": true,
+          "variant": "early_signature"
+        },
+        "coherence": 0.3771,
+        "critic": {
+          "aesthetic": [
+            "incoherent: scenes do not belong together"
+          ],
+          "re_edited": 0,
+          "score": 0.725,
+          "technical": []
+        },
+        "direction": {
+          "bildwelt": "mono_graphic",
+          "clip_score_mean": 0.7222,
+          "clip_scores_measured": 5,
+          "colour_hex": "#F2F2F0",
+          "compliance": {
+            "archive_ok": true,
+            "archive_share": 0.0,
+            "avg_ok": true,
+            "avg_shot_s": 1.5,
+            "bw_ok": true,
+            "bw_share": 1.0,
+            "bw_target": [
+              1.0,
+              1.0
+            ],
+            "emotion_coverage": 1.0,
+            "emotion_ok": null,
+            "emotion_share": 1.0,
+            "emotion_share_bounds": [
+              1.0,
+              1.0
+            ],
+            "identity_failed": [],
+            "identity_unverified": [],
+            "max_ok": true,
+            "max_shot_s": 2.375,
+            "min_ok": true,
+            "min_shot_s": 0.833,
+            "motion_matches": 2,
+            "people_coverage": 1.0,
+            "people_ok": true,
+            "people_share": 1.0,
+            "people_share_bounds": [
+              1.0,
+              1.0
+            ],
+            "quota_deviations": [],
+            "rule_deviations": [],
+            "shots": 6,
+            "slowmo_ok": true,
+            "slowmo_share": 0.176,
+            "special_count": 1,
+            "special_min_ok": true,
+            "special_ok": true,
+            "special_transitions": {
+              "flash": 1
+            }
+          },
+          "cut_rules": {
+            "archive": [
+              0,
+              0.3
+            ],
+            "avg": [
+              0.8,
+              1.5
+            ],
+            "bw": [
+              0,
+              0.2
+            ],
+            "emotion_min": null,
+            "max": 3.5,
+            "min": 0.35,
+            "people_min": 0.8,
+            "slowmo": [
+              0.1,
+              0.2
+            ],
+            "snap_s": 0.09,
+            "sync": "kick"
+          },
+          "director": "diamond_visuals",
+          "dominant_colour": "White",
+          "dramaturgy": {
+            "ending": "loop_motion",
+            "opening": "motion",
+            "payoff": "energy"
+          },
+          "hashtags_removed": [],
+          "identity": "Iconic Image × Collage Cut × Feverish Light",
+          "theme_rule": {
+            "exclusive": [
+              "sport",
+              "animal"
+            ],
+            "require": "title",
+            "topics": [
+              "ballet",
+              "dance",
+              "hiphop"
+            ]
+          },
+          "version": "3.3.0"
+        },
+        "director": "diamond_visuals",
+        "director_version": "3.3.0",
+        "excerpt": "second",
+        "excerpt_start": 96.78,
+        "experiment": "hook_strategy",
+        "experiment_overrides": [],
+        "first_shot_s": 1.58,
+        "format": "perfect_sync",
+        "format_applied": true,
+        "goodvibes_turn": false,
+        "hashtag_arm": "content",
+        "hashtag_content": [
+          "#dance",
+          "#ballet",
+          "#vintagefilm"
+        ],
+        "hashtags": [
+          "#carlecool",
+          "#dance",
+          "#ballet",
+          "#vintagefilm",
+          "#beatmaker"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_strategy": "emotion",
+        "learning": {
+          "applied": [],
+          "mode": "report_only"
+        },
+        "length_achieved": "very_short",
+        "length_bucket": "very_short",
+        "length_requested": "very_short",
+        "length_s": 9.0,
+        "length_window": [
+          8.0,
+          9.0
+        ],
+        "library_clips": 5,
+        "library_clips_selected": 14,
+        "loop_sealed": true,
+        "music": {
+          "bpm": 152.0,
+          "drive": "sparse",
+          "excerpt": "second",
+          "sound": "warm",
+          "space": "tight",
+          "tempo": "fast"
+        },
+        "opening_clip": "scene-2c334c5fd813b444430e2211d8c04760",
+        "opening_motif": "ballet dance",
+        "opening_source": "upload",
+        "opening_strategy": "emotional_close_up",
+        "payoff": {
+          "clip": 1,
+          "score": 0.8408,
+          "slot": 3
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "before_opening": 0.7606,
+          "coherence": 0.5055,
+          "critic_total": 0.5383,
+          "critic_weight": 0.3,
+          "director_total": 0.8559,
+          "distinct": 0.8333,
+          "fresh": 1.0,
+          "moment": 0.6864,
+          "narrative_total": 0.6995,
+          "opening": 0.8151,
+          "quality": 0.4851,
+          "seconds": 9.0,
+          "total": 0.7715,
+          "variant": 0.0,
+          "variety": 0.0
+        },
+        "production": "manual_test",
+        "production_funnel": {
+          "accepted": 6,
+          "catalogued": 1556,
+          "downloaded": 14,
+          "library": {
+            "catalogued_director": 0,
+            "eligible": 0,
+            "reserve_locked": 0,
+            "selected": 14,
+            "with_file": 0
+          },
+          "library_rendered": 5,
+          "on_theme": 0,
+          "on_theme_left_out": {
+            "scene-ef68eb944d28560945897a717b3d6e0d": "scene check"
+          },
+          "reachable": 0,
+          "rendered": 5,
+          "screen_time": {
+            "scene-2c334c5fd813b444430e2211d8c04760": 2.96,
+            "scene-595871b189ac38c817092bdef9135370": 1.25,
+            "scene-692cd9be7ed7d3c9c5e9e419f3a215cc": 0.83,
+            "scene-ed2e05c2f96e03dcc3ba9ef61e532ee1": 1.58,
+            "scene-fe8f9d9e042f91794efb0985a63631e3": 2.38
+          },
+          "stock": {
+            "candidates": 0,
+            "on_theme": 0
+          }
+        },
+        "question": false,
+        "reach_fx": false,
+        "roles": [],
+        "scenes": 6,
+        "song_part": {
+          "first_second": 1.0,
+          "loop": 0.962,
+          "recognisable": 1.0,
+          "rhythm": 0.913,
+          "surprise": 0.386
+        },
+        "storyboard": 0,
+        "style": "diamond_visuals",
+        "style_basis": "manual test",
+        "text_hook": false,
+        "theme": "grace_grit",
+        "theme_group": "grace_grit",
+        "theme_group_label": "GRACE & GRIT",
+        "theme_roof": "grace_grit",
+        "trend_bucket": "signature",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "twist": {
+          "active": false,
+          "rate": 0.25,
+          "reason": "not drawn (25 % plan)"
+        },
+        "v3_verdict": "limited",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/DhRBy7XJ9w3/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2437525038",
-    "sha256": "a53581f599651ba42778ff32062f3b74abcf20edf14b65f1106245ba6ca41e15",
-    "at": "2026-12-22T21:33:19.180372+00:00",
-    "issue_number": 499,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b2aeca23c7a0020a7dd61be",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
