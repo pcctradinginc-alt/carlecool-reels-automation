@@ -934,7 +934,8 @@ def _select_stock_and_library(run: "ReelRun") -> None:
             # Reels, so "not in the last 30 Reels" excluded nearly all of it. The library only
             # avoids the last few Reels (~3 days); fresh stock still avoids the last 30.
             exclude=(set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent)) - keep,
-            limit=int(stock_limit * library.LIBRARY_SHARE), diagnostics=library_diag))
+            limit=int(stock_limit * library.LIBRARY_SHARE),
+            private_limit=int(stock_limit * library.PRIVATE_SHARE), diagnostics=library_diag))
     for video in pool:
         # private scenes share one search word per import: count them by original film
         motif = source_of(footage_library["clips"].get(video.id) or {}) or motif_of(video)
@@ -960,6 +961,8 @@ def _select_stock_and_library(run: "ReelRun") -> None:
     print(f"Footage library: {len(library_ids)} proven clips used; {len(mine)} catalogued for "
           f"{directors.current()}, {with_file} with a file in the cache "
           f"({len(footage_library.get('clips', {}))} catalogued in all)")
+    private_used = sum(1 for cid in library_ids if (footage_library["clips"].get(cid) or {}).get("private_scene"))
+    print(f"Private scenes first: {private_used} of {stock_limit} slots; stock fills up to {max(0, stock_limit - len(library_ids))}")
     print("Library final filters:", dict(library_diag, used=len(library_ids), classic=classic_pipeline()))
     candidates = [v for v in candidates if v.id not in library_ids]
     # audit, 13 Dec: production funnel — what this Reel could reach and what fits the theme
@@ -1123,7 +1126,7 @@ def _add_archive_footage(run: "ReelRun") -> None:
     # Owner goal 28 Nov: thin stock (e.g. Coverr throttled) → freely licensed Commons videos
     # found with the theme's own words (PD / CC0 / CC BY only), at most 3.
     # owner, 11 Dec ("Commons-Fotos und -Videos ausreichend verwenden"): Commons is searched in
-    # every Reel — one clip normally, up to three when stock is thin.
+    # every Reel — two clips normally, up to three when stock is thin.
     if theme and not classic_pipeline():
         from .wikimedia import fetch_theme
         thin = len(paths) + len(archival) < max(8, int(0.75 * planned_shots))
@@ -1136,7 +1139,7 @@ def _add_archive_footage(run: "ReelRun") -> None:
             print("Commons theme search limited to the focus sport:", focus_words[:4])
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
-                                run_key=edition, max_clips=3 if thin else (2 if sporty else 1))
+                                run_key=edition, max_clips=3 if thin else 2)  # owner, 22 Dec: more Commons
     people_queries = []
     # owner, 11 Dec: 90s sports legends — only freely licensed Commons videos (licence check
     # unchanged); the strict archive scene check still applies.
@@ -1347,7 +1350,8 @@ def _prepare_shots(run: "ReelRun") -> None:
                 print("OpenCLIP semantic cover/frame matching applied")
     # Strongest clip first: any regular stock clip may open (not archive films, AI or the
     # signature accents added below).
-    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay", "owned")}
+    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay", "owned")
+                    or str(v.id).startswith("scene-")}  # owner, 22 Dec: private scenes open too
     if theme == "grace_grit":
         opening_pool = set(range(len(selected)))  # private human movement is the hook
     if scene.get("prelinger_titles"):
