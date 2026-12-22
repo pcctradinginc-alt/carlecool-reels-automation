@@ -173,7 +173,8 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None,
         and e.get("consent") is True
         and ((e["director"] == director and e["theme"] == theme)
              or (e.get("shared_ballet") is True and e["theme"] == "ballet_dance"
-                 and (director, theme) in ROUTES))
+                 and (director, theme) in ROUTES)
+             or [director, theme] in e.get("shared_archive_routes", ()))
         and e["source"] == "upload"
     ]
     if plan:

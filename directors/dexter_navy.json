@@ -590,6 +590,66 @@
       },
       "rotation": "off",
       "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance)."
+    },
+    "hiphop_archive": {
+      "label": "Hip-Hop & Urban Music Archive",
+      "topics": [
+        "hiphop"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "hip hop performance",
+        "rap music video",
+        "hip hop street culture",
+        "urban music performance"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "from the streets",
+        "feel the rhythm"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "basketball_archive": {
+      "label": "Basketball Archive",
+      "topics": [
+        "basketball"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "basketball game",
+        "basketball highlights",
+        "basketball players",
+        "basketball dunk"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "one more game",
+        "beat the clock"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove"
+      }
     }
   },
   "search": [
@@ -622,21 +682,21 @@
   ],
   "look": {
     "archive_films": 3,
-    "dissolve": 0.0,
-    "dissolve_below": 0.0,
+    "dissolve": 0,
+    "dissolve_below": 0,
     "light_leaks": false,
     "gate_weave": false,
     "home_movie_flicker": false,
-    "film_gate_share": 0.0,
+    "film_gate_share": 0,
     "grain_boost": 2,
     "chroma_shift": 2,
     "slowmo": 1.5,
-    "slowmo_below": 0.0,
+    "slowmo_below": 0,
     "step_print": false,
     "punch_in_above": 0.9,
-    "exposure_jitter": 0.0,
+    "exposure_jitter": 0,
     "bw_contrast": 1.12,
-    "bw_share": 0.0
+    "bw_share": 0
   },
   "grade": [
     "eq=contrast=1.07:saturation=1.06",

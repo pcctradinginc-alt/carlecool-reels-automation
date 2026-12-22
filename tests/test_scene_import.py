@@ -528,3 +528,19 @@ def test_logo_film_keeps_scenes(tmp_path):
     assert logos and logos[0][0] > 0.7
     out = tmp_path / "out.mp4"
     assert vision.portrait(src, 0.5, 4, out, avoid=logos) is None and out.exists()
+
+
+def test_licensed_archive_is_reviewed_only_for_exact_private_bytes():
+    from carlecool.camera_batch import CameraJob, archive_routes, licensed_archive
+    from carlecool.scene_import import owner_reviewed
+    job = CameraJob({"theme": "hiphop_archive", "director": "dexter_navy",
+                     "rights": "licensed", "owner_reviewed": True,
+                     "download_authorized": True, "consent": True, "sha256": "a" * 64})
+    assert licensed_archive(job)
+    assert owner_reviewed(job, "a" * 64)
+    assert not owner_reviewed(job, "b" * 64)
+    assert not owner_reviewed(dict(job), "a" * 64)
+    job["consent"] = False
+    assert not licensed_archive(job)
+    assert len({d for d, t in archive_routes("basketball_archive")}) == 6
+    assert ("sport", "basketball") in archive_routes("basketball_archive")

@@ -202,10 +202,11 @@ def max_per_source():
 
 
 def owner_reviewed(job, origin):
-    from .camera_batch import CameraJob
+    from .camera_batch import CameraJob, licensed_archive
     return (isinstance(job, CameraJob) and job.get("owner_reviewed") is True
             and job.get("sha256") == origin and job.get("consent") is True
-            and job.get("rights") == "own-recording" and job.get("theme") == "ballet_dance")
+            and ((job.get("rights") == "own-recording" and job.get("theme") == "ballet_dance")
+                 or licensed_archive(job)))
 
 
 def analyze(src, job, work, existing, clip, predict, publish, describe=None):
@@ -285,7 +286,7 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
         route = predict(dna)
         if not route and reviewed:
             # The owner supplied the category. Zero denotes no automatic match.
-            route = ("sport", "ballet_dance", 0.0)
+            route = (job.get("director") or "sport", job["theme"], 0.0)
         if not route:
             stats["off_topic_or_graphics"] += 1
             piece.unlink(missing_ok=True)
@@ -404,7 +405,11 @@ def run(job, client, bucket, *, local_file=None):
 
         def publish(cid, entry, piece):
             if isinstance(job, CameraJob) and job.get("sha256") == entry["source_hash"]:
-                entry["shared_ballet"] = True
+                if job["theme"] == "ballet_dance":
+                    entry["shared_ballet"] = True
+                else:
+                    from .camera_batch import archive_routes
+                    entry["shared_archive_routes"] = [list(r) for r in archive_routes(job["theme"])]
                 entry["title"] = job["title"][:120]
                 entry["camera_id"] = job["id"]
                 entry["provenance"]["source_url"] = "urn:sha256:" + job["sha256"]
@@ -526,7 +531,7 @@ def main():
             msg = "Import failed: " + type(exc).__name__
             if re.fullmatch(r"GitHub storage: HTTP [0-9]{3} on (GET|POST|DELETE)", str(exc)):
                 msg += " " + str(exc)
-            if isinstance(job, dict) and (job.get("windows") or job.get("collection_check") or job.get("selection_review")):
+            if isinstance(job, dict) and (job.get("windows") or job.get("collection_check") or job.get("selection_review") or job.get("archive_review")):
                 import traceback
                 msg += " " + " ".join(
                     f"{f.name}:{f.lineno}" for f in traceback.extract_tb(exc.__traceback__)

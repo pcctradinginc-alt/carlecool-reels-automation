@@ -30,6 +30,8 @@ def jobs(client, sha):
     items = manifest.get("items", [])
     if "selection_review" in manifest:
         items.append({"selection_review": manifest["selection_review"]})
+    if "archive_review" in manifest:
+        items.append({"archive_review": manifest["archive_review"]})
     if not 1 <= len(items) <= 50:
         raise ValueError("Invalid batch")
     return [CameraJob(item) for item in items]
@@ -53,8 +55,11 @@ def import_camera(item, client, bucket):
 
     if isinstance(item, CameraJob) and "selection_review" in item:
         return review_selection(item["selection_review"], client, bucket)
+    if isinstance(item, CameraJob) and "archive_review" in item:
+        return review_archive(item["archive_review"], client, bucket)
     validate_rights(item)
-    if item["theme"] != "ballet_dance" or item["rights"] != "own-recording":
+    if not ((item["theme"] == "ballet_dance" and item["rights"] == "own-recording")
+            or licensed_archive(item)):
         raise ValueError("Unexpected camera collection")
     if item.get("verify_only") is True:
         return verify(item, client, bucket, {})
@@ -163,3 +168,70 @@ def review_selection(rows, client, bucket):
         theme_gate.TOPIC = original
     return {"accepted": 0 if failures else len(ids), "cuts": sum(map(len, ids.values())),
             "verified_directors": len(ROUTES) - len(failures), "unavailable": failures}
+
+
+# Licensed, owner-reviewed compilations are separate from the ballet collection.
+ARCHIVE_THEMES = {"hiphop_archive", "basketball_archive"}
+ARCHIVE_DIRECTORS = {"sport", "woodkid", "the_blaze", "dexter_navy", "anthony_mandler", "visual_sampling"}
+
+
+def licensed_archive(item):
+    return (isinstance(item, CameraJob)
+            and item.get("theme") in ARCHIVE_THEMES
+            and item.get("director") in ARCHIVE_DIRECTORS
+            and item.get("rights") == "licensed"
+            and item.get("owner_reviewed") is True
+            and item.get("download_authorized") is True
+            and item.get("consent") is True)
+
+
+def archive_routes(theme):
+    routes = {(name, theme) for name in ARCHIVE_DIRECTORS}
+    if theme == "hiphop_archive":
+        routes.add(("dexter_navy", "street_culture"))
+    elif theme == "basketball_archive":
+        routes |= {("sport", "basketball"), ("anthony_mandler", "basketball_history"),
+                   ("the_blaze", "team_sports")}
+    else:
+        raise ValueError("Unexpected camera collection")
+    return sorted(routes)
+
+
+def review_archive(rows, client, bucket):
+    """Check actual library candidate selection for every licensed source and route."""
+    from . import library, theme_gate
+    if not rows or len({r["sha256"] for r in rows}) != len(rows):
+        raise ValueError("Invalid source list")
+    scene_store.runtime.cache_clear()
+    _, _, index = scene_store.runtime()
+    ids = {r["sha256"]: {cid for cid, e in index.items()
+                         if e.get("source_hash") == r["sha256"]
+                         and e.get("title") == r["title"]
+                         and e.get("shared_archive_routes")} for r in rows}
+    original = theme_gate.TOPIC
+    failures = []
+    passed = set(ARCHIVE_DIRECTORS)
+    try:
+        by_route = {}
+        for row in rows:
+            for route in archive_routes(row["theme"]):
+                by_route.setdefault(route, []).append(row)
+        for (director, theme), group in sorted(by_route.items()):
+            theme_gate.TOPIC = theme_gate.topic_rule(director, theme)
+            data = {}
+            for row in group:
+                group_ids = ids[row["sha256"]]
+                if group_ids:
+                    scene_store.hydrate(data, director, theme, set(index) - group_ids,
+                                        set(), set(), 1)
+            candidates = library.candidates(data, director=director, theme=theme,
+                                             exclude=set(), limit=len(index) + 1)
+            selected = {video.id for video in candidates}
+            missing = [row["id"] for row in group if not ids[row["sha256"]] & selected]
+            if missing:
+                failures.append((director, theme, missing))
+                passed.discard(director)
+    finally:
+        theme_gate.TOPIC = original
+    return {"accepted": 0 if failures else len(rows), "cuts": sum(map(len, ids.values())),
+            "verified_directors": len(passed), "unavailable": failures}

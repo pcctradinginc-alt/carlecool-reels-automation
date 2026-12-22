@@ -546,6 +546,66 @@
       },
       "rotation": "off",
       "_about": "Owner, 19 Dec: step dance and knot dance (bodies intertwined, formations), Woodkid look like Reel #434."
+    },
+    "hiphop_archive": {
+      "label": "Hip-Hop & Urban Music Archive",
+      "topics": [
+        "hiphop"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "hip hop performance",
+        "rap music video",
+        "hip hop street culture",
+        "urban music performance"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "from the streets",
+        "feel the rhythm"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "basketball_archive": {
+      "label": "Basketball Archive",
+      "topics": [
+        "basketball"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "basketball game",
+        "basketball highlights",
+        "basketball players",
+        "basketball dunk"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "one more game",
+        "beat the clock"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove"
+      }
     }
   },
   "search": [
@@ -582,16 +642,16 @@
     "light_leaks": false,
     "gate_weave": false,
     "home_movie_flicker": false,
-    "film_gate_share": 0.0,
+    "film_gate_share": 0,
     "grain_boost": 1,
     "chroma_shift": 0,
     "slowmo": 1.6,
-    "slowmo_below": 0.0,
+    "slowmo_below": 0,
     "step_print": false,
     "punch_in_above": null,
-    "exposure_jitter": 0.0,
+    "exposure_jitter": 0,
     "bw_contrast": 1.15,
-    "bw_share": 0.0
+    "bw_share": 0
   },
   "grade": [
     "eq=contrast=1.06:saturation=0.9",
@@ -608,7 +668,7 @@
   "fx": {
     "push": 0.04,
     "drift": 0.025,
-    "flash": 0.0,
+    "flash": 0,
     "flashes": 0
   },
   "hook_lines": [
@@ -684,7 +744,7 @@
           "axial_framing": true
         },
         "bw": [
-          0.0,
+          0,
           0.1
         ],
         "grade": [
@@ -717,8 +777,8 @@
         },
         "base": "Graphite",
         "bw": [
-          1.0,
-          1.0
+          1,
+          1
         ],
         "grade": [
           "curves=all='0/0.0 0.3/0.24 0.7/0.78 1/1'"
@@ -744,14 +804,14 @@
         3.5
       ],
       "min": 0.9,
-      "max": 5.0,
+      "max": 5,
       "slowmo": [
         0.35,
         0.55
       ],
       "bw": null,
       "archive": [
-        0.0,
+        0,
         0.2
       ],
       "people_min": null,
