@@ -8190,6 +8190,39 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-22T15:32:39+00:00",
+      "kind": "daily",
+      "run_id": 51063586369,
+      "track_id": "2437525062",
+      "video_ids": [
+        "scene-efc3d73e17d3e75f87b38fb843e5eac7",
+        "scene-7dfcacc085432d7f2a1d31caac297d6a",
+        "SsuGLqRNWe",
+        "MVjSuYAXox",
+        "QIdEIyWGzv"
+      ],
+      "sha256": "eb2426fdd85754941abff607c7f0f093b75e333c556fadddd0867a8f5b936bf3",
+      "trigger": "schedule",
+      "style": "woodkid",
+      "theme": "equestrian",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "hook",
+      "length_bucket": "narrative",
+      "director": "woodkid",
+      "bildwelt": "royal_color",
+      "dominant_colour": "Antique Gold",
+      "director_version": "2.0.0",
+      "slot": "2026-12-22-3",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 86.1
+      }
     }
   ]
 }
