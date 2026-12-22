@@ -726,6 +726,24 @@
    "production": "regular",
    "track_id": "2437525035",
    "excerpt": "second"
+  },
+  {
+   "issue": 486,
+   "verdict": "rejected",
+   "at": "2026-12-22T15:39:36+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion"
+   ],
+   "theme": "equestrian",
+   "director": "woodkid",
+   "director_version": "2.0.0",
+   "slot": "2026-12-22-3",
+   "production": "regular",
+   "track_id": "2437525062",
+   "excerpt": "hook"
   }
  ],
  "trend_choices": [
