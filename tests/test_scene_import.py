@@ -544,3 +544,19 @@ def test_licensed_archive_is_reviewed_only_for_exact_private_bytes():
     assert not licensed_archive(job)
     assert len({d for d, t in archive_routes("basketball_archive")}) == 6
     assert ("sport", "basketball") in archive_routes("basketball_archive")
+
+
+def test_licensed_dance_needs_the_same_evidence_and_exact_bytes(monkeypatch):
+    from carlecool import camera_batch as batch
+    from carlecool.scene_import import owner_reviewed
+    good = {"theme": "ballet_dance", "director": "woodkid", "rights": "licensed",
+            "licence": "Permission of the creator", "licence_url": "https://example.org/permission",
+            "owner_reviewed": True, "download_authorized": True, "consent": True, "sha256": "a" * 64}
+    assert batch.licensed_archive(batch.CameraJob(good)) and owner_reviewed(batch.CameraJob(good), "a" * 64)
+    assert not batch.licensed_archive(good)                                   # never from public input
+    assert not owner_reviewed(batch.CameraJob(good), "b" * 64)
+    monkeypatch.setattr(batch, "restore", lambda *_: pytest.fail("must stop before the file"))
+    for change in ({"licence_url": ""}, {"licence": ""}, {"consent": False}, {"download_authorized": False},
+                   {"owner_reviewed": False}, {"theme": "running"}):
+        with pytest.raises(ValueError):
+            batch.import_camera(batch.CameraJob(dict(good, **change)), None, "test")

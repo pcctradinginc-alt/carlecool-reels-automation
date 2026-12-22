@@ -172,12 +172,15 @@ def review_selection(rows, client, bucket):
 
 # Licensed, owner-reviewed compilations are separate from the ballet collection.
 ARCHIVE_THEMES = {"hiphop_archive", "basketball_archive"}
+# Owner, 22 Dec: dance clips of other creators, used with permission, are recorded as
+# "licensed" with their evidence instead of as the owner's own recording.
+LICENSED_THEMES = ARCHIVE_THEMES | {"ballet_dance"}
 ARCHIVE_DIRECTORS = {"sport", "woodkid", "diamond_visuals", "dexter_navy", "anthony_mandler", "visual_sampling"}
 
 
 def licensed_archive(item):
     return (isinstance(item, CameraJob)
-            and item.get("theme") in ARCHIVE_THEMES
+            and item.get("theme") in LICENSED_THEMES
             and item.get("director") in ARCHIVE_DIRECTORS
             and item.get("rights") == "licensed"
             and item.get("owner_reviewed") is True
