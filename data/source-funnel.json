@@ -2,32 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-14T05:12:22+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 25,
-     "refetched": 1,
-     "searches": 8
-    },
-    "europeana": {
-     "content_excluded": 2,
-     "download_errors": 1,
-     "raw_hits": 4,
-     "searches": 2
-    },
-    "pixabay": {
-     "content_excluded": 13,
-     "raw_hits": 252,
-     "refetched": 11,
-     "searches": 6
-    }
-   },
-   "kind": "library",
-   "run": "49216151889",
-   "theme": "library",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-14T05:18:27+00:00",
    "counts": {
     "coverr": {
@@ -7557,6 +7531,86 @@
     "scene-80c1315c7c4e1c3dcd4334d92a189cf9",
     "scene-a459aa725ef40c4c0088b0fd6459f10f",
     "scene-065a09c6bb4a41b667879ce53f4e89fa"
+   ]
+  },
+  {
+   "at": "2026-12-22T17:14:34+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 22,
+     "missing_cache": 4,
+     "searches": 24
+    },
+    "europeana": {
+     "missing_cache": 1
+    },
+    "openverse": {
+     "content_excluded": 2,
+     "raw_hits": 40,
+     "searches": 2
+    },
+    "peertube": {
+     "missing_cache": 1,
+     "scene_failed": 4
+    },
+    "pixabay": {
+     "cap_reached": 4,
+     "content_excluded": 203,
+     "missing_cache": 8,
+     "raw_hits": 926,
+     "scene_failed": 4,
+     "searches": 28
+    },
+    "upload": {
+     "used": 6
+    },
+    "wikimedia": {
+     "content_excluded": 11,
+     "raw_hits": 82,
+     "searches": 32
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1547,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 68,
+     "eligible": 25,
+     "reserve_locked": 0,
+     "selected": 11,
+     "with_file": 48
+    },
+    "library_rendered": 6,
+    "on_theme": 32,
+    "on_theme_left_out": {
+     "pxb-115663": "look-alike cut"
+    },
+    "reachable": 66,
+    "rendered": 6,
+    "screen_time": {
+     "scene-67df683e033ad9c160e5af6c150c34e2": 1.54,
+     "scene-6e069034e4224b4e3562770c8f9b2b0d": 0.79,
+     "scene-79c5fe7bd8819428f6f55c2d5e23aeac": 1.58,
+     "scene-9e399fb2d972131d569ecdcaa8d0db4c": 1.58,
+     "scene-e905b48eb113eed399db13699bf6ec4c": 3.95,
+     "scene-fd386652f2960c1e67c571c975a8a27d": 3.16
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 7
+    }
+   },
+   "run": "51115580059",
+   "theme": "basketball",
+   "used_ids": [
+    "scene-79c5fe7bd8819428f6f55c2d5e23aeac",
+    "scene-9e399fb2d972131d569ecdcaa8d0db4c",
+    "scene-6e069034e4224b4e3562770c8f9b2b0d",
+    "scene-e905b48eb113eed399db13699bf6ec4c",
+    "scene-fd386652f2960c1e67c571c975a8a27d",
+    "scene-67df683e033ad9c160e5af6c150c34e2"
    ]
   }
  ]
