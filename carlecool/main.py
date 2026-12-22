@@ -794,6 +794,10 @@ def _search_stock(run: "ReelRun") -> None:
     from . import decisions as _decisions
     _decisions.set_theme(theme)  # scene marks of the reject form count only in their theme
     search_rotation.THEME_KEY = f"{themes.key_for(style_name, style_variant)}/{theme}" if theme else ""
+    if theme == "grace_grit":
+        run.keep({"candidates": [], "focus_family": None, "long_memory": set(),
+                  "prerank": [], "style_fit": {}}, "candidates", "focus_family", "long_memory", "prerank", "style_fit")
+        return  # the two private approved archives are the entire palette
     if config.coverr_key:
         apply_coverr_plan()
     candidates = gather_videos(config.coverr_key, features.mood, recent, wanted=(150 if _people_gate.PEOPLE_ALL else 60), keywords=keywords,
@@ -914,15 +918,24 @@ def _select_stock_and_library(run: "ReelRun") -> None:
     library.SAME_THEME_ONLY = (_people_gate.PEOPLE_ALL or world_reel) and not run.take("director_v2")  # owner, 11 Dec: clips of this world only
     library_ids: set[str] = set()
     library_diag = {}
-    for video in ([] if classic_pipeline() else library.candidates_fresh_first(
+    if theme == "grace_grit":
+        from . import grace_grit
+        try:
+            pool = grace_grit.pool(footage_library, stock_limit,
+                (set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent)) - keep,
+                keep, locked, used_at, run.take("direction_plan") or None)
+        except (RuntimeError, ValueError, OSError) as exc:
+            raise QualityTooLow("GRACE & GRIT private archive: " + str(exc)) from exc
+    else:
+        pool = ([] if classic_pipeline() else library.candidates_fresh_first(
             footage_library, director=directors.current(), theme=theme, locked=locked, used_at=used_at,
             prefer=keep, plan=run.take("direction_plan") or None,
             # 2 Dec: 67 Night clips with files, 0 used — the library is filled FROM the recent
             # Reels, so "not in the last 30 Reels" excluded nearly all of it. The library only
             # avoids the last few Reels (~3 days); fresh stock still avoids the last 30.
             exclude=(set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent)) - keep,
-            limit=int(stock_limit * library.LIBRARY_SHARE),
-            private_limit=int(stock_limit * library.PRIVATE_SHARE), diagnostics=library_diag)):
+            limit=int(stock_limit * library.LIBRARY_SHARE), diagnostics=library_diag))
+    for video in pool:
         # private scenes share one search word per import: count them by original film
         motif = source_of(footage_library["clips"].get(video.id) or {}) or motif_of(video)
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
@@ -947,8 +960,6 @@ def _select_stock_and_library(run: "ReelRun") -> None:
     print(f"Footage library: {len(library_ids)} proven clips used; {len(mine)} catalogued for "
           f"{directors.current()}, {with_file} with a file in the cache "
           f"({len(footage_library.get('clips', {}))} catalogued in all)")
-    private_used = sum(1 for cid in library_ids if (footage_library["clips"].get(cid) or {}).get("private_scene"))
-    print(f"Private scenes first: {private_used} of {stock_limit} slots; stock fills up to {stock_limit - len(library_ids)}")
     print("Library final filters:", dict(library_diag, used=len(library_ids), classic=classic_pipeline()))
     candidates = [v for v in candidates if v.id not in library_ids]
     # audit, 13 Dec: production funnel — what this Reel could reach and what fits the theme
@@ -1053,6 +1064,10 @@ def _add_archive_footage(run: "ReelRun") -> None:
         "accept", "edition", "kindness", "landscape_reserve", "locked", "output_dir", "paths", "planned_shots",
         "previews", "recent", "scene", "scene_prompts", "selected", "sporty", "stock_limit", "style_decision",
         "style_name", "style_variant", "theme", "unique")
+    if theme == "grace_grit":
+        run.keep({"archival": [], "info_dv": {}, "people_queries": [], "portrait_paths": set(paths)},
+                 "archival", "info_dv", "people_queries", "portrait_paths")
+        return
     # Free archival footage: public-domain Prelinger home movies (analog Americana) for
     # both worlds; NASA only when a Rubin cover clearly shows space. Never a bookend.
     archival = []
@@ -1108,7 +1123,7 @@ def _add_archive_footage(run: "ReelRun") -> None:
     # Owner goal 28 Nov: thin stock (e.g. Coverr throttled) → freely licensed Commons videos
     # found with the theme's own words (PD / CC0 / CC BY only), at most 3.
     # owner, 11 Dec ("Commons-Fotos und -Videos ausreichend verwenden"): Commons is searched in
-    # every Reel — two clips normally, up to three when stock is thin.
+    # every Reel — one clip normally, up to three when stock is thin.
     if theme and not classic_pipeline():
         from .wikimedia import fetch_theme
         thin = len(paths) + len(archival) < max(8, int(0.75 * planned_shots))
@@ -1121,7 +1136,7 @@ def _add_archive_footage(run: "ReelRun") -> None:
             print("Commons theme search limited to the focus sport:", focus_words[:4])
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
-                                run_key=edition, max_clips=3 if thin else 2)  # owner, 22 Dec: more Commons
+                                run_key=edition, max_clips=3 if thin else (2 if sporty else 1))
     people_queries = []
     # owner, 11 Dec: 90s sports legends — only freely licensed Commons videos (licence check
     # unchanged); the strict archive scene check still applies.
@@ -1332,8 +1347,9 @@ def _prepare_shots(run: "ReelRun") -> None:
                 print("OpenCLIP semantic cover/frame matching applied")
     # Strongest clip first: any regular stock clip may open (not archive films, AI or the
     # signature accents added below).
-    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay", "owned")
-                    or str(v.id).startswith("scene-")}  # owner, 22 Dec: private scenes open too
+    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay", "owned")}
+    if theme == "grace_grit":
+        opening_pool = set(range(len(selected)))  # private human movement is the hook
     if scene.get("prelinger_titles"):
         opening_pool.update(i for i, video in enumerate(selected) if video.source == "prelinger")
     opening_fit = {i: style_fit[v.id] for i, v in enumerate(selected) if v.id in style_fit}
@@ -1352,7 +1368,7 @@ def _prepare_shots(run: "ReelRun") -> None:
     sport_reel = run.peek("director_v2") == "sport"
     if sport_reel:
         print("Signature shots: off (sport Reel shows its sport only)")
-    if signature.enabled() and not themes.focus() and not sport_reel and (config.coverr_key or pixabay.configured()):
+    if signature.enabled() and not themes.focus() and not sport_reel and theme != "grace_grit" and (config.coverr_key or pixabay.configured()):
         memory = recent_video_ids(previews, limit=signature.MEMORY_REELS)
         exclude = set(memory) | set(recent) | locked | {v.id for v in selected}
         # Friends/couples, flag, car and Americana belong to BOTH worlds (owner: also in Rubin); priority order, and the
@@ -1830,7 +1846,7 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
         archive_ids = {v.id for v in archival}
         bonus = ({} if _people_gate.PEOPLE_ALL else
                  {i: coherence.ARCHIVE_BONUS for i, v in enumerate(selected) if v.id in archive_ids})
-        cut_protected = protected | ((on_theme - left_out) if themes.focus() else set())
+        cut_protected = protected | ((on_theme - left_out) if themes.focus() or run.take("theme") == "grace_grit" else set())
         # P0 13 Dec: a V2 director's archive minimum is identity (Mandler 30 %) — archive clips
         # look different from colour stock BY DESIGN, so the look-alike cut never takes them
         from . import direction as _dir_arch
@@ -2003,6 +2019,15 @@ def _render(run: "ReelRun") -> None:
         story_cfg["clip_features"] = run.take("director_features") or {}
         story_cfg["clip_people"] = run.take("people_flags") or {}
         story_cfg["dramaturgy"] = dict(direction_plan.get("dramaturgy") or {})
+    if run.take("theme") == "grace_grit":
+        from . import grace_grit
+        story_cfg = dict(story_cfg)
+        entries = run.take("footage_library").get("clips", {})
+        groups = {i: grace_grit.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
+        left_out = set(left_out) | {i for i, kind in groups.items() if not kind}
+        if any(sum(kind == g and i not in left_out for i, kind in groups.items()) < 2 for g in ("ballet", "hiphop")):
+            raise QualityTooLow("GRACE & GRIT: too few usable clips in one of the two worlds")
+        story_cfg["grace_grit_groups"] = groups
     direction_look = (dict(direction_plan.get("look") or {}, cut_rules=direction_plan.get("cut"))
                       if direction_plan else {})
     direction_grade = list(direction_plan.get("grade") or []) if direction_plan else []
@@ -2125,6 +2150,13 @@ def _render(run: "ReelRun") -> None:
     for edit in other_edits:  # variant B and hook variants are checked the same way
         off_theme_used += _theme_gate.violations(
             [selected[i] for i in edit.get("used_sources") or () if i < len(selected)])
+    if run.take("theme") == "grace_grit":
+        for edit in [details] + other_edits:
+            mix = grace_grit.ratio(edit.get("edit_plan") or [], groups)
+            edit["grace_grit_mix"] = mix
+            print("GRACE & GRIT screen-time mix:", mix)
+            if not mix["ok"]:
+                raise QualityTooLow("GRACE & GRIT: final mix does not meet 70/30 target tolerance")
     if off_theme_used:  # last line of defence: no off-theme clip ever reaches a review mail
         raise QualityTooLow("Theme gate: the edit used clips outside the theme: " + ", ".join(off_theme_used)
                             + ". No review mail sent.")

@@ -163,6 +163,7 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None,
     if not limit or not director or not theme:
         return
     from .camera_batch import ROUTES
+    from . import grace_grit
     client, bucket, clips = runtime()
     matches = [
         (cid, e)
@@ -174,7 +175,8 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None,
         and ((e["director"] == director and e["theme"] == theme)
              or (e.get("shared_ballet") is True and e["theme"] == "ballet_dance"
                  and (director, theme) in ROUTES)
-             or [director, theme] in e.get("shared_archive_routes", ()))
+             or [director, theme] in e.get("shared_archive_routes", ())
+             or (director == grace_grit.DIRECTOR and theme == grace_grit.THEME and grace_grit.group(e)))
         and e["source"] == "upload"
     ]
     if plan:

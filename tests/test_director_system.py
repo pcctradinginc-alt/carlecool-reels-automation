@@ -47,7 +47,8 @@ def test_sport_profile():
     plan = direction.reel_plan("sport", "soccer", [], "test")
     assert plan["cut"]["sync"] == "kick"
     assert plan["transitions"]["special_per_20s"] == [0, 0]
-    assert set(directors.get("sport")["themes"]) == {"american_football", "soccer", "running", "basketball", "ballet_dance"}
+    assert set(directors.get("sport")["themes"]) == {"american_football", "soccer", "running", "basketball", "ballet_dance", "hiphop_archive", "basketball_archive"}
+    assert all(directors.get("sport")["themes"][t]["rotation"] == "off" for t in ("hiphop_archive", "basketball_archive"))
     for topic in directors.get("sport")["themes"]:
         rule = theme_gate.topic_rule("sport", topic)
         assert rule and theme_gate.topic_reason("Horses in a field", "", rule) is not None

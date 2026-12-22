@@ -840,6 +840,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     else:
         storyboard, motion_matched = make_board(seed0)
     storyboard = look_mod.frame_exact(storyboard, total_frames, FPS)
+    mix_groups = (story or {}).get("grace_grit_groups")
+    if mix_groups and not hook_base:
+        from . import grace_grit
+        locked_mix = {0, len(storyboard) - 1}
+        if payoff_info.get("slot") is not None:
+            locked_mix.add(payoff_info["slot"])
+        storyboard = grace_grit.balance(storyboard, source_durations, mix_groups, base, locked_mix)
     planned_matches: list = []
     if v3_cfg and ("match_cut" in techniques or twist.get("means") == "match_cut") and len(storyboard) > 3:
         # Creative Engine V3: free shots reordered for shape / position / colour matches,
