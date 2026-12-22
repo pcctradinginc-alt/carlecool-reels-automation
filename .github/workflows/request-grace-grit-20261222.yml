@@ -1,0 +1,21 @@
+name: One-time GRACE & GRIT request (22 Dec 2026)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/request-grace-grit-20261222.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  dispatch:
+    # Dispatch the existing review workflow once; no publishing, no secrets, no regular slot.
+    if: github.event.deleted == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Request Diamond Visuals GRACE & GRIT preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh workflow run daily-reel.yml --repo "$GH_REPO" --ref main -f mode=review -f style=diamond_visuals -f theme=grace_grit -f pipeline=cinematic
