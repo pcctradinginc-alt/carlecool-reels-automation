@@ -8129,6 +8129,38 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-22T11:52:47+00:00",
+      "kind": "daily",
+      "run_id": 51044545137,
+      "track_id": "2437525056",
+      "video_ids": [
+        "scene-13ef0f2c66b0687ac6c1f7120705946e",
+        "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789141",
+        "FHbyqqS1VM",
+        "pxb-142035"
+      ],
+      "sha256": "27312d6617c41ff8de6585edd5032208d2090d5991abc93bef51291a88e53090",
+      "trigger": "workflow_dispatch",
+      "style": "dexter_navy",
+      "theme": "nightlife_dj",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "very_short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Neon Magenta",
+      "director_version": "2.0.0",
+      "slot": "2026-12-22-2",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 136.0
+      }
     }
   ]
 }
