@@ -328,6 +328,35 @@ def test_only_the_most_relevant_scenes_are_kept(tmp_path, monkeypatch):
     assert not list(tmp_path.glob("scene-*.mp4"))                        # no leftovers on disk
 
 
+@pytest.mark.parametrize("fps, ok", [(15, False), (15.98, False), (16, True), (18, True), (20, True),
+                                     (24, True), (120, True), (121, False)])
+def test_source_frame_rate_limits(tmp_path, monkeypatch, fps, ok):
+    """Owner, 22 Dec: early films at 16-20 fps are accepted."""
+    src = tmp_path / "source.media"
+    src.write_bytes(b"film")
+    monkeypatch.setattr(imp.owner_footage, "probe",
+                        lambda p: {"width": 1440, "height": 1080, "fps": fps, "duration": 60})
+    monkeypatch.setattr(vision, "windows", lambda p, d: iter([None]))
+    monkeypatch.setattr(vision, "watermarks", lambda p, d: [])
+    run = lambda: imp.analyze(src, dict(JOB), tmp_path, {}, object(), None, None)
+    if ok:
+        assert run()["short"] == 1
+    else:
+        with pytest.raises(ValueError, match="frame rate"):
+            run()
+
+
+@media
+def test_an_18_fps_film_is_cut_at_its_own_speed(tmp_path):
+    src, out = tmp_path / "film.mp4", tmp_path / "cut.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                    "gradients=size=1440x1080:rate=18:duration=5", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    str(src)], check=True)
+    assert vision.portrait(src, 0.5, 4.0, out) is None
+    info = imp.owner_footage.probe(out)
+    assert info["fps"] == 18 and abs(info["duration"] - 4.0) < 0.15
+
+
 def test_download_problem_is_a_fixed_category_without_urls():
     assert imp.download_problem("ERROR: [youtube] x: Sign in to confirm you're not a bot. https://x") == "bot_check"
     assert imp.download_problem("ERROR: Video unavailable") == "unavailable"

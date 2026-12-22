@@ -190,6 +190,8 @@ def validate_media(path):
 # the best MAX_PER_SOURCE (relevance to the director's theme, then visual quality) are stored.
 MIN_MOTION = 1.0        # mean grey difference between samples; below = a still picture
 MAX_PER_SOURCE = 40
+# Owner, 22 Dec: early films run at 16-20 fps. Cuts keep that rate; the 24 fps master repeats frames.
+MIN_SOURCE_FPS = 16
 
 
 def max_per_source():
@@ -208,7 +210,7 @@ def owner_reviewed(job, origin):
 
 def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     info = owner_footage.probe(src)
-    if min(info["width"], info["height"]) < 720 or not 23.5 <= info["fps"] <= 120:
+    if min(info["width"], info["height"]) < 720 or not MIN_SOURCE_FPS <= info["fps"] <= 120:
         raise ValueError("Invalid resolution or frame rate")
     if not 2 <= info["duration"] <= 7200:
         raise ValueError("Duration outside 2s-2h")
