@@ -2,112 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-14T04:09:43+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 119,
-     "missing_cache": 3,
-     "raw_hits": 8,
-     "scene_failed": 1,
-     "searches": 36
-    },
-    "europeana": {
-     "content_excluded": 2,
-     "raw_hits": 4,
-     "scene_failed": 2,
-     "searches": 1,
-     "used": 3
-    },
-    "nara": {
-     "used": 1
-    },
-    "openverse": {
-     "content_excluded": 1,
-     "raw_hits": 20,
-     "searches": 1
-    },
-    "owned": {
-     "used": 1
-    },
-    "pixabay": {
-     "content_excluded": 39,
-     "missing_cache": 13,
-     "raw_hits": 1701,
-     "searches": 51,
-     "used": 6
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "missing_cache": 1,
-     "raw_hits": 75,
-     "scene_failed": 1,
-     "searches": 1
-    },
-    "wikimedia": {
-     "missing_cache": 1,
-     "raw_hits": 1,
-     "scene_failed": 1,
-     "searches": 6
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 13,
-    "catalogued": 1069,
-    "downloaded": 18,
-    "library": {
-     "catalogued_director": 824,
-     "eligible": 19,
-     "reserve_locked": 0,
-     "selected": 7,
-     "with_file": 162
-    },
-    "library_rendered": 3,
-    "on_theme": 52,
-    "on_theme_left_out": {
-     "11HBktj6GE": "scene check",
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1193985": "scene check",
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195126": "scene check",
-     "pl-cbas_00008": "scene check",
-     "wm-ab13f4393b0e": "scene check"
-    },
-    "reachable": 195,
-    "rendered": 11,
-    "screen_time": {
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195974": 1.58,
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995": 3.17,
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1254372": 1.58,
-     "nara-32370": 1.58,
-     "pxb-122965": 3.21,
-     "pxb-254154": 1.71,
-     "pxb-262658": 4.58,
-     "pxb-368": 3.17,
-     "pxb-394779": 1.58,
-     "pxb-6787": 1.54,
-     "sport-track-reset": 1.54
-    },
-    "stock": {
-     "candidates": 33,
-     "on_theme": 33
-    }
-   },
-   "run": "49201636995",
-   "theme": "sportsday",
-   "used_ids": [
-    "pxb-6787",
-    "pxb-254154",
-    "nara-32370",
-    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
-    "pxb-122965",
-    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1254372",
-    "sport-track-reset",
-    "pxb-394779",
-    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1195974",
-    "pxb-368",
-    "pxb-262658"
-   ]
-  },
-  {
    "at": "2026-12-14T05:12:22+00:00",
    "counts": {
     "coverr": {
@@ -7588,6 +7482,81 @@
     "SsuGLqRNWe",
     "MVjSuYAXox",
     "QIdEIyWGzv"
+   ]
+  },
+  {
+   "at": "2026-12-22T16:06:29+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 82,
+     "missing_cache": 10,
+     "raw_hits": 1,
+     "searches": 20
+    },
+    "europeana": {
+     "raw_hits": 7,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 66,
+     "missing_cache": 31,
+     "raw_hits": 2405,
+     "scene_failed": 1,
+     "searches": 56,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 72,
+     "searches": 1
+    },
+    "upload": {
+     "used": 3
+    },
+    "wikimedia": {
+     "raw_hits": 9,
+     "scene_failed": 1,
+     "searches": 3
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1538,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 135,
+     "eligible": 14,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 55
+    },
+    "library_rendered": 3,
+    "on_theme": 29,
+    "on_theme_left_out": {
+     "pxb-227859": "scene check",
+     "wm-0e2017b95961": "scene check"
+    },
+    "reachable": 73,
+    "rendered": 4,
+    "screen_time": {
+     "pxb-110442": 1.67,
+     "scene-065a09c6bb4a41b667879ce53f4e89fa": 3.63,
+     "scene-80c1315c7c4e1c3dcd4334d92a189cf9": 3.38,
+     "scene-a459aa725ef40c4c0088b0fd6459f10f": 4.88
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 15
+    }
+   },
+   "run": "51100593548",
+   "theme": "ballet_dance",
+   "used_ids": [
+    "pxb-110442",
+    "scene-80c1315c7c4e1c3dcd4334d92a189cf9",
+    "scene-a459aa725ef40c4c0088b0fd6459f10f",
+    "scene-065a09c6bb4a41b667879ce53f4e89fa"
    ]
   }
  ]
