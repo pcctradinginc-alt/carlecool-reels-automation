@@ -55,12 +55,15 @@ def theme_candidates(director: str) -> list[str]:
 
 
 def choose_theme(director: str, previews: list[dict], run_key: str, exclude=(), stock=None,
-                 verdict_rows: list[dict] | None = None, producible=None) -> str:
+                 verdict_rows: list[dict] | None = None, producible=None, requested_group=None) -> str:
     """`stock(theme) -> int | None`: on-topic usable library clips (None = unknown).
     Themes the owner rejected as "Thema passt nicht zum Regisseur" (last 20 verdicts of this
     director) wait while other themes are left."""
     from .verdicts import avoided_for
+    groups = directors.theme_groups(director)
     names = [t for t in theme_candidates(director) if t not in set(exclude)]
+    if requested_group is not None:
+        names = [t for t in names if t in groups.get(requested_group, {}).get("motifs", ())]
     if producible is not None:  # owner, 14 Dec: only themes with real, fetchable material
         names = [t for t in names if t in set(producible)] or names
     avoided = avoided_for(director, "theme", verdict_rows)
@@ -98,6 +101,17 @@ def choose_theme(director: str, previews: list[dict], run_key: str, exclude=(), 
         mass = sum(weight(t) for t in active)
         return min(pool, key=lambda t: (used[t] - total * weight(t) / mass,
                                         _tie(run_key, director, "theme", t)))
+    if groups:
+        # First choose a broad editorial world by actual regular history, then a fitting
+        # leaf motif. Leaf IDs, their topic gates and historical feedback stay unchanged.
+        group_of = {t: key for key, cfg in groups.items() for t in cfg.get("motifs", ())}
+        available = {group_of[t] for t in pool if t in group_of}
+        previous = group_of.get(mine[-1].get("theme")) if mine else None
+        if available:
+            candidates = available - {previous} or available
+            counts = Counter(group_of.get(p.get("theme")) for p in mine)
+            chosen = min(candidates, key=lambda key: (counts[key], _tie(run_key, director, "world", key)))
+            pool = [t for t in pool if group_of.get(t) == chosen]
     return min(pool, key=lambda t: (used[t] / weight(t), _tie(run_key, director, "theme", t)))
 
 

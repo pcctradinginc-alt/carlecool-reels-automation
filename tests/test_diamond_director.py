@@ -26,7 +26,7 @@ def test_only_two_themes_and_weighted_rotation():
     from carlecool import programme, theme_gate
     d = "diamond_visuals"
     assert set(directors.get(d)["themes"]) == {"grace_grit", "street_sports"}
-    assert directors.get("visual_sampling")["themes"]["grace_grit"]["rotation"] == "off"
+    assert directors.get("visual_sampling")["themes"]["grace_grit"]["rotation"] == "on"
     history = []
     with patch.object(programme, "_regular", side_effect=lambda rows: rows), patch("carlecool.verdicts.avoided_for", return_value=set()):
         for i in range(50):

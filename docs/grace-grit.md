@@ -1,8 +1,8 @@
 # GRACE & GRIT
 
-Manual theme for Visual Sampling (François Rousselet × Oscar Hudson); also an automatic theme for Diamond Visuals.
+Automatic theme world for both François Rousselet × Oscar Hudson and Diamond Visuals.
 Select director `visual_sampling` or `diamond_visuals`, theme `grace_grit` in the normal preview workflow.
-Diamond Visuals targets 60% GRACE & GRIT and 40% STREET SPORTS, conditioned on available material. Other directors' themes are unchanged.
+Diamond Visuals targets 60% GRACE & GRIT and 40% STREET SPORTS, conditioned on available material. For Rousselet × Hudson it is one of three editorial worlds, subject to private archive readiness.
 
 - Uses only the approved private ballet and hip-hop archive, no basketball or stock filler.
 - Target 70% ballet and 30% hip-hop by visible shot screen time; final tolerance ±12
@@ -13,4 +13,4 @@ Diamond Visuals targets 60% GRACE & GRIT and 40% STREET SPORTS, conditioned on a
   fail closed rather than send a one-world or unrelated montage.
 - Existing review email and manual publication approval are unchanged.
 
-The Diamond Visuals auto route checks both approved private groups before choosing the theme; the existing render gate and human approval remain mandatory.
+Both automatic routes check both approved private groups before choosing the theme; the existing render gate and human approval remain mandatory.

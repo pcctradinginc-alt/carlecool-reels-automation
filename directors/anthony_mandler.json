@@ -1,10 +1,10 @@
 {
   "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
   "name": "anthony_mandler",
-  "label": "ANTHONY MANDLER – American Dream & Cinematic Nostalgia",
+  "label": "ANTHONY MANDLER × RINGAN LEDWIDGE",
   "active": true,
   "order": 3,
-  "version": "2.0.0",
+  "version": "3.1.0",
   "summary": "Nostalgie, Freiheit und Sehnsucht: Ort, Zeit und Menschen etablieren, eine kleine Geschichte erzählen. 16 mm / Super 8, verblasste warme Farben, viel Archivmaterial. Pro Video eine Bildwelt – RIDE, NATIONAL ANTHEM oder TROPICO.",
   "world": "anthony_mandler",
   "variant": null,
@@ -1027,7 +1027,7 @@
   },
   "v3": {
     "id": "anthony_mandler",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "CINEMATIC STORIES",
     "creative_director": "Anthony Mandler",
     "creative_partner": "Ringan Ledwidge",
@@ -1152,5 +1152,35 @@
       12,
       20
     ]
+  },
+  "theme_groups": {
+    "american_dream": {
+      "label": "AMERICAN DREAM",
+      "motifs": [
+        "ranch_rodeo",
+        "surf_culture",
+        "california_skate",
+        "road_trip",
+        "classic_hollywood"
+      ]
+    },
+    "vintage_sports": {
+      "label": "VINTAGE SPORTS",
+      "motifs": [
+        "vintage_motorsport",
+        "baseball",
+        "american_football",
+        "basketball_history",
+        "classic_tennis",
+        "boxing_history"
+      ]
+    },
+    "memories": {
+      "label": "MEMORIES",
+      "motifs": [
+        "summer_holidays",
+        "family_archives"
+      ]
+    }
   }
 }

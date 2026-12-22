@@ -38,3 +38,8 @@ style = the new name. Add it to the rotation with `"active": true` or the variab
 Global rules stay in code and apply to every director: no AI clips, women only, no couples,
 no nudity, no brand logos, the owner's clip blocklist (`data/blocked-clips.json`), US flag and
 classic car in every Reel.
+
+
+### Editorial worlds (22 Dec 2026)
+
+`theme_groups` partitions the automatic motifs of each active director into the 16 owner-facing worlds. See [the programme](../docs/director-theme-worlds.md). The regular selector chooses an available world and then a precise motif. Manual inputs may specify either a world ID or a concrete motif; the stable motif ID remains in history, material selection and feedback. Reference names are internal creative labels, not actual filmmaker credits.

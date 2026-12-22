@@ -1,10 +1,10 @@
 {
   "_about": "Original sports profile. Visual references guide the edit only.",
   "name": "sport",
-  "label": "SPORT – Sanders × Romanek",
+  "label": "RUPERT SANDERS × MARK ROMANEK × KIM GEHRIG",
   "active": true,
   "order": 5,
-  "version": "2.0.0",
+  "version": "3.1.0",
   "summary": "Dunkles Streiflicht und körperliche Wucht treffen auf präzise Bildachsen und wiederkehrende Bewegungen im Takt.",
   "world": "sport",
   "variant": null,
@@ -485,9 +485,9 @@
   },
   "v3": {
     "id": "sport",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "HUMAN ENERGY",
-    "creative_director": "SPORT (Sanders × Romanek profile)",
+    "creative_director": "Rupert Sanders × Mark Romanek",
     "creative_partner": "Kim Gehrig",
     "creative_references": [
       "human movement as percussion",
@@ -611,5 +611,21 @@
       7,
       15
     ]
+  },
+  "theme_groups": {
+    "human_performance": {
+      "label": "HUMAN PERFORMANCE",
+      "motifs": [
+        "running"
+      ]
+    },
+    "competition": {
+      "label": "COMPETITION",
+      "motifs": [
+        "american_football",
+        "soccer",
+        "basketball"
+      ]
+    }
   }
 }

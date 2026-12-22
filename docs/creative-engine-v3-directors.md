@@ -44,3 +44,8 @@ Sport stays fixed at 17:17. Once the owner sets `v3_from` in `data/rotation.json
 other slots rotate through the five other duos: `ORDER_V3[(days·4 + slot) % 5]`. Over any
 35 days each duo gets 28 slots, 7 per slot position, and every day has 4 different duos (test
 across the CET→CEST change on 28 Mar 2027). Until `v3_from` is set nothing changes.
+
+
+## Owner programme, 22 December 2026
+
+See [16 editorial worlds](director-theme-worlds.md) for the current full reference names and grouped programme. Existing motif IDs and material gates remain the rendering contract.

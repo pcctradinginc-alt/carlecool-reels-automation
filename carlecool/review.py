@@ -430,8 +430,11 @@ def variant_label(metadata: dict) -> str:
 
 STYLE_NAMES = {"lana": "LANA", "night": "NIGHT", "lana_goodvibes": "LANA GOODVIBES",
                # Creative Director System V2 (13 Dec 2026)
-               "dexter_navy": "DEXTER NAVY", "woodkid": "WOODKID", "anthony_mandler": "ANTHONY MANDLER",
-               "diamond_visuals": "DIAMOND VISUALS", "the_blaze": "THE BLAZE (historical)", "sport": "SPORT", "visual_sampling": "VISUAL SAMPLING"}
+               "dexter_navy": "DEXTER NAVY × GORDON VON STEINER", "woodkid": "WOODKID × FLEUR FORTUNÉ",
+               "anthony_mandler": "ANTHONY MANDLER × RINGAN LEDWIDGE",
+               "diamond_visuals": "DIAMOND VISUALS × PIETRO BIZ BIASIA × TYRUS",
+               "the_blaze": "THE BLAZE (historical)", "sport": "RUPERT SANDERS × MARK ROMANEK × KIM GEHRIG",
+               "visual_sampling": "FRANÇOIS ROUSSELET × OSCAR HUDSON"}
 
 
 def mail_subject(metadata: dict) -> str:
@@ -512,12 +515,15 @@ def lineup(metadata: dict) -> str:
     if not theme:
         return name
     try:
-        from . import themes
+        from . import themes, directors
         label = str((themes.THEMES.get(director, {}).get(theme) or {}).get("label") or theme)
         roof = themes.ALIASES.get(director, {}).get(theme)  # owner, 11 Dec: "roof · world"
         if roof:
             roof_label = str((themes.THEMES.get(director, {}).get(roof) or {}).get("label") or roof)
             label = f"{roof_label.split(' (')[0]} · {label.split(' (')[0]}"
+        group = facts.get("theme_group_label") or (directors.theme_group(director, facts.get("theme_roof") or theme) or {}).get("label")
+        if group and not label.upper().startswith(group.upper()):
+            label = f"{group} · {label}"
     except Exception:
         label = str(theme)
     turn = " + Good Vibes" if facts.get("goodvibes_turn") else ""  # owner, 11 Dec: warm climax turn

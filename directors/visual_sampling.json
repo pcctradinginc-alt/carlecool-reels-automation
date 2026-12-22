@@ -1,10 +1,10 @@
 {
   "_about": "Creative Engine V3 (owner brief, 16 Dec 2026): VISUAL SAMPLING. Pictures are treated like a producer treats samples: short fragments cut on the grid, repeated (stutter), reversed, frozen and joined by measured match cuts. Every field is read by production code; the v3 block by carlecool/v3.py and carlecool/sampling.py. See docs/creative-engine-v3-visual-sampling.md.",
   "name": "visual_sampling",
-  "label": "VISUAL SAMPLING – Rousselet × Hudson",
+  "label": "FRANÇOIS ROUSSELET × OSCAR HUDSON",
   "active": true,
   "order": 6,
-  "version": "3.0.0",
+  "version": "3.1.0",
   "summary": "Bilder wie Samples: kurze Bewegungsfragmente, rhythmisch wiederholt, umgekehrt und über gemessene Form-Match-Cuts verbunden; Archiv, Mechanik, Musiktechnik und Wissenschaft.",
   "world": "visual_sampling",
   "variant": null,
@@ -308,7 +308,7 @@
         "animal"
       ],
       "people": "all",
-      "rotation": "off",
+      "rotation": "on",
       "words": [
         "ballet dancer",
         "ballet rehearsal",
@@ -560,7 +560,7 @@
   },
   "v3": {
     "id": "visual_sampling",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "VISUAL SAMPLING",
     "creative_director": "François Rousselet",
     "creative_partner": "Oscar Hudson",
@@ -692,5 +692,28 @@
       6,
       13
     ]
+  },
+  "theme_groups": {
+    "visual_sampling": {
+      "label": "VISUAL SAMPLING",
+      "motifs": [
+        "music_machines",
+        "mechanical_orchestra",
+        "infinite_motion"
+      ]
+    },
+    "archive_remix_world": {
+      "label": "ARCHIVE REMIX",
+      "motifs": [
+        "archive_remix",
+        "cosmic_lab"
+      ]
+    },
+    "grace_grit": {
+      "label": "GRACE & GRIT",
+      "motifs": [
+        "grace_grit"
+      ]
+    }
   }
 }

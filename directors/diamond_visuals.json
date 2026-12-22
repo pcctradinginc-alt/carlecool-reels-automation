@@ -1,10 +1,10 @@
 {
   "_about": "Original CARL E COOL creative synthesis, 22 Dec 2026. Reference research: Lyrical Lemonade Diamond Visuals, Pietro Biz Biasia portfolio and interviews, Park Pictures Tyrus. See docs/diamond-visuals.md. No affiliation, no recreation of reference videos.",
   "name": "diamond_visuals",
-  "label": "DIAMOND VISUALS – Diamond Visuals × Pietro Biz Biasia × Tyrus",
+  "label": "DIAMOND VISUALS × PIETRO BIZ BIASIA × TYRUS",
   "active": true,
   "order": 4,
-  "version": "3.1.0",
+  "version": "3.2.0",
   "summary": "GRACE & GRIT (60%) and STREET SPORTS (40%). Ballet and old-school hip-hop contrast or streetball, basketball, skateboarding and BMX with streetwear editorial energy.",
   "world": "diamond_visuals",
   "variant": null,
@@ -354,7 +354,7 @@
   },
   "v3": {
     "id": "diamond_visuals",
-    "version": "3.1.0",
+    "version": "3.2.0",
     "identity": "STREET EDITORIAL",
     "creative_director": "Diamond Visuals",
     "creative_partner": "Pietro Biz Biasia × Tyrus",
@@ -491,5 +491,19 @@
       16
     ]
   },
-  "theme_rotation": "weighted"
+  "theme_rotation": "weighted",
+  "theme_groups": {
+    "grace_grit": {
+      "label": "GRACE & GRIT",
+      "motifs": [
+        "grace_grit"
+      ]
+    },
+    "street_sports": {
+      "label": "STREET SPORTS",
+      "motifs": [
+        "street_sports"
+      ]
+    }
+  }
 }
