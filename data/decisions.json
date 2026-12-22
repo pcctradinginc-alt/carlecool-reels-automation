@@ -10316,6 +10316,165 @@
    "hook_strategy": "music",
    "scenes": 6,
    "length_s": 13.0
+  },
+  {
+   "issue": 478,
+   "decision": "discarded",
+   "video_ids": [
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642",
+    "pxb-174226",
+    "pxb-339103",
+    "pxb-212642",
+    "wm-fe9f97765d02"
+   ],
+   "run_id": 50855317941,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1513,
+    "downloaded": 10,
+    "library": {
+     "catalogued_director": 46,
+     "eligible": 5,
+     "reserve_locked": 2,
+     "selected": 5,
+     "with_file": 28
+    },
+    "library_rendered": 2,
+    "on_theme": 23,
+    "on_theme_left_out": {
+     "scene-33f41bc91a8d15afde6acaf06efe9ca4": "look-alike cut"
+    },
+    "reachable": 46,
+    "rendered": 5,
+    "screen_time": {
+     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642": 1.84,
+     "pxb-174226": 3.66,
+     "pxb-212642": 1.83,
+     "pxb-339103": 2.88,
+     "wm-fe9f97765d02": 0.88
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 16
+    }
+   },
+   "motifs": [
+    "football match",
+    "rugby",
+    "soccer player",
+    "soccer stadium"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "soccer",
+   "opening_clip": "pxb-174226",
+   "pipeline": "cinematic",
+   "critic": 0.897,
+   "coherence": 0.4922,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.5147,
+    "coherence": 0.4922,
+    "critic_total": 0.5109,
+    "critic_weight": 0.3,
+    "director_total": 0.5164,
+    "distinct": 0.5556,
+    "fresh": 1.0,
+    "moment": 0.2606,
+    "narrative_total": 0.5007,
+    "opening": 0.7329,
+    "quality": 0.4518,
+    "seconds": 11.08,
+    "total": 0.5583,
+    "variant": 2.0,
+    "variety": 0.3
+   },
+   "archival": 6,
+   "hook_strategy": "emotion",
+   "scenes": 9,
+   "length_s": 11.1
+  },
+  {
+   "issue": 479,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-d19498b2a5472c165c7363910200371f",
+    "scene-28e0f1c505024a0547b4bcae610018ac",
+    "pxb-112922",
+    "ov-3826b33e-7dd6-4769-8e4d-aebd0fd1df6d"
+   ],
+   "run_id": 50889438617,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1523,
+    "downloaded": 6,
+    "library": {
+     "catalogued_director": 115,
+     "eligible": 12,
+     "reserve_locked": 0,
+     "selected": 4,
+     "with_file": 38
+    },
+    "library_rendered": 2,
+    "on_theme": 14,
+    "on_theme_left_out": {
+     "wm-454e8d7701c3": "scene check"
+    },
+    "reachable": 43,
+    "rendered": 4,
+    "screen_time": {
+     "ov-3826b33e-7dd6-4769-8e4d-aebd0fd1df6d": 1.71,
+     "pxb-112922": 5.26,
+     "scene-28e0f1c505024a0547b4bcae610018ac": 1.71,
+     "scene-d19498b2a5472c165c7363910200371f": 4.88
+    },
+    "stock": {
+     "candidates": 5,
+     "on_theme": 2
+    }
+   },
+   "motifs": [
+    "michael schumacher",
+    "motorsport team",
+    "pit crew"
+   ],
+   "style": "the_blaze",
+   "variant": null,
+   "theme": "motorsport_team",
+   "opening_clip": "pxb-112922",
+   "pipeline": "cinematic",
+   "critic": 0.708,
+   "coherence": 0.3347,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5999,
+    "coherence": 0.3347,
+    "critic_total": 0.4869,
+    "critic_weight": 0.3,
+    "director_total": 0.6483,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.3759,
+    "narrative_total": 0.4964,
+    "opening": 0.8151,
+    "quality": 0.4257,
+    "seconds": 13.54,
+    "total": 0.6429,
+    "variant": 0.0,
+    "variety": 0.8
+   },
+   "archival": 3,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 13.52
   }
  ]
 }
