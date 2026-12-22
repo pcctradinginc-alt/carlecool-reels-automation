@@ -1008,7 +1008,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         sampling_plan = sampling.plan(storyboard, features, timelines, source_durations,
                                       [t for t in techniques if t != "match_cut"], fps=FPS, locked=locked_fx,
                                       max_share=float((v3_cfg.get("editing_grammar") or {}).get("max_effect_share") or 0.0),
-                                      force=force, anchors=anchors)
+                                      force=force, anchors=anchors,
+                                      no_freeze={payoff_info["slot"]} if payoff_info.get("slot") is not None else set())
         for i, eff in sorted(sampling_plan["effects"].items()):
             print(f"Sampling, shot {i + 1}: {eff['kind']} – {eff['reason']}")
         for t, why in sampling_plan["skipped"].items():
