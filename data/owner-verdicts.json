@@ -744,6 +744,26 @@
    "production": "regular",
    "track_id": "2437525062",
    "excerpt": "hook"
+  },
+  {
+   "issue": 493,
+   "verdict": "rejected",
+   "at": "2026-12-22T19:36:50+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion"
+   ],
+   "theme": "kindness",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525053",
+   "excerpt": "hook"
   }
  ],
  "trend_choices": [
