@@ -2,41 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-14T10:07:20+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 25,
-     "refetched": 1,
-     "searches": 8
-    },
-    "europeana": {
-     "content_excluded": 2,
-     "download_errors": 1,
-     "raw_hits": 4,
-     "searches": 2
-    },
-    "peertube": {
-     "content_excluded": 3,
-     "raw_hits": 44,
-     "searches": 3
-    },
-    "pixabay": {
-     "content_excluded": 14,
-     "raw_hits": 300,
-     "refetched": 11,
-     "searches": 6
-    },
-    "wikimedia": {
-     "raw_hits": 20,
-     "searches": 3
-    }
-   },
-   "kind": "library",
-   "run": "49259822520",
-   "theme": "library",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-14T11:08:16+00:00",
    "counts": {
     "coverr": {
@@ -7462,6 +7427,88 @@
    "run": "51162360283",
    "theme": "grace_grit",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-22T20:56:18+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 20,
+     "missing_cache": 3,
+     "searches": 8
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "raw_hits": 3,
+     "searches": 1
+    },
+    "openverse": {
+     "content_excluded": 2,
+     "raw_hits": 40,
+     "searches": 2
+    },
+    "peertube": {
+     "missing_cache": 1
+    },
+    "pixabay": {
+     "cap_reached": 4,
+     "content_excluded": 71,
+     "missing_cache": 3,
+     "raw_hits": 467,
+     "searches": 15
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 55,
+     "searches": 1
+    },
+    "upload": {
+     "used": 4
+    },
+    "wikimedia": {
+     "content_excluded": 3,
+     "raw_hits": 28,
+     "searches": 12
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1550,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 86,
+     "eligible": 24,
+     "reserve_locked": 0,
+     "selected": 11,
+     "with_file": 60
+    },
+    "library_rendered": 4,
+    "on_theme": 28,
+    "on_theme_left_out": {
+     "scene-7a47a84df30d76a0b148eff7c1ae2875": "look-alike cut",
+     "scene-e83446ad85f62504cceb45a235c6bb78": "look-alike cut"
+    },
+    "reachable": 68,
+    "rendered": 4,
+    "screen_time": {
+     "scene-1762a13213cb8baff32d53b2657fe5f1": 2.42,
+     "scene-70ef5380de09a7c92a20acec124ddafc": 7.37,
+     "scene-96c9eb315ae60411c0490c4f224b1450": 1.21,
+     "scene-ca9e781061d5b2a903a00cfb5034eb43": 1.25
+    },
+    "stock": {
+     "candidates": 8,
+     "on_theme": 4
+    }
+   },
+   "run": "51164128539",
+   "theme": "basketball_history",
+   "used_ids": [
+    "scene-ca9e781061d5b2a903a00cfb5034eb43",
+    "scene-1762a13213cb8baff32d53b2657fe5f1",
+    "scene-70ef5380de09a7c92a20acec124ddafc",
+    "scene-96c9eb315ae60411c0490c4f224b1450"
+   ]
   }
  ]
 }
