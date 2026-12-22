@@ -1,0 +1,59 @@
+"""22 Dec (run 51050192783): 225 suitable ballet scenes in the private archive, 4 used."""
+from carlecool import direction, library, scene_store
+
+
+def scene(n, film, quality, composition, **extra):
+    cid = "scene-" + f"{n:032x}"
+    return cid, dict(private_scene=True, consent=True, source="upload", director="woodkid", theme="ballet_dance",
+                     title="ballet dancer on stage", query="ballet dance", source_hash=film, width=1080,
+                     height=1920, seconds=6, page_url="urn:x", licence="CC BY", licence_url="urn:x",
+                     dna={"quality": quality, "composition": composition}, **extra)
+
+
+def setup(monkeypatch, clips):
+    got = []
+    monkeypatch.setattr(scene_store, "runtime", lambda: (None, "b", dict(clips)))
+    monkeypatch.setattr(scene_store, "fetch", lambda client, bucket, cid, e: got.append(cid))
+    return got
+
+
+def plan():
+    return {"director": "woodkid", "quality_floor": {"composition": 0.35}}
+
+
+def fake_fit(entry, director, theme, plan, rule, uses=None):
+    return {"score": 0.5, "parts": {"composition": entry["dna"]["composition"]}}
+
+
+def test_refused_scenes_do_not_use_up_the_downloads(monkeypatch):
+    monkeypatch.setattr(library, "v2_fit", fake_fit)
+    bad = [scene(n, f"bad{n}", 0.9, 0.1) for n in range(30)]
+    good = [scene(100 + n, f"good{n}", 0.5, 0.6) for n in range(10)]
+    got = setup(monkeypatch, bad + good)
+    data = {}
+    scene_store.hydrate(data, "woodkid", "ballet_dance", set(), set(), set(), 7, plan=plan())
+    assert set(got) == {cid for cid, _ in good} == set(data["clips"])
+
+
+def test_the_same_gate_still_applies_after_the_download(monkeypatch):
+    monkeypatch.setattr(library, "v2_fit", fake_fit)
+    assert direction.is_v2("woodkid")
+    cid, bad = scene(1, "a", 0.9, 0.1)
+    assert library.refused(dict(bad, id=cid), "woodkid", "ballet_dance", plan()) == "below_director_floor"
+    assert library.refused(dict(bad, id=cid, title="grilled meat", query="food"), "woodkid", "ballet_dance",
+                           plan()) == "off_theme"
+
+
+def test_films_take_turns_before_a_second_scene_of_the_same_film(monkeypatch):
+    monkeypatch.setattr(library, "v2_fit", fake_fit)
+    clips = [scene(n, "one-film", 0.9, 0.6) for n in range(20)] + [scene(50 + n, f"f{n}", 0.5, 0.6) for n in range(5)]
+    got = setup(monkeypatch, clips)
+    scene_store.hydrate({}, "woodkid", "ballet_dance", set(), set(), set(), 3, plan=plan())
+    films = dict(clips)
+    assert len(got) == 6 and len({films[c]["source_hash"] for c in got}) == 6
+
+
+def test_only_private_scenes_are_counted_by_film():
+    assert scene_store.source_of(scene(1, "film", 1, 1)[1]) == "film"
+    assert scene_store.source_of({"source_hash": "x", "source": "coverr"}) is None
+    assert scene_store.source_of({"private_scene": True}) is None

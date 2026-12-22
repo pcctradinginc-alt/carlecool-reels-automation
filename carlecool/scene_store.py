@@ -100,18 +100,26 @@ def local(cid):
     return Path(scratch().name) / (cid + ".mp4")
 
 
+def source_of(entry):
+    """Original film of a private scene; None for every other clip. All scenes of one import
+    carry the same search word, so variety is counted by film, not by search word."""
+    if entry.get("private_scene") is True or entry.get("shared_ballet"):
+        return entry.get("source_hash") or None
+    return None
+
+
 def rotate_sources(matches, used_at, prefer, locked):
     """Offer one cut per approved source first, oldest use first within each priority."""
     last = {}
     for cid, entry in matches:
-        source = entry.get("source_hash")
-        if source and entry.get("shared_ballet"):
+        source = source_of(entry)
+        if source:
             last[source] = max(last.get(source, ""), used_at.get(cid) or "")
     ranks = {}
     seen = set()
     for cid, entry in matches:
-        source = entry.get("source_hash")
-        if entry.get("shared_ballet") and source:
+        source = source_of(entry)
+        if source:
             ranks[cid] = (cid not in prefer, cid in locked, source in seen, last[source])
             seen.add(source)
     slots = iter(sorted((pair for pair in matches if pair[0] in ranks),
@@ -146,8 +154,12 @@ def fetch(client, bucket, cid, e):
     return path
 
 
-def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None):
-    """Bound downloads per selection. Keep the existing theme, history and quality gates."""
+def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None, plan=None):
+    """Bound downloads per selection. Keep the existing theme, history and quality gates.
+
+    With a `plan` the selection's own gates (library.refused) run on the catalogue BEFORE the
+    download: otherwise the few downloads go to clips the director refuses right after
+    (run 51050192783: 356 ballet scenes, 225 suitable, 5 left of 14 downloaded)."""
     if not limit or not director or not theme:
         return
     from .camera_batch import ROUTES
@@ -164,6 +176,11 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None)
                  and (director, theme) in ROUTES))
         and e["source"] == "upload"
     ]
+    if plan:
+        from . import library
+        fits = [(cid, e) for cid, e in matches if not library.refused(dict(e, id=cid), director, theme, plan)]
+        print(f"Private scenes: {len(fits)} of {len(matches)} pass the director's gates")
+        matches = fits
     matches.sort(
         key=lambda pair: (
             pair[0] not in prefer,

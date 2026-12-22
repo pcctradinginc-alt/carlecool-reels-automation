@@ -178,6 +178,31 @@ def v2_fit(entry: dict, director: str, theme: str | None, plan: dict | None, rul
     return fit
 
 
+def below_floor(fit: dict, plan: dict | None) -> bool:
+    """Is a measured part of the fit under the director's quality floor?"""
+    parts = fit.get("parts") or {}
+    return any(parts.get(k) is not None and parts[k] < float(v)
+               for k, v in ((plan or {}).get("quality_floor") or {}).items())
+
+
+def refused(entry: dict, director: str, theme: str | None, plan: dict | None) -> str | None:
+    """Why candidates() would refuse this clip, from the catalogue alone (no file needed)."""
+    from . import direction, theme_gate
+    from .stylegate import blocked_words, flag_mismatch
+    video = to_video(entry)
+    if blocked_words(video):
+        return "blocked_content"
+    if flag_mismatch(video):
+        return "flag_mismatch"
+    if direction.is_v2(director):
+        rule = theme_gate.topic_rule(director, theme)
+        if rule and theme_gate.topic_reason(str(entry.get("title") or ""), str(entry.get("query") or ""), rule):
+            return "off_theme"
+        if below_floor(v2_fit(dict(entry), director, theme, plan, rule), plan):
+            return "below_director_floor"
+    return None
+
+
 def candidates(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
                limit: int, diagnostics: dict | None = None, plan: dict | None = None,
                used_at: dict | None = None) -> list:
@@ -243,9 +268,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
         if v2:
             fit = v2_fit(dict(e, id=cid), director, theme, plan, rule)
             e.setdefault("director_fit", {})[director] = fit  # persisted with the catalogue
-            floor = (plan or {}).get("quality_floor") or {}
-            parts = fit.get("parts") or {}
-            if any(parts.get(k) is not None and parts[k] < float(v) for k, v in floor.items()):
+            if below_floor(fit, plan):
                 counts["below_director_floor"] += 1
                 continue
             score = float(fit["score"] if fit["score"] is not None else 0.5)
@@ -260,8 +283,8 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
         score += 0.02 * max(0, min(3, creators.get(e.get("creator_name"), 0) - 1))  # Phase 2: clips of the same producer / series fit together
         pool.append((score, video))
     pool.sort(key=lambda x: -x[0])
-    if used_at and any(entries[v.id].get("shared_ballet") for _, v in pool):
-        from .scene_store import rotate_sources
+    from .scene_store import rotate_sources, source_of
+    if used_at and any(source_of(entries[v.id]) for _, v in pool):
         ranked = {v.id: (score, v) for score, v in pool}
         ordered = rotate_sources([(v.id, entries[v.id]) for _, v in pool], used_at, (), ())
         pool = [ranked[cid] for cid, _ in ordered]
@@ -269,8 +292,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     counts["eligible"] = len(pool)
     chosen, motifs, deferred = [], set(), []
     for score, v in pool:
-        entry = entries.get(v.id, {})
-        motif = entry.get("source_hash") if entry.get("shared_ballet") else v.query
+        motif = source_of(entries.get(v.id, {})) or v.query
         if motif and motif in motifs:
             deferred.append(v)
             counts["motif_deferred"] += 1
@@ -291,7 +313,7 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
     if os.getenv("CARLECOOL_PRIVATE_SCENES") == "on":
         from .scene_store import hydrate
         try:
-            hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=used_at)
+            hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=used_at, plan=plan)
         except Exception as exc:
             print("::warning::Private scene selection failed:", type(exc).__name__)
     if prefer:
