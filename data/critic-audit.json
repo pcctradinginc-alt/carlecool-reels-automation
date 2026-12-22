@@ -1,97 +1,97 @@
 {
- "at": "2026-12-22T11:33:45+00:00",
+ "at": "2026-12-22T19:18:21+00:00",
  "min_n": 40,
- "decisions": 191,
- "labelled": 169,
+ "decisions": 195,
+ "labelled": 172,
  "critic_score": {
-  "auc": 0.527,
+  "auc": 0.535,
   "ci90": [
-   0.447,
-   0.605
+   0.461,
+   0.611
   ],
-  "n_good": 100,
-  "n_bad": 55,
+  "n_good": 101,
+  "n_bad": 57,
   "status": "not predictive"
  },
  "plan_total": {
-  "auc": 0.347,
+  "auc": 0.349,
   "ci90": [
-   0.243,
-   0.459
+   0.251,
+   0.466
   ],
-  "n_good": 46,
-  "n_bad": 25,
+  "n_good": 47,
+  "n_bad": 27,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.605,
+   "auc": 0.609,
    "ci90": [
-    0.499,
-    0.723
+    0.494,
+    0.713
    ],
-   "n_good": 46,
-   "n_bad": 25,
+   "n_good": 47,
+   "n_bad": 27,
    "status": "not predictive"
   },
   "quality": {
    "auc": 0.484,
    "ci90": [
-    0.37,
-    0.6
+    0.375,
+    0.603
    ],
-   "n_good": 46,
-   "n_bad": 25,
+   "n_good": 47,
+   "n_bad": 27,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.391,
+   "auc": 0.388,
    "ci90": [
-    0.288,
-    0.511
+    0.28,
+    0.504
    ],
-   "n_good": 46,
-   "n_bad": 25,
+   "n_good": 47,
+   "n_bad": 27,
    "status": "not predictive"
   },
   "variety": {
    "auc": 0.397,
    "ci90": [
-    0.31,
-    0.498
+    0.3,
+    0.499
    ],
-   "n_good": 46,
-   "n_bad": 25,
+   "n_good": 47,
+   "n_bad": 27,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.581,
+   "auc": 0.574,
    "ci90": [
-    0.473,
+    0.468,
     0.69
    ],
-   "n_good": 46,
-   "n_bad": 25,
+   "n_good": 47,
+   "n_bad": 27,
    "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.449,
+   "auc": 0.443,
    "ci90": [
-    0.352,
-    0.534
+    0.355,
+    0.53
    ],
-   "n_good": 46,
-   "n_bad": 25,
+   "n_good": 47,
+   "n_bad": 27,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.585,
+   "auc": 0.578,
    "ci90": [
-    0.478,
-    0.696
+    0.474,
+    0.682
    ],
-   "n_good": 46,
-   "n_bad": 25,
+   "n_good": 47,
+   "n_bad": 27,
    "status": "not predictive"
   }
  },
@@ -154,17 +154,20 @@
    "status": "insufficient"
   },
   "visual_sampling": {
-   "auc": 1.0,
+   "auc": 0.5,
    "ci90": null,
    "n_good": 2,
-   "n_bad": 1,
+   "n_bad": 2,
    "status": "insufficient"
   },
   "woodkid": {
-   "auc": 0.562,
-   "ci90": null,
-   "n_good": 8,
-   "n_bad": 2,
+   "auc": 0.593,
+   "ci90": [
+    0.222,
+    0.926
+   ],
+   "n_good": 9,
+   "n_bad": 3,
    "status": "insufficient"
   }
  },
