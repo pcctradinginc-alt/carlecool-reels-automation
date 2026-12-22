@@ -65992,7 +65992,7 @@
   },
   "pxb-110442": {
    "added": "2026-12-11T20:49:02+00:00",
-   "checked_at": "2026-12-19T20:06:45+00:00",
+   "checked_at": "2026-12-22T16:04:06+00:00",
    "creator_name": "Alkurya",
    "creator_url": "https://pixabay.com/videos/id-110442/",
    "director": "woodkid",
@@ -66045,14 +66045,15 @@
    },
    "height": 720,
    "id": "pxb-110442",
-   "last_used": "2026-12-19T20:06:45+00:00",
+   "last_used": "2026-12-22T16:04:06+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-110442/",
    "query": "choreography",
    "runs": [
     "48864848373",
-    "50532026369"
+    "50532026369",
+    "51100593548"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -66116,6 +66117,20 @@
      ],
      "run": "50532026369",
      "seconds": 4.67,
+     "slot": null,
+     "theme": "ballet_dance",
+     "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-22T16:06:28+00:00",
+     "director": "woodkid",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "51100593548",
+     "seconds": 1.67,
      "slot": null,
      "theme": "ballet_dance",
      "version": "2.0.0"
@@ -104153,10 +104168,10 @@
   },
   "pxb-241800": {
    "added": "2026-12-17T19:03:18+00:00",
-   "checked_at": "2026-12-22T11:49:24+00:00",
+   "checked_at": "2026-12-22T16:04:01+00:00",
    "creator_name": "xBriantcx",
    "creator_url": "https://pixabay.com/videos/id-241800/",
-   "director": "dexter_navy",
+   "director": "woodkid",
    "dna": {
     "blockiness": 1.007,
     "camera_direction": 6.2,
@@ -104206,21 +104221,22 @@
    },
    "height": 2560,
    "id": "pxb-241800",
-   "last_used": "2026-12-22T11:49:24+00:00",
+   "last_used": "2026-12-22T16:04:01+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-241800/",
-   "query": "dance floor",
+   "query": "ballet",
    "runs": [
     "50132438334",
     "50382746008",
     "50532026369",
-    "51044545137"
+    "51044545137",
+    "51100593548"
    ],
    "seconds": 8.0,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2024/11/17/241800_medium.mp4",
-   "theme": "nightlife_dj",
+   "theme": "ballet_dance",
    "title": "ballet, ballerina, dancer, mirror, reflection, pointe shoe, ballet studio, tutu, pink, rehearsal, dance, movement, balance, grace, floor, shadow, classical dance, practice, leg, arm gesture, low angle",
    "width": 1440,
    "window": [
@@ -109509,7 +109525,7 @@
   },
   "pxb-237456": {
    "added": "2026-12-19T08:12:07+00:00",
-   "checked_at": "2026-12-22T13:02:43+00:00",
+   "checked_at": "2026-12-22T16:04:06+00:00",
    "creator_name": "RuslanSikunov",
    "creator_url": "https://pixabay.com/videos/id-237456/",
    "director": "woodkid",
@@ -109562,7 +109578,7 @@
    },
    "height": 1280,
    "id": "pxb-237456",
-   "last_used": "2026-12-22T13:02:43+00:00",
+   "last_used": "2026-12-22T16:04:06+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-237456/",
@@ -109572,7 +109588,8 @@
     "50495232414",
     "50527900788",
     "50532026369",
-    "51050192783"
+    "51050192783",
+    "51100593548"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -114427,7 +114444,7 @@
   },
   "pxb-211761": {
    "added": "2026-12-19T19:35:14+00:00",
-   "checked_at": "2026-12-22T13:02:25+00:00",
+   "checked_at": "2026-12-22T16:04:01+00:00",
    "creator_name": "monirulislam_bd",
    "creator_url": "https://pixabay.com/videos/id-211761/",
    "director": "woodkid",
@@ -114480,7 +114497,7 @@
    },
    "height": 720,
    "id": "pxb-211761",
-   "last_used": "2026-12-22T13:02:25+00:00",
+   "last_used": "2026-12-22T16:04:01+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-211761/",
@@ -114488,7 +114505,8 @@
    "runs": [
     "50527900788",
     "50540946641",
-    "51050192783"
+    "51050192783",
+    "51100593548"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -114614,7 +114632,7 @@
   },
   "pxb-227859": {
    "added": "2026-12-19T19:35:51+00:00",
-   "checked_at": "2026-12-22T13:02:47+00:00",
+   "checked_at": "2026-12-22T16:04:09+00:00",
    "creator_name": "xtrovarts",
    "creator_url": "https://pixabay.com/videos/id-227859/",
    "director": "woodkid",
@@ -114667,7 +114685,7 @@
    },
    "height": 1440,
    "id": "pxb-227859",
-   "last_used": "2026-12-22T13:02:47+00:00",
+   "last_used": "2026-12-22T16:04:09+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-227859/",
@@ -114675,7 +114693,8 @@
    "runs": [
     "50527900788",
     "50561299136",
-    "51050192783"
+    "51050192783",
+    "51100593548"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -115033,19 +115052,19 @@
    ],
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-22T14:05:54+00:00",
+     "at": "2026-12-22T15:55:33+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.955,
       "composition": 0.0,
       "emotion": 1.0,
-      "light_color": 0.86,
+      "light_color": 0.764,
       "motion": 0.061,
       "narrative": 1.0,
       "originality": 0.5,
       "technical": 0.525
      },
-     "score": 0.5499,
+     "score": 0.5326,
      "themes": {
       "ballet_dance": true,
       "step_knot": true
@@ -115167,19 +115186,19 @@
    ],
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-22T14:05:54+00:00",
+     "at": "2026-12-22T15:55:33+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 1.0,
       "composition": 0.419,
       "emotion": 1.0,
-      "light_color": 0.591,
+      "light_color": 0.98,
       "motion": 0.767,
       "narrative": 1.0,
       "originality": 0.5,
       "technical": 0.314
      },
-     "score": 0.6438,
+     "score": 0.7139,
      "themes": {
       "ballet_dance": true
      },
@@ -116268,19 +116287,19 @@
    ],
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-22T14:05:54+00:00",
+     "at": "2026-12-22T15:55:33+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.761,
       "composition": 0.076,
       "emotion": 0.686,
-      "light_color": 0.742,
+      "light_color": 0.308,
       "motion": 0.53,
       "narrative": 1.0,
       "originality": 0.5,
       "technical": 0.356
      },
-     "score": 0.5208,
+     "score": 0.4428,
      "themes": {
       "ballet_dance": true,
       "step_knot": true
@@ -116439,19 +116458,19 @@
    ],
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-22T14:05:54+00:00",
+     "at": "2026-12-22T15:55:33+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.642,
       "composition": 0.71,
       "emotion": 0.468,
-      "light_color": 0.549,
+      "light_color": 0.491,
       "motion": 0.49,
       "narrative": 1.0,
       "originality": 0.5,
       "technical": 0.334
      },
-     "score": 0.6073,
+     "score": 0.5968,
      "themes": {
       "ballet_dance": true,
       "step_knot": true
@@ -121973,6 +121992,81 @@
    "window": [
     5.08,
     8.0
+   ]
+  },
+  "wm-0e2017b95961": {
+   "added": "2026-12-22T16:04:26+00:00",
+   "checked_at": "2026-12-22T16:04:26+00:00",
+   "creator_name": "Wikimedia Commons (public domain)",
+   "creator_url": "https://commons.wikimedia.org/wiki/File:Beautiful_Igbo_cultural_dancers.webm",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 0.985,
+    "camera_direction": 60.7,
+    "camera_motion": 0.449,
+    "contrast": 0.7166,
+    "edge_in": {
+     "embedding": "QCPzLtgqeamUqJAXxaHtmkEnBStLlNQgNKlvGC6q06dNscKi+qt7JaMkTyz3qSolF5EArRynVhiyE1IgbShhoiQggCatIlsra6rpLG8oMKiJoYWp6i0hqgopKqdMqGwkiyYmpEypAio+pGEpQ69Aoaum2iHeJawlrKuYKTkcd6F/qDUdfySTpEYd/qciqS4pFR76H9ujHCvNLpyVy5w4JKoeqySFpVahTiIwiF+hGKgtp2ygjql0ql8jzySApTQcv6EPKLwjbyg2KB6nNCl2JRgicySOInyp4BunJQGtISCVo+mdkSi5pk8mLCdpodeuGaR0pKEh+qqWq3MhGSZenPCloCyoJBaol6pmJDCfrypnnwgiGKxtoNYiDio7pAAqaijtKF0QaqaELB6Y8abIn2MxYaWTpJ8pn5ZSmoylT6j6nFYpZJuZqOMlMKwoiAMmSSYUIIegH6PuIbgiJg56Mz6prx+HMAclDys6p2ykv54ZIBmk2ij0qbgmziWvJ34y/aTGGMcp3yMyINilpCQHGSseqR3Npk2tpyS0npqm2xgYIRIfkqidqKOBESBEKzianyEEpyqrZqdRICmkgaejncIqa5s5KCwpXKRHo7wnMagSrmccdCzBIEAp6R/JJHcg8iUvKfEoZaoEJB+WB5SsqUAqFijHoMCn5awhqf6rr6ICIe+o9aiMHkUr9qVoKJOqjB/6GG4kVKtcqT6dQi30ooymkyg8K5soKCiQpyoj4K26LDMOL6cZIcKs6qHipAuo56JaqLWoP6rVG9yo+6bMocKiVKdUJtAjZy2uqqyp9yBMqRKaWaZvsdUaUiRmoeMrL6khH6CglprgoGWr35wiJeyiYagjG5oqIjC7JTqshyfcHLKRqihNql6olSdZK38inKe8KEOc6ycinwCcTqPrJtogp5Wsoy+lh7CDKymp4qKZq7OoFalXKgMj5550pYiqtKjDJMCqm6miJsierSMBIw6p3CMmJb0kUYF8mxeV1ykWKDEr7aR/KMehcCCjILIrRalBL5ikwZ0uHvor6STgB6ClAKZ4rN0gT7Avp7Wk4aWjKoOpIajGoWAj6Sk2KpMgOqDkmcASRSMDH0EopyhxI/ict6k+px+gL6sTq+QhD6VFraUmvCFzJA0mQSnUrkyxchhgKPwo1KhglFCrCygVqROdCqkpq9yd5q5TpAWsfKCmLR2paip9K3aQB6jdHuEgwSUQJduTECkuKvolAiQcJkucbiYNmgerkqlWp7uSqapgpMkWGqcVqFmgzaMNK60fY612q9QL3ix7LdWnXyXnHvSq/5lVNISpOyBxHtMjKylxJVQoJahmqWYmgykWKQ2sYCUrqIApcCSDqQeSNCWtJA==",
+     "lab": [
+      58.67,
+      8.62,
+      11.09
+     ],
+     "luma": 0.5671202540397644
+    },
+    "edge_out": {
+     "embedding": "RSOyL12WoKk3qKCkk51hneklmyQfKI6UMqeIqAmriqpMseudzaz3KqygeCzcqMChRiBAq82nYhzSnIEmYigLI7ajvCj2JY8pnqtaKwEpY6W/IomrwC05qTQsc6PPp6AcfiAhpEqpJyiSpg4oWa9RlzykBKQeH00n5qt4KGyjyqRhqgonW5mAIDEoFKgQqW8l9p3MJ+OmXCYaLrgoBqYCI8QYxScmpNaG65keogyly6l1pSKjTamiqqwpdCS0oUIkPR2bKP2ceCjlJDGmvCn6H3MfHhwEKHioFiK8I7Sq0KBcqGmmmyRbqHUkuiimHQisrqdbojchpqg5rDci6yQKngKl6CqEoOClp6nVH2Co/h8QIVscL6z5pm4ovyk/pUIsGigKKakozKBcLDScT6Z0GO4xQ6YNnhAqMyJ6oxWqwaphInsoSaQvqXkp7K1NpPorDCsyHHmmm56JJD8aFaKqMmOnPCV5MA0oPyZinHen7CCrIuml9idGrHQp7CgFI/oys6TPphQo9xj5H76a3iR9Iw8s9Z4fqPWs5SMzIDmf75jNJKgXjKRBrCYY3p9+LdgnBCmMqdKpQavKJJ2itahwqiErQB8RKiwncqUbpqokBKijq+YU6iqcIQwq0hpeJoEnoyUpLRIpwabTIR0aE6PKqIYnTSuKJ5ynyagOqcGt1RDXGUCkbaiLJ64r8KcoJMqsYx+vJlkkjKMJrCqT6CiaGjGkQiebKBQmoSVkqbci66xxLJSklae4KE+tVyFlqs6kzKRXpYiq3qDdI6SpZqRTpFGg5qR3HHAmnizAq1+mjx/4m4WgL6T6sW2RRB0BHBss0accmrepliUUHzSpDqGrnnGgbqWUIg4rLi3fJgSvFihlJCmlbiiOqV+prBmGKduc/aijnwcS0h5TpUWjRqWuKDmifSY9Ih2j5bC9LRSoQKR6qyWm+KA/LH8lgCQ9pzql9adhJJSkmaymKFYlECpoJsOqPCYroGUkPB0Xo4aklzBKJoMsJ6gKJUCZTyJzm8koeqnbMOKjHKCSIKAqASbLoh6knqklq08k3rFvHwQhh6H+KNCoSqNrqaIkuyo9KkMoUaJ1ohShPyb6pcYntybpJK+iJarlppmkbKlLqVkmjR+mqqEnnpmylikkgCgprMSxTSH/J9UoOqiZpdekOCSAqOCeo6ixrAMd0K9MppmpRaV8Kg6qbiR3KdGT/RryEoUXVZ+HKLMkSigWKnMlRRR0oYMUniSJlfupuajdqLUnV6khpF6ZjapaqHqdbqOnLGsfsanIqWap5i4ULYanZyBIJYurYZlNMaajUqVhqHYjtSQEKUcla6iGqXSc4yjxHdapEyebo40swhI/ooIm4SGEJQ==",
+     "lab": [
+      62.98,
+      9.52,
+      9.37
+     ],
+     "luma": 0.6114513874053955
+    },
+    "embedding": "PyHoLxkhiKklqVuibhh1IAIlIij5JjcbLKexpqur16iysQWkAaviKdaaCSynqlAihx4grEWpohofHQwnRCmgIpSgDCjUJG0q4qq6KhQp36TWkwKs7S0+qVosoqOCpiokcSQNpiypLymGpd0mN7BAGbCmJ6WtJ9kmC6sRKRETsaLZqfQlz5Q6pRonRackqdgl9J2HKEelfCkCLhAk2KDWJeAWnyilppsc7CL7mWOkfKmxpV6gcalfqxopKCa+pAQkBRapKoycSShdJdumnClWHh0kFiPhJF6oFCHWJTOs0J6Vpn+kwyRwpnIlvyYXoJOspKRSpZIkNqoJrCEiACegmQaoHCxnnP6ln6oNIX2lkSRVHoYgD6w6ouongClNpaoszClDKF0jKaZtLE6hS6cZn6Ex9qYMpHwqfCEIpSuo+6lrIWknTpr6p+wnBKw6pqUqACkyJHKhLxnQlYYiJBRNM8SoSyHxMJ0nLymIpGumRpyYIESjqyFvqzgqniemJBsz0KSBo+UoaSHGIYGltSGgIxEr6JWfqAStcCHAGf6mGBhKHrojU6WaqiAciJvBLMQmUid7qRmqdqmCIu+gW6j+qVUqSR2HKdspx6RyoYwlwqY5ra2ZBCwbIFgpcSRlJWUmoigPLdYpvKmzICQJE6B7qBgoXCpYJpmo8akiqaqtQA+jHGqoNql1JzEss6hdJ9WqFCUQJYoiNKhzqXmfPCymncmjbSb/KYEmdCfHpUgm863xLBaVc6hFJnStBhHXqO6kIqNaqGeovKUWIPGo9qSUoUGhP6TiHpom9yrKqhqmVyCeoR+f+qStscYNjiAoF6MqvamLIe+lXCTeGUSpl6F9GqCTBaeoJNAqlS5jIk6upCaJHSakHil4qbOo5yP4KW4g06YbHO0eTCNhneahPqVGKf+cqyQ6ma+mmLAfLHyoDaXmq3Koa6OnLLUkBiA9p2ul2ajFHFCoSKz7KE0kxCi0JF6oOiSQnREluZjSo2Cc6y9PJ2IsOqfqJsKYHihnF2krfqmKML6kg6SokjArWSY3oXGkZqhSq9IUc7EBHniRBaSqJ9qn1KQcpuMkpConKkMkBqLypHqf/iWdnJQoYyalJOoYw6m1ptqgy6jwquwo+pitq48n0iHVEHInoigWrYqxHJyWKakoO6jZoSmoTibwqEKXD6l/q/yVKq8hphCp16RCK2+odCXTKhYdhqQhmWUfrBQPJo4iTifpKSUo+iFVF54acSSCGMeoLakFqPYk96iapOcQiai1qDufGaM0LESYk6vQqhanhy6oLBao3SKYIUmrPx/JMuKmYKBOpUYmkSfjKKsnX6lQqpMcOygRJceruyTcozwriB4fpFYkBRmkIQ==",
+    "hdr": false,
+    "height": 1920,
+    "lab": [
+     60.48,
+     9.51,
+     10.29
+    ],
+    "luma": 0.5851,
+    "moment": 0.0192,
+    "motion": 26.7631,
+    "noise": 8.005,
+    "quality": 0.4324,
+    "ref_score": null,
+    "samples": 7,
+    "sharpness": 1423.1022,
+    "shot_size": "medium",
+    "subject_motion": 2.602,
+    "subject_x": 0.488,
+    "subject_y": 0.54,
+    "version": 2,
+    "warmth": 8.39,
+    "width": 1080
+   },
+   "height": 1920,
+   "id": "wm-0e2017b95961",
+   "keep": true,
+   "last_used": "2026-12-22T16:04:26+00:00",
+   "licence": "CC0 (Wikimedia Commons)",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Beautiful_Igbo_cultural_dancers.webm",
+   "query": "dancers",
+   "release_asset": "wm-0e2017b95961.mp4",
+   "runs": [
+    "51100593548"
+   ],
+   "seconds": 7.0,
+   "source": "wikimedia",
+   "theme": "ballet_dance",
+   "title": "Beautiful Igbo cultural dancers.webm",
+   "width": 1080,
+   "window": [
+    0.0,
+    7.0
    ]
   }
  }
