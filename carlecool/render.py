@@ -623,6 +623,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 max((source_durations[i] for i in base), default=0.))
         print(f"Director cut rules ({cut_rules.get('avg')} s avg, {cut_rules.get('min')}–{cut_rules.get('max')} s): "
               f"{before} → {len(intervals)} shots, avg {sum(intervals) / max(1, len(intervals)):.2f} s")
+    if (story or {}).get("single_take"):
+        intervals = [length]  # one-scene test (edit_test.py): exactly one shot, no cut
     from . import look as look_mod
     # Hook Intelligence (owner, 1 Dec): "music" moves only the first cut onto the first
     # musical accent (kick / bar) between 0.8 and 2.2 s — the pictures stay as they are.

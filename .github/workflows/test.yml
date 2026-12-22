@@ -36,3 +36,5 @@ jobs:
           node --test approval-worker/tests/*.test.mjs
       - name: Offline FFmpeg dry run (test music + test footage, never publish)
         run: python scripts/offline_smoke.py
+      - name: Offline run of the one-scene test (both arms, never publish)
+        run: python scripts/offline_edit_smoke.py

@@ -190,6 +190,9 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
             new_entry[key] = str(direction[key])
     if direction.get("version"):
         new_entry["director_version"] = str(direction["version"])
+    for key in ("edit_arm", "edit_pair", "edit_take"):  # one-scene test (edit_test.py)
+        if facts.get(key):
+            new_entry[key] = str(facts[key])
     if facts.get("slot"):
         new_entry["slot"] = str(facts["slot"])
     if isinstance(facts.get("music"), dict):  # measured classes of the song part really used

@@ -81,6 +81,11 @@ on:
         type: string
         required: false
         default: ''
+      edit:
+        description: 'Trial of the one-scene test (never counts): one_scene | montage; needs style anthony_mandler; empty = off'
+        type: string
+        required: false
+        default: ''
       hook_experiment:
         description: 'Manual hook experiment (review mode; separate test mails, never a regular slot)'
         type: boolean
@@ -177,6 +182,7 @@ jobs:
       # hook batches only in the manual hook experiment, never in a regular slot
       CARLECOOL_HOOK_BATCH_SIZE: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.capacity || '' }}
       CARLECOOL_HOOK: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.hook || '' }}
+      CARLECOOL_EDIT_ARM: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.edit || '' }}
       # regular slots: one video, no trend variant B
       CARLECOOL_TREND_VARIANT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'off' || '' }}
       # Creative Engine V3 switches (audit 15 Dec: were read by the code but never set here).

@@ -359,6 +359,8 @@ def build_model(data: dict) -> dict:
                   "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     from . import within_song  # audit, 13 Dec: every song is its own control (report only)
     model["within_song"] = within_song.report(rows)
+    from . import edit_test  # owner, 22 Dec: one uncut scene against the montage (report only)
+    model["edit_test"] = edit_test.report(data, PRIMARY_PLATFORM, COMPARE_AT)
     return model
 
 
@@ -665,6 +667,9 @@ def summary(model: dict | None) -> str:
         parts.append("Hashtag-Test: " + " / ".join(
             f"{names.get(a, a)} {i['n']} Posts, Median {i['median_views']} Views"
             for a, i in sorted(arms.items())))
+    if model.get("edit_test"):
+        from .edit_test import summary as edit_summary
+        parts.append(edit_summary(model["edit_test"]))
     if model.get("within_song"):
         from .within_song import summary as within
         parts.append(within(model, platform or "tiktok"))
