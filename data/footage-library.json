@@ -6954,71 +6954,78 @@
   },
   "YDGCVTYIwp": {
    "added": "2026-11-28T08:48:16+00:00",
-   "director": "night",
+   "director": "anthony_mandler",
    "dna": {
-    "blockiness": 0.926,
-    "camera_direction": 151.4,
-    "camera_motion": 0.579,
-    "contrast": 0.473,
+    "blockiness": 0.901,
+    "camera_direction": 25.7,
+    "camera_motion": 0.815,
+    "contrast": 0.4693,
     "edge_in": {
-     "embedding": "yiRSI/okr6iIpG2qZhchKJiYmyr0qcYoHKOSJCuX0KFRqYkkk56vi9ggXxDKqSmln6lOpcSglCcBql4taxxlKPIZmSa4JbaZDaUDmcCo4xc0HvCpHasCKiwot5rWLxgNTyhtoXkkXBwLpFYh1qwVo6GpMiDAGKyaHbJ6pxwnISd6GzCgOiUJLaEl4KuRqIieWCcxrBCjRB64mQkrX6m8HiMm9J60q9GpTSuwoxckniSJKT+qgZ2EIrIll6ztoQoizCWongAhSiZdmeeUTSgIE2AsRCsKJQGbcyjTlG2ljiPeJRScwKzpKrMW3h4Rq8Cn3KbDrV4r0CtKHl+mIKrPKfcblh5Mnh+kuqeBKywlVCo+qVwpi6qRKSYp3ihpp50o1yBtp52bV6hGGdKoCSbXKek1giAEqaSjZSTIoYUsW5szpJmltJ37FfuTZp2LIwYkSqgQqLasYqE9j16jJyHeK0oePahkqA6oQxmDrGMjtRrPJwGl7CeLIPmkvynSJuykYKs9oSemFyfVpOOpIqaXpyil6SkzqKAbfKlBIzCkqygupK0nQ6gPlL+nZp0IJ66sLCx6qsQiF5uuoU0hAqpuGu4oCKu0pFil86TCqIMtsBK4rcKg4B+uLCacZqtkpk6pairAI74pBBwoDDEk3aA9IJ6bkaSbLLGk/aaRqNiq66NmnRGffK8qn5In9qZjKQwo4p5sJdwl6KRlhCCnDKf3GfYhGCqxpYylZyoBqDKkdSQxnSaoNhauLB2kb6hbpg0abyRFnCKhzKntKVmlhp3lJPGnfB0zmLgn/q0+pRMny6wDq7Ah7q/otYIp1SyOJCOotiUOlL2hLh9VJBgbBKltrTEoPyQlrE2ePqkXGjavuJ/crCsoMKiAJwesqyqoIwigBKwapFmpz6aYpWaqNSxjqRclgKiUKc0tRi0eK+enrqrlJsQekaPiotEkUqS/pXmV96fVKSyQ8Rs+JDgq26cWK2gpYSlflaupFqpuKfOncKMbl0kl4iZxq5GlKiwontaV1Z7QLych+Sb7mMOirJ0BmjglChQUJY4heKbNpJ+Rc6I+J5qmc5d5K+ibeyhfpFoiUSTXKHsfp52ErDIlqKgQKaOiQaK6J9YgICXGHW2NZ6kXGlIiCaqvqVAnVyf8HhUkvio/rzgcXyZtJ9MshxTEIFKi6yNLKWMTniWGqtYh3ZVJKIMnlBtqJ1urB6i4K4kcMKGGqdssVCLKpRgn7yQkK/4koqh4qD6sAx5yG1+oiSbOJoQl3KVSrJ0tGCQ5KKInJabGHJAjZJy9KI+kMaoVoJEeWJjbMXuru6SGJ/egdSAuIt6k/SBCpayoxadyJl6rmqM6KBSfsCoVH4SYIKg2Kg==",
+     "embedding": "3iFsJaomjqZVpeiovRvdJy6dJSotq+8o/plYJM2UC6Prq3kdJqHmngIkZhyxqRCkDKoGov+iqSZ5qYwt+6GMKMYbmCa+KEoXwqK6HZKm+iJelYeqnKqdKXYoeRgDMAch0CXIpB4ghZ8VmmwheK3jn9GpFCSMGowe7bFypjAhZCdSHrOLvybYLgYoH6wSqH+clii+rCqluShxlTArS6kToGIoWZwsrF+oBCzgn34n4ST2KsSqIqSzJM0lv6y9n14l8CSJpI0jTiVooMAi8ShKllotFSzXHiuggiHqGIWosBxVIvEkqKxiKVUb3CD4qVKmpqZ5rYUrBSppJWenaqoMKrIj/CJxJEafWaUuLCAmHCwrqZkoTaztKdYmyyhrqBMnIZikpUmifaidHg6oPyFuJ2g17iITqf2k1iSYoKYsryHUntGk3JOQlPIW56B/nMomSaTspWKshBRyI3Kg5yFiLf6YkqoxqXGo5Q8wrIYYYhziJOWj0yMVHw6njiheIdio8ajYpA+jaimgplyor6TCpHCjEyivpIUevqkUGTiWYCnToDsnlagsHRCpFKJKJiysYyz8qHMcC5dGn8ckFqtOmNkmHatDpcmko6TqqG4thpx+rZCXUB4WLa2Zu6uKoiCpdCwrKP8oBB5umYcm6qIeJlIgqqJ1LNmeUKgSqG+s/KbBo4qiHK5inyoiR6tgKv0oPJzwJJUjdqOCJY2ooaR2oAwl2in9pfehDCvKqASkwx8toqiohhvTKi+mK6dWqHafdSQdnJcjZKleKvicIpnUJx6oHh6oIowoYq7FpDklAq32qXQahLBotQcpcCu6JHyoQSeimSycbiPCKO8e4qhKraonDyYlrbGkX6ibF2WupaKJre4opqU4JiGsVStGIFSaA6wOpSmqRKTCqHKspStxqCooUKrPKhsu6iv5KjGobKoCKU4aw5hcoeklb6RlpikgmKX8KFUkwhnLJMYp76RJK2MpUiWmEGerl6jvKBWpgajTIGsl4yYuqlmYtivBpU4W9KJhMD8kKylaok6QX5pgIrAmDZ6xJlAjG6NepRQjo6C/KDWoDQ2ZK6ueoCdUnl0mByaHKMoYACYIrHgiTqksKA2l7Z4JKbCaNCdZIhUc+agxH7YgtKufqnwlOSd2IOqU2yvKrzIlXSbdJmEtNhZYJfyjtyToKS2e9pyZqq8gqyLOKBApQ5mCKLmr5qatK+UaWaeEqQYt9CQNpG4otSVYK38lf6YRqbmrxhzbJIOonyT1ImsotqgQrCAuRByXJmooEqgpo5ckLJEKKrih/qk3lGefIBubMaOqu6YJKAalhyWnHlipNCLrorGqoKhdKOGs6aS7KGgb+CpeIJme6Kl9Kg==",
      "lab": [
-      47.75,
-      -7.96,
-      -2.02
+      49.75,
+      -9.01,
+      -3.01
      ],
-     "luma": 0.43894436955451965
+     "luma": 0.4568089246749878
     },
     "edge_out": {
-     "embedding": "6yXmotegf6lmozSqPyMQKPUbkCvmqWssPqWVJn2hxx8vqicnuqZcHUAVTyE9qreko6Z7qIMaCijcqSct3pr9KLKaGiRVJSiWLafxpMqo4hzYm9qpx6gzKxAokyQpMBcYEis6oAkhfaUsneaeW61FnEWp2pjXHZEjurFSo8Mk2yS3IMoZXyQ8LUUoTayFqBimQCjDqvalOyX5IfEqoKirIhcnTpVHqp2qUylWpVIi4SJ6KpeqSqQ3HogleasroH4cfiBTpoMkYCkunVEjQycPpC4sKCy5KDukRiefGdipGCLDJ1AgM6xGKu0ilSNGqt+qDacmrQAsoSm+ooejc6m1KIQk1x0XELClTqdpK8UoCyt4qEcmHKx3KAwppih8paAroJnPpN6bsqVkHi6pdSTTKOg1CR+jqMmkTCJtoyotmiC5mwunoJm/IDOhmRtjoIckKquopmuoSCDYJPKkBBtALQqZcqS6JGaolpI3rZokRp45JE6kUCzwnQWkVipNKP6pw6vPnVGnkCU5pvWoOKmspAUh0CyRppgkdKmTH5elQyNEm/IkW6nWoCqmeaG8HVisAiq4qrElOaSFpkMeAqlgobMo4qkcqCmlmJyfqZYsr6F3recX0RF2LXohAKxxpayo5SzAJzkshhyJIhgUF6SjKv4kcqF+J0mROqmFqP+slaBDpd2nzq/KCZ8mLKnBKikpMJxpKOolY6WOJWeoVKhFJzckIisBp1OliimmpSWlciYxn5GlFxsELc+fSqdkoE2lDh32HtmkWKnMKQamg6SuJ1epbB8lGkcnTKySpQUh0aw3qRMhCa/ptfMmWCzcKMKk5iF4otikaiIkKRcgMqoyrFUnECiWq7ej4ajolTGtYKcNrj0oEqX7Jlun8ylQHy2ZYKn+ppyoWad4pwOpeisTqGYlUqrBKnAswS4bLFqp5qjeJeQk06RkorgojKappMegDKilKyWjhSLHJDQoZ6SXKtAmjSiGIXar5KqyJ/ulaCqUpAYdQCaGqRqihytmoLgh96HFLyUapiSMIL2hYKHJmjEguCSHKGwXkartpDwaW56aKdao9CRMLa4cbicJkNqd3IZZKHUgIJxwrPUi/KhWKnSeCRySKaIiByaqoQinbKfXIhkcEKiwq6wj1Sn5HaskKyvUr3kd0SUPKJEsciQuIQ0b5yewK1qeoRoerDsgVaBYKNknlyGnKOqp5qW1K7EhSKA5qYss6xz/pNAovSVLK5kgOak/qLGoj5wlIL+pKCjWJfck3agHq+gt6SO4Jdgnq6jlHbMmW5jtKM2cE6lAolglUaatL1upOKjPIeOjah8WE+mgZR6GpDOpSRQ9J3OpAajKKF6lESlxJIeaNaiGKg==",
+     "embedding": "iyYKn5wlmqgQqKqoxiPHKGWk/iiSq80qsqRqJCelYqLpq3AcgadXmewfuB0bqRin/qcIqMYdDyhhqO8sFKMzKGggWxpCIHmgPahHIoqow6JmoSmqYaUaKX0mYggzMNSc5Ss5jPob26YppJWl/q1zI3GoBiCqnugk+LGZpR4mjyfUJbMNZSJGLDwoQqxkqZsgOye3q5KoECAfJQor5KdzJgIlLR2BrEyp/Slxn8sh9SZFKZSp/qN5omUknqyvoOigyiPYpVkl8ypHGA8muSYMpwMsdyy+HUqmxSaYmn6sJh5ZJWAlXqvGLIkZGiUFqWqq2ahVrfosJil6pCqk86evKVQjxZ5eI6ii5aS1KCcpDChIplQk+6vIKIsp4inroz4q66POoQihb58mH3epRh1iJqk16SXwqFGeLyAOplAt1pzpEyCYKhsaI9KbSaksqEApHqrPo1GjqJ5qJEGfwxASLVSiyaW0KCGjECGsreIgUqKEHKWnxyh4Hq2nCSqCKBisNKsqpVqqACq8pg+oTqr3oJ8gNipspxuUwaihIROgHCesorclw6gtHDmnRJ2nnkysPSq5qdEm4ib2powimapGlwIoPKn+qRal+KLLqYUsBaUirLgjUiaaLJAjm6yCpQKoRC0WJBgpwyHUI0+kjZ3yKJAoIacQLBmiO6VjqXWrgJ7jpEmoKbBXm3wpLqkvK8oowaMVJEMlh6EYKLilqamWJiwn3SspqAKaDSmVoiagQxz8GGubaB3kLOek+KTrne+keoSgFHamoKn5K66nUqjkJNioMSN3H6onNrDnqOckAKq+pQYpMbCotYMnDSwIIykhlBe7otihhaFMKCYar6s7rHMmOSjgq0Gn66KWHMCrFaTsrQUqdagQKKipfSspFM2hB6nvo5+qsKQ2qIGrkiyPqDchbqx9KT4skysjLLym26sFIvuh4p3yFsElm6l3pE6lqKGXKkShTCA6J/Ml06HgKwgqeyh1IyGshKkBKaekXZ6UpA2Z6SUpq72gvSlTpUQkpKP+L4Ae5SSaFscauCE0oK4kVyfBKDShVKkyqVIf76OQKRGr8hawLdMibCSQJdwb6hweJosaDCHjp5AlbKybKD4Y+qIfKlQgOSQmDkqmnqjDJGkfLarMqY8hjCiDoTckZigjsJUjaicoKU4qNyFHJhYgKii4Kyylj6FlrLIkBBk+JuQbziHBJ4aop6ZDK6gkqRzOqEwsPZmimMUmYSY4KuAkqql9qtWno5wjI9ymUyjNIusQ3KUbrBkuSCI9nNUknafSoFQixJt9KdGkVKislzAl7aFBMBar26k/G1KmXyhLHhigzJ+roK2kNRw9KHGsx6IvKnGgACy6oXYZN6jnKg==",
      "lab": [
-      50.26,
-      -9.71,
-      -4.54
+      46.57,
+      -9.5,
+      -3.62
      ],
-     "luma": 0.459066241979599
+     "luma": 0.4233447313308716
     },
-    "embedding": "LyUQn3Ijtqi5pNSpsyLmJ92VBSuRqowqO6H4JRWhW5+Xq6YkmaL/lHYhSiEbqtek26htp5yYTCf9qVotURcMKMmcQiY7JweMhaWbnVaoTiFkmAKq5Kk1Kh8oMhohMIEbKSmfn4gio6DunfcR0q2SmpapYiIVIBYh5rHxpVAkKic8HQQSmyRoLdAmL6xQqMSiISgzrESlFCfjIVsr/ah5FTwn7pSSq8WpSivQoXok6iRzKpWq2aH9IW8mbazLot4hXSOipCki9Sarnz8iGChbn5wsOCyFJlCebyf1khipMSHsJG0aX6zsKX8fxiFdqnyo7aamra0rbir8HSKlN6odKXkhJyBcIFKkIqibK2koYyu6qBcoxKuSKXooOykNqKMpTR2SpImfuKd6IXyoMyTDKMQ1eSIeqfulayTeoPYsKh+BoMSktpiVHjWYTxl3GEsm/qjLpoir25Y4I4+i7x4sLeyWOqikpZCnIZK/rFIkyAQqJoKk8ygLHDWl2SkEJmyoQKraoaKlCijhpROp8aZWpRudiSoMpmIg1amvIgujgidAoGMo26gNnd+oeKHlJHqsRiuWqYohqaDRo5ciyKlRm9oo/6qUpUekrKOVqWstR6KUrS4Y4B88LaQZDKyppW+pbyw+KAUrchasHu8hFqMVKLQj5KGuKu+dGqlQqGSsfqT+o4ekgq9CnawloKmAKsgofp2jJ0MmXqTTIIuojadDH68kxiojpmKlSColqK6h7iL4nsGnmxxPLNqjfKeJpa6fxyMJFlOfYqnuKe2jH6EBJxKpiRuVHawoVa0apJAknqy9qfoaDLDEta8oiyzCJsOlBiZIneGhPR8NKI0hq6mKrA4oICdLrECi1aVZFeqtV6OOrb0oa6a4Jluq1iqFG52fAqsXpVSp8KXJp82q7isCqI8mm6pjKmQt+S1iKxepg6lqJ8QehKOhoh0mVqZspXKcv6aOKmYY8R5dJMUpz6U7KqgoNihQHjGrh6olKfKnIh1MgZYidSeOqmyiLCsXpOsgQaMHML0e/id2npKf55roGjAkViCSJuEhNqeXpEIgaaLTKOeooRtOLAiTWyhVnNAiViPMKBog1hU5rBckTameKcKitJ46KfQf6SWHG9mgN6kuInAilKrMqkklfyiFGkEe/irTr8YgQCVqJ+ssYSBnJHygwSXeKtmdZRcgq40iW5QOKFEoJyJIKMyqBai+KyYg0aG2qSEtmyHLpG0oUSYYK0AjbqhXqQ2rcJeQHfOoJiacJGMmyKjaqy4uqiI6Jl4oRahfmQIlsZnOKeWhsar4nGUbrKAYMbCquqZrJWSkwSMfIJ6lzR7vpHSpKaXuJhOsxaX1KBWg8ioHIXSXzaiXKg==",
+    "embedding": "LyUQn3Ijtqi5pNSpsyLmJ92VBSuRqowqO6H4JRWhW5+Xq6YkmaL/lHYhSiEbqtek26htp5yYTCf9qVotURcMKMmcQiY7JwiMhaWbnVaoTiFkmAKq5Kk1Kh8oMhohMIEbKSmfn4gio6DunfcR0q2SmpapYiIVIBYh5rHxpVAkKic8HQQSmyRoLdAmL6xQqMSiISgzrESlFCfjIVsr/ah5FTwn7ZSSq8WpSivQoXok6iRzKpWq2aH9IW8mbazLot4hXSOipCki9Sarnz8iGChbn5wsOCyFJlCebyf1khipMSHsJG0aX6zsKX8fxiFdqnyo7aamra0rbir8HSKlN6odKXkhJyBcIFKkIqibK2koYyu6qBcoxKuSKXooOykNqKMpTh2SpImfuKd6IXyoMyTDKMQ1eSIeqfulayTeoPYsKh+BoMSktpiVHjWYTxl3GEsm/qjLpoir25Y4I4+i7x4sLeyWOqikpZCnIZK/rFIkxwQqJoKk8ygLHDWl2SkEJmyoQKraoaKlCijhpROp8aZWpRudiSoMpmIg1amvIgujgidAoGMo26gNnd+oeKHlJHqsRiuWqYohqaDRo5ciyKlRm9oo/6qUpUekrKOVqWstR6KUrS4Y4B88LaQZDKyppW+pbyw+KAUrchasHu8hFqMVKLQj5KGuKu+dGqlQqGSsfqT+o4ekgq9CnawloKmAKsgofp2jJ0MmXqTTIIuojadDH68kxiojpmKlSColqK6h7iL4nsGnmxxPLNqjfKeJpa6fxyMIFlOfYqnuKe2jH6EBJxKpiRuVHawoVa0apJAknqy9qfoaDLDEta8oiyzCJsOlBiZHneGhPR8NKI0hq6mKrA4oICdLrECi1aVaFeqtV6OOrb0oa6a4Jluq1iqFG52fAqsXpVSp8KXJp82q7isCqI8mm6pjKmQt+S1iKxepg6lqJ8QehKOhoh0mVqZspXKcv6aOKmYY8R5dJMUpz6U7KqgoNihQHjGrh6olKfKnIh1LgZYidSeOqmyiLCsXpOsgQaMHML0e/id2npKf55roGjAkViCSJuEhNqeXpEIgaaLTKOeooRtOLAiTWyhVnNAiViPMKBog1hU5rBckTameKcKitJ46KfQf6SWHG9mgN6kuInAilKrMqkklfyiFGkEe/irTr8YgQCVqJ+ssYSBnJHugwSXeKtmdZBcgq40iW5QOKFEoJyJIKMyqBai+KyYg0aG2qSEtmyHLpG0oUSYYK0AjbqhXqQ2rcJeQHfOoJiacJGMmyKjaqy4uqiI6Jl4oRahfmQIlsZnOKeWhsar4nGUbrKAYMbCquqZrJWSkwSMfIJ6lzR7vpHSpKaXuJhOsxaX1KBWg8ioHIXSXzaiXKg==",
     "hdr": false,
     "height": 1080,
     "lab": [
-     49.93,
-     -9.04,
-     -3.3
+     49.74,
+     -9.44,
+     -3.79
     ],
-    "luma": 0.4581,
-    "motion": 15.8807,
-    "noise": 7.102,
-    "quality": 0.3996,
-    "ref_score": 0.3833,
+    "luma": 0.4551,
+    "moment": -0.0718,
+    "motion": 18.8699,
+    "noise": 7.45,
+    "quality": 0.4357,
+    "ref_score": null,
     "samples": 13,
-    "sharpness": 1007.5165,
+    "sharpness": 1174.6764,
     "shot_size": "medium",
-    "subject_motion": 2.422,
+    "subject_motion": 2.467,
     "subject_x": 0.421,
-    "subject_y": 0.515,
+    "subject_y": 0.497,
     "version": 2,
-    "warmth": -5.11,
+    "warmth": -5.68,
     "width": 1920
    },
    "height": 1080,
    "id": "YDGCVTYIwp",
-   "last_used": "2026-12-10T13:15:02+00:00",
+   "last_used": "2026-12-22T20:54:09+00:00",
    "page_url": "https://coverr.co/videos/basketball-hoop-ydgcvtyiwp",
-   "query": "basketball cinematic",
+   "query": "vintage basketball",
    "runs": [
     "46127126545",
     "46128161602",
-    "48553204490"
+    "48553204490",
+    "51164128539"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "stadium",
+   "theme": "basketball_history",
    "title": "Basketball hoop",
    "width": 1920,
-   "checked_at": "2026-12-10T13:15:02+00:00",
+   "checked_at": "2026-12-22T20:54:09+00:00",
    "licence": "Coverr License (free for commercial use)",
-   "licence_url": "https://coverr.co/license"
+   "licence_url": "https://coverr.co/license",
+   "source_url": "https://cdn.coverr.co/videos/coverr-basketball-hoop-9848/1080p.mp4?download=true",
+   "window": [
+    2.19,
+    8.0
+   ]
   },
   "YUUYfT9XZO": {
    "added": "2026-11-28T14:49:06+00:00",
@@ -16243,69 +16250,76 @@
   },
   "QudmOWscyp": {
    "added": "2026-12-03T20:16:07+00:00",
-   "checked_at": "2026-12-03T20:16:07+00:00",
-   "director": "night",
+   "checked_at": "2026-12-22T20:54:17+00:00",
+   "director": "anthony_mandler",
    "dna": {
-    "blockiness": 0.932,
-    "camera_direction": -177.4,
-    "camera_motion": 1.297,
-    "contrast": 0.7951,
+    "blockiness": 0.955,
+    "camera_direction": 5.0,
+    "camera_motion": 2.32,
+    "contrast": 0.7231,
     "edge_in": {
-     "embedding": "HigzptAjZxxoqH2mc6YwKGwqDC4wqXElhaBhnJgmvJy2pwSh7KpeqHoddCmwqGGlX5LmorCoBKVdrHArUqVhJruUPilNnq2Or6fWo2ETFaSBqUuZKaduqQqc/KhcMFwr3JklntspKST2Ie+fA6YkpSOlvqReovig7K80qR6ZRCImmxyhYp6tFiShRqZYq0srTSMKqHsm4CmCKPUoX6YzqNskKKfNjZsnFyFfHBkl+JxBHlyo/qGcq74cracfJJsj8qYsFAejdqC0JugkhiYnl+shHij3qYcsHZQhn6uuIp79otio66SRpC8Z7CTEqmiiWhb8q02c2imaquMptBMzJ/wlGyZvILwaLao7JlygqCRzKUIm9aWymg4hUKmAoKaiHxpDo1OnQa5/KDQk1qgAm3013yXNqoYlpqwHiRoaZqQopjWoACnAIswo+i0bJxoguaYQofWgKRofFiEndKguLKulaiciJceomSASqYSlJpHKKcik8SNGJKmojCPsJkUqlqahqeoO4CDNqDqoTyS/I7Gq1i/JIiAmfSRVpxodXSt/H+8o5h2dKDmlKiOYLeWmLynkq4moQKzpHTWmQqyUpdWhBqvTlqweaxajmyMtQyQZrYYm5aLFqHirSqRQKUQZ7Sudp2ksRqCAJ+klTR8nKMyrVB+sKv2iQ6lXq6mhaKDqqbgmKLB9J5EmBCJTICgpCR9uJoQoYqq9quSo4yF1of4hBSCJp3OniSXYJ2Yg0C7KHqEmFSlHJVck9KPsnaAiFqc4pQsa45z2pTSnPCY6m9mVfxyDKE4l/CktquuhUCgBsBOoXhyDtTaioYuBKR+sAiSXJvCe8aElKdKnSyLWpCIjZBfDmvonjSivGOOwSqh4rZugaKQbIxiiKSzXIjOouiDhoCGlZKAto5KqyyjkKJiUc64dK0cRSC6FpIusDCbLqHKjEKwGpXspHaQVqKqo4KZlJdKgG6iLoaKlGqFPKjWoopx9pXWl3KamJy+o2ywDKf8mtiSnog6bBijWpr8cHqjcLKsgGqBZIDWiep0nK1Unq6o5sRYqdCA5qF2lJqhuJG8MwyhuKCoYeaCRnhIa2KGWpFsp+yiyr08krSUOHAsm3CLHKOAmsislKTKk3acJpXmh+R3+q1EkDaXaKvWuJShnnOonZafeKBUq2CnypMaf7ZAuKZ+s8aBzqRygcSoSKO6kJ5qdoEQmwaNaKEcXHy1WockobCYQKZwo7KnvIR6jcaEnrOulORKjJLunrx0vrR8hwiETriItJZC4H7EgCaqKpRaeOyu+qN+fdqjSkoWYXJXaMZWoca49qE6kty96oxIfvamVG1yl3aOWJlOrEiDeKICoeqAOItgccKJqHA==",
+     "embedding": "MCUnpoklEKk9omsiVx2xKPwaSC1lpZUruqQlJ+ei1CFiphyZQyQopYQmjib6qc6oPKdcGG6szyXcroEuUKiiKCApTSqxIzeptCIXmramayX6pkGnjKeGKcWdI6RTK+wk6iJ9lR8nsSmLKaEpBa7JqIukSp0EpH2mHK4GrA6j3yfcHWKR6CGXHuydaKQBqgOm2SdVrWMk0CkaJNApyaYCJGEqiJyJpe+hMCFRpDClxpsOKQSo8KZ+FMEi8JwRIEij+ZHPIDmkhKNHImWhIyXKlokqBSiuGM4dxCnPotqqpiLKG9eVM6onJs8oAxw4q30hc6alqQoqHylsFM4ob56yJj+ikZxmnjwm+KafIHGpX59IpkgSi6mTKU4kSiFGJz6c3ihxoqwTnK1jKOYoOijYJeE1KqSsqj0mIZQmIz8l4Z8zHfOanpwnJRUnHC7CKhmexqWFpgGpn5vTnOuefaQZKEaZZZoBLLmmaCKuqZ+jUCN8KRafKyekJb2pMCVxKrct3avYnWaoLSRSp7+nJij4JnuqbS8nIEwgbBRko2WpsCQ4JvooTKAqKTSmGKCaKxupmyxKrH2kW6oPpYUd+KRWJv8p06USoWojjR3EoTEsJqLZr3Gj/ZkiJHOlJ59yn0WonSprIXcu7qlrnMsoFCd/JX+ro4dFJKsjUaoBqjCsjaW5m2ki27BDJNAm3ShuKSolEh5YK+onsqQmInifESZbILcm9SVWqjuoKSbmoqiTPCymqHco3CGDKjofnqeSo/klYqXloicex6X9J0kbEiSCIdKoaSOuHncaPij5psoekRYCsNyovqnlteIUOyjRK+yq3yrPHfWaMSltJTGgWx3SqgUmOBx/plcijCenJSOwyKLjqo0hlqUUJTGiqCzwpBWoXqLOosUlpJFqpG6shivRJhSmF6sYLK8lCDENqDSocaiBoAUgZKoHH5smHacuoHkiKqcpK+cdS6KknNCgK6i0IfiefScPoPqi/acQKT+odSVBJg4dJio9q6igTSCqpCOkS6SGLcaWjaWVoNcVziAgJY0fWKNjsXUmeyXvqbUqlKf/EWekbaHMKJKpDCDIHEafkp5rpAUmzyMYr+QpeJ7iKnUgpRyQLCOgRiufKmWomKi0qVqKvKC9qiOcgKO3KFOtgSMgqFqoTB6sLDsppiEKJK0gZKEwKlkjaytNpi2dgyKNqn8abJWyoK6kzqAKKpGYXiz6pcEqWp6KKnUbnSUXIrEkXqkop/CoXyTfpyQVqSWKoSAn6Kdcqr8sFaYDK7koOqqZnxQhzSj1J/Ok+6qFnH0hVCI0MmKhLxw9JPakCykWpR2fOJ06pUGs6KTGJV6sRqYpKXGo+CTelJ0AqqO0Kg==",
      "lab": [
-      51.6,
-      -0.19,
-      2.17
+      38.51,
+      -1.92,
+      5.18
      ],
-     "luma": 0.4938447177410126
+     "luma": 0.3625851571559906
     },
     "edge_out": {
-     "embedding": "6iQjrWaYv6hmpEqja6HZH+on+CsDnbYjoaJ6KTMSEaEDkgsgDqUqooQmoioLrAOh2RjZpLSnUqPwrBgsoyX6JCmWECkElSmbIaTJqe6mkKTMqEckBKV9GjMlvasAL/QoqJ43IagpGqJ7IUIViqe+pCwZmx3boa2jDq5tpkAZyCF7IHGai5ZmmXOiMaaWqfIo8yGQpxonfClSoZqdiqUZofsnq6azHSajORrxJYSkeyA2mLyiAaQ+pq8eNpuzJq4onZkeJFOkH6i2I/ApTSEDoxUg+yVGpzsu9CbHoIqtMqC+IE2mGKl0IksajxhVqnan06bTqcolQCkCp8QoTKSPHZUZdyNaohgoqKlwHyqXASHdKI8iKKhSlo4hiKkMnwceIyc3otKbJK2mJwonMBqNJiY2DCXpqIgl9apgoFKkrqQsqGKmPyQOJUkkeC0CKnakCaujITSmDx2yHRMlL6iqLDOnNiYDF/CpdyGzqWCkxRwTKb2XhKFSJkyn7igEJqYqOKonqFapNALmpHWp5ZxHKAuqKy9JIFklshlQHASoLyx8lWUmZB3FKsCnjpkmLSSnfigTqHilPau5HAOomKo5kYgZcKsMFKGa9ybHFegtjKU6rkUWp6M7pqGkIqUIKDaY/ywaqBQwQiNyKM0UwqD9oTSqj6JpKkSeQKuWqRaLCJlWqnMkKLAJJKwoEyhNH94pHSmAIgApH6nGquqneqXHGKgOIiRDqdip1SIQmc+iUyxMpQcrSCqiJS8ohqo/pNooYaidngemU5zMqFyn3SUJpNWpbST/JFahhS1lqDSdVSUxsDCi5ykptvWoCB6XK1ut+SIEJ1wfgSHhJ7mpmR2uoQQoxiFJoH4siCYKGrawB6WjqXmhW6UKJkWlESy4IaKolJ5OoPOUcKLPI5anBCo8JxolRq11KMCktCyGp4it6BM7pCwigK6xp5Qo/acnpuWhUKZiJPSnVaRFo+ekv6UDKYWhrqiBpP6QDagBJx6iOCsRJXoouSh4ndam3SAKou0fJ6g+J2afjqZ4HaGUXAx7KRsngKWpsbwnGaVdqGYZA60/qdUSICXbHoCjXSACqO0gAZ3aqF4p4ibbr34keSaLHH4pqCWHKIwjhSmgJkAhK6ghpIMk3p+9qzWegKOeKy2slCB4F1GfT6HtKfgf6iUin2YgOiI8JjOqpxASpx+kViU5KeylvZvuouwdN6T3KP0ifCzVpXYlPChYK+4eManGJGSdNKoqqnOptySYJ1uNmqStqWUkQBnRrGss+pZ3KBiSC6o2Fr4g3ScyqGknG6V4I9WdNiTqMcqrtKoWqpSlVS2XnxudE6lLpNWndKPIKlisxCYBJXepfJPfDGoe2qKDJQ==",
+     "embedding": "ECYMqP6onqy/IMqgfYyOI5qfOC7bJE8rPJPNKfuhPxqxnvCl1SMapXwgFiJ4rOCop6iRIoyrNigjrDouDh55J60oqSUPltynoaB7pm+qISReoq6nbaQiLF0p8wfILFgXICH5GhAmeyZXK6knaa+yprqnNqA0IOagE64Yq36l/SIaIHMguwxBpmmocJ+6qjakCCkgrhcqcyiJqM8ljqhCIg8suaGBoQOqRCUsm0ejjZjaKMSoHBo+KBEghxyfnYklXRMjllmaMKIqpgwipxWkpRUo9yXqoIMiYitPpdeqvxx6HdqmPKzYKScqKaSJq+6myadHqmQr6CiYIUQn7qloJGSSrCQbpHUkU6YqJz8hNaFRqRulLarbI46X3CC8Igcr+CkungonoqvLK0spQSe+IvI1naAZqLMnvRRAKEKhAJ7DjwwWo6AnJNgRkixAKPsgBKjso9Wp2JoDJPqlnqbYKIoeb6ewLTmnnZ8nq+kmNyc+KkqlDSTLKGelnCgUKXAsQ61NpUGnYyQrpfypQiVBJjSrXy5eJowg+qTkpbCpgCaMjQEoDSKQKhymBKjkKbCq2Ct0q7ocoqlHqXAo76jAJcosO50FHJclCyIipC4ofqVkrr+nj59GJ/Wbi6CQor2mOB5KpLMuyqdmIW8pZiMqnAusyqRBJ8ijv6e6qhasWiAFpX8n57CZnbQoBym2J6wreyTMLFwqihh6pP6knSiaKU4hSCT1rOyrPyTxolKnVyY0o1IpbifMLLweGql6GmspoaXqom2eLqliIioiliaSIL6jISVTIgSiiB6npnQm/aiWsEmoG6b0tSykDSumKumfoCqtISsdMBpKKKWldqQcqFElbQboqNkrTyVbIVivxaWGp8wnUKmfKFKq0yyKpJCqsqmHniMk06GWo8SrwityklGbXqZbK44l5SznolaofamMI6YhrKpdnYQo0abJoTWU+aZvJ2IgiKGwHuogvaVVI64eWihGoPuJbqfXIr6qXKWkKIeZsiy3qhii5SDMoLcJHqCsLbacvJsLoiKlnw15INgoYapSr0iiiCM+qJklVKhToLmhOpScIwup5iRapTQisKRqmTokuAbfrqchT6grKC0nRSR3KxOfAyzWKz2kB6YfqMEpHqFhrMOWPaFaHMioSqQWqWuoTyYcLCwnNBqXHQwlp6cWJj4oIiLWmsakMY/AqDsnEKRjJNmmB54IKMmkKCmCo88rP43jKuWjiSKyIdMqfKqcji6rEyNGoGimkqY3jjYovKXRraYsaaX1K3okvaoynAIkpSm+ITIgH6rlGSsddCfNMb2nCihMJsOm0CVpqNmlsCUtpgmt8aVIJkurd6QKLMSkVyZtiOgZohKcKQ==",
      "lab": [
-      50.5,
-      -0.5,
-      2.34
+      42.72,
+      -0.94,
+      5.24
      ],
-     "luma": 0.4828763008117676
+     "luma": 0.40704578161239624
     },
-    "embedding": "eybzqHSc+acQpMOheKB2Jmokhy0SneAo66FOJ/sdOpwhpaKeOZ4+pZUjpCcyq8amIqL8HfmqaqA9rWAtqJoXJz0mNihIiDykdaGAqBWlm460qPiiR6byI2UhR6kELwko0I8aG1MpEyRBJ3MhbqwNqEOkKJ15mVimx6/kqveg9yBanvYcVSA6o1mmN6FJq6IkfCUaqg0nrCpHErYmuKaYmr4p4KY2F7OgACNuHeyiohq/JWOoWqHIpFIZP6CWJZ8jeZ8dI+WkBKVuJK4lryFaDt4lvicgqKUrCiagoAetfZYMkxmmH6qKIYUlCR9xqwyiTqVAqy8muSk5pNEon6EvJNIZ9yNLoSojCKkPJMOjR5BnH2wiS6jQIR0k16TcmwwgMyc+o4aiUK2ZKHko+JGjI042XCHEqWUmMqjUIWaX8qLjptCedSO0I18mli5JKq0HvqiRoQGmnROFHEAeTKgILMqivhxJJRaovSAoqXKgCiD2Kkme4iT+J/2o7ydzKKEs0KpNp/ulZySYpwuqSSPNJjmqBDAJF1Yl4peAoxinHCqzILImeJR8KQWnGQkTLXupVSvxqxKmTqvUmUKhs6m6kG0lWKqvnDohLCS7oEUtdKGorhUdIKGcm8umbqIfJEClESqopaIu+qLSJCYlpyFGHxasBKCyJzCY26lJq3+muZoapiclK7FAJA8osijXIhEqGCKeKKIpyKZYqaymCCITIXIhLyWoqi2o2CWRlKCarCzToXUqiylIKGomYqijnCEolKVnpf6UmaVhpGmjxyIul36lciM/JpseUiwlqEid5CGcsCunJRxTtm+iRCa2Kg6sTydLJHybfSCXKPym6h8CpoMnBiLxpsEqFykJH5uwaqgcqw4Z46XqJS6nliyKIPqo2qANofqabpy7oBiqlipwKFacK62KKpwUESwQp6WsoqOrpOEb/ayJpMUozaafpTqk/qSSJ2ChoaUIoJ2hoKWAKLSlIR6ApAeUcKb+JzeoUyl8KNQmoSnWqHGiSSPXp6Kex6Q4LPabxKO+gJmTChthKfkk66hBsZgmJhl2qWgj7qn8oI+cuCT5JkWn+xo9oEIfEqCPpego2iaSr2cm2hymJIAoGCR0K4ogICx7KnyeU6cnqKwjDB2ErMIcTaQfKVCthiLio9KhCqBKK2gnbCXQnZYgtppbKAilDR/fpwekLihamdybU5UToCYZrKRlKImeOSy2ol4pyCUfKpMh5KG0IWsdtqjKqbKotyIDIEWjS5zAqEQkL50SrSQtwJ6NKHEhfqoroLEjuCqso7MeyKh3GIcbFSNoMr6oeKn0o4KlWi1TpbCemKKkoVGq3qShKNWsWQrBKHao4hk9IPUgp6AWJw==",
+    "embedding": "eybzqHSc+acQpMOheKB2Jmokhy0SneAo66FOJ/sdOpwhpaKeOZ4+pZUjpCcyq8amIqL8HfmqaqA9rWAtqJoXJz0mNihIiDykdaGAqBWlm460qPiiR6byI2UhR6kELwkoz48aG1MpEyRBJ3MhbqwNqEOkKJ15mVimx6/kqveg9yBanvYcVSA6o1mmN6FJq6IkfCUaqg0nrCpHErYmuKaYmr4p4KY2F7OgACNuHeyiohq/JWOoWqHIpFIZP6CWJZ8jeZ8dI+WkBKVuJK4lryFaDt4lvicgqKUrCiagoAetfZYMkxmmH6qKIYUlCR9xqwyiTqVAqy8muSk5pNEon6EvJNIZ9yNLoSojCKkPJMOjR5BnH2wiS6jQIR0k16TcmwwgMyc+o4aiUK2ZKHko+JGjI042XCHEqWUmMqjUIWaX8qLjptCedSO0I18mli5JKq0HvqiRoQGmnROFHEAeTKgILMqivhxJJRaovSAoqXKgCiD2Kkme4iT+J/2o7ydzKKEs0KpNp/ulZySYpwuqSSPNJjmqBDAJF1Yl4peAoxinHCqzILImeJR8KQWnGQkTLXupVSvxqxKmTqvUmUKhs6m6kG0lWKqvnDohLCS7oEUtdKGorhUdIKGcm8umbqIfJEClESqopaIu+qLSJCYlpyFGHxasBKCyJzCY26lJq3+muZoapiclK7FAJA8osijXIhEqGCKeKKIpyKZYqaymCCITIXIhLyWoqi2o2CWRlKCarCzToXUqiylIKGomYqijnCEolKVnpf6UmaVhpGmjxyIul36lciM/JpseUiwlqEid5CGcsCunJRxTtm+iRCa2Kg6sTydLJHybfSCXKPym6h8CpoMnBiLxpsEqFykJH5uwaqgcqw4Z46XqJS6nliyKIPqo2qANofqabpy7oBiqlipwKFacK62KKpwUESwQp6WsoqOrpOEb/ayJpMUozaafpTqk/qSSJ2ChoaUIoJ2hoKWAKLSlIR6ApAeUcKb+JzeoUyl8KNQmoSnWqHGiSSPXp6Kex6Q4LPabxKO+gJmTChthKfkk66hBsZgmJhl2qWgj7qn8oI+cuCT5JkWn+xo9oEIfEqCPpego2iaSr2cm2hymJIAoGCR0K4ogICx7KnyeU6cnqKwjDB2ErMIcTaQfKVCthiLio9KhCqBKK2gnbCXQnZYgtppbKAilDR/fpwekLihamdybU5UToCYZrKRlKImeOSy2ol4pyCUfKpMh5KG0IWsdtqjKqbKotyIDIEWjS5zAqEQkL50SrSQtwJ6NKHEhfqoroLEjuCqso7MeyKh3GIcbFSNoMr6oeKn0o4KlWi1TpbCemKKkoVGq3qShKNWsWQrBKHao4hk9IPUgp6AWJw==",
     "hdr": false,
     "height": 1080,
     "lab": [
-     50.45,
-     -0.33,
-     2.13
+     41.74,
+     -1.3,
+     5.38
     ],
-    "luma": 0.4823,
-    "motion": 17.2735,
-    "noise": 8.62,
-    "quality": 0.4686,
-    "ref_score": 0.4694,
+    "luma": 0.3968,
+    "moment": -0.0524,
+    "motion": 15.2837,
+    "noise": 7.659,
+    "quality": 0.5114,
+    "ref_score": null,
     "samples": 19,
-    "sharpness": 1577.8761,
+    "sharpness": 1174.0798,
     "shot_size": "medium",
-    "subject_motion": 1.885,
-    "subject_x": 0.466,
-    "subject_y": 0.475,
+    "subject_motion": 2.348,
+    "subject_x": 0.499,
+    "subject_y": 0.498,
     "version": 2,
-    "warmth": 2.06,
+    "warmth": 5.12,
     "width": 1920
    },
    "height": 1080,
    "id": "QudmOWscyp",
-   "last_used": "2026-12-03T20:16:07+00:00",
+   "last_used": "2026-12-22T20:54:17+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/empty-basketball-court-qudmowscyp",
-   "query": "basketball court",
+   "query": "vintage basketball",
    "runs": [
-    "47183105611"
+    "47183105611",
+    "51164128539"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "projects",
+   "theme": "basketball_history",
    "title": "Empty basketball court",
-   "width": 1920
+   "width": 1920,
+   "source_url": "https://cdn.coverr.co/videos/coverr-empty-basketball-court-3935/1080p.mp4?download=true",
+   "window": [
+    10.04,
+    8.0
+   ]
   },
   "jHgP6nBpKG": {
    "added": "2026-12-03T20:15:53+00:00",
@@ -78081,6 +78095,25 @@
       "basketball": true
      },
      "version": "2.0.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-22T20:44:00+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.558,
+      "composition": 0.402,
+      "emotion": 0.274,
+      "light_color": 0.751,
+      "motion": 0.014,
+      "narrative": 1.0,
+      "originality": 0.333,
+      "technical": 0.487
+     },
+     "score": 0.5145,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
     }
    }
   },
@@ -94866,6 +94899,25 @@
       "basketball": true
      },
      "version": "2.0.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-22T20:44:00+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.885,
+      "composition": 0.288,
+      "emotion": 0.873,
+      "light_color": 0.409,
+      "motion": 0.808,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.472
+     },
+     "score": 0.7316,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
     }
    },
    "dna": {
