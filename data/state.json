@@ -18023,7 +18023,12 @@
     "at": "2026-12-22T21:33:19.180372+00:00",
     "issue_number": 499,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b2aeca23c7a0020a7dd61be",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
