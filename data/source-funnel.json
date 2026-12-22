@@ -2,109 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-14T07:49:01+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 42,
-     "missing_cache": 5,
-     "raw_hits": 3,
-     "searches": 35
-    },
-    "europeana": {
-     "content_excluded": 2,
-     "missing_cache": 2,
-     "raw_hits": 24,
-     "scene_failed": 1,
-     "searches": 2,
-     "used": 2
-    },
-    "openverse": {
-     "searches": 1
-    },
-    "owned": {
-     "used": 1
-    },
-    "pixabay": {
-     "cap_reached": 1,
-     "content_excluded": 49,
-     "missing_cache": 16,
-     "raw_hits": 2095,
-     "searches": 60,
-     "used": 7
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "missing_cache": 1,
-     "raw_hits": 75,
-     "scene_failed": 1,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 3,
-     "missing_cache": 1,
-     "raw_hits": 44,
-     "scene_failed": 1,
-     "searches": 6
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 10,
-    "catalogued": 1089,
-    "downloaded": 17,
-    "library": {
-     "catalogued_director": 837,
-     "eligible": 9,
-     "reserve_locked": 0,
-     "selected": 7,
-     "with_file": 162
-    },
-    "library_rendered": 2,
-    "on_theme": 41,
-    "on_theme_left_out": {
-     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_654402": "scene check",
-     "pl-Paradeof1941": "scene check",
-     "wm-04ae59c16e95": "scene check",
-     "wm-162688db3e8e": "other legend",
-     "wm-3121d0521f57": "other legend",
-     "wm-454e8d7701c3": "other legend",
-     "wm-52972548c196": "other legend"
-    },
-    "reachable": 194,
-    "rendered": 10,
-    "screen_time": {
-     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_976310": 2.96,
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1185572": 1.46,
-     "pxb-139237": 1.46,
-     "pxb-139533": 1.5,
-     "pxb-15632": 3.92,
-     "pxb-29331": 2.92,
-     "pxb-295258": 1.46,
-     "pxb-34121": 3.88,
-     "pxb-87149": 2.92,
-     "sport-21-01": 0.96
-    },
-    "stock": {
-     "candidates": 32,
-     "on_theme": 32
-    }
-   },
-   "run": "49228313246",
-   "theme": "sportsday",
-   "used_ids": [
-    "sport-21-01",
-    "pxb-139237",
-    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_976310",
-    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1185572",
-    "pxb-34121",
-    "pxb-295258",
-    "pxb-15632",
-    "pxb-87149",
-    "pxb-139533",
-    "pxb-29331"
-   ]
-  },
-  {
    "at": "2026-12-14T10:03:51+00:00",
    "counts": {
     "coverr": {
@@ -7569,6 +7466,47 @@
     "kindness-6d6071a9-support",
     "ppURFfx7lL"
    ]
+  },
+  {
+   "at": "2026-12-22T20:30:16+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 17,
+     "raw_hits": 1,
+     "refetched": 1,
+     "searches": 6
+    },
+    "europeana": {
+     "raw_hits": 4,
+     "refetched": 4,
+     "searches": 2
+    },
+    "nara": {
+     "refetched": 1
+    },
+    "peertube": {
+     "raw_hits": 35,
+     "refetched": 1,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 14,
+     "raw_hits": 300,
+     "refetched": 4,
+     "searches": 6
+    },
+    "prelinger": {
+     "refetched": 1
+    },
+    "wikimedia": {
+     "raw_hits": 26,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "51161016383",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
