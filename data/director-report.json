@@ -467,16 +467,16 @@
    },
    "platforms": {
     "tiktok": {
-     "posts": 5,
-     "median_views": 240.0,
-     "median_completion": 0.0075,
+     "posts": 7,
+     "median_views": 238.0,
+     "median_completion": 0.0111,
      "median_avg_watch_ms": 1780.0,
-     "shares_per_1000_views": 4.1667,
+     "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 4,
-     "median_views": 36.0,
+     "posts": 6,
+     "median_views": 11.5,
      "median_completion": null,
      "median_avg_watch_ms": 5103.0,
      "shares_per_1000_views": 0.0,
@@ -486,9 +486,9 @@
   }
  },
  "production_success": {
-  "slots": 94,
+  "slots": 95,
   "delivered": 91,
-  "success_rate": 0.968,
+  "success_rate": 0.958,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -527,10 +527,10 @@
     "success_rate": 1.0
    },
    "visual_sampling": {
-    "slots": 4,
+    "slots": 5,
     "delivered": 4,
-    "failed_or_open": 0,
-    "success_rate": 1.0
+    "failed_or_open": 1,
+    "success_rate": 0.8
    }
   },
   "themes": {
@@ -640,7 +640,7 @@
     "success_rate": 1.0
    },
    "visual_sampling/archive_remix": {
-    "attempts": 2,
+    "attempts": 3,
     "delivered": 0,
     "success_rate": 0.0
    },
