@@ -13,6 +13,12 @@ ID = re.compile(r"scene-[0-9a-f]{32}")
 MAX_BYTES = 480_000_000
 
 
+# Owner, 22 Dec: Anthony Mandler took over these themes of the former director The Blaze. The
+# scenes keep their catalogue entry (immutable) and serve the same theme of the new director.
+INHERITED = {("the_blaze", theme, "anthony_mandler") for theme in (
+    "family_homecoming", "kindness", "friendship", "surf_friends", "road_trip_friends", "running")}
+
+
 def backend():
     """"github" (private repo releases, free) when CARLECOOL_SCENE_STORE=github, else "s3"."""
     return "github" if os.getenv("CARLECOOL_SCENE_STORE", "").strip().lower() == "github" else "s3"
@@ -172,7 +178,8 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None,
         and e.get("private_scene") is True
         and (cid not in exclude or cid in prefer)
         and e.get("consent") is True
-        and ((e["director"] == director and e["theme"] == theme)
+        and (((e["director"] == director or (e["director"], e["theme"], director) in INHERITED)
+              and e["theme"] == theme)
              or (e.get("shared_ballet") is True and e["theme"] == "ballet_dance"
                  and (director, theme) in ROUTES)
              or [director, theme] in e.get("shared_archive_routes", ())

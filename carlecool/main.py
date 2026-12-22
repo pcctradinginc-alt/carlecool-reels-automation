@@ -704,6 +704,7 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     goodvibes = storytelling.goodvibes_turn(director_config, features) and not classic_pipeline()
     kindness = not classic_pipeline() and (
         (directors.current() == "lana" and (theme == "warm" or (theme == "california" and goodvibes)))
+        or (directors.current() == "anthony_mandler" and theme == "kindness")
     )
     scene_prompts = scene.get("archive_prompts") if scene.get("scene_reject") else None
     if director_v2 and topic_rule and not classic_pipeline():
@@ -837,6 +838,12 @@ def _search_stock(run: "ReelRun") -> None:
     if len(fresh) < 16:  # ranking must not pull stale clips in front of fresh ones
         candidates = ([v for v in candidates if v.id not in long_memory]
                       + oldest_first([v for v in candidates if v.id in long_memory], used_at))
+    if (directors.current() == "anthony_mandler" and not classic_pipeline()
+            and not os.getenv("CARLECOOL_DVIDS_ONLY") and theme in ("kindness", "family_homecoming")):
+        # owner, 22 Dec: Mandler took over the warm themes, with the owner's own clips first
+        from .human_moments import owner_stock
+        excluded = long_memory | (set(recent) - keep) | set(_people_gate.blocked_clips())
+        candidates = owner_stock(theme, edition, excluded) + candidates
     if prerank:
         print(f"Pre-download ranking kept {len(prerank)} of the candidate clips")
     run.keep(locals(), "candidates", "focus_family", "long_memory", "prerank", "style_fit")
