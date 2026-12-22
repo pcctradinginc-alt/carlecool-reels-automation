@@ -2027,6 +2027,32 @@
      "value": null
     }
    ]
+  },
+  {
+   "id": "scene-80c1315c7c4e1c3dcd4334d92a189cf9",
+   "issue": 487,
+   "motif": "ballet dance",
+   "title": "Ballet – Behind the scenes",
+   "theme": "ballet_dance",
+   "director": "woodkid",
+   "at": "2026-12-22T17:31:30+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "scene-0d7838da61696267613252d441e6aabf",
+    "pxb-241800",
+    "pxb-211761",
+    "pxb-110442",
+    "pxb-384665",
+    "scene-a459aa725ef40c4c0088b0fd6459f10f",
+    "scene-f49e232a785e320723a51084001ab643",
+    "scene-bd75785ed4e750622f2c0438dfcb2d71",
+    "pxb-237456",
+    "scene-81231ad0dd7cf01b018547bd4e00cfb3",
+    "scene-065a09c6bb4a41b667879ce53f4e89fa",
+    "pxb-227859",
+    "wm-0e2017b95961"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -2644,6 +2670,21 @@
    "id": "H6ggiqhnFD",
    "issue": 476,
    "motif": "pool party"
+  },
+  {
+   "id": "pxb-110442",
+   "issue": 487,
+   "motif": "choreography"
+  },
+  {
+   "id": "scene-a459aa725ef40c4c0088b0fd6459f10f",
+   "issue": 487,
+   "motif": "ballet dance"
+  },
+  {
+   "id": "scene-065a09c6bb4a41b667879ce53f4e89fa",
+   "issue": 487,
+   "motif": "ballet dance"
   }
  ]
 }
