@@ -1,10 +1,10 @@
 {
-  "_about": "Original CARL E COOL creative synthesis, 22 Dec 2026. Reference research: Lyrical Lemonade Diamond Visuals, Pietro Biz Biasia portfolio and interviews, Park Pictures Tyrus. See docs/diamond-visuals.md. No affiliation, no recreation of reference videos.",
+  "_about": "Original CARL E COOL creative synthesis, 22 Dec 2026. Reference research: Lyrical Lemonade Diamond Visuals, Pietro Biz Biasia portfolio and interviews, Park Pictures Tyrus. See docs/diamond-visuals.md. No affiliation, no recreation of reference videos. 3.3.0: combined grammar from sampled still frames of eight videos (image = Diamond Visuals, cut = Biz Biasia, light = Tyrus).",
   "name": "diamond_visuals",
   "label": "DIAMOND VISUALS × PIETRO BIZ BIASIA × TYRUS",
   "active": true,
   "order": 4,
-  "version": "3.2.0",
+  "version": "3.3.0",
   "summary": "GRACE & GRIT (60%) and STREET SPORTS (40%). Ballet and old-school hip-hop contrast or streetball, basketball, skateboarding and BMX with streetwear editorial energy.",
   "world": "diamond_visuals",
   "variant": null,
@@ -50,7 +50,8 @@
         "sound": "warm"
       },
       "bildwelten": [
-        "contrast"
+        "contrast",
+        "mono_graphic"
       ],
       "look": {
         "grain_boost": 2,
@@ -116,7 +117,9 @@
         "drive": "groove"
       },
       "bildwelten": [
-        "street_editorial"
+        "street_editorial",
+        "night_haze",
+        "mono_graphic"
       ],
       "rotation": "on",
       "weight": 2
@@ -138,7 +141,10 @@
     "a dancer's hands and feet in a rehearsal studio",
     "a basketball player crossing a court",
     "bold graphic silhouette in hard side lighting",
-    "a dynamic streetwear portrait in motion"
+    "a dynamic streetwear portrait in motion",
+    "an extreme close-up of an eye or a mouth filling the frame",
+    "a dark silhouette against bright haze or backlight",
+    "a person framed by a car window, doorway or fence"
   ],
   "unwanted": [
     "generic corporate business stock video",
@@ -166,7 +172,7 @@
     "bw_share": 0
   },
   "grade": [
-    "eq=contrast=1.09:saturation=0.92"
+    "eq=contrast=1.07:saturation=1.0"
   ],
   "weights": {
     "nature": 0,
@@ -177,7 +183,7 @@
     "night": 25
   },
   "fx": {
-    "push": 0.08,
+    "push": 0.09,
     "drift": 0.025,
     "flash": 0.1,
     "flashes": 1
@@ -192,7 +198,7 @@
     "push"
   ],
   "storytelling": {
-    "principle": "Start in motion, establish visual rhythm through contrasting scales, reveal one unexpected movement correspondence, hold the strongest musical accent, return to the opening direction.",
+    "principle": "One place, one colour world, one strong idea. Open inside a movement or an extreme close-up, alternate macro and wide shots, let light and blur raise the tension, hold the strongest human moment on the musical climax, return to the opening direction.",
     "arc": {
       "hook": [
         0,
@@ -211,16 +217,18 @@
         1
       ]
     },
-    "hold_payoff_s": 1.2,
+    "hold_payoff_s": 1.6,
     "payoff_prompts": [
       "a ballet dancer completing a turn",
       "a basketball player mid jump",
       "a street dancer landing a move",
-      "a performer gesturing on the beat"
+      "a performer gesturing on the beat",
+      "an expressive face at the peak of emotion",
+      "a performer with arms wide open in backlight"
     ]
   },
   "v2": {
-    "identity": "Street Performance × Kinetic Graphic Editorial",
+    "identity": "Iconic Image × Collage Cut × Feverish Light",
     "references": [
       "Diamond Visuals — RA TA DIA; Lunch Break Freestyle Series",
       "Pietro Biz Biasia — Nike HO24 Y2K Global; New Balance The Nod; A$AP Twelvyy As I Am",
@@ -229,25 +237,25 @@
     "emotions": [
       "confidence",
       "defiance",
-      "precision",
+      "intensity",
       "playfulness",
-      "controlled intensity",
+      "intoxication",
       "freedom"
     ],
     "palette_policy": "dominant_per_reel",
     "bildwelten": {
       "street_editorial": {
-        "label": "Street Editorial",
+        "label": "Primary Colour Street (Diamond)",
         "palette": {
-          "Concrete": "#777673",
           "Ink": "#18191C",
-          "Warm Amber": "#B98A55",
-          "Cobalt": "#244B91",
-          "Chalk": "#E0DDD5"
+          "Signal Yellow": "#E3B21C",
+          "Primary Blue": "#1F5FBF",
+          "Turquoise Sky": "#4FA6A8",
+          "Faded Green": "#5E6B4A"
         },
         "base": "Ink",
         "grade": [
-          "eq=contrast=1.07:saturation=0.92"
+          "eq=contrast=1.08:saturation=1.12"
         ],
         "look": {
           "match_transitions": true
@@ -256,7 +264,9 @@
           "a candid street dance performance in a concrete city courtyard",
           "a low angle close-up of shoes in motion",
           "a rapper performing in a real urban location",
-          "a dancer's hands and feet in a rehearsal studio"
+          "a dancer's hands and feet in a rehearsal studio",
+          "a low wide-angle shot of a person against a saturated coloured wall",
+          "a symmetrical wide shot with one person in the centre"
         ]
       },
       "contrast": {
@@ -280,12 +290,63 @@
           "close-up of a dancer's feet in motion",
           "hands gesturing rhythmically in a rap performance"
         ]
+      },
+      "night_haze": {
+        "label": "Night Haze (Tyrus)",
+        "palette": {
+          "Night": "#0B0D14",
+          "Cobalt": "#1E3FA8",
+          "Magenta": "#A8327A",
+          "Tungsten": "#D9822B",
+          "Toxic Green": "#8A9A2E"
+        },
+        "base": "Night",
+        "grade": [
+          "eq=contrast=1.05:saturation=1.10:brightness=-0.015"
+        ],
+        "look": {
+          "match_transitions": true,
+          "grain_boost": 2
+        },
+        "wanted": [
+          "a half-lit face at night in blue and orange light",
+          "a silhouette in backlit haze",
+          "a close handheld shot of hands or neck in coloured light",
+          "motion-blurred lights behind a sharp person"
+        ]
+      },
+      "mono_graphic": {
+        "label": "Mono Graphic (shared)",
+        "palette": {
+          "White": "#F2F2F0",
+          "Silver": "#B4B5B6",
+          "Graphite": "#4A4C4F",
+          "Black": "#08090A"
+        },
+        "base": "Graphite",
+        "bw": [
+          1,
+          1
+        ],
+        "grade": [
+          "curves=all='0/0 0.25/0.18 0.75/0.82 1/1'"
+        ],
+        "look": {
+          "match_transitions": true,
+          "grain_boost": 2
+        },
+        "wanted": [
+          "a black and white silhouette against a bright background",
+          "a black and white extreme close-up of a face in hard side light",
+          "a lone figure in a large dark industrial hall",
+          "long graphic shadows on the ground"
+        ]
       }
     },
     "cut": {
       "avg": [
-        0.9,
-        1.6
+        0.8,
+        1.5
       ],
       "min": 0.35,
       "max": 3.5,
@@ -316,7 +377,7 @@
       ],
       "special_per_20s": [
         1,
-        3
+        4
       ],
       "dissolve": false
     },
@@ -337,25 +398,25 @@
       ]
     },
     "scoring": {
-      "motion": 26,
+      "motion": 22,
       "composition": 14,
-      "emotion": 7,
-      "light_color": 12,
-      "authenticity": 18,
-      "narrative": 5,
-      "originality": 10,
-      "technical": 8
+      "emotion": 13,
+      "light_color": 13,
+      "authenticity": 14,
+      "narrative": 8,
+      "originality": 9,
+      "technical": 7
     },
     "identity_checks": {
-      "avg_ok": "fast editorial cuts (0.9–1.6 s average)",
+      "avg_ok": "fast editorial cuts (0.8–1.5 s average)",
       "people_ok": "people in the picture (at least 80 %)",
       "special_min_ok": "at least one musical accent transition per 20 s"
     }
   },
   "v3": {
     "id": "diamond_visuals",
-    "version": "3.2.0",
-    "identity": "STREET EDITORIAL",
+    "version": "3.3.0",
+    "identity": "ICONIC STREET FEVER",
     "creative_director": "Diamond Visuals",
     "creative_partner": "Pietro Biz Biasia × Tyrus",
     "creative_references": [
@@ -364,8 +425,8 @@
       "UK youth culture, athletic movement and playful high-concept visual framing"
     ],
     "visual_identity": {
-      "mood": "confident raw energy with editorial precision",
-      "texture": "natural grain, graphic silhouettes, analog/digital contrast"
+      "mood": "iconic confidence, playful surprise, feverish night energy",
+      "texture": "natural grain, graphic silhouettes, backlight, motion blur, analog/digital contrast"
     },
     "narrative_direction": {
       "formats": {
@@ -376,7 +437,9 @@
         "one rhythm in two contrasting worlds",
         "the city becomes a performance stage",
         "movement from detail to full frame",
-        "a gesture matched across time and culture"
+        "a gesture matched across time and culture",
+        "one place, one colour, one impossible moment",
+        "from the eye to the whole world"
       ]
     },
     "music_interpretation": {
@@ -400,7 +463,12 @@
       "handheld close-up of a performer gesturing in a concrete courtyard",
       "wide shot of a ballet dancer followed by an expressive detail",
       "graphic side-lit portrait",
-      "wide-to-tight action framing on a basketball court"
+      "wide-to-tight action framing on a basketball court",
+      "extreme macro of an eye, mouth or jewellery followed by a wide shot",
+      "low wide-angle close-up of a performer looking into the camera",
+      "silhouette in backlit haze",
+      "person framed by a car window or mirror",
+      "top-down view of a small figure on a large coloured surface"
     ],
     "color_palette": {
       "source": "v2.bildwelten"
@@ -410,7 +478,9 @@
         "immediate_action",
         "visual_contradiction",
         "match_cut_opening",
-        "unusual_perspective"
+        "unusual_perspective",
+        "emotional_close_up",
+        "mid_action_entry"
       ]
     },
     "story_structure": [
@@ -441,7 +511,7 @@
       ]
     },
     "payoff_strategy": {
-      "payoff": "strongest physical action on the musical accent; use a clear visual contrast, not an arbitrary effect"
+      "payoff": "strongest human moment on the musical climax: face or full-body peak, held clearly longer than the surrounding shots"
     },
     "loop_strategy": {
       "types": [
@@ -470,7 +540,9 @@
       "static posed catalogue photography",
       "an over-processed digital effect with no movement",
       "unrelated scenery",
-      "a product shot with no human movement"
+      "a product shot with no human movement",
+      "a flat evenly lit scene without shadows",
+      "an empty street without people"
     ],
     "fallback_strategy": {
       "format": "perfect_sync",

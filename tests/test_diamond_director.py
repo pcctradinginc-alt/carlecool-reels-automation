@@ -59,3 +59,33 @@ def test_private_readiness_and_existing_routes():
             data = {}
             scene_store.hydrate(data, director, theme, set(), set(), set(), 10)
             assert {int(cid[-1]) for cid in data["clips"]} == expected
+
+
+def test_combined_grammar_330():
+    from carlecool import director_scoring
+    d = "diamond_visuals"
+    doc = directors.get(d)
+    assert doc["version"] == doc["v3"]["version"] == direction.version(d) == "3.3.0"
+    worlds = doc["v2"]["bildwelten"]
+    assert set(worlds) == {"street_editorial", "night_haze", "mono_graphic", "contrast"}
+    allowed = {"street_sports": {"street_editorial", "night_haze", "mono_graphic"},
+               "grace_grit": {"contrast", "mono_graphic"}}
+    for theme, expected in allowed.items():
+        assert set(doc["themes"][theme]["bildwelten"]) == expected
+        history, seen = [], set()
+        for i in range(12):
+            world = direction.choose_bildwelt(d, theme, history, str(i))
+            seen.add(world)
+            history.append({"director": d, "bildwelt": world, "trigger": "schedule"})
+        assert seen <= expected
+        plans = [direction.reel_plan(d, theme, [], str(i)) for i in range(40)]
+        assert {p["bildwelt"] for p in plans} == expected
+        for plan in plans:
+            mono = plan["bildwelt"] == "mono_graphic"
+            assert plan["look"]["bw_share"] == (1.0 if mono else 0.0)
+            assert any("colorbalance" in f for f in plan["grade"]) is not mono  # B/W is never tinted
+    prompts = director_scoring.REFERENCE_PROMPTS[d]
+    assert set(prompts) == set(worlds) and all(prompts.values())
+    assert sum(doc["v2"]["scoring"].values()) == 100
+    assert "whip_pan" not in doc["v2"]["transitions"]["allowed"]
+    assert not {"collage", "recursive_zoom"} & set(doc["v3"]["editing_grammar"]["techniques"])
