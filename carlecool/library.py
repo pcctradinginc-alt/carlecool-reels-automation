@@ -29,6 +29,8 @@ from .budgets import LIBRARY_FILES as MAX_FILES  # ~10–15 MB each → well ins
 MEMORY_REELS = 6
 CATALOG_TARGET = 3000
 LIBRARY_SHARE = 0.5        # at most half of a Reel's stock clips come from the library
+PRIVATE_SHARE = 0.8        # owner, 22 Dec: private scenes first, stock only fills up what is missing
+PER_FILM = 2               # scenes of one original film per Reel (main.MAX_PER_MOTIF)
 MIN_QUALITY = 0.35         # shot_analysis quality of the kept window
 FIELDS = ("id", "source", "title", "query", "page_url", "licence", "licence_url", "creator_name",
           "creator_url", "width", "height", "sport_session")
@@ -302,18 +304,42 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     return finish((chosen + deferred)[:limit])
 
 
+def private_first(pool: list, entries: dict, limit: int, private_limit: int) -> list:
+    """Private scenes first (at most PER_FILM per film, `private_limit` in all); the other
+    library clips only fill up to `limit`. The order inside both groups is kept."""
+    from collections import Counter
+    from .scene_store import source_of
+    films: Counter = Counter()
+    private, other = [], []
+    for v in pool:
+        entry = entries.get(v.id) or {}
+        if entry.get("private_scene") is not True:
+            other.append(v)
+            continue
+        film = source_of(entry)
+        if film and films[film] >= PER_FILM:
+            continue
+        films[film] += 1
+        private.append(v)
+    private = private[:private_limit]
+    return private + other[:max(0, limit - len(private))]
+
+
 def candidates_fresh_first(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
                            locked: set[str], used_at: dict[str, str], limit: int,
                            diagnostics: dict | None = None, prefer: set[str] = frozenset(),
-                           plan: dict | None = None) -> list:
-    """Owner, 6 Dec (too many repeats): library clips from the locked days only fill up
+                           plan: dict | None = None, private_limit: int = 0) -> list:
+    """Owner, 22 Dec: private scenes go first and may fill `private_limit` slots (more than the
+    `limit` of the other library clips), but only while they are not locked: a small theme gets
+    fewer private scenes, never the same ones again.
+    Owner, 6 Dec (too many repeats): library clips from the locked days only fill up
     what unlocked clips cannot, and then the clip used longest ago comes first.
     `prefer`: clips the owner kept in a "replace" revision come first (lock does not apply)."""
     from .history import oldest_first
     if os.getenv("CARLECOOL_PRIVATE_SCENES") == "on":
         from .scene_store import hydrate
         try:
-            hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=used_at, plan=plan)
+            hydrate(data, director, theme, exclude, prefer, locked, max(limit, private_limit), used_at=used_at, plan=plan)
         except Exception as exc:
             print("::warning::Private scene selection failed:", type(exc).__name__)
     if prefer:
@@ -324,10 +350,15 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
         rest = candidates_fresh_first(data, director=director, theme=theme,
                                       exclude=set(exclude) | {v.id for v in kept}, locked=locked,
                                       used_at=used_at, limit=limit - len(kept), diagnostics=diagnostics,
-                                      plan=plan)
+                                      plan=plan, private_limit=max(0, private_limit - len(kept)))
         return kept + rest
     fresh = candidates(data, director=director, theme=theme, exclude=set(exclude) | set(locked),
-                       limit=limit, diagnostics=diagnostics, plan=plan, used_at=used_at)
+                       limit=len(data.get("clips") or {}) if private_limit else limit,
+                       diagnostics=diagnostics, plan=plan, used_at=used_at)
+    if private_limit:
+        fresh = private_first(fresh, data["clips"], limit, private_limit)
+        if diagnostics is not None:
+            diagnostics["selected"] = len(fresh)
     if len(fresh) >= limit or not locked:
         return fresh
     reserve = candidates(data, director=director, theme=theme,

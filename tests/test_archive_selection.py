@@ -57,3 +57,41 @@ def test_only_private_scenes_are_counted_by_film():
     assert scene_store.source_of(scene(1, "film", 1, 1)[1]) == "film"
     assert scene_store.source_of({"source_hash": "x", "source": "coverr"}) is None
     assert scene_store.source_of({"private_scene": True}) is None
+
+
+def first(monkeypatch, tmp_path, private, other, locked=(), limit=7, private_limit=11):
+    monkeypatch.setenv("CARLECOOL_PRIVATE_SCENES", "off")
+    monkeypatch.setattr(library, "v2_fit", fake_fit)
+    clip = tmp_path / "x.mp4"
+    clip.write_bytes(b"x")
+    monkeypatch.setattr(library, "file_for", lambda cid: clip)
+    from carlecool import quarantine
+    monkeypatch.setattr(quarantine, "enabled", lambda: False)
+    stock = {f"pxb-{n}": dict(scene(n, None, 0.9, 0.9)[1], private_scene=False, source="pixabay", query=f"ballet {n}")
+             for n in range(other)}
+    found = library.candidates_fresh_first(
+        {"clips": {**stock, **dict(private)}}, director="woodkid", theme="ballet_dance", exclude=set(),
+        locked=set(locked), used_at={}, limit=limit, private_limit=private_limit, plan=plan())
+    ids = [v.id for v in found]
+    return [i for i in ids if i.startswith("scene-")], [i for i in ids if not i.startswith("scene-")]
+
+
+def test_private_scenes_fill_most_slots_before_stock(monkeypatch, tmp_path):
+    private, other = first(monkeypatch, tmp_path, [scene(n, f"f{n}", 0.5, 0.6) for n in range(20)], 20)
+    assert len(private) == 11 and other == []
+
+
+def test_a_small_theme_keeps_the_old_share(monkeypatch, tmp_path):
+    private, other = first(monkeypatch, tmp_path, [scene(n, f"f{n}", 0.5, 0.6) for n in range(3)], 20)
+    assert len(private) == 3 and len(other) == 4
+
+
+def test_two_scenes_per_film_at_most(monkeypatch, tmp_path):
+    private, other = first(monkeypatch, tmp_path, [scene(n, f"f{n % 3}", 0.5, 0.6) for n in range(20)], 20)
+    assert len(private) == 6 and len(other) == 1
+
+
+def test_locked_scenes_never_use_the_larger_share(monkeypatch, tmp_path):
+    clips = [scene(n, f"f{n}", 0.5, 0.6) for n in range(20)]
+    private, other = first(monkeypatch, tmp_path, clips, 0, locked=[cid for cid, _ in clips[2:]])
+    assert len(private) == 7  # 2 fresh, 5 of the reserve: the old limit, not 11
