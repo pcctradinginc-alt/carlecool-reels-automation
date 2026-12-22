@@ -12283,7 +12283,7 @@
   },
   "ppURFfx7lL": {
    "added": "2026-11-29T03:03:33+00:00",
-   "director": "woodkid",
+   "director": "anthony_mandler",
    "dna": {
     "blockiness": 0.95,
     "camera_direction": -12.6,
@@ -12333,26 +12333,67 @@
    },
    "height": 0,
    "id": "ppURFfx7lL",
-   "last_used": "2026-12-20T06:27:47+00:00",
+   "last_used": "2026-12-22T18:14:53+00:00",
    "page_url": "https://coverr.co/videos/hands-on-a-land-rover-steering-wheel-ppurffx7ll",
    "query": "land rover",
    "runs": [
     "46218365227",
     "48451195558",
-    "50585322604"
+    "50585322604",
+    "51131886613"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "motorsport",
+   "theme": "kindness",
    "title": "Hands on a Land Rover steering wheel",
    "width": 0,
-   "checked_at": "2026-12-20T06:27:47+00:00",
+   "checked_at": "2026-12-22T18:14:53+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "source_url": "https://cdn.coverr.co/videos/coverr-hands-on-a-land-rover-steering-wheel-371/1080p.mp4?download=true",
    "window": [
     5.01,
     8.0
+   ],
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-22T18:17:26+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.682,
+      "composition": 0.0,
+      "emotion": 0.833,
+      "light_color": 0.286,
+      "motion": 0.519,
+      "narrative": 0.0,
+      "originality": 0.2,
+      "technical": 0.472
+     },
+     "rejected": {
+      "kindness": "not kindness (neither title nor search names kindness, everyday)"
+     },
+     "score": 0.4294,
+     "themes": {
+      "kindness": false
+     },
+     "version": "3.1.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-22T18:17:26+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      4
+     ],
+     "run": "51131886613",
+     "seconds": 1.79,
+     "slot": null,
+     "theme": "kindness",
+     "version": "3.1.0"
+    }
    ]
   },
   "psqADz0GbU": {
@@ -107312,7 +107353,28 @@
    "window": [
     0.0,
     7.0
-   ]
+   ],
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-22T18:13:57+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.71,
+      "composition": 0.498,
+      "emotion": 0.552,
+      "light_color": 0.719,
+      "motion": 0.222,
+      "narrative": 0.6,
+      "originality": 0.5,
+      "technical": 0.508
+     },
+     "score": 0.5671,
+     "themes": {
+      "kindness": true
+     },
+     "version": "3.1.0"
+    }
+   }
   },
   "yZgOJMnARJ": {
    "added": "2026-12-18T22:14:41+00:00",
