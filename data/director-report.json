@@ -47,9 +47,9 @@
     },
     "instagram": {
      "posts": 2,
-     "median_views": 11.5,
+     "median_views": 14.0,
      "median_completion": null,
-     "median_avg_watch_ms": 4773.5,
+     "median_avg_watch_ms": 4314.5,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -96,10 +96,10 @@
    },
    "platforms": {
     "tiktok": {
-     "posts": 3,
-     "median_views": 235.0,
-     "median_completion": 0.0193,
-     "median_avg_watch_ms": 1600.0,
+     "posts": 4,
+     "median_views": 141.5,
+     "median_completion": 0.0097,
+     "median_avg_watch_ms": 2045.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
@@ -245,17 +245,17 @@
      "posts": 3,
      "median_views": 224.0,
      "median_completion": 0.0198,
-     "median_avg_watch_ms": 2370.0,
+     "median_avg_watch_ms": 2090.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
      "posts": 1,
-     "median_views": 121.0,
+     "median_views": 127.0,
      "median_completion": null,
-     "median_avg_watch_ms": 4004.0,
+     "median_avg_watch_ms": 3996.0,
      "shares_per_1000_views": 0.0,
-     "saves_per_1000_views": 8.2645
+     "saves_per_1000_views": 7.874
     }
    }
   },
@@ -270,18 +270,19 @@
    "published_by_class": {
     "unknown": 5
    },
-   "discarded": 3,
-   "rejected": 3,
-   "approval_rate": 0.625,
+   "discarded": 4,
+   "rejected": 4,
+   "approval_rate": 0.556,
    "rejection_reasons": {
     "opening": 3,
     "emotion": 3,
+    "picture_and_sound": 3,
+    "coherence": 3,
     "repetition": 2,
-    "picture_and_sound": 2,
-    "coherence": 2,
     "footage_or_theme": 2,
     "too_little_emotion": 1,
-    "too_little_dynamics": 1
+    "too_little_dynamics": 1,
+    "off_theme": 1
    },
    "themes": {
     "running": 4,
@@ -296,26 +297,26 @@
    },
    "platforms": {
     "tiktok": {
-     "posts": 3,
-     "median_views": 231.0,
+     "posts": 4,
+     "median_views": 225.5,
      "median_completion": 0.0079,
-     "median_avg_watch_ms": 1740.0,
+     "median_avg_watch_ms": 1750.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 0,
-     "median_views": null,
+     "posts": 1,
+     "median_views": 231.0,
      "median_completion": null,
-     "median_avg_watch_ms": null,
-     "shares_per_1000_views": null,
-     "saves_per_1000_views": null
+     "median_avg_watch_ms": 3609.0,
+     "shares_per_1000_views": 0.0,
+     "saves_per_1000_views": 0.0
     }
    }
   },
   "the_blaze": {
-   "deliveries": 13,
-   "regular": 4,
+   "deliveries": 14,
+   "regular": 5,
    "manual_tests": 9,
    "revisions": 10,
    "one_off_tests": 0,
@@ -324,20 +325,24 @@
    "published_by_class": {
     "unknown": 3
    },
-   "discarded": 8,
-   "rejected": 8,
-   "approval_rate": 0.273,
+   "discarded": 9,
+   "rejected": 9,
+   "approval_rate": 0.25,
    "rejection_reasons": {
-    "emotion": 8,
-    "opening": 7,
-    "coherence": 6,
-    "picture_and_sound": 6,
+    "emotion": 9,
+    "opening": 8,
+    "coherence": 7,
+    "picture_and_sound": 7,
+    "too_little_dynamics": 4,
+    "no_story": 4,
+    "footage_or_theme": 3,
     "repetition": 3,
-    "too_little_dynamics": 3,
-    "no_story": 3,
-    "footage_or_theme": 2,
-    "too_little_emotion": 2,
-    "off_theme": 1
+    "too_little_emotion": 3,
+    "off_theme": 2,
+    "too_little_variety": 1,
+    "wrong_imagery": 1,
+    "weak_ending": 1,
+    "missing_climax": 1
    },
    "themes": {
     "family_homecoming": 5,
@@ -347,11 +352,12 @@
     "homecoming_kindness": 1,
     "mediterranean": 1,
     "ballet_dance": 1,
-    "surf_friends": 1
+    "surf_friends": 1,
+    "motorsport_team": 1
    },
-   "songs_used": 8,
+   "songs_used": 9,
    "versions": {
-    "2.0.0": 13
+    "2.0.0": 14
    },
    "platforms": {
     "tiktok": {
@@ -461,18 +467,18 @@
    },
    "platforms": {
     "tiktok": {
-     "posts": 4,
-     "median_views": 246.0,
-     "median_completion": 0.0093,
-     "median_avg_watch_ms": 1770.0,
-     "shares_per_1000_views": 2.0833,
+     "posts": 5,
+     "median_views": 240.0,
+     "median_completion": 0.0075,
+     "median_avg_watch_ms": 1780.0,
+     "shares_per_1000_views": 4.1667,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 3,
-     "median_views": 14.0,
+     "posts": 4,
+     "median_views": 36.0,
      "median_completion": null,
-     "median_avg_watch_ms": 5375.0,
+     "median_avg_watch_ms": 5103.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -480,8 +486,8 @@
   }
  },
  "production_success": {
-  "slots": 93,
-  "delivered": 90,
+  "slots": 94,
+  "delivered": 91,
   "success_rate": 0.968,
   "directors": {
    "unknown": {
@@ -515,8 +521,8 @@
     "success_rate": 0.833
    },
    "the_blaze": {
-    "slots": 4,
-    "delivered": 4,
+    "slots": 5,
+    "delivered": 5,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
@@ -619,6 +625,11 @@
     "success_rate": 1.0
    },
    "the_blaze/mediterranean": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "the_blaze/motorsport_team": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
