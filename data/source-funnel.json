@@ -2,83 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-15T10:35:38+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 10,
-     "content_excluded": 41,
-     "missing_cache": 23,
-     "searches": 8,
-     "used": 3
-    },
-    "europeana": {
-     "missing_cache": 1,
-     "raw_hits": 16,
-     "searches": 1,
-     "used": 1
-    },
-    "peertube": {
-     "raw_hits": 45,
-     "searches": 3
-    },
-    "pixabay": {
-     "cap_reached": 2,
-     "content_excluded": 73,
-     "raw_hits": 381,
-     "searches": 10
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "raw_hits": 74,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 7,
-     "raw_hits": 70,
-     "searches": 10,
-     "used": 1
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1214,
-    "downloaded": 6,
-    "library": {
-     "catalogued_director": 53,
-     "eligible": 1,
-     "reserve_locked": 0,
-     "selected": 1,
-     "with_file": 15
-    },
-    "library_rendered": 1,
-    "on_theme": 12,
-    "on_theme_left_out": {},
-    "reachable": 33,
-    "rendered": 5,
-    "screen_time": {
-     "GkAzOWXj9j": 9.5,
-     "QuqR0i6QYr": 2.75,
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196830": 2.75,
-     "pulKMH0KHL": 1.96,
-     "wm-cc1e7442a04c": 6.46
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 11
-    }
-   },
-   "run": "49517561942",
-   "theme": "tennis",
-   "used_ids": [
-    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1196830",
-    "wm-cc1e7442a04c",
-    "GkAzOWXj9j",
-    "QuqR0i6QYr",
-    "pulKMH0KHL"
-   ]
-  },
-  {
    "at": "2026-12-15T11:31:17+00:00",
    "counts": {
     "coverr": {
@@ -7311,6 +7234,87 @@
     "scene-3068adf1173d6d172fd5d2eb9c800e7f",
     "scene-560fc69bcc8c6640843bb6e207b8d6d7",
     "scene-d63251f561a04fdbdf51dd0f898bf3b6"
+   ]
+  },
+  {
+   "at": "2026-12-23T23:57:21+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 2,
+     "searches": 8
+    },
+    "europeana": {
+     "download_errors": 9,
+     "raw_hits": 9,
+     "searches": 3
+    },
+    "openverse": {
+     "content_excluded": 2,
+     "raw_hits": 20,
+     "searches": 1
+    },
+    "pixabay": {
+     "content_excluded": 73,
+     "missing_cache": 2,
+     "raw_hits": 568,
+     "searches": 22,
+     "used": 2
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 33,
+     "searches": 1
+    },
+    "upload": {
+     "used": 1
+    },
+    "wikimedia": {
+     "content_excluded": 6,
+     "raw_hits": 32,
+     "scene_failed": 1,
+     "searches": 10,
+     "used": 2
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1556,
+    "downloaded": 9,
+    "library": {
+     "catalogued_director": 71,
+     "eligible": 9,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 42
+    },
+    "library_rendered": 3,
+    "on_theme": 11,
+    "on_theme_left_out": {
+     "wm-454e8d7701c3": "scene check"
+    },
+    "reachable": 51,
+    "rendered": 5,
+    "screen_time": {
+     "pxb-211188": 3.17,
+     "pxb-78700": 1.62,
+     "scene-69e457692d4d309b6de4d7a6badb2c62": 4.75,
+     "wm-380e520b8ac8": 1.58,
+     "wm-b081cbdad4ab": 1.62
+    },
+    "stock": {
+     "candidates": 9,
+     "on_theme": 2
+    }
+   },
+   "run": "51452527348",
+   "theme": "vintage_motorsport",
+   "used_ids": [
+    "scene-69e457692d4d309b6de4d7a6badb2c62",
+    "pxb-78700",
+    "wm-380e520b8ac8",
+    "wm-b081cbdad4ab",
+    "pxb-211188"
    ]
   }
  ]
