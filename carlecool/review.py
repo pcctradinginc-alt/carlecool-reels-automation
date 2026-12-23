@@ -497,6 +497,10 @@ def director_rows(metadata: dict) -> list[tuple[str, str]]:
     if facts.get("edit_arm"):
         rows.append(("TEST", "Ein-Szenen-Test, Paar " + str(facts["edit_pair"]) + ": "
                      + ("eine Szene ohne Schnitt" if facts["edit_arm"] == "one_scene" else "Montage (Vergleich)")))
+    if facts.get("opening_arm") or facts.get("opening_arm_missed"):
+        rows.append(("TEST", "Anfangs-Test: " + (
+            "zählt nicht, der geplante Einstieg war mit diesem Material nicht möglich" if facts.get("opening_arm_missed")
+            else "stärkstes Bild zuerst" if facts["opening_arm"] == "peak" else "bisheriger Einstieg (Vergleich)")))
     if facts.get("material_fallback"):
         rows.append(("MATERIAL", str(facts["material_fallback"])))
     if checks:

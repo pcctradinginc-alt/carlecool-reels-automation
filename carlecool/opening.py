@@ -40,6 +40,24 @@ def candidate_score(video, offset: float, timeline=None) -> dict | None:
     return {"score": _score(ff, motion), **ff, "motion": round(motion, 3)}
 
 
+def strongest_moment(video, duration: float, shot_s: float, *, lead_s: float = 0.0, timeline=None,
+                     steps: int = 16) -> dict | None:
+    """Where inside this clip an opening shot of `shot_s` looks strongest: the best measured
+    candidate_score over the whole clip. `lead_s` of footage stays free before it for the loop
+    seam. Offsets keep 0.1 s from the clip's ends; None = nothing measurable."""
+    lo, hi = max(0.1, lead_s), duration - shot_s - 0.1
+    if hi < lo:
+        return None
+    count = max(1, min(steps, int((hi - lo) / 0.25) + 1))
+    best = None
+    for k in range(count):
+        offset = round(lo + (hi - lo) * (k / (count - 1) if count > 1 else 0.0), 4)
+        scored = candidate_score(video, offset, timeline)
+        if scored is not None and not scored.get("black") and (best is None or scored["score"] > best["score"]):
+            best = {"offset": offset, "score": scored["score"], "motion": scored["motion"], "measured": count}
+    return best
+
+
 def measure(path, fps: int, first_cut_s: float | None, preferred: list[str] | None = None,
             strategy: str | None = None) -> dict:
     from . import vision
@@ -73,4 +91,4 @@ def strategy_of(format_name: str | None, hook_strategy: str | None, match_openin
     if match_opening:
         return "match_cut_opening"
     return {"motion": "immediate_action", "emotion": "emotional_close_up", "music": "musical_impact",
-            "unusual": "unusual_perspective", "push": "mid_action_entry"}.get(hook_strategy or "", "immediate_action")
+            "unusual": "unusual_perspective", "peak": "emotional_close_up", "push": "mid_action_entry"}.get(hook_strategy or "", "immediate_action")

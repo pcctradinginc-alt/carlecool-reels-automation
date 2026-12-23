@@ -628,7 +628,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     from . import look as look_mod
     # Hook Intelligence (owner, 1 Dec): "music" moves only the first cut onto the first
     # musical accent (kick / bar) between 0.8 and 2.2 s — the pictures stay as they are.
-    if hook_strategy == "music" and len(intervals) > 2:
+    if hook_strategy in ("music", "peak") and len(intervals) > 2:  # same first cut in both arms
         from .reach import music_entry_cut
         intervals = music_entry_cut(intervals, getattr(features, "kicks", ()) or (),
                                     getattr(features, "downbeats", ()) or (),
@@ -965,6 +965,23 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if payoff_info.get("slot") is not None:
             locked_end.add(payoff_info["slot"])
         storyboard, ending_clip = choose_ending(storyboard, story["ending_fit"], source_durations, locked_end)
+    opening_peak = None
+    if hook_strategy == "peak" and len(storyboard) > 2:
+        # Opening test: the strongest measured moment of the opening clip starts the Reel. The
+        # loop seam needs the last shot's length of footage before it.
+        from . import opening as opening_mod
+        shot0 = storyboard[0]
+        k0, room = shot0.source_index, source_durations[shot0.source_index]
+        if k0 not in timelines:
+            timelines[k0] = look_mod.motion_timeline(videos[k0])
+        moment0 = (opening_mod.strongest_moment(videos[k0], room, shot0.duration, lead_s=storyboard[-1].duration,
+                                                timeline=timelines[k0])
+                   or opening_mod.strongest_moment(videos[k0], room, shot0.duration, timeline=timelines[k0]))
+        if moment0:
+            storyboard[0] = Shot(k0, moment0["offset"], shot0.duration)
+            opening_peak = dict(moment0, clip=k0, chosen=k0 == opening)
+            print(f"Opening test: clip {k0} opens at {moment0['offset']:.2f} s "
+                  f"(score {moment0['score']}, best of {moment0['measured']} measured moments)")
     before_seal = list(storyboard)
     storyboard, loop_sealed = look_mod.seal_loop(storyboard, source_durations)
     if (format_info or {}).get("format") == "unfinished_action" and format_info.get("applied"):
@@ -1586,6 +1603,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "cover_endcard": card is not None and card.name == "cover_card.png",
             "cover_frame_ms": cover_frame_ms,
             "motion_matched": motion_matched, "loop_sealed": loop_sealed, "opening_clip": opening,
+            "opening_peak": opening_peak,
             "payoff": payoff_info or None,
             "seamless_loop": {"audio_crossfade": round(min(LOOP_CROSSFADE, features.excerpt_start, length / 4), 3)},
             "smart_cropped_shots": reframed,
