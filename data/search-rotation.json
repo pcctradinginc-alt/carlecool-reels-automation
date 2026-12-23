@@ -14486,21 +14486,21 @@
    "zero": 0
   },
   "woodkid/ocean|dark ocean": {
-   "last": "2026-12-14T23:22:21+00:00",
+   "last": "2026-12-23T22:54:38+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 0,
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
@@ -14606,17 +14606,37 @@
    "zero": 0
   },
   "woodkid/ocean|ocean slow motion": {
-   "last": "2026-12-14T23:22:21+00:00",
+   "last": "2026-12-23T22:54:38+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 0,
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 4,
+     "selected": 0,
+     "total_results": 200,
+     "unique_results": 200
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/ocean|ocean storm": {
+   "last": "2026-12-23T22:54:38+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 2,
+     "unique_results": 2
+    },
+    "pixabay": {
+     "last_searched": "2026-12-23T22:54:38+00:00",
      "searches": 2,
      "selected": 0,
      "total_results": 100,
@@ -14625,82 +14645,62 @@
    },
    "zero": 0
   },
-  "woodkid/ocean|ocean storm": {
-   "last": "2026-12-14T23:22:21+00:00",
-   "providers": {
-    "coverr": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
-     "selected": 0,
-     "total_results": 1,
-     "unique_results": 1
-    },
-    "pixabay": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
-     "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
-    }
-   },
-   "zero": 0
-  },
   "woodkid/ocean|ocean waves": {
-   "last": "2026-12-14T23:22:21+00:00",
+   "last": "2026-12-23T22:54:38+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 0,
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
   },
   "woodkid/ocean|sea cliff": {
-   "last": "2026-12-14T23:22:21+00:00",
+   "last": "2026-12-23T22:54:38+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 0,
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
   },
   "woodkid/ocean|stormy sea": {
-   "last": "2026-12-14T23:22:21+00:00",
+   "last": "2026-12-23T22:54:38+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 0,
      "unique_results": 0
     },
     "pixabay": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
+     "total_results": 100,
+     "unique_results": 100
     }
    },
    "zero": 0
@@ -14906,41 +14906,41 @@
    "zero": 0
   },
   "woodkid/ocean|waves crashing": {
-   "last": "2026-12-14T23:22:21+00:00",
+   "last": "2026-12-23T22:54:38+00:00",
    "providers": {
     "coverr": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
-     "selected": 0,
-     "total_results": 1,
-     "unique_results": 1
-    },
-    "pixabay": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
-     "selected": 0,
-     "total_results": 50,
-     "unique_results": 50
-    }
-   },
-   "zero": 0
-  },
-  "woodkid/ocean|waves rocks": {
-   "last": "2026-12-14T23:22:21+00:00",
-   "providers": {
-    "coverr": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
      "total_results": 2,
      "unique_results": 2
     },
     "pixabay": {
-     "last_searched": "2026-12-14T23:22:21+00:00",
-     "searches": 1,
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
      "selected": 0,
-     "total_results": 50,
-     "unique_results": 49
+     "total_results": 100,
+     "unique_results": 100
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/ocean|waves rocks": {
+   "last": "2026-12-23T22:54:38+00:00",
+   "providers": {
+    "coverr": {
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 4,
+     "unique_results": 4
+    },
+    "pixabay": {
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 2,
+     "selected": 0,
+     "total_results": 100,
+     "unique_results": 99
     }
    },
    "zero": 0
@@ -27327,6 +27327,84 @@
      "selected": 0,
      "total_results": 38,
      "unique_results": 38
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/ocean|american flag": {
+   "last": "2026-12-23T22:54:38+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 36
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/ocean|flag": {
+   "last": "2026-12-23T22:54:38+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 47
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/ocean|land rover": {
+   "last": "2026-12-23T22:54:38+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 49
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/ocean|porsche": {
+   "last": "2026-12-23T22:54:38+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 3,
+     "unique_results": 1
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/ocean|range rover": {
+   "last": "2026-12-23T22:54:38+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 46
+    }
+   },
+   "zero": 0
+  },
+  "woodkid/ocean|usa flag": {
+   "last": "2026-12-23T22:54:38+00:00",
+   "providers": {
+    "pixabay": {
+     "last_searched": "2026-12-23T22:54:38+00:00",
+     "searches": 1,
+     "selected": 0,
+     "total_results": 50,
+     "unique_results": 36
     }
    },
    "zero": 0
