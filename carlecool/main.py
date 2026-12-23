@@ -226,7 +226,7 @@ def classic_pipeline() -> bool:
 
 def analyse_shots(selected, paths: list, output_dir: Path, ref_world: str | None) -> list[dict | None]:
     """Shot DNA per clip (shot_analysis.py); each path is replaced by its best window."""
-    from . import shot_analysis
+    from . import scene_store, shot_analysis, sync_v4
     from .semantic import load_clip, semantic_enabled
     from .stylegate import load_neighbors
     clip = load_clip() if semantic_enabled() else None
@@ -244,7 +244,10 @@ def analyse_shots(selected, paths: list, output_dir: Path, ref_world: str | None
                 from .health import note
                 note("learning", "replaced-clip trait penalty not applied", "warn", exc)
             # Retain documentary reunion windows instead of re-trimming them.
-            cut = path if (selected[i].source == "dvids" or selected[i].homecoming) else shot_analysis.cut_to_window(Path(path), dna, output_dir / f"window_{i:02d}.mp4")
+            # Sync V4: a private scene stays whole, its best window is only a bonus (clip_windows.py).
+            whole = selected[i].source == "dvids" or selected[i].homecoming or (
+                sync_v4.enabled() and scene_store.ID.fullmatch(str(selected[i].id)) is not None)
+            cut = path if whole else shot_analysis.cut_to_window(Path(path), dna, output_dir / f"window_{i:02d}.mp4")
             if Path(cut) != Path(path):
                 print(f"Best window of {selected[i].id}: {dna['best_start']:.1f}s + {dna['best_length']:.1f}s"
                       f" (quality {dna.get('quality')}, {dna.get('shot_size') or '?'})")

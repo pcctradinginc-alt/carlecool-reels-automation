@@ -1,0 +1,266 @@
+"""Sync V4, phase 3: what moves in a clip, and when — measured once, at the full frame rate.
+
+One record per clip file:
+
+    {"v": 3, "sha256": …, "duration": s, "fps": container rate, "real_fps": rate without repeated
+     frames, "slowmo": how often the clip can be slowed at 24 fps without repeated frames,
+     "impulses": [{"t", "strength", "confidence"}, …], "calm": [[from, to], …], "cuts": [t, …],
+     "fit": "hit" | "flow" | "hold", "fits": {"hit": 0–1, "flow": 0–1, "hold": 0–1}}
+
+The measurement is optical flow, not picture difference. Look at real clips first (23 Dec): the
+strongest picture differences were missed cuts, dropped frames and a score board; a punch, a jump
+or a turn runs over several frames. So
+
+  * speed = how fast the subject moves against the camera, in picture heights per second (the
+    same number for 24 and 60 fps);
+  * an impulse is a moment of highest speed that stands clearly above the time around it;
+  * a picture that no movement explains (the flow cannot turn one frame into the next) is a cut.
+
+The check of the finished Reel uses the same detector (impulses), so nothing is planned that could
+not be measured there. A clip without a clear impulse has an empty list; nothing is guessed.
+
+Private clips: the records live in the private repository, separate from the immutable index and
+bound to clip id + SHA-256 (docs/sync-v4.md). A record for other bytes is never used.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+import numpy as np
+
+VERSION = 3
+SIZE = (96, 168)
+MAX_SECONDS = 60.0          # longer stock clips: the first minute
+REEL_FPS = 24.0
+CUT_ERROR = 0.3             # part of the picture's contrast that no movement explains: 50 archive
+CUT_LONE = 3.0              # clips: cuts 0.35–1.07, movement nearly always below 0.2; and alone
+CUT_SURE = 0.6              # … or this much, however restless the picture around it is (montage)
+CUT_AREA = 0.35             # and it changes this much of what the picture shows; one thing that jumps does not
+CUT_MARGIN_S = 0.12
+SMOOTH_S = 0.04             # speed curve: noise of single frames
+MIN_SPEED = 0.35            # picture heights per second at the peak
+MIN_RISE = 0.5              # the peak loses at least half of its speed on both sides …
+SIDE_S = 0.5                # … within this time
+MIN_ABOVE = 1.5             # and lies this far above the median of the time around it
+MAX_WIDTH_S = 0.35          # width at three quarters of the height: a slow swell has no moment
+CALM_SPEED = 0.12
+CALM_MIN_S = 1.0
+
+
+def decode(path: Path, seconds: float = MAX_SECONDS):
+    """(frames, times) of the whole clip, small and grey, with the clip's own timestamps."""
+    w, h = SIZE
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-t", f"{seconds:.2f}", "-i", str(path), "-an", "-vf",
+                        f"scale={w}:{h},gblur=sigma=2,format=gray,showinfo", "-fps_mode", "passthrough",
+                        "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, timeout=300)
+    times = [float(x) for x in re.findall(r"pts_time:\s*(-?[\d.]+)", p.stderr.decode("utf-8", "replace"))]
+    n = min(len(times), len(p.stdout) // (w * h))
+    return np.frombuffer(p.stdout[:n * w * h], dtype=np.uint8).reshape(n, h, w), np.array(times[:n])
+
+
+def fresh_frames(frames) -> np.ndarray:
+    """False for a repeated frame (24 fps material in a 60 fps file): hardly any change while the
+    frames around it do change. A still picture has no repeated frames."""
+    step = np.abs(np.diff(frames.astype(np.float32), axis=0)).mean(axis=(1, 2))
+    out = np.ones(len(frames), dtype=bool)
+    for i, value in enumerate(step):
+        usual = float(np.percentile(step[max(0, i - 7):i + 8], 90))
+        out[i + 1] = usual < 1.0 or value >= 0.15 * usual      # below 1 grey level: coding noise only
+    return out
+
+
+def motion(frames, times):
+    """(middle of each step, subject speed in heights / s, unexplained change, unexplained area)."""
+    import cv2
+    h, w = frames.shape[1:]
+    g = frames.astype(np.float32)
+    # brightness and contrast of every frame alike: light changes are no movement
+    g = (g - g.mean(axis=(1, 2), keepdims=True)) / (g.std(axis=(1, 2), keepdims=True) + 4.0)
+    g = np.clip(g * 40 + 128, 0, 255).astype(np.uint8)
+    flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+    speed, error, area = (np.zeros(len(g) - 1) for _ in range(3))
+    for i, (a, b) in enumerate(zip(g, g[1:])):
+        v = flow.calc(b, a, None)
+        camera = np.median(v.reshape(-1, 2), axis=0)
+        speed[i] = np.percentile(np.hypot(v[..., 0] - camera[0], v[..., 1] - camera[1]), 90) / h
+        moved = cv2.remap(a, xs + v[..., 0], ys + v[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        rest = np.abs(moved.astype(np.float32) - b)[4:-4, 4:-4] / 40
+        # empty (black or even) parts say nothing: compare with the part that shows something
+        shown = (np.abs(a.astype(np.float32) - np.median(a)) > 5) | (np.abs(b.astype(np.float32) - np.median(b)) > 5)
+        shown = shown[4:-4, 4:-4] | (rest > 0.25)
+        error[i], area[i] = rest.mean(), (rest > 0.25).sum() / max(1, shown.sum())
+    return (times[1:] + times[:-1]) / 2, speed / np.maximum(np.diff(times), 1e-3), error, area
+
+
+def find_cuts(mid, error, area) -> list[float]:
+    out = []
+    for i in np.flatnonzero((error >= CUT_ERROR) & (area >= CUT_AREA)):
+        around = np.r_[error[max(0, i - 6):i], error[i + 1:i + 7]]
+        if len(around) and (error[i] >= CUT_SURE or error[i] >= CUT_LONE * float(np.median(around))) and error[i] >= error[max(0, i - 2):i + 3].max():
+            out.append(round(float(mid[i]), 3))
+    return out
+
+
+def smooth(mid, speed, cuts=()) -> np.ndarray:
+    """Speed curve without single-frame noise; the jump at a cut is not speed."""
+    if not len(mid):
+        return speed
+    ok = np.array([not any(abs(m - c) < 0.05 for c in cuts) for m in mid])
+    clean = speed if ok.all() or not ok.any() else np.interp(mid, mid[ok], speed[ok])
+    weight = np.exp(-0.5 * ((mid[:, None] - mid[None, :]) / SMOOTH_S) ** 2)
+    return weight @ clean / weight.sum(axis=1)
+
+
+def impulses(mid, curve, cuts=(), error=None) -> list[dict]:
+    """Clear moments of highest speed. `error`: where no movement explains the picture (flashes,
+    montage), the speed is no measurement and nothing is reported."""
+    out = []
+    for i in range(1, len(mid) - 1):
+        top = float(curve[i])
+        if top < MIN_SPEED or top < curve[i - 1] or top <= curve[i + 1]:
+            continue
+        lo = max([c for c in cuts if c <= mid[i]] or [-1.0])
+        hi = min([c for c in cuts if c > mid[i]] or [1e9])
+        if mid[i] - lo < CUT_MARGIN_S or hi - mid[i] < CUT_MARGIN_S:
+            continue
+        left = np.flatnonzero((mid >= max(lo, mid[i] - SIDE_S)) & (mid < mid[i]))
+        right = np.flatnonzero((mid <= min(hi, mid[i] + SIDE_S)) & (mid > mid[i]))
+        if len(left) < 2 or len(right) < 2 or max(curve[left].max(), curve[right].max()) > top:
+            continue
+        if error is not None and float(error[np.abs(mid - mid[i]) <= 0.1].mean()) >= CUT_ERROR:
+            continue
+        rise = 1 - max(float(curve[left].min()), float(curve[right].min())) / top
+        around = np.r_[left, right]
+        above = top / max(1e-6, float(np.median(curve[around])))
+        a = b = i
+        while a > 0 and curve[a - 1] >= 0.75 * top:
+            a -= 1
+        while b < len(mid) - 1 and curve[b + 1] >= 0.75 * top:
+            b += 1
+        if rise < MIN_RISE or above < MIN_ABOVE or mid[b] - mid[a] > MAX_WIDTH_S:
+            continue
+        # vertex of the parabola through the three highest points: finer than the frame grid
+        y0, y1, y2 = curve[i - 1:i + 2]
+        shift = 0.5 * (y0 - y2) / (y0 - 2 * y1 + y2) if y0 - 2 * y1 + y2 < 0 else 0.0
+        at = mid[i] + shift * (mid[i + 1] - mid[i - 1]) / 2
+        out.append({"t": round(float(at), 4), "strength": round(min(1.0, top / 2.0), 2),
+                    "confidence": round(0.4 + 0.3 * min(1.0, (rise - MIN_RISE) / 0.35)
+                                        + 0.3 * min(1.0, (above - MIN_ABOVE) / 2.0), 2)})
+    return out
+
+
+def _runs(flags, times, shortest: float) -> list[list[float]]:
+    out, start = [], None
+    for i, on in enumerate(list(flags) + [False]):
+        if on and start is None:
+            start = i
+        elif not on and start is not None:
+            a, b = float(times[start]), float(times[min(i, len(times) - 1)])
+            if b - a >= shortest:
+                out.append([round(a, 2), round(b, 2)])
+            start = None
+    return out
+
+
+def analyse(frames, times) -> dict:
+    """The measured part of a record, from decoded frames."""
+    if len(frames) < 6:
+        raise ValueError("No frames")
+    span = float(times[-1] - times[0])
+    duration = span + float(np.median(np.diff(times)))
+    fps = (len(frames) - 1) / max(1e-6, span)
+    keep = fresh_frames(frames)
+    share = float(keep.mean())
+    if share >= 0.92:                       # single dropped frames are no lower frame rate
+        keep, share = np.ones(len(frames), dtype=bool), 1.0
+    times = times - times[0]
+    mid, speed, error, area = motion(frames[keep], times[keep])
+    # a cut is seen when the new picture appears, however long the old one was repeated
+    cuts = find_cuts(times[keep][1:] - float(np.median(np.diff(times))) / 2, error, area)
+    curve = smooth(mid, speed, cuts)
+    found = impulses(mid, curve, cuts, error)
+    calm = _runs(curve < CALM_SPEED, mid, CALM_MIN_S)
+    quiet = min(1.0, sum(b - a for a, b in calm) / duration)
+    best = max((i["confidence"] * (0.6 + 0.4 * i["strength"]) for i in found), default=0.0)
+    fit = "hit" if best >= 0.45 else ("hold" if quiet >= 0.6 else "flow")
+    return {"duration": round(duration, 3), "fps": round(fps, 2), "real_fps": round(fps * share, 2),
+            "slowmo": round(max(1.0, fps * share / REEL_FPS), 2), "impulses": found, "calm": calm,
+            "cuts": cuts, "speed": round(float(np.median(curve)), 3), "fit": fit,
+            "fits": {"hit": round(best, 2), "hold": round(quiet, 2),
+                     "flow": round((1.0 - quiet) * (1.0 - 0.5 * best), 2)}}
+
+
+def file_sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def measure(path: Path) -> dict:
+    """The record of one file."""
+    return {"v": VERSION, "sha256": file_sha(path), **analyse(*decode(Path(path)))}
+
+
+def valid(record, sha256: str | None = None) -> bool:
+    return (isinstance(record, dict) and record.get("v") == VERSION and record.get("fit") in ("hit", "flow", "hold")
+            and isinstance(record.get("impulses"), list) and (sha256 is None or record.get("sha256") == sha256))
+
+
+KNOWN: dict[str, dict] = {}     # SHA-256 → record: private records of this run and measured files
+
+
+def register(records) -> None:
+    for r in records:
+        if valid(r):
+            KNOWN[r["sha256"]] = r
+
+
+def for_file(path: Path) -> dict | None:
+    """Record of this file: stored, measured earlier in this run, or measured now."""
+    sha = file_sha(path)
+    if sha not in KNOWN:
+        try:
+            KNOWN[sha] = measure(path)
+        except (OSError, ValueError, ImportError, subprocess.SubprocessError) as exc:
+            print("Clip motion not measured:", type(exc).__name__)
+            return None
+    return KNOWN[sha]
+
+
+# ---- private store: motion/<digest>.json, each batch written once
+def put_batch(client, bucket, records: dict) -> str | None:
+    """Write one batch of records; the name is its content, so a repeat changes nothing."""
+    from .scene_store import ID, PREFIX, read_json
+    if not records:
+        return None
+    if any(not ID.fullmatch(cid) or not valid(r) for cid, r in records.items()):
+        raise ValueError("Invalid motion record")
+    body = json.dumps({"version": VERSION, "clips": records}, sort_keys=True, separators=(",", ":")).encode()
+    key = f"{PREFIX}motion/v{VERSION}-{hashlib.sha256(body).hexdigest()[:32]}.json"
+    client.put_object(Bucket=bucket, Key=key, Body=body, ContentType="application/json")
+    if read_json(client, bucket, key).get("clips", {}).keys() != records.keys():
+        raise RuntimeError("Motion batch verification failed")
+    return key
+
+
+def load_all(client, bucket, clips: dict) -> dict:
+    """{clip id: record} for the clips of the catalogue; records of other bytes are left out."""
+    from .scene_store import PREFIX, read_json
+    from concurrent.futures import ThreadPoolExecutor
+    keys = [obj["Key"] for page in client.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=PREFIX + "motion/")
+            for obj in page.get("Contents", [])
+            if re.search(rf"/motion/v{VERSION}-[0-9a-f]{{32}}\.json$", obj["Key"])]
+    out = {}
+    with ThreadPoolExecutor(8) as pool:      # many small batches: read side by side
+        for batch in pool.map(lambda key: read_json(client, bucket, key), keys):
+            for cid, record in (batch.get("clips") or {}).items():
+                if cid in clips and valid(record, clips[cid].get("sha256")):
+                    out[cid] = record
+    return out

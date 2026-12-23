@@ -72,18 +72,24 @@ def test_real_time_when_the_movement_cannot_be_placed():
     assert sync_v4.retime(shot, 4.0, [5.0], {5.0: (0, 2.0)}, slow, 2.0) == (shot, sync_v4.REAL_TIME)   # clip too short
 
 
-def _reel(tmp_path, monkeypatch, mode):
-    monkeypatch.setenv("CARLECOOL_SYNC_V4", mode)
-    monkeypatch.setenv("REEL_WIDTH", "270")
-    monkeypatch.setenv("REEL_HEIGHT", "480")
-    monkeypatch.setenv("CARLECOOL_TEXT_AVOID", "off")
-    clips = [_clip(tmp_path / f"{i}.mp4", 4.0 + 0.37 * i, i + 1) for i in range(5)]
+def _song(tmp_path):
+    """Kick on every half second, 120 BPM, bars of four."""
     audio = tmp_path / "a.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
                     "aevalsrc='0.8*sin(2*PI*55*t)*exp(-25*mod(t,0.5))':s=44100:d=14", str(audio)], check=True)
     beats = tuple(i * 0.5 for i in range(20))
     f = AudioFeatures(120.0, 1.0, 0.0, "cinematic", 14.0, beats=beats, downbeats=beats[::4], kicks=beats,
                       beat_energy=tuple(0.4 + 0.02 * (i % 7) for i in range(20)))
+    return audio, f
+
+
+def _reel(tmp_path, monkeypatch, mode):
+    monkeypatch.setenv("CARLECOOL_SYNC_V4", mode)
+    monkeypatch.setenv("REEL_WIDTH", "270")
+    monkeypatch.setenv("REEL_HEIGHT", "480")
+    monkeypatch.setenv("CARLECOOL_TEXT_AVOID", "off")
+    clips = [_clip(tmp_path / f"{i}.mp4", 4.0 + 0.37 * i, i + 1) for i in range(5)]
+    audio, f = _song(tmp_path)
     rules = {"min": 1.0, "avg": [1.8, 2.2], "max": 2.2, "sync": "downbeat"}
     style = {"slowmo": 1.5, "slowmo_share": [0.5, 0.6], "cut_rules": rules}
     out = tmp_path / mode / "r.mp4"

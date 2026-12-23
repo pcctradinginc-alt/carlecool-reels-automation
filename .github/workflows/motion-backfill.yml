@@ -1,0 +1,55 @@
+name: Private scenes — measure movement
+# Sync V4, phase 3. Manual start only. Reads the private clips, never changes them, and stores one
+# movement record per clip in the private repository. Can be started again at any time.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Clips in this run (0 = all that are missing)'
+        type: string
+        default: '50'
+      dry_run:
+        description: 'Only count, write nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: motion-backfill
+  cancel-in-progress: false
+jobs:
+  measure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg and core dependencies (no apt)
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
+          python scripts/setup_ffmpeg.py
+      - name: Measure and store
+        env:
+          LIMIT: ${{ inputs.limit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
+          CARLECOOL_PRIVATE_SCENES: ${{ vars.CARLECOOL_PRIVATE_SCENES }}
+          FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
+          FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+          STOCK_S3_BUCKET: ${{ vars.STOCK_S3_BUCKET }}
+          S3_ENDPOINT_URL: ${{ vars.S3_ENDPOINT_URL }}
+          AWS_DEFAULT_REGION: ${{ vars.S3_REGION || 'auto' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "$LIMIT" =~ ^[0-9]{1,5}$ ]] || { echo "::error::limit must be a number"; exit 1; }
+          args=(--limit "$LIMIT")
+          if [[ "$DRY_RUN" != true ]]; then args+=(--apply); fi
+          python scripts/motion_backfill.py "${args[@]}"

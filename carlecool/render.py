@@ -491,7 +491,7 @@ def measure_sync(path: Path, points: list[float], fps: float, cuts: list[float] 
 
 
 def _text_free_moment(source, shot, source_duration: float, samples, src_w: int, src_h: int, out_h: int,
-                      axial: bool, cache: dict):
+                      axial: bool, cache: dict, usable=None):
     """The nearest moment of the same clip whose window can be kept free of text (or None)."""
     from . import burnin, reframe
     from .cinematic import Shot
@@ -506,6 +506,8 @@ def _text_free_moment(source, shot, source_duration: float, samples, src_w: int,
     for offset in sorted((k * 0.5 for k in range(steps + 1)), key=lambda o: abs(o - shot.source_offset)):
         if abs(offset - shot.source_offset) < shot.duration:
             continue  # the same troubled moment
+        if usable is not None and not usable(offset):
+            continue  # Sync V4: across a cut of the clip, or a poor stretch
         crop = reframe.plan_crop(samples, offset, shot.duration, axial=axial)
         left = min(crop.x_start, crop.x_end) / src_w
         right = (max(crop.x_start, crop.x_end) + crop.width) / src_w
@@ -913,12 +915,22 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         nonlocal sync_points
         if v4:
             sync_points = sync_v4.recheck(sync_points, impulses, storyboard, stage, sync_dropped)
+    records: dict[int, dict] = {}   # Sync V4: movement and cuts of every clip in the edit
+    windows: dict = {}
+    if v4 and not hook_base:
+        from . import clip_motion, clip_windows
+        records = {k: r for k in sorted({s.source_index for s in storyboard})
+                   if (r := clip_motion.for_file(videos[k])) is not None}
+        keep = {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
+        storyboard = clip_windows.settle(storyboard, videos, source_durations, records, dna, keep, windows, "plan")
     timelines: dict = {}
     if dna and (os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic" or v2_sync):
         # Owner, 28 Nov: movement impulses in the picture land on the kicks.
         # P1 13 Dec: for every V2 director too, on the director's own grid (Dexter kick +
         # snare, Woodkid phrase, Mandler / The Blaze downbeat)
         timelines = {i: look_mod.motion_timeline(p) for i, p in enumerate(videos)}
+        if records:
+            timelines = {i: clip_windows.without_cuts(tl, records.get(i)) for i, tl in timelines.items()}
         kicks = [float(k) for k in (getattr(features, "kicks", ()) or ())]
         if v2_sync:
             sync = (look.get("cut_rules") or {}).get("sync")
@@ -952,6 +964,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                            [max(0.0, d - 0.6) for d in source_durations] if v2_sync else source_durations,
                                            locked_now,
                                            gain=formats_mod.SYNC_GAIN if story_format == "perfect_sync" else 1.5)
+        if records:   # a window across a cut is no gain for a movement
+            storyboard = [old if new != old and clip_windows.crossing(
+                new.source_offset, new.duration, (records.get(new.source_index) or {}).get("cuts") or ()) else new
+                for old, new in zip(before_align, storyboard)]
         motion_on_beat = sum(1 for a, b in zip(before_align, storyboard) if a.source_offset != b.source_offset)
         print(f"Motion peaks on the beat grid: {motion_on_beat} of {len(storyboard)} shots moved")
         storyboard, sync_points = _refine_sync(storyboard, before_align, kicks, videos, source_durations,
@@ -1054,6 +1070,16 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             t += old.duration
         print("GRACE & GRIT rebalanced after format and loop:", grace_grit.ratio(storyboard, mix_groups))
         recheck("mix balance")
+    if records:
+        kept_slots = {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
+        kept_slots |= {w[0] for p in sync_points if (w := sync_v4.slot_at(storyboard, p)) is not None}
+        if (format_info or {}).get("applied"):   # the format chose these moments
+            kept_slots |= {0, len(storyboard) - 1, payoff_info.get("slot")}
+        storyboard = clip_windows.repair(storyboard, videos, source_durations, records, kept_slots, loop_sealed, windows)
+        recheck("clip windows")
+        if windows.get("moved") or windows["across_a_cut"]:
+            print(f"Clip windows: {len(windows.get('moved') or [])} moved, "
+                  f"{len(windows['across_a_cut'])} still across a cut of the clip")
     # Creative Engine V3: sampling techniques of the duo (and a twist that needs one). Never
     # on a shot whose movement was put on the music, never on the loop seam or the format's
     # tease / resolution: the measured sync cannot get worse.
@@ -1290,7 +1316,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                         and not (loop_sealed and index in (0, len(storyboard) - 1)):
                     moved = _text_free_moment(source, shot, source_durations[shot.source_index],
                                               samples[shot.source_index], src_w, src_h, height, axial,
-                                              burn_cache)
+                                              burn_cache, None if not records else lambda o: clip_windows.acceptable(
+                                                  o, shot.duration, records.get(shot.source_index),
+                                                  clip_windows._samples(str(source), source_durations[shot.source_index])))
                     if moved is not None:
                         shot, crop = moved
                         storyboard[index] = shot
@@ -1670,6 +1698,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "song_structure": song_structure.report(
                 song_events, protected, structure_notes, [0.0, *cut_times],
                 ((v3_report or {}).get("validation") or {}).get("cuts_found_s")) if song_events else None,
+            "clip_windows": windows or None,
             "sync_engine": {"version": "v4" if v4 else "v3", "dropped": sync_dropped,
                             "retimed_shots": sync_retimed, "realtime_shots": sync_realtime},
             "cut_times": [round(c, 4) for c in cut_times],

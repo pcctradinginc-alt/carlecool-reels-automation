@@ -100,6 +100,22 @@ def runtime():
 
 
 @lru_cache(maxsize=1)
+def motion():
+    """{clip id: movement record} of the catalogue (Sync V4, clip_motion.py); {} when unreadable:
+    the clips are then measured in the run instead."""
+    from . import clip_motion
+    client, bucket, clips = runtime()
+    try:
+        records = clip_motion.load_all(client, bucket, clips)
+    except Exception as exc:  # noqa: BLE001 - never echo storage details
+        print("::warning::Movement data not readable:", type(exc).__name__)
+        return {}
+    clip_motion.register(records.values())
+    print(f"Movement data: {len(records)} of {len(clips)} private scenes")
+    return records
+
+
+@lru_cache(maxsize=1)
 def scratch():
     return tempfile.TemporaryDirectory(prefix="private-scenes-")
 
@@ -215,6 +231,9 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None,
         )
     )
     matches = rotate_sources(matches, used_at or {}, prefer, locked)
+    from . import sync_v4
+    if sync_v4.enabled():
+        motion()   # registers the stored movement records for the renderer
     for cid, e in matches[: min(24, limit * 2)]:
         fetch(client, bucket, cid, e)
         data.setdefault("clips", {}).setdefault(cid, dict(e))
