@@ -583,3 +583,20 @@ def test_licensed_theme_scenes_reach_only_their_named_directors(monkeypatch):
     assert offered("anthony_mandler", "friendship") and offered("dexter_navy", "rooftop_friends")
     assert not offered("woodkid", "ballet_dance") and not offered("dexter_navy", "new_york")
     assert not offered("diamond_visuals", "grace_grit") and not offered("diamond_visuals", "street_sports")
+
+
+def test_an_app_button_is_left_out_by_zooming(tmp_path):
+    from carlecool import camera_batch as batch, scene_vision
+    src, out = tmp_path / "s.mp4", tmp_path / "o.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                    "color=c=gray:s=1000x1590:r=30:d=3,drawbox=y=1500:w=500:h=90:c=red:t=fill",
+                    "-pix_fmt", "yuv420p", str(src)], check=True)
+    zones = batch.overlay_zones({"avoid": [[0, 0.88, 1, 1]]})
+    assert scene_vision.portrait(src, 0, 3, out, avoid=zones, allow_text=True) is None
+    ok, frame = scene_vision.cv2.VideoCapture(str(out)).read()
+    assert ok and frame.shape[:2] == (1280, 720)
+    assert int(frame[..., 2].max()) - int(frame[..., 0].min()) < 40          # no red left
+    assert batch.overlay_zones({}) == []
+    for bad in ([[0, 0.5, 1]], [[0, 0.9, 1, 0.8]], [[0, 0, 1, 2]], [["0", 0, 1, 1]]):
+        with pytest.raises(ValueError):
+            batch.overlay_zones({"avoid": bad})

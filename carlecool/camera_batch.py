@@ -181,6 +181,17 @@ THEME_ROUTES = {
     "new_york": (("dexter_navy", "new_york"), ("dexter_navy", "street_culture")),
     "tennis": (("woodkid", "tennis"),),
     "athletics": (("woodkid", "athletics"),),
+    # owner delivery of 23 Dec
+    "los_angeles": (("dexter_navy", "los_angeles"),),
+    "classic_hollywood": (("anthony_mandler", "classic_hollywood"), ("dexter_navy", "los_angeles")),
+    "running": (("sport", "running"), ("anthony_mandler", "running")),
+    "classic_cars": (("woodkid", "classic_cars"), ("anthony_mandler", "road_trip")),
+    "night_driving": (("dexter_navy", "night_driving"), ("woodkid", "classic_cars")),
+    "american_football": (("sport", "american_football"), ("anthony_mandler", "american_football")),
+    "summer_holidays": (("anthony_mandler", "summer_holidays"), ("anthony_mandler", "road_trip")),
+    "london_paris": (("dexter_navy", "london_paris"),),
+    "road_trip": (("anthony_mandler", "road_trip"),),
+    "cosmic_lab": (("visual_sampling", "cosmic_lab"),),
 }
 LICENSED_THEMES = ARCHIVE_THEMES | {"ballet_dance"} | set(THEME_ROUTES)
 ARCHIVE_DIRECTORS = {"sport", "woodkid", "diamond_visuals", "dexter_navy", "anthony_mandler", "visual_sampling"}
@@ -194,6 +205,18 @@ def licensed_archive(item):
             and item.get("owner_reviewed") is True
             and item.get("download_authorized") is True
             and item.get("consent") is True)
+
+
+def overlay_zones(item):
+    """Zones (x0, y0, x1, y1 as shares of the picture) with an app button or caption that the
+    reviewed crop must leave out by zooming."""
+    zones = item.get("avoid") or []
+    if len(zones) > 5 or any(
+        len(z) != 4 or not all(type(v) in (int, float) and 0 <= v <= 1 for v in z)
+        or z[0] >= z[2] or z[1] >= z[3] for z in zones
+    ):
+        raise ValueError("Invalid overlay zone")
+    return [tuple(z) for z in zones]
 
 
 def archive_routes(theme):

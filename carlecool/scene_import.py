@@ -232,7 +232,8 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             stats["below_rank"] += 1
         del kept[limit:]
 
-    from .camera_batch import CameraJob, montage_windows
+    from .camera_batch import CameraJob, montage_windows, overlay_zones
+    zones = overlay_zones(job) if reviewed else []
     logos = [] if reviewed else scene_vision.watermarks(src, info["duration"])
     if logos:
         stats["logo_zones"] = len(logos)
@@ -253,7 +254,7 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             scene_vision.fit_letterbox(src, start, length, piece, job["active_rows"])
             reason = None
         elif reviewed:
-            reason = scene_vision.portrait(src, start, length, piece, allow_text=True)
+            reason = scene_vision.portrait(src, start, length, piece, avoid=zones, allow_text=True)
         else:
             reason = scene_vision.portrait(src, start, length, piece, avoid=logos)
         if reason == "text" and logos and isinstance(job, CameraJob) and job.get("windows"):
