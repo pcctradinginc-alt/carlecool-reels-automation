@@ -95,3 +95,37 @@ def test_locked_scenes_never_use_the_larger_share(monkeypatch, tmp_path):
     clips = [scene(n, f"f{n}", 0.5, 0.6) for n in range(20)]
     private, other = first(monkeypatch, tmp_path, clips, 0, locked=[cid for cid, _ in clips[2:]])
     assert len(private) == 7  # 2 fresh, 5 of the reserve: the old limit, not 11
+
+
+def downloads(monkeypatch, clips, run, **kw):
+    monkeypatch.setattr(library, "v2_fit", fake_fit)
+    monkeypatch.setenv("GITHUB_RUN_ID", run)
+    got = setup(monkeypatch, clips)
+    scene_store.hydrate({}, "woodkid", "ballet_dance", set(), kw.get("prefer", set()), kw.get("locked", set()), 7,
+                        used_at=kw.get("used_at"), plan=plan())
+    return got
+
+
+def test_the_next_run_gets_other_scenes_but_one_run_stays_the_same(monkeypatch):
+    clips = [scene(n, f"f{n}", 0.40 + n * 0.001, 0.6) for n in range(100)]
+    a, again, b = (downloads(monkeypatch, clips, run) for run in ("1", "1", "2"))
+    assert a == again and len(a) == len(b) == 14
+    assert len(set(a) & set(b)) <= 7
+
+
+def test_a_clearly_better_scene_still_comes_first(monkeypatch):
+    clips = [scene(n, f"weak{n}", 0.35, 0.6) for n in range(60)] + [scene(100 + n, f"top{n}", 0.55, 0.6) for n in range(5)]
+    top = {cid for cid, _ in clips[60:]}
+    for run in "123456":
+        assert set(downloads(monkeypatch, clips, run)[:5]) == top
+
+
+def test_chance_never_beats_kept_locked_or_last_use(monkeypatch):
+    clips = [scene(n, f"f{n}", 0.45, 0.6) for n in range(40)]
+    ids = [cid for cid, _ in clips]
+    for run in "123":
+        got = downloads(monkeypatch, clips, run, prefer={ids[39]}, locked=set(ids[:20]),
+                        used_at={cid: "2026-12-01" for cid in ids[20:30]})
+        assert got[0] == ids[39]                          # kept by the owner
+        assert set(got[1:10]) == set(ids[30:39])          # never used
+        assert set(got[10:]) <= set(ids[20:30])           # used long ago; locked ones not at all

@@ -162,3 +162,24 @@ def test_workflows_pass_the_token_only_to_the_steps_that_need_it():
     assert steps.count("secrets.FOOTAGE_TOKEN") == 1    # only the render step
     imp = Path(".github/workflows/scene-import.yml").read_text()
     assert "vars.CARLECOOL_SCENE_STORE == 'github'" in imp and "FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}" in imp
+
+
+def test_every_workflow_that_makes_reels_reaches_the_private_archive():
+    """23 Dec: revisions had no archive access and repeated old stock clips (12 of 28)."""
+    from pathlib import Path
+    import yaml
+    makers = {}
+    for path in Path(".github/workflows").glob("*.yml"):
+        for job in yaml.safe_load(path.read_text())["jobs"].values():
+            for step in job.get("steps", []):
+                run = step.get("run") or ""
+                if "carlecool.revise" in run or "carlecool.main --mode" in run:
+                    makers[path.name] = (job, step)
+    assert set(makers) == {"daily-reel.yml", "revise-reel.yml"}
+    for job, step in makers.values():
+        for name in ("CARLECOOL_PRIVATE_SCENES", "CARLECOOL_SCENE_STORE", "FOOTAGE_REPO"):
+            assert job["env"][name] == "${{ vars.%s }}" % name
+        assert step["env"]["FOOTAGE_TOKEN"] == "${{ secrets.FOOTAGE_TOKEN }}"
+        assert "FOOTAGE_TOKEN" not in job["env"]
+        others = [s for s in job["steps"] if s is not step]
+        assert "secrets.FOOTAGE_TOKEN" not in str(others)      # only the rendering step

@@ -11,6 +11,10 @@ from pathlib import Path
 PREFIX = "scene-import/v1/"
 ID = re.compile(r"scene-[0-9a-f]{32}")
 MAX_BYTES = 480_000_000
+# 23 Dec: only about 20 scenes are downloaded per selection. Sorted by quality alone, every run
+# got the same ones. All of them passed the gates and most differ by less than 0.15 in quality,
+# so chance may move a scene by that much: good scenes stay ahead, the choice changes.
+VARIETY = 0.15
 
 
 # Owner, 22 Dec: Anthony Mandler took over these themes of the former director The Blaze. The
@@ -114,6 +118,12 @@ def source_of(entry):
     return None
 
 
+def draw(cid):
+    """0..1 per scene, fixed within one run and different in the next one."""
+    run = os.getenv("GITHUB_RUN_ID", "local")
+    return int.from_bytes(hashlib.sha256(f"{run}|scene|{cid}".encode()).digest()[:4], "big") / 2**32
+
+
 def rotate_sources(matches, used_at, prefer, locked):
     """Offer one cut per approved source first, oldest use first within each priority."""
     last = {}
@@ -200,7 +210,7 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None,
         key=lambda pair: (
             pair[0] not in prefer,
             pair[0] in locked,
-            -pair[1]["dna"]["quality"],
+            -(pair[1]["dna"]["quality"] + VARIETY * draw(pair[0])),
             pair[0],
         )
     )
