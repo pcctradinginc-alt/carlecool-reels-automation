@@ -832,6 +832,22 @@
    "production": "regular",
    "track_id": "2437525044",
    "excerpt": "second"
+  },
+  {
+   "issue": 502,
+   "verdict": "rejected",
+   "at": "2026-12-23T13:32:05+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound"
+   ],
+   "theme": "grace_grit",
+   "director": "diamond_visuals",
+   "director_version": "3.3.0",
+   "slot": "2026-12-23",
+   "production": "regular",
+   "track_id": "2437525053",
+   "excerpt": "hook"
   }
  ],
  "trend_choices": [
