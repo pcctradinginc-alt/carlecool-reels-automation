@@ -8708,6 +8708,36 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-23T22:56:07+00:00",
+      "kind": "test",
+      "run_id": 51452509819,
+      "track_id": "2437525062",
+      "video_ids": [
+        "scene-3068adf1173d6d172fd5d2eb9c800e7f",
+        "scene-560fc69bcc8c6640843bb6e207b8d6d7",
+        "scene-d63251f561a04fdbdf51dd0f898bf3b6"
+      ],
+      "sha256": "875bc5da6214826c5e9bac066b3da4d0d8ad4c9177115a9a215740e4e80d6583",
+      "trigger": "workflow_dispatch",
+      "style": "woodkid",
+      "theme": "ocean",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "short",
+      "director": "woodkid",
+      "bildwelt": "royal_color",
+      "dominant_colour": "Antique Gold",
+      "director_version": "3.1.0",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 86.1
+      }
     }
   ]
 }
