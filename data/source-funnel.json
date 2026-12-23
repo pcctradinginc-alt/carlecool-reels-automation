@@ -2,86 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-14T20:10:09+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 48,
-     "missing_cache": 5,
-     "searches": 8
-    },
-    "europeana": {
-     "searches": 1
-    },
-    "openverse": {
-     "raw_hits": 1,
-     "searches": 4
-    },
-    "pixabay": {
-     "cap_reached": 12,
-     "content_excluded": 24,
-     "missing_cache": 8,
-     "raw_hits": 450,
-     "searches": 9,
-     "used": 6
-    },
-    "prelinger": {
-     "content_excluded": 18,
-     "download_errors": 1,
-     "missing_cache": 8,
-     "raw_hits": 19,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 3,
-     "raw_hits": 25,
-     "searches": 12,
-     "used": 1
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 7,
-    "catalogued": 1135,
-    "downloaded": 10,
-    "library": {
-     "catalogued_director": 1,
-     "eligible": 1,
-     "reserve_locked": 1,
-     "selected": 2,
-     "with_file": 0
-    },
-    "library_rendered": 2,
-    "on_theme": 16,
-    "on_theme_left_out": {},
-    "reachable": 18,
-    "rendered": 7,
-    "screen_time": {
-     "pxb-141": 1.67,
-     "pxb-165496": 3.38,
-     "pxb-338903": 1.67,
-     "pxb-339828": 1.67,
-     "pxb-36607": 8.26,
-     "pxb-7558": 1.67,
-     "wm-a36951c8ca5d": 1.75
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 14
-    }
-   },
-   "run": "49363511682",
-   "theme": "surf_culture",
-   "used_ids": [
-    "pxb-7558",
-    "pxb-36607",
-    "pxb-141",
-    "pxb-339828",
-    "pxb-165496",
-    "pxb-338903",
-    "wm-a36951c8ca5d"
-   ]
-  },
-  {
    "at": "2026-12-14T20:55:34+00:00",
    "counts": {
     "coverr": {
@@ -7425,6 +7345,59 @@
    "run": "51239106065",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-23T11:29:52+00:00",
+   "counts": {
+    "upload": {
+     "scene_failed": 2,
+     "used": 7
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 9,
+    "catalogued": 1569,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 0,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 0
+    },
+    "library_rendered": 7,
+    "on_theme": 0,
+    "on_theme_left_out": {
+     "scene-8978e08896cda5677ce97d09081f9754": "scene check"
+    },
+    "reachable": 0,
+    "rendered": 7,
+    "screen_time": {
+     "scene-25aa6a30f196add36a23ce06a53de932": 3.59,
+     "scene-36a8cf40e7ea225f06c12c7956cb288f": 0.88,
+     "scene-641cf0da5c443d87bffc140abd15da68": 1.83,
+     "scene-737e8ec16795618b0c9d111845ffe960": 1.83,
+     "scene-caed913a5742353f6143fe40a8f75fd6": 0.92,
+     "scene-d4446296e91af19f253dd6677e64c57d": 0.92,
+     "scene-e870dc956ecd59ca2ffeb5351b09d263": 0.92
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "51319764458",
+   "theme": "grace_grit",
+   "used_ids": [
+    "scene-36a8cf40e7ea225f06c12c7956cb288f",
+    "scene-737e8ec16795618b0c9d111845ffe960",
+    "scene-641cf0da5c443d87bffc140abd15da68",
+    "scene-d4446296e91af19f253dd6677e64c57d",
+    "scene-e870dc956ecd59ca2ffeb5351b09d263",
+    "scene-25aa6a30f196add36a23ce06a53de932",
+    "scene-caed913a5742353f6143fe40a8f75fd6"
+   ]
   }
  ]
 }
