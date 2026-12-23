@@ -17,7 +17,7 @@ import json
 import subprocess
 
 from .analysis import AudioFeatures
-from . import sync_v4
+from . import song_structure, sync_v4
 from .cinematic import FPS, build_storyboard, plan_cuts, plan_cuts_from_beats, snap_to_frames
 from .music_structure import align_to_structure
 
@@ -567,6 +567,18 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     if feedback.get("sync"):
         hits = list(getattr(features, "kicks", ()) or ()) + list(getattr(features, "beats", ()) or ())
         intervals = closer_to_beats(intervals, hits, feedback["sync"])
+    # Sync V4, phase 2: cuts on the end of a break and on a drop, kept by every later step
+    song_events = tuple(getattr(features, "song_events", ()) or ()) if sync_v4.enabled() else ()
+    limits = (look or {}).get("cut_rules") or {}
+    shot_min, shot_max = float(limits.get("min") or 0.5), float(limits.get("max") or 4.5)
+    protected = song_structure.pins(song_events, length, max(shot_min, 0.5)) if song_events else []
+    structure_notes: list[dict] = []
+    clip_limit = None
+    if (story or {}).get("single_take"):
+        song_events, protected = (), []
+    if protected:
+        intervals, protected = song_structure.add_pins(intervals, protected, shot_min, shot_max)
+        print("Song structure: protected cuts at " + ", ".join(f"{p:.2f} s" for p in protected))
     source_durations = [probe_duration(path) for path in videos]
     if any(d < 1.0 for d in source_durations):
         raise ValueError("Video too short")
@@ -588,6 +600,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # Owner, 11 Dec: a wild sports Reel keeps its fast cuts with few clips; a clip
             # returns with another (its most moving, not yet shown) stretch — look.most_active
             available = int(available * 2.5)
+        clip_limit = available
         if len(intervals) > available:
             bars = sorted(float(d) for d in (getattr(features, "downbeats", ()) or ()))
             bar_len = (sorted(b - a for a, b in zip(bars, bars[1:]))[(len(bars) - 2) // 2]
@@ -596,7 +609,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             max_len = max(4.5, min(6.6, 2 * bar_len + 0.05))
             strengths = cut_strengths(intervals, bars, getattr(features, "kicks", ()),
                                       float(getattr(features, "hook_at", 0.0) or 0.0))
-            merged = merge_to_count(intervals, available, max_len=max_len, strengths=strengths)
+            merged = merge_to_count(intervals, available, max_len=max_len, strengths=strengths,
+                                    protected=protected)
             print(f"Shots: {len(intervals)} planned, {len(merged)} after merging (only {available - 1} clips)")
             intervals = merged
     # Scene Reels (owner, 6 Dec): 4–6 shots over ~15 s instead of a stock collage; the
@@ -608,7 +622,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         strengths = cut_strengths(intervals, bars, getattr(features, "kicks", ()),
                                   float(getattr(features, "hook_at", 0.0) or 0.0))
         merged = merge_to_count(intervals, max_shots, max_len=float((story or {}).get("max_shot_s") or 5.0),
-                                strengths=strengths)
+                                strengths=strengths, protected=protected)
         print(f"Scene Reel: {len(intervals)} cuts → {len(merged)} shots")
         intervals = merged
     cut_rules = (look or {}).get("cut_rules")
@@ -626,15 +640,27 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         before = len(intervals)
         from .direction import paced
         cut_rules = paced(cut_rules, feedback.get("pace_factor"))  # owner's pace feedback inside the range
-        intervals = shape_cuts(intervals, cut_rules, grid)
+        intervals = shape_cuts(intervals, cut_rules, grid, protected=protected)
         if look.get("burst_to_hold") and not action_mode():
             from .direction import burst_to_hold
+            shaped = intervals
             intervals = burst_to_hold(
                 intervals, cut_rules, getattr(features, "beats", ()) or (),
                 getattr(features, "downbeats", ()) or (), float(getattr(features, "hook_at", 0.) or 0.),
                 max((source_durations[i] for i in base), default=0.))
+            intervals = song_structure.guard(shaped, intervals, protected)
         print(f"Director cut rules ({cut_rules.get('avg')} s avg, {cut_rules.get('min')}–{cut_rules.get('max')} s): "
               f"{before} → {len(intervals)} shots, avg {sum(intervals) / max(1, len(intervals)):.2f} s")
+    if song_events:
+        if (story or {}).get("max_shots"):
+            clip_limit = min(clip_limit or 99, int(story["max_shots"]))
+        longest = max((source_durations[i] for i in base), default=shot_max)
+        intervals, structure_notes = song_structure.apply_rules(
+            intervals, song_events, getattr(features, "beats", ()) or (), shot_min, min(shot_max, longest),
+            protected, clip_limit)
+        for note in structure_notes:
+            print(f"Song structure, {note['rule']} {note['from_s']:.2f}–{note['to_s']:.2f} s: "
+                  + ("applied" if note["applied"] else f"left out ({note['why']})"))
     if (story or {}).get("single_take"):
         intervals = [length]  # one-scene test (edit_test.py): exactly one shot, no cut
     from . import look as look_mod
@@ -642,9 +668,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     # musical accent (kick / bar) between 0.8 and 2.2 s — the pictures stay as they are.
     if hook_strategy == "music" and len(intervals) > 2:
         from .reach import music_entry_cut
-        intervals = music_entry_cut(intervals, getattr(features, "kicks", ()) or (),
-                                    getattr(features, "downbeats", ()) or (),
-                                    max_len=float(cut_rules["max"]) if cut_rules else None)
+        intervals = song_structure.guard(intervals, music_entry_cut(
+            intervals, getattr(features, "kicks", ()) or (), getattr(features, "downbeats", ()) or (),
+            max_len=float(cut_rules["max"]) if cut_rules else None), protected)
     # Emotional storytelling (owner, 30 Nov): the payoff slot on the hook / drop, held
     payoff_slot = None
     payoff_info: dict = {}
@@ -663,11 +689,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if story.get("continuous_payoff") and cut_rules and not action_mode():
             available = max((source_durations[i] for i in base
                              if i < len(emotion) and emotion[i] is not None), default=0.)
-            intervals = storytelling.continuous_payoff(
-                intervals, payoff_slot, min(hold, available), float(cut_rules["min"]), hook_at)
+            intervals = song_structure.guard(intervals, storytelling.continuous_payoff(
+                intervals, payoff_slot, min(hold, available), float(cut_rules["min"]), hook_at), protected)
         else:
             intervals, payoff_slot = storytelling.hold_payoff(
-                intervals, payoff_slot, hold, cap=float(cut_rules["max"]) if cut_rules else None)
+                intervals, payoff_slot, hold, cap=float(cut_rules["max"]) if cut_rules else None,
+                protected=protected)
     motion: list[float] | None = None
     from .critic import reference_fit
     fit = reference_fit(dna or [], base)
@@ -702,8 +729,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             no_bookend = set(no_bookend) - {opening}
     if cut_rules and (look or {}).get("group_interlude") and not action_mode():
         from .direction import group_interlude
-        intervals = group_interlude(intervals, cut_rules, getattr(features, "beats", ()) or (),
-                                    payoff_slot, min((source_durations[i] for i in base), default=0.))
+        intervals = song_structure.guard(intervals, group_interlude(
+            intervals, cut_rules, getattr(features, "beats", ()) or (),
+            payoff_slot, min((source_durations[i] for i in base), default=0.)), protected)
     from .cinematic import Shot
     motion_on = os.getenv("CARLECOOL_MOTION_MATCH", "true").lower() in ("true", "1", "yes", "on")
     slot_plan: list[str] = []  # Phase 3: dramaturgic function of each slot (for the Creative Plan)
@@ -908,6 +936,15 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if action_mode():
             # Owner, 11 Dec: in action mode every free shot shows the most moving stretch of its clip
             storyboard = look_mod.most_active(storyboard, timelines, source_durations, locked_now)
+        for drop in song_structure.sure(song_events, "drop"):
+            slot = next((i for i in range(1, len(storyboard)) if song_structure.pinned(
+                sum(sh.duration for sh in storyboard[:i]), [round(drop["time_s"] * FPS) / FPS])), None)
+            if slot is not None:  # the strongest movement on the drop
+                fixed = locked_now | {s for s in (payoff_info.get("anchor_slot"), payoff_info.get("slot")) if s is not None}
+                if (story or {}).get("sport_scores"):
+                    fixed |= {1, len(storyboard) - 2}
+                storyboard = song_structure.strongest_at(storyboard, slot, timelines, source_durations, fixed,
+                                                         swap=not mix_groups)
         before_align = list(storyboard)
         # keep 0.6 s of source after the shot for the next shot's dissolve tail / slow motion
         from . import formats as formats_mod
@@ -1142,6 +1179,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                 kicks=[float(t) for t in (getattr(features, "kicks", ()) or ())],
                                 whip_ok=whip_ok, dark_cuts=dark_cuts)
         print(f"Director transitions: {specials or 'hard cuts only'} (cap {look.get('special_per_20s')} per 20 s)")
+    for i in range(1, len(storyboard)):  # Sync V4: a hard cut on the end of a break and on the drop
+        if song_structure.pinned(starts[i], protected) and shot_look[i]["dissolve_in"]:
+            shot_look[i]["dissolve_in"] = 0.0
+            if specials and specials.get("dissolve"):
+                specials["dissolve"] -= 1
     from . import hooktext
     sport_text = bool((story or {}).get("sport_scores"))
     # Owner, 28 Nov: the text line leaves on a musical "one" (the first downbeat after 2 s)
@@ -1625,6 +1667,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     return {"duration": probe_duration(output), "scenes": len(files), "motion_sync": sync_check,
             "story_format": format_info, "loop_seam": loop_seam, "v3": v3_report,
             "sync_points": [round(p, 4) for p in sync_points],
+            "song_structure": song_structure.report(
+                song_events, protected, structure_notes, [0.0, *cut_times],
+                ((v3_report or {}).get("validation") or {}).get("cuts_found_s")) if song_events else None,
             "sync_engine": {"version": "v4" if v4 else "v3", "dropped": sync_dropped,
                             "retimed_shots": sync_retimed, "realtime_shots": sync_realtime},
             "cut_times": [round(c, 4) for c in cut_times],

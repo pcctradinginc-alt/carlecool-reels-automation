@@ -306,7 +306,7 @@ def paced(cut: dict, pace_factor: float | None) -> dict:
     return dict(cut, avg=avg)
 
 
-def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> list[float]:
+def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24, protected=()) -> list[float]:
     """Reshape a beat-grid cut plan to the director's shot-length rules.
 
     1. Shots longer than `max` are split (at the musical hit nearest to the middle).
@@ -314,7 +314,9 @@ def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> 
     3. While the average is above the range, the longest shot that can be split into two
        shots ≥ min is split; while it is below, the shortest adjacent pair whose sum ≤ max
        is merged. Cuts stay on the hits where possible; the total length never changes.
+    `protected` (Sync V4): cuts that are neither removed nor moved.
     """
+    from .song_structure import pinned
     if not cut or not intervals:
         return list(intervals)
     lo, hi = float(cut["avg"][0]), float(cut["avg"][1])
@@ -363,6 +365,10 @@ def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> 
             j = i - 1
         else:
             j = i - 1 if d[i - 1] <= d[i + 1] else i
+            if pinned(edges[j + 1], protected):
+                j = i if j == i - 1 else i - 1
+        if pinned(edges[j + 1], protected):
+            break
         if d[j] + d[j + 1] > mx + 1e-6 and len(d) > 2:
             # merging would break the maximum: move the cut instead so both reach the minimum
             a, b = edges[j], edges[j + 2]
@@ -378,7 +384,8 @@ def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> 
             if not any(split(k) for k in order):
                 break
         elif avg < lo - 1e-6 and len(d) > 1:
-            pairs = sorted((d[k] + d[k + 1], k) for k in range(len(d) - 1) if d[k] + d[k + 1] <= mx + 1e-6)
+            pairs = sorted((d[k] + d[k + 1], k) for k in range(len(d) - 1) if d[k] + d[k + 1] <= mx + 1e-6
+                           and not pinned(edges[k + 1], protected))
             if not pairs:
                 break
             merge(pairs[0][1])

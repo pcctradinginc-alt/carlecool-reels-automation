@@ -291,6 +291,7 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
             continue
         cut_errors.append(round((near - accent) * 1000, 1))
     checkable = len(planned_cuts) - offbeat
+    out["cuts_found_s"] = found
     out.update({"cuts_planned": len(planned_cuts), "cuts_found_in_picture": len(found), "cuts_matched": matched,
                 "cuts_intentionally_off_grid": offbeat, "cuts_unmeasurable": no_picture + no_audio,
                 "cuts_not_found_in_picture": no_picture, "cuts_without_audible_accent": no_audio,
@@ -434,7 +435,16 @@ def sync_facts(details: dict) -> dict | None:
     dropped: dict[str, int] = {}
     for d in engine.get("dropped") or []:
         dropped[d["stage"]] = dropped.get(d["stage"], 0) + 1
+    structure = details.get("song_structure") or {}
+    marks = [c["error_ms"] for c in structure.get("protected_cuts") or []]
+    kinds: dict[str, int] = {}
+    for e in structure.get("events") or []:
+        name = e["type"] + (" (uncertain)" if e.get("uncertain") else "")
+        kinds[name] = kinds.get(name, 0) + 1
     return {
+        "structure": {"events": kinds, "protected_cuts": len(marks), "measured": sum(m is not None for m in marks),
+                      "within_one_frame": sum(m is not None and abs(m) <= 1000 / 24 + 0.5 for m in marks)}
+        if structure else None,
         "engine": engine.get("version", "v3"),
         "cut_within_80ms": m.get("cut_sync_within_80ms"), "cut_median_ms": m.get("cut_sync_median_abs_ms"),
         "cut_coverage": m.get("cut_measurement_coverage"),

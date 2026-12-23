@@ -180,7 +180,7 @@ def test_sync_facts_are_compact_complete_and_carry_no_sources():
                                "median_sync_error_ms": 20,
                                "verdict": {"technical": "failed", "violations": ["motion ±80 ms: 0.5"], "unmeasured": ["x"]}}}}
     assert validation.sync_facts(d) == {
-        "engine": "v4", "cut_within_80ms": .9, "cut_median_ms": 11, "cut_coverage": 1.0, "motion_within_80ms": .5,
+        "structure": None, "engine": "v4", "cut_within_80ms": .9, "cut_median_ms": 11, "cut_coverage": 1.0, "motion_within_80ms": .5,
         "motion_median_ms": 70, "motion_coverage": .667, "motion_planned": 3, "motion_measured": 2,
         "motion_dropped": {"ending": 2}, "median_ms": 20, "technical": "failed",
         "violations": ["motion ±80 ms: 0.5"], "unmeasured": ["x"]}

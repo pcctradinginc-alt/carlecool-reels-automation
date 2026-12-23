@@ -13,6 +13,7 @@ import subprocess
 
 import numpy as np
 
+from . import song_markers, song_structure, sync_v4
 from .music_structure import detect_structure
 
 MIN_REEL = 6.0   # Creative Engine V3: windows 6–9 / over 9–13 / over 13–20 s (performance.LENGTHS)
@@ -48,6 +49,8 @@ class AudioFeatures:
     hats: tuple[float, ...] = ()
     # Audit 16 Dec: five properties of the chosen song part (part_scores), (name, 0..1) pairs
     part_scores: tuple = ()
+    # Sync V4: song events in the excerpt (song_structure.py); empty while the switch is off
+    song_events: tuple = ()
     beat_correction_ms: float = 0.0  # Creative Engine V3: median shift of the beats onto the attack
 
 
@@ -395,7 +398,8 @@ def attack_correction(y: np.ndarray, sr: int, beats: np.ndarray) -> tuple[np.nda
 
 def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
                       fixed_start: float | None, excerpt: str = "hook",
-                      window: tuple[float, float] | None = None) -> AudioFeatures:
+                      window: tuple[float, float] | None = None, markers: dict | None = None) -> AudioFeatures:
+    """`markers` (Sync V4, None = off): the owner's song markers, they come before the analysis."""
     import librosa
 
     track_seconds = len(y22) / sr
@@ -418,13 +422,19 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
     print("Beat timing: " + (f"moved onto the attack by {correction['median_ms']} ms "
                              f"(IQR {correction['iqr_ms']} ms, {correction['snapped']} beats on their own hit)"
                              if correction["applied"] else f"unchanged ({correction['why']})"))
+    marked = markers or {}
+    first_one = None
+    if "bpm" in marked or "first_downbeat_s" in marked:
+        beat_times, first_one = song_markers.beat_grid(beat_times, marked, track_seconds)
+        beat_frames = librosa.time_to_frames(beat_times, sr=sr, hop_length=hop)
+        bpm = marked.get("bpm", bpm)
     shift_s = correction["median_ms"] / 1000.0 if correction["applied"] else 0.0
     # Kick/bass onsets (<150 Hz) mark the "one" in most electronic and pop music.
     mel = librosa.feature.melspectrogram(y=y22, sr=sr, hop_length=hop, n_mels=64, fmax=8000)
     low_bands = librosa.mel_frequencies(n_mels=64, fmax=8000) < 150
     bass = librosa.power_to_db(mel[low_bands].sum(axis=0, keepdims=True), ref=np.max)[0]
     bass_onset = np.maximum(0.0, np.diff(bass, prepend=bass[0]))
-    offset = _downbeat_offset(beat_frames, bass_onset)
+    offset = _downbeat_offset(beat_frames, bass_onset) if first_one is None else first_one
     downbeat_idx = list(range(offset, len(beat_frames), 4))
     rms = librosa.feature.rms(y=y22, hop_length=hop)[0]
     per_beat = np.array([float(np.mean(rms[a:b])) if b > a else float(rms[min(a, len(rms) - 1)])
@@ -477,6 +487,14 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
     kicks = tuple(round(float(t - start), 4) for t in kick_times if start - 0.05 <= t < end)
     timbre_hz, percussive, dynamics = _sound_character(clip, sr)
     snares, hats = percussion_hits(clip, sr)
+    song_events = ()
+    if markers is not None:
+        found = song_markers.merge(song_structure.detect_events(y22, sr, beat_times), marked,
+                                   float(np.median(np.diff(beat_times))))
+        song_events = song_structure.in_excerpt(found, start, length)
+        print(f"Song events: {len(found)} in the song, {len(song_events)} in the excerpt" + "".join(
+            f"; {e['type']} {e['time_s']:.2f} s ({e['source']}, {e['confidence']:.2f}"
+            f"{', uncertain' if e.get('uncertain') else ''})" for e in song_events))
     return AudioFeatures(
         bpm=round(bpm, 1), energy=round(energy, 3), excerpt_start=round(start, 3),
         mood=_mood(genre, energy, bpm), seconds=round(track_seconds, 3),
@@ -485,6 +503,7 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
         reel_length=length, hook_at=round(max(0.0, hook - start), 3), analyzer="librosa",
         kicks=kicks, timbre_hz=timbre_hz, percussive=percussive, dynamics=dynamics,
         snares=snares, hats=hats, part_scores=tuple(sorted(chosen_parts.items())),
+        song_events=song_events,
         beat_correction_ms=round(shift_s * 1000, 1),
     )
 
@@ -528,8 +547,10 @@ def _heuristic_features(y: np.ndarray, reel_seconds: float, genre: str) -> Audio
 
 def analyze_audio(path: str, reel_seconds: float, genre: str = "", *,
                   fixed_start: float | None = None, excerpt: str = "hook",
-                  window: tuple[float, float] | None = None) -> AudioFeatures:
-    """Analyze a track; `reel_seconds` is the TARGET Reel length (whole phrases around it)."""
+                  window: tuple[float, float] | None = None, track_id: str = "") -> AudioFeatures:
+    """Analyze a track; `reel_seconds` is the TARGET Reel length (whole phrases around it).
+    `track_id` selects the owner's song markers (Sync V4)."""
+    markers = song_markers.load(track_id) if sync_v4.enabled() else None
     try:
         import librosa  # noqa: F401
     except ImportError:
@@ -540,7 +561,7 @@ def analyze_audio(path: str, reel_seconds: float, genre: str = "", *,
             if excerpt == "start" and fixed_start is None:
                 fixed_start = 0.0  # the song's own opening (first downbeat)
             return _librosa_features(y22, 22050, max(window[0] if window else 15.0, float(reel_seconds)),
-                                     genre, fixed_start, excerpt, window)
+                                     genre, fixed_start, excerpt, window, markers)
         except ValueError as exc:
             if "shorter" in str(exc):
                 raise
@@ -549,6 +570,11 @@ def analyze_audio(path: str, reel_seconds: float, genre: str = "", *,
     if fixed_start is not None:
         from dataclasses import replace
         features = replace(features, excerpt_start=float(fixed_start))
+    if markers:  # no beats to search on: only what the owner wrote down
+        from dataclasses import replace
+        events = song_markers.merge([], markers, 60.0 / max(40.0, features.bpm))
+        features = replace(features, song_events=song_structure.in_excerpt(
+            events, features.excerpt_start, float(features.reel_length)))
     return features
 
 
