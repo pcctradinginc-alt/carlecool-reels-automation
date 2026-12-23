@@ -2,79 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-14T22:02:36+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 6,
-     "content_excluded": 129,
-     "missing_cache": 65,
-     "raw_hits": 8,
-     "searches": 24
-    },
-    "europeana": {
-     "content_excluded": 6,
-     "missing_cache": 2,
-     "raw_hits": 12,
-     "searches": 4
-    },
-    "nara": {
-     "content_excluded": 1,
-     "missing_cache": 12
-    },
-    "openverse": {
-     "content_excluded": 2,
-     "raw_hits": 40,
-     "searches": 2
-    },
-    "pixabay": {
-     "cap_reached": 14,
-     "content_excluded": 255,
-     "missing_cache": 17,
-     "raw_hits": 1761,
-     "searches": 45
-    },
-    "prelinger": {
-     "content_excluded": 59,
-     "download_errors": 1,
-     "missing_cache": 5,
-     "raw_hits": 296,
-     "searches": 4
-    },
-    "wikimedia": {
-     "content_excluded": 18,
-     "raw_hits": 136,
-     "searches": 30
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 8,
-    "catalogued": 1168,
-    "downloaded": 14,
-    "library": {
-     "catalogued_director": 19,
-     "eligible": 3,
-     "reserve_locked": 3,
-     "selected": 6,
-     "with_file": 19
-    },
-    "on_theme": 14,
-    "on_theme_left_out": {
-     "pxb-370206": "look-alike cut",
-     "wm-380e520b8ac8": "other legend",
-     "wm-8703559adde4": "other legend"
-    },
-    "reachable": 28,
-    "stock": {
-     "candidates": 9,
-     "on_theme": 8
-    }
-   },
-   "run": "49390771021",
-   "theme": "achievement",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-14T23:26:01+00:00",
    "counts": {
     "coverr": {
@@ -7385,6 +7312,84 @@
    "theme": "california_skate",
    "used_ids": [
     "scene-4c72d98ba463ede4764f5330aefce981"
+   ]
+  },
+  {
+   "at": "2026-12-23T11:57:32+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 2,
+     "content_excluded": 28,
+     "missing_cache": 4,
+     "searches": 8
+    },
+    "europeana": {
+     "searches": 1
+    },
+    "openverse": {
+     "searches": 4
+    },
+    "pixabay": {
+     "cap_reached": 1,
+     "content_excluded": 53,
+     "missing_cache": 5,
+     "raw_hits": 547,
+     "searches": 15
+    },
+    "prelinger": {
+     "content_excluded": 11,
+     "raw_hits": 11,
+     "searches": 1
+    },
+    "upload": {
+     "used": 5
+    },
+    "wikimedia": {
+     "content_excluded": 1,
+     "missing_cache": 1,
+     "raw_hits": 48,
+     "searches": 10
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 9,
+    "catalogued": 1564,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 91,
+     "eligible": 25,
+     "reserve_locked": 0,
+     "selected": 11,
+     "with_file": 62
+    },
+    "library_rendered": 5,
+    "on_theme": 39,
+    "on_theme_left_out": {
+     "scene-e5c8eb29557b4978bfe926f6b4d8dc17": "look-alike cut"
+    },
+    "reachable": 80,
+    "rendered": 5,
+    "screen_time": {
+     "scene-29f9c5d38cc8abcf62badc42ba141fa0": 1.67,
+     "scene-8784789102c68ca81877a34448171892": 3.33,
+     "scene-b0a8e5b4611e43e7ac7cfeb55fed871e": 1.75,
+     "scene-b7b3f41c537c76c4c9ab74eca78ff17d": 1.71,
+     "scene-d306187416d73041b9cf772123eca809": 5.08
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 14
+    }
+   },
+   "run": "51322747958",
+   "theme": "california_skate",
+   "used_ids": [
+    "scene-8784789102c68ca81877a34448171892",
+    "scene-29f9c5d38cc8abcf62badc42ba141fa0",
+    "scene-b0a8e5b4611e43e7ac7cfeb55fed871e",
+    "scene-d306187416d73041b9cf772123eca809",
+    "scene-b7b3f41c537c76c4c9ab74eca78ff17d"
    ]
   }
  ]
