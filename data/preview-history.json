@@ -8677,6 +8677,37 @@
         "space": "tight",
         "bpm": 92.3
       }
+    },
+    {
+      "at": "2026-12-23T22:41:15+00:00",
+      "kind": "test",
+      "run_id": 51452483572,
+      "track_id": "2437525035",
+      "video_ids": [
+        "scene-aff23a7c048f1897f125230159f92667",
+        "scene-6a0f5f0da5be8abc04480469281f8fa1",
+        "scene-4a880b894145268650fa8fef535833bd"
+      ],
+      "sha256": "20d8b99cd6b8e9273b7da4ac6b33ee8673e766e584f0e2922eee32b48ed0ab68",
+      "trigger": "workflow_dispatch",
+      "style": "dexter_navy",
+      "theme": "skate_bmx",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "hook_line": "no plans, just wheels",
+      "excerpt": "second",
+      "length_bucket": "very_short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Deep Purple",
+      "director_version": "3.1.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
