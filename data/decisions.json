@@ -10790,6 +10790,403 @@
    "hook_strategy": "unusual",
    "scenes": 9,
    "length_s": 12.61
+  },
+  {
+   "issue": 491,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-1d1f315f761ba09d4fb675bfe60eb2e7",
+    "scene-f49e232a785e320723a51084001ab643",
+    "scene-b701a1721e31e99ecb100a4e3f9ae5d3",
+    "scene-ce978843fbb5a27e9233898673870aea",
+    "scene-c406c965acbbe994f671074e2cdf1e45"
+   ],
+   "run_id": 51121688622,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1554,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 0,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 0
+    },
+    "library_rendered": 5,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 0,
+    "rendered": 5,
+    "screen_time": {
+     "scene-1d1f315f761ba09d4fb675bfe60eb2e7": 0.92,
+     "scene-b701a1721e31e99ecb100a4e3f9ae5d3": 1.21,
+     "scene-c406c965acbbe994f671074e2cdf1e45": 2.62,
+     "scene-ce978843fbb5a27e9233898673870aea": 2.46,
+     "scene-f49e232a785e320723a51084001ab643": 1.79
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "motifs": [
+    "ballet dance",
+    "hiphop archive"
+   ],
+   "style": "diamond_visuals",
+   "variant": null,
+   "theme": "grace_grit",
+   "opening_clip": "scene-c406c965acbbe994f671074e2cdf1e45",
+   "pipeline": "cinematic",
+   "critic": 0.6,
+   "coherence": 0.3808,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "colour jumps at most cuts",
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.8654,
+    "coherence": 0.4193,
+    "critic_total": 0.4938,
+    "critic_weight": 0.0,
+    "director_total": 0.8654,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.6361,
+    "narrative_total": 0.7585,
+    "opening": 0.8647,
+    "quality": 0.4641,
+    "seconds": 9.0,
+    "total": 0.8653,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 9.0
+  },
+  {
+   "issue": 493,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-29f4d0697ac36973484b69d612b21959",
+    "scene-88f814879ac69ee7e725e2cf2fd38478",
+    "scene-a6f4e1e2063179dfbae30ac21efb36b9",
+    "scene-7094e6f4e1ffa7eab067694a4d9c8fd3",
+    "kindness-6d6071a9-support",
+    "ppURFfx7lL"
+   ],
+   "run_id": 51131886613,
+   "production": {
+    "accepted": 8,
+    "catalogued": 1538,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 64,
+     "eligible": 13,
+     "reserve_locked": 0,
+     "selected": 10,
+     "with_file": 38
+    },
+    "library_rendered": 4,
+    "on_theme": 54,
+    "on_theme_left_out": {
+     "scene-b2fe877c0afabe950a8b1ac5453f405a": "look-alike cut",
+     "scene-e390d5168707289ff2c98aeacb4fbd8b": "scene check"
+    },
+    "reachable": 79,
+    "rendered": 6,
+    "screen_time": {
+     "kindness-6d6071a9-support": 3.79,
+     "ppURFfx7lL": 1.79,
+     "scene-29f4d0697ac36973484b69d612b21959": 0.92,
+     "scene-7094e6f4e1ffa7eab067694a4d9c8fd3": 3.58,
+     "scene-88f814879ac69ee7e725e2cf2fd38478": 1.92,
+     "scene-a6f4e1e2063179dfbae30ac21efb36b9": 2.75
+    },
+    "stock": {
+     "candidates": 41,
+     "on_theme": 41
+    }
+   },
+   "motifs": [
+    "kindness",
+    "land rover"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "kindness",
+   "opening_clip": "kindness-6d6071a9-support",
+   "pipeline": "cinematic",
+   "critic": 0.733,
+   "coherence": 0.3979,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6833,
+    "coherence": 0.4119,
+    "critic_total": 0.5083,
+    "critic_weight": 0.3,
+    "director_total": 0.7583,
+    "distinct": 0.8571,
+    "fresh": 1.0,
+    "moment": 0.8717,
+    "narrative_total": 0.6378,
+    "opening": 0.8999,
+    "quality": 0.4636,
+    "seconds": 14.75,
+    "total": 0.7266,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 14.74
+  },
+  {
+   "issue": 494,
+   "decision": "discarded",
+   "video_ids": [
+    "Rjr31SwfQ8",
+    "pxb-142032",
+    "pxb-33005",
+    "pxb-275593"
+   ],
+   "run_id": 51151090100,
+   "production": {
+    "accepted": 9,
+    "catalogued": 1526,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 128,
+     "eligible": 0,
+     "reserve_locked": 7,
+     "selected": 7,
+     "with_file": 48
+    },
+    "library_rendered": 2,
+    "on_theme": 12,
+    "on_theme_left_out": {},
+    "reachable": 66,
+    "rendered": 4,
+    "screen_time": {
+     "Rjr31SwfQ8": 4.25,
+     "pxb-142032": 2.54,
+     "pxb-275593": 3.38,
+     "pxb-33005": 3.38
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 5
+    }
+   },
+   "motifs": [
+    "american flag",
+    "dancer",
+    "land rover",
+    "street dance"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "ballet_dance",
+   "opening_clip": "pxb-142032",
+   "pipeline": "cinematic",
+   "critic": 0.902,
+   "coherence": 0.5048,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.5518,
+    "coherence": 0.5048,
+    "critic_total": 0.4873,
+    "critic_weight": 0.3,
+    "director_total": 0.5795,
+    "distinct": 0.8,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.5518,
+    "opening": 0.9181,
+    "quality": 0.4124,
+    "seconds": 13.54,
+    "total": 0.6251,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 13.54
+  },
+  {
+   "issue": 498,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-ca9e781061d5b2a903a00cfb5034eb43",
+    "scene-1762a13213cb8baff32d53b2657fe5f1",
+    "scene-70ef5380de09a7c92a20acec124ddafc",
+    "scene-96c9eb315ae60411c0490c4f224b1450"
+   ],
+   "run_id": 51164128539,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1550,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 86,
+     "eligible": 24,
+     "reserve_locked": 0,
+     "selected": 11,
+     "with_file": 60
+    },
+    "library_rendered": 4,
+    "on_theme": 28,
+    "on_theme_left_out": {
+     "scene-7a47a84df30d76a0b148eff7c1ae2875": "look-alike cut",
+     "scene-e83446ad85f62504cceb45a235c6bb78": "look-alike cut"
+    },
+    "reachable": 68,
+    "rendered": 4,
+    "screen_time": {
+     "scene-1762a13213cb8baff32d53b2657fe5f1": 2.42,
+     "scene-70ef5380de09a7c92a20acec124ddafc": 7.37,
+     "scene-96c9eb315ae60411c0490c4f224b1450": 1.21,
+     "scene-ca9e781061d5b2a903a00cfb5034eb43": 1.25
+    },
+    "stock": {
+     "candidates": 8,
+     "on_theme": 4
+    }
+   },
+   "motifs": [
+    "basketball history"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "basketball_history",
+   "opening_clip": "scene-70ef5380de09a7c92a20acec124ddafc",
+   "pipeline": "cinematic",
+   "critic": 0.622,
+   "coherence": 0.4361,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row",
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.7571,
+    "coherence": 0.4302,
+    "critic_total": 0.5021,
+    "critic_weight": 0.3,
+    "director_total": 0.8664,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.7356,
+    "narrative_total": 0.6696,
+    "opening": 0.9379,
+    "quality": 0.4764,
+    "seconds": 12.25,
+    "total": 0.7933,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 12.26
+  },
+  {
+   "issue": 499,
+   "decision": "published",
+   "video_ids": [
+    "scene-fe8f9d9e042f91794efb0985a63631e3",
+    "scene-692cd9be7ed7d3c9c5e9e419f3a215cc",
+    "scene-ed2e05c2f96e03dcc3ba9ef61e532ee1",
+    "scene-595871b189ac38c817092bdef9135370",
+    "scene-2c334c5fd813b444430e2211d8c04760"
+   ],
+   "run_id": 51168147452,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1556,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 0,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 0
+    },
+    "library_rendered": 5,
+    "on_theme": 0,
+    "on_theme_left_out": {
+     "scene-ef68eb944d28560945897a717b3d6e0d": "scene check"
+    },
+    "reachable": 0,
+    "rendered": 5,
+    "screen_time": {
+     "scene-2c334c5fd813b444430e2211d8c04760": 2.96,
+     "scene-595871b189ac38c817092bdef9135370": 1.25,
+     "scene-692cd9be7ed7d3c9c5e9e419f3a215cc": 0.83,
+     "scene-ed2e05c2f96e03dcc3ba9ef61e532ee1": 1.58,
+     "scene-fe8f9d9e042f91794efb0985a63631e3": 2.38
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "motifs": [
+    "ballet dance",
+    "hiphop archive"
+   ],
+   "style": "diamond_visuals",
+   "variant": null,
+   "theme": "grace_grit",
+   "opening_clip": "scene-2c334c5fd813b444430e2211d8c04760",
+   "pipeline": "cinematic",
+   "critic": 0.725,
+   "coherence": 0.3771,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.7606,
+    "coherence": 0.5055,
+    "critic_total": 0.5383,
+    "critic_weight": 0.3,
+    "director_total": 0.8559,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.6864,
+    "narrative_total": 0.6995,
+    "opening": 0.8151,
+    "quality": 0.4851,
+    "seconds": 9.0,
+    "total": 0.7715,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "emotion",
+   "scenes": 6,
+   "length_s": 9.0
   }
  ]
 }
