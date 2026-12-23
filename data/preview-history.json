@@ -8615,6 +8615,38 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-23T15:36:07+00:00",
+      "kind": "revision",
+      "run_id": 51368675980,
+      "track_id": "2437525047",
+      "video_ids": [
+        "NwAKTDPZMr",
+        "scene-854b0dfc0ee1791b042d329c57ca599e",
+        "scene-b7b3f41c537c76c4c9ab74eca78ff17d",
+        "scene-242adced6b17a4a27985082de0b3383a",
+        "o4L5DP8ke6"
+      ],
+      "sha256": "afb18582144b690aaf61f9bbdb1069d805193380233b58d98b170a3fdab3e73f",
+      "trigger": "issue_comment",
+      "style": "anthony_mandler",
+      "theme": "california_skate",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "narrative",
+      "director": "anthony_mandler",
+      "bildwelt": "tropico",
+      "dominant_colour": "Dusty Pink",
+      "director_version": "3.1.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
