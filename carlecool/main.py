@@ -470,6 +470,13 @@ def _choose_song(run: "ReelRun") -> None:
     from . import experiments
     experiment = experiments.choose(edition, hook_batch=hook_batch)
     experiment_overrides: list[str] = []
+    # Opening test (owner, 23 Dec): while it runs it is the one factor of every normal Reel
+    from . import opening_test
+    opening_arm = (None if edit or hook_batch or winner or classic_pipeline()
+                   else opening_test.assign(previews, director_v2, edition))
+    if opening_arm:
+        experiment = "opening"
+        print(f"Opening test: arm {opening_arm}")
     print(f"Experiment of this Reel: {experiment} (other factors at control: "
           + ", ".join(f"{k}={v}" for k, v in experiments.CONTROL.items() if k != experiment) + ")")
     length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model,
@@ -524,7 +531,7 @@ def _choose_song(run: "ReelRun") -> None:
     run.keep(locals(),
              "audio", "config", "director_v2", "edition", "excerpt_choice", "experiment", "experiment_overrides", "features", "theme_v2",
              "hook_batch", "length_choice", "output_dir", "perf_model", "perf_report", "previews", "profile",
-             "reel_length", "state", "test_hooks", "track", "winner", "learning", "edit", "edit_take")
+             "reel_length", "state", "test_hooks", "track", "winner", "learning", "edit", "edit_take", "opening_arm")
 
 
 def _choose_style_and_theme(run: "ReelRun") -> None:
@@ -667,6 +674,11 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
         if forced_format:
             os.environ["CARLECOOL_FORMAT"] = forced_format.strip().lower()
         twist_choice = twist_mod.choose(director_v2, edition)
+        from . import opening_test
+        peak_opening = (run.take("opening_arm") == "peak"
+                        or os.getenv("CARLECOOL_HOOK", "").strip().lower() == opening_test.STRATEGY)
+        if peak_opening and twist_choice.get("means") == "impossible_loop":
+            twist_choice = {"active": False, "reason": "opening test: the twist needs its own opener"}
         sport_duo = director_v2 == "sport"
         if twist_choice.get("means") == "impossible_loop" and not forced_format:
             format_choice = {"format": "impossible_loop", "reason": "twist circular_narrative"}
@@ -674,6 +686,9 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
         else:
             format_choice = formats_mod.choose(edition, sport=sport_duo,
                                                weights=v3_mod.format_weights(director_v2, sport=sport_duo))
+        if peak_opening and format_choice["format"] in opening_test.OWN_OPENER:
+            format_choice = {"format": "perfect_sync",
+                             "reason": f"opening test: {format_choice['format']} has its own opener"}
         branding_choice = branding_mod.choose(director_v2, (run.take("edit") or {}).get("pair") or edition)
         if not os.getenv("CARLECOOL_SIGNATURE"):
             os.environ["CARLECOOL_SIGNATURE"] = "on" if branding_choice["signature"] else "off"
@@ -1724,14 +1739,16 @@ def _plan_hooks(run: "ReelRun") -> None:
         hook_line = ""  # control: no text hook while another factor is tested
     print(f"Text hook: {hook_line!r}" if hook_line else
           ("Text hook: none (A/B test)" if experiment == "text_hook" else "Text hook: none (control)"))
+    from . import opening_test
     from . import reach
     # Hook Intelligence (owner, 1 Dec): balanced test of four openings, one factor each
     forced_hook = os.getenv("CARLECOOL_HOOK", "").strip().lower()
     hook_strategy = ("push" if classic_pipeline()
-                     else forced_hook if forced_hook in reach.HOOK_TESTS
+                     else forced_hook if forced_hook in reach.HOOK_TESTS + (opening_test.STRATEGY,)
+                     else opening_test.STRATEGY if run.take("opening_arm") == "peak"
                      else reach.hook_test(previews, edition) if experiment == "hook_strategy"
                      else experiments.CONTROL["hook_strategy"])
-    if forced_hook in reach.HOOK_TESTS or classic_pipeline():
+    if forced_hook in reach.HOOK_TESTS + (opening_test.STRATEGY,) or classic_pipeline():
         experiment_overrides.append("hook_strategy")
     if hook_batch:
         hook_strategy = winner or test_hooks[0]
@@ -2189,6 +2206,16 @@ def _render(run: "ReelRun") -> None:
     run.keep(locals(), "details", "direction_report", "hook_variants", "pair", "quality", "used_clips")
 
 
+def _opening_facts(arm: str | None, details: dict) -> dict:
+    from . import opening_test
+    if not arm:
+        return {}
+    if opening_test.realised(arm, details):
+        return {"opening_arm": arm}
+    print("Opening test: this Reel does not count (the edit could not open on the planned moment)")
+    return {"opening_arm_missed": arm}
+
+
 def _write_metadata(run: "ReelRun") -> None:
     """Caption, reel facts, metadata of A and its variants, preview files."""
     from . import captions
@@ -2268,6 +2295,8 @@ def _write_metadata(run: "ReelRun") -> None:
         **({"edit_arm": run.take("edit")["arm"], "edit_pair": run.take("edit")["pair"],
             "edit_take": (run.take("edit_take") or {}).get("id")}
            if (run.take("edit") or {}).get("pair") else {}),
+        # owner, 23 Dec: opening test; a peak Reel counts only when the edit really opens on it
+        **_opening_facts(run.take("opening_arm"), details),
         "goodvibes_turn": goodvibes,  # owner, 11 Dec: warm turn on the climax
         "hook_at": round(float(getattr(features, "hook_at", 0.0) or 0.0), 2),
     }

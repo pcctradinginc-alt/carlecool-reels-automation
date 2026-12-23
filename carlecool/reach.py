@@ -43,6 +43,8 @@ HOOK_STRATEGIES = ("motion", "push")  # motion: the liveliest clip opens as it i
 #   music   – the usual opener, but the first cut lands on the first musical accent
 #   unusual – the most striking clip opens (farthest from the rest of the pool)
 HOOK_TESTS = ("motion", "emotion", "music", "unusual")
+# "peak" (opening_test.py, 23 Dec): the emotional opener, started at its strongest moment. Not in
+# HOOK_TESTS: it is compared in its own test, or chosen by hand (workflow input `hook`).
 
 
 def hook_strategy(run_key: str, strategies=None) -> str:
@@ -94,7 +96,7 @@ def special_opening(strategy: str, pool: list[int], durations: list[float], *, e
     usable = [i for i in pool if i < len(durations) and durations[i] >= min_seconds] or list(pool)
     if not usable:
         return None
-    if strategy == "emotion" and emotion:
+    if strategy in ("emotion", "peak") and emotion:  # peak: opening_test.py
         scored = [i for i in usable if i < len(emotion) and emotion[i] is not None]
         return max(scored, key=lambda i: emotion[i]) if scored else None
     if strategy == "unusual" and dna:
