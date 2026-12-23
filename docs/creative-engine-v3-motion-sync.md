@@ -36,3 +36,5 @@ measured cut bias afterwards −0.1 to −0.3 ms.
 - Classified visual events (ball contact, landing, footfall): every impulse is a general movement peak.
 - Automatic re-render passes to improve motion sync (the brief allows two); only the part-length
   correction exists (validation doc).
+
+Sync V4 (movement grid, slow motion, checks after storyboard changes): `docs/sync-v4.md`.

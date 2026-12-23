@@ -17,6 +17,7 @@ import json
 import subprocess
 
 from .analysis import AudioFeatures
+from . import sync_v4
 from .cinematic import FPS, build_storyboard, plan_cuts, plan_cuts_from_beats, snap_to_frames
 from .music_structure import align_to_structure
 
@@ -335,9 +336,10 @@ def _accent_strengths(features) -> dict[float, float]:
 
 
 def _apply_format(name, storyboard, payoff_info, features, videos, source_durations, timelines, locked,
-                  sync_points):
+                  sync_points, impulses=None):
     """Audit 16 Dec: realise the Reel's story format on the storyboard (formats.py). Returns
-    (storyboard, info, sync_points); info["applied"] False = the material did not allow it."""
+    (storyboard, info, sync_points); info["applied"] False = the material did not allow it.
+    `impulses` (Sync V4): measured movement per sync point, see sync_v4.recheck."""
     from . import formats, look as look_mod
     info = {"format": name, "applied": False}
     if name == "unfinished_action":
@@ -351,6 +353,7 @@ def _apply_format(name, storyboard, payoff_info, features, videos, source_durati
         start = sum(sh.duration for sh in storyboard[:slot])
         if payoff_info.get("motion_accent_s") is not None:
             impulse = shot.source_offset + (float(payoff_info["motion_accent_s"]) - start)
+            clear = (impulses or {}).get(sync_v4.key(payoff_info["motion_accent_s"]))
         else:
             tl = timelines.get(clip)
             if tl is None:
@@ -363,7 +366,9 @@ def _apply_format(name, storyboard, payoff_info, features, videos, source_durati
             hi = int((shot.source_offset + shot.duration + 0.5) * look_mod.TIMELINE_FPS)
             window = np.asarray(tl[lo:hi]) if hi > lo else np.asarray(tl)
             impulse = look_mod.impulse_time(lo + int(np.argmax(window)))
-            impulse = look_mod.refine_impulse(videos[clip], impulse) or impulse
+            exact = look_mod.refine_impulse(videos[clip], impulse)
+            clear = None if exact is None else (clip, exact)
+            impulse = exact or impulse
         planned = formats.unfinished_action(storyboard, source_durations, clip, impulse,
                                             _accent_strengths(features),
                                             locked=set(locked) - {slot, 0})
@@ -374,6 +379,10 @@ def _apply_format(name, storyboard, payoff_info, features, videos, source_durati
         storyboard, detail = planned
         info.update(detail, applied=True)
         payoff_info.update(slot=detail["resolution_slot"], motion_accent_s=detail["accent_s"])
+        if impulses is not None:
+            impulses.pop(sync_v4.key(detail["accent_s"]), None)
+            if clear is not None:
+                impulses[sync_v4.key(detail["accent_s"])] = clear
         sync_points = [p for p in sync_points if not (
             sum(sh.duration for sh in storyboard[:detail["resolution_slot"]]) <= p
             < sum(sh.duration for sh in storyboard[:detail["resolution_slot"] + 1]))] + [detail["accent_s"]]
@@ -423,10 +432,11 @@ def measure_loop_seam(path: Path) -> float | None:
     return formats.seam_ratio(t_frames + h_frames)
 
 
-def _refine_sync(shots, before, kicks, videos, durations, *, starts=None, indices=None):
+def _refine_sync(shots, before, kicks, videos, durations, *, starts=None, indices=None, impulses=None):
     """Audit 16 Dec: an impulse placed on a kick from the 6 fps grid is moved to its exact frame
     (look.refine_impulse, full frame rate). Returns (shots, output times of the sync points).
-    `videos` / `durations` are indexed by source_index unless `indices` maps shots to them."""
+    `videos` / `durations` are indexed by source_index unless `indices` maps shots to them.
+    `impulses` (Sync V4) collects {accent: (source_index, time in the clip)} of each point."""
     from . import look as look_mod
     from .cinematic import Shot
     out, points, t = list(shots), [], 0.0
@@ -450,6 +460,8 @@ def _refine_sync(shots, before, kicks, videos, durations, *, starts=None, indice
         offset = min(max(0.0, sh.source_offset + (exact - planned)), room)
         out[i] = Shot(sh.source_index, round(offset, 4), sh.duration)
         points.append(kick)
+        if impulses is not None:
+            impulses[sync_v4.key(kick)] = (sh.source_index, exact)
     return out, points
 
 
@@ -865,6 +877,14 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     v2_sync = bool((look or {}).get("cut_rules"))
     motion_on_beat = None
     sync_points: list[float] = []  # output times where a movement impulse was put on the music
+    v4 = sync_v4.enabled()
+    impulses: dict | None = {} if v4 else None  # Sync V4: accent → (clip, time in the clip)
+    sync_dropped: list[dict] = []
+
+    def recheck(stage: str) -> None:
+        nonlocal sync_points
+        if v4:
+            sync_points = sync_v4.recheck(sync_points, impulses, storyboard, stage, sync_dropped)
     timelines: dict = {}
     if dna and (os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "cinematic" or v2_sync):
         # Owner, 28 Nov: movement impulses in the picture land on the kicks.
@@ -880,6 +900,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 (list(getattr(features, "downbeats", ()) or ()) + (list(getattr(features, "structure_events", ()) or ())
                                                                     if sync == "phrase" else []))
                 or getattr(features, "beats", ()) or ()))
+            if v4:  # the cut grid stays the director's; movements land inside the shot
+                kicks = sync_v4.motion_grid(features, storyboard)
         locked_now = {0, len(storyboard) - 1} | {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
         if payoff_info.get("clip") is not None:
             locked_now.add(payoff_info["slot"])
@@ -895,7 +917,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                            gain=formats_mod.SYNC_GAIN if story_format == "perfect_sync" else 1.5)
         motion_on_beat = sum(1 for a, b in zip(before_align, storyboard) if a.source_offset != b.source_offset)
         print(f"Motion peaks on the beat grid: {motion_on_beat} of {len(storyboard)} shots moved")
-        storyboard, sync_points = _refine_sync(storyboard, before_align, kicks, videos, source_durations)
+        storyboard, sync_points = _refine_sync(storyboard, before_align, kicks, videos, source_durations,
+                                               impulses=impulses)
         if (story or {}).get("sport_scores") and payoff_info.get("clip") is not None:
             from .sport_edit import align_action
             slot = payoff_info["slot"]
@@ -909,10 +932,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 storyboard[slot], accent = aligned
                 refined, points = _refine_sync([storyboard[slot]], [None], [accent], [videos[storyboard[slot].source_index]],
                                                [source_durations[storyboard[slot].source_index]], starts=[start],
-                                               indices=[0])
+                                               indices=[0], impulses=impulses)
                 storyboard[slot] = Shot(storyboard[slot].source_index, refined[0].source_offset, refined[0].duration)
                 sync_points = [p for p in sync_points if abs(p - accent) > 1e-3] + points
                 payoff_info["motion_accent_s"] = round(accent, 3)
+        recheck("alignment")
     if hook_base:
         # Keep the middle of the comparison edit fixed. Only the opening,
         # its leading cut, and the closing shot needed for the loop can change.
@@ -947,6 +971,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 and payoff_info.get("slot") != len(storyboard) - 2):
             storyboard[-2] = Shot(first.source_index, 0., storyboard[-2].duration)
         opening = opener.source_index
+        recheck("hook comparison")
     final_coherence = None
     material_coherence = None
     if dna and len(dna) == len(videos):
@@ -957,7 +982,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     if story_format and not hook_base:
         storyboard, format_info, sync_points = _apply_format(
             story_format, storyboard, payoff_info, features, videos, source_durations, timelines,
-            {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}, sync_points)
+            {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}, sync_points,
+            impulses=impulses)
+        recheck("story format")
     ending_clip = None
     if (story or {}).get("ending_fit"):
         from .direction import choose_ending
@@ -965,6 +992,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if payoff_info.get("slot") is not None:
             locked_end.add(payoff_info["slot"])
         storyboard, ending_clip = choose_ending(storyboard, story["ending_fit"], source_durations, locked_end)
+        recheck("ending")
     before_seal = list(storyboard)
     storyboard, loop_sealed = look_mod.seal_loop(storyboard, source_durations)
     if (format_info or {}).get("format") == "unfinished_action" and format_info.get("applied"):
@@ -974,6 +1002,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # matters more than the seamless seam
             storyboard, loop_sealed = before_seal, False
             print("Format: loop seam left open so the opening keeps the action unresolved")
+    recheck("loop seam")
     if mix_groups and not hook_base and not grace_grit.ratio(storyboard, mix_groups)["ok"]:
         # The story format, the ending and the loop seam change clips after the first balance
         # (run 51162360283: 44 % ballet). Same cut times; opening, ending and payoff stay.
@@ -987,6 +1016,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 sync_points = [p for p in sync_points if not t <= p < t + old.duration]
             t += old.duration
         print("GRACE & GRIT rebalanced after format and loop:", grace_grit.ratio(storyboard, mix_groups))
+        recheck("mix balance")
     # Creative Engine V3: sampling techniques of the duo (and a twist that needs one). Never
     # on a shot whose movement was put on the music, never on the loop seam or the format's
     # tease / resolution: the measured sync cannot get worse.
@@ -1150,11 +1180,40 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     flashes = 0
     whips = 0
     applied: list[dict] = []
+    sync_retimed: list[int] = []   # Sync V4: slowed shots whose offset was computed again
+    sync_realtime: list[int] = []  # ... and shots kept in real time for their movement
     axial = bool((look or {}).get("axial_framing"))
     for index, shot in enumerate(storyboard):
         styling = shot_look[index]
         source = videos[shot.source_index]
         applied.append({"slowmo": False, "bw": bool(styling.get("bw"))})
+        aligned_action = (payoff_info.get("motion_accent_s") is not None and index == payoff_info["slot"]) \
+            or index in effects  # a sampling effect keeps real time (its frame plan is exact)
+        tempo = sync_v4.REAL_TIME
+        if styling["slowmo"] > 1.0 and not aligned_action:
+            if shot.source_index not in fps_cache:
+                fps_cache[shot.source_index] = look_mod.probe_fps(source)
+            tempo = (look_mod.slowmo_factor(styling["slowmo"], fps_cache[shot.source_index], FPS), False)
+        elif not aligned_action and cinematic and len(slot_plan) == len(storyboard) and slot_plan[index] in ("climax", "accent"):
+            # Owner, 28 Nov: speed ramp on the accent — the first 0.4 s at half speed, then
+            # real time; only real high-frame-rate footage (no duplicated frames).
+            if shot.source_index not in fps_cache:
+                fps_cache[shot.source_index] = look_mod.probe_fps(source)
+            if fps_cache[shot.source_index] >= 47:
+                tempo = sync_v4.RAMP
+        if v4 and tempo != sync_v4.REAL_TIME:
+            wanted = tempo
+            shot, tempo = sync_v4.retime(shot, starts[index], sync_points, impulses, wanted,
+                                         source_durations[shot.source_index],
+                                         shot_look[index + 1]["dissolve_in"] if index + 1 < len(storyboard) else 0.0)
+            if tempo != wanted:
+                sync_realtime.append(index + 1)
+                print(f"Sync, shot {index + 1}: kept in real time, the movement cannot be placed in slow motion")
+            elif shot != storyboard[index]:
+                sync_retimed.append(index + 1)
+                print(f"Sync, shot {index + 1}: offset {storyboard[index].source_offset:.2f} → "
+                      f"{shot.source_offset:.2f} s, the slowed movement stays on the accent")
+            storyboard[index] = shot
         src_w, src_h = dims[shot.source_index]
         smart = None
         # Low-resolution landscape (e.g. 640x480 archive film): a 9:16 crop would be
@@ -1195,6 +1254,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                         storyboard[index] = shot
                         text_report[-1].update(action="moved", offset=round(shot.source_offset, 2))
                         print(f"Text in picture, shot {index + 1}: moved to {shot.source_offset:.1f} s of the clip")
+                        if v4:
+                            here = [p for p in sync_points if starts[index] - 1e-3 <= p < starts[index] + shot.duration - 1e-3]
+                            kept = sync_v4.recheck(here, impulses, storyboard, "text avoidance", sync_dropped, {index: tempo})
+                            sync_points = [p for p in sync_points if p not in here or p in kept]
                 smart = [reframe.crop_filter(crop, src_h, shot.duration),
                          f"scale={width}:{height}:flags=lanczos"]
                 reframed += 1
@@ -1227,26 +1290,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                         base=1.111 if punch else 1.0)
             zoomed += 1 if fx["zoom"] else 0
         chain.append("setsar=1")
-        speed = 1.0
-        aligned_action = (payoff_info.get("motion_accent_s") is not None and index == payoff_info["slot"]) \
-            or index in effects  # a sampling effect keeps real time (its frame plan is exact)
-        if styling["slowmo"] > 1.0 and not aligned_action:
-            if shot.source_index not in fps_cache:
-                fps_cache[shot.source_index] = look_mod.probe_fps(source)
-            speed = look_mod.slowmo_factor(styling["slowmo"], fps_cache[shot.source_index], FPS)
-            if speed > 1.0:
-                chain.append(f"setpts={speed}*PTS")
-                slowed += 1
-                applied[-1]["slowmo"] = True
-        elif not aligned_action and cinematic and len(slot_plan) == len(storyboard) and slot_plan[index] in ("climax", "accent"):
-            # Owner, 28 Nov: speed ramp on the accent — the first 0.4 s at half speed, then
-            # real time; only real high-frame-rate footage (no duplicated frames).
-            if shot.source_index not in fps_cache:
-                fps_cache[shot.source_index] = look_mod.probe_fps(source)
-            if fps_cache[shot.source_index] >= 47:
-                chain.append("setpts='if(lt(PTS*TB,0.2),2*PTS,PTS+0.2/TB)'")
-                slowed += 1
-                applied[-1]["speed_ramp"] = True
+        speed = tempo[0]
+        if tempo != sync_v4.REAL_TIME:
+            chain.append(sync_v4.tempo_filter(tempo))
+            slowed += 1
+            applied[-1]["speed_ramp" if tempo[1] else "slowmo"] = True
         if not aligned_action and look and look.get("step_print") and index % 3 == 2 and 0 < index < len(storyboard) - 1:
             chain.append("fps=12")  # step-printing: every frame held twice
         chain.append(f"fps={FPS}")
@@ -1577,6 +1625,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     return {"duration": probe_duration(output), "scenes": len(files), "motion_sync": sync_check,
             "story_format": format_info, "loop_seam": loop_seam, "v3": v3_report,
             "sync_points": [round(p, 4) for p in sync_points],
+            "sync_engine": {"version": "v4" if v4 else "v3", "dropped": sync_dropped,
+                            "retimed_shots": sync_retimed, "realtime_shots": sync_realtime},
             "cut_times": [round(c, 4) for c in cut_times],
             # which downloaded clips really appear in the Reel (26 Nov: licence log, memory)
             "used_sources": sorted({shot.source_index for shot in storyboard}),

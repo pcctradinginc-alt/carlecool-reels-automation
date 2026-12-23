@@ -419,3 +419,29 @@ def verdict(m: dict, gate: dict, frame_ms: float, *, motion_required: bool = Fal
     status = {"failed": "limited", "unverified": "unverified", "passed": "ok"}[technical]
     return {"technical": technical, "status": status, "creative": "awaiting owner review",
             "violations": fails, "unmeasured": unmeasured}
+
+
+def sync_facts(details: dict) -> dict | None:
+    """The compact sync result of one rendered edit for reel_facts: it travels with the approval
+    into data/state.json, so V3 and V4 Reels can be compared later. Numbers and fixed labels
+    only (no file names, clips or links). None = nothing was measured for this edit."""
+    m = (details.get("v3") or {}).get("validation") or {}
+    if not m:
+        return None
+    engine = details.get("sync_engine") or {}
+    ver = m.get("verdict") or {}
+    share = m.get("motion_unmeasurable_share")
+    dropped: dict[str, int] = {}
+    for d in engine.get("dropped") or []:
+        dropped[d["stage"]] = dropped.get(d["stage"], 0) + 1
+    return {
+        "engine": engine.get("version", "v3"),
+        "cut_within_80ms": m.get("cut_sync_within_80ms"), "cut_median_ms": m.get("cut_sync_median_abs_ms"),
+        "cut_coverage": m.get("cut_measurement_coverage"),
+        "motion_within_80ms": m.get("motion_sync_within_80ms"), "motion_median_ms": m.get("motion_sync_median_abs_ms"),
+        "motion_coverage": None if share is None else round(1 - share, 3),
+        "motion_planned": m.get("motion_events_planned"), "motion_measured": m.get("motion_events_measured"),
+        "motion_dropped": dropped, "median_ms": m.get("median_sync_error_ms"),
+        "technical": ver.get("technical"), "violations": list(ver.get("violations") or []),
+        "unmeasured": list(ver.get("unmeasured") or []),
+    }
