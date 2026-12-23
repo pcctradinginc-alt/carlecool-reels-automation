@@ -296,6 +296,10 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
         spec = directors.get(director)["themes"][theme]
         words = spec.get("words") or []
         title = theme.replace("_", " ") + " " + " ".join(map(str, words[:2]))
+        if reviewed and job.get("title"):
+            # The clip keeps its editorial title: check that one. The theme's search words are
+            # no description ("london paris london street" was refused for the word "london").
+            title = str(job["title"])[:120]
         # Public production logs may include Video fields. Keep source URLs and
         # evidence only in the private manifest; use its stable reference externally.
         ref = "urn:carlecool:private:" + cid
