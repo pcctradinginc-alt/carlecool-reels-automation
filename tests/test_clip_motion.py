@@ -228,3 +228,17 @@ def test_measured_from_a_file_and_shown_without_the_cut(tmp_path, monkeypatch):
     assert d["clip_windows"]["across_a_cut"] == []
     for shot in d["edit_plan"]:
         assert not cw.crossing(shot["source_offset"], shot["duration"], [4.4])
+
+
+def test_two_frames_of_another_scene_at_the_start_of_a_shot_are_a_cut():
+    from carlecool import clip_windows as cw
+    assert cw.crossing(0.0, 2.0, [0.05]) == [0.05] and cw.crossing(1.0, 2.0, [2.95]) == [2.95]
+    assert not cw.crossing(0.06, 2.0, [0.05]) and not cw.crossing(1.0, 2.0, [3.0])
+    assert cw.choose(2.0, 6.0, 0.0, {"cuts": [0.05]}) >= 0.05
+
+
+def test_a_very_dark_stretch_of_a_brighter_clip_is_no_scene_but_a_dark_clip_is():
+    from carlecool import clip_windows as cw
+    bright = [(k / 4, 10.0, 0.06 if k < 8 else 0.25) for k in range(26)]
+    assert cw.poor(0.2, 0.9, bright) == "black" and cw.poor(3.0, 0.9, bright) is None
+    assert cw.poor(0.2, 0.9, [(k / 4, 10.0, 0.06) for k in range(26)]) is None

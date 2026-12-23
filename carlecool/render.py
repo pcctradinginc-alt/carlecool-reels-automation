@@ -432,6 +432,19 @@ def measure_loop_seam(path: Path) -> float | None:
     return formats.seam_ratio(t_frames + h_frames)
 
 
+def _heard_accents(audio, start: float, length: float, work: Path) -> list[float] | None:
+    """Accents audible in this song part, found like in the finished Reel (Sync V4)."""
+    from . import validation
+    part = work / "song_part.wav"
+    try:
+        _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{start:.4f}", "-t", f"{length:.4f}",
+              "-i", str(audio), "-vn", str(part)])
+        return [t for t, _ in validation.transients(validation.decode_audio(part))] or None
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+        print("Sync V4: audible accents not measured:", type(exc).__name__)
+        return None
+
+
 def _coherence_of(board, dna, clips: int):
     from . import coherence
     return coherence.reel_coherence(board, dna) if dna and len(dna) == clips else None
@@ -979,11 +992,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             if (story or {}).get("sport_scores"):
                 roles |= {1, len(storyboard) - 2}
             marks = [e["time_s"] for e in song_structure.sure(song_events, "break_end", "drop")]
-            motion_plan = sync_plan.plan(
-                storyboard, sync_plan.accents(features, storyboard, _accent_strengths(features), marks,
-                                              float(getattr(features, "hook_at", 0.0) or 0.0) or None),
-                records, source_durations, fixed=({0, len(storyboard) - 1} | tied) - {payoff_slot},
-                keep_clip=matched | roles, payoff=payoff_slot, calm=song_structure.calm_spans(song_events, length),
+            heard = _heard_accents(audio, features.excerpt_start, length, work)
+            plan_motion = lambda board, **how: sync_plan.plan(  # noqa: E731 - used again after format and ending
+                board, sync_plan.accents(features, board, _accent_strengths(features), marks,
+                                         float(getattr(features, "hook_at", 0.0) or 0.0) or None, heard),
+                records, source_durations, **how, calm=song_structure.calm_spans(song_events, length),
                 samples=lambda k: clip_windows._samples(str(videos[k]), source_durations[k]),
                 best=lambda k: clip_windows.best_of(dna[k], source_durations[k]) if dna and k < len(dna) else None,
                 shown=lambda k, offset, span: clip_motion.shown(videos[k], offset, span),
@@ -991,6 +1004,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 spare=[k for k in base if k not in moment_sources],
                 groups=mix_groups,
                 coherence=lambda b: _coherence_of(b, dna, len(videos)))
+            motion_plan = plan_motion(storyboard, fixed=({0, len(storyboard) - 1} | tied) - {payoff_slot},
+                                      keep_clip=matched | roles, payoff=payoff_slot)
             storyboard, sync_points = motion_plan["board"], motion_plan["points"]
             impulses.update(motion_plan["impulses"])
             speeds = motion_plan["speeds"]
@@ -1109,6 +1124,19 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             t += old.duration
         print("GRACE & GRIT rebalanced after format and loop:", grace_grit.ratio(storyboard, mix_groups))
         recheck("mix balance")
+    if motion_plan and not hook_base:
+        # The story format, the ending and the loop seam put other clips into some shots: those shots are
+        # planned once more, with their clip as it is now. Everything already on the music stays.
+        done = {w[0] for p in sync_points if (w := sync_v4.slot_at(storyboard, p)) is not None}
+        stay = done | {0, len(storyboard) - 1} | {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
+        stay |= {s for s in (payoff_info.get("slot"), (format_info or {}).get("resolution_slot")) if s is not None}
+        again = plan_motion(storyboard, fixed=stay, keep_clip=set(range(len(storyboard))))
+        storyboard = again["board"]
+        sync_points = sorted(sync_points + again["points"])
+        impulses.update(again["impulses"])
+        speeds.update(again["speeds"])
+        motion_plan["report"]["second_pass"] = again["report"]["synced"]
+        recheck("second pass")
     if records:
         kept_slots = {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
         kept_slots |= {w[0] for p in sync_points if (w := sync_v4.slot_at(storyboard, p)) is not None}
@@ -1250,6 +1278,14 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             shot_look[i]["dissolve_in"] = 0.0
             if specials and specials.get("dissolve"):
                 specials["dissolve"] -= 1
+    if motion_plan:   # Sync V4: a movement near the end of its clip leaves no source for a dissolve
+        for i in range(1, len(storyboard)):
+            before = storyboard[i - 1]
+            left = source_durations[before.source_index] - before.source_offset - before.duration * speeds.get(before, 1.0)
+            if shot_look[i]["dissolve_in"] > max(0.0, left) + 1e-3:
+                shot_look[i]["dissolve_in"] = 0.0
+                if specials and specials.get("dissolve"):
+                    specials["dissolve"] -= 1
     from . import hooktext
     sport_text = bool((story or {}).get("sport_scores"))
     # Owner, 28 Nov: the text line leaves on a musical "one" (the first downbeat after 2 s)

@@ -170,3 +170,45 @@ A subject that fills less than about a tenth of the picture is not measured as a
 small tempo changes were never needed on the 50 archive clips (only on synthetic ones).
 
 Reports: `sync_plan` and `motion_sync` in the render details.
+
+# Phase 5: proof
+
+`scripts/sync_v4_pairs.py fetch|render|report WORK` renders one pair per director through the real
+production (`carlecool.main`, offline) at 1080x1920: same song, same song part, same fixed pool of
+permitted private clips, only `CARLECOOL_SYNC_V4` differs. The finished MP4 is measured. The videos
+stay on the computer; clips and results are never written to this public repository.
+
+23 December 2026, six pairs, three with a break or drop. The songs are SYNTHETIC with known events
+(no real song was available offline), and the pool clips were measured locally only.
+
+| off → on | Goal | Result |
+|---|---|---|
+| Cuts within 80 ms | ≥ 90 % | 98 % → 98 % |
+| Planned movements | | 9 → 13 |
+| Measured in the MP4 (coverage of the movements) | ≥ 80 % | 2 of 9 → 12 of 13 (92 %) |
+| Measured movements within 80 ms | ≥ 80 % | 2 of 2 → 12 of 12 |
+| Median of the movements | ≤ 45 ms | 60 ms → 14 ms |
+| Visible movements on an accent | | 9 of 34 → 20 of 36 |
+| Drop | ≤ 1 frame | 0, 2 and 17 ms → 0, 2 and 17 ms |
+
+Not reached or not proven:
+
+* The coverage of the CUTS is below 80 % in three of six Reels with V4 (dexter_navy 62 %,
+  diamond_visuals 73 %, sport 70 %). The detector does not see every cut between similar or fast
+  moving pictures. Such cuts are reported as not measured.
+* anthony_mandler has no planned movement: cut sync only. 12 movements are few; the percentages are
+  a first indication, not a proof for real songs.
+* diamond_visuals has 7 very dark frames (2 without V4), from a clip that is dark for two seconds.
+* Loop and audio end violate the same limits with and without V4 (synthetic songs).
+
+Both halves of a pair use the same draw (colour world, experiment, story format); an earlier run
+without that was not comparable and is not reported.
+
+Found by the pairs and corrected (only with V4 on):
+
+* Accents are the ones heard in the song part (`validation.transients`); a beat without a sound is
+  none, a heard sound beside the beat counts half.
+* Story format, ending and loop seam exchange clips after the planning: those shots are planned again.
+* A cut of the clip 1-2 frames after the start of a shot passed as clean and flashed at the drop.
+* A movement near the end of its clip may be used; the next cut is then hard instead of a dissolve.
+* A nearly black stretch of a brighter clip is avoided where the clip offers a better one.

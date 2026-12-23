@@ -22,9 +22,11 @@ import numpy as np
 from .cinematic import Shot
 
 STEP_S = 0.1
-CUT_CLEAR_S = 0.06         # a cut this close to the edge of the shot is not visible inside it
+CUT_CLEAR_S = 0.06         # a window after a cut starts this much later
+CUT_EDGE_S = 0.01          # less than half a frame: one or two frames of another scene are a visible flash
 BLUR_SHARE = 0.4           # less than this part of the clip's own sharpness: blurred stretch
 BLACK = 0.02               # mean luma (0–1) of a black stretch; dark club scenes are above it
+BLACK_FRAME = 0.07         # the grade turns such a frame black (validation.py); in a brighter clip it is no scene
 TAIL_S = 0.6               # source kept after a shot for the next dissolve
 
 
@@ -37,14 +39,15 @@ def _samples(path: str, duration: float) -> tuple:
 
 
 def crossing(offset: float, length: float, cuts) -> list[float]:
-    return [c for c in cuts if offset + CUT_CLEAR_S < c < offset + length - CUT_CLEAR_S]
+    return [c for c in cuts if offset + CUT_EDGE_S < c < offset + length - CUT_EDGE_S]
 
 
 def poor(offset: float, length: float, samples) -> str | None:
     inside = [s for s in samples if offset - 0.25 <= s[0] <= offset + length + 0.25]
     if not inside:
         return None
-    if max(s[2] for s in inside) < BLACK:
+    if max(s[2] for s in inside) < BLACK or (min(s[2] for s in inside) < BLACK_FRAME
+                                             and float(np.median([s[2] for s in samples])) > 2 * BLACK_FRAME):
         return "black"
     typical = float(np.median([s[1] for s in samples]))
     if typical > 0 and float(np.median([s[1] for s in inside])) < BLUR_SHARE * typical:
@@ -113,9 +116,10 @@ def repair(board, videos, durations, records, fixed, sealed: bool, report: dict)
     if sealed and n >= 3 and not {0, n - 1} & set(fixed):
         first, last = out[0], out[-1]
         k, span = first.source_index, first.duration + last.duration
-        if crossing(last.source_offset, span, (records.get(k) or {}).get("cuts") or ()):
-            start = choose(span, durations[k], last.source_offset, records.get(k), _samples(str(videos[k]), durations[k]))
-            if not crossing(start, span, records[k]["cuts"]):
+        sharp = _samples(str(videos[k]), durations[k])
+        if not acceptable(last.source_offset, span, records.get(k), sharp):
+            start = choose(span, durations[k], last.source_offset, records.get(k), sharp)
+            if acceptable(start, span, records.get(k), sharp):
                 out[-1] = Shot(k, round(start, 4), last.duration)
                 out[0] = Shot(k, round(start + last.duration, 4), first.duration)
                 report.setdefault("moved", []).append({"shot": 1, "stage": "loop seam", "from_s": round(first.source_offset, 2),
@@ -124,7 +128,8 @@ def repair(board, videos, durations, records, fixed, sealed: bool, report: dict)
         sh = out[i]
         k = sh.source_index
         cuts = (records.get(k) or {}).get("cuts") or ()
-        if i in fixed or (sealed and i in (0, n - 1)) or not crossing(sh.source_offset, sh.duration, cuts):
+        if i in fixed or (sealed and i in (0, n - 1)) or (not crossing(sh.source_offset, sh.duration, cuts) and poor(
+                sh.source_offset, sh.duration, _samples(str(videos[k]), durations[k])) != "black"):
             continue
         used = [(o.source_offset, o.source_offset + o.duration) for j, o in enumerate(out) if j != i and o.source_index == k]
         start = choose(sh.duration, durations[k], sh.source_offset, records.get(k), _samples(str(videos[k]), durations[k]),

@@ -18,11 +18,15 @@ every clear impulse of a clip (clip_motion.py) is tried on every accent inside t
 from __future__ import annotations
 
 from .cinematic import FPS, Shot
-from .clip_windows import TAIL_S, choose, crossing, poor
-from .sync_v4 import MARGIN_END, MARGIN_START, REAL_TIME, TOLERANCE_S, key, motion_grid
+from .clip_windows import TAIL_S, acceptable, choose, crossing, poor
+from .sync_v4 import MARGIN_END, MARGIN_START, REAL_TIME, TOLERANCE_S, key, motion_grid, slot_at as sync_v4_slot
 
 WEIGHTS = {"accent": 0.40, "strength": 0.25, "confidence": 0.25, "quality": 0.10}
 MAX_TRIES = 8                # previews per shot
+BESIDE_BEAT = 0.5            # worth of a heard onset between the beats
+TAIL_COST = 0.05             # no source left for a dissolve: the next cut is then hard (render.py)
+HEARD_S = 0.05               # a tracked beat and the sound that belongs to it
+NO_CLEAN_WINDOW = 0.4        # a clip whose every window runs across a cut or is black
 SECOND = 0.5                 # worth of a second hit in the same shot
 BESIDE = 0.15                # a strong movement beside the music
 TEMPO = (0.92, 1.08)         # playback speed
@@ -36,17 +40,28 @@ MIN_LEAD = 0.15              # … and a rival movement nearly as fast can overt
 MATCH_S = 0.3                # finished file: search range around the accent
 
 
-def accents(features, board, strengths: dict, marks=(), hook=None) -> dict[float, float]:
+def accents(features, board, strengths: dict, marks=(), hook=None, heard=None) -> dict[float, float]:
     """{accent inside a shot: strength 0–1}. `strengths`: render._accent_strengths; `marks`: end of
-    a break and drop — the first accents after them count most."""
+    a break and drop — the first accents after them count most. `heard`: the accents really audible in
+    this song part (validation.transients, the instrument of the final check). A beat nobody hears is
+    no accent; a heard one counts at the moment it is heard."""
     out = {}
-    for t in motion_grid(features, board):
+    main = motion_grid(features, board)
+    # a clearly heard kick beside the beat is an accent too, only a weaker one (a short shot often
+    # holds a single beat)
+    sounds = [float(t) for t in (heard if heard is not None else getattr(features, "kicks", ()) or ())]
+    if heard is not None:
+        main = sorted({min(sounds, key=lambda s: abs(s - m)) for m in main
+                       if any(abs(s - m) <= HEARD_S for s in sounds)})
+    beside = [t for t in sounds if sync_v4_slot(board, t) and all(abs(t - m) > (0.2 if heard is not None else 0.06)
+                                                                  for m in main)]
+    for t in [*main, *beside]:
         near = min(strengths, key=lambda a: abs(a - t), default=None)
         value = min(1.0, strengths[near] / 1.5) if near is not None and abs(near - t) <= 0.06 else 0.3
         if any(-0.02 <= t - m <= 1.0 for m in marks) or (hook is not None and abs(t - hook) <= 0.06):
             value = max(value, 0.9)
-        out[t] = round(value, 3)
-    return out
+        out[t] = round(value * (BESIDE_BEAT if t in beside else 1.0), 3)
+    return dict(sorted(out.items()))
 
 
 def placements(source: int, start: float, length: float, duration: float, record, grid: dict,
@@ -62,7 +77,6 @@ def placements(source: int, start: float, length: float, duration: float, record
         """Score of the window that starts at `offset` and plays at `speed`."""
         span = length * speed
         room = duration - span
-        room = room - TAIL_S if room > TAIL_S else room   # source for the next dissolve
         if offset < 0 or offset > room + 1e-6 or crossing(offset, span, cuts):
             return None
         if near is not None and not near[0] - PAYOFF_NEAR_S <= lead["t"] <= near[1] + PAYOFF_NEAR_S:
@@ -99,7 +113,8 @@ def placements(source: int, start: float, length: float, duration: float, record
         values = sorted((WEIGHTS["accent"] * grid[a] + WEIGHTS["strength"] * im["strength"]
                          + WEIGHTS["confidence"] * im["confidence"] for a, im in hits.items()), reverse=True)
         score = values[0] + SECOND * sum(values[1:]) + WEIGHTS["quality"] * quality - beside
-        return {"score": round(score - (TEMPO_COST if speed != 1.0 else 0.0), 4), "shot": Shot(source, round(offset, 4), length),
+        return {"score": round(score - (TEMPO_COST if speed != 1.0 else 0.0)
+                               - (TAIL_COST if offset > room - TAIL_S else 0.0), 4), "shot": Shot(source, round(offset, 4), length),
                 "speed": speed, "hits": {key(a): (source, im["t"]) for a, im in hits.items()}, "poor": bad}
     if not found or not inside:
         return []
@@ -203,8 +218,9 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
     `fixed`: shots nobody touches; `keep_clip`: shots that keep their clip; `payoff`: slot of the
     payoff; `calm`: (from, to) of the song's breaks."""
     board, starts = list(board), _starts(board)
-    report: dict = {"exchanged": [], "synced": [], "tempo": {}, "no_clear_impulse": [], "not_placeable": []}
+    report: dict = {"exchanged": [], "synced": [], "tempo": {}, "no_clear_impulse": [], "not_placeable": [], "tried": {}}
     cache: dict = {}
+    windows: dict = {}
 
     def ways(source, i):
         if (source, i) not in cache:
@@ -215,13 +231,22 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
                                           (lambda o, n: shown(source, o, n)) if shown else None)
         return cache[source, i]
 
+    def clean(source, length):
+        key_ = (source, round(length, 3))
+        if key_ not in windows:
+            start = choose(length, durations[source], 0.0, records.get(source), samples(source))
+            windows[key_] = acceptable(start, length, records.get(source), samples(source))
+        return windows[key_]
+
     def value(source, i):
         middle = starts[i] + board[i].duration / 2
         if any(a <= middle < b for a, b in calm):     # the break belongs to calm and flowing pictures
             fits = (records.get(source) or {}).get("fits") or {}
             return 0.5 * max(fits.get("hold", 0.0), fits.get("flow", 0.0)) - 0.3 * fits.get("hit", 0.0)
         got = ways(source, i)
-        return max(0.0, got[0]["score"]) if got else 0.0
+        if got:
+            return max(0.0, got[0]["score"])
+        return 0.0 if clean(source, board[i].duration) else -NO_CLEAN_WINDOW
     board = _exchange(board, value, set(fixed) | set(keep_clip) | {payoff}, durations, groups, coherence, report,
                       spare)
 
@@ -269,6 +294,8 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
         sh, k = board[i], board[i].source_index
         has = bool((records.get(k) or {}).get("impulses"))
         report["not_placeable" if has else "no_clear_impulse"].append(i + 1)
+        if has:   # possible placements, and how many of them the preview turned down
+            report["tried"][i + 1] = [len(ways(k, i)), tries.get(i, 0)]
         if i != payoff and _overlap((sh.source_offset, sh.source_offset + sh.duration), taken.get(k, ())) > 1 / FPS:
             board[i] = Shot(k, choose(sh.duration, durations[k], sh.source_offset, records.get(k), samples(k), best(k),
                                       taken[k]), sh.duration)

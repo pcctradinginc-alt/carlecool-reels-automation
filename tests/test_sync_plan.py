@@ -219,3 +219,36 @@ def test_the_measurement_does_not_count_what_it_cannot_see(monkeypatch):
     monkeypatch.setattr(cm, "decode", lambda p: scene(24, 6))
     none = sp.measure("x", [2.0], [3.0])
     assert none["points"] == 0 and none["median_abs_ms"] is None and np.sum(none["errors_ms"]) == 0
+
+
+# ---- accents beside the beat, clips without a tail
+def test_a_heard_kick_beside_the_beat_is_a_weaker_accent():
+    from types import SimpleNamespace
+    f = SimpleNamespace(beats=(0.5, 1.0, 1.5), kicks=(0.5, 1.25), snares=())
+    grid = sp.accents(f, [Shot(0, 0, 2.0)], {0.5: 1.5, 1.0: 1.5, 1.25: 1.5, 1.5: 1.5})
+    assert grid[0.5] == 1.0 and grid[1.25] == 0.5
+    assert 0.9 <= sp.accents(f, [Shot(0, 0, 2.0)], {0.5: .1}, marks=[0.4])[0.5] <= 1.0
+
+
+def test_a_movement_near_the_end_of_its_clip_is_used_but_one_with_a_tail_wins():
+    late = sp.plan(BOARD, {3.0: 1.0}, {1: rec(4.9)}, [20, 6.0, 20], fixed={0, 3})
+    assert late["points"] == [3.0] and late["board"][1].source_offset == pytest.approx(3.9)
+    both = sp.plan(BOARD, {3.0: 1.0}, {1: rec(2.0, 4.9)}, [20, 6.0, 20], fixed={0, 3})
+    assert both["impulses"][3.0] == (1, 2.0)
+    assert sp.plan(BOARD, {3.0: 1.0}, {1: rec(5.5)}, [20, 6.0, 20], fixed={0, 3})["points"] == []   # past the end
+
+
+# ---- the proof (scripts/sync_v4_pairs.py)
+def test_the_pools_of_the_proof_hold_only_permitted_clips():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pairs", "scripts/sync_v4_pairs.py")
+    pairs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pairs)
+    clips = {f"c{i}": {"private_scene": True, "consent": i != 3, "source": "upload", "director": "sport",
+                       "theme": "basketball" if i != 4 else "tennis", "dna": {"quality": i / 40}} for i in range(30)}
+    got = pairs.permitted(clips, "sport", "basketball")
+    assert len(got) == pairs.POOL and not {"c3", "c4"} & set(got) and got[0] == "c29"
+    from carlecool import directors
+    assert set(pairs.PAIRS) == {"dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals", "sport", "visual_sampling"}
+    assert all(directors.get(d) for d in pairs.PAIRS)
+    assert sum(bool(song.get("breaks")) for _, song in pairs.PAIRS.values()) >= 3
