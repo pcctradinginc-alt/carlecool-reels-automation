@@ -237,11 +237,13 @@ def report(work: Path, known: bool = True) -> dict:
             e = r.get("planned_errors_ms")
             m = r["median_ms"] if e is None else statistics.median(abs(v) for v in e) if e else None
             return "–" if m is None else f"{m:.0f} ms"
+
+        def drop(r):
+            return ", ".join(f"{e:+d} ms" for e in r["drop_error_ms"]) or ("not measurable" if r.get("drops") else "–")
         print(f"| {d} | {both(lambda r: r.get('shots', ''))} | {both(lambda r: pct(r['cut_80']))} | "
               + both(lambda r: f"{r['planned']}/{r.get('planned_measured', r.get('measured'))}")
               + f" | {both(hits)} | {both(med)} | " + both(lambda r: f"{r['visible_80']}/{r['visible']}")
-              + f" | {both(lambda r: ', '.join(f'{e:+d} ms' for e in r['drop_error_ms'])
-                              or ('not measurable' if r.get('drops') else '–'))} |")
+              + f" | {both(drop)} |")
     for d, x in rows.items():
         same = x["off"]["excerpt_start"] == x["on"]["excerpt_start"] and x["off"]["duration"] == x["on"]["duration"]
         print(f"{d}: same song part and length: {same}; shared clips {len(set(x['off']['clips']) & set(x['on']['clips']))}"
