@@ -54,12 +54,13 @@ def pauses(features) -> list[float]:
 
 def plan(storyboard, features, timelines: dict, source_durations, techniques, *, fps: int,
          locked: set[int] = frozenset(), max_share: float = 0.5, force: str | None = None,
-         anchors: dict[int, float] | None = None) -> dict:
+         anchors: dict[int, float] | None = None, no_freeze: set[int] = frozenset()) -> dict:
     """{"effects": {slot: effect}, "skipped": {technique: reason}}. `force`: a twist that must get
     one effect of that kind if the material allows it (counted inside the budget).
     `anchors` {slot: output time}: shots whose movement impulse was put on the music. A stutter
     there starts AT the impulse (the impulse stays on its accent and repeats on the
-    subdivision), a freeze and a split only after it; a reverse never."""
+    subdivision), a freeze and a split only after it; a reverse never.
+    `no_freeze`: the climax. Owner, 22 Dec: never a frozen picture in the strongest moment."""
     anchors = dict(anchors or {})
     from .formats import starts as _starts, steadiness
     n = len(storyboard)
@@ -118,6 +119,9 @@ def plan(storyboard, features, timelines: dict, source_durations, techniques, *,
                           "repeats": repeats, "beat_s": round(on[0], 3), "fragment_s": round(frag, 3),
                           "reason": f"fragment of {frag * 1000:.0f} ms repeated from the beat at {on[0]:.2f} s"}
             elif tech == "freeze":
+                if i in no_freeze:
+                    no("climax stays in motion")
+                    continue
                 p = [t for t in quiet if a + 0.3 <= t <= b - 0.1 and b - t <= FREEZE_MAX_S
                      and (anchor is None or t > anchor + 0.1)]
                 if not p:

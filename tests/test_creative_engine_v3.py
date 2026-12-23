@@ -167,6 +167,16 @@ def test_sampling_plan_needs_musical_and_visual_basis():
     assert none["effects"] == {} and "no movement" in none["skipped"]["stutter"]
 
 
+def test_climax_is_never_frozen():
+    # run 51168147452: the only musical pause lay in the climax, which was frozen there
+    board = [Shot(i % 3, 1.0, 2.0) for i in range(6)]
+    args = (board, _feats(pause_at=15), {}, [12.0] * 3, ["freeze"])
+    assert sampling.plan(*args, fps=30)["effects"][3]["kind"] == "freeze"
+    kept = sampling.plan(*args, fps=30, no_freeze={3})
+    assert kept["effects"] == {} and "climax stays in motion" in kept["skipped"]["freeze"]
+    assert sampling.plan(*args, fps=30, no_freeze={2})["effects"][3]["kind"] == "freeze"  # elsewhere allowed
+
+
 def test_anchored_shot_stutters_from_its_impulse_and_is_never_reversed():
     board = [Shot(i % 3, 1.0, 2.0) for i in range(6)]
     steady = np.full(120, 5.0)
