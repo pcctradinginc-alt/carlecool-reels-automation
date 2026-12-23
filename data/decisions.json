@@ -11187,6 +11187,325 @@
    "hook_strategy": "emotion",
    "scenes": 6,
    "length_s": 9.0
+  },
+  {
+   "issue": 502,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-36a8cf40e7ea225f06c12c7956cb288f",
+    "scene-737e8ec16795618b0c9d111845ffe960",
+    "scene-641cf0da5c443d87bffc140abd15da68",
+    "scene-d4446296e91af19f253dd6677e64c57d",
+    "scene-e870dc956ecd59ca2ffeb5351b09d263",
+    "scene-25aa6a30f196add36a23ce06a53de932",
+    "scene-caed913a5742353f6143fe40a8f75fd6"
+   ],
+   "run_id": 51319764458,
+   "production": {
+    "accepted": 9,
+    "catalogued": 1569,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 0,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 0
+    },
+    "library_rendered": 7,
+    "on_theme": 0,
+    "on_theme_left_out": {
+     "scene-8978e08896cda5677ce97d09081f9754": "scene check"
+    },
+    "reachable": 0,
+    "rendered": 7,
+    "screen_time": {
+     "scene-25aa6a30f196add36a23ce06a53de932": 3.59,
+     "scene-36a8cf40e7ea225f06c12c7956cb288f": 0.88,
+     "scene-641cf0da5c443d87bffc140abd15da68": 1.83,
+     "scene-737e8ec16795618b0c9d111845ffe960": 1.83,
+     "scene-caed913a5742353f6143fe40a8f75fd6": 0.92,
+     "scene-d4446296e91af19f253dd6677e64c57d": 0.92,
+     "scene-e870dc956ecd59ca2ffeb5351b09d263": 0.92
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "motifs": [
+    "ballet dance",
+    "hiphop archive"
+   ],
+   "style": "diamond_visuals",
+   "variant": null,
+   "theme": "grace_grit",
+   "opening_clip": "scene-641cf0da5c443d87bffc140abd15da68",
+   "pipeline": "cinematic",
+   "critic": 0.615,
+   "coherence": 0.4175,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "colour jumps at most cuts",
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.7625,
+    "coherence": 0.4281,
+    "critic_total": 0.4848,
+    "critic_weight": 0.3,
+    "director_total": 0.8815,
+    "distinct": 0.875,
+    "fresh": 1.0,
+    "moment": 0.6105,
+    "narrative_total": 0.7661,
+    "opening": 0.8501,
+    "quality": 0.4381,
+    "seconds": 10.87,
+    "total": 0.78,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 8,
+   "length_s": 10.89
+  },
+  {
+   "issue": 503,
+   "decision": "published",
+   "video_ids": [
+    "scene-4c72d98ba463ede4764f5330aefce981"
+   ],
+   "run_id": 51319768364,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1563,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 89,
+     "eligible": 23,
+     "reserve_locked": 0,
+     "selected": 10,
+     "with_file": 61
+    },
+    "library_rendered": 1,
+    "on_theme": 37,
+    "on_theme_left_out": {
+     "scene-b7b3f41c537c76c4c9ab74eca78ff17d": "look-alike cut",
+     "scene-e5c8eb29557b4978bfe926f6b4d8dc17": "look-alike cut"
+    },
+    "reachable": 79,
+    "rendered": 1,
+    "screen_time": {
+     "scene-4c72d98ba463ede4764f5330aefce981": 10.08
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 14
+    }
+   },
+   "motifs": [
+    "california skate"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "california_skate",
+   "opening_clip": "scene-4c72d98ba463ede4764f5330aefce981",
+   "pipeline": "cinematic",
+   "critic": 1.0,
+   "coherence": null,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.5386,
+    "coherence": 0.5,
+    "distinct": 1.0,
+    "fresh": 0.5,
+    "moment": 0.943,
+    "opening": 0.78,
+    "quality": 0.432,
+    "seconds": 10.08,
+    "total": 0.5869,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 1,
+   "length_s": 10.09
+  },
+  {
+   "issue": 510,
+   "decision": "discarded",
+   "video_ids": [
+    "NwAKTDPZMr",
+    "scene-854b0dfc0ee1791b042d329c57ca599e",
+    "scene-b7b3f41c537c76c4c9ab74eca78ff17d",
+    "scene-242adced6b17a4a27985082de0b3383a",
+    "o4L5DP8ke6"
+   ],
+   "run_id": 51368675980,
+   "production": {
+    "accepted": 10,
+    "catalogued": 1559,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 86,
+     "eligible": 14,
+     "reserve_locked": 0,
+     "selected": 9,
+     "with_file": 57
+    },
+    "library_rendered": 3,
+    "on_theme": 27,
+    "on_theme_left_out": {
+     "1sYsg5MtjD": "look-alike cut",
+     "scene-00de868c1b9baf905280ccb6c7b9bdd9": "look-alike cut"
+    },
+    "reachable": 75,
+    "rendered": 5,
+    "screen_time": {
+     "NwAKTDPZMr": 1.71,
+     "o4L5DP8ke6": 1.67,
+     "scene-242adced6b17a4a27985082de0b3383a": 1.71,
+     "scene-854b0dfc0ee1791b042d329c57ca599e": 1.67,
+     "scene-b7b3f41c537c76c4c9ab74eca78ff17d": 6.79
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 13
+    }
+   },
+   "motifs": [
+    "california skate",
+    "land rover",
+    "skateboarder"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "california_skate",
+   "opening_clip": "scene-b7b3f41c537c76c4c9ab74eca78ff17d",
+   "pipeline": "cinematic",
+   "critic": 0.757,
+   "coherence": 0.4578,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6551,
+    "coherence": 0.48,
+    "critic_total": 0.4931,
+    "critic_weight": 0.3,
+    "director_total": 0.7245,
+    "distinct": 0.8571,
+    "fresh": 0.5,
+    "moment": 0.5,
+    "narrative_total": 0.7291,
+    "opening": 0.7916,
+    "quality": 0.4551,
+    "seconds": 13.54,
+    "total": 0.6824,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 13.52
+  },
+  {
+   "issue": 512,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-116c2179d086c6421c6606fc198a4e13",
+    "scene-54388da4d42cca1d1a32a7ebf58ad130",
+    "scene-aa54596d20d93ab314b46bfec45f19de",
+    "scene-bd404fdf6a6e0cbd9e773d7c889d9fb0",
+    "scene-6002b995e7d9f448d5f6ad8699c0bb03",
+    "scene-d1ff342c166042b4699fce23fc266290",
+    "vX4nZgcRrJ",
+    "scene-edd9bac2d4fe8f1fe3e3cfabe2c46d8c"
+   ],
+   "run_id": 51384744586,
+   "production": {
+    "accepted": 9,
+    "catalogued": 1564,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 69,
+     "eligible": 23,
+     "reserve_locked": 0,
+     "selected": 10,
+     "with_file": 46
+    },
+    "library_rendered": 7,
+    "on_theme": 40,
+    "on_theme_left_out": {
+     "scene-f6ac4710e59a9e6b88c8ac7331f2f78c": "scene check"
+    },
+    "reachable": 64,
+    "rendered": 8,
+    "screen_time": {
+     "scene-116c2179d086c6421c6606fc198a4e13": 1.75,
+     "scene-54388da4d42cca1d1a32a7ebf58ad130": 1.71,
+     "scene-6002b995e7d9f448d5f6ad8699c0bb03": 2.54,
+     "scene-aa54596d20d93ab314b46bfec45f19de": 1.75,
+     "scene-bd404fdf6a6e0cbd9e773d7c889d9fb0": 1.62,
+     "scene-d1ff342c166042b4699fce23fc266290": 1.71,
+     "scene-edd9bac2d4fe8f1fe3e3cfabe2c46d8c": 1.75,
+     "vX4nZgcRrJ": 0.88
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "running",
+    "running race"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "running",
+   "opening_clip": "scene-d1ff342c166042b4699fce23fc266290",
+   "pipeline": "cinematic",
+   "critic": 0.749,
+   "coherence": 0.4374,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6938,
+    "coherence": 0.4374,
+    "critic_total": 0.4926,
+    "critic_weight": 0.3,
+    "director_total": 0.7801,
+    "distinct": 0.8889,
+    "fresh": 1.0,
+    "moment": 0.5502,
+    "narrative_total": 0.7922,
+    "opening": 0.8145,
+    "quality": 0.4263,
+    "seconds": 13.71,
+    "total": 0.7179,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 9,
+   "length_s": 13.7
   }
  ]
 }
