@@ -2,7 +2,7 @@
 
 One record per clip file:
 
-    {"v": 1, "sha256": …, "duration": s, "fps": container rate, "real_fps": rate without repeated
+    {"v": 2, "sha256": …, "duration": s, "fps": container rate, "real_fps": rate without repeated
      frames, "slowmo": how often the clip can be slowed at 24 fps without repeated frames,
      "impulses": [{"t", "strength", "confidence"}, …], "calm": [[from, to], …], "cuts": [t, …],
      "fit": "hit" | "flow" | "hold", "fits": {"hit": 0–1, "flow": 0–1, "hold": 0–1}}
@@ -32,14 +32,14 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = 1
+VERSION = 2
 SIZE = (96, 168)
 MAX_SECONDS = 60.0          # longer stock clips: the first minute
 REEL_FPS = 24.0
 CUT_ERROR = 0.3             # part of the picture's contrast that no movement explains: 50 archive
 CUT_LONE = 3.0              # clips: cuts 0.35–1.07, movement nearly always below 0.2; and alone
 CUT_SURE = 0.6              # … or this much, however restless the picture around it is (montage)
-CUT_AREA = 0.35             # and it changes this much of the picture; one thing that jumps does not
+CUT_AREA = 0.35             # and it changes this much of what the picture shows; one thing that jumps does not
 CUT_MARGIN_S = 0.12
 SMOOTH_S = 0.04             # speed curve: noise of single frames
 MIN_SPEED = 0.35            # picture heights per second at the peak
@@ -90,7 +90,10 @@ def motion(frames, times):
         speed[i] = np.percentile(np.hypot(v[..., 0] - camera[0], v[..., 1] - camera[1]), 90) / h
         moved = cv2.remap(a, xs + v[..., 0], ys + v[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         rest = np.abs(moved.astype(np.float32) - b)[4:-4, 4:-4] / 40
-        error[i], area[i] = rest.mean(), (rest > 0.25).mean()
+        # empty (black or even) parts say nothing: compare with the part that shows something
+        shown = (np.abs(a.astype(np.float32) - np.median(a)) > 12) | (np.abs(b.astype(np.float32) - np.median(b)) > 12)
+        shown = shown[4:-4, 4:-4] | (rest > 0.25)
+        error[i], area[i] = rest.mean(), (rest > 0.25).sum() / max(1, shown.sum())
     return (times[1:] + times[:-1]) / 2, speed / np.maximum(np.diff(times), 1e-3), error, area
 
 
