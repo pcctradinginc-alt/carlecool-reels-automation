@@ -2485,6 +2485,7 @@ def edit_facts(details: dict, selected: list, library_ids=frozenset()) -> dict:
     """Facts that depend on ONE rendered edit (audit, 13 Dec: variant B and the hook
     variants copied A's opening clip, roles and storyboard; performance was then booked on
     the wrong edit). Every variant computes these from its own `details`."""
+    from . import validation
     opening = details.get("opening_clip")
     first = selected[opening] if opening is not None and 0 <= opening < len(selected) else None
     used = [i for i in (details.get("used_sources") or ()) if 0 <= i < len(selected)]
@@ -2502,6 +2503,7 @@ def edit_facts(details: dict, selected: list, library_ids=frozenset()) -> dict:
         # audit, 13 Dec: library clips IN the rendered edit (no longer the pre-edit selection)
         "library_clips": sum(1 for i in used if getattr(selected[i], "id", None) in library_ids),
         "library_clips_selected": len(library_ids),
+        "sync": validation.sync_facts(details),  # measured in this edit's finished MP4
     }
 
 

@@ -865,6 +865,32 @@
    "production": "manual_test",
    "track_id": "2437525047",
    "excerpt": "second"
+  },
+  {
+   "issue": 512,
+   "verdict": "rejected",
+   "at": "2026-12-23T18:08:39+00:00",
+   "reason": "footage_or_theme",
+   "reasons": [
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics"
+   ],
+   "theme": "running",
+   "director": "sport",
+   "director_version": "3.1.0",
+   "slot": "2026-12-23-4",
+   "production": "regular",
+   "track_id": "2437525056",
+   "excerpt": "start",
+   "scenes": [
+    10
+   ],
+   "scene_clips": [
+    "vX4nZgcRrJ"
+   ]
   }
  ],
  "trend_choices": [
