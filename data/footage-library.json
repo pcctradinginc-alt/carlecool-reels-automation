@@ -14119,6 +14119,25 @@
       "california_skate": true
      },
      "version": "3.1.0"
+    },
+    "dexter_navy": {
+     "at": "2026-12-23T22:30:33+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.573,
+      "composition": 0.727,
+      "emotion": 0.3,
+      "light_color": 0.022,
+      "motion": 0.483,
+      "narrative": 1.0,
+      "originality": 0.2,
+      "technical": 0.502
+     },
+     "score": 0.4277,
+     "themes": {
+      "skate_bmx": true
+     },
+     "version": "3.1.0"
     }
    }
   },
@@ -14419,6 +14438,25 @@
      "score": 0.7176,
      "themes": {
       "california_skate": true
+     },
+     "version": "3.1.0"
+    },
+    "dexter_navy": {
+     "at": "2026-12-23T22:30:33+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.843,
+      "composition": 0.349,
+      "emotion": 0.795,
+      "light_color": 0.129,
+      "motion": 0.546,
+      "narrative": 1.0,
+      "originality": 0.25,
+      "technical": 0.512
+     },
+     "score": 0.5245,
+     "themes": {
+      "skate_bmx": true
      },
      "version": "3.1.0"
     }
@@ -124235,6 +124273,224 @@
    "window": [
     0.0,
     6.0
+   ]
+  },
+  "geDDHDUlTL": {
+   "added": "2026-12-23T22:38:14+00:00",
+   "checked_at": "2026-12-23T22:38:14+00:00",
+   "director": "dexter_navy",
+   "dna": {
+    "blockiness": 1.101,
+    "camera_direction": -0.4,
+    "camera_motion": 1.288,
+    "contrast": 0.5571,
+    "edge_in": {
+     "embedding": "jat2IX8kDqQ3qNykYiKbJX+lDCi/qMugCSoqLHyjjSiyKOag4qXRp0Im6ilOrH2qh6QZoamsY6IQLN6oPKrWG7ednCIPpsAfLKhYrFGWMqqRm+WqSBT8HhIp4x9yJhcsaB2xJEcs4C/Opxgny6wepounc6ZsLPoo67Dtqu+Ncayuo9qfmyI7prucUaMSrTwmQg3nqaEi+CAMMJkgTqNppespdiizrIgsByb9nCigyySUnjCgriRQqbik7yAxKHqi1pw2KTGlHCRpKLwqQKL9oxCkzSNaIHSqB6gypmuspCQaHhgmLiYLqnsZCiZPn8qpi6U9pWGf4KAxpGMmFCqyKHAgZCztIyudBKSdJC0oei0iIl2s2CRLKdgJqSVtnjucUZL4JiiqsajLLdOeW6jEIeo0QqXeFzYkfaemkJAsK5xqIb8o7hwQLEQcUTHSK3slCqlXpv2mnZ6uJ8MgCCFRLIiqfqabq7UhKpv2oSijLygtHDMogySXJMYhNijdoG8Z5KwDp1wo7ytDopKsDSj3lDmr8ilcoqwkZpqVpF6fQyQ8KFOrPJ8nowElcyKjKbGleabQoWihOyaDJbSY2Z61q2shqqDvJPMoViGsn9oo2axrrvYho6TOJ4eoYB8fq2IahSmWsKUqbyarJA0l0xw1KUkhDqnJqrWtV54RrdESRSEMnO6cxq4kqIwdIaeSKjaoeaQkKxoqJZ4llkCjqqw4F/6K1iXvIUenVylKGm6naigBIAOhFyXkH76naaZ/GvQj86p3p1IoQR5nIsio7SM8JsisXqh/KdEhtavHqAGlK6QwqCAkAibttO8KFikNIHsqVafRJs0sKaPdoBim7qUBpVao36OuJdGqQC64quireSS/qPupkShBnKQh9ClkHPcfMZ0hoyMnkiSmGpyjT6ntKP6lhaKGID4iWTA8qSWOLR+drhGXG6xuJXCecJ3cpXcmGZnEJHeis6QFqfimbSUaqIet4C/NGfygKSQDJaakbikYITsma6lqplumeC01HZYiuqg0MAQp0R7JnweHYKE5qT0TOydEpAsk56nuIVAYryJGJ+KkXZntJbqe4iZkJa0bDqlQnNYkFCt7qLMqYx5dJfIh/yIkKN4IiCU7LNuodalIJ9ghDKTSrE2pQyQ3moMv+5uSow6niKpVKBakGyaupfmiBaViIF6qhqzvj32rHqLqKDepFilCnoOMuKfPKrKoxxonqHMlOyjqKfop56orKpMgvCCApIWp2aNeIVSp+K1MpymobarwrJggkKALKdGpIaVvpI2ayihjK1Gs+SQqpdmiDCRZMAqiuyk0JjAe6DBAoSIsF6Lmm30oD6eWGa+sShfxnO4gEicdJ26s16Qdqw==",
+     "lab": [
+      62.7,
+      2.53,
+      -2.34
+     ],
+     "luma": 0.60316401720047
+    },
+    "edge_out": {
+     "embedding": "56ZUrZ6kL6XcGzOvh6wdpaqYjShjqFahzqBvJGAi/Cv4q0GoaZRhnBasJCXrq04eeqiZqsmsZKpBG3ytDq02KQCfXSWUKKulUSVlKt6ofSTqqImslyqqJ4GotiSiqhcnsSdBke+bTy15piAp16/GLLgQ9qKwHpymJLGPqNUqZawfqEUqXqG5saQq/qhRrKco6yRmJc8lVqF/L0QtkZYjm7WkcBkXrOspAibdJRQdESnup5ilm6bcoBKtwCItLAghU6QTLNekcSCOLBOlmKEBIxmlLaHmLYmoqqX4qP+sSyjNn1moQyecJ0WqWSbWFserKaF+Dv4Y3CQ0o3Wa5yhCoZAnfijdpxGefKdpnUUeAifjnBcXbZ5qLCqmwqiAp6gmeia8Kauk1qkeIrInr63nHWgzQqJ3qlAnA5CuLHsoT6zmosYpnZ58lGgavytcLCuldyCsIEAi9pwaq+KhKqOqpwmki6XxKtIg7KoAoXuoOSg8HU+llCuoqOuc0CoIKAGjtKZsq3Mr4Sh+IIGplBEOq1YRYSloK0oo2yGmHd8pyauYqs6ocp9+rUYqOKdlLEGpAqXrIQ6rJqZaJ6OmMqH2oVmo4yXqKHUdKyRqp5EqnKxLJHcbbSfQoD2qqJw/IYaekSqvp1sq3JSAHa0mjqwuLJGpfy1xqD+jphxQrJ+kKCzoJNmhe6hZJ+6UhKZ9LnWnDClFJyIqvyVwK42qMq+RoTUoyCQ1IIKhi50RHoWldy07JPIjKqIeLT6hFKLhqE4qf6kLoHOiNaLpKHqq1qKBoj8n/qnNjmApKx/DqKsfnyqYpR6oUKpmsxircSIGqHUgtRHApDgrNa2CneedY6xFpWqoPafVpQixhDDZqN+kIaOzHduq9KDjIy6nTisaHAyp3SXeo6Wnlydim1qnYCkRoTKk6CYQJWMqfyyXoiaoGqfkqDmmXq7SKMighiirqbAmOKSSJv0mzh2WmGwbMadqnYKngSoOKcaleR0SKrwo2ioUpUQpiCU6qNkrbyUtpzmjuagdMUws8ihEqDeqkqVJrCgMLSytrEEpe6quFoopuyGMKdEhcyFfqZessiSZqUYnMSVDIrwp+CKqKXIp0iUJKUCjGqTWGoeY7yCXKVesXKtMJsgjuiZGr5aRuaWbqNopJxjAoKSolZT9IoMieCp+JuKm0YtaKu2pWadVJkscBZ5vJISmLC7pnp4pgRxKLeaqASjnHoUcCpo3IZcs6Shxn0anfBdkJBmmW6wbIzOo+CSSKHgiN6Xzqo4mAaghmfesrSYxqEakBKKaICQX66J1qd6pFaRDKrAg8SP+p16lrS6unU4jraiwnIIkY6mfKHSrxybyoJyiI6e2J8aqSySOqQ==",
+     "lab": [
+      61.11,
+      2.86,
+      -3.63
+     ],
+     "luma": 0.5933032035827637
+    },
+    "embedding": "NqhYq2kmXaRipN+oFyQ7IW+dgix6qH8hWidjKxmcniQGJOyfyaSKqRWRXCYBrH+oi6b9pCKoWaYGLGuknaqZIu8i9yLaI/AYyp8KEOueIKeFpNerIyZoIxmkmh+TpHgpLiBlIy4o2y0cp2Eol67mIiKpCZ5OH9ClG7EXq8Yll6wKpOUgexyirXApbKd+rS0Z7CRMle0kzyRwLx0rKaSPpzMmyyYVqMUkaCViJdKomiazHrqoxqWMqByrYKcEKMih6aUpLOupoqZPK8uUQSB3oS0jBCCBJaishap7pAiwXyQZoQ4YYidenKKl3yekIlqoJKlLpB8lbKDsonkg2irVKI8lyyhrpq0Zjqb1nTOXKCUCIQuoiiGUJ6mojJ2bozEh3iiVKTGoFaxnJlQfcqrCGME1gaSqp/kiWBWIHfwr56Dfok8s6xL8KHcbNzCXKRkgf6I5pDaoYh2aHqUU1qGSKFWptJ9HMLkj1xZtoHYeNyh1INUdXSxapNygEyuuHwwqGaqYqF0oAytxo7GpWiFDF8GgpCuXIwwoPCXRkJYjMKl7JcqpsqELrQMhPB4CLbylW6arI8Coh5j6JeOkKJ9Kq7EjPSFQHTEpqiCkqCUtS60cq7ck/CM5JCGjJ6M+o8+ghS2Yr/IsUqC6mVcQmKQ3KHejjygZqTypoyZ9raki+iY0Gi4ftq8foFOfh6pTKlim5aTWJ6YrHidhKValYq0/pG8kVCnuomyjOCKRIBGgYC30HTGjaCekKIqoWaebpDUp66gopvUjsiGUJE2odZSbJdmpGKmuJ5go1aBIqMuey6LgqT2eRiTDtSMcFCRIIQQozKSunBArtanvnZkQ1KdYqC+m/KBmJaGvri32px6rV6LWqLyoIiNvJnIkxSqVFIkGYqRfqKAlPiVMCFuiCp5sKHWcAiAwJYokkCtZqeIdb6QRrCEccqrMJOAf2idIqfMjCKCrFewcYaJIplumDSCmINCrHi4hI3Agox6tJ6WfRSgDoEMpTh0Mo9Yj/yuiCXmcaqeRMa8r0COyng2jPp6BqnUjdin3qUspg6pVJYQq5B+uKE2bLabHowSk1CYCJH8o+h1NnW0nSCkwKJIkMx1yJF6gJaQxKniVYSRtKS6nJaprKoElrZDurW2lSKQIJN8vcqNFqY+lq6gSKAwijCvvIFKl/abCJ2SpUaqiJDWntpdIKdOnpioGnEgg3hjQLIupuykrnpilkiZIKLknK6q5KDkk+KMSp+KagqhRJV+ksKcNoAYYPahwrJAplp4ZKGeszZ/2pPmlxyN6Ilio/KVnqHyhuBxUJ2CY9y0HokijGjD4l7Anphayo5onZqKtJNSu7yNNoEwk4h2iKJqrQ5x6pg==",
+    "hdr": false,
+    "height": 900,
+    "lab": [
+     64.31,
+     2.73,
+     -3.47
+    ],
+    "luma": 0.6224,
+    "moment": 0.046,
+    "motion": 39.0292,
+    "noise": 6.946,
+    "quality": 0.3514,
+    "ref_score": null,
+    "samples": 13,
+    "sharpness": 1128.5231,
+    "shot_size": "medium",
+    "subject_motion": 3.67,
+    "subject_x": 0.417,
+    "subject_y": 0.483,
+    "version": 2,
+    "warmth": -4.02,
+    "width": 1920
+   },
+   "height": 2160,
+   "id": "geDDHDUlTL",
+   "last_used": "2026-12-23T22:38:14+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/doing-a-double-twist-on-a-skateboard-geddhdultl",
+   "query": "skateboarding",
+   "runs": [
+    "51452483572"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-doing-a-double-twist-on-a-skateboard-1316/1080p.mp4?download=true",
+   "theme": "skate_bmx",
+   "title": "Doing a double twist on a skateboard",
+   "width": 4608,
+   "window": [
+    0.02,
+    8.0
+   ]
+  },
+  "pxb-261289": {
+   "added": "2026-12-23T22:37:54+00:00",
+   "checked_at": "2026-12-23T22:37:54+00:00",
+   "creator_name": "moto-augusto",
+   "creator_url": "https://pixabay.com/videos/id-261289/",
+   "director": "dexter_navy",
+   "dna": {
+    "blockiness": 1.046,
+    "camera_direction": -80.5,
+    "camera_motion": 0.393,
+    "contrast": 0.4311,
+    "edge_in": {
+     "embedding": "QKU1rbSnvySGqM2nSClkKOkiBi2AqZuVhSTJkGkk1iDbI/ci36FooyUifSPlqxUeqKuDK0apsZyQIMqlwK36JvWjAS2HKW+iQqn9qTQqQqjqIEipyqe4JF2glSY6KKokDyEDJBomsi0npv0rlioJJ5ComSKjppugCrRPoVgiNK2jpyQklKfEoXcopKxWrIohkyVOoO8mBypxLQoqfZ9NINKZfZ5Io1YhkaHXpZGpKaRtIdIoJaZ3qV2hTCHRKLokjZ6lJtGmwCawKlEiwyBGG8qmD6V6KMAgx6teKdGg3prwH2Wjyqlsr5GhzyGCoSgtiqh5nwocUaWEqvcn6iXGJ8uk1imzpasmrqAdKmapiiwQJOupPaE3JxkeCaVno+Ck0ym8nz8pmKgBK1GreafxqDI1MKVspOokMyBom0cqwaQSo7gTxCWZiRorZDCNHhIoIhxymQcpRykenxAfa6zfJuEcqRoXM4yhMClOJJgeJCh6qV2kGiH4qSOkTywspASYYqoNqTeiQiSTqWam1KhFJNqhFDCXqGQaFCptIXaiMJa1HS0jFKEurBoVcyQpKWANgybaohaoGKwpJR+eHKQ2rYIlNChRnj0l3aappTEp7KU+qaIY3aV8K/2mVSiIIdemKyw9rvwomqeJojEhbiSRLrUm0CTEIjSmdKBVrFKqtx3+FfCfMaWRKvckJKeEJsGmi6ffj2YgTaRsHz2nF6flp1EoBKT6KE2rOinVo92gsDBCKAMeLRvAKFKlbaB5IWwnKiS8lSWq7yOOnUIgeqFbJ4SfXScJJJIpCi1WqLWiMSXKrrCaPKo5tVol9SiOJ+AoHaAZm3wYeaVtpSKgmqsMpSQeepgvkByt3p6Uo5KiVyCiqHEpMyW6pJilNyD7iGYmk6lwpeymeie1mhMoY52hJ2GcX6uQKxKkp5tgpu6nAKUZrI2k6KWYKWifTZ9XomOjeRd6JfEcuBwOJZapWRxMnGisJynyJRkcfxWOI/gY7y+1qEcnQiLwpUALPCUHqDcft6l6MFOjhCQHJgkcs57Zp+SaaymbJZspc51Zpk+fWCL+KcYolhi8IWwiDqN4m4ihQqqVJbIjGZI8rCUpViXJpjam+iD4pBknfafKLcIp1qxZp0qk2yD5oqklZiaPKHyYFZYCp42m16mzIScrqCDyJA6fbCW3KLupv6eiqlio6qV6KOyo6C2XmmSizJ2BIcaskKIXlm8o3SRCFssoHZ04Knuezx+xonala5neoVyj6hwVqP6fnKW6qoYhFZ1NmiWio6xbqp2lpSxtLKOfgKqWqqWpFqkfL0eVyqTyl1olUDCoJQcjoywalu4kTyXUDQqo/yBRpWooB6nzJjOnjKcUpg==",
+     "lab": [
+      53.02,
+      -0.45,
+      -1.04
+     ],
+     "luma": 0.49938109517097473
+    },
+    "edge_out": {
+     "embedding": "tw3ZsE6oz6b6qXmoMZqGK+AdCCVMp3ieUySfJC4oDqNzKiEpjiP9H+4nDaQGrjwj56SnK3GhnKjeKV6kQK6TKNaprSuaJpmjBaDarKosLayimiKpKKt5JAaoASXUKBsftKCNKaYomS7dppwrjSXamvGnT5H5JfGow7IWGVmivqskmn6hCqXeJO8p7KybrFkkXCjJJ8oksSy7KRUhBhtSnSkkSB+qnSkXE6lPpjio34xIKscPUacqpf2nzCJHKR2WmKasKbyk/CL+K80pHCb6JGeiaqUspZ6XK6PXIqefAZdyJEokOKg7rIiTLCVFlUMtg6gynuKdiSMGqTki/iQeK+eoUSUmpTgonBqnKN+oyy3PI2gj16eIJSSg6KKZp98e/CN7jGonhKUqLJCnTpe7qYc1YaBxp7olqymFoBcr46DSJ94moSEWJw4mOi4FJlcl36EDIHYiRygrHkco1KhFoJ2kfBbJMG0m+SKGJTAk/iRkqjWnCKdeqFGfbCyspGCorKpwmdAkgiZjqlqjU6DlJEugZTB5msCh/imfomShzSX4owkg16FfqbGo3yjtHpEl6yEpp7Gqr6Spm6WpAR4xrbIcJKc1DhQkRaFMnPErvZsMqCEcHahAKsqkfCq8ITamLC23r6YpZqyjpEYfzhxrKhslKCohGROgJCWarIurniP9IHYhv6xTK0QlkaTlIg4fO6m6I+qVmKbxHRmiDpAAqCIqCaCdJ46qnicVqJalny6fKUEi2iUgnEWnLKQIJ7Am+CLhmDiqHpdGpiQckBwyJ5uqq6KIIQglAClGqxGg8yV9rtimQRiLtVwmIBwJoBwpIiUkn6qZXiqipuyeZ6jNnNspw6OeJvses6gcoWgdDahsJbQhMCIiHBUgjqP1mpAoBqpbp8ap3yUepLQhTyVxKEmi/6fcLTOmgatjqEwh7qIarGmjK6gUKASdsJuWIFYjICgqJWuRqh42JDCqtqIfI1eukyWpKF8lpiOulDkj2zDZHCAlhpqbHZSjKhhCJImWzKioLIek36fdI9Kfk56CnxuQvCpSJCcn4h44n4+Y5penK6odUiR8mg8fyKRUpt6lTKkoHZ4lPSmDosArESplqEyg5iQ5Ivugl6kNK1kuBq2dGBahCqaZqdyffhvMJIwfVxtiHICoRKW4JIsoVyccpeIoBRseol2lkaaUqCqs/KipKPyibyhIpoWnM6BpqnadWSb8n8YSPCtNLBUphZAlIz4gRh7OHjgfwaBlFj6lo6hHqFYbIqkQrxAguh6qI6Aiu6l6HQaSXy6/LL6q2agTq9Oh96KKMWuf86h4Jr0lwDC4JyQlZCikpR0hVCirmJSmQKDBpsMheqh0IFShiKcNKA==",
+     "lab": [
+      49.49,
+      -0.36,
+      -0.3
+     ],
+     "luma": 0.4650200605392456
+    },
+    "embedding": "jKF/JMSeTZsoqGKngp9MKrkkPCmpqdkiXyKkJKYkqJQnKLoa652ToRclGKIwrREYRaQrKxqpgqAfIXeayK1MJrepFioPKkClzqnRqXIq4Kwfn8Cq2aiSIi+oiSUZKfgl9pc9JzQnrS2XpfAphiZWFtWofqJtDpCmA7Q/pA4Wiazyk7ScAaQMIhEoN6xUrD8q/CT2msElHitZLSko5iSMpGshNhf/p1QUkKGYozeoyqATKNykeaYUpYyn7iCWJmeoj6clKYKdIxzCKfkmvCSomFahS6VfoHSTy6SzIkqeFB1tIj8lTqmIqz6VPiTtGbcrjaT8prcX3BlBrByXgCbNKnylRCoEoP8lc6DLKSmqYiwUJI8jO56JJuudmaV6oOmk6CYUHkYlRaqAKnalWRL1pFE2/Z0XqDgm6iXsGEssCqLlJt0nFSXSJKMpvSyDKU4kZKdroYkiWygaJV4k3KofmLSgaqDZLyEeviIWKK4mTykQqBilTSFhoUanYixYpWwTMKtBpn0hWCgYqBCjS6aiIjkZAjAGnQ4cECnuo6SipiCXH8Kia6IpqlClCCioJi8k+yTAp6aqZqM7Ht2ocyN/reGgfJkLo+Eh0p3ln3csKaQoqiMSLqh8K6KkoyXMHIOheSrLrtInXKrMo8qVpRxCJ4sk4ylnH8ah6CBTrLuqXyHwmvKfVq8rLeMf6R2oJ+Sa8ah4HPYTxabMHr6os6oXoQQsAp4UKkeqLinKpqWlNTBgK3YWwCdsIJalOaj2JHElTRvQlWipLSABnmAWJJruKPurVZ2TJFckpCq4q/8f+Cd4sLSmj6pWtoohLieCm30k1hzQJPqiLCRpp6SeGKp+qO8oHo/MKIidp5zbo+Soq6KoogAiXiJCGkWg8qHSFWcqNqxAoqSdSyVTnTEjICafKCiiGaXJLRGnpqpWpuWeaqZPrF2fzabdKIchD6SboucjbiCqIVYVYh85I6+qXpzxHGmsWyqYJiQnIxKsIVKity/SnQsiCSBephobmyUPoDIhmqnsLQSkKpxcJF4hAR3OpOSibSi5pYcjRKVmpTidxSVSKnUi0iIJJ4ohL6BXHQelRqcLJv0oDSgtrM4p+yTuqIqiuiWnoq8eAqbfLDkrNa1wnA2ek6b2qXEcZqDBIL6m+B79owKkpqTcl7MmqCeyoJoZ8KA1KPyoxqZXpiSkJ6Z0IG+lMyrgpveZA6W2pDOkGyhQoioazChOJU8mc6SqKuudFh3NpX8geqJ0nNWOUaRfqBwXvqb1q3IoLSQqpjMgPqqOonSdlS29LHyswKqWq62i3KEtMMmh3aYSKDcmazD+J1sjVihQpEAjDSO8lReqYiUapxEqpKU0JGioEqdNJA==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     51.34,
+     -0.36,
+     -0.81
+    ],
+    "luma": 0.4833,
+    "moment": 0.0369,
+    "motion": 22.6412,
+    "noise": 6.638,
+    "quality": 0.4359,
+    "ref_score": null,
+    "samples": 24,
+    "sharpness": 971.4307,
+    "shot_size": "medium",
+    "subject_motion": 4.535,
+    "subject_x": 0.513,
+    "subject_y": 0.454,
+    "version": 2,
+    "warmth": -0.88,
+    "width": 1920
+   },
+   "height": 1080,
+   "id": "pxb-261289",
+   "last_used": "2026-12-23T22:37:54+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-261289/",
+   "query": "skatepark",
+   "runs": [
+    "51452483572"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2025/02/27/261289_medium.mp4",
+   "theme": "skate_bmx",
+   "title": "skatepark, scooter, scooter riding, drone, aerial view, overhead, concrete, skate ramp, grind rail, skate bowl, urban park, recreation, action sport, rider, outdoor activity, shadow, sunlight, motion,",
+   "width": 1920,
+   "window": [
+    2.45,
+    8.0
+   ]
+  },
+  "ySyjwCumny": {
+   "added": "2026-12-23T22:38:22+00:00",
+   "checked_at": "2026-12-23T22:38:22+00:00",
+   "director": "dexter_navy",
+   "dna": {
+    "blockiness": 1.102,
+    "camera_direction": 101.2,
+    "camera_motion": 1.258,
+    "contrast": 0.3828,
+    "edge_in": {
+     "embedding": "jia9riooSaleoxeoZxXcLPQPjByVJmwko6A/JxCk6Z+UqNOk3SIun0cr9CgfoHkiGyDiHr+lrCGTpOsmRqXDJcmnSSIFJtMh1acUpwOgISZmH5utcyGZogAk2ppDnOUl9Sd3ovMp8ywJqF8h9qy0KCijCSQfJpwVQbRBrEUgBKuQqLKh06PuqamivqmSqlwo5CjcqY+kvCc9LNQgniHRqUAlqSa5pUgoWihfIxusAh5tK16sVq0qpqGtfaArKbgpXqjVlK+lTahFJWQlwKVvpIAUCSAlnWGoRadjnb2guSR5ppQcP491oZCg1KJAo9Csr6MdqfQliyfMrT0hnCXBnRGljBgWJSOaNKXmKYulmif/Jt6t1iiJJkmjmaoqIxIozSkmJqWlnKMsKIikh6HVqmE1FxYtosUq3SfRJrwqeSnWKZYsqiXKmmgcICewLZ6qBaMKo2wnZwzLFKMknB9RrCkoXJvTL4MmWyrKqGcoTKYOJtcpkCroqMSjIKWAGGOseaEyo4go8yezo4ARzKplJr2oATDXJ92l4Z6kqmUfexmoHhCmiqVPpnintymMKEmaY6XQpuSqZ5gsKOGiQKMroS4p0iLiICcmBaEqpJMw/qcprPEarBjnKPCouR9pGDyi1yRMpz4tJKuInJKkEyVwJ4qeISq8reslRh2Rqkys5Kexn68kIKyhnI8hYp9LK7uizammI5ykEKM2K42n+qzKEiQi4iS1qn4lzCE3nZynAyy4IguhA6ETIfypRKULJdskLZxfoGco+6JnKuufliKYJ/qoTqTvJI2YPayCpL0kJiTQHX6ovqtetQGkXCYbp7srtxx4pCsdVaYloRWkmqRAJdkUEKCwLAQwrSqJJlusKSRvHTanuhx5pvohkCprJTKV7qAopA8oSytHIv8k9Sg8K7ktmqcdJPEnLSUvpoyqyaKxpscck64tolijiKaFKMAfUijbpKYlviU7qFuo/iQuKSqn3CoqKTIonaMQH52oOylgJnIcvCBSoJ0ngiwkoT2oYZIbLV0m2SeYn7ydNRm3qcOqFyXgrKIn0KnUIUojjSZXotgolpYfpmUJGScnErYrLqnBkOAk8yeZKlglTyXkqJ6kAhwcKC6rOaqxoFmnTKRRoBokLKgsqjAZ7SPwG4QvmBfem0soj6J3JFsh2yTtG/KfYyFSLYaofSKQpVmdAKdpqY+hQCyjHVqo76CTIoGiEyjSo26ffiiCIbOihx2OKYYffqaBqP+UihLVIaKkIyWLpiKkHiBlsa0nDxxuLIElJqdDIT0oFSkFK+ubB6glqNupNqfWsfSnjippIUwnhy4SH8wlU6SaJLgm/iZCKLur2yJvFPIgupt7JcmmkKlyEw==",
+     "lab": [
+      35.64,
+      0.43,
+      0.39
+     ],
+     "luma": 0.3348902463912964
+    },
+    "edge_out": {
+     "embedding": "2yYln4YpgKfCpfehfCplJoGOr6SupFQiPSOBKF6jBZ++pjim6p2urIwkfSjkp76lQRzIKWyn7ajQKnki5qbDKBqQvyWpJGYlu6SeoOckixjso8Wq8aoBJIwen51BqCspE5QJpq4r2SiwqNYi66xKLPGqaCB7pyki4LEnqiqUr6owJFkUgx8sp+Ikj6V2qY6oSypfoeOcpin5mKEnBymjoAEiVpPWqyeQDin2KYmoG5iGK0up1KyepXynO6DkK1mhRqslnTOpbKORJ+0ckSRMp/COPBmBKDObYKxjKfyuXSSdKt8guCYgHpgjMSsLmV0ogqkVqWEqTJuZrMUk1CviJEklvyevpSeoFKgfKCOoDi33my2pNB+xJLOr2B58IZ6Q0Ck5KUemP6p5KigkEKO4qKo1sKi5o5QqPqpgo3gqJKJbptgpyKAWqtGZ1STYK/8lcKdPqrUnNB4WIs0gjBRxLiem8hxaM+SjsKCEqu4hAi3RJzsbzCypqbKkQSdOqv6ogKnKpC4qrieTp5qqB6QrncenQCivqM0YkCJcENGjRyEKIl6s2KeTqiOpTiZcKncWvqQWI8SMGiYSI8qPVaiVqz8rlClql9koNCUenbItu6egqEmkL6GbHAChBKcypPqnYy35pkMt/qpmpEwn5JziIoYoNSr9rBem0qB2qaEi/6fvIasm66tzpMAoBp+po9yaJ6f1KeOYB56OKMek461EJ9UmHCpGoUAnVSoOnhIaaitVKM+q5ir3ocepA6TMpBsoYaL7DmmfRpVOnPGlLZm4opSHTo82JXAZpi/7orgfDBX8rVap9amrtTQlU6BamUmkvCg6GvQkAihKH+sgW6YOqAqo6KGwJIqUrzB2J1mnUJW2rCOr+BtYp22ZbCS2IPaoFJU7qEIV3imKKKUoDShkK4AqBxovKcAk4J2VJ4Gk56gYqEakuKURHMUjOiXXmbYcZB3gHIikuxqko3CcXKOmKXgmfSnEJ3QiASIlIiiipCu6JhssIpEtKhmqYi4HmoAYKinmMA2clJydJH0peiQCIsukMyqeqTYoBahwpLEnfSJvKXkq6BtdLSWimhgpJMQpAaU0ooygdB8dnCiPTCX9pv2lvSMTKValSSHPLG6rJafMK+4kU6qepOoboig3II0sWp13oP0eHx6gKGEqWSW6Jq6lcqJ9LUKm4CkhotOcYh9sqaamBi1uFwimDqhLKzQnHCNkpR2paiCzI76iDKj5KCIY66SUpvSqNJyqp16dOSkaqOApG6Wgq98muKb6KCylfaWPqWqsPydFIsGrqqzlqxuleSUHqlomIiybJo4mGyrAqDUlj5QXpt4htyREJB+qDCqbKDspWyoPKI2pxqK0GQ==",
+     "lab": [
+      37.4,
+      -1.44,
+      -0.04
+     ],
+     "luma": 0.34727370738983154
+    },
+    "embedding": "rx8Xqe0ssKmYpqWkGioqKpwc2KHbn/ckWSA5KJuksySLJdsZIZzPqNgjVCKoqLam2aigK4ipMSFDJVInx6iGKvOm6igcKF8hcqZJpcki5I7clmqsp6gLJF4mo4lUGfYknyMdolAqAi5ppz8ePan2K86pmSaWJFOgJ7Nuqj4cqqhlpRYhJB34ISok76ncrLUflSuhpNkbaywPKZsmChYposcn5pEhpY8njSiNI1qlXKFFKlqpwKnIqWKmGiTGKAQjU6fqJRWqGKfwKNwnA6jsodmhUp/7KBWm6KpSJTCpRyI8pHeeIiSsobccmyUNoy8mL6iEqK8oGygjrekbVyaBJRujBSgVAoSjE6d2JJehVS1yJqyqhySIJXOkIp9aHZ4nbymuI5WrxaTyI54bT6WSoiI3xqYwpAYp4yQzkKQrVyU7nEQndSEqoA8l9SgIKqmo8adzpawnGyImJ0AnFaKQKdecVyQZLb0Z8ij6pPGhhyWHJV4kwi4ypxGgMiVNpiKqoaYtoUQp5yVBqk+pP6jQIMGjBC5LpFgjAySppB0dVKTIJcelzaRHq1Gp0yQhKy6hKiN1nVymFylDJm6jEqKvqXAlCCY5GfQmWaSplpctDasHrXsgJiP0JrWdSaXunHSnby9Erksn3aj4DH0iySSXKmQhOyk/rrKmjaHbrCWo0KY/IZOmeK0uoZAllZ6iKI6pHqRcKSYcPKCwKUmps63Kj/Qd+CmGnZEbKibRnSAMmSsvJUmiQSLgpEekXaXEnIolECPxoWYkux1uJXClFCJIJQmn+6JeJ5UofqtHocsYgZaXqyqiwqgkt/Af1iR+pjot6R0Ep+AlHialnTgdI6YGHzuk5RyjGF0nqCmYm9qonJaWqc+qIiMPqBclbCnzJfghN6AQpVeiQSpRFQAmdR7fJxkrK6dPJponZCZfJWqqDKUMp1iaN6y5G4ugPh2IpCgq4CG+I9qXiqF1okufuCVEKUWmSizKKjESPaSeHFilASk4JLsm2p+uJQYYZi4qpEmgwCNGMc8YR5OmpAcGwib9pXuo3SuhpD4lEKkOGlgiOCTZIYAmOyD3JW+b5JX7JggoGqiNmoaaUih5JXEk8pxDok+YrZgvKZWkGp36K/ClHqd1JsIQtadQqu8VhCBMFhUuZSFLnckgf6aeJdgiZyiyILqjahzIKACqhaO0oTSn5Rqqptqmoy0OpRGmL6R0J5Sh/6MNpqghmiSKKFYoA6LQKesknKIbqEiksKEmJjGoM6EPp3KkzKXfqlojIyB7HPikIpUkpuGjlifWKnmp3qZ9pzKo+xyNqJAdySU8JDEdCi8zmV8k6R+XIEEkOyJxKQOsz6J+JD4elCDRJ0OeZqVGpA==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     35.35,
+     -0.13,
+     1.03
+    ],
+    "luma": 0.3298,
+    "moment": 0.066,
+    "motion": 26.8877,
+    "noise": 5.336,
+    "quality": 0.4849,
+    "ref_score": null,
+    "samples": 24,
+    "sharpness": 572.4492,
+    "shot_size": "medium",
+    "subject_motion": 3.412,
+    "subject_x": 0.506,
+    "subject_y": 0.396,
+    "version": 2,
+    "warmth": 1.0,
+    "width": 1920
+   },
+   "height": 2160,
+   "id": "ySyjwCumny",
+   "last_used": "2026-12-23T22:38:22+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/man-practicing-skateboarding-ysyjwcumny",
+   "query": "skateboarding",
+   "runs": [
+    "51452483572"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-man-practicing-skateboarding-2190/1080p.mp4?download=true",
+   "theme": "skate_bmx",
+   "title": "Man practicing skateboarding",
+   "width": 3840,
+   "window": [
+    17.61,
+    8.0
    ]
   }
  }
