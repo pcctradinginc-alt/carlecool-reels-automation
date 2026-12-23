@@ -2,8 +2,8 @@
  "since": null,
  "directors": {
   "anthony_mandler": {
-   "deliveries": 9,
-   "regular": 6,
+   "deliveries": 10,
+   "regular": 7,
    "manual_tests": 3,
    "revisions": 4,
    "one_off_tests": 0,
@@ -12,15 +12,15 @@
    "published_by_class": {
     "unknown": 5
    },
-   "discarded": 3,
-   "rejected": 3,
-   "approval_rate": 0.625,
+   "discarded": 5,
+   "rejected": 5,
+   "approval_rate": 0.5,
    "rejection_reasons": {
-    "picture_and_sound": 3,
-    "opening": 3,
-    "emotion": 3,
-    "coherence": 2,
-    "footage_or_theme": 1
+    "opening": 5,
+    "emotion": 5,
+    "picture_and_sound": 4,
+    "coherence": 3,
+    "footage_or_theme": 2
    },
    "themes": {
     "surf_culture": 1,
@@ -31,12 +31,13 @@
     "ballet_dance": 1,
     "classic_hollywood": 1,
     "family_archives": 1,
-    "kindness": 1
+    "kindness": 1,
+    "basketball_history": 1
    },
-   "songs_used": 7,
+   "songs_used": 8,
    "versions": {
     "2.0.0": 8,
-    "3.1.0": 1
+    "3.1.0": 2
    },
    "platforms": {
     "tiktok": {
@@ -117,24 +118,36 @@
    }
   },
   "diamond_visuals": {
-   "deliveries": 1,
+   "deliveries": 2,
    "regular": 0,
-   "manual_tests": 1,
+   "manual_tests": 2,
    "revisions": 0,
    "one_off_tests": 0,
    "unclassified": 0,
-   "published": 0,
-   "published_by_class": {},
-   "discarded": 0,
-   "rejected": 0,
-   "approval_rate": null,
-   "rejection_reasons": {},
-   "themes": {
-    "grace_grit": 1
+   "published": 1,
+   "published_by_class": {
+    "unknown": 1
    },
-   "songs_used": 1,
+   "discarded": 1,
+   "rejected": 1,
+   "approval_rate": 0.5,
+   "rejection_reasons": {
+    "picture_and_sound": 1,
+    "coherence": 1,
+    "opening": 1,
+    "emotion": 1,
+    "too_little_emotion": 1,
+    "too_little_dynamics": 1,
+    "weak_ending": 1,
+    "missing_climax": 1
+   },
+   "themes": {
+    "grace_grit": 2
+   },
+   "songs_used": 2,
    "versions": {
-    "3.2.0": 1
+    "3.2.0": 1,
+    "3.3.0": 1
    },
    "platforms": {
     "tiktok": {
@@ -475,22 +488,22 @@
    "deliveries": 17,
    "regular": 7,
    "manual_tests": 9,
-   "revisions": 2,
+   "revisions": 3,
    "one_off_tests": 1,
    "unclassified": 0,
    "published": 9,
    "published_by_class": {
     "unknown": 9
    },
-   "discarded": 3,
-   "rejected": 3,
-   "approval_rate": 0.75,
+   "discarded": 4,
+   "rejected": 4,
+   "approval_rate": 0.692,
    "rejection_reasons": {
     "opening": 3,
     "emotion": 3,
     "picture_and_sound": 2,
+    "off_theme": 2,
     "coherence": 1,
-    "off_theme": 1,
     "footage_or_theme": 1,
     "too_little_emotion": 1,
     "too_little_dynamics": 1
@@ -530,9 +543,9 @@
   }
  },
  "production_success": {
-  "slots": 98,
-  "delivered": 95,
-  "success_rate": 0.969,
+  "slots": 99,
+  "delivered": 96,
+  "success_rate": 0.97,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -553,8 +566,8 @@
     "success_rate": 0.875
    },
    "anthony_mandler": {
-    "slots": 6,
-    "delivered": 6,
+    "slots": 7,
+    "delivered": 7,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
@@ -579,6 +592,11 @@
   },
   "themes": {
    "anthony_mandler/baseball": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "anthony_mandler/basketball_history": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
