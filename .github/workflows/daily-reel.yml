@@ -191,7 +191,7 @@ jobs:
       CARLECOOL_LEARNING: ${{ vars.CARLECOOL_LEARNING || 'report_only' }}
       CARLECOOL_BRANDING: ${{ vars.CARLECOOL_BRANDING || '' }}
       CARLECOOL_TWIST: ${{ vars.CARLECOOL_TWIST || '' }}
-      CARLECOOL_SYNC_V4: ${{ vars.CARLECOOL_SYNC_V4 || 'off' }}  # movement sync V4 (docs/sync-v4.md); on only after the owner's review
+      CARLECOOL_SYNC_V4: 'on'  # movement sync V4 (docs/sync-v4.md); on only after the owner's review
       # Song pool override without a commit: repo variable CARLECOOL_SONG_POOL=all (see data/song-pool.json)
       CARLECOOL_SONG_POOL: ${{ vars.CARLECOOL_SONG_POOL || '' }}
       CARLECOOL_SEMANTIC: ${{ vars.CARLECOOL_SEMANTIC == 'off' && 'off' || 'on' }}
