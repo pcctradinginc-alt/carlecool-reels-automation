@@ -600,6 +600,13 @@ def test_every_rotating_theme_can_take_an_owner_delivery():
                        ("dexter_navy", "streetball"), ("visual_sampling", "grace_grit")}
 
 
+def test_a_party_without_a_dj_is_no_music_machine():
+    from carlecool.camera_batch import archive_routes
+    assert archive_routes("nightlife_dj") == [("dexter_navy", "nightlife_dj")]
+    assert archive_routes("music_machines") == [("dexter_navy", "nightlife_dj"),
+                                                ("visual_sampling", "music_machines")]
+
+
 def test_an_app_button_is_left_out_by_zooming(tmp_path):
     from carlecool import camera_batch as batch, scene_vision
     src, out = tmp_path / "s.mp4", tmp_path / "o.mp4"

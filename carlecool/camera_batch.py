@@ -193,7 +193,10 @@ THEME_ROUTES = {
     "road_trip": (("anthony_mandler", "road_trip"),),
     "cosmic_lab": (("visual_sampling", "cosmic_lab"),),
     # every other rotating theme, so that a later delivery needs no code change
-    "nightlife_dj": (("dexter_navy", "nightlife_dj"), ("visual_sampling", "music_machines")),
+    # parties and crowds without a visible DJ are no music machines; clips of a DJ at the decks
+    # are delivered as music_machines and reach both directors
+    "nightlife_dj": (("dexter_navy", "nightlife_dj"),),
+    "music_machines": (("visual_sampling", "music_machines"), ("dexter_navy", "nightlife_dj")),
     "studio": (("dexter_navy", "studio"),),
     "tokyo": (("dexter_navy", "tokyo"),),
     "rooftop_friends": (("dexter_navy", "rooftop_friends"),),
