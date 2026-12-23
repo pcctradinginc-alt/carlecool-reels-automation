@@ -848,6 +848,23 @@
    "production": "regular",
    "track_id": "2437525053",
    "excerpt": "hook"
+  },
+  {
+   "issue": 510,
+   "verdict": "rejected",
+   "at": "2026-12-23T16:45:51+00:00",
+   "reason": "opening",
+   "reasons": [
+    "opening",
+    "emotion"
+   ],
+   "theme": "california_skate",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525047",
+   "excerpt": "second"
   }
  ],
  "trend_choices": [
