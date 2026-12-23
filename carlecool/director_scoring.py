@@ -237,6 +237,8 @@ REFERENCE_PROMPTS = {  # visual descriptions of the reference films (no artist n
                             "an old school hip hop performer gesturing rhythmically", "a close-up of moving feet"),
                         "night_haze": ("a half-lit face at night in blue and orange light",
                             "a silhouette in backlit haze", "motion-blurred lights behind a sharp person"),
+                        "club_red": ("a blurred dancing crowd in red club light",
+                            "a dj at the decks in a dark club", "a dancer's silhouette in red backlight"),
                         "mono_graphic": ("a black and white silhouette against a bright background",
                             "a black and white close-up of a face in hard side light",
                             "a lone figure in a dark industrial hall")},

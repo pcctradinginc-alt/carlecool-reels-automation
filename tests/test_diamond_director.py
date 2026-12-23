@@ -25,7 +25,9 @@ def test_only_two_themes_and_weighted_rotation():
     from collections import Counter
     from carlecool import programme, theme_gate
     d = "diamond_visuals"
-    assert set(directors.get(d)["themes"]) == {"grace_grit", "street_sports"}
+    assert set(programme.theme_candidates(d)) == {"grace_grit", "street_sports"}
+    # BLUR CLUB (owner, 23 Dec) is on demand only: the 60/40 rotation stays as it is
+    assert set(directors.get(d)["themes"]) == {"grace_grit", "street_sports", "blur_club"}
     assert directors.get("visual_sampling")["themes"]["grace_grit"]["rotation"] == "on"
     history = []
     with patch.object(programme, "_regular", side_effect=lambda rows: rows), patch("carlecool.verdicts.avoided_for", return_value=set()):
@@ -67,7 +69,7 @@ def test_combined_grammar_330():
     doc = directors.get(d)
     assert doc["version"] == doc["v3"]["version"] == direction.version(d) == "3.3.0"
     worlds = doc["v2"]["bildwelten"]
-    assert set(worlds) == {"street_editorial", "night_haze", "mono_graphic", "contrast"}
+    assert set(worlds) == {"street_editorial", "night_haze", "mono_graphic", "contrast", "club_red"}
     allowed = {"street_sports": {"street_editorial", "night_haze", "mono_graphic"},
                "grace_grit": {"contrast", "mono_graphic"}}
     for theme, expected in allowed.items():

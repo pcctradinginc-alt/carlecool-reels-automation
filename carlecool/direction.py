@@ -215,12 +215,14 @@ def reel_plan(director: str, theme: str | None, previews: list[dict], run_key: s
     colour = choose_colour(director, bildwelt, previews, run_key)
     cut = dict(v2.get("cut") or {})
     bw = world.get("bw", cut.get("bw"))
-    strength = (0.07 if v2.get("palette_policy") == "dominant_per_reel" else 0.04) * float(feedback.get("tint_factor") or 1.0)
+    theme_cfg = (directors.get(director) or {}).get("themes", {}).get(theme or "", {})
+    # a theme may ask for one stronger colour (blur_club joins club, ballet and street takes)
+    strength = float(theme_cfg.get("tint") or 0) or (0.07 if v2.get("palette_policy") == "dominant_per_reel" else 0.04)
+    strength *= float(feedback.get("tint_factor") or 1.0)
     grade = list(world.get("grade") or [])
     if colour and not (bw and bw[0] >= 1.0):
         grade.append(tint_filter(colour[1], strength))
     look = dict(world.get("look") or {})
-    theme_cfg = (directors.get(director) or {}).get("themes", {}).get(theme or "", {})
     if theme_cfg.get("group_interlude"):
         look["group_interlude"] = True
     trans = dict(v2.get("transitions") or {})
@@ -237,6 +239,8 @@ def reel_plan(director: str, theme: str | None, previews: list[dict], run_key: s
             look.update(bw_share=1.0, bw_share_range=None)
         else:
             look.update(bw_share=0.0, bw_share_range=list(bw))
+            if theme_cfg.get("tint"):  # one colour for every shot: no single grey one in between
+                look.update(bw_share_range=None)
     cap = list(trans.get("special_per_20s") or [0, 99])
     if feedback.get("effects_cut") and cap[1] < 99:
         # audit 13 Dec (F11): the owner's "fewer effects" lowers the cap, never below the profile minimum

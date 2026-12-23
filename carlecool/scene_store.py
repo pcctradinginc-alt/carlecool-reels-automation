@@ -228,7 +228,8 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None,
     if not limit or not director or not theme:
         return
     from .camera_batch import ROUTES, archive_routes, ARCHIVE_THEMES
-    from . import grace_grit
+    from . import mixes
+    mix = mixes.of(theme)
     client, bucket, clips = runtime()
     matches = [
         (cid, e)
@@ -242,7 +243,7 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None,
              or (e.get("shared_ballet") is True and e["theme"] == "ballet_dance"
                  and (director, theme) in ROUTES)
              or [director, theme] in e.get("shared_archive_routes", ())
-             or (director in grace_grit.DIRECTORS and theme == grace_grit.THEME and grace_grit.group(e))
+             or (mix is not None and director in mix.DIRECTORS and mix.group(e))
              # Existing owner-approved archives predate the new director; use only the
              # explicitly shared, consented archive groups, not arbitrary upload entries.
              or (director == "diamond_visuals" and e.get("theme") in ARCHIVE_THEMES
