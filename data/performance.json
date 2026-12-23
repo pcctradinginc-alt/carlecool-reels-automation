@@ -1110,6 +1110,29 @@
       }
      },
      "valid": false
+    },
+    "d28": {
+     "fetched": "2026-12-23T00:27:50+00:00",
+     "age_hours": 677.1,
+     "platforms": {
+      "tiktok": {
+       "views": 124.0,
+       "impressions": 0.0,
+       "reach": 124.0,
+       "likes": 4.0,
+       "comments": 0.0,
+       "shares": 0.0,
+       "saves": 1.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 1220.0,
+       "completionRate": 0.0069,
+       "replays": 0.0,
+       "videoDurationSeconds": 28.267,
+       "engagementRate": 4.03,
+       "url": "https://www.tiktok.com/@carl_e_cool/video/7711820595234606369?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+      }
+     },
+     "valid": true
     }
    }
   },
@@ -15864,6 +15887,29 @@
       }
      },
      "valid": true
+    },
+    "d7": {
+     "fetched": "2026-12-23T00:27:51+00:00",
+     "age_hours": 172.7,
+     "platforms": {
+      "tiktok": {
+       "views": 232.0,
+       "impressions": 0.0,
+       "reach": 232.0,
+       "likes": 1.0,
+       "comments": 0.0,
+       "shares": 0.0,
+       "saves": 1.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 1760.0,
+       "completionRate": 0.0079,
+       "replays": 0.0,
+       "videoDurationSeconds": 26.753,
+       "engagementRate": 0.86,
+       "url": "https://www.tiktok.com/@carl_e_cool/video/7719618713330175265?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+      }
+     },
+     "valid": true
     }
    }
   },
@@ -24429,9 +24475,266 @@
     "variant": null
    },
    "checkpoints": {}
+  },
+  "6b2aeca23c7a0020a7dd61be": {
+   "track_id": "2437525038",
+   "at": "2026-12-22T21:33:19.180372+00:00",
+   "target": "both",
+   "facts": {
+    "archival": 0,
+    "bpm": 152.0,
+    "branding": {
+     "reason": "owner decision 16 Dec (test off)",
+     "signature": true,
+     "variant": "early_signature"
+    },
+    "coherence": 0.3771,
+    "critic": {
+     "aesthetic": [
+      "incoherent: scenes do not belong together"
+     ],
+     "re_edited": 0,
+     "score": 0.725,
+     "technical": []
+    },
+    "direction": {
+     "bildwelt": "mono_graphic",
+     "clip_score_mean": 0.7222,
+     "clip_scores_measured": 5,
+     "colour_hex": "#F2F2F0",
+     "compliance": {
+      "archive_ok": true,
+      "archive_share": 0.0,
+      "avg_ok": true,
+      "avg_shot_s": 1.5,
+      "bw_ok": true,
+      "bw_share": 1.0,
+      "bw_target": [
+       1.0,
+       1.0
+      ],
+      "emotion_coverage": 1.0,
+      "emotion_ok": null,
+      "emotion_share": 1.0,
+      "emotion_share_bounds": [
+       1.0,
+       1.0
+      ],
+      "identity_failed": [],
+      "identity_unverified": [],
+      "max_ok": true,
+      "max_shot_s": 2.375,
+      "min_ok": true,
+      "min_shot_s": 0.833,
+      "motion_matches": 2,
+      "people_coverage": 1.0,
+      "people_ok": true,
+      "people_share": 1.0,
+      "people_share_bounds": [
+       1.0,
+       1.0
+      ],
+      "quota_deviations": [],
+      "rule_deviations": [],
+      "shots": 6,
+      "slowmo_ok": true,
+      "slowmo_share": 0.176,
+      "special_count": 1,
+      "special_min_ok": true,
+      "special_ok": true,
+      "special_transitions": {
+       "flash": 1
+      }
+     },
+     "cut_rules": {
+      "archive": [
+       0,
+       0.3
+      ],
+      "avg": [
+       0.8,
+       1.5
+      ],
+      "bw": [
+       0,
+       0.2
+      ],
+      "emotion_min": null,
+      "max": 3.5,
+      "min": 0.35,
+      "people_min": 0.8,
+      "slowmo": [
+       0.1,
+       0.2
+      ],
+      "snap_s": 0.09,
+      "sync": "kick"
+     },
+     "director": "diamond_visuals",
+     "dominant_colour": "White",
+     "dramaturgy": {
+      "ending": "loop_motion",
+      "opening": "motion",
+      "payoff": "energy"
+     },
+     "hashtags_removed": [],
+     "identity": "Iconic Image × Collage Cut × Feverish Light",
+     "theme_rule": {
+      "exclusive": [
+       "sport",
+       "animal"
+      ],
+      "require": "title",
+      "topics": [
+       "ballet",
+       "dance",
+       "hiphop"
+      ]
+     },
+     "version": "3.3.0"
+    },
+    "director": "diamond_visuals",
+    "director_version": "3.3.0",
+    "excerpt": "second",
+    "excerpt_start": 96.78,
+    "experiment": "hook_strategy",
+    "experiment_overrides": [],
+    "first_shot_s": 1.58,
+    "format": "perfect_sync",
+    "format_applied": true,
+    "goodvibes_turn": false,
+    "hashtag_arm": "content",
+    "hashtag_content": [
+     "#dance",
+     "#ballet",
+     "#vintagefilm"
+    ],
+    "hashtags": [
+     "#carlecool",
+     "#dance",
+     "#ballet",
+     "#vintagefilm",
+     "#beatmaker"
+    ],
+    "hook_at": 0.0,
+    "hook_line": "",
+    "hook_strategy": "emotion",
+    "learning": {
+     "applied": [],
+     "mode": "report_only"
+    },
+    "length_achieved": "very_short",
+    "length_bucket": "very_short",
+    "length_requested": "very_short",
+    "length_s": 9.0,
+    "length_window": [
+     8.0,
+     9.0
+    ],
+    "library_clips": 5,
+    "library_clips_selected": 14,
+    "loop_sealed": true,
+    "music": {
+     "bpm": 152.0,
+     "drive": "sparse",
+     "excerpt": "second",
+     "sound": "warm",
+     "space": "tight",
+     "tempo": "fast"
+    },
+    "opening_clip": "scene-2c334c5fd813b444430e2211d8c04760",
+    "opening_motif": "ballet dance",
+    "opening_source": "upload",
+    "opening_strategy": "emotional_close_up",
+    "payoff": {
+     "clip": 1,
+     "score": 0.8408,
+     "slot": 3
+    },
+    "pipeline": "cinematic",
+    "plan": {
+     "before_opening": 0.7606,
+     "coherence": 0.5055,
+     "critic_total": 0.5383,
+     "critic_weight": 0.3,
+     "director_total": 0.8559,
+     "distinct": 0.8333,
+     "fresh": 1.0,
+     "moment": 0.6864,
+     "narrative_total": 0.6995,
+     "opening": 0.8151,
+     "quality": 0.4851,
+     "seconds": 9.0,
+     "total": 0.7715,
+     "variant": 0.0,
+     "variety": 0.0
+    },
+    "production": "manual_test",
+    "production_funnel": {
+     "accepted": 6,
+     "catalogued": 1556,
+     "downloaded": 14,
+     "library": {
+      "catalogued_director": 0,
+      "eligible": 0,
+      "reserve_locked": 0,
+      "selected": 14,
+      "with_file": 0
+     },
+     "library_rendered": 5,
+     "on_theme": 0,
+     "on_theme_left_out": {
+      "scene-ef68eb944d28560945897a717b3d6e0d": "scene check"
+     },
+     "reachable": 0,
+     "rendered": 5,
+     "screen_time": {
+      "scene-2c334c5fd813b444430e2211d8c04760": 2.96,
+      "scene-595871b189ac38c817092bdef9135370": 1.25,
+      "scene-692cd9be7ed7d3c9c5e9e419f3a215cc": 0.83,
+      "scene-ed2e05c2f96e03dcc3ba9ef61e532ee1": 1.58,
+      "scene-fe8f9d9e042f91794efb0985a63631e3": 2.38
+     },
+     "stock": {
+      "candidates": 0,
+      "on_theme": 0
+     }
+    },
+    "question": false,
+    "reach_fx": false,
+    "roles": [],
+    "scenes": 6,
+    "song_part": {
+     "first_second": 1.0,
+     "loop": 0.962,
+     "recognisable": 1.0,
+     "rhythm": 0.913,
+     "surprise": 0.386
+    },
+    "storyboard": 0,
+    "style": "diamond_visuals",
+    "style_basis": "manual test",
+    "text_hook": false,
+    "theme": "grace_grit",
+    "theme_group": "grace_grit",
+    "theme_group_label": "GRACE & GRIT",
+    "theme_roof": "grace_grit",
+    "trend_bucket": "signature",
+    "trend_id": null,
+    "trend_idea": null,
+    "trend_mode": "pair",
+    "twist": {
+     "active": false,
+     "rate": 0.25,
+     "reason": "not drawn (25 % plan)"
+    },
+    "v3_verdict": "limited",
+    "variant": null
+   },
+   "checkpoints": {}
   }
  },
- "updated": "2026-12-22T19:17:35+00:00",
+ "updated": "2026-12-23T00:27:51+00:00",
  "migrations": [
   {
    "at": "2026-11-27T23:04:28+00:00",
@@ -26124,6 +26427,50 @@
   },
   {
    "at": "2026-12-22T19:17:35+00:00",
+   "checkpoint_fix": [
+    "6aff5a099bf46160e3a48a54: d7 invalid (age 555.7 h)",
+    "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
+    "6b0183de64bcc19e79622762: d2 invalid (age 62.2 h)",
+    "6b0497b5fb25be015e55e8a3: d1 invalid (age 51.7 h)",
+    "6b05def5dc51748fc788e9d0: d7 invalid (age 213.9 h)",
+    "6b05e3e85ce5573158c81c34: d7 invalid (age 213.6 h)",
+    "6b070dbba050ad974cf36aba: d7 invalid (age 192.4 h)",
+    "6b0ab395c21cd7a8a4e1a28b: d2 invalid (age 66.4 h)",
+    "6b0ad24493f9d536ae63e81c: d2 invalid (age 64.2 h)",
+    "6b0afd403c0400ed206c18db: d2 invalid (age 61.1 h)",
+    "6b0afe80c4fad7ded057231a: d2 invalid (age 61.0 h)",
+    "6b0c3704e84b4bf12fc448de: d1 invalid (age 38.8 h)",
+    "6b0c3704e84b4bf12fc448de: d2 invalid (age 98.5 h)",
+    "6b0c45ef13f80100cf24049f: d1 invalid (age 37.8 h)",
+    "6b0c45ef13f80100cf24049f: d2 invalid (age 97.4 h)",
+    "6b0d676062998356538c73d1: d2 invalid (age 76.8 h)",
+    "6b0dcf05c56e6b17e57004be: d2 invalid (age 69.4 h)",
+    "6b0dd3fa5778d6aa0485fbdb: d2 invalid (age 69.1 h)",
+    "6b0de7caaa47cbe145359345: d2 invalid (age 67.7 h)",
+    "6b0e93c489fe5517d1c56ff0: d1 invalid (age 55.5 h)",
+    "6b152909b0d4551435f8a3ca: d1 invalid (age 36.5 h)",
+    "6b15298cb0d4551435f8a63a: d1 invalid (age 36.5 h)",
+    "6b16a6f5dd6ee2dbc7144a80: d2 invalid (age 62.5 h)",
+    "6b178c6291ef156bc3e14090: d2 invalid (age 62.8 h)",
+    "6b17a3dc60e42ca6529ef4e9: d2 invalid (age 61.2 h)",
+    "6b17a46518a7c7c95e14bc21: d2 invalid (age 61.1 h)",
+    "6b186dc7ef8e62ee300a0c10: d2 invalid (age 61.4 h)",
+    "6b186e38dac4c299e142431d: d2 invalid (age 61.3 h)",
+    "6b1874a3de2756f638cebead: d2 invalid (age 60.9 h)",
+    "6b18de730d1d1aade95dc882: d1 invalid (age 38.8 h)",
+    "6b18df2fdd933b10347d853b: d1 invalid (age 38.7 h)",
+    "6b18dfafe1843565e28ea4e5: d1 invalid (age 38.7 h)",
+    "6b1a4b0d198e4e959c4f161b: d2 invalid (age 65.3 h)",
+    "6b1a544b4d9d51b4d4c80b15: d2 invalid (age 64.6 h)",
+    "6b1abfe68d69df236a58876c: d1 invalid (age 38.8 h)",
+    "6b1d0fa414dabe6dbc130322: d2 invalid (age 67.9 h)",
+    "6b1d102239efd753bf6773c3: d2 invalid (age 67.8 h)",
+    "6b1fdd98935148228dc7a237: d1 invalid (age 39.5 h)",
+    "6b1fde399b8c7c9c109132b0: d1 invalid (age 39.4 h)"
+   ]
+  },
+  {
+   "at": "2026-12-23T00:27:51+00:00",
    "checkpoint_fix": [
     "6aff5a099bf46160e3a48a54: d7 invalid (age 555.7 h)",
     "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
