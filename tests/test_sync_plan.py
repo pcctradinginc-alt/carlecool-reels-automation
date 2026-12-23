@@ -140,7 +140,7 @@ def test_the_preview_is_what_ffmpeg_renders(tmp_path, fps, offset, speed):
     seen = cm.preview(str(src), offset, 2.0, speed)
     assert len(seen) == 1
     real = sp.measure(out, [seen[0]["t"]], [])
-    assert real["points"] == 1 and abs(real["errors_ms"][0]) <= 12
+    assert real["points"] == 1 and abs(real["errors_ms"][0]) <= 500 / FPS      # half a frame
     # 24 of 25 or 30 frames: the dropped one can move the peak by a frame, which is why it is previewed
     assert seen[0]["t"] == pytest.approx((2.0 - offset) / speed, abs=1.5 / FPS)
 
