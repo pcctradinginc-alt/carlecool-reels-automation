@@ -275,6 +275,15 @@ def sure(events, *kinds) -> list[dict]:
     return [e for e in events or () if e["type"] in kinds and e["confidence"] >= SURE]
 
 
+def calm_spans(events, length: float) -> list[tuple[float, float]]:
+    """(from, to) of every sure break inside the Reel."""
+    out = []
+    for e in sure(events, "break_start"):
+        ends = [x["time_s"] for x in events if x["type"] in ("break_end", "drop") and x["time_s"] > e["time_s"]]
+        out.append((max(0.0, float(e["time_s"])), min([*ends, length])))
+    return out
+
+
 def pins(events, length: float, minimum: float) -> list[float]:
     """Cuts no later step may remove: end of a break and drop. One too close to the start or the
     end of the Reel for the director's shortest shot is left out (the start itself is a cut)."""

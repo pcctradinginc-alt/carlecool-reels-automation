@@ -22,7 +22,19 @@ BODY_FPS, BODY_SECONDS, BODY_W, BODY_H = 24, 8, 270, 480
 BODY_JUMPS = (1.0, 2.5, 4.0, 5.5, 7.0)   # seconds: the body moves to a new place within one frame
 
 
+# Sync V4 measures movement, not picture change: a body in another place one frame later is a jump cut
+# there. With V4 on the body really moves, for 0.2 s and fastest at the same times, and has the
+# size of a person (a subject below a tenth of the picture is no clear movement, docs/sync-v4.md).
+BODY_MOVE = 0.2 if os.getenv('CARLECOOL_SYNC_V4', '').strip().lower() in ('1', 'true', 'yes', 'on') else 0.0
+
+
 def body_x(i: int) -> int:
+    if BODY_MOVE:
+        x = 30.0
+        for n, t in enumerate(BODY_JUMPS):
+            u = min(1.0, max(0.0, (i / BODY_FPS - t) / BODY_MOVE + 0.5))
+            x += (140 if n % 2 == 0 else -140) * (3 * u * u - 2 * u ** 3)
+        return round(x)
     k = sum(1 for t in BODY_JUMPS if i >= round(t * BODY_FPS))
     return 30 + (k % 2) * 140                # left ↔ right
 
@@ -36,7 +48,7 @@ def write_moving_body(path):
     for i in range(BODY_FPS * BODY_SECONDS):
         f = bg.copy()
         x = body_x(i)
-        f[200:280, x:x + 80] = (224, 50, 43)
+        f[(120 if BODY_MOVE else 200):(400 if BODY_MOVE else 280), x:x + 80] = (224, 50, 43)
         frames.append(f.tobytes())
     subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                     '-s', f'{BODY_W}x{BODY_H}', '-r', str(BODY_FPS), '-i', '-', '-pix_fmt', 'yuv420p',
@@ -56,6 +68,9 @@ def verify_moving_body(path):
         red = (f[..., 0] > 180) & (f[..., 1] < 100) & (f[..., 2] < 100)
         cols = np.where(red.any(axis=0))[0]
         xs.append(int(cols.min()) if len(cols) else -1)
+    if BODY_MOVE:
+        assert max(abs(x - body_x(i)) for i, x in enumerate(xs)) <= 3, 'the body is not where it should be'
+        return list(BODY_JUMPS)
     moves = [i for i in range(1, n) if abs(xs[i] - xs[i - 1]) > 40]
     want = [round(t * BODY_FPS) for t in BODY_JUMPS]
     assert moves == want, (moves, want)

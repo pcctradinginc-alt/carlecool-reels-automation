@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import os
 import re
 import tempfile
@@ -159,6 +160,38 @@ def rotate_sources(matches, used_at, prefer, locked):
     return [next(slots) if cid in ranks else (cid, entry) for cid, entry in matches]
 
 
+HIT_SHARE, CALM_SHARE = 0.40, 0.25
+
+
+def beat_mix(ids, n: int, records, keep=frozenset()) -> list[str]:
+    """Sync V4: the first `n` ids, with enough clips that have a clear movement (accents) and
+    enough calm or flowing ones (breaks), as far as the list offers them.
+
+    The order is the caller's (preference, quality, source rotation): the last clip of a kind that
+    is in surplus makes room for the next one of the missing kind. `keep` always stays. Clips
+    without a movement record are never counted as either kind."""
+    ids = list(ids)
+    chosen, rest = ids[:n], ids[n:]
+
+    def kind(cid):
+        fit = (records.get(cid) or {}).get("fit")
+        return "hit" if fit == "hit" else "calm" if fit in ("flow", "hold") else None
+    need = {"hit": math.ceil(HIT_SHARE * len(chosen)), "calm": math.ceil(CALM_SHARE * len(chosen))}
+    for wanted in ("hit", "calm"):
+        for new in [c for c in rest if kind(c) == wanted]:
+            have = {k: sum(kind(c) == k for c in chosen) for k in need}
+            if have[wanted] >= need[wanted]:
+                break
+            spare = [c for c in chosen if c not in keep and kind(c) != wanted
+                     and (kind(c) is None or have[kind(c)] > need[kind(c)])]
+            if not spare:
+                break
+            chosen.remove(spare[-1])
+            chosen.append(new)
+    order = {c: i for i, c in enumerate(ids)}
+    return sorted(chosen, key=order.get)
+
+
 def hydrate_ids(data, ids):
     """Make exactly these approved scenes available (same consent and SHA-256 checks)."""
     client, bucket, clips = runtime()
@@ -232,8 +265,15 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None,
     )
     matches = rotate_sources(matches, used_at or {}, prefer, locked)
     from . import sync_v4
+    count = min(24, limit * 2)
     if sync_v4.enabled():
-        motion()   # registers the stored movement records for the renderer
-    for cid, e in matches[: min(24, limit * 2)]:
+        records = motion()   # also registers the stored movement records for the renderer
+        by_id = dict(matches)
+        # clips outside the first `count` may only be ones that are not locked
+        pool = [cid for n, (cid, _) in enumerate(matches) if n < count or cid not in locked]
+        matches = [(cid, by_id[cid]) for cid in beat_mix(pool, count, records, set(prefer))]
+        fits = [(records.get(cid) or {}).get("fit", "not measured") for cid, _ in matches]
+        print("Private scenes by movement: " + ", ".join(f"{f} {fits.count(f)}" for f in sorted(set(fits))))
+    for cid, e in matches[:count]:
         fetch(client, bucket, cid, e)
         data.setdefault("clips", {}).setdefault(cid, dict(e))

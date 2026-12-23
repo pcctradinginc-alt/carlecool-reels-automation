@@ -1,0 +1,221 @@
+"""Sync V4 phase 4: clip and song planned together."""
+import json
+import subprocess
+
+import numpy as np
+import pytest
+
+from carlecool import clip_motion as cm, library, render, scene_store, song_structure, sync_plan as sp, sync_v4
+from carlecool.cinematic import FPS, Shot
+from test_clip_motion import H, W, archive, entry, record, scene
+from test_sync_v4 import _song, needs_ffmpeg
+
+
+def rec(*times, strength=.8, confidence=.9, cuts=(), fps=60.0, fit="hit", **fits):
+    return {"impulses": [{"t": t, "strength": strength, "confidence": confidence} for t in times], "cuts": list(cuts),
+            "real_fps": fps, "fit": fit, "fits": {"hit": 0, "flow": 0, "hold": 0, **fits}}
+
+
+def on(plan):
+    """Every point really shows its movement on its accent."""
+    tempos = {i: sp.tempo_of(s, plan["speeds"]) for i, s in enumerate(plan["board"])}
+    return all(sync_v4.problem(p, plan["impulses"][sync_v4.key(p)], plan["board"], tempos) is None for p in plan["points"])
+
+
+BOARD = [Shot(0, 0, 2.0), Shot(1, 0, 2.0), Shot(2, 0, 2.0), Shot(0, 5, 2.0)]
+
+
+# ---- all impulses against all accents
+def test_the_strong_second_accent_wins_over_the_weak_first_one():
+    p = sp.plan(BOARD, {2.5: .2, 3.5: 1.0}, {1: rec(4.0)}, [20] * 3, fixed={0, 3})
+    assert p["points"] == [3.5] and on(p)
+
+
+def test_a_clear_impulse_wins_over_a_strong_unclear_one_and_all_are_tried():
+    r = rec(3.0, 6.0, 9.0)
+    r["impulses"][0].update(strength=1.0, confidence=.4)
+    r["impulses"][2].update(strength=.5, confidence=.5)
+    p = sp.plan(BOARD, {3.0: 1.0}, {1: r}, [20] * 3, fixed={0, 3})
+    assert p["impulses"][3.0] == (1, 6.0) and on(p)
+
+
+def test_two_impulses_on_two_accents_count_twice_in_real_time():
+    p = sp.plan(BOARD, {2.5: .5, 3.5: .5}, {1: rec(4.0, 5.0)}, [20] * 3, fixed={0, 3})
+    assert p["points"] == [2.5, 3.5] and not p["speeds"] and on(p)
+
+
+def test_a_small_tempo_change_only_for_a_second_hit_and_never_with_repeated_frames():
+    grid = {2.5: .5, 3.5: .5}
+    p = sp.plan(BOARD, grid, {1: rec(4.0, 5.06)}, [20] * 3, fixed={0, 3})
+    assert len(p["points"]) == 2 and list(p["speeds"].values()) == [pytest.approx(1.06)] and on(p)
+    slower = sp.plan(BOARD, grid, {1: rec(4.0, 4.94)}, [20] * 3, fixed={0, 3})
+    assert len(slower["points"]) == 2 and list(slower["speeds"].values()) == [pytest.approx(.94)] and on(slower)
+    few = sp.plan(BOARD, grid, {1: rec(4.0, 4.94, fps=24.0)}, [20] * 3, fixed={0, 3})       # 24 × 0.94 < 24
+    assert len(few["points"]) == 1 and not few["speeds"] and on(few)
+    far = sp.plan(BOARD, grid, {1: rec(4.0, 5.2)}, [20] * 3, fixed={0, 3})                  # 1.2 is out of range
+    assert len(far["points"]) == 1 and not far["speeds"]
+
+
+def test_without_a_clear_impulse_the_shot_stays_and_is_no_motion_sync():
+    p = sp.plan(BOARD, {3.0: 1.0, 5.0: 1.0}, {1: rec(), 2: rec(.1)}, [20] * 3, fixed={0, 3})
+    assert p["points"] == [] and p["board"] == BOARD
+    assert p["report"]["no_clear_impulse"] == [2] and p["report"]["not_placeable"] == [3]
+
+
+# ---- limits
+def test_the_same_footage_is_not_shown_twice():
+    board = [Shot(0, 0, 2.0), Shot(1, 0, 2.0), Shot(2, 0, 2.0), Shot(1, 0, 2.0), Shot(0, 5, 2.0)]
+    p = sp.plan(board, {3.0: 1.0, 7.0: .8}, {1: rec(5.0, 12.0)}, [20] * 3, fixed={0, 4})
+    a, b = p["board"][1].source_offset, p["board"][3].source_offset
+    assert len(p["points"]) == 2 and abs(a - b) >= 2.0 and on(p)
+    one = sp.plan(board, {3.0: 1.0, 7.0: .8}, {1: rec(5.0)}, [20] * 3, fixed={0, 4})
+    assert one["points"] == [3.0] and abs(one["board"][1].source_offset - one["board"][3].source_offset) >= 2.0
+
+
+def test_no_window_across_a_cut_and_a_poor_stretch_is_left_out():
+    p = sp.plan(BOARD, {2.5: 1.0, 3.7: .3}, {1: rec(5.0, cuts=[5.8])}, [20] * 3, fixed={0, 3})
+    assert p["points"] == [3.7] and on(p)
+    dark = tuple((k / 2, 5.0, .001) for k in range(40))
+    assert sp.plan(BOARD, {3.0: 1.0}, {1: rec(5.0)}, [20] * 3, fixed={0, 3}, samples=lambda k: dark)["points"] == []
+
+
+def test_the_payoff_takes_part_but_keeps_its_moment():
+    board = [Shot(0, 0, 2.0), Shot(1, 8.0, 2.0), Shot(2, 0, 2.0), Shot(0, 5, 2.0)]
+    p = sp.plan(board, {3.0: 1.0}, {1: rec(3.0, 9.2)}, [20] * 3, fixed={0, 3}, payoff=1)
+    assert p["impulses"][3.0] == (1, 9.2)
+    assert sp.plan(board, {3.0: 1.0}, {1: rec(3.0)}, [20] * 3, fixed={0, 3}, payoff=1)["board"] == board
+    swapped = sp.plan(board, {3.0: 1.0}, {2: rec(3.0)}, [20] * 3, fixed={0, 3}, payoff=1)
+    assert swapped["board"][1].source_index == 1                      # its clip stays, too
+
+
+# ---- exchange
+def test_a_moving_clip_changes_to_the_accent_and_a_calm_one_into_the_break():
+    records = {1: rec(hold=1.0, fit="hold"), 2: rec(6.0, hit=.8)}
+    p = sp.plan(BOARD, {3.0: 1.0}, records, [20] * 3, fixed={0, 3}, calm=[(4.0, 6.0)])
+    assert [s.source_index for s in p["board"]] == [0, 2, 1, 0] and p["points"] == [3.0] and on(p)
+    assert p["report"]["exchanged"] == [[2, 3]]
+    kept = sp.plan(BOARD, {3.0: 1.0}, records, [20] * 3, fixed={0, 3}, keep_clip={1}, calm=[(4.0, 6.0)])
+    assert [s.source_index for s in kept["board"]] == [0, 1, 2, 0]
+    mixed = sp.plan(BOARD, {3.0: 1.0}, records, [20] * 3, fixed={0, 3}, calm=[(4.0, 6.0)], groups=["a", "a", "b"])
+    assert mixed["report"]["exchanged"] == []                          # the 70/30 mix is not touched
+    dear = sp.plan(BOARD, {3.0: 1.0}, records, [20] * 3, fixed={0, 3}, calm=[(4.0, 6.0)],
+                   coherence=lambda b: 1.0 if b[1].source_index == 1 else 0.0)
+    assert dear["report"]["exchanged"] == []                           # costs more than it gains
+
+
+def test_an_unused_clip_of_the_pool_may_take_a_shot():
+    p = sp.plan(BOARD, {3.0: 1.0}, {3: rec(6.0)}, [20] * 4, fixed={0, 3}, spare=[1, 3])
+    assert p["board"][1].source_index == 3 and p["points"] == [3.0] and on(p)
+    assert sp.plan(BOARD, {3.0: 1.0}, {3: rec(6.0)}, [20] * 4, fixed={0, 3})["points"] == []
+
+
+# ---- only what the finished shot shows
+def test_a_movement_the_finished_shot_does_not_show_is_not_planned():
+    kw = dict(records={1: rec(5.0)}, durations=[20] * 3, fixed={0, 3})
+    see = lambda at, **x: lambda k, o, n, s: ({"t": at - o, "strength": .8, "confidence": .9, "lead": .5, **x},)  # noqa: E731
+    assert sp.plan(BOARD, {3.0: 1.0}, preview=see(5.0), **kw)["points"] == [3.0]
+    moved = sp.plan(BOARD, {3.0: 1.0}, preview=see(5.05), **kw)        # 24 of 30 frames: it peaks 50 ms later
+    assert moved["board"][1].source_offset == pytest.approx(4.05) and moved["impulses"][3.0][1] == pytest.approx(5.05)
+    assert sp.plan(BOARD, {3.0: 1.0}, preview=see(5.0, strength=.2), **kw)["points"] == []
+    assert sp.plan(BOARD, {3.0: 1.0}, preview=see(5.0, lead=.05), **kw)["points"] == []
+    assert sp.plan(BOARD, {3.0: 1.0}, preview=lambda *a: (), **kw)["points"] == []
+
+
+def clip(path, fps, **kw):
+    f, _ = scene(fps, 9, **kw)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{W}x{H}", "-r", str(fps),
+                    "-i", "-", "-vf", "scale=270:480", "-pix_fmt", "yuv420p", "-crf", "14", str(path)],
+                   input=f.tobytes(), check=True)
+    return path
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("fps,offset", [(24, 1.02), (25, .513), (30, .987), (60, .771)])
+@pytest.mark.parametrize("speed", [1.0, 1.06])
+def test_the_preview_is_what_ffmpeg_renders(tmp_path, fps, offset, speed):
+    src, out = clip(tmp_path / "s.mp4", fps, swings=(2.0,), noise=2), tmp_path / "o.mp4"
+    tempo = sync_v4.tempo_filter((1 / speed, False)) if speed != 1 else "null"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{offset:.3f}", "-i", str(src), "-vf",
+                    f"{tempo},fps=24:start_time=0", "-frames:v", "48", str(out)], check=True)
+    seen = cm.preview(str(src), offset, 2.0, speed)
+    assert len(seen) == 1
+    real = sp.measure(out, [seen[0]["t"]], [])
+    assert real["points"] == 1 and abs(real["errors_ms"][0]) <= 500 / FPS      # half a frame
+    # 24 of 25 or 30 frames: the dropped one can move the peak by a frame, which is why it is previewed
+    assert seen[0]["t"] == pytest.approx((2.0 - offset) / speed, abs=1.5 / FPS)
+
+
+# ---- choice of the private clips
+def test_the_loaded_clips_hold_enough_of_both_kinds_in_the_given_order():
+    ids = [f"c{i}" for i in range(20)]
+    records = {f"c{i}": {"fit": "hit"} for i in (12, 13, 14, 15, 16)} | {f"c{i}": {"fit": "hold"} for i in (17, 18)}
+    got = scene_store.beat_mix(ids, 10, records, keep={"c9"})
+    assert len(got) == 10 and got == sorted(got, key=ids.index) and "c9" in got
+    assert [c for c in got if records.get(c, {}).get("fit") == "hit"] == ["c12", "c13", "c14", "c15"]
+    assert {"c17", "c18"} <= set(got) and got[:3] == ["c0", "c1", "c2"]
+    assert scene_store.beat_mix(ids, 10, {}) == ids[:10]                # nothing measured: nothing changes
+    assert scene_store.beat_mix(ids[:4], 10, records) == ids[:4]
+
+
+@pytest.mark.parametrize("switch,hits", [("on", 2), ("off", 0)])
+def test_hydrate_loads_hits_only_with_v4_and_keeps_every_gate(tmp_path, monkeypatch, switch, hits):
+    gh, client, _ = archive(0)
+    clips = {}
+    for i in range(8):
+        cid, data = f"scene-{i:x}" + "0" * 31, b"c%d" % i
+        clips[cid] = dict(entry(data, "running"), dna={"quality": 9 - i}, title="x")
+        client.put_object(Bucket="r", Key=f"{scene_store.PREFIX}clips/{cid}.mp4", Body=data)
+    ids = list(clips)
+    clips[ids[5]]["consent"] = False
+    records = {ids[i]: record(clips[ids[i]]["sha256"]) for i in (5, 6, 7)}
+    monkeypatch.setenv("CARLECOOL_SYNC_V4", switch)
+    monkeypatch.setattr(scene_store, "runtime", lambda: (client, "r", clips))
+    monkeypatch.setattr(scene_store, "motion", lambda: records)
+    monkeypatch.setattr(scene_store, "local", lambda cid: tmp_path / f"{cid}.mp4")
+    data = {}
+    scene_store.hydrate(data, "sport", "running", set(), set(), set(), 2)
+    assert len(data["clips"]) == 4 and sum(c in records for c in data["clips"]) == hits
+    assert ids[5] not in data["clips"]                                  # no consent: never, however well it moves
+
+
+def test_private_first_keeps_films_apart_and_brings_hits(monkeypatch):
+    from types import SimpleNamespace
+    entries = {f"c{i}": {"private_scene": True, "source_url": f"f{i}"} for i in range(8)}
+    monkeypatch.setattr(scene_store, "motion", lambda: {"c7": {"fit": "hit"}})
+    pool = [SimpleNamespace(id=c) for c in entries]
+    for switch, last in (("off", "c3"), ("on", "c7")):
+        monkeypatch.setenv("CARLECOOL_SYNC_V4", switch)
+        assert [v.id for v in library.private_first(pool, entries, 4, 4)][-1] == last
+
+
+def test_calm_spans_end_at_the_next_event():
+    ev = [{"type": "break_start", "time_s": 4.0, "confidence": 1}, {"type": "break_end", "time_s": 8.0, "confidence": 1},
+          {"type": "break_start", "time_s": 12.0, "confidence": 1}, {"type": "break_start", "time_s": 1.0, "confidence": .1}]
+    assert song_structure.calm_spans(ev, 14.0) == [(4.0, 8.0), (12.0, 14.0)]
+
+
+# ---- the finished file
+@needs_ffmpeg
+@pytest.mark.parametrize("director,sync", [("dexter_navy", "kick"), ("anthony_mandler", "downbeat"), ("woodkid", "phrase")])
+def test_real_movements_are_on_the_music_in_the_finished_file(tmp_path, monkeypatch, director, sync):
+    paths = [clip(tmp_path / f"{i}.mp4", (24, 30, 60)[i % 3], swings=(1.7 + .13 * i, 4.4 + .1 * i, 7.0), noise=1, seed=i + 1)
+             for i in range(6)]
+    for k, v in {"CARLECOOL_SYNC_V4": "on", "REEL_WIDTH": "270", "REEL_HEIGHT": "480", "CARLECOOL_TEXT_AVOID": "off"}.items():
+        monkeypatch.setenv(k, v)
+    audio, features = _song(tmp_path)
+    d = render.render_reel(audio, paths, features, tmp_path / "o/r.mp4", 10.0, fit_email=False,
+                           look={"cut_rules": {"avg": [2.0, 2.0], "min": .5, "max": 3.5, "sync": sync}},
+                           dna=[{}] * 6, v3_director=director)
+    m = d["motion_sync"]
+    assert m["planned"] == len(d["sync_points"]) >= 2 and m["points"] / m["planned"] >= .8
+    assert sum(abs(e) <= 80 for e in m["errors_ms"]) / m["points"] >= .8 and m["median_abs_ms"] <= 45
+    json.dumps(d["sync_plan"])
+
+
+def test_the_measurement_does_not_count_what_it_cannot_see(monkeypatch):
+    monkeypatch.setattr(cm, "decode", lambda p: scene(24, 6, swings=(2.0,)))
+    m = sp.measure("x", [2.0, 4.0], [3.0])
+    assert m["planned"] == 2 and m["points"] == 1 and abs(m["errors_ms"][0]) <= 25
+    monkeypatch.setattr(cm, "decode", lambda p: scene(24, 6))
+    none = sp.measure("x", [2.0], [3.0])
+    assert none["points"] == 0 and none["median_abs_ms"] is None and np.sum(none["errors_ms"]) == 0

@@ -28,6 +28,7 @@ import hashlib
 import json
 import re
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -62,14 +63,19 @@ def decode(path: Path, seconds: float = MAX_SECONDS):
     return np.frombuffer(p.stdout[:n * w * h], dtype=np.uint8).reshape(n, h, w), np.array(times[:n])
 
 
-def fresh_frames(frames) -> np.ndarray:
+def fresh_frames(frames, between: bool = False) -> np.ndarray:
     """False for a repeated frame (24 fps material in a 60 fps file): hardly any change while the
-    frames around it do change. A still picture has no repeated frames."""
+    frames around it do change. A still picture has no repeated frames.
+    `between` (finished Reel): only where the picture changes within two frames before AND after —
+    the slow start of a movement is no repeated frame."""
     step = np.abs(np.diff(frames.astype(np.float32), axis=0)).mean(axis=(1, 2))
     out = np.ones(len(frames), dtype=bool)
     for i, value in enumerate(step):
         usual = float(np.percentile(step[max(0, i - 7):i + 8], 90))
         out[i + 1] = usual < 1.0 or value >= 0.15 * usual      # below 1 grey level: coding noise only
+        if between and not out[i + 1]:
+            sides = (step[max(0, i - 2):i], step[i + 1:i + 3])
+            out[i + 1] = any(not len(s) or value >= 0.15 * float(s.max()) for s in sides)
     return out
 
 
@@ -232,6 +238,69 @@ def for_file(path: Path) -> dict | None:
             print("Clip motion not measured:", type(exc).__name__)
             return None
     return KNOWN[sha]
+
+
+@lru_cache(maxsize=64)
+def _at_reel_rate(path: str):
+    frames, times = decode(Path(path))
+    if len(frames) < 6:
+        return None
+    times = times - times[0]
+    ticks = np.arange(0.0, float(times[-1]) + 1e-6, 1 / REEL_FPS)
+    right = np.clip(np.searchsorted(times, ticks), 1, len(times) - 1)
+    near = np.where(ticks - times[right - 1] <= times[right] - ticks, right - 1, right)
+    mid, speed, error, _ = motion(frames[near], ticks)
+    return mid, speed, error
+
+
+def shown(path, offset: float, length: float) -> list[dict]:
+    """Impulses still clear when only this window is shown, at the Reel's 24 frames: a movement at
+    60 fps can blur or shift there, and next to a cut the calm before it is missing. Times are
+    times in the clip."""
+    data = _at_reel_rate(str(path))
+    if data is None:
+        return []
+    mid, speed, error = data
+    inside = (mid >= offset) & (mid <= offset + length)
+    if inside.sum() < 5:
+        return []
+    half = 0.5 / REEL_FPS
+    return impulses(mid[inside], smooth(mid[inside], speed[inside]), [offset - half, offset + length - half], error[inside])
+
+
+@lru_cache(maxsize=32)
+def _frames(path: str):
+    frames, times = decode(Path(path))
+    return (frames, times - times[0]) if len(frames) >= 6 else None
+
+
+@lru_cache(maxsize=4096)
+def preview(path: str, offset: float, length: float, speed: float = 1.0) -> tuple[dict, ...]:
+    """The impulses of exactly the frames the Reel will show for this window (render.py: -ss, tempo,
+    fps=24:start_time=0). Which frames a 30 or 60 fps clip loses depends on the offset, and with
+    them the moment of the movement. `lead`: how far the peak stands above every other movement
+    within SIDE_S — a rival nearly as fast could overtake it once grade and grain are on it."""
+    data = _frames(path)
+    if data is None:
+        return ()
+    frames, times = data
+    usable = np.flatnonzero(times >= offset - 5e-4)
+    count = int(round(length * REEL_FPS))
+    if len(usable) < 5 or count < 6:
+        return ()
+    slot = np.floor((times[usable] - offset) / speed * REEL_FPS + 0.5).astype(int)
+    pick = usable[np.clip(np.searchsorted(slot, np.arange(count), side="right") - 1, 0, None)]
+    shown_at = np.arange(count) / REEL_FPS
+    fresh = np.r_[True, np.diff(pick) > 0]
+    mid, rate, error, _ = motion(frames[pick][fresh], shown_at[fresh])
+    half = 0.5 / REEL_FPS
+    curve = smooth(mid, rate)
+    out = []
+    for i in impulses(mid, curve, [-half, length - half], error):
+        rivals = curve[(np.abs(mid - i["t"]) > 0.1) & (np.abs(mid - i["t"]) <= SIDE_S)]
+        peaks = [float(c) for a, c, b in zip(rivals, rivals[1:], rivals[2:]) if c >= a and c >= b]
+        out.append(dict(i, lead=round(1 - max(peaks, default=0.0) / float(curve[np.argmin(np.abs(mid - i["t"]))]), 2)))
+    return tuple(out)
 
 
 # ---- private store: motion/<digest>.json, each batch written once

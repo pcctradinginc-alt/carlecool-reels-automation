@@ -17,14 +17,18 @@ needs_ffmpeg = pytest.mark.skipif(not FFMPEG, reason="ffmpeg missing")
 FPS_SRC, W, H = 60, 180, 320
 
 
-def _clip(path, jump_s, seed, seconds=9.0):
-    """60 fps clip in which a bright body changes its place once, exactly at `jump_s`."""
+def _clip(path, jump_s, seed, seconds=9.0, takes=0.0):
+    """60 fps clip in which a bright body changes its place once, exactly at `jump_s` (`takes` > 0: as a
+    real movement of that many seconds, fastest at `jump_s`; one step is a jump cut, not a movement)."""
     rng = np.random.RandomState(seed)
     bg = (rng.rand(H // 10, W // 10) * 90 + 40).repeat(10, 0).repeat(10, 1).astype(np.uint8)
     frames = []
     for i in range(int(seconds * FPS_SRC)):
         f = bg.copy()
         x = 100 if i >= round(jump_s * FPS_SRC) else 20
+        if takes:
+            u = min(1.0, max(0.0, (i / FPS_SRC - jump_s) / takes + 0.5))
+            x = 20 + round(80 * (3 * u * u - 2 * u ** 3))
         f[110:210, x:x + 60] = 245
         frames.append(f.tobytes())
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{W}x{H}",
@@ -88,7 +92,7 @@ def _reel(tmp_path, monkeypatch, mode):
     monkeypatch.setenv("REEL_WIDTH", "270")
     monkeypatch.setenv("REEL_HEIGHT", "480")
     monkeypatch.setenv("CARLECOOL_TEXT_AVOID", "off")
-    clips = [_clip(tmp_path / f"{i}.mp4", 4.0 + 0.37 * i, i + 1) for i in range(5)]
+    clips = [_clip(tmp_path / f"{i}.mp4", 4.0 + 0.37 * i, i + 1, takes=0.3) for i in range(5)]
     audio, f = _song(tmp_path)
     rules = {"min": 1.0, "avg": [1.8, 2.2], "max": 2.2, "sync": "downbeat"}
     style = {"slowmo": 1.5, "slowmo_share": [0.5, 0.6], "cut_rules": rules}

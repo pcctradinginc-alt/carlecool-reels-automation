@@ -321,6 +321,10 @@ def private_first(pool: list, entries: dict, limit: int, private_limit: int) -> 
             continue
         films[film] += 1
         private.append(v)
+    from . import scene_store, sync_v4
+    if sync_v4.enabled() and private:   # hits for the accents, calm clips for the breaks
+        by_id = {v.id: v for v in private}
+        private = [by_id[c] for c in scene_store.beat_mix(by_id, private_limit, scene_store.motion())]
     private = private[:private_limit]
     return private + other[:max(0, limit - len(private))]
 
