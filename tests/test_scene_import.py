@@ -600,3 +600,25 @@ def test_an_app_button_is_left_out_by_zooming(tmp_path):
     for bad in ([[0, 0.5, 1]], [[0, 0.9, 1, 0.8]], [[0, 0, 1, 2]], [["0", 0, 1, 1]]):
         with pytest.raises(ValueError):
             batch.overlay_zones({"avoid": bad})
+
+
+@pytest.mark.parametrize("title, kept", [("Paris at night, sports ground below the Eiffel Tower", True),
+                                         ("Paris at night with a christmas tree", False)])
+def test_a_reviewed_clip_is_checked_by_its_own_title(tmp_path, monkeypatch, title, kept):
+    from carlecool.camera_batch import CameraJob
+    src = tmp_path / "source.media"
+    src.write_bytes(b"film")
+    job = CameraJob(theme="london_paris", director="dexter_navy", rights="licensed", licence="Permission",
+                    licence_url="https://example.org/p", owner_reviewed=True, download_authorized=True,
+                    consent=True, sha256=hashlib.sha256(b"film").hexdigest(), title=title, id="X",
+                    windows=[[0, 5]])
+    monkeypatch.setattr(imp.owner_footage, "probe", lambda p: {"width": 1000, "height": 1634, "fps": 60, "duration": 9})
+    monkeypatch.setattr(vision, "portrait", lambda p, s, n, out, **kw: out.write_bytes(b"cut") and None)
+    monkeypatch.setattr(vision, "fingerprints", lambda p: ["0"] * 3)
+    monkeypatch.setattr(vision, "duplicate", lambda sig, known: False)
+    monkeypatch.setattr(imp.quarantine, "file_issue", lambda p: None)
+    monkeypatch.setattr(imp.shot_analysis, "analyze", lambda p, clip=None: {"quality": 0.5, "duration": 5.0})
+    entries = []
+    stats = imp.analyze(src, job, tmp_path, {}, object(), lambda d: None, lambda c, e, p: entries.append(e))
+    assert len(entries) == int(kept) and stats.get("policy", 0) == int(not kept)
+    assert not kept or entries[0]["title"] == title
