@@ -2118,6 +2118,34 @@
     "scene-b7b3f41c537c76c4c9ab74eca78ff17d"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "o0V2lI1o0w",
+   "issue": 505,
+   "motif": "land rover",
+   "title": "Barista Gives Coffee to a Customer",
+   "theme": "california_skate",
+   "director": "anthony_mandler",
+   "at": "2026-12-23T15:28:17+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "rTN7F59Baw",
+    "UmojCjqaDu",
+    "scene-00de868c1b9baf905280ccb6c7b9bdd9",
+    "NwAKTDPZMr",
+    "scene-854b0dfc0ee1791b042d329c57ca599e",
+    "iieDLp8iFD",
+    "scene-b7b3f41c537c76c4c9ab74eca78ff17d",
+    "scene-5e9f3005d890ec40b1a548b4fd97e436",
+    "scene-29f9c5d38cc8abcf62badc42ba141fa0",
+    "scene-bdc888b8450fc23c6ab5795212c89681",
+    "scene-72a3cd25e746686a7c844091470403ca",
+    "scene-8784789102c68ca81877a34448171892",
+    "scene-d306187416d73041b9cf772123eca809",
+    "scene-e5c8eb29557b4978bfe926f6b4d8dc17",
+    "1sYsg5MtjD"
+   ],
+   "diagnosis": []
   }
  ],
  "kept": [
@@ -2779,6 +2807,21 @@
   {
    "id": "scene-b7b3f41c537c76c4c9ab74eca78ff17d",
    "issue": 504,
+   "motif": "california skate"
+  },
+  {
+   "id": "scene-00de868c1b9baf905280ccb6c7b9bdd9",
+   "issue": 505,
+   "motif": "california skate"
+  },
+  {
+   "id": "scene-854b0dfc0ee1791b042d329c57ca599e",
+   "issue": 505,
+   "motif": "california skate"
+  },
+  {
+   "id": "scene-bdc888b8450fc23c6ab5795212c89681",
+   "issue": 505,
    "motif": "california skate"
   }
  ]
