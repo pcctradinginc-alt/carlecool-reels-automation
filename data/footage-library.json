@@ -63643,7 +63643,7 @@
    "height": 1440,
    "id": "wm-3b9be999bd48",
    "keep": true,
-   "last_used": "2026-12-20T06:19:51+00:00",
+   "last_used": "2026-12-23T23:42:55+00:00",
    "licence": "CC BY 4.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Ayrton_Senna_au_Mus%C3%A9e_de_l%27automobile_de_Monaco.jpg",
@@ -63698,6 +63698,25 @@
       "motorsport_team": true
      },
      "version": "2.0.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-23T23:42:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.955,
+      "composition": 0.473,
+      "emotion": 1.0,
+      "light_color": 0.88,
+      "motion": 0.039,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.559
+     },
+     "score": 0.7933,
+     "themes": {
+      "vintage_motorsport": true
+     },
+     "version": "3.1.0"
     }
    }
   },
@@ -69573,7 +69592,7 @@
    "height": 1440,
    "id": "wm-380e520b8ac8",
    "keep": true,
-   "last_used": "2026-12-20T06:19:57+00:00",
+   "last_used": "2026-12-23T23:43:05+00:00",
    "licence": "CC BY 2.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/2.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Ayrton_Senna_and_Nigel_Mansell_1989_Belgian_GP_podium.jpg",
@@ -69629,8 +69648,43 @@
       "motorsport_team": true
      },
      "version": "2.0.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-23T23:42:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.877,
+      "composition": 0.742,
+      "emotion": 0.858,
+      "light_color": 0.579,
+      "motion": 0.158,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.528
+     },
+     "score": 0.7443,
+     "themes": {
+      "vintage_motorsport": true
+     },
+     "version": "3.1.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-23T23:57:21+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "51452527348",
+     "seconds": 1.58,
+     "slot": null,
+     "theme": "vintage_motorsport",
+     "version": "3.1.0"
+    }
+   ]
   },
   "wm-8703559adde4": {
    "added": "2026-12-12T10:09:30+00:00",
@@ -69744,6 +69798,25 @@
       "motorsport_team": true
      },
      "version": "2.0.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-23T23:42:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.702,
+      "composition": 0.678,
+      "emotion": 0.536,
+      "light_color": 0.461,
+      "motion": 0.097,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.543
+     },
+     "score": 0.6131,
+     "themes": {
+      "vintage_motorsport": true
+     },
+     "version": "3.1.0"
     }
    }
   },
@@ -77722,7 +77795,7 @@
    "height": 1440,
    "id": "wm-454e8d7701c3",
    "keep": true,
-   "last_used": "2026-12-21T20:22:21+00:00",
+   "last_used": "2026-12-23T23:43:03+00:00",
    "licence": "CC BY 4.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Michael_Schumacher_Berkedip_(Cropped).jpg",
@@ -77777,6 +77850,25 @@
       "motorsport_team": true
      },
      "version": "2.0.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-23T23:42:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.712,
+      "composition": 0.075,
+      "emotion": 0.555,
+      "light_color": 0.637,
+      "motion": 0.101,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.514
+     },
+     "score": 0.5786,
+     "themes": {
+      "vintage_motorsport": true
+     },
+     "version": "3.1.0"
     }
    }
   },
@@ -84641,7 +84733,7 @@
    "height": 0,
    "id": "pt-652881cf-d56a-4ba0-bd5f-ab30571ec07e",
    "keep": true,
-   "last_used": "2026-12-21T20:22:21+00:00",
+   "last_used": "2026-12-23T23:43:03+00:00",
    "licence": "CC BY 4.0 (PeerTube, Attribution)",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "page_url": "https://exode.me/videos/watch/652881cf-d56a-4ba0-bd5f-ab30571ec07e",
@@ -84696,6 +84788,25 @@
       "motorsport": true
      },
      "version": "2.0.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-23T23:42:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.386,
+      "composition": 0.732,
+      "emotion": 0.0,
+      "light_color": 0.479,
+      "motion": 0.0,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.412
+     },
+     "score": 0.4225,
+     "themes": {
+      "vintage_motorsport": true
+     },
+     "version": "3.1.0"
     }
    }
   },
@@ -117384,7 +117495,28 @@
    "window": [
     0.0,
     7.01
-   ]
+   ],
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-23T23:42:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.444,
+      "composition": 0.574,
+      "emotion": 0.063,
+      "light_color": 0.388,
+      "motion": 0.255,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.523
+     },
+     "score": 0.4483,
+     "themes": {
+      "vintage_motorsport": true
+     },
+     "version": "3.1.0"
+    }
+   }
   },
   "wm-700867b46b0a": {
    "added": "2026-12-20T06:27:19+00:00",
@@ -117553,7 +117685,7 @@
    "height": 1080,
    "id": "wm-b081cbdad4ab",
    "keep": true,
-   "last_used": "2026-12-20T06:27:35+00:00",
+   "last_used": "2026-12-23T23:43:00+00:00",
    "licence": "CC BY 4.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Autos_de_la_Formula_4_NG_en_los_boxes_del_G%C3%A1lvez_(1).webm",
@@ -117569,6 +117701,43 @@
    "window": [
     0.0,
     7.01
+   ],
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-23T23:42:50+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.821,
+      "composition": 0.655,
+      "emotion": 0.756,
+      "light_color": 0.53,
+      "motion": 0.842,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.569
+     },
+     "score": 0.7535,
+     "themes": {
+      "vintage_motorsport": true
+     },
+     "version": "3.1.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-23T23:57:21+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      5
+     ],
+     "run": "51452527348",
+     "seconds": 1.62,
+     "slot": null,
+     "theme": "vintage_motorsport",
+     "version": "3.1.0"
+    }
    ]
   },
   "CY42HAIDv4": {
@@ -124626,6 +124795,117 @@
    "width": 1440,
    "window": [
     2.12,
+    8.0
+   ]
+  },
+  "pxb-211188": {
+   "added": "2026-12-23T23:53:38+00:00",
+   "checked_at": "2026-12-23T23:53:38+00:00",
+   "creator_name": "43413641",
+   "creator_url": "https://pixabay.com/videos/id-211188/",
+   "director": "anthony_mandler",
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-23T23:57:21+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.691,
+      "composition": 0.623,
+      "emotion": 0.891,
+      "light_color": 0.677,
+      "motion": 0.64,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.53
+     },
+     "score": 0.7631,
+     "themes": {
+      "vintage_motorsport": true
+     },
+     "version": "3.1.0"
+    }
+   },
+   "dna": {
+    "blockiness": 1.022,
+    "camera_direction": -85.5,
+    "camera_motion": 1.175,
+    "contrast": 0.4955,
+    "edge_in": {
+     "embedding": "sihsrZEmp6ixrDKqQaFIKsElQyj+qK0pUSgDLOMZlqGNrJwpJKotLnelAZosIWioFZ+uq8alQKXNpv2o/aC3KXQYeKEcp0Ik2RwOrKcmL6vtpjSoNKj0IwWhSCWarJcsTylrqEYhXChAH2WjxKnSpm4nHKxgm7gh8Kr/pM2jDaPUIigkd5tELR4eOqyXqBGiGCkVKIEoDSc2pLcoKySNqowlsSA8qfWocB1lK/IqFafjqFEfuBxyqkgbm6ZPLDwhgqBFpDemKyVbLhQTZCjcJ/IkYaNRKMmWo6B7H52lkKjhJaaazqTELsunBqn6paioFqZjqJQm1yUbqrWlSyqlIaehKipwqRmroqfpJlygHCEWoUke7Z0sI12cih6LI0WV6S4nokmmo6g2K6wup53ZIf00IyCuJDMhJazdqvWlyqpnrIGk5CQgHl6bT50BmSAhWprTopAnjSgApIOPfKUUMQGtoCRCMKGnmiaGoDYVVygQGrGeYqejpkMjvyxkquStTiVopIQpQinoo1CobqUvGjSwvZ+jIn+jehzvJzYnZx/eJQ2kHKvlnnEnEp22LAadYCF8puKqEqnEo0OXK6gepioi6ih6pcCc5x7NJxYYKKSPJwCrPyi8pf2k8KQLKaWjZy8AIdAvO6hPJDQkjqlVqvCqByxAKNCfByKWqKcgmSE5oPYhe60vIbklKqlzqBEmE57DKZkfLp6oqS4kd6vvJrqiPSwqJW8oYCb0KH4m/qcypz2saSdsoG6ja6gDqIuqgaN2pCwo9wyJpV0jM6iXqdCofyL2Hleq0jA2qmGlh6YcqAIehqX7tH+j15bomDmrw6s6IGsmZ6cDIo2uh6l9Kv0eragiDQQvMytNotKmpCXkqTGit6bdmMwnmCgrnwukcKbOHxumoqS0qnCY2aSZJhorZK0AKagqRy+TLRWrISj5q/ypOa4aLJUmMqH+qHoeKa1HKriohCfplNWkbqnaKHQkQyl5me2kTCobK1yemp9DKXiidCqIK08ZshaLK3miOZtULcCsbYtUKPmfeiloKrsoXiherGskCKeQHCQLBSkspq8ZvyYmpZQfNCavJpMdravKpUWpB5wzKCSoFaVeKT2pPRBRHnYoQiyAkDgR3iXTrEwoE6fmJqOmSaG1IyseYKjEJg6luKn7JvWcfCokHdct8SAII5kX0KlnqGWqiymoKrMbOyr2qKOeoZy5KAqo7aJ+qMmmQILvKNUoEKw1p5kaQauBGyKs5ajZqA+mwCQAovMsFJzlrRooUKXpJKeh3ahrJJusmCXDLHSpLypupj8ncC1YpZQariX5p6aj1h1llXsp56rCoFIpWSxpJuMpU6Lwny2dH5y4pPajn5tMEw==",
+     "lab": [
+      47.03,
+      -1.42,
+      23.26
+     ],
+     "luma": 0.4372849464416504
+    },
+    "edge_out": {
+     "embedding": "dCjgqz4qNKjbrfWphaJzKc0pv6AlqNAn4STpKSCe26R6rWsrF6thLJqkIxwRIWmnvZzzqdCpwqehI+eoSKCKKboiTaYHnG4lNhpkrL8lxKoeqbepKKdHJsWZEiN4qlArLSjDqCUjuihJoNYiiq8QqLMkkal/IWKhA69spxyiT6ZhqEIg559JKSMojat0qHKnVythlNYn0SZoqXYnJ5iIpR8lsSVYqvyocScdK5EsBqj5oRCnBpZTq6KmUafELGSYIhqUnb2mzSh+LKAgvSluKT4oPCDtIMaonyPyGp4lEap2KH0mZRoJLYWqgKi6pJOfFalRqEkmpRlBqFun4yR5JAEYkil1qbCsQKkuJUagUSq8onUhWaZvKwykpR6hHMOnUS6FqA6oQqBkJVcs6hz1oFo1PqHuIBsldasRqpYkE6xBrPsdISUqHvckOqrLH4igAKcKpMIoUyrwpaYhiqRoMrqtLSnjLg2mgiy8nSYoIChvpQ2ktp0ppw+J/Swfqw6sjCV1n5wpFSmzli+pQ6BHpBywbps9IHmNZybwI6skYKCXIySdwqz+p+8lOSMbLFqkpCXgqdmseCOhpZSnpqVyqHAkDCMVoIkejSSuIqQlhqSPnYSmnI9KkSOh0aQ8JhyqpC28JqgumqknINMkK6dSqhyfHCyWGhYiIpxyqEChmCX2JNiVla1KHYIkHalZqE4kWaQoKlUjFKYlp0UlZKwEJWwgJioVKHApcySdKGkj6CPopD2qgSKCJneg5qLhqFWqv51CpKMg+CARqE2RDaTpqNuqYKQMKYGrdS/Uq5mjch5hofiSqqlZtYYkJKE8o9mqpKoMGOcoHqb+JRmtEKhtKfwg9KfwnaotgCtIpZGoeimTqy0QGqQepEMkHSb3GZCoYqSQHDikLCP7qL4j0h/YKPwq86pqKvMpCyyqLcyqWiVBrAepW62jLKghu6dAq6Ge5KzZK26nDiqdIkynv6iOGIsqvicdlDkbfCmsK86hRSerJf2hfSiGKs6i0SgTKf4eICHULXSuNpy/JWCSmiobLHIoWiunrIAm96lEnykMmSibpaoXgyhEozkcRSPQJJqh1KnipheqhiUQkIGc7KQEKtKo0CHKFbkoGi3IHm0j+Sabqlgp8qfcJAmm/CDjJgGqS6WOJFCkBavbIpQc7SYYoMEulpo8KWcf+KgKqMiqOSh4HKyeTSu2qt+klJ4WKXCgeaKmowKkMSguKtwliKg8FsGd9avAnlqs6qmiqE+gvKdApxcsQCQDrBgpk6QwIWCS56gJJP+s5yi6KrKnZCkqo2IkFizeGO0cgp1QqFWcmiLbJaYpG6kHn5ooqSkJKpomA6U2o34ZcSiwpPii/h7Fow==",
+     "lab": [
+      54.62,
+      2.76,
+      26.75
+     ],
+     "luma": 0.5135486721992493
+    },
+    "embedding": "Cyi4rUQkF6bErYCpfKH7KN8oRh6nqGsogSR0K94dlKFsrdsqo6rALTSlhZrEI1WoH6HuqgOpcqaQGqyoL6hUKSEiLqcwpR0j7hlFrMImQazsqLyl8aZAJC2i2yKfqiEsCCn6qOQjzyq+EbuS3q0XpTwl5qoXmr2haK1rqE+jSKMYoxgjvZniKvwhTaw4qUKm4yitJGwomyecpqInYiBuqbIj7STEqSSpTSQQLHMssqUPpRadWyBYqi2hlqeGLAkhhJwwozak/igxLRQhjCgRJzMleaE4JP2l/pxFIMwi26mAJa4jg6T5Lb+pT6nRo5WlBKbqqUAlTiPfqKCmYyjeJA4CNylCqtGsgKh/JciWfym6o30kiKNoKBmklCOzFbuiay6zpramsqfcJ+ctkpthl1o1XpxSIkohgqtLqc2ZL6owrbifBSSLH+chpKSQIOQYFaMZpPooaSdRpliOR6X9MXetkSUWMBio9ynekDknailUn1OiuxmYpY0gzCxWq5OuFCZXnu4qLykJl4ipXaL7FsGvgBxXHl6iJSLkJLYkVw0tJGKgw6w9p1YlyxnpKgGiPiQVqGasx50vor2iQKjspt8gJiTKpJqCKiLwJAQd2qZ1IiGpTSY9ot6eyKXFJqqoFC+AJQ8vE6kpITEkGqjXqEmokysCJLsV4Q43qbShJyOUJD+ZIK6QI3Yk6KdLqAglbKMJKkse3aR9qO0kw6ojJNMftSuwJl4peCWHJ1Ql8x/6piyrWScmHLehOad0p2eqa5/AotwlvB4qqBsgrqLWqVGr6YGWJ/6qny4xqz2kbJX+pwKYu6VYtQGVzJt8pHuoCautFC0oG6TDJJqu7KgXKZIiHqhCmYguvSsMpAmoxiU+qyMQfqc5ob8idicook+o8KcvIJmkU6RqqoIgaZeGJpsp0avcKdopIi08LSCsdiV7qyCq8K0ULb8mKKf0qt2ZTK1nK62oGCjDH32l5KjCIr0mOCg2DG6epimbK+qeCSUKJ4ejSSl6KhyjqCR3KluaXRoNLpOtvRuEJ2mjhypXKy4qrirhqyMl3amGDS4bgihIpmWWLSmJpjIaMSXiJG+csauHpwupDSUGIsyk5qU4KpKoISPxHa8obixwHc4g+iVQrJYp0KZ/IUim7JqeKByoKqjKJeqlw6liJmahbiiOoSoushxiKIkcHKnrpUGrHSjiKLwZmiokq9yic5olKHKmnKEep1ConiNJKk4mMKmioG2YNqt4lHisAqkZp2ijPKIZpYQsBR4braApraQ9k7ST4adHJ7OsvikqLLqoUCqNpa4kFy3dIf0eJySOpsSgQSO6HzEofakEoFUpJiuJKQYnJaNyoEKcwB0ypuuhLB59nA==",
+    "hdr": false,
+    "height": 2560,
+    "lab": [
+     49.63,
+     1.11,
+     24.68
+    ],
+    "luma": 0.4639,
+    "moment": 0.0189,
+    "motion": 31.8144,
+    "noise": 11.851,
+    "quality": 0.4276,
+    "ref_score": null,
+    "samples": 10,
+    "sharpness": 3281.4787,
+    "shot_size": "medium",
+    "subject_motion": 2.216,
+    "subject_x": 0.487,
+    "subject_y": 0.451,
+    "version": 2,
+    "warmth": 24.46,
+    "width": 1440
+   },
+   "height": 2560,
+   "id": "pxb-211188",
+   "last_used": "2026-12-23T23:53:38+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-211188/",
+   "query": "vintage motor racing",
+   "runs": [
+    "51452527348"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2024/05/08/211188_medium.mp4",
+   "theme": "vintage_motorsport",
+   "title": "motorcycle, bike, biker, sport, action, offroad, motocross, rally, motorsport, race, extreme, speed, mud, dirt, helmet, competition, outdoor, adventure, racing, thrill",
+   "usage": [
+    {
+     "at": "2026-12-23T23:57:21+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      4
+     ],
+     "run": "51452527348",
+     "seconds": 3.17,
+     "slot": null,
+     "theme": "vintage_motorsport",
+     "version": "3.1.0"
+    }
+   ],
+   "width": 1440,
+   "window": [
+    0.04,
     8.0
    ]
   }
