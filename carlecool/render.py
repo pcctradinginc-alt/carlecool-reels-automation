@@ -840,13 +840,19 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     else:
         storyboard, motion_matched = make_board(seed0)
     storyboard = look_mod.frame_exact(storyboard, total_frames, FPS)
-    mix_groups = (story or {}).get("grace_grit_groups")
+    mix_groups = (story or {}).get("mix_groups")
     if mix_groups and not hook_base:
-        from . import grace_grit
+        from . import mixes
+        mix = mixes.of((story or {}).get("mix_theme"))
         locked_mix = {0, len(storyboard) - 1}
         if payoff_info.get("slot") is not None:
             locked_mix.add(payoff_info["slot"])
-        storyboard = grace_grit.balance(storyboard, source_durations, mix_groups, base, locked_mix)
+        if hasattr(mix, "stage"):
+            storyboard, clip = mix.stage(storyboard, source_durations, mix_groups, base,
+                                         payoff_info.get("slot"), emotion or [])
+            if clip is not None:
+                payoff_info.update(clip=clip, score=emotion[clip])
+        storyboard = mix.balance(storyboard, source_durations, mix_groups, base, locked_mix)
     planned_matches: list = []
     if v3_cfg and ("match_cut" in techniques or twist.get("means") == "match_cut") and len(storyboard) > 3:
         # Creative Engine V3: free shots reordered for shape / position / colour matches,
@@ -974,19 +980,26 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # matters more than the seamless seam
             storyboard, loop_sealed = before_seal, False
             print("Format: loop seam left open so the opening keeps the action unresolved")
-    if mix_groups and not hook_base and not grace_grit.ratio(storyboard, mix_groups)["ok"]:
+    staged = storyboard
+    if mix_groups and not hook_base and hasattr(mix, "stage"):
+        # format, ending and loop seam may have moved the payoff or put a clip next to itself
+        staged, clip = mix.stage(storyboard, source_durations, mix_groups, base, payoff_info.get("slot"),
+                                 emotion or [], {(format_info or {}).get("resolution_slot")})
+        if clip is not None:
+            payoff_info.update(clip=clip, score=emotion[clip])
+    if mix_groups and not hook_base and (staged != storyboard or not mix.ratio(storyboard, mix_groups)["ok"]):
         # The story format, the ending and the loop seam change clips after the first balance
         # (run 51162360283: 44 % ballet). Same cut times; opening, ending and payoff stay.
         locked_mix = {0, len(storyboard) - 1} | {s for s in (
             payoff_info.get("slot"), (format_info or {}).get("resolution_slot")) if s is not None}
         before_mix = list(storyboard)
-        storyboard = grace_grit.balance(storyboard, source_durations, mix_groups, base, locked_mix, reuse=True)
+        storyboard = mix.balance(staged, source_durations, mix_groups, base, locked_mix, reuse=True)
         t = 0.0
         for old, new in zip(before_mix, storyboard):
             if old != new:  # the movement placed on the music went with the old take
                 sync_points = [p for p in sync_points if not t <= p < t + old.duration]
             t += old.duration
-        print("GRACE & GRIT rebalanced after format and loop:", grace_grit.ratio(storyboard, mix_groups))
+        print(f"{mix.LABEL} rebalanced after format and loop:", mix.ratio(storyboard, mix_groups))
     # Creative Engine V3: sampling techniques of the duo (and a twist that needs one). Never
     # on a shot whose movement was put on the music, never on the loop seam or the format's
     # tease / resolution: the measured sync cannot get worse.
@@ -1082,6 +1095,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 fps_cache[s.source_index] = look_mod.probe_fps(videos[s.source_index])
         slowable = [look_mod.slowmo_factor(float(look.get("slowmo") or 1.0), fps_cache[s.source_index], FPS) > 1.0
                     for s in storyboard]
+        if (story or {}).get("mix_theme") == "blur_club":
+            # slow motion stretches the way to the movement: a shot synced to the music stays in real time
+            at = [sum(sh.duration for sh in storyboard[:k]) for k in range(len(storyboard))]
+            slowable = [ok and not any(a <= p < a + sh.duration for p in sync_points)
+                        for ok, a, sh in zip(slowable, at, storyboard)]
     shot_look = look_mod.plan_look(look, features, starts, [s.duration for s in storyboard],
                                    seed=f"{features.excerpt_start}|{os.getenv('GITHUB_RUN_ID', '')}", mono=mono,
                                    slowable=slowable)
@@ -1321,7 +1339,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             overlays += sampling.split_overlays(eff, source, videos[eff["partner"]], shot.source_offset, FPS,
                                                 width, height,
                                                 [f"eq=saturation={saturation:.3f}:contrast={contrast:.3f}"]
-                                                + list(style_grade or []))
+                                                + list(style_grade or [])
+                                                # a black-and-white shot stays black and white in both bands
+                                                + (["hue=s=0"] if styling.get("bw") else []))
         if styling["leak"] and leak is not None:
             # Warm light leak blooming in and out at the start of the shot (Lana).
             flip = "hflip," if index % 2 else ""

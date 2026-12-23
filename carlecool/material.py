@@ -73,14 +73,19 @@ def pixabay_count(director: str, theme: str, locked: set[str], session=None) -> 
 
 
 def grace_grit_count(director: str, locked: set[str]) -> dict:
-    from . import grace_grit, scene_store, theme_gate
-    counts = {"ballet": 0, "hiphop": 0}
-    rule = _rule(director, grace_grit.THEME)
+    return mix_count(director, "grace_grit", locked)
+
+
+def mix_count(director: str, theme: str, locked: set[str]) -> dict:
+    from . import mixes, scene_store, theme_gate
+    mix = mixes.of(theme)
+    counts = dict.fromkeys(mix.GROUPS, 0)
+    rule = _rule(director, theme)
     try:
         if scene_store.configured():
             _, _, index = scene_store.runtime()
             for cid, entry in index.items():
-                group = grace_grit.group(entry)
+                group = mix.group(entry)
                 if (group and cid not in locked and scene_store.ID.fullmatch(cid)
                         and entry.get("source") == "upload"
                         and str(entry.get("licence") or "unknown") != "unknown"
@@ -88,15 +93,16 @@ def grace_grit_count(director: str, locked: set[str]) -> dict:
                                                         str(entry.get("query") or ""), rule)):
                     counts[group] += 1
     except (OSError, ValueError, RuntimeError) as exc:
-        print(f"GRACE & GRIT catalogue unavailable ({type(exc).__name__})")
+        print(f"{mix.LABEL} catalogue unavailable ({type(exc).__name__})")
     total = sum(counts.values())
     return {"library": total, "pixabay": None, "total": total, "known": True,
-            "private_groups": counts, "ready": min(counts.values()) >= 2}
+            "private_groups": counts, "ready": all(counts[g] >= n for g, n in mix.MIN_CLIPS.items())}
 
 
 def estimate(director: str, theme: str, locked: set[str], *, data: dict | None = None, session=None) -> dict:
-    if theme == "grace_grit":
-        return grace_grit_count(director, locked)
+    from . import mixes
+    if mixes.of(theme):
+        return mix_count(director, theme, locked)
     lib = library_count(director, theme, locked, data)
     if director == "diamond_visuals" and theme == "street_sports":
         # The private basketball archive already exists; no stock-only bias at preflight.

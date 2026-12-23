@@ -365,8 +365,9 @@ def _choose_song(run: "ReelRun") -> None:
         forced_theme = edit["theme"] if edit else os.getenv("CARLECOOL_THEME", "").strip().lower()
         excluded = [t.strip() for t in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",") if t.strip()]
         # a theme with "rotation": "off" (e.g. homecoming_kindness) can still be chosen by hand
-        if director_v2 == "diamond_visuals" and forced_theme and forced_theme not in programme.theme_candidates(director_v2):
-            raise ValueError("Diamond Visuals supports only grace_grit and street_sports")
+        if director_v2 == "diamond_visuals" and forced_theme and forced_theme not in (
+                (_dirs_v3.get(director_v2) or {}).get("themes") or {}):
+            raise ValueError("Diamond Visuals supports only grace_grit, street_sports and blur_club")
         requested_group = (forced_theme if forced_theme in _dirs_v3.theme_groups(director_v2)
                            and forced_theme not in (_dirs_v3.get(director_v2) or {}).get("themes", {}) else None)
         if forced_theme and (forced_theme in programme.theme_candidates(director_v2) or
@@ -805,10 +806,11 @@ def _search_stock(run: "ReelRun") -> None:
     from . import decisions as _decisions
     _decisions.set_theme(theme)  # scene marks of the reject form count only in their theme
     search_rotation.THEME_KEY = f"{themes.key_for(style_name, style_variant)}/{theme}" if theme else ""
-    if theme == "grace_grit":
+    from . import mixes
+    if mixes.of(theme):
         run.keep({"candidates": [], "focus_family": None, "long_memory": set(),
                   "prerank": [], "style_fit": {}}, "candidates", "focus_family", "long_memory", "prerank", "style_fit")
-        return  # the two private approved archives are the entire palette
+        return  # the private approved archives of the mix are the entire palette
     if config.coverr_key:
         apply_coverr_plan()
     candidates = gather_videos(config.coverr_key, features.mood, recent, wanted=(150 if _people_gate.PEOPLE_ALL else 60), keywords=keywords,
@@ -928,14 +930,15 @@ def _select_stock_and_library(run: "ReelRun") -> None:
     library.SAME_THEME_ONLY = (_people_gate.PEOPLE_ALL or world_reel) and not run.take("director_v2")  # owner, 11 Dec: clips of this world only
     library_ids: set[str] = set()
     library_diag = {}
-    if theme == "grace_grit":
-        from . import grace_grit
+    from . import mixes
+    mix = mixes.of(theme)
+    if mix:
         try:
-            pool = grace_grit.pool(footage_library, stock_limit,
+            pool = mix.pool(footage_library, stock_limit,
                 (set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent)) - keep,
                 keep, locked, used_at, run.take("direction_plan") or None, director=directors.current())
         except (RuntimeError, ValueError, OSError) as exc:
-            raise QualityTooLow("GRACE & GRIT private archive: " + str(exc)) from exc
+            raise QualityTooLow(f"{mix.LABEL} private archive: " + str(exc)) from exc
     else:
         pool = ([] if classic_pipeline() else library.candidates_fresh_first(
             footage_library, director=directors.current(), theme=theme, locked=locked, used_at=used_at,
@@ -1077,7 +1080,8 @@ def _add_archive_footage(run: "ReelRun") -> None:
         "accept", "edition", "kindness", "landscape_reserve", "locked", "output_dir", "paths", "planned_shots",
         "previews", "recent", "scene", "scene_prompts", "selected", "sporty", "stock_limit", "style_decision",
         "style_name", "style_variant", "theme", "unique")
-    if theme == "grace_grit":
+    from . import mixes
+    if mixes.of(theme):
         run.keep({"archival": [], "info_dv": {}, "people_queries": [], "portrait_paths": set(paths)},
                  "archival", "info_dv", "people_queries", "portrait_paths")
         return
@@ -1362,7 +1366,8 @@ def _prepare_shots(run: "ReelRun") -> None:
     # signature accents added below).
     opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay", "owned")
                     or str(v.id).startswith("scene-")}  # owner, 22 Dec: private scenes open too
-    if theme == "grace_grit":
+    from . import mixes
+    if mixes.of(theme):
         opening_pool = set(range(len(selected)))  # private human movement is the hook
     if scene.get("prelinger_titles"):
         opening_pool.update(i for i, video in enumerate(selected) if video.source == "prelinger")
@@ -1382,7 +1387,7 @@ def _prepare_shots(run: "ReelRun") -> None:
     sport_reel = run.peek("director_v2") == "sport"
     if sport_reel:
         print("Signature shots: off (sport Reel shows its sport only)")
-    if signature.enabled() and not themes.focus() and not sport_reel and theme != "grace_grit" and (config.coverr_key or pixabay.configured()):
+    if signature.enabled() and not themes.focus() and not sport_reel and not mixes.of(theme) and (config.coverr_key or pixabay.configured()):
         memory = recent_video_ids(previews, limit=signature.MEMORY_REELS)
         exclude = set(memory) | set(recent) | locked | {v.id for v in selected}
         # Friends/couples, flag, car and Americana belong to BOTH worlds (owner: also in Rubin); priority order, and the
@@ -1563,21 +1568,24 @@ def _direct(run: "ReelRun") -> None:
     # later theme / coherence checks); only the image-quality floor may go down to keep_min.
     quota_floor = max(keep_min, needed_distinct(planned_shots, reel_length) + 1)
     mix_groups: dict = {}
-    if run.take("theme") == "grace_grit":
-        from . import grace_grit
+    from . import mixes
+    mix = mixes.of(run.take("theme"))
+    if mix:
         entries = run.take("footage_library").get("clips", {})
-        mix_groups = {i: grace_grit.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
+        mix_groups = {i: mix.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
+    # BLUR CLUB: a blurred crowd shows no measurable person, but it is the opening of this theme
+    mix_keep = mix.openers(mix_groups, shot_dna) if mix and hasattr(mix, "openers") else set()
 
     def drop(candidates, why, limit=None, floor=None):
         n = 0
         for i in candidates:
             if len(usable) - len(left) <= (quota_floor if floor is None else floor) or (limit is not None and n >= limit):
                 break
-            if i in left:
+            if i in left or i in mix_keep:
                 continue
-            if mix_groups and floor is None and not grace_grit.keeps_mix(
+            if mix_groups and floor is None and not mix.keeps_mix(
                     i, mix_groups, [j for j in usable if j not in left], max(planned_shots + 2, quota_floor)):
-                continue  # a quota never empties one of the two worlds
+                continue  # a quota never empties one of the worlds
             left.add(i)
             n += 1
             print(f"Director {director_v2}: left out {selected[i].id} ({why}; score {scores[i]['score']})")
@@ -1868,7 +1876,8 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
         archive_ids = {v.id for v in archival}
         bonus = ({} if _people_gate.PEOPLE_ALL else
                  {i: coherence.ARCHIVE_BONUS for i, v in enumerate(selected) if v.id in archive_ids})
-        cut_protected = protected | ((on_theme - left_out) if themes.focus() or run.take("theme") == "grace_grit" else set())
+        from . import mixes
+        cut_protected = protected | ((on_theme - left_out) if themes.focus() or mixes.of(run.take("theme")) else set())
         # P0 13 Dec: a V2 director's archive minimum is identity (Mandler 30 %) — archive clips
         # look different from colour stock BY DESIGN, so the look-alike cut never takes them
         from . import direction as _dir_arch
@@ -2041,15 +2050,20 @@ def _render(run: "ReelRun") -> None:
         story_cfg["clip_features"] = run.take("director_features") or {}
         story_cfg["clip_people"] = run.take("people_flags") or {}
         story_cfg["dramaturgy"] = dict(direction_plan.get("dramaturgy") or {})
-    if run.take("theme") == "grace_grit":
-        from . import grace_grit
+    from . import mixes
+    mix = mixes.of(run.take("theme"))
+    if mix:
         story_cfg = dict(story_cfg)
         entries = run.take("footage_library").get("clips", {})
-        groups = {i: grace_grit.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
+        groups = {i: mix.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
         left_out = set(left_out) | {i for i, kind in groups.items() if not kind}
-        if any(sum(kind == g and i not in left_out for i, kind in groups.items()) < 2 for g in ("ballet", "hiphop")):
-            raise QualityTooLow("GRACE & GRIT: too few usable clips in one of the two worlds")
-        story_cfg["grace_grit_groups"] = groups
+        if any(sum(kind == g and i not in left_out for i, kind in groups.items()) < 2 for g in mix.GROUPS):
+            raise QualityTooLow(f"{mix.LABEL}: too few usable clips in one of the {len(mix.GROUPS)} worlds")
+        story_cfg.update(mix_groups=groups, mix_theme=mix.THEME)
+        if hasattr(mix, "openers"):  # BLUR CLUB: out of the blur into one sharp ballet scene
+            opening_pool = mix.openers(groups, shot_dna, left_out)
+            sharp = mix.payoffs(groups, shot_dna, left_out)
+            emotion = [sharp.get(i) for i in range(len(selected))]
     direction_look = (dict(direction_plan.get("look") or {}, cut_rules=direction_plan.get("cut"))
                       if direction_plan else {})
     direction_grade = list(direction_plan.get("grade") or []) if direction_plan else []
@@ -2172,13 +2186,16 @@ def _render(run: "ReelRun") -> None:
     for edit in other_edits:  # variant B and hook variants are checked the same way
         off_theme_used += _theme_gate.violations(
             [selected[i] for i in edit.get("used_sources") or () if i < len(selected)])
-    if run.take("theme") == "grace_grit":
+    if mix:
         for edit in [details] + other_edits:
-            mix = grace_grit.ratio(edit.get("edit_plan") or [], groups)
-            edit["grace_grit_mix"] = mix
-            print("GRACE & GRIT screen-time mix:", mix)
-            if not mix["ok"]:
-                raise QualityTooLow("GRACE & GRIT: final mix does not meet 70/30 target tolerance")
+            shares = mix.ratio(edit.get("edit_plan") or [], groups)
+            edit[f"{mix.THEME}_mix"] = shares
+            print(f"{mix.LABEL} screen-time mix:", shares)
+            if not shares["ok"]:
+                raise QualityTooLow(f"{mix.LABEL}: final mix does not meet the target tolerance")
+        if hasattr(mix, "signature"):
+            details["blur_to_sharp"] = mix.signature(details, groups, shot_dna)
+            print(f"{mix.LABEL} blur → sharp:", details["blur_to_sharp"])
     if off_theme_used:  # last line of defence: no off-theme clip ever reaches a review mail
         raise QualityTooLow("Theme gate: the edit used clips outside the theme: " + ", ".join(off_theme_used)
                             + ". No review mail sent.")

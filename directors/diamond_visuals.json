@@ -123,6 +123,67 @@
       ],
       "rotation": "on",
       "weight": 2
+    },
+    "blur_club": {
+      "label": "BLUR CLUB – Underground Club × Ballet × Dance",
+      "topics": [
+        "dj",
+        "nightlife",
+        "ballet",
+        "dance",
+        "hiphop"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "underground club",
+        "dj night",
+        "club crowd",
+        "dance floor",
+        "nightclub dancing",
+        "ballet performance",
+        "ballet dancer",
+        "street dance"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "prelinger": false,
+      "lines": [
+        "out of the blur",
+        "the night comes into focus"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove",
+        "sound": "dark"
+      },
+      "bildwelten": [
+        "club_red",
+        "night_haze",
+        "mono_graphic"
+      ],
+      "look": {
+        "grain_boost": 2,
+        "dissolve": 0,
+        "light_leaks": false
+      },
+      "grade": [
+        "eq=saturation=0.38",
+        "curves=all='0/0.035 1/1'"
+      ],
+      "tint": 0.2,
+      "mix": {
+        "club": 0.5,
+        "ballet": 0.3,
+        "dance": 0.2
+      },
+      "private_only": true
     }
   },
   "search": [
@@ -340,6 +401,27 @@
           "a black and white extreme close-up of a face in hard side light",
           "a lone figure in a large dark industrial hall",
           "long graphic shadows on the ground"
+        ]
+      },
+      "club_red": {
+        "label": "Club Red (Blur Club)",
+        "palette": {
+          "Night": "#0A0709",
+          "Signal Red": "#D3182A"
+        },
+        "base": "Night",
+        "grade": [
+          "eq=contrast=1.06:saturation=0.90:brightness=-0.015"
+        ],
+        "look": {
+          "match_transitions": true,
+          "grain_boost": 2
+        },
+        "wanted": [
+          "a blurred crowd in red club light",
+          "a dj at the decks in a dark club",
+          "a dark silhouette of a dancer in red backlight",
+          "a ballet dancer in a single spotlight on a dark stage"
         ]
       }
     },
