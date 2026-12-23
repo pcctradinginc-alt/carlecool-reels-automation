@@ -54,7 +54,7 @@ def tempo_filter(tempo) -> str | None:
     speed, ramp = tempo
     if ramp:
         return "setpts='if(lt(PTS*TB,0.2),2*PTS,PTS+0.2/TB)'"
-    return f"setpts={speed}*PTS" if speed > 1.0 else None
+    return f"setpts={speed}*PTS" if speed != 1.0 else None
 
 
 # ---- where a movement may land

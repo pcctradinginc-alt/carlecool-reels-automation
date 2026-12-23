@@ -136,3 +136,37 @@ clip id **and** SHA-256 it was measured on; `VERSION` in `clip_motion.py` makes 
 across a cut inside the clip while there is another one, not blurred or black, footage already
 shown last; the analysed best window is a bonus. The text check looks at the shown window, and
 moving away from text keeps clear of cuts too. Report: `clip_windows`.
+
+# Phase 4: clip and song planned together
+
+Code: `sync_plan.py` (replaces `look.align_motion`, `_refine_sync` and `sport_edit.align_action`
+while V4 is on), `scene_store.beat_mix`, `clip_motion.shown` / `preview`.
+
+* **Loading:** `hydrate` and `library.private_first` keep the order (preference, quality, source
+  rotation) but bring at least 40 % `hit` and 25 % `flow`/`hold` clips when the permitted clips
+  offer them. Clips without a stored record count as neither.
+* **Planning:** every clear impulse against every accent in the shot. Score: accent 0.40, strength
+  0.25, confidence 0.25, picture 0.10; a second hit counts half, strong movement beside the music
+  costs. Coherence decides about exchanging clips (also with unused clips of the Reel's own pool).
+  Footage is never shown twice, no window crosses a cut, the GRACE & GRIT mix stays.
+* **Payoff:** takes part for every director and stays within 0.5 s of its chosen moment.
+* **Tempo 0.92–1.08:** only for a second hit, and only with at least 24 different source frames
+  per second. Otherwise real time.
+* **No clear impulse:** cut sync only; not planned and not counted as motion sync.
+* **Preview:** before a movement counts as planned, exactly the frames the Reel will show are
+  measured. Weak movements (below 0.25) and ones with a nearly equal rival are left out.
+
+## Two findings
+
+* A shot that started between two source frames was shown up to 47 ms early: ffmpeg's `fps` filter
+  dropped the first tick. With V4 on, `start_time=0` keeps the clock (at most 18 ms remain at 24 fps).
+* The finished file is now measured with the detector used for planning (`sync_plan.measure`, same
+  thresholds). The old test looked for a single-frame jump and missed real movements. A planned
+  movement that is not clear in the file stays "not measured", never a hit.
+
+## Limits
+
+A subject that fills less than about a tenth of the picture is not measured as a movement, and
+small tempo changes were never needed on the 50 archive clips (only on synthetic ones).
+
+Reports: `sync_plan` and `motion_sync` in the render details.
