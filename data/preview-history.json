@@ -8738,6 +8738,38 @@
         "space": "tight",
         "bpm": 86.1
       }
+    },
+    {
+      "at": "2026-12-23T23:58:48+00:00",
+      "kind": "test",
+      "run_id": 51452527348,
+      "track_id": "2437525038",
+      "video_ids": [
+        "scene-69e457692d4d309b6de4d7a6badb2c62",
+        "pxb-78700",
+        "wm-380e520b8ac8",
+        "wm-b081cbdad4ab",
+        "pxb-211188"
+      ],
+      "sha256": "22d74ebb1a86452ec242e18a3f6eac4a2d3568225e42c5702b96e631277f38a5",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "vintage_motorsport",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "short",
+      "director": "anthony_mandler",
+      "bildwelt": "ride",
+      "dominant_colour": "Sunset Gold",
+      "director_version": "3.1.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 152.0
+      }
     }
   ]
 }
