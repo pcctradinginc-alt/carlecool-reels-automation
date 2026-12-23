@@ -535,7 +535,7 @@
      "posts": 6,
      "median_views": 11.5,
      "median_completion": null,
-     "median_avg_watch_ms": 5103.0,
+     "median_avg_watch_ms": 5072.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -543,9 +543,9 @@
   }
  },
  "production_success": {
-  "slots": 99,
+  "slots": 100,
   "delivered": 96,
-  "success_rate": 0.97,
+  "success_rate": 0.96,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -588,6 +588,12 @@
     "delivered": 5,
     "failed_or_open": 0,
     "success_rate": 1.0
+   },
+   "diamond_visuals": {
+    "slots": 1,
+    "delivered": 0,
+    "failed_or_open": 1,
+    "success_rate": 0.0
    }
   },
   "themes": {
@@ -660,6 +666,11 @@
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
+   },
+   "diamond_visuals/grace_grit": {
+    "attempts": 1,
+    "delivered": 0,
+    "success_rate": 0.0
    },
    "sport/american_football": {
     "attempts": 10,
