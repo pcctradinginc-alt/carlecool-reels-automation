@@ -123827,6 +123827,81 @@
     0.0,
     7.67
    ]
+  },
+  "pt-b79dca3b-001c-42a6-8a3b-9dc51d98fd0c": {
+   "added": "2026-12-23T20:01:24+00:00",
+   "checked_at": "2026-12-23T20:01:24+00:00",
+   "creator_name": "amal (peertube.dngr.us)",
+   "creator_url": "https://peertube.dngr.us/videos/watch/b79dca3b-001c-42a6-8a3b-9dc51d98fd0c",
+   "director": "woodkid",
+   "dna": {
+    "blockiness": 1.042,
+    "camera_direction": -90.1,
+    "camera_motion": 0.466,
+    "contrast": 0.5448,
+    "edge_in": {
+     "embedding": "6acNrIkuaiXMp8ch1x3uJ08jwSMzKdamTyTsKiQh8CFcJAecx6eOrEQkzJ5XnQ2dSihlIpOlcShwp9onRqTMnNGpOSRDIqkr3iIjLGaeoylJIZekyaylJFoo1puaLXWcgilKH3AoqiqApCMkUqAMqM4hhCYiJN4loqgurNwCByJ2Jo0mRJzEqGCiR6Keq0mjeiqlLp+kki75Lysq0qBSHsErFCcKooykVildKUmo7CoSMMqgTKcgIA+mliawnZcos6bQKgaqEyjbnRyk06frlvIleagrIBgjyw8bpKqqYaR+qDQoniRyquqkP6JQpNyok6F8nkAoKybTqWUhMykAG4WlgyV0n6akEKgwKDajEykYIDyqTw0OIDCnFKUxI80ooSOqJpKlWiKHI7MlJJv9oAA22yOJqSkgkaaNpKoc1iQiKacmWiZppoCUoaK5KQOpB596JFsnY5oxqC0gA5A+Jj0hQC0uNB+f06eoqO6oWB2YFBootyx1plydfSrmLBYqSKecGzomQqSLqhuoiKh1pFqpWy6Ppmej7agyJJ8oaiejIlMhxCgWKsmn5qrYKYWcUqAQqBQoPSgwIAkoIBapFuIsm6VmoEAqj5xFlZYr/6qXqDQngCXHIFKp2iFFrSkhpZzxrJ0nWqRko/eko50sMN+oYCnmrA2ocyWeq1aeYBajJCco/K08rBukyqETkpyhsyLBpj0gBJQpKhid65vRpRki6pPSpz2jnKbHmDuiQK4vLOgoZyV0JEysOyDdJkOfix1RqcykaqbsKOGhCKh3KDCbF6cJIfKew52dKIEcMac9JGmkSykFtoekpiLiHJaqWSAjpOofOSZ1qNukTR7iI30hoarlma2mxSfFmGOtjaG/oTesuhnspKeotSz3o9QeAyngpuesnio0pWGonCG7HAspHaNTpWAlJCmsKW6nHSazGD0hiSRbIRirzy0WoS+ZP6jhIJCmS6YlpIMlxSUnFCyqnScInyWh0KYYqAQgGizcG52jaYzVKXGn0DCHn3WpMSBhKSIlACWooSmkH6ZApL6OXqpsIYekMZJVo62jVRg1muEacKXcKyynXip8JB+kUh7enlssdih9Hd8nBqeRHGYl36YQKNgg46RtoPakzKQFK2ynU6Zcrase3iB5q+MtpahHISAeSB2WJ+MonyIBm/kg1ybtpgqWxCfFJYqknCUJpImhvSw/qZCk0qZYKB+mUC2Soc8biSQAJ64WYSZLHj8m+iDOqkqoxaNbIy6hjac6oOMnG6YNrXgkBp6FLhGqEaQ2HEYjMS7dpVWsA6RirSqfiSiTps6JuioPGR8ZfSwGo40gSiqpJLQlVyTKI5+smaoSpFik/qGxKaoeHZz6Gg==",
+     "lab": [
+      31.07,
+      0.19,
+      -1.0
+     ],
+     "luma": 0.3010792136192322
+    },
+    "edge_out": {
+     "embedding": "UpFGsL0sASmHI3UWRqcsKUwmsSlOJT+kGSORKX6YqSOVJMEgUKUZoi6plhlaJ00jwCp5CkskLyVeIL8pKamYIxSrLaVSnDwh0SZdHmOhfCzpnZSadqkzJmclsSZmLOcjSyq6IiwkNyKGFSWlIaG4nNykZ6JjmeomBKocraoYEahIJ82ouCAKq7GfRKR5q6Cr5iUWLc2jLy4UMBUi4iMep+0nvyRQo8GiWCmPJy4o6Ci9LyOiXqg9mGOrXyVJJBSkwaNrJQukvCiBLPKoFafZqKAk0Z7RIQKleqI3HpOs9SVMoUch2aXwpDokhKsVKEOryp8apkMhDqS7rRMpah09I4wdBaacnNMcGqkGHB4p8yNRIxmnJCfnon+hbKntqK4q3iURoWunjBIvJB0osKWVJ6k1TCNGm2IeFCf5ou4byR3/CqUpgyobJc4gQqNGLcmoYqjjJ6YpMZuqob6kgamzKvUe9CzTNL6otKqkpyul3SLZpgQcGyddpBuhjiuYI4MrPRupimsmi6MXHdij16Wloy6sby/qpaYlMphQoQqc7yANmtglfCIsqIqmQKRlJOKpBSe7qLUoJZ2qKTmkMCTPIW0rb6gaqCYoYSRkHMQs86YMoZ0igSCMlQ6XBKr9rNAlQanUresk0aSTqH4hBadqL5ipxSNSrV2lTah5q8QhCyCAGvcpBK3WowajoqMXqAkfAw1oqs4mcKpVKWccRK21qOAlHZw2pZ+dwqJZJe+jJqybJt4o1CXVGWCihqOFIKsZMSIiH9iaPBvMKiWmFaS3o+GZR6k3pQaklS1QJRea2qmZn4yk4SmutSeptps6I0CZt6KVHHGmbyZ/qOmW/CUjJsQmPqQZpXApKivGpa+tyRW3lOylu5cVJICnMigLnqeUaZ5SpvuppCgBpAKp5CXYn8EtCqu0qJUn+Sy4KTaklhm0HHIfyqitpS+spC4Gp3YeI6XtJ1erB6PjnW4cKSP+pGypJaJlo9Ka+6ZGo8ikJiQ1IPynL4oMJpyjWS59KIGqVaBsKjIhRygToioh0aENlSEn6iMbID6otKQhJqupkyixmJmoPRm4JSWpGCtDJkghvKD1IyErSyyyKvenRSJ4IuyYxaQkKo4lgaYon/GnrKc0KNGk1KgUraKlXpNKq8kvtiS1pyakYKY8J/4pOigTnYwjACQzqbeoxBvzJIQrEygDIIYivCxwo90aUKV0JPAn8iwHqIyZkSOUJT6dOig9KTobVCYsnFmlLxsOKw4X2iKWpEYkfKl/q+Mlpx1/KsWlDyLwpKQojCZiIIymKqCfqqMiq6B1LGehNTA+pckouCu3IO0k5ym/hiOf1hZAKPKvPqhEpC6oVSDgJgEp35AWHQ==",
+     "lab": [
+      34.33,
+      0.01,
+      -0.42
+     ],
+     "luma": 0.32784077525138855
+    },
+    "embedding": "AaUKr3wpzSKJHJ0k6KSsKEQjKSD2JO6hLCIzKB4i3h6CJ4mdFaTLqJqbvSJII/kcyCmHI4yiPCc4oUorDKiqJB6pHBbnH0glOSgZH6GjrChhlvKixKlKJw8oGSA9LOQZTCnwoVMm0ydtky4UIZgiouehHQu5okAjt6thrI4hVKV8IgmlWyDOq3+kl6fRq7Kp8yiULDOolC/WLtwkgCBcpBEpOyjGqFSmLimPJ1UjmCrXL2uWEKl1nV2pnyj6IyQbEp/bKJKmTiV3KiipBKj2pdAjWqAAmHKjgZzhmeapMwFCpcgh4x+tprMkgaqJIzOsR6ZoprsoWaBurHol8ScNkRagq6V1pDWgg6iuIo0oSSjYIyWpuCWKnImoeqZrouAoeSc0mjap7qBVJMwl4RtKIGo2JiWypFUkDZZspLIeQyM7JFgq1ymZG0Ie6aSaLPirYqZ+J7Im5x19pEaVQ6emKGEghS0TNTqlJKgcqkWojyArpPEiSy0mpTmnUSuyKAQnDqYcGeklS6OzowOnFafDpgeraDBBpNCGGqFEAy2ZHSZiH78n0SXJHveidqR0JHqoUyRIp5UnSKG+JGMdpCL9ELMsJqR9pQwqPCAzGKksXajtp2gl5iPlGA6k5qTYrLMkhqSGrZkpHKg+pomcj6N/MESokxwgrvimZ57Rq2YiG5wZEa4qt6o4pdijmRjdpOYZXhzqp8gl7KSPKsmUMKttpvEj7ZynpKqdCqVVHqCZoqw4KLImHiPIHamoV52rKJ8UviAVo8ilt5jNKBWiSRndGyCXpqfal7ajvCv6JXMgYqhQoBamwSpxtlyoNh4tn8GlJKCLG6+iDSZvqI+iyCBwJncmM6cPpVsoBilEoeWrhiDZGHupb5wSnX2o/iqclJGj/iNPp7yraijVkWepaiTJnBgtJasWp24oMirGJmamhCLwHikkxaKRoXGsaS3fpKsI/KanJY6q+6IXpB+jqp7Eni+n9iJmonmgAKnQo/SZkpfGJWOleKF6J9Gkoy9qIB2qRx6jKZAgXyfmoOKcdqDOogIghI4sFmimtKGuIT2oUSWBnYOkOqKWKDCokim2I6sgR6HAGkUraCpgKDgYvpVSH4MjXKQtKhcjD6byICmk7KUBKlOfcKWHrN6Y5J5fqnUvI6Ssn6ujSqe3KAcpGSQflUomjyS4pjekQigEIW0lzihymC2ejCyepVSjwKTzJAMi9iwtpmwIPSV0KOwdMSh7KUgaxB9jqB6oKAh9KDkgzyT9o7wjOaYlrZ0jV5xuLXmm8ZdJoOEh6ypxoCypzqILrAMaSJ05JX+bJC5ap6IjLitemOglFSsgIK8giyS1KGKuj6gfmt+mLyAtJBYm157uHw==",
+    "hdr": false,
+    "height": 480,
+    "lab": [
+     37.18,
+     0.05,
+     -0.6
+    ],
+    "luma": 0.356,
+    "moment": 0.0377,
+    "motion": 45.9992,
+    "noise": 9.039,
+    "quality": 0.4619,
+    "ref_score": null,
+    "samples": 9,
+    "sharpness": 1673.3226,
+    "shot_size": "medium",
+    "subject_motion": 4.334,
+    "subject_x": 0.485,
+    "subject_y": 0.576,
+    "version": 2,
+    "warmth": -0.61,
+    "width": 854
+   },
+   "height": 0,
+   "id": "pt-b79dca3b-001c-42a6-8a3b-9dc51d98fd0c",
+   "keep": true,
+   "last_used": "2026-12-23T20:01:24+00:00",
+   "licence": "Public domain dedication (CC0, PeerTube)",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page_url": "https://peertube.dngr.us/videos/watch/b79dca3b-001c-42a6-8a3b-9dc51d98fd0c",
+   "query": "boxer",
+   "release_asset": "pt-b79dca3b-001c-42a6-8a3b-9dc51d98fd0c.mp4",
+   "runs": [
+    "51424397644"
+   ],
+   "seconds": 8.0,
+   "source": "peertube",
+   "theme": "boxing",
+   "title": "WWII ARMY NAVY SCREEN MAGAZINE  BOXERS JACK DEMPSEY & GENE TUNNEY   \" TALKING ANIMALS \" 76634",
+   "width": 0,
+   "window": [
+    1.0,
+    8.0
+   ]
   }
  }
 }
