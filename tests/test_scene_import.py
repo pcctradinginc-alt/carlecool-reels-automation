@@ -557,7 +557,7 @@ def test_licensed_dance_needs_the_same_evidence_and_exact_bytes(monkeypatch):
     assert not owner_reviewed(batch.CameraJob(good), "b" * 64)
     monkeypatch.setattr(batch, "restore", lambda *_: pytest.fail("must stop before the file"))
     for change in ({"licence_url": ""}, {"licence": ""}, {"consent": False}, {"download_authorized": False},
-                   {"owner_reviewed": False}, {"theme": "motorsport"}):
+                   {"owner_reviewed": False}, {"theme": "classic_tennis"}):
         with pytest.raises(ValueError):
             batch.import_camera(batch.CameraJob(dict(good, **change)), None, "test")
 
@@ -583,6 +583,21 @@ def test_licensed_theme_scenes_reach_only_their_named_directors(monkeypatch):
     assert offered("anthony_mandler", "friendship") and offered("dexter_navy", "rooftop_friends")
     assert not offered("woodkid", "ballet_dance") and not offered("dexter_navy", "new_york")
     assert not offered("diamond_visuals", "grace_grit") and not offered("diamond_visuals", "street_sports")
+
+
+def test_every_rotating_theme_can_take_an_owner_delivery():
+    """A new delivery must not need a code change: each rotating theme of an active director
+    is reached by the archive, either directly or through one of the collections."""
+    from carlecool import camera_batch as batch, directors
+    reached = {route for theme in batch.LICENSED_THEMES - {"ballet_dance"}
+               for route in batch.archive_routes(theme)} | set(batch.ROUTES)
+    # new recordings of tennis, skating and streetball go to skate_bmx, tennis and the basketball
+    # collection instead; visual_sampling/grace_grit draws on the ballet and hip-hop collections itself
+    missing = {(name, theme) for name in batch.ARCHIVE_DIRECTORS
+               for theme, spec in directors.get(name)["themes"].items()
+               if spec.get("rotation") != "off" and (name, theme) not in reached}
+    assert missing <= {("anthony_mandler", "classic_tennis"), ("anthony_mandler", "california_skate"),
+                       ("dexter_navy", "streetball"), ("visual_sampling", "grace_grit")}
 
 
 def test_an_app_button_is_left_out_by_zooming(tmp_path):
