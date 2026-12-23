@@ -891,6 +891,25 @@
    "scene_clips": [
     "vX4nZgcRrJ"
    ]
+  },
+  {
+   "issue": 518,
+   "verdict": "rejected",
+   "at": "2026-12-23T21:25:54+00:00",
+   "reason": "off_theme",
+   "reasons": [
+    "off_theme",
+    "footage_or_theme",
+    "opening",
+    "emotion"
+   ],
+   "theme": "elegance",
+   "director": "woodkid",
+   "director_version": "3.1.0",
+   "slot": "2026-12-23-5",
+   "production": "regular",
+   "track_id": "2437525050",
+   "excerpt": "start"
   }
  ],
  "trend_choices": [
