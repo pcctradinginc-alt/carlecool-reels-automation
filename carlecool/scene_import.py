@@ -16,6 +16,7 @@ from urllib.parse import parse_qs, urlsplit
 import requests
 
 from . import (
+    clip_motion,
     directors,
     library,
     owner_footage,
@@ -402,6 +403,7 @@ def run(job, client, bucket, *, local_file=None):
         if not clip:
             raise RuntimeError("CLIP unavailable")
         predict = scene_vision.classifier(clip, job)
+        moves = {}
         index = {
             "clips": {},
             "request": {k: v for k, v in req.items() if k != "url"},
@@ -425,6 +427,10 @@ def run(job, client, bucket, *, local_file=None):
                 ExtraArgs={"ContentType": "video/mp4"},
             )
             index["clips"][cid] = entry
+            try:  # movement data for Sync V4; the import never depends on it
+                moves[cid] = clip_motion.measure(piece)
+            except Exception as exc:  # noqa: BLE001
+                print("Movement not measured:", type(exc).__name__)
 
         describe = scene_vision.describer(clip)
         analysis_job = CameraJob(job) if isinstance(job, CameraJob) else dict(job)
@@ -452,6 +458,10 @@ def run(job, client, bucket, *, local_file=None):
                 != index["clips"].keys()
             ):
                 raise RuntimeError("Index verification failed")
+            try:
+                clip_motion.put_batch(client, bucket, moves)
+            except Exception as exc:  # noqa: BLE001 - the backfill picks these clips up later
+                print("Movement data not stored:", type(exc).__name__)
         return stats
 
 

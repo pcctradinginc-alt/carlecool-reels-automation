@@ -7,6 +7,7 @@ boto3 calls scene_store / scene_import use, so both stores share one code path:
 
 Mapping of an S3 key ``scene-import/v1/<folder>/<name>`` to GitHub:
   * one release per folder (tag ``scenes-v1-<folder>``), the file is a release asset;
+  * ``motion`` holds the movement data of the clips (clip_motion.py), apart from the index;
   * clips are spread over 16 releases by the first hex digit of the scene id
     (``scenes-v1-clips-0`` … ``-f``): GitHub allows 1,000 assets per release, each < 2 GiB.
 
@@ -94,7 +95,7 @@ class GitHubReleases:
         if not key.startswith(PREFIX):
             raise ValueError("Key outside the scene store")
         folder, _, name = key[len(PREFIX):].partition("/")
-        if folder not in ("clips", "index", "inbox") or not NAME.fullmatch(name) or "/" in name:
+        if folder not in ("clips", "index", "inbox", "motion") or not NAME.fullmatch(name) or "/" in name:
             raise ValueError("Invalid scene store key")
         tag = f"scenes-v1-{folder}"
         if folder == "clips":
@@ -195,7 +196,7 @@ class GitHubReleases:
             def paginate(Bucket, Prefix):
                 folder = Prefix[len(PREFIX):].rstrip("/") if Prefix.startswith(PREFIX) else ""
                 tags = ([f"scenes-v1-clips-{h}" for h in "0123456789abcdef"] if folder == "clips"
-                        else [f"scenes-v1-{folder}"] if folder in ("index", "inbox") else [])
+                        else [f"scenes-v1-{folder}"] if folder in ("index", "inbox", "motion") else [])
                 keys = [PREFIX + folder + "/" + n for t in tags for n in sorted(store._list(t))]
                 yield {"Contents": [{"Key": k} for k in keys]}
         return _Pages()

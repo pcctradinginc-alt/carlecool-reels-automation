@@ -98,3 +98,41 @@ stops within 12 ms. Four of the songs have no event at all, and none is reported
 * In a break there may be no audible hit to measure a cut against; such cuts lower the coverage.
 * A wrong "one" from the beat tracker is not corrected by a drop; `first_downbeat_s` does that.
 * The calm part gets long shots, but not yet calm clips on purpose (phase 4).
+
+# Phase 3: movement data of the clips
+
+Code: `clip_motion.py` (measurement, store), `clip_windows.py` (shown part), `scripts/motion_backfill.py`.
+
+## Finding: picture difference does not find real movement
+
+The first version used the existing test (`look.impulse_evidence`: one frame step far above the
+rest). On 50 archive clips its strongest hits were missed cuts, dropped frames and a score board,
+because a kick or a turn runs over several frames. The records therefore use optical flow: the
+speed of the subject against the camera, in picture heights per second. An impulse is the moment of
+highest speed when it stands clearly above the half second before and after.
+
+## Record per clip
+
+`{v, sha256, duration, fps, real_fps, slowmo, impulses: [{t, strength, confidence}], calm, cuts, speed, fit, fits}`
+
+* `real_fps`: without repeated frames; `slowmo`: possible slow-down at 24 fps without repeated ones.
+* `cuts`: no movement explains the new picture, and it changes at least 35 % of the area.
+* `fit`: `hit` (clear impulse), `hold` (calm for 60 % or more), `flow` (the rest).
+
+## Store
+
+Release `scenes-v1-motion` of the private repository, folder `motion/` in S3: batches named by
+their content and written once. Clips and index are not touched. A record counts only for the
+clip id **and** SHA-256 it was measured on; `VERSION` in `clip_motion.py` makes old ones invalid.
+
+* New imports are measured automatically. A failure there never stops the import.
+* Existing clips: workflow *Private scenes — measure movement*. Default: 50 clips, dry run. It
+  skips what is done, stores every 50 clips and can be started again. `limit` 0 = all missing.
+* Clips without a stored record are measured during the Reel run.
+
+## Whole clips (only with `CARLECOOL_SYNC_V4=on`)
+
+`analyse_shots` no longer cuts private clips to 8 s. Each shot looks for its own window: never
+across a cut inside the clip while there is another one, not blurred or black, footage already
+shown last; the analysed best window is a bonus. The text check looks at the shown window, and
+moving away from text keeps clear of cuts too. Report: `clip_windows`.
