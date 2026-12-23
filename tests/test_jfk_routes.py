@@ -95,3 +95,23 @@ def test_run_207_off_brief_titles_are_blocked():
                               archives.PRELINGER_EXCLUDE + wikimedia.SENSITIVE)
     assert not archives._blocked("a show at the beach", wikimedia.SENSITIVE)
     assert stylegate.blocked_words(Video("x", "pixabay", title="ship, sailing ship, nippon maru"))
+
+
+def test_registered_archive_downloads_match_valid_imports(tmp_path, monkeypatch):
+    items = imports.load()["items"]
+    assert items
+    for item in items:
+        assert imports.problems(item) == []
+        assert (item["file"], item["page"]) in imports.ARCHIVE_DOWNLOADS
+
+    def fake_download(args, **kwargs):
+        from pathlib import Path
+        Path(args[args.index("--output") + 1]).write_bytes(b"\0\0\0\x18ftypisom")
+
+    monkeypatch.setattr(imports.subprocess, "run", fake_download)
+    item = items[0]
+    target = tmp_path / item["file"]
+    assert not imports.fetch_archive_download(target, dict(item, page=GOOD["page"]))
+    assert imports.fetch_archive_download(target, item)
+    assert target.read_bytes()[4:8] == b"ftyp"
+    assert not target.with_suffix(".mp4.part").exists()
