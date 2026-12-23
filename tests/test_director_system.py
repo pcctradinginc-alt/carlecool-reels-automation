@@ -14,7 +14,7 @@ from carlecool import (critic_audit, delivery_check, direction, director_report,
                        production_journal as journal, programme, rotation, theme_gate, verdicts)
 
 BERLIN = ZoneInfo("Europe/Berlin")
-V2 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "sport")
+V2 = ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals", "sport")
 ACTIVE = V2 + ("visual_sampling",)  # Creative Engine V3: sixth duo (rotation only from rotation.json v3_from)
 
 
@@ -47,7 +47,8 @@ def test_sport_profile():
     plan = direction.reel_plan("sport", "soccer", [], "test")
     assert plan["cut"]["sync"] == "kick"
     assert plan["transitions"]["special_per_20s"] == [0, 0]
-    assert set(directors.get("sport")["themes"]) == {"american_football", "soccer", "running", "basketball"}
+    assert set(directors.get("sport")["themes"]) == {"american_football", "soccer", "running", "basketball", "ballet_dance", "hiphop_archive", "basketball_archive"}
+    assert all(directors.get("sport")["themes"][t]["rotation"] == "off" for t in ("hiphop_archive", "basketball_archive"))
     for topic in directors.get("sport")["themes"]:
         rule = theme_gate.topic_rule("sport", topic)
         assert rule and theme_gate.topic_reason("Horses in a field", "", rule) is not None
@@ -149,7 +150,7 @@ def test_reserve_keeps_the_director_through_failures_and_refuses_another(store):
     assert rec["status"] == "RESERVED" and rec["attempts"] == 1
     assert journal.fail(key, 101, "render failed")
     with pytest.raises(RuntimeError, match="belongs to"):
-        journal.reserve(key, "woodkid" if director != "woodkid" else "the_blaze", 102)
+        journal.reserve(key, "woodkid" if director != "woodkid" else "diamond_visuals", 102)
     again = journal.reserve(key, director, 102, slot=2)
     assert again["attempts"] == 2 and again["director"] == director and again["run_id"] == 102
     assert not journal.fail(key, 101, "late failure of the old run")  # not the owner any more
@@ -298,8 +299,7 @@ def test_special_transitions_are_capped_and_disallowed_kinds_removed():
 # ------------------------------------------------------------------ theme rule (regression run 49080509183)
 
 @pytest.mark.parametrize("director,theme", [("dexter_navy", "motorsport"), ("woodkid", "motorsport"),
-                                            ("anthony_mandler", "vintage_motorsport"),
-                                            ("the_blaze", "motorsport_team")])
+                                            ("anthony_mandler", "vintage_motorsport")])
 def test_horses_never_enter_a_motorsport_reel(director, theme):
     rule = theme_gate.topic_rule(director, theme)
     assert theme_gate.topic_reason("Horses in the mountains", "motorsport", rule)

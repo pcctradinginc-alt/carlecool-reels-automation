@@ -1,10 +1,10 @@
 {
   "_about": "Creative Engine V3 (owner brief, 16 Dec 2026): VISUAL SAMPLING. Pictures are treated like a producer treats samples: short fragments cut on the grid, repeated (stutter), reversed, frozen and joined by measured match cuts. Every field is read by production code; the v3 block by carlecool/v3.py and carlecool/sampling.py. See docs/creative-engine-v3-visual-sampling.md.",
   "name": "visual_sampling",
-  "label": "VISUAL SAMPLING – Rousselet × Hudson",
+  "label": "FRANÇOIS ROUSSELET × OSCAR HUDSON",
   "active": true,
   "order": 6,
-  "version": "3.0.0",
+  "version": "3.1.0",
   "summary": "Bilder wie Samples: kurze Bewegungsfragmente, rhythmisch wiederholt, umgekehrt und über gemessene Form-Match-Cuts verbunden; Archiv, Mechanik, Musiktechnik und Wissenschaft.",
   "world": "visual_sampling",
   "variant": null,
@@ -226,6 +226,128 @@
       "bildwelten": [
         "sampler"
       ]
+    },
+    "hiphop_archive": {
+      "label": "Hip-Hop & Urban Music Archive",
+      "topics": [
+        "hiphop"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "hip hop performance",
+        "rap music video",
+        "hip hop street culture",
+        "urban music performance",
+        "hip hop concert",
+        "hip hop dancers",
+        "rap performance",
+        "urban music culture"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "from the streets",
+        "feel the rhythm"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "basketball_archive": {
+      "label": "Basketball Archive",
+      "topics": [
+        "basketball"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "basketball game",
+        "basketball highlights",
+        "basketball players",
+        "basketball dunk",
+        "basketball court",
+        "basketball team",
+        "basketball shot",
+        "basketball dribble"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "one more game",
+        "beat the clock"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove"
+      }
+    },
+    "grace_grit": {
+      "label": "GRACE & GRIT – Ballet × Old-School Hip-Hop",
+      "topics": [
+        "ballet",
+        "dance",
+        "hiphop"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "on",
+      "words": [
+        "ballet dancer",
+        "ballet rehearsal",
+        "ballet performance",
+        "ballet movement",
+        "hip hop performance",
+        "hip hop street culture",
+        "rap performance",
+        "urban music culture"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "prelinger": false,
+      "lines": [
+        "grace meets grit",
+        "same rhythm different worlds"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove",
+        "sound": "warm"
+      },
+      "bildwelten": [
+        "sampler"
+      ],
+      "look": {
+        "grain_boost": 2,
+        "dissolve": 0,
+        "light_leaks": false
+      },
+      "grade": [
+        "eq=saturation=0.82:contrast=1.04"
+      ],
+      "mix": {
+        "ballet": 0.7,
+        "hiphop": 0.3
+      },
+      "private_only": true
     }
   },
   "search": [
@@ -258,19 +380,19 @@
   ],
   "look": {
     "archive_films": 3,
-    "dissolve": 0.0,
-    "dissolve_below": 0.0,
+    "dissolve": 0,
+    "dissolve_below": 0,
     "light_leaks": false,
     "gate_weave": false,
     "home_movie_flicker": false,
-    "film_gate_share": 0.0,
+    "film_gate_share": 0,
     "grain_boost": 2,
     "chroma_shift": 1,
-    "slowmo": 1.0,
-    "slowmo_below": 0.0,
+    "slowmo": 1,
+    "slowmo_below": 0,
     "step_print": false,
     "punch_in_above": 0.95,
-    "exposure_jitter": 0.0,
+    "exposure_jitter": 0,
     "bw_contrast": 1.1,
     "bw_share": 0.15
   },
@@ -288,7 +410,7 @@
   },
   "fx": {
     "push": 0.04,
-    "drift": 0.0,
+    "drift": 0,
     "flash": 0.1,
     "flashes": 1
   },
@@ -373,11 +495,11 @@
       "min": 0.25,
       "max": 2.6,
       "slowmo": [
-        0.0,
+        0,
         0.15
       ],
       "bw": [
-        0.0,
+        0,
         0.35
       ],
       "archive": [
@@ -438,7 +560,7 @@
   },
   "v3": {
     "id": "visual_sampling",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "VISUAL SAMPLING",
     "creative_director": "François Rousselet",
     "creative_partner": "Oscar Hudson",
@@ -570,5 +692,28 @@
       6,
       13
     ]
+  },
+  "theme_groups": {
+    "visual_sampling": {
+      "label": "VISUAL SAMPLING",
+      "motifs": [
+        "music_machines",
+        "mechanical_orchestra",
+        "infinite_motion"
+      ]
+    },
+    "archive_remix_world": {
+      "label": "ARCHIVE REMIX",
+      "motifs": [
+        "archive_remix",
+        "cosmic_lab"
+      ]
+    },
+    "grace_grit": {
+      "label": "GRACE & GRIT",
+      "motifs": [
+        "grace_grit"
+      ]
+    }
   }
 }

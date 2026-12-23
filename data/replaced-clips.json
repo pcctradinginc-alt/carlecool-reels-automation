@@ -1263,6 +1263,834 @@
     "hV3xjiORHB"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "iuz1PC0pOG",
+   "issue": 419,
+   "motif": "mother daughter",
+   "title": "A mom wins a game of UNO against her daughter",
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "at": "2026-12-17T15:28:42+00:00",
+   "embedding": "4CbJLIkxaqY5pF6o2htLHhcaiiUWqc6laCT7KnInGqROnH6pfKg1mhEbqJ0vpk4br6fhqtGq8p0EqOQmg5+BLOWliSsRJ76gZ5rvLLIjIBlCmU2qCR1HJjMe0J1Pmm8ovikqoikl7CvIpNoh5q9jpvKpwimZnt+gVKveJEWjnqmCIqcjJiBLL6kp86j2rJwrjCQVpB2eHy1uqp4pw6jkqTAo06avoUAcTyNbI6ikRZZyHd6keB1BqlacBCB5GgggEaeiJ+SfUKSjKnwcBp/IpJudWqAaLTSjuqkmHq8qVKlFpYgfYybloSKbGSyfmGowXKdAoaSXJij4p7CVRiikKngiZR1KpzGlNqBHKX4YVqgDIRMiN6YzGF+l/Ca6ok4lait7HxKgzKTuJ/QZJKN2pFQ2iKUyowkoC5V0pQAqUZbYlnUowRnqKIAhgC0dJAcOX5LvJjordaWGKrQm+KJUJM2l4SkVK08cqioWHz6r1hxspnSYFi9WKMGjASr0ICcvYxwimESh8SNpEl6ha6J9m3itFCyVnNGli5y1p68jq6BOHKuen5htH1qoyKB1Kaeo4CFCpk2oXC0vIxeWe6Xjp4qmjxvsJiMiwqdBm5csAqjDqFKmwysUF9ydeycvozcgqiuPro0mWp+pJmQe0plEJTEo3CYDrqugjaj1rBOqwx/vJiupJ65EpmYiLpzhKV2kAiUPKEQjESQepEqo0irRqbYoxylvpcgdridsp+ojOipZJ/seFZ1AKd+peqgPJEifdyjqJA0rEqVjJfyeXRoYJoen76W4KOsjvq/6qAGkraErLdykTaxXtrcmLCIkploseKF1IjUkXqoloUqkCqU6IU4X5qY9pHCpEKXrHWcoTyAjpdihHCijqkKr0yn1KL8cPahGJGmjYR1xqOAcoB80oiEptqxXJNMnBSwAKfio+JwZq5qih50GJ7Qcy6DOKM6h1ZS/KlilR6ScqRUl6CBgKVSpein6JNUdCp60KiCjGzC6oFScg51SHkgo6KQCogalRKLVMVMSfSd9pBmiVh+dpiSYOCgZKjMVALCJozwgtCDlJUkjMCSmo4ijh6tdI+keCacDnz0jjSS9q60ZbCawoD0iaiNDKO8gK6VeJkygABrnJBCmFasHqQckEZ1lKTcuox9WqPwPzKgsphAnDiitIU8pi6LYoQUmkycJqiWrJZ/tpmupWSxfHKypaKYwFkWtO50FpOCd1yoOHzikI6JSKe8jHaSpqAio3qbWKDmpA6z0paEnmKQvKXMmZSOaIJ6kbSDPpoqozyqnKQ+m9ailquQbPSfyFyehAia6JuUZoy3LH+OUiyhUJEQqSifcKYujV6AIJiKaBSCEooSkjaShng==",
+   "kept_ids": [
+    "pxb-5628",
+    "pxb-3139",
+    "pxb-10874",
+    "pl-MotherTa1952",
+    "nara-29790",
+    "nara-4504588",
+    "A6sagPNY1X",
+    "WtNCIHL75C",
+    "ORvl6BhGkH",
+    "pl-MemberOfTheF",
+    "dvids-921109",
+    "dvids-146197",
+    "dvids-316441",
+    "wm-4866c25209dd"
+   ],
+   "diagnosis": [
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": 2.13,
+     "value": 57.7519
+    },
+    {
+     "trait": "blurry",
+     "label": "unscharf",
+     "z": -1.88,
+     "value": 1521.8988
+    },
+    {
+     "trait": "blocky",
+     "label": "Kompressionsartefakte",
+     "z": 1.09,
+     "value": 1.086
+    }
+   ]
+  },
+  {
+   "id": "pt-a5cf2c85-0561-46c1-a1ec-45345402b8a8",
+   "issue": 422,
+   "motif": "skatepark",
+   "title": "OUCHE MAN au skatepark de Vire",
+   "theme": "california_skate",
+   "director": "anthony_mandler",
+   "at": "2026-12-17T21:21:48+00:00",
+   "embedding": "5aZrrF0pV6LgoXMW2yIAKAOotiu/pN4o6B5RKASmVx/gphqZICfiqaEnaB7Mm4Wc4CGRLFod2ZrvmK8kTKE5J3KfuB7vI+4nS6VeqbOj0qYAIdqolKGVJM8eq6SeKZsotCalpMcuzSbwpQ2n2K1AJ46pzqEkJzOhPrF4rTgeVatGJi0nX6M9ouElhqiwqpkd3SGNFYodjSY0KccmSibqo/kiRSm6q/kflCcuJOidVCU4LD6nE6hWniWiqJiJJ4cWpqhOJtupBaRxJEEiphHxpiUnJiZTLJQtY6oCITOvciiMKc+gySSJnnUfJCzcnpmp7p22qMIp7KVBqrwi9Cv0JMsmqxolF4Kme6dqJb6mmSyVpNCgYCLtKGCncZ4WoAQXhCsSKXqi7KhVLFIknJkvnnM205j8pSglcaVWqfso1yRho2giciZkodIo6ykdK/8kzKRxqHYnEaJHGsCYL6SJL4ihZCa9MB6cmhuGojkd1SxTKi4eqirLpyelvip5mH2sWajXpH+kURhWIMSjYqPQod+rHC0/omQgTSQHITwf9CU/oQSon6XjnEineZ/8KOSiyBsfqFAphqXunh6kfagUo2QqwKDDoqYl9phAIZ4sm6karuqh5yhDJzGfbSKqog2omCxtqvgsCKlHH6Ald6NtBPyj5CODp1GjWRmwqiSigabcJbspl65eJKGhryIwqCwmB6P8KX8j/KV8LB2nU6E8JyUpvihHkwynhCfAoWIe0CqoLK4ltis0pFCj96YBpHkpJqgGoyim4CEvHcSlmSJRnbGqmKgfIYwWk58fplgo6h/jrDqjZKhxthcXXCfAIaOlNCV9HQAg9icbomUcqKL5l1cgnJXoHs4vaTB7IwEiFyNQrN+qWSneIkyoryiGJCionZ8Tp5odoiaxGA2jrCNjJVadXJgvKt0lZC6YI6KlHKptpkSe/a0kJOYYCSA3qd0V6aKZJxuXYiI0pFafl5fEJ0uoDSwRImIiHahzHQkduiQiIXckxCRIHVGoxSi+n76kx6DJLXiiIZpnIpcjNiLpIRckFyVPrVQJ0iZfqaacCZvJIqohfCJXLNekriIOKZMjT6g6FJ4fXCRkFgso+pgmqEIjDBYEIDOkX6AJLoUjbqjBK4aNYqfyqZkg8KQ7oFUwuh0Ap7amLB+CKWcl1yIEodGlcZw7KgWkOCiMpc2fJpxBpACmPymAqlGmMqz/KXQrqSXdpQKlZiGmKG4nvJ1xJW8oqiXypw4Wzadmp3sirCb4nl4oxxu2rogoSKIkK8mkIKXYoj+qzSi9IOGsl6yJq6apCSelJUYg5C+aKYAlfytKqM4gU6prDZQoSB57IfSs0iQ1HSQkKCDBKvKeP6NGqA==",
+   "kept_ids": [
+    "pt-954b2550-16ed-4e63-965e-dd58b5c9590a",
+    "pxb-2343",
+    "wm-69b37e91de29",
+    "s0MKqrDjq0",
+    "pxb-275515",
+    "wm-844eaf66acd1",
+    "pxb-275523",
+    "wm-a95f02b191a0"
+   ],
+   "diagnosis": [
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.22,
+     "value": 9.474
+    }
+   ]
+  },
+  {
+   "id": "pxb-139237",
+   "issue": 422,
+   "motif": "longboarding",
+   "title": "skateboard, longboard, skateboarding, downhill, road, winding-road, forest, tree",
+   "theme": "california_skate",
+   "director": "anthony_mandler",
+   "at": "2026-12-17T21:21:48+00:00",
+   "embedding": "lJmrmzssqpGjmPSpwiHGJNGpjyHZob0oNiI0ICWhcCi6HiOnPSjOqOkgjKhepQeTkxyaoXil+KSpKuog36ToJeGl3iijJ3EqqSBEJAEZhSB8IF2lECEbJMoog6d0JugqUSNvpEUoySr7JE+nbq5Xoc6lsBxIKXkniq31qrQoHarXI8YgbSZjp88lOpT3q2yk5iUgmVUjSSU6KHEsKZ5RqgQkfCRFqC6mcid8nzSoFyG4KWisIaYdqf8m0iW/lzkOrKafKXOmL6UaJQQo4x/RGX0iuydcLJuisanhFSqtqivbmBOiVB8UJFknlSdOrDefhaZ/m98s+iAUqIYoyiiOj4Ocmphxnd2pUKXFo12PWqDEoVukHxUFKCqo6hyGJrolwinOJlGpBqqDIjgoCJxjpYI2iKb+oJUgdKetpmGgBpqPqE+lOqcmo8cmnCwxIignQKQAHbsrUicXoSsk+KC6L9QkVimqLG4d4qSLq+IlkigjJBWjbCnIpxumRyaWIm6mkalfoACgeSo2CM+pUxrHI9Ktyi6Koa0oySRcm+Sc0J2NpSWmqqtopxGlU6GDLBcOnh4ZrAIibZwuJdue/quEKCchEyV1IWImy56lHCEpSqi+rQojyyuwGiWoj6NmHKqlaS0prJkud57JKFIoM6TNo4yhtRF4oxmi2Cj4q6mdEKmenLUmXbBuqYwlTCW9ny2mrJgNKg0QtCRSKS2kJR4MpKkhXCgvJDWqDyynlWkq0ZJCKgcjBymcqe2cNKW4Hpksyp7ApY0oDaWDlSGV1yEZpSipZqyZKBEpW6Uho9Gg6x5/rEKb/KiDtkahCCZeKrGsPSi4Jdcd6KazJEwlk6N1qF+kWCTlpI4urytBpgCe86Jmq0Cg6iG8pi0iqSukKlsanqZUpeyoQCnJJBemSB7EKMEpECPhKtOgsydBI1mj4acToHIW26t5KeGgDScdqxmWgKwxIKUiXCK4pgMivyYBIEoaTyy/JAIklaizpfehDyyuqCofDiLhIYyoLSxnqXon+R26L0cY8Zk+pESaaCUPIoMYuxV5sdAkgqANnKIsiZnPoJYeiRykJs2gmY8kKKEljqi6JBEmVSbvnyspaan6nJ6UeqFmJEKf7yfdKeMnLCKBKYCiK6tAoDWdDiGYJZMxN6q5H7GgSSGQJjkkjyguJmWh+h0LK8ClSCDqFVCp+iFEJ8unTCuFqHSr7aryIhmlUya7psCUSCQkLPedHSMqKwYpMxzIqIIkZyLhpECokSnumFwjEqRWr1aafhQ5I+2pPybOJrylwCu/JW2uBpyopTatnC1LJ2QkGS2iIaqmCChRqKMheqXbIB0gMx6lIFSrQ6m0IVagI5mPKXyjGakdHQ==",
+   "kept_ids": [
+    "pt-954b2550-16ed-4e63-965e-dd58b5c9590a",
+    "pxb-2343",
+    "wm-69b37e91de29",
+    "s0MKqrDjq0",
+    "pxb-275515",
+    "wm-844eaf66acd1",
+    "pxb-275523",
+    "wm-a95f02b191a0"
+   ],
+   "diagnosis": [
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.15,
+     "value": 9.27
+    }
+   ]
+  },
+  {
+   "id": "pxb-381248",
+   "issue": 424,
+   "motif": "sharing food",
+   "title": "sizzling bacon, cooked bacon, grilled bacon, crispy bacon, bacon strips, bacon c",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T07:50:00+00:00",
+   "embedding": "HSXyqcAqmSmWrR2rNqfbHWkj5KjdqWmp/iQFqvAojyf9qBWbFBpnKH8gWybfpo8SwqUQrOyqPRhorE0md6jXJuujXi/EIlWpXqt5rE4nnKv7m6Wmdak4GJUfTCeXKyopGBzFpRQjzaIzqn8nv61JKp0kGyTPKGgu2a5YqGORDieHJFWij6gKq6OkXCiBqDUo6igGLrMgXqrVLF4UUaGjqj6TXKmjqGSkQyLHqd6moKRHqP+tjiCeoS0eIKjEJPYo9Bi4qCceeCcspByfMCgHKlmn7CtrpCKkmafZIOUqjafGqNcpGqyGLOIoPCLQqA4pZJx6pKspBSvSpawsLKqIpMuj4iSknPqgQSKrJjkk/CwjoC+qjKe+oC0duCpoKvgrIyFBocOoraWRHC6rBCWRpQE2vatup6kgMSUGIkslEqzIE0OseaMxKT8qJCzcK6kr2iF6IUAkYCT7IeAcuyXXKpsdN4mWLTGqmKiMknihPiInI96gaaRjmTYn66OImG6qnqg4I/skzihaJbyoJShspv6o96UoqnSplyRVHMYp8ZlBHQyu9RqgJzelQ6hKLKYk6R/IIY6nu6GKJ3gmxZY5pq8nQCh5lpMiLKuCK5QpLSbbqjiiXqlHocGkwySzosek9qYynjgsMylwIlYfGRQSKGGeZahoHxAohJaBqDocrJFFm1kgKi3Nq1gelKrFJIuuyx0rJMmo26WnnBGY5KvqpkKmFikdqNUUjyT2qNUqeamspcOe7ia2pBsr5hyqmTunlCTVpoEk86WlIryg5aOYo7+eGJaXLIAoF663JGwfIqJDMLAi2qn+tVkkdCabGCUuGSxJLA4pOpFlosYqEKpKoQmpzSj0KeaopqISpKgs0aJBJWQmwCDRpzQYfyPUIJ2k76BWnQ2p2Spdoq2pmCKIIr2lu6cqp48sRS0KIDiaSih2rfMaraXkoE0doCi5Jx0gIylxoQ6iKqgwq84hPae7JQqeFaA0G46VpCpaGiul3y+PI0ilyiIJJmql86pBpOmRn6m/K10lVaM2pZEl+6dzocOrfh4jq0QkwqjBmQmmXicNIPEomiR7F3Im1yuxoZMqGhxDpXWoxSpzBUwtkCOZnQ2nlqASqR+lcqm4KEMmHasNnHwoYKdGH90mI61jqIOtzqTrKYWkHCqfpIGm3SXPma+geikcpySpCyjLqXeon6BgJwshMKWbnMgOmKJNLBctgCwGqpophKaQIGAkBaasqm0gxyNQrr6o3KHYJzaGNiQNKD0mK6oSp2ofciBcLBGk7KaLoF8dqClOLBQkBaWIqpWjgpioq54rK5KfimepBi6GIzqdoaUdpbSdOJ0NKYqq7ihTIM6fLySJGnerr6bQow==",
+   "kept_ids": [
+    "pxb-35018",
+    "nara-33506",
+    "pxb-50322",
+    "pxb-372896",
+    "pxb-131389",
+    "jRL2myofgF",
+    "pxb-292155",
+    "pxb-3415"
+   ],
+   "diagnosis": [
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 2.65,
+     "value": 15.54
+    }
+   ]
+  },
+  {
+   "id": "pxb-11606",
+   "issue": 424,
+   "motif": "helping hand",
+   "title": "garlic, scallion, chopping, knife, cutting-board, mortar, grinding, slicing, foo",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T07:50:00+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-35018",
+    "nara-33506",
+    "pxb-50322",
+    "pxb-372896",
+    "pxb-131389",
+    "jRL2myofgF",
+    "pxb-292155",
+    "pxb-3415"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "QEYI0ESuiE",
+   "issue": 424,
+   "motif": "laughing together",
+   "title": "Friends laughing in the park",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T07:50:00+00:00",
+   "embedding": "iCyYLUksWSyGpJ2pxCJyJMcUOCVfHCSdHyT8I1qmviJIruCpKaGWnZWkaCalpYekcqqUKwqXhyGeH34oualqKFuiHCrwK9+paqhAJlqfVqL7JD0TOyqTozkiTSSFn6klgB0HJr8lZi6wpNcmpK1Xp1ujjimkKrEpoK4Xp58n+KWbKQSdvyEaKZ+lH6Xsq0glxyh2rM4p+ClEqLUl+qiBoBooW6jiGV0mqiXWIoIp26tTJqCpyCCHJy+hs6VlpokqWKLOmaSoBKRhJWwoa6oPqAid4Ssdq1Ske6jPKjAoaqgRnuAmfgiiJuMipSiMGBktHZ/+Jvsp5Zr3pfwoFiQDJD+qDqDSDyOs86k+Fy+oT6n/lu2oVxnQKTgk+qHHJ0MoIS0KLGSlHq8iKpCibaZ5pMczc6s5oXQck6J7J12mIx/TnbQliyKeKeUmDqxLLqEf/Z2DI66eQ6WyGdgsHZ7gMLsh9J1jMuQpCxwOKXIle6ebqKKi2DGvrKWMFKToIZExLKjoo3MijhoSJKCqjKiFHJ6pUym8p46miyb0pKMkuigKpS+pHKeHpnqqw6YJK2CnQSSkK3ioTp4yJOUljKkMpxOlwyhuKcImv6tbmAMush6KqRMgox5rEcOqjyiEooig5Cn5qgAolp2kI0WkFahLrYGc6ikEEK8QKJzsqxKkdiYNJJaqfax8pfIpcSW0IBmnLyuQJIallp1Imuync6XcpLOmVSqMqcYcdSWspq+jsKk3o5AlPSivKY8lqah5H4OleSGaoK0l4KTkJiCkd6ccJHOliCGFKe8Z47FkqyYkWKQkK1Gj+ajSs5yOsihUqOKsrSm1IWwqTqnapwqrxhwMqwaVfKqdIHIwiiumJf0oESXyqhOkap9AqlKrn6OMKbAoi6uUKI+sXy0+JfYdEBjmJzapuKiXJjMpoiVUo0qeZif9KPagPqw2JAEp2JoGJpul+6R4KJImvqcFp22gYqY6GwGdOSotKQkeTyKPKAcczidOKMgoOaQjH1UlmSjLrAUomKA2MqOppKO5pSCa9SrnnaafrZqtqkArSK8rnZMj+6DcGOKncCroKuskJqzwG04o7qUqoFqiPiTcJWuYCB96iw8eu6IPnVWkNRZZKTGa2R7cJBih+KjrqU2sTCStJSkpG6Z5pdYdFqh7JO2kXSi8JyEmHB2ToOqoGDALqZEoeKVmrTus4ykvqK2Vt6JwJnIphihHpwEoCR3eq+SmlqSipFwm4aFco+Yn7KW7JAWm2iUWH2USXJ03mUqoHaLqqkilwam4p7SfW6sfL5oosKGypLWkeSifpEeoWqrAJvek/iwKKAGqTSuFJCEpXyGQKFyv46fpKc+lzCdfIpgqHadDpA==",
+   "kept_ids": [
+    "pxb-35018",
+    "nara-33506",
+    "pxb-50322",
+    "pxb-372896",
+    "pxb-131389",
+    "jRL2myofgF",
+    "pxb-292155",
+    "pxb-3415"
+   ],
+   "diagnosis": [
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 2.69,
+     "value": 15.9
+    }
+   ]
+  },
+  {
+   "id": "pxb-50322",
+   "issue": 425,
+   "motif": "helping neighbor",
+   "title": "unconscious, unresponsive, woman, man, collapse, overdose, pill, medication, fir",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T08:17:19+00:00",
+   "embedding": "g6VcKqIvYaB7q2eoIhLEJ7ykUCxBpZAdviHLKi6p8Jj+oP2mhifOm1ef+KXXISWg/aqGIFSkBp9kpEslVKO2LNWm5im0Jh6jUac0qvCdYSRbo6qmMqQ9KNUeeaPTH1mgvSrxJ6UkFSuAm+Wj06wRGiGjt5QyIcMgpazPq1Igg6SqnRcgsieYm7UYBZuMrEYmkClUpq8hby6OKN8oK6soqEoifaYPHf0OEhmjooeUqCWrJ1WhYScKqH2oxR2kKdgojpWwKLAZyKD5JWkiaaQEnWEdZxp/LqUu2qjYFoys8SNLqhii+hvcJzqjACueJMAjMqpZnHYqTSL9pGUovZ6fIAapeR4RpzelRKe8JS2m1KN/JX+iZKKcHoWcN51LI0yZ1Ci8JOio86rvKTUh5Knpo04266j0nj6hhhwvj8snUyUvpRklkqGiKFckSCmZJgGp1CO/pHYr46ThIGYgZqjgMlWpiCPRLbOkxifopNOk/6VjJHAnOixcIWKkdaPep6QpfSBIqVSoip0BnRmrL6QlpI2x7CzTHo2j7qKEIUgZjaAZJyOoFaVcHeusuCeEKi6mxRyjof2pjhvelbemEKFzHJwhJQ1FKJij8KqLqzspraa8rMgmySqLEUik7aPbJGalHSsJru4k86WSKf6pgqF3q5WhDigBqICmc6GMrCap7BrAJ2OgoKxonPgpXaQTLPmpVqH3KngnK5l2pXClliWOqaAl7SnCp0WiNSVmooCl2ikIJW0hOSHToRmp5KKskZMLBRsmIGEq4Y67J+mi/6UcIpypkpWRIzMX1qp9qEOhqaiuHvug2qdTtnocISVlp4+nTSiwkgskwKUIpKCmBZimFz8meKRfGzcv0C1JoKKm7J1Opp0lVqATpvWrgyFUJu0jOacxIEel0SX2ncIm6RgeKZ0ft6qyAvebDy4UJ7idJinvpveYHK4WKIunQysPIPil1JxiKs6piaScqFukBBwan2uoIy2GKVQphx43nCedmhz/JN8oqyKkoUYhXyr0pUKsySVzLxcd9SJcqLYkWSWVmxMg6CPGr6EoWLGtnjQp9ohyHkCZHibEmQGkb6hVJYIjB5cmKeWdHCyjJ8Ej3CNEHO2ZWKMgIoAb26XmJzCl7qRmpacjLCg3pvyoZ6KLpIAvpabznv4cGae7oOImCSjNoSYd0yjanuelrKPlov+oeCB2qjSo1Cxqn0CjS552KUEoRyVopoKe3ylIJzuTxCIoI2QlxaMnpnEYhaJkIGWm16BTplwo8x3gKRMmb6CoqISnmRzPmYim1SceLXmkXZ92puif9yKpMOcceyn1KqOn/C0RJQeoH6bJn/ElXKAZKBWs7KYjKAGoWiTQoCIeaCRvpA==",
+   "kept_ids": [
+    "pxb-4700",
+    "yOYwX5jYPo",
+    "pxb-35931",
+    "pxb-83868",
+    "pxb-7713",
+    "hgTEvjcJuP",
+    "pxb-129422",
+    "pxb-1019",
+    "pxb-960",
+    "nara-33506",
+    "2tYwe5S42T"
+   ],
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": 2.35,
+     "value": 47.1182
+    }
+   ]
+  },
+  {
+   "id": "KKfaJuCI5B",
+   "issue": 425,
+   "motif": "land rover",
+   "title": "Airplane flying through clouds",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T08:17:19+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-4700",
+    "yOYwX5jYPo",
+    "pxb-35931",
+    "pxb-83868",
+    "pxb-7713",
+    "hgTEvjcJuP",
+    "pxb-129422",
+    "pxb-1019",
+    "pxb-960",
+    "nara-33506",
+    "2tYwe5S42T"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "pxb-4700",
+   "issue": 426,
+   "motif": "helping neighbor",
+   "title": "rubber dinghy, lifeguard, life raft, beach, sand, sea, rnli, water, safety, vaca",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T08:28:01+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "yOYwX5jYPo",
+    "pxb-35931",
+    "pxb-83868",
+    "pxb-7713",
+    "hgTEvjcJuP",
+    "pxb-129422",
+    "pxb-1019",
+    "pxb-960",
+    "OZfZXy4k4x"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "BxLxwvKDDY",
+   "issue": 426,
+   "motif": "range rover",
+   "title": "A view of a river",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T08:28:01+00:00",
+   "embedding": "eiD2Ls0q055xCs+rtKPHIvalo6poKIAh3aC5Em6nfirzpLCr1QvOFYQPbBjmpHsmXKZoqfWpPiF6odQlfiHVIIKlQCzRH04odyi9IfYgAqmXJ7OmiiZvIDQiVqlmKqEqIyKeImcm4aFyJX4neq7uIe+erSN4JJ0jl6iwmDIhvxHJHPuiL6WNKtic06loqYQoMigIKrmlfywDqWcqdiDWIbAe8h2FpSglaiNeEQycTKq1pJumPCVvoL2dcp4oKYIq7aGvHdickimfK14kraorpJorQCnjJD6jjSFQKIkkcyFXrW2qGSTKK+6o36MWrDUfz6NlJSMsoCa2o7kpLirtKfYYuSItqJulRSR+IcqjZSXSoa2jTanuoI2kVaKVoBei1CwAGhmsNCMGGt+iYA5jJ3g1JB2PqR6hQSh0JWeRhCf3rHWR46Eupi4iGjBtKramu6hupdepYxkkpKocwKCaMJwhWCu4LQ+oewwsHn6f8aMLqVYk7az5lRMowyAOJdKpgqpCq/edZSSIJEOstCHUpyurjyqGGjEguaFLIlmlUKBLpGAnU6g9oqgmryNiKtWoCSzorDinu61vo+yktKl2KgSfmCfuojwoex1En7WT36SprMmmkijsGeikPiHXKrQm3y31qH4w6aldpVWpWJy2qwemdp0FK/Yb6SRpqTkobqoepy6jxahgq90swSS1EY+o1SgFpQEr5hhqJ26jTDAMniulbCUopIOlwShKqIuhc6NPJvqWWB3kJ8wllah8pCgpeyvHqOKjLpZlmyIkeSKEJagdJ6fwHi4oxzBooPqWHqlnqpCdpSB4tduklinLKamsACdYKoEjrB7dqB6uq6h/JuOi7RthIA8u+K0bp0CtkqgbqeUkf6q2oXwoEyoIq3okphdPHgil/yVwplmd96S2Ip6r2qsVGOklJDJ5Kgaa6Cgzlj0oq6tlJnQeaKD6qXgopSjpKFSn7CJwqrmn3KTVI8gk3SgaKQMpBqcdqO8jOSnJJlMk5ydboSihNyRyqACmcyAoLV8elqP7oNKjA6HuoGSn+6nSsRIa7CEyIDsUFag7qAolSpi7qEEg6KLmHh+s0B6/IHmfF6WoqGwqrCkuIMgssKXuKF4h7iQJHFwofyXgp8KlZ6rDnUGqCh3AIzSvfyI6IVUghqwMH34gexUkoAssFKUMpVkl3SrTn4ai66AqJ0SqESnLqY+qdyhbqF0qfytgFGEjiiFkKecpC6PIIpQlwBzVJgEhPRdNqu8UHplcqFgcG6KBrfMhwaIsKHmoeSxjLfIlTSxJqfkpvaX/ohikRykHLbCfYak7JoklcSjTpPCqualDoMUmIp2DJ5CnuKkEpcQau5B+o+knfKaGpA==",
+   "kept_ids": [
+    "yOYwX5jYPo",
+    "pxb-35931",
+    "pxb-83868",
+    "pxb-7713",
+    "hgTEvjcJuP",
+    "pxb-129422",
+    "pxb-1019",
+    "pxb-960",
+    "OZfZXy4k4x"
+   ],
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    }
+   ]
+  },
+  {
+   "id": "pxb-35931",
+   "issue": 427,
+   "motif": "volunteers",
+   "title": "juggler, juggling, juggling club, circus, street performer, busker, festival, au",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T09:33:21+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "yOYwX5jYPo",
+    "pxb-83868",
+    "pxb-7713",
+    "hgTEvjcJuP",
+    "pxb-129422",
+    "pxb-385268",
+    "pxb-1019",
+    "pxb-960",
+    "pxb-1332",
+    "IeMyIRNIQ8"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "yOYwX5jYPo",
+   "issue": 428,
+   "motif": "laughing together",
+   "title": "Friends drinking coffee and laughing",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T11:08:58+00:00",
+   "embedding": "wyRXMN0r9Ss4pjCoTyPeKNYdCaAtqbqktpu1KiAhgyhQrlOn0AVYG30hpCVVqMSrfKlAHTmjhaZRJF6ZjSiXKGCiCioLJ6KhNqs2Ingi+CqpmruiKCawIZmZqyVFnZsiCpzLmAgmxyw7qJUpPLApoH2jhShunf2mHbEDKwQfNB+vo2kVZaOuLlkmuKicrKIrKSlcrSEraS1UrYUnqJWbpJ8oPKwtmQYmbCepIQ2oKiUcoCupRIySo60mDB3AJiGoR6caoVWiE6nvpKifACQ2J0mi0ShdqYEgUKiOo1IgzSChHiUnsaHEIVwg8CCEqPMwBR64qGwmrqE0n7eqTCQOJpkl/yh7qVWr96k0HWIloqVQpv0npZP6ISaevCE5JFAlhS59nm6oy6xyKpcaWKBdqc0ybpWYrFOe3Q9gniArNqYRm1YkIx82nokfNirDJX8pgCWQpeqlpacwm80f46YCl0CoPx4nMTEdOSrupd2k8xQep2eovzO6pG+qMygDKNAuRSilof8il6BJnn6oU6VAmR6rrC6bqpekcSv2pkwpCynVHYuhPqRPpiCjq53AKgeqqaP9JNColaiaI/2n8Jy7pPcljygtK34m+6Lspt0uHaAppRck3ijFJbmp3iUHKI+jqxlQqlor3KSdHB0hfB57sBCjFC3hre6gJKWcrGUofKTiKNyk4aosKpEe85cuKQ6pLiPiKHcm+KWmneOqmC1lpcSgAihnJ4CmJKAophklfqsfFy6dVyisLGscBakGKgwZKiY3JEOpV6QTJu2TgqRAKS6nmKiCKSQgH6w2nk+l3piVqlutYLDNsjciJSZ2Ij4rT6EFl6YrfagwqN+NN5vPIWgVZ6rlJEgsRzCwpPAo0imqrE8WzShYJq+ihCyuoXqdTKwyKoylXCkjpIwnwyUhIZAqEqp0KC0pn6wmKhspKaU1JcigFaxzJJUrjqrHpJufNCWGluypo6rdpL+oqqdHpj2pJyy0KhsnDCTdKVoqb6s2HFMf6Jn+Gk0jQA4mrKsoEqocMhWZZSJiIOEoziYkDzUighaPpdIjy6MbrbGimaLRJ8WlCCRCKGAgWqq6KlggQqU5ofKi8qHwLACi2CC2oAkluCflJ0+jjKUni2+tuKN1HvYl0SjvqziWvp/vp7opzZ/8Hd6VsKhIJuMeWCzrJgsoXqDNoZ6jYCZVCPuq+yJLrFCnUSnQJo+VxhsLIhYgkafDoS4eYJ9DKSAlY6yrJz8fC6jRp6uleqqJIWits6uCrB8nkKCvqR4pxhyXn74jqaOErEKlN6k7LGYh6q1eqYQZyykTqeWiOCqLJMilNC9Jo4uoaKQpkqMrFaGjLE2tfJlJKYak9yR9JMCpLiEGqA==",
+   "kept_ids": [
+    "pxb-83868",
+    "pxb-7713",
+    "hgTEvjcJuP",
+    "pxb-129422",
+    "pxb-385268",
+    "pxb-1019",
+    "pxb-960",
+    "pxb-139550",
+    "BJogaVgeBu",
+    "IeMyIRNIQ8"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "pxb-205216",
+   "issue": 435,
+   "motif": "laughing together",
+   "title": "woman, grandmother, girl, family, baking, cake, cake decorating, homemade, desse",
+   "theme": "kindness",
+   "director": "the_blaze",
+   "at": "2026-12-18T21:57:07+00:00",
+   "embedding": "8KEuMwQvgSj0pkGmsqWaHJGm5KiEqvenRaYfKWUnKKxyrKcmr51nH1AmpaipnGSh7aumrE4UuphMqFshXqvIK52qvi4YFz6lr6k0K+4oYyBSHoKsQbDjpogXk5Z2ntsk2idXoaGoLCoYo9cstKV7p96rbSb6JSql4aJCJxylZyQAoLQlkKIvNG4sqaAQq6AkZSJwIhOhTyocGW8s66X7qSMhV6i2p24sv5nHooWrSx10o1sh0yToqH+ndCkFKDkoLg/Apq6mSaVCpxEo8aKTJJ4iq6OrLA8oSqS7m3Mq9aJ/HE+qBSWHqOki2yybpKgt/qKGp52jZhnMrTCluxkHKTMmCqTXpYWqDhS2Jo8ePaz8pBIsgaBbpY+iayjYpq4hwSqIJoEl2qCWKCaox6lsnP4xXxeCI0wodSvRHugpuiyTEkUlFSq/KSQhPyggK3YwqChKI/YofinvJqaqIqlzJ0+pRym3q8WsQiXWqZkofChtpFumzihKpISZIyc4JLUw1qchp/ejFSUzqkus9qWwJ3yqtKEmqVyXKyj0Gxio9aUEIgysoiyGn7MYUxglJDehCSZ8qMimXyCRqfwQuiILqGIiCCQuJGaC1qxuKDUsR6eSsEoiMix5JAipnSfbozgUCyZzrGYtAIsjHfupyBr8rRIgnhBmnzYkRqIPq7uqxqUxJrMq56Cfo3aopazJKbQUVihzKh0pOSHCpoGo/6ggKgQhlSX6JuIk0SaKFQ+iRKzvEfimB6b8p+ihZ6iSIRakfZuYJGWp4iFoJZuseKrbnMedxKv0J+CjDrFopvakDqhOLrElFK0AsjcoqiAtInUsk6y8KugoOiUHqw0q3aYunasqBycVJvSlwiRJIyWiYYYVq3qpiijyplGkcy0VKRGptRWMH9qdRyMcnMSlGR/gEyokkaKzKqEhoavjJ1QonCq4quqh9B1LJw2cex8yn+qn/5qOGXCnlKZvI8MeDapWKLKpoy45K4onyqgzKQ4kUielohijTSC0pSiZtqDQJi2nY5x9Mhyf6KhNoxmNq6mkpbEQnip2Lk8oZqsnoz8myaabJoyjOSMOp5ik+6mrJDQkeagrpWwhbSF4oxYqCypapCCg0BqVpFQlqBtQqU6mnKi7ob2lfSdfrL0YYKYKqAsuaqmNKtGpwqaGKsYoOx2KpIYUZqc2rY6nj6k0qX4YECbhJmeLFSFHoakcYya1LKcqSKYspZ4h0CqUJt0jB6gXJeGifqaQpowgJiHsI26iNKXIqFgmN6xtL7uWHiiZKaCVPagOpQSoiC26JC0lH6kXqBcnbKc5pdQh1SimJk8gJStIIFKVoSZdJpYoexTRJ/etzqRmJBmR6K1/GVAotigVpg==",
+   "kept_ids": [
+    "pxb-35018",
+    "nara-33506",
+    "pxb-73228",
+    "pxb-372896",
+    "pxb-131389",
+    "jRL2myofgF",
+    "pxb-292155",
+    "pxb-170911"
+   ],
+   "diagnosis": [
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.22,
+     "value": 11.837
+    }
+   ]
+  },
+  {
+   "id": "pxb-229566",
+   "issue": 437,
+   "motif": "mother daughter",
+   "title": "mother, daughter, child, girl, family, woman, holding, embrace, affection, mothe",
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "at": "2026-12-19T06:28:28+00:00",
+   "embedding": "PCsjLMIxVCcVpzyqziVOI+Am4Cozoi2ZoZxMnnCny6D2rqKpQaeCpZiVxqY3pJ4iMqtiJvGl7Z/xmT4n/a2SKQqoiisLKYmkA6XLLk6fAqk0oqKocKgRqDYjhqQEnBooRaEHpcclkS/eoncruClmnMmW3Cm7JMOW4qgNLHaovCD9oBmoCaMKLKssHimLqo0qOSIvrMASaC5YrEErOqjwHOamkSIcpekocielo8GmLSF6J0Sm7aXnpPGfricmGV4m1ab/n3ymh6ccqS0j9hwFplgdDylyKfaobxnNJn8k7angpCKZzSXRqOOgviyDpZgwYamVp5yVfCTQp+khqh6zJyOnnimgIpCpEaXbKe4naKp3pdgdi5+QIHGmOiaBorIkdSomJiaq5awNJs8ZoqjbpykzuaQ5q/If9p2AKKoiuSKDqd4mhqFwJSQkNypzKq8u8qWsJvYvXSBcJ2YhjKeNMBmqnyRKL1KpFZ1Hp70lXStZpbonXS2mKTolFSSBIpAwj6U1JMwY5aDbplqnUiLRHduqkSTOqGqoiyHMJMaa/Km6oNaqnCe9qYylwyhcI86dkicDqBGthKqwqM4hHJ7horGkE5R+KOAkWJbppZQo9Zk3rTiePSE3Fn0dGhvuJ2Kk8i3UqCIlaKbUop0k16TTqJ4rvBuiLDAqOqWKqiuvcB9dG8ooNhlwKvskTq22LQQbfCsZLHAq26SMrRepBSxhKecWgClVoT8gkStTpL4kNCyFJrKg3yTJo6aoNiT2pleiHiOkKEeee6i4IsGsWKZgpJsWEKS4JM2pUqz1qmegoKoYLyIn56M3s2Er9yfmmrSqcKg+HgcqF6o/pFShVpkMq5UcgiUYJ54sGJ6KJdEMpZhKqOAiHikIrCSkiwJEqI8l4CUDKPOkiSpvITGkUSh+oWApnaTNJiioKDDoIPSoMqNjq1KWsaxhHDsaxKBrJCilryVZKI0O2qgoHnKlRRhep4OR3iv3KfAlMiHlI5ajDTFKK9ER5yUqpnwo0igkqPCmR6ANM5Sf/JTajBuU86D1oGGj3So4qqgj7LBoLCkotqFJqeonpCjQrLWqd6nlnSAlQKDLo+wonCfPqQIr4SkJnD+kpqNNIh0WwaLpHMEmNalGpeenSCVHqmQoOBqXo/YpzyRwHg6syqheJ94tnCd2JdgfHqgEJ8Gn06V9qIyf/6YZqG+qOy2sJbmmihO8K3atVaC9opaaQCNLpxOmAZ7XIVsjQazSqZomaSANJWOZfqbep0yjr6oSKGAnfSJcqIGo9iA6Jf6oUCkvKbSmUqqXqSOljKbpqXqqZqyWJCSc1y0jpGsjmKnNpXwdQidpKMurmasYLM8gNqQKIF2ofJJoqA==",
+   "kept_ids": [
+    "pl-cbas_00008",
+    "pxb-5628",
+    "pxb-3139",
+    "pxb-10874",
+    "pl-MotherTa1952",
+    "nara-29790",
+    "dvids-429926",
+    "nara-4504588",
+    "WtNCIHL75C",
+    "dvids-999654",
+    "pxb-237643",
+    "wm-4866c25209dd",
+    "HruP2FwK9p"
+   ],
+   "diagnosis": [
+    {
+     "trait": "weak",
+     "label": "technisch / filmisch schwach",
+     "z": -1.14,
+     "value": 0.3784
+    }
+   ]
+  },
+  {
+   "id": "pxb-237644",
+   "issue": 437,
+   "motif": "father son",
+   "title": "father, daughter, piggyback, embrace, family, affection, parenthood, child, girl",
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "at": "2026-12-19T06:28:28+00:00",
+   "embedding": "zihrMNMonCSGID2oASpSpDiYWihkqH8qeKCiqmMixioZsBKdCSX+HNgebqfOmxWcKKHEpKOonaarKGQl2KmdLTOM9SSWJ9cptySfLyYZF6WdqGmshp98qMaov6cGHE4rrCnlJnCoDi1zIAEsEypaozmb0phRIikkuibjKiIl9iIlnyqefKVrMfIoHaJtq5em+ijKpwcdoimWqgklgKcRqSSdpaeLqHMtDi2fpgefUqf7JBOkUSlPqYqk7SweKagmcQdhpaeIZJBroxkYcSHukfUjuSAEqagi0gGkniAt6aKVqciofBm8KRocQCeKrCoomikUqsUopyDxqbMqth0dJsWpAipeox2o8xcRI78pOpRUp5sqtigwIF4kUil2JICi6yghLeypkqpjKSmoXqkwpxAx9KnJrCMoXqBCnZeo3A7ZJqssdCe1pFOkaixzrW8oYaffJOsuBCIPKJOoZqRMMWOoRSiGLFCojBgIpfGmhKL+mN8juyb2KM0lfSufqG8pUaQRqG2lHZ8lqkip0B9cHxGx8yUFoaCoyCswIMGXHCkpKTOsbJV+Huak2yh2JbsiPCpdp7ap2aojqj0kmyV6qO6g9CWLKQIhxqr6JWiklaKsrjoiLSN4K4Wi16SFJoOpKirSqYQlb6pnoA6ilKXcIz4deqFxkjkoXKFtq9KuX6c3premOCiLK9imSq0RKt0pzSPbLCGkfqTdq4+ouCscLByJryo9KQwoMyYyqsya5C9JHHyo+R9hoKwfp5e/KVsoViiMKRsmuqiynGyojiaBgUQkehkdJdKsKbGjCb+hlpSzMRiflqMhsayo6S1HJvUnnyYlI5cmc6yUqiyUmSgPoaucH6dUKvsrKLAXoTslSh74pTqqRygYnHOpzh7Qo/WhQJ7ipH+giCh1pZasX4nlKCsc+qsIKgSrVyi5JUQqr6OOq1khirCYImmg/aGYJkmZIJmAqoaiEqyQp4qlAqd2FqGhfikXl9op76i1pvElaaZFKOUo/pvFqVCgGCkwqg4XexznMruixZ2+p++lNShHI1QfGCZ9qpUlcLG+KrogTCn7pq4hjyc0qy2m2aD1oq2kVanaII4pUCnxJ1MoxaYqoFKjoCYRLNSilCA7I/Ac4aMjqMwqm6H+rI4kWiJ0HAahWCsuJgypZqn6HwQrdyhbJmanBaruHnqoYigKqwYjsZY2oUQirCiVn8yl/yg6K7onvqQrnymkBaUhrUKl/yVeIUEdt6xZm7Qp9CZEG0cjMSByKKQkK6vFKrQk3qQFKB2iESpnKO2XESy0JRCofB1ppKqg3aSWLtGZa6RSJgKX9SvLJXkow6bsFc0qvizLpAauoazRIREdPqEkKOUp6xDJHg==",
+   "kept_ids": [
+    "pl-cbas_00008",
+    "pxb-5628",
+    "pxb-3139",
+    "pxb-10874",
+    "pl-MotherTa1952",
+    "nara-29790",
+    "dvids-429926",
+    "nara-4504588",
+    "WtNCIHL75C",
+    "dvids-999654",
+    "pxb-237643",
+    "wm-4866c25209dd",
+    "HruP2FwK9p"
+   ],
+   "diagnosis": [
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": -2.49,
+     "value": 5.9988
+    },
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 1.73,
+     "value": 17.42
+    }
+   ]
+  },
+  {
+   "id": "nTTeIJ9gD5",
+   "issue": 442,
+   "motif": "dancer slow motion",
+   "title": "Woman sprays perfume whilst dancing",
+   "theme": "ballet_dance",
+   "director": "anthony_mandler",
+   "at": "2026-12-19T07:51:41+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "LviCUH3V0W",
+    "pxb-145761",
+    "pxb-1630",
+    "pxb-29313",
+    "pxb-268221",
+    "pxb-384658",
+    "pxb-142039"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "fAZYofXzS9",
+   "issue": 442,
+   "motif": "modern dance",
+   "title": "Woman dancing on the street",
+   "theme": "ballet_dance",
+   "director": "anthony_mandler",
+   "at": "2026-12-19T07:51:41+00:00",
+   "embedding": "0CgHnmww56mkp7KsfiQ1I98oAyrZqroidykYqy+liB3XrR2kIKX7nMClZqdmpwumYKwZJb+rlSWnKJ4nMqKYHISnDyvrKMsk+KJvKDwgWwDHIUulQiEkJV8kdacqJEkeUSTupC4pEy0ro92VsaE2KwGrqRwCGw8sULDdnaWhO6mDpW2pC5tjKF8mHqmzq5QmbSV1preoOC1LGbIoCq0wIl4jw6KFoD4k7CeZKVglTZkELcqpLaZ1JVsiCZ/WngedqafHoFWlFKDcFWUiXSEHJScmiCi3mfioPZpNIMemlQN+jdgpjqCTHDUU9CEDopcxh6yKpJUlw6CxpYYrhqFfJqylnSRQJxWfB6rkKXMp0xoNI/2llqExJdudxR+EowqJYCwqoO2Y66zpoFenRahTpL80jqpNqLgkhhWOKOmlpiCJJ+WgiaCnnLkoCxXQJwwpoqkLhxYr1aWIKRkosKY5LI6e/iauM4SlrSB0KoilCynMql6dNi2UnvKj0RwcoV0utKrAq9gisp2TJpWdCqMhITIiHp9qKCmsHiMSpnkmVaLfIz2mF6XmIuersSI9KVolsyjKqGOo9SvbJhKdaB5zqCcjYKFoKD4gWKRHpM8va6S0q2Mm2An0JKmluh2qJCKoBqlUrqeomKjdp9Aq46RPrmwfuC1lq7QT16Gyqxag96E1DUGsqK0QKVYksqWUIw0pCKfjJuQlSqgnpy2qISyjpbUrRCTKoGCmzCYBp8iiPCTno1ampibKKQWq6aQupa6Ztia4H9Uh7qm2KX2ooR7UJo+nb5reJnOcyKyIJamlP5nULFmsxKnDtD2k+CplqnywWaTZIFKme64qp3WoNSBLobMh3xqVp00nrKUHqLosZZxKoPygPiXFqyoeUihiKL+nHRxFpc4o5ClTokiohyacnd0pIK6KKXYjzCgNKtGrJ6UMqZylSKp5JIAhzSGnplicbSTuKL0ojQ09ppehBRgwnteKJymwoWYlsacyJkugBC7BH8AqEaBNpNkfdybsJOWfeKnVMLijPiYfp0SgjSqtlxgkxiaUqgUnza3pJ0QkFh0vKySpaaolquIog6JaJ6Qri5nGmkElOCjLndynWCM1miGmQRlCJHIk8qksKH4s56ccIr8QBalirHEg5CFWqAUuhSp8pWQlN6r6qHwtmCagplSo0KcZH0upbCSSpWujAKePrGqqOSyxpfiYIKdgKGSstCtuoGghpSUqnUEqEqq3KAkg3qmjqeIk26goK7imJKBMqM8koavRH88oUKTeqcARYKXwpOUkPigKLYGoW6xUpoWnAiRjrUOqgqizKVqe9S9fH4cloySKGQIr/CkAKBGqaKf4om+pYiJ5pcqRhZwqHw==",
+   "kept_ids": [
+    "LviCUH3V0W",
+    "pxb-145761",
+    "pxb-1630",
+    "pxb-29313",
+    "pxb-268221",
+    "pxb-384658",
+    "pxb-142039"
+   ],
+   "diagnosis": [
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 4.36,
+     "value": 6.65
+    }
+   ]
+  },
+  {
+   "id": "c9RQy20aBK",
+   "issue": 455,
+   "motif": "dancing festival",
+   "title": "Mom and daughter dancing for Mother's Day",
+   "theme": "ballet_dance",
+   "director": "the_blaze",
+   "at": "2026-12-19T19:05:54+00:00",
+   "embedding": "RykhKs4xrI+4q66s4Kh/KGQh2xECo5qemyEWpyYmMqpVrKOnvJkRqdajwJkFqOaM8KkYp/mp5CasJMojZ6orLP6mki4nKv6caKT9K3cWJSg1nw2sgCTIpmMm6RhEpdkoqSbkqmUcOSnvowcnqq1YH4ulTipXKDclWqdOJKQg4p9AprekXZ2EmEkoHqgdrCArKSghpseVPSxVKBUjiavfqA8nZKeKJBkl9ig3KGiloJQFKa6i6ZhAqhgXoKnIJJ4h5aI4nCqlkJ6+KBCZb5i8qGCiP6auLgqdh6bHGKEphaUrqr2bNyCbpGeZSidMGXwuzCXBqXsh2Cfcp/2kLSQCKQueNyu0orMkmqV5nCoh7ITfKM6lDanfJUWlIiRVnuAnbSyCKNoiFifGJRIhuqTLISs1GKE+py4nDqSiqE0gyyKFJseeMpgWJEknXyzgIhGpBKYDJOAaRiLbJ1ErZaRnKpcoEymcMTModSz3nq6sTictpPSowizoIVaonyJfIPUxxadYoWefLqJto+amy6d/osypaStYpsSmsSWxpUgYnSKZKBeaIihrocGpT6I2K8ekYSFzokepRy3jKAujsqMaqHkgQJ35nd8meKk+nmcsb6lsqE4crCnxnU2a2SC6o9enryHPqmmVDZ7/J1OmzZicKVyizyzEsL+hyaEcrDif1pm+lACp1a3RJCMcZSY+LA6roh+CKlwnLKBjpaiqRSWCHsid4C2CCQGdqijXJz4rwyk1IgGg7CdJI1shcKOAmzUloyvOHEykiKl6mwKXdyhOnGQd6qrxJ88dBK29pWcV2CZvLVwcVKsxtW8mHCarpkQospFYKH8fIKxTo7KdRJ/JJO6kI6kqn/CsryUdpiKc5qYkp7GkJCG3rJSpLCp0mNAlQanqJJOkdCSLIYSmAx+Jpugqtq0fKXudmzBtJlqs0qKRp36ktKzwI1ml0hjGILqcEiqUnWQjbqD9pfSYwhwtKXIfGCgIpSIkKqRpnhinIy6lpief3iNfp3MiAxhjpZIORaATMSik3iNLqramdicNrG2kDCSWqK0mQ64WJGSaD6LFKYijfaVrnoIdTKKJno4lAhr9o2gglidrrVSZwylsDVKkliNkJuGkS58pKoObu6ATEJQnKapBrIKl8KMXql4uSCKCobqkEajsqNosuSaFJ6im+KYToHggjKj/oRGo2CMLKUSjRy45pVipAxvnHhqqnaRkIQ4dpib7JNekOqgGKKOjzaqhpr2kI6nZKhOgE66cl/skSakyLxMqCyDsqACplylMqlmnZSo3LQSWh61gqj2n6idLGaMc5aXdpBwdEC4AJmahk6LqHJIrgiieK0SuxiDOJTejOiWTm3eXJKqFHg==",
+   "kept_ids": [
+    "LviCUH3V0W",
+    "pxb-130340",
+    "pxb-32317",
+    "pxb-15854",
+    "LjE6xwbdmn",
+    "scene-af45808fedadf2baa658a6447521bc5f",
+    "zx3dE8H1jc",
+    "pxb-178531",
+    "Q5XTqsLJqw",
+    "pxb-122709",
+    "pxb-30537",
+    "wm-b917a2556db2"
+   ],
+   "diagnosis": [
+    {
+     "trait": "brightness",
+     "label": "Helligkeit fällt aus dem Reel",
+     "z": -1.51,
+     "value": 0.2577
+    }
+   ]
+  },
+  {
+   "id": "pxb-17351",
+   "issue": 455,
+   "motif": "people dancing",
+   "title": "people, dancing, music, dance",
+   "theme": "ballet_dance",
+   "director": "the_blaze",
+   "at": "2026-12-19T19:05:54+00:00",
+   "embedding": "cynQMi6khZ7GpcqqrJoQKtUkmScKJMmZqaHHpBSppB3ZrneplaC6qHOmGCsNp9qmH5mmJLasNicrJIgcd6cdK/epISyMKIMqearMKe6eFSV+Hf6qUSoWn+IoJZmdJqgp8SYpJXsjBS85qNQoUK4SKA+o75GRKSspha7Sp0EihAyJqkGi8p8eH/ImSSfHqaMiiB7SrKki1y9yJ1ErDKcQqLeipqweCbSjoSYBKCKehSKlmIen+SXfqBOpvKPJHBEiu6ibI22kcClaKcMjUqH5nPiovySco1gjFKePqKioZRSynPYcu6OuqqmgXySQqCMsTaPuIB+kX6gcrCglQREbHkaoxCypJuujmaVBoGultKFBKPOkOaxoJgWrJiacJPso3BxXIBWmIK44LVup36MooTg0C5o/qkMpmqZWJTedI6WGKLcomCmQo9+ie65rLMMpmp37Is8mIiVvJlAlS6euL6embaWAMa8okiWXqaKeDAR/GhmpJJcJo0IgESzfKCsxwSlyBMwnmKDupp6iVKK6FXeppCfNnzGohCMEpcWiJKmqKNGotKInnXWp4ShQKH4kzSiKqTCpJyYZKWio/qAgpkUsrRXSKzAkv6LNpD8oKKaOpJ0iVaArmy6l7h4HJDSnbyjZKxwsMqUMKBwn2aafI30ssSRXJFwkK6vGqSesYynPKKomlK/qoIUj4aSgJUWmbSSSLK0iq583pYugsabSJgar4ShvnYMBtilpKHSmUapuKVArJRSjHxednpk3Hp8dYRo1KDolASKdmkKjo6whJ4Ye0KdinK8faiO+q3KjnxzjrNAdPqxBtKiVQiVxIdEcj6ehqacipKu1pY4iRaAEpuUc3iNnJTIsgjC3mYSpsYI+rCGocBuVqUclDSk9I6IjtKc9IBwfPSXwH/kZoSCAJ80iZaKkJq4gabBHKxQhB6Dbod6qwakNLDOQrCjFmAGpJqn1JwMnQKGJDOeo9Sd0JL0rfTAGJB4mqJ4Kp6+r8SWXKdskoRREIQEcmiYIqXokx5oDMMycjSQMofsoVCa1JayeEangrZcZE61LmS0jHKWKJl4hXRSIKx0llSijL8wqvCM+qSCp4yj8oiQomCiMJCsXXqQQmQSlJ5yuJREjyCSnJB4qKytUo3ikcSGiq3Wy5KToIPQoqx83mEYoCijPlLUpyqtsJZaOSaz4pgSrZ5S3rjulDKS4JEqimqS3I68p1RtmGU0p0imDKNakOKGuJ+4oOZ54qh8fjyCErJOi3yr6oY0mciF0mcMidqhQmG0muKpCqMQhXi1kLJ2ZpqkUHmqrGidMLBaYb5AiKkAoHi+vHcokS6mBInkm9BqbomepCKfVoFQolZUtKCWkI5SFpQ==",
+   "kept_ids": [
+    "LviCUH3V0W",
+    "pxb-130340",
+    "pxb-32317",
+    "pxb-15854",
+    "LjE6xwbdmn",
+    "scene-af45808fedadf2baa658a6447521bc5f",
+    "zx3dE8H1jc",
+    "pxb-178531",
+    "Q5XTqsLJqw",
+    "pxb-122709",
+    "pxb-30537",
+    "wm-b917a2556db2"
+   ],
+   "diagnosis": [
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": -1.66,
+     "value": 18.3547
+    }
+   ]
+  },
+  {
+   "id": "pxb-4592",
+   "issue": 458,
+   "motif": "american flag",
+   "title": "san antonio, river walk, river, sightseeing boat, boat, pedestrian, promenade, a",
+   "theme": "ballet_dance",
+   "director": "the_blaze",
+   "at": "2026-12-19T19:39:33+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-389767",
+    "pxb-47682",
+    "pxb-384656",
+    "pxb-6888",
+    "pxb-91607",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787078",
+    "wm-b917a2556db2",
+    "pxb-3560",
+    "pxb-132777"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "pxb-191735",
+   "issue": 458,
+   "motif": "range rover",
+   "title": "forest, mountain, aerial, drone, autumn, foliage, fog, cloud, mist, landscape, n",
+   "theme": "ballet_dance",
+   "director": "the_blaze",
+   "at": "2026-12-19T19:39:33+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "pxb-389767",
+    "pxb-47682",
+    "pxb-384656",
+    "pxb-6888",
+    "pxb-91607",
+    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_787078",
+    "wm-b917a2556db2",
+    "pxb-3560",
+    "pxb-132777"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "cLmjdsvlnF",
+   "issue": 465,
+   "motif": "dancer slow motion",
+   "title": "Dancing and singing in the forest",
+   "theme": "step_knot",
+   "director": "woodkid",
+   "at": "2026-12-20T07:22:26+00:00",
+   "embedding": "5CProrUt4qOJqZmqFad4o0enZSqMIS0g+hquKumjeCBrp96q1ykyHiSm96UUq6aimqkarJCk1IBpJ9QpsiFCJ2GlyyVvKRSkuqlsKTEoCKJGqA2qhypkKLyhPilso+EcbCdeJEgozinQmBQoh6jyGUUhzCaDrEim8LCKKVYeYCG1HQOk1iqfItspwpssrJQh5CjDKPWhtSLsLXYoz6vaGlakuJl3pUEiyx+bJhelkSHyn76tAKadn9iamKLWn8Ypl6h0JiCnGiTaKU4kfSD8JCQhNSh9I0WsLqJbIbioHhyPopYVuCZ9oA+fdi2AJTwobqSnolUqbCjXpyCkqxhwJkEZvKEioHWm4qg/JoKpVyN9pVOqxqYkKMWm7SfdomAmAynPpXanJKoyI5ugKJuZILQ1UqZQqb2YjiTXmDgg3aNDJMyq5RxkJpMpXy6yKYiYPCzrHQ2oaqJ9JhcqLKpGKR2oqCQRMTOs8qkZp60g9yWeqkOiiS5xF4GnZ53rppClAqboozYV/6GFJQ2gGpYYnlSrlCwCKCsahiKTpp+dWapBIeckD6eHomWqDCWQLPGluKCNoiKqHKccIFEeZKT1qe8ppqIAltGfFqO3pkkuOaezJTCkPSgTLTGq4ST4mwcbXiX3ry8rFaFBjhmkFxp1pwCm7KXXJhahfSMtrGQkvp9yIbIgbwVmFzciiaHDK5ycPyAjKdEkQqeeIUifPqBWp5gcayljo4KlqSjDosakYi8+KYao/iZjK0elL6R6ms4khqUCp8IpsRawJ+KkxCTeH3qom55jJBYou6oNq+ul5qd2Ikal9aq1tVMg2yquq02t8iasIL4owqx5myGclZpJFDEfmagAIUmpoinRpWctHh4/qluiEiCjH8Wcj6EGosqotxvFHz6qyysnpEAoeSi6JyapFaSIKfgnBSigpi2jkRwpqc0ezKqMKTcm3Cm+Jh4gTBIeo7si5qt9qRibJKn8JFypXyeIK+4mnaXYmTeq0ifyKMKjqaTjGSgnrSi/p4WqjyOsMGejtSBmKDoceyYZIlAowiqTsTkpPrB4K42c+59UnLgkG6p2JRahna0GnFUnWxy5KLQgjqCGKM4kbSmrpWiou55Tnfigp5gRoi2o1Ki5KY6hXhzOrIaolSdmKsQwc52rqMIpoKgHIMIpPyikIewgHiWFKrcf4y0Pql+ro6DTKxunPCSyoEGpdyLoKRWoXiquEtGYjylpHmgpCaYfJjOhuaXpqkEB86oeJ8aoSp7nqAspWaQurXQjnxtwJ9UiqRlypKKhfqT4JEas4aoGoK+poRVRsDkkOCrZKMKoniuGI4AlVKpWHoOp4CVRJX6tg6f9IEeeHikjqimhPaWTpg==",
+   "kept_ids": [
+    "0s8CYLJdFd",
+    "pxb-33210",
+    "pxb-185786",
+    "scene-fd41cecba37a208a8486f98a4eefc1b8",
+    "pxb-33209",
+    "pxb-33681",
+    "TDFa6r4OLK",
+    "pxb-1678",
+    "0SOg5pTA8L",
+    "pxb-389767",
+    "pxb-35234"
+   ],
+   "diagnosis": [
+    {
+     "trait": "brightness",
+     "label": "Helligkeit fällt aus dem Reel",
+     "z": -2.23,
+     "value": 0.2164
+    },
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 1.16,
+     "value": 10.342
+    }
+   ]
+  },
+  {
+   "id": "scene-a3201d3ef313ef2f5823501f95086aaa",
+   "issue": 465,
+   "motif": "step knot",
+   "title": "step knot step dance stepping",
+   "theme": "step_knot",
+   "director": "woodkid",
+   "at": "2026-12-20T07:22:26+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "0s8CYLJdFd",
+    "pxb-33210",
+    "pxb-185786",
+    "scene-fd41cecba37a208a8486f98a4eefc1b8",
+    "pxb-33209",
+    "pxb-33681",
+    "TDFa6r4OLK",
+    "pxb-1678",
+    "0SOg5pTA8L",
+    "pxb-389767",
+    "pxb-35234"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "Vyw6p87xgY",
+   "issue": 465,
+   "motif": "dance rehearsal",
+   "title": "Dancing in an abandoned building",
+   "theme": "step_knot",
+   "director": "woodkid",
+   "at": "2026-12-20T07:22:26+00:00",
+   "embedding": "dCYtKLaYlarxoOCq1yFaKXqdzCj3IuYayBcbKBWosCF+p72lwyhumWkctCgSn7CleCShJEwXvSB6If2mWRzGKxch+SgjKd6f3qn4JlqdCiT2oiWmByuUJT2hECi7rJ0k5ygkJtUqlSwxnycZy64lKQeprCi1JDEkT7JkpqMhIZzLI1Og6SQBMAIkf6uprGMuZyhMqRkogCnIKnQtsKbhInQpd6Awm66ZwiPkKKGqtqczJ+WhPaicn/MaWqW+HRknFKpwEqWWXh49J0QgOqRaIXGk1BujJDysMKimJeGnaJ6XpoWk1yo1pyCk9SycGkSsoiktrDog/iobqmWiqyY8IkoqXCiapfqdKKnEISulDiKboBimJqECEHqouSnOKDwikSdgIM2Zo5bmJPUYHaiHI4A1o6WFrHcoOaBsKB4o8qGVJrOk1qNIoywiXChOKU8hzKIAmn2YJR79KE8r4pxpKtqgPxtrMd2lAh5YqLcgLxsdFUaiGDQSqfkhvRkTkO6W6QypKLoa7CFBIZCmyaQ5pFUpICu/Jm0leiN4p+GerKdAJAaolaWqpBahmSJHLC0krqWKHDChxhhcJrSpHqWblVSW2ycDImUj4KzQEBgu66j+qGaYlyMiFGSZ4yNbKlMm3yzorOIpDqg3HSKoPCFWLCcnnxytrSsf55+prLurWJU+KEGn2q00KN2hnBk/LMCkAiWNJt8p7qQfpo2mNqjCCUYq1SynIIWkzya9pHCNKCrCK86hkyXUJCobsKhNIS+lUqTsGoogCqnWIg+YnB36JV2iPqnvJhgolZmerJmelY+wqG6n2aeDtRcl8iUspiIn0pthkhsobKUbGOih86LyI9ugLaYJppCbVy8qlz6e26SGrDaqVCKpqdKicChVnKulqaCpJGWj3yuRIkGl4xgxIBQkkKpNKBIqnK05qAMkaR54rLemlqcqKaIb7SBRm/wk6iYnqrAUCqoVqBKk6Zr4I+WqtirBLDaeMidppJkTuatZKDkU5qX6IiYnliNJqtGowRozMtEdtCgvHk8irCNLqmWitCz7KBgpKKm1oTeUg5sLJp4pnKeQKeEn6ZyrJ/QhjqlTFhWeoCyDpcOi8CoyIjqplZ3nJE6oYqEho6OrwKgvoUEn7iORrPOh+SZQHTwuOZt3qFsqiqYjhQIpLyzgnISUmZd/GNumuScvpkwev6HXJ1gQ5imsHWWew6h2ISomQyTynsgkmCTyHVYkaKkypISb7B7epR4moKj0Gf+rfqFJm+woXasaFVooBJV7JpageKUgqoMf+qCeKosic67Epvyo9CQjq1yg8CyvJauiWjB1JuclFqmNF0ShOSZQJPquJyAbI/snKimKIWMb3ZzEow==",
+   "kept_ids": [
+    "0s8CYLJdFd",
+    "pxb-33210",
+    "pxb-185786",
+    "scene-fd41cecba37a208a8486f98a4eefc1b8",
+    "pxb-33209",
+    "pxb-33681",
+    "TDFa6r4OLK",
+    "pxb-1678",
+    "0SOg5pTA8L",
+    "pxb-389767",
+    "pxb-35234"
+   ],
+   "diagnosis": [
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 1.59,
+     "value": 15.2
+    }
+   ]
+  },
+  {
+   "id": "pxb-384661",
+   "issue": 473,
+   "motif": "street photography",
+   "title": "cameras, photography, group, community, people, hands, colorful jacket, street, ",
+   "theme": "photography",
+   "director": "dexter_navy",
+   "at": "2026-12-21T05:57:44+00:00",
+   "embedding": "saXWLGMubCYyq8GpBSfRIGQieSRvo2sh0xZrIfuq1CiqGiwnsBkKJk6eXR/PpRCmraR5rGulFCNhL2wigqgPKf2opSk0JT4iEqjAJ3iknCBHmhGf0iakJr0lEqIBKJkq4CWQI2We7S6QJlskpqpqJHOmcRqxqN8q7bEOqbOjbahWIoGnGh9aqosm5aCnrNyivSj4orMblicrLq8jNKlAnUelyqMiqacppySUouWlP6cMqPalVKVSppan4qOeKIklkqaEI66f+iiJJ3ofRqV0n7OmN5j+LNSlqacqIrckUhpql2wcFKV2GZ+bQCg+JY8pJZCHpCMlSaQvrZYrcyFAmcepECmDIYaovqUxKNGdtCWlIk+gaai9oByk66anpbAn4hWyIxGs+a49GPilwaZKJtA12aRqqjUeWqAknbEqYBeYohco6KP6n3ukCh1KKGisgabWqHUsEZzlKdkkKaulMESiPRYkMasc5pjCm8gdQ6jWos0j5CoOpM8jpCQpE+8u1Zx2nSYpDSi+pKGlc6ZRJlispyrLKEkjBhZOniInNarjoIejSaU2sMarMKFRKtWh+BS/qm2o3y12KIeld6PlnqooR6WVKskjdahBqyErOqitoVAhq5udmeWg8KjMI/ymqCyCrZGhDaeYJCMJYx7wqJ4p7CCIqG2lRKinrBaqyyR9JPukSaZCJ4gn16SjJlupgyFvKR0ckAusk9Wk26iOpVumJR2HoyaXUyeqnIeizyl1KaYiAZ4/LaGZjxwBJOQcCyP0IE0kyqSiJ7mnBahfGREWd6fvHEspYa6YrIOgHKxqqfiima3XtfYaAyUnqi0VzqXiozoQOp19oAmoBqlKoKggMKiBDD2jGS3MkmuqxKH1p+me2hJiqqSorSAYJNihw6W9n8CqvipNoTKpTiSLJu0niZpyoaAnhiukLF0osCYtlGwaJqh8KSen+CtGHYIb8aQemYmUxSDhqHWlB6EiFeiatiWPKKYqNxyrGr+iyC3zmywmDSDGov2lsitspNCXl6VqMJolVqhyI4Ue0KR4qPIWMJvppqsperHFJoolnyS6I7Me1SWhCbmibo0gJYsdrp5RKsAj7Ck0oXEr7ykmJcKnSaWLIH2kkJ3hHWyt+aUJJo4imCZlGy+lQCiZHWEsVgOfIdkjKqCOoP8oCiivJI2mYRoSIeGpjqHsq0iqqKQSpwSohyubqRuksRJZIUMgZJonH3SmtyWXJrskcabaKZEd6KXAqa4b9RVZjyiphqTOqd4WTIw9Kh4ogyHKprKj5yUVqKgg8yUBKy+lmqBJqOGaYhmhMWmn3puoGyMkMzCJkmQp0KX/oCcq45fAKratwqH3GoMhm6U9kzOrHJwfqw==",
+   "kept_ids": [
+    "JWzPJNkx7d",
+    "pxb-21811",
+    "qFsnkvWD54",
+    "pxb-7012",
+    "pxb-370344",
+    "pxb-7013",
+    "scene-3b9841a32dd7647433be7ac0e99738ad",
+    "WC8ayiEEH2",
+    "2FQl41Kv9c",
+    "pxb-184218",
+    "pxb-259191",
+    "scene-fcd9270307db09ac06c1c91e61227835",
+    "2Fq1pFdPP8"
+   ],
+   "diagnosis": [
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": -2.27,
+     "value": 30.8415
+    },
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": 1.68,
+     "value": 6.21
+    },
+    {
+     "trait": "blocky",
+     "label": "Kompressionsartefakte",
+     "z": 1.36,
+     "value": 1.098
+    }
+   ]
+  },
+  {
+   "id": "RPyaCPcY3M",
+   "issue": 476,
+   "motif": "home movie 1960s",
+   "title": "A man using his phone at home late at night",
+   "theme": "family_archives",
+   "director": "anthony_mandler",
+   "at": "2026-12-21T12:57:39+00:00",
+   "embedding": "CivLqHcsgqSypOCob6SLpkucWSEIqIqoLSheHf0nLyRjrkSpbClEKZAok6Usq9uhtKlvIliOzCOlofUjAy7gKLio0SrdJGKl8aLXK4yelyGWoCyo9yuIHjUouiVoKH0o0CnYKMUkAShKoj6i5pA6JW6lNSCRoDeorLF0IjcafyQspT4lGKR3MOUqkaAJqy4i2CU6rBcTSzBJKnUpR6sKpZIlSiNioLIgCCfzIzirwqIXK0ugvKU9J2gdYab8JKsnuqQtoVKkyqyqoWAiDaKbH2kn7iNzpsisCBwyoMAX46Lhp7CgQinfJFClpiZQp9UtmCWhqaemJSjkqaeeR6KUJFoY0SYEqaGj/ZkAJeOTtaq9p5smmp9jDTEidSQoJoMq4yyhpDGkyp4gKLyoY6QPp5kypp0kpmec6SXjJwglw6MjJWukhSVxJh2iDC1uKY2qAir3GXOmXxOaKgMojynRpp8kTSzgM0wnRaBnoKck46gXpRylmTLUmbkjXCmDqYapOaEcqCmghyEVrAes3KY/DoenYC2EqUIivZ01qPEo/ylImwygRqVvK4uZuZ/pKf+hNB30rHWruxmVp86jjx1Gnc6nMSmmKOIkVqqMJQEtLKpwqR+CYSqekIemSSQto0oVSqgRrUotO6ZbI9eooiRIrJicoyo4rYOcX6gIq5Sm6q8hGlCi3arrJTCiraxiJZsVICC9pCcsSqxspd2qnaULrIUmVSyFHYarHi1kozMhK6UmKdslDCcUJoOndaX8LLEgMaBXJsAoYKA7JqgUMRy3KLOoAKa9JZgqFrOcpSknJCdTIK+t6K2gsiglmCfypsol2CWrJa8p6aRin6gl/SUJLRelX6UTp4YXHqe3JnmH4inypoqopiSkpVKk8SS4IBueeK2XKLAcfyWokYkfg6PVp+UlXq1QKlMoc6cuKi0l2aU5q4Wi6Kr3pDysjR5BpP+l+Cgynl+kbRNjqcei/6Z0KO2kRyaRKS2X2qV0Jyakma21Ju0dXp+pJkUluCsgrKijxaQrMV6lOqfAFOAo/yonoxqWGicUoOgo4qyApsYdnqTMqS0mtqYSK90og6y1ILengKgPoFMYuKTToBsVMB7Gn6ihEycYI1iiNqsQI1KtFJguKCAmSKjPrG+hS6BbKJEx3qjrHJQubqABoEMlJC1jIfckdp1KKl+j8CbbJFypFSj9q0SH0Cl8Ka+oGp6Wj3cmWCu/rPkm+hnvKc0ocKi4GroV56ZCpSiVCqixJGGpxKRZp2EnFKhAGuIqHJ93LCmg7qcaqYYY9aZ2KWGgbamaqwQRTynzq+6pf6YGIzulFyzZKOqiOSCPmEOViiS0JiSqpqAEKIWp8Sr/JA4pDZ9apw==",
+   "kept_ids": [
+    "scene-a4c3d10da555cb79beaced3882a0f147",
+    "pg9EfqvVl1",
+    "scene-7cc11ffe59f930660c84e93fb4054237",
+    "pl-MotherTa1952_2_s2",
+    "aE5qAYzGcL",
+    "pxb-1630",
+    "HkfxGAIYxD",
+    "nara-78819",
+    "H6ggiqhnFD",
+    "nara-4504853",
+    "Oh7ejkAYBZ",
+    "pt-dcec7c82-0577-4552-a0ad-52ac7f0409fb",
+    "nara-4504588",
+    "jvLyx2PqdP",
+    "eu-_91660_SMVK_EM_video_3256521"
+   ],
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    }
+   ]
+  },
+  {
+   "id": "scene-80c1315c7c4e1c3dcd4334d92a189cf9",
+   "issue": 487,
+   "motif": "ballet dance",
+   "title": "Ballet – Behind the scenes",
+   "theme": "ballet_dance",
+   "director": "woodkid",
+   "at": "2026-12-22T17:31:30+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "scene-0d7838da61696267613252d441e6aabf",
+    "pxb-241800",
+    "pxb-211761",
+    "pxb-110442",
+    "pxb-384665",
+    "scene-a459aa725ef40c4c0088b0fd6459f10f",
+    "scene-f49e232a785e320723a51084001ab643",
+    "scene-bd75785ed4e750622f2c0438dfcb2d71",
+    "pxb-237456",
+    "scene-81231ad0dd7cf01b018547bd4e00cfb3",
+    "scene-065a09c6bb4a41b667879ce53f4e89fa",
+    "pxb-227859",
+    "wm-0e2017b95961"
+   ],
+   "diagnosis": []
+  },
+  {
+   "id": "wm-0e2017b95961",
+   "issue": 492,
+   "motif": "dancers",
+   "title": "Beautiful Igbo cultural dancers.webm",
+   "theme": "ballet_dance",
+   "director": "woodkid",
+   "at": "2026-12-22T19:38:26+00:00",
+   "embedding": "PyHoLxkhiKklqVuibhh1IAIlIij5JjcbLKexpqur16iysQWkAaviKdaaCSynqlAihx4grEWpohofHQwnRCmgIpSgDCjUJG0q4qq6KhQp36TWkwKs7S0+qVosoqOCpiokcSQNpiypLymGpd0mN7BAGbCmJ6WtJ9kmC6sRKRETsaLZqfQlz5Q6pRonRackqdgl9J2HKEelfCkCLhAk2KDWJeAWnyilppsc7CL7mWOkfKmxpV6gcalfqxopKCa+pAQkBRapKoycSShdJdumnClWHh0kFiPhJF6oFCHWJTOs0J6Vpn+kwyRwpnIlvyYXoJOspKRSpZIkNqoJrCEiACegmQaoHCxnnP6ln6oNIX2lkSRVHoYgD6w6ouongClNpaoszClDKF0jKaZtLE6hS6cZn6Ex9qYMpHwqfCEIpSuo+6lrIWknTpr6p+wnBKw6pqUqACkyJHKhLxnQlYYiJBRNM8SoSyHxMJ0nLymIpGumRpyYIESjqyFvqzgqniemJBsz0KSBo+UoaSHGIYGltSGgIxEr6JWfqAStcCHAGf6mGBhKHrojU6WaqiAciJvBLMQmUid7qRmqdqmCIu+gW6j+qVUqSR2HKdspx6RyoYwlwqY5ra2ZBCwbIFgpcSRlJWUmoigPLdYpvKmzICQJE6B7qBgoXCpYJpmo8akiqaqtQA+jHGqoNql1JzEss6hdJ9WqFCUQJYoiNKhzqXmfPCymncmjbSb/KYEmdCfHpUgm863xLBaVc6hFJnStBhHXqO6kIqNaqGeovKUWIPGo9qSUoUGhP6TiHpom9yrKqhqmVyCeoR+f+qStscYNjiAoF6MqvamLIe+lXCTeGUSpl6F9GqCTBaeoJNAqlS5jIk6upCaJHSakHil4qbOo5yP4KW4g06YbHO0eTCNhneahPqVGKf+cqyQ6ma+mmLAfLHyoDaXmq3Koa6OnLLUkBiA9p2ul2ajFHFCoSKz7KE0kxCi0JF6oOiSQnREluZjSo2Cc6y9PJ2IsOqfqJsKYHihnF2krfqmKML6kg6SokjArWSY3oXGkZqhSq9IUc7EBHniRBaSqJ9qn1KQcpuMkpConKkMkBqLypHqf/iWdnJQoYyalJOoYw6m1ptqgy6jwquwo+pitq48n0iHVEHInoigWrYqxHJyWKakoO6jZoSmoTibwqEKXD6l/q/yVKq8hphCp16RCK2+odCXTKhYdhqQhmWUfrBQPJo4iTifpKSUo+iFVF54acSSCGMeoLakFqPYk96iapOcQiai1qDufGaM0LESYk6vQqhanhy6oLBao3SKYIUmrPx/JMuKmYKBOpUYmkSfjKKsnX6lQqpMcOygRJceruyTcozwriB4fpFYkBRmkIQ==",
+   "kept_ids": [
+    "Rjr31SwfQ8",
+    "pxb-227857",
+    "pxb-142032",
+    "pxb-130341",
+    "pxb-384665",
+    "pxb-142029",
+    "pxb-110442",
+    "pxb-32938",
+    "LTkLUjOy6A",
+    "pxb-31239",
+    "pxb-12847",
+    "pxb-275593"
+   ],
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "pace",
+     "label": "Bewegung / Tempo fällt aus dem Reel",
+     "z": -1.79,
+     "value": 26.7631
+    }
+   ]
   }
  ],
  "kept": [
@@ -1675,6 +2503,236 @@
    "id": "hV3xjiORHB",
    "issue": 392,
    "motif": "american flag"
+  },
+  {
+   "id": "pl-MemberOfTheF",
+   "issue": 419,
+   "motif": "vintage americana"
+  },
+  {
+   "id": "dvids-146197",
+   "issue": 419,
+   "motif": "homecoming"
+  },
+  {
+   "id": "dvids-316441",
+   "issue": 419,
+   "motif": "coast guard homecoming"
+  },
+  {
+   "id": "pt-954b2550-16ed-4e63-965e-dd58b5c9590a",
+   "issue": 422,
+   "motif": "skate"
+  },
+  {
+   "id": "s0MKqrDjq0",
+   "issue": 422,
+   "motif": "skateboarder"
+  },
+  {
+   "id": "pxb-275523",
+   "issue": 422,
+   "motif": "skateboarding"
+  },
+  {
+   "id": "nara-33506",
+   "issue": 424,
+   "motif": "apollo"
+  },
+  {
+   "id": "pxb-3415",
+   "issue": 424,
+   "motif": "american flag"
+  },
+  {
+   "id": "pxb-4700",
+   "issue": 425,
+   "motif": "helping neighbor"
+  },
+  {
+   "id": "pxb-83868",
+   "issue": 425,
+   "motif": "street life"
+  },
+  {
+   "id": "2tYwe5S42T",
+   "issue": 425,
+   "motif": "flag"
+  },
+  {
+   "id": "pxb-35931",
+   "issue": 426,
+   "motif": "volunteers"
+  },
+  {
+   "id": "OZfZXy4k4x",
+   "issue": 426,
+   "motif": "american flag"
+  },
+  {
+   "id": "yOYwX5jYPo",
+   "issue": 427,
+   "motif": "laughing together"
+  },
+  {
+   "id": "pxb-1332",
+   "issue": 427,
+   "motif": "usa flag"
+  },
+  {
+   "id": "pxb-139550",
+   "issue": 428,
+   "motif": "volunteers"
+  },
+  {
+   "id": "BJogaVgeBu",
+   "issue": 428,
+   "motif": "american flag"
+  },
+  {
+   "id": "pxb-73228",
+   "issue": 435,
+   "motif": "helping neighbor"
+  },
+  {
+   "id": "pxb-372896",
+   "issue": 435,
+   "motif": "kindness"
+  },
+  {
+   "id": "jRL2myofgF",
+   "issue": 435,
+   "motif": "street life"
+  },
+  {
+   "id": "pl-cbas_00008",
+   "issue": 437,
+   "motif": "vintage americana"
+  },
+  {
+   "id": "dvids-429926",
+   "issue": 437,
+   "motif": "deployment homecoming"
+  },
+  {
+   "id": "dvids-999654",
+   "issue": 437,
+   "motif": "coast guard homecoming"
+  },
+  {
+   "id": "HruP2FwK9p",
+   "issue": 437,
+   "motif": "land rover"
+  },
+  {
+   "id": "pxb-145761",
+   "issue": 442,
+   "motif": "dance studio"
+  },
+  {
+   "id": "pxb-1630",
+   "issue": 442,
+   "motif": "contemporary dance"
+  },
+  {
+   "id": "pxb-268221",
+   "issue": 442,
+   "motif": "dance studio"
+  },
+  {
+   "id": "zx3dE8H1jc",
+   "issue": 455,
+   "motif": "dancer"
+  },
+  {
+   "id": "pxb-122709",
+   "issue": 455,
+   "motif": "people dancing"
+  },
+  {
+   "id": "wm-b917a2556db2",
+   "issue": 455,
+   "motif": "party dancing"
+  },
+  {
+   "id": "pxb-389767",
+   "issue": 458,
+   "motif": "ballet dancer"
+  },
+  {
+   "id": "pxb-91607",
+   "issue": 458,
+   "motif": "dance spin"
+  },
+  {
+   "id": "pxb-185786",
+   "issue": 465,
+   "motif": "intertwined dancers"
+  },
+  {
+   "id": "pxb-21811",
+   "issue": 473,
+   "motif": "paparazzi flash"
+  },
+  {
+   "id": "pxb-7012",
+   "issue": 473,
+   "motif": "photographer flash"
+  },
+  {
+   "id": "scene-fcd9270307db09ac06c1c91e61227835",
+   "issue": 473,
+   "motif": "photography"
+  },
+  {
+   "id": "scene-a4c3d10da555cb79beaced3882a0f147",
+   "issue": 476,
+   "motif": "family archives"
+  },
+  {
+   "id": "scene-7cc11ffe59f930660c84e93fb4054237",
+   "issue": 476,
+   "motif": "family archives"
+  },
+  {
+   "id": "aE5qAYzGcL",
+   "issue": 476,
+   "motif": "pool party"
+  },
+  {
+   "id": "HkfxGAIYxD",
+   "issue": 476,
+   "motif": "home movie"
+  },
+  {
+   "id": "H6ggiqhnFD",
+   "issue": 476,
+   "motif": "pool party"
+  },
+  {
+   "id": "pxb-110442",
+   "issue": 487,
+   "motif": "choreography"
+  },
+  {
+   "id": "scene-a459aa725ef40c4c0088b0fd6459f10f",
+   "issue": 487,
+   "motif": "ballet dance"
+  },
+  {
+   "id": "scene-065a09c6bb4a41b667879ce53f4e89fa",
+   "issue": 487,
+   "motif": "ballet dance"
+  },
+  {
+   "id": "pxb-142029",
+   "issue": 492,
+   "motif": "dancer black white"
+  },
+  {
+   "id": "pxb-12847",
+   "issue": 492,
+   "motif": "usa flag"
   }
  ]
 }

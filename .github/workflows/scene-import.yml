@@ -1,0 +1,93 @@
+name: Private scene import
+on:
+  push:
+    branches: [main]
+    paths: ['data/scene-inbox/*.json', '.github/workflows/scene-import.yml']
+  workflow_dispatch:
+    inputs:
+      request:
+        description: 'Public Commons, approved direct or YouTube JSON, or private inbox filename'
+        type: string
+        required: true
+  pull_request:
+    paths: ['carlecool/scene_*.py', '.github/workflows/scene-import.yml', 'tests/test_scene_import.py']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg tesseract-ocr
+          python -m pip install -r requirements.txt pytest
+          python -m pytest -q tests/test_scene_import.py tests/test_scene_store_github.py
+  import:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Identify new requests and check storage configuration
+        id: inbox
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          ENABLED: ${{ vars.CARLECOOL_PRIVATE_SCENES }}
+          # free GitHub storage (private repo releases) or an S3/R2 bucket
+          HAS_STORAGE: ${{ (vars.CARLECOOL_SCENE_STORE == 'github' && vars.FOOTAGE_REPO != '' && secrets.FOOTAGE_TOKEN != '') || (vars.STOCK_S3_BUCKET != '' && secrets.AWS_ACCESS_KEY_ID != '' && secrets.AWS_SECRET_ACCESS_KEY != '') }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" --jq '.files[] | select(.status=="added") | .filename' > "$RUNNER_TEMP/added.txt"
+            if ! grep -Eq '^data/scene-inbox/[-a-zA-Z0-9_]{1,80}[.]json$' "$RUNNER_TEMP/added.txt"; then
+              echo "Storage configured: $HAS_STORAGE, enabled: ${ENABLED:-off}" >> "$GITHUB_STEP_SUMMARY"
+              echo "Storage configured: $HAS_STORAGE, enabled: ${ENABLED:-off}"
+              exit 0
+            fi
+          fi
+          if [[ "$HAS_STORAGE" != true || "$ENABLED" != on ]]; then
+            echo "::error::Private scene storage is not enabled. See docs/scene-import.md"
+            exit 1
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+      - uses: denoland/setup-deno@v2
+        if: steps.inbox.outputs.run == 'true'
+        with:
+          deno-version: v2.x
+      - name: Install media tools
+        if: steps.inbox.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg tesseract-ocr tesseract-ocr-deu
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt 'yt-dlp[default]' 'open_clip_torch>=3,<4'
+      - name: Analyse authorized footage and save private cuts
+        if: steps.inbox.outputs.run == 'true'
+        env:
+          OMP_THREAD_LIMIT: '1'
+          SCENE_MEDIA_HOSTS: ${{ vars.SCENE_MEDIA_HOSTS }}
+          REQUEST: ${{ inputs.request }}
+          CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
+          FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
+          FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+          STOCK_S3_BUCKET: ${{ vars.STOCK_S3_BUCKET }}
+          S3_ENDPOINT_URL: ${{ vars.S3_ENDPOINT_URL }}
+          AWS_DEFAULT_REGION: ${{ vars.S3_REGION || 'auto' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          CARLECOOL_PRIVATE_SCENES: ${{ vars.CARLECOOL_PRIVATE_SCENES }}
+        run: python -m carlecool.scene_import

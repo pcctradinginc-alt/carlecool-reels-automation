@@ -310,6 +310,23 @@ def _topic_terms() -> set[str]:
     return {_norm(t).strip() for topic in rule.get("topics") or () for t in (rule.get("terms") or {}).get(topic, ())}
 
 
+# owner, 19 Dec: dance / ballet themes — a clip whose title names the dance may be posed,
+# elegant or graceful (run 50457343234 lost "ballet, dancer, ballet barre ... graceful"
+# to 'elegant' and "studio, dance, ballet, contemporary" to 'posing')
+DANCE_TOPICS = ("ballet", "dance")
+DANCE_OK = ("posing", "pose", "elegant", "graceful", "romantic", "studio portrait", "studio", "model", "backdrop")
+
+
+def _dance_title(title: str) -> bool:
+    import sys
+    theme_gate = sys.modules.get(__package__ + ".theme_gate")
+    rule = getattr(theme_gate, "TOPIC", None) or {}
+    topics = [t for t in rule.get("topics") or () if t in DANCE_TOPICS]
+    terms = rule.get("terms") or {}
+    return any(re.search(r"(^|\W)" + re.escape(_norm(k).strip()) + r"($|\W)", title)
+               for t in topics for k in terms.get(t, ()) if _norm(k).strip())
+
+
 def blocked_words(video) -> str | None:
     """The first block word in the title (any list) or in the tags (synthetic looks only).
     Skaters may be men or women; feel-good moments may show men, couples and children
@@ -326,7 +343,10 @@ def blocked_words(video) -> str | None:
     skate = men_allowed(raw)
     feel_good = is_feel_good(raw)
     topic_terms = _topic_terms()
+    dance = _dance_title(title)
     for word in BLOCK_WORDS:
+        if dance and any(_norm(word).strip() == _norm(o).strip() for o in DANCE_OK):
+            continue
         if skate and word in MALE_WORDS:
             continue
         if topic_terms and any(_norm(word).strip() == t or _norm(word).strip() in t.split() for t in topic_terms):

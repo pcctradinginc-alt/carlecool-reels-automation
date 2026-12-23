@@ -6,17 +6,8 @@ from carlecool import direction
 
 class Gathering(unittest.TestCase):
     def setUp(self):
-        self.plan = direction.reel_plan("the_blaze", "summer_gathering", [], "test")
+        self.plan = {"cut": {"min": .7, "max": 5.0}}
         self.grid = [i / 2 for i in range(41)]
-
-    def test_theme_scope(self):
-        self.assertEqual(direction.validate("the_blaze"), [])
-        self.assertTrue(self.plan["look"]["group_interlude"])
-        self.assertTrue(any("backlight" in s for s in self.plan["wanted"]))
-        for theme in ("family_homecoming", "mediterranean", None):
-            other = direction.reel_plan("the_blaze", theme, [], "test")
-            self.assertNotIn("group_interlude", other["look"])
-            self.assertFalse(set(self.plan["wanted"]) & set(other["wanted"]))
 
     def test_two_beats_and_unchanged_landing(self):
         cuts = [2.5] * 8

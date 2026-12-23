@@ -29,6 +29,8 @@ from .budgets import LIBRARY_FILES as MAX_FILES  # ~10–15 MB each → well ins
 MEMORY_REELS = 6
 CATALOG_TARGET = 3000
 LIBRARY_SHARE = 0.5        # at most half of a Reel's stock clips come from the library
+PRIVATE_SHARE = 0.8        # owner, 22 Dec: private scenes first, stock only fills up what is missing
+PER_FILM = 2               # scenes of one original film per Reel (main.MAX_PER_MOTIF)
 MIN_QUALITY = 0.35         # shot_analysis quality of the kept window
 FIELDS = ("id", "source", "title", "query", "page_url", "licence", "licence_url", "creator_name",
           "creator_url", "width", "height", "sport_session")
@@ -49,6 +51,9 @@ def load(path: Path | None = None) -> dict:
 
 def save(data: dict, path: Path | None = None) -> None:
     path = path or PATH
+    # Private entries live only in the per-run overlay, never in the public JSON.
+    if "clips" in data:
+        data = dict(data, clips={k: v for k, v in data["clips"].items() if not v.get("private_scene")})
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -65,6 +70,10 @@ def shelf(director: str | None) -> str | None:
 
 
 def file_for(clip_id: str) -> Path:
+    if str(clip_id).startswith("scene-"):
+        from .scene_store import ID, local
+        if ID.fullmatch(str(clip_id)):
+            return local(str(clip_id))
     safe = "".join(ch for ch in str(clip_id) if ch.isalnum() or ch in "-_.")[:120]
     return CACHE / f"{safe}.mp4"
 
@@ -132,8 +141,10 @@ def to_video(entry: dict):
     kw = {k: entry.get(k) for k in FIELDS if k in entry and k not in ("id", "source")}
     kw = {k: v for k, v in kw.items() if v is not None}
     width, height = int(entry.get("width") or 0), int(entry.get("height") or 0)
+    scene = tuple(str(k) for k in ((entry.get("catalog") or {}).get("keywords") or ()))
     return Video(str(entry["id"]), str(entry.get("source") or "coverr"), path=str(path),
-                 vertical=height > width > 0, duration=float(entry.get("seconds") or 0), **kw)
+                 vertical=height > width > 0, duration=float(entry.get("seconds") or 0),
+                 scene_keywords=scene, **kw)
 
 
 # Owner, 10 Dec (run 48553209896): sports themes take only library clips catalogued
@@ -169,8 +180,34 @@ def v2_fit(entry: dict, director: str, theme: str | None, plan: dict | None, rul
     return fit
 
 
+def below_floor(fit: dict, plan: dict | None) -> bool:
+    """Is a measured part of the fit under the director's quality floor?"""
+    parts = fit.get("parts") or {}
+    return any(parts.get(k) is not None and parts[k] < float(v)
+               for k, v in ((plan or {}).get("quality_floor") or {}).items())
+
+
+def refused(entry: dict, director: str, theme: str | None, plan: dict | None) -> str | None:
+    """Why candidates() would refuse this clip, from the catalogue alone (no file needed)."""
+    from . import direction, theme_gate
+    from .stylegate import blocked_words, flag_mismatch
+    video = to_video(entry)
+    if blocked_words(video):
+        return "blocked_content"
+    if flag_mismatch(video):
+        return "flag_mismatch"
+    if direction.is_v2(director):
+        rule = theme_gate.topic_rule(director, theme)
+        if rule and theme_gate.topic_reason(str(entry.get("title") or ""), str(entry.get("query") or ""), rule):
+            return "off_theme"
+        if below_floor(v2_fit(dict(entry), director, theme, plan, rule), plan):
+            return "below_director_floor"
+    return None
+
+
 def candidates(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
-               limit: int, diagnostics: dict | None = None, plan: dict | None = None) -> list:
+               limit: int, diagnostics: dict | None = None, plan: dict | None = None,
+               used_at: dict | None = None) -> list:
     """Best library clips for this Reel (file present, not excluded, not blocked / discarded).
 
     V2 directors read the WHOLE library (old LANA / NIGHT shelves included): a clip qualifies
@@ -233,9 +270,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
         if v2:
             fit = v2_fit(dict(e, id=cid), director, theme, plan, rule)
             e.setdefault("director_fit", {})[director] = fit  # persisted with the catalogue
-            floor = (plan or {}).get("quality_floor") or {}
-            parts = fit.get("parts") or {}
-            if any(parts.get(k) is not None and parts[k] < float(v) for k, v in floor.items()):
+            if below_floor(fit, plan):
                 counts["below_director_floor"] += 1
                 continue
             score = float(fit["score"] if fit["score"] is not None else 0.5)
@@ -250,27 +285,63 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
         score += 0.02 * max(0, min(3, creators.get(e.get("creator_name"), 0) - 1))  # Phase 2: clips of the same producer / series fit together
         pool.append((score, video))
     pool.sort(key=lambda x: -x[0])
+    from .scene_store import rotate_sources, source_of
+    if used_at and any(source_of(entries[v.id]) for _, v in pool):
+        ranked = {v.id: (score, v) for score, v in pool}
+        ordered = rotate_sources([(v.id, entries[v.id]) for _, v in pool], used_at, (), ())
+        pool = [ranked[cid] for cid, _ in ordered]
     # one clip per search motif first (variety), then the rest by score
     counts["eligible"] = len(pool)
     chosen, motifs, deferred = [], set(), []
     for score, v in pool:
-        if v.query and v.query in motifs:
+        motif = source_of(entries.get(v.id, {})) or v.query
+        if motif and motif in motifs:
             deferred.append(v)
             counts["motif_deferred"] += 1
             continue
         chosen.append(v)
-        motifs.add(v.query)
+        motifs.add(motif)
     return finish((chosen + deferred)[:limit])
+
+
+def private_first(pool: list, entries: dict, limit: int, private_limit: int) -> list:
+    """Private scenes first (at most PER_FILM per film, `private_limit` in all); the other
+    library clips only fill up to `limit`. The order inside both groups is kept."""
+    from collections import Counter
+    from .scene_store import source_of
+    films: Counter = Counter()
+    private, other = [], []
+    for v in pool:
+        entry = entries.get(v.id) or {}
+        if entry.get("private_scene") is not True:
+            other.append(v)
+            continue
+        film = source_of(entry)
+        if film and films[film] >= PER_FILM:
+            continue
+        films[film] += 1
+        private.append(v)
+    private = private[:private_limit]
+    return private + other[:max(0, limit - len(private))]
 
 
 def candidates_fresh_first(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
                            locked: set[str], used_at: dict[str, str], limit: int,
                            diagnostics: dict | None = None, prefer: set[str] = frozenset(),
-                           plan: dict | None = None) -> list:
-    """Owner, 6 Dec (too many repeats): library clips from the locked days only fill up
+                           plan: dict | None = None, private_limit: int = 0) -> list:
+    """Owner, 22 Dec: private scenes go first and may fill `private_limit` slots (more than the
+    `limit` of the other library clips), but only while they are not locked: a small theme gets
+    fewer private scenes, never the same ones again.
+    Owner, 6 Dec (too many repeats): library clips from the locked days only fill up
     what unlocked clips cannot, and then the clip used longest ago comes first.
     `prefer`: clips the owner kept in a "replace" revision come first (lock does not apply)."""
     from .history import oldest_first
+    if os.getenv("CARLECOOL_PRIVATE_SCENES") == "on":
+        from .scene_store import hydrate
+        try:
+            hydrate(data, director, theme, exclude, prefer, locked, max(limit, private_limit), used_at=used_at, plan=plan)
+        except Exception as exc:
+            print("::warning::Private scene selection failed:", type(exc).__name__)
     if prefer:
         pool = candidates(data, director=director, theme=theme, exclude=set(exclude) - set(prefer),
                           limit=max(limit * 4, 40), plan=plan)
@@ -279,10 +350,15 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
         rest = candidates_fresh_first(data, director=director, theme=theme,
                                       exclude=set(exclude) | {v.id for v in kept}, locked=locked,
                                       used_at=used_at, limit=limit - len(kept), diagnostics=diagnostics,
-                                      plan=plan)
+                                      plan=plan, private_limit=max(0, private_limit - len(kept)))
         return kept + rest
     fresh = candidates(data, director=director, theme=theme, exclude=set(exclude) | set(locked),
-                       limit=limit, diagnostics=diagnostics, plan=plan)
+                       limit=len(data.get("clips") or {}) if private_limit else limit,
+                       diagnostics=diagnostics, plan=plan, used_at=used_at)
+    if private_limit:
+        fresh = private_first(fresh, data["clips"], limit, private_limit)
+        if diagnostics is not None:
+            diagnostics["selected"] = len(fresh)
     if len(fresh) >= limit or not locked:
         return fresh
     reserve = candidates(data, director=director, theme=theme,

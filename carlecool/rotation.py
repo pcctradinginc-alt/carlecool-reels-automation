@@ -19,8 +19,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 BERLIN = ZoneInfo("Europe/Berlin")
-ORDER = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze")
-ORDER_V3 = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "visual_sampling")
+ORDER = ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals")
+ORDER_V3 = ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals", "visual_sampling")
 FIVE_FROM = date(2026, 12, 15)
 LEGACY_TIMES = (time(5, 17), time(12, 17), time(17, 17))
 SLOT_TIMES = (time(5, 17), time(8, 47), time(12, 17), time(17, 17), time(20, 47))
@@ -95,6 +95,10 @@ def director_for(day: date, number: int) -> str:
     position = number - 1 - int(number > SPORT_SLOT)
     start = v3_from()
     if start is not None and day >= start:
+        from . import edit_test
+        tested = edit_test.director(day, number)  # one-scene test: both slots of a pair
+        if tested:
+            return tested
         free = DAILY_REELS - 1
         return ORDER_V3[((day - start).days * free + position) % len(ORDER_V3)]
     return ORDER[((day - FIVE_FROM).days + position) % len(ORDER)]

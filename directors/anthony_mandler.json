@@ -1,10 +1,10 @@
 {
   "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
   "name": "anthony_mandler",
-  "label": "ANTHONY MANDLER – American Dream & Cinematic Nostalgia",
+  "label": "ANTHONY MANDLER × RINGAN LEDWIDGE",
   "active": true,
   "order": 3,
-  "version": "2.0.0",
+  "version": "3.1.0",
   "summary": "Nostalgie, Freiheit und Sehnsucht: Ort, Zeit und Menschen etablieren, eine kleine Geschichte erzählen. 16 mm / Super 8, verblasste warme Farben, viel Archivmaterial. Pro Video eine Bildwelt – RIDE, NATIONAL ANTHEM oder TROPICO.",
   "world": "anthony_mandler",
   "variant": null,
@@ -595,6 +595,401 @@
         "space": "spacious"
       },
       "era": "vintage"
+    },
+    "family_homecoming": {
+      "label": "Family Reunion & Homecoming",
+      "topics": [
+        "family",
+        "homecoming"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "family reunion",
+        "homecoming",
+        "airport reunion",
+        "coming home",
+        "family hug",
+        "father son",
+        "mother daughter",
+        "grandparents",
+        "welcome home"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "homecoming",
+        "family"
+      ],
+      "dvids_queries": [
+        "homecoming"
+      ],
+      "lines": [
+        "finally home",
+        "the hug you waited a year for"
+      ],
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "space": "spacious"
+      },
+      "bildwelten": [
+        "anthem"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "kindness": {
+      "label": "Human Kindness & Everyday Happiness",
+      "topics": [
+        "kindness",
+        "everyday"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "helping hand",
+        "helping neighbor",
+        "volunteers",
+        "sharing food",
+        "kindness",
+        "street life",
+        "laughing together",
+        "acts of kindness"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "small things, big hearts",
+        "this is what matters"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "bildwelten": [
+        "anthem"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "friendship": {
+      "label": "Friendship & Brotherhood",
+      "topics": [
+        "friends"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "friends hugging",
+        "friends laughing",
+        "best friends",
+        "brotherhood",
+        "friends together",
+        "group of friends",
+        "friends sunset",
+        "friends embrace"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "friends"
+      ],
+      "lines": [
+        "the ones who stay",
+        "brothers, not by blood"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "bildwelten": [
+        "ride",
+        "tropico"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "surf_friends": {
+      "label": "Surfing with Friends",
+      "topics": [
+        "surfing"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "surfing friends",
+        "surfers beach",
+        "surfer",
+        "surfing",
+        "surf trip",
+        "surfboard friends",
+        "surfing together",
+        "surf beach friends"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "the same wave, the same friends",
+        "salt in our hair"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "bright"
+      },
+      "bildwelten": [
+        "tropico"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "road_trip_friends": {
+      "label": "Road Trips with Friends",
+      "topics": [
+        "travel",
+        "friends"
+      ],
+      "require": "title_or_query",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "road trip friends",
+        "friends car",
+        "friends van",
+        "convertible friends",
+        "friends driving",
+        "coastal road trip",
+        "road trip",
+        "friends road trip van"
+      ],
+      "roles": [],
+      "archive": 1,
+      "lines": [
+        "windows down, hearts open",
+        "no map, just us"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "bildwelten": [
+        "ride",
+        "tropico"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "running": {
+      "label": "Running & Marathon Finish",
+      "topics": [
+        "running"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "marathon",
+        "marathon finish",
+        "runners",
+        "running together",
+        "finish line",
+        "runner celebration",
+        "running race",
+        "marathon runners"
+      ],
+      "roles": [],
+      "archive": 1,
+      "archive_words": [
+        "marathon"
+      ],
+      "lines": [
+        "the last mile is yours",
+        "we ran it together"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      },
+      "bildwelten": [
+        "anthem"
+      ],
+      "_about": "Owner, 22 Dec: warm theme taken over from the former director The Blaze."
+    },
+    "ballet_dance": {
+      "label": "Dance – Ballet & Contemporary",
+      "topics": [
+        "ballet",
+        "dance"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "bildwelten": [
+        "anthem",
+        "ride"
+      ],
+      "words": [
+        "parade dancers",
+        "majorettes",
+        "dance parade",
+        "step dance",
+        "tap dancing",
+        "stepping",
+        "irish dance",
+        "drill team",
+        "ballet performance",
+        "dance stage",
+        "dancer spotlight",
+        "retro dance",
+        "vintage dance",
+        "charleston",
+        "swing dancing",
+        "dance hall",
+        "dancer sunset",
+        "dance theater",
+        "ballet dancer",
+        "ballerina",
+        "contemporary dance",
+        "dancer silhouette",
+        "dance studio",
+        "dancer slow motion",
+        "ballet",
+        "modern dance",
+        "ballet class",
+        "ballet rehearsal",
+        "pointe shoes",
+        "pirouette",
+        "tutu",
+        "ballet studio",
+        "ballet barre",
+        "dancer",
+        "dancers",
+        "dance rehearsal",
+        "dance class",
+        "choreography",
+        "dance",
+        "dancing",
+        "people dancing",
+        "group dancing",
+        "dance spin",
+        "tango",
+        "flamenco",
+        "salsa",
+        "waltz",
+        "ballroom dance",
+        "tap dance",
+        "jazz dance",
+        "swing dance"
+      ],
+      "roles": [],
+      "archive": 1,
+      "years": [
+        1950,
+        1985
+      ],
+      "lines": [
+        "the body as a prayer"
+      ],
+      "music": {
+        "tempo": "mid",
+        "sound": "warm"
+      },
+      "rotation": "off",
+      "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance).",
+      "archive_words": [
+        "ballet",
+        "ballerina",
+        "dancers",
+        "dance"
+      ]
+    },
+    "hiphop_archive": {
+      "label": "Hip-Hop & Urban Music Archive",
+      "topics": [
+        "hiphop"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "hip hop performance",
+        "rap music video",
+        "hip hop street culture",
+        "urban music performance",
+        "hip hop concert",
+        "hip hop dancers",
+        "rap performance",
+        "urban music culture"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "from the streets",
+        "feel the rhythm"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "basketball_archive": {
+      "label": "Basketball Archive",
+      "topics": [
+        "basketball"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "basketball game",
+        "basketball highlights",
+        "basketball players",
+        "basketball dunk",
+        "basketball court",
+        "basketball team",
+        "basketball shot",
+        "basketball dribble"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "one more game",
+        "beat the clock"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove"
+      }
     }
   },
   "search": [
@@ -635,12 +1030,12 @@
     "grain_boost": 3,
     "chroma_shift": 1,
     "slowmo": 1.35,
-    "slowmo_below": 0.0,
+    "slowmo_below": 0,
     "step_print": false,
     "punch_in_above": null,
     "exposure_jitter": 0.02,
     "bw_contrast": 1.06,
-    "bw_share": 0.0
+    "bw_share": 0
   },
   "grade": [
     "colortemperature=temperature=5200:mix=0.18",
@@ -868,7 +1263,7 @@
   },
   "v3": {
     "id": "anthony_mandler",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "CINEMATIC STORIES",
     "creative_director": "Anthony Mandler",
     "creative_partner": "Ringan Ledwidge",
@@ -993,5 +1388,41 @@
       12,
       20
     ]
+  },
+  "theme_groups": {
+    "american_dream": {
+      "label": "AMERICAN DREAM",
+      "motifs": [
+        "ranch_rodeo",
+        "surf_culture",
+        "california_skate",
+        "road_trip",
+        "classic_hollywood"
+      ]
+    },
+    "vintage_sports": {
+      "label": "VINTAGE SPORTS",
+      "motifs": [
+        "vintage_motorsport",
+        "baseball",
+        "american_football",
+        "basketball_history",
+        "classic_tennis",
+        "boxing_history"
+      ]
+    },
+    "memories": {
+      "label": "MEMORIES",
+      "motifs": [
+        "summer_holidays",
+        "family_archives",
+        "family_homecoming",
+        "kindness",
+        "friendship",
+        "surf_friends",
+        "road_trip_friends",
+        "running"
+      ]
+    }
   }
 }

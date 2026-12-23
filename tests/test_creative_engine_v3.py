@@ -15,7 +15,7 @@ from carlecool import (brief, branding, manifest, opening, performance, review, 
 from carlecool.analysis import AudioFeatures
 from carlecool.cinematic import Shot
 
-DUOS = ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze", "sport", "visual_sampling")
+DUOS = ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals", "sport", "visual_sampling")
 FFMPEG = shutil.which("ffmpeg") is not None
 
 
@@ -51,7 +51,7 @@ def test_duos_make_different_production_decisions():
     assert "stutter" in tech["visual_sampling"] and "stutter" not in tech["woodkid"]
     assert v3.format_weights("sport", sport=True)["unfinished_action"] == pytest.approx(0.4)
     assert "unfinished_action" not in v3.format_weights("woodkid", sport=False)
-    assert v3.negative_prompts("the_blaze") != v3.negative_prompts("woodkid")
+    assert v3.negative_prompts("diamond_visuals") != v3.negative_prompts("woodkid")
 
 
 # ------------------------------------------------------------------ lengths
@@ -167,6 +167,16 @@ def test_sampling_plan_needs_musical_and_visual_basis():
     assert none["effects"] == {} and "no movement" in none["skipped"]["stutter"]
 
 
+def test_climax_is_never_frozen():
+    # run 51168147452: the only musical pause lay in the climax, which was frozen there
+    board = [Shot(i % 3, 1.0, 2.0) for i in range(6)]
+    args = (board, _feats(pause_at=15), {}, [12.0] * 3, ["freeze"])
+    assert sampling.plan(*args, fps=30)["effects"][3]["kind"] == "freeze"
+    kept = sampling.plan(*args, fps=30, no_freeze={3})
+    assert kept["effects"] == {} and "climax stays in motion" in kept["skipped"]["freeze"]
+    assert sampling.plan(*args, fps=30, no_freeze={2})["effects"][3]["kind"] == "freeze"  # elsewhere allowed
+
+
 def test_anchored_shot_stutters_from_its_impulse_and_is_never_reversed():
     board = [Shot(i % 3, 1.0, 2.0) for i in range(6)]
     steady = np.full(120, 5.0)
@@ -229,22 +239,29 @@ def test_validation_measures_cuts_av_and_black_frames(tmp_path):
     video = tmp_path / "v.mp4"
     ff("-f", "concat", "-safe", "0", "-i", str(tmp_path / "list.txt"), "-c", "copy", str(video))
     reel = tmp_path / "reel.mp4"
-    ff("-i", str(video), "-f", "lavfi", "-i", "sine=f=220:sample_rate=48000:d=3", "-map", "0:v", "-map", "1:a",
+    # a click every 0.5 s: the audible accents the cuts are checked against (audit 15 Dec: the
+    # exported audio is the reference, a steady tone gives none)
+    ff("-i", str(video), "-f", "lavfi", "-i",
+       "aevalsrc='0.4*sin(2*PI*900*t)*lt(mod(t\\,0.5)\\,0.012)':s=48000:d=3", "-map", "0:v", "-map", "1:a",
        "-c:v", "copy", "-c:a", "aac", "-shortest", str(reel))
     m = validation.measure(reel, fps=30, planned_cuts=[1.0, 1.5, 2.0], music_events=[0.0, 1.0, 1.5, 2.0, 2.5],
                            motion={"errors_ms": [10, -20, 95], "planned": 4}, planned_holds=[], planned_length=3.0)
-    assert m["cuts_matched"] == 3 and m["cut_sync_within_40ms"] == 1.0
+    assert m["cuts_matched"] == 3 and m["cuts_checked_against_audio"] == 3 and m["cut_sync_within_40ms"] == 1.0
     assert m["motion_sync_within_80ms"] == pytest.approx(2 / 3, abs=1e-3)
     assert m["motion_unmeasurable_share"] == 0.25
     assert m["black_frames"] >= 14
     assert m["av_start_offset_ms"] is not None and abs(m["av_end_offset_ms"]) < 40
     assert m["verdict"]["status"] == "limited" and any("black" in v for v in m["verdict"]["violations"])
+    assert m["verdict"]["technical"] == "failed" and m["verdict"]["creative"] == "awaiting owner review"
 
 
 def test_missing_measurements_are_never_counted_as_hits():
-    v = validation.verdict({"cut_sync_within_80ms": None, "motion_sync_within_80ms": None}, {}, 33.3)
+    """Audit 15 Dec (P0.4): a gap is "unverified", never "ok"."""
+    m = {"cuts_planned": 3, "cut_sync_within_80ms": None, "motion_events_planned": 2,
+         "motion_sync_within_80ms": None, "av_start_offset_ms": 0.0, "av_end_offset_ms": 0.0}
+    v = validation.verdict(m, {}, 33.3)
     assert "cuts ±80 ms" in v["unmeasured"] and "motion ±80 ms" in v["unmeasured"]
-    assert v["status"] == "ok" and not v["violations"]  # unmeasured is listed apart, not passed as a hit
+    assert v["technical"] == "unverified" and v["status"] == "unverified" and not v["violations"]
 
 
 @pytest.mark.skipif(not FFMPEG, reason="ffmpeg missing")
@@ -269,17 +286,85 @@ def test_manifest_has_every_field_and_no_urls(tmp_path):
     assert m["excerpt_end"] == 15.0 and m["director_version"] == "3.0.0"
 
 
+def test_manifest_reads_the_real_track_id_time_attempts_and_hash():
+    """Audit 15 Dec: track_id was empty (main writes it at the top level) and processing_time
+    0.0 (timer started at the late manifest import)."""
+    import time
+    meta = {"track_id": "1000", "sha256": "ab" * 32,
+            "reel_facts": {"experiment": "excerpt", "trend_variant": "A"},
+            "v3": {"validation": {"render_attempts": 2}, "corrections": [{"pass": 1, "fix": "audio re-muxed"}]}}
+    m = manifest.build(meta, audio=None, director_file=None, started=time.time() - 42)
+    assert m["track_id"] == "1000"
+    assert 41 <= m["processing_time"] <= 60 and m["processing_time_from"] == "production start"
+    assert m["render_attempts"] == 2 and m["corrections"][0]["fix"] == "audio re-muxed"
+    assert m["export_sha256"] == "ab" * 32 and m["experiment_id"] == "excerpt-A-" + "ab" * 6
+
+
+def _confident(lift=0.3):
+    return {"decided": True, "lift": lift, "n_yes": 30, "n_no": 31, "interval": [0.2, 0.5]}
+
+
+def _model(**over):
+    from datetime import datetime, timezone
+    m = {"version": 2, "platform": "tiktok", "observations": 60,
+         "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+         "question": _confident(), "text": {"decided": False},
+         "roles": {"gear": _confident(), "car": {"decided": False}}, "length": _confident()}
+    m.update(over)
+    return m
+
+
 def test_learning_modes(monkeypatch):
-    model = {"version": 2, "observations": 60, "question": {"decided": True, "lift": 0.3},
-             "text": {"decided": False}, "roles": {"gear": {"decided": True}, "car": {"decided": False}}}
+    model = _model()
     monkeypatch.delenv("CARLECOOL_LEARNING", raising=False)
     assert performance.applied_model(model, "r") == ({}, {"mode": "report_only", "applied": []})
     monkeypatch.setenv("CARLECOOL_LEARNING", "controlled_application")
     runs = [performance.applied_model(model, f"r{i}") for i in range(300)]
     explored = sum(1 for _, info in runs if info.get("exploration"))
     assert 0.22 < explored / 300 < 0.38
-    applied = next(m for m, info in runs if not info.get("exploration"))
+    applied, info = next((m, i) for m, i in runs if not i.get("exploration"))
     assert set(applied) == {"question", "roles"} and set(applied["roles"]) == {"gear"}
+    # audit 15 Dec: eligible is not applied; length is never handed on (choose_length ignores it)
+    assert info["applied"] == [] and "length" not in applied and set(info["eligible"]) == {"question", "role:gear"}
+
+
+def test_learning_gate_rejects_weak_old_or_foreign_models(monkeypatch):
+    """Audit 15 Dec: a version-1 model with ONE observation was logged as applied."""
+    from datetime import datetime, timedelta, timezone
+    monkeypatch.setenv("CARLECOOL_LEARNING", "controlled_application")
+    old = (datetime.now(timezone.utc) - timedelta(days=40)).isoformat(timespec="seconds")
+    for bad, why in ((_model(version=1, observations=1), "version"), (_model(observations=1), "observations"),
+                     (_model(platform="instagram"), "platform"), (_model(built_at=old), "days old"),
+                     (_model(built_at=None), "build time")):
+        keep, info = performance.applied_model(bad, "r1")
+        assert keep == {} and info["applied"] == [] and why in info["blocked"], (why, info)
+    # "decided" alone (no evidence fields) is not enough
+    keep, info = next((k, i) for k, i in (performance.applied_model(_model(question={"decided": True, "lift": 0.4}),
+                                                                     f"x{j}") for j in range(20))
+                      if not i.get("exploration"))
+    assert "question" not in keep
+
+
+def test_only_executed_changes_count_as_applied():
+    learning = {"mode": "controlled_application", "applied": []}
+    performance.note_applied(learning, "roles", ("a", "b"), ("a", "b"))   # model changed nothing
+    assert learning["applied"] == []
+    performance.note_applied(learning, "roles", ("a", "b"), ("b", "a"))
+    performance.note_applied(learning, "roles", ("a", "b"), ("b", "a"))
+    assert learning["applied"] == ["roles"]
+
+
+def test_hook_winner_does_not_steer_in_report_only(monkeypatch):
+    """main reads the song's hook winner; only a gated CONTROLLED_APPLICATION may use it."""
+    import inspect
+    from carlecool import main as main_mod
+    src = inspect.getsource(main_mod)
+    i = src.index('winner = winner if winner in hook_experiment.STRATEGIES else None')
+    gate = src[i:i + 600]
+    assert 'learning_mode() != "controlled_application"' in gate and "model_gate(perf_model)" in gate
+    assert "winner = None" in gate
+    monkeypatch.setenv("CARLECOOL_LEARNING", "report_only")
+    assert performance.learning_mode() == "report_only" and performance.model_gate(_model()) is None
 
 
 def test_mail_shows_measured_values_and_says_what_is_missing():
@@ -296,7 +381,8 @@ def test_mail_shows_measured_values_and_says_what_is_missing():
     assert rows["DUO"].startswith("François Rousselet × Oscar Hudson")
     assert "nicht gemessen" in rows["SYNC"] and "4/5 gemessen" in rows["SYNC"]
     assert rows["LOOP"].startswith("gerendert, nicht messbar")
-    assert "nicht gemessen: cuts ±80 ms" in rows["TECHNIK"]
+    assert rows["TECHNIK"].startswith("nicht vollständig prüfbar") and "Messlücken: cuts ±80 ms" in rows["TECHNIK"]
+    assert rows["KREATIV"].startswith("deine Abnahme")
 
 
 def test_one_timing_definition_for_frame_differences():
@@ -359,10 +445,12 @@ def test_every_v3_key_is_read_by_the_function_the_map_names():
 
 
 def test_required_motion_sync_makes_an_unmeasured_reel_limited():
-    m = {"cut_sync_within_80ms": 1.0, "motion_sync_within_80ms": None, "median_sync_error_ms": 10}
-    assert validation.verdict(m, {}, 33.3)["status"] == "ok"
+    m = {"cuts_planned": 2, "cuts_checked_against_audio": 2, "cut_measurement_coverage": 1.0,
+         "cut_sync_within_80ms": 1.0, "median_sync_error_ms": 10, "motion_sync_within_80ms": None,
+         "av_start_offset_ms": 0.0, "av_end_offset_ms": 0.0}
+    assert validation.verdict(m, {}, 33.3)["technical"] == "passed"
     v = validation.verdict(m, {}, 33.3, motion_required=True)
-    assert v["status"] == "limited" and "no movement measured" in v["violations"][0]
+    assert v["technical"] == "failed" and "no movement measured" in v["violations"][0]
 
 
 def test_performance_group_uses_the_duo_dimensions():
@@ -383,3 +471,36 @@ def test_live_config_switches_to_v3_on_16_dec_2026():
                for s in new if s.number == rotation.SPORT_SLOT)
     free = [s.director for s in new if s.number != rotation.SPORT_SLOT]
     assert Counter(free) == {d: 28 for d in rotation.ORDER_V3}
+
+
+def test_changing_a_v3_value_changes_what_production_does(monkeypatch):
+    """Audit 15 Dec: the consumer map was proven only by strings in the source. Here each value
+    is changed and the consumer's OUTPUT must change with it."""
+    from carlecool import directors
+    base = json.loads(json.dumps(directors.get("woodkid")))
+
+    def with_v3(**changes):
+        doc = json.loads(json.dumps(base))
+        doc["v3"].update(changes)
+        monkeypatch.setattr(directors, "get", lambda n, d=doc: d if n == "woodkid" else None)
+
+    with_v3()
+    before = {"formats": v3.format_weights("woodkid", sport=True), "tech": v3.techniques("woodkid"),
+              "want": v3.wanted_prompts("woodkid"), "neg": v3.negative_prompts("woodkid"),
+              "dur": v3.duration("woodkid")}
+    nd = dict(base["v3"]["narrative_direction"], formats={"perfect_sync": 1.0})
+    eg = dict(base["v3"]["editing_grammar"], techniques=["freeze"])
+    with_v3(narrative_direction=nd, editing_grammar=eg, camera_language=["a slow dolly over wet stone"],
+            negative_rules=["no neon"], duration=[6, 9])
+    assert v3.format_weights("woodkid", sport=True) == {"perfect_sync": 1.0} != before["formats"]
+    assert v3.techniques("woodkid") == ["freeze"] != before["tech"]
+    assert "a slow dolly over wet stone" in v3.wanted_prompts("woodkid") and v3.wanted_prompts("woodkid") != before["want"]
+    assert v3.negative_prompts("woodkid") == ["no neon"] != before["neg"]
+    assert v3.duration("woodkid") == (6.0, 9.0) != before["dur"]
+    # quality_gate: the same measurement passes a loose gate and fails a strict one
+    m = {"cuts_planned": 4, "cuts_checked_against_audio": 4, "cut_measurement_coverage": 1.0,
+         "cut_sync_within_80ms": 0.75, "median_sync_error_ms": 30, "av_start_offset_ms": 0.0, "av_end_offset_ms": 0.0}
+    assert validation.verdict(m, {"cut_within_80ms": 0.7}, 41.7)["technical"] == "passed"
+    assert validation.verdict(m, {"cut_within_80ms": 0.9}, 41.7)["technical"] == "failed"
+    # motion_sync.required: the same reel without measured movement passes or fails
+    assert validation.verdict(m, {"cut_within_80ms": 0.7}, 41.7, motion_required=True)["technical"] == "failed"

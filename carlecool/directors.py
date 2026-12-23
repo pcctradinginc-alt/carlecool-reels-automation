@@ -107,3 +107,15 @@ def for_style(style: str | None, variant: str | None) -> str | None:
         if d.get("world") == style and d.get("variant") == variant:
             return n
     return None
+
+
+def theme_groups(name: str | None) -> dict:
+    """The owner-facing programme worlds; leaf theme IDs remain stable for retrieval/feedback."""
+    return dict((get(name) or {}).get("theme_groups") or {})
+
+
+def theme_group(name: str | None, motif: str | None) -> dict | None:
+    for key, group in theme_groups(name).items():
+        if motif in group.get("motifs", ()):
+            return {"id": key, "label": group.get("label") or key}
+    return None

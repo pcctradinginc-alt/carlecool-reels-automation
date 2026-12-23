@@ -99,3 +99,18 @@ def test_mail_has_one_reject_button_and_no_reason_list(monkeypatch):
         assert label not in html and label not in plain
         assert links[f"discard-{code}"] not in html and links[f"discard-{code}"] not in plain
     assert "GRUND ANKLICKEN" not in html
+
+
+def test_reasons_stay_on_confirmation_page_even_when_quick_links_are_enabled(monkeypatch):
+    from carlecool.approval_links import CHOICES, QUICK_REASONS
+
+    monkeypatch.setenv("APPROVAL_REASON_LINKS", "on")
+    links = approval_links(ISSUE, META, 42, base_url="https://example.workers.dev", secret=SECRET)
+    assert "discard-theme" in links
+    for render in (review_html, review_plain_text):
+        message = render(ISSUE, META, direct_links=links)
+        assert all(message.count(links[choice]) == 1 for choice in CHOICES)
+        assert "/discard-" not in message and "GRUND ANKLICKEN" not in message
+        assert not any(label in message for label in QUICK_REASONS.values())
+        fallback = render(ISSUE, META)
+        assert "/reject sync" not in fallback and "/reject footage" not in fallback

@@ -1,10 +1,10 @@
 {
   "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
   "name": "dexter_navy",
-  "label": "DEXTER NAVY – Urban Psychedelic Realism",
+  "label": "DEXTER NAVY × GORDON VON STEINER",
   "active": true,
   "order": 1,
-  "version": "2.0.0",
+  "version": "3.1.0",
   "summary": "Euphorie, Freiheit, Jugend und urbane Energie: echte Street Photography, ungewöhnliche Perspektiven, schnelle musikalische Schnitte und eine dominante Neonfarbe pro Video.",
   "world": "dexter_navy",
   "variant": null,
@@ -508,6 +508,156 @@
         "tempo": "mid",
         "sound": "bright"
       }
+    },
+    "ballet_dance": {
+      "label": "Dance – Street & Club Movement",
+      "topics": [
+        "ballet",
+        "dance"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "parade dancers",
+        "majorettes",
+        "dance parade",
+        "step dance",
+        "tap dancing",
+        "stepping",
+        "irish dance",
+        "drill team",
+        "street dance",
+        "hip hop dance",
+        "breakdance",
+        "breakdancer",
+        "dance crew",
+        "club dancing",
+        "party dancing",
+        "night club dance",
+        "dancing in the street",
+        "dance battle",
+        "krump",
+        "voguing",
+        "house dance",
+        "dance floor",
+        "neon dancer",
+        "dancer",
+        "contemporary dance",
+        "dancer silhouette",
+        "dance studio",
+        "ballet dancer",
+        "people dancing",
+        "ballet",
+        "ballerina",
+        "ballet class",
+        "ballet rehearsal",
+        "pointe shoes",
+        "pirouette",
+        "tutu",
+        "ballet studio",
+        "ballet barre",
+        "modern dance",
+        "dancers",
+        "dance rehearsal",
+        "dance class",
+        "choreography",
+        "dance",
+        "dancing",
+        "group dancing",
+        "dancer slow motion",
+        "dance spin",
+        "tango",
+        "flamenco",
+        "salsa",
+        "waltz",
+        "ballroom dance",
+        "tap dance",
+        "jazz dance",
+        "swing dance"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "move like no one is watching"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove"
+      },
+      "rotation": "off",
+      "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance)."
+    },
+    "hiphop_archive": {
+      "label": "Hip-Hop & Urban Music Archive",
+      "topics": [
+        "hiphop"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "hip hop performance",
+        "rap music video",
+        "hip hop street culture",
+        "urban music performance",
+        "hip hop concert",
+        "hip hop dancers",
+        "rap performance",
+        "urban music culture"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "from the streets",
+        "feel the rhythm"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "basketball_archive": {
+      "label": "Basketball Archive",
+      "topics": [
+        "basketball"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "basketball game",
+        "basketball highlights",
+        "basketball players",
+        "basketball dunk",
+        "basketball court",
+        "basketball team",
+        "basketball shot",
+        "basketball dribble"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "one more game",
+        "beat the clock"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove"
+      }
     }
   },
   "search": [
@@ -540,21 +690,21 @@
   ],
   "look": {
     "archive_films": 3,
-    "dissolve": 0.0,
-    "dissolve_below": 0.0,
+    "dissolve": 0,
+    "dissolve_below": 0,
     "light_leaks": false,
     "gate_weave": false,
     "home_movie_flicker": false,
-    "film_gate_share": 0.0,
+    "film_gate_share": 0,
     "grain_boost": 2,
     "chroma_shift": 2,
     "slowmo": 1.5,
-    "slowmo_below": 0.0,
+    "slowmo_below": 0,
     "step_print": false,
     "punch_in_above": 0.9,
-    "exposure_jitter": 0.0,
+    "exposure_jitter": 0,
     "bw_contrast": 1.12,
-    "bw_share": 0.0
+    "bw_share": 0
   },
   "grade": [
     "eq=contrast=1.07:saturation=1.06",
@@ -723,7 +873,7 @@
   },
   "v3": {
     "id": "dexter_navy",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "YOUTH CULTURE",
     "creative_director": "Dexter Navy",
     "creative_partner": "Gordon von Steiner",
@@ -849,5 +999,36 @@
       8,
       14
     ]
+  },
+  "theme_groups": {
+    "urban_life": {
+      "label": "URBAN LIFE",
+      "motifs": [
+        "street_culture",
+        "nightlife_dj",
+        "studio",
+        "tokyo",
+        "new_york",
+        "london_paris",
+        "los_angeles",
+        "night_driving",
+        "motorsport"
+      ]
+    },
+    "youth_culture": {
+      "label": "YOUTH CULTURE",
+      "motifs": [
+        "skate_bmx",
+        "streetball",
+        "surfing",
+        "rooftop_friends"
+      ]
+    },
+    "visual_experiments": {
+      "label": "VISUAL EXPERIMENTS",
+      "motifs": [
+        "photography"
+      ]
+    }
   }
 }

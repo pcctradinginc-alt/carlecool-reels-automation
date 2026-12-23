@@ -6,22 +6,7 @@ from pathlib import Path
 from carlecool import storytelling as story
 
 
-class BlazeContinuity(unittest.TestCase):
-    def test_profile_and_accent(self):
-        profile = json.loads((Path(__file__).resolve().parents[1] /
-                              "directors/the_blaze.json").read_text(encoding="utf-8"))
-        cfg = story.config(profile)
-        self.assertTrue(cfg["continuous_payoff"])
-        self.assertFalse(story.config({})["continuous_payoff"])
-        cuts = [2.5] * 8
-        slot = story.payoff_index(cuts, 10., window=cfg["payoff"])
-        self.assertEqual(slot, 4)
-        out = story.continuous_payoff(cuts, slot, cfg["hold"], profile["v2"]["cut"]["min"], 10.)
-        self.assertEqual(out[slot], 4.)
-        self.assertAlmostEqual(sum(out[:slot]), 8.5)
-        self.assertEqual(sum(out), 20.)
-        self.assertEqual(cuts, [2.5] * 8)
-
+class Continuity(unittest.TestCase):
     def test_insufficient_room_and_no_hook(self):
         cuts = [2., 2., 2., 2., 2.]
         self.assertEqual(story.continuous_payoff(cuts, 2, 4., .7, 0.), [2., 1., 4., 1., 2.])

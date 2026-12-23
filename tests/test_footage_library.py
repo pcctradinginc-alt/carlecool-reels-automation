@@ -60,3 +60,13 @@ def test_spotify_line_in_caption_and_mail():
     assert lines[0] == "🟢 on Spotify: carl e cool - sleepwell" and "http" not in head  # not clickable
     assert "Neu auf Spotify" not in head and head.count("sleepwell") == 1
     assert review._spotify() == "https://open.spotify.com/artist/6qRtXVU6f3xhlmxTgwgoPy"
+
+
+def test_soundcloud_line_below_spotify():
+    from carlecool import captions
+    chosen = captions.variant("lana", None, "r1")
+    lines = captions.head("carl e cool - sleepwell", chosen,
+                          "https://soundcloud.com/carlecool/sleepwell?utm_source=x").splitlines()
+    assert lines[0] == "🟢 on Spotify: carl e cool - sleepwell"
+    assert lines[1] == "🟠 on SoundCloud: soundcloud.com/carlecool/sleepwell"
+    assert "SoundCloud" not in captions.head("carl e cool - x", chosen, "https://evil.example/x")

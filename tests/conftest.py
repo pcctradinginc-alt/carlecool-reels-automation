@@ -32,3 +32,9 @@ def _gates_reset(monkeypatch):
     monkeypatch.setattr(stylegate, "PEOPLE_ALL", False)
     monkeypatch.setattr(theme_gate, "TOPIC", None)
     monkeypatch.setattr(directors, "_CURRENT", directors._CURRENT)
+
+
+@pytest.fixture(autouse=True)
+def _edit_test_off(monkeypatch):
+    """The live one-scene test plan never changes the rotation other tests check."""
+    monkeypatch.setenv("CARLECOOL_EDIT_TEST", "off")

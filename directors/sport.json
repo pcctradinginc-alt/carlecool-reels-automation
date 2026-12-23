@@ -1,10 +1,10 @@
 {
   "_about": "Original sports profile. Visual references guide the edit only.",
   "name": "sport",
-  "label": "SPORT – Sanders × Romanek",
+  "label": "RUPERT SANDERS × MARK ROMANEK × KIM GEHRIG",
   "active": true,
   "order": 5,
-  "version": "2.0.0",
+  "version": "3.1.0",
   "summary": "Dunkles Streiflicht und körperliche Wucht treffen auf präzise Bildachsen und wiederkehrende Bewegungen im Takt.",
   "world": "sport",
   "variant": null,
@@ -147,6 +147,155 @@
         "tempo": "fast",
         "drive": "groove",
         "sound": "dark"
+      }
+    },
+    "ballet_dance": {
+      "label": "Dance – Athletic Movement",
+      "topics": [
+        "ballet",
+        "dance"
+      ],
+      "require": "title",
+      "exclusive": [
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "parade dancers",
+        "majorettes",
+        "dance parade",
+        "step dance",
+        "tap dancing",
+        "stepping",
+        "irish dance",
+        "drill team",
+        "breakdance",
+        "breakdancer",
+        "acrobatic dance",
+        "dance training",
+        "dance workout",
+        "dance battle",
+        "street dance",
+        "hip hop dance",
+        "dance jump",
+        "dance flip",
+        "zumba",
+        "dance crew",
+        "dance fitness",
+        "ballet dancer",
+        "contemporary dance",
+        "ballerina",
+        "dancer jump",
+        "dance studio",
+        "dancer slow motion",
+        "ballet",
+        "ballet class",
+        "ballet rehearsal",
+        "pointe shoes",
+        "pirouette",
+        "tutu",
+        "ballet studio",
+        "ballet barre",
+        "modern dance",
+        "dancer",
+        "dancers",
+        "dance rehearsal",
+        "dance class",
+        "choreography",
+        "dance",
+        "dancing",
+        "people dancing",
+        "group dancing",
+        "dancer silhouette",
+        "dance spin",
+        "tango",
+        "flamenco",
+        "salsa",
+        "waltz",
+        "ballroom dance",
+        "tap dance",
+        "jazz dance",
+        "swing dance"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "power and grace"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove",
+        "sound": "dark"
+      },
+      "rotation": "off",
+      "_about": "Owner, 19 Dec: one ballet / dance Reel per director (manual runs, theme=ballet_dance)."
+    },
+    "hiphop_archive": {
+      "label": "Hip-Hop & Urban Music Archive",
+      "topics": [
+        "hiphop"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "hip hop performance",
+        "rap music video",
+        "hip hop street culture",
+        "urban music performance",
+        "hip hop concert",
+        "hip hop dancers",
+        "rap performance",
+        "urban music culture"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "from the streets",
+        "feel the rhythm"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "basketball_archive": {
+      "label": "Basketball Archive",
+      "topics": [
+        "basketball"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "basketball game",
+        "basketball highlights",
+        "basketball players",
+        "basketball dunk",
+        "basketball court",
+        "basketball team",
+        "basketball shot",
+        "basketball dribble"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "one more game",
+        "beat the clock"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove"
       }
     }
   },
@@ -336,9 +485,9 @@
   },
   "v3": {
     "id": "sport",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "HUMAN ENERGY",
-    "creative_director": "SPORT (Sanders × Romanek profile)",
+    "creative_director": "Rupert Sanders × Mark Romanek",
     "creative_partner": "Kim Gehrig",
     "creative_references": [
       "human movement as percussion",
@@ -462,5 +611,21 @@
       7,
       15
     ]
+  },
+  "theme_groups": {
+    "human_performance": {
+      "label": "HUMAN PERFORMANCE",
+      "motifs": [
+        "running"
+      ]
+    },
+    "competition": {
+      "label": "COMPETITION",
+      "motifs": [
+        "american_football",
+        "soccer",
+        "basketball"
+      ]
+    }
   }
 }

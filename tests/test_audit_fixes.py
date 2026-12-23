@@ -97,7 +97,7 @@ def _rule(director, theme):
 
 
 def _query_theme():
-    for name in ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze"):
+    for name in ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals"):
         from carlecool import directors
         for theme, info in ((directors.get(name) or {}).get("themes") or {}).items():
             if info.get("require") == "title_or_query":
@@ -145,7 +145,7 @@ def test_celebrity_footage_is_not_a_theme():
 
 def test_every_theme_search_word_still_passes_its_own_rule():
     from carlecool import directors
-    for name in ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze"):
+    for name in ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals"):
         for theme, info in ((directors.get(name) or {}).get("themes") or {}).items():
             rule = theme_gate.topic_rule(name, theme)
             for word in info.get("words") or ():
@@ -200,7 +200,7 @@ def test_whip_pans_only_continue_a_horizontal_camera_move():
 
 
 def test_only_dexter_may_whip_pan():
-    for name in ("woodkid", "anthony_mandler", "the_blaze"):
+    for name in ("woodkid", "anthony_mandler", "diamond_visuals"):
         assert "whip_pan" not in _look(name)["transitions"]
 
 
@@ -257,14 +257,14 @@ def test_probe_scores_are_a_contrast_against_stock(monkeypatch):
         calls.append(prompts)
         return [0.30, 0.25, None] if prompts != director_scoring.GENERIC_PROMPTS else [0.25, 0.30, 0.2]
     monkeypatch.setattr(storytelling, "emotion_scores", fake)
-    out = director_scoring.probe_scores([{}, {}, {}], object(), director_scoring.EMOTION_PROBES["the_blaze"])
+    out = director_scoring.probe_scores([{}, {}, {}], object(), director_scoring.EMOTION_PROBES["diamond_visuals"])
     assert out[0] > 0.5 > out[1] and out[2] is None
     assert director_scoring.probe_scores([{}], None, ("x",)) == [None]
 
 
 def test_every_director_has_emotion_and_reference_probes():
     from carlecool import directors
-    for name in ("dexter_navy", "woodkid", "anthony_mandler", "the_blaze"):
+    for name in ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals"):
         assert director_scoring.EMOTION_PROBES[name]
         for world in (directors.get(name) or {})["v2"]["bildwelten"]:
             assert director_scoring.reference_prompts(name, world), (name, world)

@@ -22,7 +22,7 @@ import sys
 import tempfile
 
 DIRECTORS = {"dexter_navy": "motorsport", "woodkid": "motorsport",
-             "anthony_mandler": "vintage_motorsport", "the_blaze": "motorsport_team"}
+             "anthony_mandler": "vintage_motorsport"}
 
 # Synthetic "motorsport" clips with different motion / colour / brightness. The titles name the
 # topic so the binding theme gate admits them; nothing here is real footage.

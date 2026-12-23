@@ -353,11 +353,42 @@ def build_model(data: dict) -> dict:
                     for p in sorted({r["platform"] for r in rows})}
     primary = PRIMARY_PLATFORM if PRIMARY_PLATFORM in per_platform else (next(iter(per_platform), None))
     model = dict(per_platform.get(primary) or _model_for([]))
+    from datetime import datetime, timezone
     model.update({"version": 2, "platform": primary, "platforms": per_platform,
-                  "observations_all": len(rows), "compare_at": COMPARE_AT})
+                  "observations_all": len(rows), "compare_at": COMPARE_AT,
+                  "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     from . import within_song  # audit, 13 Dec: every song is its own control (report only)
     model["within_song"] = within_song.report(rows)
+    from . import edit_test  # owner, 22 Dec: one uncut scene against the montage (report only)
+    model["edit_test"] = edit_test.report(data, PRIMARY_PLATFORM, COMPARE_AT)
     return model
+
+
+HASHTAG_ARMS = ("control", "content")  # captions.HASHTAG_ARMS
+TAG_MIN_POSTS = 5   # a single hashtag is listed from this many test posts on
+
+
+def hashtag_report(rows: list[dict]) -> dict:
+    """Owner, 20 Dec: which hashtags work. Only Reels of the hashtag test (random set per
+    Reel) count; older Reels tied tags to style and theme. Views and relative score per
+    set, and per single tag (report only, an association, not a proof)."""
+    test = [r for r in rows if r["facts"].get("hashtag_arm") in HASHTAG_ARMS]
+    if not test:
+        return {}
+    arms, tags = {}, {}
+    for r in test:
+        arms.setdefault(r["facts"]["hashtag_arm"], []).append(r)
+        for t in r["facts"].get("hashtags") or ():
+            if str(t).lower() != "#carlecool":
+                tags.setdefault(str(t).lower(), []).append(r["relative"])
+    out = {"hashtag_arm": {a: {"n": len(v), "median_relative": round(statistics.median([r["relative"] for r in v]), 3),
+                               "median_views": round(statistics.median([r["parts"]["reach"] for r in v])),
+                               "enough": len(v) >= MIN_POSTS} for a, v in arms.items()}}
+    listed = {t: {"n": len(v), "median_relative": round(statistics.median(v), 3)}
+              for t, v in tags.items() if len(v) >= TAG_MIN_POSTS}
+    if listed:
+        out["hashtag"] = dict(sorted(listed.items(), key=lambda x: -x[1]["median_relative"]))
+    return out
 
 
 def _model_for(rows: list[dict]) -> dict:
@@ -404,6 +435,11 @@ def _model_for(rows: list[dict]) -> dict:
     if emotional:
         report["emotional_payoff"] = {k: {"n": len(v), "median_relative": round(statistics.median(v), 3),
                                          "enough": len(v) >= MIN_POSTS} for k, v in emotional.items()}
+    report.update(hashtag_report(rows))
+    hashtags = _compare(rows, lambda f: None if f.get("hashtag_arm") not in HASHTAG_ARMS
+                        else f["hashtag_arm"] == "content")
+    if hashtags:  # report only: the owner decides which hashtag set stays
+        model["hashtags"] = hashtags
     model["report"] = report
     for world in ("lana", "rubin", "night"):  # report only
         vals = [r["relative"] for r in rows
@@ -496,27 +532,74 @@ def learning_mode() -> str:
     return v if v in LEARNING_MODES else "report_only"
 
 
-def applied_model(model: dict | None, run_key: str) -> tuple[dict, dict]:
-    """(what production may use, record of it). Only results the model itself marked
-    "decided" (min_posts observations AND min_lift, per platform) are applied; everything else
-    stays report-only. Owner overrides (env inputs) are read before and win."""
+MAX_MODEL_AGE_DAYS = 14  # an older model is not applied (platform behaviour moves on)
+
+
+def _confident(info: dict | None) -> bool:
+    """A result production may follow: decided by the model AND every evidence field present
+    (both sides >= MIN_POSTS songs, |lift| >= MIN_LIFT, a bootstrap interval clear of it)."""
+    info = info or {}
+    lo, hi = (info.get("interval") or [None, None])[:2] if isinstance(info.get("interval"), list) else (None, None)
+    return bool(info.get("decided") and (info.get("n_yes") or 0) >= MIN_POSTS and (info.get("n_no") or 0) >= MIN_POSTS
+                and abs(info.get("lift") or 0) >= MIN_LIFT and lo is not None and hi is not None
+                and (lo >= MIN_LIFT or hi <= -MIN_LIFT))
+
+
+def model_gate(model: dict | None, now=None) -> str | None:
+    """Why this model may NOT steer production (None = it may). Audit 15 Dec: version, age,
+    platform and evidence are checked, "decided" alone is not enough."""
+    from datetime import datetime, timezone
+    if not model:
+        return "no model"
+    if model.get("version") != 2:
+        return f"model version {model.get('version')} (needs 2)"
+    if model.get("platform") != PRIMARY_PLATFORM:
+        return f"model platform {model.get('platform')} (needs {PRIMARY_PLATFORM})"
+    if (model.get("observations") or 0) < 2 * MIN_POSTS:
+        return f"{model.get('observations') or 0} observations (needs {2 * MIN_POSTS})"
+    try:
+        built = datetime.fromisoformat(str(model.get("built_at")))
+    except ValueError:
+        return "model has no build time"
+    now = now or datetime.now(timezone.utc)
+    if built.tzinfo is None:
+        built = built.replace(tzinfo=timezone.utc)
+    if (now - built).days > MAX_MODEL_AGE_DAYS:
+        return f"model {(now - built).days} days old (max {MAX_MODEL_AGE_DAYS})"
+    return None
+
+
+def applied_model(model: dict | None, run_key: str, now=None) -> tuple[dict, dict]:
+    """(what production MAY use, record of it). Only confident results of a current, version-2,
+    primary-platform model are handed on ("eligible"); "applied" stays empty here and is filled
+    by the caller only for a change that was really executed (note_applied). Length is not
+    handed on: choose_length does not use the model. Owner overrides are read before and win."""
     mode = learning_mode()
     if mode != "controlled_application" or not model:
         return {}, {"mode": mode, "applied": []}
+    blocked = model_gate(model, now)
+    if blocked:
+        return {}, {"mode": mode, "applied": [], "blocked": blocked, "model_version": model.get("version")}
     if _share(f"{run_key}|explore") < EXPLORATION:
         return {}, {"mode": mode, "applied": [], "exploration": True}
-    keep, applied = {}, []
-    for key in ("question", "text", "length"):
-        info = model.get(key) or {}
-        if info.get("decided"):
-            keep[key] = info
-            applied.append(key)
-    roles = {r: i for r, i in (model.get("roles") or {}).items() if i.get("decided")}
+    keep, eligible = {}, []
+    for key in ("question", "text"):
+        if _confident(model.get(key)):
+            keep[key] = model[key]
+            eligible.append(key)
+    roles = {r: i for r, i in (model.get("roles") or {}).items() if _confident(i)}
     if roles:
         keep["roles"] = roles
-        applied += [f"role:{r}" for r in roles]
-    return keep, {"mode": mode, "applied": applied, "exploration": False,
-                  "model_version": model.get("version"), "observations": model.get("observations")}
+        eligible += [f"role:{r}" for r in roles]
+    return keep, {"mode": mode, "applied": [], "eligible": eligible, "exploration": False,
+                  "model_version": model.get("version"), "platform": model.get("platform"),
+                  "built_at": model.get("built_at"), "observations": model.get("observations")}
+
+
+def note_applied(learning: dict | None, key: str, before, after) -> None:
+    """Record a learned result as applied ONLY when it changed what production does."""
+    if learning is not None and before != after and key not in learning.setdefault("applied", []):
+        learning["applied"].append(key)
 
 
 def choose_excerpt(track_id: str, previews: list[dict], run_key: str, avoid: str | None = None) -> dict:
@@ -578,6 +661,15 @@ def summary(model: dict | None) -> str:
     if model.get("music_interest"):
         from .clicks import summary as click_summary
         parts.append(click_summary(model["music_interest"]))
+    arms = (model.get("report") or {}).get("hashtag_arm") or {}
+    if arms:
+        names = {"content": "Inhalt", "control": "Kontrolle"}
+        parts.append("Hashtag-Test: " + " / ".join(
+            f"{names.get(a, a)} {i['n']} Posts, Median {i['median_views']} Views"
+            for a, i in sorted(arms.items())))
+    if model.get("edit_test"):
+        from .edit_test import summary as edit_summary
+        parts.append(edit_summary(model["edit_test"]))
     if model.get("within_song"):
         from .within_song import summary as within
         parts.append(within(model, platform or "tiktok"))

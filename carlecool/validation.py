@@ -5,13 +5,19 @@ frames, unplanned frozen frames, loudness, true peak / clipping, unexpected sile
 (audio length against the musical phrase, picture seam), and — from render.measure_sync —
 the real distance of each movement impulse to its music accent.
 
-Rules (audit brief, section 17):
-  * a planned cut that is not found in the picture (dissolve, measured match cut) is
-    "unmeasurable", never a hit;
-  * a cut the plan put off the grid on purpose (> 120 ms from any music event) is reported
-    as intentional, not as an error;
-  * every threshold comes from the duo's v3 quality_gate; a Reel that misses one is marked
-    "limited" with the reasons (the mail shows them), never silently passed.
+Rules (independent audit, 15 Dec 2026):
+  * the reference is the EXPORTED audio: cuts are compared with the audible transients decoded
+    from the delivered MP4, and the plan's music events with those transients (global offset,
+    drift) — a plan that agrees with itself proves nothing about the export;
+  * a planned cut not found in the picture, or with no audible accent near it, is
+    "unverified" and lowers the coverage; it is never a hit and never silently dropped;
+  * only cuts the renderer marked as intentional off-beat BEFORE rendering are left out;
+  * no pass from a few hits: below MIN_COVERAGE of the checkable events the result is
+    "unverified";
+  * the musical loop is measured on the audio content across the seam (beat phase), the file
+    length difference is reported separately as length_error_ms;
+  * technical status (passed / failed / unverified) is separate from the owner's creative
+    acceptance, which the mail asks for.
 """
 from __future__ import annotations
 
@@ -25,6 +31,107 @@ import numpy as np
 
 SMALL_W, SMALL_H = 36, 64
 WINDOWS_MS = (40, 80, 120)
+AUDIO_SR = 22050
+MIN_COVERAGE = 0.8          # share of checkable events that must be measured for a "passed"
+MATCH_WINDOW_S = 0.25       # an audible accent this close to a cut / planned event is its partner
+MIN_RISE_DB = 6.0           # a transient rises at least this much within 30 ms
+MIN_LEVEL_DBFS = -45.0      # and is audible at all (20 ms energy); noise in a silent track is no beat
+
+
+def decode_audio(path: Path, sr: int = AUDIO_SR) -> np.ndarray:
+    """The exported audio, mono float32 (empty when there is no audio stream)."""
+    try:
+        p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-map", "0:a:0", "-ac", "1", "-ar", str(sr),
+                            "-f", "f32le", "-"], capture_output=True, timeout=300)
+    except (OSError, subprocess.SubprocessError):
+        return np.zeros(0, dtype=np.float32)
+    return np.frombuffer(p.stdout, dtype="<f4").astype(np.float32)
+
+
+def transients(y: np.ndarray, sr: int = AUDIO_SR) -> list[tuple[float, float]]:
+    """Audible accents (time of the attack in s, rise in dB), from the decoded audio itself.
+
+    Energy in a centred 20 ms window every 1 ms (one period of a 50 Hz kick, so a steady tone
+    does not flicker); a transient is a local maximum of the rise over the last 40 ms of at
+    least MIN_RISE_DB, within 30 dB of the loudest moment and louder than MIN_LEVEL_DBFS. Its
+    time is the half-rise point of the ENERGY (for a centred window that is the onset itself,
+    not the peak). Only the strong accents are kept (rise ≥ half of the 90th percentile), so
+    hats and noise do not stand in for the beat."""
+    hop = max(1, sr // 1000)
+    half = max(1, int(0.010 * sr))
+    if len(y) < 2 * half + 50 * hop:
+        return []
+    c = np.concatenate([[0.0], np.cumsum(np.asarray(y, dtype=np.float64) ** 2)])
+    centres = np.arange(half, len(y) - half, hop)
+    energy = (c[centres + half] - c[centres - half]) / (2 * half) + 1e-10
+    level = 10 * np.log10(energy)
+    n = len(level)
+    loud = float(level.max())
+    look_back = 40
+    floor = np.array([level[max(0, i - look_back):i + 1].min() for i in range(n)])
+    rise = level - floor
+    cands = []
+    for i in range(1, n - 1):
+        lo, hi = max(0, i - 40), min(n, i + 41)
+        if (rise[i] >= MIN_RISE_DB and level[i] >= max(loud - 30, MIN_LEVEL_DBFS)
+                and rise[i] == rise[lo:hi].max()):
+            j0 = max(0, i - look_back) + int(np.argmin(level[max(0, i - look_back):i + 1]))
+            seg = energy[j0:i + 1]
+            mid = seg[0] + 0.5 * (seg.max() - seg[0])
+            j = j0 + int(np.argmax(seg >= mid))
+            cands.append((float(centres[j]) / sr, float(rise[i])))
+    if not cands:
+        return []
+    strong = 0.5 * float(np.percentile([r for _, r in cands], 90))
+    out: list[tuple[float, float]] = []
+    for t, r in cands:
+        if r >= max(MIN_RISE_DB, strong) and (not out or t - out[-1][0] >= 0.06):
+            out.append((round(t, 4), round(r, 1)))
+    return out
+
+
+def _nearest(times: list[float], t: float, window: float = MATCH_WINDOW_S) -> float | None:
+    if not times:
+        return None
+    best = min(times, key=lambda x: abs(x - t))
+    return best if abs(best - t) <= window else None
+
+
+def audio_vs_plan(audible: list[float], planned: list[float], duration: float | None) -> dict:
+    """Global offset and drift of the exported audio against the plan's music events."""
+    pairs = [(e, a - e) for e in planned if (duration is None or 0 <= e <= duration)
+             for a in [_nearest(audible, e)] if a is not None]
+    inside = [e for e in planned if duration is None or 0 <= e <= duration]
+    out = {"plan_events": len(inside), "plan_events_heard": len(pairs),
+           "audio_offset_vs_plan_ms": None, "audio_drift_ms": None}
+    if len(pairs) >= 3:
+        ts = np.array([p[0] for p in pairs])
+        ds = np.array([p[1] for p in pairs]) * 1000
+        out["audio_offset_vs_plan_ms"] = round(float(np.median(ds)), 1)
+        if ts.max() - ts.min() > 0.5:
+            slope = float(np.polyfit(ts, ds, 1)[0])
+            out["audio_drift_ms"] = round(slope * float(ts.max() - ts.min()), 1)
+    return out
+
+
+def musical_loop(audible: list[float], audio_duration: float | None, beat_period: float | None) -> dict:
+    """The export played twice: is the beat across the seam where the bar expects it?
+
+    seam interval = (end of the file as played − last accent) + first accent; error = its distance to the
+    nearest whole number of beat periods (the plan's period, else the accents' own spacing)."""
+    if not audible or audio_duration is None or len(audible) < 4:
+        return {"loop_audio_error_ms": None, "loop_evidence": "too few audible accents"}
+    period = beat_period
+    if not period:
+        diffs = np.diff(audible)
+        diffs = diffs[(diffs > 0.2) & (diffs < 1.5)]
+        period = float(np.median(diffs)) if len(diffs) >= 2 else None
+    if not period:
+        return {"loop_audio_error_ms": None, "loop_evidence": "no beat period"}
+    seam = (audio_duration - audible[-1]) + audible[0]
+    k = max(1, round(seam / period))
+    return {"loop_audio_error_ms": round(abs(seam - k * period) * 1000, 1), "loop_beat_period_s": round(period, 4),
+            "loop_seam_interval_s": round(seam, 4), "loop_evidence": "audible accents across the seam"}
 
 
 def decode_gray(path: Path, fps: int) -> np.ndarray:
@@ -127,7 +234,8 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
             motion: dict | None, planned_holds: list[tuple[float, float]], planned_length: float,
             unmeasurable_cuts: set[int] = frozenset(), gate: dict | None = None,
             loop_seam: float | None = None, loop_planned: bool = False, loop_rendered: bool = False,
-            motion_required: bool = False) -> dict:
+            motion_required: bool = False, offbeat_cuts: set[int] = frozenset(),
+            beat_period: float | None = None, audible: list[tuple[float, float]] | None = None) -> dict:
     path = Path(path)
     frames = decode_gray(path, fps)
     frame_ms = 1000.0 / fps
@@ -154,31 +262,52 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
         ((f(a.get("start_time")) or 0) + adur - (f(v.get("start_time")) or 0) - vdur) * 1000, 1)
     out["effective_fps"] = round(len(frames) / vdur, 3) if vdur else None
 
-    # ---- cuts: planned vs found in the picture, then against the music
+    # ---- audible accents in the DELIVERED audio (times on the video clock)
+    if audible is None:
+        audible = transients(decode_audio(path))
+    a_shift = (out["av_start_offset_ms"] or 0.0) / 1000.0
+    heard = [round(t + a_shift, 4) for t, _ in audible]
+    out["audible_accents"] = len(heard)
+    out.update(audio_vs_plan(heard, list(music_events), vdur))
+
+    # ---- cuts: found in the picture, then against what is HEARD at that moment
     found = detect_cuts(frames, fps)
-    cut_errors, intentional, unmeasured, matched = [], 0, 0, 0
+    cut_errors, offbeat, no_picture, no_audio, matched = [], 0, 0, 0, 0
     for k, c in enumerate(planned_cuts):
-        if k in unmeasurable_cuts:
-            unmeasured += 1
+        if k in offbeat_cuts:
+            offbeat += 1        # marked intentional before rendering
             continue
-        near = min(found, key=lambda x: abs(x - c)) if found else None
-        if near is None or abs(near - c) * 1000 > 120:
-            unmeasured += 1
+        if k in unmeasurable_cuts:
+            no_picture += 1     # dissolve: no single cut frame
+            continue
+        near = _nearest(found, c, 0.12)
+        if near is None:
+            no_picture += 1
             continue
         matched += 1
-        target = min(music_events, key=lambda e: abs(e - c)) if music_events else None
-        if target is None or abs(target - c) * 1000 > 120:
-            intentional += 1  # the plan put it off the grid (phrase / snap rules)
+        accent = _nearest(heard, near)
+        if accent is None:
+            no_audio += 1
             continue
-        cut_errors.append((near - target) * 1000)
+        cut_errors.append(round((near - accent) * 1000, 1))
+    checkable = len(planned_cuts) - offbeat
     out.update({"cuts_planned": len(planned_cuts), "cuts_found_in_picture": len(found), "cuts_matched": matched,
-                "cuts_unmeasurable": unmeasured, "cuts_intentionally_off_grid": intentional,
+                "cuts_intentionally_off_grid": offbeat, "cuts_unmeasurable": no_picture + no_audio,
+                "cuts_not_found_in_picture": no_picture, "cuts_without_audible_accent": no_audio,
+                "cuts_checked_against_audio": len(cut_errors),
+                # backwards-compatible name (mail, manifest)
                 "cuts_checked_against_music": len(cut_errors)})
     out.update(_stats(cut_errors, "cut_sync"))
-    out["cut_measurement_coverage"] = round(matched / len(planned_cuts), 3) if planned_cuts else None
+    out["cut_measurement_coverage"] = round(len(cut_errors) / checkable, 3) if checkable else None
 
     # ---- movement impulses (render.measure_sync: full-frame-rate impulse search in the finished file)
-    m_err = list((motion or {}).get("errors_ms") or [])
+    # An impulse found in the export is compared with the accent HEARD there; a planned point
+    # without a measurable impulse, or without an audible accent, stays unverified.
+    found_motion = (motion or {}).get("found_s")
+    if found_motion is not None:
+        m_err = [round((t - a) * 1000, 1) for t in found_motion for a in [_nearest(heard, t)] if a is not None]
+    else:
+        m_err = list((motion or {}).get("errors_ms") or [])
     planned_points = int((motion or {}).get("planned", len(m_err)))
     out.update(_stats(m_err, "motion_sync"))
     out.update({"motion_events_planned": planned_points, "motion_events_measured": len(m_err),
@@ -215,23 +344,32 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
     silences = [s for s in out["audio"].get("silences") or [] if 0.2 < s < (vdur or 0) - 0.5]
     out["unexpected_silence"] = bool(silences)
 
-    # ---- loop
-    loop_err = None if vdur is None else round(abs(vdur - planned_length) * 1000, 1)
-    out["loop_audio_error_ms"] = loop_err
+    # ---- loop: audio content across the seam; file length only reported
+    out["length_error_ms"] = None if vdur is None else round(abs(vdur - planned_length) * 1000, 1)
+    # the player wraps when the PICTURE ends: that is the seam the beat has to cross
+    out.update(musical_loop(heard, vdur if vdur is not None else adur, beat_period))
+    loop_err = out["loop_audio_error_ms"]
+    av_end_ok = out["av_end_offset_ms"] is not None and abs(out["av_end_offset_ms"]) <= frame_ms + 0.5
     seam_ok = loop_seam is not None and loop_seam <= 2.0
     out["loop"] = {"planned": bool(loop_planned), "rendered": bool(loop_rendered),
-                   "measured": loop_seam is not None and loop_err is not None,
-                   "verified": bool(loop_rendered and seam_ok and loop_err is not None and loop_err <= frame_ms + 0.5),
-                   "seam_ratio": loop_seam}
-    out["verdict"] = verdict(out, gate or {}, frame_ms, motion_required=motion_required)
+                   "measured": loop_err is not None and loop_seam is not None,
+                   "audio_seam_ok": loop_err is not None and loop_err <= frame_ms + 0.5,
+                   "picture_seam_ok": seam_ok, "av_end_ok": av_end_ok,
+                   "verified": bool(loop_rendered and seam_ok and av_end_ok and loop_err is not None
+                                    and loop_err <= frame_ms + 0.5),
+                   "seam_ratio": loop_seam, "evidence": out.get("loop_evidence")}
+    out["verdict"] = verdict(out, gate or {}, frame_ms, motion_required=motion_required, loop_planned=loop_planned)
     return out
 
 
-def verdict(m: dict, gate: dict, frame_ms: float, *, motion_required: bool = False) -> dict:
-    """Thresholds of the duo's quality_gate; missing measurements are listed, never passed.
+def verdict(m: dict, gate: dict, frame_ms: float, *, motion_required: bool = False,
+            loop_planned: bool = False) -> dict:
+    """Technical status of the delivered file: passed / failed / unverified.
 
-    motion_required (the duo's v3 motion_sync.required): a Reel of a duo that promises picture
-    on the beat is "limited" when no movement could be measured at all."""
+    failed = a measured value misses the duo's quality_gate; unverified = nothing failed but a
+    required measurement is missing or covers too little (never counted as a pass). `status`
+    keeps the old words for the mail (ok / limited / unverified). The creative acceptance is
+    the owner's and is not decided here."""
     fails, unmeasured = [], []
 
     def check(key, ok, label):
@@ -239,13 +377,34 @@ def verdict(m: dict, gate: dict, frame_ms: float, *, motion_required: bool = Fal
             unmeasured.append(label)
         elif not ok(m[key]):
             fails.append(f"{label}: {m[key]}")
-    check("cut_sync_within_80ms", lambda x: x >= gate.get("cut_within_80ms", 0.9), "cuts ±80 ms")
-    check("motion_sync_within_80ms", lambda x: x >= gate.get("motion_within_80ms", 0.8), "motion ±80 ms")
-    check("median_sync_error_ms", lambda x: x <= gate.get("median_abs_ms", 45), "median sync error")
+    planned_cuts = (m.get("cuts_planned") or 0) - (m.get("cuts_intentionally_off_grid") or 0)
+    if planned_cuts:
+        check("cut_sync_within_80ms", lambda x: x >= gate.get("cut_within_80ms", 0.9), "cuts ±80 ms")
+        cov = m.get("cut_measurement_coverage")
+        if not m.get("cuts_checked_against_audio"):
+            unmeasured.append("cuts against audio (no cut with an audible accent)")
+        elif cov is not None and cov < MIN_COVERAGE:
+            unmeasured.append(f"cuts against audio (coverage {cov:.0%} < {MIN_COVERAGE:.0%})")
+    if m.get("motion_events_planned"):
+        check("motion_sync_within_80ms", lambda x: x >= gate.get("motion_within_80ms", 0.8), "motion ±80 ms")
+        share = 1 - (m.get("motion_unmeasurable_share") or 0)
+        if m.get("motion_events_measured") and share < MIN_COVERAGE:
+            unmeasured.append(f"motion (coverage {share:.0%} < {MIN_COVERAGE:.0%})")
+    if planned_cuts or m.get("motion_events_planned"):
+        check("median_sync_error_ms", lambda x: x <= gate.get("median_abs_ms", 45), "median sync error")
     lim = gate.get("av_offset_frames", 1) * frame_ms + 0.5
     check("av_start_offset_ms", lambda x: abs(x) <= lim, "A/V start")
     check("av_end_offset_ms", lambda x: abs(x) <= lim, "A/V end")
-    check("loop_audio_error_ms", lambda x: x <= gate.get("loop_audio_frames", 1) * frame_ms + 0.5, "musical loop")
+    if m.get("plan_events"):
+        check("audio_offset_vs_plan_ms", lambda x: abs(x) <= lim, "audio offset vs plan")
+        if m.get("audio_drift_ms") is not None and abs(m["audio_drift_ms"]) > lim:
+            fails.append(f"audio drift vs plan: {m['audio_drift_ms']}")
+    loop = m.get("loop") or {}
+    if loop_planned or loop.get("planned"):
+        check("loop_audio_error_ms", lambda x: x <= gate.get("loop_audio_frames", 1) * frame_ms + 0.5,
+              "musical loop")
+        if loop.get("rendered") and loop.get("picture_seam_ok") is False:
+            fails.append(f"loop picture seam: {loop.get('seam_ratio')}")
     if motion_required and m.get("motion_sync_within_80ms") is None:
         fails.append("motion sync required by the duo, no movement measured")
     if m.get("black_frames"):
@@ -256,4 +415,7 @@ def verdict(m: dict, gate: dict, frame_ms: float, *, motion_required: bool = Fal
         fails.append("audio clipping")
     if m.get("unexpected_silence"):
         fails.append("unexpected silence")
-    return {"status": "ok" if not fails else "limited", "violations": fails, "unmeasured": unmeasured}
+    technical = "failed" if fails else ("unverified" if unmeasured else "passed")
+    status = {"failed": "limited", "unverified": "unverified", "passed": "ok"}[technical]
+    return {"technical": technical, "status": status, "creative": "awaiting owner review",
+            "violations": fails, "unmeasured": unmeasured}

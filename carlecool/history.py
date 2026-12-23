@@ -70,7 +70,7 @@ def recent_video_ids(previews: list[dict], *, limit: int = 6) -> set[str]:
 # any review mail is now locked for CLIP_LOCK_DAYS calendar days (all sources). When the
 # material is too thin, the clip used LONGEST AGO is taken first (see oldest_first).
 CLIP_LOCK_DAYS = 10
-TEST_LOCK_DAYS = 2  # manual / one-off test productions (run_class) lock their clips only briefly
+TEST_LOCK_DAYS = 10  # owner, 19 Dec: every used clip is locked for 10 days, tests included
 
 
 def clip_lock_days() -> int:
@@ -190,6 +190,9 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
             new_entry[key] = str(direction[key])
     if direction.get("version"):
         new_entry["director_version"] = str(direction["version"])
+    for key in ("edit_arm", "edit_pair", "edit_take"):  # one-scene test (edit_test.py)
+        if facts.get(key):
+            new_entry[key] = str(facts[key])
     if facts.get("slot"):
         new_entry["slot"] = str(facts["slot"])
     if isinstance(facts.get("music"), dict):  # measured classes of the song part really used

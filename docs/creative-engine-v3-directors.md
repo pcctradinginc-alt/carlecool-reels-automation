@@ -5,7 +5,7 @@
 | dexter_navy | Dexter Navy × Gordon von Steiner | YOUTH CULTURE | 8–14 s | freeze, match_cut | loop .4 / sync .6 |
 | woodkid | Woodkid × Fleur Fortuné | EPIC DREAMS | 10–18 s | reverse, match_cut | .5 / .5 |
 | anthony_mandler | Anthony Mandler × Ringan Ledwidge | CINEMATIC STORIES | 12–20 s | match_cut | loop .6 / sync .4 |
-| the_blaze | The Blaze × Henry-Alex Rubin | HUMAN MOMENTS | 10–18 s | freeze | .4 / .6 |
+| diamond_visuals | Diamond Visuals × Pietro Biz Biasia × Tyrus | STREET EDITORIAL | 8–16 s | match_cut, freeze, split_screen | .35 / .65 |
 | sport | Sport × Kim Gehrig | HUMAN ENERGY | 7–15 s | freeze, reverse | unfinished .4 / loop .3 / sync .3 |
 | visual_sampling | François Rousselet × Oscar Hudson | VISUAL SAMPLING | 6–13 s | stutter, reverse, freeze, match_cut, split_screen (≤ 50 % of shots) | .5 / .5 |
 
@@ -44,3 +44,8 @@ Sport stays fixed at 17:17. Once the owner sets `v3_from` in `data/rotation.json
 other slots rotate through the five other duos: `ORDER_V3[(days·4 + slot) % 5]`. Over any
 35 days each duo gets 28 slots, 7 per slot position, and every day has 4 different duos (test
 across the CET→CEST change on 28 Mar 2027). Until `v3_from` is set nothing changes.
+
+
+## Owner programme, 22 December 2026
+
+See [16 editorial worlds](director-theme-worlds.md) for the current full reference names and grouped programme. Existing motif IDs and material gates remain the rendering contract.

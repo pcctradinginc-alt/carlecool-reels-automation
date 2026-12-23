@@ -443,7 +443,8 @@ def _refine_sync(shots, before, kicks, videos, durations, *, starts=None, indice
         planned = sh.source_offset + (kick - start)
         exact = look_mod.refine_impulse(videos[k], planned)
         if exact is None or abs(exact - planned) > 0.25:
-            points.append(kick)
+            # independent audit 15 Dec: without a clear impulse at the kick this shot is NOT a
+            # sync point (it used to be counted, and then "measured" on an invented impulse)
             continue
         room = max(0.0, durations[k] - sh.duration)
         offset = min(max(0.0, sh.source_offset + (exact - planned)), room)
@@ -458,19 +459,21 @@ def measure_sync(path: Path, points: list[float], fps: float, cuts: list[float] 
     from . import look as look_mod
     if not points:
         return None
-    errors = []
+    errors, found_s = [], []
     cuts = sorted(cuts or [])
     for p in points:
         lo = max([c for c in cuts if c <= p] or [0.0]) + 1.5 / fps
         hi = min([c for c in cuts if c > p] or [p + 1.0]) - 1.5 / fps
-        found = look_mod.refine_impulse(path, p, lo=lo, hi=hi)
+        found = look_mod.refine_impulse(path, p, lo=lo, hi=hi)  # None without clear evidence
         if found is not None:
             errors.append(round((found - p) * 1000))
+            found_s.append(found)
     if not errors:
         return None
     frame_ms = 1000 / fps
     import statistics
-    return {"points": len(errors), "planned": len(points),
+    # found_s: impulse times in the export; validation compares them with the HEARD accents
+    return {"points": len(errors), "planned": len(points), "found_s": found_s,
             "median_abs_ms": int(statistics.median(abs(e) for e in errors)),
             "within_one_frame": sum(1 for e in errors if abs(e) <= frame_ms + 1), "errors_ms": errors}
 
@@ -620,6 +623,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 max((source_durations[i] for i in base), default=0.))
         print(f"Director cut rules ({cut_rules.get('avg')} s avg, {cut_rules.get('min')}–{cut_rules.get('max')} s): "
               f"{before} → {len(intervals)} shots, avg {sum(intervals) / max(1, len(intervals)):.2f} s")
+    if (story or {}).get("single_take"):
+        intervals = [length]  # one-scene test (edit_test.py): exactly one shot, no cut
     from . import look as look_mod
     # Hook Intelligence (owner, 1 Dec): "music" moves only the first cut onto the first
     # musical accent (kick / bar) between 0.8 and 2.2 s — the pictures stay as they are.
@@ -835,6 +840,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     else:
         storyboard, motion_matched = make_board(seed0)
     storyboard = look_mod.frame_exact(storyboard, total_frames, FPS)
+    mix_groups = (story or {}).get("grace_grit_groups")
+    if mix_groups and not hook_base:
+        from . import grace_grit
+        locked_mix = {0, len(storyboard) - 1}
+        if payoff_info.get("slot") is not None:
+            locked_mix.add(payoff_info["slot"])
+        storyboard = grace_grit.balance(storyboard, source_durations, mix_groups, base, locked_mix)
     planned_matches: list = []
     if v3_cfg and ("match_cut" in techniques or twist.get("means") == "match_cut") and len(storyboard) > 3:
         # Creative Engine V3: free shots reordered for shape / position / colour matches,
@@ -962,6 +974,19 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # matters more than the seamless seam
             storyboard, loop_sealed = before_seal, False
             print("Format: loop seam left open so the opening keeps the action unresolved")
+    if mix_groups and not hook_base and not grace_grit.ratio(storyboard, mix_groups)["ok"]:
+        # The story format, the ending and the loop seam change clips after the first balance
+        # (run 51162360283: 44 % ballet). Same cut times; opening, ending and payoff stay.
+        locked_mix = {0, len(storyboard) - 1} | {s for s in (
+            payoff_info.get("slot"), (format_info or {}).get("resolution_slot")) if s is not None}
+        before_mix = list(storyboard)
+        storyboard = grace_grit.balance(storyboard, source_durations, mix_groups, base, locked_mix, reuse=True)
+        t = 0.0
+        for old, new in zip(before_mix, storyboard):
+            if old != new:  # the movement placed on the music went with the old take
+                sync_points = [p for p in sync_points if not t <= p < t + old.duration]
+            t += old.duration
+        print("GRACE & GRIT rebalanced after format and loop:", grace_grit.ratio(storyboard, mix_groups))
     # Creative Engine V3: sampling techniques of the duo (and a twist that needs one). Never
     # on a shot whose movement was put on the music, never on the loop seam or the format's
     # tease / resolution: the measured sync cannot get worse.
@@ -983,7 +1008,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         sampling_plan = sampling.plan(storyboard, features, timelines, source_durations,
                                       [t for t in techniques if t != "match_cut"], fps=FPS, locked=locked_fx,
                                       max_share=float((v3_cfg.get("editing_grammar") or {}).get("max_effect_share") or 0.0),
-                                      force=force, anchors=anchors)
+                                      force=force, anchors=anchors,
+                                      no_freeze={payoff_info["slot"]} if payoff_info.get("slot") is not None else set())
         for i, eff in sorted(sampling_plan["effects"].items()):
             print(f"Sampling, shot {i + 1}: {eff['kind']} – {eff['reason']}")
         for t, why in sampling_plan["skipped"].items():
@@ -1410,16 +1436,38 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
               "-tune", "grain" if grain else "film", "-profile:v", "high", "-pix_fmt", "yuv420p",
               "-maxrate", "16M", "-bufsize", "24M", "-g", str(FPS * 2), "-r", str(FPS),
               "-video_track_timescale", str(FPS * 1000), str(video_only)])
-    _run([
+    # Audit 15 Dec: the joined picture must have EXACTLY the planned frame count, or the
+    # loop wraps early and the beat lands off the bar at the seam (The Blaze smoke: 287 of 288).
+    joined_frames = count_frames(video_only)
+    if joined_frames is not None and joined_frames != total_frames:
+        fixed = video_only.with_name("joined_exact.mp4")
+        _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video_only),
+              "-vf", f"tpad=stop_mode=clone:stop={max(0, total_frames - joined_frames)}",
+              "-frames:v", str(total_frames), "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+              "-pix_fmt", "yuv420p", "-g", str(FPS * 2), "-r", str(FPS),
+              "-video_track_timescale", str(FPS * 1000), str(fixed)])
+        fixed.replace(video_only)
+        corrections.append({"stage": "join", "frames_planned": total_frames, "frames_rendered": joined_frames,
+                            "fix": "joined picture set to the planned frame count",
+                            "frames_after": count_frames(video_only)})
+        print(f"Correction pass, join: {joined_frames} of {total_frames} frames — set to the planned count "
+              f"(now {corrections[-1]['frames_after']})")
+
+    def mux(excerpt_start: float) -> None:
+        _run(mux_args(excerpt_start))
+
+    def mux_args(excerpt_start: float) -> list:
+        return [
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video_only), "-i", str(audio),
-        "-filter_complex", loop_audio_graph(audio, features.excerpt_start, length),
+        "-filter_complex", loop_audio_graph(audio, excerpt_start, length),
         # Exact frame count, no "-t": a rounded -t dropped the last frame (video 1 frame
         # shorter than the audio → a hitch at the loop point). The audio graph is trimmed
         # to exactly the same length.
         "-map", "0:v:0", "-map", "[a]", "-frames:v", str(total_frames),
         "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
         "-movflags", "+faststart", str(output),
-    ])
+        ]
+    mux(features.excerpt_start)
     compressed_for_email = False
     if fit_email:
         # Legacy: no external master storage → the master must fit a Gmail attachment.
@@ -1461,17 +1509,48 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                + list(getattr(features, "kicks", ()) or ())
                                + list(getattr(features, "downbeats", ()) or ())})
         dissolve_cuts = {k for k in range(len(cut_times)) if shot_look[k + 1]["dissolve_in"] > 0}
-        try:
-            measured = validation.measure(output, fps=FPS, planned_cuts=cut_times, music_events=music_events,
+        # off-beat cuts are marked from the PLAN (> 120 ms from every planned music event),
+        # before the export is looked at; only these are left out of the sync check
+        offbeat_cuts = {k for k, c in enumerate(cut_times)
+                        if not music_events or min(abs(c - e) for e in music_events) > 0.12}
+        def check():
+            return validation.measure(output, fps=FPS, planned_cuts=cut_times, music_events=music_events,
                                           motion=dict(sync_check or {}, planned=len(sync_points)),
                                           planned_holds=holds, planned_length=float(length),
                                           unmeasurable_cuts=dissolve_cuts, gate=v3_cfg.get("quality_gate"),
-                                          loop_seam=loop_seam,
+                                          loop_seam=loop_seam, offbeat_cuts=offbeat_cuts,
+                                          beat_period=(60.0 / float(features.bpm)) if getattr(features, "bpm", 0) else None,
                                           motion_required=bool((v3_cfg.get("motion_sync") or {}).get("required")),
                                           loop_planned=bool((format_info or {}).get("format") == "impossible_loop"
                                                             or "loop" in str((story or {}).get("dramaturgy") or "")
                                                             or loop_sealed),
                                           loop_rendered=bool(loop_sealed))
+        try:
+            measured = check()
+            # Independent audit (P0.4): at most two TARGETED corrections, each a new export of
+            # the delivered file and a new check of it. Correctable here: the audio sitting
+            # against the plan (global offset) or ending off the picture. Everything else stays
+            # a reported failure for the owner — never smoothed over.
+            excerpt_start = float(features.excerpt_start)
+            for attempt in (1, 2):
+                ver0 = measured.get("verdict") or {}
+                fixable = [v for v in ver0.get("violations") or []
+                           if v.startswith(("audio offset vs plan", "A/V end", "A/V start"))]
+                if not fixable:
+                    break
+                shift = (measured.get("audio_offset_vs_plan_ms") or 0.0) / 1000.0
+                before = {k: measured.get(k) for k in ("audio_offset_vs_plan_ms", "av_end_offset_ms",
+                                                       "av_start_offset_ms")}
+                excerpt_start = max(0.0, excerpt_start + shift)
+                mux(excerpt_start)
+                measured = check()
+                after = {k: measured.get(k) for k in before}
+                corrections.append({"pass": attempt, "reason": fixable, "fix": "audio re-muxed",
+                                    "excerpt_start_shift_ms": round(shift * 1000, 1), "before": before,
+                                    "after": after, "technical_after": (measured.get("verdict") or {}).get("technical")})
+                print(f"Correction pass {attempt}: {', '.join(fixable)} → audio re-muxed "
+                      f"({shift * 1000:+.0f} ms), new check: {(measured.get('verdict') or {}).get('technical')}")
+            measured["render_attempts"] = 1 + sum(1 for c in corrections if c.get("fix") == "audio re-muxed")
         except (OSError, subprocess.SubprocessError, ValueError) as exc:
             measured = {"error": f"{type(exc).__name__}: {exc}"[:200], "verdict": {"status": "unmeasured",
                                                                                    "violations": [], "unmeasured": ["all"]}}

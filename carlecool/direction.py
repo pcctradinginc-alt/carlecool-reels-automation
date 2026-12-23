@@ -103,6 +103,14 @@ def validate(name: str) -> list[str]:
                 errors.append(f"{name}/{tname}: unknown bildwelt {w}")
         if not theme.get("words"):
             errors.append(f"{name}/{tname}: no search words")
+    groups = doc.get("theme_groups") or {}
+    if groups:
+        members = [m for group in groups.values() for m in group.get("motifs", ())]
+        active = {t for t, info in (doc.get("themes") or {}).items() if info.get("rotation") != "off"}
+        if set(members) != active or len(members) != len(set(members)):
+            errors.append(f"{name}: theme_groups must partition the automatic themes exactly once")
+        if any(not group.get("label") or not group.get("motifs") for group in groups.values()):
+            errors.append(f"{name}: empty theme group")
     dram = v2.get("dramaturgy") or {}
     from . import director_scoring
     for part, known in (("opening", director_scoring.OPENINGS), ("payoff", director_scoring.PAYOFFS),

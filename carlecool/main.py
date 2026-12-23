@@ -39,7 +39,7 @@ def caption_for(track, videos, copy: dict | None = None) -> str:
     given), hashtags, then ONE compact credits line at the very end (owner, 29 Nov:
     "Quellen schlichter und kleiner" — below the fold, the text stays readable)."""
     from . import captions
-    caption = captions.head(song_label(track.title), copy) if copy else f"🎧 {song_label(track.title)}\n"
+    caption = captions.head(song_label(track.title), copy, getattr(track, "permalink_url", "") or "") if copy else f"🎧 {song_label(track.title)}\n"
     if any(v.source == "ai" for v in videos):
         caption += "✨ Enthält KI-generierte Filmszenen (LTX-2.3)\n"
     tags = captions.tail(copy) if copy else "#carlecool #instrumental #electronic #rap #producer"
@@ -192,6 +192,8 @@ def v2_director(previews: list[dict] | None = None, run_key: str = "") -> str | 
     with style "auto": the least used active v2 director (never the music)."""
     from . import direction, directors
     wanted = os.getenv("CARLECOOL_STYLE", "auto").strip().lower()
+    if wanted == "the_blaze":
+        raise ValueError("The Blaze has been removed; choose an active director")
     if wanted not in ("", "auto"):
         return wanted if direction.is_v2(wanted) else None
     if previews is None:
@@ -278,6 +280,10 @@ class ReelRun:
     def __contains__(self, name: str) -> bool:
         return name in self._values
 
+    def peek(self, name: str, default=None):
+        """A value without taking it (the learning record is filled in by later stages)."""
+        return self._values.get(name, default)
+
     def take(self, *names: str):
         values = tuple(self._values[n] for n in names)
         return values if len(values) > 1 else values[0]
@@ -288,7 +294,13 @@ class ReelRun:
                 self._values[n] = scope[n]
 
 
+PRODUCTION_STARTED: float | None = None  # audit 15 Dec: the manifest's processing time starts HERE
+
+
 def process(publish: bool, *, track_id: str | None = None, creative_profile: dict | None = None) -> None:
+    global PRODUCTION_STARTED
+    import time as _time
+    PRODUCTION_STARTED = _time.time()
     run = ReelRun(publish=publish, track_id=track_id, creative_profile=creative_profile)
     _choose_song(run)
     _choose_style_and_theme(run)
@@ -334,6 +346,14 @@ def _choose_song(run: "ReelRun") -> None:
     edition_key = os.getenv("GITHUB_RUN_ID") or _secrets.token_hex(8)
     director_v2 = v2_director(previews, edition_key)
     theme_v2 = None
+    # One-scene test (owner, 22 Dec): arm, theme and song of this slot's pair
+    from . import edit_test
+    edit = (edit_test.assignment(regular_slot()) if regular_slot()
+            else edit_test.manual(os.getenv("CARLECOOL_EDIT_ARM", "").strip().lower()))
+    if edit and (director_v2 != edit["director"]
+                 or edit["theme"] in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",")):
+        print("One-scene test: this Reel does not count (other director or too little material)")
+        edit = None
     if director_v2:
         from . import direction, programme
         problems = direction.validate(director_v2)
@@ -342,25 +362,39 @@ def _choose_song(run: "ReelRun") -> None:
             problems += _v3.validate(director_v2)  # Creative Engine V3: schema of the duo block
         if problems:
             raise RuntimeError("Director profile invalid: " + "; ".join(problems))
-        forced_theme = os.getenv("CARLECOOL_THEME", "").strip().lower()
+        forced_theme = edit["theme"] if edit else os.getenv("CARLECOOL_THEME", "").strip().lower()
         excluded = [t.strip() for t in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",") if t.strip()]
-        if forced_theme and forced_theme in programme.theme_candidates(director_v2):
+        # a theme with "rotation": "off" (e.g. homecoming_kindness) can still be chosen by hand
+        if director_v2 == "diamond_visuals" and forced_theme and forced_theme not in programme.theme_candidates(director_v2):
+            raise ValueError("Diamond Visuals supports only grace_grit and street_sports")
+        requested_group = (forced_theme if forced_theme in _dirs_v3.theme_groups(director_v2)
+                           and forced_theme not in (_dirs_v3.get(director_v2) or {}).get("themes", {}) else None)
+        if forced_theme and (forced_theme in programme.theme_candidates(director_v2) or
+                             forced_theme in ((_dirs_v3.get(director_v2) or {}).get("themes") or {})):
             theme_v2 = forced_theme
         else:
             producible = None
             if os.getenv("CARLECOOL_MATERIAL_CHECK", "on").lower() not in ("off", "0", "false"):
                 from . import material
                 from .history import locked_video_ids
-                open_themes = [t for t in programme.theme_candidates(director_v2) if t not in excluded]
+                open_themes = [t for t in programme.theme_candidates(director_v2) if t not in excluded
+                               and (not requested_group or t in _dirs_v3.theme_groups(director_v2)[requested_group]["motifs"])]
+                if not open_themes:
+                    raise RuntimeError(f"{director_v2}: no theme left to choose")
                 producible, measured = material.feasible_themes(director_v2, open_themes, locked_video_ids(previews))
                 journal_note(material_check={t: v["total"] for t, v in measured.items()})
             theme_v2 = programme.choose_theme(director_v2, previews, edition_key, exclude=excluded,
-                                              producible=producible)
+                                              producible=producible, requested_group=requested_group)
         print(f"Creative Director: {director_v2} (v{direction.version(director_v2)}) · theme {theme_v2}"
               + (f" (switched from {', '.join(excluded)} for lack of material)" if excluded else ""))
         journal_note(director=director_v2, director_version=direction.version(director_v2), theme=theme_v2,
+                     theme_group=(_dirs_v3.theme_group(director_v2, theme_v2) or {}).get("id"),
                      **({"events": [{"theme_switch": {"from": excluded, "to": theme_v2,
                                                       "reason": "too little on-theme material"}}]} if excluded else {}))
+    if track_id is None and edit:
+        track_id = edit_test.partner_song(previews, edit["pair"])
+        if track_id:
+            print(f"One-scene test: same song as the other Reel of pair {edit['pair']}")
     if track_id is None and director_v2:
         from . import programme
         ranked = programme.rank_songs(tracks[:20], director_v2, theme_v2, previews, edition_key)
@@ -414,6 +448,12 @@ def _choose_song(run: "ReelRun") -> None:
     batch_capacity = int(os.getenv("CARLECOOL_HOOK_BATCH_SIZE") or 0)
     winner = (perf_model.get("song_hooks") or {}).get(str(track.id), {}).get("strategy")
     winner = winner if winner in hook_experiment.STRATEGIES else None
+    # Audit 15 Dec: a hook winner steers production only in CONTROLLED_APPLICATION with a model
+    # that passes the gate (version, platform, age, evidence); OFF / REPORT_ONLY only report it.
+    if winner and (performance.learning_mode() != "controlled_application" or performance.model_gate(perf_model)):
+        print(f"Hook winner {winner} reported only (learning {performance.learning_mode()}"
+              + (f"; {performance.model_gate(perf_model)}" if performance.model_gate(perf_model) else "") + ")")
+        winner = None
     hook_batch = batch_capacity > 0 and not classic_pipeline() and not regular_slot()
     test_hooks = []
     if hook_batch and not winner:
@@ -424,7 +464,8 @@ def _choose_song(run: "ReelRun") -> None:
     # Creative Engine V3: OFF / REPORT_ONLY (default) / CONTROLLED_APPLICATION (decided results only,
     # 70 / 30 exploration); every application is recorded in reel_facts["learning"]
     perf_model, learning = performance.applied_model(perf_model, edition)
-    print(f"Learning: {learning['mode']}" + (f", applied {learning['applied']}" if learning.get("applied") else ""))
+    print(f"Learning: {learning['mode']}" + (f", eligible {learning['eligible']}" if learning.get("eligible") else "")
+          + (f", blocked: {learning['blocked']}" if learning.get("blocked") else ""))
     # Audit, 13 Dec: ONE test factor per Reel; the others stay at their control value
     from . import experiments
     experiment = experiments.choose(edition, hook_batch=hook_batch)
@@ -433,6 +474,18 @@ def _choose_song(run: "ReelRun") -> None:
           + ", ".join(f"{k}={v}" for k, v in experiments.CONTROL.items() if k != experiment) + ")")
     length_choice = performance.choose_length(track.id, previews, config.reel_seconds, edition, perf_model,
                                               director=director_v2)
+    edit_take = None
+    takes = []
+    if edit:
+        experiment = "edit"  # every other factor stays at its control value
+        print(f"One-scene test: arm {edit['arm']}, pair {edit['pair'] or 'none (manual trial)'}")
+        if edit["arm"] == "one_scene":
+            takes = edit_test.open_takes(edit_test.config(), previews)
+            if not takes:
+                raise QualityTooLow("One-scene test: no unused take left")
+            lo, hi = edit_test.window(takes)
+            length_choice = {"bucket": performance.bucket((lo + hi) / 2), "target": round((lo + hi) / 2, 2),
+                             "min": lo, "max": hi, "reason": "one-scene test"}
     print(f"Reel length: {length_choice['bucket']} ({length_choice['min']:.0f}–{length_choice['max']:.0f} s, "
           f"whole bars; {length_choice['reason']})")
     from .verdicts import avoid_excerpt
@@ -458,6 +511,11 @@ def _choose_song(run: "ReelRun") -> None:
                              excerpt=excerpt_choice["excerpt"],
                              window=(length_choice["min"], length_choice["max"]))
     reel_length = float(features.reel_length or length_choice["target"])
+    if takes:
+        edit_take = edit_test.choose_take(takes, reel_length)
+        if edit_take is None:
+            raise QualityTooLow(f"One-scene test: no take fills {reel_length:.2f} s")
+        print(f"One-scene test: take {edit_take['id']} for {reel_length:.2f} s")
     print(f"Estimated musical features: BPM={features.bpm}, mood={features.mood}, "
           f"energy={features.energy}, analyzer={features.analyzer}, length={reel_length:.2f}s, "
           f"hook at {features.hook_at:.2f}s")
@@ -466,7 +524,7 @@ def _choose_song(run: "ReelRun") -> None:
     run.keep(locals(),
              "audio", "config", "director_v2", "edition", "excerpt_choice", "experiment", "experiment_overrides", "features", "theme_v2",
              "hook_batch", "length_choice", "output_dir", "perf_model", "perf_report", "previews", "profile",
-             "reel_length", "state", "test_hooks", "track", "winner", "learning")
+             "reel_length", "state", "test_hooks", "track", "winner", "learning", "edit", "edit_take")
 
 
 def _choose_style_and_theme(run: "ReelRun") -> None:
@@ -483,6 +541,8 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     used_at = last_used(previews)
     print(f"Clip lock: {len(locked)} clips from the last days are locked")
     keep = prefer_clips()
+    if run.take("edit_take"):  # a montage may have shown two seconds of this take before
+        keep = set(keep) | {run.take("edit_take")["id"]}
     if keep:  # "replace" revision: the clips the owner kept may be used again
         locked -= keep
         print(f"Replace revision: {len(keep)} kept clips exempt from the lock")
@@ -565,7 +625,8 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     # Owner, 26 Nov: ONE theme per Reel (search words, roles, archive share, text line).
     theme = (theme_v2 if director_v2 else
              themes.choose(style_name, style_variant, previews, edition, features) if themes_enabled() else None)
-    if (remembered_scene and directors.current() == remembered_scene[0] and not os.getenv("CARLECOOL_THEME")
+    if (remembered_scene and directors.current() == remembered_scene[0] and not directors.theme_groups(director_v2)
+            and not os.getenv("CARLECOOL_THEME")
             and remembered_scene[1] not in os.getenv("CARLECOOL_THEME_EXCLUDE", "").split(",")):
         theme = remembered_scene[1]
     # Owner, 11 Dec: one world per Reel — a merged theme (Old Money Hamptons, Wild West ...)
@@ -613,7 +674,7 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
         else:
             format_choice = formats_mod.choose(edition, sport=sport_duo,
                                                weights=v3_mod.format_weights(director_v2, sport=sport_duo))
-        branding_choice = branding_mod.choose(director_v2, edition)
+        branding_choice = branding_mod.choose(director_v2, (run.take("edit") or {}).get("pair") or edition)
         if not os.getenv("CARLECOOL_SIGNATURE"):
             os.environ["CARLECOOL_SIGNATURE"] = "on" if branding_choice["signature"] else "off"
         creative_brief = brief_mod.make(director_v2, track_id=str(track.id), excerpt=excerpt_choice["excerpt"],
@@ -650,8 +711,10 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     from . import human_moments, storytelling
     director_config = directors.get(directors.current()) or {}
     goodvibes = storytelling.goodvibes_turn(director_config, features) and not classic_pipeline()
-    kindness = (not classic_pipeline() and directors.current() == "lana"
-                and (theme == "warm" or (theme == "california" and goodvibes)))
+    kindness = not classic_pipeline() and (
+        (directors.current() == "lana" and (theme == "warm" or (theme == "california" and goodvibes)))
+        or (directors.current() == "anthony_mandler" and theme == "kindness")
+    )
     scene_prompts = scene.get("archive_prompts") if scene.get("scene_reject") else None
     if director_v2 and topic_rule and not classic_pipeline():
         # V2: the CLIP scene check sees the theme's own motifs and the excluded topics
@@ -742,10 +805,18 @@ def _search_stock(run: "ReelRun") -> None:
     from . import decisions as _decisions
     _decisions.set_theme(theme)  # scene marks of the reject form count only in their theme
     search_rotation.THEME_KEY = f"{themes.key_for(style_name, style_variant)}/{theme}" if theme else ""
+    if theme == "grace_grit":
+        run.keep({"candidates": [], "focus_family": None, "long_memory": set(),
+                  "prerank": [], "style_fit": {}}, "candidates", "focus_family", "long_memory", "prerank", "style_fit")
+        return  # the two private approved archives are the entire palette
     if config.coverr_key:
         apply_coverr_plan()
     candidates = gather_videos(config.coverr_key, features.mood, recent, wanted=(150 if _people_gate.PEOPLE_ALL else 60), keywords=keywords,
                                max_lanes=len(keywords), exact=style_pkg.search_ladders(style_words))
+    # Documentary rescues are unsuitable for the California Good Vibes lane.
+    if theme == "warm" and run.take("kindness"):
+        from .video import fallback_videos
+        candidates.extend(fallback_videos(recent, kindness=True))
     focus_family = themes.focus_plan(edition)[0] if themes.focus() else None
     candidates = [
         v for v in candidates
@@ -776,6 +847,12 @@ def _search_stock(run: "ReelRun") -> None:
     if len(fresh) < 16:  # ranking must not pull stale clips in front of fresh ones
         candidates = ([v for v in candidates if v.id not in long_memory]
                       + oldest_first([v for v in candidates if v.id in long_memory], used_at))
+    if (directors.current() == "anthony_mandler" and not classic_pipeline()
+            and not os.getenv("CARLECOOL_DVIDS_ONLY") and theme in ("kindness", "family_homecoming")):
+        # owner, 22 Dec: Mandler took over the warm themes, with the owner's own clips first
+        from .human_moments import owner_stock
+        excluded = long_memory | (set(recent) - keep) | set(_people_gate.blocked_clips())
+        candidates = owner_stock(theme, edition, excluded) + candidates
     if prerank:
         print(f"Pre-download ranking kept {len(prerank)} of the candidate clips")
     run.keep(locals(), "candidates", "focus_family", "long_memory", "prerank", "style_fit")
@@ -840,19 +917,38 @@ def _select_stock_and_library(run: "ReelRun") -> None:
     from . import quarantine  # 4 Dec: broken files and unclear rights never reach a Reel
     quarantine.reset()
     from . import library
+    from .scene_store import source_of
     footage_library = library.load()
+    if run.take("edit_take"):
+        from .scene_store import hydrate_ids
+        try:
+            hydrate_ids(footage_library, [run.take("edit_take")["id"]])
+        except Exception as exc:  # the retry then makes a normal Reel that does not count
+            raise QualityTooLow(f"One-scene test: take not available ({type(exc).__name__})") from exc
     library.SAME_THEME_ONLY = (_people_gate.PEOPLE_ALL or world_reel) and not run.take("director_v2")  # owner, 11 Dec: clips of this world only
     library_ids: set[str] = set()
     library_diag = {}
-    for video in ([] if classic_pipeline() else library.candidates_fresh_first(
+    if theme == "grace_grit":
+        from . import grace_grit
+        try:
+            pool = grace_grit.pool(footage_library, stock_limit,
+                (set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent)) - keep,
+                keep, locked, used_at, run.take("direction_plan") or None, director=directors.current())
+        except (RuntimeError, ValueError, OSError) as exc:
+            raise QualityTooLow("GRACE & GRIT private archive: " + str(exc)) from exc
+    else:
+        pool = ([] if classic_pipeline() else library.candidates_fresh_first(
             footage_library, director=directors.current(), theme=theme, locked=locked, used_at=used_at,
             prefer=keep, plan=run.take("direction_plan") or None,
             # 2 Dec: 67 Night clips with files, 0 used — the library is filled FROM the recent
             # Reels, so "not in the last 30 Reels" excluded nearly all of it. The library only
             # avoids the last few Reels (~3 days); fresh stock still avoids the last 30.
             exclude=(set(recent_video_ids(previews, limit=library.MEMORY_REELS)) | set(recent)) - keep,
-            limit=int(stock_limit * library.LIBRARY_SHARE), diagnostics=library_diag)):
-        motif = motif_of(video)
+            limit=int(stock_limit * library.LIBRARY_SHARE),
+            private_limit=int(stock_limit * library.PRIVATE_SHARE), diagnostics=library_diag))
+    for video in pool:
+        # private scenes share one search word per import: count them by original film
+        motif = source_of(footage_library["clips"].get(video.id) or {}) or motif_of(video)
         if motif and motif_count[motif] >= MAX_PER_MOTIF:
             library_diag["post_motif_cap"] = library_diag.get("post_motif_cap", 0) + 1
             continue
@@ -875,6 +971,8 @@ def _select_stock_and_library(run: "ReelRun") -> None:
     print(f"Footage library: {len(library_ids)} proven clips used; {len(mine)} catalogued for "
           f"{directors.current()}, {with_file} with a file in the cache "
           f"({len(footage_library.get('clips', {}))} catalogued in all)")
+    private_used = sum(1 for cid in library_ids if (footage_library["clips"].get(cid) or {}).get("private_scene"))
+    print(f"Private scenes first: {private_used} of {stock_limit} slots; stock fills up to {max(0, stock_limit - len(library_ids))}")
     print("Library final filters:", dict(library_diag, used=len(library_ids), classic=classic_pipeline()))
     candidates = [v for v in candidates if v.id not in library_ids]
     # audit, 13 Dec: production funnel — what this Reel could reach and what fits the theme
@@ -979,6 +1077,10 @@ def _add_archive_footage(run: "ReelRun") -> None:
         "accept", "edition", "kindness", "landscape_reserve", "locked", "output_dir", "paths", "planned_shots",
         "previews", "recent", "scene", "scene_prompts", "selected", "sporty", "stock_limit", "style_decision",
         "style_name", "style_variant", "theme", "unique")
+    if theme == "grace_grit":
+        run.keep({"archival": [], "info_dv": {}, "people_queries": [], "portrait_paths": set(paths)},
+                 "archival", "info_dv", "people_queries", "portrait_paths")
+        return
     # Free archival footage: public-domain Prelinger home movies (analog Americana) for
     # both worlds; NASA only when a Rubin cover clearly shows space. Never a bookend.
     archival = []
@@ -1034,7 +1136,7 @@ def _add_archive_footage(run: "ReelRun") -> None:
     # Owner goal 28 Nov: thin stock (e.g. Coverr throttled) → freely licensed Commons videos
     # found with the theme's own words (PD / CC0 / CC BY only), at most 3.
     # owner, 11 Dec ("Commons-Fotos und -Videos ausreichend verwenden"): Commons is searched in
-    # every Reel — one clip normally, up to three when stock is thin.
+    # every Reel — two clips normally, up to three when stock is thin.
     if theme and not classic_pipeline():
         from .wikimedia import fetch_theme
         thin = len(paths) + len(archival) < max(8, int(0.75 * planned_shots))
@@ -1047,7 +1149,7 @@ def _add_archive_footage(run: "ReelRun") -> None:
             print("Commons theme search limited to the focus sport:", focus_words[:4])
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
-                                run_key=edition, max_clips=3 if thin else (2 if sporty else 1))
+                                run_key=edition, max_clips=3 if thin else 2)  # owner, 22 Dec: more Commons
     people_queries = []
     # owner, 11 Dec: 90s sports legends — only freely licensed Commons videos (licence check
     # unchanged); the strict archive scene check still applies.
@@ -1151,14 +1253,15 @@ def _add_archive_footage(run: "ReelRun") -> None:
             archival += extra
             print(f"Homecoming fallback: {len(extra)} clips from other archives")
     from .stylegate import archive_unwanted, blocked_clips, minor_icon
-    if info_dv.get("family_reunions") and not classic_pipeline():
+    if info_dv.get("family_reunions") and not classic_pipeline() and not os.getenv("CARLECOOL_DVIDS_ONLY"):
         from .video import fallback_videos
 
         excluded = set(recent_video_ids(previews, limit=30)) | set(recent) | locked | set(blocked_clips())
         local_reunions = [v for v in fallback_videos(excluded, homecoming=True)
                           if v.path and v.id not in excluded]
         if local_reunions:
-            print(f"Homecoming: DVIDS only, {len(local_reunions)} local reunion clips not used")
+            archival.extend(local_reunions)
+            print(f"Homecoming: {len(local_reunions)} local reunion candidates")
     portrait_count = len(paths)
     portrait_paths = set(paths)
     # Landscape only fills up a thin portrait supply, and always after the portrait clips.
@@ -1257,7 +1360,10 @@ def _prepare_shots(run: "ReelRun") -> None:
                 print("OpenCLIP semantic cover/frame matching applied")
     # Strongest clip first: any regular stock clip may open (not archive films, AI or the
     # signature accents added below).
-    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay", "owned")}
+    opening_pool = {i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay", "owned")
+                    or str(v.id).startswith("scene-")}  # owner, 22 Dec: private scenes open too
+    if theme == "grace_grit":
+        opening_pool = set(range(len(selected)))  # private human movement is the hook
     if scene.get("prelinger_titles"):
         opening_pool.update(i for i, video in enumerate(selected) if video.source == "prelinger")
     opening_fit = {i: style_fit[v.id] for i, v in enumerate(selected) if v.id in style_fit}
@@ -1271,7 +1377,12 @@ def _prepare_shots(run: "ReelRun") -> None:
     from . import pixabay
     # owner, 13 Dec ("nur mit Motorsport"): a focus Reel shows the focus sport only — no
     # signature turntable / flag / car inserts from the director's world
-    if signature.enabled() and not themes.focus() and (config.coverr_key or pixabay.configured()):
+    # owner, 16 Dec (American Football Reel with a flag and a Land Rover, 0.4 s of football):
+    # a SPORT Reel shows its sport only — no flag / car / friends inserts from the director's world
+    sport_reel = run.peek("director_v2") == "sport"
+    if sport_reel:
+        print("Signature shots: off (sport Reel shows its sport only)")
+    if signature.enabled() and not themes.focus() and not sport_reel and theme != "grace_grit" and (config.coverr_key or pixabay.configured()):
         memory = recent_video_ids(previews, limit=signature.MEMORY_REELS)
         exclude = set(memory) | set(recent) | locked | {v.id for v in selected}
         # Friends/couples, flag, car and Americana belong to BOTH worlds (owner: also in Rubin); priority order, and the
@@ -1279,6 +1390,8 @@ def _prepare_shots(run: "ReelRun") -> None:
         # Learned from platform numbers: roles that clearly help come first (also for the
         # ~40 % placement cap), roles that clearly hurt come last.
         signature.PRIORITY = performance.role_priority(signature.DEFAULT_PRIORITY, perf_model)
+        performance.note_applied(run.peek("learning"), "roles",
+                                 tuple(signature.DEFAULT_PRIORITY), tuple(signature.PRIORITY))
         theme_roles = themes.roles(style_name, style_variant, theme) if theme else None
         roles = [(role, signature.queries_for(role, style_name, style_variant, theme))
                  for role in signature.PRIORITY if role != "motif"
@@ -1449,6 +1562,11 @@ def _direct(run: "ReelRun") -> None:
     # a creative-quota drop never goes below what the quality minimum needs (+1 reserve for the
     # later theme / coherence checks); only the image-quality floor may go down to keep_min.
     quota_floor = max(keep_min, needed_distinct(planned_shots, reel_length) + 1)
+    mix_groups: dict = {}
+    if run.take("theme") == "grace_grit":
+        from . import grace_grit
+        entries = run.take("footage_library").get("clips", {})
+        mix_groups = {i: grace_grit.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
 
     def drop(candidates, why, limit=None, floor=None):
         n = 0
@@ -1457,6 +1575,9 @@ def _direct(run: "ReelRun") -> None:
                 break
             if i in left:
                 continue
+            if mix_groups and floor is None and not grace_grit.keeps_mix(
+                    i, mix_groups, [j for j in usable if j not in left], max(planned_shots + 2, quota_floor)):
+                continue  # a quota never empties one of the two worlds
             left.add(i)
             n += 1
             print(f"Director {director_v2}: left out {selected[i].id} ({why}; score {scores[i]['score']})")
@@ -1592,6 +1713,10 @@ def _plan_hooks(run: "ReelRun") -> None:
     hook_line = hooktext.choose(style_name, style_variant, edition,
                                 prefer=performance.preferred(perf_model, "text"),
                                 lines=hook_lines)
+    if performance.preferred(perf_model, "text"):
+        performance.note_applied(run.peek("learning"), "text",
+                                 hooktext.choose(style_name, style_variant, edition, prefer=None, lines=hook_lines),
+                                 hook_line)
     text_mode = os.getenv("CARLECOOL_TEXT_HOOK", "test").strip().lower()
     if text_mode != "test":
         experiment_overrides.append("text_hook")
@@ -1743,7 +1868,7 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
         archive_ids = {v.id for v in archival}
         bonus = ({} if _people_gate.PEOPLE_ALL else
                  {i: coherence.ARCHIVE_BONUS for i, v in enumerate(selected) if v.id in archive_ids})
-        cut_protected = protected | ((on_theme - left_out) if themes.focus() else set())
+        cut_protected = protected | ((on_theme - left_out) if themes.focus() or run.take("theme") == "grace_grit" else set())
         # P0 13 Dec: a V2 director's archive minimum is identity (Mandler 30 %) — archive clips
         # look different from colour stock BY DESIGN, so the look-alike cut never takes them
         from . import direction as _dir_arch
@@ -1916,6 +2041,15 @@ def _render(run: "ReelRun") -> None:
         story_cfg["clip_features"] = run.take("director_features") or {}
         story_cfg["clip_people"] = run.take("people_flags") or {}
         story_cfg["dramaturgy"] = dict(direction_plan.get("dramaturgy") or {})
+    if run.take("theme") == "grace_grit":
+        from . import grace_grit
+        story_cfg = dict(story_cfg)
+        entries = run.take("footage_library").get("clips", {})
+        groups = {i: grace_grit.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
+        left_out = set(left_out) | {i for i, kind in groups.items() if not kind}
+        if any(sum(kind == g and i not in left_out for i, kind in groups.items()) < 2 for g in ("ballet", "hiphop")):
+            raise QualityTooLow("GRACE & GRIT: too few usable clips in one of the two worlds")
+        story_cfg["grace_grit_groups"] = groups
     direction_look = (dict(direction_plan.get("look") or {}, cut_rules=direction_plan.get("cut"))
                       if direction_plan else {})
     direction_grade = list(direction_plan.get("grade") or []) if direction_plan else []
@@ -1929,6 +2063,22 @@ def _render(run: "ReelRun") -> None:
         format_choice = formats_mod.choose(edition, sport=bool((story_cfg or {}).get("sport_scores")))
     if format_choice:
         print(f"Story format: {format_choice['format']} ({format_choice['reason']})")
+
+    one_scene = None
+    if run.take("edit_take"):
+        # One-scene test: the same checks as every Reel, then a single uncut take is rendered
+        from . import edit_test, scene_store
+        take = run.take("edit_take")
+        one_scene = next((i for i, v in enumerate(selected) if v.id == take["id"]), None)
+        if one_scene is None or _theme_gate.clip_reason(selected[one_scene]):
+            raise QualityTooLow("One-scene test: the take did not pass the clip checks")
+        paths = list(paths)
+        paths[one_scene] = edit_test.cut_take(scene_store.local(take["id"]), take, reel_length,
+                                              output_dir / "one_scene.mp4")
+        left_out = set(range(len(selected))) - {one_scene}
+        emotion, story_cfg, signature_slots, format_choice = None, {"single_take": True}, {}, None
+        opening_pool, opening_fit, no_bookend = {one_scene}, None, set()
+        twist_choice = {"active": False, "reason": "one-scene test"}
 
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         return render_reel(audio, paths, features, target or out, reel_length,
@@ -1946,6 +2096,7 @@ def _render(run: "ReelRun") -> None:
                                      | ({"dissolve": 0.0, "light_leaks": False}
                                         if sporty and not classic_pipeline() else {})
                                      | direction_look
+                                     | (edit_test.PLAIN_LOOK if one_scene is not None else {})
                                      | (over.pop("look_extra", None) or {})),
                            opening_pool=opening_pool, opening_fit=opening_fit,
                            hook_text=over.pop("hook_text", hook_line),
@@ -2002,6 +2153,9 @@ def _render(run: "ReelRun") -> None:
         from . import direction as _direction
         direction_report = _direction.compliance(direction_plan, details, selected, shot_dna,
                                                  people=run.take("people_flags"), emotion=run.take("emotion_flags"))
+        if one_scene is not None:  # one take on purpose: the director's cut and share rules do not apply
+            direction_report = {k: v for k, v in direction_report.items()
+                                if not k.endswith("_ok") and k not in ("identity_failed", "quota_deviations")}
         print("Director rules: " + ", ".join(f"{k}={v}" for k, v in direction_report.items()
                                              if k != "special_transitions"))
         # Owner, 14 Dec: director rules never stop a delivery; misses are named in the mail
@@ -2018,6 +2172,13 @@ def _render(run: "ReelRun") -> None:
     for edit in other_edits:  # variant B and hook variants are checked the same way
         off_theme_used += _theme_gate.violations(
             [selected[i] for i in edit.get("used_sources") or () if i < len(selected)])
+    if run.take("theme") == "grace_grit":
+        for edit in [details] + other_edits:
+            mix = grace_grit.ratio(edit.get("edit_plan") or [], groups)
+            edit["grace_grit_mix"] = mix
+            print("GRACE & GRIT screen-time mix:", mix)
+            if not mix["ok"]:
+                raise QualityTooLow("GRACE & GRIT: final mix does not meet 70/30 target tolerance")
     if off_theme_used:  # last line of defence: no off-theme clip ever reaches a review mail
         raise QualityTooLow("Theme gate: the edit used clips outside the theme: " + ", ".join(off_theme_used)
                             + ". No review mail sent.")
@@ -2056,15 +2217,18 @@ def _write_metadata(run: "ReelRun") -> None:
     caption_topics = [theme or "", themes.focus(), style_variant or "",
                       "dvids" if os.getenv("CARLECOOL_DVIDS_ONLY") else ""]
     caption_topics += [f"{v.title} {v.query or ''} {v.source}" for v in used_clips]
-    caption_copy = captions.variant(style_name, style_variant, edition, topics=caption_topics)
+    caption_copy = captions.variant(style_name, style_variant, edition, topics=caption_topics,
+                                    scene_keywords=[k for v in used_clips for k in getattr(v, "scene_keywords", ())],
+                                    arm=captions.hashtag_arm((run.take("edit") or {}).get("pair") or edition))
     from . import theme_gate as _tag_gate
     conflicts = _tag_gate.hashtag_conflicts(caption_copy["hashtags"])
     if conflicts:  # V2: no #equestrian on a motorsport Reel (theme coherence of the caption)
         print("Hashtags off theme, removed:", " ".join(conflicts))
         caption_copy = dict(caption_copy, hashtags=[t for t in caption_copy["hashtags"] if t not in conflicts])
-    print("Hashtags:", " ".join(caption_copy["hashtags"]))
+    print(f"Hashtags ({caption_copy['arm']}):", " ".join(caption_copy["hashtags"]))
     if performance.ask_question(perf_model, bool(caption_copy["question"])) != bool(caption_copy["question"]):
         caption_copy["question"] = (captions.QUESTIONS[0] if not caption_copy["question"] else "")
+        performance.note_applied(v3_state.get("learning"), "question", False, True)
     reel_facts = {
         "style": style_name, "variant": style_variant, "style_basis": style_decision.get("basis"),
         "director": directors.current(), "hook_strategy": hook_strategy,
@@ -2092,10 +2256,18 @@ def _write_metadata(run: "ReelRun") -> None:
         "bpm": features.bpm,
         "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "openverse", "nara", "dvids", "peertube", "europeana", "jfklibrary")),
         "question": bool(caption_copy["question"]), "hashtags": caption_copy["hashtags"],
+        # owner, 20 Dec: hashtag test (captions.HASHTAG_ARMS), compared in performance.py
+        "hashtag_arm": caption_copy["arm"], "hashtag_content": caption_copy["content_tags"],
         "theme": theme,
+        "theme_group": (directors.theme_group(directors.current(), roof_theme) or {}).get("id"),
+        "theme_group_label": (directors.theme_group(directors.current(), roof_theme) or {}).get("label"),
         # audit, 13 Dec: the one factor this Reel tests (performance compares only these Reels)
         "experiment": experiment, "experiment_overrides": sorted(set(experiment_overrides)),
         "theme_roof": roof_theme,  # owner, 11 Dec: theme = the world of this Reel, roof = rotation theme
+        # owner, 22 Dec: one-scene test; only a Reel with a pair counts (edit_test.py)
+        **({"edit_arm": run.take("edit")["arm"], "edit_pair": run.take("edit")["pair"],
+            "edit_take": (run.take("edit_take") or {}).get("id")}
+           if (run.take("edit") or {}).get("pair") else {}),
         "goodvibes_turn": goodvibes,  # owner, 11 Dec: warm turn on the climax
         "hook_at": round(float(getattr(features, "hook_at", 0.0) or 0.0), 2),
     }
@@ -2230,7 +2402,7 @@ def _write_metadata(run: "ReelRun") -> None:
         from . import directors as _dirs_m, manifest
         dfile = _dirs_m.DIR / f"{v3_state.get('director_v2')}.json" if v3_state.get("director_v2") else None
         manifest.write(metadata, output_dir / "production_manifest.json", audio=v3_state.get("audio"),
-                       director_file=dfile, features=features)
+                       director_file=dfile, features=features, started=PRODUCTION_STARTED)
         print("Production manifest: output/production_manifest.json")
     if details.get("opening_clip") is not None:
         print(f"Opening clip (strongest): {selected[details['opening_clip']].id}"

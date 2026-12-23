@@ -12,6 +12,7 @@ The chosen variant is returned so performance learning can compare variants.
 from __future__ import annotations
 
 import hashlib
+import os
 
 SEARCH_LINES = {
     "lana": ("instrumental beat for late night drives", "dreamy instrumental for summer nights",
@@ -59,6 +60,10 @@ TOPIC_TAGS = (
     (("night", "neon", "city lights"), "#nightdrive"),
     (("beach", "summer", "hamptons"), "#summervibes"),
     (("archive", "1960s", "1970s", "vintage", "home movie", "prelinger"), "#vintagefilm"),
+    (("ballet", "ballerina"), "#ballet"),
+    (("dance", "dancer"), "#dance"),
+    (("track and field", "athletics", "hurdle", "long jump", "high jump"), "#trackandfield"),
+    (("slow motion", "slowmo"), "#slowmotion"),
 )
 CONTENT_TAGS = 3
 
@@ -75,22 +80,81 @@ def content_tags(texts) -> list[str]:
     return [tag for _, tag in hits[:CONTENT_TAGS]]
 
 
-def variant(style: str | None, variant_name: str | None, run_key: str, topics=()) -> dict:
+# Owner, 20 Dec: "Hashtags besser an den Inhalt anpassen und sehen, welche am besten
+# funktionieren." 102 posts showed no difference between tags: they were never varied on
+# purpose. Every Reel now draws one of two hashtag sets (50/50, by run):
+#   control: up to 3 topic tags from theme and clip titles, filled with music tags (as before)
+#   content: up to 3 tags from what the clips show (scene archive catalogue + topics),
+#            then ONE music tag; at least TAGS_MIN tags in all.
+# Hashtags do not change the video, so this runs next to the one-factor edit experiments.
+HASHTAG_ARMS = ("control", "content")
+TAGS_MIN = 3
+# scene archive catalogue motif (scene_vision.MOTIFS without article) -> hashtag
+SCENE_TAGS = (
+    (("ballerina on pointe",), "#ballet"),
+    (("solo dancer", "dancers in a duet", "group of dancers", "leap in the air", "fast spin",
+      "dance studio with mirrors"), "#dance"),
+    (("runner",), "#running"),
+    (("athlete",), "#athlete"),
+    (("black and white footage",), "#blackandwhite"),
+    (("warm golden light",), "#goldenhour"),
+    (("silhouette against the light",), "#silhouette"),
+    (("city street",), "#citylife"),
+)
+
+
+def scene_tags(keywords) -> list[str]:
+    """Hashtags for the catalogue motifs of the used clips, most frequent first."""
+    counts: dict[str, int] = {}
+    for k in keywords:
+        k = str(k or "").lower()
+        for motifs, tag in SCENE_TAGS:
+            if k in motifs:
+                counts[tag] = counts.get(tag, 0) + 1
+    return [t for t, _ in sorted(counts.items(), key=lambda x: -x[1])]
+
+
+def hashtag_arm(run_key: str) -> str:
+    """The hashtag set of this Reel; CARLECOOL_HASHTAG_ARM forces one (manual runs)."""
+    forced = os.getenv("CARLECOOL_HASHTAG_ARM", "").strip().lower()
+    if forced in HASHTAG_ARMS:
+        return forced
+    return HASHTAG_ARMS[hashlib.sha256(f"{run_key}|hashtag_arm".encode()).digest()[0] % 2]
+
+
+def variant(style: str | None, variant_name: str | None, run_key: str, topics=(),
+            scene_keywords=(), arm: str = "control") -> dict:
     world = style if style in HASHTAGS else "lana"
     lines = SEARCH_LINES["night"] if variant_name == "night" else SEARCH_LINES[world]
     pool = list(HASHTAGS[world])
     start = int.from_bytes(hashlib.sha256(f"{run_key}|tags".encode()).digest()[:2], "big") % len(pool)
-    own = content_tags(topics)
+    if arm == "content":
+        own = list(dict.fromkeys(scene_tags(scene_keywords) + content_tags(topics)))[:CONTENT_TAGS]
+        music = max(1, TAGS_MIN - len(own))
+    else:
+        own = content_tags(topics)
+        music = max(1, TAGS_PER_POST - len(own))
     rest = [t for t in pool[start:] + pool[:start] if t not in own
             and (t != "#nightdrive" or variant_name == "night")]  # only for night Reels
-    tags = own + rest[:max(1, TAGS_PER_POST - len(own))]
+    tags = own + rest[:music]
     ask = int.from_bytes(hashlib.sha256(f"{run_key}|ask".encode()).digest()[:1], "big") % QUESTION_EVERY == 0
     return {"world": world, "search_line": _pick(lines, f"{run_key}|line"),
             "question": _pick(QUESTIONS, f"{run_key}|q") if ask else "",
-            "hashtags": ["#carlecool", *tags]}
+            "hashtags": ["#carlecool", *tags], "arm": arm, "content_tags": own}
 
 
 SPOTIFY_LINE = "🟢 on Spotify"  # owner, 30 Nov: "nur das grüne Symbol, on Spotify, artist - songname"
+
+
+SOUNDCLOUD_LINE = "🟠 on SoundCloud"
+
+
+def _short_url(url: str) -> str:
+    """Readable song link without scheme, tracking query or trailing slash."""
+    u = str(url or "").split("?", 1)[0].split("#", 1)[0].rstrip("/")
+    for p in ("https://", "http://", "www.", "m."):
+        u = u[len(p):] if u.startswith(p) else u
+    return u if u.startswith("soundcloud.com/") else ""
 
 
 def links() -> dict:
@@ -103,12 +167,15 @@ def links() -> dict:
         return {}
 
 
-def head(song_label: str, chosen: dict) -> str:
+def head(song_label: str, chosen: dict, soundcloud_url: str = "") -> str:
     if links().get("spotify_artist"):
         # owner, 29 Nov: links in TikTok / Instagram captions are not clickable, so no URL.
         # Owner, 30 Nov: one line "🟢 on Spotify: artist - song" (replaces the 🎧 line,
         # so the song name is not shown twice).
         text = f"{SPOTIFY_LINE}: {song_label}\n"
+        if _short_url(soundcloud_url):
+            # owner, 21 Dec: the song's SoundCloud link right below the Spotify line
+            text += f"{SOUNDCLOUD_LINE}: {_short_url(soundcloud_url)}\n"
     else:
         text = f"🎧 {song_label}\n"
     text += f"{chosen['search_line']}\n"

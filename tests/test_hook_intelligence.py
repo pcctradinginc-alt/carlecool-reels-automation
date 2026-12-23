@@ -22,7 +22,9 @@ def test_only_motion_keeps_the_opener_untouched_otherwise_same_effects():
 def test_music_entry_moves_only_the_first_cut():
     iv = [1.2, 1.6, 2.0, 2.0, 3.0]
     out = reach.music_entry_cut(iv, kicks=[1.75], downbeats=[2.0, 4.0])
-    assert abs(out[0] - (1.75 - __import__('carlecool.cinematic', fromlist=['x']).CUT_LEAD_FRAMES / 24)) < 1e-3  # V3: on the accent and abs(out[0] + out[1] - 2.8) < 1e-6
+    from carlecool.cinematic import CUT_LEAD_FRAMES
+    assert abs(out[0] - (1.75 - CUT_LEAD_FRAMES / 24)) < 1e-3   # V3: on the accent (minus the cut lead)
+    assert abs(out[0] + out[1] - 2.8) < 1e-6                    # the second cut does not move (audit 15 Dec)
     assert out[2:] == iv[2:]
     assert reach.music_entry_cut(iv, kicks=[], downbeats=[3.0]) == iv     # no accent in range
 

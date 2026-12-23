@@ -47,7 +47,7 @@ on:
           - dry-run
           - review
       style:
-        description: 'Manual test only (never counts as a regular slot): auto = rotation; or dexter_navy, woodkid, anthony_mandler, the_blaze, sport (old: lana, night)'
+        description: 'Manual test only (never counts as a regular slot): auto = rotation; or dexter_navy, woodkid, anthony_mandler, diamond_visuals, sport, visual_sampling (old: lana, night)'
         type: string
         required: false
         default: auto
@@ -78,6 +78,11 @@ on:
         default: ''
       hook:
         description: 'Hook test (owner, 1 Dec): motion | emotion | music | unusual; or a story format: unfinished_action | impossible_loop | perfect_sync; empty = rotation'
+        type: string
+        required: false
+        default: ''
+      edit:
+        description: 'Trial of the one-scene test (never counts): one_scene | montage; needs style anthony_mandler; empty = off'
         type: string
         required: false
         default: ''
@@ -112,6 +117,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # owner, 17 Dec: queued runs must see the history the previous run wrote, not the
+          # commit at dispatch time (two Homecoming runs got the same song and clips)
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -174,8 +182,15 @@ jobs:
       # hook batches only in the manual hook experiment, never in a regular slot
       CARLECOOL_HOOK_BATCH_SIZE: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.capacity || '' }}
       CARLECOOL_HOOK: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.hook || '' }}
+      CARLECOOL_EDIT_ARM: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.edit || '' }}
       # regular slots: one video, no trend variant B
       CARLECOOL_TREND_VARIANT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'off' || '' }}
+      # Creative Engine V3 switches (audit 15 Dec: were read by the code but never set here).
+      # Repo variables only — no secret, no auth change. Learning defaults to report_only;
+      # CONTROLLED_APPLICATION also needs a model that passes performance.model_gate.
+      CARLECOOL_LEARNING: ${{ vars.CARLECOOL_LEARNING || 'report_only' }}
+      CARLECOOL_BRANDING: ${{ vars.CARLECOOL_BRANDING || '' }}
+      CARLECOOL_TWIST: ${{ vars.CARLECOOL_TWIST || '' }}
       # Song pool override without a commit: repo variable CARLECOOL_SONG_POOL=all (see data/song-pool.json)
       CARLECOOL_SONG_POOL: ${{ vars.CARLECOOL_SONG_POOL || '' }}
       CARLECOOL_SEMANTIC: ${{ vars.CARLECOOL_SEMANTIC == 'off' && 'off' || 'on' }}
@@ -183,6 +198,9 @@ jobs:
       CARLECOOL_MASTER_STORE: ${{ vars.CARLECOOL_MASTER_STORE || '' }}
       SC_ALLOW_OFFICIAL_DOWNLOADS: ${{ vars.SC_ALLOW_OFFICIAL_DOWNLOADS }}
       AUDIO_S3_BUCKET: ${{ vars.AUDIO_S3_BUCKET }}
+      CARLECOOL_PRIVATE_SCENES: ${{ vars.CARLECOOL_PRIVATE_SCENES }}
+      CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
+      FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
       STOCK_S3_BUCKET: ${{ vars.STOCK_S3_BUCKET }}
       AUDIO_S3_PREFIX: ${{ vars.AUDIO_S3_PREFIX }}
       MASTER_S3_BUCKET: ${{ vars.MASTER_S3_BUCKET }}
@@ -192,6 +210,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # owner, 17 Dec: latest main, so a queued run sees the previous run's history
+          ref: main
           # History is written via the GitHub API; no git token on disk.
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -280,6 +300,7 @@ jobs:
           SOUNDCLOUD_CLIENT_SECRET: ${{ secrets.SOUNDCLOUD_CLIENT_SECRET }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}  # private scene storage (GitHub releases)
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           CARLECOOL_SEARCH_ROTATION: "on"

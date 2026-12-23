@@ -1,10 +1,10 @@
 {
   "_about": "Creative Director System V2 (owner brief, 13 Dec 2026). Every field below is read by production code: themes/search/look/grade/fx/wanted/unwanted by the existing pipeline, the v2 block by carlecool/direction.py and carlecool/director_scoring.py. See docs/creative-director-v2.md.",
   "name": "woodkid",
-  "label": "WOODKID – Monumental Cinematic Romanticism",
+  "label": "WOODKID × FLEUR FORTUNÉ",
   "active": true,
   "order": 2,
-  "version": "2.0.0",
+  "version": "3.1.0",
   "summary": "Erhabenheit, Würde und romantische Tragik: Zentralperspektive, Symmetrie, langsame kontrollierte Bewegung. Pro Video genau eine Bildwelt – ROYAL COLOR oder NOIR WATER.",
   "world": "woodkid",
   "variant": null,
@@ -222,6 +222,8 @@
     },
     "ballet_dance": {
       "label": "Ballet & Contemporary Dance",
+      "weight": 3,
+      "_about_weight": "Owner, 19 Dec: Reel #434 (black-and-white ballet, long shots, loop) was 'Mega' - about three times as often as the other themes.",
       "topics": [
         "ballet",
         "dance"
@@ -236,14 +238,62 @@
         "ballet",
         "ballerina",
         "ballet dancer",
+        "ballet black white",
+        "ballerina slow motion",
+        "ballet rehearsal",
+        "ballet studio",
+        "ballet performance",
+        "pointe shoes",
+        "pirouette",
         "contemporary dance",
-        "dancer slow motion",
-        "dance studio",
+        "dancer black white",
+        "dancer shadow",
         "dancer silhouette",
-        "ballet slow motion"
+        "dancer slow motion",
+        "dancer smoke",
+        "dancer fog",
+        "dancer spotlight",
+        "dancer stage",
+        "dance theater",
+        "dance studio",
+        "ballet slow motion",
+        "ballet class",
+        "tutu",
+        "ballet barre",
+        "modern dance",
+        "dancer",
+        "dancers",
+        "dance rehearsal",
+        "dance class",
+        "choreography",
+        "dance",
+        "dancing",
+        "people dancing",
+        "group dancing",
+        "dance spin",
+        "parade dancers",
+        "majorettes",
+        "drill team",
+        "dance parade",
+        "baton twirler",
+        "marching dancers",
+        "step dance",
+        "tap dancing",
+        "tap dancer",
+        "irish dance",
+        "stepping",
+        "step team",
+        "ballroom dance",
+        "tap dance",
+        "jazz dance",
+        "swing dance",
+        "tango",
+        "flamenco",
+        "salsa",
+        "waltz"
       ],
       "roles": [],
-      "archive": 0,
+      "archive": 1,
       "lines": [
         "the body as a prayer",
         "move like no one is watching"
@@ -251,7 +301,13 @@
       "music": {
         "tempo": "slow",
         "space": "spacious"
-      }
+      },
+      "archive_words": [
+        "ballet",
+        "ballerina",
+        "dancers",
+        "dance"
+      ]
     },
     "monuments": {
       "label": "Monumental Architecture & Classical Sculpture",
@@ -432,6 +488,132 @@
         "tempo": "slow",
         "sound": "warm"
       }
+    },
+    "step_knot": {
+      "label": "Step & Knoten-Tanz",
+      "topics": [
+        "ballet",
+        "dance"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "words": [
+        "tap dance",
+        "tap dancer",
+        "irish dance",
+        "drill team",
+        "marching dancers",
+        "dancers feet",
+        "group dancing",
+        "dance formation",
+        "contemporary dance",
+        "dance lift",
+        "dancers black white",
+        "dancers",
+        "step dance",
+        "step team",
+        "body percussion",
+        "tap dancing",
+        "contact improvisation",
+        "contact dance",
+        "formation dance",
+        "intertwined dancers",
+        "acro dance",
+        "acrobatic dance",
+        "dance rehearsal",
+        "choreography",
+        "modern dance",
+        "dancer shadow",
+        "dancer silhouette",
+        "dancer slow motion",
+        "dance crew",
+        "dance"
+      ],
+      "roles": [],
+      "archive": 0,
+      "lines": [
+        "every step a heartbeat",
+        "tied together",
+        "we move as one"
+      ],
+      "music": {
+        "tempo": "slow",
+        "space": "spacious"
+      },
+      "rotation": "off",
+      "_about": "Owner, 19 Dec: step dance and knot dance (bodies intertwined, formations), Woodkid look like Reel #434."
+    },
+    "hiphop_archive": {
+      "label": "Hip-Hop & Urban Music Archive",
+      "topics": [
+        "hiphop"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "hip hop performance",
+        "rap music video",
+        "hip hop street culture",
+        "urban music performance",
+        "hip hop concert",
+        "hip hop dancers",
+        "rap performance",
+        "urban music culture"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "from the streets",
+        "feel the rhythm"
+      ],
+      "music": {
+        "tempo": "mid",
+        "drive": "groove"
+      }
+    },
+    "basketball_archive": {
+      "label": "Basketball Archive",
+      "topics": [
+        "basketball"
+      ],
+      "require": "title",
+      "exclusive": [
+        "sport",
+        "animal"
+      ],
+      "people": "all",
+      "rotation": "off",
+      "words": [
+        "basketball game",
+        "basketball highlights",
+        "basketball players",
+        "basketball dunk",
+        "basketball court",
+        "basketball team",
+        "basketball shot",
+        "basketball dribble"
+      ],
+      "roles": [],
+      "archive": 0,
+      "archive_words": [],
+      "lines": [
+        "one more game",
+        "beat the clock"
+      ],
+      "music": {
+        "tempo": "fast",
+        "drive": "groove"
+      }
     }
   },
   "search": [
@@ -468,16 +650,16 @@
     "light_leaks": false,
     "gate_weave": false,
     "home_movie_flicker": false,
-    "film_gate_share": 0.0,
+    "film_gate_share": 0,
     "grain_boost": 1,
     "chroma_shift": 0,
     "slowmo": 1.6,
-    "slowmo_below": 0.0,
+    "slowmo_below": 0,
     "step_print": false,
     "punch_in_above": null,
-    "exposure_jitter": 0.0,
+    "exposure_jitter": 0,
     "bw_contrast": 1.15,
-    "bw_share": 0.0
+    "bw_share": 0
   },
   "grade": [
     "eq=contrast=1.06:saturation=0.9",
@@ -494,7 +676,7 @@
   "fx": {
     "push": 0.04,
     "drift": 0.025,
-    "flash": 0.0,
+    "flash": 0,
     "flashes": 0
   },
   "hook_lines": [
@@ -570,7 +752,7 @@
           "axial_framing": true
         },
         "bw": [
-          0.0,
+          0,
           0.1
         ],
         "grade": [
@@ -603,8 +785,8 @@
         },
         "base": "Graphite",
         "bw": [
-          1.0,
-          1.0
+          1,
+          1
         ],
         "grade": [
           "curves=all='0/0.0 0.3/0.24 0.7/0.78 1/1'"
@@ -630,14 +812,14 @@
         3.5
       ],
       "min": 0.9,
-      "max": 5.0,
+      "max": 5,
       "slowmo": [
         0.35,
         0.55
       ],
       "bw": null,
       "archive": [
-        0.0,
+        0,
         0.2
       ],
       "people_min": null,
@@ -694,7 +876,7 @@
   },
   "v3": {
     "id": "woodkid",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "identity": "EPIC DREAMS",
     "creative_director": "Woodkid",
     "creative_partner": "Fleur Fortuné",
@@ -820,5 +1002,34 @@
       10,
       18
     ]
+  },
+  "theme_groups": {
+    "ballet_elegance": {
+      "label": "BALLET & ELEGANCE",
+      "motifs": [
+        "ballet_dance",
+        "elegance"
+      ]
+    },
+    "monumental_world": {
+      "label": "MONUMENTAL WORLD",
+      "motifs": [
+        "monuments",
+        "ocean",
+        "mountains_volcano",
+        "classic_cars"
+      ]
+    },
+    "beauty_of_movement": {
+      "label": "BEAUTY OF MOVEMENT",
+      "motifs": [
+        "motorsport",
+        "boxing",
+        "athletics",
+        "swimming",
+        "equestrian",
+        "tennis"
+      ]
+    }
   }
 }

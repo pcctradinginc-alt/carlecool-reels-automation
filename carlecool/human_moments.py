@@ -64,3 +64,27 @@ def kindness_scores(dna, model, excluded):
             if i not in excluded and positive is not None and negative is not None
             and positive - negative >= .015 else None
             for i, (positive, negative) in enumerate(zip(action, neutral))]
+
+
+def owner_stock(theme, edition, excluded):
+    """Offer fresh owner footage before thumbnail-ranked stock, under normal selection caps."""
+    from itertools import zip_longest
+    from random import Random
+    from .video import fallback_videos
+    from .theme_gate import clip_reason
+    from .stylegate import archive_unwanted, minor_icon
+
+    pools = []
+    rng = Random(str(edition))
+    for group, themes in (("kindness", ("kindness", "homecoming_kindness")),
+                          ("homecoming", ("family_homecoming", "homecoming_kindness"))):
+        if theme not in themes:
+            continue
+        pool = [v for v in fallback_videos(excluded, **{group: True})
+                if v.id not in excluded and not clip_reason(v)
+                and not (v.homecoming and (archive_unwanted(v) or minor_icon(v)))]
+        rng.shuffle(pool)
+        pools.append(pool)
+        print(f"Own clips first, {theme}: {len(pool)} fresh local {group} candidates")
+    # Both collections count as owned. Alternate them before the shared source cap.
+    return [v for pair in zip_longest(*pools) for v in pair if v is not None]

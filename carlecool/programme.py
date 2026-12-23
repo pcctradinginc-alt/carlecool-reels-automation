@@ -55,12 +55,15 @@ def theme_candidates(director: str) -> list[str]:
 
 
 def choose_theme(director: str, previews: list[dict], run_key: str, exclude=(), stock=None,
-                 verdict_rows: list[dict] | None = None, producible=None) -> str:
+                 verdict_rows: list[dict] | None = None, producible=None, requested_group=None) -> str:
     """`stock(theme) -> int | None`: on-topic usable library clips (None = unknown).
     Themes the owner rejected as "Thema passt nicht zum Regisseur" (last 20 verdicts of this
     director) wait while other themes are left."""
     from .verdicts import avoided_for
+    groups = directors.theme_groups(director)
     names = [t for t in theme_candidates(director) if t not in set(exclude)]
+    if requested_group is not None:
+        names = [t for t in names if t in groups.get(requested_group, {}).get("motifs", ())]
     if producible is not None:  # owner, 14 Dec: only themes with real, fetchable material
         names = [t for t in names if t in set(producible)] or names
     avoided = avoided_for(director, "theme", verdict_rows)
@@ -74,14 +77,42 @@ def choose_theme(director: str, previews: list[dict], run_key: str, exclude=(), 
         blocked.add(mine[-1]["theme"])
     if reg and reg[-1].get("theme"):
         blocked.add(reg[-1]["theme"])
-    pool = [t for t in names if t not in blocked] or names
-    info = (directors.get(director) or {}).get("themes") or {}
+    profile = directors.get(director) or {}
+    weighted = profile.get("theme_rotation") == "weighted"
+    # With only two themes a strict no-repeat rule forces 50:50 regardless of weights.
+    pool = names if weighted else ([t for t in names if t not in blocked] or names)
+    info = profile.get("themes") or {}
     waiting = [t for t in pool if info[t].get("rotation") == "when_ready"]
     if waiting and stock is not None:
         ready = [t for t in pool if t not in waiting or (stock(t) or 0) >= 12]
         pool = ready or pool
     used = Counter(p.get("theme") for p in mine)
-    return min(pool, key=lambda t: (used[t], _tie(run_key, director, "theme", t)))
+    # owner, 19 Dec ("mach mehr davon", Woodkid ballet Reel #434): a theme may carry a
+    # "weight" (default 1); weight 3 comes about three times as often in the rotation
+    def weight(t):
+        try:
+            return max(0.1, float(info.get(t, {}).get("weight", 1)))
+        except (TypeError, ValueError):
+            return 1.0
+    if weighted:
+        # Largest deficit relative to the configured proportions (count only current themes).
+        active = theme_candidates(director)
+        total = sum(used[t] for t in active) + 1
+        mass = sum(weight(t) for t in active)
+        return min(pool, key=lambda t: (used[t] - total * weight(t) / mass,
+                                        _tie(run_key, director, "theme", t)))
+    if groups:
+        # First choose a broad editorial world by actual regular history, then a fitting
+        # leaf motif. Leaf IDs, their topic gates and historical feedback stay unchanged.
+        group_of = {t: key for key, cfg in groups.items() for t in cfg.get("motifs", ())}
+        available = {group_of[t] for t in pool if t in group_of}
+        previous = group_of.get(mine[-1].get("theme")) if mine else None
+        if available:
+            candidates = available - {previous} or available
+            counts = Counter(group_of.get(p.get("theme")) for p in mine)
+            chosen = min(candidates, key=lambda key: (counts[key], _tie(run_key, director, "world", key)))
+            pool = [t for t in pool if group_of.get(t) == chosen]
+    return min(pool, key=lambda t: (used[t] / weight(t), _tie(run_key, director, "theme", t)))
 
 
 def music_fit(wants: dict, classes: dict) -> float | None:
@@ -126,7 +157,12 @@ def rank_songs(tracks, director: str, theme: str | None, previews: list[dict], r
     rejected as "Song passt nicht zum Regisseur" for THIS director come last."""
     from .verdicts import avoided_for
     avoided = avoided_for(director, "song", verdict_rows)
-    reg = [p for p in _regular(previews) if p.get("track_id")]
+    # Owner, 16 Dec ("nur noch voco babie"): a manual/test run must also see earlier manual/test
+    # runs, otherwise every test production picks the same least-used song again.
+    from .run_class import current as _current_class
+    pool = _regular(previews) if _current_class() == "regular" else \
+        [p for p in previews or [] if p.get("kind") != "revision"]
+    reg = [p for p in pool if p.get("track_id")]
     last = str(reg[-1]["track_id"]) if reg else None
     now = (now or datetime.now(timezone.utc)).astimezone(BERLIN)
     today = set()

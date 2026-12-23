@@ -146,7 +146,7 @@ def _style_line(metadata: dict) -> str:
     parts = [str(style.get("label") or "v4 default")]
     if style.get("basis"):
         parts.append(str(style["basis"]))
-    signature = metadata.get("signature") or {}
+    signature = metadata.get("signature") if isinstance(metadata.get("signature"), dict) else {}  # V3 sport: may be a bool
     for role, name in (("skater", "Skater"), ("friends", "Freunde"), ("flag", "Flagge"), ("gear", "Analog-Gear"),
                        ("woman", "Frau"), ("car", "Porsche/Klassiker"), ("americana", "Americana"),
                        ("motif", "Cover-Motiv")):
@@ -188,7 +188,7 @@ def facts_rows(metadata: dict) -> list[tuple[str, str]]:
     from collections import Counter
     style_name, _, theme_name = lineup(metadata).partition(" | ")
     style_name = style_name or str((metadata.get("style") or {}).get("label") or "–")
-    signature = metadata.get("signature") or {}
+    signature = metadata.get("signature") if isinstance(metadata.get("signature"), dict) else {}  # V3 sport: may be a bool
     seen = [name for role, name in SEEN if role in signature]
     counts = Counter(str(x.get("provider") or "unbekannt") for x in metadata.get("footage_sources", []))
     sources = " · ".join(f"{k.capitalize()} {v}" for k, v in counts.most_common()) or "nicht dokumentiert"
@@ -226,21 +226,33 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
     feats = metadata.get("audio_features") or {}
     bpm = feats.get("bpm") or (metadata.get("reel_facts") or {}).get("bpm")
     rows.append(("MUSIK", f"{bpm if bpm is not None else '–'} BPM · Songstelle {facts.get('excerpt', '–')} ab "
-                          f"{facts.get('excerpt_start', '–')} s · Grenzen auf erkannten Taktanfängen"))
+                          f"{facts.get('excerpt_start', '–')} s · Grenzen laut Analyse auf erkannten Taktanfängen (Plan)"))
 
     def pct(x):
         return "nicht gemessen" if x is None else f"{round(100 * float(x))} %"
     if val and not val.get("error"):
-        rows.append(("SYNC", f"Schnitte ±80 ms: {pct(val.get('cut_sync_within_80ms'))} "
-                             f"({val.get('cuts_checked_against_music', 0)} geprüft, {val.get('cuts_unmeasurable', 0)} nicht messbar) · "
+        cov = val.get("cut_measurement_coverage")
+        rows.append(("SYNC", f"Schnitte ±80 ms zum hörbaren Schlag im fertigen Video: {pct(val.get('cut_sync_within_80ms'))} "
+                             f"({val.get('cuts_checked_against_audio', val.get('cuts_checked_against_music', 0))} von "
+                             f"{(val.get('cuts_planned') or 0) - (val.get('cuts_intentionally_off_grid') or 0)} geprüft"
+                             + (f", Abdeckung {pct(cov)}" if cov is not None else "")
+                             + (f"; {val['cuts_not_found_in_picture']} im Bild nicht erkennbar" if val.get('cuts_not_found_in_picture') else "")
+                             + (f"; {val['cuts_without_audible_accent']} ohne hörbaren Akzent" if val.get('cuts_without_audible_accent') else "")
+                             + (f"; {val['cuts_intentionally_off_grid']} bewusst neben dem Schlag" if val.get('cuts_intentionally_off_grid') else "")
+                             + ") · "
                              f"Bewegung ±80 ms: {pct(val.get('motion_sync_within_80ms'))} "
                              f"({val.get('motion_events_measured', 0)}/{val.get('motion_events_planned', 0)} gemessen) · "
-                             f"Median {val.get('median_sync_error_ms', 'nicht gemessen')} ms"))
+                             f"Median {val.get('median_sync_error_ms', 'nicht gemessen')} ms"
+                             + (f" · Ton gegenüber Plan {val['audio_offset_vs_plan_ms']:+.0f} ms"
+                                if val.get('audio_offset_vs_plan_ms') is not None else " · Ton gegenüber Plan nicht gemessen")))
         loop = val.get("loop") or {}
         state = ("verifiziert" if loop.get("verified") else "gemessen, nicht verifiziert" if loop.get("measured")
                  else "gerendert, nicht messbar" if loop.get("rendered") else "kein Loop")
-        rows.append(("LOOP", f"{state} · Naht {loop.get('seam_ratio', '–')}× · Audio-Abweichung "
-                             f"{val.get('loop_audio_error_ms', 'nicht gemessen')} ms"))
+        lae = val.get("loop_audio_error_ms")
+        rows.append(("LOOP", f"{state} · Bildnaht {loop.get('seam_ratio', '–')}× · Schlag über die Naht "
+                             + ("nicht gemessen (" + str(val.get('loop_evidence') or 'keine Akzente') + ")" if lae is None
+                                else f"{lae} ms neben dem Takt")
+                             + (" · Tonende passt nicht zum Bild" if loop.get("av_end_ok") is False else "")))
     elif val.get("error"):
         rows.append(("SYNC", "Nachmessung fehlgeschlagen: " + str(val["error"])[:120]))
     tw = v3r.get("twist") or facts.get("twist") or {}
@@ -265,8 +277,19 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
     rows.append(("EXPERIMENT", f"Faktor {exp}" if exp else "Kontrolle"))
     ver = val.get("verdict") or {}
     if ver:
-        rows.append(("TECHNIK", ("geprüft ✓" if ver.get("status") == "ok" else "eingeschränkt: " + "; ".join(ver.get("violations") or []))
-                     + (" · nicht gemessen: " + ", ".join(ver["unmeasured"]) if ver.get("unmeasured") else "")))
+        # audit 15 Dec: the technical check of the delivered file and the owner's creative
+        # acceptance are two different things; gaps are named, never shown as a pass
+        tech = ver.get("technical") or ("failed" if ver.get("violations") or ver.get("status") == "limited"
+                                        else "unverified" if ver.get("unmeasured") else "passed")
+        text = {"passed": "bestanden ✓", "failed": "nicht bestanden: " + "; ".join(ver.get("violations") or []),
+                "unverified": "nicht vollständig prüfbar"}[tech]
+        if ver.get("unmeasured"):
+            text += " · Messlücken: " + ", ".join(ver["unmeasured"])
+        corr = [c for c in (v3r.get("corrections") or []) if c.get("fix")]
+        if corr:
+            text += f" · {len(corr)} Korrektur(en) mit erneuter Prüfung"
+        rows.append(("TECHNIK", text))
+        rows.append(("KREATIV", "deine Abnahme – die Technikprüfung ersetzt sie nicht"))
     return rows
 
 
@@ -354,9 +377,7 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             "Ohne Entscheidung schließt sich der Entwurf nach 3 Tagen von selbst (kein Urteil).\n"
         )
     elif issue_url:
-        actions += ("  /reject                       - Ablehnen / nicht veröffentlichen\n"
-                    "  /reject sync                  - Ablehnen: Bild und Ton passen nicht gut\n"
-                    "  /reject footage               - Ablehnen: Bildmaterial / Thema teilweise nicht gut\n")
+        actions += "  /reject                       - Ablehnen / nicht veröffentlichen\n"
     return (
         "CARLECOOL  /  CREATIVE REVIEW\n\n"
         + (f"STIL | THEMA: {lineup(metadata)}\n\n" if lineup(metadata) else "")
@@ -409,8 +430,11 @@ def variant_label(metadata: dict) -> str:
 
 STYLE_NAMES = {"lana": "LANA", "night": "NIGHT", "lana_goodvibes": "LANA GOODVIBES",
                # Creative Director System V2 (13 Dec 2026)
-               "dexter_navy": "DEXTER NAVY", "woodkid": "WOODKID", "anthony_mandler": "ANTHONY MANDLER",
-               "the_blaze": "THE BLAZE", "sport": "SPORT", "visual_sampling": "VISUAL SAMPLING"}
+               "dexter_navy": "DEXTER NAVY × GORDON VON STEINER", "woodkid": "WOODKID × FLEUR FORTUNÉ",
+               "anthony_mandler": "ANTHONY MANDLER × RINGAN LEDWIDGE",
+               "diamond_visuals": "DIAMOND VISUALS × PIETRO BIZ BIASIA × TYRUS",
+               "the_blaze": "THE BLAZE (historical)", "sport": "RUPERT SANDERS × MARK ROMANEK × KIM GEHRIG",
+               "visual_sampling": "FRANÇOIS ROUSSELET × OSCAR HUDSON"}
 
 
 def mail_subject(metadata: dict) -> str:
@@ -470,6 +494,9 @@ def director_rows(metadata: dict) -> list[tuple[str, str]]:
     devs = comp.get("rule_deviations") or [f"quota: {x}" for x in comp.get("quota_deviations") or []]
     if devs:
         rows.append(("ABWEICHUNG", "Director-Regel nicht erreicht (gemeldet, nicht blockierend): " + ", ".join(devs)))
+    if facts.get("edit_arm"):
+        rows.append(("TEST", "Ein-Szenen-Test, Paar " + str(facts["edit_pair"]) + ": "
+                     + ("eine Szene ohne Schnitt" if facts["edit_arm"] == "one_scene" else "Montage (Vergleich)")))
     if facts.get("material_fallback"):
         rows.append(("MATERIAL", str(facts["material_fallback"])))
     if checks:
@@ -488,12 +515,15 @@ def lineup(metadata: dict) -> str:
     if not theme:
         return name
     try:
-        from . import themes
+        from . import themes, directors
         label = str((themes.THEMES.get(director, {}).get(theme) or {}).get("label") or theme)
         roof = themes.ALIASES.get(director, {}).get(theme)  # owner, 11 Dec: "roof · world"
         if roof:
             roof_label = str((themes.THEMES.get(director, {}).get(roof) or {}).get("label") or roof)
             label = f"{roof_label.split(' (')[0]} · {label.split(' (')[0]}"
+        group = facts.get("theme_group_label") or (directors.theme_group(director, facts.get("theme_roof") or theme) or {}).get("label")
+        if group and not label.upper().startswith(group.upper()):
+            label = f"{group} · {label}"
     except Exception:
         label = str(theme)
     turn = " + Good Vibes" if facts.get("goodvibes_turn") else ""  # owner, 11 Dec: warm climax turn
@@ -576,9 +606,6 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             f'{("Gründe auf der Seite wählen (Mehrfachauswahl)" if choice == "discard" else "Bestätigungsseite öffnen") if (direct_links or {}).get(choice) else "Kommentar: " + command}</span>'
             '</td></tr>' for name, choice, command in publication_options
         )
-        # owner, 15 Dec: no reason buttons in the mail any more (they repeated the page's list);
-        # "Nicht veröffentlichen" opens the page with all reasons as checkboxes
-        quick_rows = ''
         action_area = (
             ("" if direct_links else
             f'<a href="{h(url)}" style="display:inline-block;background:#1f2937;'
@@ -594,7 +621,7 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
                'Gewünschte Plattform anklicken, auf GitHub den zugehörigen Kommentar '
                'eingeben und bestätigen. Nur der Kommentar ist die Freigabe.</p>') +
             '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
-            + choice_rows + '</table>' + quick_rows +
+            + choice_rows + '</table>' +
             '<p style="font-size:12px;color:#8a6860;line-height:1.5">'
             'Vor der Veröffentlichung werden die Kontoverbindungen über Zernio und die Freigaben geprüft. '
             'Bei „beide“ wird vorab geprüft; bis dahin erfolgt auch kein Instagram-Post. '
@@ -671,7 +698,8 @@ def _clip_list(issue_url: str, metadata: dict, run_id: int, video: Path) -> tupl
 
 
 def send_review_email(issue_url: str, metadata: dict, original_path: Path | None = None,
-                      *, message_id: str | None = None, run_id: int | None = None) -> bool:
+                      *, message_id: str | None = None, run_id: int | None = None,
+                      before_send=None) -> bool:
     """Send exact hashed original + metadata privately; never upload a GitHub artifact."""
     sender = os.getenv('GMAIL_ADDRESS', '').strip()
     password = os.getenv('GMAIL_APP_PASSWORD', '').replace(' ', '')
@@ -724,6 +752,8 @@ def send_review_email(issue_url: str, metadata: dict, original_path: Path | None
     msg.add_attachment(meta_bytes, maintype='application', subtype='json', filename='reel_metadata.json')
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=40) as smtp:
         smtp.login(sender, password)
+        if before_send is not None and not before_send():
+            return False
         refused = smtp.send_message(msg)
         if refused:
             raise RuntimeError('SMTP refused review recipient')
@@ -895,25 +925,29 @@ def deliver(path: Path, *, dry_run_email=False, journal_date=None, batch=False):
                            repo=os.environ['GITHUB_REPOSITORY'])
         except Exception as cleanup_error:
             print('Warning: review issue cleanup failed:', type(cleanup_error).__name__)
-    try:
-        started = not journal_date or journal.begin(journal_date, run_id, message_id, metadata["sha256"])
-    except Exception:
-        close_issue()  # no orphaned approval issue when the journal cannot be written
-        raise
-    if not started:
-        close_issue()
-        print("Slot delivered meanwhile by another run; approval issue closed, no duplicate email")
-        return
+    # Reserve the SMTP attempt only once the message is built and login succeeded.
+    # After send_message starts, even an exception may mean Gmail accepted the mail.
+    started = False
+    duplicate = False
+
+    def before_send():
+        nonlocal started, duplicate
+        started = journal.begin(journal_date, run_id, message_id, metadata["sha256"])
+        duplicate = not started
+        return started
+
     try:
         if not send_review_email(issue['html_url'], metadata, original,
-                                 message_id=message_id, run_id=run_id):
+                                 message_id=message_id, run_id=run_id,
+                                 before_send=before_send if journal_date else None):
+            if duplicate:
+                close_issue()
+                print("Slot delivered meanwhile; approval issue closed, no duplicate email")
+                return
             raise RuntimeError('Gmail configuration is missing; no preview was sent')
     except Exception:
-        # Ambiguous SMTP result: keep the approval record for Sent reconciliation.
-        if journal_date:
-            raise
-        # Fail closed; don't leave an unservable approval issue if delivery fails.
-        close_issue()
+        if not started:
+            close_issue()
         raise
     if journal_date:
         journal.complete(journal_date, run_id)

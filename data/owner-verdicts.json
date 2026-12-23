@@ -291,6 +291,547 @@
    "scene_clips": [
     "o90hgeTTt3"
    ]
+  },
+  {
+   "issue": 407,
+   "verdict": "rejected",
+   "at": "2026-12-16T09:14:46+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion"
+   ],
+   "theme": "london_paris",
+   "director": "dexter_navy",
+   "director_version": "2.0.0",
+   "slot": "2026-12-16",
+   "production": "regular",
+   "track_id": "2437525053",
+   "excerpt": "hook"
+  },
+  {
+   "issue": 408,
+   "verdict": "rejected",
+   "at": "2026-12-16T16:37:33+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion"
+   ],
+   "theme": "road_trip",
+   "director": "anthony_mandler",
+   "director_version": "2.0.0",
+   "slot": "2026-12-16-3",
+   "production": "regular",
+   "track_id": "2437525038",
+   "excerpt": "start"
+  },
+  {
+   "issue": 416,
+   "verdict": "rejected",
+   "at": "2026-12-17T13:43:16+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion"
+   ],
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525050",
+   "excerpt": "second"
+  },
+  {
+   "issue": 417,
+   "verdict": "rejected",
+   "at": "2026-12-17T14:14:33+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion",
+    "repetition",
+    "too_little_dynamics"
+   ],
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525062",
+   "excerpt": "start"
+  },
+  {
+   "issue": 420,
+   "verdict": "rejected",
+   "at": "2026-12-17T15:47:42+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics",
+    "no_story"
+   ],
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525059",
+   "excerpt": "hook",
+   "scenes": [
+    1
+   ],
+   "scene_clips": [
+    "pxb-34475"
+   ]
+  },
+  {
+   "issue": 421,
+   "verdict": "rejected",
+   "at": "2026-12-17T18:14:45+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "repetition"
+   ],
+   "theme": "running",
+   "director": "sport",
+   "director_version": "2.0.0",
+   "slot": "2026-12-17-4",
+   "production": "regular",
+   "track_id": "2437525047",
+   "excerpt": "second"
+  },
+  {
+   "issue": 431,
+   "verdict": "rejected",
+   "at": "2026-12-18T12:24:03+00:00",
+   "reason": "opening",
+   "reasons": [
+    "opening",
+    "emotion"
+   ],
+   "theme": "new_york",
+   "director": "dexter_navy",
+   "director_version": "2.0.0",
+   "slot": "2026-12-18-3",
+   "production": "regular",
+   "track_id": "2437525062",
+   "excerpt": "second"
+  },
+  {
+   "issue": 438,
+   "verdict": "rejected",
+   "at": "2026-12-19T06:25:45+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion",
+    "repetition",
+    "no_story"
+   ],
+   "theme": "kindness",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525053",
+   "excerpt": "hook",
+   "scenes": [
+    8
+   ],
+   "scene_clips": [
+    "pxb-139400"
+   ]
+  },
+  {
+   "issue": 439,
+   "verdict": "rejected",
+   "at": "2026-12-19T06:24:49+00:00",
+   "reason": "coherence",
+   "reasons": [
+    "coherence",
+    "emotion",
+    "no_story"
+   ],
+   "theme": "homecoming_kindness",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525050",
+   "excerpt": "second",
+   "scenes": [
+    11
+   ],
+   "scene_clips": [
+    "dvids-468663"
+   ]
+  },
+  {
+   "issue": 440,
+   "verdict": "rejected",
+   "at": "2026-12-19T06:23:01+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion"
+   ],
+   "theme": "summer_holidays",
+   "director": "anthony_mandler",
+   "director_version": "2.0.0",
+   "slot": "2026-12-19",
+   "production": "regular",
+   "track_id": "2437525053",
+   "excerpt": "start",
+   "scenes": [
+    7,
+    12,
+    16
+   ],
+   "scene_clips": [
+    "pl-MotherTa1952",
+    "pl-DateWith1950_2",
+    "pxb-221536"
+   ]
+  },
+  {
+   "issue": 441,
+   "verdict": "rejected",
+   "at": "2026-12-19T06:39:15+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion"
+   ],
+   "theme": "family_homecoming",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525041",
+   "excerpt": "hook"
+  },
+  {
+   "issue": 444,
+   "verdict": "rejected",
+   "at": "2026-12-19T08:40:35+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics"
+   ],
+   "theme": "ballet_dance",
+   "director": "sport",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525035",
+   "excerpt": "start",
+   "scenes": [
+    2,
+    3,
+    4
+   ],
+   "scene_clips": [
+    "KJR8jcGFNU",
+    "xoXGcHCwsN",
+    "pxb-1678"
+   ]
+  },
+  {
+   "issue": 459,
+   "verdict": "rejected",
+   "at": "2026-12-19T19:48:39+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "off_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics"
+   ],
+   "theme": "ballet_dance",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525038",
+   "excerpt": "start"
+  },
+  {
+   "issue": 462,
+   "verdict": "rejected",
+   "at": "2026-12-20T07:25:11+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "off_theme",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics"
+   ],
+   "theme": "ballet_dance",
+   "director": "woodkid",
+   "director_version": "2.0.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525044",
+   "excerpt": "start",
+   "scenes": [
+    1,
+    3,
+    5
+   ],
+   "scene_clips": [
+    "pxb-211761",
+    "pxb-161531",
+    "pxb-41244"
+   ]
+  },
+  {
+   "issue": 469,
+   "verdict": "rejected",
+   "at": "2026-12-20T12:24:02+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion"
+   ],
+   "theme": "classic_hollywood",
+   "director": "anthony_mandler",
+   "director_version": "2.0.0",
+   "slot": "2026-12-20-2",
+   "production": "regular",
+   "track_id": "2437525059",
+   "excerpt": "second"
+  },
+  {
+   "issue": 472,
+   "verdict": "rejected",
+   "at": "2026-12-20T20:41:55+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion"
+   ],
+   "theme": "mechanical_orchestra",
+   "director": "visual_sampling",
+   "director_version": "3.0.0",
+   "slot": "2026-12-20-5",
+   "production": "regular",
+   "track_id": "2437525047",
+   "excerpt": "start"
+  },
+  {
+   "issue": 478,
+   "verdict": "rejected",
+   "at": "2026-12-21T18:47:43+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "off_theme"
+   ],
+   "theme": "soccer",
+   "director": "sport",
+   "director_version": "2.0.0",
+   "slot": "2026-12-21-4",
+   "production": "regular",
+   "track_id": "2437525053",
+   "excerpt": "second"
+  },
+  {
+   "issue": 479,
+   "verdict": "rejected",
+   "at": "2026-12-21T20:43:03+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "off_theme",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics",
+    "too_little_variety",
+    "no_story",
+    "wrong_imagery",
+    "weak_ending",
+    "missing_climax"
+   ],
+   "theme": "motorsport_team",
+   "director": "the_blaze",
+   "director_version": "2.0.0",
+   "slot": "2026-12-21-5",
+   "production": "regular",
+   "track_id": "2437525047",
+   "excerpt": "second"
+  },
+  {
+   "issue": 482,
+   "verdict": "rejected",
+   "at": "2026-12-22T11:49:49+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "off_theme",
+    "opening",
+    "emotion"
+   ],
+   "theme": "archive_remix",
+   "director": "visual_sampling",
+   "director_version": "3.0.0",
+   "slot": "2026-12-22",
+   "production": "regular",
+   "track_id": "2437525035",
+   "excerpt": "second"
+  },
+  {
+   "issue": 486,
+   "verdict": "rejected",
+   "at": "2026-12-22T15:39:36+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion"
+   ],
+   "theme": "equestrian",
+   "director": "woodkid",
+   "director_version": "2.0.0",
+   "slot": "2026-12-22-3",
+   "production": "regular",
+   "track_id": "2437525062",
+   "excerpt": "hook"
+  },
+  {
+   "issue": 491,
+   "verdict": "rejected",
+   "at": "2026-12-22T19:38:15+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics",
+    "weak_ending",
+    "missing_climax"
+   ],
+   "theme": "grace_grit",
+   "director": "diamond_visuals",
+   "director_version": "3.2.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525044",
+   "excerpt": "start"
+  },
+  {
+   "issue": 493,
+   "verdict": "rejected",
+   "at": "2026-12-22T19:36:50+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion"
+   ],
+   "theme": "kindness",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525053",
+   "excerpt": "hook"
+  },
+  {
+   "issue": 494,
+   "verdict": "rejected",
+   "at": "2026-12-22T21:30:00+00:00",
+   "reason": "off_theme",
+   "reasons": [
+    "off_theme"
+   ],
+   "theme": "ballet_dance",
+   "director": "woodkid",
+   "director_version": "3.1.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525035",
+   "excerpt": "hook",
+   "scenes": [
+    0,
+    2,
+    9,
+    10
+   ],
+   "scene_clips": [
+    "Rjr31SwfQ8",
+    "pxb-142032",
+    "pxb-33005",
+    "pxb-275593"
+   ]
+  },
+  {
+   "issue": 498,
+   "verdict": "rejected",
+   "at": "2026-12-22T21:31:55+00:00",
+   "reason": "opening",
+   "reasons": [
+    "opening",
+    "emotion"
+   ],
+   "theme": "basketball_history",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": "2026-12-22-5",
+   "production": "regular",
+   "track_id": "2437525044",
+   "excerpt": "second"
   }
  ],
  "trend_choices": [
