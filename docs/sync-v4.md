@@ -34,3 +34,67 @@ grid prefers onsets that sit on a tracked beat.
 * In a hook comparison the middle of the edit is fixed. Its slowed shots keep their corrected
   offset, but are not counted as synced there.
 * No statement about real songs and real footage yet: that is the before / after proof of phase 5.
+
+# Phase 2: song structure
+
+Same switch. Code: `song_structure.py` (events, cut rules), `song_markers.py` (the owner's values).
+
+## Events
+
+`AudioFeatures.song_events`, seconds from the start of the excerpt:
+`{time_s, type, strength, confidence, source}` plus `end_s` for `break_start`, `build` and `stop`,
+and `uncertain: true` below a confidence of 0.6. Types: `break_start`, `break_end`, `drop`,
+`build`, `stop`, `fill`. `structure_events`, `kicks`, `downbeats` … are unchanged.
+
+* Searched on the whole song: per beat the bass, the drums and the whole level against the song's
+  own active level, plus the change of the sound. At least two of three must be missing.
+* Break: 4 beats or more. Stop: 1–3 beats, and clearly quieter than the same beat of the bars
+  before, so a sparse groove is no stop.
+* Break end, drop and the end of a stop are moved onto the audible attack.
+* Uncertain events are written down, but do not change the edit. No events is a valid result.
+
+## The owner's markers: `data/song-markers.json`
+
+One entry per song of the pool, values empty. All times in seconds of the **song**.
+
+| Field | Example | |
+|---|---|---|
+| `bpm` | `96.0` | sets the beat grid; tracked beats close by are followed, so a rounded value does not drift |
+| `first_downbeat_s` | `0.31` | the first "one" |
+| `breaks` | `[[62.5, 72.5]]` | from – to |
+| `drops` | `[72.5]` | |
+| `stops` | `[88.0, [41.2, 41.8]]` | one time (lasts one beat) or from – to |
+
+`null` = the analysis decides, `[]` = there is none in this song. A filled-in field replaces what
+was found for that kind. Times are used exactly as written, so give two decimals: a cut follows
+the number, not the nearest hit. A wrong entry is reported in the log and the whole entry of that
+song is ignored. New songs: `python scripts/song_markers.py` (never changes filled-in values).
+
+## Cut rules (inside each director's shortest and longest shot)
+
+| Event | Edit |
+|---|---|
+| Break | as few shots as the maximum length allows |
+| Build | shots get shorter towards the drop (8 beats: 4, 2, 1, 1); never more shots than clips |
+| Stop | no cut until the music is back; no freeze frame |
+| Drop | hard cut (no dissolve) and the clip with the strongest movement, if the slot is free |
+
+End of a break and drop are protected cuts: `merge_to_count`, `shape_cuts` and `hold_payoff` keep
+them, and so do the entry cut, the burst, the held payoff and the group interlude (these optional
+steps are left out if they would remove one). What does not fit is left out and listed with the
+reason in `song_structure.rules`. `reel_facts.sync.structure` stores the number of events and how
+many protected cuts sit within one frame in the finished MP4.
+
+## Measured (`python scripts/structure_sweep.py`, synthetic songs)
+
+17 songs, 34 known events: 34 found, 0 false. Break end and drop within 1 ms, start of breaks and
+stops within 12 ms. Four of the songs have no event at all, and none is reported.
+
+## Known limits
+
+* Synthetic songs only so far. Real mixes are softer: check the first runs against the markers.
+* A loud noise riser covers the first hit of the drop. The render check then hears that hit about
+  140 ms late and counts the cut as a miss, although it sits on the drop: the review mail then says "limited" for the cuts. Thresholds unchanged.
+* In a break there may be no audible hit to measure a cut against; such cuts lower the coverage.
+* A wrong "one" from the beat tracker is not corrected by a drop; `first_downbeat_s` does that.
+* The calm part gets long shots, but not yet calm clips on purpose (phase 4).

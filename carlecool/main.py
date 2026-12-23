@@ -509,7 +509,7 @@ def _choose_song(run: "ReelRun") -> None:
         journal_note(song={"track_id": str(track.id), "title": track.title}, excerpt=excerpt_choice["excerpt"])
     features = analyze_audio(str(audio), length_choice["target"], track.genre, fixed_start=fixed_start,
                              excerpt=excerpt_choice["excerpt"],
-                             window=(length_choice["min"], length_choice["max"]))
+                             window=(length_choice["min"], length_choice["max"]), track_id=str(track.id))
     reel_length = float(features.reel_length or length_choice["target"])
     if takes:
         edit_take = edit_test.choose_take(takes, reel_length)
