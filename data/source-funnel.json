@@ -2,75 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-16T08:17:56+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 5,
-     "content_excluded": 46,
-     "missing_cache": 27,
-     "searches": 8,
-     "used": 1
-    },
-    "nara": {
-     "missing_cache": 2
-    },
-    "pixabay": {
-     "cap_reached": 3,
-     "content_excluded": 16,
-     "missing_cache": 41,
-     "raw_hits": 550,
-     "scene_failed": 1,
-     "searches": 11,
-     "used": 4
-    },
-    "wikimedia": {
-     "missing_cache": 3,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 8,
-    "catalogued": 1243,
-    "downloaded": 12,
-    "library": {
-     "catalogued_director": 54,
-     "eligible": 1,
-     "reserve_locked": 1,
-     "selected": 2,
-     "with_file": 17
-    },
-    "library_rendered": 1,
-    "on_theme": 18,
-    "on_theme_left_out": {
-     "GMoBfhDDtI": "look-alike cut",
-     "pxb-2818": "scene check"
-    },
-    "reachable": 34,
-    "rendered": 5,
-    "screen_time": {
-     "l8uexpcEtt": 3.21,
-     "pxb-160217": 1.54,
-     "pxb-204023": 3.17,
-     "pxb-204326": 3.17,
-     "pxb-34608": 4.71
-    },
-    "stock": {
-     "candidates": 17,
-     "on_theme": 16
-    }
-   },
-   "run": "49750550657",
-   "theme": "mountains_volcano",
-   "used_ids": [
-    "pxb-204023",
-    "pxb-34608",
-    "pxb-204326",
-    "pxb-160217",
-    "l8uexpcEtt"
-   ]
-  },
-  {
    "at": "2026-12-16T09:10:03+00:00",
    "counts": {
     "coverr": {
@@ -7364,6 +7295,55 @@
     "scene-4438a045855f3ac389f8eb995e5719f9",
     "scene-08f71c8ca2f8f9607e2107dc317bd7ef",
     "pxb-159243"
+   ]
+  },
+  {
+   "at": "2026-12-24T07:30:46+00:00",
+   "counts": {
+    "upload": {
+     "scene_failed": 1,
+     "used": 5
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 9,
+    "catalogued": 1618,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 4,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 0
+    },
+    "library_rendered": 5,
+    "on_theme": 0,
+    "on_theme_left_out": {
+     "scene-8978e08896cda5677ce97d09081f9754": "scene check"
+    },
+    "reachable": 0,
+    "rendered": 5,
+    "screen_time": {
+     "scene-262a523a7ffe0a8a73df0cd8f574f8c1": 4.12,
+     "scene-424fd2696b672160f7f23f3e2ff9aadc": 1.67,
+     "scene-4938038eb08a96454725d75baa42f36d": 0.88,
+     "scene-856b6d58058316837da67c8dfd8b0ebf": 0.88,
+     "scene-e461b9a4c52b505e270c3ec3658d11f7": 0.83
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "51535191648",
+   "theme": "blur_club",
+   "used_ids": [
+    "scene-262a523a7ffe0a8a73df0cd8f574f8c1",
+    "scene-e461b9a4c52b505e270c3ec3658d11f7",
+    "scene-856b6d58058316837da67c8dfd8b0ebf",
+    "scene-424fd2696b672160f7f23f3e2ff9aadc",
+    "scene-4938038eb08a96454725d75baa42f36d"
    ]
   }
  ]
