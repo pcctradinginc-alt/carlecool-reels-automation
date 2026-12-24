@@ -445,6 +445,41 @@ def _heard_accents(audio, start: float, length: float, work: Path) -> list[float
         return None
 
 
+def _dump_plan(v):
+    """Probe only: every number the placement works with, as one line in the log; no names, no links."""
+    import base64, gzip, json
+    from . import clip_motion, clip_windows, coherence, song_structure
+    f, sb, dur = v["features"], v["storyboard"], v["source_durations"]
+    clips = sorted({s.source_index for s in sb} | set(v["base"]))
+    dna = v["dna"]
+    emb = {k: coherence._emb(d) for k, d in enumerate(dna or ())}
+    num = lambda xs: [round(float(x), 3) for x in (xs or ())]  # noqa: E731
+    trans = {f"{a},{b}": coherence.transition(dna[a], dna[b], emb.get(a), emb.get(b), repeat_penalty=True)["total"]
+             for a in clips for b in clips if a != b} if dna and len(dna) == len(v["videos"]) else None
+    groups = v["mix_groups"]
+    out = {
+        "length": v["length"], "bpm": float(f.bpm), "hook_at": float(getattr(f, "hook_at", 0) or 0),
+        "beats": num(f.beats), "kicks": num(f.kicks), "snares": num(f.snares), "downs": num(f.downbeats),
+        "strengths": {str(round(float(k), 3)): float(x) for k, x in _accent_strengths(f).items()},
+        "heard": num(v["heard"]) if v["heard"] is not None else None, "marks": num(v["marks"]),
+        "calm": [num(c) for c in song_structure.calm_spans(v["song_events"], v["length"])],
+        "board": [[s.source_index, round(s.source_offset, 4), round(s.duration, 5)] for s in sb],
+        "fixed": sorted(({0, len(sb) - 1} | v["tied"]) - {v["payoff_slot"]}), "tied": sorted(v["tied"]),
+        "keep_clip": sorted(v["matched"] | v["roles"]), "payoff": v["payoff_slot"],
+        "durations": {k: float(dur[k]) for k in clips}, "records": {k: v["records"].get(k) for k in clips},
+        "spare": [k for k in v["base"] if k not in v["moment_sources"]],
+        "groups": [str(groups[k]) for k in range(len(v["videos"]))] if groups else None,
+        "trans": trans, "style": str(v.get("style") or ""), "format": str(v.get("story_format") or ""),
+        "at24": {k: clip_motion.shown(v["videos"][k], 0.0, float(dur[k])) for k in clips},
+        "best": {k: clip_windows.best_of(dna[k], dur[k]) if dna and k < len(dna) else None for k in clips},
+    }
+    raw = base64.b64encode(gzip.compress(json.dumps(out, default=float).encode())).decode()
+    for i in range(0, len(raw), 4000):
+        print(f"PLANDUMP {i // 4000} {raw[i:i + 4000]}", flush=True)
+    print("PLANDUMP end", flush=True)
+    raise SystemExit("probe finished")
+
+
 def _coherence_of(board, dna, clips: int):
     from . import coherence
     return coherence.reel_coherence(board, dna) if dna and len(dna) == clips else None
@@ -1010,6 +1045,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 spare=[k for k in base if k not in moment_sources],
                 groups=mix_groups,
                 coherence=lambda b: _coherence_of(b, dna, len(videos)))
+            _dump_plan(locals())   # probe only, never merge
             motion_plan = plan_motion(storyboard, fixed=({0, len(storyboard) - 1} | tied) - {payoff_slot},
                                       keep_clip=matched | roles, payoff=payoff_slot)
             storyboard, sync_points = motion_plan["board"], motion_plan["points"]
