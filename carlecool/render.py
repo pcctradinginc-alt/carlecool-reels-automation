@@ -1179,6 +1179,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if (format_info or {}).get("resolution_slot") is not None:
             locked_fx.add(format_info["resolution_slot"])
         locked_fx |= {i for i, sh in enumerate(storyboard) if sh in speeds}   # a frame plan needs real time
+        if v4:   # run 51536777845: a stutter jumps back every 244 ms and hides the movement on the accent
+            locked_fx |= set(anchors)
         for sh in storyboard:
             if sh.source_index not in timelines:
                 timelines[sh.source_index] = look_mod.motion_timeline(videos[sh.source_index])
