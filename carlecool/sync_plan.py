@@ -505,9 +505,9 @@ def another(board, i: int, grid: dict, records: dict, durations, takes: list, *,
 
 
 def next_take(takes: list, propose) -> dict | None:
-    """What to render next for a shot: nothing when its last take shows every planned movement (and the
-    picture does not stand still after it), else a new
-    placement (`propose(takes)`), and after MAX_RENDERS of them the best take again. None = keep the last."""
+    """What to render next for a shot: nothing when its last take shows every planned movement and the
+    picture does not stand still, else a new placement (`propose(takes)`), and after MAX_RENDERS of them
+    the best take again. None = keep the last."""
     def worth(t):
         beside = abs(t["late"]) if t.get("late") is not None else 9.0       # clear, but more than a frame beside
         close = 1 - beside / (2 * CLOSE_S) if beside <= CLOSE_S else 0.0

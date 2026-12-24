@@ -270,7 +270,7 @@ def test_the_loaded_clips_hold_enough_of_both_kinds_in_the_given_order():
     got = scene_store.beat_mix(ids, 10, records, keep={"c9"})
     assert len(got) == 10 and got == sorted(got, key=ids.index) and "c9" in got
     assert [c for c in got if records.get(c, {}).get("fit") == "hit"] == ["c12", "c13", "c14", "c15", "c16"]
-    assert {"c17", "c18"} <= set(got) and got[:3] == ["c0", "c1", "c2"]
+    assert {"c17", "c18"} <= set(got) and got[:3] == ["c0", "c1", "c9"]     # 5 hits, 2 calm, the kept one, the best two
     assert scene_store.beat_mix(ids, 10, {}) == ids[:10]                # nothing measured: nothing changes
     assert scene_store.beat_mix(ids[:4], 10, records) == ids[:4]
     # judged like the planner: a weak movement is no hit, a clear one in a flowing clip is
@@ -293,7 +293,8 @@ def test_hydrate_loads_hits_only_with_v4_and_keeps_every_gate(tmp_path, monkeypa
         client.put_object(Bucket="r", Key=f"{scene_store.PREFIX}clips/{cid}.mp4", Body=data)
     ids = list(clips)
     clips[ids[5]]["consent"] = False
-    records = {ids[i]: record(clips[ids[i]]["sha256"]) for i in (5, 6, 7)}
+    move = [{"t": 1.0, "strength": .5, "confidence": 1.0}]
+    records = {ids[i]: record(clips[ids[i]]["sha256"], impulses=move) for i in (5, 6, 7)}
     monkeypatch.setenv("CARLECOOL_SYNC_V4", switch)
     monkeypatch.setattr(scene_store, "runtime", lambda: (client, "r", clips))
     monkeypatch.setattr(scene_store, "motion", lambda: records)
