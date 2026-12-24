@@ -77,7 +77,7 @@ def test_ballet_and_dance_are_taken_from_the_dark_scenes():
     entries = {str(i): {"dna": {"luma": i / 20}} for i in range(20)}
     assert blur_club.dark(entries, 2) == {str(i) for i in range(7)}       # everything up to 0.34
     assert blur_club.dark(entries, 4) == {str(i) for i in range(12)}      # small archive: next darkest
-    assert blur_club.counts(14) == {"club": 7, "ballet": 4, "dance": 3}
+    assert blur_club.counts(14) == {"club": 6, "ballet": 4, "dance": 4}
     assert sum(blur_club.counts(20).values()) == 20
 
 
@@ -180,3 +180,15 @@ def test_pool_fails_closed_when_a_world_is_missing():
 def test_profile_is_valid():
     assert direction.validate(D) == []
     json.dumps(directors.get(D))
+
+
+def test_the_scene_check_may_still_take_a_clip_after_the_quotas():
+    """Run 51532035061: the quotas left two dance clips, the scene check took one, no Reel came out."""
+    kinds = [g for g, n in blur_club.counts(14).items() for _ in range(n)]
+    groups = dict(enumerate(kinds))
+    left = set(groups)
+    for i in groups:                      # every quota takes whatever it may take
+        if blur_club.keeps_mix(i, groups, left, 9):
+            left.discard(i)
+    for g, least in blur_club.MIN_CLIPS.items():
+        assert sum(groups[i] == g for i in left) - 1 >= least
