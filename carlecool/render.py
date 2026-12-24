@@ -716,6 +716,16 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             intervals, payoff_slot = storytelling.hold_payoff(
                 intervals, payoff_slot, hold, cap=float(cut_rules["max"]) if cut_rules else None,
                 protected=protected)
+    heard: list[float] | None = None    # Sync V4: accents people really hear in this song part
+    if sync_v4.enabled() and not hook_base and not (story or {}).get("single_take"):
+        from . import sync_plan
+        heard = _heard_accents(audio, features.excerpt_start, length, work)
+        planned_cuts = intervals
+        intervals = sync_plan.cuts_on_heard(
+            intervals, heard, protected, shot_min,
+            min(shot_max, max((source_durations[i] for i in base), default=shot_max)), sync_plan.beat_of(features))
+        moved = sum(abs(sum(intervals[:i]) - sum(planned_cuts[:i])) > 0.5 / FPS for i in range(1, len(intervals)))
+        print(f"Sync V4, cuts: {moved} of {len(intervals) - 1} moved onto an audible accent")
     motion: list[float] | None = None
     from .critic import reference_fit
     fit = reference_fit(dna or [], base)
@@ -999,7 +1009,6 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             if (story or {}).get("sport_scores"):
                 roles |= {1, len(storyboard) - 2}
             marks = [e["time_s"] for e in song_structure.sure(song_events, "break_end", "drop")]
-            heard = _heard_accents(audio, features.excerpt_start, length, work)
             clip_views = {
                 "samples": lambda k: clip_windows._samples(str(videos[k]), source_durations[k]),
                 "best": lambda k: clip_windows.best_of(dna[k], source_durations[k]) if dna and k < len(dna) else None,

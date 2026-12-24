@@ -336,9 +336,12 @@ def percussion_hits(clip: np.ndarray, sr: int, hop: int = 256) -> tuple[tuple[fl
 ATTACK_BEFORE, ATTACK_AFTER = 0.08, 0.04   # search window around a tracked beat (s)
 ATTACK_SNAP = 0.06                          # a beat moves onto its own clear attack within 60 ms of the median shift
 ATTACK_MIN_BEATS, ATTACK_MAX_IQR = 8, 0.015  # correction only when it is measured on enough, consistent beats
+# Sync V4: a whole song whose hits scatter more still shows ONE common lateness. Hits found at random in the
+# 120 ms search window scatter by 60 ms (IQR); up to 35 ms on at least 100 beats the median is known to ~3 ms.
+ATTACK_MANY_BEATS, ATTACK_MANY_IQR = 100, 0.035
 
 
-def attack_correction(y: np.ndarray, sr: int, beats: np.ndarray) -> tuple[np.ndarray, dict]:
+def attack_correction(y: np.ndarray, sr: int, beats: np.ndarray, *, many: bool = False) -> tuple[np.ndarray, dict]:
     """Creative Engine V3: the tracked beats onto the audible attack, sample-accurate.
 
     librosa's onset envelope peaks when the STFT window has passed the hit: on synthetic
@@ -348,7 +351,10 @@ def attack_correction(y: np.ndarray, sr: int, beats: np.ndarray) -> tuple[np.nda
     MEDIAN shift is applied to every beat, and a beat with its own clear attack within
     ATTACK_SNAP of that median moves onto it. No correction when fewer than ATTACK_MIN_BEATS
     beats show a clear attack or the shifts scatter (IQR > 15 ms): real songs whose hits are
-    soft must not be moved by noise (an earlier bass-only detector fired early on real songs)."""
+    soft must not be moved by noise (an earlier bass-only detector fired early on real songs).
+
+    `many` (Sync V4): a song with many measured beats and a moderate scatter gets the common shift too,
+    but no beat moves onto its own hit there (24 Dec: two of three real songs were cut 45-60 ms late)."""
     import librosa
     beats = np.asarray(beats, dtype=float)
     if len(beats) < ATTACK_MIN_BEATS:
@@ -381,6 +387,9 @@ def attack_correction(y: np.ndarray, sr: int, beats: np.ndarray) -> tuple[np.nda
         return beats, {"applied": False, "why": f"clear attack on {len(shifts)} beats only"}
     med = float(np.median(shifts))
     iqr = float(np.percentile(shifts, 75) - np.percentile(shifts, 25))
+    if many and iqr > ATTACK_MAX_IQR and len(shifts) >= ATTACK_MANY_BEATS and iqr <= ATTACK_MANY_IQR:
+        return beats + med, {"applied": True, "median_ms": round(med * 1000, 1), "iqr_ms": round(iqr * 1000, 1),
+                             "measured": int(len(shifts)), "snapped": 0}
     if iqr > ATTACK_MAX_IQR:
         return beats, {"applied": False, "why": f"shifts scatter (IQR {iqr * 1000:.0f} ms)",
                        "median_ms": round(med * 1000, 1)}
@@ -418,7 +427,8 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
     while bpm > 180:
         bpm /= 2
     beat_times = librosa.frames_to_time(beat_frames, sr=sr, hop_length=hop)
-    beat_times, correction = attack_correction(y22, sr, beat_times)
+    from . import sync_v4
+    beat_times, correction = attack_correction(y22, sr, beat_times, many=sync_v4.enabled())
     print("Beat timing: " + (f"moved onto the attack by {correction['median_ms']} ms "
                              f"(IQR {correction['iqr_ms']} ms, {correction['snapped']} beats on their own hit)"
                              if correction["applied"] else f"unchanged ({correction['why']})"))

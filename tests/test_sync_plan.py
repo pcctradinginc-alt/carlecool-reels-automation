@@ -89,6 +89,41 @@ def test_the_payoff_takes_part_but_keeps_its_moment():
 
 
 # ---- exchange
+def test_a_cut_moves_onto_the_sound_it_belongs_to():
+    frame = lambda t: round(t * FPS) / FPS  # noqa: E731
+    cuts = lambda parts: [round(sum(parts[:i]), 3) for i in range(1, len(parts))]  # noqa: E731
+    planned = [2.0, 2.0, 2.0, 2.0]
+    out = sp.cuts_on_heard(planned, [1.84, 2.4, 4.0, 6.2, 6.6], (), .5, 4.5)
+    assert cuts(out) == [pytest.approx(frame(t), abs=2e-3) for t in (1.84, 4.0, 6.2)] and sum(out) == pytest.approx(8.0)
+    # nothing audible near, a protected cut and the limits of the shot lengths: no change
+    assert sp.cuts_on_heard(planned, [3.0, 5.0], (), .5, 4.5) == planned and sp.cuts_on_heard(planned, None) == planned
+    assert cuts(sp.cuts_on_heard(planned, [1.84, 4.1], (2.0,), .5, 4.5)) == [2.0, pytest.approx(frame(4.1), abs=2e-3), 6.0]
+    assert sp.cuts_on_heard(planned, [2.2], (), 2.0, 2.1) == planned
+    # a song heard on every second beat only: the cuts go there together, one beat further
+    beats = sp.cuts_on_heard([1.0, 1.0, 1.0, 3.0], [1.5, 2.5, 3.5, 4.5], (), .8, 4.5, beat=.5)
+    assert cuts(beats) == [1.5, 2.5, 3.5]
+    assert sp.cuts_on_heard([1.0, 1.0, 1.0, 3.0], [1.5, 2.5, 3.5, 4.5], (), .8, 4.5) == [1.0, 1.0, 1.0, 3.0]
+    # a shot that is shorter than allowed for a reason may stay, but not get shorter
+    assert sp.cuts_on_heard([.3, 3.7], [.1], (), .5, 4.5) == [.3, 3.7]
+
+
+def test_a_song_that_is_heard_early_moves_the_beats_only_on_clear_evidence():
+    from carlecool import analysis
+    sr, rng = 22050, np.random.default_rng(3)
+    y = .002 * rng.standard_normal(sr * 90)
+    hits = np.arange(140) * .6 + 1.0
+    late = hits + .05
+    x = np.arange(int(.03 * sr)) / sr
+    for h in hits + rng.normal(0, .014, len(hits)):
+        y[int(h * sr):int(h * sr) + len(x)] += rng.standard_normal(len(x)) * np.exp(-x / .006) * .5
+    same, off = analysis.attack_correction(y, sr, late)
+    assert not off["applied"] and np.array_equal(same, late)          # off: as before
+    out, on_ = analysis.attack_correction(y, sr, late, many=True)
+    assert on_["applied"] and not on_["snapped"] and abs(np.median(out - hits)) < .008
+    noise, info = analysis.attack_correction(.1 * rng.standard_normal(sr * 90), sr, late, many=True)
+    assert not info["applied"] and np.array_equal(noise, late)
+
+
 def test_the_first_and_last_shot_take_part_with_their_clip():
     board = [Shot(0, 3.0, 2.0), Shot(1, 0, 2.0), Shot(2, 1.0, 2.0)]
     records = {0: rec(6.0), 2: rec(4.0)}

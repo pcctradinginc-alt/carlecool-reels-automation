@@ -18,6 +18,7 @@ every clear impulse of a clip (clip_motion.py) is tried on every accent inside t
 from __future__ import annotations
 
 from .cinematic import FPS, Shot
+from . import song_structure
 from .clip_windows import TAIL_S, acceptable, choose, crossing, poor
 from .sync_v4 import MARGIN_END, MARGIN_START, REAL_TIME, TOLERANCE_S, key, motion_grid, slot_at as sync_v4_slot
 
@@ -38,6 +39,8 @@ COHERENCE_WEIGHT = 0.5
 MIN_STRENGTH = 0.25          # grade, grain and new framing swallow weaker movements
 MIN_LEAD = 0.15              # … and a rival movement nearly as fast can overtake the planned one
 MATCH_S = 0.3                # finished file: search range around the accent
+CUT_REACH = 0.25             # a cut belongs to a sound this close (validation.MATCH_WINDOW_S)
+SILENT_CUT, MOVED_CUT = 1.0, 0.6   # cost of a cut nobody hears / of moving one as far as allowed
 
 
 def accents(features, board, strengths: dict, marks=(), hook=None, heard=None) -> dict[float, float]:
@@ -62,6 +65,57 @@ def accents(features, board, strengths: dict, marks=(), hook=None, heard=None) -
             value = max(value, 0.9)
         out[t] = round(value * (BESIDE_BEAT if t in beside else 1.0), 3)
     return dict(sorted(out.items()))
+
+
+def beat_of(features) -> float:
+    """Seconds between two tracked beats of this song part."""
+    beats = [float(b) for b in (getattr(features, "beats", ()) or ())]
+    gaps = sorted(b - a for a, b in zip(beats, beats[1:]))
+    return gaps[len(gaps) // 2] if gaps else 0.0
+
+
+def cuts_on_heard(intervals, heard, protected=(), shot_min=0.5, shot_max=4.5, beat=0.0) -> list[float]:
+    """The planned cuts on the accents people really hear. A cut on a silent beat moves onto an audible
+    accent, the nearest one first and at most one beat away (a song that is only heard on every second beat
+    was cut on the silent ones); all cuts are placed together, so none blocks a better place of the next.
+    Cuts on a break end or drop stay, and so do the limits of the shot lengths (a shot that is already
+    shorter or longer than allowed must not get worse). No sound near: the cut stays on its beat."""
+    edges = [0.0]
+    for d in intervals:
+        edges.append(edges[-1] + float(d))
+    if len(edges) < 3 or not heard:
+        return list(intervals)
+    reach = max(CUT_REACH, min(float(beat or 0.0), 1.0) + 0.02)
+    frame = lambda t: round(t * FPS) / FPS  # noqa: E731
+    places = [{0.0: 0.0}]                                   # per edge: time → cost
+    for e in edges[1:-1]:
+        here = {e: SILENT_CUT}
+        if song_structure.pinned(e, protected):
+            here = {e: 0.0}
+        else:
+            for t in (h for h in heard if abs(h - e) <= reach):
+                at = e if abs(t - e) <= 0.5 / FPS else frame(t)
+                here[at] = min(here.get(at, 9.0), MOVED_CUT * abs(t - e) / reach)
+        places.append(here)
+    places.append({edges[-1]: 0.0})
+    best = {0.0: (0.0, (0.0,))}                             # last edge → (cost, all edges so far)
+    for n in range(1, len(places)):
+        length = edges[n] - edges[n - 1]
+        low, high = min(shot_min, length) - 1e-6, max(shot_max, length) + 1e-6
+        now = {}
+        for at, cost in places[n].items():
+            ways = [(c + cost, path + (at,)) for last, (c, path) in best.items() if low <= at - last <= high]
+            if ways:
+                now[at] = min(ways)
+        best = now
+        if not best:
+            return list(intervals)
+    path = min(best.values())[1]
+    if path == tuple(edges):
+        return list(intervals)
+    out = [round(b - a, 4) for a, b in zip(path, path[1:])]
+    out[-1] = round(edges[-1] - sum(out[:-1]), 4)
+    return out
 
 
 def with_movement(paths: dict) -> set:
