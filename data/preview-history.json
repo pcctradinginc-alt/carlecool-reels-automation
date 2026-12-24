@@ -8896,6 +8896,41 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-24T07:31:46+00:00",
+      "kind": "daily",
+      "run_id": 51533339939,
+      "track_id": "2437525038",
+      "video_ids": [
+        "TSjFxZ6Pvq",
+        "scene-45193822f717c8b7af033a88b15e47d9",
+        "d8zYW2mvia",
+        "scene-cdf6ef7213bbf936c0af105d02c480e4",
+        "scene-4438a045855f3ac389f8eb995e5719f9",
+        "scene-08f71c8ca2f8f9607e2107dc317bd7ef",
+        "pxb-159243"
+      ],
+      "sha256": "d83ca2c90fe563fd36fa9d6d5c215bc947f697bb7ac814f40570448250718ee4",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "friendship",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "narrative",
+      "director": "anthony_mandler",
+      "bildwelt": "ride",
+      "dominant_colour": "Sunset Gold",
+      "director_version": "3.1.0",
+      "slot": "2026-12-24",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 152.0
+      }
     }
   ]
 }
