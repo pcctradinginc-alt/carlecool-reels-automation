@@ -18700,7 +18700,11 @@
     "at": "2026-12-24T13:56:45.009082+00:00",
     "issue_number": 526,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b2d24a19fbadf33d801bbd2",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
