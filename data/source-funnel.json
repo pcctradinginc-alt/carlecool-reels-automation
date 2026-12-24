@@ -2,77 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-16T08:02:08+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 22,
-     "missing_cache": 9,
-     "searches": 8,
-     "used": 1
-    },
-    "europeana": {
-     "missing_cache": 1,
-     "used": 1
-    },
-    "peertube": {
-     "missing_cache": 2
-    },
-    "pixabay": {
-     "cap_reached": 10,
-     "content_excluded": 63,
-     "missing_cache": 9,
-     "raw_hits": 420,
-     "scene_failed": 2,
-     "searches": 11,
-     "used": 1
-    },
-    "wikimedia": {
-     "content_excluded": 3,
-     "missing_cache": 4,
-     "raw_hits": 47,
-     "searches": 11
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 5,
-    "catalogued": 1242,
-    "downloaded": 10,
-    "library": {
-     "catalogued_director": 25,
-     "eligible": 5,
-     "reserve_locked": 1,
-     "selected": 4,
-     "with_file": 8
-    },
-    "library_rendered": 2,
-    "on_theme": 15,
-    "on_theme_left_out": {
-     "jcnqRhSiGS": "look-alike cut",
-     "pxb-19512": "scene check",
-     "pxb-205193": "scene check"
-    },
-    "reachable": 26,
-    "rendered": 3,
-    "screen_time": {
-     "Iu8cjPV0F6": 0.83,
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191356": 2.38,
-     "pxb-208442": 4.79
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 9
-    }
-   },
-   "run": "49748088180",
-   "theme": "basketball",
-   "used_ids": [
-    "pxb-208442",
-    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1191356",
-    "Iu8cjPV0F6"
-   ]
-  },
-  {
    "at": "2026-12-16T08:17:56+00:00",
    "counts": {
     "coverr": {
@@ -7342,6 +7271,99 @@
     "scene-45193822f717c8b7af033a88b15e47d9",
     "scene-649e98b356cc6548c24ae79a3a1797b8",
     "scene-d863d817cdcdd24932316795baf57432"
+   ]
+  },
+  {
+   "at": "2026-12-24T07:30:06+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 4,
+     "content_excluded": 101,
+     "missing_cache": 30,
+     "raw_hits": 8,
+     "scene_failed": 1,
+     "searches": 8,
+     "used": 2
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "missing_cache": 1,
+     "raw_hits": 2,
+     "searches": 1
+    },
+    "nara": {
+     "missing_cache": 2
+    },
+    "pixabay": {
+     "cap_reached": 1,
+     "content_excluded": 59,
+     "missing_cache": 13,
+     "raw_hits": 653,
+     "searches": 15,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "missing_cache": 1,
+     "raw_hits": 73,
+     "searches": 1
+    },
+    "upload": {
+     "scene_failed": 2,
+     "used": 4
+    },
+    "wikimedia": {
+     "content_excluded": 2,
+     "raw_hits": 19,
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 8,
+    "catalogued": 1570,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 83,
+     "eligible": 8,
+     "reserve_locked": 0,
+     "selected": 8,
+     "with_file": 16
+    },
+    "library_rendered": 4,
+    "on_theme": 23,
+    "on_theme_left_out": {
+     "BTfchszCId": "scene check",
+     "q59CQJeqJW": "look-alike cut",
+     "scene-5e877059e143b6ba547fb36947bd3435": "scene check",
+     "scene-649e98b356cc6548c24ae79a3a1797b8": "scene check"
+    },
+    "reachable": 34,
+    "rendered": 7,
+    "screen_time": {
+     "TSjFxZ6Pvq": 4.08,
+     "d8zYW2mvia": 1.58,
+     "pxb-159243": 1.58,
+     "scene-08f71c8ca2f8f9607e2107dc317bd7ef": 3.21,
+     "scene-4438a045855f3ac389f8eb995e5719f9": 3.21,
+     "scene-45193822f717c8b7af033a88b15e47d9": 3.21,
+     "scene-cdf6ef7213bbf936c0af105d02c480e4": 2.33
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 15
+    }
+   },
+   "run": "51533339939",
+   "theme": "friendship",
+   "used_ids": [
+    "TSjFxZ6Pvq",
+    "scene-45193822f717c8b7af033a88b15e47d9",
+    "d8zYW2mvia",
+    "scene-cdf6ef7213bbf936c0af105d02c480e4",
+    "scene-4438a045855f3ac389f8eb995e5719f9",
+    "scene-08f71c8ca2f8f9607e2107dc317bd7ef",
+    "pxb-159243"
    ]
   }
  ]
