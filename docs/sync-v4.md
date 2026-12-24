@@ -1,8 +1,8 @@
 # Sync V4 — phase 1: measure and repair
 
 Switch: `CARLECOOL_SYNC_V4` (repository variable, read by `daily-reel.yml` and `revise-reel.yml`).
-Default **off**; it is switched on only after the owner has looked at before / after Reels
-(phase 5). Code: `carlecool/sync_v4.py`, used by `render.py`.
+Default in the code **off**. The owner decided on 24 December 2026 to switch it on with phase 6 (the
+variable is `on`); how to take it back is at the end of this document. Code: `carlecool/sync_v4.py`, used by `render.py`.
 
 ## Behind the switch
 
@@ -212,3 +212,68 @@ Found by the pairs and corrected (only with V4 on):
 * A cut of the clip 1-2 frames after the start of a shot passed as clean and flashed at the drop.
 * A movement near the end of its clip may be used; the next cut is then hard instead of a dissolve.
 * A nearly black stretch of a brighter clip is avoided where the clip offers a better one.
+
+# Phase 6: real songs (24 December 2026)
+
+The proof of phase 5 used synthetic songs. Runs with real songs (private archive clips, V4 on, no
+publication, no approval request) showed what was missing. Changed, all of it only with V4 on:
+
+| Finding | Change |
+|---|---|
+| In a mastered song hardly any beat makes the whole mix 6 dB louder: only 7-46 % of the beats were heard | `validation.band_accents`: the same detector and limits listen to the mix and to three bands (kick, snare body, attack) |
+| Accents near the threshold were heard in the song part but not in the Reel | `_heard_accents` listens to the sound of the export: same loop crossfade, loudness and encoder |
+| Cuts sat on beats nobody hears | `sync_plan.cuts_on_heard`: all free cuts are placed together on heard accents, at most one beat away; cuts on a break end or drop and the director's shot lengths stay |
+| First and last shot had no movement on the music | `sync_plan.ends`, last of all, when their clips are final; the measured opening may lose at most 0.03 |
+| Crop, grade, grain or a flash hid a movement that was clear in the clip | every synced shot is measured after rendering. Not clear, a clear movement beside the accent, or a picture that stands still: the shot is rendered again, moved by exactly the measured error, else from the next best moment of the same clip, three times at most (`sync_plan.again`) |
+| The fast opening push pulled the movement about 0.1 s forward | the same zoom at an even pace on these shots |
+| Slow motion softened the hit | the slowed shot is previewed; not clear: real time |
+| Clips with a clear movement were given up first | they are given up last (`main.py`); all checks before are unchanged |
+| Only 40 % of the private scenes of a Reel had to have a clear movement, although 1014 of 2089 have one | 70 %, and "clear" is judged as the planner does; 20 % stay calm for the breaks (`scene_store.beat_mix`). Rights, quality and repeat checks come first, as before |
+| The pixel difference missed cuts between similar pictures | `validation.flow_cuts` first, the pixel difference only for cuts it does not see |
+
+No quality, rights or approval check and no threshold was changed. A movement is compared with the
+accent it was planned on, never with another sound that happens to be near.
+
+## Results: six pairs, real private clips, synthetic songs with known events
+
+| off → on | Goal | Result |
+|---|---|---|
+| Cuts within 80 ms | ≥ 90 % | 98 % → 100 % |
+| Coverage of the cuts, lowest of the six Reels (V4) | ≥ 80 % | 80 % |
+| Movements planned → measured in the MP4 | ≥ 80 % | 2 of 9 → 18 of 18 |
+| Measured movements within 80 ms | ≥ 80 % | 2 of 2 → 18 of 18 |
+| Median of the movements | ≤ 45 ms | 60 ms → 14 ms |
+| Visible movements on an accent | | 9 of 34 → 14 of 40 |
+| Drop | ≤ 1 frame | 0, 2 and 17 ms → 0, 2 and 16 ms |
+
+Still open there: the end of the sound, the musical loop and one loop picture violate the same limits
+with and without V4; diamond_visuals has 4 black frames (2 without V4), from the dark clip of phase 5.
+
+## Results: real songs
+
+Six runs, one per director, with this code except for the new share of clips with movement:
+
+| Director | Cuts within 80 ms | Coverage of the cuts | Movements planned → measured |
+|---|---|---|---|
+| visual_sampling | 100 % | 80 % | 2 → 2 |
+| dexter_navy | 100 % | 50 % | 1 → 1 |
+| anthony_mandler | 100 % | 100 % | 0 |
+| woodkid | 100 % | 75 % | 0 |
+| sport | 100 % | 50 % | 0 |
+| diamond_visuals | 100 % | 100 % | 1 → 0 |
+
+The sound is exactly where it was planned in all six (at most 0.1 ms, no drift). The measured movements are at
+most 13 ms beside their accent. **Not reached:** three Reels had no movement on the music, one planned
+movement was not measurable, and the coverage of the cuts is below 80 % in three. Reason: too few
+clips with a clear movement in the edit, and few audible accents inside short shots. That is why the
+share of such clips was raised; its effect on real songs was not yet measured when this was written.
+
+## Switch on, switch off, take back
+
+* **On:** repository variable `CARLECOOL_SYNC_V4` = `on`. It applies from the next run.
+* **Off:** set it to `off` or delete it. The next Reel is made as before; nothing has to be
+  repaired and no stored data has to be changed.
+* **Take the code back:** this work is one squash commit. "Revert" on its pull request undoes it.
+* With the switch off the renderer gives the same result as before this change (checked with the
+  same inputs: same cuts, same clips, same frames).
+
