@@ -14114,19 +14114,19 @@
    ],
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-23T11:51:02+00:00",
+     "at": "2026-12-24T13:27:17+00:00",
      "coverage": 1.0,
      "parts": {
-      "authenticity": 0.712,
-      "composition": 0.938,
-      "emotion": 0.556,
-      "light_color": 0.657,
-      "motion": 0.356,
+      "authenticity": 0.755,
+      "composition": 0.929,
+      "emotion": 0.634,
+      "light_color": 0.668,
+      "motion": 0.784,
       "narrative": 1.0,
-      "originality": 0.25,
-      "technical": 0.495
+      "originality": 0.143,
+      "technical": 0.546
      },
-     "score": 0.6741,
+     "score": 0.7329,
      "themes": {
       "california_skate": true
      },
@@ -105601,7 +105601,7 @@
    "director": "anthony_mandler",
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-24T12:13:22+00:00",
+     "at": "2026-12-24T13:27:17+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.694,
@@ -128024,7 +128024,7 @@
    },
    "height": 1440,
    "id": "pxb-275512",
-   "last_used": "2026-12-24T12:19:18+00:00",
+   "last_used": "2026-12-24T13:27:28+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-275512/",
@@ -128041,7 +128041,28 @@
    "window": [
     3.2,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-24T13:27:17+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.667,
+      "composition": 0.565,
+      "emotion": 0.848,
+      "light_color": 0.665,
+      "motion": 0.604,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.551
+     },
+     "score": 0.7402,
+     "themes": {
+      "california_skate": true
+     },
+     "version": "3.1.0"
+    }
+   }
   },
   "pxb-284566": {
    "added": "2026-12-24T12:22:32+00:00",
