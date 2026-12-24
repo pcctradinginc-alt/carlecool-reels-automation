@@ -301,3 +301,15 @@ def test_clips_with_a_clear_movement_are_known_before_the_choice(monkeypatch):
              "c": {"impulses": []}, "d": None}
     monkeypatch.setattr(cm, "for_file", lambda path: kinds[path])
     assert sp.with_movement({1: "a", 2: "b", 3: "c", 4: "d"}) == {1}
+
+
+def test_the_sound_of_the_reel_is_compared_with_the_song_itself():
+    from carlecool import validation
+    song, _ = _dense_mix(seconds=9)
+    reel = song[:8 * SR]
+    assert validation.offset_to_source(reel, reel) == {"audio_offset_vs_plan_ms": 0.0, "audio_drift_ms": 0.0}
+    late = np.r_[np.zeros(int(.09 * SR)), reel[:-int(.09 * SR)]]
+    found = validation.offset_to_source(late, reel)
+    assert abs(found["audio_offset_vs_plan_ms"] - 90) <= 1 and abs(found["audio_drift_ms"]) <= 1
+    other = np.random.default_rng(5).standard_normal(len(reel))
+    assert validation.offset_to_source(other, reel)["audio_offset_vs_plan_ms"] is None

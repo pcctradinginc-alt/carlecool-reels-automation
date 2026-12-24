@@ -1722,7 +1722,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         measure_sync(output, sync_points, FPS, cut_times)
     if sync_check:
         print(f"Motion sync measured in the Reel: {sync_check['within_one_frame']}/{sync_check['points']} "
-              f"impulses within one frame of the beat (median {sync_check['median_abs_ms']} ms)")
+              f"impulses within one frame of the beat (median {sync_check['median_abs_ms']} ms)"
+              + (f"; {len(sync_points)} planned, errors {sync_check['errors_ms']} ms" if motion_plan else ""))
     loop_seam = measure_loop_seam(output)
     v3_report = None
     if v3_cfg:
@@ -1738,6 +1739,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         music_events = sorted({round(float(t), 4) for t in list(getattr(features, "beats", ()) or ())
                                + list(getattr(features, "kicks", ()) or ())
                                + list(getattr(features, "downbeats", ()) or ())})
+        song_part = None
+        if v4:
+            part = work / "song_part.wav"   # the song as planned, not as muxed
+            _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{float(features.excerpt_start):.4f}", "-t",
+                  f"{length:.4f}", "-i", str(audio), "-vn", str(part)])
+            song_part = validation.decode_audio(part)
         dissolve_cuts = {k for k in range(len(cut_times)) if shot_look[k + 1]["dissolve_in"] > 0}
         # off-beat cuts are marked from the PLAN (> 120 ms from every planned music event),
         # before the export is looked at; only these are left out of the sync check
@@ -1754,7 +1761,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                           loop_planned=bool((format_info or {}).get("format") == "impossible_loop"
                                                             or "loop" in str((story or {}).get("dramaturgy") or "")
                                                             or loop_sealed),
-                                          loop_rendered=bool(loop_sealed))
+                                          loop_rendered=bool(loop_sealed), song=song_part)
         try:
             measured = check()
             # Independent audit (P0.4): at most two TARGETED corrections, each a new export of
@@ -1798,6 +1805,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                     "measured": matches},
                      "twist": twist}
         ver = measured.get("verdict") or {}
+        if v4:
+            print("Sync V4, finished file: " + ", ".join(f"{k} {measured.get(k)}" for k in (
+                "audio_offset_vs_plan_ms", "audio_drift_ms", "cut_sync_within_80ms", "cut_measurement_coverage",
+                "motion_sync_within_80ms", "motion_events_planned", "motion_events_measured")))
         print(f"V3 validation: {ver.get('status')}; violations {ver.get('violations') or 'none'}; "
               f"unmeasured {ver.get('unmeasured') or 'none'}")
         print(f"Opening (first 2 s): score {opened.get('score')} {opened.get('flags') or ''}")
