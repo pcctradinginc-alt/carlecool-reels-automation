@@ -160,7 +160,9 @@ def rotate_sources(matches, used_at, prefer, locked):
     return [next(slots) if cid in ranks else (cid, entry) for cid, entry in matches]
 
 
-HIT_SHARE, CALM_SHARE = 0.40, 0.25
+# 24 Dec, real songs: with 40 % hits three of six Reels had no movement to put on the music, although half
+# of the archive (1014 of 2089 scenes) has a clear one
+HIT_SHARE, CALM_SHARE = 0.70, 0.20
 
 
 def beat_mix(ids, n: int, records, keep=frozenset()) -> list[str]:
@@ -173,9 +175,14 @@ def beat_mix(ids, n: int, records, keep=frozenset()) -> list[str]:
     ids = list(ids)
     chosen, rest = ids[:n], ids[n:]
 
+    from .sync_plan import MIN_STRENGTH
+
     def kind(cid):
-        fit = (records.get(cid) or {}).get("fit")
-        return "hit" if fit == "hit" else "calm" if fit in ("flow", "hold") else None
+        record = records.get(cid) or {}
+        fit, impulses = record.get("fit"), record.get("impulses")
+        # as the planner judges it: a movement too weak for the finished picture is no hit
+        clear = fit == "hit" if impulses is None else any(i["strength"] >= MIN_STRENGTH for i in impulses)
+        return "hit" if clear else "calm" if fit in ("flow", "hold") else None
     need = {"hit": math.ceil(HIT_SHARE * len(chosen)), "calm": math.ceil(CALM_SHARE * len(chosen))}
     for wanted in ("hit", "calm"):
         for new in [c for c in rest if kind(c) == wanted]:

@@ -269,10 +269,18 @@ def test_the_loaded_clips_hold_enough_of_both_kinds_in_the_given_order():
     records = {f"c{i}": {"fit": "hit"} for i in (12, 13, 14, 15, 16)} | {f"c{i}": {"fit": "hold"} for i in (17, 18)}
     got = scene_store.beat_mix(ids, 10, records, keep={"c9"})
     assert len(got) == 10 and got == sorted(got, key=ids.index) and "c9" in got
-    assert [c for c in got if records.get(c, {}).get("fit") == "hit"] == ["c12", "c13", "c14", "c15"]
+    assert [c for c in got if records.get(c, {}).get("fit") == "hit"] == ["c12", "c13", "c14", "c15", "c16"]
     assert {"c17", "c18"} <= set(got) and got[:3] == ["c0", "c1", "c2"]
     assert scene_store.beat_mix(ids, 10, {}) == ids[:10]                # nothing measured: nothing changes
     assert scene_store.beat_mix(ids[:4], 10, records) == ids[:4]
+    # judged like the planner: a weak movement is no hit, a clear one in a flowing clip is
+    records = {"c10": {"fit": "hit", "impulses": [{"t": 1.0, "strength": .1}]},
+               "c11": {"fit": "flow", "impulses": [{"t": 1.0, "strength": .6}]}}
+    got = scene_store.beat_mix(ids, 10, records)
+    assert "c11" in got and "c10" not in got and len(got) == 10
+    # calm clips are never pushed out completely: the breaks need them
+    records = {c: {"fit": "hold" if n < 10 else "hit"} for n, c in enumerate(ids)}
+    assert sum(records[c]["fit"] == "hold" for c in scene_store.beat_mix(ids, 10, records)) == 3
 
 
 @pytest.mark.parametrize("switch,hits", [("on", 2), ("off", 0)])
