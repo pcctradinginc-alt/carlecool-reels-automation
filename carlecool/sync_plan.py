@@ -343,6 +343,67 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
     return {"board": board, "points": sorted(points), "impulses": impulses, "speeds": speeds, "report": report}
 
 
+def ends(board, grid: dict, records: dict, durations, slots, *, sealed=False, allow=lambda shot: True,
+         samples=lambda k: (), best=lambda k: None, shown=None, preview=None) -> dict:
+    """The first and the last shot, planned when their clips are final (after format, ending and loop).
+
+    They keep their clip and play in real time; only the moment inside the clip moves. `allow(shot)`:
+    may the Reel open with this window (its first picture must not get weaker)? `sealed`: the last shot
+    is the footage right before the first one, so both move together and the loop stays closed.
+    Returns {"board", "points", "impulses", "synced"}."""
+    board, starts = list(board), _starts(board)
+    last = len(board) - 1
+    out: dict = {"points": [], "impulses": {}, "synced": []}
+
+    def moved(i, shot):
+        """The board with this shot, and with its partner when the loop is closed; None = not possible."""
+        new = list(board)
+        new[i] = shot
+        if sealed:
+            one, two = new[0], new[last]
+            if i == 0:
+                new[last] = Shot(two.source_index, round(shot.source_offset - two.duration, 4), two.duration)
+            else:
+                new[0] = Shot(one.source_index, round(shot.source_offset + shot.duration, 4), one.duration)
+        for j in ({0, last} if sealed else {i}):
+            sh = new[j]
+            k, a, b = sh.source_index, sh.source_offset, sh.source_offset + sh.duration
+            if a < 0 or b > durations[k] or crossing(a, sh.duration, (records.get(k) or {}).get("cuts") or ()) \
+                    or (samples(k) and poor(a, sh.duration, samples(k))) or (j == 0 and not allow(sh)):
+                return None
+            others = [(x.source_offset, x.source_offset + x.duration) for n, x in enumerate(new)
+                      if n != j and x.source_index == k]
+            if _overlap((a, b), others) > 1 / FPS:
+                return None
+        return new
+    for i in slots:
+        if sealed and out["synced"]:
+            break                       # moving the pair again would undo the first one
+        sh, tries = board[i], 0
+        for c in placements(sh.source_index, starts[i], sh.duration, durations[sh.source_index],
+                            records.get(sh.source_index), grid, samples(sh.source_index), best(sh.source_index), None,
+                            (lambda o, n, k=sh.source_index: shown(k, o, n)) if shown else None):
+            if c["speed"] != 1.0 or c["score"] <= 0 or c["poor"] or moved(i, c["shot"]) is None:
+                continue
+            if preview is not None:
+                if tries >= MAX_TRIES:
+                    break
+                tries += 1
+                c = confirm(c, starts[i], preview)
+                if c is None:
+                    continue
+            new = moved(i, c["shot"])
+            if new is None:
+                continue
+            board = new
+            out["points"] += c["hits"]
+            out["impulses"].update(c["hits"])
+            out["synced"].append(i + 1)
+            break
+    out["points"].sort()
+    return dict(out, board=board)
+
+
 def tempo_of(shot, speeds: dict):
     """The shot's time map for sync_v4 (setpts factor = 1 / playback speed)."""
     return (1.0 / speeds[shot], False) if shot in speeds else REAL_TIME

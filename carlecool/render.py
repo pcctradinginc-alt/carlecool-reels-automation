@@ -24,6 +24,7 @@ from .music_structure import align_to_structure
 
 FRAMED_UPSCALE_LIMIT = 3.0  # crop upscale beyond this → framed presentation
 OPENING_WEIGHT = 0.2  # Creative Engine V3: share of the measured opening in the storyboard choice
+OPENING_LOSS = 0.03   # Sync V4: the measured opening may lose this much when its movement goes on the music
 NARRATIVE_WEIGHT = 0.3  # P1 13 Dec: share of the scene-function fit in the director part of the storyboard choice
 # Picture clean-up and grain (see grain_filter).
 CLEAN_UP = os.getenv("CARLECOOL_CLEANUP", "on").strip().lower() not in ("off", "false", "0", "no")
@@ -999,14 +1000,17 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 roles |= {1, len(storyboard) - 2}
             marks = [e["time_s"] for e in song_structure.sure(song_events, "break_end", "drop")]
             heard = _heard_accents(audio, features.excerpt_start, length, work)
+            clip_views = {
+                "samples": lambda k: clip_windows._samples(str(videos[k]), source_durations[k]),
+                "best": lambda k: clip_windows.best_of(dna[k], source_durations[k]) if dna and k < len(dna) else None,
+                "shown": lambda k, offset, span: clip_motion.shown(videos[k], offset, span),
+                "preview": lambda k, offset, span, speed: clip_motion.preview(str(videos[k]), offset, span, speed)}
+            music = lambda board: sync_plan.accents(  # noqa: E731
+                features, board, _accent_strengths(features), marks,
+                float(getattr(features, "hook_at", 0.0) or 0.0) or None, heard)
             plan_motion = lambda board, **how: sync_plan.plan(  # noqa: E731 - used again after format and ending
-                board, sync_plan.accents(features, board, _accent_strengths(features), marks,
-                                         float(getattr(features, "hook_at", 0.0) or 0.0) or None, heard),
-                records, source_durations, **how, calm=song_structure.calm_spans(song_events, length),
-                samples=lambda k: clip_windows._samples(str(videos[k]), source_durations[k]),
-                best=lambda k: clip_windows.best_of(dna[k], source_durations[k]) if dna and k < len(dna) else None,
-                shown=lambda k, offset, span: clip_motion.shown(videos[k], offset, span),
-                preview=lambda k, offset, span, speed: clip_motion.preview(str(videos[k]), offset, span, speed),
+                board, music(board), records, source_durations, **how, **clip_views,
+                calm=song_structure.calm_spans(song_events, length),
                 spare=[k for k in base if k not in moment_sources],
                 groups=mix_groups,
                 coherence=lambda b: _coherence_of(b, dna, len(videos)))
@@ -1155,6 +1159,28 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         speeds.update(again["speeds"])
         motion_plan["report"]["second_pass"] = again["report"]["synced"]
         recheck("second pass")
+        # First and last shot last of all: their clips are final now. An opening that a format or a hook
+        # moment has fixed stays as it is; the first picture must not get weaker than it was.
+        if not ((format_info or {}).get("applied") and (format_info or {}).get("format") == "unfinished_action"):
+            from . import opening as opening_mod
+            first, tail = storyboard[0], len(storyboard) - 1
+            free_ends = [i for i in (0, tail) if storyboard[i].source_index not in reserved and i not in done
+                         and i != payoff_info.get("slot")]
+            if loop_sealed and len(free_ends) < 2:
+                free_ends = []
+            seen_opening = lambda sh: (opening_mod.candidate_score(  # noqa: E731
+                videos[sh.source_index], sh.source_offset, timelines.get(sh.source_index)) or {}).get("score", 0.0)
+            before = seen_opening(first) if free_ends else 0.0
+            outer = sync_plan.ends(storyboard, music(storyboard), records, source_durations, free_ends,
+                                   sealed=loop_sealed, allow=lambda sh: seen_opening(sh) >= before - OPENING_LOSS,
+                                   **clip_views)
+            storyboard = outer["board"]
+            sync_points = sorted(sync_points + outer["points"])
+            impulses.update(outer["impulses"])
+            motion_plan["report"]["ends"] = outer["synced"]
+            print(f"Sync plan, first and last shot: {len(outer['synced'])} of {len(free_ends)} free ones on the music "
+                  f"{outer['synced']}")
+            recheck("first and last shot")
     if records:
         kept_slots = {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
         kept_slots |= {w[0] for p in sync_points if (w := sync_v4.slot_at(storyboard, p)) is not None}

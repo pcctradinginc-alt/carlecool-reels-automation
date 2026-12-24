@@ -89,6 +89,32 @@ def test_the_payoff_takes_part_but_keeps_its_moment():
 
 
 # ---- exchange
+def test_the_first_and_last_shot_take_part_with_their_clip():
+    board = [Shot(0, 3.0, 2.0), Shot(1, 0, 2.0), Shot(2, 1.0, 2.0)]
+    records = {0: rec(6.0), 2: rec(4.0)}
+    got = sp.ends(board, {1.0: 1.0, 5.0: 1.0}, records, [20] * 3, [0, 2])
+    assert got["points"] == [1.0, 5.0] and got["synced"] == [1, 3] and got["board"][1] == board[1]
+    assert [s.source_index for s in got["board"]] == [0, 1, 2] and on(dict(got, speeds={}))
+    # an opening that would get weaker stays; so does one whose footage is already shown elsewhere
+    assert sp.ends(board, {1.0: 1.0}, records, [20] * 3, [0], allow=lambda shot: False)["board"] == board
+    shown = [board[0], Shot(0, 5.0, 2.0), board[2]]
+    assert sp.ends(shown, {1.0: 1.0}, records, [20] * 3, [0])["board"] == shown
+
+
+def test_a_closed_loop_stays_closed_when_the_opening_moves_onto_the_music():
+    board = [Shot(0, 3.0, 2.0), Shot(1, 0, 2.0), Shot(0, 1.5, 1.5)]
+    closed = lambda b: abs(b[-1].source_offset + b[-1].duration - b[0].source_offset) < 1e-3  # noqa: E731
+    for grid, records, slot in (({1.0: 1.0}, {0: rec(5.0)}, 1), ({4.8: 1.0}, {0: rec(3.0)}, 3)):
+        got = sp.ends(board, grid, records, [20] * 2, [0, 2], sealed=True)
+        assert got["synced"] == [slot] and closed(got["board"]) and on(dict(got, speeds={}))
+    # no footage before the opening for the last shot, or a cut of the clip in it: nothing moves
+    assert sp.ends(board, {1.0: 1.0}, {0: rec(1.5)}, [20] * 2, [0, 2], sealed=True)["board"] == board
+    assert sp.ends(board, {1.0: 1.0}, {0: rec(5.0, cuts=[3.2])}, [20] * 2, [0, 2], sealed=True)["board"] == board
+    # the pair moves once: a second placement would undo the first
+    both = sp.ends(board, {1.0: 1.0, 4.8: 1.0}, {0: rec(5.0)}, [20] * 2, [0, 2], sealed=True)
+    assert len(both["synced"]) == 1 and on(dict(both, speeds={}))
+
+
 def test_a_moving_clip_changes_to_the_accent_and_a_calm_one_into_the_break():
     records = {1: rec(hold=1.0, fit="hold"), 2: rec(6.0, hit=.8)}
     p = sp.plan(BOARD, {3.0: 1.0}, records, [20] * 3, fixed={0, 3}, calm=[(4.0, 6.0)])
