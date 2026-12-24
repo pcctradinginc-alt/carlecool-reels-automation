@@ -2,38 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-17T13:08:38+00:00",
-   "counts": {
-    "coverr": {
-     "refetched": 1
-    },
-    "europeana": {
-     "raw_hits": 37,
-     "searches": 5
-    },
-    "peertube": {
-     "raw_hits": 60,
-     "searches": 5
-    },
-    "pixabay": {
-     "refetched": 11
-    },
-    "prelinger": {
-     "content_excluded": 52,
-     "raw_hits": 151,
-     "searches": 3
-    },
-    "wikimedia": {
-     "raw_hits": 5,
-     "searches": 12
-    }
-   },
-   "kind": "library",
-   "run": "50057258603",
-   "theme": "archive",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-17T13:13:37+00:00",
    "counts": {
     "coverr": {
@@ -7487,6 +7455,65 @@
    },
    "run": "51560587597",
    "theme": "photography",
+   "used_ids": []
+  },
+  {
+   "at": "2026-12-24T11:19:27+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 2,
+     "searches": 8
+    },
+    "europeana": {
+     "content_excluded": 4,
+     "raw_hits": 4,
+     "searches": 2
+    },
+    "peertube": {
+     "missing_cache": 3
+    },
+    "pixabay": {
+     "cap_reached": 1,
+     "content_excluded": 149,
+     "missing_cache": 10,
+     "raw_hits": 1136,
+     "searches": 44
+    },
+    "prelinger": {
+     "content_excluded": 38,
+     "raw_hits": 66,
+     "searches": 2
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "missing_cache": 16,
+     "raw_hits": 23,
+     "scene_failed": 1,
+     "searches": 22
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1572,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 83,
+     "eligible": 7,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 15
+    },
+    "on_theme": 7,
+    "on_theme_left_out": {},
+    "reachable": 22,
+    "stock": {
+     "candidates": 7,
+     "on_theme": 0
+    }
+   },
+   "run": "51560601643",
+   "theme": "vintage_motorsport",
    "used_ids": []
   }
  ]
