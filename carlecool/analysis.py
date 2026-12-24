@@ -336,6 +336,9 @@ def percussion_hits(clip: np.ndarray, sr: int, hop: int = 256) -> tuple[tuple[fl
 ATTACK_BEFORE, ATTACK_AFTER = 0.08, 0.04   # search window around a tracked beat (s)
 ATTACK_SNAP = 0.06                          # a beat moves onto its own clear attack within 60 ms of the median shift
 ATTACK_MIN_BEATS, ATTACK_MAX_IQR = 8, 0.015  # correction only when it is measured on enough, consistent beats
+# A whole song whose hits scatter more still shows ONE common lateness. Hits found at random in the 120 ms
+# search window scatter by 60 ms (IQR); up to 35 ms on at least 100 beats the median is known to ~3 ms.
+ATTACK_MANY_BEATS, ATTACK_MANY_IQR = 100, 0.035
 
 
 def attack_correction(y: np.ndarray, sr: int, beats: np.ndarray) -> tuple[np.ndarray, dict]:
@@ -347,8 +350,12 @@ def attack_correction(y: np.ndarray, sr: int, beats: np.ndarray) -> tuple[np.nda
     found on the percussive component's 1 ms envelope (half-rise point before the peak). The
     MEDIAN shift is applied to every beat, and a beat with its own clear attack within
     ATTACK_SNAP of that median moves onto it. No correction when fewer than ATTACK_MIN_BEATS
-    beats show a clear attack or the shifts scatter (IQR > 15 ms): real songs whose hits are
-    soft must not be moved by noise (an earlier bass-only detector fired early on real songs)."""
+    beats show a clear attack or the shifts scatter (IQR > 15 ms, see below): real songs whose hits are
+    soft must not be moved by noise (an earlier bass-only detector fired early on real songs).
+
+    With many measured beats and a moderate scatter only the common shift is applied; no beat moves onto its
+    own hit there. Measured on the ten songs, 24 Dec: all are 40-46 ms late, five were left uncorrected; a
+    second detector heard 45-58 % of their audible beats within 40 ms before and 84-94 % after."""
     import librosa
     beats = np.asarray(beats, dtype=float)
     if len(beats) < ATTACK_MIN_BEATS:
@@ -381,6 +388,9 @@ def attack_correction(y: np.ndarray, sr: int, beats: np.ndarray) -> tuple[np.nda
         return beats, {"applied": False, "why": f"clear attack on {len(shifts)} beats only"}
     med = float(np.median(shifts))
     iqr = float(np.percentile(shifts, 75) - np.percentile(shifts, 25))
+    if iqr > ATTACK_MAX_IQR and len(shifts) >= ATTACK_MANY_BEATS and iqr <= ATTACK_MANY_IQR:
+        return beats + med, {"applied": True, "median_ms": round(med * 1000, 1), "iqr_ms": round(iqr * 1000, 1),
+                             "measured": int(len(shifts)), "snapped": 0}
     if iqr > ATTACK_MAX_IQR:
         return beats, {"applied": False, "why": f"shifts scatter (IQR {iqr * 1000:.0f} ms)",
                        "median_ms": round(med * 1000, 1)}
