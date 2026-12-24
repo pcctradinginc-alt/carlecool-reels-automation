@@ -369,7 +369,7 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             f"{tag}auf TikTok: {direct_links['tiktok']}\n"
             f"{tag}auf Instagram: {direct_links['instagram']}\n"
             f"{tag}auf TikTok & Instagram: {direct_links['both']}\n"
-            f"Ablehnen und Gründe auswählen (Mehrfachauswahl): {direct_links['discard']}\n\n"
+            f"Nicht veröffentlichen (Gründe auf der Seite wählen, Mehrfachauswahl): {direct_links['discard']}\n\n"
             "Jeder Link öffnet eine Bestätigungsseite. Erst ein zweiter Klick "
             "mit ausdrücklicher Zustimmung löst die Entscheidung aus.\n"
             "Die Ablehnung verwirft den Entwurf und meldet dein Urteil "
@@ -593,7 +593,8 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             (f"{tag} auf TikTok" if tag else "Nur TikTok", "tiktok", "/publish tiktok"),
             (f"{tag} auf Instagram" if tag else "Nur Instagram", "instagram", "/publish instagram"),
             (f"{tag} auf TikTok & Instagram" if tag else "TikTok & Instagram", "both", "/publish both"),
-            ("Ablehnen und Gründe auswählen (Mehrfachauswahl)" if direct_links else
+            # owner, 15 Dec: one button only; the reasons are ticked on the page it opens
+            ("Nicht veröffentlichen" if direct_links else
              "Ablehnen – nicht veröffentlichen", "discard", "/reject"),
         )
         choice_rows = ''.join(
@@ -602,7 +603,7 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             'border:1px solid #e4ded7;border-radius:9px;color:#202b36;'
             f'font-size:14px;font-weight:700;padding:12px 14px;text-decoration:none">{h(name)}</a>'
             f'<span style="padding-left:12px;font-size:12px;color:#5d6774">'
-            f'{("Bestätigungsseite öffnen" if (direct_links or {}).get(choice) else "Kommentar: " + command)}</span>'
+            f'{("Gründe auf der Seite wählen (Mehrfachauswahl)" if choice == "discard" else "Bestätigungsseite öffnen") if (direct_links or {}).get(choice) else "Kommentar: " + command}</span>'
             '</td></tr>' for name, choice, command in publication_options
         )
         action_area = (
