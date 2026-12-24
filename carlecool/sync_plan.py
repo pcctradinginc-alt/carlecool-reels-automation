@@ -136,6 +136,22 @@ def placements(source: int, start: float, length: float, duration: float, record
     return sorted((c for c in out if c), key=lambda c: -c["score"])
 
 
+def _why(record, start, length, duration, grid, shown=None) -> dict:
+    """For the log: what a shot without a placement had to offer, and what each try failed on."""
+    inside = [a for a in grid if start + MARGIN_START < a < start + length - MARGIN_END]
+    clear = [im for im in record.get("impulses") or () if im["strength"] >= MIN_STRENGTH]
+    out = {"shot_s": round(length, 2), "clip_s": round(duration, 2), "accents": len(inside), "movements": len(clear)}
+    for im in clear:
+        for a in inside:
+            offset = im["t"] - (a - start)
+            what = ("before the clip" if offset < 0 else "after the clip" if offset > duration - length + 1e-6 else
+                    "across a cut" if crossing(offset, length, record.get("cuts") or ()) else
+                    "not clear at 24 fps" if shown is not None and not any(
+                        abs(x["t"] - im["t"]) <= 0.08 for x in shown(offset, length)) else "other")
+            out[what] = out.get(what, 0) + 1
+    return out
+
+
 def confirm(c: dict, start: float, preview) -> dict | None:
     """The placement with only those hits that the finished shot will really show; the offset is
     corrected once when the movement sits elsewhere in the frames shown there."""
@@ -225,7 +241,7 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
     `fixed`: shots nobody touches; `keep_clip`: shots that keep their clip; `payoff`: slot of the
     payoff; `calm`: (from, to) of the song's breaks."""
     board, starts = list(board), _starts(board)
-    report: dict = {"exchanged": [], "synced": [], "tempo": {}, "no_clear_impulse": [], "not_placeable": [], "tried": {}}
+    report: dict = {"exchanged": [], "synced": [], "tempo": {}, "no_clear_impulse": [], "not_placeable": [], "tried": {}, "why": {}}
     cache: dict = {}
     windows: dict = {}
 
@@ -303,6 +319,8 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
         report["not_placeable" if has else "no_clear_impulse"].append(i + 1)
         if has:   # possible placements, and how many of them the preview turned down
             report["tried"][i + 1] = [len(ways(k, i)), tries.get(i, 0)]
+            report["why"][i + 1] = _why(records[k], starts[i], sh.duration, durations[k], grid,
+                                        (lambda o, n, k=k: shown(k, o, n)) if shown else None)
         if i != payoff and _overlap((sh.source_offset, sh.source_offset + sh.duration), taken.get(k, ())) > 1 / FPS:
             board[i] = Shot(k, choose(sh.duration, durations[k], sh.source_offset, records.get(k), samples(k), best(k),
                                       taken[k]), sh.duration)

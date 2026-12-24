@@ -1025,6 +1025,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             print(f"Sync plan detail: {len(heard or ())} accents heard in {length:.1f} s, not placeable "
                   f"{motion_plan['report']['not_placeable']} (ways, previews: {motion_plan['report']['tried']}), "
                   f"no clear movement {motion_plan['report']['no_clear_impulse']}, exchanged {motion_plan['report']['exchanged']}")
+            for slot, reasons in motion_plan["report"]["why"].items():
+                print(f"Sync plan, shot {slot}: {reasons}")
         else:
             storyboard = look_mod.align_motion(storyboard, kicks, timelines,
                                                [max(0.0, d - 0.6) for d in source_durations] if v2_sync else source_durations,
