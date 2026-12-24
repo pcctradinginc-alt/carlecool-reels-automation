@@ -7,7 +7,9 @@
    beat the attack is searched on the percussive component's 1 ms envelope; the median shift is
    applied to all beats and a beat with its own clear attack moves onto it. No correction when
    fewer than 8 beats show a clear attack or the shifts scatter (IQR > 15 ms) — real songs with
-   soft hits are left alone. The kick onsets get the same shift (same envelope, same lag). The
+   soft hits are left alone. Since 24 Dec a song with at least 100 measured beats and an IQR of up
+   to 35 ms gets the common shift (no beat moves onto its own hit): all ten songs are 40–46 ms late,
+   five of them were left uncorrected before. The kick onsets get the same shift (same envelope, same lag). The
    production log prints `Beat timing: …`, and `AudioFeatures.beat_correction_ms` keeps it.
 2. **Octave fold at 65 BPM** instead of 70: a true 70 BPM track (tracked 69.85) was doubled.
 3. **Irregular end beat**: the tracker squeezes the last beats of a track (80 BPM: 0.750 → 0.604 s);

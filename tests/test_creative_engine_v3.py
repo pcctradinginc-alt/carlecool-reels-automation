@@ -423,6 +423,38 @@ def test_attack_correction_leaves_scattered_or_silent_material_alone():
     assert info["applied"] is False and np.array_equal(out, beats)
 
 
+@pytest.mark.parametrize("scatter_ms, applied", [(16, True), (45, False)])
+def test_a_whole_song_with_scattered_hits_gets_its_common_shift(scatter_ms, applied):
+    """24 Dec: five of the ten songs scatter by 15-25 ms (IQR) and stayed 40-46 ms late in the daily Reels."""
+    pytest.importorskip("librosa")
+    from carlecool import analysis
+    sr, rng = 22050, np.random.default_rng(3)
+    y = (.002 * rng.standard_normal(sr * 90)).astype(np.float32)
+    hits, x = np.arange(140) * .6 + 1.0, np.arange(int(.03 * sr)) / sr
+    for h in hits + rng.normal(0, scatter_ms / 1000, len(hits)):
+        y[int(h * sr):int(h * sr) + len(x)] += (rng.standard_normal(len(x)) * np.exp(-x / .006) * .5).astype(np.float32)
+    late = hits + .043
+    out, info = analysis.attack_correction(y, sr, late)
+    assert info["applied"] is applied
+    if applied:
+        assert info["snapped"] == 0 and np.allclose(np.diff(out), np.diff(late))      # one shift, no jitter
+        assert abs(float(np.median(out - hits))) < .008
+        few, short = analysis.attack_correction(y[:sr * 30], sr, late[late < 29])     # too few beats to be sure
+        assert short["applied"] is False and np.array_equal(few, late[late < 29])
+    else:
+        assert np.array_equal(out, late)
+
+
+def test_random_hits_never_move_the_beats_of_a_long_song():
+    pytest.importorskip("librosa")
+    from carlecool import analysis
+    beats = np.arange(1.0, 88.0, 0.5)
+    for seed in range(4):
+        noise = np.random.RandomState(seed).randn(22050 * 90).astype(np.float32) * 0.05
+        out, info = analysis.attack_correction(noise, 22050, beats)
+        assert info["applied"] is False and np.array_equal(out, beats)
+
+
 def test_grid_length_ignores_a_squeezed_end_beat():
     from carlecool.analysis import grid_length
     beats = [i * 0.75 for i in range(16)] + [11.25 + 0.604, 11.25 + 1.208]  # tracker squeezed the end
