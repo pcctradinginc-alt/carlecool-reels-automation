@@ -2,36 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-19T02:38:56+00:00",
-   "counts": {
-    "coverr": {
-     "refetched": 1,
-     "searches": 8
-    },
-    "peertube": {
-     "content_excluded": 1,
-     "raw_hits": 15,
-     "searches": 3
-    },
-    "pixabay": {
-     "content_excluded": 8,
-     "raw_hits": 300,
-     "refetched": 9,
-     "searches": 8
-    },
-    "prelinger": {
-     "refetched": 2
-    },
-    "wikimedia": {
-     "searches": 4
-    }
-   },
-   "kind": "library",
-   "run": "50432346011",
-   "theme": "library",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-19T05:26:56+00:00",
    "counts": {
     "coverr": {
@@ -7555,6 +7525,89 @@
     "scene-0f623ae4dc48db9ac6cc77006063695a",
     "scene-91d5c8816cdb99c97981c491ff98a0b2",
     "nara-636171234"
+   ]
+  },
+  {
+   "at": "2026-12-24T14:54:00+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 2,
+     "searches": 8
+    },
+    "europeana": {
+     "content_excluded": 1,
+     "raw_hits": 3,
+     "searches": 1
+    },
+    "openverse": {
+     "content_excluded": 1,
+     "raw_hits": 20,
+     "searches": 1
+    },
+    "peertube": {
+     "missing_cache": 1,
+     "used": 1
+    },
+    "pixabay": {
+     "content_excluded": 75,
+     "missing_cache": 3,
+     "raw_hits": 568,
+     "searches": 22,
+     "used": 2
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 33,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 5,
+     "missing_cache": 2,
+     "raw_hits": 41,
+     "scene_failed": 1,
+     "searches": 12,
+     "used": 2
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1586,
+    "downloaded": 9,
+    "library": {
+     "catalogued_director": 85,
+     "eligible": 9,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 12
+    },
+    "library_rendered": 5,
+    "on_theme": 9,
+    "on_theme_left_out": {
+     "wm-454e8d7701c3": "scene check"
+    },
+    "reachable": 20,
+    "rendered": 5,
+    "screen_time": {
+     "pt-170c18e8-7172-44ae-a259-5c7c89039ee1": 1.79,
+     "pxb-16937": 6.17,
+     "pxb-216745": 1.0,
+     "wm-3b9be999bd48": 1.92,
+     "wm-e813b06c9a2e": 2.12
+    },
+    "stock": {
+     "candidates": 8,
+     "on_theme": 0
+    }
+   },
+   "run": "51586370635",
+   "theme": "vintage_motorsport",
+   "used_ids": [
+    "wm-3b9be999bd48",
+    "wm-e813b06c9a2e",
+    "pt-170c18e8-7172-44ae-a259-5c7c89039ee1",
+    "pxb-216745",
+    "pxb-16937"
    ]
   }
  ]
