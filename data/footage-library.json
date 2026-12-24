@@ -14138,6 +14138,25 @@
       "skate_bmx": true
      },
      "version": "3.1.0"
+    },
+    "diamond_visuals": {
+     "at": "2026-12-24T00:06:51+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.573,
+      "composition": 0.727,
+      "emotion": 0.3,
+      "light_color": 0.024,
+      "motion": 0.483,
+      "narrative": 1.0,
+      "originality": 0.2,
+      "technical": 0.502
+     },
+     "score": 0.4634,
+     "themes": {
+      "street_sports": true
+     },
+     "version": "3.3.0"
     }
    }
   },
@@ -14459,6 +14478,25 @@
       "skate_bmx": true
      },
      "version": "3.1.0"
+    },
+    "diamond_visuals": {
+     "at": "2026-12-24T00:06:51+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.843,
+      "composition": 0.349,
+      "emotion": 0.795,
+      "light_color": 0.104,
+      "motion": 0.546,
+      "narrative": 1.0,
+      "originality": 0.25,
+      "technical": 0.512
+     },
+     "score": 0.5422,
+     "themes": {
+      "street_sports": true
+     },
+     "version": "3.3.0"
     }
    }
   },
@@ -16471,7 +16509,28 @@
    "window": [
     10.04,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "diamond_visuals": {
+     "at": "2026-12-24T00:06:51+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.363,
+      "composition": 0.984,
+      "emotion": 0.249,
+      "light_color": 0.346,
+      "motion": 0.642,
+      "narrative": 1.0,
+      "originality": 0.333,
+      "technical": 0.57
+     },
+     "score": 0.5569,
+     "themes": {
+      "street_sports": true
+     },
+     "version": "3.3.0"
+    }
+   }
   },
   "jHgP6nBpKG": {
    "added": "2026-12-03T20:15:53+00:00",
@@ -76300,6 +76359,25 @@
       "basketball": true
      },
      "version": "2.0.0"
+    },
+    "diamond_visuals": {
+     "at": "2026-12-24T00:06:51+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.555,
+      "composition": 0.598,
+      "emotion": 0.309,
+      "light_color": 0.525,
+      "motion": 0.076,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.333
+     },
+     "score": 0.4349,
+     "themes": {
+      "street_sports": true
+     },
+     "version": "3.3.0"
     }
    }
   },
@@ -78454,6 +78532,25 @@
       "basketball_history": true
      },
      "version": "3.1.0"
+    },
+    "diamond_visuals": {
+     "at": "2026-12-24T00:06:51+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.558,
+      "composition": 0.402,
+      "emotion": 0.274,
+      "light_color": 0.456,
+      "motion": 0.014,
+      "narrative": 1.0,
+      "originality": 0.333,
+      "technical": 0.487
+     },
+     "score": 0.3765,
+     "themes": {
+      "street_sports": true
+     },
+     "version": "3.3.0"
     }
    }
   },
@@ -95279,6 +95376,25 @@
       "basketball_history": true
      },
      "version": "3.1.0"
+    },
+    "diamond_visuals": {
+     "at": "2026-12-24T00:06:51+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.885,
+      "composition": 0.288,
+      "emotion": 0.873,
+      "light_color": 0.691,
+      "motion": 0.808,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.472
+     },
+     "score": 0.7035,
+     "themes": {
+      "street_sports": true
+     },
+     "version": "3.3.0"
     }
    },
    "dna": {
@@ -124508,8 +124624,8 @@
   },
   "geDDHDUlTL": {
    "added": "2026-12-23T22:38:14+00:00",
-   "checked_at": "2026-12-23T22:38:14+00:00",
-   "director": "dexter_navy",
+   "checked_at": "2026-12-24T00:16:31+00:00",
+   "director": "diamond_visuals",
    "dna": {
     "blockiness": 1.101,
     "camera_direction": -0.4,
@@ -124559,31 +124675,53 @@
    },
    "height": 2160,
    "id": "geDDHDUlTL",
-   "last_used": "2026-12-23T22:38:14+00:00",
+   "last_used": "2026-12-24T00:16:31+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/doing-a-double-twist-on-a-skateboard-geddhdultl",
    "query": "skateboarding",
    "runs": [
-    "51452483572"
+    "51452483572",
+    "51452554677"
    ],
    "seconds": 8.0,
    "source": "coverr",
    "source_url": "https://cdn.coverr.co/videos/coverr-doing-a-double-twist-on-a-skateboard-1316/1080p.mp4?download=true",
-   "theme": "skate_bmx",
+   "theme": "street_sports",
    "title": "Doing a double twist on a skateboard",
    "width": 4608,
    "window": [
     0.02,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "diamond_visuals": {
+     "at": "2026-12-24T00:06:52+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.773,
+      "composition": 0.501,
+      "emotion": 1.0,
+      "light_color": 0.036,
+      "motion": 0.854,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.38
+     },
+     "score": 0.6526,
+     "themes": {
+      "street_sports": true
+     },
+     "version": "3.3.0"
+    }
+   }
   },
   "pxb-261289": {
    "added": "2026-12-23T22:37:54+00:00",
-   "checked_at": "2026-12-23T22:37:54+00:00",
+   "checked_at": "2026-12-24T00:16:09+00:00",
    "creator_name": "moto-augusto",
    "creator_url": "https://pixabay.com/videos/id-261289/",
-   "director": "dexter_navy",
+   "director": "diamond_visuals",
    "dna": {
     "blockiness": 1.046,
     "camera_direction": -80.5,
@@ -124633,18 +124771,19 @@
    },
    "height": 1080,
    "id": "pxb-261289",
-   "last_used": "2026-12-23T22:37:54+00:00",
+   "last_used": "2026-12-24T00:16:09+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-261289/",
    "query": "skatepark",
    "runs": [
-    "51452483572"
+    "51452483572",
+    "51452554677"
    ],
    "seconds": 8.0,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2025/02/27/261289_medium.mp4",
-   "theme": "skate_bmx",
+   "theme": "street_sports",
    "title": "skatepark, scooter, scooter riding, drone, aerial view, overhead, concrete, skate ramp, grind rail, skate bowl, urban park, recreation, action sport, rider, outdoor activity, shadow, sunlight, motion,",
    "width": 1920,
    "window": [
@@ -124906,6 +125045,152 @@
    "width": 1440,
    "window": [
     0.04,
+    8.0
+   ]
+  },
+  "PsT3MK42MI": {
+   "added": "2026-12-24T00:16:31+00:00",
+   "checked_at": "2026-12-24T00:16:31+00:00",
+   "director": "diamond_visuals",
+   "dna": {
+    "blockiness": 0.934,
+    "camera_direction": -84.1,
+    "camera_motion": 0.207,
+    "contrast": 0.4264,
+    "edge_in": {
+     "embedding": "yKKysMkgUalSpN6VZyU5Kd4WViFmJbgiYCjZIhIp+iD6IIilRhYrlnYpo6CWqHMmIafhJg2oX6SmIJCmYKu2JnWk6iqSJASoFKPtK6kefiptIgWs7KnTKGCMLKQ3mzKUmiiMlgakBC0XItAnW6uSKNsfaK0FpgWemaX0Kwwpbqy4oHOlmSBrIE4pvibRrNGrZCPeHE8mpyyMMDMYrSk1qFujcqUhGOCeXiU6IH+sWys5LUiqhpzaq/CkfyEnGS8mASIuqVklaaJcKnehxiKmJOAqGaXTqx2sV6LCJUUrNigMnh8hnKgoKgybyKcSITEsgqjiG68koizNpOoU4qLUJICpzR3/p8weoaRXKMgkXysupSWo46vwJzckCSQapvkq4Cpbo8eqaqXxKDapbxxrKQM1ICUlnq4ncyZDmt8oWiOYlb+a3SSrnfAkrBavGrurXp8XKZ6sLqchjk0poJ2dKTkmM6ZzMoAjbqTjIWerQSizqgwhI6lJpWSigSggIXMsYqnXqBwndiwmpmIaEqEyKgmpNy9qoRejciRAJbkphSkaqFUsZahCrIGr0iowIlIqBik1q+alkS23pakoYqrPqcoucCS3GHQg4qjZolEncqJXocKjBCRqJtmloqTRHtEgk6caqASnmyFXqLwnriFFKpEgkSsAqiknrh7RrNGkwyI9ICYg6SmMLHEtpCfLKqonZ6gHKjak8qQIJ1mjnaCpqzglDSeCKOCogxVkm9KqwKCBJemj/iPtKICrZR6oqPcqNxqao9Sk9aVuK7Omi6TDIlukQyM0kDEjCaXLKFUhOqYfsvCo3qgJtZ6ewCWToUSghqlhn3Aizy0GoCKkHCTpKWEY/qWypbCpWSjFpHSqFpoDIbymmCK6m2ClMCrnqowfriWNoaEgwKXHHCqqCiQMpjKoCKgcIgCpmR8hKmetACgymWolNygoJ0ao+qa5J1GdyqRaKk+n26sWI1gkcKGDK4ivjyvfKOgl8STspyYm5iz/KHCZkKRPrdUa06EkItWlUKmDLmmb2KCSpZ+fzavhIPSdNyiTrIYkviuYq7klAZ4UHQ8hvieApmCnUS1Npn4q8Z5SpjUq2pjvq0crtRo2qAecH5l/KJWhW6SWI06k76pzm8iqXia0rH0gZyhRIIswaRwboOap45adJHoNTSP6JQQpOiFbrwsou6LSHDGpzxk/pA8ldy8zJ+2rJCJOJTulNaQkkhKoRRvOJVkoUh+YnfYhnym5p1ek2aWhKi+n6pebpiMflqxSqRKjY6gzKGSnhyvrKBQqVSZEIRSqoKjUpCmO+h4KJ1uUUqtiqBSmUS/yIYWPSSyPnNwgpyRurEEmU6peJF6lI6aSKcQYKKIBKQ==",
+     "lab": [
+      28.73,
+      4.38,
+      4.56
+     ],
+     "luma": 0.27043819427490234
+    },
+    "edge_out": {
+     "embedding": "HKZGrYcoVKokoSMg7icRKvskRCkdmF8mlyFuIWUgJSQLpVWn/yA5FngmniBhqHolIqqmJx2npqcUH2aot6kYIsalPC2FJloNaqQCLK2c2ysjIDmsv6slLOuo1qERpEMb/ynsIIKhCSyIJs4ocaq/J7MWrKH7p1Ihd633KdkmGK6hqdWiFqCqJGso4CdArXGnBSm+I+KQhinKMEYjVSpRnPoamxXEnC8bQR6NJemrOidsLiCtbY+arLWnj6RjG+olqBCqqD4lhpeMK/QYOCYSKe8oDBurqQStnKRvKRopLiGDF+siv6map2wcISRkKJUv06aPGvkmSycxqGAfqplAFN+jRyJ9rDAIO6YoK0ciPynDoaeqFqtgJtElsab2p1QoOiwLJWOmRJVBK06l/SROKIg0FSb1p24miiV8IoslU58un5UcFyT1pOQkm6bGqJGpqB/HKfWqUKhHIiUgv5UQJB4kqqg6L98kI5nkII6rcyXJrb2l0qlgpl2qBCkyI4Epj6iwqpEgsyhApJibk5fQJz6qTzCXmO6mtSWAKDgqCSqXqH0nM6a0rUasRCmqKiwrFiZYrOSjkCx7peAoc6khp0Uue50DJ14eOqpPozopNqUlqACkd6IZJuqlDqgCnygie6FWpmSkEJvpqEojDydDLmkSnCp8qhCWISQ/raqdcqJHGvMiqizgK6ksQCKjLKYQXKmiJ6CowKlFKE2o+KWyrPQgMCkmJl6q6CPopR2oUycLKGUZ7Z5XKU6paxr0p9UqmiV3pXCnwKhbLACo65vyJtSi5SQAEGiia6gOIW+icalDsFKnxa2OtGop6iQVnFUMT6e7l1slpy5hoWakLqVAKT8iIKqTqEuuaywhoqWqvprBHzukGSRcpWqo4ikgqmMp5yJOnIMlHpZJHf2oyBx2oO2kaKvcJXmn5QeaKqisSiBEoQAnuSOIG1+g06j+JNymvqG0Kvyp6KjHKOonG6NkLJKwjixBKrkkmyRsqGkoJDAeKI8jBKKjqwmduKcLG16kYqWtMTGoDJQPp50m/6wVIRIgmSXeqjed7Cv7rs4ifJ8IINAgliNgIWOpfSuRqUYrNqWmoF8qSJMVqQIs1SSFpt+XChWFJKWlBKTDJ3OsjaxCns6oJSDzqjMl/ihwJXwtHh4wpnioBqXdIckYOiafJDYm5SY/rZAWSJ0fpDqnqiAPJu6jny+6JyCsyR8JKSaqh6dqosaiRiTYoPApTJecHG4i/Cs3qHWnjqjKKQOpdyS5qAqZN6yRpOmjdah2JoWifCipJQ4oZiV4pOipDqynpYalBJnUpHElXqsrpW0kiDDWEc8iISt+IMyewBUZq2YoxaddIIMdURWXKZqkV6d+IQ==",
+     "lab": [
+      26.59,
+      4.24,
+      4.03
+     ],
+     "luma": 0.25060418248176575
+    },
+    "embedding": "SKM1r0QnoqnvnM4X6ii6KMMkKiq+mOgnKyR8IfckRhYUpEqlUw3mmuUnOiOAqJgiCqmmJFinAqY8HpKklKqmJYSl6Sw0J4ygKad8Kb2foinJJV2sTqzVKhOlRqCIonkexygXITqlWixXJa0pZ6rjKJYRXahwpushp64dK0Mn0a1wpx6gSx/gImkouCXsrKWp3ybII6EjSysDMa8knigVo1wYu41XnxIY8iXeJK6qUCjrLZKsIpVOrHal1qIdGK8kmyX3pzcfGpgdK2gkvidkKHwq/Z5wqHysHKWcJZ0p2yPymz4de6dAp1ChBIzTJcMt2KhNn5AolSrxptuheZQ1JmmjUqA+qlqVL6hTKycatiobpD6pnqt8JxUmB6dmqDMnOSuBJGCnhqO8KoCo7SSPJ8c01STVpLolAiWyHoYoyKErk7uYeibUogMlX51npG+saB68JiOsVaenJVwkv5sjKCsoW6l8MT4fDYgYoCysISifrA6i3aOkotapFyldHowpRau2qQIdUikGoRcg/KE4KCiqVC9/pnWn1iAYKO0oRikMqE0qQqe4rHysCinHKXIptyXPqt2ipyxpp84n9Kh4qrUuURSEJo0kGqnao0Ul/6WuqNaiRqIBKYCnx6iXmBUjzKU4p2CmAB4Op2wipyXiLIoipyukqwwl7JzrrLEZRKAXIA0hjCo9LGQsmCGfK4MlJak0KMekDqdHJ0mo0KSIq3ckWCc1JsSpaiHKmYipvSRfKdWjDBf5KAGqtp8wqEEr4iC9pcem1KcIK+yoxR5bI5+n/iMVJSsVqqMIKNmdC6cisROqE63MtPQkgyjtoEagFKiDHFwlaC4Poz2fTqD7KB0hK6jDqHytuCrnldGtvx/lodWlMCQopKemOCvrqQgm7CY2oZYilJz0IzGopCXlpAmmUao4JCWkFqA1K4mtciLhpRYmgSScI0yh26SgJpylKKHbKhCp5qkDJQwmJqFjKyCw3itRKbEnpCXxpvomxC9BJl0cO6aLrJugSqAVIHulfqgwMVmksopwp6MkNKz8GSEg2SYAq5UZSyu/rZclLJ1XIykkxSbGG3+oWyzTpsQqvqHcpOsrY6A3rCUstyQHqIOelyLXJESmJ6ZxI0KsRKzpHJ2pAxoFrRQm6inLJi4tdRgcpXSk1qCGJagjqigRJ40mMygurTwk8pRGnXamCR1YFYoUCjBEJxSsXyM9KHeoKqPMoOCmmBlTk4cqTpSNoQskgCvvp6ums6XoKyumCybEqN0ZMqw3pRacjqj/J+em2CeBItYouCc/niOr86rLqAsXFyEHouIf96uNpdGdcDAAIa8hZSz2IsgiVCWCq5cl36irIumhPpjSKtmlnqaZIA==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     27.5,
+     4.28,
+     4.3
+    ],
+    "luma": 0.2591,
+    "moment": 0.0024,
+    "motion": 3.7286,
+    "noise": 7.51,
+    "quality": 0.4553,
+    "ref_score": null,
+    "samples": 24,
+    "sharpness": 1149.5742,
+    "shot_size": "medium",
+    "subject_motion": 0.323,
+    "subject_x": 0.451,
+    "subject_y": 0.476,
+    "version": 2,
+    "warmth": 3.44,
+    "width": 1920
+   },
+   "height": 1080,
+   "id": "PsT3MK42MI",
+   "last_used": "2026-12-24T00:16:31+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/basketball-court-in-auckland-new-zealand-pst3mk42mi",
+   "query": "basketball court",
+   "runs": [
+    "51452554677"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-basketball-court-in-auckland-new-zealand-7996/1080p.mp4?download=true",
+   "theme": "street_sports",
+   "title": "Basketball court in Auckland, New Zealand ",
+   "width": 1920,
+   "window": [
+    0.04,
+    8.0
+   ]
+  },
+  "pxb-327246": {
+   "added": "2026-12-24T00:16:38+00:00",
+   "checked_at": "2026-12-24T00:16:38+00:00",
+   "creator_name": "Engin_Akyurt",
+   "creator_url": "https://pixabay.com/videos/id-327246/",
+   "director": "diamond_visuals",
+   "dna": {
+    "blockiness": 0.946,
+    "camera_direction": -10.2,
+    "camera_motion": 2.312,
+    "contrast": 0.4545,
+    "edge_in": {
+     "embedding": "Xyg+rUypV6wvpzCfoii6KYsoFSispLQlfSTNGHUh+ZsepKwfTpz2qTOmGCfOrJ2ir6dHqQ2lGaCKo98sT6ZOJCcgUyYqJDwofKMsriGmhSFsoFmqDR7mIMcbzRVFMAcpZSnUnhipS65JJF4pwK1wllWiq6Avpawq7KwWp8KkTCmXockhwKueKOAoRqAJq7QmHyBQrKOocKb9KTQiSKZ1JqQoaghWJKShCCjeJ7yidhUtKdchl6sorHkmqqfDns4kcKJvmGmiER4CH+cnwJzsoOUsYit3LUqq3Sh4hECe6SgYFq8peaaCn40kgSJ3rPimWaZNqA0rbSh+qrilSKfsJi8kRKArqA2heaS7KVWrrClloeqgPa2tjLYeVyWrJ/wmmR+KqUIl1qOIJHKoRqYmol81uyM0nCAXBai5oBopnBhjJHKglSDrnk6nma1UqHMjsqoVqKShK6gNKJGl+B3yKHylQZkPJrqmlCz6p0qppilFo98VVildqlem+aTBKyyrfatkpjSoA56ApAYcj6u8H+gouSe+qPqjFSQ3mIiltikap3IogKQ2I7UiTah3HlisQCmHoCaiiCx/IMoqjKn4oPmnVaq4HPAmbSV9rE0hTKzFrNKiQalfLZueghisIGgfux0HKWIsjKQ/DVQtBao9LJgpHCDmpaQi8psIqxqtTquHp4ofr6QOoMOlHRrCliks2ygcJ8OlvqeTLJKc1i4bKswnMSYKpGypKSxxpF6gGC8XIawlkxyKKXynC5/RFJan8J0eJYOqGqjzLAycKKTgJXWqTChIKVOhSjC8pAImgqjfqjApyKxitVUs1iy7mqcmL6iQK/4nxyr6JTypWJytqDSi6SJ8IVaxtypgKCSqlqeyrPUlmqtaJ5SrRCgxpoqklqUZpBCnWSSXpguq5yZerLuVP6cPKaYeDyKJKMasxqFMplypXw0dovQogx1gjfSQYqmVJeGnJRd6n0wqH55nK2uqViaAJQqkLhjAIialFi6oFN4kiSznpHUkqCvRnFmgAKcZMKQk5578pM0lhCc6oU8pM6rsmuiaqCPpqkgka6WdKE+q4CvcJ16gTCoCnAUovh+HFRKbGSiequokR6YGI2UnAKUeKXmmDiLSmLyiN6usHAueW6EeHUioqCiBqOKjmipYqGSe6iYNKdkefCnBKJmhrqSkqY6cV6gvqFqklxnVJK6lv6BZKVqo8x7vJXwv+aIgq+Eoi6D9o0Yj/6tfny8Y4aYwqnCZUyCjIfeh4SsSIKEjr6tOKrom4R1dJ5SoNK74rL2kNKYeJJibHa3PoXuaoJuKq/yiLq8DpLikQDDapCeh+KTkntqqAqStIlat0Kl5IbAlL6bSIHshI6nRmg==",
+     "lab": [
+      53.22,
+      9.93,
+      -18.9
+     ],
+     "luma": 0.4928564131259918
+    },
+    "edge_out": {
+     "embedding": "IiTnrcGn9KuRpz2jOimmKeskxCnHplop36HuI+2aEpxKqOmdU6bpp1yd0yRQqXOp2KA1p32jSiQWqSot455PIBqgihieIkkayKYwq2GmoZ9opuGoDJl+JN4c7R7lMNoo2icDnN6lfawNpQknS7C2oI4i+5+NIkEpsbAqp42mNqI6JD0m1afQJDgnkKoGq1kk1BiQqQCp+qh4JPsgAKknKAYmkKNOoz+cfih+JUYiUqS5IO2ofaoeqmoezallnCQggqZ7p+MhUitCo+ApcR6EGX8qjil3LAQkbilypKOoJSlFIasklKgYKs0nJSevqg+lJKH/qmQsdCsGqXioTKY7IgQpxKQQHjam+KMyKKOphys9ojmenKqzJg8W0CceJWIoAp7oIYKi16b7JGOpiKB+ogU2rCBhpR8XvaUVpeosCiDuJAup0CgMmjWfwa0vmUEnhqgyqF+hr6Y0JzkarZm8Kxybb6LMLMOmWyezq8CmkCgUFiimRJizqMGl7pzSKvGrVaxgpaOrDCRMpCClSaoQn9UmYSM+qX2jkKENpY6kdioPo9UnLKibE0IjcqALHVaqayolpekZkyxlIOYlN6h6otUgVqp5pPag1iONrPcrHKtsrC6mEBQ4LXmo2KRRpJejuiblKBctW50XlZYsB6ooKWEppJxXpvAnxpYEq/6sr6nvpySmwq1BqHcjJiILJMoqCChhKOIgh6XbKzKjrCgFK98oLicspc4Ykip7GzKgNzBpJp4eKx97LXWlRxk9n6elmRLrIcemtadFKy6efqV5KCSpriN3KCykEygoprondKyPqvwpZK8DtjUr+yt3Kh0sXahgKCMhRiNnJ6qldacvrAEZtiUQpaitlCjcJ6WopJ/UrYUqpau5JpWoiSjDoPWjTqnDoI6nIBWpqCmpGSyuq0odoKYNLAElgCDxJ0aqsah+lTWqqJuPoRss1qJ9IAikpqcNJ8WViha+F7snWZt/K76lBSj0JqGokqWOmigXCy0poJUlOyteqzoXuimwqHeZIKVhL60mPCEQpFMowCigo08pOqYuHKalJaQLqpkcRB5IKcaoTSwcJ9GihyRCIXuUmCX0IaaWeCdJrEIo+aBuJOQofh8RLGwbDig9oLOcy6kmJb+lkKR7qZCoMilApF6lWSmVq46hKCgkKdkoLimGJQcb/pyXIDyijal7qAEUyJiGJ+SZiybJJR+ebB14KeourqQErJMrXaMzqL8k9qWfI2KeeKgap4qZPii+JimkRinjH4slr6fZGTYs3BcRJWinq6xfqLmdGp38IVgj2axnnJud+aM9Luuoaa0aDhWmBC26Fzsd76S/pNuibiQ8JCepJKrxImcfBiSQJJ0PlqrlKA==",
+     "lab": [
+      54.2,
+      8.18,
+      -21.1
+     ],
+     "luma": 0.5015578269958496
+    },
+    "embedding": "mSbqqRam8aiGpIKmgimAJQiRqCvMqW0r3qXcJHWjVp4Qqu8ZsqWEphaZXCcOqiGmhKf2qDKgSST9qJ0tJKQ9JtiigyXxIvwaOKj6rPOotZq1pFqoo6iCJvgclCU/MDMl9idroGmjbqqUow8hha//ocilr54jFbwpV7EGpuwSpyDPJCIlxqRAJUYolaoFqrUe8R0AqVeolKXgJWQqjai7J9okTaXCpgKoZCYXlv8f6aDql3+mBqpJpV4mK6tnpZkmTqA4pdYlXia+mwsnwSebm6Yr9So7Lb8h8iiBHCiixSTLIgcgtah8KLAg+CCyqnujCactq4YsSyjRqPee+aevJYUdkQWyklumUqf8KBSpqCgnpl8cNqxtJtgkOymXmN4m9KPmnpokq6hqJDyp5ptmIDY2tiD/ppOiPKKbp2gtniAQoYSipSXVmEucSalYmVwphahnp2enr6OxJfamc5duLWsYNqf+JtunjCZOqxCiESSTI6insyibqc6laCMJK+WriKpGpq+mwyPioZah96l4ox+XjineqbQZyKhLjlWnzyQUpFMo0alfDAajZ6AYGoertSoArC8gsCJ8oLUeVqgyonkkK6qnpL4cw51qrW4qC6ifrjai6x7DLVagh6qto0+nXCvZKCMtbqBIj6UoKKjpKvUk5aTwIsUiaqkEqrusS6hIpXuk16xHpmiVypi9KFQrCChTKUYiZ6b/KdKhUB0BKLAn+ShWpK6liynjoq6iPS5JHguodiAFLWGklxPco/GmiCWZJJynmaR1K8qh8aWRJsepkpzHI1yYuijKpsEn1Ko6oBUmXLA1tnUq7yzkKDspo6ZPJ88jrR9qJ1ulPadOrPkhjCTHqaKs0yJdJJ6rSpVVrWoqb6m9IrqpTSiOoVqjoqosowGpzqU+qvSoTCveqhmdnqlsK6Eohy4eJhytqajnng+mrqDfpP0ojabcIQWkYKbHKGEMQyNSjs0pJKQGKlIOPiYlIIaqbanLIj+odS1Zp3If3immqbamYiXgpQweq522LwMm+iSIoCciiiKZm78nh6c2Hq+ic6Qzq2wa64zjKc2ovSpKKUCl3SYaJOIivx65J/GaBiN/rPYosqWaJM4iaZb7Ks+kRiOhnweoBangGJqhRqYwqPWhMCmIEfWlHStarTAYTya1KO0qBidoKN0f5SJ8KNCcrJjkq2omf6FcKnwe3CSnJbOn95ZHKg4sdaRgq0YruRuDpiMnLaHRIH8Yz6g3qCumBSRUoFSlGiluHnwkCKrrn70sS5ydKC+Y/qvIqFqYHKOMIb+bj6zGGHAH7qHfMCiowa1xEw2m2ytIpQEdFaifppmpJ531JKCq7Kf4JNokICMmJhYf2qjNKA==",
+    "hdr": false,
+    "height": 1440,
+    "lab": [
+     54.45,
+     9.28,
+     -20.0
+    ],
+    "luma": 0.5043,
+    "moment": -0.058,
+    "motion": 23.6757,
+    "noise": 11.826,
+    "quality": 0.4814,
+    "ref_score": null,
+    "samples": 24,
+    "sharpness": 3040.4749,
+    "shot_size": "medium",
+    "subject_motion": 1.618,
+    "subject_x": 0.461,
+    "subject_y": 0.648,
+    "version": 2,
+    "warmth": -21.86,
+    "width": 2560
+   },
+   "height": 1440,
+   "id": "pxb-327246",
+   "last_used": "2026-12-24T00:16:38+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-327246/",
+   "query": "basketball dunk",
+   "runs": [
+    "51452554677"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2026/01/12/327246_medium.mp4",
+   "theme": "street_sports",
+   "title": "pot, basket, basketball, sport, the game, ball, network, set, competition, sky, blue, orange, bounce, health, fun, park",
+   "width": 2560,
+   "window": [
+    0.38,
     8.0
    ]
   }
