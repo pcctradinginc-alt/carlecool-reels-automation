@@ -2,8 +2,8 @@
  "since": null,
  "directors": {
   "anthony_mandler": {
-   "deliveries": 13,
-   "regular": 9,
+   "deliveries": 14,
+   "regular": 10,
    "manual_tests": 3,
    "revisions": 6,
    "one_off_tests": 1,
@@ -33,12 +33,13 @@
     "family_archives": 1,
     "kindness": 1,
     "basketball_history": 1,
-    "vintage_motorsport": 1
+    "vintage_motorsport": 1,
+    "friendship": 1
    },
    "songs_used": 9,
    "versions": {
     "2.0.0": 8,
-    "3.1.0": 5
+    "3.1.0": 6
    },
    "platforms": {
     "tiktok": {
@@ -121,11 +122,11 @@
    }
   },
   "diamond_visuals": {
-   "deliveries": 3,
+   "deliveries": 5,
    "regular": 1,
    "manual_tests": 2,
    "revisions": 0,
-   "one_off_tests": 0,
+   "one_off_tests": 2,
    "unclassified": 0,
    "published": 1,
    "published_by_class": {
@@ -145,12 +146,14 @@
     "missing_climax": 1
    },
    "themes": {
-    "grace_grit": 3
+    "grace_grit": 3,
+    "street_sports": 1,
+    "blur_club": 1
    },
-   "songs_used": 3,
+   "songs_used": 5,
    "versions": {
     "3.2.0": 1,
-    "3.3.0": 2
+    "3.3.0": 4
    },
    "platforms": {
     "tiktok": {
@@ -318,11 +321,11 @@
    }
   },
   "sport": {
-   "deliveries": 13,
+   "deliveries": 14,
    "regular": 6,
    "manual_tests": 4,
    "revisions": 0,
-   "one_off_tests": 3,
+   "one_off_tests": 4,
    "unclassified": 0,
    "published": 5,
    "published_by_class": {
@@ -343,15 +346,16 @@
     "off_theme": 1
    },
    "themes": {
-    "running": 4,
+    "running": 5,
     "basketball": 4,
     "soccer": 3,
     "american_football": 1,
     "ballet_dance": 1
    },
-   "songs_used": 6,
+   "songs_used": 7,
    "versions": {
-    "2.0.0": 13
+    "2.0.0": 13,
+    "3.1.0": 1
    },
    "platforms": {
     "tiktok": {
@@ -437,11 +441,11 @@
    }
   },
   "visual_sampling": {
-   "deliveries": 5,
+   "deliveries": 6,
    "regular": 5,
    "manual_tests": 0,
    "revisions": 0,
-   "one_off_tests": 0,
+   "one_off_tests": 1,
    "unclassified": 0,
    "published": 2,
    "published_by_class": {
@@ -462,11 +466,13 @@
     "music_machines": 1,
     "infinite_motion": 1,
     "mechanical_orchestra": 1,
-    "archive_remix": 1
+    "archive_remix": 1,
+    "grace_grit": 1
    },
-   "songs_used": 5,
+   "songs_used": 6,
    "versions": {
-    "3.0.0": 5
+    "3.0.0": 5,
+    "3.1.0": 1
    },
    "platforms": {
     "tiktok": {
@@ -549,9 +555,9 @@
   }
  },
  "production_success": {
-  "slots": 104,
-  "delivered": 101,
-  "success_rate": 0.971,
+  "slots": 106,
+  "delivered": 102,
+  "success_rate": 0.962,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -572,10 +578,10 @@
     "success_rate": 0.875
    },
    "anthony_mandler": {
-    "slots": 9,
-    "delivered": 9,
-    "failed_or_open": 0,
-    "success_rate": 1.0
+    "slots": 11,
+    "delivered": 10,
+    "failed_or_open": 1,
+    "success_rate": 0.909
    },
    "sport": {
     "slots": 8,
@@ -614,9 +620,9 @@
     "success_rate": 1.0
    },
    "anthony_mandler/california_skate": {
-    "attempts": 3,
+    "attempts": 4,
     "delivered": 3,
-    "success_rate": 1.0
+    "success_rate": 0.75
    },
    "anthony_mandler/classic_hollywood": {
     "attempts": 1,
@@ -624,6 +630,11 @@
     "success_rate": 1.0
    },
    "anthony_mandler/family_archives": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "anthony_mandler/friendship": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
