@@ -23,6 +23,9 @@ square 0.47, circle vs bars 0.21. Two moments of the same clip score 0 (a jump c
 Which technique chooses first rotates from Reel to Reel (fixed per storyboard); with a budget of one
 effect the first in the list used to win every time.
 
+Every effect chain ends with `fps`: `setpts` forgets the frame rate, and FFmpeg would then write 25 pictures a
+second unless the output sets it.
+
 Every rejection is counted with its reason (e.g. "no musical pause or strong hit in the shot ×4") and logged.
 
 ## Not implemented

@@ -251,16 +251,19 @@ def source_time(effect: dict, t: float) -> float:
 
 
 def filters(effect: dict, fps: int, frames: int, width: int, height: int) -> list[str]:
-    """FFmpeg filters for the shot's chain, appended after fps=<fps> (frame-exact)."""
+    """FFmpeg filters for the shot's chain, appended after fps=<fps> (frame-exact).
+
+    setpts forgets the frame rate and FFmpeg then writes 25 pictures a second unless told otherwise
+    (GitHub, 24 Dec), so every chain ends with fps=<fps>."""
     kind = effect["kind"]
     if kind == "stutter":
         return [f"loop=loop={effect['repeats']}:size={effect['size']}:start={effect['start_frame']}",
-                f"setpts=N/{fps}/TB"]
+                f"setpts=N/{fps}/TB", f"fps={fps}"]
     if kind == "reverse":
-        return [f"trim=end_frame={frames}", "reverse", f"setpts=N/{fps}/TB"]
+        return [f"trim=end_frame={frames}", "reverse", f"setpts=N/{fps}/TB", f"fps={fps}"]
     if kind == "freeze":
         k = max(1, min(frames - 1, int(effect["hold_from_frame"])))
-        held = [f"trim=end_frame={k}", f"tpad=stop_mode=clone:stop={frames - k}", f"setpts=N/{fps}/TB"]
+        held = [f"trim=end_frame={k}", f"tpad=stop_mode=clone:stop={frames - k}", f"setpts=N/{fps}/TB", f"fps={fps}"]
         if effect.get("flash"):
             held.append(f"eq=brightness='if(gte(n,{k}),{float(effect['flash']):.3f}*max(0,1-(n-{k})/{FLASH_FRAMES}),0)':eval=frame")
         return held

@@ -155,3 +155,12 @@ def test_repeated_pictures_are_no_high_frame_rate(tmp_path):
         assert look.probe_fps(out) == pytest.approx(60)
     assert look.distinct_fps(real, 0.5, 1.0) > 55
     assert look.distinct_fps(padded, 0.5, 1.0) < 35
+
+
+@pytest.mark.skipif(not FFMPEG, reason="ffmpeg missing")
+@pytest.mark.parametrize("effect", [{"kind": "freeze", "hold_from_frame": 30}, {"kind": "reverse"},
+                                    {"kind": "stutter", "start_frame": 10, "size": 6, "repeats": 2},
+                                    {"kind": "step_print", "hold": 3}, {"kind": "impact_ramp", "ramp_at_s": 0.75}])
+def test_no_effect_changes_the_number_of_pictures(tmp_path, effect):
+    for frames in (45, 46, 47, 48):
+        assert len(render(tmp_path, effect, frames)[1]) == frames
