@@ -1,97 +1,97 @@
 {
- "at": "2026-12-23T18:59:40+00:00",
+ "at": "2026-12-24T00:20:07+00:00",
  "min_n": 40,
- "decisions": 204,
- "labelled": 181,
+ "decisions": 205,
+ "labelled": 182,
  "critic_score": {
-  "auc": 0.556,
+  "auc": 0.563,
   "ci90": [
-   0.48,
-   0.625
+   0.481,
+   0.63
   ],
   "n_good": 103,
-  "n_bad": 64,
+  "n_bad": 65,
   "status": "not predictive"
  },
  "plan_total": {
   "auc": 0.306,
   "ci90": [
-   0.221,
-   0.405
+   0.213,
+   0.408
   ],
   "n_good": 49,
-  "n_bad": 34,
+  "n_bad": 35,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.609,
+   "auc": 0.616,
    "ci90": [
-    0.502,
-    0.709
+    0.511,
+    0.708
    ],
    "n_good": 49,
-   "n_bad": 34,
+   "n_bad": 35,
    "status": "validated"
   },
   "quality": {
-   "auc": 0.516,
+   "auc": 0.505,
    "ci90": [
-    0.411,
-    0.616
+    0.394,
+    0.599
    ],
    "n_good": 49,
-   "n_bad": 34,
+   "n_bad": 35,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.354,
+   "auc": 0.347,
    "ci90": [
     0.25,
-    0.453
+    0.448
    ],
    "n_good": 49,
-   "n_bad": 34,
+   "n_bad": 35,
    "status": "not predictive"
   },
   "variety": {
-   "auc": 0.445,
+   "auc": 0.435,
    "ci90": [
-    0.347,
-    0.542
+    0.341,
+    0.541
    ],
    "n_good": 49,
-   "n_bad": 34,
+   "n_bad": 35,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.533,
+   "auc": 0.538,
    "ci90": [
-    0.426,
-    0.63
+    0.43,
+    0.634
    ],
    "n_good": 49,
-   "n_bad": 34,
+   "n_bad": 35,
    "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.448,
+   "auc": 0.445,
    "ci90": [
-    0.361,
-    0.532
+    0.364,
+    0.527
    ],
    "n_good": 49,
-   "n_bad": 34,
+   "n_bad": 35,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.511,
+   "auc": 0.519,
    "ci90": [
-    0.406,
-    0.623
+    0.41,
+    0.627
    ],
    "n_good": 49,
-   "n_bad": 34,
+   "n_bad": 35,
    "status": "not predictive"
   }
  },
@@ -168,13 +168,13 @@
    "status": "insufficient"
   },
   "woodkid": {
-   "auc": 0.444,
+   "auc": 0.533,
    "ci90": [
-    0.083,
-    0.806
+    0.2,
+    0.867
    ],
    "n_good": 9,
-   "n_bad": 4,
+   "n_bad": 5,
    "status": "insufficient"
   }
  },
