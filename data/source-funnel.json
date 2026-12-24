@@ -2,33 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-16T10:21:10+00:00",
-   "counts": {
-    "coverr": {
-     "refetched": 1,
-     "searches": 8
-    },
-    "peertube": {
-     "searches": 3
-    },
-    "pixabay": {
-     "content_excluded": 10,
-     "raw_hits": 300,
-     "refetched": 11,
-     "searches": 8
-    },
-    "wikimedia": {
-     "content_excluded": 4,
-     "raw_hits": 27,
-     "searches": 4
-    }
-   },
-   "kind": "library",
-   "run": "49773130836",
-   "theme": "library",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-16T15:45:48+00:00",
    "counts": {
     "coverr": {
@@ -7329,6 +7302,80 @@
     "scene-8fabc4c7c47674390f081c4b5c6b3b7d",
     "scene-476a89bf5744b6deff4da916edd2ea0d",
     "scene-931a6d1f78b19d42c622f2dff50d8808"
+   ]
+  },
+  {
+   "at": "2026-12-24T08:38:29+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 108,
+     "missing_cache": 14,
+     "raw_hits": 4,
+     "searches": 8
+    },
+    "europeana": {
+     "missing_cache": 4
+    },
+    "openverse": {
+     "content_excluded": 1,
+     "raw_hits": 20,
+     "searches": 1
+    },
+    "pixabay": {
+     "content_excluded": 62,
+     "missing_cache": 22,
+     "raw_hits": 287,
+     "scene_failed": 1,
+     "searches": 8
+    },
+    "upload": {
+     "used": 5
+    },
+    "wikimedia": {
+     "content_excluded": 3,
+     "raw_hits": 48,
+     "searches": 12
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1587,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 73,
+     "eligible": 22,
+     "reserve_locked": 0,
+     "selected": 11,
+     "with_file": 23
+    },
+    "library_rendered": 5,
+    "on_theme": 39,
+    "on_theme_left_out": {
+     "pxb-8294": "scene check"
+    },
+    "reachable": 41,
+    "rendered": 5,
+    "screen_time": {
+     "scene-09f75f6eca86df838334ce81cee56a61": 2.75,
+     "scene-31aaaecf2f2f348e887a5b86281c5238": 1.38,
+     "scene-8c56a136f3c2bc2116cb779185ad6c58": 0.96,
+     "scene-a5149641c68574cf99acc817cf661a43": 2.54,
+     "scene-d1ff342c166042b4699fce23fc266290": 1.38
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "run": "51536774018",
+   "theme": "running",
+   "used_ids": [
+    "scene-09f75f6eca86df838334ce81cee56a61",
+    "scene-a5149641c68574cf99acc817cf661a43",
+    "scene-8c56a136f3c2bc2116cb779185ad6c58",
+    "scene-31aaaecf2f2f348e887a5b86281c5238",
+    "scene-d1ff342c166042b4699fce23fc266290"
    ]
   }
  ]
