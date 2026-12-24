@@ -114,6 +114,30 @@ def audio_vs_plan(audible: list[float], planned: list[float], duration: float | 
     return out
 
 
+def offset_to_source(y: np.ndarray, source: np.ndarray, sr: int = AUDIO_SR, reach: float = 0.5) -> dict:
+    """Where the exported sound sits against the song itself. `source`: the song from the planned
+    start on. Offset (ms, + = too late) of the whole Reel and drift between its first and last third, by
+    cross-correlation; None when the two do not match clearly."""
+    def lag(a, b):
+        n = min(len(a), len(b))
+        if n < sr // 2:
+            return None
+        a, b = np.asarray(a[:n], dtype=np.float64), np.asarray(b[:n], dtype=np.float64)
+        power = np.sqrt((a ** 2).sum() * (b ** 2).sum())
+        if power < 1e-6:
+            return None
+        size = 1 << int(np.ceil(np.log2(2 * n)))
+        corr = np.fft.irfft(np.fft.rfft(a, size) * np.conj(np.fft.rfft(b, size)), size)
+        k = int(reach * sr)
+        near = np.r_[corr[-k:], corr[:k + 1]] / power
+        best = int(np.argmax(near))
+        return None if near[best] < 0.5 else (best - k) / sr * 1000
+    third = min(len(y), len(source)) // 3
+    whole, first, last = lag(y, source), lag(y[:third], source[:third]), lag(y[2 * third:], source[2 * third:])
+    return {"audio_offset_vs_plan_ms": None if whole is None else round(whole, 1),
+            "audio_drift_ms": None if None in (first, last) else round(last - first, 1)}
+
+
 def musical_loop(audible: list[float], audio_duration: float | None, beat_period: float | None) -> dict:
     """The export played twice: is the beat across the seam where the bar expects it?
 
@@ -235,7 +259,10 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
             unmeasurable_cuts: set[int] = frozenset(), gate: dict | None = None,
             loop_seam: float | None = None, loop_planned: bool = False, loop_rendered: bool = False,
             motion_required: bool = False, offbeat_cuts: set[int] = frozenset(),
-            beat_period: float | None = None, audible: list[tuple[float, float]] | None = None) -> dict:
+            beat_period: float | None = None, audible: list[tuple[float, float]] | None = None,
+            song: np.ndarray | None = None) -> dict:
+    """`song`: the song from the planned start on. With it the offset and drift of the sound are measured
+    against the song itself, not estimated from the accents heard (`audio_offset_method`)."""
     path = Path(path)
     frames = decode_gray(path, fps)
     frame_ms = 1000.0 / fps
@@ -268,7 +295,13 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
     a_shift = (out["av_start_offset_ms"] or 0.0) / 1000.0
     heard = [round(t + a_shift, 4) for t, _ in audible]
     out["audible_accents"] = len(heard)
-    out.update(audio_vs_plan(heard, list(music_events), vdur))
+    out.update(audio_vs_plan(heard, list(music_events), vdur), audio_offset_method="accents")
+    if song is not None:
+        # the nearest accent is no proof of an offset (24 Dec: corrections of up to 160 ms on correct files)
+        exact = offset_to_source(decode_audio(path), song)
+        if exact["audio_offset_vs_plan_ms"] is not None:
+            exact["audio_offset_vs_plan_ms"] = round(exact["audio_offset_vs_plan_ms"] + a_shift * 1000, 1)
+            out.update(exact, audio_offset_method="song")
 
     # ---- cuts: found in the picture, then against what is HEARD at that moment
     found = detect_cuts(frames, fps)
