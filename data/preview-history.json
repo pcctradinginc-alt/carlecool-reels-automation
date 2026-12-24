@@ -8770,6 +8770,37 @@
         "space": "tight",
         "bpm": 152.0
       }
+    },
+    {
+      "at": "2026-12-24T00:20:06+00:00",
+      "kind": "test",
+      "run_id": 51452554677,
+      "track_id": "2437525035",
+      "video_ids": [
+        "scene-9a057a67f55e2f5b8cc5d31ba47938bb",
+        "scene-6ed8450c821d1fdf6751767f9051bbff",
+        "scene-bbf562fe5d96209712c197aca6e8644d",
+        "scene-8d1cfa8c21292b7e3b015bde0d0de1e7"
+      ],
+      "sha256": "6ccb7f7273f0d4db571a50645d98e8aeb593b44a40b540f3ced06de8141ed6c1",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "street_sports",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "very_short",
+      "director": "diamond_visuals",
+      "bildwelt": "night_haze",
+      "dominant_colour": "Magenta",
+      "director_version": "3.3.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
