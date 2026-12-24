@@ -177,7 +177,7 @@ def confirm(c: dict, start: float, preview) -> dict | None:
 
 def clear_in_slow_motion(shot, start: float, points, tempo, preview) -> bool:
     """Does the slowed shot still show its movement clearly on the accent? Slow motion softens a hit
-    (24 Dec: both slowed movements of the real-song runs were not found in the finished file). A speed
+    (24 Dec: two of three slowed movements of the real-song runs were not found in the finished file). A speed
     ramp cannot be previewed: no."""
     inside = [p for p in points if start - 1e-3 <= p < start + shot.duration - 1e-3]
     if not inside or tempo == REAL_TIME:
