@@ -116,8 +116,10 @@ def render(tmp_path, effect, frames=48):
 
 @pytest.mark.skipif(not FFMPEG, reason="ffmpeg missing")
 def test_rendered_effects_are_proven_on_the_pictures(tmp_path):
-    _, steps = render(tmp_path, {"kind": "step_print", "hold": 3}, 47)     # not a multiple of three
-    assert len(steps) == 47 and sampling.verify({"kind": "step_print", "hold": 3}, steps, 24)["verified"] is True
+    for frames in (45, 46, 47, 48):     # a shot is no multiple of three pictures: none may be missing
+        _, steps = render(tmp_path, {"kind": "step_print", "hold": 3}, frames)
+        assert len(steps) == frames
+        assert sampling.verify({"kind": "step_print", "hold": 3}, steps, 24)["verified"] is True
     _, plain = render(tmp_path, {"kind": "none"})
     assert sampling.verify({"kind": "step_print", "hold": 3}, plain, 24)["verified"] is False
 

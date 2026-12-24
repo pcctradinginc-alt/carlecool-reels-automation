@@ -267,8 +267,9 @@ def filters(effect: dict, fps: int, frames: int, width: int, height: int) -> lis
     if kind == "step_print":
         # each step is the blur of its three pictures, as on film printed frame by frame
         h = int(effect["hold"])
-        return [f"tmix=frames={h}", f"tpad=stop_mode=clone:stop={h}",
-                "shuffleframes=" + " ".join([str(h - 1)] * h), f"trim=end_frame={frames}", f"setpts=N/{fps}/TB"]
+        # (shuffleframes lost the last one or two pictures of a shot whose length is no multiple of h)
+        return [f"tmix=frames={h}", f"tpad=stop_mode=clone:stop={2 * h}", f"trim=start_frame={h - 1}",
+                f"setpts=N/{fps}/TB", f"framestep={h}", f"setpts=N*{h}/{fps}/TB", f"fps={fps}"]
     return []
 
 

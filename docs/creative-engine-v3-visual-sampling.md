@@ -10,7 +10,7 @@ visual_sampling may use five, on at most 50 % of its shots.
 |---|---|---|---|
 | stutter | `loop=R:size=S:start=K` after grade/grain, R = 1–3 adaptive | a beat with room for the repeats, movement in the clip | repeated frames found in the decoded part |
 | freeze | `trim + tpad=clone` | a musical pause (low beat energy) within the last 0.8 s of the shot; without one a strong hit (≥ 115 % of the median beat energy, or a snare on a normal beat) 0.2–0.6 s before its end. Never the climax, on a hit never a shot whose movement is on the music. `freeze_flash` adds a 4-frame flash, counted in the cap on special transitions | held frames found |
-| step_print | `tmix=3`, each blurred picture shown three times | dark (luma ≤ 0.45), moving shot of at least 0.7 s, no movement on the music | held and stepping frames found |
+| step_print | `tmix=3`, `framestep=3`: each blurred picture shown three times | dark (luma ≤ 0.45), moving shot of at least 0.7 s, no movement on the music | held and stepping frames found |
 | impact_ramp | `setpts` before `fps`: real time, half speed from the hit on | strong hit on a movement, at least 47 different pictures a second after it (`look.distinct_fps`; the file's own rate is not enough: 289 of the archive's 585 clips at 47 fps or more only repeat pictures) | frames after the hit compared with the source at half speed and in real time |
 | reverse | `trim=end_frame,reverse` | clip with clear global movement, not an anchored shot | sign of the global shift flips against the source |
 | split_screen | overlay of a partner clip | two clips with movement | **not verified** (no check implemented) |
