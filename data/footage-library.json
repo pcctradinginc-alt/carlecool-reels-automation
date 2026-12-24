@@ -57008,7 +57008,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-24T09:50:24+00:00",
+     "at": "2026-12-24T14:35:27+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.475,
@@ -57017,14 +57017,14 @@
       "light_color": 0.896,
       "motion": 0.684,
       "narrative": 1.0,
-      "originality": 0.143,
+      "originality": 0.1,
       "technical": 0.407
      },
-     "score": 0.6676,
+     "score": 0.6654,
      "themes": {
       "running": true
      },
-     "version": "3.1.0"
+     "version": "3.2.0"
     }
    }
   },
@@ -124423,7 +124423,7 @@
   },
   "aUfIe8NovQ": {
    "added": "2026-12-23T16:52:48+00:00",
-   "checked_at": "2026-12-24T07:27:17+00:00",
+   "checked_at": "2026-12-24T14:37:01+00:00",
    "director": "sport",
    "dna": {
     "blockiness": 0.981,
@@ -124474,7 +124474,7 @@
    },
    "height": 2160,
    "id": "aUfIe8NovQ",
-   "last_used": "2026-12-24T07:27:17+00:00",
+   "last_used": "2026-12-24T14:37:01+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/man-running-and-holding-a-kite-aufie8novq",
@@ -124482,7 +124482,8 @@
    "runs": [
     "51384744586",
     "51452581821",
-    "51534529461"
+    "51534529461",
+    "51586362616"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -124497,7 +124498,7 @@
   },
   "i8zU9liBTx": {
    "added": "2026-12-23T16:52:36+00:00",
-   "checked_at": "2026-12-24T07:27:10+00:00",
+   "checked_at": "2026-12-24T14:36:52+00:00",
    "director": "sport",
    "dna": {
     "blockiness": 1.136,
@@ -124548,7 +124549,7 @@
    },
    "height": 2160,
    "id": "i8zU9liBTx",
-   "last_used": "2026-12-24T07:27:10+00:00",
+   "last_used": "2026-12-24T14:36:52+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/woman-running-up-a-hill-i8zu9libtx",
@@ -124556,7 +124557,8 @@
    "runs": [
     "51384744586",
     "51452581821",
-    "51534529461"
+    "51534529461",
+    "51586362616"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -124571,7 +124573,7 @@
   },
   "pxb-84885": {
    "added": "2026-12-23T16:53:10+00:00",
-   "checked_at": "2026-12-24T13:28:36+00:00",
+   "checked_at": "2026-12-24T14:37:10+00:00",
    "creator_name": "21778395",
    "creator_url": "https://pixabay.com/videos/id-84885/",
    "director": "sport",
@@ -124624,7 +124626,7 @@
    },
    "height": 720,
    "id": "pxb-84885",
-   "last_used": "2026-12-24T13:28:36+00:00",
+   "last_used": "2026-12-24T14:37:10+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-84885/",
@@ -124637,7 +124639,8 @@
     "51548851542",
     "51560580210",
     "51579229008",
-    "51584003353"
+    "51584003353",
+    "51586362616"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -124651,7 +124654,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-24T09:50:24+00:00",
+     "at": "2026-12-24T14:35:27+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.329,
@@ -124660,14 +124663,14 @@
       "light_color": 0.59,
       "motion": 0.578,
       "narrative": 1.0,
-      "originality": 0.167,
+      "originality": 0.111,
       "technical": 0.379
      },
-     "score": 0.4658,
+     "score": 0.463,
      "themes": {
       "running": true
      },
-     "version": "3.1.0"
+     "version": "3.2.0"
     }
    },
    "usage": [
@@ -126757,7 +126760,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-24T09:50:24+00:00",
+     "at": "2026-12-24T14:35:27+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.614,
@@ -126766,14 +126769,14 @@
       "light_color": 0.694,
       "motion": 0.601,
       "narrative": 1.0,
-      "originality": 0.333,
+      "originality": 0.167,
       "technical": 0.402
      },
-     "score": 0.6023,
+     "score": 0.5939,
      "themes": {
       "running": true
      },
-     "version": "3.1.0"
+     "version": "3.2.0"
     }
    }
   },
@@ -128410,7 +128413,28 @@
    "window": [
     4.21,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "sport": {
+     "at": "2026-12-24T14:35:27+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.371,
+      "composition": 0.3,
+      "emotion": 0.305,
+      "light_color": 0.575,
+      "motion": 0.445,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.461
+     },
+     "score": 0.4535,
+     "themes": {
+      "running": true
+     },
+     "version": "3.2.0"
+    }
+   }
   },
   "pxb-49791": {
    "added": "2026-12-24T13:34:20+00:00",
