@@ -2,69 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-16T16:49:49+00:00",
-   "counts": {
-    "coverr": {
-     "searches": 8,
-     "used": 2
-    },
-    "peertube": {
-     "scene_failed": 2,
-     "used": 1
-    },
-    "pixabay": {
-     "cap_reached": 6,
-     "content_excluded": 68,
-     "raw_hits": 302,
-     "scene_failed": 1,
-     "searches": 10
-    },
-    "wikimedia": {
-     "content_excluded": 5,
-     "raw_hits": 61,
-     "searches": 10
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 5,
-    "catalogued": 1257,
-    "downloaded": 8,
-    "library": {
-     "catalogued_director": 29,
-     "eligible": 3,
-     "reserve_locked": 0,
-     "selected": 3,
-     "with_file": 9
-    },
-    "library_rendered": 1,
-    "on_theme": 6,
-    "on_theme_left_out": {
-     "pt-dcec7c82-0577-4552-a0ad-52ac7f0409fb": "scene check",
-     "pt-f9fcf9e7-b137-4f19-9742-2a503fb32289": "scene check",
-     "pxb-19512": "scene check"
-    },
-    "reachable": 18,
-    "rendered": 3,
-    "screen_time": {
-     "BpCX1Shg1r": 0.83,
-     "Iu8cjPV0F6": 2.38,
-     "pt-fe1281f7-fac2-4b4f-8499-695ef18eb550": 4.79
-    },
-    "stock": {
-     "candidates": 9,
-     "on_theme": 3
-    }
-   },
-   "run": "49842535222",
-   "theme": "american_football",
-   "used_ids": [
-    "pt-fe1281f7-fac2-4b4f-8499-695ef18eb550",
-    "BpCX1Shg1r",
-    "Iu8cjPV0F6"
-   ]
-  },
-  {
    "at": "2026-12-16T17:17:18+00:00",
    "counts": {
     "coverr": {
@@ -7362,6 +7299,84 @@
     "scene-e6e37fbcdf7eac089ef70ff80abfa991",
     "scene-3b9841a32dd7647433be7ac0e99738ad",
     "pxb-259191"
+   ]
+  },
+  {
+   "at": "2026-12-24T08:43:28+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 35,
+     "missing_cache": 10,
+     "searches": 18
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "raw_hits": 3,
+     "searches": 3
+    },
+    "peertube": {
+     "missing_cache": 3
+    },
+    "pixabay": {
+     "content_excluded": 41,
+     "missing_cache": 11,
+     "raw_hits": 803,
+     "searches": 24
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 73,
+     "searches": 1
+    },
+    "upload": {
+     "used": 5
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "missing_cache": 5,
+     "raw_hits": 38,
+     "searches": 11
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1578,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 4,
+     "eligible": 12,
+     "reserve_locked": 0,
+     "selected": 8,
+     "with_file": 0
+    },
+    "library_rendered": 5,
+    "on_theme": 22,
+    "on_theme_left_out": {
+     "pxb-208442": "look-alike cut"
+    },
+    "reachable": 18,
+    "rendered": 5,
+    "screen_time": {
+     "scene-0f623ae4dc48db9ac6cc77006063695a": 1.83,
+     "scene-235052617682e2dd725ce49b045399c0": 1.88,
+     "scene-5d8a0b6b4714b39757cf1938345d57c8": 1.83,
+     "scene-5d99c92fdd9d4b3667e37240c4c0f610": 0.92,
+     "scene-91d5c8816cdb99c97981c491ff98a0b2": 2.54
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 10
+    }
+   },
+   "run": "51541044881",
+   "theme": "street_sports",
+   "used_ids": [
+    "scene-5d8a0b6b4714b39757cf1938345d57c8",
+    "scene-5d99c92fdd9d4b3667e37240c4c0f610",
+    "scene-235052617682e2dd725ce49b045399c0",
+    "scene-0f623ae4dc48db9ac6cc77006063695a",
+    "scene-91d5c8816cdb99c97981c491ff98a0b2"
    ]
   }
  ]
