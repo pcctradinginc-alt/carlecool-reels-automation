@@ -2,59 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-19T07:49:20+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 5,
-     "content_excluded": 37,
-     "missing_cache": 10,
-     "raw_hits": 2,
-     "searches": 8
-    },
-    "peertube": {
-     "raw_hits": 45,
-     "searches": 3
-    },
-    "pixabay": {
-     "cap_reached": 2,
-     "content_excluded": 64,
-     "missing_cache": 28,
-     "raw_hits": 703,
-     "searches": 15
-    },
-    "wikimedia": {
-     "raw_hits": 3,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 4,
-    "catalogued": 1382,
-    "downloaded": 7,
-    "library": {
-     "catalogued_director": 72,
-     "eligible": 0,
-     "reserve_locked": 0,
-     "selected": 0,
-     "with_file": 18
-    },
-    "on_theme": 14,
-    "on_theme_left_out": {
-     "LTkLUjOy6A": "look-alike cut",
-     "pxb-44461": "look-alike cut"
-    },
-    "reachable": 36,
-    "stock": {
-     "candidates": 18,
-     "on_theme": 14
-    }
-   },
-   "run": "50457343234",
-   "theme": "ballet_dance",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-19T08:13:31+00:00",
    "counts": {
     "coverr": {
@@ -7595,6 +7542,82 @@
    "run": "51657037838",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-24T20:24:07+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 70,
+     "missing_cache": 39,
+     "raw_hits": 2,
+     "searches": 8
+    },
+    "europeana": {
+     "missing_cache": 1,
+     "searches": 3
+    },
+    "nara": {
+     "content_excluded": 1,
+     "missing_cache": 2
+    },
+    "pixabay": {
+     "content_excluded": 60,
+     "missing_cache": 22,
+     "raw_hits": 753,
+     "searches": 16
+    },
+    "prelinger": {
+     "content_excluded": 22,
+     "missing_cache": 1,
+     "raw_hits": 73,
+     "searches": 1
+    },
+    "upload": {
+     "used": 4
+    },
+    "wikimedia": {
+     "missing_cache": 1,
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1605,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 145,
+     "eligible": 13,
+     "reserve_locked": 0,
+     "selected": 11,
+     "with_file": 8
+    },
+    "library_rendered": 4,
+    "on_theme": 30,
+    "on_theme_left_out": {
+     "scene-4765b52d3728316c6735899794f64d13": "look-alike cut"
+    },
+    "reachable": 26,
+    "rendered": 4,
+    "screen_time": {
+     "scene-152653d9be35b0f353b1a2b226f56f5d": 0.62,
+     "scene-19d09ff93ae29814a7b2a9d0befe6204": 1.54,
+     "scene-5e877059e143b6ba547fb36947bd3435": 2.42,
+     "scene-649e98b356cc6548c24ae79a3a1797b8": 4.42
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "run": "51657917637",
+   "theme": "rooftop_friends",
+   "used_ids": [
+    "scene-5e877059e143b6ba547fb36947bd3435",
+    "scene-152653d9be35b0f353b1a2b226f56f5d",
+    "scene-19d09ff93ae29814a7b2a9d0befe6204",
+    "scene-649e98b356cc6548c24ae79a3a1797b8"
+   ]
   }
  ]
 }
