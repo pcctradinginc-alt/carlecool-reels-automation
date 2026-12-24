@@ -1377,6 +1377,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             shot, tempo = sync_v4.retime(shot, starts[index], sync_points, impulses, wanted,
                                          source_durations[shot.source_index],
                                          shot_look[index + 1]["dissolve_in"] if index + 1 < len(storyboard) else 0.0)
+            if motion_plan and tempo == wanted and not sync_plan.clear_in_slow_motion(
+                    shot, starts[index], sync_points, tempo,
+                    lambda k, offset, span, speed: clip_motion.preview(str(videos[k]), offset, span, speed)):
+                shot, tempo = storyboard[index], sync_v4.REAL_TIME
             if tempo != wanted:
                 sync_realtime.append(index + 1)
                 print(f"Sync, shot {index + 1}: kept in real time, the movement cannot be placed in slow motion")

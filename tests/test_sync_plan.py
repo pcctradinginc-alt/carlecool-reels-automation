@@ -313,3 +313,14 @@ def test_the_sound_of_the_reel_is_compared_with_the_song_itself():
     assert abs(found["audio_offset_vs_plan_ms"] - 90) <= 1 and abs(found["audio_drift_ms"]) <= 1
     other = np.random.default_rng(5).standard_normal(len(reel))
     assert validation.offset_to_source(other, reel)["audio_offset_vs_plan_ms"] is None
+
+
+def test_a_movement_lost_in_slow_motion_keeps_its_shot_in_real_time():
+    shot, slow = Shot(0, 1.0, 2.0), (2.0, False)
+    clear = lambda *a: ({"t": 0.8, "strength": 0.6, "lead": 0.4},)
+    soft = lambda *a: ({"t": 0.8, "strength": 0.1, "lead": 0.4},)
+    assert sp.clear_in_slow_motion(shot, 3.0, [3.8], slow, clear)
+    assert not sp.clear_in_slow_motion(shot, 3.0, [3.8], slow, soft)
+    assert not sp.clear_in_slow_motion(shot, 3.0, [4.2], slow, clear)       # clear, but beside the accent
+    assert not sp.clear_in_slow_motion(shot, 3.0, [3.8], sync_v4.RAMP, clear)
+    assert sp.clear_in_slow_motion(shot, 3.0, [9.0], slow, soft)            # nothing on the music here
