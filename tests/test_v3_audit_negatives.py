@@ -149,3 +149,32 @@ def test_steady_pan_and_a_flash_are_not_impulses(tmp_path):
     still = np.repeat(_texture(h, w, seed=2)[:h, :w][None], n, axis=0).copy()
     still[24] = np.clip(still[24] * 1.8, 0, 255)  # one bright frame
     assert look.refine_impulse(_frames_video(tmp_path, still, "flash"), 1.0) is None
+
+
+def song_and_reel(tmp_path, late_s=0.0):
+    """A song whose loud accents sit 90 ms after the planned beats, and a Reel playing it `late_s` too late."""
+    path = reel(tmp_path, [t + 0.09 + late_s for t in GRID])
+    clicks(tmp_path / "song.wav", [t + 0.09 for t in GRID], 3.0)
+    return path, validation.decode_audio(tmp_path / "song.wav")
+
+
+def test_correct_sound_is_not_called_late_because_the_accents_are(tmp_path):
+    path, song = song_and_reel(tmp_path)
+    old, new = check(path), check(path, song=song)
+    assert old["audio_offset_vs_plan_ms"] > 80 and old["audio_offset_method"] == "accents"   # the false correction
+    assert abs(new["audio_offset_vs_plan_ms"]) < 5 and new["audio_offset_method"] == "song"
+    assert not any("audio offset" in v for v in new["verdict"]["violations"])
+    assert old["cut_sync_within_80ms"] == new["cut_sync_within_80ms"]      # the cut check stays as strict
+
+
+def test_really_shifted_sound_is_still_caught_against_the_song(tmp_path):
+    path, song = song_and_reel(tmp_path, late_s=0.12)
+    m = check(path, song=song)
+    assert 110 < m["audio_offset_vs_plan_ms"] < 130
+    assert any("audio offset" in v for v in m["verdict"]["violations"])
+
+
+def test_sound_that_does_not_match_the_song_keeps_the_estimate(tmp_path):
+    path, _ = song_and_reel(tmp_path)
+    m = check(path, song=np.random.default_rng(5).standard_normal(3 * validation.AUDIO_SR).astype(np.float32))
+    assert m["audio_offset_method"] == "accents" and m["audio_offset_vs_plan_ms"] > 80

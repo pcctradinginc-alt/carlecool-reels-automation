@@ -22,6 +22,7 @@ MIX = {"club": 0.50, "ballet": 0.30, "dance": 0.20}
 GROUPS = tuple(MIX)
 TOLERANCE = 0.12
 MIN_CLIPS = {"club": 3, "ballet": 2, "dance": 2}
+RESERVE = 1            # clips a quota leaves above MIN_CLIPS: the scene check comes later and may take one
 CLUB_THEMES = ("nightlife_dj", "music_machines")
 CLUB_WORDS = ("dj", "club", "nightclub", "party", "rave", "dance floor")
 DARK = 0.34            # mean brightness (0–1): ballet and dance have to live in the club's night
@@ -61,8 +62,8 @@ def dark(entries: dict, need: int) -> set:
 
 
 def counts(limit: int) -> dict:
-    limit = max(8, limit)
-    out = {g: max(MIN_CLIPS[g], round(limit * share)) for g, share in MIX.items()}
+    limit = max(11, limit)
+    out = {g: max(MIN_CLIPS[g] + 2 * RESERVE, round(limit * share)) for g, share in MIX.items()}
     out["club"] = max(MIN_CLIPS["club"], limit - out["ballet"] - out["dance"])
     return out
 
@@ -194,11 +195,14 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
 
 
 def keeps_mix(i, groups, remaining, need):
-    """May clip `i` be left out? Not when its world would then have too few clips for its share."""
+    """May clip `i` be left out? Not when its world would then have too few clips for its share.
+
+    Run 51532035061: three dance clips, the people rule took one (a dancer in a hoodie at night has no
+    detectable face), the scene check another: one was left and no Reel came out."""
     kind = groups.get(i)
     if kind not in MIX:
         return True
-    floor = max(MIN_CLIPS[kind], round(need * MIX[kind]))
+    floor = max(MIN_CLIPS[kind] + RESERVE, round(need * MIX[kind]))
     return sum(groups.get(j) == kind for j in remaining) > floor
 
 

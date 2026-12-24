@@ -8864,6 +8864,73 @@
         "space": "tight",
         "bpm": 92.3
       }
+    },
+    {
+      "at": "2026-12-24T07:31:41+00:00",
+      "kind": "test",
+      "run_id": 51535191648,
+      "track_id": "2437525047",
+      "video_ids": [
+        "scene-262a523a7ffe0a8a73df0cd8f574f8c1",
+        "scene-e461b9a4c52b505e270c3ec3658d11f7",
+        "scene-856b6d58058316837da67c8dfd8b0ebf",
+        "scene-424fd2696b672160f7f23f3e2ff9aadc",
+        "scene-4938038eb08a96454725d75baa42f36d"
+      ],
+      "sha256": "8047807d373645fae573f6a9f59ad07833fdd4d04d52547823535a5d813a088c",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "hook",
+      "length_bucket": "very_short",
+      "director": "diamond_visuals",
+      "bildwelt": "club_red",
+      "dominant_colour": "Signal Red",
+      "director_version": "3.3.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
+    },
+    {
+      "at": "2026-12-24T07:31:46+00:00",
+      "kind": "daily",
+      "run_id": 51533339939,
+      "track_id": "2437525038",
+      "video_ids": [
+        "TSjFxZ6Pvq",
+        "scene-45193822f717c8b7af033a88b15e47d9",
+        "d8zYW2mvia",
+        "scene-cdf6ef7213bbf936c0af105d02c480e4",
+        "scene-4438a045855f3ac389f8eb995e5719f9",
+        "scene-08f71c8ca2f8f9607e2107dc317bd7ef",
+        "pxb-159243"
+      ],
+      "sha256": "d83ca2c90fe563fd36fa9d6d5c215bc947f697bb7ac814f40570448250718ee4",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "friendship",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "narrative",
+      "director": "anthony_mandler",
+      "bildwelt": "ride",
+      "dominant_colour": "Sunset Gold",
+      "director_version": "3.1.0",
+      "slot": "2026-12-24",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 152.0
+      }
     }
   ]
 }

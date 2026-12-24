@@ -15,6 +15,7 @@ from pathlib import Path
 import os
 import json
 import subprocess
+import zlib
 
 from .analysis import AudioFeatures
 from . import song_structure, sync_v4
@@ -1225,7 +1226,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                       [t for t in techniques if t != "match_cut"], fps=FPS, locked=locked_fx,
                                       max_share=float((v3_cfg.get("editing_grammar") or {}).get("max_effect_share") or 0.0),
                                       force=force, anchors=anchors,
-                                      no_freeze={payoff_info["slot"]} if payoff_info.get("slot") is not None else set())
+                                      no_freeze={payoff_info["slot"]} if payoff_info.get("slot") is not None else set(),
+                                      # the same Reel always gets the same turn, the next one another
+                                      turn=zlib.crc32(repr([(sh.source_index, round(sh.source_offset, 2))
+                                                            for sh in storyboard]).encode()),
+                                      luma={i: float(d["luma"]) for i, d in enumerate(dna or [])
+                                            if d and d.get("luma") is not None},
+                                      source_fps=lambda k, at, span: look_mod.distinct_fps(videos[k], at, span))
         for i, eff in sorted(sampling_plan["effects"].items()):
             print(f"Sampling, shot {i + 1}: {eff['kind']} – {eff['reason']}")
         for t, why in sampling_plan["skipped"].items():
@@ -1332,6 +1339,15 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                 snares=[float(t) for t in (getattr(features, "snares", ()) or ())],
                                 kicks=[float(t) for t in (getattr(features, "kicks", ()) or ())],
                                 whip_ok=whip_ok, dark_cuts=dark_cuts)
+        if (v3_cfg.get("editing_grammar") or {}).get("freeze_flash") and "flash" in look["transitions"]:
+            # a frozen picture lit like a flash photo; it counts as one of the director's special moments
+            top = (look.get("special_per_20s") or [0, 99])[1]
+            room = float(top) * length / 20.0 + 1e-6 - sum((specials or {}).values())
+            for i, eff in effects.items():
+                if eff["kind"] == "freeze" and eff.get("hit_s") is not None and room >= 1:
+                    eff["flash"] = float((reach.FX.get(v3_director) or reach.DEFAULT).get("flash") or 0.12)
+                    specials["flash"] = specials.get("flash", 0) + 1
+                    room -= 1
         print(f"Director transitions: {specials or 'hard cuts only'} (cap {look.get('special_per_20s')} per 20 s)")
     for i in range(1, len(storyboard)):  # Sync V4: a hard cut on the end of a break and on the drop
         if song_structure.pinned(starts[i], protected) and shot_look[i]["dissolve_in"]:
@@ -1510,6 +1526,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             if small == sync_v4.REAL_TIME:
                 slowed += 1
                 applied[-1]["speed_ramp" if tempo[1] else "slowmo"] = True
+        if index in effects and effects[index]["kind"] == "impact_ramp":
+            from . import sampling
+            chain.append(sampling.time_filter(effects[index]))
+            applied[-1]["speed_ramp"] = True
         if not aligned_action and look and look.get("step_print") and index % 3 == 2 and 0 < index < len(storyboard) - 1:
             chain.append("fps=12")  # step-printing: every frame held twice
         # A shot that starts between two source frames began one frame too late in ffmpeg: everything in
@@ -1680,6 +1700,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 a, b = sampling.global_shift(src_frames), sampling.global_shift(part_frames)
                 check = ({"verified": None, "why": "no measurable global movement"} if abs(a) < 0.05
                          else {"verified": bool(a * b < 0), "source_shift": round(a, 3), "rendered_shift": round(b, 3)})
+            elif effects[index]["kind"] == "impact_ramp":
+                check = sampling.verify_ramp(effects[index], part_frames,
+                                             vision.frames(source, shot.source_offset, 2 * n_frames, 2 * FPS), FPS)
             effect_checks.append({"shot": index + 1, **effects[index], **check})
         shot_start = shot_end
         files.append(part)
@@ -1778,17 +1801,17 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         music_events = sorted({round(float(t), 4) for t in list(getattr(features, "beats", ()) or ())
                                + list(getattr(features, "kicks", ()) or ())
                                + list(getattr(features, "downbeats", ()) or ())})
-        song_part = None
-        if v4:
-            part = work / "song_part.wav"   # the song as planned, not as muxed
-            _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{float(features.excerpt_start):.4f}", "-t",
-                  f"{length:.4f}", "-i", str(audio), "-vn", str(part)])
-            song_part = validation.decode_audio(part)
         dissolve_cuts = {k for k in range(len(cut_times)) if shot_look[k + 1]["dissolve_in"] > 0}
         # off-beat cuts are marked from the PLAN (> 120 ms from every planned music event),
         # before the export is looked at; only these are left out of the sync check
+        marked = music_events + list(heard or ())    # Sync V4: a cut placed on a heard accent is checked too
         offbeat_cuts = {k for k, c in enumerate(cut_times)
-                        if not music_events or min(abs(c - e) for e in music_events) > 0.12}
+                        if not marked or min(abs(c - e) for e in marked) > 0.12}
+        part = work / "song_part.wav"   # the song as planned, not as muxed
+        _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{float(features.excerpt_start):.4f}", "-t",
+              f"{length:.4f}", "-i", str(audio), "-vn", str(part)])
+        song_part = validation.decode_audio(part)
+
         def check():
             return validation.measure(output, fps=FPS, planned_cuts=cut_times, music_events=music_events,
                                           motion=dict(sync_check or {}, planned=len(sync_points)),
@@ -1800,7 +1823,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                           loop_planned=bool((format_info or {}).get("format") == "impossible_loop"
                                                             or "loop" in str((story or {}).get("dramaturgy") or "")
                                                             or loop_sealed),
-                                          loop_rendered=bool(loop_sealed), song=song_part)
+                                          loop_rendered=bool(loop_sealed), song=song_part, dense=v4)
         try:
             measured = check()
             # Independent audit (P0.4): at most two TARGETED corrections, each a new export of
@@ -1812,9 +1835,14 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 ver0 = measured.get("verdict") or {}
                 fixable = [v for v in ver0.get("violations") or []
                            if v.startswith(("audio offset vs plan", "A/V end", "A/V start"))]
+                # only a measurement against the song itself may move the sound; an estimate from the
+                # accents heard stays a reported failure
+                exact = measured.get("audio_offset_method") == "song"
+                if not exact:
+                    fixable = [v for v in fixable if not v.startswith("audio offset vs plan")]
                 if not fixable:
                     break
-                shift = (measured.get("audio_offset_vs_plan_ms") or 0.0) / 1000.0
+                shift = (measured.get("audio_offset_vs_plan_ms") or 0.0) / 1000.0 if exact else 0.0
                 before = {k: measured.get(k) for k in ("audio_offset_vs_plan_ms", "av_end_offset_ms",
                                                        "av_start_offset_ms")}
                 excerpt_start = max(0.0, excerpt_start + shift)
@@ -1844,6 +1872,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                     "measured": matches},
                      "twist": twist}
         ver = measured.get("verdict") or {}
+        print(f"Sound against the plan: {measured.get('audio_offset_vs_plan_ms')} ms, drift "
+              f"{measured.get('audio_drift_ms')} ms (measured by: {measured.get('audio_offset_method')})")
         if v4:
             print("Sync V4, finished file: " + ", ".join(f"{k} {measured.get(k)}" for k in (
                 "audio_offset_vs_plan_ms", "audio_drift_ms", "cut_sync_within_80ms", "cut_measurement_coverage",
