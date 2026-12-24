@@ -2,96 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-16T15:45:48+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 2,
-     "content_excluded": 59,
-     "missing_cache": 22,
-     "raw_hits": 4,
-     "searches": 11,
-     "used": 3
-    },
-    "europeana": {
-     "missing_cache": 6,
-     "raw_hits": 2,
-     "searches": 1,
-     "used": 1
-    },
-    "nara": {
-     "missing_cache": 2
-    },
-    "peertube": {
-     "missing_cache": 1
-    },
-    "pixabay": {
-     "cap_reached": 2,
-     "content_excluded": 35,
-     "missing_cache": 58,
-     "raw_hits": 458,
-     "searches": 10,
-     "used": 2
-    },
-    "prelinger": {
-     "content_excluded": 7,
-     "missing_cache": 53,
-     "raw_hits": 35,
-     "scene_failed": 2,
-     "searches": 1
-    },
-    "wikimedia": {
-     "missing_cache": 1,
-     "raw_hits": 16,
-     "scene_failed": 1,
-     "searches": 2
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 7,
-    "catalogued": 1250,
-    "downloaded": 20,
-    "library": {
-     "catalogued_director": 10,
-     "eligible": 16,
-     "reserve_locked": 0,
-     "selected": 7,
-     "with_file": 6
-    },
-    "library_rendered": 2,
-    "on_theme": 33,
-    "on_theme_left_out": {
-     "pl-ThisIsMy1940_2": "scene check",
-     "pl-golden_gate_city": "scene check",
-     "wm-ad75e06157bf": "scene check"
-    },
-    "reachable": 24,
-    "rendered": 6,
-    "screen_time": {
-     "BpCX1Shg1r": 1.58,
-     "QiVJV8154c": 3.17,
-     "aHgwiHJPug": 3.21,
-     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_682347": 3.29,
-     "pxb-247675": 3.21,
-     "pxb-284572": 4.67
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 17
-    }
-   },
-   "run": "49833170029",
-   "theme": "road_trip",
-   "used_ids": [
-    "QiVJV8154c",
-    "aHgwiHJPug",
-    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_682347",
-    "pxb-284572",
-    "pxb-247675",
-    "BpCX1Shg1r"
-   ]
-  },
-  {
    "at": "2026-12-16T16:17:19+00:00",
    "counts": {
     "coverr": {
@@ -7376,6 +7286,88 @@
     "scene-8c56a136f3c2bc2116cb779185ad6c58",
     "scene-31aaaecf2f2f348e887a5b86281c5238",
     "scene-d1ff342c166042b4699fce23fc266290"
+   ]
+  },
+  {
+   "at": "2026-12-24T08:39:47+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 37,
+     "missing_cache": 6,
+     "raw_hits": 2,
+     "searches": 8
+    },
+    "europeana": {
+     "content_excluded": 1,
+     "missing_cache": 1,
+     "raw_hits": 6,
+     "searches": 1
+    },
+    "nara": {
+     "missing_cache": 2
+    },
+    "peertube": {
+     "missing_cache": 1
+    },
+    "pixabay": {
+     "cap_reached": 1,
+     "content_excluded": 25,
+     "missing_cache": 61,
+     "raw_hits": 783,
+     "searches": 18,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 8,
+     "missing_cache": 3,
+     "raw_hits": 73,
+     "searches": 1
+    },
+    "upload": {
+     "used": 2
+    },
+    "wikimedia": {
+     "content_excluded": 3,
+     "raw_hits": 6,
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1581,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 148,
+     "eligible": 16,
+     "reserve_locked": 0,
+     "selected": 8,
+     "with_file": 16
+    },
+    "library_rendered": 2,
+    "on_theme": 27,
+    "on_theme_left_out": {
+     "scene-48ed5e8515268f086243c379e75c7739": "look-alike cut",
+     "scene-5d39d65ff53e3a24724beaddc5916dfa": "look-alike cut"
+    },
+    "reachable": 29,
+    "rendered": 3,
+    "screen_time": {
+     "pxb-389194": 7.75,
+     "scene-96739363b47b265ba617fdb7520e4993": 1.92,
+     "scene-f7f7cd22fec2e5c17327554b3e068cb8": 2.0
+    },
+    "stock": {
+     "candidates": 13,
+     "on_theme": 11
+    }
+   },
+   "run": "51541033847",
+   "theme": "classic_cars",
+   "used_ids": [
+    "scene-f7f7cd22fec2e5c17327554b3e068cb8",
+    "scene-96739363b47b265ba617fdb7520e4993",
+    "pxb-389194"
    ]
   }
  ]
