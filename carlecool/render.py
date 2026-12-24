@@ -1736,6 +1736,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         # before the export is looked at; only these are left out of the sync check
         offbeat_cuts = {k for k, c in enumerate(cut_times)
                         if not music_events or min(abs(c - e) for e in music_events) > 0.12}
+        part = work / "song_part.wav"   # the song as planned, not as muxed
+        _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{float(features.excerpt_start):.4f}", "-t",
+              f"{length:.4f}", "-i", str(audio), "-vn", str(part)])
+        song_part = validation.decode_audio(part)
+
         def check():
             return validation.measure(output, fps=FPS, planned_cuts=cut_times, music_events=music_events,
                                           motion=dict(sync_check or {}, planned=len(sync_points)),
@@ -1747,7 +1752,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                           loop_planned=bool((format_info or {}).get("format") == "impossible_loop"
                                                             or "loop" in str((story or {}).get("dramaturgy") or "")
                                                             or loop_sealed),
-                                          loop_rendered=bool(loop_sealed))
+                                          loop_rendered=bool(loop_sealed), song=song_part)
         try:
             measured = check()
             # Independent audit (P0.4): at most two TARGETED corrections, each a new export of
@@ -1759,9 +1764,14 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 ver0 = measured.get("verdict") or {}
                 fixable = [v for v in ver0.get("violations") or []
                            if v.startswith(("audio offset vs plan", "A/V end", "A/V start"))]
+                # only a measurement against the song itself may move the sound; an estimate from the
+                # accents heard stays a reported failure
+                exact = measured.get("audio_offset_method") == "song"
+                if not exact:
+                    fixable = [v for v in fixable if not v.startswith("audio offset vs plan")]
                 if not fixable:
                     break
-                shift = (measured.get("audio_offset_vs_plan_ms") or 0.0) / 1000.0
+                shift = (measured.get("audio_offset_vs_plan_ms") or 0.0) / 1000.0 if exact else 0.0
                 before = {k: measured.get(k) for k in ("audio_offset_vs_plan_ms", "av_end_offset_ms",
                                                        "av_start_offset_ms")}
                 excerpt_start = max(0.0, excerpt_start + shift)
@@ -1791,6 +1801,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                     "measured": matches},
                      "twist": twist}
         ver = measured.get("verdict") or {}
+        print(f"Sound against the plan: {measured.get('audio_offset_vs_plan_ms')} ms, drift "
+              f"{measured.get('audio_drift_ms')} ms (measured by: {measured.get('audio_offset_method')})")
         print(f"V3 validation: {ver.get('status')}; violations {ver.get('violations') or 'none'}; "
               f"unmeasured {ver.get('unmeasured') or 'none'}")
         print(f"Opening (first 2 s): score {opened.get('score')} {opened.get('flags') or ''}")
