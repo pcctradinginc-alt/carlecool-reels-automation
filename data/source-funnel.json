@@ -2,72 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-19T06:57:46+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 7,
-     "content_excluded": 26,
-     "missing_cache": 12,
-     "raw_hits": 1,
-     "searches": 8,
-     "used": 2
-    },
-    "pixabay": {
-     "content_excluded": 62,
-     "missing_cache": 28,
-     "raw_hits": 618,
-     "scene_failed": 2,
-     "searches": 15,
-     "used": 3
-    },
-    "wikimedia": {
-     "raw_hits": 8,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1380,
-    "downloaded": 9,
-    "library": {
-     "catalogued_director": 40,
-     "eligible": 0,
-     "reserve_locked": 0,
-     "selected": 0,
-     "with_file": 26
-    },
-    "library_rendered": 0,
-    "on_theme": 16,
-    "on_theme_left_out": {
-     "pxb-142039": "scene check",
-     "pxb-29313": "scene check"
-    },
-    "reachable": 44,
-    "rendered": 5,
-    "screen_time": {
-     "fAZYofXzS9": 3.88,
-     "nTTeIJ9gD5": 5.88,
-     "pxb-145761": 1.96,
-     "pxb-1630": 1.0,
-     "pxb-268221": 2.96
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 16
-    }
-   },
-   "run": "50456253129",
-   "theme": "ballet_dance",
-   "used_ids": [
-    "pxb-145761",
-    "pxb-1630",
-    "nTTeIJ9gD5",
-    "pxb-268221",
-    "fAZYofXzS9"
-   ]
-  },
-  {
    "at": "2026-12-19T07:49:20+00:00",
    "counts": {
     "coverr": {
@@ -7626,6 +7560,41 @@
     "scene-d1ff342c166042b4699fce23fc266290",
     "scene-efc876ffae56addcc9d0c6b42913e3e9"
    ]
+  },
+  {
+   "at": "2026-12-24T20:01:55+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 1,
+     "searches": 8
+    },
+    "europeana": {
+     "refetched": 3
+    },
+    "nara": {
+     "refetched": 2
+    },
+    "peertube": {
+     "raw_hits": 45,
+     "refetched": 1,
+     "searches": 3
+    },
+    "pixabay": {
+     "raw_hits": 400,
+     "refetched": 2,
+     "searches": 8
+    },
+    "wikimedia": {
+     "content_excluded": 6,
+     "raw_hits": 28,
+     "refetched": 4,
+     "searches": 3
+    }
+   },
+   "kind": "library",
+   "run": "51657037838",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
