@@ -2,73 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-18T05:29:49+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 2,
-     "content_excluded": 52,
-     "missing_cache": 30,
-     "raw_hits": 3,
-     "searches": 7,
-     "used": 1
-    },
-    "nara": {
-     "used": 1
-    },
-    "pixabay": {
-     "cap_reached": 6,
-     "content_excluded": 61,
-     "missing_cache": 45,
-     "raw_hits": 379,
-     "searches": 10,
-     "used": 3
-    },
-    "wikimedia": {
-     "content_excluded": 5,
-     "raw_hits": 24,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 11,
-    "catalogued": 1342,
-    "downloaded": 11,
-    "library": {
-     "catalogued_director": 59,
-     "eligible": 1,
-     "reserve_locked": 0,
-     "selected": 1,
-     "with_file": 16
-    },
-    "library_rendered": 1,
-    "on_theme": 17,
-    "on_theme_left_out": {},
-    "reachable": 34,
-    "rendered": 5,
-    "screen_time": {
-     "QEYI0ESuiE": 4.58,
-     "nara-33506": 0.75,
-     "pxb-11606": 4.0,
-     "pxb-3415": 2.42,
-     "pxb-381248": 2.96
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 16
-    }
-   },
-   "run": "50231171477",
-   "theme": "kindness",
-   "used_ids": [
-    "nara-33506",
-    "pxb-381248",
-    "pxb-11606",
-    "QEYI0ESuiE",
-    "pxb-3415"
-   ]
-  },
-  {
    "at": "2026-12-18T10:45:49+00:00",
    "counts": {
     "coverr": {
@@ -7500,6 +7433,50 @@
     "scene-931a6d1f78b19d42c622f2dff50d8808",
     "scene-696e70ad2546a9491159958291bb95d4",
     "scene-ba65d0fae68d57b5fb7e1c627d36b832"
+   ]
+  },
+  {
+   "at": "2026-12-24T12:45:49+00:00",
+   "counts": {
+    "upload": {
+     "used": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1612,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 47,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 1
+    },
+    "library_rendered": 4,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 1,
+    "rendered": 4,
+    "screen_time": {
+     "scene-4e50aa9dfef8790a791fea9a72667867": 1.12,
+     "scene-8c1a80f90e35a3e2b16f3005399af83e": 2.08,
+     "scene-9ee7272dd7ad979e1fa9d212c907c67d": 0.83,
+     "scene-ee51bab4f598fe88b8f009271b5a3ce3": 3.75
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "51586383413",
+   "theme": "grace_grit",
+   "used_ids": [
+    "scene-4e50aa9dfef8790a791fea9a72667867",
+    "scene-ee51bab4f598fe88b8f009271b5a3ce3",
+    "scene-8c1a80f90e35a3e2b16f3005399af83e",
+    "scene-9ee7272dd7ad979e1fa9d212c907c67d"
    ]
   }
  ]
