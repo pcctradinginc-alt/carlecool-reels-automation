@@ -183,6 +183,9 @@ def grain_filter(level: int, index: int) -> str:
             f"[gp{index}][gg{index}]blend=all_mode=overlay:all_opacity={opacity:.3f}:c1_opacity=0:c2_opacity=0")
 
 
+REEL_AAC = ("-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2")
+
+
 def loop_audio_graph(audio: Path, start: float, length: float) -> str:
     """Excerpt audio whose end flows straight back into its start (seamless loop).
 
@@ -435,12 +438,14 @@ def measure_loop_seam(path: Path) -> float | None:
 
 
 def _heard_accents(audio, start: float, length: float, work: Path) -> list[float] | None:
-    """Accents audible in this song part, found like in the finished Reel (Sync V4)."""
+    """Accents audible in this song part (Sync V4), heard in the very sound the Reel will have: same
+    crossfade at the loop, loudness and encoder as in the export. In the plain song part an accent near the
+    threshold could be planned that nobody hears in the finished file (run 51575053178)."""
     from . import validation
-    part = work / "song_part.wav"
+    part = work / "reel_sound.m4a"
     try:
-        _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{start:.4f}", "-t", f"{length:.4f}",
-              "-i", str(audio), "-vn", str(part)])
+        _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-t", "0.1", "-i", "color=s=16x16",
+              "-i", str(audio), "-filter_complex", loop_audio_graph(audio, start, length), "-map", "[a]", *REEL_AAC, str(part)])
         return [t for t, _ in validation.band_accents(validation.decode_audio(part))] or None
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
         print("Sync V4: audible accents not measured:", type(exc).__name__)
@@ -1323,6 +1328,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                           strategy=reach.picture_strategy(hook_strategy))
     if loop_sealed and len(storyboard) > 1:
         reach_fx[-1].update(zoom=None, flash=0.0)  # loop seam: last frame = first frame
+    if motion_plan:
+        # Sync V4: a push that starts fast adds its own speed to the shot and pulls the movement up to 0.1 s
+        # forward; the same zoom at an even pace leaves it on its accent
+        for i in {w[0] for p in sync_points if (w := sync_v4.slot_at(storyboard, p)) is not None}:
+            if reach_fx[i]["zoom"] and reach_fx[i]["zoom"][0] == "push":
+                reach_fx[i]["zoom"] = ("in", reach_fx[i]["zoom"][1])
     specials = None
     pan_signs = {}
     if look and look.get("transitions"):
@@ -1403,7 +1414,12 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     sync_retimed: list[int] = []   # Sync V4: slowed shots whose offset was computed again
     sync_realtime: list[int] = []  # ... and shots kept in real time for their movement
     axial = bool((look or {}).get("axial_framing"))
-    for index, shot in enumerate(storyboard):
+    order = list(range(len(storyboard)))
+    takes: dict[int, list] = {}    # Sync V4: per shot the placements rendered so far and what they showed
+    for turn, index in enumerate(order):
+        shot = storyboard[index]
+        lists = (applied, text_report, corrections, effect_checks, sync_retimed, sync_realtime, sync_dropped)
+        undo = [len(x) for x in lists], (framed, reframed, punched, zoomed, slowed, bw_shots, flashes, leaks, whips)
         styling = shot_look[index]
         source = videos[shot.source_index]
         applied.append({"slowmo": False, "bw": bool(styling.get("bw"))})
@@ -1704,6 +1720,32 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 check = sampling.verify_ramp(effects[index], part_frames,
                                              vision.frames(source, shot.source_offset, 2 * n_frames, 2 * FPS), FPS)
             effect_checks.append({"shot": index + 1, **effects[index], **check})
+        here = [p for p in sync_points if shot_start - 1e-3 <= p < shot_end - 1e-3] if motion_plan else []
+        if here:
+            # Sync V4: crop, grade, grain and flash can hide a movement that was clear in the clip. If this
+            # finished shot does not show it on its accent, another moment of the same clip is rendered.
+            done = takes.setdefault(index, [])
+            done.append({"shot": shot, "points": here, "slowmo": styling["slowmo"],
+                         "impulses": {sync_v4.key(p): impulses[sync_v4.key(p)] for p in here if sync_v4.key(p) in impulses},
+                         "seen": sync_plan.seen_in_shot(part, [p - shot_start for p in here], shot.duration)})
+            bound = (index in (0, len(storyboard) - 1) or index in effects or small != sync_v4.REAL_TIME
+                     or shot.source_index in reserved or index == (format_info or {}).get("resolution_slot")
+                     or (index == payoff_info.get("slot") and (format_info or {}).get("applied")))
+            take = None if bound else sync_plan.next_take(done, lambda tried: sync_plan.another(
+                storyboard, index, music(storyboard), records, source_durations, tried, tail=tail,
+                payoff=payoff_info.get("slot"), **clip_views))
+            if done[-1]["seen"] < len(here):
+                print(f"Sync check, shot {index + 1}: {done[-1]['seen']} of {len(here)} movements clear in the finished shot"
+                      + (f"; again from {take['shot'].source_offset:.2f} s of the clip" if take else ""))
+            if take is not None:
+                for items, count in zip(lists, undo[0]):
+                    del items[count:]
+                framed, reframed, punched, zoomed, slowed, bw_shots, flashes, leaks, whips = undo[1]
+                storyboard[index], styling["slowmo"] = take["shot"], take["slowmo"]
+                sync_points = sorted([p for p in sync_points if p not in here] + take["points"])
+                impulses.update(take["impulses"])
+                order.insert(turn + 1, index)
+                continue
         shot_start = shot_end
         files.append(part)
     concat_path = work / "concat.txt"
@@ -1754,7 +1796,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         # shorter than the audio → a hitch at the loop point). The audio graph is trimmed
         # to exactly the same length.
         "-map", "0:v:0", "-map", "[a]", "-frames:v", str(total_frames),
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
+        "-c:v", "copy", *REEL_AAC,
         "-movflags", "+faststart", str(output),
         ]
     mux(features.excerpt_start)
@@ -1877,7 +1919,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         if v4:
             print("Sync V4, finished file: " + ", ".join(f"{k} {measured.get(k)}" for k in (
                 "audio_offset_vs_plan_ms", "audio_drift_ms", "cut_sync_within_80ms", "cut_measurement_coverage",
-                "motion_sync_within_80ms", "motion_events_planned", "motion_events_measured")))
+                "cuts_not_found_in_picture", "cuts_without_audible_accent", "motion_sync_within_80ms",
+                "motion_events_planned", "motion_events_measured", "median_sync_error_ms")))
         print(f"V3 validation: {ver.get('status')}; violations {ver.get('violations') or 'none'}; "
               f"unmeasured {ver.get('unmeasured') or 'none'}")
         print(f"Opening (first 2 s): score {opened.get('score')} {opened.get('flags') or ''}")
@@ -1891,7 +1934,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 song_events, protected, structure_notes, [0.0, *cut_times],
                 ((v3_report or {}).get("validation") or {}).get("cuts_found_s")) if song_events else None,
             "clip_windows": windows or None,
-            "sync_plan": dict(motion_plan["report"], tempo_used=sum(sh in speeds for sh in storyboard))
+            "sync_plan": dict(motion_plan["report"], tempo_used=sum(sh in speeds for sh in storyboard),
+                              again={i + 1: len(t) - 1 for i, t in takes.items() if len(t) > 1})
             if motion_plan else None,
             "sync_engine": {"version": "v4" if v4 else "v3", "dropped": sync_dropped,
                             "retimed_shots": sync_retimed, "realtime_shots": sync_realtime},

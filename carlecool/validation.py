@@ -453,7 +453,9 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
     # ---- loop: audio content across the seam; file length only reported
     out["length_error_ms"] = None if vdur is None else round(abs(vdur - planned_length) * 1000, 1)
     # the player wraps when the PICTURE ends: that is the seam the beat has to cross
-    out.update(musical_loop(heard, vdur if vdur is not None else adur, beat_period))
+    # always with the same ear, V4 or not: the dense one also hears accents between the beats
+    at_seam = [round(t + a_shift, 4) for t, _ in transients(decode_audio(path))] if dense else heard
+    out.update(musical_loop(at_seam, vdur if vdur is not None else adur, beat_period))
     loop_err = out["loop_audio_error_ms"]
     av_end_ok = out["av_end_offset_ms"] is not None and abs(out["av_end_offset_ms"]) <= frame_ms + 0.5
     seam_ok = loop_seam is not None and loop_seam <= 2.0

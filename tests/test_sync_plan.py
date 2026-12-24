@@ -1,6 +1,7 @@
 """Sync V4 phase 4: clip and song planned together."""
 import json
 import subprocess
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -105,6 +106,65 @@ def test_a_cut_moves_onto_the_sound_it_belongs_to():
     assert sp.cuts_on_heard([1.0, 1.0, 1.0, 3.0], [1.5, 2.5, 3.5, 4.5], (), .8, 4.5) == [1.0, 1.0, 1.0, 3.0]
     # a shot that is shorter than allowed for a reason may stay, but not get shorter
     assert sp.cuts_on_heard([.3, 3.7], [.1], (), .5, 4.5) == [.3, 3.7]
+
+
+def test_a_shot_keeps_an_accent_for_its_movement_when_the_cut_can_choose():
+    # two sounds equally far from the planned cut: the one that leaves an accent inside both shots
+    out = sp.cuts_on_heard([2.0, 1.0, 2.0], [1.8, 2.2, 2.6, 3.0, 4.0], (), .5, 4.5)
+    assert out[0] == pytest.approx(round(2.2 * FPS) / FPS, abs=2e-3) and sum(out) == pytest.approx(5.0)
+    assert 2 * sp.NO_ACCENT_INSIDE < sp.SILENT_CUT - sp.MOVED_CUT + 1e-9          # an audible cut comes first
+
+
+def _take(shot, points, seen):
+    return {"shot": shot, "points": points, "seen": seen, "impulses": {}, "slowmo": 1.0}
+
+
+def test_a_shot_that_hides_its_movement_is_rendered_from_another_moment():
+    a, b, c = (Shot(0, x, 2.0) for x in (1.0, 2.0, 3.0))
+    new = lambda shot: _take(shot, [1.0], None)  # noqa: E731
+    asked = []
+    propose = lambda tried: asked.append(list(tried)) or new(b)  # noqa: E731
+    assert sp.next_take([_take(a, [1.0], 1)], propose) is None and not asked      # clear: nothing to do
+    assert sp.next_take([_take(a, [1.0], 0)], propose)["shot"] == b and asked == [[a]]
+    # nothing left to try: the best take seen, or the last one when no other was better
+    none = lambda tried: None  # noqa: E731
+    assert sp.next_take([_take(a, [1.0, 1.5], 1), _take(b, [1.0], 0)], none)["shot"] == a
+    assert sp.next_take([_take(a, [1.0], 0), _take(b, [1.0], 0)], none) is None
+    # and it ends, whatever the picture shows
+    many = [_take(c, [1.0], 0)] * (sp.MAX_RENDERS + 2)
+    assert sp.next_take(many, propose) is None
+
+
+def test_another_moment_of_the_clip_is_new_clean_and_not_shown_elsewhere():
+    record = rec(2.0, 5.0, 8.0)
+    board = [Shot(1, 0.0, 2.0), Shot(0, 1.0, 2.0), Shot(0, 7.0, 2.0)]
+    see = lambda k, o, n, v: [dict(i, t=i["t"] - o, lead=1.0) for i in record["impulses"] if o <= i["t"] <= o + n]  # noqa: E731
+    how = dict(grid={3.0: 1.0}, records={0: record}, durations=[10.0, 9.0])
+    got = sp.another(board, 1, how["grid"], how["records"], how["durations"], [board[1]], preview=see)
+    assert got["shot"] == Shot(0, 4.0, 2.0) and got["points"] == [3.0] and got["impulses"] == {3.0: (0, 5.0)}
+    assert sp.another(board, 1, how["grid"], how["records"], how["durations"], [board[1], got["shot"]], preview=see) is None
+    # the payoff keeps the moment it was chosen for
+    assert sp.another(board, 1, how["grid"], how["records"], how["durations"], [board[1]], payoff=1, preview=see) is None
+
+
+def test_the_accents_come_from_the_sound_of_the_finished_reel(tmp_path):
+    """Planned and measured with one ear on one sound: what the plan hears, the finished file has too."""
+    import wave
+    from carlecool import validation
+    sr, rng = 48000, np.random.default_rng(1)
+    y = .01 * rng.standard_normal(sr * 14)
+    for n, t in enumerate(np.arange(1.0, 13.0, .5)):
+        x = np.arange(int(.12 * sr)) / sr
+        y[int(t * sr):int(t * sr) + len(x)] += (.6 if n % 2 else .12) * np.exp(-x / .03) * np.sin(2 * np.pi * 70 * x)
+    song = tmp_path / "song.wav"
+    with wave.open(str(song), "wb") as f:
+        f.setnchannels(1), f.setsampwidth(2), f.setframerate(sr)
+        f.writeframes((np.clip(y, -1, 1) * 32767).astype("<i2").tobytes())
+    heard = render._heard_accents(song, 2.0, 8.0, tmp_path)
+    out = tmp_path / "reel.m4a"
+    render._run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-t", "0.1", "-i", "color=s=16x16", "-i", str(song),
+                 "-filter_complex", render.loop_audio_graph(song, 2.0, 8.0), "-map", "[a]", *render.REEL_AAC, str(out)])
+    assert len(heard) >= 8 and heard == [t for t, _ in validation.band_accents(validation.decode_audio(out))]
 
 
 def test_a_song_that_is_heard_early_moves_the_beats_only_on_clear_evidence():
@@ -271,6 +331,43 @@ def test_real_movements_are_on_the_music_in_the_finished_file(tmp_path, monkeypa
     assert m["planned"] == len(d["sync_points"]) >= 2 and m["points"] / m["planned"] >= .8
     assert sum(abs(e) <= 80 for e in m["errors_ms"]) / m["points"] >= .8 and m["median_abs_ms"] <= 45
     json.dumps(d["sync_plan"])
+
+
+@needs_ffmpeg
+def test_a_movement_hidden_in_the_rendered_shot_gets_another_moment_of_the_clip(tmp_path, monkeypatch):
+    """The first take of one inner shot counts as hidden: it is rendered again elsewhere, and nothing is counted twice."""
+    paths = [clip(tmp_path / f"{i}.mp4", 30, swings=(1.7 + .13 * i, 4.4 + .1 * i, 7.0), noise=1, seed=i + 1) for i in range(6)]
+    for k, v in {"CARLECOOL_SYNC_V4": "on", "REEL_WIDTH": "270", "REEL_HEIGHT": "480", "CARLECOOL_TEXT_AVOID": "off"}.items():
+        monkeypatch.setenv(k, v)
+    audio, features = _song(tmp_path)
+    how = dict(fit_email=False, dna=[{}] * 6, v3_director="anthony_mandler",
+               look={"cut_rules": {"avg": [2.0, 2.0], "min": .5, "max": 3.5, "sync": "downbeat"}})
+    run, starts = render._run, {}
+
+    def note(args, *more, **kw):
+        if Path(str(args[-1])).name.startswith("clip_0") and "-ss" in args:
+            starts.setdefault(Path(str(args[-1])).name, []).append((args[args.index("-ss") + 1], args[args.index("-i") + 1]))
+        return run(args, *more, **kw)
+    monkeypatch.setattr(render, "_run", note)
+    first = render.render_reel(audio, paths, features, tmp_path / "a/r.mp4", 10.0, **how)
+    a, starts = starts, {}
+    real, hidden = sp.seen_in_shot, []
+
+    def eye(part, points, length):
+        if not hidden and not str(part).endswith("clip_000.mp4"):
+            hidden.append(str(part))
+            return 0
+        return real(part, points, length)
+    monkeypatch.setattr(sp, "seen_in_shot", eye)
+    again = render.render_reel(audio, paths, features, tmp_path / "b/r.mp4", 10.0, **how)
+    part = Path(hidden[0]).name
+    assert all(len(v) == 1 for v in a.values()) and {k for k in a if a[k] != starts[k]} == {part}
+    (one, clip_one), (two, clip_two) = starts[part]
+    assert [(one, clip_one)] == a[part] and clip_two == clip_one and one != two     # the same clip, another moment
+    assert len(again["shot_look"]) == len(first["shot_look"]) == len(a)
+    m = again["motion_sync"]
+    assert m["planned"] == len(again["sync_points"]) and m["points"] / m["planned"] >= .8 and m["median_abs_ms"] <= 45
+    assert again["sync_plan"]["again"] == {int(part[5:8]) + 1: 1} and not first["sync_plan"]["again"]
 
 
 def test_the_measurement_does_not_count_what_it_cannot_see(monkeypatch):
