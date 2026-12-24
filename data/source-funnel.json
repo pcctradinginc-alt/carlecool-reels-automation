@@ -2,68 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-18T20:45:20+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 3,
-     "content_excluded": 33,
-     "missing_cache": 12,
-     "raw_hits": 1,
-     "searches": 8,
-     "used": 1
-    },
-    "pixabay": {
-     "cap_reached": 4,
-     "content_excluded": 61,
-     "missing_cache": 27,
-     "raw_hits": 565,
-     "searches": 13,
-     "used": 2
-    },
-    "wikimedia": {
-     "content_excluded": 5,
-     "raw_hits": 25,
-     "searches": 3
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1356,
-    "downloaded": 10,
-    "library": {
-     "catalogued_director": 72,
-     "eligible": 0,
-     "reserve_locked": 0,
-     "selected": 0,
-     "with_file": 24
-    },
-    "library_rendered": 0,
-    "on_theme": 17,
-    "on_theme_left_out": {
-     "pxb-50473": "look-alike cut"
-    },
-    "reachable": 42,
-    "rendered": 3,
-    "screen_time": {
-     "6KsQvucOAY": 3.17,
-     "pxb-31236": 9.49,
-     "pxb-33978": 3.25
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 17
-    }
-   },
-   "run": "50382746008",
-   "theme": "ballet_dance",
-   "used_ids": [
-    "6KsQvucOAY",
-    "pxb-33978",
-    "pxb-31236"
-   ]
-  },
-  {
    "at": "2026-12-18T20:57:02+00:00",
    "counts": {
     "coverr": {
@@ -7543,6 +7481,94 @@
     "pxb-7012",
     "pxb-7013",
     "scene-3b9841a32dd7647433be7ac0e99738ad"
+   ]
+  },
+  {
+   "at": "2026-12-24T13:43:00+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 22,
+     "missing_cache": 20,
+     "searches": 9
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "download_errors": 2,
+     "raw_hits": 6,
+     "searches": 6
+    },
+    "nara": {
+     "missing_cache": 1,
+     "scene_failed": 2
+    },
+    "peertube": {
+     "missing_cache": 6
+    },
+    "pixabay": {
+     "content_excluded": 91,
+     "missing_cache": 24,
+     "raw_hits": 1606,
+     "searches": 48,
+     "used": 2
+    },
+    "prelinger": {
+     "content_excluded": 48,
+     "raw_hits": 146,
+     "searches": 2
+    },
+    "upload": {
+     "used": 5
+    },
+    "wikimedia": {
+     "content_excluded": 7,
+     "missing_cache": 10,
+     "raw_hits": 73,
+     "searches": 22
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 8,
+    "catalogued": 1599,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 10,
+     "eligible": 17,
+     "reserve_locked": 0,
+     "selected": 8,
+     "with_file": 6
+    },
+    "library_rendered": 5,
+    "on_theme": 25,
+    "on_theme_left_out": {
+     "nara-636171234": "scene check"
+    },
+    "reachable": 24,
+    "rendered": 7,
+    "screen_time": {
+     "pxb-157396": 1.29,
+     "pxb-208442": 0.88,
+     "scene-0f623ae4dc48db9ac6cc77006063695a": 4.29,
+     "scene-235052617682e2dd725ce49b045399c0": 2.21,
+     "scene-5d8a0b6b4714b39757cf1938345d57c8": 0.92,
+     "scene-5d99c92fdd9d4b3667e37240c4c0f610": 0.62,
+     "scene-91d5c8816cdb99c97981c491ff98a0b2": 0.88
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 8
+    }
+   },
+   "run": "51584026113",
+   "theme": "street_sports",
+   "used_ids": [
+    "scene-5d8a0b6b4714b39757cf1938345d57c8",
+    "pxb-208442",
+    "pxb-157396",
+    "scene-5d99c92fdd9d4b3667e37240c4c0f610",
+    "scene-235052617682e2dd725ce49b045399c0",
+    "scene-0f623ae4dc48db9ac6cc77006063695a",
+    "scene-91d5c8816cdb99c97981c491ff98a0b2"
    ]
   }
  ]
