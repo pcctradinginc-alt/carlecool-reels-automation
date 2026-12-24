@@ -51249,7 +51249,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-23T16:50:24+00:00",
+     "at": "2026-12-24T01:23:45+00:00",
      "coverage": 0.9,
      "parts": {
       "authenticity": 0.45,
@@ -76056,7 +76056,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-17T17:26:43+00:00",
+     "at": "2026-12-24T01:23:45+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.868,
@@ -76072,7 +76072,7 @@
      "themes": {
       "running": true
      },
-     "version": "2.0.0"
+     "version": "3.1.0"
     }
    }
   },
@@ -76496,7 +76496,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-17T17:26:43+00:00",
+     "at": "2026-12-24T01:23:45+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.637,
@@ -76512,7 +76512,7 @@
      "themes": {
       "running": true
      },
-     "version": "2.0.0"
+     "version": "3.1.0"
     }
    }
   },
@@ -77248,7 +77248,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-17T17:26:43+00:00",
+     "at": "2026-12-24T01:23:45+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.591,
@@ -77264,7 +77264,7 @@
      "themes": {
       "running": true
      },
-     "version": "2.0.0"
+     "version": "3.1.0"
     }
    }
   },
@@ -124006,7 +124006,7 @@
   },
   "aUfIe8NovQ": {
    "added": "2026-12-23T16:52:48+00:00",
-   "checked_at": "2026-12-23T16:52:48+00:00",
+   "checked_at": "2026-12-24T01:25:44+00:00",
    "director": "sport",
    "dna": {
     "blockiness": 0.981,
@@ -124057,13 +124057,14 @@
    },
    "height": 2160,
    "id": "aUfIe8NovQ",
-   "last_used": "2026-12-23T16:52:48+00:00",
+   "last_used": "2026-12-24T01:25:44+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/man-running-and-holding-a-kite-aufie8novq",
    "query": "running race",
    "runs": [
-    "51384744586"
+    "51384744586",
+    "51452581821"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -124078,7 +124079,7 @@
   },
   "i8zU9liBTx": {
    "added": "2026-12-23T16:52:36+00:00",
-   "checked_at": "2026-12-23T16:52:36+00:00",
+   "checked_at": "2026-12-24T01:25:35+00:00",
    "director": "sport",
    "dna": {
     "blockiness": 1.136,
@@ -124129,13 +124130,14 @@
    },
    "height": 2160,
    "id": "i8zU9liBTx",
-   "last_used": "2026-12-23T16:52:36+00:00",
+   "last_used": "2026-12-24T01:25:35+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/woman-running-up-a-hill-i8zu9libtx",
    "query": "runner",
    "runs": [
-    "51384744586"
+    "51384744586",
+    "51452581821"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -124150,7 +124152,7 @@
   },
   "pxb-84885": {
    "added": "2026-12-23T16:53:10+00:00",
-   "checked_at": "2026-12-23T16:53:10+00:00",
+   "checked_at": "2026-12-24T01:26:00+00:00",
    "creator_name": "21778395",
    "creator_url": "https://pixabay.com/videos/id-84885/",
    "director": "sport",
@@ -124203,13 +124205,14 @@
    },
    "height": 720,
    "id": "pxb-84885",
-   "last_used": "2026-12-23T16:53:10+00:00",
+   "last_used": "2026-12-24T01:26:00+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-84885/",
    "query": "running shoes",
    "runs": [
-    "51384744586"
+    "51384744586",
+    "51452581821"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -124224,7 +124227,7 @@
   },
   "vX4nZgcRrJ": {
    "added": "2026-12-23T16:53:01+00:00",
-   "checked_at": "2026-12-23T16:53:01+00:00",
+   "checked_at": "2026-12-24T01:25:54+00:00",
    "director": "sport",
    "director_fit": {
     "sport": {
@@ -124296,13 +124299,14 @@
    },
    "height": 2160,
    "id": "vX4nZgcRrJ",
-   "last_used": "2026-12-23T16:53:01+00:00",
+   "last_used": "2026-12-24T01:25:54+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/man-running-up-a-hill-vx4nzgcrrj",
    "query": "running race",
    "runs": [
-    "51384744586"
+    "51384744586",
+    "51452581821"
    ],
    "seconds": 7.67,
    "source": "coverr",
