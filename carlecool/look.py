@@ -135,6 +135,26 @@ def probe_fps(path: Path) -> float:
         return 0.0
 
 
+def distinct_fps(path: Path, start: float, seconds: float) -> float:
+    """Different pictures per second in this window. Half of the archive's 60 fps files hold 24-30 real
+    pictures with repeats in between (24 Dec: 289 of 585); slowed down they stutter."""
+    from .clip_motion import decode, fresh_frames
+    try:
+        frames, times = decode(Path(path))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return 0.0
+    if len(frames) < 6:
+        return 0.0
+    times = times - times[0]
+    inside = (times >= start - 1e-3) & (times <= start + seconds + 1e-3)
+    if inside.sum() < 6:
+        return 0.0
+    share = float(fresh_frames(frames)[inside].mean())
+    span = float(times[inside][-1] - times[inside][0]) or 1e-3
+    # single dropped frames are no lower frame rate (as in clip_motion)
+    return (int(inside.sum()) - 1) / span * (1.0 if share >= 0.92 else share)
+
+
 def slowmo_factor(wanted: float, src_fps: float, fps: int) -> float:
     """Slow down only as far as the source's extra frames allow (no duplicated frames)."""
     if wanted <= 1.0 or src_fps < 29:

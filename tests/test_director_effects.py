@@ -65,11 +65,11 @@ def test_step_printing_only_in_dark_moving_shots():
 
 
 def test_speed_change_needs_a_hit_and_real_frames():
-    f, fast = feats(loud=[6]), lambda k: 60.0                        # 3.0 s = one second into shot 2
+    f, fast = feats(loud=[6]), lambda *a: 60.0                        # 3.0 s = one second into shot 2
     got = plan(["impact_ramp"], f, source_fps=fast)["effects"][1]
     assert got["ramp_at_s"] == 1.0
     assert sampling.source_time(got, 0.5) == 0.5 and sampling.source_time(got, 2.0) == 1.5
-    assert "high-frame-rate" in plan(["impact_ramp"], f, source_fps=lambda k: 30.0)["skipped"]["impact_ramp"]
+    assert "high-frame-rate" in plan(["impact_ramp"], f, source_fps=lambda *a: 30.0)["skipped"]["impact_ramp"]
     assert "no strong hit" in plan(["impact_ramp"], feats(), source_fps=fast)["skipped"]["impact_ramp"]
     after = plan(["impact_ramp"], feats(), source_fps=fast, anchors={1: 3.0})["effects"][1]
     assert after["hit_s"] == pytest.approx(3.0 + 1 / 24, abs=1e-3)    # the movement itself stays on its accent
@@ -141,3 +141,15 @@ def test_a_split_just_after_a_frame_is_checked_on_the_next_frame():
     effect = {"kind": "split_screen", "split_at_s": 0.501}
     assert sampling.verify(effect, [one] * 13 + [two] * 10, 24)["verified"] is True
     assert sampling.verify(effect, [one] * 23, 24)["verified"] is False
+
+
+@pytest.mark.skipif(not FFMPEG, reason="ffmpeg missing")
+def test_repeated_pictures_are_no_high_frame_rate(tmp_path):
+    from carlecool import look
+    real, padded = tmp_path / "real.mp4", tmp_path / "padded.mp4"
+    for rate, out in ((60, real), (30, padded)):
+        ff("-f", "lavfi", "-i", f"testsrc2=size=320x256:rate={rate}:d=2", "-vf", "crop=144:256:x='t*120':y=0,fps=60",   # 2 px a frame
+           "-crf", "23", "-pix_fmt", "yuv420p", str(out))
+        assert look.probe_fps(out) == pytest.approx(60)
+    assert look.distinct_fps(real, 0.5, 1.0) > 55
+    assert look.distinct_fps(padded, 0.5, 1.0) < 35

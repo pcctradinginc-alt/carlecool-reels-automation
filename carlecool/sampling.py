@@ -9,7 +9,7 @@ freeze        the picture holds to the end of the shot, from a musical pause (a 
               falls clearly below the excerpt's median) or, without one, from a strong hit; a duo
               with `freeze_flash` lights the held picture like a flash photo
 step_print    a dark, moving shot runs in blurred steps, every third frame held three times
-impact_ramp   real time up to a strong hit, half speed after it; only real high-frame-rate footage
+impact_ramp   real time up to a strong hit, half speed after it; only where the pictures for it exist
 split_screen  from a beat on, the frame splits into two 9:8 bands: the shot's own clip on top,
               a second clip of the Reel below, both in motion
 match_cut     the order of free shots is changed so consecutive shots share shape / position /
@@ -87,7 +87,8 @@ def plan(storyboard, features, timelines: dict, source_durations, techniques, *,
     there starts AT the impulse (the impulse stays on its accent and repeats on the
     subdivision), a freeze and a split only after it; a reverse never.
     `turn` rotates which technique may choose first: with a budget of one effect the same one would win
-    every Reel. `luma` {source: 0–1} and `source_fps(source)`: what step_print and impact_ramp need.
+    every Reel. `luma` {source: 0–1} and `source_fps(source, from, seconds)` (different pictures per second,
+    not the file's rate): what step_print and impact_ramp need.
     `no_freeze`: the climax. Owner, 22 Dec: never a frozen picture in the strongest moment."""
     anchors = dict(anchors or {})
     from .formats import starts as _starts, steadiness
@@ -196,7 +197,8 @@ def plan(storyboard, features, timelines: dict, source_durations, techniques, *,
                 if not h:
                     no("no strong hit on a movement")
                     continue
-                if source_fps is None or source_fps(sh.source_index) < RAMP_FPS_MIN:
+                slow_from = sh.source_offset + h[0] - a
+                if source_fps is None or source_fps(sh.source_index, slow_from, (b - h[0]) / 2) < RAMP_FPS_MIN:
                     no("no high-frame-rate footage")
                     continue
                 out[i] = {"kind": "impact_ramp", "ramp_at_s": round(h[0] - a, 4), "hit_s": round(h[0], 3),

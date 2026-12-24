@@ -1190,7 +1190,7 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                                                             for sh in storyboard]).encode()),
                                       luma={i: float(d["luma"]) for i, d in enumerate(dna or [])
                                             if d and d.get("luma") is not None},
-                                      source_fps=lambda k: look_mod.probe_fps(videos[k]))
+                                      source_fps=lambda k, at, span: look_mod.distinct_fps(videos[k], at, span))
         for i, eff in sorted(sampling_plan["effects"].items()):
             print(f"Sampling, shot {i + 1}: {eff['kind']} – {eff['reason']}")
         for t, why in sampling_plan["skipped"].items():
