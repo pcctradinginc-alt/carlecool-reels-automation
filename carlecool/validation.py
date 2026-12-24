@@ -246,6 +246,33 @@ def detect_cuts(frames: np.ndarray, fps: int) -> list[float]:
     return cuts
 
 
+STILL_CHANGE, STILL_S = 0.25, 0.3     # mean change of the grey picture below it, this long: a frozen picture
+
+
+def stands_still(path: Path, fps: int) -> bool:
+    """Would `measure` call a part of this (rendered) shot a frozen picture?"""
+    run = longest = 0
+    for step in np.abs(np.diff(decode_gray(path, fps), axis=0)).mean(axis=(1, 2)):
+        run = run + 1 if step < STILL_CHANGE else 0
+        longest = max(longest, run)
+    return longest >= int(STILL_S * fps)
+
+
+def flow_cuts(path: Path) -> list[float] | None:
+    """Sync V4: cuts as clip_motion finds them, a new picture that no movement explains. On the twelve proof
+    Reels (real clips, 23 Dec) it sees all 123 planned cuts and 80 other changes; the pixel difference
+    above sees 119 and 143 others. None when the file cannot be measured that way."""
+    from . import clip_motion
+    frames, times = clip_motion.decode(path)
+    if len(frames) < 6:
+        return None
+    times = times - times[0]
+    fresh = clip_motion.fresh_frames(frames, between=True)
+    mid, _, error, area = clip_motion.motion(frames[fresh], times[fresh])
+    half = float(np.median(np.diff(times))) / 2      # a cut is the first frame of the new shot
+    return [round(t + half, 4) for t in clip_motion.find_cuts(mid, error, area)]
+
+
 def _probe(path: Path) -> dict:
     try:
         p = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
@@ -371,6 +398,13 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
 
     # ---- cuts: found in the picture, then against what is HEARD at that moment
     found = detect_cuts(frames, fps)
+    if dense:
+        # the more exact eye first; the pixel difference only for a planned cut that one does not see
+        # (flat pictures without texture give the optical flow nothing to follow)
+        exact = flow_cuts(path) or []
+        missed = [t for c in planned_cuts if _nearest(exact, c, 0.12) is None
+                  for t in [_nearest(found, c, 0.12)] if t is not None]
+        found = sorted({*exact, *missed})
     cut_errors, offbeat, no_picture, no_audio, matched = [], 0, 0, 0, 0
     for k, c in enumerate(planned_cuts):
         if k in offbeat_cuts:
@@ -433,17 +467,17 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
 
         def planned(t):
             return any(a0 - 0.5 / fps <= t <= a1 + 0.5 / fps for a0, a1 in planned_holds)
-        dup = [i for i in range(len(d)) if d[i] < 0.25 and not planned((i + 1) / fps)]
+        dup = [i for i in range(len(d)) if d[i] < STILL_CHANGE and not planned((i + 1) / fps)]
         out["duplicate_frames_unplanned"] = len(dup)
         runs, run = [], 0
         for i in range(len(d)):
             if i in set(dup):
                 run += 1
             else:
-                if run >= int(0.3 * fps):
+                if run >= int(STILL_S * fps):
                     runs.append(run)
                 run = 0
-        if run >= int(0.3 * fps):
+        if run >= int(STILL_S * fps):
             runs.append(run)
         out["unplanned_freezes"] = len(runs)
     out.update({"audio": audio_stats(path)})

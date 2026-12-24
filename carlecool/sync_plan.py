@@ -39,6 +39,7 @@ COHERENCE_WEIGHT = 0.5
 MIN_STRENGTH = 0.25          # grade, grain and new framing swallow weaker movements
 MIN_LEAD = 0.15              # … and a rival movement nearly as fast can overtake the planned one
 MAX_RENDERS = 3              # other placements rendered for a shot whose movement does not show
+CLOSE_S = 0.08               # … when none does: within the sync limit is better than not at all
 MATCH_S = 0.3                # finished file: search range around the accent
 CUT_REACH = 0.25             # a cut belongs to a sound this close (validation.MATCH_WINDOW_S)
 SILENT_CUT, MOVED_CUT = 1.0, 0.6   # cost of a cut nobody hears / of moving one as far as allowed
@@ -462,21 +463,35 @@ def ends(board, grid: dict, records: dict, durations, slots, *, sealed=False, al
     return dict(out, board=board)
 
 
-def seen_in_shot(part, points, length: float) -> int:
+def seen_in_shot(part, points, length: float) -> tuple[int, float | None]:
     """How many of these accents (seconds after the shot's start) carry a clear movement in the rendered
-    shot, at most one frame beside: the instrument of the finished file, before the Reel is joined."""
-    return int((measure(part, points, [0.0, length]) or {}).get("within_one_frame") or 0)
+    shot, at most one frame beside: the instrument of the finished file, before the Reel is joined. And how
+    many seconds late (+) or early (-) a single movement is that shows clearly, but elsewhere."""
+    m = measure(part, points, [0.0, length]) or {}
+    seen, errors = int(m.get("within_one_frame") or 0), m.get("errors_ms") or []
+    return seen, errors[0] / 1000 if not seen and len(points) == len(errors) == 1 else None
 
 
-def another(board, i: int, grid: dict, records: dict, durations, tried, *, tail=0.0, payoff=None,
+def another(board, i: int, grid: dict, records: dict, durations, takes: list, *, tail=0.0, payoff=None,
             samples=lambda k: (), best=lambda k: None, shown=None, preview=None) -> dict | None:
-    """The next best placement of shot i with its clip, in real time, that was not rendered yet."""
+    """The next placement of shot i with its clip, in real time, that was not rendered yet: the last one moved
+    by what its movement was late or early in the picture, else the next best one."""
+    tried, last = [t["shot"] for t in takes], takes[-1]
     sh, start = board[i], _starts(board)[i]
     k = sh.source_index
     near = (tried[0].source_offset, tried[0].source_offset + tried[0].duration) if i == payoff else None
     taken = [(x.source_offset, x.source_offset + x.duration) for n, x in enumerate(board) if n != i and x.source_index == k]
     old = {round(t.source_offset * FPS) for t in tried}
     tries = 0
+
+    def possible(a):
+        return (a >= 0 and round(a * FPS) not in old and a + sh.duration + tail <= durations[k]
+                and _overlap((a, a + sh.duration), taken) <= 1 / FPS
+                and not crossing(a, sh.duration, (records.get(k) or {}).get("cuts") or ()))
+    if last.get("late") is not None:
+        a, p = round(last["shot"].source_offset + last["late"], 4), last["points"][0]
+        if possible(a) and not (samples(k) and poor(a, sh.duration, samples(k))):
+            return {"shot": Shot(k, a, sh.duration), "points": [p], "impulses": {key(p): (k, a + p - start)}, "slowmo": 1.0}
     for c in placements(k, start, sh.duration, durations[k], records.get(k), grid, samples(k), best(k), near,
                         (lambda o, n: shown(k, o, n)) if shown else None):
         if c["speed"] != 1.0 or c["score"] <= 0 or c["poor"] or tries >= MAX_TRIES:
@@ -484,25 +499,23 @@ def another(board, i: int, grid: dict, records: dict, durations, tried, *, tail=
         if preview is not None:
             tries += 1
             c = confirm(c, start, preview)
-        if c is None:
-            continue
-        a = c["shot"].source_offset
-        if round(a * FPS) in old or a + sh.duration + tail > durations[k] \
-                or _overlap((a, a + sh.duration), taken) > 1 / FPS \
-                or crossing(a, sh.duration, (records.get(k) or {}).get("cuts") or ()):
-            continue
-        return {"shot": c["shot"], "points": sorted(c["hits"]), "impulses": dict(c["hits"]), "slowmo": 1.0}
+        if c is not None and possible(c["shot"].source_offset):
+            return {"shot": c["shot"], "points": sorted(c["hits"]), "impulses": dict(c["hits"]), "slowmo": 1.0}
     return None
 
 
 def next_take(takes: list, propose) -> dict | None:
-    """What to render next for a shot: nothing when its last take shows every planned movement, else a new
-    placement (`propose(tried)`), and after MAX_RENDERS of them the best take again. None = keep the last."""
-    worth = lambda t: 2 * t["seen"] - len(t["points"])  # noqa: E731
+    """What to render next for a shot: nothing when its last take shows every planned movement (and the
+    picture does not stand still after it), else a new
+    placement (`propose(takes)`), and after MAX_RENDERS of them the best take again. None = keep the last."""
+    def worth(t):
+        beside = abs(t["late"]) if t.get("late") is not None else 9.0       # clear, but more than a frame beside
+        close = 1 - beside / (2 * CLOSE_S) if beside <= CLOSE_S else 0.0
+        return 2 * (t["seen"] + close) - len(t["points"]) - bool(t.get("still"))
     last = takes[-1]
-    if last["seen"] >= len(last["points"]) or len(takes) > MAX_RENDERS + 1:
+    if (last["seen"] >= len(last["points"]) and not last.get("still")) or len(takes) > MAX_RENDERS + 1:
         return None
-    new = propose([t["shot"] for t in takes]) if len(takes) <= MAX_RENDERS else None
+    new = propose(takes) if len(takes) <= MAX_RENDERS else None
     if new is not None:
         return new
     top = max(takes, key=worth)

@@ -123,13 +123,19 @@ def test_a_shot_that_hides_its_movement_is_rendered_from_another_moment():
     a, b, c = (Shot(0, x, 2.0) for x in (1.0, 2.0, 3.0))
     new = lambda shot: _take(shot, [1.0], None)  # noqa: E731
     asked = []
-    propose = lambda tried: asked.append(list(tried)) or new(b)  # noqa: E731
+    propose = lambda takes: asked.append([t["shot"] for t in takes]) or new(b)  # noqa: E731
     assert sp.next_take([_take(a, [1.0], 1)], propose) is None and not asked      # clear: nothing to do
     assert sp.next_take([_take(a, [1.0], 0)], propose)["shot"] == b and asked == [[a]]
     # nothing left to try: the best take seen, or the last one when no other was better
-    none = lambda tried: None  # noqa: E731
+    none = lambda takes: None  # noqa: E731
     assert sp.next_take([_take(a, [1.0, 1.5], 1), _take(b, [1.0], 0)], none)["shot"] == a
     assert sp.next_take([_take(a, [1.0], 0), _take(b, [1.0], 0)], none) is None
+    # a picture that stands still after the movement: another moment, and the sync limit decides between the rest
+    still, close, far = (dict(_take(x, [1.0], n), **kw) for x, n, kw in (
+        (a, 1, {"still": True}), (b, 0, {"late": .047}), (c, 0, {"late": -.2})))
+    assert sp.next_take([still], propose)["shot"] == b
+    assert sp.next_take([close, still, far], none)["shot"] == b and sp.next_take([far, still], none) is None
+    assert sp.next_take([close, dict(still, still=False, seen=0, late=-.074)], none)["shot"] == b     # the nearer one
     # and it ends, whatever the picture shows
     many = [_take(c, [1.0], 0)] * (sp.MAX_RENDERS + 2)
     assert sp.next_take(many, propose) is None
@@ -140,11 +146,19 @@ def test_another_moment_of_the_clip_is_new_clean_and_not_shown_elsewhere():
     board = [Shot(1, 0.0, 2.0), Shot(0, 1.0, 2.0), Shot(0, 7.0, 2.0)]
     see = lambda k, o, n, v: [dict(i, t=i["t"] - o, lead=1.0) for i in record["impulses"] if o <= i["t"] <= o + n]  # noqa: E731
     how = dict(grid={3.0: 1.0}, records={0: record}, durations=[10.0, 9.0])
-    got = sp.another(board, 1, how["grid"], how["records"], how["durations"], [board[1]], preview=see)
+    first = _take(board[1], [3.0], 0)
+    got = sp.another(board, 1, how["grid"], how["records"], how["durations"], [first], preview=see)
     assert got["shot"] == Shot(0, 4.0, 2.0) and got["points"] == [3.0] and got["impulses"] == {3.0: (0, 5.0)}
-    assert sp.another(board, 1, how["grid"], how["records"], how["durations"], [board[1], got["shot"]], preview=see) is None
+    assert sp.another(board, 1, how["grid"], how["records"], how["durations"], [first, _take(got["shot"], [3.0], 0)], preview=see) is None
     # the payoff keeps the moment it was chosen for
-    assert sp.another(board, 1, how["grid"], how["records"], how["durations"], [board[1]], payoff=1, preview=see) is None
+    assert sp.another(board, 1, how["grid"], how["records"], how["durations"], [first], payoff=1, preview=see) is None
+    # a movement that shows clearly but 0.08 s early: the same moment, that much earlier in the clip
+    early = dict(first, late=-.08)
+    near = sp.another(board, 1, how["grid"], how["records"], how["durations"], [early], preview=see)
+    assert near["shot"] == Shot(0, .92, 2.0) and near["points"] == [3.0] and near["impulses"] == {3.0: (0, pytest.approx(1.92))}
+    # ... unless the clip does not reach that far
+    edge = dict(_take(Shot(0, .03, 2.0), [3.0], 0), late=-.08)
+    assert sp.another(board, 1, how["grid"], how["records"], how["durations"], [edge], preview=see)["shot"] != Shot(0, -.05, 2.0)
 
 
 def test_the_accents_come_from_the_sound_of_the_finished_reel(tmp_path):
@@ -339,7 +353,7 @@ def test_a_movement_hidden_in_the_rendered_shot_gets_another_moment_of_the_clip(
     def eye(part, points, length):
         if not hidden and not str(part).endswith("clip_000.mp4"):
             hidden.append(str(part))
-            return 0
+            return 0, None
         return real(part, points, length)
     monkeypatch.setattr(sp, "seen_in_shot", eye)
     again = render.render_reel(audio, paths, features, tmp_path / "b/r.mp4", 10.0, **how)
@@ -351,6 +365,24 @@ def test_a_movement_hidden_in_the_rendered_shot_gets_another_moment_of_the_clip(
     m = again["motion_sync"]
     assert m["planned"] == len(again["sync_points"]) and m["points"] / m["planned"] >= .8 and m["median_abs_ms"] <= 45
     assert again["sync_plan"]["again"] == {int(part[5:8]) + 1: 1} and not first["sync_plan"]["again"]
+
+
+@needs_ffmpeg
+def test_a_shot_that_stands_still_is_judged_like_the_finished_file(tmp_path):
+    from carlecool import validation
+    moving, held = tmp_path / "a.mp4", tmp_path / "b.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=270x480:r=24:d=2", str(moving)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(moving), "-vf", "trim=end_frame=24,tpad=stop_mode=clone:stop=12",
+                    str(held)], check=True)
+    assert not validation.stands_still(moving, 24) and validation.stands_still(held, 24)
+
+
+def test_cuts_are_seen_by_the_new_picture_and_not_by_movement_or_light(monkeypatch):
+    from carlecool import validation
+    monkeypatch.setattr(cm, "decode", lambda p: scene(24, 6, swings=(1.0, 4.6), cuts=(2.0, 3.5), flash=(5.2,)))
+    assert validation.flow_cuts("x") == [pytest.approx(2.0, abs=.03), pytest.approx(3.5, abs=.03)]
+    monkeypatch.setattr(cm, "decode", lambda p: tuple(x[:3] for x in scene(24, 6)))
+    assert validation.flow_cuts("x") is None
 
 
 def test_the_measurement_does_not_count_what_it_cannot_see(monkeypatch):

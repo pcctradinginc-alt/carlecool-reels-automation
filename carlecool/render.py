@@ -723,9 +723,10 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 intervals, payoff_slot, hold, cap=float(cut_rules["max"]) if cut_rules else None,
                 protected=protected)
     heard: list[float] | None = None    # Sync V4: accents people really hear in this song part
-    if sync_v4.enabled() and not hook_base and not (story or {}).get("single_take"):
-        from . import sync_plan
+    if sync_v4.enabled() and not hook_base:
         heard = _heard_accents(audio, features.excerpt_start, length, work)
+    if heard and not (story or {}).get("single_take"):
+        from . import sync_plan
         planned_cuts = intervals
         intervals = sync_plan.cuts_on_heard(
             intervals, heard, protected, shot_min,
@@ -1725,17 +1726,21 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             # Sync V4: crop, grade, grain and flash can hide a movement that was clear in the clip. If this
             # finished shot does not show it on its accent, another moment of the same clip is rendered.
             done = takes.setdefault(index, [])
-            done.append({"shot": shot, "points": here, "slowmo": styling["slowmo"],
-                         "impulses": {sync_v4.key(p): impulses[sync_v4.key(p)] for p in here if sync_v4.key(p) in impulses},
-                         "seen": sync_plan.seen_in_shot(part, [p - shot_start for p in here], shot.duration)})
+            from . import validation
+            seen, late = sync_plan.seen_in_shot(part, [p - shot_start for p in here], shot.duration)
+            done.append({"shot": shot, "points": here, "slowmo": styling["slowmo"], "seen": seen,
+                         "late": late if tempo == sync_v4.REAL_TIME else None, "still": validation.stands_still(part, FPS),
+                         "impulses": {sync_v4.key(p): impulses[sync_v4.key(p)] for p in here if sync_v4.key(p) in impulses}})
             bound = (index in (0, len(storyboard) - 1) or index in effects or small != sync_v4.REAL_TIME
                      or shot.source_index in reserved or index == (format_info or {}).get("resolution_slot")
                      or (index == payoff_info.get("slot") and (format_info or {}).get("applied")))
-            take = None if bound else sync_plan.next_take(done, lambda tried: sync_plan.another(
-                storyboard, index, music(storyboard), records, source_durations, tried, tail=tail,
+            take = None if bound else sync_plan.next_take(done, lambda rendered: sync_plan.another(
+                storyboard, index, music(storyboard), records, source_durations, rendered, tail=tail,
                 payoff=payoff_info.get("slot"), **clip_views))
-            if done[-1]["seen"] < len(here):
+            if done[-1]["seen"] < len(here) or done[-1]["still"]:
                 print(f"Sync check, shot {index + 1}: {done[-1]['seen']} of {len(here)} movements clear in the finished shot"
+                      + (f", {late * 1000:+.0f} ms beside" if late is not None else "")
+                      + (", picture stands still" if done[-1]["still"] else "")
                       + (f"; again from {take['shot'].source_offset:.2f} s of the clip" if take else ""))
             if take is not None:
                 for items, count in zip(lists, undo[0]):
@@ -1744,6 +1749,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 storyboard[index], styling["slowmo"] = take["shot"], take["slowmo"]
                 sync_points = sorted([p for p in sync_points if p not in here] + take["points"])
                 impulses.update(take["impulses"])
+                if index == payoff_info.get("slot") and payoff_info.get("motion_accent_s") is not None:
+                    payoff_info["motion_accent_s"] = round(take["points"][0], 3)
                 order.insert(turn + 1, index)
                 continue
         shot_start = shot_end
