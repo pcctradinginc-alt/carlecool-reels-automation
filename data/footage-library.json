@@ -96129,7 +96129,7 @@
   },
   "pxb-184218": {
    "added": "2026-12-16T04:36:31+00:00",
-   "checked_at": "2026-12-24T11:06:08+00:00",
+   "checked_at": "2026-12-24T12:21:55+00:00",
    "creator_name": "blackmarketmusic",
    "creator_url": "https://pixabay.com/videos/id-184218/",
    "director": "dexter_navy",
@@ -96203,7 +96203,7 @@
    },
    "height": 1440,
    "id": "pxb-184218",
-   "last_used": "2026-12-24T11:06:08+00:00",
+   "last_used": "2026-12-24T12:21:55+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-184218/",
@@ -96212,7 +96212,8 @@
     "49717890019",
     "50736532307",
     "51536769370",
-    "51560587597"
+    "51560587597",
+    "51579233001"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -96244,7 +96245,7 @@
   },
   "pxb-259191": {
    "added": "2026-12-16T04:36:49+00:00",
-   "checked_at": "2026-12-24T11:14:30+00:00",
+   "checked_at": "2026-12-24T12:22:17+00:00",
    "creator_name": "Media_Hopper_Studio",
    "creator_url": "https://pixabay.com/videos/id-259191/",
    "director": "dexter_navy",
@@ -96318,7 +96319,7 @@
    },
    "height": 1440,
    "id": "pxb-259191",
-   "last_used": "2026-12-24T11:14:30+00:00",
+   "last_used": "2026-12-24T12:22:17+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-259191/",
@@ -96327,7 +96328,8 @@
     "49717890019",
     "50736532307",
     "51536769370",
-    "51560587597"
+    "51560587597",
+    "51579233001"
    ],
    "seconds": 7.56,
    "source": "pixabay",
@@ -96563,7 +96565,7 @@
   },
   "pxb-7013": {
    "added": "2026-12-16T04:36:13+00:00",
-   "checked_at": "2026-12-24T11:14:12+00:00",
+   "checked_at": "2026-12-24T12:21:50+00:00",
    "creator_name": "Thomas-Ritter",
    "creator_url": "https://pixabay.com/videos/id-7013/",
    "director": "dexter_navy",
@@ -96637,7 +96639,7 @@
    },
    "height": 720,
    "id": "pxb-7013",
-   "last_used": "2026-12-24T11:14:12+00:00",
+   "last_used": "2026-12-24T12:21:50+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-7013/",
@@ -96646,7 +96648,8 @@
     "49717890019",
     "50736532307",
     "51536769370",
-    "51560587597"
+    "51560587597",
+    "51579233001"
    ],
    "seconds": 4.95,
    "source": "pixabay",
@@ -96667,6 +96670,20 @@
      "slot": "2026-12-16",
      "theme": "photography",
      "version": "2.0.0"
+    },
+    {
+     "at": "2026-12-24T12:25:35+00:00",
+     "director": "dexter_navy",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "51579233001",
+     "seconds": 2.17,
+     "slot": null,
+     "theme": "photography",
+     "version": "3.2.0"
     }
    ],
    "width": 1280,
@@ -120471,7 +120488,7 @@
   },
   "pxb-21811": {
    "added": "2026-12-21T05:48:44+00:00",
-   "checked_at": "2026-12-24T11:05:47+00:00",
+   "checked_at": "2026-12-24T12:21:40+00:00",
    "creator_name": "Thomas-Ritter",
    "creator_url": "https://pixabay.com/videos/id-21811/",
    "director": "dexter_navy",
@@ -120545,7 +120562,7 @@
    },
    "height": 720,
    "id": "pxb-21811",
-   "last_used": "2026-12-24T11:05:47+00:00",
+   "last_used": "2026-12-24T12:21:40+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-21811/",
@@ -120553,7 +120570,8 @@
    "runs": [
     "50736532307",
     "51536769370",
-    "51560587597"
+    "51560587597",
+    "51579233001"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -120680,7 +120698,7 @@
   },
   "pxb-7012": {
    "added": "2026-12-21T05:48:48+00:00",
-   "checked_at": "2026-12-24T11:14:12+00:00",
+   "checked_at": "2026-12-24T12:21:45+00:00",
    "creator_name": "Thomas-Ritter",
    "creator_url": "https://pixabay.com/videos/id-7012/",
    "director": "dexter_navy",
@@ -120754,7 +120772,7 @@
    },
    "height": 720,
    "id": "pxb-7012",
-   "last_used": "2026-12-24T11:14:12+00:00",
+   "last_used": "2026-12-24T12:21:45+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-7012/",
@@ -120762,7 +120780,8 @@
    "runs": [
     "50736532307",
     "51536769370",
-    "51560587597"
+    "51560587597",
+    "51579233001"
    ],
    "seconds": 5.91,
    "source": "pixabay",
@@ -120797,6 +120816,21 @@
      "slot": null,
      "theme": "photography",
      "version": "3.1.0"
+    },
+    {
+     "at": "2026-12-24T12:25:35+00:00",
+     "director": "dexter_navy",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      4
+     ],
+     "run": "51579233001",
+     "seconds": 3.21,
+     "slot": null,
+     "theme": "photography",
+     "version": "3.2.0"
     }
    ],
    "width": 1280,
@@ -126660,7 +126694,7 @@
   },
   "pxb-372123": {
    "added": "2026-12-24T08:40:05+00:00",
-   "checked_at": "2026-12-24T11:14:40+00:00",
+   "checked_at": "2026-12-24T12:22:52+00:00",
    "creator_name": "TECHCTG",
    "creator_url": "https://pixabay.com/videos/id-372123/",
    "director": "dexter_navy",
@@ -126713,14 +126747,15 @@
    },
    "height": 2560,
    "id": "pxb-372123",
-   "last_used": "2026-12-24T11:14:40+00:00",
+   "last_used": "2026-12-24T12:22:52+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-372123/",
    "query": "street photography",
    "runs": [
     "51536769370",
-    "51560587597"
+    "51560587597",
+    "51579233001"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -127943,6 +127978,80 @@
    "width": 2560,
    "window": [
     3.2,
+    8.0
+   ]
+  },
+  "pxb-284566": {
+   "added": "2026-12-24T12:22:32+00:00",
+   "checked_at": "2026-12-24T12:22:32+00:00",
+   "creator_name": "antonlukin",
+   "creator_url": "https://pixabay.com/videos/id-284566/",
+   "director": "dexter_navy",
+   "dna": {
+    "blockiness": 1.022,
+    "camera_direction": 119.5,
+    "camera_motion": 0.011,
+    "contrast": 0.4833,
+    "edge_in": {
+     "embedding": "6qfDLzKo0qVIkIgkk6l2KT6lSqhuo4kfDBI1lramTCYprCcmUBMZLHEjn6rJp7Go7hqbqd2mEKUmL24i96OspK6hSSgeKPKk8KUOKHYph6XyqQKpUirZKMuSAZzBKY0qsSbXGwogWBp+p08psqAwp96iqaPxJx8ikrEIKK0mz6yQFpKoohvfLlEsPaWIqUslzh8tIU2m0SgIEfcofSQuIjUpPSGSpiAgYaSZLYOq3KSSo26r7qLTpmMc8aQgJgmkLar/Ik+oFy6AKOKgwiRAItKo5yhTI3CvVZ7QpMqmjaN3pmEoH6VLKIeeaSzaIjmpYCgUGGUg1CRyqugjwiyoGiKklClAqaam6KsXq8qlFSfrHpGouie9pfImZSWxIXWq7Bs7pmAlJqPLKUoqyCNJqQk1qaHKJp0iRSk/qyEoERAspQ0mWJsNI3iUAS3spjCiMicbJqEuByWEKVucMSnoK0Klfwh9MNep+qAIJLGe8KKpqISpbKlyldyigiikqk+wDZ+lJSAm+SeKKZSsOxizHwSp2y4tLKocZKZbGLajzyiDKJum5akYodckMix8Ka8nORoHp6IcCiRSK1Um4yaGnQmXXajRJlsmKqENKkYgFac7rJSbYSgYphKnQSqTKGcZFC04oicvLaK8pFWljycVniklliSmqk2SqCiHqWupmKl6KIQqwqyoJUMiiRstKrep2J9iIB4nqiBKKHOpmisBLAgBXqq0KPGosqEdoImZ4yNXKUgduKH6HbWsgiGaIt6AtqkorEIsnCGiqPUkTh2fnmyrIaIxIdSfTCr5rJShVigFqVKt16gMte8iKKZfpcUqIKpNnbwqBawLqaCpvqi3qHEaGqpSLCweZ6/up4sYWybHoruiqaVUl6AnVx4TKLUjcKVAoFalYB5QIyucXCrhJauQfKRBIYAdl6vSI9eqGaVwqEMiqKZHJHKiD6PAogqrSCJeKNGojyaGnGmsC500nmso0ivEg2QnqiAdpu8b3yxgJjEqXKjlqT6l7iveJCosmSpOMMilqisiICihQKYmF3QZbCa8pR2sIqmVqfQmpKUdqJOlyR5KGGekRaP8KnKnPac+IIAPO6WjrJQXFCCZpAGkdSmxKeqg8Csbov4lU6I4p5wkgiDfrVifwylrGjkoj6hsqJMskamolOYZ3iXZp9IoJSFCKBMluKApqZSska2XKRGkmShtKAeuXaUpIhghOKa3Ie+lcCljLJeUTSbmINItXKHLm2ImRKrpJKMoM5zWpmQsyKmGr6MdXqh6q5UjDSb6JxSphynmLFGsNCZJpkGomKTOlrWqX6eeJ/gryiiSKJAsGaPuHwksehD9JGyotinTqKQffqICLf2pqCPuHQ==",
+     "lab": [
+      50.1,
+      0.01,
+      5.34
+     ],
+     "luma": 0.47305548191070557
+    },
+    "edge_out": {
+     "embedding": "saRTLLekl6RuH6siaqjiKfOUXqRYpRWXBhwWpmmlmSYIq+UmpqTQLSsjQaxtp/emjJRlqTOpj6JNLfYeRKE/Iu+nGSlmKZaouKlQHREqZqO4qMymYSy9KD0f5ZzYJxosYCgVmgQb258BoQkrmaMeqGCk8KWYKTMjSLBXJ1El8KvXo2aoHR5WLoQtTKq6qWonzJp2Jy6lbCZIJHkpMyGUHEcpSSZ8nZska6QVLf+mjactoCCr5KAIpEeaWaIyIokfNaqmGHyqAS8xJEWl7ySnGAKlUiasHyOvX6F9qRKpFSJvpognq6bHJbqf8SvGKJGrfCm2H5gkLyhmqqknwCteG1yhuSi3qgSoJausqlak0ieGFjSp8SQXoO4cNSKFJGap0J3apocmox/fKE8qPiDVqDM1Q6QuKTma0Co9q8EoJCaBocomYRFeI4yXXyyMqJigICRMHqMutyN6KV0PdiZYLaaj2SCEMHWq6yMoK8ShuSFUqeCmBKg1G7elpiraq4KuPKNoJBIoJSnoKJKttxvxJTap4C25LJOaqaj6HK+dGiWmKCWnR6UKqYcneSkrJU8mSCPJpFiZMqMqKhQlOSfep1whBandJsAljhlJKv8o66k+rNml0Se8obCo0Cq6KMOdSCw1oR4v46SgGTShhijNH5MgAyoxqd6iEyi6qf+rRqhbKsss0a3bKRWlOyQFKumpXabeHlQigBR3KbupEyuCLGmb7amGKNCoh6TAnPSeOiqaKZWku5/zpFSst53HlAgSWKgMrFgqpiMnpBElzCOLo4qr6pBxJbSmwSyuq3ycrChkqx2uQaU3tbWYBKjlpKIrnqoMpKIoralWqnCjzqWuqN0bJ6vOLOYYMbBXqaEgJSDfFdWnTadhCiMmVZdTJQMkXqiwn3CnQ5/DKGMb5SmkKOAU+adsH2yYo6p+miCsO6S2pI0jKKWDKA6cLiGWoMqogyHNKw2lSiewnwatmh1jowskGC0SnCIo3xhhpSSg5iu/JJIpNqcBqI+mgineIDss7CjAL7yl3Cq4GcGlPZ//mouaCSJlq1OsXKhzqmsgyqL0pSqlgSV/mAShgyJdKIGfDaTeJBqfQ6dqrLakdqNCne2lUSnnJ80hIi3SIagloqJzp1ubTCIxrS2iOyZ9n1QkGqDxn9osUaZBniMk4Sj+pDArSR7mJFYpQqM6pyasOqw9KZOZKynoJ76tA6T8lpaYy6n2oQWlvij8LJsi1iZYookslaNDGpMgcawNJvwl16U4pbssWKh0r7IlPqirq7clsSWqKS6pdinILfKrbSc8qBerpaQ5olaqh6h8J0MqKCbmKy8qxZnYJCAs1BkEJjipwChDqS0lap3gLPeqMx83JQ==",
+     "lab": [
+      48.92,
+      -0.3,
+      4.91
+     ],
+     "luma": 0.45684659481048584
+    },
+    "embedding": "Sqf+LQyl0qNHnYUi06d+Ks4db6PupvoiuB2Vpk+oFScOrGInuiArLc8hfaplqM6omprOps2lVKVGLqUlo6M3ir6n+CndKAaloqjXJJUq+6TSqaqozCs5KBwcEJg5KcorGSeiI1chc5g/pWIqCqQqppudqKaSJ98i17FOJ6El3awVFa2ouRy2L+Ysgaj8qcImShzSH7+kLSjhJsoq2B7fICgoVyQWo2Ei2KOwLNapq6c6GAmsgqRaqKwQFqcdHp2hsalaJWCpNi5QJ8CkjCQ3IS6mAyd8ITCwPp4fpsepaqNLpfUmZKYiJN6TUSwCJk+ppCjLoRomaCgKqbwfzCzqIDehECnWqB2oPqzaqn6kICi5Htyo4CPCoxkl4SQUGFaoEyHjpl4mpBinKTQqmiFJqvU0T5+JJeIdHyq5q0MohJZRpgImGpH3IaQZoCwspxydrSdMJFUukiSGKAEU1yiILK6kvSGVMOmq2hl/JsaeZRvVqDqqv6g+FVmkgyn5qhmw05p3JosmvCfYKdGsJpIBJWynIi5VLBkhJ6dYIaKS5SZJKHegcKhrpyAlLSw2KQElQCELqHGa/ycCKpQl4iQhpdaY2amyJnUiBJ0PK8EoFajPrNWgRiosofKl+ipwKAKhHCxOpRIvaJA9oV6hYCjEpD8nBibtqGqdtyf8qX+rt6jlJqErta3LJ+YZPplKK8Cpb6S1GgAkyhznJ4Oq8SoCLLAhqKnbKBun8JKOoEiiVSjLKRyiraEFGZusGZ3sIbcYKqgerCkrMx1DpfkiZh9KpO2rQ6SKIb2aaCWFq1GgWCgEqoitNqr4tOginKY9pi8rRKr5ouEoTKppqvqjGajDqoEcYqmBLCAYta+pqDoaeCTlny2mdKMGoP0ncCI5KB0hE6aboOOnm58nJiqiGCqhJ+seFqbWJUcYgK0uIQmshqQaqlwjKKZ4J32iApUNpKepSCLOKH2oQycVnNWrPZ0IouAkfyxYnDYmEIvcpZYf1Cx6J0EqPKYwqKykFiyrGeYr6ybLMMamgirXIMucqKTHgqqT0CYipQesFqhMqpIi46RXpYGlICSaIrWh+qPAK2+moqdkIf0fwqZprZ0e35MQoXSlyikNKbAYrCuOFi0o/KE0qGAkzR3nrBOgcylaDlIoXqjspqMsdagBHXckHijcp4EniB+hKPcnZ6IXqT2rJq2oKSyjDii0J7itmKZvIQ8YSKZmIQWkYSmOLNcenSaGHzktYZ3SnpMjsalgJecnpp0kpzksFqoFsJMmfaiJqgkjvyPGKEGpSCovLVOsLyR5plOpg6SjIgSrSakdKVorZyjBKZosMBCIISQrVyQ9Jm+pnyglqagaE6ORLKSq0iPCHg==",
+    "hdr": false,
+    "height": 1440,
+    "lab": [
+     47.97,
+     -0.4,
+     4.6
+    ],
+    "luma": 0.4503,
+    "moment": 0.0436,
+    "motion": 13.1639,
+    "noise": 4.362,
+    "quality": 0.549,
+    "ref_score": null,
+    "samples": 20,
+    "sharpness": 391.9468,
+    "shot_size": "medium",
+    "subject_motion": 4.394,
+    "subject_x": 0.497,
+    "subject_y": 0.441,
+    "version": 2,
+    "warmth": 4.52,
+    "width": 2560
+   },
+   "height": 1440,
+   "id": "pxb-284566",
+   "last_used": "2026-12-24T12:22:32+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-284566/",
+   "query": "flash photography",
+   "runs": [
+    "51579233001"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2025/06/09/284566_medium.mp4",
+   "theme": "photography",
+   "title": "namibia, nature, africa, drone, desert, sand, dunes, landscape, adventure, exploration, travel, aerial, vast, sandy, dry, photography, hiking, remote, expanse, solitude",
+   "width": 2560,
+   "window": [
+    11.14,
     8.0
    ]
   }
