@@ -439,7 +439,7 @@ def _heard_accents(audio, start: float, length: float, work: Path) -> list[float
     try:
         _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{start:.4f}", "-t", f"{length:.4f}",
               "-i", str(audio), "-vn", str(part)])
-        return [t for t, _ in validation.transients(validation.decode_audio(part))] or None
+        return [t for t, _ in validation.band_accents(validation.decode_audio(part))] or None
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
         print("Sync V4: audible accents not measured:", type(exc).__name__)
         return None
@@ -1022,6 +1022,9 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             print(f"Sync plan: {len(motion_plan['report']['synced'])} shots with a movement on the music, "
                   f"{len(sync_points)} points, {len(speeds)} with a small tempo change, "
                   f"{len(motion_plan['report']['no_clear_impulse'])} without a clear movement (cut sync only)")
+            print(f"Sync plan detail: {len(heard or ())} accents heard in {length:.1f} s, not placeable "
+                  f"{motion_plan['report']['not_placeable']} (ways, previews: {motion_plan['report']['tried']}), "
+                  f"no clear movement {motion_plan['report']['no_clear_impulse']}, exchanged {motion_plan['report']['exchanged']}")
         else:
             storyboard = look_mod.align_motion(storyboard, kicks, timelines,
                                                [max(0.0, d - 0.6) for d in source_durations] if v2_sync else source_durations,

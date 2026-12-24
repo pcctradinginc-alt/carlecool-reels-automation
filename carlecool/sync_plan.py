@@ -43,7 +43,7 @@ MATCH_S = 0.3                # finished file: search range around the accent
 def accents(features, board, strengths: dict, marks=(), hook=None, heard=None) -> dict[float, float]:
     """{accent inside a shot: strength 0–1}. `strengths`: render._accent_strengths; `marks`: end of
     a break and drop — the first accents after them count most. `heard`: the accents really audible in
-    this song part (validation.transients, the instrument of the final check). A beat nobody hears is
+    this song part (validation.band_accents, also used on the finished file). A beat nobody hears is
     no accent; a heard one counts at the moment it is heard."""
     out = {}
     main = motion_grid(features, board)
@@ -326,14 +326,15 @@ def measure(path, points, cuts) -> dict | None:
     # a planned cut lies between two frames: the step that ends on the first frame of the new shot
     edges = [c - 0.5 / FPS for c in sorted(cuts or ())]
     found = [i["t"] for i in clip_motion.impulses(mid, clip_motion.smooth(mid, speed, edges), edges, error)]
-    errors, seen = [], []
+    errors, seen, planned = [], [], []
     for p in points:
         lo, hi = max([c for c in edges if c <= p] or [0.0]), min([c for c in edges if c > p] or [1e9])
         near = min((t for t in found if lo < t < hi and abs(t - p) <= MATCH_S), key=lambda t: abs(t - p), default=None)
         if near is not None:
             errors.append(round((near - p) * 1000))
             seen.append(round(near, 4))
-    return {"points": len(errors), "planned": len(points), "found_s": seen,
+            planned.append(p)
+    return {"points": len(errors), "planned": len(points), "found_s": seen, "planned_s": planned,
             "median_abs_ms": int(statistics.median(abs(e) for e in errors)) if errors else None,
             "within_one_frame": sum(abs(e) <= 1000 / FPS + 1 for e in errors), "errors_ms": errors,
             "instrument": "optical flow"}

@@ -252,3 +252,45 @@ def test_the_pools_of_the_proof_hold_only_permitted_clips():
     assert set(pairs.PAIRS) == {"dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals", "sport", "visual_sampling"}
     assert all(directors.get(d) for d in pairs.PAIRS)
     assert sum(bool(song.get("breaks")) for _, song in pairs.PAIRS.values()) >= 3
+
+
+# ---- 24 Dec 2026: the six demo Reels with real songs had no movement on the music at all
+SR = 22050
+
+
+def _dense_mix(seed=0, seconds=8):
+    """Steady bass and chord as in a mastered song, with a kick or snare every half second."""
+    rng, t = np.random.default_rng(seed), np.arange(SR * seconds) / SR
+    y = .12 * sum(np.sin(2 * np.pi * f * t) for f in (55, 110, 220, 277, 330)) + .03 * rng.standard_normal(len(t))
+    hits = [k * .5 for k in range(1, 2 * seconds - 1)]
+    for k, at in enumerate(hits):
+        n = int(.12 * SR)
+        x = np.arange(n) / SR
+        sound = .9 * np.sin(2 * np.pi * 70 * x) if k % 2 else .3 * rng.standard_normal(n)
+        y[int(at * SR):int(at * SR) + n] += sound * np.exp(-x / .04)
+    return y, hits
+
+
+def test_accents_of_a_dense_mix_are_heard_where_they_are():
+    from carlecool import validation
+    y, hits = _dense_mix()
+    found = [t for t, _ in validation.band_accents(y)]
+    errors = [min(abs(t - h) for t in found) for h in hits]
+    assert sum(e <= 0.03 for e in errors) >= 0.9 * len(hits)
+    assert len(found) <= len(hits) + 1          # nothing invented between them
+
+
+def test_nothing_is_heard_where_there_is_no_accent():
+    from carlecool import validation
+    t = np.arange(SR * 8) / SR
+    assert validation.band_accents(np.zeros(len(t))) == []
+    assert validation.band_accents(.3 * np.sin(2 * np.pi * 60 * t)) == []
+    noise = .1 * np.random.default_rng(1).standard_normal(len(t))
+    assert len(validation.band_accents(noise)) <= 4   # 8 s of steady noise
+
+
+def test_a_movement_is_checked_against_its_planned_accent_only():
+    """A movement 0.2 s off its accent is no hit because another sound is near; without a sound at the
+    planned accent it stays unverified."""
+    from carlecool import validation
+    assert validation.errors_to_plan([1.2, 2.02], [1.0, 2.0], [1.01, 1.2]) == [190.0]

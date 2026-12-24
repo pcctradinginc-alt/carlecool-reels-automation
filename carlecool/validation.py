@@ -90,6 +90,71 @@ def transients(y: np.ndarray, sr: int = AUDIO_SR) -> list[tuple[float, float]]:
     return out
 
 
+def errors_to_plan(found: list[float], planned: list[float], heard: list[float]) -> list[float]:
+    """Sync V4: distance (ms) of each movement to the accent it was planned on, as heard in the file."""
+    return [round((t - a) * 1000, 1) for t, p in zip(found, planned)
+            for a in [_nearest(heard, p, 0.05)] if a is not None]
+
+
+# Sync V4: kick, snare body and snare crack / attack, each listened to on its own
+ACCENT_BANDS = ((35.0, 130.0), (150.0, 500.0), (1800.0, 6000.0))
+BAND_BELOW_DB = 22.0        # a band hit this far below the loudest moment of the mix is not heard
+BAND_STEP_DB = 6.0          # louder after the attack than in the 60 ms before: a hit, not the flicker of noise
+STEP_AFTER_S = 0.05
+
+
+def _level_curve(x: np.ndarray, sr: int) -> tuple[np.ndarray, int]:
+    """Level in dB (20 ms energy), one value per ms, starting 10 ms into the signal."""
+    hop, half = max(1, sr // 1000), max(1, int(0.010 * sr))
+    c = np.concatenate([[0.0], np.cumsum(np.asarray(x, dtype=np.float64) ** 2)])
+    at = np.arange(half, len(x) - half, hop)
+    return 10 * np.log10((c[at + half] - c[at - half]) / (2 * half) + 1e-10), hop
+
+
+def band_accents(y: np.ndarray, sr: int = AUDIO_SR) -> list[tuple[float, float]]:
+    """Accents of a dense mix (time of the attack in s, rise in dB), Sync V4 only.
+
+    `transients` needs the WHOLE mix to get 6 dB louder within 40 ms. In a mastered song with a steady
+    bass and samples a kick or snare rarely does that (measured on the ten songs, 24 Dec: 7-46 % of the
+    beats). Here the same detector, with the same limits, listens to the mix and to three bands. Hits
+    of several bands within 60 ms are one accent; its time is that of the brightest one (a low band
+    shows the attack late and soft)."""
+    y = np.asarray(y, dtype=np.float32)
+    full = transients(y, sr)
+    if len(y) < sr // 4:
+        return full
+    spec, freqs = np.fft.rfft(y), np.fft.rfftfreq(len(y), 1 / sr)
+    loudest = float(_level_curve(y, sr)[0].max())
+
+    def heard(sound, found, rank):
+        level, hop = _level_curve(sound, sr)
+        power = np.concatenate([[0.0], np.cumsum(np.asarray(sound, dtype=np.float64) ** 2)])
+
+        def mean_db(t0, t1):
+            i, j = max(0, int(t0 * sr)), min(len(sound), int(t1 * sr))
+            return 10 * np.log10((power[j] - power[i]) / max(1, j - i) + 1e-10)
+        for t, r in found:
+            i = max(0, int((t - 0.010) * sr / hop))
+            if float(level[i:i + 40].max(initial=-100.0)) >= loudest - BAND_BELOW_DB \
+                    and mean_db(t, t + STEP_AFTER_S) - mean_db(t - 0.065, t - 0.005) >= BAND_STEP_DB:
+                yield t, r, rank
+    hits = list(heard(y, full, len(ACCENT_BANDS)))
+    for rank, (lo, hi) in enumerate(ACCENT_BANDS):
+        # half-octave edges: a steep filter would ring before the attack
+        octaves = np.log2(np.maximum(freqs, 1e-3))
+        low = np.clip((octaves - np.log2(lo)) * 2 + 1, 0, 1)
+        high = np.clip(1 - (octaves - np.log2(hi)) * 2, 0, 1)
+        band = np.fft.irfft(spec * np.sin(low * np.pi / 2) ** 2 * np.sin(high * np.pi / 2) ** 2, len(y))
+        hits += heard(band, transients(band, sr), rank)
+    groups: list[list] = []
+    for hit in sorted(hits):
+        if groups and hit[0] - groups[-1][0][0] < 0.06:
+            groups[-1].append(hit)
+        else:
+            groups.append([hit])
+    return [(max(g, key=lambda h: h[2])[0], max(h[1] for h in g)) for g in groups]
+
+
 def _nearest(times: list[float], t: float, window: float = MATCH_WINDOW_S) -> float | None:
     if not times:
         return None
@@ -305,7 +370,13 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
     # An impulse found in the export is compared with the accent HEARD there; a planned point
     # without a measurable impulse, or without an audible accent, stays unverified.
     found_motion = (motion or {}).get("found_s")
-    if found_motion is not None:
+    planned_at = (motion or {}).get("planned_s")
+    if planned_at is not None:
+        # Sync V4: against the accent it was PLANNED on, as heard in this file; never against another
+        # sound that happens to be near. A planned accent nobody hears here stays unverified.
+        here = [t + a_shift for t, _ in band_accents(decode_audio(path))]
+        m_err = errors_to_plan(found_motion, planned_at, here)
+    elif found_motion is not None:
         m_err = [round((t - a) * 1000, 1) for t in found_motion for a in [_nearest(heard, t)] if a is not None]
     else:
         m_err = list((motion or {}).get("errors_ms") or [])
