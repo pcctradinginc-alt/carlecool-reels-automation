@@ -8832,6 +8832,38 @@
         "space": "tight",
         "bpm": 99.4
       }
+    },
+    {
+      "at": "2026-12-24T01:36:26+00:00",
+      "kind": "test",
+      "run_id": 51452598224,
+      "track_id": "2437525050",
+      "video_ids": [
+        "scene-7bf806fc55bfbb090379fe23cf42d0fb",
+        "scene-1f7189a7f7392fbda788a923ac38ef6b",
+        "scene-17b5f51695c476df5c1fbbc9dc12f761",
+        "scene-ad4aa8b15f8cc1963a300ea35ce8fb28",
+        "scene-44532cb06c2575a2e8ae59b4359e65b3"
+      ],
+      "sha256": "1432867e52e15155e7c7eb84637ca0ab6d9daa9508e61f05831ed3871014d9bb",
+      "trigger": "workflow_dispatch",
+      "style": "visual_sampling",
+      "theme": "grace_grit",
+      "trend_bucket": "signature",
+      "hook_strategy": "unusual",
+      "excerpt": "second",
+      "length_bucket": "very_short",
+      "director": "visual_sampling",
+      "bildwelt": "sampler",
+      "dominant_colour": "Signal Red",
+      "director_version": "3.1.0",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 92.3
+      }
     }
   ]
 }
