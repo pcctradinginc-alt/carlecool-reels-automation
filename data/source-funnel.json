@@ -2,83 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-15T19:00:49+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 5,
-     "content_excluded": 100,
-     "missing_cache": 6,
-     "raw_hits": 4,
-     "searches": 8,
-     "used": 2
-    },
-    "openverse": {
-     "content_excluded": 1,
-     "raw_hits": 20,
-     "searches": 1
-    },
-    "pixabay": {
-     "cap_reached": 6,
-     "content_excluded": 61,
-     "missing_cache": 13,
-     "raw_hits": 388,
-     "scene_failed": 1,
-     "searches": 11,
-     "used": 5
-    },
-    "wikimedia": {
-     "content_excluded": 10,
-     "raw_hits": 55,
-     "searches": 10
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 7,
-    "catalogued": 1221,
-    "downloaded": 16,
-    "library": {
-     "catalogued_director": 9,
-     "eligible": 9,
-     "reserve_locked": 0,
-     "selected": 9,
-     "with_file": 2
-    },
-    "library_rendered": 3,
-    "on_theme": 26,
-    "on_theme_left_out": {
-     "i4qWv380NE": "look-alike cut",
-     "pxb-8294": "scene check"
-    },
-    "reachable": 20,
-    "rendered": 7,
-    "screen_time": {
-     "HruP2FwK9p": 0.88,
-     "o3u0RaUBXk": 3.38,
-     "pxb-20110": 3.29,
-     "pxb-254196": 6.58,
-     "pxb-271375": 5.08,
-     "pxb-8257": 4.17,
-     "pxb-8291": 3.38
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 17
-    }
-   },
-   "run": "49619794737",
-   "theme": "running",
-   "used_ids": [
-    "pxb-20110",
-    "pxb-254196",
-    "o3u0RaUBXk",
-    "pxb-8257",
-    "pxb-271375",
-    "pxb-8291",
-    "HruP2FwK9p"
-   ]
-  },
-  {
    "at": "2026-12-15T21:46:19+00:00",
    "counts": {
     "coverr": {
@@ -7373,6 +7296,41 @@
    },
    "kind": "library",
    "run": "51492239882",
+   "theme": "library",
+   "used_ids": []
+  },
+  {
+   "at": "2026-12-24T03:44:43+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 4,
+     "searches": 11
+    },
+    "europeana": {
+     "raw_hits": 17,
+     "searches": 1
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "raw_hits": 15,
+     "searches": 2
+    },
+    "pixabay": {
+     "raw_hits": 450,
+     "refetched": 7,
+     "searches": 10
+    },
+    "prelinger": {
+     "refetched": 1
+    },
+    "wikimedia": {
+     "content_excluded": 3,
+     "raw_hits": 36,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "51502245022",
    "theme": "library",
    "used_ids": []
   }
