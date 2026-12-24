@@ -2,83 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-16T09:10:03+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 2,
-     "content_excluded": 52,
-     "missing_cache": 27,
-     "searches": 8,
-     "used": 3
-    },
-    "europeana": {
-     "content_excluded": 1,
-     "raw_hits": 3,
-     "scene_failed": 1,
-     "searches": 1
-    },
-    "nara": {
-     "missing_cache": 2
-    },
-    "pixabay": {
-     "cap_reached": 3,
-     "content_excluded": 60,
-     "missing_cache": 14,
-     "raw_hits": 452,
-     "searches": 11,
-     "used": 1
-    },
-    "prelinger": {
-     "content_excluded": 8,
-     "raw_hits": 75,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 3,
-     "raw_hits": 16,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 8,
-    "catalogued": 1245,
-    "downloaded": 12,
-    "library": {
-     "catalogued_director": 54,
-     "eligible": 1,
-     "reserve_locked": 0,
-     "selected": 1,
-     "with_file": 6
-    },
-    "library_rendered": 0,
-    "on_theme": 17,
-    "on_theme_left_out": {
-     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_789372": "scene check"
-    },
-    "reachable": 24,
-    "rendered": 4,
-    "screen_time": {
-     "GcsQ5LO2W2": 2.63,
-     "HA8MaFUo2F": 2.75,
-     "VpLFU1gBdL": 1.79,
-     "pxb-221814": 1.83
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 16
-    }
-   },
-   "run": "49758853274",
-   "theme": "london_paris",
-   "used_ids": [
-    "GcsQ5LO2W2",
-    "HA8MaFUo2F",
-    "pxb-221814",
-    "VpLFU1gBdL"
-   ]
-  },
-  {
    "at": "2026-12-16T09:54:09+00:00",
    "counts": {
     "coverr": {
@@ -7344,6 +7267,52 @@
     "scene-856b6d58058316837da67c8dfd8b0ebf",
     "scene-424fd2696b672160f7f23f3e2ff9aadc",
     "scene-4938038eb08a96454725d75baa42f36d"
+   ]
+  },
+  {
+   "at": "2026-12-24T07:40:15+00:00",
+   "counts": {
+    "upload": {
+     "used": 5
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1593,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 48,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 2
+    },
+    "library_rendered": 5,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 2,
+    "rendered": 5,
+    "screen_time": {
+     "scene-0433aab339a327626fa4516262c732a6": 0.96,
+     "scene-10280452ecccebfd8ba5ead99731551a": 1.92,
+     "scene-4e50aa9dfef8790a791fea9a72667867": 1.0,
+     "scene-aea25c70c3131eaac5d2959cd2c00cc9": 1.0,
+     "scene-ee51bab4f598fe88b8f009271b5a3ce3": 2.92
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "51536777845",
+   "theme": "grace_grit",
+   "used_ids": [
+    "scene-4e50aa9dfef8790a791fea9a72667867",
+    "scene-aea25c70c3131eaac5d2959cd2c00cc9",
+    "scene-ee51bab4f598fe88b8f009271b5a3ce3",
+    "scene-0433aab339a327626fa4516262c732a6",
+    "scene-10280452ecccebfd8ba5ead99731551a"
    ]
   }
  ]
