@@ -4,7 +4,7 @@
   "label": "DIAMOND VISUALS × PIETRO BIZ BIASIA × TYRUS",
   "active": true,
   "order": 4,
-  "version": "3.3.0",
+  "version": "3.4.0",
   "summary": "GRACE & GRIT (60%) and STREET SPORTS (40%). Ballet and old-school hip-hop contrast or streetball, basketball, skateboarding and BMX with streetwear editorial energy.",
   "world": "diamond_visuals",
   "variant": null,
@@ -497,7 +497,7 @@
   },
   "v3": {
     "id": "diamond_visuals",
-    "version": "3.3.0",
+    "version": "3.4.0",
     "identity": "ICONIC STREET FEVER",
     "creative_director": "Diamond Visuals",
     "creative_partner": "Pietro Biz Biasia × Tyrus",
@@ -580,7 +580,8 @@
       "techniques": [
         "match_cut",
         "freeze",
-        "split_screen"
+        "split_screen",
+        "stutter"
       ],
       "max_effect_share": 0.25
     },
