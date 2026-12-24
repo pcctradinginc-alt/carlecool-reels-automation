@@ -2,75 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-18T20:57:02+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 53,
-     "missing_cache": 29,
-     "raw_hits": 3,
-     "searches": 7,
-     "used": 1
-    },
-    "nara": {
-     "used": 1
-    },
-    "pixabay": {
-     "cap_reached": 3,
-     "content_excluded": 65,
-     "missing_cache": 57,
-     "raw_hits": 379,
-     "searches": 10,
-     "used": 3
-    },
-    "wikimedia": {
-     "content_excluded": 1,
-     "raw_hits": 23,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 7,
-    "catalogued": 1363,
-    "downloaded": 9,
-    "library": {
-     "catalogued_director": 67,
-     "eligible": 0,
-     "reserve_locked": 1,
-     "selected": 1,
-     "with_file": 16
-    },
-    "library_rendered": 1,
-    "on_theme": 12,
-    "on_theme_left_out": {
-     "pxb-131389": "look-alike cut",
-     "pxb-292155": "look-alike cut"
-    },
-    "reachable": 29,
-    "rendered": 5,
-    "screen_time": {
-     "jRL2myofgF": 4.46,
-     "nara-33506": 1.88,
-     "pxb-205216": 4.0,
-     "pxb-372896": 3.67,
-     "pxb-73228": 0.71
-    },
-    "stock": {
-     "candidates": 13,
-     "on_theme": 11
-    }
-   },
-   "run": "50384588928",
-   "theme": "kindness",
-   "used_ids": [
-    "nara-33506",
-    "pxb-73228",
-    "pxb-372896",
-    "jRL2myofgF",
-    "pxb-205216"
-   ]
-  },
-  {
    "at": "2026-12-18T21:54:01+00:00",
    "counts": {
     "coverr": {
@@ -7570,6 +7501,44 @@
     "scene-0f623ae4dc48db9ac6cc77006063695a",
     "scene-91d5c8816cdb99c97981c491ff98a0b2"
    ]
+  },
+  {
+   "at": "2026-12-24T14:06:13+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 4
+    },
+    "europeana": {
+     "download_errors": 6,
+     "raw_hits": 22,
+     "refetched": 1,
+     "searches": 9
+    },
+    "peertube": {
+     "content_excluded": 4,
+     "raw_hits": 105,
+     "refetched": 2,
+     "searches": 9
+    },
+    "pixabay": {
+     "refetched": 4
+    },
+    "prelinger": {
+     "content_excluded": 78,
+     "raw_hits": 145,
+     "refetched": 1,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "raw_hits": 48,
+     "searches": 12
+    }
+   },
+   "kind": "library",
+   "run": "51597001686",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
