@@ -2,28 +2,28 @@
  "since": null,
  "directors": {
   "anthony_mandler": {
-   "deliveries": 14,
-   "regular": 10,
+   "deliveries": 16,
+   "regular": 12,
    "manual_tests": 3,
    "revisions": 6,
    "one_off_tests": 1,
    "unclassified": 0,
-   "published": 6,
+   "published": 7,
    "published_by_class": {
-    "unknown": 6
+    "unknown": 7
    },
-   "discarded": 6,
-   "rejected": 6,
+   "discarded": 7,
+   "rejected": 7,
    "approval_rate": 0.5,
    "rejection_reasons": {
-    "opening": 6,
-    "emotion": 6,
+    "opening": 7,
+    "emotion": 7,
     "picture_and_sound": 4,
     "coherence": 3,
     "footage_or_theme": 2
    },
    "themes": {
-    "california_skate": 3,
+    "california_skate": 5,
     "surf_culture": 1,
     "baseball": 1,
     "road_trip": 1,
@@ -36,10 +36,10 @@
     "vintage_motorsport": 1,
     "friendship": 1
    },
-   "songs_used": 9,
+   "songs_used": 10,
    "versions": {
     "2.0.0": 8,
-    "3.1.0": 6
+    "3.1.0": 8
    },
    "platforms": {
     "tiktok": {
@@ -113,9 +113,9 @@
     },
     "instagram": {
      "posts": 1,
-     "median_views": 9.0,
+     "median_views": 13.0,
      "median_completion": null,
-     "median_avg_watch_ms": 5335.0,
+     "median_avg_watch_ms": 5164.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -321,8 +321,8 @@
    }
   },
   "sport": {
-   "deliveries": 14,
-   "regular": 6,
+   "deliveries": 15,
+   "regular": 7,
    "manual_tests": 4,
    "revisions": 0,
    "one_off_tests": 4,
@@ -346,7 +346,7 @@
     "off_theme": 1
    },
    "themes": {
-    "running": 5,
+    "running": 6,
     "basketball": 4,
     "soccer": 3,
     "american_football": 1,
@@ -355,7 +355,8 @@
    "songs_used": 7,
    "versions": {
     "2.0.0": 13,
-    "3.1.0": 1
+    "3.1.0": 1,
+    "3.2.0": 1
    },
    "platforms": {
     "tiktok": {
@@ -536,18 +537,18 @@
    },
    "platforms": {
     "tiktok": {
-     "posts": 8,
-     "median_views": 172.0,
-     "median_completion": 0.0124,
-     "median_avg_watch_ms": 1825.0,
+     "posts": 9,
+     "median_views": 238.0,
+     "median_completion": 0.0111,
+     "median_avg_watch_ms": 1780.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 7,
-     "median_views": 9.0,
+     "posts": 8,
+     "median_views": 12.0,
      "median_completion": null,
-     "median_avg_watch_ms": 5313.0,
+     "median_avg_watch_ms": 4987.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -555,9 +556,9 @@
   }
  },
  "production_success": {
-  "slots": 106,
-  "delivered": 102,
-  "success_rate": 0.962,
+  "slots": 108,
+  "delivered": 105,
+  "success_rate": 0.972,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -578,16 +579,16 @@
     "success_rate": 0.875
    },
    "anthony_mandler": {
-    "slots": 11,
-    "delivered": 10,
-    "failed_or_open": 1,
-    "success_rate": 0.909
+    "slots": 12,
+    "delivered": 12,
+    "failed_or_open": 0,
+    "success_rate": 1.0
    },
    "sport": {
-    "slots": 8,
-    "delivered": 7,
+    "slots": 9,
+    "delivered": 8,
     "failed_or_open": 1,
-    "success_rate": 0.875
+    "success_rate": 0.889
    },
    "the_blaze": {
     "slots": 5,
@@ -620,9 +621,9 @@
     "success_rate": 1.0
    },
    "anthony_mandler/california_skate": {
-    "attempts": 4,
-    "delivered": 3,
-    "success_rate": 0.75
+    "attempts": 5,
+    "delivered": 4,
+    "success_rate": 0.8
    },
    "anthony_mandler/classic_hollywood": {
     "attempts": 1,
@@ -700,8 +701,8 @@
     "success_rate": 0.286
    },
    "sport/running": {
-    "attempts": 3,
-    "delivered": 3,
+    "attempts": 4,
+    "delivered": 4,
     "success_rate": 1.0
    },
    "sport/soccer": {
