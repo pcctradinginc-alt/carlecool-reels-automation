@@ -5,8 +5,11 @@ stutter       a short movement fragment repeats on the music's subdivision (beat
               on a beat; only where the fragment really moves (motion timeline above the clip's
               median) — no musical AND visual basis, no stutter
 reverse       a steady, directional movement runs backwards (formats.steadiness)
-freeze        the picture holds on a musical pause (a beat whose energy falls clearly below the
-              excerpt's median) to the end of the shot
+freeze        the picture holds to the end of the shot, from a musical pause (a beat whose energy
+              falls clearly below the excerpt's median) or, without one, from a strong hit; a duo
+              with `freeze_flash` lights the held picture like a flash photo
+step_print    a dark, moving shot runs in blurred steps, every third frame held three times
+impact_ramp   real time up to a strong hit, half speed after it; only real high-frame-rate footage
 split_screen  from a beat on, the frame splits into two 9:8 bands: the shot's own clip on top,
               a second clip of the Reel below, both in motion
 match_cut     the order of free shots is changed so consecutive shots share shape / position /
@@ -22,12 +25,22 @@ import statistics
 
 import numpy as np
 
-IMPLEMENTED = ("stutter", "reverse", "freeze", "split_screen", "match_cut")
+IMPLEMENTED = ("stutter", "reverse", "freeze", "split_screen", "step_print", "impact_ramp", "match_cut")
+ORDER = ("stutter", "freeze", "reverse", "split_screen", "step_print", "impact_ramp")
 MATCH_MIN = 0.62          # a cut counts as a match cut from this similarity on
 STUTTER_REPEATS = 3       # at most 1 + 3 plays of the fragment; at least 1 + 1 (what fits in the shot)
 MIN_FRAGMENT_FRAMES = 4
 FREEZE_MAX_S = 0.8
 PAUSE_RATIO = 0.55        # beat energy below 55 % of the median = a musical pause
+HIT_RATIO = 1.15          # beat energy above 115 % of the median = a strong hit; with a snare the median is enough
+HIT_HOLD_S = (0.2, 0.6)   # a picture frozen on a hit holds this long (to the end of the shot)
+FLASH_FRAMES = 4          # a flash photo: bright on the hit, normal again after 4 frames
+STEP_HOLD = 3             # step printing: 24 pictures a second become 8, each shown three times
+STEP_MIN_S = 0.7
+STEP_MAX_LUMA = 0.45      # night pictures; a bright day scene only looks broken in steps
+RAMP_FPS_MIN = 47         # half speed at 24 fps without doubled frames
+RAMP_BEFORE_S = 0.25      # real time before the hit ...
+RAMP_AFTER_S = 0.35       # ... and room to see it slow down
 REVERSE_MAX_S = 2.5
 STEADY_MIN = 0.9
 
@@ -52,14 +65,29 @@ def pauses(features) -> list[float]:
     return [b for b, e in zip(beats, energy) if med > 0 and e < PAUSE_RATIO * med]
 
 
+def strong_hits(features) -> list[float]:
+    """Beats that clearly stand out: louder than the others, or a snare on a beat of normal strength."""
+    beats = [float(b) for b in (getattr(features, "beats", ()) or ())]
+    energy = [float(e) for e in (getattr(features, "beat_energy", ()) or ())]
+    if len(energy) < 4 or len(energy) != len(beats):
+        return []
+    med = statistics.median(energy)
+    snares = [float(t) for t in (getattr(features, "snares", ()) or ())]
+    return [b for b, e in zip(beats, energy) if med > 0 and (
+        e >= HIT_RATIO * med or (e >= med and any(abs(b - s) <= 0.04 for s in snares)))]
+
+
 def plan(storyboard, features, timelines: dict, source_durations, techniques, *, fps: int,
          locked: set[int] = frozenset(), max_share: float = 0.5, force: str | None = None,
-         anchors: dict[int, float] | None = None, no_freeze: set[int] = frozenset()) -> dict:
+         anchors: dict[int, float] | None = None, no_freeze: set[int] = frozenset(),
+         turn: int = 0, luma: dict[int, float] | None = None, source_fps=None) -> dict:
     """{"effects": {slot: effect}, "skipped": {technique: reason}}. `force`: a twist that must get
     one effect of that kind if the material allows it (counted inside the budget).
     `anchors` {slot: output time}: shots whose movement impulse was put on the music. A stutter
     there starts AT the impulse (the impulse stays on its accent and repeats on the
     subdivision), a freeze and a split only after it; a reverse never.
+    `turn` rotates which technique may choose first: with a budget of one effect the same one would win
+    every Reel. `luma` {source: 0–1} and `source_fps(source)`: what step_print and impact_ramp need.
     `no_freeze`: the climax. Owner, 22 Dec: never a frozen picture in the strongest moment."""
     anchors = dict(anchors or {})
     from .formats import starts as _starts, steadiness
@@ -75,9 +103,10 @@ def plan(storyboard, features, timelines: dict, source_durations, techniques, *,
     beats = [float(b) for b in (getattr(features, "beats", ()) or ())]
     bpm = float(getattr(features, "bpm", 120.0) or 120.0)
     free = [i for i in range(1, n - 1) if i not in locked]
-    order = list(dict.fromkeys(([force] if force else []) + [t for t in ("stutter", "freeze", "reverse", "split_screen")
-                                                                   if t in wanted]))
-    quiet = pauses(features)
+    ready = [t for t in ORDER if t in wanted]
+    k0 = turn % len(ready) if ready else 0
+    order = list(dict.fromkeys(([force] if force else []) + ready[k0:] + ready[:k0]))
+    quiet, hits = pauses(features), strong_hits(features)
     for tech in order:
         placed = False
         why: dict[str, int] = {}
@@ -124,8 +153,16 @@ def plan(storyboard, features, timelines: dict, source_durations, techniques, *,
                     continue
                 p = [t for t in quiet if a + 0.3 <= t <= b - 0.1 and b - t <= FREEZE_MAX_S
                      and (anchor is None or t > anchor + 0.1)]
+                if not p and anchor is None:
+                    lo, hi = HIT_HOLD_S
+                    h = [t for t in hits if t >= a + 0.35 and lo <= b - t <= hi]
+                    if h:
+                        out[i] = {"kind": "freeze", "hold_from_frame": int(round((h[-1] - a) * fps)),
+                                  "hit_s": round(h[-1], 3), "reason": f"strong hit at {h[-1]:.2f} s"}
+                        placed = True
+                        break
                 if not p:
-                    no("no musical pause in the shot")
+                    no("no musical pause or strong hit in the shot")
                     continue
                 k = int(round((p[0] - a) * fps))
                 out[i] = {"kind": "freeze", "hold_from_frame": k, "pause_s": round(p[0], 3),
@@ -138,6 +175,32 @@ def plan(storyboard, features, timelines: dict, source_durations, techniques, *,
                     no("movement not steady enough" if tl is not None else "no motion timeline")
                     continue
                 out[i] = {"kind": "reverse", "reason": f"steady directional movement (steadiness {steadiness(tl):.2f})"}
+            elif tech == "step_print":
+                light = (luma or {}).get(sh.source_index)
+                if anchor is not None:
+                    no("movement is on the music")   # held pictures would show it up to two frames early
+                    continue
+                if sh.duration < STEP_MIN_S or light is None or light > STEP_MAX_LUMA:
+                    no("shot too short" if sh.duration < STEP_MIN_S else "no dark picture")
+                    continue
+                if not _moving(tl, sh.source_offset, sh.duration):
+                    no("no movement in the shot")
+                    continue
+                out[i] = {"kind": "step_print", "hold": STEP_HOLD,
+                          "reason": f"dark moving shot (luma {light:.2f}), {fps // STEP_HOLD} pictures a second"}
+            elif tech == "impact_ramp":
+                # an impulse on the music stays there: the slow part begins one frame after it
+                at = ([anchor + 1 / fps] if anchor is not None else hits)
+                h = [t for t in at if a + RAMP_BEFORE_S <= t <= b - RAMP_AFTER_S
+                     and (anchor is not None or _moving(tl, sh.source_offset + t - a - 0.15, 0.3))]
+                if not h:
+                    no("no strong hit on a movement")
+                    continue
+                if source_fps is None or source_fps(sh.source_index) < RAMP_FPS_MIN:
+                    no("no high-frame-rate footage")
+                    continue
+                out[i] = {"kind": "impact_ramp", "ramp_at_s": round(h[0] - a, 4), "hit_s": round(h[0], 3),
+                          "reason": f"real time up to the hit at {h[0]:.2f} s, half speed after it"}
             elif tech == "split_screen":
                 partner = next((storyboard[j] for j in range(n) if abs(j - i) >= 2
                                 and storyboard[j].source_index != sh.source_index
@@ -161,6 +224,30 @@ def plan(storyboard, features, timelines: dict, source_durations, techniques, *,
     return {"effects": out, "skipped": skipped}
 
 
+def _moving(tl, start: float, length: float) -> bool:
+    """Does this window move more than the clip's median?"""
+    from .look import TIMELINE_FPS
+    if tl is None or len(tl) < 4:
+        return False
+    lo = max(0, int(start * TIMELINE_FPS))
+    seg = np.asarray(tl[lo:max(lo + 1, int((start + length) * TIMELINE_FPS))], dtype=float)
+    return bool(seg.size) and float(seg.max()) > float(np.median(tl)) and float(seg.max()) > 0
+
+
+def time_filter(effect: dict) -> str | None:
+    """Before fps=<fps>: impact_ramp shows the source at half speed from the hit on."""
+    if effect["kind"] != "impact_ramp":
+        return None
+    t = float(effect["ramp_at_s"])
+    return f"setpts='if(lt(PTS*TB,{t:.4f}),PTS,2*PTS-{t:.4f}/TB)'"
+
+
+def source_time(effect: dict, t: float) -> float:
+    """Seconds after the shot's source offset shown `t` seconds after its start (impact_ramp)."""
+    at = float(effect["ramp_at_s"])
+    return t if t < at else at + (t - at) / 2
+
+
 def filters(effect: dict, fps: int, frames: int, width: int, height: int) -> list[str]:
     """FFmpeg filters for the shot's chain, appended after fps=<fps> (frame-exact)."""
     kind = effect["kind"]
@@ -171,7 +258,15 @@ def filters(effect: dict, fps: int, frames: int, width: int, height: int) -> lis
         return [f"trim=end_frame={frames}", "reverse", f"setpts=N/{fps}/TB"]
     if kind == "freeze":
         k = max(1, min(frames - 1, int(effect["hold_from_frame"])))
-        return [f"trim=end_frame={k}", f"tpad=stop_mode=clone:stop={frames - k}", f"setpts=N/{fps}/TB"]
+        held = [f"trim=end_frame={k}", f"tpad=stop_mode=clone:stop={frames - k}", f"setpts=N/{fps}/TB"]
+        if effect.get("flash"):
+            held.append(f"eq=brightness='if(gte(n,{k}),{float(effect['flash']):.3f}*max(0,1-(n-{k})/{FLASH_FRAMES}),0)':eval=frame")
+        return held
+    if kind == "step_print":
+        # each step is the blur of its three pictures, as on film printed frame by frame
+        h = int(effect["hold"])
+        return [f"tmix=frames={h}", f"tpad=stop_mode=clone:stop={h}",
+                "shuffleframes=" + " ".join([str(h - 1)] * h), f"trim=end_frame={frames}", f"setpts=N/{fps}/TB"]
     return []
 
 
@@ -276,13 +371,20 @@ def verify(effect: dict, part_frames: list[np.ndarray], fps: int) -> dict:
         ref = statistics.median(diff(i, i + 1) for i in range(len(f) - 1)) + 1e-3
         return {"verified": rep < 0.5 * ref or rep < 1.0, "repeat_diff": round(rep, 2), "frame_diff": round(ref, 2)}
     if kind == "freeze":
-        k = int(effect["hold_from_frame"])
+        k = int(effect["hold_from_frame"]) + (FLASH_FRAMES if effect.get("flash") else 0)
         held = [diff(i, i + 1) for i in range(k, len(f) - 1)]
         return {"verified": bool(held) and max(held) < 1.0, "held_frames": len(held) + 1}
     if kind == "reverse":
         return {"verified": None, "why": "checked against the source in render.verify_reverse"}
+    if kind == "step_print":
+        h = int(effect["hold"])
+        inside = statistics.median(diff(i, i + 1) for i in range(len(f) - 1) if (i + 1) % h)
+        steps = statistics.median([diff(i, i + 1) for i in range(len(f) - 1) if not (i + 1) % h] or [0.0])
+        return {"verified": inside < 1.0 and steps > 2 * inside, "held_diff": round(inside, 2), "step_diff": round(steps, 2)}
+    if kind == "impact_ramp":
+        return {"verified": None, "why": "checked against the source in render (verify_ramp)"}
     if kind == "split_screen":
-        t = int(round(float(effect["split_at_s"]) * fps))
+        t = int(np.ceil(float(effect["split_at_s"]) * fps - 1e-3))   # the first frame at or after the split
         if t >= len(f):
             return {"verified": None, "why": "split after the shot end"}
         h = f[t].shape[0] // 2
@@ -290,6 +392,29 @@ def verify(effect: dict, part_frames: list[np.ndarray], fps: int) -> dict:
         inner = float(np.abs(f[t][h // 2] - f[t][h // 2 + 1]).mean()) + 1e-3
         return {"verified": seam > 2 * inner, "seam_jump": round(seam, 2)}
     return {"verified": None}
+
+
+def verify_ramp(effect: dict, part_frames, source_frames, fps: int) -> dict:
+    """Does the slow part show the source where half speed puts it? `source_frames`: the source in real time
+    at 2 * fps. Pictures are compared by their detail, so grade and light do not count."""
+    import cv2
+
+    def detail(x):
+        g = cv2.cvtColor(x, cv2.COLOR_RGB2GRAY).astype(np.float32)
+        g = g - cv2.GaussianBlur(g, (0, 0), 6)
+        return (g - g.mean()) / (float(g.std()) + 1e-3)
+    slow = real = 0
+    for n in range(int(float(effect["ramp_at_s"]) * fps) + 4, len(part_frames)):
+        a, b = int(round(source_time(effect, n / fps) * 2 * fps)), 2 * n
+        if b >= len(source_frames):
+            break
+        p, x, y = detail(part_frames[n]), detail(source_frames[a]), detail(source_frames[b])
+        if float(np.abs(x - y).mean()) < 0.05:
+            continue   # nothing moved between the two
+        slow, real = slow + int((p * x).mean() > (p * y).mean()), real + int((p * x).mean() <= (p * y).mean())
+    if slow + real < 3:
+        return {"verified": None, "why": "too little movement after the hit"}
+    return {"verified": slow >= 0.8 * (slow + real), "frames_at_half_speed": slow, "frames_checked": slow + real}
 
 
 def global_shift(frames_: list[np.ndarray]) -> float:

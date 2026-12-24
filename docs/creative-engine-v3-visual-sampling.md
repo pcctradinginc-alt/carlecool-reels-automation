@@ -9,7 +9,9 @@ visual_sampling may use five, on at most 50 % of its shots.
 | Technique | Rendering | Condition (plan) | Verified after render |
 |---|---|---|---|
 | stutter | `loop=R:size=S:start=K` after grade/grain, R = 1–3 adaptive | a beat with room for the repeats, movement in the clip | repeated frames found in the decoded part |
-| freeze | `trim + tpad=clone` | a musical pause (low beat energy) within the last 0.8 s of the shot | held frames found |
+| freeze | `trim + tpad=clone` | a musical pause (low beat energy) within the last 0.8 s of the shot; without one a strong hit (≥ 115 % of the median beat energy, or a snare on a normal beat) 0.2–0.6 s before its end. Never the climax, on a hit never a shot whose movement is on the music. `freeze_flash` adds a 4-frame flash, counted in the cap on special transitions | held frames found |
+| step_print | `tmix=3`, each blurred picture shown three times | dark (luma ≤ 0.45), moving shot of at least 0.7 s, no movement on the music | held and stepping frames found |
+| impact_ramp | `setpts` before `fps`: real time, half speed from the hit on | strong hit on a movement, source ≥ 47 fps | frames after the hit compared with the source at half speed and in real time |
 | reverse | `trim=end_frame,reverse` | clip with clear global movement, not an anchored shot | sign of the global shift flips against the source |
 | split_screen | overlay of a partner clip | two clips with movement | **not verified** (no check implemented) |
 | match_cut | shot order (`match_order`) | descriptor similarity of the last frame / next first frame | `measure_matches` on the output |
@@ -18,7 +20,10 @@ Image descriptors (`vision.py`): Hu moments of the main shape, Hough circles, ce
 colour, edge orientation. Sanity check: circle vs circle in another colour 0.81, circle vs
 square 0.47, circle vs bars 0.21. Two moments of the same clip score 0 (a jump cut, not a match).
 
-Every rejection is counted with its reason (e.g. "no musical pause in the shot ×4") and logged.
+Which technique chooses first rotates from Reel to Reel (fixed per storyboard); with a budget of one
+effect the first in the list used to win every time.
+
+Every rejection is counted with its reason (e.g. "no musical pause or strong hit in the shot ×4") and logged.
 
 ## Not implemented
 
