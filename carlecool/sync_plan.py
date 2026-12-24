@@ -18,6 +18,7 @@ every clear impulse of a clip (clip_motion.py) is tried on every accent inside t
 from __future__ import annotations
 
 from .cinematic import FPS, Shot
+from . import song_structure
 from .clip_windows import TAIL_S, acceptable, choose, crossing, poor
 from .sync_v4 import MARGIN_END, MARGIN_START, REAL_TIME, TOLERANCE_S, key, motion_grid, slot_at as sync_v4_slot
 
@@ -37,13 +38,18 @@ SWAP_GAIN = 0.15             # exchange of two clips: gain in score after the lo
 COHERENCE_WEIGHT = 0.5
 MIN_STRENGTH = 0.25          # grade, grain and new framing swallow weaker movements
 MIN_LEAD = 0.15              # … and a rival movement nearly as fast can overtake the planned one
+MAX_RENDERS = 3              # other placements rendered for a shot whose movement does not show
+CLOSE_S = 0.08               # … when none does: within the sync limit is better than not at all
 MATCH_S = 0.3                # finished file: search range around the accent
+CUT_REACH = 0.25             # a cut belongs to a sound this close (validation.MATCH_WINDOW_S)
+SILENT_CUT, MOVED_CUT = 1.0, 0.6   # cost of a cut nobody hears / of moving one as far as allowed
+NO_ACCENT_INSIDE = 0.2       # … and of a shot without any accent for a movement: never worth a silent cut
 
 
 def accents(features, board, strengths: dict, marks=(), hook=None, heard=None) -> dict[float, float]:
     """{accent inside a shot: strength 0–1}. `strengths`: render._accent_strengths; `marks`: end of
     a break and drop — the first accents after them count most. `heard`: the accents really audible in
-    this song part (validation.transients, the instrument of the final check). A beat nobody hears is
+    this song part (validation.band_accents, also used on the finished file). A beat nobody hears is
     no accent; a heard one counts at the moment it is heard."""
     out = {}
     main = motion_grid(features, board)
@@ -62,6 +68,66 @@ def accents(features, board, strengths: dict, marks=(), hook=None, heard=None) -
             value = max(value, 0.9)
         out[t] = round(value * (BESIDE_BEAT if t in beside else 1.0), 3)
     return dict(sorted(out.items()))
+
+
+def beat_of(features) -> float:
+    """Seconds between two tracked beats of this song part."""
+    beats = [float(b) for b in (getattr(features, "beats", ()) or ())]
+    gaps = sorted(b - a for a, b in zip(beats, beats[1:]))
+    return gaps[len(gaps) // 2] if gaps else 0.0
+
+
+def cuts_on_heard(intervals, heard, protected=(), shot_min=0.5, shot_max=4.5, beat=0.0) -> list[float]:
+    """The planned cuts on the accents people really hear. A cut on a silent beat moves onto an audible
+    accent, the nearest one first and at most one beat away (a song that is only heard on every second beat
+    was cut on the silent ones); all cuts are placed together, so none blocks a better place of the next.
+    Among equally audible places a shot with an accent left inside wins: only there a movement can land.
+    Cuts on a break end or drop stay, and so do the limits of the shot lengths (a shot that is already
+    shorter or longer than allowed must not get worse). No sound near: the cut stays on its beat."""
+    edges = [0.0]
+    for d in intervals:
+        edges.append(edges[-1] + float(d))
+    if len(edges) < 3 or not heard:
+        return list(intervals)
+    reach = max(CUT_REACH, min(float(beat or 0.0), 1.0) + 0.02)
+    frame = lambda t: round(t * FPS) / FPS  # noqa: E731
+    places = [{0.0: 0.0}]                                   # per edge: time → cost
+    for e in edges[1:-1]:
+        here = {e: SILENT_CUT}
+        if song_structure.pinned(e, protected):
+            here = {e: 0.0}
+        else:
+            for t in (h for h in heard if abs(h - e) <= reach):
+                at = e if abs(t - e) <= 0.5 / FPS else frame(t)
+                here[at] = min(here.get(at, 9.0), MOVED_CUT * abs(t - e) / reach)
+        places.append(here)
+    places.append({edges[-1]: 0.0})
+    best = {0.0: (0.0, (0.0,))}                             # last edge → (cost, all edges so far)
+    for n in range(1, len(places)):
+        length = edges[n] - edges[n - 1]
+        low, high = min(shot_min, length) - 1e-6, max(shot_max, length) + 1e-6
+        now = {}
+        for at, cost in places[n].items():
+            ways = [(c + cost + (0.0 if any(last + MARGIN_START < h < at - MARGIN_END for h in heard) else NO_ACCENT_INSIDE),
+                     path + (at,)) for last, (c, path) in best.items() if low <= at - last <= high]
+            if ways:
+                now[at] = min(ways)
+        best = now
+        if not best:
+            return list(intervals)
+    path = min(best.values())[1]
+    if path == tuple(edges):
+        return list(intervals)
+    out = [round(b - a, 4) for a, b in zip(path, path[1:])]
+    out[-1] = round(edges[-1] - sum(out[:-1]), 4)
+    return out
+
+
+def with_movement(paths: dict) -> set:
+    """Keys of the clips (key → file) with a movement clear enough to be put on an accent."""
+    from . import clip_motion
+    return {k for k, path in paths.items()
+            if any(i["strength"] >= MIN_STRENGTH for i in (clip_motion.for_file(path) or {}).get("impulses") or ())}
 
 
 def placements(source: int, start: float, length: float, duration: float, record, grid: dict,
@@ -129,6 +195,22 @@ def placements(source: int, start: float, length: float, duration: float, record
     return sorted((c for c in out if c), key=lambda c: -c["score"])
 
 
+def _why(record, start, length, duration, grid, shown=None) -> dict:
+    """For the log: what a shot without a placement had to offer, and what each try failed on."""
+    inside = [a for a in grid if start + MARGIN_START < a < start + length - MARGIN_END]
+    clear = [im for im in record.get("impulses") or () if im["strength"] >= MIN_STRENGTH]
+    out = {"shot_s": round(length, 2), "clip_s": round(duration, 2), "accents": len(inside), "movements": len(clear)}
+    for im in clear:
+        for a in inside:
+            offset = im["t"] - (a - start)
+            what = ("before the clip" if offset < 0 else "after the clip" if offset > duration - length + 1e-6 else
+                    "across a cut" if crossing(offset, length, record.get("cuts") or ()) else
+                    "not clear at 24 fps" if shown is not None and not any(
+                        abs(x["t"] - im["t"]) <= 0.08 for x in shown(offset, length)) else "other")
+            out[what] = out.get(what, 0) + 1
+    return out
+
+
 def confirm(c: dict, start: float, preview) -> dict | None:
     """The placement with only those hits that the finished shot will really show; the offset is
     corrected once when the movement sits elsewhere in the frames shown there."""
@@ -150,6 +232,20 @@ def confirm(c: dict, start: float, preview) -> dict | None:
             return None
         c = dict(c, shot=Shot(shot.source_index, round(shot.source_offset + off[0] * speed, 4), shot.duration))
     return None
+
+
+def clear_in_slow_motion(shot, start: float, points, tempo, preview) -> bool:
+    """Does the slowed shot still show its movement clearly on the accent? Slow motion softens a hit
+    (24 Dec: two of three slowed movements of the real-song runs were not found in the finished file). A speed
+    ramp cannot be previewed: no."""
+    inside = [p for p in points if start - 1e-3 <= p < start + shot.duration - 1e-3]
+    if not inside or tempo == REAL_TIME:
+        return True
+    if tempo[1]:
+        return False
+    seen = [i for i in preview(shot.source_index, shot.source_offset, shot.duration, 1.0 / tempo[0])
+            if i["strength"] >= MIN_STRENGTH and i["lead"] >= MIN_LEAD]
+    return all(any(abs(start + i["t"] - p) <= 1 / FPS for i in seen) for p in inside)
 
 
 def _starts(board):
@@ -218,7 +314,7 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
     `fixed`: shots nobody touches; `keep_clip`: shots that keep their clip; `payoff`: slot of the
     payoff; `calm`: (from, to) of the song's breaks."""
     board, starts = list(board), _starts(board)
-    report: dict = {"exchanged": [], "synced": [], "tempo": {}, "no_clear_impulse": [], "not_placeable": [], "tried": {}}
+    report: dict = {"exchanged": [], "synced": [], "tempo": {}, "no_clear_impulse": [], "not_placeable": [], "tried": {}, "why": {}}
     cache: dict = {}
     windows: dict = {}
 
@@ -296,12 +392,134 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
         report["not_placeable" if has else "no_clear_impulse"].append(i + 1)
         if has:   # possible placements, and how many of them the preview turned down
             report["tried"][i + 1] = [len(ways(k, i)), tries.get(i, 0)]
+            report["why"][i + 1] = _why(records[k], starts[i], sh.duration, durations[k], grid,
+                                        (lambda o, n, k=k: shown(k, o, n)) if shown else None)
         if i != payoff and _overlap((sh.source_offset, sh.source_offset + sh.duration), taken.get(k, ())) > 1 / FPS:
             board[i] = Shot(k, choose(sh.duration, durations[k], sh.source_offset, records.get(k), samples(k), best(k),
                                       taken[k]), sh.duration)
         taken.setdefault(k, []).append((board[i].source_offset, board[i].source_offset + sh.duration))
     report["synced"] = sorted(i + 1 for i in done)
     return {"board": board, "points": sorted(points), "impulses": impulses, "speeds": speeds, "report": report}
+
+
+def ends(board, grid: dict, records: dict, durations, slots, *, sealed=False, allow=lambda shot: True,
+         samples=lambda k: (), best=lambda k: None, shown=None, preview=None) -> dict:
+    """The first and the last shot, planned when their clips are final (after format, ending and loop).
+
+    They keep their clip and play in real time; only the moment inside the clip moves. `allow(shot)`:
+    may the Reel open with this window (its first picture must not get weaker)? `sealed`: the last shot
+    is the footage right before the first one, so both move together and the loop stays closed.
+    Returns {"board", "points", "impulses", "synced"}."""
+    board, starts = list(board), _starts(board)
+    last = len(board) - 1
+    out: dict = {"points": [], "impulses": {}, "synced": []}
+
+    def moved(i, shot):
+        """The board with this shot, and with its partner when the loop is closed; None = not possible."""
+        new = list(board)
+        new[i] = shot
+        if sealed:
+            one, two = new[0], new[last]
+            if i == 0:
+                new[last] = Shot(two.source_index, round(shot.source_offset - two.duration, 4), two.duration)
+            else:
+                new[0] = Shot(one.source_index, round(shot.source_offset + shot.duration, 4), one.duration)
+        for j in ({0, last} if sealed else {i}):
+            sh = new[j]
+            k, a, b = sh.source_index, sh.source_offset, sh.source_offset + sh.duration
+            if a < 0 or b > durations[k] or crossing(a, sh.duration, (records.get(k) or {}).get("cuts") or ()) \
+                    or (samples(k) and poor(a, sh.duration, samples(k))) or (j == 0 and not allow(sh)):
+                return None
+            others = [(x.source_offset, x.source_offset + x.duration) for n, x in enumerate(new)
+                      if n != j and x.source_index == k]
+            if _overlap((a, b), others) > 1 / FPS:
+                return None
+        return new
+    for i in slots:
+        if sealed and out["synced"]:
+            break                       # moving the pair again would undo the first one
+        sh, tries = board[i], 0
+        for c in placements(sh.source_index, starts[i], sh.duration, durations[sh.source_index],
+                            records.get(sh.source_index), grid, samples(sh.source_index), best(sh.source_index), None,
+                            (lambda o, n, k=sh.source_index: shown(k, o, n)) if shown else None):
+            if c["speed"] != 1.0 or c["score"] <= 0 or c["poor"] or moved(i, c["shot"]) is None:
+                continue
+            if preview is not None:
+                if tries >= MAX_TRIES:
+                    break
+                tries += 1
+                c = confirm(c, starts[i], preview)
+                if c is None:
+                    continue
+            new = moved(i, c["shot"])
+            if new is None:
+                continue
+            board = new
+            out["points"] += c["hits"]
+            out["impulses"].update(c["hits"])
+            out["synced"].append(i + 1)
+            break
+    out["points"].sort()
+    return dict(out, board=board)
+
+
+def seen_in_shot(part, points, length: float) -> tuple[int, float | None]:
+    """How many of these accents (seconds after the shot's start) carry a clear movement in the rendered
+    shot, at most one frame beside: the instrument of the finished file, before the Reel is joined. And how
+    many seconds late (+) or early (-) a single movement is that shows clearly, but elsewhere."""
+    m = measure(part, points, [0.0, length]) or {}
+    seen, errors = int(m.get("within_one_frame") or 0), m.get("errors_ms") or []
+    return seen, errors[0] / 1000 if not seen and len(points) == len(errors) == 1 else None
+
+
+def another(board, i: int, grid: dict, records: dict, durations, takes: list, *, tail=0.0, payoff=None,
+            samples=lambda k: (), best=lambda k: None, shown=None, preview=None) -> dict | None:
+    """The next placement of shot i with its clip, in real time, that was not rendered yet: the last one moved
+    by what its movement was late or early in the picture, else the next best one."""
+    tried, last = [t["shot"] for t in takes], takes[-1]
+    sh, start = board[i], _starts(board)[i]
+    k = sh.source_index
+    near = (tried[0].source_offset, tried[0].source_offset + tried[0].duration) if i == payoff else None
+    taken = [(x.source_offset, x.source_offset + x.duration) for n, x in enumerate(board) if n != i and x.source_index == k]
+    old = {round(t.source_offset * FPS) for t in tried}
+    tries = 0
+
+    def possible(a):
+        return (a >= 0 and round(a * FPS) not in old and a + sh.duration + tail <= durations[k]
+                and _overlap((a, a + sh.duration), taken) <= 1 / FPS
+                and not crossing(a, sh.duration, (records.get(k) or {}).get("cuts") or ()))
+    if last.get("late") is not None:
+        a, p = round(last["shot"].source_offset + last["late"], 4), last["points"][0]
+        if possible(a) and not (samples(k) and poor(a, sh.duration, samples(k))):
+            return {"shot": Shot(k, a, sh.duration), "points": [p], "impulses": {key(p): (k, a + p - start)}, "slowmo": 1.0}
+    for c in placements(k, start, sh.duration, durations[k], records.get(k), grid, samples(k), best(k), near,
+                        (lambda o, n: shown(k, o, n)) if shown else None):
+        if c["speed"] != 1.0 or c["score"] <= 0 or c["poor"] or tries >= MAX_TRIES:
+            continue
+        if preview is not None:
+            tries += 1
+            c = confirm(c, start, preview)
+        if c is not None and possible(c["shot"].source_offset):
+            return {"shot": c["shot"], "points": sorted(c["hits"]), "impulses": dict(c["hits"]), "slowmo": 1.0}
+    return None
+
+
+def next_take(takes: list, propose) -> dict | None:
+    """What to render next for a shot: nothing when its last take shows every planned movement and the
+    picture does not stand still, else a new placement (`propose(takes)`), and after MAX_RENDERS of them
+    the best take again. None = keep the last."""
+    def worth(t):
+        beside = abs(t["late"]) if t.get("late") is not None else 9.0       # clear, but more than a frame beside
+        close = 1 - beside / (2 * CLOSE_S) if beside <= CLOSE_S else 0.0
+        return 2 * (t["seen"] + close) - len(t["points"]) - bool(t.get("still"))
+    last = takes[-1]
+    if (last["seen"] >= len(last["points"]) and not last.get("still")) or len(takes) > MAX_RENDERS + 1:
+        return None
+    new = propose(takes) if len(takes) <= MAX_RENDERS else None
+    if new is not None:
+        return new
+    top = max(takes, key=worth)
+    return top if worth(top) > worth(last) else None
 
 
 def tempo_of(shot, speeds: dict):
@@ -326,14 +544,15 @@ def measure(path, points, cuts) -> dict | None:
     # a planned cut lies between two frames: the step that ends on the first frame of the new shot
     edges = [c - 0.5 / FPS for c in sorted(cuts or ())]
     found = [i["t"] for i in clip_motion.impulses(mid, clip_motion.smooth(mid, speed, edges), edges, error)]
-    errors, seen = [], []
+    errors, seen, planned = [], [], []
     for p in points:
         lo, hi = max([c for c in edges if c <= p] or [0.0]), min([c for c in edges if c > p] or [1e9])
         near = min((t for t in found if lo < t < hi and abs(t - p) <= MATCH_S), key=lambda t: abs(t - p), default=None)
         if near is not None:
             errors.append(round((near - p) * 1000))
             seen.append(round(near, 4))
-    return {"points": len(errors), "planned": len(points), "found_s": seen,
+            planned.append(p)
+    return {"points": len(errors), "planned": len(points), "found_s": seen, "planned_s": planned,
             "median_abs_ms": int(statistics.median(abs(e) for e in errors)) if errors else None,
             "within_one_frame": sum(abs(e) <= 1000 / FPS + 1 for e in errors), "errors_ms": errors,
             "instrument": "optical flow"}
