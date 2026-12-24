@@ -96,7 +96,7 @@ on:
         default: false
 
 concurrency:
-  group: sync-v4-check-${{ inputs.style }}
+  group: sync-v4-dump-${{ inputs.style }}
   queue: max
 permissions:
   contents: write
@@ -212,7 +212,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # owner, 17 Dec: latest main, so a queued run sees the previous run's history
-          ref: fix/sync-v4-real-songs
+          ref: probe/sync-plan-dump
           # History is written via the GitHub API; no git token on disk.
           persist-credentials: false
       - uses: actions/setup-python@v5
