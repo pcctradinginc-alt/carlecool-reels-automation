@@ -2,78 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-17T12:27:52+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 107,
-     "missing_cache": 7,
-     "raw_hits": 4,
-     "searches": 10,
-     "used": 1
-    },
-    "europeana": {
-     "raw_hits": 11,
-     "searches": 1
-    },
-    "nara": {
-     "missing_cache": 2
-    },
-    "pixabay": {
-     "cap_reached": 13,
-     "content_excluded": 32,
-     "missing_cache": 69,
-     "raw_hits": 442,
-     "searches": 10,
-     "used": 2
-    },
-    "prelinger": {
-     "content_excluded": 6,
-     "missing_cache": 4,
-     "raw_hits": 75,
-     "searches": 1
-    },
-    "wikimedia": {
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1301,
-    "downloaded": 13,
-    "library": {
-     "catalogued_director": 58,
-     "eligible": 5,
-     "reserve_locked": 1,
-     "selected": 6,
-     "with_file": 22
-    },
-    "library_rendered": 2,
-    "on_theme": 23,
-    "on_theme_left_out": {
-     "pxb-385934": "look-alike cut"
-    },
-    "reachable": 40,
-    "rendered": 3,
-    "screen_time": {
-     "iYPyDjkeQV": 3.67,
-     "pxb-27197": 3.67,
-     "pxb-43737": 7.37
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 17
-    }
-   },
-   "run": "50037830234",
-   "theme": "monuments",
-   "used_ids": [
-    "pxb-43737",
-    "pxb-27197",
-    "iYPyDjkeQV"
-   ]
-  },
-  {
    "at": "2026-12-17T13:08:38+00:00",
    "counts": {
     "coverr": {
@@ -7499,6 +7427,66 @@
    },
    "run": "51560595047",
    "theme": "ocean",
+   "used_ids": []
+  },
+  {
+   "at": "2026-12-24T11:15:50+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 69,
+     "missing_cache": 23,
+     "raw_hits": 4,
+     "searches": 8
+    },
+    "europeana": {
+     "searches": 6
+    },
+    "nara": {
+     "content_excluded": 2
+    },
+    "pixabay": {
+     "cap_reached": 4,
+     "content_excluded": 126,
+     "missing_cache": 23,
+     "raw_hits": 1406,
+     "scene_failed": 1,
+     "searches": 30
+    },
+    "prelinger": {
+     "content_excluded": 20,
+     "raw_hits": 146,
+     "searches": 2
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "raw_hits": 29,
+     "searches": 8
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1588,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 157,
+     "eligible": 20,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 27
+    },
+    "on_theme": 32,
+    "on_theme_left_out": {
+     "pxb-112324": "look-alike cut"
+    },
+    "reachable": 41,
+    "stock": {
+     "candidates": 14,
+     "on_theme": 12
+    }
+   },
+   "run": "51560587597",
+   "theme": "photography",
    "used_ids": []
   }
  ]
