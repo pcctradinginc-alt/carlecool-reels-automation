@@ -9032,6 +9032,38 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-24T20:25:14+00:00",
+      "kind": "daily",
+      "run_id": 51657917637,
+      "track_id": "2437525044",
+      "video_ids": [
+        "scene-5e877059e143b6ba547fb36947bd3435",
+        "scene-152653d9be35b0f353b1a2b226f56f5d",
+        "scene-19d09ff93ae29814a7b2a9d0befe6204",
+        "scene-649e98b356cc6548c24ae79a3a1797b8"
+      ],
+      "sha256": "19e9f4f2c1316afe6a907e92b24fc7157a4c2417e3e472b2b390751e55d2b0a1",
+      "trigger": "workflow_dispatch",
+      "style": "dexter_navy",
+      "theme": "rooftop_friends",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "very_short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Acid Green",
+      "director_version": "3.2.0",
+      "slot": "2026-12-24-5",
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 99.4
+      }
     }
   ]
 }
