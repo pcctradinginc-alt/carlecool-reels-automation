@@ -11506,6 +11506,79 @@
    "hook_strategy": "music",
    "scenes": 9,
    "length_s": 13.7
+  },
+  {
+   "issue": 518,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-eedea15f376802868b7000d1e38a80a1",
+    "pxb-28039"
+   ],
+   "run_id": 51425865345,
+   "production": {
+    "accepted": 9,
+    "catalogued": 1553,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 135,
+     "eligible": 9,
+     "reserve_locked": 0,
+     "selected": 5,
+     "with_file": 56
+    },
+    "library_rendered": 1,
+    "on_theme": 22,
+    "on_theme_left_out": {},
+    "reachable": 71,
+    "rendered": 2,
+    "screen_time": {
+     "pxb-28039": 2.54,
+     "scene-eedea15f376802868b7000d1e38a80a1": 7.66
+    },
+    "stock": {
+     "candidates": 15,
+     "on_theme": 13
+    }
+   },
+   "motifs": [
+    "elegance",
+    "porsche"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "elegance",
+   "opening_clip": "scene-eedea15f376802868b7000d1e38a80a1",
+   "pipeline": "cinematic",
+   "critic": 0.604,
+   "coherence": 0.3896,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "the same clip twice in a row",
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5528,
+    "coherence": 0.3896,
+    "critic_total": 0.4961,
+    "critic_weight": 0.3,
+    "director_total": 0.5771,
+    "distinct": 0.75,
+    "fresh": 1.0,
+    "moment": 0.2706,
+    "narrative_total": 0.4603,
+    "opening": 0.9197,
+    "quality": 0.5093,
+    "seconds": 10.21,
+    "total": 0.6262,
+    "variant": 0.0,
+    "variety": 0.6667
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 4,
+   "length_s": 10.2
   }
  ]
 }
