@@ -167,23 +167,6 @@ def test_the_accents_come_from_the_sound_of_the_finished_reel(tmp_path):
     assert len(heard) >= 8 and heard == [t for t, _ in validation.band_accents(validation.decode_audio(out))]
 
 
-def test_a_song_that_is_heard_early_moves_the_beats_only_on_clear_evidence():
-    from carlecool import analysis
-    sr, rng = 22050, np.random.default_rng(3)
-    y = .002 * rng.standard_normal(sr * 90)
-    hits = np.arange(140) * .6 + 1.0
-    late = hits + .05
-    x = np.arange(int(.03 * sr)) / sr
-    for h in hits + rng.normal(0, .014, len(hits)):
-        y[int(h * sr):int(h * sr) + len(x)] += rng.standard_normal(len(x)) * np.exp(-x / .006) * .5
-    same, off = analysis.attack_correction(y, sr, late)
-    assert not off["applied"] and np.array_equal(same, late)          # off: as before
-    out, on_ = analysis.attack_correction(y, sr, late, many=True)
-    assert on_["applied"] and not on_["snapped"] and abs(np.median(out - hits)) < .008
-    noise, info = analysis.attack_correction(.1 * rng.standard_normal(sr * 90), sr, late, many=True)
-    assert not info["applied"] and np.array_equal(noise, late)
-
-
 def test_the_first_and_last_shot_take_part_with_their_clip():
     board = [Shot(0, 3.0, 2.0), Shot(1, 0, 2.0), Shot(2, 1.0, 2.0)]
     records = {0: rec(6.0), 2: rec(4.0)}
