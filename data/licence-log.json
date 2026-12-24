@@ -52074,6 +52074,145 @@
      "quality": 0.456
     }
    ]
+  },
+  {
+   "at": "2026-12-24T16:09:51+00:00",
+   "run_id": 51611262969,
+   "song": "carl e cool - get there",
+   "sha256": "6f556fb1ca700fd7db353a7e54c4b2cd58b7a3702ced0381d34956b4a2440e44",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Sound, photo & video: Antti Makkonen / Wikimedia Commons (CC BY 3.0)"
+   ],
+   "clips": [
+    {
+     "id": "scene-8e19332e37d1c11de47dee7c77c2cab6",
+     "provider": "upload",
+     "title": "california skate skateboarding skateboarder",
+     "page": "urn:carlecool:private:scene-8e19332e37d1c11de47dee7c77c2cab6",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-8e19332e37d1c11de47dee7c77c2cab6",
+     "used_at": "2026-12-24",
+     "motif": "california skate",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4354
+    },
+    {
+     "id": "geDDHDUlTL",
+     "provider": "coverr",
+     "title": "Doing a double twist on a skateboard",
+     "page": "https://coverr.co/videos/doing-a-double-twist-on-a-skateboard-geddhdultl",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-24",
+     "motif": "skateboarding",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3514
+    },
+    {
+     "id": "wm-844eaf66acd1",
+     "provider": "wikimedia",
+     "title": "Ilosaarirock Skateboarding Competition- Best Trick.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Ilosaarirock_Skateboarding_Competition-_Best_Trick.webm",
+     "creator": "Sound, photo & video: Antti Makkonen / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-24",
+     "motif": "skateboarding",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4934
+    },
+    {
+     "id": "NwAKTDPZMr",
+     "provider": "coverr",
+     "title": "Blonde skateboarder using his smartphone while sitting on a ramp ",
+     "page": "https://coverr.co/videos/blonde-skateboarder-using-his-smartphone-while-sitting-on-a-ramp-nwaktdpzmr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-24",
+     "motif": "skateboarder",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5861
+    },
+    {
+     "id": "scene-16681708a658e2b260727aa9cde530ef",
+     "provider": "upload",
+     "title": "california skate skateboarding skateboarder",
+     "page": "urn:carlecool:private:scene-16681708a658e2b260727aa9cde530ef",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-16681708a658e2b260727aa9cde530ef",
+     "used_at": "2026-12-24",
+     "motif": "california skate",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4832
+    },
+    {
+     "id": "T1usAjw76V",
+     "provider": "coverr",
+     "title": "Man rolling his skateboard wheel",
+     "page": "https://coverr.co/videos/man-rolling-his-skateboard-wheel-t1usajw76v",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-24",
+     "motif": "skateboarder",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.47
+    },
+    {
+     "id": "scene-8659e6bbcde4f563c5314a326831185f",
+     "provider": "upload",
+     "title": "california skate skateboarding skateboarder",
+     "page": "urn:carlecool:private:scene-8659e6bbcde4f563c5314a326831185f",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-8659e6bbcde4f563c5314a326831185f",
+     "used_at": "2026-12-24",
+     "motif": "california skate",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4616
+    },
+    {
+     "id": "scene-ec884a2861d3a03a2d662fc2b2b04aa9",
+     "provider": "upload",
+     "title": "california skate skateboarding skateboarder",
+     "page": "urn:carlecool:private:scene-ec884a2861d3a03a2d662fc2b2b04aa9",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-ec884a2861d3a03a2d662fc2b2b04aa9",
+     "used_at": "2026-12-24",
+     "motif": "california skate",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5068
+    }
+   ]
   }
  ]
 }
