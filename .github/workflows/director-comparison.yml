@@ -31,19 +31,13 @@ jobs:
           set -euo pipefail
           python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
           python scripts/setup_ffmpeg.py
-      - name: Restore the footage library files (read only)
-        uses: actions/cache/restore@v4
-        with:
-          path: footage-cache
-          key: footage-none
-          restore-keys: footage-
-      - name: Four directors, one real clip pool
-        run: |
-          set -euo pipefail
-          python scripts/director_comparison.py output/director-comparison-real.json --pool footage-cache
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: director-comparison-real
-          path: output/director-comparison-real.json
-          if-no-files-found: ignore
+      - name: Measure the accents of the real songs (numbers only)
+        env:
+          SOUNDCLOUD_CLIENT_ID: ${{ secrets.SOUNDCLOUD_CLIENT_ID }}
+          SOUNDCLOUD_CLIENT_SECRET: ${{ secrets.SOUNDCLOUD_CLIENT_SECRET }}
+          SC_ALLOW_OFFICIAL_DOWNLOADS: ${{ vars.SC_ALLOW_OFFICIAL_DOWNLOADS }}
+          AUDIO_S3_BUCKET: ${{ vars.AUDIO_S3_BUCKET }}
+          AUDIO_S3_PREFIX: ${{ vars.AUDIO_S3_PREFIX }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: PYTHONPATH=. python scripts/song_probe.py
