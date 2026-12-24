@@ -96146,13 +96146,13 @@
   },
   "pxb-184218": {
    "added": "2026-12-16T04:36:31+00:00",
-   "checked_at": "2026-12-24T12:21:55+00:00",
+   "checked_at": "2026-12-24T13:36:53+00:00",
    "creator_name": "blackmarketmusic",
    "creator_url": "https://pixabay.com/videos/id-184218/",
    "director": "dexter_navy",
    "director_fit": {
     "dexter_navy": {
-     "at": "2026-12-24T11:09:21+00:00",
+     "at": "2026-12-24T13:29:59+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.347,
@@ -96161,14 +96161,14 @@
       "light_color": 0.648,
       "motion": 0.833,
       "narrative": 1.0,
-      "originality": 0.2,
+      "originality": 0.167,
       "technical": 0.491
      },
-     "score": 0.5404,
+     "score": 0.5354,
      "themes": {
       "photography": true
      },
-     "version": "3.1.0"
+     "version": "3.2.0"
     }
    },
    "dna": {
@@ -96220,7 +96220,7 @@
    },
    "height": 1440,
    "id": "pxb-184218",
-   "last_used": "2026-12-24T12:21:55+00:00",
+   "last_used": "2026-12-24T13:36:53+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-184218/",
@@ -96230,7 +96230,8 @@
     "50736532307",
     "51536769370",
     "51560587597",
-    "51579233001"
+    "51579233001",
+    "51584007582"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -96262,13 +96263,13 @@
   },
   "pxb-259191": {
    "added": "2026-12-16T04:36:49+00:00",
-   "checked_at": "2026-12-24T12:22:17+00:00",
+   "checked_at": "2026-12-24T13:36:53+00:00",
    "creator_name": "Media_Hopper_Studio",
    "creator_url": "https://pixabay.com/videos/id-259191/",
    "director": "dexter_navy",
    "director_fit": {
     "dexter_navy": {
-     "at": "2026-12-24T11:09:21+00:00",
+     "at": "2026-12-24T13:29:59+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.505,
@@ -96277,14 +96278,14 @@
       "light_color": 0.514,
       "motion": 0.604,
       "narrative": 1.0,
-      "originality": 0.2,
+      "originality": 0.167,
       "technical": 0.49
      },
-     "score": 0.5233,
+     "score": 0.5183,
      "themes": {
       "photography": true
      },
-     "version": "3.1.0"
+     "version": "3.2.0"
     }
    },
    "dna": {
@@ -96336,7 +96337,7 @@
    },
    "height": 1440,
    "id": "pxb-259191",
-   "last_used": "2026-12-24T12:22:17+00:00",
+   "last_used": "2026-12-24T13:36:53+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-259191/",
@@ -96346,7 +96347,8 @@
     "50736532307",
     "51536769370",
     "51560587597",
-    "51579233001"
+    "51579233001",
+    "51584007582"
    ],
    "seconds": 7.56,
    "source": "pixabay",
@@ -96582,13 +96584,13 @@
   },
   "pxb-7013": {
    "added": "2026-12-16T04:36:13+00:00",
-   "checked_at": "2026-12-24T12:21:50+00:00",
+   "checked_at": "2026-12-24T13:36:53+00:00",
    "creator_name": "Thomas-Ritter",
    "creator_url": "https://pixabay.com/videos/id-7013/",
    "director": "dexter_navy",
    "director_fit": {
     "dexter_navy": {
-     "at": "2026-12-24T11:09:22+00:00",
+     "at": "2026-12-24T13:29:59+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.339,
@@ -96597,14 +96599,14 @@
       "light_color": 0.469,
       "motion": 0.153,
       "narrative": 0.6,
-      "originality": 0.2,
+      "originality": 0.167,
       "technical": 0.437
      },
-     "score": 0.3142,
+     "score": 0.3092,
      "themes": {
       "photography": true
      },
-     "version": "3.1.0"
+     "version": "3.2.0"
     }
    },
    "dna": {
@@ -96656,7 +96658,7 @@
    },
    "height": 720,
    "id": "pxb-7013",
-   "last_used": "2026-12-24T12:21:50+00:00",
+   "last_used": "2026-12-24T13:36:53+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-7013/",
@@ -96666,7 +96668,8 @@
     "50736532307",
     "51536769370",
     "51560587597",
-    "51579233001"
+    "51579233001",
+    "51584007582"
    ],
    "seconds": 4.95,
    "source": "pixabay",
@@ -96697,6 +96700,20 @@
       2
      ],
      "run": "51579233001",
+     "seconds": 2.17,
+     "slot": null,
+     "theme": "photography",
+     "version": "3.2.0"
+    },
+    {
+     "at": "2026-12-24T13:39:29+00:00",
+     "director": "dexter_navy",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      2
+     ],
+     "run": "51584007582",
      "seconds": 2.17,
      "slot": null,
      "theme": "photography",
@@ -120505,7 +120522,7 @@
   },
   "pxb-21811": {
    "added": "2026-12-21T05:48:44+00:00",
-   "checked_at": "2026-12-24T12:21:40+00:00",
+   "checked_at": "2026-12-24T13:36:53+00:00",
    "creator_name": "Thomas-Ritter",
    "creator_url": "https://pixabay.com/videos/id-21811/",
    "director": "dexter_navy",
@@ -120579,7 +120596,7 @@
    },
    "height": 720,
    "id": "pxb-21811",
-   "last_used": "2026-12-24T12:21:40+00:00",
+   "last_used": "2026-12-24T13:36:53+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-21811/",
@@ -120588,7 +120605,8 @@
     "50736532307",
     "51536769370",
     "51560587597",
-    "51579233001"
+    "51579233001",
+    "51584007582"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -120715,7 +120733,7 @@
   },
   "pxb-7012": {
    "added": "2026-12-21T05:48:48+00:00",
-   "checked_at": "2026-12-24T12:21:45+00:00",
+   "checked_at": "2026-12-24T13:36:53+00:00",
    "creator_name": "Thomas-Ritter",
    "creator_url": "https://pixabay.com/videos/id-7012/",
    "director": "dexter_navy",
@@ -120789,7 +120807,7 @@
    },
    "height": 720,
    "id": "pxb-7012",
-   "last_used": "2026-12-24T12:21:45+00:00",
+   "last_used": "2026-12-24T13:36:53+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-7012/",
@@ -120798,7 +120816,8 @@
     "50736532307",
     "51536769370",
     "51560587597",
-    "51579233001"
+    "51579233001",
+    "51584007582"
    ],
    "seconds": 5.91,
    "source": "pixabay",
@@ -120845,6 +120864,20 @@
      ],
      "run": "51579233001",
      "seconds": 3.21,
+     "slot": null,
+     "theme": "photography",
+     "version": "3.2.0"
+    },
+    {
+     "at": "2026-12-24T13:39:29+00:00",
+     "director": "dexter_navy",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1
+     ],
+     "run": "51584007582",
+     "seconds": 1.83,
      "slot": null,
      "theme": "photography",
      "version": "3.2.0"
@@ -126744,7 +126777,7 @@
   },
   "pxb-372123": {
    "added": "2026-12-24T08:40:05+00:00",
-   "checked_at": "2026-12-24T12:22:52+00:00",
+   "checked_at": "2026-12-24T13:36:53+00:00",
    "creator_name": "TECHCTG",
    "creator_url": "https://pixabay.com/videos/id-372123/",
    "director": "dexter_navy",
@@ -126797,7 +126830,7 @@
    },
    "height": 2560,
    "id": "pxb-372123",
-   "last_used": "2026-12-24T12:22:52+00:00",
+   "last_used": "2026-12-24T13:36:53+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-372123/",
@@ -126805,7 +126838,8 @@
    "runs": [
     "51536769370",
     "51560587597",
-    "51579233001"
+    "51579233001",
+    "51584007582"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -126816,7 +126850,28 @@
    "window": [
     10.74,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "dexter_navy": {
+     "at": "2026-12-24T13:29:59+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.299,
+      "composition": 0.762,
+      "emotion": 0.173,
+      "light_color": 0.14,
+      "motion": 0.778,
+      "narrative": 1.0,
+      "originality": 0.25,
+      "technical": 0.564
+     },
+     "score": 0.4783,
+     "themes": {
+      "photography": true
+     },
+     "version": "3.2.0"
+    }
+   }
   },
   "pxb-26351": {
    "added": "2026-12-24T09:55:41+00:00",
@@ -127880,7 +127935,7 @@
   },
   "pxb-341799": {
    "added": "2026-12-24T11:06:38+00:00",
-   "checked_at": "2026-12-24T11:14:58+00:00",
+   "checked_at": "2026-12-24T13:36:53+00:00",
    "creator_name": "Faessandro",
    "creator_url": "https://pixabay.com/videos/id-341799/",
    "director": "dexter_navy",
@@ -127911,16 +127966,16 @@
     "camera_motion": 0.528,
     "contrast": 0.8767,
     "edge_in": {
-     "embedding": "ayB0LUWnIinVJgYp9yXVKmudbiyXn1kjbi2Lm1QnWhuApjulbCMMLAarfRtZqg+pEqYdqlCkpCzqKRcslRovKxOgviVVJSOm1h5XKCAk0iiLqNip3iU9K3Ypw6KppSaowqXFIYAlRqWIJbsrsyAkGXmnBBSOpqasd6iSpIEj3KqFKLKZ1CRXL2AcQSQVqgShoyp4IGslTyqNkV2nD6cklS4ofqh8or0h25tZIais2J4LqZSYSxr7pUymJircJdUlGCS5mBOqi6mULIArOZ23kiEqzybGpxqoBKQ3JP+j7h3dJl4sFCIELFGluSMrqaooziN/q7Am/pRgE3ol6pEzosgQXh8ip+WmeagEpVGkFah7pdAXMKb2naOcYCdyJJwpayqzHXof0ae0Kz4gTSaxKes0Opx1maOnNSG8pSOkRhoeHl2b5yEOn6mfoC7XJtWkqSM9qgQqb6SQGpQfRyGBK5WjNyEYLwSlqKxxoxmoaaU3qJ0epq/6p2sagRZ4pu2hh6iioJKYmykBIEypwCTejtuw7Cnrn2YqkiIfohIfkqCYJJGngqJIJOOkxKgSqKukjCU5rNGlkipjpRKneSDsqm8sC6QfJp+d/aSDp8KiyacEqIMSXCoVHWEf7C3eqaomPiZSqegrzCRUncOoGqaiFcSouiVhoLKdAp0Wqgqn0CUNkNMlfyBtq2KiDS13qzOrdahcJTuifywAK38o4ynzHaUkJijEpEGktKp7HAge/CVLnO6qACJFJeids6QqouCbvJZiJCYoi6ntHP8jShStpUCilh6fojanvKTapwIelaNSqTWcbiXxtEImEZ+hJHSq2akapGUorq15qOascqbeJv2aFyf2JDks3LG8q78c/CAWpgecd6ZlobGnEisOKo8kKaepJNOpGiHMqemocY/HKQEnQZ3UKE4rr7R7JTqmM6RVqIQo46qfHUAUlR1aocEm1SNqq4aoO5dxqfOoBqb2nfapAyfUJGsmKSSqmPGi6yiVLo8o2J80qQWnkyUeIeAklqSfLf2pmJwnmHkgVh5gIqgq+CwVsOGgd6lVG7koeaPgpEeqTaStLIen9qeMKAkUu6Q1Ju4gRSz8pCEkvCLkpgonNCPPKAocGCTjo/ouwCftKhgusSIyqdudT6gkrGawFKhYmdStK6wnI9qnoyCgp5MqnIPXqIwo/x8cHjses6QxLfWeWCmMp5ed36VZKFisXqsJnD8buaOuKUChPBqsJRwsNCLloh4lgCRnoc0qHC0ipTcjB6kprEuoRJQaKuKimigsK9yh0CRtK8gZ+ihqnS2YtiosJSqom63uKRSn/6AQIdMlNxvPpqWoUCqKKb8dIiH1qA2ibCdYKResu5pjnA==",
+     "embedding": "ayB0LUWnIinVJgYp9yXVKmudbiyXn1kjbi2Lm1QnWhuApjulbCMMLAarfRtZqg+pEqYdqlCkpCzqKRcslRovKxOgviVVJSOm1h5XKCAk0iiLqNip3iU9K3Ypw6KppSaowqXFIYAlRqWIJbsrsyAkGXmnBBSOpqasd6iSpIEj3KqFKLKZ1CRXL2AcQSQVqgShoyp4IGslTyqNkV2nD6cklS4ofqh8or0h25tZIais2J4LqZSYSxr7pUymJircJdUlGCS5mBOqi6mULIArOZ23kiEqzybGpxqoBKQ3JP+j7h3dJl4sFCIELFGluSMrqaooziN/q7Am/pRgE3ol6pEzosgQXh8ip+WmeagEpVGkFah7pdAXMKb2naOcYCdyJJwpayqzHXof0ae0Kz4gTSaxKes0Opx1maOnNSG8pSOkRhoeHl2b5yEOn6mfoC7XJtWkqSM9qgQqb6SQGpQfRyGBK5WjNyEYLwSlqKxxoxmoaaU3qJ0epq/6p2sagRZ4pu2hh6iioJKYmykCIEypwCTejtuw7Cnrn2YqkiIfohIfkqCYJJGngqJIJOOkxKgSqKukjCU5rNGlkipjpRKneSDsqm8sC6QfJp+d/aSDp8KiyacEqIMSXCoVHWEf7C3eqaomPiZSqegrzCRUncOoGqaiFcSouiVhoLKdAp0Wqgqn0CUOkNMlfyBtq2KiDS13qzOrdahcJTuifywAK38o4ynzHaUkJijEpEGktKp8HAge/CVLnO6qACJFJeids6QqouCbu5ZiJCYoi6ntHP8jShStpUCilh6fojanvKTapwIelaNSqTWcbiXxtEImEZ+hJHSq2akapGUorq15qOascqbeJv2aFyf2JDks3LG8q78c/CAWpgecd6ZlobGnEisOKo8kKaepJNOpGiHMqeqocY/HKQEnQZ3UKE4rr7R7JTqmM6RVqIQo46qfHUAUlR1aocEm1SNqq4aoO5dxqfOoBqb2nfapAyfUJGsmKSSqmPGi6yiVLo8o2J80qQWnkyUeIeAklqSfLf2pmJwomHkgVh5gIqgq+CwVsOGgd6lVG7koeaPgpEeqTaSuLIen9qeMKAkUu6Q1Ju4gRSz9pCEkvCLkpgonNCPPKAocGCTjo/ouwCftKhgusSIyqdudT6gkrGawFKhYmdStK6wnI9qnoyCgp5MqnYPXqIwo/x8cHjses6QxLfWeWCmMp5ed36VZKFisXqsJnD8buaOuKUChOxqsJRwsNCLloh4lgCRnoc0qHC0ipTcjB6kprEuoRJQaKuKimigsK9yh0CRtK8gZ+ihqnS2YtiosJSqom63uKRSn/6AQIdMlNxvPpqWoUCqKKb8dIiH1qA2ibCdYKResu5pjnA==",
      "lab": [
       47.19,
       -4.86,
       9.22
      ],
-     "luma": 0.44818007946014404
+     "luma": 0.44818001985549927
     },
     "edge_out": {
-     "embedding": "oSezLQylySZjoGYo/yD/LRiePyz2puokUS2oF9MkQCbMroWo2STSKTWssiZKqbKoUar8q0ogVCjQJvIs7yegKo2lCClxJw+jV6JfKYApciwNqCarWCh4Kucnq5LupIWqRCD1IsgpFqdlJwYqiAyiooGkniO/nXioO60GHNYj/qsJKEwgcipSMWEl3yPYqBKmbS28IKUhgihXKuwaJaYwn2wlv6ZDq+UmmBIyJz+rXqQBqR4iqiDnqZ+mQyccJNMktCEmG0Sr1KUJK4Eq3R1SKBoq4pqVnMWjv6cFKxmgm6WvJbMqQyB3IeuoPykQqKAsFyjMq7EfzJ+jnNkotyUuneug4CREpY6ppqlEjlanBKQ2p4aZlaS5pPwoPiboJDIs+Cf9Jg0h7KW3LCSdzSELKjUzs5lQlCSqeyGeo0ulDSNKKUclwCTmlFEjBzCJKGkjmiS2qZ4oNqXLJdsn2CJjKbOjCxtALWeeEKzJnwKsdaEFq9mgqq6fqPsftx9wqH6cgamOGlQkbCnsnKqo1iGxl/ywtSjDpCgpJZ1go10hxaScI/SlIqJ1F+CfO6nao8GgTCfBrE6lCSxwpQilDSKQrP8s16PXKUufJqdVnxiYh6aRp+ulCizDJImkaS5QqMgiEitkJKYsqSh6mjulYKOvn0+oISGKo72crKjXqFmlOKRfnkwidyi7rB+lESyFqbmsEqd6HSckTCxBKjkkYilvmW4cfyVzILCiEqpsnBweMCnpI1itsyN+KsGiEahVpTah3aRYJWUnRabInUooqQ+hHsSqcaibpUqlUKlvo1qbnKTWpSWjIag8syso+hquKFipf6q7puAolK1DqsWs7adKKJSj4SV3JJwhLLFGq+2h4B6LpkmkgZKPqHujFyz1LEwfUJ5YKsGoTCYzqnqo7yZ/KRckPaVAJiUsBLRBKfClpqiJqaklK6v6JTUYUqTeoIYj/CTbqt6pFqeDqMyojKXGomOsG40/G34rHymaKJaoZidWLfMnGiDDpx6h7iWiJgIlIKNeMDuphSCloIYopoTpJBsrGy+briIc/6Ueo6ciOaYFIB+sNaEpLVSq+qrDKH6jdKIoG3Qkdiy9ooQpNCeQog0lwSCuKgUa9yGwoNYsWSSrKvItYSb7rEyjTqSort6wDalGmlqrJqsLIc+lbJdIp84oIZwtpUgopQpKo74kkaUKKo+lXSxepMekO6aMLBKowKt/oLQh2543J0UR3aQ7KFwsmSZpqughPKICpmwm+ivDqccleKg4q6WqgoyMJnGoZCiFKTeeKJytKWAmGiVcpySoNCvFJYOmK7ABK6iklae5nZUcvqDynxSndyg9KekmAST8qQ8eFivLKj6t4AwzqA==",
+     "embedding": "oSezLQylySZjoGYo/yD/LRiePyz2puokUS2oF9MkQCbMroWo2STSKTWssiZKqbKoUar8q0ogVCjQJvIs7yegKo2lCClxJw+jV6JfKYApciwNqCarWCh4Kucnq5LupIWqRCD1IsgpFqdlJwYqiAyiooGkniO/nXioO60GHNYj/qsJKEwgcipSMWEl3yPYqBKmbS28IKUhgihXKuwaJaYwn2wlv6ZDq+UmmBIyJz+rXqQBqR4iqiDnqZ+mQyccJNMktCEmG0Sr1KUJK4Eq3R1SKBoq4pqVnMWjv6cFKxmgm6WvJbMqQyB3IeuoPykQqKAsFyjMq7EfzJ+jnNkotyUuneug4CREpY6ppqlFjlanBKQ2p4aZlaS5pPwoPiboJDIs+Cf9Jg4h7KW3LCSdzSELKjUzs5lQlCSqeyGeo0ulDSNKKUclwCTmlFEjBzCJKGkjmiS2qZ4oNqXLJdsn2CJjKbOjCxtALWeeEKzJnwKsdaEFq9mgqq6fqPsftx9wqH6cgamOGlQkbCnsnKqo1iGxl/ywtSjDpCgpJZ1go10hxaScI/SlIqJ1F+CfO6nao8GgTCfBrE6lCSxwpQilDSKQrP8s16PXKUufJqdVnxiYh6aRp+ulCizDJImkaS5QqMgiEitkJKYsqSh6mjulYKOvn0+oISGKo72crKjXqFmlOKRfnkwidyi7rB+lESyFqbmsEqd6HSckTCxBKjkkYilvmW4cfyVzILCiEqpsnBweMCnpI1itsyN+KsGiEahVpTah3aRYJWUnRabInUooqA+hHsSqcaibpUqlUKlvo1qbnKTWpSWjIag8syso+hquKFepf6q7puAolK1DqsWs7adKKJSj4SV3JJwhLLFGq+2h4B6LpkmkgZKPqHujFyz1LEwfUJ5YKsGoTCYzqnqo7yZ/KRckPKVAJiUsBLRBKfClpqiJqaklK6v6JTUYUqTeoIYj/CTbqt6pFqeDqMyojKXGomOsG40/G34rHymaKJaoZidWLfMnGiDDpx6h7iWiJgIlIKNeMDuphSCloIYoqITpJBsrGy+briIc/6Ueo6giOaYFIB+sNaEpLVSq+qrDKH6jdKIoG3Qkdiy9ooQpNCeQog0lwSCuKgUa9yGwoNYsWSSrKvItYSb7rEyjTqSort6wDalGmlqrJqsLIc+lbJdIp84oIZwtpUgopgpKo74kkaUKKo+lXSxepMekO6aMLBKowKt/oLQh2543J0UR3aQ7KFwsmSZpqughPKICpmwm+ivDqccleKg4q6WqgoyMJnGoZCiFKTeeKJytKWAmGiVcpySoNCvFJYOmK7ABK6iklae5nZUcvqDynxSndyg9KekmAST8qQ8eFivLKj6t4AwzqA==",
      "lab": [
       45.16,
       -1.51,
@@ -127928,7 +127983,7 @@
      ],
      "luma": 0.43605896830558777
     },
-    "embedding": "NiS/Lg6nXSmbm0UoOyHJLAyepin7pAsl+S1+HOgfiCcPrkunnyUYK2SrQCcRq5im6KoHqoyiYyqtKyMruSEKLI+m8yWUJZqj8KM/JcYoiCtvqW+rYSaaKpwgKaSREu6qIx0bI3UprKTJJ0wrrJlzpGKm/SKbpgWpVqxBDM8luKzpJZChryqIMIIkyChBqfOl/Sx7ImkjXCl9KDqhXaVopGQl46daqHkmXZklJEGrgabUqJwgkSJ/qTalgyVyHh8kPBXnniKr86MXLEwqN5wXI7sqdBZNpJWhWKWJKQimYJx4GRsq4R1iJnqoZygdqhosqieaqo8kOKGgnlwoUCW0pg2knCC0qJCpZqoaExGitpzqpTigiqHGoJQlbySiIacpeChgKAYeVaVZLJ6X/SbCKfkzgZwtF4ypIySSoyuoHiCUKS8j8Bs/nZgl5C8RK9Ek5AuJqXYovqXQJKEkiSLTK6SkPyK4LWmmCaydm/CqCaIkrOKkIK/9qHohzg9sppqlLamjoicdRSmPIZqqcyIllwux7ynHpSsp0JmfogQkwKFcJDenB6MOlVCgkahYpoKkryZ/rECndimCoIGnS5w/qwosU6RVKFYYB6fopPgeP6hBqW+jtStxIyuj/S4uqB+UlSv0IoEtYiQOHHWm6KaHmYqmjCU/phWi9JlBqUOmvKFRGb0jPSYcrAGk0SyLqJis+6YsHPgjzyrsKY8kXCyUl4MeZiaHnD2lCKvHlt0kWCkOJJqssyU3KPClt6bepHageaHuJSMoTqjLI/YlTB9koieqeKZmpailZKm0o6WhBqK0qkidwaQBtLYoNhZ1Kpmpq6lip08o5awLq4CsrabLJwWhvCjaJjEmUrGFqkmfOSESpoSXGKWcppScASwyK4EhY6NiKbOolCQeqF2pHSfnKI8f26UjJpcrfLRGJm+n26gOq2Ym26kbJTMXQhsnnzefIChtqBiogqLEqJ2oXKR7oCOs1SRKH+4ojiTUJ8uldSihLUcofCAaqVeiJid5JBspAZsPL7+ojSNCpBoeb5rQJGMpQy0UsPkgxKeQoYYko6jioHWrmqWvLhapXKbIKi6dRaFSoOoheyxep/wqkilJpjcn3iS6KT0lTSSspTEtiCNFKvYtKBVOrViiKZsHrVewfaazEsqpjKyPIGqnaxrrpvEoERwbohQqrZ3BomQl153/KdekVSzsqJqj2qU1KkOqZ6sLpDQk15xIJcCYWqSRKAcs1iVwqdcg5KGIowQo1ys+qvAicqrurHuqDRRKJo6mnymCKkufZAJFK6Mjkikpp7qneSofKF2o0q+PKSKorKQmmLwcAKOFoCiooShAKcogZiS0qWYeAitBK+2sX6AupQ==",
+    "embedding": "NiS/Lg6nXSmbm0UoOyHJLAyepin7pAsl+S1+HOgfiCcPrkunnyUYK2SrQCcRq5im6KoHqoyiYyqtKyMruSEKLI+m8yWUJZqj8KM/JcYoiCtvqW+rYSaaKpwgKaSREu6qIx0bI3UprKTJJ0wrrJlzpGKm/SKbpgWpVqxBDM8luKzpJZChryqIMIIkyChBqfOl/Sx7ImkjXCl9KDqhXaVopGQl46daqHkmXZklJEGrgabUqJwgkSJ/qTalgyVyHh8kPBXnniKr86MXLEwqN5wXI7sqcxZNpJWhWKWJKQimYJx4GRsq4R1iJnqoZygeqhosqieaqo8kOKGgnlwoUCW0pg2knCC0qJCpZqoaExGitpzqpTigiqHGoJQlbySiIacpeChgKAYeVaVZLJ6X/SbCKfkzgZwtF4ypIySSoyuoHiCUKS8j8Bs/nZgl5C8RK9Ek4wuJqXYovqXQJKEkiSLTK6SkPyK4LWmmCaydm/CqCaIkrOKkIK/9qHohzQ9sppqlLamjoicdRSmPIZqqcyIllwux7ynHpSsp0JmfogQkwKFcJDenB6MOlVCgkahYpoKkryZ/rECndimCoIGnS5w/qwosU6RVKFYYB6fopPgeP6hBqW+jtStxIyuj/S4uqB+UlSv0IoEtYiQOHHWm6KaHmYqmjCU/phWi9JlBqUOmvKFRGb0jPSYcrAGk0SyLqJis+6YsHPgjzyrsKY8kXCyUl4MeZiaHnD2lCKvHlt0kWCkOJJqssyU3KPClt6bepHageaHuJSMoTqjLI/YlTB9koieqeKZmpailZKm0o6WhBqK0qkidwaQBtLYoNhZ1Kpmpq6lip08o5awLq4CsrabLJwWhvCjaJjEmUrGFqkmfOSESpoSXGKWcppScASwyK4EhY6NiKbOolCQeqF2pHSfnKI8f26UjJpcrfLRGJm+n26gOq2Ym26kbJTMXQhsnnzefIChtqBiogqLEqJ2oXKR7oCOs1SRKH+4ojiTUJ8uldSihLUcofCAaqVeiJid5JBspAZsPL7+ojSNCpBoeb5rQJGMpQy0UsPkgxKeQoYYko6jioHWrmqWvLhapXKbIKi6dRaFSoOoheyxep/wqkilJpjcn3iS6KT0lTSSspTEtiCNFKvYtKBVOrViiKZsHrVewfaazEsqpjKyPIGqnaxrrpvEoERwbohQqrZ3BomQl153/KdekVSzsqJqj2qU1KkOqZ6sLpDQk15xIJcCYWqSRKAcs1iVwqdcg5KGIowQo1ys+qvAicqrurHuqDRRKJo6mnymCKkufZwJFK6Mjkikpp7qneSofKF2o0q+PKSKorKQmmLwcAKOFoCiooShAKcogZiS0qWYeAitBK+2sX6AupQ==",
     "hdr": false,
     "height": 1080,
     "lab": [
@@ -127943,7 +127998,7 @@
     "quality": 0.5469,
     "ref_score": null,
     "samples": 24,
-    "sharpness": 994.6381,
+    "sharpness": 994.6382,
     "shot_size": "wide",
     "subject_motion": 1.997,
     "subject_x": 0.532,
@@ -127954,13 +128009,14 @@
    },
    "height": 1080,
    "id": "pxb-341799",
-   "last_used": "2026-12-24T11:14:58+00:00",
+   "last_used": "2026-12-24T13:36:53+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-341799/",
    "query": "flash photography",
    "runs": [
-    "51560587597"
+    "51560587597",
+    "51584007582"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -128140,7 +128196,28 @@
    "window": [
     11.14,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "dexter_navy": {
+     "at": "2026-12-24T13:29:59+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.75,
+      "composition": 0.577,
+      "emotion": 1.0,
+      "light_color": 0.274,
+      "motion": 0.426,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.63
+     },
+     "score": 0.586,
+     "themes": {
+      "photography": true
+     },
+     "version": "3.2.0"
+    }
+   }
   },
   "pxb-19822": {
    "added": "2026-12-24T13:28:45+00:00",
