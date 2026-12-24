@@ -294,3 +294,10 @@ def test_a_movement_is_checked_against_its_planned_accent_only():
     planned accent it stays unverified."""
     from carlecool import validation
     assert validation.errors_to_plan([1.2, 2.02], [1.0, 2.0], [1.01, 1.2]) == [190.0]
+
+
+def test_clips_with_a_clear_movement_are_known_before_the_choice(monkeypatch):
+    kinds = {"a": {"impulses": [{"t": 1.0, "strength": 0.6}]}, "b": {"impulses": [{"t": 1.0, "strength": 0.1}]},
+             "c": {"impulses": []}, "d": None}
+    monkeypatch.setattr(cm, "for_file", lambda path: kinds[path])
+    assert sp.with_movement({1: "a", 2: "b", 3: "c", 4: "d"}) == {1}

@@ -1663,8 +1663,14 @@ def _direct(run: "ReelRun") -> None:
               f"slow-motion capable {sum(slow_ok.values())}): bonus for {len(steer)} clips")
     surplus = max(0, len(usable) - len(left) - need)
     if surplus:
-        drop(sorted([i for i in usable if i not in left], key=lambda i: (i in steer, scores[i]["score"] is None,
-                                                                         scores[i]["score"] or 0)),
+        # Sync V4 (24 Dec): clips with a clear movement are given up last, or nothing is left to put on
+        # the music. Every check before this one is unchanged; off: the order as before.
+        from . import sync_plan, sync_v4
+        rest = [i for i in usable if i not in left]
+        moving = sync_plan.with_movement({i: paths[i] for i in rest if i < len(paths)}) if sync_v4.enabled() else set()
+        if sync_v4.enabled():
+            print(f"Sync V4: {len(moving)} of {len(rest)} clips have a clear movement, {surplus} to give up")
+        drop(sorted(rest, key=lambda i: (i in steer, i in moving, scores[i]["score"] is None, scores[i]["score"] or 0)),
              "lowest director score", limit=surplus)
     dram = direction_plan.get("dramaturgy") or {}
     open_fit = {i: director_scoring.opening_fit(dram.get("opening"), feats_all[i], people.get(i))

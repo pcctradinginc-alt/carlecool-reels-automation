@@ -64,6 +64,13 @@ def accents(features, board, strengths: dict, marks=(), hook=None, heard=None) -
     return dict(sorted(out.items()))
 
 
+def with_movement(paths: dict) -> set:
+    """Keys of the clips (key → file) with a movement clear enough to be put on an accent."""
+    from . import clip_motion
+    return {k for k, path in paths.items()
+            if any(i["strength"] >= MIN_STRENGTH for i in (clip_motion.for_file(path) or {}).get("impulses") or ())}
+
+
 def placements(source: int, start: float, length: float, duration: float, record, grid: dict,
                samples=(), best=None, near=None, shown=None) -> list[dict]:
     """Every way to put a movement of this clip on an accent of this shot, best first.
