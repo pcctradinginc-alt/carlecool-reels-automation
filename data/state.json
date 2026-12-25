@@ -19101,7 +19101,12 @@
     "at": "2026-12-25T14:24:58.400934+00:00",
     "issue_number": 528,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b2e7cbe5a70f65640e58ad3",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
