@@ -2,53 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-19T13:56:49+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 9,
-     "content_excluded": 27,
-     "missing_cache": 8,
-     "raw_hits": 1,
-     "searches": 8
-    },
-    "pixabay": {
-     "content_excluded": 72,
-     "missing_cache": 32,
-     "raw_hits": 668,
-     "searches": 16
-    },
-    "wikimedia": {
-     "raw_hits": 5,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 4,
-    "catalogued": 1429,
-    "downloaded": 8,
-    "library": {
-     "catalogued_director": 96,
-     "eligible": 2,
-     "reserve_locked": 0,
-     "selected": 2,
-     "with_file": 41
-    },
-    "on_theme": 18,
-    "on_theme_left_out": {
-     "pxb-237456": "look-alike cut"
-    },
-    "reachable": 59,
-    "stock": {
-     "candidates": 18,
-     "on_theme": 16
-    }
-   },
-   "run": "50495232414",
-   "theme": "ballet_dance",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-19T14:09:11+00:00",
    "counts": {
     "coverr": {
@@ -7577,6 +7530,84 @@
    "run": "51793130876",
    "theme": "archive",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-25T16:56:51+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 8,
+     "content_excluded": 47,
+     "missing_cache": 8,
+     "raw_hits": 15,
+     "searches": 32
+    },
+    "europeana": {
+     "missing_cache": 8
+    },
+    "nara": {
+     "missing_cache": 2
+    },
+    "peertube": {
+     "missing_cache": 16,
+     "raw_hits": 8,
+     "searches": 4
+    },
+    "pixabay": {
+     "cap_reached": 12,
+     "content_excluded": 268,
+     "missing_cache": 59,
+     "raw_hits": 1250,
+     "scene_failed": 1,
+     "searches": 36,
+     "used": 6
+    },
+    "wikimedia": {
+     "content_excluded": 26,
+     "missing_cache": 24,
+     "raw_hits": 204,
+     "searches": 42
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 6,
+    "catalogued": 1601,
+    "downloaded": 6,
+    "library": {
+     "catalogued_director": 52,
+     "eligible": 0,
+     "reserve_locked": 1,
+     "selected": 1,
+     "with_file": 11
+    },
+    "library_rendered": 1,
+    "on_theme": 18,
+    "on_theme_left_out": {},
+    "reachable": 29,
+    "rendered": 6,
+    "screen_time": {
+     "pxb-10783": 4.79,
+     "pxb-122965": 1.62,
+     "pxb-12699": 1.54,
+     "pxb-174228": 0.83,
+     "pxb-212642": 1.58,
+     "pxb-339102": 2.37
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "run": "51815863593",
+   "theme": "soccer",
+   "used_ids": [
+    "pxb-174228",
+    "pxb-10783",
+    "pxb-122965",
+    "pxb-339102",
+    "pxb-12699",
+    "pxb-212642"
+   ]
   }
  ]
 }
