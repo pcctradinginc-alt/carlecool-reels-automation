@@ -2,58 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-19T10:40:44+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 2,
-     "content_excluded": 11,
-     "missing_cache": 10,
-     "raw_hits": 1,
-     "searches": 8
-    },
-    "pixabay": {
-     "cap_reached": 6,
-     "content_excluded": 56,
-     "missing_cache": 36,
-     "raw_hits": 609,
-     "scene_failed": 2,
-     "searches": 14
-    },
-    "wikimedia": {
-     "content_excluded": 1,
-     "raw_hits": 9,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 4,
-    "catalogued": 1407,
-    "downloaded": 8,
-    "library": {
-     "catalogued_director": 93,
-     "eligible": 0,
-     "reserve_locked": 1,
-     "selected": 1,
-     "with_file": 15
-    },
-    "on_theme": 16,
-    "on_theme_left_out": {
-     "pxb-1258": "scene check",
-     "pxb-172": "look-alike cut",
-     "pxb-86256": "scene check"
-    },
-    "reachable": 33,
-    "stock": {
-     "candidates": 18,
-     "on_theme": 15
-    }
-   },
-   "run": "50475777618",
-   "theme": "ballet_dance",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-19T12:17:41+00:00",
    "counts": {
     "coverr": {
@@ -7554,6 +7502,87 @@
     "1UjBcVOYYe",
     "zeWki1JOq4",
     "g0cR5U9Krw"
+   ]
+  },
+  {
+   "at": "2026-12-25T13:01:49+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 79,
+     "searches": 24,
+     "used": 2
+    },
+    "europeana": {
+     "missing_cache": 4,
+     "raw_hits": 3,
+     "scene_failed": 2,
+     "searches": 1,
+     "used": 1
+    },
+    "nara": {
+     "missing_cache": 1
+    },
+    "peertube": {
+     "missing_cache": 2
+    },
+    "pixabay": {
+     "cap_reached": 4,
+     "content_excluded": 177,
+     "missing_cache": 8,
+     "raw_hits": 1230,
+     "searches": 34
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 56,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 6,
+     "raw_hits": 58,
+     "searches": 9,
+     "used": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1599,
+    "downloaded": 8,
+    "library": {
+     "catalogued_director": 89,
+     "eligible": 1,
+     "reserve_locked": 2,
+     "selected": 3,
+     "with_file": 26
+    },
+    "library_rendered": 2,
+    "on_theme": 8,
+    "on_theme_left_out": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995": "scene check",
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1251463": "scene check",
+     "pulKMH0KHL": "look-alike cut"
+    },
+    "reachable": 37,
+    "rendered": 4,
+    "screen_time": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995": 2.79,
+     "fmYfYRECn7": 4.96,
+     "hV3xjiORHB": 1.96,
+     "wm-0926eaf378e6": 1.96
+    },
+    "stock": {
+     "candidates": 11,
+     "on_theme": 5
+    }
+   },
+   "run": "51777730071",
+   "theme": "baseball",
+   "used_ids": [
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+    "fmYfYRECn7",
+    "wm-0926eaf378e6",
+    "hV3xjiORHB"
    ]
   }
  ]
