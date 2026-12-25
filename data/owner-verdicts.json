@@ -929,6 +929,24 @@
    "excerpt": "hook"
   },
   {
+   "issue": 531,
+   "verdict": "rejected",
+   "at": "2026-12-25T14:22:03+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion"
+   ],
+   "theme": "baseball",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": "2026-12-25-2",
+   "production": "regular",
+   "track_id": "2437525041",
+   "excerpt": "start"
+  },
+  {
    "issue": 532,
    "verdict": "rejected",
    "at": "2026-12-25T14:21:33+00:00",
