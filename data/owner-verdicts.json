@@ -929,6 +929,22 @@
    "excerpt": "hook"
   },
   {
+   "issue": 529,
+   "verdict": "rejected",
+   "at": "2026-12-25T14:23:06+00:00",
+   "reason": "song_part",
+   "reasons": [
+    "song_part"
+   ],
+   "theme": "rooftop_friends",
+   "director": "dexter_navy",
+   "director_version": "3.2.0",
+   "slot": "2026-12-24-5",
+   "production": "regular",
+   "track_id": "2437525044",
+   "excerpt": "start"
+  },
+  {
    "issue": 530,
    "verdict": "rejected",
    "at": "2026-12-25T14:22:30+00:00",
