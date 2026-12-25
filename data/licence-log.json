@@ -53132,6 +53132,113 @@
      "quality": 0.396
     }
    ]
+  },
+  {
+   "at": "2026-12-25T16:58:05+00:00",
+   "run_id": 51815863593,
+   "song": "carl e cool - voco babie",
+   "sha256": "d85f373bde6751b724ef5bf9040a64322a9cd021217e83cf911a3de1a40f877a",
+   "caption_credits": [
+    "🎬 Pixabay https://pixabay.com (Video by GreenCardShow, Video by Coverr-Free-Footage, Video by Boal, Video by rcp24, Video by tacofleur, Video by xat-ch)"
+   ],
+   "clips": [
+    {
+     "id": "pxb-174228",
+     "provider": "pixabay",
+     "title": "foosball, table football, table soccer, game, sport, indoor, recreation, player, figurine, rod, ball, kick, close-up, action, competition, entertainment, miniature, shallow depth of field, blue, orang",
+     "page": "https://pixabay.com/videos/id-174228/",
+     "creator": "GreenCardShow",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-25",
+     "motif": "soccer player",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4994
+    },
+    {
+     "id": "pxb-10783",
+     "provider": "pixabay",
+     "title": "soccer, goalkeeper, youth-player, training, practice, team, ball, goal, goal-net, chain-link-fence, artificial-turf, field, sports, save, kick, outdoor, shallow-focus, yellow-jersey, motion",
+     "page": "https://pixabay.com/videos/id-10783/",
+     "creator": "Coverr-Free-Footage",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-25",
+     "motif": "soccer",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5394
+    },
+    {
+     "id": "pxb-122965",
+     "provider": "pixabay",
+     "title": "soccer goal, goalpost, goal net, netting, soccer, football, sport, goal, outdoor, field, empty, close-up, tree, woodland, sunlight, green, metal, frame, recreation, daylight",
+     "page": "https://pixabay.com/videos/id-122965/",
+     "creator": "Boal",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-25",
+     "motif": "soccer",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "detail",
+     "quality": 0.5093
+    },
+    {
+     "id": "pxb-339102",
+     "provider": "pixabay",
+     "title": "aerial view, football, soccer match, refugee camp, cox's bazar, bangladesh, drone shot, community, refugee, playground, youth sports, camp, humanitarian, dusty field, gathering, top-down, daily life, ",
+     "page": "https://pixabay.com/videos/id-339102/",
+     "creator": "rcp24",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-25",
+     "motif": "football match",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4483
+    },
+    {
+     "id": "pxb-12699",
+     "provider": "pixabay",
+     "title": "kettlebell, workout, exercise, fitness, man, strength, training, kettlebell swing, kettlebell juggling, outdoor, beach, coast, sea, rock, sky, cloud, balance, athletic, blue, sport",
+     "page": "https://pixabay.com/videos/id-12699/",
+     "creator": "tacofleur",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-25",
+     "motif": "soccer ball juggling",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4355
+    },
+    {
+     "id": "pxb-212642",
+     "provider": "pixabay",
+     "title": "circus, night, aerial-view, drone, city, football, football-field, sports-field, roundabout, circus-tent, illumination, traffic, car, event, urban, road, europe, stadium-light, outdoor, panorama, resi",
+     "page": "https://pixabay.com/videos/id-212642/",
+     "creator": "xat-ch",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-25",
+     "motif": "soccer stadium",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4099
+    }
+   ]
   }
  ]
 }
