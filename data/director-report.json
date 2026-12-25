@@ -334,14 +334,14 @@
    "published_by_class": {
     "unknown": 6
    },
-   "discarded": 5,
-   "rejected": 5,
-   "approval_rate": 0.545,
+   "discarded": 6,
+   "rejected": 6,
+   "approval_rate": 0.5,
    "rejection_reasons": {
-    "opening": 4,
-    "emotion": 4,
-    "picture_and_sound": 3,
-    "coherence": 3,
+    "opening": 5,
+    "emotion": 5,
+    "picture_and_sound": 4,
+    "coherence": 4,
     "footage_or_theme": 3,
     "repetition": 2,
     "too_little_emotion": 2,
@@ -445,8 +445,8 @@
    }
   },
   "visual_sampling": {
-   "deliveries": 6,
-   "regular": 5,
+   "deliveries": 7,
+   "regular": 6,
    "manual_tests": 0,
    "revisions": 0,
    "one_off_tests": 1,
@@ -455,20 +455,23 @@
    "published_by_class": {
     "unknown": 2
    },
-   "discarded": 2,
-   "rejected": 2,
-   "approval_rate": 0.5,
+   "discarded": 3,
+   "rejected": 3,
+   "approval_rate": 0.4,
    "rejection_reasons": {
-    "picture_and_sound": 2,
+    "picture_and_sound": 3,
+    "opening": 3,
+    "emotion": 3,
     "coherence": 2,
-    "opening": 2,
-    "emotion": 2,
-    "off_theme": 1
+    "off_theme": 1,
+    "too_little_dynamics": 1,
+    "weak_ending": 1,
+    "missing_climax": 1
    },
    "themes": {
+    "infinite_motion": 2,
     "cosmic_lab": 1,
     "music_machines": 1,
-    "infinite_motion": 1,
     "mechanical_orchestra": 1,
     "archive_remix": 1,
     "grace_grit": 1
@@ -476,7 +479,7 @@
    "songs_used": 6,
    "versions": {
     "3.0.0": 5,
-    "3.1.0": 1
+    "3.1.0": 2
    },
    "platforms": {
     "tiktok": {
@@ -552,7 +555,7 @@
      "posts": 8,
      "median_views": 12.0,
      "median_completion": null,
-     "median_avg_watch_ms": 4987.0,
+     "median_avg_watch_ms": 4973.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -560,9 +563,9 @@
   }
  },
  "production_success": {
-  "slots": 113,
-  "delivered": 110,
-  "success_rate": 0.973,
+  "slots": 114,
+  "delivered": 111,
+  "success_rate": 0.974,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -601,8 +604,8 @@
     "success_rate": 1.0
    },
    "visual_sampling": {
-    "slots": 5,
-    "delivered": 5,
+    "slots": 6,
+    "delivered": 6,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
@@ -755,8 +758,8 @@
     "success_rate": 1.0
    },
    "visual_sampling/infinite_motion": {
-    "attempts": 1,
-    "delivered": 1,
+    "attempts": 2,
+    "delivered": 2,
     "success_rate": 1.0
    },
    "visual_sampling/mechanical_orchestra": {
