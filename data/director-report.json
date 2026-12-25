@@ -308,7 +308,7 @@
      "posts": 3,
      "median_views": 224.0,
      "median_completion": 0.0198,
-     "median_avg_watch_ms": 2090.0,
+     "median_avg_watch_ms": 2080.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
@@ -488,9 +488,9 @@
     },
     "instagram": {
      "posts": 1,
-     "median_views": 3.0,
+     "median_views": 4.0,
      "median_completion": null,
-     "median_avg_watch_ms": 5733.0,
+     "median_avg_watch_ms": 5095.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -558,9 +558,9 @@
   }
  },
  "production_success": {
-  "slots": 109,
+  "slots": 110,
   "delivered": 106,
-  "success_rate": 0.972,
+  "success_rate": 0.964,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -569,10 +569,10 @@
     "success_rate": 1.0
    },
    "woodkid": {
-    "slots": 9,
+    "slots": 10,
     "delivered": 8,
-    "failed_or_open": 1,
-    "success_rate": 0.889
+    "failed_or_open": 2,
+    "success_rate": 0.8
    },
    "dexter_navy": {
     "slots": 9,
