@@ -11723,6 +11723,402 @@
    "hook_strategy": "music",
    "scenes": 7,
    "length_s": 13.91
+  },
+  {
+   "issue": 528,
+   "decision": "published",
+   "video_ids": [
+    "scene-09f75f6eca86df838334ce81cee56a61",
+    "scene-26eedff77da362638eeb4721e5e0f98d",
+    "scene-a5149641c68574cf99acc817cf661a43",
+    "scene-8c56a136f3c2bc2116cb779185ad6c58",
+    "scene-d1ff342c166042b4699fce23fc266290",
+    "scene-efc876ffae56addcc9d0c6b42913e3e9"
+   ],
+   "run_id": 51625968132,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1612,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 74,
+     "eligible": 22,
+     "reserve_locked": 0,
+     "selected": 10,
+     "with_file": 23
+    },
+    "library_rendered": 6,
+    "on_theme": 39,
+    "on_theme_left_out": {
+     "pxb-8294": "scene check"
+    },
+    "reachable": 41,
+    "rendered": 6,
+    "screen_time": {
+     "scene-09f75f6eca86df838334ce81cee56a61": 2.71,
+     "scene-26eedff77da362638eeb4721e5e0f98d": 1.29,
+     "scene-8c56a136f3c2bc2116cb779185ad6c58": 0.83,
+     "scene-a5149641c68574cf99acc817cf661a43": 0.88,
+     "scene-d1ff342c166042b4699fce23fc266290": 1.04,
+     "scene-efc876ffae56addcc9d0c6b42913e3e9": 1.67
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "running"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "running",
+   "opening_clip": "scene-09f75f6eca86df838334ce81cee56a61",
+   "pipeline": "cinematic",
+   "critic": 0.709,
+   "coherence": 0.3375,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6712,
+    "coherence": 0.3321,
+    "critic_total": 0.4482,
+    "critic_weight": 0.3,
+    "director_total": 0.7667,
+    "distinct": 0.8571,
+    "fresh": 1.0,
+    "moment": 0.6429,
+    "narrative_total": 0.7324,
+    "opening": 0.802,
+    "quality": 0.4335,
+    "seconds": 8.42,
+    "total": 0.6974,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 8.43
+  },
+  {
+   "issue": 529,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-5e877059e143b6ba547fb36947bd3435",
+    "scene-152653d9be35b0f353b1a2b226f56f5d",
+    "scene-19d09ff93ae29814a7b2a9d0befe6204",
+    "scene-649e98b356cc6548c24ae79a3a1797b8"
+   ],
+   "run_id": 51657917637,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1605,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 145,
+     "eligible": 13,
+     "reserve_locked": 0,
+     "selected": 11,
+     "with_file": 8
+    },
+    "library_rendered": 4,
+    "on_theme": 30,
+    "on_theme_left_out": {
+     "scene-4765b52d3728316c6735899794f64d13": "look-alike cut"
+    },
+    "reachable": 26,
+    "rendered": 4,
+    "screen_time": {
+     "scene-152653d9be35b0f353b1a2b226f56f5d": 0.62,
+     "scene-19d09ff93ae29814a7b2a9d0befe6204": 1.54,
+     "scene-5e877059e143b6ba547fb36947bd3435": 2.42,
+     "scene-649e98b356cc6548c24ae79a3a1797b8": 4.42
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "friendship"
+   ],
+   "style": "dexter_navy",
+   "variant": null,
+   "theme": "rooftop_friends",
+   "opening_clip": "scene-649e98b356cc6548c24ae79a3a1797b8",
+   "pipeline": "cinematic",
+   "critic": 0.748,
+   "coherence": 0.4352,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.6305,
+    "coherence": 0.4234,
+    "critic_total": 0.4638,
+    "critic_weight": 0.3,
+    "director_total": 0.7019,
+    "distinct": 0.8,
+    "fresh": 0.6667,
+    "moment": 0.6823,
+    "narrative_total": 0.7049,
+    "opening": 0.8172,
+    "quality": 0.4257,
+    "seconds": 9.0,
+    "total": 0.6678,
+    "variant": 1.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 9.0
+  },
+  {
+   "issue": 530,
+   "decision": "discarded",
+   "video_ids": [
+    "1UjBcVOYYe",
+    "zeWki1JOq4",
+    "g0cR5U9Krw"
+   ],
+   "run_id": 51777728260,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1594,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 144,
+     "eligible": 0,
+     "reserve_locked": 1,
+     "selected": 1,
+     "with_file": 9
+    },
+    "library_rendered": 0,
+    "on_theme": 12,
+    "on_theme_left_out": {
+     "G0h34hNo0s": "look-alike cut",
+     "hV3xjiORHB": "look-alike cut",
+     "o8nxxt99xZ": "scene check",
+     "pxb-43737": "scene check"
+    },
+    "reachable": 22,
+    "rendered": 3,
+    "screen_time": {
+     "1UjBcVOYYe": 2.58,
+     "g0cR5U9Krw": 3.79,
+     "zeWki1JOq4": 3.83
+    },
+    "stock": {
+     "candidates": 13,
+     "on_theme": 11
+    }
+   },
+   "motifs": [
+    "range rover",
+    "villa garden",
+    "vintage car"
+   ],
+   "style": "woodkid",
+   "variant": null,
+   "theme": "classic_cars",
+   "opening_clip": "zeWki1JOq4",
+   "pipeline": "cinematic",
+   "critic": 0.901,
+   "coherence": 0.5026,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.5391,
+    "coherence": 0.5026,
+    "critic_total": 0.5348,
+    "critic_weight": 0.3,
+    "director_total": 0.5409,
+    "distinct": 0.75,
+    "fresh": 1.0,
+    "moment": 0.0146,
+    "narrative_total": 0.5506,
+    "opening": 0.8446,
+    "quality": 0.4449,
+    "seconds": 10.21,
+    "total": 0.6002,
+    "variant": 0.0,
+    "variety": 1.0
+   },
+   "archival": 0,
+   "hook_strategy": "emotion",
+   "scenes": 4,
+   "length_s": 10.22
+  },
+  {
+   "issue": 531,
+   "decision": "discarded",
+   "video_ids": [
+    "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+    "fmYfYRECn7",
+    "wm-0926eaf378e6",
+    "hV3xjiORHB"
+   ],
+   "run_id": 51777730071,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1599,
+    "downloaded": 8,
+    "library": {
+     "catalogued_director": 89,
+     "eligible": 1,
+     "reserve_locked": 2,
+     "selected": 3,
+     "with_file": 26
+    },
+    "library_rendered": 2,
+    "on_theme": 8,
+    "on_theme_left_out": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995": "scene check",
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1251463": "scene check",
+     "pulKMH0KHL": "look-alike cut"
+    },
+    "reachable": 37,
+    "rendered": 4,
+    "screen_time": {
+     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995": 2.79,
+     "fmYfYRECn7": 4.96,
+     "hV3xjiORHB": 1.96,
+     "wm-0926eaf378e6": 1.96
+    },
+    "stock": {
+     "candidates": 11,
+     "on_theme": 5
+    }
+   },
+   "motifs": [
+    "american flag",
+    "baseball",
+    "honkbal"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "baseball",
+   "opening_clip": "fmYfYRECn7",
+   "pipeline": "cinematic",
+   "critic": 0.696,
+   "coherence": 0.3048,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5567,
+    "coherence": 0.3048,
+    "critic_total": 0.4341,
+    "critic_weight": 0.3,
+    "director_total": 0.6092,
+    "distinct": 0.6667,
+    "fresh": 1.0,
+    "moment": 0.6528,
+    "narrative_total": 0.4608,
+    "opening": 0.8617,
+    "quality": 0.4689,
+    "seconds": 11.67,
+    "total": 0.6177,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 5,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 11.67
+  },
+  {
+   "issue": 532,
+   "decision": "discarded",
+   "video_ids": [
+    "QauDsZQzFF",
+    "geDDHDUlTL",
+    "QuqR0i6QYr",
+    "UhS3ZlR42g"
+   ],
+   "run_id": 51779090856,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1600,
+    "downloaded": 6,
+    "library": {
+     "catalogued_director": 93,
+     "eligible": 1,
+     "reserve_locked": 2,
+     "selected": 2,
+     "with_file": 30
+    },
+    "library_rendered": 1,
+    "on_theme": 16,
+    "on_theme_left_out": {
+     "jKBfOL0eOW": "look-alike cut"
+    },
+    "reachable": 47,
+    "rendered": 4,
+    "screen_time": {
+     "QauDsZQzFF": 1.75,
+     "QuqR0i6QYr": 2.12,
+     "UhS3ZlR42g": 1.38,
+     "geDDHDUlTL": 7.75
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 13
+    }
+   },
+   "motifs": [
+    "american flag",
+    "porsche",
+    "skateboarding"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "california_skate",
+   "opening_clip": "geDDHDUlTL",
+   "pipeline": "cinematic",
+   "critic": 0.738,
+   "coherence": 0.4108,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.473,
+    "coherence": 0.4108,
+    "critic_total": 0.412,
+    "critic_weight": 0.3,
+    "director_total": 0.4992,
+    "distinct": 0.6667,
+    "fresh": 1.0,
+    "moment": 0.1731,
+    "narrative_total": 0.4693,
+    "opening": 0.775,
+    "quality": 0.3654,
+    "seconds": 13.0,
+    "total": 0.5334,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 13.0
   }
  ]
 }
