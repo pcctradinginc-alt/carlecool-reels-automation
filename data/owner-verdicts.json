@@ -1015,6 +1015,27 @@
    "production": "regular",
    "track_id": "2437525038",
    "excerpt": "start"
+  },
+  {
+   "issue": 534,
+   "verdict": "rejected",
+   "at": "2026-12-25T21:57:11+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion",
+    "too_little_dynamics",
+    "weak_ending",
+    "missing_climax"
+   ],
+   "theme": "infinite_motion",
+   "director": "visual_sampling",
+   "director_version": "3.1.0",
+   "slot": "2026-12-25-5",
+   "production": "regular",
+   "track_id": "2437525053",
+   "excerpt": "second"
   }
  ],
  "trend_choices": [
