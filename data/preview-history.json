@@ -9195,6 +9195,39 @@
         "space": "tight",
         "bpm": 152.0
       }
+    },
+    {
+      "at": "2026-12-25T21:40:17+00:00",
+      "kind": "daily",
+      "run_id": 51849832072,
+      "track_id": "2437525053",
+      "video_ids": [
+        "pxb-212475",
+        "pxb-110442",
+        "pxb-149450",
+        "OieHsqGTIL",
+        "pulKMH0KHL"
+      ],
+      "sha256": "07ca5fcc469469322f86672108c1813935d610824179e9461fec9a8478245a69",
+      "trigger": "schedule",
+      "style": "visual_sampling",
+      "theme": "infinite_motion",
+      "trend_bucket": "signature",
+      "hook_strategy": "unusual",
+      "excerpt": "second",
+      "length_bucket": "very_short",
+      "director": "visual_sampling",
+      "bildwelt": "sampler",
+      "dominant_colour": "Paper White",
+      "director_version": "3.1.0",
+      "slot": "2026-12-25-5",
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
