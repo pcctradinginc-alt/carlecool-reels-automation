@@ -2,76 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-19T09:02:47+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 53,
-     "searches": 8
-    },
-    "europeana": {
-     "searches": 2
-    },
-    "pixabay": {
-     "cap_reached": 2,
-     "content_excluded": 54,
-     "missing_cache": 22,
-     "raw_hits": 593,
-     "searches": 14,
-     "used": 5
-    },
-    "prelinger": {
-     "content_excluded": 7,
-     "raw_hits": 71,
-     "searches": 1
-    },
-    "wikimedia": {
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 7,
-    "catalogued": 1391,
-    "downloaded": 15,
-    "library": {
-     "catalogued_director": 75,
-     "eligible": 0,
-     "reserve_locked": 2,
-     "selected": 2,
-     "with_file": 18
-    },
-    "library_rendered": 0,
-    "on_theme": 20,
-    "on_theme_left_out": {
-     "nara-404524398": "look-alike cut",
-     "pxb-204023": "look-alike cut",
-     "pxb-79635": "look-alike cut"
-    },
-    "reachable": 36,
-    "rendered": 5,
-    "screen_time": {
-     "pxb-172173": 3.92,
-     "pxb-216959": 2.08,
-     "pxb-338716": 2.63,
-     "pxb-3755": 2.0,
-     "pxb-386544": 5.0
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 18
-    }
-   },
-   "run": "50464131706",
-   "theme": "mediterranean",
-   "used_ids": [
-    "pxb-172173",
-    "pxb-338716",
-    "pxb-216959",
-    "pxb-386544",
-    "pxb-3755"
-   ]
-  },
-  {
    "at": "2026-12-19T10:31:45+00:00",
    "counts": {
     "coverr": {
@@ -7582,6 +7512,33 @@
    },
    "kind": "library",
    "run": "51709650901",
+   "theme": "library",
+   "used_ids": []
+  },
+  {
+   "at": "2026-12-25T03:24:38+00:00",
+   "counts": {
+    "coverr": {
+     "raw_hits": 2,
+     "refetched": 6,
+     "searches": 9
+    },
+    "peertube": {
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 5,
+     "raw_hits": 350,
+     "refetched": 6,
+     "searches": 9
+    },
+    "wikimedia": {
+     "raw_hits": 1,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "51716067648",
    "theme": "library",
    "used_ids": []
   }
