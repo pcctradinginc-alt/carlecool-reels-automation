@@ -9095,6 +9095,38 @@
         "space": "tight",
         "bpm": 92.3
       }
+    },
+    {
+      "at": "2026-12-25T13:03:16+00:00",
+      "kind": "daily",
+      "run_id": 51777730071,
+      "track_id": "2437525041",
+      "video_ids": [
+        "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+        "fmYfYRECn7",
+        "wm-0926eaf378e6",
+        "hV3xjiORHB"
+      ],
+      "sha256": "7d4542b7df731fd0a04edb8c245682a4bae7293009783bf982a5b6da4c5d0a68",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "baseball",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "short",
+      "director": "anthony_mandler",
+      "bildwelt": "ride",
+      "dominant_colour": "Sunset Gold",
+      "director_version": "3.1.0",
+      "slot": "2026-12-25-2",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
