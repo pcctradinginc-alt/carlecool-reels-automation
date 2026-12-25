@@ -53025,6 +53025,113 @@
      "quality": 0.5594
     }
    ]
+  },
+  {
+   "at": "2026-12-25T13:58:40+00:00",
+   "run_id": 51779090856,
+   "song": "carl e cool - see clear",
+   "sha256": "5ace594ad3b872f956f2d8e1f91ce1b7ac7176c7b652ab89b0ef405443e1ecb4",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co"
+   ],
+   "clips": [
+    {
+     "id": "QauDsZQzFF",
+     "provider": "coverr",
+     "title": "Man twisting his skateboard on the asphalt",
+     "page": "https://coverr.co/videos/man-twisting-his-skateboard-on-the-asphalt-qaudszqzff",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-25",
+     "motif": "skateboarding",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3294
+    },
+    {
+     "id": "geDDHDUlTL",
+     "provider": "coverr",
+     "title": "Doing a double twist on a skateboard",
+     "page": "https://coverr.co/videos/doing-a-double-twist-on-a-skateboard-geddhdultl",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-25",
+     "motif": "skateboarding",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3506
+    },
+    {
+     "id": "s0MKqrDjq0",
+     "provider": "coverr",
+     "title": "Skateboarder taking off his hoodie",
+     "page": "https://coverr.co/videos/skateboarder-taking-off-his-hoodie-s0mkqrdjq0",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-25",
+     "motif": "skateboarder",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.45
+    },
+    {
+     "id": "jKBfOL0eOW",
+     "provider": "coverr",
+     "title": "A guy walking to a half-pipe skating ramp in a field",
+     "page": "https://coverr.co/videos/a-guy-walking-to-a-half-pipe-skating-ramp-in-a-field-jkbfol0eow",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-25",
+     "motif": "skateboarder",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5458
+    },
+    {
+     "id": "QuqR0i6QYr",
+     "provider": "coverr",
+     "title": "American flag in a town",
+     "page": "https://coverr.co/videos/american-flag-in-a-town",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-25",
+     "motif": "american flag",
+     "signature": true,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.3813
+    },
+    {
+     "id": "UhS3ZlR42g",
+     "provider": "coverr",
+     "title": "Silver Porsche on a Rainy, Winding Forest Road — Scenic Drive",
+     "page": "https://coverr.co/videos/silver-porsche-on-a-rainy-winding-forest-road-scenic-drive",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-25",
+     "motif": "porsche",
+     "signature": true,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.396
+    }
+   ]
   }
  ]
 }
