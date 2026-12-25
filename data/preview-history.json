@@ -9064,6 +9064,37 @@
         "space": "tight",
         "bpm": 99.4
       }
+    },
+    {
+      "at": "2026-12-25T11:47:30+00:00",
+      "kind": "daily",
+      "run_id": 51777728260,
+      "track_id": "2437525050",
+      "video_ids": [
+        "1UjBcVOYYe",
+        "zeWki1JOq4",
+        "g0cR5U9Krw"
+      ],
+      "sha256": "387120491f4994e961892c904386d85e609d2d57bc682797f7c8cf5a9f3fc6df",
+      "trigger": "workflow_dispatch",
+      "style": "woodkid",
+      "theme": "classic_cars",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "excerpt": "second",
+      "length_bucket": "short",
+      "director": "woodkid",
+      "bildwelt": "noir_water",
+      "dominant_colour": "Graphite",
+      "director_version": "3.1.0",
+      "slot": "2026-12-25",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 92.3
+      }
     }
   ]
 }
