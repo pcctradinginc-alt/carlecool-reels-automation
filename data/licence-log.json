@@ -52886,6 +52886,145 @@
      "quality": 0.465
     }
    ]
+  },
+  {
+   "at": "2026-12-25T13:03:18+00:00",
+   "run_id": 51777730071,
+   "song": "carl e cool - nastro azzuro",
+   "sha256": "7d4542b7df731fd0a04edb8c245682a4bae7293009783bf982a5b6da4c5d0a68",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Wikimedia Commons (public domain) · Europeana: Netherlands Institute for Sound & Vision, Public Domain Mark · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+     "provider": "europeana",
+     "title": "Honkbalwedstrijd Nederland-België",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1246995?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-25",
+     "motif": "honkbal",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4084
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1246995",
+     "provider": "europeana",
+     "title": "Honkbalwedstrijd Nederland-België",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1246995?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-25",
+     "motif": "baseball",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4342
+    },
+    {
+     "id": "pt-06806bb7-a441-4eed-8eef-4e11ae5221f7",
+     "provider": "peertube",
+     "title": "1950s ST. PETERSBURG, FLORIDA PROMOTIONAL FILM \"SUNNY STRIKES\"  BASEBALL SPRING TRAINING  90694",
+     "page": "https://peertube.dngr.us/videos/watch/06806bb7-a441-4eed-8eef-4e11ae5221f7",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-25",
+     "motif": "baseball 1950s",
+     "signature": false,
+     "used": false,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4946
+    },
+    {
+     "id": "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1251463",
+     "provider": "europeana",
+     "title": "Honkbalwedstrijd Nederland-België",
+     "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_1251463?utm_source=api&utm_medium=api&utm_campaign=casmeriev",
+     "creator": "Netherlands Institute for Sound & Vision",
+     "licence": "Public Domain Mark (Europeana)",
+     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "used_at": "2026-12-25",
+     "motif": "baseball",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4597
+    },
+    {
+     "id": "fmYfYRECn7",
+     "provider": "coverr",
+     "title": "Man in Baseball Hat and Sunglasses Standing by the Sea at Sunset",
+     "page": "https://coverr.co/videos/man-in-baseball-hat-and-sunglasses-standing-by-the-sea-at-sunset",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-25",
+     "motif": "baseball",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5729
+    },
+    {
+     "id": "wm-0926eaf378e6",
+     "provider": "wikimedia",
+     "title": "Baseball Hits an Eclipse S07FO4GH0zc.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Baseball_Hits_an_Eclipse_S07FO4GH0zc.webm",
+     "creator": "Wikimedia Commons (public domain)",
+     "licence": "Public domain (Wikimedia Commons)",
+     "licence_url": "https://commons.wikimedia.org/wiki/File:Baseball_Hits_an_Eclipse_S07FO4GH0zc.webm",
+     "used_at": "2026-12-25",
+     "motif": "baseball",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4664
+    },
+    {
+     "id": "hV3xjiORHB",
+     "provider": "coverr",
+     "title": "American Flag Waving Proudly on a Bright, Sunny Day",
+     "page": "https://coverr.co/videos/american-flag-waving-proudly-on-a-bright-sunny-day",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-25",
+     "motif": "american flag",
+     "signature": true,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4648
+    },
+    {
+     "id": "pulKMH0KHL",
+     "provider": "coverr",
+     "title": "Parked Land Rover on a beach",
+     "page": "https://coverr.co/videos/parked-land-rover-on-a-beach-pulkmh0khl",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-25",
+     "motif": "land rover",
+     "signature": true,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.5594
+    }
+   ]
   }
  ]
 }
