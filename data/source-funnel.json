@@ -2,67 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-19T14:09:11+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 1,
-     "content_excluded": 24,
-     "missing_cache": 10,
-     "raw_hits": 3,
-     "searches": 14,
-     "used": 1
-    },
-    "pixabay": {
-     "cap_reached": 3,
-     "content_excluded": 59,
-     "missing_cache": 32,
-     "raw_hits": 1059,
-     "searches": 23,
-     "used": 3
-    },
-    "wikimedia": {
-     "raw_hits": 10,
-     "searches": 1
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1417,
-    "downloaded": 12,
-    "library": {
-     "catalogued_director": 94,
-     "eligible": 1,
-     "reserve_locked": 1,
-     "selected": 2,
-     "with_file": 16
-    },
-    "library_rendered": 0,
-    "on_theme": 15,
-    "on_theme_left_out": {},
-    "reachable": 33,
-    "rendered": 4,
-    "screen_time": {
-     "Rjr31SwfQ8": 1.71,
-     "pxb-130341": 1.67,
-     "pxb-142030": 2.46,
-     "pxb-142032": 2.54
-    },
-    "stock": {
-     "candidates": 17,
-     "on_theme": 13
-    }
-   },
-   "run": "50495873979",
-   "theme": "ballet_dance",
-   "used_ids": [
-    "pxb-130341",
-    "Rjr31SwfQ8",
-    "pxb-142030",
-    "pxb-142032"
-   ]
-  },
-  {
    "at": "2026-12-19T15:14:32+00:00",
    "counts": {
     "coverr": {
@@ -7608,6 +7547,39 @@
     "pxb-12699",
     "pxb-212642"
    ]
+  },
+  {
+   "at": "2026-12-25T19:52:54+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 25,
+     "raw_hits": 1,
+     "refetched": 4,
+     "searches": 7
+    },
+    "europeana": {
+     "raw_hits": 2,
+     "searches": 1
+    },
+    "peertube": {
+     "content_excluded": 2,
+     "raw_hits": 34,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 15,
+     "raw_hits": 327,
+     "refetched": 8,
+     "searches": 7
+    },
+    "wikimedia": {
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "51838701327",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
