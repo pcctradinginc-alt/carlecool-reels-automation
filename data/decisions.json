@@ -12119,6 +12119,172 @@
    "hook_strategy": "music",
    "scenes": 6,
    "length_s": 13.0
+  },
+  {
+   "issue": 533,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-174228",
+    "pxb-10783",
+    "pxb-122965",
+    "pxb-339102",
+    "pxb-12699",
+    "pxb-212642"
+   ],
+   "run_id": 51815863593,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1601,
+    "downloaded": 6,
+    "library": {
+     "catalogued_director": 52,
+     "eligible": 0,
+     "reserve_locked": 1,
+     "selected": 1,
+     "with_file": 11
+    },
+    "library_rendered": 1,
+    "on_theme": 18,
+    "on_theme_left_out": {},
+    "reachable": 29,
+    "rendered": 6,
+    "screen_time": {
+     "pxb-10783": 4.79,
+     "pxb-122965": 1.62,
+     "pxb-12699": 1.54,
+     "pxb-174228": 0.83,
+     "pxb-212642": 1.58,
+     "pxb-339102": 2.37
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "football match",
+    "soccer",
+    "soccer ball juggling",
+    "soccer player",
+    "soccer stadium"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "soccer",
+   "opening_clip": "pxb-10783",
+   "pipeline": "cinematic",
+   "critic": 0.741,
+   "coherence": 0.4175,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.4224,
+    "coherence": 0.4175,
+    "critic_total": 0.4881,
+    "critic_weight": 0.3,
+    "director_total": 0.3942,
+    "distinct": 0.6,
+    "fresh": 1.0,
+    "moment": 0.4503,
+    "narrative_total": 0.3595,
+    "opening": 0.7549,
+    "quality": 0.4849,
+    "seconds": 12.75,
+    "total": 0.4889,
+    "variant": 2.0,
+    "variety": 0.1333
+   },
+   "archival": 0,
+   "hook_strategy": "motion",
+   "scenes": 10,
+   "length_s": 12.74
+  },
+  {
+   "issue": 534,
+   "decision": "discarded",
+   "video_ids": [
+    "pxb-212475",
+    "pxb-110442",
+    "pxb-149450",
+    "OieHsqGTIL",
+    "pulKMH0KHL"
+   ],
+   "run_id": 51849832072,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1604,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 49,
+     "eligible": 0,
+     "reserve_locked": 5,
+     "selected": 5,
+     "with_file": 7
+    },
+    "library_rendered": 2,
+    "on_theme": 22,
+    "on_theme_left_out": {
+     "pxb-204165": "look-alike cut"
+    },
+    "reachable": 25,
+    "rendered": 5,
+    "screen_time": {
+     "OieHsqGTIL": 1.08,
+     "pulKMH0KHL": 2.17,
+     "pxb-110442": 1.0,
+     "pxb-149450": 2.71,
+     "pxb-212475": 0.5
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "american flag",
+    "choreography",
+    "fluorescent corridor",
+    "land rover",
+    "tunnel"
+   ],
+   "style": "visual_sampling",
+   "variant": null,
+   "theme": "infinite_motion",
+   "opening_clip": "pxb-110442",
+   "pipeline": "cinematic",
+   "critic": 0.673,
+   "coherence": 0.2484,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.4082,
+    "coherence": 0.2484,
+    "critic_total": 0.3795,
+    "critic_weight": 0.3,
+    "director_total": 0.4205,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.0,
+    "narrative_total": 0.4589,
+    "opening": 0.7719,
+    "quality": 0.4729,
+    "seconds": 7.46,
+    "total": 0.4809,
+    "variant": 2.0,
+    "variety": 0.36
+   },
+   "archival": 1,
+   "hook_strategy": "unusual",
+   "scenes": 6,
+   "length_s": 7.45
   }
  ]
 }
