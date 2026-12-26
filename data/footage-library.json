@@ -16807,7 +16807,7 @@
    },
    "height": 1080,
    "id": "QudmOWscyp",
-   "last_used": "2026-12-25T16:47:29+00:00",
+   "last_used": "2026-12-26T12:09:44+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/empty-basketball-court-qudmowscyp",
@@ -16864,8 +16864,44 @@
       "basketball": true
      },
      "version": "3.2.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-26T12:09:33+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.363,
+      "composition": 0.984,
+      "emotion": 0.249,
+      "light_color": 0.694,
+      "motion": 0.642,
+      "narrative": 1.0,
+      "originality": 0.333,
+      "technical": 0.57
+     },
+     "score": 0.5861,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-26T12:21:25+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      1,
+      2
+     ],
+     "run": "51944354383",
+     "seconds": 3.71,
+     "slot": "2026-12-26-3",
+     "theme": "basketball_history",
+     "version": "3.1.0"
+    }
+   ]
   },
   "jHgP6nBpKG": {
    "added": "2026-12-03T20:15:53+00:00",
@@ -48449,7 +48485,7 @@
    },
    "height": 1440,
    "id": "pxb-202104",
-   "last_used": "2026-12-24T09:55:24+00:00",
+   "last_used": "2026-12-26T12:09:49+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-202104/",
@@ -48488,8 +48524,44 @@
       "basketball": true
      },
      "version": "2.0.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-26T12:09:33+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.233,
+      "composition": 0.479,
+      "emotion": 0.051,
+      "light_color": 0.908,
+      "motion": 0.415,
+      "narrative": 1.0,
+      "originality": 0.25,
+      "technical": 0.483
+     },
+     "score": 0.464,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-26T12:21:25+00:00",
+     "director": "anthony_mandler",
+     "opening": true,
+     "payoff": false,
+     "positions": [
+      0,
+      5
+     ],
+     "run": "51944354383",
+     "seconds": 3.96,
+     "slot": "2026-12-26-3",
+     "theme": "basketball_history",
+     "version": "3.1.0"
+    }
+   ]
   },
   "pxb-219542": {
    "added": "2026-12-09T17:58:35+00:00",
@@ -51756,7 +51828,7 @@
    },
    "height": 1440,
    "id": "pxb-208442",
-   "last_used": "2026-12-24T14:49:54+00:00",
+   "last_used": "2026-12-26T12:09:54+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-208442/",
@@ -51812,6 +51884,25 @@
       "street_sports": true
      },
      "version": "3.4.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-26T12:09:34+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.38,
+      "composition": 0.883,
+      "emotion": 0.321,
+      "light_color": 0.757,
+      "motion": 0.327,
+      "narrative": 1.0,
+      "originality": 0.125,
+      "technical": 0.5
+     },
+     "score": 0.5637,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
     }
    },
    "usage": [
@@ -76947,7 +77038,7 @@
    "height": 0,
    "id": "pt-5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e",
    "keep": true,
-   "last_used": "2026-12-17T17:23:03+00:00",
+   "last_used": "2026-12-26T12:09:50+00:00",
    "licence": "Public domain dedication (CC0, PeerTube)",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page_url": "https://peertube.dngr.us/videos/watch/5eb15a89-b7ca-4bc6-bf6e-68d11e037d5e",
@@ -77022,6 +77113,25 @@
       "street_sports": true
      },
      "version": "3.3.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-26T12:09:33+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.555,
+      "composition": 0.598,
+      "emotion": 0.309,
+      "light_color": 0.625,
+      "motion": 0.076,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.333
+     },
+     "score": 0.5297,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
     }
    }
   },
@@ -79067,72 +79177,73 @@
   },
   "wm-9ca7823b29bf": {
    "added": "2026-12-13T21:44:51+00:00",
-   "checked_at": "2026-12-17T17:24:54+00:00",
+   "checked_at": "2026-12-26T12:18:20+00:00",
    "creator_name": "Lakeland PBS / Wikimedia Commons (CC BY 3.0)",
    "creator_url": "https://commons.wikimedia.org/wiki/File:BSU_Basketball_Getting_Ready_For_Conference_Play.webm",
-   "director": "sport",
+   "director": "anthony_mandler",
    "dna": {
-    "blockiness": 0.942,
-    "camera_direction": -0.5,
-    "camera_motion": 0.063,
-    "contrast": 0.4104,
+    "blockiness": 0.926,
+    "camera_direction": 45.1,
+    "camera_motion": 0.307,
+    "contrast": 0.4547,
     "edge_in": {
-     "embedding": "3apKsMsoJqwjnYQeGiPYKAMm0iWonAMqliShpBesJqeFruaeVygJoVQjtRyooEIow6m8qa6jsqlxqTApwqixHtmjoiCPJAArl6zUpPioQ6qppfuVtKUCJs6nCKJXH60driaFKRSqdCHiJDUpy6b3JJOqQKreH8wrixxsqOUnFaUQpzwmlqLrKq4gXhcNq8qk7CFNqqgdrizALj0shpazKGMnfKWrqjykmSueowwbtiQbKgAot6g2pmuZa6daIk0knaM2pNSgiCuHJ5eozxSrpq2kMCmyIRUwl6dbHLer9SNSJEmedqgRIfuiBilFm7wtJaSrqN0ocipcKaYr66GYo0cccaWbqyyhwxkZKUysaiVrqRatZ611KAaotSZUpjSYfSpApSGmEabpLCcihil7nAMyQKlzqhwkPKf6omQlMqaHniMizKlKqUwo9SN0KU+uLZzFpEgggiRGKRAkeaMZJHusfaTuNTwptKHqqp4nIRd0pSIshS0RpW2qWKKzHEeqoKs8qmSqzKagHielgyKapG6q6ShTI9ymqSdknUcrSCBWJ1coX6ZHJv2rMqOqKVaj1B0IogGl5qeQoqcjD6TFp5YhcSjCFlWXyqIDoMAtPCmksJ0iWSnkIMyqgKW9qdUkyycyJBImrqM9nq4oHaD1LGgttSV6rAqm/xMMq5usZqiEpzKoXCvTJDIkR6e9KJorjyRiJs0hbSKBqqanYCwgpkQmWyk3KCWuXS2uIBCk2ioSLL2li56bK4+Y+iFDKDQjWaDWoJ8Pr6HLofeh+awnDrWwxiWxnLGc86kgKomeRqt7qdOop60MsuMkiJXVqJ8mmR+8Jl4UXJhWJmGnHqcLLr8k1KpLpAmumKVsmVIoaKhUpcYr0ZeEIy+tLBy0E7On1ywJosWbYCI1JkGt5h31nbukf6yhogQjjS6AqAioMJywqJSTgapAJ/ihvpyTqAydi6tbKxqsV6zBqqwphimtKSWoeKVFKVmqSSZuJ16q9yYMLSEitZazKjOo/ybKpbCjI6XeLLWpmSbLqdckUaQ0HS4o2g6aq08qQK1jmMMnVx0iq6ooixL7J7Co8BZMjg8pVyR7pwGseyhTKqgTGiESK3+m3ilPJ+meBCPPKz8jhCGhqWckB6bipEyaVSg1p9QmFKJuGkkcMZwaqDem+CgAJRmtn6RELN4T8p2wlpWrmiY6pzyksh6MlsGrxaK9o5Cs4CptoAwdiCDsK7coPyqmGxKeTp3OpvQhLp5cJUysOKHWoqwscKmRoHmkVyIwICYrB6n/qqwjY6aOqSylZKDLqR6aJyV8Ly6gx58MotepCy5tKfWkiCDaqTSWXhqKIOCmGqzhqLGosCkHJt2kuSfjpA==",
+     "embedding": "O6vOrh8oHKoJjRuUjSMJKQMo6CERpUwq2CRQpRKs/6VNrn2bRyM2pA0nFh55ocEmwalfrG8b6qi1qX4njKpHIIykzSRzJckrl6zepBqsL6mupK2bCKgiI5ykEohoJPAcgiTeKM2qESa9J2Iq8aSBDYisyKsOJZ4ppyI8qQ0plKYvpCsl5KUTLFkUI6TZqtOmICCAq52e4yx4LhwqH6Q0K4konqbIqNWkBCs8HmaMOyQnKWAryqjKp3cc1qaKIFAY26Rcph+l3iw3I9ukMyHMoNig3CliI6cwDqcFHjur4ySdGHGgQansJOOjJCmrBvgtRKT2qawotSmeKhUs+aIRnakKa6e1qmOggIvZKgKrJyZfqUasy6zqKEqkKiSMqIifbyjOo42nTaBMLSMlhSgpIgAyS6mUqjIi1qe7pFIkR6YmENgke6luqn4pbiLiKCqtPqJNoe2StyMbK0YcHKbSHxyrDaC4NWEoMpubqrMooSOcH28sYCw0qCaqtKYoFmCq2qw7pyKryqYAl3GmcJQ9os2qQSh1IvWjaSaMneEr1h7nGzQlXKAJKHisuqKyKTqo3R46qMumdqdQoYQiA6V8qMohFyfoH5iQZ6QFpBAtaSg3sSciUikNJAircZ8op1gfwCW4JfkkFKiMnuEoXKU5LaQtLSMgrFSnyKTZqmCts6ewpUin0yu3Ju8miqg8Jk0sKCBJJl0m5iAFqo2oSS03oDcj+CgTJ5KtNC1CJP2l0yoBLAylJZwELCWjvhn+J5sYuBuqoVqgC5yFGY+fi6w9j8GwaCfXHegYbKUOKbOhVKyRqT6oqK4KsuMimJx7qTgopJr1KPSfvpuJJUqoyqZ7LGQnYKzbpCSv86fAHZMlK6dIphUsA58gI3itihsoDR2o6CxIo6edVCCnE7urISMNpHGYkawdnyIkgC3ppSaptZSIqE0hIqlyJ4QggaEuomWjU6yJKauraqx1qh8s2ymTKGWo5KRGKBiqmh6fKDqqIyemK14myBfNKXyoCCipozqdWqaSK3ip7SjUqe6eoBmuH3wqjgxVrFApIKxeI3IpyR7xqq8kTRyPJEepZiJnItUosSSemsmrTymrKAodkiKAK6+n6CmYJDGhMx9kKbYlxSCQqXglWKr+pc6kkipGqGCgQagBF4mciKROqYikVigiJhutDaOKLF0Z3puEonqq8CJFpyaoVYuuIhasHp1Hp5+sFCgAo+Cdk5+gKXAl2igYHQGeeqKQpq6heJZwE5usLKOlpg0s56r7ohak/iFaJKEqwqlyq1mbOqcUqWSmRKMxqd6ghCRAMb2cIyUUjDyoGS5cKBGnDqX3p9oWOB6aH4uovavmqralwyiKJj2iYyg7og==",
      "lab": [
-      35.38,
-      2.19,
-      -10.92
+      35.36,
+      2.3,
+      -10.94
      ],
-     "luma": 0.3278416693210602
+     "luma": 0.3275960087776184
     },
     "edge_out": {
-     "embedding": "lquGr8AnjqrTmj0f/iJBKOwl5yJbocoo+CdJnIGrlacIrnig2iZxoZUlJB5XpDcoEKkxq+qkMKk7qfQoR6m4IJGidCFZJe8rIq1HpqOqDqgypFehYqkhJIun2h3VIHkZPyB3KFaqIyLEJMspQ6klICiryqpQIGgqcCQRp6woXaOMpTIkNqSqKrIiqKEtq1ylxSA+qTee0CzALvArMB4iKuknSqazqDamYCthHQec3CIaLGEo2qjGp/2ftaflIFwh+qSBpm6mIyw0KMymuCEKplWgqyfLJUQwIai7HO2r0iWcFwsh1an/Jl6kzShRoJAtLKV/qHEopCpUKgIsDKSKodedxqcYrHmicxZTKVusEyhHqdmstKzjJ22lMCezpsugMikdqFykaqUALBwizyocIGoyL6ntqJ8koqbNpP0hhaXEne8jcakDq70oiiTCKlOuZKFUpEaCHSTZKdUkbqdmJeOrraTPNdkoZhzAqOUqliJqoGQtwyxApeCqvKTNHa6p0ayWqI6qEqeVIZWlFyDqo7GqZCjuJmGkzSVApDcqA52eJVElGaQjKkGsfqVMKXOnrCWuo0+i9KXmoO8h4qhNpoUh8Sf+g8SZpqGGo/stRinKsMQkqimNJW6r2JlQqKglDScMJgYko6i5oCIpcaV/Lacsxyb8q/Sjc5wtqzCtiqWCo4+pXisMKP0kH6Z/J6kr+iLFJKEmliH+qW+odC0lof0lWSlZJ0ittSwZJNulTirzKauihJbxKuwKkRkCJkSfU6AIoTkYX5lsnQ2e06zOmT6wqicqn88Z4qrnKbacSKzNqS6pr650svYk26GIqg8mnp1sKCmZERYbJp2o0KncLAIoJ6z3oKiuHagKIB8o3aoMphAr2qGeIL6tZpg9FHeoNy2jmLOfbR2VI1es4RTMo06l/qs+owglAC7np3GnYBvjp+mTlamTJSIivaHApvmgAKwWKparSqzsq5oqHit1KN+n/qZ0KZaqnCS0JPKpeSd9K1EkSx7EKrioPycBpiOevqWWLM2qNCecqQIjiJQKIfMoNZjLqyMqvKy+HGwoXyFcq+0mwxgsJeGpmRzQHcAp2yRGpQ2qPCrcK6SZz5esKQylIym7JEag4yBdKfklICPlqPQhQKiapIGlCyx4pG4amKUlHQeZ+aHopyulESXpJr+sJp5PLLmcPR0qoA2rjiIHqFCnowk4IrWqtqICqY6smyk1ppieCg95KjAlrSl7GEUdTxr4p7UYH6ROIQGsJ6CMpgssbatZFc2lMiRyJe4qwqkTrDog7adIqumlnKRsqbukYiKqL0uk3h5vo2yqgS2UKDinBZuyqLwceB6TnViocawvqXynlShnKNmhDSflpg==",
+     "embedding": "gKmxrOsuBq4FqAykLyVYIo+RaCxGpykqGCjQJBKl7SRZKYChHyBvnROcfiiwqesWwJwZpTukfygwIlYo7JyzJOsjnSX2nrGjpqnDqsYVIBGanC4jBCCJJ9CeKKKcn+CcfyuVmdQkESyQpe6XBKXfJwqpgZzcKiIkK6norN4jLqcUGEohEh94KX+gpKhKq+GmvqBtonWmYyzXH7kdxKjLIWoqqCXQqECtm5wTqMqnCyvTL3iZK6hgGgIijqIlJU4m7CJZpK6lUyGmpSYn9CM1pZmkSJ45JXSbGJhdq0SwUSRsIoqdNycDFAgo+xz/nxQowqL/qUoqzKZkHvYoXhsrpTEagSMjH0klAqoToAckkibrJZerparXJ9ajwx3PG86k4ydWl5SnP6glKiInYyYuKhQ2V6bzp7IfWaiOnkYpJ6CRnvIn+xIqJ0Gpa6k/JMyaaKi6nuUj755oKeeZ2aSbLUmlWCh2MZkgT6vrpZOfBiJCoeCghyzIniSrtRjpJrUoLKs7ocQk+J34H0SjbiBHGDuS0S2IJTureyZoJCylBZwPKHqeDqjaoA+pzqJxKOmYO6WlH76iOqRIn3aj5KUUpMMoz6cCJiAsZ6eWqM0rZKZosI8oZ5FdIkcgKyR3qnydFyncqgYr55xQIpka/iJpL5wssKC9rBUkHqdKq4ap/Kd6qDybxamoJF6mNKZHJMMmCJ8pHL4kxySRIxCogCYkqbUhMSQcqWWsH6OsI2oYZKTflMej9SNqI0eguRneIDIdO6kxH4Mad6gsIuqo4SbrIFSsRqSWKM4iGzBvHE8XJqblqY+m56kXtmKdXidBKA+siqmvJX8nmaUhnNGpD6LJJS2cXih3qN8rzy0Uqbeuaqd8qnEbnawdpwKp4SsyH+2rU6bbqksrjSV4o8GYoSXinqsmUajZmIGdNC4IqSitiyhBqtwixaqoJUAlrSUApocoA6b+nFyhRJ7moMekEKiupoKrvimLnHyhd6VppJEheCwmIRMqoiiPKO0ciSoBJTMojKTFK2QdTiq3qQ8fnCIpIZyTuCBuqSqjd6gGpp4dXSSSqF8l8iQ0HR+iAikeKdMdSJwjKAIq4ShjpMAhICagJDycuKbGKMuhLyWEK2IhGBt2JI2oV6Diq7+p1yxwpY8xgKa8pycg3KaxliAmRyhZHIcmuSj8JSekiSTsn1alnai8LDCoFimcpBqqQZpCKPer7yvIJtOcERx8KT8iKKW7Jfok+aatpQygvKCeJEmmCimGqFUouqpDqN8nFSGDLQGgrqgSKL4mdCAZJpWlWKoZrLsoSaQtLoYX4iw2Hcac/CyNoP4s96KZqPYpvSltI/ms/Z0QpEOgIy5JKymkSiSymw==",
      "lab": [
-      35.29,
-      1.98,
-      -11.45
+      56.6,
+      3.47,
+      -3.44
      ],
-     "luma": 0.3262038230895996
+     "luma": 0.5373432040214539
     },
-    "embedding": "pascsOAnqKuTkVQXBiKHKBYm7yLmoBEp9iUforeroKjyrZKizCf8oRslcSKhoWQomaj0qTekeKnmqFQpsKlmFr6iKCKEJfAry6wJpo6q7KjDpQagw6hRJYumKRuMIsEdpyEOKHKqnCJgJU4qZaigI2armqqvH5sqBSSvqH8o1abBpTAlKaNSK5wiaaEXqw2l1x2rqSGb7yyaLhgs/xSqKVwnfKeOqP2kjysHComcHSTmKo8orahJpz2dVqhMI9EiaaZgp/Cj9SsuJ3ioAyLipc2esCj4JBwwMqj2ILCrYiV6HpWSG6lOJjKk+ygkn3stxqR2qHQoeCrtKcsrDqQ5oW6XGqfNq2egXA8BKimsLSYFqUCt2KyYKJmmySVDp56cqSjspwmlQKRjLJIgpiqSG1YyE6kRqkIjc6eTpHkjtKXJnuEjNKneqfgnkCG2KXyuFJ+to0QYACPPKWQl76VwJaOrj6P6Na0oq5mPqSIpgiAKoBstci3dpX2qZaONHGyq3aylqJKqa6VODl6l9yBopB6qoSgeJt6hWiePod4qKZmVJHEkHKQwKvarEaPPKEemrSNrpPKljKXpnwYjPKi4py0dLihKGIyXB6HqoxYuXyn3sBQjZykPJbWqDqDOqEkm7CVKJY4lGqieoN4o/aUsLZQsIyeKqwele5YXq26tHagapV6ogisHJqglzKbjJzQsRyMUJsklsCF0qh6pNS3foBgmpykSJ3Kt+CwvIOKlBSoMKx+lSpSKK3uZHx8rJdUZY6GSoAIUUp2CnyKeDK1qlmCwFCfcmKQRgargKRaUFqyOqueoh65hsnckqZt1qfYls52vKI6Y9JpzJgynUqlLLdkmRKvXoq2urqcOD0Uokqn5pccq3KAPIG6tMxsakJen3SwPnd6dIiCdI5isuBsCo2ejlKwFolYj0i0NqEOoQYIqqCQdwqntJMEf/p7KpzagP6wHKnerlqz7q7EqUSoyKcinlaROKOipYiaRJRiqLScnLC8liZh8KtSozCeMpKWdl6TjLLqq2ibUqSohGpj/HfUo4R2Aq0IqGq36EzQoRSAHqwIoNxhnJlCpRxmaHAIqESTVpGGq9ihDK/mb/R6XKkKlCiqgJUqkaiG0KdEkbiJxqasi5ajIpNSjtiqmpfMgmqRSGx+cLqJmqKalMCcRJgCtl6JnLNiZWBKroP+qgSVIpoumshvVHvuqKKKaqLqsqSkVpYeaipl6KtQmESmmHH+VeJ3BpbAZ3aP4IEms06FBpcwrSauQlp2lCyO2I3sq0qmYq5YgBKhKqWmk56S7qbWhcyKzLjGmWJm4oS+pxi3vKFCnFBR6qJGZnyDcHUynYqwfqfmn9SjFJySkNyfspQ==",
+    "embedding": "sqMcrFcusKifpZWlnSEsKHqUIibEpp0pVSSNI3mmvx4rpgWb1h9SpvYlgCW+pBIaLKiupyMl9Sb4p1gqJpQkJEEYain6FkcbC6jWnRykcKB2kGeb5KDtJVCXO6AHKEqiRCuQHuQiWCz/pcQj9KcQoMamy6QUKnQm2qY/rHsfh6fWJSwb8qSlKXcaqqVArGGnMaPSpE6nKSuQKcEmfqeeDoop6JqNqcCsXCXcpO+VmSjVLw8oQ6XvGosmUR00JvAfOSe5naecHCkeGFaVrKKqpRAaYiRmKfYrpyezqFOv8iKGJqahpaG9Irko/x3RnoErCaBhqmUrHKWnIOMrdqKsHMGe5KJmH6qjeqpOH6oiYiLKpimoD6uJKe2ilSXXpGaWviuCJTKnvqkxK4oljSdOKDE2NabOpAIlVKUzpA4p4iBHoo0hT6RcoT+kh6PsJg2mn6mUpBcjGJhsJ6QQVKhgLnKm4iW2MsQRYKubqxWl/ySmIbOePygvpgSrdJYMJFUpN6zEpBmYXSEPowSoOJ/0IR+n2C2RqEGoLiYmJPeiwR44IpEoHKn8pC2rm5yoKQyoGBQ+pnsTvqU5oyenCaWGnS0sT5gBIngrLKmpojksu59rse0nRh5HJzGkApjipFimyyqRpK0ptqVgI4CcKx8gMGItuQmJrmckhqVArEaslqOkplufzKh8J+QQDKR0JVkoapxsIg8s0h21IR2mQidXpiIhmJ3ipgapZCZQJ+qlwiY5JP4atCYFJWeU+R0FJUOkAaCwHoOhXah0KEmqnIgBJu+t/pu9JTkb/C9RosYc6qiEreekZqs2tmIksSZMJFil1KkTJ7MmZaViGt+oo6A8KTsmZCV9qAIpmS1kpFuu8h0gq3MmlaV7mCyrgCqdJDKqeKYKqF0ltiCxpgWjHCh0pbokO6wKmoslcy07o6+t0By3oV8g3qoIIEskSqGBp3kkC6ZOJSComKUDGx0j2J5AotCtECuMkc6j2qUWnkOePC0BJb4l9ilpGFMgZypWGd4lnaSXKg2mzB2RpyQgspRzmlYmywANqlaiUapwoamecaK+qL2hniioKaOmLCT+Hqwn+Q8nJFEmpSebqfYfoptCKFwW1JtBKtGeSygGLN0c06E+HsWga5ZfrIWmryxNpp0vqKdiqPYXOKTuHwgmPymGmUoloySTKF2djyMLpkOoL6kNJMuhlCmvGKmqFKR2KLmqhChBIZyat6DoJEAgmCErKeUnQqi7pc6khRVPJiemTSrApHcr+6vfojolYR7kK+miGKhoHnIlx6aNJemp3qqLqdUhfaSLMOIgKi0pKeCZOS1amMkl6CF5phgrjycjIiWuTajJotimPCy/KKceNhsTJQ==",
     "hdr": false,
     "height": 1080,
     "lab": [
-     35.48,
-     2.06,
-     -11.29
+     48.38,
+     3.72,
+     -4.57
     ],
-    "luma": 0.3283,
-    "moment": -0.0496,
-    "motion": 2.782,
-    "noise": 8.18,
-    "quality": 0.426,
+    "luma": 0.4559,
+    "moment": -0.017,
+    "motion": 43.3112,
+    "noise": 9.618,
+    "quality": 0.4565,
     "ref_score": null,
     "samples": 7,
-    "sharpness": 1294.2572,
+    "sharpness": 1962.3586,
     "shot_size": "medium",
-    "subject_motion": 0.385,
-    "subject_x": 0.524,
-    "subject_y": 0.416,
+    "subject_motion": 4.4,
+    "subject_x": 0.499,
+    "subject_y": 0.6,
     "version": 2,
-    "warmth": -11.7,
+    "warmth": -5.31,
     "width": 1920
    },
    "height": 1080,
    "id": "wm-9ca7823b29bf",
    "keep": true,
-   "last_used": "2026-12-21T17:26:10+00:00",
+   "last_used": "2026-12-26T12:18:20+00:00",
    "licence": "CC BY 3.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:BSU_Basketball_Getting_Ready_For_Conference_Play.webm",
-   "query": "basketball player",
+   "query": "basketball players",
    "runs": [
     "49165529675",
-    "50110980397"
+    "50110980397",
+    "51944354383"
    ],
    "seconds": 7.01,
    "source": "wikimedia",
-   "theme": "basketball",
+   "theme": "basketball_history",
    "title": "BSU Basketball Getting Ready For Conference Play.webm",
    "width": 1920,
    "window": [
@@ -79197,7 +79308,23 @@
      },
      "version": "3.3.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-26T12:21:25+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      4
+     ],
+     "run": "51944354383",
+     "seconds": 0.71,
+     "slot": "2026-12-26-3",
+     "theme": "basketball_history",
+     "version": "3.1.0"
+    }
+   ]
   },
   "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_976310": {
    "added": "2026-12-13T21:59:07+00:00",
@@ -97627,6 +97754,25 @@
       "basketball": true
      },
      "version": "3.2.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-26T12:09:34+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.955,
+      "composition": 0.585,
+      "emotion": 1.0,
+      "light_color": 0.495,
+      "motion": 0.768,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.466
+     },
+     "score": 0.8101,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
     }
    },
    "usage": [
@@ -97662,7 +97808,7 @@
   },
   "l8uexpcEtt": {
    "added": "2026-12-16T08:15:42+00:00",
-   "checked_at": "2026-12-26T11:04:35+00:00",
+   "checked_at": "2026-12-26T12:18:30+00:00",
    "director": "anthony_mandler",
    "director_fit": {
     "woodkid": {
@@ -97737,19 +97883,20 @@
    },
    "height": 0,
    "id": "l8uexpcEtt",
-   "last_used": "2026-12-26T11:04:35+00:00",
+   "last_used": "2026-12-26T12:18:30+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/land-rover-parked-at-the-beach-l8uexpcett",
    "query": "land rover",
    "runs": [
     "49750550657",
-    "51937480880"
+    "51937480880",
+    "51944354383"
    ],
    "seconds": 7.22,
    "source": "coverr",
    "source_url": "https://cdn.coverr.co/videos/coverr-land-rover-parked-at-the-beach-1675/1080p.mp4?download=true",
-   "theme": "california_skate",
+   "theme": "basketball_history",
    "title": "Land Rover parked at the beach",
    "usage": [
     {
@@ -99291,6 +99438,25 @@
       "basketball": true
      },
      "version": "3.2.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-26T12:09:34+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.822,
+      "composition": 0.77,
+      "emotion": 0.758,
+      "light_color": 0.689,
+      "motion": 0.728,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.469
+     },
+     "score": 0.7685,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
     }
    },
    "dna": {
@@ -107835,7 +108001,7 @@
    "height": 1080,
    "id": "wm-5472a2ed9a3d",
    "keep": true,
-   "last_used": "2026-12-25T16:47:33+00:00",
+   "last_used": "2026-12-26T12:09:55+00:00",
    "licence": "Public domain (Wikimedia Commons)",
    "licence_url": "https://commons.wikimedia.org/wiki/File:NSF_Diego_Garcia_hosts_basketball_game_(989713).webm",
    "page_url": "https://commons.wikimedia.org/wiki/File:NSF_Diego_Garcia_hosts_basketball_game_(989713).webm",
@@ -107872,6 +108038,25 @@
       "basketball": true
      },
      "version": "3.2.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-26T12:09:34+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.862,
+      "composition": 0.861,
+      "emotion": 0.831,
+      "light_color": 0.806,
+      "motion": 0.718,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.557
+     },
+     "score": 0.8212,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
     }
    },
    "usage": [
@@ -123928,7 +124113,7 @@
    },
    "height": 1440,
    "id": "pxb-115663",
-   "last_used": "2026-12-25T16:49:35+00:00",
+   "last_used": "2026-12-26T12:09:40+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-115663/",
@@ -123946,7 +124131,28 @@
    "window": [
     0.0,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-26T12:09:33+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.415,
+      "composition": 0.696,
+      "emotion": 0.386,
+      "light_color": 0.628,
+      "motion": 0.795,
+      "narrative": 1.0,
+      "originality": 0.333,
+      "technical": 0.562
+     },
+     "score": 0.6032,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
+    }
+   }
   },
   "pxb-177412": {
    "added": "2026-12-22T20:28:49+00:00",
@@ -126375,7 +126581,7 @@
    },
    "height": 1080,
    "id": "PsT3MK42MI",
-   "last_used": "2026-12-25T16:47:32+00:00",
+   "last_used": "2026-12-26T12:09:37+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/basketball-court-in-auckland-new-zealand-pst3mk42mi",
@@ -126413,6 +126619,25 @@
       "basketball": true
      },
      "version": "3.2.0"
+    },
+    "anthony_mandler": {
+     "at": "2026-12-26T12:09:33+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.632,
+      "composition": 0.564,
+      "emotion": 0.742,
+      "light_color": 0.505,
+      "motion": 0.031,
+      "narrative": 1.0,
+      "originality": 0.333,
+      "technical": 0.52
+     },
+     "score": 0.633,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
     }
    }
   },
@@ -132112,6 +132337,118 @@
    "window": [
     6.2,
     8.0
+   ]
+  },
+  "wm-87a69222e014": {
+   "added": "2026-12-26T12:18:09+00:00",
+   "checked_at": "2026-12-26T12:18:09+00:00",
+   "creator_name": "Wikimedia Commons (public domain)",
+   "creator_url": "https://commons.wikimedia.org/wiki/File:Kunsan_Basketball_Tryouts_(1023747).webm",
+   "director": "anthony_mandler",
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-26T12:21:25+00:00",
+     "coverage": 1.0,
+     "parts": {
+      "authenticity": 0.832,
+      "composition": 0.738,
+      "emotion": 0.775,
+      "light_color": 0.69,
+      "motion": 0.849,
+      "narrative": 1.0,
+      "originality": 0.5,
+      "technical": 0.541
+     },
+     "score": 0.7858,
+     "themes": {
+      "basketball_history": true
+     },
+     "version": "3.1.0"
+    }
+   },
+   "dna": {
+    "blockiness": 0.971,
+    "camera_direction": 165.9,
+    "camera_motion": 1.475,
+    "contrast": 0.5449,
+    "edge_in": {
+     "embedding": "UyQ3sGIoHyGarOmVNCgPLBMkJSkZH+MpL6gkopqsUChdsIql3CMcKw2kJyL9rQ6gSh47IsSpkSappLYguSGHGsepQCixK3on1qlgJVkohKhBJ5ednyKrKTaol6hLqvucPintqEwgNyyoI7SlUKrDI+ujwB/ipFEsta5sqdUnR6rvCBKkhqlWoPSb3aN9q2QqtpEXrEenuyirLvgpL6KHIkYmDJyMo7eiWymAoA8ooarpId2oqqjSHb8nWqnKpfslr6zHH5kcvSfqJrYeCaIHIkoZoCu8KUYrvSdpJC6pRqjFqWYjB6XEnCQoOCr5GM8rD6vSp2YoAqmcFcCiAyeAF/AlGg41IYGiaqzWnyQd/p8IpO+oH6iuJosZo6a4pVeg0yvaJTymuam9LYSslKiXG9swXibrH7oWpCQFKzIpjqNXrP+jAymYKxEnl6PcJqgomijFqeOpmqHtKxIlkh5AK0mruqsWMtClsCTqprejJysTIuuoRjEirnMR1K7ZqEyjoqRdpCEm4iIxKcSeaKnrokoc/SwLLCUlpSWSoCcYXaMKIeMs9K7aqgygdCraLdwd5yTopR+tLrBBpU2pGBm9G+8pjCJPKfccT6dsplwcTKPLrkSXuCP0FjSmAySwJ2Spgxn3qXcevh+xHS0fI6j5KKgmLikcrnGsvKd8q2Co2p4cKRwh5qROKiafKqWnK6WlR6g+KcwqE5zRKHSoD6mSJ0os2RyyJG+jbyGeqPqlgihELRerSCWGKbgkbqdRqD8peZgbHnOoEayXLGulbqF+Aa4m760Hn8EjE6byrHaiOyWkLGSpMazdsEEi/SLxjPMjzZ9UJpYlYR2Dp92qaSW3IR6lESRmqqwtdDD8HRKs6CWArOGj/ynopDykGyJQKvgouinMpeeoUimSC0Il5yPoJhsriaWDJskrNi85IesQYCCmHlwah7CiKZYf1RZdqJOlT6EVJlIq6qi3ny2jiaiym7apgS0+KuMkYacBDg6kOiHvK1IoZya+pjkmEp5NqDyn2ighMakp7hb/GM4qC6AcqSgh4Cn1qT8lGK02JFik0CCxJZuor50Fqhko4inQJ4wqpIGtozMr4KK+I4wpqyzLKw6tGaR/o32foKLkJd2ozhuFIRwnwJoyrWekGCNsrbYrIhson54gqKg1Klkq2S34LekZSBroIiyqUCjgqfmoPSVlqm6inSwPKIKqZq0TKQ4s7St1JbAecJ36KESfLykTpqGomSeqq+UlO6YAKXCfk6gdoI4pBqfHrvAjeKOEJlMoZ55uqr2giqnGK1KphqiZqZIkyyWVIjkiKCmJKFEqfC/mHLqVIaiVpsansiWUK42vmxy1H9CeNSh8IAqlo6Rbqw==",
+     "lab": [
+      48.77,
+      5.32,
+      5.14
+     ],
+     "luma": 0.4681609869003296
+    },
+    "edge_out": {
+     "embedding": "JKiEruIi26jwEoAcTyo+KQihFiEBpvsrviU5o4KrSCqzrnUmW57BobqlYCjZo8ueFx70IJ0ncylepB4qGypxKJUkBiZtldSh3qs5p3Cr/idnlBkjPR27KGwp2qi4J/CgJCpeGRYpvyx0o/uqjK0sJxclPCmaJScqyafLrMcW0KYbHgYb2KACGSGZXKkCp1ejASjeqfmjbixeLHAnL6pOFTwoPp0Pqhmt8SaHqA8phZ3QGTAl5xwUJMAhzaGSIGYXiCTepoMnnCylFwMgTSR5qYMZHyc7LDkmCimtnQ+tdCGkHaojMaSrJ2IsICFMnsKrjKYFqdoucCQFIUko6qDGIW4rOiQkHLuZg64KHz6naCWGp9IkUKnWK1IiICcxpBEmqCvBJJemPKirKfSjyB+HKBA0zx7Yo6ond6CRgjgsMCbhovqh1yBwIlsgbaB+KFWo25SFkyquTp0gonGklqUBLKadRagMNF8jFqZdq1ygsydiKXCogi0IqROi6ygXLTmhwaSwmbWj8CBJJE6qi6PCo20miCRgIL+eV5wuJmCr+BQsJJAsJ61fJaGlKaiZJmSp8yI5qGUf460up6Wjrqc9LDEtmKczqR8rqKeSG08pZqBTreQZVSzGKwgqKZxuINmiWCo5K5wuGqgEnZQcQKQzKpUrVCW/rOMlvaMFpxKrkaGgIqagIafRKDEooCZjJ+KYUyK8JKYrHpAgKHuoRxoSIJsoXiYem06osSDPJhogG5ylKISgdyn6KNSc2KRMmmSNm5qNIKqkN6lVLZCZGSN2FtyoGpwHo9EnOKWLohgidKYorxKpdagNtC8i0Sw/JRMjQqSBKqeijiaOId2oPaq9pf8okyEWrD8udTF8KASt7akwqjOoW6X+IKer9SppKFWoFaa3nHmX1aQBqWindSfbGJAq6qpBKCEoBTNCKGGlHyMHJH2nW6iIo64ifqilqzijL6pwJnecuZ/OKI2huaYLlvsc/ya/JYGopKuTp14iShgbo3YlICwFqbqcMSVbKC4pq6OKK22rmpMmJfuiHyZ0oCMnT6jgr7Gn/axoIGymj6KGpmqn3hnFKI+nhySSJMmcjqYuJuMh+6zXqTkTVyNGK30YAKg1KhylrSAeKVapjqQYJh8mox0bqaWqvSpVqKss5aL0rKej5CDcIksmWiuvmFsoniOPJwohLiuZpEYYLaQ4IvMq1SkmEC2pr6hBKkktLSm+nugowaHnKhuik6ALJQEpDyPXmaaoCKeOpTWc3CGZHhsswKw3r1QiLqhjLFspuafnm3Ek1qPxK6imGqq7pWAcACUMLCUm6jAvKUMoSKafI7QlvKlmpl2hD6HNIYywkqWqIlyjBiQzJfIaiqb9GA==",
+     "lab": [
+      54.21,
+      7.6,
+      4.74
+     ],
+     "luma": 0.5188422203063965
+    },
+    "embedding": "F6Xbro0piaMunmsgNCoFKh6buCRUpOUrySJrmhys3isDsFUn4p0YJDabhyVyqcaX6x5RoEgmHSsOqesnjChxKYueSigjJZsNlKpzp7KpSCWvG8ghjST1KVQoOajAJpGiSCsJnU4ofiwRoDCpNq7qJwMkFSn3I78pwqZZq2skhKOpIGeaxqMLo8SakanHqEkgIShGq0eg/Sr8LmYl6aiGIKYpOKB8qBaqHiirpjAnVqQnImCGBaSOJecoBaRUotckbCCBnzIiACmdnNkgliGGpNMgPSiLLa8oVCvpnJiqz57xm6Ahhh5lKjksuCWgoeWrH6fmqicvZxi5FKwoyiTWH38qFCN3Hqgcr607lZemsCKDp5QdZakHKWkPUCQ6osYnICrkJ9GjhagHLMCi1pY1KT405RohpdAlbKDqJEQqIiAepRKSMySyJNYiKKnTJ1arZAwzl8atHaUcH0ikDKMbLc+aMac8M6cfXKgGrN6mFSoFKHmpfC7KqcKcYCKCKDsmUafmHoCjwyGQJAWprKTXpcudAyYXJVIhzJz5JuqoIZzeHWMtrKzUoc+msaBXLJilJScKqQmeYq8cqOukg6jxKogscqSGnQ8oiaVWHf8od5wQr6eWISx8KRMlZx0FJL6mvCG0KLIs56C3ID2QDaUVKb8rHCb1rRwguaTJqBOp+hwKIsqQBR1HKQ4lMynPKQuVhpJ4JRgsEaRhKUyoQaapJLoptiW6mzam8CPeID0cjiUPKvSkSClOKeIeeqeQmt8kVyGloHOne6opLcuhuhVrnE2m5KiZFIAinKLXpQgcAaVfrtaoQ6w9tPoknCoHKOmkg6VbKr4iihVkoLCqRZ6ApCMqrh6ArNcutDKBJC+sV6jhq4ipgJhwGpSq3ii/KeOgkR81mOijX59spHKlwSUZIVYplKhcJegp6DGvJPSoNiU3HS2kl6pclQKah6JlqpKmkKbVIUkl9KaBJGCkq6ddotOjGSv4KWGluauXoQQVryDNnxEo0Sr4qGShHCSSJEslFxXPLXakghMwI1ofmBo8pRUljCLrr4ijkqyxIdSmB6QUpXuplp6MKqConyYZIY4fHKYTKNUoEq0Qq1SbHigULBSj56iHKDGjHSDfKcGoeKP8JpEkJR9YrFmqPysZqKMrj6ITrOYjzCC5IdUlOS1LJmcndyRtJVQhQCtcoS+iq5wCG10pXSoNlauq/qhuKs8suinwms0nU5EPKyWhNKS8I+4lORqpqGGoF6T5lXwY1R0iIB8tmasrrvsoSKe8Le4oLaqqo3Ei6qVXLMCnKquIpQ4k9B1VLVQhfTD3Kmom0iBRJQomXqimpaqczyE1Gd6wKBv0HUmfwihiGK6koKadEQ==",
+    "hdr": false,
+    "height": 1080,
+    "lab": [
+     49.04,
+     7.88,
+     4.72
+    ],
+    "luma": 0.4672,
+    "moment": 0.006,
+    "motion": 48.6553,
+    "noise": 10.544,
+    "quality": 0.471,
+    "ref_score": null,
+    "samples": 7,
+    "sharpness": 2179.9319,
+    "shot_size": "medium",
+    "subject_motion": 3.315,
+    "subject_x": 0.495,
+    "subject_y": 0.468,
+    "version": 2,
+    "warmth": 3.14,
+    "width": 1920
+   },
+   "height": 1080,
+   "id": "wm-87a69222e014",
+   "keep": true,
+   "last_used": "2026-12-26T12:18:09+00:00",
+   "licence": "Public domain (Wikimedia Commons)",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Kunsan_Basketball_Tryouts_(1023747).webm",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Kunsan_Basketball_Tryouts_(1023747).webm",
+   "query": "basketball players",
+   "release_asset": "wm-87a69222e014.mp4",
+   "runs": [
+    "51944354383"
+   ],
+   "seconds": 7.01,
+   "source": "wikimedia",
+   "theme": "basketball_history",
+   "title": "Kunsan Basketball Tryouts (1023747).webm",
+   "usage": [
+    {
+     "at": "2026-12-26T12:21:25+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": true,
+     "positions": [
+      3
+     ],
+     "run": "51944354383",
+     "seconds": 2.71,
+     "slot": "2026-12-26-3",
+     "theme": "basketball_history",
+     "version": "3.1.0"
+    }
+   ],
+   "width": 1920,
+   "window": [
+    0.0,
+    7.01
    ]
   }
  }
