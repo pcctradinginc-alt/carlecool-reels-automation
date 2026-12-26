@@ -12285,6 +12285,90 @@
    "hook_strategy": "unusual",
    "scenes": 6,
    "length_s": 7.45
+  },
+  {
+   "issue": 535,
+   "decision": "discarded",
+   "video_ids": [
+    "qFsnkvWD54",
+    "pxb-7012",
+    "pxb-7013",
+    "WC8ayiEEH2",
+    "zWLVK5D3QQ"
+   ],
+   "run_id": 51905327573,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1617,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 152,
+     "eligible": 1,
+     "reserve_locked": 1,
+     "selected": 2,
+     "with_file": 30
+    },
+    "library_rendered": 0,
+    "on_theme": 17,
+    "on_theme_left_out": {
+     "pxb-370344": "scene check"
+    },
+    "reachable": 47,
+    "rendered": 5,
+    "screen_time": {
+     "WC8ayiEEH2": 1.92,
+     "pxb-7012": 3.58,
+     "pxb-7013": 1.21,
+     "qFsnkvWD54": 1.29,
+     "zWLVK5D3QQ": 2.17
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 15
+    }
+   },
+   "motifs": [
+    "land rover",
+    "paparazzi flash",
+    "photographer flash",
+    "photographer night",
+    "street photographer"
+   ],
+   "style": "dexter_navy",
+   "variant": null,
+   "theme": "photography",
+   "opening_clip": "WC8ayiEEH2",
+   "pipeline": "cinematic",
+   "critic": 0.59,
+   "coherence": 0.3558,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "colour jumps at most cuts",
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5749,
+    "coherence": 0.3331,
+    "critic_total": 0.41,
+    "critic_weight": 0.3,
+    "director_total": 0.6455,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.3399,
+    "narrative_total": 0.6958,
+    "opening": 0.9592,
+    "quality": 0.3986,
+    "seconds": 10.17,
+    "total": 0.6518,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 10.15
   }
  ]
 }
