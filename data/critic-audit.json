@@ -1,97 +1,97 @@
 {
- "at": "2026-12-26T20:07:58+00:00",
+ "at": "2026-12-26T23:40:33+00:00",
  "min_n": 40,
- "decisions": 215,
- "labelled": 192,
+ "decisions": 217,
+ "labelled": 194,
  "critic_score": {
-  "auc": 0.58,
+  "auc": 0.585,
   "ci90": [
-   0.508,
-   0.65
+   0.511,
+   0.649
   ],
   "n_good": 105,
-  "n_bad": 73,
+  "n_bad": 75,
   "status": "validated"
  },
  "plan_total": {
   "auc": 0.332,
   "ci90": [
-   0.246,
-   0.425
+   0.25,
+   0.431
   ],
   "n_good": 51,
-  "n_bad": 43,
+  "n_bad": 45,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.636,
+   "auc": 0.634,
    "ci90": [
-    0.537,
-    0.726
+    0.541,
+    0.725
    ],
    "n_good": 51,
-   "n_bad": 43,
+   "n_bad": 45,
    "status": "validated"
   },
   "quality": {
-   "auc": 0.524,
+   "auc": 0.53,
    "ci90": [
-    0.42,
-    0.618
+    0.422,
+    0.623
    ],
    "n_good": 51,
-   "n_bad": 43,
+   "n_bad": 45,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.334,
+   "auc": 0.327,
    "ci90": [
     0.238,
-    0.435
+    0.421
    ],
    "n_good": 51,
-   "n_bad": 43,
+   "n_bad": 45,
    "status": "not predictive"
   },
   "variety": {
-   "auc": 0.46,
+   "auc": 0.466,
    "ci90": [
-    0.364,
-    0.556
+    0.374,
+    0.558
    ],
    "n_good": 51,
-   "n_bad": 43,
+   "n_bad": 45,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.567,
+   "auc": 0.564,
    "ci90": [
-    0.476,
-    0.661
+    0.46,
+    0.651
    ],
    "n_good": 51,
-   "n_bad": 43,
+   "n_bad": 45,
    "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.428,
+   "auc": 0.424,
    "ci90": [
-    0.359,
-    0.5
+    0.351,
+    0.494
    ],
    "n_good": 51,
-   "n_bad": 43,
+   "n_bad": 45,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.547,
+   "auc": 0.54,
    "ci90": [
-    0.447,
-    0.648
+    0.445,
+    0.639
    ],
    "n_good": 51,
-   "n_bad": 43,
+   "n_bad": 45,
    "status": "not predictive"
   }
  },
@@ -117,10 +117,10 @@
    "status": "insufficient"
   },
   "diamond_visuals": {
-   "auc": 1.0,
+   "auc": 0.667,
    "ci90": null,
    "n_good": 1,
-   "n_bad": 2,
+   "n_bad": 3,
    "status": "insufficient"
   },
   "lana": {
@@ -141,13 +141,13 @@
    "status": "insufficient"
   },
   "sport": {
-   "auc": 0.556,
+   "auc": 0.571,
    "ci90": [
-    0.278,
-    0.833
+    0.286,
+    0.857
    ],
    "n_good": 6,
-   "n_bad": 6,
+   "n_bad": 7,
    "status": "insufficient"
   },
   "the_blaze": {
