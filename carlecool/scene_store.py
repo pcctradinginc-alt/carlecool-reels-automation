@@ -97,7 +97,33 @@ def catalog(client, bucket):
 @lru_cache(maxsize=1)
 def runtime():
     client, bucket = store()
+    warn_expiry(getattr(client, "expires", None))
     return client, bucket, catalog(client, bucket)
+
+
+EXPIRY_DAYS = 14
+
+
+def warn_expiry(end, now=None) -> None:
+    """Tell the owner in the review mail before the archive's token ends. 25 Dec: it ended silently, and
+    ten runs were made without a single scene of the owner."""
+    if end is None:
+        return
+    from datetime import datetime, timezone
+    from .health import note
+    days = (end - (now or datetime.now(timezone.utc))).total_seconds() / 86400
+    if days <= EXPIRY_DAYS:
+        note("Privates Archiv", f"Zugangstoken FOOTAGE_TOKEN endet am {end:%d.%m.%Y}. Bitte vorher ein neues anlegen "
+             "(docs/scene-import.md), sonst fehlt danach dein Material")
+
+
+def report_failure(exc: BaseException) -> None:
+    """The owner's own material is missing in this Reel: never only a line in the log."""
+    from .health import note
+    from .scene_store_github import AccessDenied
+    why = ("Zugangstoken FOOTAGE_TOKEN abgelaufen oder ungültig, bitte neu anlegen (docs/scene-import.md)"
+           if isinstance(exc, AccessDenied) else f"nicht lesbar ({type(exc).__name__})")
+    note("Privates Archiv", f"dein Material fehlt in diesem Reel: {why}", "error")
 
 
 @lru_cache(maxsize=1)

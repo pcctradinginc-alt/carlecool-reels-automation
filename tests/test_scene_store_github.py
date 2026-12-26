@@ -162,3 +162,31 @@ def test_workflows_pass_the_token_only_to_the_steps_that_need_it():
     assert steps.count("secrets.FOOTAGE_TOKEN") == 1    # only the render step
     imp = Path(".github/workflows/scene-import.yml").read_text()
     assert "vars.CARLECOOL_SCENE_STORE == 'github'" in imp and "FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}" in imp
+
+
+def test_an_ended_token_is_named_and_a_coming_end_is_announced(monkeypatch):
+    from datetime import datetime, timezone
+    from carlecool import health
+    from carlecool.scene_store_github import AccessDenied, expiry
+    gh = FakeGitHub()
+
+    def ended(req, timeout=None):
+        raise gh._err(401)
+    with pytest.raises(AccessDenied, match="HTTP 401"):
+        GitHubReleases(REPO, "t0ken", opener=ended)
+
+    def named(req, timeout=None):
+        r = gh.open(req, timeout)
+        r.headers["github-authentication-token-expiration"] = "2027-01-02 08:19:33 UTC"
+        return r
+    client = GitHubReleases(REPO, "t0ken", opener=named)
+    assert client.expires == datetime(2027, 1, 2, 8, 19, 33, tzinfo=timezone.utc)
+    assert GitHubReleases(REPO, "t0ken", opener=gh.open).expires is None        # a token without an end
+    assert expiry("2027-01-02 09:19:33 +0100") == client.expires and expiry("soon") is None and expiry(None) is None
+    notes = []
+    monkeypatch.setattr(health, "note", lambda *a, **k: notes.append(a))
+    scene_store.warn_expiry(None)
+    scene_store.warn_expiry(client.expires, datetime(2026, 12, 1, tzinfo=timezone.utc))
+    assert notes == []
+    scene_store.warn_expiry(client.expires, datetime(2026, 12, 26, tzinfo=timezone.utc))
+    assert len(notes) == 1 and "02.01.2027" in notes[0][1] and "t0ken" not in notes[0][1]
