@@ -1036,6 +1036,30 @@
    "production": "regular",
    "track_id": "2437525053",
    "excerpt": "second"
+  },
+  {
+   "issue": 535,
+   "verdict": "rejected",
+   "at": "2026-12-26T08:02:42+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics",
+    "weak_ending",
+    "missing_climax"
+   ],
+   "theme": "photography",
+   "director": "dexter_navy",
+   "director_version": "3.2.0",
+   "slot": "2026-12-26",
+   "production": "regular",
+   "track_id": "2437525035",
+   "excerpt": "start"
   }
  ],
  "trend_choices": [
