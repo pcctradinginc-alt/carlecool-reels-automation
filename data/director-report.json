@@ -325,8 +325,8 @@
    }
   },
   "sport": {
-   "deliveries": 16,
-   "regular": 8,
+   "deliveries": 17,
+   "regular": 9,
    "manual_tests": 4,
    "revisions": 0,
    "one_off_tests": 4,
@@ -350,7 +350,7 @@
     "off_theme": 1
    },
    "themes": {
-    "running": 6,
+    "running": 7,
     "soccer": 4,
     "basketball": 4,
     "american_football": 1,
@@ -360,7 +360,7 @@
    "versions": {
     "2.0.0": 13,
     "3.1.0": 1,
-    "3.2.0": 2
+    "3.2.0": 3
    },
    "platforms": {
     "tiktok": {
@@ -373,9 +373,9 @@
     },
     "instagram": {
      "posts": 1,
-     "median_views": 231.0,
+     "median_views": 232.0,
      "median_completion": null,
-     "median_avg_watch_ms": 3609.0,
+     "median_avg_watch_ms": 3615.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -564,9 +564,9 @@
   }
  },
  "production_success": {
-  "slots": 117,
-  "delivered": 114,
-  "success_rate": 0.974,
+  "slots": 118,
+  "delivered": 115,
+  "success_rate": 0.975,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -593,10 +593,10 @@
     "success_rate": 1.0
    },
    "sport": {
-    "slots": 10,
-    "delivered": 9,
+    "slots": 11,
+    "delivered": 10,
     "failed_or_open": 1,
-    "success_rate": 0.9
+    "success_rate": 0.909
    },
    "the_blaze": {
     "slots": 5,
@@ -714,8 +714,8 @@
     "success_rate": 0.25
    },
    "sport/running": {
-    "attempts": 4,
-    "delivered": 4,
+    "attempts": 5,
+    "delivered": 5,
     "success_rate": 1.0
    },
    "sport/soccer": {
