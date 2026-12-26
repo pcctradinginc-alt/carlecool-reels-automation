@@ -53645,6 +53645,129 @@
      "quality": 0.5111
     }
    ]
+  },
+  {
+   "at": "2026-12-26T11:08:19+00:00",
+   "run_id": 51937480880,
+   "song": "carl e cool - donkey (eah)",
+   "sha256": "abce55ae3ddfed1c20b1a4dca0312378a4002c9bc5e8341c9f383c2be4f4ec35",
+   "caption_credits": [
+    "🎬 Footage by Coverr https://coverr.co · Pixabay https://pixabay.com (Video by blackmarketmusic) · Sound, photo & video: Antti Makkonen / Wikimedia Commons (CC BY 3.0) · Tinou Bao / Wikimedia via Openverse (CC BY 2.0) · PeerTube: amal (peertube.dngr.us), CC0"
+   ],
+   "clips": [
+    {
+     "id": "pt-954b2550-16ed-4e63-965e-dd58b5c9590a",
+     "provider": "peertube",
+     "title": "\" ROLLER SKATE SAFETY \"  1970s EDUCATIONAL FILM w/ HISTORY OF ROLLER SKATING   XD81275",
+     "page": "https://peertube.dngr.us/videos/watch/954b2550-16ed-4e63-965e-dd58b5c9590a",
+     "creator": "amal (peertube.dngr.us)",
+     "licence": "Public domain dedication (CC0, PeerTube)",
+     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "used_at": "2026-12-26",
+     "motif": "skate",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4848
+    },
+    {
+     "id": "wm-844eaf66acd1",
+     "provider": "wikimedia",
+     "title": "Ilosaarirock Skateboarding Competition- Best Trick.webm",
+     "page": "https://commons.wikimedia.org/wiki/File:Ilosaarirock_Skateboarding_Competition-_Best_Trick.webm",
+     "creator": "Sound, photo & video: Antti Makkonen / Wikimedia Commons (CC BY 3.0)",
+     "licence": "CC BY 3.0 (Wikimedia Commons)",
+     "licence_url": "https://creativecommons.org/licenses/by/3.0",
+     "used_at": "2026-12-26",
+     "motif": "skateboarding",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4934
+    },
+    {
+     "id": "s0MKqrDjq0",
+     "provider": "coverr",
+     "title": "Skateboarder taking off his hoodie",
+     "page": "https://coverr.co/videos/skateboarder-taking-off-his-hoodie-s0mkqrdjq0",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-26",
+     "motif": "skateboarder",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.45
+    },
+    {
+     "id": "NwAKTDPZMr",
+     "provider": "coverr",
+     "title": "Blonde skateboarder using his smartphone while sitting on a ramp ",
+     "page": "https://coverr.co/videos/blonde-skateboarder-using-his-smartphone-while-sitting-on-a-ramp-nwaktdpzmr",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-26",
+     "motif": "skateboarder",
+     "signature": false,
+     "used": true,
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5151
+    },
+    {
+     "id": "pxb-275507",
+     "provider": "pixabay",
+     "title": "woman, skateboarder, skateboard, skateboarding, riding, balance, urban, street, sport, recreation, sunset, backlight, silhouette, golden-hour, outdoor, concrete, cityscape, motion, casual-clothing, lo",
+     "page": "https://pixabay.com/videos/id-275507/",
+     "creator": "blackmarketmusic",
+     "licence": "Pixabay Content License (free for commercial use)",
+     "licence_url": "https://pixabay.com/service/license-summary/",
+     "used_at": "2026-12-26",
+     "motif": "skateboarding",
+     "signature": false,
+     "used": true,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4788
+    },
+    {
+     "id": "ov-8606d105-80ff-4729-b69d-f0d6b089d257",
+     "provider": "openverse",
+     "title": "Skater Tony Hawk",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=6011911",
+     "creator": "Tinou Bao / Wikimedia via Openverse (CC BY 2.0)",
+     "licence": "CC BY 2.0 (via Openverse)",
+     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+     "used_at": "2026-12-26",
+     "motif": "Tony Hawk",
+     "signature": false,
+     "used": false,
+     "library": false,
+     "shot_size": "close",
+     "quality": 0.5286
+    },
+    {
+     "id": "l8uexpcEtt",
+     "provider": "coverr",
+     "title": "Land Rover parked at the beach",
+     "page": "https://coverr.co/videos/land-rover-parked-at-the-beach-l8uexpcett",
+     "creator": "",
+     "licence": "Coverr License (free for commercial use)",
+     "licence_url": "https://coverr.co/license",
+     "used_at": "2026-12-26",
+     "motif": "land rover",
+     "signature": true,
+     "used": false,
+     "library": false,
+     "shot_size": "medium",
+     "quality": 0.4574
+    }
+   ]
   }
  ]
 }
