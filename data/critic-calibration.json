@@ -1,6 +1,6 @@
 {
  "n_good": 105,
- "n_bad": 72,
+ "n_bad": 73,
  "min_verdicts": 20,
  "status": "calibrated",
  "median_good": 0.756,
@@ -10,43 +10,43 @@
   "coherence": {
    "status": "predictive",
    "gap": 0.038,
-   "n": 93,
+   "n": 94,
    "multiplier": 1.5
   },
   "quality": {
    "status": "neutral",
    "gap": 0.009,
-   "n": 93,
+   "n": 94,
    "multiplier": 1.0
   },
   "opening": {
    "status": "inverted",
-   "gap": -0.124,
-   "n": 93,
+   "gap": -0.14,
+   "n": 94,
    "multiplier": 0.5
   },
   "variety": {
    "status": "inverted",
    "gap": -0.04,
-   "n": 93,
+   "n": 94,
    "multiplier": 0.5
   },
   "distinct": {
    "status": "neutral",
    "gap": 0.0,
-   "n": 93,
+   "n": 94,
    "multiplier": 1.0
   },
   "fresh": {
    "status": "neutral",
    "gap": 0.0,
-   "n": 93,
+   "n": 94,
    "multiplier": 1.0
   },
   "moment": {
    "status": "predictive",
    "gap": 0.067,
-   "n": 93,
+   "n": 94,
    "multiplier": 1.5
   }
  },
