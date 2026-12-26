@@ -126,8 +126,8 @@
    }
   },
   "diamond_visuals": {
-   "deliveries": 5,
-   "regular": 1,
+   "deliveries": 6,
+   "regular": 2,
    "manual_tests": 2,
    "revisions": 0,
    "one_off_tests": 2,
@@ -136,9 +136,9 @@
    "published_by_class": {
     "unknown": 1
    },
-   "discarded": 2,
-   "rejected": 2,
-   "approval_rate": 0.333,
+   "discarded": 3,
+   "rejected": 3,
+   "approval_rate": 0.25,
    "rejection_reasons": {
     "picture_and_sound": 2,
     "coherence": 1,
@@ -147,17 +147,19 @@
     "too_little_emotion": 1,
     "too_little_dynamics": 1,
     "weak_ending": 1,
-    "missing_climax": 1
+    "missing_climax": 1,
+    "footage_or_theme": 1
    },
    "themes": {
     "grace_grit": 3,
-    "street_sports": 1,
+    "street_sports": 2,
     "blur_club": 1
    },
-   "songs_used": 5,
+   "songs_used": 6,
    "versions": {
     "3.2.0": 1,
-    "3.3.0": 4
+    "3.3.0": 4,
+    "3.4.0": 1
    },
    "platforms": {
     "tiktok": {
@@ -335,19 +337,21 @@
    "published_by_class": {
     "unknown": 6
    },
-   "discarded": 6,
-   "rejected": 6,
-   "approval_rate": 0.5,
+   "discarded": 7,
+   "rejected": 7,
+   "approval_rate": 0.462,
    "rejection_reasons": {
-    "opening": 5,
-    "emotion": 5,
+    "opening": 6,
+    "emotion": 6,
     "picture_and_sound": 4,
     "coherence": 4,
     "footage_or_theme": 3,
     "repetition": 2,
     "too_little_emotion": 2,
     "too_little_dynamics": 2,
-    "off_theme": 1
+    "off_theme": 1,
+    "weak_ending": 1,
+    "missing_climax": 1
    },
    "themes": {
     "running": 7,
@@ -564,8 +568,8 @@
   }
  },
  "production_success": {
-  "slots": 118,
-  "delivered": 115,
+  "slots": 119,
+  "delivered": 116,
   "success_rate": 0.975,
   "directors": {
    "unknown": {
@@ -611,8 +615,8 @@
     "success_rate": 1.0
    },
    "diamond_visuals": {
-    "slots": 1,
-    "delivered": 1,
+    "slots": 2,
+    "delivered": 2,
     "failed_or_open": 0,
     "success_rate": 1.0
    }
@@ -702,6 +706,11 @@
     "attempts": 2,
     "delivered": 1,
     "success_rate": 0.5
+   },
+   "diamond_visuals/street_sports": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
    },
    "sport/american_football": {
     "attempts": 12,
