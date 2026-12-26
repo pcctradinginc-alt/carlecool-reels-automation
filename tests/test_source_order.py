@@ -184,3 +184,57 @@ def test_a_directors_insert_needs_a_good_picture_only(monkeypatch, tmp_path):
     _, run, _ = direct(monkeypatch, tmp_path, clips, signature={"flag": 9, "car": 10})
     assert run.take("signature_slots") == {"flag": 9}
     assert 10 in run.take("director_left_out") and 9 not in run.take("director_left_out")
+
+
+# --- a spare clip moves up when the coherence check leaves too few (run 52016392571) --------------------------------
+
+def _dna(look, luma=0.5, quality=.6):
+    """Clips of one look are practically the same picture; different looks fit together."""
+    import base64
+    import numpy as np
+    emb = np.zeros(40, dtype=np.float16)
+    emb[0], emb[look + 1] = .95, .3122                  # two looks: cosine 0.90, below NEAR_DUPLICATE
+    return {"embedding": base64.b64encode(emb.tobytes()).decode(), "quality": quality, "lab": [50, 0, 0], "luma": luma,
+            "contrast": .4, "motion": 3.0, "shot_size": "medium", "ref_score": .3, "warmth": 0}
+
+
+def coherent(monkeypatch, looks, left, spare, scene_out=(), title=lambda i: "runner"):
+    from carlecool import semantic, storytelling, theme_gate
+    monkeypatch.setattr(main, "classic_pipeline", lambda: False)
+    monkeypatch.setattr(semantic, "semantic_enabled", lambda: False)
+    monkeypatch.setattr(theme_gate, "clip_reason", lambda video: None if "runner" in video.title else "not running")
+    monkeypatch.setattr(storytelling, "scene_outliers", lambda *a, **k: set(scene_out))
+    selected = [Video(f"scene-{n:032x}", "upload", title=title(n)) for n in range(len(looks))]
+    run = main.ReelRun(archival=[], paths=[Path(f"{n}.mp4") for n in range(len(looks))], people_queries=[], planned_shots=5,
+                       reel_length=7.7, required_session=None, scene={"scene_reject": ()},
+                       scene_prompts=("running",) if scene_out else (), selected=selected,
+                       shot_dna=[_dna(k) for k in looks], signature_slots={}, sporty=False, theme="running",
+                       director_left_out=set(left), director_spare=list(spare))
+    main._check_theme_and_coherence(run)
+    return [i for i in range(len(looks)) if i not in run.take("left_out")]
+
+
+def test_spare_clips_move_up_instead_of_losing_the_reel(monkeypatch):
+    looks = [0, 1, 2, 3, 3, 3, 3, 4, 5]                 # 7 clips kept, 4 of them the same picture; 2 spare ones
+    assert coherent(monkeypatch, looks, {7, 8}, [8, 7]) == [0, 1, 2, 3, 8]        # the better spare one, only as many as needed
+    with pytest.raises(main.QualityTooLow):
+        coherent(monkeypatch, looks, {7, 8}, [])        # left out for another reason: stays out, no Reel as before
+    with pytest.raises(main.QualityTooLow):
+        coherent(monkeypatch, looks[:7] + [3, 2], {7, 8}, [8, 7])                 # spare clips that look the same do not help
+
+
+def test_a_spare_clip_has_to_pass_the_theme_and_scene_check(monkeypatch):
+    looks = [0, 1, 2, 3, 3, 3, 3, 4, 5]
+    assert coherent(monkeypatch, looks, {7, 8}, [8, 7], scene_out=(8,)) == [0, 1, 2, 3, 7]
+    assert coherent(monkeypatch, looks, {7, 8}, [8, 7], title=lambda i: "cooking" if i == 8 else "runner") == [0, 1, 2, 3, 7]
+
+
+def test_nothing_moves_up_when_there_are_enough(monkeypatch):
+    assert coherent(monkeypatch, [0, 1, 2, 3, 4, 5, 6], {6}, [6]) == [0, 1, 2, 3, 4, 5]
+
+
+def test_the_director_names_the_spare_clips_best_first(monkeypatch, tmp_path):
+    clips = [("own", .6, .3 + .02 * n) for n in range(14)] + [("pixabay", .3, .9)]
+    _, run, _ = direct(monkeypatch, tmp_path, clips)
+    assert run.take("director_spare") == [1, 0]          # weak stock was left out for its quality and is no spare clip
+    assert run.take("director_left_out") == {0, 1, 14}

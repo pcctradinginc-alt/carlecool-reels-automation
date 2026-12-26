@@ -302,6 +302,22 @@ def pool_coherence(dna: list[dict | None], used: set[int] | None = None) -> floa
     return round(sum(vals) / len(vals), 4) if vals else None
 
 
+def next_in_line(dna: list[dict | None], left_out: set[int], spare: list[int], missing: int,
+                 strict: set[int] | frozenset[int] = frozenset(), bonus: dict[int, float] | None = None) -> list[int]:
+    """Clips that were only given up because there were enough (`spare`, best first) take the places the
+    checks above emptied. Each one has to pass both of those checks against the clips that stay."""
+    taken: list[int] = []
+    for i in spare:
+        if len(taken) >= missing:
+            break
+        pool = [d if j == i or j in taken or j not in left_out else None for j, d in enumerate(dna)]
+        others = {j for j, d in enumerate(pool) if d and j != i}
+        if not pool[i] or i in outliers(pool, others, 0, strict=strict, bonus=bonus) or i in near_duplicates(pool, others, 0):
+            continue
+        taken.append(i)
+    return taken
+
+
 NEAR_DUPLICATE = 0.93  # CLIP cosine: two clips that show practically the same picture
 
 

@@ -1532,9 +1532,9 @@ def _direct(run: "ReelRun") -> None:
     director_v2 = run.take("director_v2")
     out = {"director_left_out": set(), "director_scores": {}, "director_opening_fit": None,
            "director_payoff_fit": None, "director_ending_fit": None, "people_flags": None,
-           "emotion_flags": None, "director_features": None}
+           "emotion_flags": None, "director_features": None, "director_spare": []}
     if not director_v2 or classic_pipeline():
-        run.keep(out, "director_left_out", "director_scores", "director_opening_fit", "director_payoff_fit", "director_ending_fit", "people_flags", "emotion_flags", "director_features")
+        run.keep(out, "director_left_out", "director_scores", "director_opening_fit", "director_payoff_fit", "director_ending_fit", "people_flags", "emotion_flags", "director_features", "director_spare")
         return
     from . import direction, director_scoring, source_order, theme_gate
     from .signature import largest_face_ratio
@@ -1702,6 +1702,7 @@ def _direct(run: "ReelRun") -> None:
               f"emotion {sum(1 for i in kept if emotion.get(i))}, "
               f"slow-motion capable {sum(slow_ok.values())}): bonus for {len(steer)} clips")
     surplus = max(0, len(usable) - len(left) - need)
+    spare: list[int] = []  # good clips, given up only because there are enough: best first
     if surplus:
         # Sync V4 (24 Dec): clips with a clear movement are given up last, or nothing is left to put on
         # the music. Every check before this one is unchanged; off: the order as before.
@@ -1712,22 +1713,25 @@ def _direct(run: "ReelRun") -> None:
             print(f"Sync V4: {len(moving)} of {len(rest)} clips have a clear movement, {surplus} to give up")
         # Owner, 26 Dec: the last source of his list is given up first, his own scenes last. Clips that keep
         # a director's minimum (archive, people …) stay, but no stock clip does because of that.
-        drop(sorted(rest, key=lambda i: (i in steer and not source_order.is_stock(selected[i]),
-                                         -source_order.rank(selected[i]), i in moving, scores[i]["score"] is None,
-                                         scores[i]["score"] or 0)), "last in the order of sources", limit=surplus)
+        order = sorted(rest, key=lambda i: (i in steer and not source_order.is_stock(selected[i]),
+                                            -source_order.rank(selected[i]), i in moving, scores[i]["score"] is None,
+                                            scores[i]["score"] or 0))
+        drop(order, "last in the order of sources", limit=surplus)
+        spare = [i for i in reversed(order) if i in left]
     final = [source_order.source(selected[i]) for i in usable if i not in left]
     print("Sources in the edit: " + ", ".join(f"{final.count(n)} {n}" for n in sorted(set(final), key=lambda n: (
         source_order.ORDER.index(n) if n in source_order.ORDER else 99, n))))
     dram = direction_plan.get("dramaturgy") or {}
+    out_for_good = left - set(spare)  # a spare clip may still move up (_check_theme_and_coherence)
     open_fit = {i: director_scoring.opening_fit(dram.get("opening"), feats_all[i], people.get(i))
-                for i in usable if i not in left}
+                for i in usable if i not in out_for_good}
     if bw_range and float(bw_range[1]) < 1.0:
         # the opening clip also closes the loop (two shots): no black-and-white opener for a colour director
         open_fit = {i: (0.0 if mono.get(i) else v) for i, v in open_fit.items()}
-    pay_fit = [None if i in left or i in reserved else
+    pay_fit = [None if i in out_for_good or i in reserved else
                director_scoring.payoff_fit(dram.get("payoff"), feats_all[i], people.get(i), shot_dna[i] if i < len(shot_dna) else None)
                for i in range(len(selected))]
-    end_fit = {i: director_scoring.ending_fit(dram.get("ending"), feats_all[i]) for i in usable if i not in left}
+    end_fit = {i: director_scoring.ending_fit(dram.get("ending"), feats_all[i]) for i in usable if i not in out_for_good}
     weak_end = int((direction_plan.get("feedback") or {}).get("weak_ending") or 0)
     if weak_end:
         # P1 13 Dec: "schwaches Ende" — the ending also has to carry emotion (+0.1 per signal)
@@ -1745,7 +1749,8 @@ def _direct(run: "ReelRun") -> None:
                director_payoff_fit=pay_fit if any(v is not None for v in pay_fit) else None,
                director_ending_fit={i: v for i, v in end_fit.items() if v is not None} or None,
                people_flags=people, emotion_flags=emotion,
-               director_features={i: f for i, f in feats_all.items() if i not in left | weak_inserts})
+               director_features={i: f for i, f in feats_all.items() if i not in out_for_good | weak_inserts},
+               director_spare=spare)
     if any(v is not None for v in ref_probe):
         fits = [v for v in ref_probe if v is not None]
         print(f"Director {director_v2}: reference-film fit (CLIP, {direction_plan.get('bildwelt')}) "
@@ -1755,7 +1760,7 @@ def _direct(run: "ReelRun") -> None:
     print(f"Director {director_v2}: {len(selected)} clips scored (mean coverage "
           f"{sum(known) / max(1, len(known)):.0%}), {len(left)} left out, people in "
           f"{sum(1 for v in people.values() if v)}/{sum(1 for v in people.values() if v is not None)} measured clips")
-    run.keep(out, "director_left_out", "director_scores", "director_opening_fit", "director_payoff_fit", "director_ending_fit", "people_flags", "emotion_flags", "director_features")
+    run.keep(out, "director_left_out", "director_scores", "director_opening_fit", "director_payoff_fit", "director_ending_fit", "people_flags", "emotion_flags", "director_features", "director_spare")
 
 
 def _plan_hooks(run: "ReelRun") -> None:
@@ -1849,6 +1854,7 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
         "scene_prompts", "selected", "shot_dna", "signature_slots", "sporty")
     sport_session = None
     left_out: set[int] = set(run.take("director_left_out"))
+    spare = list(run.peek("director_spare") or [])
     if not classic_pipeline() and any(shot_dna):
         from . import coherence
         if scene_prompts:
@@ -1881,10 +1887,11 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
             # director's signature inserts are deliberate — never removed for the theme's scene
             scene_out -= set((signature_slots or {}).values())
             new_out, left_out = scene_out - left_out, left_out | scene_out
+            spare = [i for i in spare if i not in scene_out]
             for i in sorted(new_out):
                 print(f"Lana scene: rejected {selected[i].id} ({selected[i].title[:50]})")
                 funnel.note(selected[i], "scene_failed")
-            if new_out and len(paths) - len(left_out) < 5:  # only when the scene check removed clips
+            if new_out and len(paths) - len(left_out) + len(spare) < 5:  # only when the scene check removed clips
                 raise QualityTooLow("Too few clips fit the selected scene")
         # Audit 13 Dec (run 49080509183: horses opened a motorsport Reel): theme membership is a
         # hard precondition for EVERY clip — stock, library, archive, signature — not only for
@@ -1911,6 +1918,7 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
                 if group and (group not in wanted or (themes.focus() and video.query not in people_queries)):
                     why_out.setdefault(i, "other legend")
                     left_out.add(i)
+                    spare = [j for j in spare if j != i]
         if sporty:
             sport_session, session_pool = sport_edit.choose_session(
                 selected, shot_dna, left_out, required=required_session)
@@ -1918,6 +1926,7 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
                 for i in set(range(len(selected))) - session_pool - left_out:
                     why_out[i] = "other sports session"
                 left_out.update(set(range(len(selected))) - session_pool)
+                spare = []  # one real session: nothing from elsewhere moves up
                 print(f"Sports session: {sport_session} ({len(session_pool)} usable clips)")
             elif not required_session:
                 print("Sports session: insufficient matched source material; montage of "
@@ -1953,6 +1962,15 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
         for i in sorted(twins):
             print(f"Coherence: left out {selected[i].id} '{selected[i].title[:50]}' (looks like another clip)")
         left_out |= twins
+        # 26 Dec (run 52016392571: 13 own running scenes, 6 given up as surplus, then 3 look-alikes cut: 4 of 5
+        # clips left, no Reel): a spare clip moves up when it passes the same checks. No check is relaxed.
+        missing = needed_distinct(planned_shots, reel_length) - len(
+            {str(p) for i, p in enumerate(paths) if i not in left_out})
+        if missing > 0:
+            for i in coherence.next_in_line(shot_dna, left_out, [i for i in spare if not _theme_gate.clip_reason(selected[i])],
+                                            missing, strict=strict, bonus=bonus):
+                print(f"Coherence: moved up {selected[i].id} '{selected[i].title[:50]}' (spare clip, passes the same checks)")
+                left_out.discard(i)
         # Self-check (audit, 13 Dec: "Genau diese Art von Fehlentscheidung muss das Repository
         # künftig selbst erkennen"): every on-theme clip a later check threw away is recorded.
         on_theme_left_out = {selected[i].id: why_out[i] for i in sorted(on_theme & set(why_out))}
