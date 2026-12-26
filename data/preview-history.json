@@ -9296,6 +9296,38 @@
         "space": "tight",
         "bpm": 76.0
       }
+    },
+    {
+      "at": "2026-12-26T12:22:59+00:00",
+      "kind": "daily",
+      "run_id": 51944354383,
+      "track_id": "2437525053",
+      "video_ids": [
+        "pxb-202104",
+        "QudmOWscyp",
+        "wm-87a69222e014",
+        "wm-9ca7823b29bf"
+      ],
+      "sha256": "47bae80eab2e0db872e0d11cf784b1a8f8f3f3654bb6ae8041a3a26c4c8532f3",
+      "trigger": "schedule",
+      "style": "anthony_mandler",
+      "theme": "basketball_history",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "short",
+      "director": "anthony_mandler",
+      "bildwelt": "anthem",
+      "dominant_colour": "Vintage Blue",
+      "director_version": "3.1.0",
+      "slot": "2026-12-26-3",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
