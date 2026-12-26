@@ -1670,8 +1670,13 @@ def _direct(run: "ReelRun") -> None:
         moving = sync_plan.with_movement({i: paths[i] for i in rest if i < len(paths)}) if sync_v4.enabled() else set()
         if sync_v4.enabled():
             print(f"Sync V4: {len(moving)} of {len(rest)} clips have a clear movement, {surplus} to give up")
-        drop(sorted(rest, key=lambda i: (i in steer, i in moving, scores[i]["score"] is None, scores[i]["score"] or 0)),
-             "lowest director score", limit=surplus)
+        # Owner, 26 Dec: own scenes first for every director, so stock is given up before them
+        from . import scene_store
+        own = {i for i in rest if scene_store.ID.fullmatch(str(selected[i].id))}
+        drop(sorted(rest, key=lambda i: (i in steer, i in own, i in moving, scores[i]["score"] is None,
+                                         scores[i]["score"] or 0)), "lowest director score", limit=surplus)
+        print(f"Own scenes in the edit: {sum(i in own for i in usable if i not in left)} of "
+              f"{sum(1 for i in usable if i not in left)} clips")
     dram = direction_plan.get("dramaturgy") or {}
     open_fit = {i: director_scoring.opening_fit(dram.get("opening"), feats_all[i], people.get(i))
                 for i in usable if i not in left}

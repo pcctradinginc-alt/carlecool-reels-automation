@@ -29,7 +29,8 @@ from .budgets import LIBRARY_FILES as MAX_FILES  # ~10–15 MB each → well ins
 MEMORY_REELS = 6
 CATALOG_TARGET = 3000
 LIBRARY_SHARE = 0.5        # at most half of a Reel's stock clips come from the library
-PRIVATE_SHARE = 0.8        # owner, 22 Dec: private scenes first, stock only fills up what is missing
+PRIVATE_SHARE = 1.0        # owner, 26 Dec: own scenes may fill every slot, stock only fills up what is missing (22 Dec: 0.8)
+LOW_OWN = 0.6              # fewer free scenes of the owner than this share of the wanted ones: say so in the mail
 PER_FILM = 2               # scenes of one original film per Reel (main.MAX_PER_MOTIF)
 MIN_QUALITY = 0.35         # shot_analysis quality of the kept window
 FIELDS = ("id", "source", "title", "query", "page_url", "licence", "licence_url", "creator_name",
@@ -340,12 +341,16 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
     what unlocked clips cannot, and then the clip used longest ago comes first.
     `prefer`: clips the owner kept in a "replace" revision come first (lock does not apply)."""
     from .history import oldest_first
-    if os.getenv("CARLECOOL_PRIVATE_SCENES") == "on":
+    reachable = os.getenv("CARLECOOL_PRIVATE_SCENES") == "on"
+    if reachable:
         from .scene_store import hydrate
         try:
             hydrate(data, director, theme, exclude, prefer, locked, max(limit, private_limit), used_at=used_at, plan=plan)
         except Exception as exc:
             print("::warning::Private scene selection failed:", type(exc).__name__)
+            from .scene_store import report_failure
+            report_failure(exc)
+            reachable = False
     if prefer:
         pool = candidates(data, director=director, theme=theme, exclude=set(exclude) - set(prefer),
                           limit=max(limit * 4, 40), plan=plan)
@@ -361,6 +366,11 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
                        diagnostics=diagnostics, plan=plan, used_at=used_at)
     if private_limit:
         fresh = private_first(fresh, data["clips"], limit, private_limit)
+        own = sum((data["clips"].get(v.id) or {}).get("private_scene") is True for v in fresh)
+        if reachable and own < private_limit * LOW_OWN:     # owner, 26 Dec: "sag, wenn irgendwo Material eng ist"
+            from .health import note
+            note("Eigenes Material", f"knapp für {(theme or '?').replace('_', ' ')}: {own} freie Szenen, "
+                 f"gewünscht sind {private_limit}. Den Rest füllt Stockmaterial")
         if diagnostics is not None:
             diagnostics["selected"] = len(fresh)
     if len(fresh) >= limit or not locked:

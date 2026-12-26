@@ -26,6 +26,7 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 API = "https://api.github.com"
@@ -41,7 +42,25 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+class AccessDenied(RuntimeError):
+    """The token is expired, revoked or wrong (HTTP 401): nothing of the archive can be read."""
+
+
+def expiry(value: str | None) -> datetime | None:
+    """GitHub's `github-authentication-token-expiration` header ("2026-12-25 08:19:33 UTC" or "… +0100")."""
+    text = (value or "").strip().replace(" UTC", " +0000")
+    for form in ("%Y-%m-%d %H:%M:%S %z", "%Y-%m-%d %H:%M:%S"):
+        try:
+            at = datetime.strptime(text, form)
+        except ValueError:
+            continue
+        return at if at.tzinfo else at.replace(tzinfo=timezone.utc)
+    return None
+
+
 class GitHubReleases:
+    expires: datetime | None = None     # end of the token, when GitHub names one
+
     def __init__(self, repo: str, token: str, *, opener=None):
         if not REPO.fullmatch(repo or ""):
             raise ValueError("FOOTAGE_REPO must be owner/name")
@@ -69,6 +88,8 @@ class GitHubReleases:
             except urllib.error.HTTPError as exc:
                 if exc.code in (301, 302, 303, 307, 308):
                     return exc
+                if exc.code == 401:
+                    raise AccessDenied(f"GitHub storage: HTTP 401 on {method}") from None
                 headers = exc.headers or {}
                 limited = exc.code == 429 or (exc.code == 403 and (
                     headers.get("Retry-After") or headers.get("X-RateLimit-Remaining") == "0"))
@@ -87,6 +108,8 @@ class GitHubReleases:
         with self._request(method, API + path, data=data,
                            headers={"Content-Type": "application/json"} if data else None) as r:
             raw = r.read()
+            found = expiry((getattr(r, "headers", None) or {}).get("github-authentication-token-expiration"))
+            self.expires = found or self.expires
         return json.loads(raw) if raw else {}
 
     # ---- key mapping ------------------------------------------------------------------------
