@@ -2,80 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-19T20:08:54+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 102,
-     "missing_cache": 20,
-     "raw_hits": 2,
-     "searches": 22
-    },
-    "europeana": {
-     "raw_hits": 8,
-     "searches": 1
-    },
-    "nara": {
-     "content_excluded": 1
-    },
-    "pixabay": {
-     "content_excluded": 68,
-     "missing_cache": 61,
-     "raw_hits": 2242,
-     "scene_failed": 1,
-     "searches": 55,
-     "used": 4
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "raw_hits": 70,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 1,
-     "raw_hits": 11,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 5,
-    "catalogued": 1461,
-    "downloaded": 10,
-    "library": {
-     "catalogued_director": 111,
-     "eligible": 1,
-     "reserve_locked": 3,
-     "selected": 4,
-     "with_file": 47
-    },
-    "library_rendered": 1,
-    "on_theme": 18,
-    "on_theme_left_out": {
-     "pxb-237456": "scene check"
-    },
-    "reachable": 64,
-    "rendered": 4,
-    "screen_time": {
-     "pxb-110442": 4.67,
-     "pxb-241800": 4.92,
-     "pxb-276973": 4.75,
-     "pxb-31236": 4.75
-    },
-    "stock": {
-     "candidates": 17,
-     "on_theme": 14
-    }
-   },
-   "run": "50532026369",
-   "theme": "ballet_dance",
-   "used_ids": [
-    "pxb-241800",
-    "pxb-110442",
-    "pxb-31236",
-    "pxb-276973"
-   ]
-  },
-  {
    "at": "2026-12-19T21:16:33+00:00",
    "counts": {
     "coverr": {
@@ -7554,6 +7480,93 @@
     "pxb-7013",
     "WC8ayiEEH2",
     "zWLVK5D3QQ"
+   ]
+  },
+  {
+   "at": "2026-12-26T11:07:00+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 7,
+     "content_excluded": 28,
+     "missing_cache": 12,
+     "searches": 8,
+     "used": 2
+    },
+    "europeana": {
+     "searches": 1
+    },
+    "openverse": {
+     "raw_hits": 25,
+     "scene_failed": 1,
+     "searches": 4
+    },
+    "peertube": {
+     "missing_cache": 1,
+     "raw_hits": 25,
+     "searches": 3,
+     "used": 1
+    },
+    "pixabay": {
+     "cap_reached": 3,
+     "content_excluded": 59,
+     "missing_cache": 14,
+     "raw_hits": 515,
+     "searches": 12,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 12,
+     "raw_hits": 12,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 1,
+     "missing_cache": 5,
+     "raw_hits": 2,
+     "searches": 12,
+     "used": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1617,
+    "downloaded": 7,
+    "library": {
+     "catalogued_director": 94,
+     "eligible": 0,
+     "reserve_locked": 5,
+     "selected": 4,
+     "with_file": 32
+    },
+    "library_rendered": 4,
+    "on_theme": 18,
+    "on_theme_left_out": {
+     "l8uexpcEtt": "look-alike cut",
+     "ov-8606d105-80ff-4729-b69d-f0d6b089d257": "scene check"
+    },
+    "reachable": 49,
+    "rendered": 5,
+    "screen_time": {
+     "NwAKTDPZMr": 3.17,
+     "pt-954b2550-16ed-4e63-965e-dd58b5c9590a": 1.58,
+     "pxb-275507": 2.75,
+     "s0MKqrDjq0": 1.58,
+     "wm-844eaf66acd1": 3.54
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 13
+    }
+   },
+   "run": "51937480880",
+   "theme": "california_skate",
+   "used_ids": [
+    "pt-954b2550-16ed-4e63-965e-dd58b5c9590a",
+    "wm-844eaf66acd1",
+    "s0MKqrDjq0",
+    "NwAKTDPZMr",
+    "pxb-275507"
    ]
   }
  ]
