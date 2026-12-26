@@ -18,7 +18,7 @@ import subprocess
 import zlib
 
 from .analysis import AudioFeatures
-from . import song_structure, sync_v4
+from . import beat_zoom, song_structure, sync_v4
 from .cinematic import FPS, build_storyboard, plan_cuts, plan_cuts_from_beats, snap_to_frames
 from .music_structure import align_to_structure
 
@@ -397,9 +397,10 @@ def _apply_format(name, storyboard, payoff_info, features, videos, source_durati
         for sh in storyboard:
             if sh.source_index not in timelines:
                 timelines[sh.source_index] = look_mod.motion_timeline(videos[sh.source_index])
-        planned = formats.loop_opener(storyboard, source_durations, timelines,
-                                      locked=set(locked) | ({payoff_info["slot"]} if payoff_info.get("slot") is not None
-                                                            else set()))
+        planned = formats.loop_opener(
+            storyboard, source_durations, timelines,
+            locked=set(locked) | ({payoff_info["slot"]} if payoff_info.get("slot") is not None else set()),
+            synced={w[0] for p in sync_points if (w := sync_v4.slot_at(storyboard, p)) is not None} if impulses else set())
         if planned is None:
             info["why_not"] = "no clip long and steady enough for both loop halves"
             print(f"Format {name}: not possible ({info['why_not']})")
@@ -1129,7 +1130,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         locked_end = {0} | {i for i, sh in enumerate(storyboard) if sh.source_index in reserved}
         if payoff_info.get("slot") is not None:
             locked_end.add(payoff_info["slot"])
-        storyboard, ending_clip = choose_ending(storyboard, story["ending_fit"], source_durations, locked_end)
+        on_music = {w[0] for p in sync_points if (w := sync_v4.slot_at(storyboard, p)) is not None} if v4 else set()
+        storyboard, ending_clip = choose_ending(storyboard, story["ending_fit"], source_durations, locked_end, on_music)
         recheck("ending")
     before_seal = list(storyboard)
     storyboard, loop_sealed = look_mod.seal_loop(storyboard, source_durations)
@@ -1416,10 +1418,13 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     sync_realtime: list[int] = []  # ... and shots kept in real time for their movement
     axial = bool((look or {}).get("axial_framing"))
     order = list(range(len(storyboard)))
+    beat_zooms: list[dict] = []    # Sync V4: small zooms on the beat (beat_zoom.py)
+    zoom_grid = music(storyboard) if motion_plan else {}
+    calm_parts = song_structure.calm_spans(song_events, length)
     takes: dict[int, list] = {}    # Sync V4: per shot the placements rendered so far and what they showed
     for turn, index in enumerate(order):
         shot = storyboard[index]
-        lists = (applied, text_report, corrections, effect_checks, sync_retimed, sync_realtime, sync_dropped)
+        lists = (applied, text_report, corrections, effect_checks, sync_retimed, sync_realtime, sync_dropped, beat_zooms)
         undo = [len(x) for x in lists], (framed, reframed, punched, zoomed, slowed, bw_shots, flashes, leaks, whips)
         styling = shot_look[index]
         source = videos[shot.source_index]
@@ -1552,9 +1557,16 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         # A shot that starts between two source frames began one frame too late in ffmpeg: everything in
         # it was shown up to 47 ms early. start_time=0 keeps the clock (Sync V4 only).
         chain.append(f"fps={FPS}:start_time=0" if v4 else f"fps={FPS}")
-        if axial_move:
-            chain.append(reframe.axial_filter(fx["zoom"], shot.duration, FPS))
-            zoomed += 1
+        pulses = []
+        if motion_plan and index not in effects and not any(
+                shot_start - 1e-3 <= p < shot_start + shot.duration - 1e-3 for p in sync_points):
+            # Sync V4: the clip brings no movement onto the music here, so the picture itself does
+            pulses = beat_zoom.plan(shot_start, shot.duration, zoom_grid, calm_parts, beat_zoom.amount_for(v3_director))
+            beat_zooms.extend(dict(p, shot=index + 1) for p in pulses)
+        if axial_move or pulses:
+            chain.append(reframe.axial_filter(fx["zoom"] if axial_move else None, shot.duration, FPS,
+                                              beat_zoom.expression(pulses)))
+            zoomed += 1 if axial_move else 0
         if CLEAN_UP:
             # Light spatial + temporal denoise BEFORE the look: removes the stock clips'
             # compression noise/blocking, so the film grain is not stacked on artefacts.
@@ -1835,6 +1847,11 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
         print(f"Motion sync measured in the Reel: {sync_check['within_one_frame']}/{sync_check['points']} "
               f"impulses within one frame of the beat (median {sync_check['median_abs_ms']} ms)"
               + (f"; {len(sync_points)} planned, errors {sync_check['errors_ms']} ms" if motion_plan else ""))
+    zoom_check = beat_zoom.measure(output, beat_zooms)
+    if zoom_check:
+        print(f"Zoom on the beat: {zoom_check['measured']} of {zoom_check['planned']} seen in the Reel, "
+              f"{zoom_check['within_80ms']} within 80 ms (median {zoom_check['median_abs_ms']} ms), "
+              f"shots {sorted({z['shot'] for z in beat_zooms})}")
     loop_seam = measure_loop_seam(output)
     v3_report = None
     if v3_cfg:
@@ -1944,6 +1961,8 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
             "sync_plan": dict(motion_plan["report"], tempo_used=sum(sh in speeds for sh in storyboard),
                               again={i + 1: len(t) - 1 for i, t in takes.items() if len(t) > 1})
             if motion_plan else None,
+            "beat_zoom": dict(zoom_check, shots=[{k: z[k] for k in ("shot", "accent_s", "amount")} for z in beat_zooms])
+            if zoom_check else None,
             "sync_engine": {"version": "v4" if v4 else "v3", "dropped": sync_dropped,
                             "retimed_shots": sync_retimed, "realtime_shots": sync_realtime},
             "cut_times": [round(c, 4) for c in cut_times],

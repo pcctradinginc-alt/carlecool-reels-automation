@@ -268,6 +268,47 @@ movement was not measurable, and the coverage of the cuts is below 80 % in three
 clips with a clear movement in the edit, and few audible accents inside short shots. That is why the
 share of such clips was raised; its effect on real songs was not yet measured when this was written.
 
+## A small zoom on the beat (`beat_zoom.py`)
+
+Many clips have no movement that fits the music. With V4 on such a shot now moves by itself: within two
+frames the picture grows by 7 % (woodkid and anthony_mandler: 5 %), centred on an accent people hear,
+and eases back within 0.45 s.
+
+| Rule | Value |
+|---|---|
+| Only in shots without a movement on the music and without an effect of the V3 engine | |
+| Distance to the cuts | at least 0.25 s after the first; at rest again before the next, so the loop seam and dissolves stay |
+| In a break | none |
+| Per shot | one; two from 2.6 s on, at least 1.2 s apart |
+| Which accent | the strongest one heard |
+
+It is measured in the finished file by the growth of the picture (`beat_zoom.measure`), reported as
+`beat_zoom` and shown in the mail. **It does not count as a movement of the clip:** the motion check
+and its limits in `validation.py` are unchanged, and a Reel without any movement still fails it.
+
+Planned movements are also kept more often. The ending and the loop format exchange clips after the
+planning; of two nearly equal clips (0.05) they now take the one whose shot has no movement on the music.
+
+Results on the same six Reels with real private clips (V4 before → with the zoom):
+
+| Director | Shots with a movement on the music | … or a zoom on the beat | Zooms planned → told apart in the file | Largest distance |
+|---|---|---|---|---|
+| dexter_navy | 1 of 9 | 6 of 9 | 5 → 2 | 15 ms |
+| woodkid | 2 of 6 | 6 of 6 | 7 → 2 | 20 ms |
+| anthony_mandler | 2 of 10 | 10 of 10 | 8 → 6 | 53 ms |
+| diamond_visuals | 3 of 16 | 9 of 16 | 6 → 6 | 21 ms |
+| sport | 2 of 11 | 8 of 11 | 6 → 6 | 19 ms |
+| visual_sampling | 6 of 16 | 13 of 16 | 7 → 7 | 20 ms |
+| **all** | 16 of 68 | 52 of 68 | 39 → 29 | |
+
+* Every zoom that can be told apart lies within 80 ms. The others lie in pictures of a shaking camera and
+  count as not measured. Control: at the same places in the Reels made before, without a zoom, the
+  measurement finds one in 39.
+* The cuts, the loop seam and the result of every check in `validation.py` are as before.
+* Movements of the clips: 18 of 18 measured, 17 within 80 ms (before: 18). The one is a boxing scene
+  without a zoom: 15 ms beside in the Reel, 112 ms after the compression for the test mail, where
+  a second punch right behind it is picked.
+
 ## Switch on, switch off, take back
 
 * **On:** repository variable `CARLECOOL_SYNC_V4` = `on`. It applies from the next run.

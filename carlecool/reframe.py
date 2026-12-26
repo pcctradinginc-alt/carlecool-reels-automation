@@ -167,20 +167,22 @@ def plan_crop(samples: FrameSamples, start: float, duration: float, *, axial: bo
     return Crop(crop_w, int(min(max_left, max(0, x0))), int(min(max_left, max(0, x1))))
 
 
-def axial_filter(zoom, duration: float, fps: int) -> str:
-    """Ease a planned centre move over the final output frames, without scale rounding."""
-    kind, amount = zoom
+def axial_filter(zoom, duration: float, fps: int, beat: str = "") -> str:
+    """Ease a planned centre move over the final output frames, without scale rounding.
+    `beat`: a zoom on the beat on top of it, or alone (zoom None), as beat_zoom.expression."""
+    kind, amount = zoom or ("in", 0.0)
     # FFmpeg perspective uses a one-based input frame counter.
     last = max(1, round(duration * fps) - 1)
     p = f"min(1,(in-1)/{last})"
     ease = f"({p}*{p}*(3-2*{p}))"
     if kind == "out":
         ease = f"(1-{ease})"
-    inset = f"(0.5-0.5/(1+{amount:.6f}*{ease}))"
+    size = f"1+{amount:.6f}*{ease}" if not beat else f"(1+{amount:.6f}*{ease})*(1+{beat})" if zoom else f"1+{beat}"
+    inset = f"(0.5-0.5/({size}))"
     left, right = f"W*{inset}", f"W*(1-{inset})"
     top, bottom = f"H*{inset}", f"H*(1-{inset})"
     return (f"perspective=x0='{left}':y0='{top}':x1='{right}':y1='{top}':"
-            f"x2='{left}':y2='{bottom}':x3='{right}':y3='{bottom}':eval=frame")
+            f"x2='{left}':y2='{bottom}':x3='{right}':y3='{bottom}':eval=frame" + (":interpolation=cubic" if beat else ""))
 
 
 def crop_filter(crop: Crop, src_h: int, duration: float) -> str:

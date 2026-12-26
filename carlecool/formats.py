@@ -132,16 +132,22 @@ def steadiness(timeline) -> float:
     return float(tl.mean() / (tl.std() + 0.5 * tl.mean() + 1e-6))
 
 
-def loop_opener(board, source_durations: list[float], timelines: dict, *, locked: set[int] = frozenset()):
+SYNCED_BONUS = 0.05   # Sync V4: of two nearly equally steady clips the one without a movement on the music
+
+
+def loop_opener(board, source_durations: list[float], timelines: dict, *, locked: set[int] = frozenset(),
+                synced: set[int] = frozenset()):
     """impossible_loop: put the steadiest clip that is long enough for both loop halves into
-    the opening slot (swapped with where it was used). Returns (board, clip) or None."""
+    the opening slot (swapped with where it was used). Returns (board, clip) or None.
+    `synced` (Sync V4): shots with a movement on the music, kept when another clip is as steady."""
     from .cinematic import Shot
     n = len(board)
     if n < 4:
         return None
     need = board[0].duration + board[-1].duration + 0.3
     used = {sh.source_index for sh in board}
-    cands = sorted(((steadiness(timelines[k]), k) for k in used
+    on_music = {board[i].source_index for i in synced}
+    cands = sorted(((steadiness(timelines[k]) * (1 - SYNCED_BONUS if k in on_music else 1), k) for k in used
                     if timelines.get(k) is not None and source_durations[k] >= need), reverse=True)
     for _, clip in cands:
         out = list(board)

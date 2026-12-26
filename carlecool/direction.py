@@ -563,14 +563,18 @@ def cap_specials(shot_look: list[dict], reach_fx: list[dict], starts: list[float
     return counts
 
 
-def choose_ending(board, fit: dict[int, float], source_durations: list[float], locked: set[int]):
+SYNCED_BONUS = 0.05   # Sync V4: an ending must be this much better to take a shot whose movement is on the music
+
+
+def choose_ending(board, fit: dict[int, float], source_durations: list[float], locked: set[int], synced=frozenset()):
     """Put the clip that best fits the director's ending into the last slot (before the loop
-    seal), swapping it with the shot that held it. Returns (board, chosen source or None)."""
+    seal), swapping it with the shot that held it. Returns (board, chosen source or None).
+    `synced` (Sync V4): shots with a movement on the music; of two nearly equal endings the other one is taken."""
     from .cinematic import Shot
     if not fit or len(board) < 4:
         return board, None
     last = len(board) - 1
-    cands = [(fit[s.source_index], k) for k, s in enumerate(board[1:last], start=1)
+    cands = [(fit[s.source_index] - (SYNCED_BONUS if k in synced else 0.0), k) for k, s in enumerate(board[1:last], start=1)
              if s.source_index in fit and k not in locked
              and source_durations[s.source_index] >= board[last].duration]
     if not cands:

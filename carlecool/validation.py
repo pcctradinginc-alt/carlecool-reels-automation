@@ -582,7 +582,9 @@ def sync_facts(details: dict) -> dict | None:
     for e in structure.get("events") or []:
         name = e["type"] + (" (uncertain)" if e.get("uncertain") else "")
         kinds[name] = kinds.get(name, 0) + 1
+    zoom = details.get("beat_zoom") or {}
     return {
+        **({"beat_zoom": {k: zoom.get(k) for k in ("planned", "measured", "within_80ms", "median_abs_ms")}} if zoom else {}),
         "structure": {"events": kinds, "protected_cuts": len(marks), "measured": sum(m is not None for m in marks),
                       "within_one_frame": sum(m is not None and abs(m) <= 1000 / 24 + 0.5 for m in marks)}
         if structure else None,
