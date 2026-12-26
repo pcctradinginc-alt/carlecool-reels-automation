@@ -2,45 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-19T18:34:27+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 29,
-     "raw_hits": 2,
-     "refetched": 1,
-     "searches": 7
-    },
-    "europeana": {
-     "download_errors": 3,
-     "raw_hits": 6,
-     "searches": 2
-    },
-    "peertube": {
-     "content_excluded": 1,
-     "raw_hits": 18,
-     "searches": 2
-    },
-    "pixabay": {
-     "content_excluded": 7,
-     "raw_hits": 284,
-     "refetched": 10,
-     "searches": 7
-    },
-    "prelinger": {
-     "refetched": 1
-    },
-    "wikimedia": {
-     "content_excluded": 3,
-     "raw_hits": 17,
-     "searches": 2
-    }
-   },
-   "kind": "library",
-   "run": "50522913157",
-   "theme": "library",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-19T20:08:54+00:00",
    "counts": {
     "coverr": {
@@ -7516,6 +7477,84 @@
    "run": "51889340283",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-26T06:08:08+00:00",
+   "counts": {
+    "coverr": {
+     "cap_reached": 1,
+     "content_excluded": 70,
+     "missing_cache": 13,
+     "raw_hits": 4,
+     "searches": 8,
+     "used": 3
+    },
+    "europeana": {
+     "searches": 3
+    },
+    "nara": {
+     "content_excluded": 1
+    },
+    "pixabay": {
+     "cap_reached": 4,
+     "content_excluded": 62,
+     "missing_cache": 27,
+     "raw_hits": 703,
+     "scene_failed": 1,
+     "searches": 15,
+     "used": 2
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 73,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "raw_hits": 12,
+     "searches": 1
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1617,
+    "downloaded": 13,
+    "library": {
+     "catalogued_director": 152,
+     "eligible": 1,
+     "reserve_locked": 1,
+     "selected": 2,
+     "with_file": 30
+    },
+    "library_rendered": 0,
+    "on_theme": 17,
+    "on_theme_left_out": {
+     "pxb-370344": "scene check"
+    },
+    "reachable": 47,
+    "rendered": 5,
+    "screen_time": {
+     "WC8ayiEEH2": 1.92,
+     "pxb-7012": 3.58,
+     "pxb-7013": 1.21,
+     "qFsnkvWD54": 1.29,
+     "zWLVK5D3QQ": 2.17
+    },
+    "stock": {
+     "candidates": 17,
+     "on_theme": 15
+    }
+   },
+   "run": "51905327573",
+   "theme": "photography",
+   "used_ids": [
+    "qFsnkvWD54",
+    "pxb-7012",
+    "pxb-7013",
+    "WC8ayiEEH2",
+    "zWLVK5D3QQ"
+   ]
   }
  ]
 }
