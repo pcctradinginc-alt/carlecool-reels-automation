@@ -20,6 +20,10 @@ Freunde) zählt nur die Bildqualität, weil sie absichtlich nicht zum Thema geh�
 **Reserve:** Hätte das Reel ohne schwachen Stock zu wenige Clips (`needed_distinct` + 1), bleiben die besten
 davon im Topf. Das steht dann in der Mail.
 
+**Nachrücker:** Die Regie gibt überzählige Clips ab. Sortiert die Kohärenzprüfung danach zu ähnliche Bilder aus
+und bleiben zu wenige übrig, rückt der beste überzählige Clip nach. Er muss Themen-, Szenen- und
+Kohärenzprüfung genauso bestehen. Anlass war Lauf 52016392571: 13 eigene Laufszenen, am Ende 4 statt 5 Clips.
+
 **Unverändert:** Lizenz-, Themen-, Text- und Qualitätsprüfungen, die monatlichen API-Budgets und die
 Archivgrenzen der Regisseure. Der Sport-Regisseur lässt weiterhin keine Archivfilme zu, Woodkid höchstens 20 %.
 Themen aus gemischten Archiven (Hip-Hop, Blur Club, Grace & Grit) nehmen wie bisher nur eigene Szenen.
