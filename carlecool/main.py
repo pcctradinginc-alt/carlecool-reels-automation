@@ -1532,9 +1532,10 @@ def _direct(run: "ReelRun") -> None:
     director_v2 = run.take("director_v2")
     out = {"director_left_out": set(), "director_scores": {}, "director_opening_fit": None,
            "director_payoff_fit": None, "director_ending_fit": None, "people_flags": None,
-           "emotion_flags": None, "director_features": None, "director_spare": []}
+           "emotion_flags": None, "director_features": None, "director_spare": [], "director_weak_stock": set()}
     if not director_v2 or classic_pipeline():
-        run.keep(out, "director_left_out", "director_scores", "director_opening_fit", "director_payoff_fit", "director_ending_fit", "people_flags", "emotion_flags", "director_features", "director_spare")
+        run.keep(out, "director_left_out", "director_scores", "director_opening_fit", "director_payoff_fit", "director_ending_fit", "people_flags", "emotion_flags", "director_features", "director_spare",
+             "director_weak_stock")
         return
     from . import direction, director_scoring, source_order, theme_gate
     from .signature import largest_face_ratio
@@ -1633,7 +1634,9 @@ def _direct(run: "ReelRun") -> None:
         return (shot_dna[i] or {}).get("quality") if i < len(shot_dna) else None
     weak = [i for i in usable if i not in left and source_order.is_stock(selected[i])
             and not source_order.good(quality(i), scores[i]["score"])]
-    drop(sorted(weak, key=lambda i: (scores[i]["score"] or 0) + (quality(i) or 0)), "stock below the owner's quality bar")
+    weak.sort(key=lambda i: (scores[i]["score"] or 0) + (quality(i) or 0))
+    drop(weak, "stock below the owner's quality bar")
+    weak_spare = [i for i in reversed(weak) if i in left]
     reserve = [i for i in weak if i not in left]
     if reserve:
         from .health import note
@@ -1718,6 +1721,7 @@ def _direct(run: "ReelRun") -> None:
                                             scores[i]["score"] or 0))
         drop(order, "last in the order of sources", limit=surplus)
         spare = [i for i in reversed(order) if i in left]
+    spare += weak_spare  # last in line: weak stock only where the checks below would otherwise cost the Reel
     final = [source_order.source(selected[i]) for i in usable if i not in left]
     print("Sources in the edit: " + ", ".join(f"{final.count(n)} {n}" for n in sorted(set(final), key=lambda n: (
         source_order.ORDER.index(n) if n in source_order.ORDER else 99, n))))
@@ -1750,7 +1754,7 @@ def _direct(run: "ReelRun") -> None:
                director_ending_fit={i: v for i, v in end_fit.items() if v is not None} or None,
                people_flags=people, emotion_flags=emotion,
                director_features={i: f for i, f in feats_all.items() if i not in out_for_good | weak_inserts},
-               director_spare=spare)
+               director_spare=spare, director_weak_stock=set(weak_spare))
     if any(v is not None for v in ref_probe):
         fits = [v for v in ref_probe if v is not None]
         print(f"Director {director_v2}: reference-film fit (CLIP, {direction_plan.get('bildwelt')}) "
@@ -1760,7 +1764,8 @@ def _direct(run: "ReelRun") -> None:
     print(f"Director {director_v2}: {len(selected)} clips scored (mean coverage "
           f"{sum(known) / max(1, len(known)):.0%}), {len(left)} left out, people in "
           f"{sum(1 for v in people.values() if v)}/{sum(1 for v in people.values() if v is not None)} measured clips")
-    run.keep(out, "director_left_out", "director_scores", "director_opening_fit", "director_payoff_fit", "director_ending_fit", "people_flags", "emotion_flags", "director_features", "director_spare")
+    run.keep(out, "director_left_out", "director_scores", "director_opening_fit", "director_payoff_fit", "director_ending_fit", "people_flags", "emotion_flags", "director_features", "director_spare",
+             "director_weak_stock")
 
 
 def _plan_hooks(run: "ReelRun") -> None:
@@ -1971,6 +1976,11 @@ def _check_theme_and_coherence(run: "ReelRun") -> None:
                                             missing, strict=strict, bonus=bonus):
                 print(f"Coherence: moved up {selected[i].id} '{selected[i].title[:50]}' (spare clip, passes the same checks)")
                 left_out.discard(i)
+            back = sum(1 for i in run.peek("director_weak_stock") or () if i not in left_out)
+            if back:
+                from .health import note
+                note("Stockmaterial", f"{back} Clips von Pixabay/Coverr unter deiner Qualitätsgrenze sind nachgerückt, "
+                     "sonst hätte das Reel zu wenige Clips")
         # Self-check (audit, 13 Dec: "Genau diese Art von Fehlentscheidung muss das Repository
         # künftig selbst erkennen"): every on-theme clip a later check threw away is recorded.
         on_theme_left_out = {selected[i].id: why_out[i] for i in sorted(on_theme & set(why_out))}

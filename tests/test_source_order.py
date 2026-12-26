@@ -198,7 +198,7 @@ def _dna(look, luma=0.5, quality=.6):
             "contrast": .4, "motion": 3.0, "shot_size": "medium", "ref_score": .3, "warmth": 0}
 
 
-def coherent(monkeypatch, looks, left, spare, scene_out=(), title=lambda i: "runner"):
+def coherent(monkeypatch, looks, left, spare, scene_out=(), title=lambda i: "runner", weak=()):
     from carlecool import semantic, storytelling, theme_gate
     monkeypatch.setattr(main, "classic_pipeline", lambda: False)
     monkeypatch.setattr(semantic, "semantic_enabled", lambda: False)
@@ -209,7 +209,7 @@ def coherent(monkeypatch, looks, left, spare, scene_out=(), title=lambda i: "run
                        reel_length=7.7, required_session=None, scene={"scene_reject": ()},
                        scene_prompts=("running",) if scene_out else (), selected=selected,
                        shot_dna=[_dna(k) for k in looks], signature_slots={}, sporty=False, theme="running",
-                       director_left_out=set(left), director_spare=list(spare))
+                       director_left_out=set(left), director_spare=list(spare), director_weak_stock=set(weak))
     main._check_theme_and_coherence(run)
     return [i for i in range(len(looks)) if i not in run.take("left_out")]
 
@@ -229,6 +229,18 @@ def test_a_spare_clip_has_to_pass_the_theme_and_scene_check(monkeypatch):
     assert coherent(monkeypatch, looks, {7, 8}, [8, 7], title=lambda i: "cooking" if i == 8 else "runner") == [0, 1, 2, 3, 7]
 
 
+def test_the_scene_check_counts_the_spare_clips_and_the_mail_names_weak_stock(monkeypatch):
+    from carlecool import health
+    notes = []
+    monkeypatch.setattr(health, "note", lambda *a, **k: notes.append(a))
+    looks = list(range(9))                               # 6 clips kept, the scene check takes 2: run 52016389172
+    assert coherent(monkeypatch, looks, {6, 7, 8}, [6, 8, 7], scene_out=(0, 1), weak=(8, 7)) == [2, 3, 4, 5, 6] and not notes
+    assert coherent(monkeypatch, looks, {6, 7, 8}, [6, 8, 7], scene_out=(0, 1, 6), weak=(8, 7)) == [2, 3, 4, 5, 8]
+    assert [n[0] for n in notes] == ["Stockmaterial"] and notes[0][1].startswith("1 Clips")
+    with pytest.raises(main.QualityTooLow, match="selected scene"):
+        coherent(monkeypatch, looks, {6, 7, 8}, [6, 8, 7], scene_out=(0, 1, 2, 6, 7, 8), weak=(8, 7))
+
+
 def test_nothing_moves_up_when_there_are_enough(monkeypatch):
     assert coherent(monkeypatch, [0, 1, 2, 3, 4, 5, 6], {6}, [6]) == [0, 1, 2, 3, 4, 5]
 
@@ -236,5 +248,6 @@ def test_nothing_moves_up_when_there_are_enough(monkeypatch):
 def test_the_director_names_the_spare_clips_best_first(monkeypatch, tmp_path):
     clips = [("own", .6, .3 + .02 * n) for n in range(14)] + [("pixabay", .3, .9)]
     _, run, _ = direct(monkeypatch, tmp_path, clips)
-    assert run.take("director_spare") == [1, 0]          # weak stock was left out for its quality and is no spare clip
+    assert run.take("director_spare") == [1, 0, 14]      # weak stock is the last in line
+    assert run.take("director_weak_stock") == {14}
     assert run.take("director_left_out") == {0, 1, 14}
