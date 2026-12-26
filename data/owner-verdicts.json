@@ -1060,6 +1060,25 @@
    "production": "regular",
    "track_id": "2437525035",
    "excerpt": "start"
+  },
+  {
+   "issue": 538,
+   "verdict": "rejected",
+   "at": "2026-12-26T21:15:06+00:00",
+   "reason": "opening",
+   "reasons": [
+    "opening",
+    "emotion",
+    "weak_ending",
+    "missing_climax"
+   ],
+   "theme": "running",
+   "director": "sport",
+   "director_version": "3.2.0",
+   "slot": "2026-12-26-4",
+   "production": "regular",
+   "track_id": "2437525041",
+   "excerpt": "second"
   }
  ],
  "trend_choices": [
