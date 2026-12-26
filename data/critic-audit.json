@@ -1,97 +1,97 @@
 {
- "at": "2026-12-26T05:50:25+00:00",
+ "at": "2026-12-26T14:54:57+00:00",
  "min_n": 40,
- "decisions": 214,
- "labelled": 191,
+ "decisions": 215,
+ "labelled": 192,
  "critic_score": {
-  "auc": 0.575,
+  "auc": 0.58,
   "ci90": [
-   0.5,
-   0.641
+   0.508,
+   0.65
   ],
   "n_good": 105,
-  "n_bad": 72,
-  "status": "not predictive"
+  "n_bad": 73,
+  "status": "validated"
  },
  "plan_total": {
-  "auc": 0.334,
+  "auc": 0.332,
   "ci90": [
-   0.251,
-   0.438
+   0.246,
+   0.425
   ],
   "n_good": 51,
-  "n_bad": 42,
+  "n_bad": 43,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.628,
+   "auc": 0.636,
    "ci90": [
-    0.536,
-    0.724
+    0.537,
+    0.726
    ],
    "n_good": 51,
-   "n_bad": 42,
+   "n_bad": 43,
    "status": "validated"
   },
   "quality": {
-   "auc": 0.513,
+   "auc": 0.524,
    "ci90": [
-    0.41,
-    0.611
+    0.42,
+    0.618
    ],
    "n_good": 51,
-   "n_bad": 42,
+   "n_bad": 43,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.341,
+   "auc": 0.334,
    "ci90": [
-    0.249,
-    0.439
+    0.238,
+    0.435
    ],
    "n_good": 51,
-   "n_bad": 42,
+   "n_bad": 43,
    "status": "not predictive"
   },
   "variety": {
-   "auc": 0.452,
+   "auc": 0.46,
    "ci90": [
-    0.352,
-    0.548
+    0.364,
+    0.556
    ],
    "n_good": 51,
-   "n_bad": 42,
+   "n_bad": 43,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.57,
+   "auc": 0.567,
    "ci90": [
-    0.48,
-    0.665
+    0.476,
+    0.661
    ],
    "n_good": 51,
-   "n_bad": 42,
+   "n_bad": 43,
    "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.431,
+   "auc": 0.428,
    "ci90": [
-    0.357,
+    0.359,
     0.5
    ],
    "n_good": 51,
-   "n_bad": 42,
+   "n_bad": 43,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.543,
+   "auc": 0.547,
    "ci90": [
-    0.443,
-    0.645
+    0.447,
+    0.648
    ],
    "n_good": 51,
-   "n_bad": 42,
+   "n_bad": 43,
    "status": "not predictive"
   }
  },
@@ -107,13 +107,13 @@
    "status": "insufficient"
   },
   "dexter_navy": {
-   "auc": 0.625,
+   "auc": 0.7,
    "ci90": [
-    0.25,
-    0.938
+    0.4,
+    0.95
    ],
    "n_good": 4,
-   "n_bad": 4,
+   "n_bad": 5,
    "status": "insufficient"
   },
   "diamond_visuals": {
