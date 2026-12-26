@@ -9228,6 +9228,39 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-26T06:09:19+00:00",
+      "kind": "daily",
+      "run_id": 51905327573,
+      "track_id": "2437525035",
+      "video_ids": [
+        "qFsnkvWD54",
+        "pxb-7012",
+        "pxb-7013",
+        "WC8ayiEEH2",
+        "zWLVK5D3QQ"
+      ],
+      "sha256": "a834e604551e11ff84d7e203e536970e40611d7a7b7c75564877080437a6b73d",
+      "trigger": "workflow_dispatch",
+      "style": "dexter_navy",
+      "theme": "photography",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Electric Blue",
+      "director_version": "3.2.0",
+      "slot": "2026-12-26",
+      "music": {
+        "tempo": "fast",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
