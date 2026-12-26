@@ -310,6 +310,7 @@ def process(publish: bool, *, track_id: str | None = None, creative_profile: dic
     _search_stock(run)
     _select_stock_and_library(run)
     _add_archive_footage(run)
+    _fill_with_stock(run)
     _prepare_shots(run)
     _direct(run)
     _plan_hooks(run)
@@ -864,7 +865,7 @@ def _search_stock(run: "ReelRun") -> None:
 
 
 def _select_stock_and_library(run: "ReelRun") -> None:
-    """Library clips first, then stock clips under the theme gate and source balance."""
+    """Own scenes and proven library clips first; archives and stock follow in the owner's order."""
     from . import stylegate as _people_gate
     from . import theme_gate as _theme_gate
     from . import directors
@@ -892,7 +893,7 @@ def _select_stock_and_library(run: "ReelRun") -> None:
         # binding theme / scene / quality checks): V2 Reels fetch enough on-theme clips for the
         # quality minimum plus the clips those checks will remove
         stock_limit = max(stock_limit, min(18, planned_shots + 4))
-    print(f"Planned shots: {planned_shots}; fetching up to {stock_limit} stock clips")
+    print(f"Planned shots: {planned_shots}; places to fill: {stock_limit}")
     landscape_reserve = []  # downloaded landscape clips, used only to fill up
     from .dedupe import Library
     seen_pictures = Library()
@@ -978,7 +979,7 @@ def _select_stock_and_library(run: "ReelRun") -> None:
           f"{directors.current()}, {with_file} with a file in the cache "
           f"({len(footage_library.get('clips', {}))} catalogued in all)")
     private_used = sum(1 for cid in library_ids if (footage_library["clips"].get(cid) or {}).get("private_scene"))
-    print(f"Private scenes first: {private_used} of {stock_limit} slots; stock fills up to {max(0, stock_limit - len(library_ids))}")
+    print(f"Private scenes first: {private_used} of {stock_limit} slots; {max(0, stock_limit - len(library_ids))} left for archives and stock")
     print("Library final filters:", dict(library_diag, used=len(library_ids), classic=classic_pipeline()))
     candidates = [v for v in candidates if v.id not in library_ids]
     # audit, 13 Dec: production funnel — what this Reel could reach and what fits the theme
@@ -992,84 +993,13 @@ def _select_stock_and_library(run: "ReelRun") -> None:
                  "reserve_locked": int(library_diag.get("reserve_locked") or 0), "selected": len(library_ids)},
         stock={"candidates": len(candidates),
                "on_theme": sum(1 for v in candidates if not _theme_gate.clip_reason(v))})
-    if sporty and not classic_pipeline():
-        # Owner, 12 Dec: "wieder genau die gleichen Videos" - session clips go first only
-        # while they are not locked; used ones fall back behind every fresh clip.
-        candidates.sort(key=lambda video: (video.id in long_memory, not bool(video.sport_session)))
-    # Owner, 12 Dec: "alle Quellen gleich nutzen" - no single source (own clips, Coverr,
-    # Pixabay ...) may fill more than a fair share of the stock slots; the rest goes to the others.
-    sources_seen = {v.source for v in candidates
-                    if not (v.source == "coverr" and coverr_blocked())} or {"stock"}  # a blocked source frees its share
-    source_cap = max(3, -(-stock_limit // len(sources_seen)))
-    print(f"Source balance: at most {source_cap} clips per source ({', '.join(sorted(sources_seen))})")
-    for video in candidates:
-        if len(paths) >= stock_limit:
-            break
-        if sum(1 for v in selected if v.source == video.source) >= source_cap:
-            funnel.note(video, "cap_reached")
-            continue
-        motif = motif_of(video)
-        if motif and motif_count[motif] >= MAX_PER_MOTIF:
-            print(f"Clip skipped (already {MAX_PER_MOTIF} clips of '{motif}'): {video.id}")
-            funnel.note(video, "cap_reached")
-            continue
-        off_theme = _theme_gate.clip_reason(video)
-        if off_theme:  # owner, 10 Dec / audit 13 Dec: checked before download, the slot goes to a theme clip
-            print(f"Clip skipped ({off_theme}): {video.id} {(video.title or '')[:40]!r}")
-            funnel.note(video, "content_excluded")
-            continue
-        if coverr_blocked() and video.source == "coverr":
-            print(f"Coverr {coverr_blocked()} — Coverr candidate skipped; other sources remain eligible")
-            continue
-        rights = quarantine.rights_issue(video) if quarantine.enabled() else None
-        if rights:
-            quarantine.note(video.id, rights, video.source)
-            print(f"Clip quarantined (rights unclear: {rights}): {video.id}")
-            funnel.note(video, "licence_excluded")
-            continue
-        try:
-            target = output_dir / f"stock_{len(paths) + len(landscape_reserve):02d}.mp4"
-            path = fetch_owned_stock(video, target) if video.source == "owned" else download_video(video.url, target)
-            broken = quarantine.file_issue(path) if quarantine.enabled() else None
-            if broken:
-                quarantine.note(video.id, broken, video.source)
-                print(f"Clip quarantined (broken file: {broken}): {video.id}")
-                if video.source != "owned":
-                    Path(path).unlink(missing_ok=True)
-                continue
-            if video.source != "owned" and text_screen_on():
-                from . import burnin
-                share = burnin.text_share(path)
-                if share is not None and share >= burnin.TEXT_HEAVY:
-                    # owner, 15/16 Dec: no readable text in the picture — a clip that carries
-                    # text in most keyframes (TV graphics, subtitles across the middle) is skipped
-                    quarantine.note(video.id, f"burned-in text in {share:.0%} of keyframes", video.source)
-                    print(f"Clip skipped (burned-in text in {share:.0%} of keyframes): {video.id}")
-                    funnel.note(video, "content_excluded")
-                    Path(path).unlink(missing_ok=True)
-                    continue
-            if not unique(video, path):
-                continue
-            if motif:
-                motif_count[motif] += 1
-            if is_portrait(path) or landscape_equal():
-                accept(video, path)  # owner 25 Nov: landscape reframed / panned is fine
-            elif allow_landscape():
-                landscape_reserve.append((video, path))
-            else:
-                print(f"Clip skipped (not portrait): {video.id}")
-                if video.source != "owned":
-                    path.unlink(missing_ok=True)
-        except Exception as exc:
-            from .video import describe_error
-            print(f"Clip unavailable (skipped): {video.id}: {describe_error(exc)}")
     run.keep(locals(),
-             "accept", "footage_library", "landscape_reserve", "library_ids", "paths", "planned_shots", "selected",
-             "stock_limit", "unique")
+             "accept", "candidates", "footage_library", "landscape_reserve", "library_ids", "motif_count", "paths",
+             "planned_shots", "selected", "stock_limit", "unique")
 
 
 def _add_archive_footage(run: "ReelRun") -> None:
-    """Archives (Prelinger, Commons, Europeana, NARA, DVIDS …), portrait fill-up, licence checks."""
+    """Free archives in the owner's order (source_order.ORDER) with their licence and theme checks."""
     from .video import MIN_PORTRAIT_CLIPS
     from . import stylegate as _people_gate
     from . import directors
@@ -1077,60 +1007,20 @@ def _add_archive_footage(run: "ReelRun") -> None:
     from . import search_rotation
     from . import style as style_pkg
     from . import themes
-    (accept, edition, kindness, landscape_reserve, locked, output_dir, paths, planned_shots, previews,
-     recent, scene, scene_prompts, selected, sporty, stock_limit, style_decision, style_name, style_variant,
+    (edition, kindness, locked, output_dir, paths, planned_shots, previews,
+     recent, scene, scene_prompts, selected, sporty, style_decision, style_name, style_variant,
      theme, unique) = run.take(
-        "accept", "edition", "kindness", "landscape_reserve", "locked", "output_dir", "paths", "planned_shots",
-        "previews", "recent", "scene", "scene_prompts", "selected", "sporty", "stock_limit", "style_decision",
+        "edition", "kindness", "locked", "output_dir", "paths", "planned_shots",
+        "previews", "recent", "scene", "scene_prompts", "selected", "sporty", "style_decision",
         "style_name", "style_variant", "theme", "unique")
     from . import mixes
     if mixes.of(theme):
-        run.keep({"archival": [], "info_dv": {}, "people_queries": [], "portrait_paths": set(paths)},
-                 "archival", "info_dv", "people_queries", "portrait_paths")
+        run.keep({"archival": [], "homecoming_fallback": set(), "info_dv": {}, "people_queries": [], "portrait_paths": set(paths)},
+                 "archival", "homecoming_fallback", "info_dv", "people_queries", "portrait_paths")
         return
     # Free archival footage: public-domain Prelinger home movies (analog Americana) for
     # both worlds; NASA only when a Rubin cover clearly shows space. Never a bookend.
     archival = []
-    if style_name:
-        from .archives import fetch_archival
-        prompt = style_decision.get("prompt") or ""
-        archive_key = ("rubin" if style_name == "rubin" and any(w in prompt for w in ("planet", "space", "earth"))
-                       else "lana")
-        # Owner: the Prelinger home movies are a highlight → up to 4 films per Reel (one
-        # segment each); films from the last 12 Reels are skipped so the pool lasts.
-        # Reel #46: no portrait stock at all → 10 cropped landscape fillers. Then more
-        # public-domain home movies (178 since 24 Nov) instead of random filler clips.
-        films = int((style_pkg.look(style_name, style_variant) or {}).get("archive_films") or PRELINGER_CLIPS)
-        if theme:  # sunny 1940s–70s home movies only where the theme is that kind of scene
-            films = themes.archive_films(style_name, style_variant, theme, films)
-            # 6 Dec: Night themes and themes marked "prelinger": false take archive footage
-            # from NARA / Europeana only — never the sunny Prelinger home movies.
-            if style_variant == "night" or scene.get("prelinger") is False:
-                films = 0
-        if films and len(paths) < MIN_PORTRAIT_CLIPS:
-            films += ARCHIVE_BONUS
-            print(f"Few portrait stock clips ({len(paths)}): up to {films} archive films")
-        if films:
-            archival = fetch_archival(archive_key, set(recent_video_ids(previews, limit=12)) | recent | locked,
-                                      output_dir / "archive", run_key=edition, max_clips=films,
-                                      attempts=24, titles=_terms.source_queries(scene, "prelinger_titles", edition,
-                                                                                scene.get("prelinger_titles", ())),
-                                      positive=scene_prompts or (), negative=scene.get("scene_reject", ()),
-                                      years=scene.get("years") or ())
-            if not scene_prompts:
-                from .wikimedia import fetch_wikimedia
-                archival += fetch_wikimedia(style_name, set(recent_video_ids(previews, limit=30)) | recent | locked,
-                                            output_dir / "wikimedia", run_key=edition, max_clips=1)
-        else:
-            print(f"Theme '{theme}': no archive footage")
-    # Universal Newsreels (owner, 6 Dec: JFK-era footage by a legal route): person themes only,
-    # one checked segment of a leisure story at most
-    if (theme and not classic_pipeline() and "persons" in (scene.get("archive_allow") or ())
-            and int(scene.get("archive") or 0) > 0):
-        archival += fetch_archival("newsreels", set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
-                                   output_dir / "newsreels", run_key=edition, max_clips=1, attempts=4,
-                                   titles=_terms.source_queries(scene, "newsreels", edition),
-                                   years=scene.get("years") or ())
     # Owner, 12 Dec: soldier homecoming scenes come from DVIDS first; the other archives
     # only step in when DVIDS finds too little (below, after the DVIDS fetch).
     reunion_allow = []
@@ -1157,6 +1047,46 @@ def _add_archive_footage(run: "ReelRun") -> None:
         archival += fetch_theme(theme_words, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                 output_dir / "wikimedia_theme", night=style_variant == "night",
                                 run_key=edition, max_clips=3 if thin else 2)  # owner, 22 Dec: more Commons
+    if style_name:
+        from .archives import fetch_archival
+        prompt = style_decision.get("prompt") or ""
+        archive_key = ("rubin" if style_name == "rubin" and any(w in prompt for w in ("planet", "space", "earth"))
+                       else "lana")
+        # Owner: the Prelinger home movies are a highlight → up to 4 films per Reel (one
+        # segment each); films from the last 12 Reels are skipped so the pool lasts.
+        # Reel #46: no portrait stock at all → 10 cropped landscape fillers. Then more
+        # public-domain home movies (178 since 24 Nov) instead of random filler clips.
+        films = int((style_pkg.look(style_name, style_variant) or {}).get("archive_films") or PRELINGER_CLIPS)
+        if theme:  # sunny 1940s–70s home movies only where the theme is that kind of scene
+            films = themes.archive_films(style_name, style_variant, theme, films)
+            # 6 Dec: Night themes and themes marked "prelinger": false take archive footage
+            # from NARA / Europeana only — never the sunny Prelinger home movies.
+            if style_variant == "night" or scene.get("prelinger") is False:
+                films = 0
+        if films and len(paths) < MIN_PORTRAIT_CLIPS:
+            films += ARCHIVE_BONUS
+            print(f"Few own and library clips ({len(paths)}): up to {films} archive films")
+        if films:
+            archival += fetch_archival(archive_key, set(recent_video_ids(previews, limit=12)) | recent | locked,
+                                      output_dir / "archive", run_key=edition, max_clips=films,
+                                      attempts=24, titles=_terms.source_queries(scene, "prelinger_titles", edition,
+                                                                                scene.get("prelinger_titles", ())),
+                                      positive=scene_prompts or (), negative=scene.get("scene_reject", ()),
+                                      years=scene.get("years") or ())
+            if not scene_prompts:
+                from .wikimedia import fetch_wikimedia
+                archival += fetch_wikimedia(style_name, set(recent_video_ids(previews, limit=30)) | recent | locked,
+                                            output_dir / "wikimedia", run_key=edition, max_clips=1)
+        else:
+            print(f"Theme '{theme}': no archive footage")
+    # Universal Newsreels (owner, 6 Dec: JFK-era footage by a legal route): person themes only,
+    # one checked segment of a leisure story at most
+    if (theme and not classic_pipeline() and "persons" in (scene.get("archive_allow") or ())
+            and int(scene.get("archive") or 0) > 0):
+        archival += fetch_archival("newsreels", set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
+                                   output_dir / "newsreels", run_key=edition, max_clips=1, attempts=4,
+                                   titles=_terms.source_queries(scene, "newsreels", edition),
+                                   years=scene.get("years") or ())
     people_queries = []
     # owner, 11 Dec: 90s sports legends — only freely licensed Commons videos (licence check
     # unchanged); the strict archive scene check still applies.
@@ -1184,13 +1114,6 @@ def _add_archive_footage(run: "ReelRun") -> None:
             archival += fetch_theme(icons, set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
                                     output_dir / "wikimedia_icons", night=style_variant == "night",
                                     run_key=edition, max_clips=2, people=True)
-    # PeerTube (owner, 30 Nov): CC BY / CC0 only, one clip at most, when stock is still thin
-    if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
-        from .peertube import fetch_peertube
-        info_pt = themes.get(style_name, style_variant, theme) or {}
-        archival += fetch_peertube(_terms.source_queries(info_pt, "peertube", edition, info_pt.get("words") or []),
-                                   set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
-                                   output_dir / "peertube", world=style_name, run_key=edition, max_clips=1)
     # Europeana (owner, 1 Dec): PD / CC0 / CC BY archive films, one clip, where the theme wants archive
     info_eu = (themes.get(style_name, style_variant, theme) or {}) if theme else {}
     if theme and not classic_pipeline() and int(info_eu.get("archive") or 0) > 0:
@@ -1259,6 +1182,13 @@ def _add_archive_footage(run: "ReelRun") -> None:
             homecoming_fallback.update(v.id for v in extra)
             archival += extra
             print(f"Homecoming fallback: {len(extra)} clips from other archives")
+    # PeerTube (owner, 30 Nov): CC BY / CC0 only, one clip at most, when stock is still thin
+    if theme and not classic_pipeline() and len(paths) + len(archival) < max(8, int(0.75 * planned_shots)):
+        from .peertube import fetch_peertube
+        info_pt = themes.get(style_name, style_variant, theme) or {}
+        archival += fetch_peertube(_terms.source_queries(info_pt, "peertube", edition, info_pt.get("words") or []),
+                                   set(recent_video_ids(previews, limit=30)) | set(recent) | locked,
+                                   output_dir / "peertube", world=style_name, run_key=edition, max_clips=1)
     from .stylegate import archive_unwanted, blocked_clips, minor_icon
     if info_dv.get("family_reunions") and not classic_pipeline() and not os.getenv("CARLECOOL_DVIDS_ONLY"):
         from .video import fallback_videos
@@ -1269,15 +1199,7 @@ def _add_archive_footage(run: "ReelRun") -> None:
         if local_reunions:
             archival.extend(local_reunions)
             print(f"Homecoming: {len(local_reunions)} local reunion candidates")
-    portrait_count = len(paths)
     portrait_paths = set(paths)
-    # Landscape only fills up a thin portrait supply, and always after the portrait clips.
-    if portrait_count < MIN_PORTRAIT_CLIPS:
-        # Fill up to the normal clip count so a landscape-only catalogue still gives variety.
-        fill_up(landscape_reserve, accept, lambda: len(paths) >= stock_limit)
-    for video, path in landscape_reserve:
-        if path not in paths and video.source != "owned":
-            path.unlink(missing_ok=True)
     kept_archival = []
     for v in archival:  # owner, 10 Dec (#285): no unrest, police or military technology from archives
         # owner, 12 Dec ("Bilder, die ich in der Email zum Ersetzen auswähle, dauerhaft gesperrt"):
@@ -1302,6 +1224,107 @@ def _add_archive_footage(run: "ReelRun") -> None:
     for video in archival:
         selected.append(video)
         paths.append(Path(video.path))
+    run.keep(locals(), "archival", "homecoming_fallback", "info_dv", "people_queries", "portrait_paths")
+
+
+def _fill_with_stock(run: "ReelRun") -> None:
+    """Pixabay and Coverr only for the places own scenes and archives leave free (owner, 26 Dec:
+    "nur wenn wirklich guter Content"). More clips are fetched than there are places, so that _direct
+    can keep the good ones; a weak one only stays where the Reel would otherwise be too short."""
+    from collections import Counter
+    from . import directors, quarantine, source_order
+    from . import theme_gate as _theme_gate
+    from .render import is_portrait
+    from .stylegate import blocked_clips
+    from .video import MIN_PORTRAIT_CLIPS, allow_landscape, coverr_blocked, landscape_equal
+    from . import search_rotation
+    (accept, archival, candidates, footage_library, homecoming_fallback, landscape_reserve, long_memory,
+     motif_count, output_dir, paths, planned_shots, portrait_paths, selected, sporty, stock_limit, unique) = run.take(
+        "accept", "archival", "candidates", "footage_library", "homecoming_fallback", "landscape_reserve", "long_memory",
+        "motif_count", "output_dir", "paths", "planned_shots", "portrait_paths", "selected", "sporty", "stock_limit",
+        "unique")
+    archive_share = ((run.take("direction_plan") or {}).get("cut") or {}).get("archive")
+    archive_max = int(archive_share[1] * max(planned_shots, len(selected)) + 0.5) if archive_share else None
+    weak = sum(1 for v in selected if source_order.is_stock(v) and not source_order.good_entry(
+        (footage_library.get("clips") or {}).get(v.id) or {}, directors.current()))
+    places = source_order.free_places(selected, stock_limit, archive_max, weak)
+    tries = min(stock_limit, places * source_order.LOOKED_AT)
+    print("Sources so far: " + (", ".join(f"{n} {name}" for name, n in Counter(
+        source_order.source(v) for v in selected).most_common()) or "none")
+        + f"; {places} of {stock_limit} places left for stock, up to {tries} clips looked at")
+    # used ones fall back behind every fresh clip (owner, 12 Dec: "wieder genau die gleichen Videos"),
+    # the owner's own stock comes before the platforms
+    candidates = sorted(candidates, key=lambda video: (
+        video.id in long_memory, source_order.rank(video),
+        sporty and not classic_pipeline() and not video.sport_session))
+    before = len(selected)
+    for video in candidates:
+        if len(selected) - before >= tries:
+            break
+        motif = motif_of(video)
+        if motif and motif_count[motif] >= MAX_PER_MOTIF:
+            print(f"Clip skipped (already {MAX_PER_MOTIF} clips of '{motif}'): {video.id}")
+            funnel.note(video, "cap_reached")
+            continue
+        off_theme = _theme_gate.clip_reason(video)
+        if off_theme:  # owner, 10 Dec / audit 13 Dec: checked before download, the slot goes to a theme clip
+            print(f"Clip skipped ({off_theme}): {video.id} {(video.title or '')[:40]!r}")
+            funnel.note(video, "content_excluded")
+            continue
+        if coverr_blocked() and video.source == "coverr":
+            print(f"Coverr {coverr_blocked()} — Coverr candidate skipped; other sources remain eligible")
+            continue
+        rights = quarantine.rights_issue(video) if quarantine.enabled() else None
+        if rights:
+            quarantine.note(video.id, rights, video.source)
+            print(f"Clip quarantined (rights unclear: {rights}): {video.id}")
+            funnel.note(video, "licence_excluded")
+            continue
+        try:
+            target = output_dir / f"stock_{len(paths) + len(landscape_reserve):02d}.mp4"
+            path = fetch_owned_stock(video, target) if video.source == "owned" else download_video(video.url, target)
+            broken = quarantine.file_issue(path) if quarantine.enabled() else None
+            if broken:
+                quarantine.note(video.id, broken, video.source)
+                print(f"Clip quarantined (broken file: {broken}): {video.id}")
+                if video.source != "owned":
+                    Path(path).unlink(missing_ok=True)
+                continue
+            if video.source != "owned" and text_screen_on():
+                from . import burnin
+                share = burnin.text_share(path)
+                if share is not None and share >= burnin.TEXT_HEAVY:
+                    # owner, 15/16 Dec: no readable text in the picture — a clip that carries
+                    # text in most keyframes (TV graphics, subtitles across the middle) is skipped
+                    quarantine.note(video.id, f"burned-in text in {share:.0%} of keyframes", video.source)
+                    print(f"Clip skipped (burned-in text in {share:.0%} of keyframes): {video.id}")
+                    funnel.note(video, "content_excluded")
+                    Path(path).unlink(missing_ok=True)
+                    continue
+            if not unique(video, path):
+                continue
+            if motif:
+                motif_count[motif] += 1
+            if is_portrait(path) or landscape_equal():
+                accept(video, path)  # owner 25 Nov: landscape reframed / panned is fine
+            elif allow_landscape():
+                landscape_reserve.append((video, path))
+            else:
+                print(f"Clip skipped (not portrait): {video.id}")
+                if video.source != "owned":
+                    path.unlink(missing_ok=True)
+        except Exception as exc:
+            from .video import describe_error
+            print(f"Clip unavailable (skipped): {video.id}: {describe_error(exc)}")
+    portrait_paths |= set(paths[before:])
+    portrait_count = len(portrait_paths)
+    # Landscape only fills up a thin portrait supply, and always after the portrait clips.
+    if portrait_count < MIN_PORTRAIT_CLIPS:
+        # Fill up to the normal clip count so a landscape-only catalogue still gives variety.
+        fill_up(landscape_reserve, accept, lambda: len(paths) >= stock_limit)
+    for video, path in landscape_reserve:
+        if path not in paths and video.source != "owned":
+            path.unlink(missing_ok=True)
     # last line of defence (owner, 12 Dec): whatever source a clip came from, one the owner
     # replaced in a review mail is never rendered again
     banned = blocked_clips()
@@ -1322,7 +1345,7 @@ def _add_archive_footage(run: "ReelRun") -> None:
     search_rotation.save()
     print(f"Footage: {portrait_count} portrait + {len(paths) - portrait_count - len(archival)} landscape fill-in"
           f" + {len(archival)} archival clips")
-    run.keep(locals(), "archival", "info_dv", "people_queries", "portrait_paths")
+    run.keep(locals(), "paths", "portrait_paths", "selected")
 
 
 def _prepare_shots(run: "ReelRun") -> None:
@@ -1513,7 +1536,7 @@ def _direct(run: "ReelRun") -> None:
     if not director_v2 or classic_pipeline():
         run.keep(out, "director_left_out", "director_scores", "director_opening_fit", "director_payoff_fit", "director_ending_fit", "people_flags", "emotion_flags", "director_features")
         return
-    from . import direction, director_scoring, theme_gate
+    from . import direction, director_scoring, source_order, theme_gate
     from .signature import largest_face_ratio
     (direction_plan, paths, planned_shots, previews, reel_length, selected, shot_dna, signature_slots) = run.take(
         "direction_plan", "paths", "planned_shots", "previews", "reel_length", "selected", "shot_dna",
@@ -1602,8 +1625,25 @@ def _direct(run: "ReelRun") -> None:
     if cut.get("archive") and usable:
         allowed = int(cut["archive"][1] * max(planned_shots, len(usable)) + 0.5)
         if len(arch) > allowed:
-            drop(sorted(arch, key=lambda i: scores[i]["score"] or 0), "archive share above the director's range",
-                 limit=len(arch) - allowed)
+            drop(sorted(arch, key=lambda i: (-source_order.rank(selected[i]), scores[i]["score"] or 0)),
+                 "archive share above the director's range", limit=len(arch) - allowed)
+    # Owner, 26 Dec: Pixabay and Coverr "nur wenn wirklich guter Content". The weak ones go first of all,
+    # down to the clips this Reel needs at least; what then remains is a reserve and is said in the mail.
+    def quality(i):
+        return (shot_dna[i] or {}).get("quality") if i < len(shot_dna) else None
+    weak = [i for i in usable if i not in left and source_order.is_stock(selected[i])
+            and not source_order.good(quality(i), scores[i]["score"])]
+    drop(sorted(weak, key=lambda i: (scores[i]["score"] or 0) + (quality(i) or 0)), "stock below the owner's quality bar")
+    reserve = [i for i in weak if i not in left]
+    if reserve:
+        from .health import note
+        note("Stockmaterial", f"{len(reserve)} Clips von Pixabay/Coverr unter deiner Qualitätsgrenze sind im Topf "
+             "geblieben, sonst hätte das Reel zu wenige Clips")
+    # The director's inserts (flag, car, friends …) are wanted whatever the theme: the picture itself must be good
+    weak_inserts = {i for i in reserved if source_order.is_stock(selected[i])
+                    and (quality(i) or 0) < source_order.GOOD_QUALITY}
+    for i in sorted(weak_inserts):
+        print(f"Signature insert left out {selected[i].id} (stock below the owner's quality bar; quality {quality(i)})")
     # 14 Dec: the archive MINIMUM is a flexible target (owner) — archive clips are steered in
     # (STEER_BONUS below, protected from the look-alike cut), other clips are not thrown out for it
     # Sources that are already black and white count towards the director's B/W share: with
@@ -1670,13 +1710,14 @@ def _direct(run: "ReelRun") -> None:
         moving = sync_plan.with_movement({i: paths[i] for i in rest if i < len(paths)}) if sync_v4.enabled() else set()
         if sync_v4.enabled():
             print(f"Sync V4: {len(moving)} of {len(rest)} clips have a clear movement, {surplus} to give up")
-        # Owner, 26 Dec: own scenes first for every director, so stock is given up before them
-        from . import scene_store
-        own = {i for i in rest if scene_store.ID.fullmatch(str(selected[i].id))}
-        drop(sorted(rest, key=lambda i: (i in steer, i in own, i in moving, scores[i]["score"] is None,
-                                         scores[i]["score"] or 0)), "lowest director score", limit=surplus)
-        print(f"Own scenes in the edit: {sum(i in own for i in usable if i not in left)} of "
-              f"{sum(1 for i in usable if i not in left)} clips")
+        # Owner, 26 Dec: the last source of his list is given up first, his own scenes last. Clips that keep
+        # a director's minimum (archive, people …) stay, but no stock clip does because of that.
+        drop(sorted(rest, key=lambda i: (i in steer and not source_order.is_stock(selected[i]),
+                                         -source_order.rank(selected[i]), i in moving, scores[i]["score"] is None,
+                                         scores[i]["score"] or 0)), "last in the order of sources", limit=surplus)
+    final = [source_order.source(selected[i]) for i in usable if i not in left]
+    print("Sources in the edit: " + ", ".join(f"{final.count(n)} {n}" for n in sorted(set(final), key=lambda n: (
+        source_order.ORDER.index(n) if n in source_order.ORDER else 99, n))))
     dram = direction_plan.get("dramaturgy") or {}
     open_fit = {i: director_scoring.opening_fit(dram.get("opening"), feats_all[i], people.get(i))
                 for i in usable if i not in left}
@@ -1692,7 +1733,9 @@ def _direct(run: "ReelRun") -> None:
         # P1 13 Dec: "schwaches Ende" — the ending also has to carry emotion (+0.1 per signal)
         end_fit = {i: (None if v is None else round(min(1.0, v + 0.1 * weak_end * (feats_all[i].get("emotion") or 0.0)), 4))
                    for i, v in end_fit.items()}
-    out.update(director_left_out=left,
+    if weak_inserts:
+        run.keep({"signature_slots": {r: i for r, i in signature_slots.items() if i not in weak_inserts}}, "signature_slots")
+    out.update(director_left_out=left | weak_inserts,
                director_scores={selected[i].id: dict(scores[i], people=people.get(i), emotion=emotion.get(i),
                                                      steer=steer.get(i, 0.0),
                                                      emotion_probe=emo_probe[i] if i < len(emo_probe) else None,
@@ -1702,7 +1745,7 @@ def _direct(run: "ReelRun") -> None:
                director_payoff_fit=pay_fit if any(v is not None for v in pay_fit) else None,
                director_ending_fit={i: v for i, v in end_fit.items() if v is not None} or None,
                people_flags=people, emotion_flags=emotion,
-               director_features={i: f for i, f in feats_all.items() if i not in left})
+               director_features={i: f for i, f in feats_all.items() if i not in left | weak_inserts})
     if any(v is not None for v in ref_probe):
         fits = [v for v in ref_probe if v is not None]
         print(f"Director {director_v2}: reference-film fit (CLIP, {direction_plan.get('bildwelt')}) "

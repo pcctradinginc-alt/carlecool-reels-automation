@@ -305,9 +305,10 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     return finish((chosen + deferred)[:limit])
 
 
-def private_first(pool: list, entries: dict, limit: int, private_limit: int) -> list:
+def private_first(pool: list, entries: dict, limit: int, private_limit: int, director: str | None = None) -> list:
     """Private scenes first (at most PER_FILM per film, `private_limit` in all); the other
-    library clips only fill up to `limit`. The order inside both groups is kept."""
+    library clips only fill up to `limit`: archives in the owner's order (source_order), then good
+    stock, weak stock only at the very end. The order inside every group is kept."""
     from collections import Counter
     from .scene_store import source_of
     films: Counter = Counter()
@@ -327,6 +328,9 @@ def private_first(pool: list, entries: dict, limit: int, private_limit: int) -> 
         by_id = {v.id: v for v in private}
         private = [by_id[c] for c in scene_store.beat_mix(by_id, private_limit, scene_store.motion())]
     private = private[:private_limit]
+    from . import source_order
+    other.sort(key=lambda v: (source_order.rank(v), source_order.is_stock(v)
+                              and not source_order.good_entry(entries.get(v.id) or {}, director)))
     return private + other[:max(0, limit - len(private))]
 
 
@@ -365,18 +369,21 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
                        limit=len(data.get("clips") or {}) if private_limit else limit,
                        diagnostics=diagnostics, plan=plan, used_at=used_at)
     if private_limit:
-        fresh = private_first(fresh, data["clips"], limit, private_limit)
+        fresh = private_first(fresh, data["clips"], limit, private_limit, director)
         own = sum((data["clips"].get(v.id) or {}).get("private_scene") is True for v in fresh)
         if reachable and own < private_limit * LOW_OWN:     # owner, 26 Dec: "sag, wenn irgendwo Material eng ist"
             from .health import note
             note("Eigenes Material", f"knapp für {(theme or '?').replace('_', ' ')}: {own} freie Szenen, "
-                 f"gewünscht sind {private_limit}. Den Rest füllt Stockmaterial")
+                 f"gewünscht sind {private_limit}. Den Rest füllen freie Archive, danach gutes Stockmaterial")
         if diagnostics is not None:
             diagnostics["selected"] = len(fresh)
     if len(fresh) >= limit or not locked:
         return fresh
     reserve = candidates(data, director=director, theme=theme,
                          exclude=set(exclude) | {v.id for v in fresh}, limit=max(limit * 4, 20), plan=plan)
+    if private_limit:       # owner, 26 Dec: a stock clip is not shown again soon unless it is really good
+        from .source_order import good_entry, is_stock
+        reserve = [v for v in reserve if not is_stock(v) or good_entry(data["clips"].get(v.id) or {}, director)]
     picked = oldest_first(reserve, used_at)[:limit - len(fresh)]
     if diagnostics is not None:  # audit, 13 Dec: "3 eligible, 4 used" = 3 unlocked + 1 locked reserve
         diagnostics["reserve_locked"] = len(picked)
