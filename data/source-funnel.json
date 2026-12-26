@@ -2,81 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-19T22:31:33+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 88,
-     "missing_cache": 22,
-     "raw_hits": 2,
-     "searches": 35
-    },
-    "europeana": {
-     "content_excluded": 1,
-     "raw_hits": 8,
-     "searches": 1
-    },
-    "nara": {
-     "content_excluded": 1
-    },
-    "peertube": {
-     "content_excluded": 1,
-     "raw_hits": 45,
-     "searches": 3
-    },
-    "pixabay": {
-     "content_excluded": 68,
-     "missing_cache": 60,
-     "raw_hits": 2355,
-     "searches": 56,
-     "used": 3
-    },
-    "prelinger": {
-     "content_excluded": 20,
-     "raw_hits": 70,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 3,
-     "raw_hits": 19,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 5,
-    "catalogued": 1470,
-    "downloaded": 6,
-    "library": {
-     "catalogued_director": 117,
-     "eligible": 4,
-     "reserve_locked": 0,
-     "selected": 2,
-     "with_file": 50
-    },
-    "library_rendered": 0,
-    "on_theme": 18,
-    "on_theme_left_out": {},
-    "reachable": 68,
-    "rendered": 3,
-    "screen_time": {
-     "pxb-161531": 8.25,
-     "pxb-211761": 4.88,
-     "pxb-41244": 6.08
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 14
-    }
-   },
-   "run": "50540946641",
-   "theme": "ballet_dance",
-   "used_ids": [
-    "pxb-211761",
-    "pxb-161531",
-    "pxb-41244"
-   ]
-  },
-  {
    "at": "2026-12-19T23:34:27+00:00",
    "counts": {
     "coverr": {
@@ -7570,6 +7495,39 @@
     "wm-87a69222e014",
     "wm-9ca7823b29bf"
    ]
+  },
+  {
+   "at": "2026-12-26T13:23:30+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 3
+    },
+    "europeana": {
+     "raw_hits": 34,
+     "searches": 2
+    },
+    "peertube": {
+     "raw_hits": 64,
+     "searches": 6
+    },
+    "pixabay": {
+     "refetched": 9
+    },
+    "prelinger": {
+     "content_excluded": 83,
+     "raw_hits": 145,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 5,
+     "raw_hits": 23,
+     "searches": 5
+    }
+   },
+   "kind": "library",
+   "run": "51950317942",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
