@@ -2,72 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-20T05:18:07+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 3,
-     "content_excluded": 38,
-     "missing_cache": 8,
-     "raw_hits": 2,
-     "searches": 30,
-     "used": 2
-    },
-    "pixabay": {
-     "content_excluded": 68,
-     "missing_cache": 23,
-     "raw_hits": 1807,
-     "searches": 38,
-     "used": 2
-    },
-    "upload": {
-     "used": 1
-    },
-    "wikimedia": {
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1475,
-    "downloaded": 14,
-    "library": {
-     "catalogued_director": 119,
-     "eligible": 10,
-     "reserve_locked": 0,
-     "selected": 2,
-     "with_file": 46
-    },
-    "library_rendered": 1,
-    "on_theme": 28,
-    "on_theme_left_out": {
-     "scene-fd41cecba37a208a8486f98a4eefc1b8": "look-alike cut"
-    },
-    "reachable": 64,
-    "rendered": 5,
-    "screen_time": {
-     "Vyw6p87xgY": 2.54,
-     "cLmjdsvlnF": 3.21,
-     "pxb-185786": 3.21,
-     "pxb-389767": 3.83,
-     "scene-a3201d3ef313ef2f5823501f95086aaa": 2.54
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 18
-    }
-   },
-   "run": "50583055901",
-   "theme": "step_knot",
-   "used_ids": [
-    "pxb-185786",
-    "cLmjdsvlnF",
-    "scene-a3201d3ef313ef2f5823501f95086aaa",
-    "Vyw6p87xgY",
-    "pxb-389767"
-   ]
-  },
-  {
    "at": "2026-12-20T06:30:22+00:00",
    "counts": {
     "coverr": {
@@ -7622,6 +7556,85 @@
    "used_ids": [
     "pxb-1366",
     "scene-e713d2a03310aa1d974277ffd9241e31"
+   ]
+  },
+  {
+   "at": "2026-12-26T22:57:33+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 1,
+     "missing_cache": 2,
+     "searches": 8
+    },
+    "europeana": {
+     "searches": 3
+    },
+    "nara": {
+     "content_excluded": 1,
+     "missing_cache": 4
+    },
+    "peertube": {
+     "raw_hits": 45,
+     "searches": 3,
+     "used": 1
+    },
+    "pixabay": {
+     "cap_reached": 2,
+     "content_excluded": 53,
+     "missing_cache": 16,
+     "raw_hits": 309,
+     "scene_failed": 1,
+     "searches": 8,
+     "used": 3
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 73,
+     "searches": 1
+    },
+    "wikimedia": {
+     "content_excluded": 5,
+     "raw_hits": 16,
+     "searches": 4
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1623,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 153,
+     "eligible": 2,
+     "reserve_locked": 0,
+     "selected": 2,
+     "with_file": 42
+    },
+    "library_rendered": 0,
+    "on_theme": 20,
+    "on_theme_left_out": {
+     "pxb-5277": "scene check"
+    },
+    "reachable": 60,
+    "rendered": 4,
+    "screen_time": {
+     "pt-e2026c3e-43e7-4697-af3d-fb63896559b0": 1.04,
+     "pxb-21115": 1.75,
+     "pxb-325563": 4.58,
+     "pxb-3608": 1.08
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 18
+    }
+   },
+   "run": "52016382723",
+   "theme": "tokyo",
+   "used_ids": [
+    "pxb-3608",
+    "pt-e2026c3e-43e7-4697-af3d-fb63896559b0",
+    "pxb-325563",
+    "pxb-21115"
    ]
   }
  ]
