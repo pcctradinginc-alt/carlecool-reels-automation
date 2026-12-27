@@ -1,108 +1,108 @@
 {
- "at": "2026-12-27T05:41:17+00:00",
+ "at": "2026-12-27T15:20:10+00:00",
  "min_n": 40,
- "decisions": 217,
- "labelled": 194,
+ "decisions": 218,
+ "labelled": 195,
  "critic_score": {
-  "auc": 0.585,
+  "auc": 0.589,
   "ci90": [
-   0.511,
-   0.649
+   0.516,
+   0.653
   ],
-  "n_good": 105,
+  "n_good": 106,
   "n_bad": 75,
   "status": "validated"
  },
  "plan_total": {
   "auc": 0.332,
   "ci90": [
-   0.25,
-   0.431
+   0.247,
+   0.422
   ],
-  "n_good": 51,
+  "n_good": 52,
   "n_bad": 45,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.634,
+   "auc": 0.639,
    "ci90": [
-    0.541,
-    0.725
+    0.553,
+    0.724
    ],
-   "n_good": 51,
+   "n_good": 52,
    "n_bad": 45,
    "status": "validated"
   },
   "quality": {
-   "auc": 0.53,
+   "auc": 0.52,
    "ci90": [
-    0.422,
-    0.623
+    0.412,
+    0.606
    ],
-   "n_good": 51,
+   "n_good": 52,
    "n_bad": 45,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.327,
+   "auc": 0.337,
    "ci90": [
-    0.238,
-    0.421
+    0.243,
+    0.43
    ],
-   "n_good": 51,
+   "n_good": 52,
    "n_bad": 45,
    "status": "not predictive"
   },
   "variety": {
-   "auc": 0.466,
+   "auc": 0.471,
    "ci90": [
-    0.374,
-    0.558
+    0.384,
+    0.563
    ],
-   "n_good": 51,
+   "n_good": 52,
    "n_bad": 45,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.564,
+   "auc": 0.573,
    "ci90": [
-    0.46,
-    0.651
+    0.484,
+    0.663
    ],
-   "n_good": 51,
+   "n_good": 52,
    "n_bad": 45,
    "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.424,
+   "auc": 0.417,
    "ci90": [
-    0.351,
-    0.494
+    0.343,
+    0.486
    ],
-   "n_good": 51,
+   "n_good": 52,
    "n_bad": 45,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.54,
+   "auc": 0.549,
    "ci90": [
-    0.445,
-    0.639
+    0.454,
+    0.647
    ],
-   "n_good": 51,
+   "n_good": 52,
    "n_bad": 45,
    "status": "not predictive"
   }
  },
  "critic_score_by_director": {
   "anthony_mandler": {
-   "auc": 0.889,
+   "auc": 0.903,
    "ci90": [
-    0.667,
+    0.708,
     1.0
    ],
-   "n_good": 7,
+   "n_good": 8,
    "n_bad": 9,
    "status": "insufficient"
   },
