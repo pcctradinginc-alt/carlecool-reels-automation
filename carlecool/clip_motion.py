@@ -321,15 +321,12 @@ def put_batch(client, bucket, records: dict) -> str | None:
 
 def load_all(client, bucket, clips: dict) -> dict:
     """{clip id: record} for the clips of the catalogue; records of other bytes are left out."""
-    from .scene_store import PREFIX, read_json
-    from concurrent.futures import ThreadPoolExecutor
-    keys = [obj["Key"] for page in client.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=PREFIX + "motion/")
-            for obj in page.get("Contents", [])
-            if re.search(rf"/motion/v{VERSION}-[0-9a-f]{{32}}\.json$", obj["Key"])]
+    from . import scene_bundle
+    listed = [obj for obj in scene_bundle.listing(client, bucket, "motion/")
+              if re.search(rf"/motion/v{VERSION}-[0-9a-f]{{32}}\.json$", obj["Key"])]
     out = {}
-    with ThreadPoolExecutor(8) as pool:      # many small batches: read side by side
-        for batch in pool.map(lambda key: read_json(client, bucket, key), keys):
-            for cid, record in (batch.get("clips") or {}).items():
-                if cid in clips and valid(record, clips[cid].get("sha256")):
-                    out[cid] = record
+    for batch in scene_bundle.read_all(client, bucket, listed):
+        for cid, record in (batch.get("clips") or {}).items():
+            if cid in clips and valid(record, clips[cid].get("sha256")):
+                out[cid] = record
     return out

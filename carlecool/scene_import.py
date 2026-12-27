@@ -562,6 +562,8 @@ def main():
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
                 print(f"- Request {i}: {msg}", file=out)
+    from .scene_bundle import refresh_after_import
+    refresh_after_import()
     return int(failed)
 
 
