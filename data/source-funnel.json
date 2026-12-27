@@ -2,46 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-21T15:29:55+00:00",
-   "counts": {
-    "coverr": {
-     "refetched": 1
-    },
-    "europeana": {
-     "raw_hits": 2,
-     "refetched": 3,
-     "searches": 4
-    },
-    "nara": {
-     "refetched": 1
-    },
-    "peertube": {
-     "content_excluded": 2,
-     "raw_hits": 74,
-     "refetched": 1,
-     "searches": 5
-    },
-    "pixabay": {
-     "refetched": 5
-    },
-    "prelinger": {
-     "content_excluded": 56,
-     "raw_hits": 130,
-     "refetched": 1,
-     "searches": 3
-    },
-    "wikimedia": {
-     "content_excluded": 4,
-     "raw_hits": 10,
-     "searches": 8
-    }
-   },
-   "kind": "library",
-   "run": "50828031420",
-   "theme": "archive",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-21T17:36:16+00:00",
    "counts": {
     "coverr": {
@@ -7578,6 +7538,96 @@
    "run": "52155213728",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-27T20:53:04+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 74,
+     "missing_cache": 26,
+     "raw_hits": 2,
+     "searches": 9,
+     "used": 1
+    },
+    "dvids": {
+     "missing_cache": 18
+    },
+    "europeana": {
+     "content_excluded": 1,
+     "download_errors": 2,
+     "missing_cache": 2,
+     "raw_hits": 3,
+     "searches": 5
+    },
+    "nara": {
+     "missing_cache": 16
+    },
+    "openverse": {
+     "searches": 4
+    },
+    "owned": {
+     "scene_failed": 1,
+     "used": 5
+    },
+    "pixabay": {
+     "content_excluded": 65,
+     "missing_cache": 34,
+     "raw_hits": 354,
+     "searches": 9
+    },
+    "prelinger": {
+     "content_excluded": 4,
+     "missing_cache": 35,
+     "raw_hits": 74,
+     "searches": 1
+    },
+    "wikimedia": {
+     "missing_cache": 4,
+     "searches": 12
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 11,
+    "catalogued": 1658,
+    "downloaded": 22,
+    "library": {
+     "catalogued_director": 105,
+     "eligible": 15,
+     "reserve_locked": 1,
+     "selected": 6,
+     "with_file": 15
+    },
+    "library_rendered": 0,
+    "on_theme": 75,
+    "on_theme_left_out": {
+     "homecoming-c15dacc9-night": "scene check"
+    },
+    "reachable": 75,
+    "rendered": 6,
+    "screen_time": {
+     "RumYOD3gR2": 1.58,
+     "homecoming-7371f5bc-wedding-hug": 2.75,
+     "homecoming-c5aab93c-classroom": 1.58,
+     "homecoming-c5aab93c-sailor": 6.29,
+     "homecoming-cf652b2b-glass-door": 3.17,
+     "homecoming-cf652b2b-round-table": 3.17
+    },
+    "stock": {
+     "candidates": 60,
+     "on_theme": 59
+    }
+   },
+   "run": "52168437186",
+   "theme": "family_homecoming",
+   "used_ids": [
+    "homecoming-c5aab93c-classroom",
+    "homecoming-cf652b2b-glass-door",
+    "homecoming-cf652b2b-round-table",
+    "homecoming-c5aab93c-sailor",
+    "homecoming-7371f5bc-wedding-hug",
+    "RumYOD3gR2"
+   ]
   }
  ]
 }
