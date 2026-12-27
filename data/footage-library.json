@@ -58104,7 +58104,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.603,
@@ -61836,7 +61836,7 @@
   },
   "pxb-120681": {
    "added": "2026-12-11T10:15:41+00:00",
-   "checked_at": "2026-12-26T22:45:05+00:00",
+   "checked_at": "2026-12-27T00:03:20+00:00",
    "creator_name": "Matthias_Groeneveld",
    "creator_url": "https://pixabay.com/videos/id-120681/",
    "director": "sport",
@@ -61889,7 +61889,7 @@
    },
    "height": 720,
    "id": "pxb-120681",
-   "last_used": "2026-12-26T22:45:05+00:00",
+   "last_used": "2026-12-27T00:03:20+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-120681/",
@@ -61897,7 +61897,8 @@
    "runs": [
     "48756764466",
     "51977959313",
-    "52016392571"
+    "52016392571",
+    "52024159807"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -61911,7 +61912,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.482,
@@ -61920,10 +61921,10 @@
       "light_color": 0.751,
       "motion": 0.29,
       "narrative": 1.0,
-      "originality": 0.333,
+      "originality": 0.25,
       "technical": 0.519
      },
-     "score": 0.5891,
+     "score": 0.5849,
      "themes": {
       "running": true
      },
@@ -62081,7 +62082,7 @@
   },
   "pxb-189733": {
    "added": "2026-12-11T10:17:00+00:00",
-   "checked_at": "2026-12-26T22:45:05+00:00",
+   "checked_at": "2026-12-27T00:03:20+00:00",
    "creator_name": "Amorn_mimi",
    "creator_url": "https://pixabay.com/videos/id-189733/",
    "director": "sport",
@@ -62134,14 +62135,15 @@
    },
    "height": 1440,
    "id": "pxb-189733",
-   "last_used": "2026-12-26T22:45:05+00:00",
+   "last_used": "2026-12-27T00:03:20+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-189733/",
    "query": "runner",
    "runs": [
     "48756764466",
-    "52016392571"
+    "52016392571",
+    "52024159807"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -62174,19 +62176,19 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
-      "authenticity": 0.423,
-      "composition": 0.519,
-      "emotion": 0.4,
-      "light_color": 0.647,
-      "motion": 0.771,
+      "authenticity": 0.42,
+      "composition": 0.512,
+      "emotion": 0.395,
+      "light_color": 0.65,
+      "motion": 0.775,
       "narrative": 1.0,
-      "originality": 0.5,
-      "technical": 0.586
+      "originality": 0.333,
+      "technical": 0.521
      },
-     "score": 0.6219,
+     "score": 0.6076,
      "themes": {
       "running": true
      },
@@ -62896,7 +62898,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.626,
@@ -77050,7 +77052,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.976,
@@ -77601,7 +77603,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.675,
@@ -77808,7 +77810,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.633,
@@ -78165,7 +78167,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.591,
@@ -78261,7 +78263,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 1.0,
@@ -79053,7 +79055,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.652,
@@ -80998,7 +81000,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.738,
@@ -81675,7 +81677,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.694,
@@ -82030,7 +82032,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.712,
@@ -83010,7 +83012,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-26T22:43:19+00:00",
+     "at": "2026-12-27T00:01:48+00:00",
      "coverage": 1.0,
      "parts": {
       "authenticity": 0.207,
