@@ -3,24 +3,27 @@
     python scripts/sync_v4_pairs.py fetch  WORK [--real 12]   clips of the private archive (needs its access)
     python scripts/sync_v4_pairs.py render WORK [--jobs 3] [--only pair|director,…] [--songs DIR]
     python scripts/sync_v4_pairs.py report WORK               table (Markdown) + WORK/report.json
-    python scripts/sync_v4_pairs.py join   DIR                one report from several report-*.json
+    python scripts/sync_v4_pairs.py join   DIR [--real 12]    one report from several report-*.json; names what is missing
     python scripts/sync_v4_pairs.py blind  WORK               WORK/blind: both versions as A and B, the key apart
     python scripts/sync_v4_pairs.py page   DIR                DIR/index.html: compare A and B, copy the answer
     python scripts/sync_v4_pairs.py votes  DIR --answer "01A 02B 03="    the answer against the key
 
---real N: the first N of 30 fixed pairs (five per director) with the owner's own songs, a different one per
-pair as far as there are enough, and other clips when a theme comes back. Runs on GitHub
-(.github/workflows/sync-v4-pairs.yml), because the songs are only loaded there.
+--real N: the first N of 30 fixed pairs (five per director) with the owner's own songs, never the same song twice
+(with fewer songs than pairs it stops: a repeated song is no independent vote), and other clips when a theme comes
+back. Runs on GitHub (.github/workflows/sync-v4-pairs.yml), because the songs are only loaded there.
 
 One pair per director through carlecool.main (preview, offline, no mail, no publication): the same
 permitted private clips, song and song part; only CARLECOOL_SYNC_V4 differs. Three of the six songs
 have a break and a drop at KNOWN times. The songs are synthetic unless --songs names a folder with
 <director>.mp3|wav (the owner's own); their events are then unknown and the drop is not judged.
 
-Both versions are measured by the same instruments:
+Both versions are measured by the same instruments. The first two are the ones V4 itself plans with, so they show
+whether V4 does what it plans, not whether that is right; `ears` and `v3_eye` are the check against that:
   cuts      found in the picture against accents heard in the delivered audio (validation.py)
   planned   movements the edit put on the music (off: only those), found by sync_plan.measure
   visible   EVERY clear movement in the file, planned or not, against the heard accents
+  ears      every planned cut against the onsets of three common detectors neither version plans with
+  v3_eye    the planned movements found by the detector V3 is judged with in production
   drop      the cut nearest to the known drop
   impulses  what the clips offered, what was planned, dropped, measured, not measurable and left unused
 What cannot be measured is listed and never counted as a hit. Videos stay in WORK or go to the private
@@ -111,19 +114,32 @@ def permitted(clips: dict, director: str, theme: str, turn: int = 0) -> list[str
     return out
 
 
+def _one_token():
+    """A session that asks SoundCloud for its token once: production needs the same small quota."""
+    import requests
+
+    class Once(requests.Session):
+        token = None
+
+        def post(self, *args, **kw):
+            self.token = self.token or super().post(*args, **kw)
+            return self.token
+    return Once()
+
+
 def load_songs(work: Path, pairs: dict, total: int) -> None:
     """The owner's songs, one per pair: the song pool first, then his newest uploads. No title is printed."""
     from carlecool import songpool
     from carlecool.audio import locate_original
     from carlecool.config import Settings
     from carlecool.soundcloud import fetch_tracks
-    tracks = {t.id: t for t in [*fetch_tracks(Settings(), pool=songpool.load()), *fetch_tracks(Settings())]}
+    once = _one_token()
+    tracks = {t.id: t for t in [*fetch_tracks(Settings(), once, songpool.load()), *fetch_tracks(Settings(), once)]}
     ids = list(tracks)
     (work / "songs").mkdir(parents=True, exist_ok=True)
     for name, pair in pairs.items():
-        start = pair["number"] - 1
-        for k in range(len(ids)):   # a song without a usable file: the next one no other pair starts with
-            i = (start + k * total) % len(ids)
+        # its own song; without a usable file the next one that belongs to no other pair (the jobs do not see each other)
+        for i in range(pair["number"] - 1, len(ids), total):
             try:
                 found = Path(locate_original(tracks[ids[i]], work / "songs" / f"{name}.mp3"))
             except Exception as exc:
@@ -131,10 +147,10 @@ def load_songs(work: Path, pairs: dict, total: int) -> None:
                 continue
             if found != work / "songs" / f"{name}.mp3":
                 shutil.copy(found, work / "songs" / f"{name}{found.suffix}")
-            pair["song"] = i + 1
+            pair.update(song=i + 1, track=str(ids[i]))      # the place in the list changes with every upload, the id does not
             break
         else:
-            raise RuntimeError("No song available")
+            raise RuntimeError(f"{name}: no song of its own among {len(ids)} for {total} pairs")
     print(f"{len(ids)} songs, used: " + ", ".join(f"{n} song {p['song']}" for n, p in pairs.items()))
 
 
@@ -226,6 +242,7 @@ def render(job) -> str:
                    CARLECOOL_OPENVERSE="off", CARLECOOL_ARCHIVES="off", CARLECOOL_SEMANTIC="off",
                    CARLECOOL_MATERIAL_CHECK="off", CARLECOOL_PRIVATE_SCENES="on", CARLECOOL_STYLE=director,
                    CARLECOOL_THEME=theme, CARLECOOL_TREND_VARIANT="off",
+                   CARLECOOL_PIPELINE="cinematic",      # as every scheduled Reel (daily-reel.yml): it plans the cuts
                    CARLECOOL_TITLE_CARD="off", REEL_SECONDS="20", CARLECOOL_LENGTH="long", REEL_WIDTH="1080",
                    REEL_HEIGHT="1920",
                    COVERR_API_KEY="", PIXABAY_API_KEY="", SOUNDCLOUD_CLIENT_ID="", SOUNDCLOUD_CLIENT_SECRET="",
@@ -246,13 +263,40 @@ def render(job) -> str:
     return f"{name} {mode}: ok"
 
 
+def ears(video: Path, cuts: list, duration: float, count: int) -> dict:
+    """{ear: [cuts within 80 ms, what chance alone would reach]} with onsets of common detectors that neither version
+    plans with; each gives its `count` strongest, as many as V4's ear hears, so that none wins by hearing more."""
+    import librosa
+    import numpy as np
+    from scipy.signal import find_peaks
+    rate, hop = 22050, 128
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, np.float32)
+    percussive = librosa.decompose.hpss(librosa.stft(y, n_fft=1024, hop_length=hop))[1]
+    level = np.log(librosa.feature.rms(y=y, frame_length=512, hop_length=hop)[0] + 1e-4)
+    curves = {"flux": librosa.onset.onset_strength(y=y, sr=rate, hop_length=hop),
+              "percussive": librosa.onset.onset_strength(S=librosa.amplitude_to_db(np.abs(percussive)), sr=rate, hop_length=hop),
+              "energy": np.maximum(0, np.diff(level, prepend=level[0]))}
+    out = {}
+    for name, curve in curves.items():
+        peaks = find_peaks(curve, distance=int(.12 * rate / hop))[0]
+        onsets = peaks[np.argsort(-curve[peaks])][:count] * hop / rate
+
+        def near(times):
+            return np.array([np.min(np.abs(onsets - t)) if len(onsets) else 9.0 for t in times]) <= .08
+        out[name] = [int(near(cuts).sum()), round(float(near(np.arange(0, duration, .005)).mean()), 3)]
+    return out
+
+
 def measure(folder: Path, truth: list, records: dict) -> dict:
-    from carlecool import clip_motion, sync_plan, validation
+    from carlecool import clip_motion, render as production, sync_plan, validation
     meta = json.loads((folder / "meta.json").read_text())
     video, v = folder / "reel.mp4", meta["v3"]["validation"]
     facts, cuts = meta.get("reel_facts") or {}, meta["cut_times"]
     # Both halves with the same eye and the same ear: while rendering, V3 is judged by a coarser ear than V4
     # (validation.measure, dense), which is no comparison. Cuts off the beat on purpose count for both.
+    # It is the ear V4 plans with. `ears` below asks others.
     accents = validation.band_accents(validation.decode_audio(video))
     heard = [t for t, _ in accents]
     same = validation.measure(video, fps=24, planned_cuts=cuts, music_events=[], motion=None, planned_holds=[],
@@ -281,7 +325,9 @@ def measure(folder: Path, truth: list, records: dict) -> dict:
             "clips": used,
             "cut_80": same.get("cut_sync_within_80ms"), "cut_median_ms": same.get("cut_sync_median_abs_ms"),
             "cut_coverage": same.get("cut_measurement_coverage"),
+            "cuts": len(cuts), "ears": ears(video, cuts, float(meta["duration"]), len(heard)),
             "planned": len(points), "planned_measured": len(errors), "planned_errors_ms": errors,
+            "v3_eye": _v3_eye(production.measure_sync(video, points, 24, cuts)),
             "impulses": {
                 "offered": sum(i["strength"] >= sync_plan.MIN_STRENGTH for c in used
                                for i in (records.get(c) or {}).get("impulses") or ()),
@@ -296,6 +342,12 @@ def measure(folder: Path, truth: list, records: dict) -> dict:
             "drop_planned_ms": [round((min(cuts, key=lambda c: abs(c - d)) - d) * 1000) for d in drops],
             "drops": len(drops), "coherence": meta.get("coherence"),
             "violations": (v.get("verdict") or {}).get("violations"), "unmeasured": (v.get("verdict") or {}).get("unmeasured")}
+
+
+def _v3_eye(check: dict | None) -> list[int]:
+    """[movements found, of these within 80 ms]"""
+    found = (check or {}).get("errors_ms") or []
+    return [len(found), sum(abs(e) <= 80 for e in found)]
 
 
 def report(work: Path, known: bool = True) -> dict:
@@ -328,6 +380,12 @@ def summary(rows: dict) -> dict:
         rated = [x for x in r if x["cut_80"] is not None]
         covered = [x["cut_coverage"] for x in r if x["cut_coverage"] is not None]
         drift = [max(abs(x["drift_ms"]), abs(x["audio_offset_ms"] or 0.0)) for x in r if x["drift_ms"] is not None]
+        cuts = sum(x["cuts"] for x in r)
+        goals = [{"cuts": (x["cut_80"] or 0) >= GOALS["cut_80"], "cut_coverage": (x["cut_coverage"] or 0) >= GOALS["coverage"],
+                  "movements": bool(x["planned_errors_ms"]) and
+                  sum(abs(e) <= 80 for e in x["planned_errors_ms"]) >= GOALS["motion_80"] * x["planned"],
+                  "drift": x["drift_ms"] is not None and
+                  max(abs(x["drift_ms"]), abs(x["audio_offset_ms"] or 0.0)) <= GOALS["drift_ms"]} for x in r]
         return {"reels": len(r), "cut_80": round(statistics.mean(x["cut_80"] for x in rated), 3) if rated else None,
                 "cut_median_ms": round(statistics.median(x["cut_median_ms"] for x in rated), 1) if rated else None,
                 "cut_coverage": round(statistics.mean(covered), 3) if covered else None,
@@ -341,18 +399,20 @@ def summary(rows: dict) -> dict:
                              ("offered", "planned", "measured", "not_measurable", "unused", "unused_on_accent")},
                 "dropped": sum(sum(x["impulses"]["dropped"].values()) for x in r),
                 "visible": sum(x["visible"] for x in r), "visible_80": sum(x["visible_80"] for x in r),
+                "visible_chance": round(sum(x["chance"] * x["visible"] for x in r) / max(1, sum(x["visible"] for x in r)), 3),
+                "cuts": cuts,       # {ear: [cuts within 80 ms, expected by chance]}
+                "ears": {e: [sum(x["ears"][e][0] for x in r), round(sum(x["ears"][e][1] * x["cuts"] for x in r), 1)]
+                         for e in (r[0]["ears"] if r else ())},
+                "v3_eye": [sum(x["v3_eye"][k] for x in r) for k in (0, 1)],
                 "drop_error_ms": [e for x in r for e in x["drop_error_ms"]],
-                "reached": {"cuts": sum((x["cut_80"] or 0) >= GOALS["cut_80"] for x in r),
-                            "cut_coverage": sum((x["cut_coverage"] or 0) >= GOALS["coverage"] for x in r),
-                            "movements": sum(bool(x["planned_errors_ms"]) and
-                                             sum(abs(e) <= 80 for e in x["planned_errors_ms"]) >= GOALS["motion_80"] * x["planned"]
-                                             for x in r),
-                            "drift": sum(d <= GOALS["drift_ms"] for d in drift)}}
+                "reached": {**{k: sum(g[k] for g in goals) for k in ("cuts", "cut_coverage", "movements", "drift")},
+                            "all": sum(all(g.values()) for g in goals)}}
     return {"off": total("off"), "on": total("on"), "goals": GOALS}
 
 
-def join(folder: Path) -> dict:
-    """One report from the reports of several jobs (report-*.json)."""
+def join(folder: Path, real: int = 0, first: int = 1) -> dict:
+    """One report from the reports of several jobs (report-*.json). A job that died left no report: its pairs are
+    known from the plan (real, first) and are named too."""
     rows, missing = {}, {}
     for path in sorted(folder.glob("report-*.json")):
         part = json.loads(path.read_text())
@@ -360,6 +420,7 @@ def join(folder: Path) -> dict:
         missing.update(part.get("missing") or {})
     if not rows:
         raise SystemExit("No report to join")
+    missing.update({n: ["off", "on"] for n, p in real_pairs(real).items() if p["number"] >= first and n not in rows and n not in missing})
     result = {"pairs": dict(sorted(rows.items())), "missing": dict(sorted(missing.items())), **summary(rows)}
     (folder / "report.json").write_text(json.dumps(result, indent=1))
     table(result)
@@ -395,6 +456,12 @@ def table(result: dict) -> None:
               + both(lambda r: f"{r['planned']}/{r.get('planned_measured', r.get('measured'))}")
               + f" | {both(hits)} | {both(med)} | " + both(lambda r: f"{r['visible_80']}/{r['visible']}")
               + f" | {both(drop)} |")
+    print("\n| Every planned cut within 80 ms, heard by another ear | off | on |\n|---|---|---|")
+    for e in result["on"]["ears"]:
+        print(f"| {e} | " + " | ".join(f"{result[m]['ears'][e][0]} of {result[m]['cuts']} (chance {result[m]['ears'][e][1]:.0f})"
+                                       for m in ("off", "on")) + " |")
+    print("| planned movements found by V3's eye, of these ±80 ms | "
+          + " | ".join(f"{result[m]['v3_eye'][0]} of {result[m]['planned']}, {result[m]['v3_eye'][1]}" for m in ("off", "on")) + " |\n")
     for d, without in (result.get("missing") or {}).items():
         print(f"{d}: NOT PRODUCED ({', '.join(without)}), not part of any number above")
     for d, x in rows.items():
@@ -466,6 +533,8 @@ def votes(folder: Path, answer: str) -> dict:
     from carlecool.blind_evaluation import summarize
     key = {n: k for p in sorted(folder.glob("key-*.json")) for n, k in json.loads(p.read_text()).items()}
     given = {a[:2]: a[2:] for a in answer.split()}
+    if len(given) < len(answer.split()):
+        raise ValueError("The answer names a pair twice")
     if set(given) - set(key) or not set(given.values()) <= {"A", "B", "="}:
         raise ValueError("The answer names a pair without a key, or something other than A, B or =")
     out = summarize([{"track_id": str(key[n]["song"]), "blind_key": key[n]["blind_key"],
@@ -491,7 +560,8 @@ def main() -> None:
     if a.step == "fetch":
         fetch(work, a.real, a.only, a.first)
     elif a.step == "join":
-        join(work)
+        if join(work, a.real, a.first)["missing"]:
+            raise SystemExit("Not every pair of this comparison was made")
     elif a.step == "blind":
         blind(work)
     elif a.step == "page":
