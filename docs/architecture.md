@@ -36,9 +36,13 @@ when a shot was rendered twice.
 
 ## How the change was checked
 
-Six real orders of the main program were recorded and rendered with the old and the new code in 71 variations
-(all six directors, former looks, Sync V4 on and off, formats, twists, wide clips, clips with text, 60 fps clips):
-the videos are the same bit for bit, and so are the reports and the log lines. The 49 functions of `main.py` moved word
-for word; a comparison of their syntax trees proves it.
+Six real orders of the main program were recorded and rendered with the old and the new code in 98 variations (all six
+directors, former looks, Sync V4 on and off, formats, twists, wide and unmoved clips, clips with text, 60 fps clips,
+second takes, forced faults): the videos are the same bit for bit, and in 96 of the 98 so are the reports. The other two
+shrink the file for the mail; there the encoder gives slightly different pictures on every run, with the old code too. The
+logs have the same lines, apart from the new notes of the plan. These orders run through 943 of the 970 statements of the old function; of
+the other 27, six refuse a wrong order and most are fallbacks for clips that cannot be measured.
+
+The 49 functions of `main.py` moved word for word; a comparison of their syntax trees proves it.
 
 To take it back: "Revert" on the pull request. No data and no setting changes.
