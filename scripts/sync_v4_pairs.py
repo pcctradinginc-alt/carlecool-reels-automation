@@ -229,7 +229,10 @@ def render(job) -> str:
                    CARLECOOL_TITLE_CARD="off", REEL_SECONDS="20", CARLECOOL_LENGTH="long", REEL_WIDTH="1080",
                    REEL_HEIGHT="1920",
                    COVERR_API_KEY="", PIXABAY_API_KEY="", SOUNDCLOUD_CLIENT_ID="", SOUNDCLOUD_CLIENT_SECRET="",
-                   PUBLISH_ENABLED="false", CARLECOOL_SYNC_V4=mode, PYTHONPATH=str(ROOT), PYTHONHASHSEED="0")
+                   PUBLISH_ENABLED="false", CARLECOOL_SYNC_V4=mode, PYTHONPATH=str(ROOT), PYTHONHASHSEED="0",
+                   # two productions that start together must not share librosa's compiled code: written by both
+                   # at once it made every later one end without a word (run 52088601513, 6 of 12 pairs)
+                   NUMBA_CACHE_DIR=str(root / "numba"), PYTHONFAULTHANDLER="1", PYTHONUNBUFFERED="1")
         if not songs:
             env["CARLECOOL_EXCERPT"] = "start"  # their events are known from the start; a real song: as in production
         done = subprocess.run([sys.executable, str(Path(__file__).resolve()), "child", str(work), "--only", name],
@@ -237,7 +240,7 @@ def render(job) -> str:
         out.mkdir(parents=True)
         (out / "log.txt").write_text(done.stdout + "\n" + done.stderr)
         if done.returncode:
-            return f"{name} {mode}: FAILED, see log.txt"
+            return f"{name} {mode}: FAILED (exit {done.returncode}), see log.txt"
         shutil.copy(root / "output/carlecool_1000.mp4", out / "reel.mp4")
         shutil.copy(root / "output/reel_metadata.json", out / "meta.json")
     return f"{name} {mode}: ok"
@@ -298,14 +301,17 @@ def measure(folder: Path, truth: list, records: dict) -> dict:
 def report(work: Path, known: bool = True) -> dict:
     import statistics
     import structure_sweep
-    rows, records = {}, json.loads((work / "pool.json").read_text())["records"]
+    rows, missing, records = {}, {}, json.loads((work / "pool.json").read_text())["records"]
     for d, (director, theme) in pairs_of(work).items():
-        if all((work / f"{d}_{m}/meta.json").is_file() for m in ("off", "on")):
+        without = [m for m in ("off", "on") if not (work / f"{d}_{m}/meta.json").is_file()]
+        if without:
+            missing[d] = without
+        else:
             truth = structure_sweep.song(**PAIRS[director][1])[1] if known else []
             rows[d] = {"theme": theme, **{m: measure(work / f"{d}_{m}", truth, records) for m in ("off", "on")}}
             both = [set(rows[d][m].pop("clips")) for m in ("off", "on")]  # no clip names in the report
             rows[d]["clips"] = {"off": len(both[0]), "on": len(both[1]), "shared": len(both[0] & both[1])}
-    result = {"pairs": rows, **summary(rows)}
+    result = {"pairs": rows, "missing": missing, **summary(rows)}
     (work / "report.json").write_text(json.dumps(result, indent=1))
     table(result)
     return result
@@ -347,12 +353,14 @@ def summary(rows: dict) -> dict:
 
 def join(folder: Path) -> dict:
     """One report from the reports of several jobs (report-*.json)."""
-    rows = {}
+    rows, missing = {}, {}
     for path in sorted(folder.glob("report-*.json")):
-        rows.update(json.loads(path.read_text())["pairs"])
+        part = json.loads(path.read_text())
+        rows.update(part["pairs"])
+        missing.update(part.get("missing") or {})
     if not rows:
         raise SystemExit("No report to join")
-    result = {"pairs": dict(sorted(rows.items())), **summary(rows)}
+    result = {"pairs": dict(sorted(rows.items())), "missing": dict(sorted(missing.items())), **summary(rows)}
     (folder / "report.json").write_text(json.dumps(result, indent=1))
     table(result)
     return result
@@ -387,6 +395,8 @@ def table(result: dict) -> None:
               + both(lambda r: f"{r['planned']}/{r.get('planned_measured', r.get('measured'))}")
               + f" | {both(hits)} | {both(med)} | " + both(lambda r: f"{r['visible_80']}/{r['visible']}")
               + f" | {both(drop)} |")
+    for d, without in (result.get("missing") or {}).items():
+        print(f"{d}: NOT PRODUCED ({', '.join(without)}), not part of any number above")
     for d, x in rows.items():
         same = x["off"]["excerpt_start"] == x["on"]["excerpt_start"] and x["off"]["duration"] == x["on"]["duration"]
         print(f"{d}: same song part and length: {same}; shared clips {x['clips']['shared']} of {x['clips']['off']}/"
@@ -504,8 +514,12 @@ def main() -> None:
                     w.setnchannels(1), w.setsampwidth(2), w.setframerate(structure_sweep.SR)
                     w.writeframes((y * 30000).astype(np.int16).tobytes())
         with ThreadPoolExecutor(a.jobs) as pool:
+            lines = []
             for line in pool.map(render, [(work, d, m, a.songs) for d in names for m in a.modes.split(",")]):
+                lines.append(line)
                 print(line, flush=True)
+        if any("FAILED" in line for line in lines):
+            raise SystemExit("Not every production of this comparison was made")
     else:
         report(work, known=not (a.songs or (work / "pairs.json").is_file()))
 

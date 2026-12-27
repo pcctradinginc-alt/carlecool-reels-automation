@@ -72,6 +72,7 @@ jobs:
       - name: Render each pair (no access to anything)
         run: PYTHONPATH=. python scripts/sync_v4_pairs.py render "$RUNNER_TEMP/pairs" --jobs 2
       - name: Measure the finished files
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           PYTHONPATH=. python scripts/sync_v4_pairs.py report "$RUNNER_TEMP/pairs" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -87,6 +88,7 @@ jobs:
           zip -q "blind/logs-${{ matrix.director }}.zip" ./*/log.txt ./*/meta.json
           gh release upload "$TAG" blind/* -R "$FOOTAGE_REPO" --clobber >/dev/null
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: sync-v4-${{ matrix.director }}
           path: report-${{ matrix.director }}.json

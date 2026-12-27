@@ -139,3 +139,13 @@ def test_the_workflow_starts_by_hand_and_keeps_every_video_private():
     assert "env" not in render
     prepare = flow["jobs"]["prepare"]["steps"][0]["run"]
     assert prepare.index(".private") < prepare.index("release create")
+
+
+def test_a_pair_that_was_not_produced_is_named_and_never_counted(tmp_path, capsys):
+    """Run 52088601513 lost 6 of 12 pairs and still ended green, with a table that did not say so."""
+    (tmp_path / "pool.json").write_text(json.dumps({"records": {}, "chosen": {}, "clips": {}}))
+    (tmp_path / "pairs.json").write_text(json.dumps({"01-sport": {"director": "sport", "theme": "running"}}))
+    result = sp.report(tmp_path, known=False)
+    assert result["missing"] == {"01-sport": ["off", "on"]} and result["pairs"] == {} and result["on"]["reels"] == 0
+    assert "01-sport: NOT PRODUCED (off, on)" in capsys.readouterr().out
+    assert WORKFLOW.read_text().count("if: ${{ !cancelled() }}") == 4      # a lost pair makes the job red, the others are still measured
