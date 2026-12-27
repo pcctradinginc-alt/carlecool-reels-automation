@@ -63,7 +63,7 @@ Built **on top of** v4 (the reverted Creative v5 replaced the v4 search lanes an
 
 ### Song naming and end title card
 
-- **Pexels:** removed (owner, 13 Dec — Pexels issues no new API keys). Stock comes from Pixabay and Coverr.
+- **Pexels:** removed (owner, 13 Dec — Pexels issues no new API keys). Stock comes from Pixabay and Coverr, after the own archive and the free archives and only when the clip is good (docs/source-order.md).
 - **Song name everywhere:** `carl e cool - <title>` (spelling of the Apple Music/Deezer profile; override with variable `CARLECOOL_ARTIST_NAME`) on Instagram's audio label (`audio_name` / Zernio `audioName`), caption, review mail and approval issue. TikTok has no API field for the sound name.
 - **Caption:** first line `🎧 carl e cool - <title>`, then footage credits and hashtags (no track link line).
 - **Smart 9:16 crop for landscape clips:** instead of a centre crop (which keeps only the middle ~32 % and often misses the subject), each shot's frames are analysed (motion spread to subject width, plus detail and a mild centre prior) and the 9:16 window is placed on the most interesting area; if the subject moves, the crop pans smoothly (eased, speed-limited). Portrait clips are untouched. Disable with variable `CARLECOOL_SMART_CROP=false`.
