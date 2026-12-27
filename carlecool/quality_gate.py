@@ -6,7 +6,7 @@ import math
 import os
 
 def inspect_reel(path, details, expected_duration):
-    from .render import probe_duration, probe_dimensions
+    from .media import probe_duration, probe_dimensions
     path = Path(path)
     errors, warnings = [], []
     width, height = probe_dimensions(path)

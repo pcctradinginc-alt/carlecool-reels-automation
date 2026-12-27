@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from carlecool import clip_motion as cm, library, render, scene_store, song_structure, sync_plan as sp, sync_v4
+from carlecool import clip_motion as cm, edit_sync, library, media, render, scene_store, song_structure, sync_plan as sp, sync_v4
 from carlecool.cinematic import FPS, Shot
 from test_clip_motion import H, W, archive, entry, record, scene
 from test_sync_v4 import _song, needs_ffmpeg
@@ -174,10 +174,10 @@ def test_the_accents_come_from_the_sound_of_the_finished_reel(tmp_path):
     with wave.open(str(song), "wb") as f:
         f.setnchannels(1), f.setsampwidth(2), f.setframerate(sr)
         f.writeframes((np.clip(y, -1, 1) * 32767).astype("<i2").tobytes())
-    heard = render._heard_accents(song, 2.0, 8.0, tmp_path)
+    heard = edit_sync.heard_accents(song, 2.0, 8.0, tmp_path)
     out = tmp_path / "reel.m4a"
-    render._run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-t", "0.1", "-i", "color=s=16x16", "-i", str(song),
-                 "-filter_complex", render.loop_audio_graph(song, 2.0, 8.0), "-map", "[a]", *render.REEL_AAC, str(out)])
+    media.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-t", "0.1", "-i", "color=s=16x16", "-i", str(song),
+                 "-filter_complex", media.loop_audio_graph(song, 2.0, 8.0), "-map", "[a]", *media.REEL_AAC, str(out)])
     assert len(heard) >= 8 and heard == [t for t, _ in validation.band_accents(validation.decode_audio(out))]
 
 

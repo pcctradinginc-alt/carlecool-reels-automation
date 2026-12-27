@@ -1,6 +1,6 @@
 """Storyboard choice + independent Visual Critic (owner's plan, package D, 27 Nov).
 
-1. Three storyboards: render.py builds three candidate edits (different clip rotations, each
+1. Three storyboards: edit.py builds three candidate edits (different clip rotations, each
    ordered by the coherence engine) and `plan_score` measures them BEFORE rendering —
    coherence of the transitions, quality of the clip windows used, strength of the opening,
    variety of shot sizes, no repeated clips. `choose` picks one. Since 27 Dec the measured

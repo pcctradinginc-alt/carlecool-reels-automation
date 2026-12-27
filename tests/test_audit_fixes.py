@@ -75,7 +75,7 @@ def test_an_unvalidated_storyboard_score_does_not_decide():
     # only the owner's own feedback levers bring a measured value back in
     order, why = critic.choose(boards, boost={"fresh": 1.12}, report={})
     assert order == [1, 0] and why == "owner: fresh"
-    assert 'boost=feedback.get("boost")' in Path("carlecool/render.py").read_text(encoding="utf-8")
+    assert 'boost=brief.story.get("feedback", {}).get("boost")' in Path("carlecool/edit.py").read_text(encoding="utf-8")
 
 
 def test_the_critic_audit_counts_each_reel_once():
@@ -248,7 +248,7 @@ def test_snares_and_hihats_are_told_apart_from_kicks():
 
 
 def test_dexter_cuts_on_snares_too():
-    src = Path("carlecool/render.py").read_text(encoding="utf-8")
+    src = Path("carlecool/edit.py").read_text(encoding="utf-8")
     assert 'getattr(features, "snares", ())' in src
     assert analysis.AudioFeatures(bpm=120, energy=0.5, excerpt_start=0, mood="x", seconds=1).snares == ()
 

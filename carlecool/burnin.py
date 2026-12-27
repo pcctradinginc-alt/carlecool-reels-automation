@@ -174,7 +174,7 @@ def text_share(path) -> float | None:
     sponsor bug, name inserts) had text in every window — zoom, pan and a new moment could not
     help. Screened right after the download on keyframes only (fast): the share of keyframes
     whose centre 9:16 window holds text that cannot be zoomed away. None = not measurable."""
-    from .render import probe_dimensions
+    from .media import probe_dimensions
     try:
         src_w, src_h = probe_dimensions(path)
     except Exception:

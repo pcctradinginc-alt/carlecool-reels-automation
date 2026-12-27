@@ -287,7 +287,7 @@ def test_motion_matching_puts_moving_clips_on_loud_passages():
 
 def test_audio_end_flows_seamlessly_into_the_start(tmp_path):
     import subprocess
-    from carlecool.render import loop_audio_graph
+    from carlecool.media import loop_audio_graph
     song = tmp_path / "song.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=201.3:d=12:sample_rate=48000",
                     "-ac", "2", str(song)], check=True)

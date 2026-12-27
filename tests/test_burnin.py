@@ -84,7 +84,7 @@ def test_the_zoomed_window_stays_9_16_inside_the_source_and_keeps_its_centre():
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg missing")
 def test_real_clip_subtitles_are_zoomed_out_and_central_titles_move_the_shot(tmp_path):
-    from carlecool import render
+    from carlecool import framing, media
     from carlecool.cinematic import Shot
     frames = tmp_path / "f"
     frames.mkdir()
@@ -98,14 +98,14 @@ def test_real_clip_subtitles_are_zoomed_out_and_central_titles_move_the_shot(tmp
     samples = reframe.FrameSamples.decode(clip, 1280, 720)
     report = []
     crop = reframe.plan_crop(samples, 5.0, 2.0)
-    fixed = render._text_free(crop, clip, (5.0, 2.0), 1280, 720, 1920, 0, report)
+    fixed = framing.text_free(crop, clip, (5.0, 2.0), 1280, 720, 1920, 0, report)
     # 720p cannot be zoomed by 20 % within the upscale limit → still unresolved here
     assert report and report[-1]["action"] in ("zoom_bottom", "unresolved")
     report.clear()
     crop = reframe.plan_crop(samples, 1.0, 2.0)
-    assert render._text_free(crop, clip, (1.0, 2.0), 1280, 720, 1920, 0, report) == crop
+    assert framing.text_free(crop, clip, (1.0, 2.0), 1280, 720, 1920, 0, report) == crop
     assert report[-1]["action"] == "unresolved"
-    moved = render._text_free_moment(clip, Shot(0, 1.0, 2.0), render.probe_duration(clip), samples,
+    moved = framing.text_free_moment(clip, Shot(0, 1.0, 2.0), media.probe_duration(clip), samples,
                                      1280, 720, 1920, False, {})
     assert moved is not None
     shot, new_crop = moved

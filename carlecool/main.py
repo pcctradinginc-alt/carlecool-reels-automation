@@ -132,7 +132,7 @@ def needed_distinct(planned_shots: int, length: float | None = None) -> int:
     needed = max(6, math.ceil(share * planned_shots))
     if not classic_pipeline() and length:
         # 29 Nov (owner: "endlich dauerhaft lösen"): the cinematic renderer merges shots
-        # when clips are few (render.merge_to_count: fewer, longer shots, no repeats), so
+        # when clips are few (cinematic.merge_to_count: fewer, longer shots, no repeats), so
         # the minimum is what THAT edit needs — one clip per ~4 s — not 60 % of the
         # planned shot count. Night failed four times with 4–6 good clips for 16–18 s.
         needed = min(needed, max(5, math.ceil(float(length) / MAX_SHOT_SECONDS)))
@@ -699,7 +699,7 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     if _people_gate.PEOPLE_ALL:
         print("People: men and women allowed" + ("; Pixabay category: sports" if sport_topic else ""))
     # Owner, 11 Dec: sports Reels on a wild song get more action (faster cuts on the hits,
-    # the most moving stretch of every clip, a moving opener) — see render.action_mode.
+    # the most moving stretch of every clip, a moving opener) — see edit_plan.action_mode.
     wild = features.energy >= 0.6 and (features.bpm >= 115 or getattr(features, "percussive", 0.0) >= 0.35)
     sporty = _people_gate.PEOPLE_ALL or theme in ("skate", "surf") or bool(themes.focus())
     if director_v2:  # V2: a sports edit only for themes about a sport (not friendship with men)
@@ -874,13 +874,13 @@ def _select_stock_and_library(run: "ReelRun") -> None:
      reel_length, sporty, style_name, theme, used_at, world_reel) = run.take(
         "candidates", "config", "features", "keep", "locked", "long_memory", "output_dir", "previews",
         "profile", "recent", "reel_length", "sporty", "style_name", "theme", "used_at", "world_reel")
-    from .render import is_portrait
+    from .media import is_portrait
     from .video import allow_landscape, landscape_equal
     selected = []
     paths = []
     # Within a Reel: one clip per shot. Count the shots first and fetch enough clips
     # (signature + archival clips cover ~4–6 of them).
-    from .render import plan_intervals
+    from .edit import plan_intervals
     try:
         planned_shots = len(plan_intervals(features, reel_length, style_pkg.pace_for(profile["pace"], style_name)))
     except Exception:
@@ -1234,7 +1234,7 @@ def _fill_with_stock(run: "ReelRun") -> None:
     from collections import Counter
     from . import directors, quarantine, source_order
     from . import theme_gate as _theme_gate
-    from .render import is_portrait
+    from .media import is_portrait
     from .stylegate import blocked_clips
     from .video import MIN_PORTRAIT_CLIPS, allow_landscape, coverr_blocked, landscape_equal
     from . import search_rotation

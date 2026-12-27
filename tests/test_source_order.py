@@ -71,7 +71,7 @@ def test_archives_are_searched_in_the_order_and_stock_comes_last():
 # --- the stock step with real code, only the network replaced -----------------------------------------------------
 
 def fill(monkeypatch, tmp_path, selected, candidates, places=8, archive=(0, .2), planned=16, entries=None, memory=()):
-    from carlecool import quarantine, render, video
+    from carlecool import media, quarantine, video
     from carlecool import theme_gate
     import collections
     monkeypatch.setattr(theme_gate, "clip_reason", lambda x: None)
@@ -81,7 +81,7 @@ def fill(monkeypatch, tmp_path, selected, candidates, places=8, archive=(0, .2),
     monkeypatch.setattr(main, "motif_of", lambda x: None)
     monkeypatch.setattr(video, "landscape_equal", lambda: True)
     monkeypatch.setattr(video, "coverr_blocked", lambda: None)
-    monkeypatch.setattr(render, "is_portrait", lambda p: True)
+    monkeypatch.setattr(media, "is_portrait", lambda p: True)
     fetched = []
 
     def get(url, target):

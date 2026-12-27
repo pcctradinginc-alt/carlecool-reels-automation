@@ -36,7 +36,7 @@ SHOT_SIZES = {
 
 def _probe(path: Path) -> tuple[float, int, int]:
     """Duration and size via render's probes (they fall back to ffmpeg when ffprobe is missing)."""
-    from .render import probe_dimensions, probe_duration
+    from .media import probe_dimensions, probe_duration
     try:
         duration = float(probe_duration(path))
     except Exception:

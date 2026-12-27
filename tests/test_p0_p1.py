@@ -144,8 +144,8 @@ def test_an_edge_frame_that_contradicts_the_scene_takes_the_clip_out(monkeypatch
 
 # ---------------------------------------------------------------- 11 motion / 12 song / 13 feedback
 def test_motion_peaks_are_synced_for_every_v2_director():
-    src = Path("carlecool/render.py").read_text(encoding="utf-8")
-    assert "v2_sync" in src and "motion_peaks_on_beat" in src
+    assert "v2_sync" in Path("carlecool/edit_sync.py").read_text(encoding="utf-8")
+    assert "motion_peaks_on_beat" in Path("carlecool/render.py").read_text(encoding="utf-8")
 
 
 def test_a_fitting_song_beats_a_slightly_less_used_misfit(monkeypatch):
@@ -173,7 +173,7 @@ def test_every_feedback_parameter_has_an_effect_in_the_code():
             ("too_many_effects", "wrong_colour", "no_story", "weak_ending", "too_fast", "picture_and_sound",
              "coherence", "weak_opening")]
     fb = verdicts.feedback("x", "woodkid", rows)
-    consumers = {"boost": "carlecool/render.py", "sync": "carlecool/render.py", "pace_factor": "carlecool/render.py",
+    consumers = {"boost": "carlecool/edit.py", "sync": "carlecool/edit.py", "pace_factor": "carlecool/edit.py",
                  "effects_cut": "carlecool/direction.py", "tint_factor": "carlecool/direction.py",
                  "story": "carlecool/main.py", "weak_ending": "carlecool/main.py"}
     for key in fb:

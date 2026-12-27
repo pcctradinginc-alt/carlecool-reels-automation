@@ -23,17 +23,17 @@ def test_uncertain_delivery_never_blindly_retries(monkeypatch):
     write.assert_not_called()
 
 def test_quality_rejects_silent_master(monkeypatch):
-    from carlecool import render
-    monkeypatch.setattr(render, "probe_dimensions", lambda p: (1080,1920))
-    monkeypatch.setattr(render, "probe_duration", lambda p: 18)
+    from carlecool import media
+    monkeypatch.setattr(media, "probe_dimensions", lambda p: (1080,1920))
+    monkeypatch.setattr(media, "probe_duration", lambda p: 18)
     monkeypatch.setattr(gate.subprocess, "run", lambda *a, **k: Mock(returncode=0, stderr="max_volume: -inf dB"))
     result = gate.inspect_reel("test.mp4", {"edit_plan": [{"source_index": 0}]}, 18)
     assert result["errors"]
 
 def test_quality_flags_actual_repeated_sources(monkeypatch):
-    from carlecool import render
-    monkeypatch.setattr(render, "probe_dimensions", lambda p: (1080,1920))
-    monkeypatch.setattr(render, "probe_duration", lambda p: 18)
+    from carlecool import media
+    monkeypatch.setattr(media, "probe_dimensions", lambda p: (1080,1920))
+    monkeypatch.setattr(media, "probe_duration", lambda p: 18)
     monkeypatch.setattr(gate.subprocess, "run", lambda *a, **k: Mock(returncode=0, stderr="max_volume: -1.5 dB"))
     result = gate.inspect_reel("test.mp4", {"edit_plan": [{"source_index": 0}]*4}, 18)
     assert not result["errors"]
@@ -41,9 +41,9 @@ def test_quality_flags_actual_repeated_sources(monkeypatch):
 
 
 def test_low_resolution_only_allowed_in_explicit_offline_smoke(monkeypatch):
-    from carlecool import render
-    monkeypatch.setattr(render, "probe_dimensions", lambda p: (270,480))
-    monkeypatch.setattr(render, "probe_duration", lambda p: 18)
+    from carlecool import media
+    monkeypatch.setattr(media, "probe_dimensions", lambda p: (270,480))
+    monkeypatch.setattr(media, "probe_duration", lambda p: 18)
     monkeypatch.setattr(gate.subprocess, "run", lambda *a, **k: Mock(returncode=0, stderr="max_volume: -1.5 dB"))
     monkeypatch.delenv("CARLECOOL_OFFLINE_SMOKE", raising=False)
     assert gate.inspect_reel("test.mp4", {}, 18)["errors"]

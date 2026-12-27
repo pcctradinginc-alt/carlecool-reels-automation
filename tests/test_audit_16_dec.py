@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from carlecool import analysis, hooktext, look, performance, render
+from carlecool import analysis, hooktext, look, performance, reel_check, render
 
 FFMPEG = shutil.which("ffmpeg") is not None
 
@@ -36,8 +36,8 @@ def test_sports_text_and_signature_use_the_green_twin_peaks_lettering(tmp_path):
 
 def test_render_puts_the_signature_into_the_first_two_seconds():
     src = Path(render.__file__).read_text()
-    assert "hooktext.make_signature_png(title_card[0], title_card[1]" in src
-    assert "shot_start < hooktext.SIGNATURE_UNTIL" in src and '"signature": signature_png is not None' in src
+    assert "hooktext.make_signature_png(brief.title_card[0], brief.title_card[1]" in src
+    assert "start < hooktext.SIGNATURE_UNTIL" in src and '"signature": layers.signature is not None' in src
 
 
 def test_loop_length_comes_from_the_detected_beats_not_the_tempo():
@@ -126,9 +126,9 @@ def test_refine_impulse_finds_the_exact_frame_and_the_render_check_measures_it(t
                     "-pix_fmt", "yuv420p", str(clip)], check=True)
     found = look.refine_impulse(clip, 1.1)
     assert found == pytest.approx(30.5 / fps, abs=0.5 / fps)
-    check = render.measure_sync(clip, [1.24], fps, cuts=[0.4, 1.9])
+    check = reel_check.measure_sync(clip, [1.24], fps, cuts=[0.4, 1.9])
     assert check["points"] == 1 and check["within_one_frame"] == 1 and check["median_abs_ms"] <= 40
-    assert render.measure_sync(clip, [], fps) is None
+    assert reel_check.measure_sync(clip, [], fps) is None
 
 
 @pytest.mark.skipif(not FFMPEG, reason="ffmpeg missing")
