@@ -2,19 +2,19 @@
  "since": null,
  "directors": {
   "anthony_mandler": {
-   "deliveries": 20,
-   "regular": 16,
+   "deliveries": 22,
+   "regular": 18,
    "manual_tests": 3,
    "revisions": 6,
    "one_off_tests": 1,
    "unclassified": 0,
-   "published": 7,
+   "published": 8,
    "published_by_class": {
-    "unknown": 7
+    "unknown": 8
    },
    "discarded": 9,
    "rejected": 9,
-   "approval_rate": 0.438,
+   "approval_rate": 0.471,
    "rejection_reasons": {
     "opening": 9,
     "emotion": 9,
@@ -23,7 +23,7 @@
     "footage_or_theme": 2
    },
    "themes": {
-    "california_skate": 7,
+    "california_skate": 9,
     "baseball": 2,
     "basketball_history": 2,
     "surf_culture": 1,
@@ -39,7 +39,7 @@
    "songs_used": 10,
    "versions": {
     "2.0.0": 8,
-    "3.1.0": 12
+    "3.1.0": 14
    },
    "platforms": {
     "tiktok": {
@@ -126,11 +126,11 @@
    }
   },
   "diamond_visuals": {
-   "deliveries": 6,
+   "deliveries": 7,
    "regular": 2,
    "manual_tests": 2,
    "revisions": 0,
-   "one_off_tests": 2,
+   "one_off_tests": 3,
    "unclassified": 0,
    "published": 1,
    "published_by_class": {
@@ -152,14 +152,14 @@
    },
    "themes": {
     "grace_grit": 3,
-    "street_sports": 2,
+    "street_sports": 3,
     "blur_club": 1
    },
-   "songs_used": 6,
+   "songs_used": 7,
    "versions": {
     "3.2.0": 1,
     "3.3.0": 4,
-    "3.4.0": 1
+    "3.4.0": 2
    },
    "platforms": {
     "tiktok": {
@@ -327,11 +327,11 @@
    }
   },
   "sport": {
-   "deliveries": 17,
+   "deliveries": 18,
    "regular": 9,
    "manual_tests": 4,
    "revisions": 0,
-   "one_off_tests": 4,
+   "one_off_tests": 5,
    "unclassified": 0,
    "published": 6,
    "published_by_class": {
@@ -354,7 +354,7 @@
     "missing_climax": 1
    },
    "themes": {
-    "running": 7,
+    "running": 8,
     "soccer": 4,
     "basketball": 4,
     "american_football": 1,
@@ -364,22 +364,22 @@
    "versions": {
     "2.0.0": 13,
     "3.1.0": 1,
-    "3.2.0": 3
+    "3.2.0": 4
    },
    "platforms": {
     "tiktok": {
-     "posts": 5,
-     "median_views": 220.0,
+     "posts": 6,
+     "median_views": 226.0,
      "median_completion": 0.0079,
      "median_avg_watch_ms": 1760.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 1,
-     "median_views": 232.0,
+     "posts": 2,
+     "median_views": 199.0,
      "median_completion": null,
-     "median_avg_watch_ms": 3615.0,
+     "median_avg_watch_ms": 3811.5,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -450,8 +450,8 @@
    }
   },
   "visual_sampling": {
-   "deliveries": 7,
-   "regular": 6,
+   "deliveries": 8,
+   "regular": 7,
    "manual_tests": 0,
    "revisions": 0,
    "one_off_tests": 1,
@@ -475,16 +475,16 @@
    },
    "themes": {
     "infinite_motion": 2,
+    "grace_grit": 2,
     "cosmic_lab": 1,
     "music_machines": 1,
     "mechanical_orchestra": 1,
-    "archive_remix": 1,
-    "grace_grit": 1
+    "archive_remix": 1
    },
    "songs_used": 6,
    "versions": {
     "3.0.0": 5,
-    "3.1.0": 2
+    "3.1.0": 3
    },
    "platforms": {
     "tiktok": {
@@ -558,9 +558,9 @@
     },
     "instagram": {
      "posts": 8,
-     "median_views": 12.0,
+     "median_views": 14.0,
      "median_completion": null,
-     "median_avg_watch_ms": 4973.0,
+     "median_avg_watch_ms": 4789.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -568,8 +568,8 @@
   }
  },
  "production_success": {
-  "slots": 119,
-  "delivered": 116,
+  "slots": 122,
+  "delivered": 119,
   "success_rate": 0.975,
   "directors": {
    "unknown": {
@@ -591,8 +591,8 @@
     "success_rate": 0.9
    },
    "anthony_mandler": {
-    "slots": 16,
-    "delivered": 16,
+    "slots": 18,
+    "delivered": 18,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
@@ -609,8 +609,8 @@
     "success_rate": 1.0
    },
    "visual_sampling": {
-    "slots": 6,
-    "delivered": 6,
+    "slots": 7,
+    "delivered": 7,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
@@ -633,9 +633,9 @@
     "success_rate": 1.0
    },
    "anthony_mandler/california_skate": {
-    "attempts": 11,
-    "delivered": 6,
-    "success_rate": 0.545
+    "attempts": 13,
+    "delivered": 8,
+    "success_rate": 0.615
    },
    "anthony_mandler/classic_hollywood": {
     "attempts": 1,
@@ -766,6 +766,11 @@
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
+   },
+   "visual_sampling/grace_grit": {
+    "attempts": 2,
+    "delivered": 1,
+    "success_rate": 0.5
    },
    "visual_sampling/infinite_motion": {
     "attempts": 2,
