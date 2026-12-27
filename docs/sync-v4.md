@@ -180,6 +180,7 @@ stay on the computer; clips and results are never written to this public reposit
 
 23 December 2026, six pairs, three with a break or drop. The songs are SYNTHETIC with known events
 (no real song was available offline), and the pool clips were measured locally only.
+V3 and V4 are measured with different detectors here; phase 7 corrects that.
 
 | off → on | Goal | Result |
 |---|---|---|
@@ -236,6 +237,8 @@ accent it was planned on, never with another sound that happens to be near.
 
 ## Results: six pairs, real private clips, synthetic songs with known events
 
+V3 and V4 are measured with different detectors here; phase 7 corrects that.
+
 | off → on | Goal | Result |
 |---|---|---|
 | Cuts within 80 ms | ≥ 90 % | 98 % → 100 % |
@@ -267,6 +270,79 @@ most 13 ms beside their accent. **Not reached:** three Reels had no movement on 
 movement was not measurable, and the coverage of the cuts is below 80 % in three. Reason: too few
 clips with a clear movement in the edit, and few audible accents inside short shots. That is why the
 share of such clips was raised; its effect on real songs was not yet measured when this was written.
+
+# Phase 7: twelve controlled pairs with the owner's songs (27 December 2026)
+
+`.github/workflows/sync-v4-pairs.yml` (started by hand only): two pairs per director, each with another of the owner's
+songs, real private clips, 1080x1920. Both halves of a pair get the same song, the same part of it, the same fixed pool
+of clips and the same draws; only `CARLECOOL_SYNC_V4` differs. Nothing is mailed or published. The videos and logs are
+in the private repository, this table has no title and no clip. Pairs 13 to 30 use other songs and themes (inputs
+`pairs` = 30, `first` = 13).
+
+**Both versions are measured with the same instrument.** Production judges its own cuts with the detector the edit was
+planned with: V3 with the coarser one (`transients`), V4 with the finer one (`band_accents`). The tables of phases 5 and
+6 above are built on that and therefore did not compare like with like: V3 looked better there than it is (98 % of the
+cuts in phase 5, 79 % here). The script measures both with the finer detector.
+
+| V3 → V4, 12 Reels each | Goal | Result | V4 reaches it |
+|---|---|---|---|
+| Cuts within 80 ms | ≥ 90 % | 79 % → 98 % | yes |
+| Coverage of the cuts | ≥ 80 % | 75 % → 90 % | yes |
+| Movements within 80 ms | ≥ 80 % | 100 % (3 measured) → 93 % (29 measured) | yes |
+| Coverage of the movements | ≥ 80 % | 19 % (3 of 16) → 80.6 % (29 of 36) | just |
+| Median error of the movements | ≤ 45 ms | 47 ms → 12 ms | yes |
+| Drift of the sound | ≤ 1 frame | 0 ms → 0 ms | yes |
+| Break end / drop | ≤ 1 frame | no break or drop inside the twelve song parts (two begin exactly on one) | not measurable |
+
+| Movements | V3 | V4 |
+|---|---|---|
+| Clear impulses in the clips shown | 133 | 139 |
+| Planned on an accent | 16 | 36 |
+| Measured in the MP4 | 3 | 29 |
+| Planned, not measurable in the MP4 | 13 | 7 |
+| Not used although visible in the shot | 49 | 52 |
+| … of these on an accent anyway | 21 | 18 |
+| Given up because the shot changed later | 0 | 3 |
+| Visible movements on an accent | 24 of 52 (46 %) | 43 of 77 (56 %) |
+| Reels without a movement on the music | 6 | 2 |
+
+| Pair | Theme | Cuts ±80 ms | Coverage of the cuts | Movements measured | … within 80 ms | Visible ones on an accent |
+|---|---|---|---|---|---|---|
+| 01 sport | running | 100 % → 100 % | 50 % → 100 % | 1 of 3 → 3 of 4 | 1 → 3 | 1 of 3 → 3 of 7 |
+| 02 woodkid | ballet_dance | – → 100 % | 0 % → 50 % | 0 of 0 → 0 of 0 | 0 → 0 | 0 of 1 → 1 of 3 |
+| 03 dexter_navy | streetball | 89 % → 100 % | 82 % → 91 % | 0 of 0 → 0 of 0 | 0 → 0 | 1 of 4 → 1 of 3 |
+| 04 anthony_mandler | california_skate | 40 % → 100 % | 83 % → 100 % | 0 of 0 → 2 of 2 | 0 → 2 | 1 of 2 → 3 of 7 |
+| 05 visual_sampling | archive_remix | 57 % → 100 % | 54 % → 69 % | 1 of 4 → 2 of 3 | 1 → 2 | 3 of 6 → 2 of 7 |
+| 06 diamond_visuals | grace_grit | 100 % → 100 % | 100 % → 100 % | 1 of 3 → 3 of 3 | 1 → 3 | 2 of 3 → 3 of 4 |
+| 07 sport | basketball | 88 % → 100 % | 89 % → 100 % | 0 of 2 → 5 of 6 | 0 → 5 | 0 of 2 → 5 of 8 |
+| 08 woodkid | boxing | 67 % → 75 % | 75 % → 100 % | 0 of 0 → 2 of 2 | 0 → 2 | 1 of 9 → 5 of 9 |
+| 09 dexter_navy | nightlife_dj | 75 % → 100 % | 92 % → 100 % | 0 of 0 → 2 of 6 | 0 → 1 | 5 of 8 → 4 of 10 |
+| 10 anthony_mandler | road_trip | 86 % → 100 % | 78 % → 78 % | 0 of 0 → 2 of 2 | 0 → 2 | 5 of 7 → 6 of 8 |
+| 11 visual_sampling | infinite_motion | 73 % → 100 % | 100 % → 100 % | 0 of 2 → 5 of 5 | 0 → 4 | 3 of 4 → 7 of 8 |
+| 12 diamond_visuals | street_sports | 100 % → 100 % | 100 % → 89 % | 0 of 2 → 3 of 3 | 0 → 3 | 2 of 3 → 3 of 3 |
+
+The goals hold for all twelve together, **not for every single Reel**:
+
+* All goals for movements are met in 7 of 12 Reels (V3: 0), the one for cuts in 11 (V3: 3), the coverage
+  of the cuts in 9 (V3: 7).
+* woodkid (ballet) and dexter_navy (streetball) still have no movement on the music. Ballet: of the 16 clips of the
+  fixed pool ten pass the director's checks, five of these are left out (share of black and white, coherence), three are
+  in the edit, and none of them has a movement that is clear and fits an accent. Production chooses from more clips than
+  this pool; whether that is enough there was not measured.
+* Two movements missed their accent clearly although the plan had them on it (117 and 173 ms).
+* The musical loop is outside its limit in 9 of 12 Reels with V4 and in 8 with V3. That is a matter of the song part, not
+  of the movements; it is the most frequent violation left.
+* The dark frames in dexter_navy (nightlife, 60 with V3, 90 with V4) are dark club scenes of the archive, in which people
+  can still be made out. diamond_visuals has 5 and 3 dark frames, as many with V3.
+* Better numbers do not prove a better film. For that there is the blind comparison: `sync_v4_pairs.py page` builds a
+  page with A and B, `votes` compares the answers with the key. It speaks of a preference only from 12 clear votes and
+  p < 0.05 (`blind_evaluation.py`); no vote has been given yet.
+
+A first run of the same day lost six of the twelve pairs without saying so: the processes ended within seconds. The
+most likely reason is a compiler cache that two parallel first starts shared; since every start has its own, all 24
+productions came through. A pair
+that is missing is now named in the report and turns the run red. Production starts one Reel at a time and is not
+affected.
 
 ## Switch on, switch off, take back
 
