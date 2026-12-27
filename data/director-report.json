@@ -223,7 +223,7 @@
      "posts": 52,
      "median_views": 208.0,
      "median_completion": 0.0087,
-     "median_avg_watch_ms": 1980.0,
+     "median_avg_watch_ms": 1970.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
@@ -327,8 +327,8 @@
    }
   },
   "sport": {
-   "deliveries": 18,
-   "regular": 9,
+   "deliveries": 19,
+   "regular": 10,
    "manual_tests": 4,
    "revisions": 0,
    "one_off_tests": 5,
@@ -357,14 +357,14 @@
     "running": 8,
     "soccer": 4,
     "basketball": 4,
-    "american_football": 1,
+    "american_football": 2,
     "ballet_dance": 1
    },
-   "songs_used": 7,
+   "songs_used": 8,
    "versions": {
     "2.0.0": 13,
     "3.1.0": 1,
-    "3.2.0": 4
+    "3.2.0": 5
    },
    "platforms": {
     "tiktok": {
@@ -568,9 +568,9 @@
   }
  },
  "production_success": {
-  "slots": 122,
-  "delivered": 119,
-  "success_rate": 0.975,
+  "slots": 123,
+  "delivered": 120,
+  "success_rate": 0.976,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -597,10 +597,10 @@
     "success_rate": 1.0
    },
    "sport": {
-    "slots": 11,
-    "delivered": 10,
+    "slots": 12,
+    "delivered": 11,
     "failed_or_open": 1,
-    "success_rate": 0.909
+    "success_rate": 0.917
    },
    "the_blaze": {
     "slots": 5,
@@ -713,9 +713,9 @@
     "success_rate": 1.0
    },
    "sport/american_football": {
-    "attempts": 12,
-    "delivered": 0,
-    "success_rate": 0.0
+    "attempts": 13,
+    "delivered": 1,
+    "success_rate": 0.077
    },
    "sport/basketball": {
     "attempts": 8,
