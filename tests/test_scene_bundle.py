@@ -183,6 +183,22 @@ def test_back_to_an_earlier_state_makes_that_bundle_the_newest(archive):
     assert read(archive)[2] <= 12
 
 
+def test_the_bundle_covers_every_part_of_a_folder(archive, monkeypatch):
+    from carlecool import scene_store_github
+    monkeypatch.setattr(scene_store_github, "FULL", 131)          # index (131 files) and motion (130) are full
+    c = client(archive)
+    for n in range(600, 640):
+        put(c, "index", f"a{n}", {"clips": {cid(n): entry(n)}})
+        put(c, "motion", f"v{clip_motion.VERSION}-{n:032x}", {"clips": {cid(n): record(n)}})
+    assert len(archive.files("index-part2")) == 40 and len(archive.files("motion-part2")) == 39
+    want = read(archive)
+    assert len(want[0]) == len(want[1]) == 170
+    assert sb.refresh(client(archive), REPO).startswith("written, 341 files")
+    got = read(archive)
+    assert got[:2] == want[:2] and list(got[0]) == list(want[0]) and got[2] <= 16
+    assert archive.files("index-part2") and sb.refresh(client(archive), REPO) == "up to date, 341 files"
+
+
 def test_a_failed_write_leaves_the_old_bundle(archive, monkeypatch):
     sb.refresh(client(archive), REPO)
     old = dict(archive.files("bundle"))

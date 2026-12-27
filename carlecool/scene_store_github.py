@@ -11,7 +11,9 @@ Mapping of an S3 key ``scene-import/v1/<folder>/<name>`` to GitHub:
   * ``motion`` holds the movement data of the clips (clip_motion.py), apart from the index;
   * ``bundle`` holds copies of all index and motion files in one zip (scene_bundle.py);
   * clips are spread over 16 releases by the first hex digit of the scene id
-    (``scenes-v1-clips-0`` … ``-f``): GitHub allows 1,000 assets per release, each < 2 GiB.
+    (``scenes-v1-clips-0`` … ``-f``): GitHub allows 1,000 assets per release, each < 2 GiB;
+  * when a release is nearly full, new files go to ``<tag>-part2``, then ``-part3`` … Files never
+    move, and every listing, read and replacement covers all parts.
 
 Safety: the repository must report ``private: true`` or every call is refused; the token is
 sent to api.github.com / uploads.github.com only, never to the signed download host the API
@@ -37,6 +39,9 @@ PREFIX = "scene-import/v1/"
 REPO = re.compile(r"[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}")
 NAME = re.compile(r"[A-Za-z0-9_.-]{1,200}")
 MAX_ASSET = 2 * 1024**3 - 1
+# GitHub: "Up to 1000 release assets may be associated with a single release". The room left is for
+# an upload of another run that is not in this listing yet.
+FULL = 950
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -71,7 +76,9 @@ class GitHubReleases:
         self.repo, self._token = repo, token
         self._open = opener or urllib.request.build_opener(_NoRedirect).open
         self._releases: dict[str, dict] = {}
-        self._assets: dict[str, dict[str, dict]] = {}
+        self._assets: dict[str, dict[str, dict]] = {}      # per folder, all parts together
+        self._parts: dict[str, dict[str, int]] = {}        # per folder: {release tag: files in it}
+        self._further: dict[str, list[int]] | None = None  # per folder: numbers of its further parts
         info = self._json("GET", f"/repos/{repo}")
         if info.get("private") is not True:
             raise PermissionError("The footage repository must be private")
@@ -146,10 +153,46 @@ class GitHubReleases:
         self._releases[tag] = rel
         return rel
 
+    def _further_parts(self, tag: str) -> list[int]:
+        """Numbers of the parts after the first, asked once for the whole store (one request). Asked and
+        not guessed from how full a release is: files can be withdrawn from an earlier part."""
+        if self._further is None:
+            found: dict[str, list[int]] = {}
+            for ref in self._json("GET", f"/repos/{self.repo}/git/matching-refs/tags/scenes-v1-"):
+                m = re.fullmatch(r"refs/tags/(scenes-v1-.+)-part([1-9][0-9]*)", ref["ref"])
+                if m:
+                    found.setdefault(m.group(1), []).append(int(m.group(2)))
+            self._further = found
+        return sorted(self._further.get(tag, []))
+
     def _list(self, tag: str) -> dict[str, dict]:
+        """Every file of a folder, whichever of its releases it is in."""
         if tag in self._assets:
             return self._assets[tag]
-        rel = self._release(tag, create=False)
+        assets: dict[str, dict] = {}
+        parts: dict[str, int] = {}
+        for part in [tag, *(f"{tag}-part{n}" for n in self._further_parts(tag))]:
+            found = self._assets_of(part)
+            parts[part] = len(found)
+            assets.update(found)
+        self._parts[tag] = parts
+        self._assets[tag] = assets
+        return assets
+
+    def _room(self, tag: str) -> str:
+        """The release for a new file: the first part with room, else the next number."""
+        self._list(tag)
+        parts = self._parts.setdefault(tag, {tag: 0})
+        for part, count in parts.items():
+            if count < FULL:
+                return part
+        n = max([1, *self._further_parts(tag)]) + 1
+        self._further.setdefault(tag, []).append(n)
+        parts[f"{tag}-part{n}"] = 0
+        return f"{tag}-part{n}"
+
+    def _assets_of(self, release: str) -> dict[str, dict]:
+        rel = self._release(release, create=False)
         assets: dict[str, dict] = {}
         page = 1
         while rel:
@@ -159,7 +202,6 @@ class GitHubReleases:
             if len(batch) < 100:
                 break
             page += 1
-        self._assets[tag] = assets
         return assets
 
     def _fetch(self, key: str) -> bytes:
@@ -182,9 +224,10 @@ class GitHubReleases:
         if size > MAX_ASSET:
             raise ValueError("File too large for a release asset")
         tag, name = self.locate(key)
-        rel = self._release(tag, create=True)
         old = self._list(tag).get(name)
-        if old:  # S3 semantics: a put replaces the object
+        part = self._room(tag)
+        rel = self._release(part, create=True)
+        if old:  # S3 semantics: a put replaces the object, in whichever part it is
             self._request("DELETE", f"{API}/repos/{self.repo}/releases/assets/{old['id']}").close()
         url = f"{UPLOADS}/repos/{self.repo}/releases/{rel['id']}/assets?" + urllib.parse.urlencode({"name": name})
         with self._request("POST", url, data=data,
@@ -192,7 +235,8 @@ class GitHubReleases:
             asset = json.loads(r.read())
         if asset.get("name") != name or int(asset.get("size", -1)) != size:
             raise RuntimeError("GitHub storage: upload verification failed")
-        self._assets.setdefault(tag, {})[name] = asset
+        self._assets[tag][name] = asset
+        self._parts[tag][part] += 1
 
     # ---- the boto3 subset -------------------------------------------------------------------
     def get_object(self, Bucket, Key):
