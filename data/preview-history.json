@@ -9459,6 +9459,38 @@
         "space": "tight",
         "bpm": 76.0
       }
+    },
+    {
+      "at": "2026-12-27T10:39:36+00:00",
+      "kind": "test",
+      "run_id": 52092820076,
+      "track_id": "2437525041",
+      "video_ids": [
+        "scene-5d99c92fdd9d4b3667e37240c4c0f610",
+        "scene-d970e3db3e2459ebde17fe36bd144c89",
+        "scene-1061e00409920f006661f6424ea93717",
+        "scene-0aa3081aceb01d4562a18bdca2d1292f",
+        "scene-7a47a84df30d76a0b148eff7c1ae2875"
+      ],
+      "sha256": "8d1b66872f6dc3ce447d290a6cf460497e0dcdc8ae0e44a2d6528e4e7edc9491",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "street_sports",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "very_short",
+      "director": "diamond_visuals",
+      "bildwelt": "street_editorial",
+      "dominant_colour": "Turquoise Sky",
+      "director_version": "3.4.0",
+      "music": {
+        "tempo": "mid",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
