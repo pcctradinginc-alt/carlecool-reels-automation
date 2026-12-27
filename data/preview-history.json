@@ -9393,6 +9393,40 @@
         "space": "tight",
         "bpm": 86.1
       }
+    },
+    {
+      "at": "2026-12-27T05:56:12+00:00",
+      "kind": "daily",
+      "run_id": 52064192553,
+      "track_id": "2437525050",
+      "video_ids": [
+        "scene-aea25c70c3131eaac5d2959cd2c00cc9",
+        "scene-0433aab339a327626fa4516262c732a6",
+        "scene-ef45dcee8c0aa7e19e5b00a112d11a0e",
+        "scene-98e68b7500e5aa2a4c20d312fb08f8af",
+        "scene-d66edbfd74cac5a11c7aa6eb674392a5",
+        "scene-492c54d1f756f72b32b31007577c8ac0"
+      ],
+      "sha256": "a115cded79da10de711b301a33f07a84b6e0a9f51f6012816fcacfd74266fc88",
+      "trigger": "workflow_dispatch",
+      "style": "visual_sampling",
+      "theme": "grace_grit",
+      "trend_bucket": "signature",
+      "hook_strategy": "emotion",
+      "excerpt": "start",
+      "length_bucket": "short",
+      "director": "visual_sampling",
+      "bildwelt": "sampler",
+      "dominant_colour": "Tape Amber",
+      "director_version": "3.1.0",
+      "slot": "2026-12-27",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 92.3
+      }
     }
   ]
 }
