@@ -1,8 +1,16 @@
 """Sync V4, phase 5: the same production with V4 off and on, measured on the finished MP4.
 
-    python scripts/sync_v4_pairs.py fetch  WORK          clips of the private archive (needs its access)
-    python scripts/sync_v4_pairs.py render WORK [--jobs 3] [--only director,…] [--songs DIR]
-    python scripts/sync_v4_pairs.py report WORK          table (Markdown) + WORK/report.json
+    python scripts/sync_v4_pairs.py fetch  WORK [--real 12]   clips of the private archive (needs its access)
+    python scripts/sync_v4_pairs.py render WORK [--jobs 3] [--only pair|director,…] [--songs DIR]
+    python scripts/sync_v4_pairs.py report WORK               table (Markdown) + WORK/report.json
+    python scripts/sync_v4_pairs.py join   DIR                one report from several report-*.json
+    python scripts/sync_v4_pairs.py blind  WORK               WORK/blind: both versions as A and B, the key apart
+    python scripts/sync_v4_pairs.py page   DIR                DIR/index.html: compare A and B, copy the answer
+    python scripts/sync_v4_pairs.py votes  DIR --answer "01A 02B 03="    the answer against the key
+
+--real N: the first N of 30 fixed pairs (five per director) with the owner's own songs, a different one per
+pair as far as there are enough, and other clips when a theme comes back. Runs on GitHub
+(.github/workflows/sync-v4-pairs.yml), because the songs are only loaded there.
 
 One pair per director through carlecool.main (preview, offline, no mail, no publication): the same
 permitted private clips, song and song part; only CARLECOOL_SYNC_V4 differs. Three of the six songs
@@ -14,8 +22,9 @@ Both versions are measured by the same instruments:
   planned   movements the edit put on the music (off: only those), found by sync_plan.measure
   visible   EVERY clear movement in the file, planned or not, against the heard accents
   drop      the cut nearest to the known drop
-What cannot be measured is listed and never counted as a hit. Videos stay in WORK: nothing from
-the private archive goes into the public repository or an artifact.
+  impulses  what the clips offered, what was planned, dropped, measured, not measurable and left unused
+What cannot be measured is listed and never counted as a hit. Videos stay in WORK or go to the private
+repository: nothing from the private archive goes into the public repository or an artifact.
 """
 import argparse
 import hashlib
@@ -39,11 +48,45 @@ PAIRS = {   # director: (theme, song); breaks and builds in bars, see structure_
     "sport": ("basketball", dict(bpm=110, bars=15, breaks=[(4, 2)])),
     "visual_sampling": ("archive_remix", dict(bpm=104, bars=14)),
 }
-GOALS = {"cut_80": .90, "motion_80": .80, "median_ms": 45, "coverage": .80}
+GOALS = {"cut_80": .90, "motion_80": .80, "median_ms": 45, "coverage": .80, "drift_ms": 1000 / 24}
+REAL = {    # five themes per director, each with enough clips in the private archive
+    "sport": ("running", "basketball", "american_football", "running", "basketball"),
+    "woodkid": ("ballet_dance", "boxing", "motorsport", "ocean", "tennis"),
+    "dexter_navy": ("streetball", "nightlife_dj", "skate_bmx", "motorsport", "street_culture"),
+    "anthony_mandler": ("california_skate", "road_trip", "baseball", "vintage_motorsport", "running"),
+    "visual_sampling": ("archive_remix", "infinite_motion", "music_machines", "archive_remix", "infinite_motion"),
+    "diamond_visuals": ("grace_grit", "street_sports", "grace_grit", "street_sports", "grace_grit"),
+}
 
 
-def permitted(clips: dict, director: str, theme: str) -> list[str]:
-    """The same consent and theme rules as scene_store.hydrate; best quality first, films in turn."""
+def real_pairs(count: int) -> dict:
+    """{"01-sport": {"director", "theme", "turn", "number"}}: round by round, one pair per director."""
+    out = {}
+    for turn in range(5):
+        for director, names in REAL.items():
+            number = len(out) + 1
+            if number <= count:
+                out[f"{number:02d}-{director}"] = {"director": director, "theme": names[turn], "number": number,
+                                                   "turn": names[:turn].count(names[turn])}
+    return out
+
+
+def pairs_of(work: Path) -> dict:
+    """{pair: (director, theme)}: the real pairs of this folder, else the six synthetic ones."""
+    path = work / "pairs.json"
+    if path.is_file():
+        return {n: (p["director"], p["theme"]) for n, p in json.loads(path.read_text()).items()}
+    return {d: (d, theme) for d, (theme, _) in PAIRS.items()}
+
+
+def wanted(names, only: str) -> list[str]:
+    chosen = {x for x in only.split(",") if x}
+    return [n for n in names if not chosen or n in chosen or n.split("-", 1)[-1] in chosen]
+
+
+def permitted(clips: dict, director: str, theme: str, turn: int = 0) -> list[str]:
+    """The same consent and theme rules as scene_store.hydrate; best quality first, films in turn.
+    turn: the next clips of the same order, for a theme that comes back (from the start when they run out)."""
     from carlecool import grace_grit
     from carlecool.scene_store import source_of
     fits = [c for c, e in clips.items() if e.get("private_scene") is True and e.get("consent") is True
@@ -61,15 +104,53 @@ def permitted(clips: dict, director: str, theme: str) -> list[str]:
             film = source_of(clips[c]) or c
             rounds[film] = rounds.get(film, 0) + 1
             order.append((rounds[film], len(order), c))
-        out += [c for _, _, c in sorted(order)][:POOL if g == "all" else 12]
+        size = POOL if g == "all" else 12
+        order = [c for _, _, c in sorted(order)]
+        part = order[turn * size:(turn + 1) * size]
+        out += part if len(part) == size else (part + [c for c in order if c not in part])[:size]
     return out
 
 
-def fetch(work: Path) -> None:
+def load_songs(work: Path, pairs: dict, total: int) -> None:
+    """The owner's songs, one per pair: the song pool first, then his newest uploads. No title is printed."""
+    from carlecool import songpool
+    from carlecool.audio import locate_original
+    from carlecool.config import Settings
+    from carlecool.soundcloud import fetch_tracks
+    tracks = {t.id: t for t in [*fetch_tracks(Settings(), pool=songpool.load()), *fetch_tracks(Settings())]}
+    ids = list(tracks)
+    (work / "songs").mkdir(parents=True, exist_ok=True)
+    for name, pair in pairs.items():
+        start = pair["number"] - 1
+        for k in range(len(ids)):   # a song without a usable file: the next one no other pair starts with
+            i = (start + k * total) % len(ids)
+            try:
+                found = Path(locate_original(tracks[ids[i]], work / "songs" / f"{name}.mp3"))
+            except Exception as exc:
+                print(f"{name}: song {i + 1} not available ({type(exc).__name__})")
+                continue
+            if found != work / "songs" / f"{name}.mp3":
+                shutil.copy(found, work / "songs" / f"{name}{found.suffix}")
+            pair["song"] = i + 1
+            break
+        else:
+            raise RuntimeError("No song available")
+    print(f"{len(ids)} songs, used: " + ", ".join(f"{n} song {p['song']}" for n, p in pairs.items()))
+
+
+def fetch(work: Path, real: int = 0, only: str = "", first: int = 1) -> None:
     from carlecool import scene_store
+    if real:
+        pairs = real_pairs(real)
+        pairs = {n: pairs[n] for n in wanted(pairs, only) if pairs[n]["number"] >= first}
+        work.mkdir(parents=True, exist_ok=True)
+        load_songs(work, pairs, real)
+        (work / "pairs.json").write_text(json.dumps(pairs, indent=1))
+    else:
+        pairs = {d: {"director": d, "theme": theme, "turn": 0} for d, (theme, _) in PAIRS.items()}
     client, bucket, clips = scene_store.runtime()
     (work / "clips").mkdir(parents=True, exist_ok=True)
-    chosen = {d: permitted(clips, d, theme) for d, (theme, _) in PAIRS.items()}
+    chosen = {n: permitted(clips, p["director"], p["theme"], p["turn"]) for n, p in pairs.items()}
     ids = sorted(set().union(*chosen.values()))
     records = scene_store.motion()
 
@@ -88,11 +169,11 @@ def fetch(work: Path) -> None:
     print({d: len(c) for d, c in chosen.items()}, f"{len(ids)} clips")
 
 
-def child(work: Path, director: str) -> None:
+def child(work: Path, name: str) -> None:
     """One production whose private archive is exactly the fixed pool of this pair."""
     from carlecool import clip_motion, main, scene_store
     pool = json.loads((work / "pool.json").read_text())
-    clips = {c: pool["clips"][c] for c in pool["chosen"][director]}
+    clips = {c: pool["clips"][c] for c in pool["chosen"][name]}
 
     class Store:
         def download_file(self, bucket, key, target):
@@ -116,22 +197,22 @@ def child(work: Path, director: str) -> None:
     # one draw for both halves of a pair: colour world, experiment and format come from this run key
     import hashlib
     import secrets
-    secrets.token_hex = lambda n=8: hashlib.sha256(("pair " + director).encode()).hexdigest()[:2 * n]
+    secrets.token_hex = lambda n=8: hashlib.sha256(("pair " + name).encode()).hexdigest()[:2 * n]
     main.process(False)
 
 
 def render(job) -> str:
-    work, director, mode, songs = job
-    theme, spec = PAIRS[director]
-    out = work / f"{director}_{mode}"
+    work, name, mode, songs = job
+    director, theme = pairs_of(work)[name]
+    out = work / f"{name}_{mode}"
     shutil.rmtree(out, ignore_errors=True)
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         for folder in ("assets/audio", "assets/stock", "data"):
             (root / folder).mkdir(parents=True)
-        source = work / f"{director}.wav"
+        source = work / f"{name}.wav"
         if songs:
-            source = next(p for p in (songs / f"{director}{s}" for s in (".mp3", ".wav")) if p.is_file())
+            source = next(p for p in (songs / f"{name}{s}" for s in (".mp3", ".wav", ".flac", ".m4a")) if p.is_file())
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-vn", "-c:a", "libmp3lame", "-b:a", "256k",
                         str(root / "assets/audio/1000.mp3")], check=True)
         (root / "assets/stock/manifest.json").write_text(json.dumps({"clips": []}))
@@ -144,29 +225,37 @@ def render(job) -> str:
         env.update(CARLECOOL_OFFLINE_SMOKE="1", CARLECOOL_WIKIMEDIA="off", CARLECOOL_PEERTUBE="off",
                    CARLECOOL_OPENVERSE="off", CARLECOOL_ARCHIVES="off", CARLECOOL_SEMANTIC="off",
                    CARLECOOL_MATERIAL_CHECK="off", CARLECOOL_PRIVATE_SCENES="on", CARLECOOL_STYLE=director,
-                   CARLECOOL_THEME=theme, CARLECOOL_EXCERPT="start", CARLECOOL_TREND_VARIANT="off",
+                   CARLECOOL_THEME=theme, CARLECOOL_TREND_VARIANT="off",
                    CARLECOOL_TITLE_CARD="off", REEL_SECONDS="20", CARLECOOL_LENGTH="long", REEL_WIDTH="1080",
                    REEL_HEIGHT="1920",
                    COVERR_API_KEY="", PIXABAY_API_KEY="", SOUNDCLOUD_CLIENT_ID="", SOUNDCLOUD_CLIENT_SECRET="",
                    PUBLISH_ENABLED="false", CARLECOOL_SYNC_V4=mode, PYTHONPATH=str(ROOT), PYTHONHASHSEED="0")
-        done = subprocess.run([sys.executable, str(Path(__file__).resolve()), "child", str(work), "--only", director],
+        if not songs:
+            env["CARLECOOL_EXCERPT"] = "start"  # their events are known from the start; a real song: as in production
+        done = subprocess.run([sys.executable, str(Path(__file__).resolve()), "child", str(work), "--only", name],
                               cwd=root, env=env, capture_output=True, text=True)
         out.mkdir(parents=True)
         (out / "log.txt").write_text(done.stdout + "\n" + done.stderr)
         if done.returncode:
-            return f"{director} {mode}: FAILED, see log.txt"
+            return f"{name} {mode}: FAILED, see log.txt"
         shutil.copy(root / "output/carlecool_1000.mp4", out / "reel.mp4")
         shutil.copy(root / "output/reel_metadata.json", out / "meta.json")
-    return f"{director} {mode}: ok"
+    return f"{name} {mode}: ok"
 
 
-def measure(folder: Path, truth: list) -> dict:
+def measure(folder: Path, truth: list, records: dict) -> dict:
     from carlecool import clip_motion, sync_plan, validation
     meta = json.loads((folder / "meta.json").read_text())
     video, v = folder / "reel.mp4", meta["v3"]["validation"]
     facts, cuts = meta.get("reel_facts") or {}, meta["cut_times"]
-    heard = [t for t, _ in validation.transients(validation.decode_audio(video))]
+    # Both halves with the same eye and the same ear: while rendering, V3 is judged by a coarser ear than V4
+    # (validation.measure, dense), which is no comparison. Cuts off the beat on purpose count for both.
+    accents = validation.band_accents(validation.decode_audio(video))
+    heard = [t for t, _ in accents]
+    same = validation.measure(video, fps=24, planned_cuts=cuts, music_events=[], motion=None, planned_holds=[],
+                              planned_length=float(meta["duration"]), audible=accents, dense=True)
     planned = sync_plan.measure(video, meta.get("sync_points") or [], cuts) or {}
+    errors = [round(e, 1) for e in validation.errors_to_plan(planned.get("found_s") or [], planned.get("planned_s") or [], heard)]
     frames, times = clip_motion.decode(video)
     times = times - times[0]
     fresh = clip_motion.fresh_frames(frames, between=True)
@@ -177,17 +266,26 @@ def measure(folder: Path, truth: list) -> dict:
     off = [min((abs(t - a) for a in heard), default=9.0) for t in seen]
     start = float(facts.get("excerpt_start") or 0.0)
     drops = [t - start for k, t in truth if k == "drop" and 0.5 < t - start < meta["duration"] - 0.5]
-    found = v.get("cuts_found_s") or []
+    found = same.get("cuts_found_s") or []
     ids = meta.get("video_ids") or []
+    used = sorted({ids[s["source_index"]] for s in meta["edit_plan"] if s["source_index"] < len(ids)})
+    points = [float(p) for p in meta.get("sync_points") or []]
+    unused = [o for t, o in zip(seen, off) if min((abs(t - p) for p in points), default=9.0) > .08]
     # how much of the Reel lies within 80 ms of a heard accent: what chance alone would reach
     grid = [k / 1000 for k in range(0, int(meta["duration"] * 1000), 5)]
     chance = sum(any(abs(t - a) <= .08 for a in heard) for t in grid) / len(grid)
     return {"duration": round(meta["duration"], 2), "excerpt_start": start, "shots": len(cuts) + 1,
-            "clips": sorted({ids[s["source_index"]] for s in meta["edit_plan"] if s["source_index"] < len(ids)}),
-            "cut_80": v.get("cut_sync_within_80ms"), "cut_median_ms": v.get("cut_sync_median_abs_ms"),
-            "cut_coverage": v.get("cut_measurement_coverage"),
-            "planned": len(meta.get("sync_points") or []), "planned_measured": planned.get("points", 0),
-            "planned_errors_ms": planned.get("errors_ms", []),
+            "clips": used,
+            "cut_80": same.get("cut_sync_within_80ms"), "cut_median_ms": same.get("cut_sync_median_abs_ms"),
+            "cut_coverage": same.get("cut_measurement_coverage"),
+            "planned": len(points), "planned_measured": len(errors), "planned_errors_ms": errors,
+            "impulses": {
+                "offered": sum(i["strength"] >= sync_plan.MIN_STRENGTH for c in used
+                               for i in (records.get(c) or {}).get("impulses") or ()),
+                "planned": len(points), "dropped": (facts.get("sync") or {}).get("motion_dropped") or {},
+                "measured": len(errors), "not_measurable": len(points) - len(errors),
+                "unused": len(unused), "unused_on_accent": sum(o <= .08 for o in unused)},
+            "drift_ms": v.get("audio_drift_ms"), "audio_offset_ms": v.get("audio_offset_vs_plan_ms"),
             "visible": len(seen), "visible_80": sum(o <= .08 for o in off), "chance": round(chance, 3),
             # no visible change at the drop (two similar pictures): not measured, never the next cut instead
             "drop_error_ms": [round((near - d) * 1000) for d in drops
@@ -200,31 +298,75 @@ def measure(folder: Path, truth: list) -> dict:
 def report(work: Path, known: bool = True) -> dict:
     import statistics
     import structure_sweep
-    rows = {}
-    for d, (theme, spec) in PAIRS.items():
+    rows, records = {}, json.loads((work / "pool.json").read_text())["records"]
+    for d, (director, theme) in pairs_of(work).items():
         if all((work / f"{d}_{m}/meta.json").is_file() for m in ("off", "on")):
-            truth = structure_sweep.song(**spec)[1] if known else []
-            rows[d] = {"theme": theme, **{m: measure(work / f"{d}_{m}", truth) for m in ("off", "on")}}
+            truth = structure_sweep.song(**PAIRS[director][1])[1] if known else []
+            rows[d] = {"theme": theme, **{m: measure(work / f"{d}_{m}", truth, records) for m in ("off", "on")}}
+            both = [set(rows[d][m].pop("clips")) for m in ("off", "on")]  # no clip names in the report
+            rows[d]["clips"] = {"off": len(both[0]), "on": len(both[1]), "shared": len(both[0] & both[1])}
+    result = {"pairs": rows, **summary(rows)}
+    (work / "report.json").write_text(json.dumps(result, indent=1))
+    table(result)
+    return result
+
+
+def summary(rows: dict) -> dict:
+    """All pairs together, and how many Reels reach each goal on their own."""
+    import statistics
 
     def total(m):
         r = [x[m] for x in rows.values()]
         errors = [abs(e) for x in r for e in x["planned_errors_ms"]]
         planned = sum(x["planned"] for x in r)
         rated = [x for x in r if x["cut_80"] is not None]
-        return {"cut_80": round(statistics.mean(x["cut_80"] for x in rated), 3) if rated else None,
+        covered = [x["cut_coverage"] for x in r if x["cut_coverage"] is not None]
+        drift = [max(abs(x["drift_ms"]), abs(x["audio_offset_ms"] or 0.0)) for x in r if x["drift_ms"] is not None]
+        return {"reels": len(r), "cut_80": round(statistics.mean(x["cut_80"] for x in rated), 3) if rated else None,
+                "cut_median_ms": round(statistics.median(x["cut_median_ms"] for x in rated), 1) if rated else None,
+                "cut_coverage": round(statistics.mean(covered), 3) if covered else None,
                 "planned": planned, "measured": len(errors),
                 "coverage": round(len(errors) / planned, 3) if planned else None,
                 "motion_80": round(sum(e <= 80 for e in errors) / len(errors), 3) if errors else None,
                 "median_ms": statistics.median(errors) if errors else None,
+                "without_movement": sum(not x["planned"] for x in r),
+                "drift_max_ms": max(drift) if drift else None, "drift_unmeasured": len(r) - len(drift),
+                "impulses": {k: sum(x["impulses"][k] for x in r) for k in
+                             ("offered", "planned", "measured", "not_measurable", "unused", "unused_on_accent")},
+                "dropped": sum(sum(x["impulses"]["dropped"].values()) for x in r),
                 "visible": sum(x["visible"] for x in r), "visible_80": sum(x["visible_80"] for x in r),
-                "drop_error_ms": [e for x in r for e in x["drop_error_ms"]]}
-    result = {"pairs": rows, "off": total("off"), "on": total("on"), "goals": GOALS}
-    (work / "report.json").write_text(json.dumps(result, indent=1))
+                "drop_error_ms": [e for x in r for e in x["drop_error_ms"]],
+                "reached": {"cuts": sum((x["cut_80"] or 0) >= GOALS["cut_80"] for x in r),
+                            "cut_coverage": sum((x["cut_coverage"] or 0) >= GOALS["coverage"] for x in r),
+                            "movements": sum(bool(x["planned_errors_ms"]) and
+                                             sum(abs(e) <= 80 for e in x["planned_errors_ms"]) >= GOALS["motion_80"] * x["planned"]
+                                             for x in r),
+                            "drift": sum(d <= GOALS["drift_ms"] for d in drift)}}
+    return {"off": total("off"), "on": total("on"), "goals": GOALS}
+
+
+def join(folder: Path) -> dict:
+    """One report from the reports of several jobs (report-*.json)."""
+    rows = {}
+    for path in sorted(folder.glob("report-*.json")):
+        rows.update(json.loads(path.read_text())["pairs"])
+    if not rows:
+        raise SystemExit("No report to join")
+    result = {"pairs": dict(sorted(rows.items())), **summary(rows)}
+    (folder / "report.json").write_text(json.dumps(result, indent=1))
+    table(result)
+    return result
+
+
+def table(result: dict) -> None:
+    import statistics
 
     def pct(x):
         return "–" if x is None else f"{100 * x:.0f} %"
-    print("| Director | Shots | Cuts ±80 ms | Movements planned → measured | of these ±80 ms | Median | visible movements on an accent | Drop |")
-    print("|---|---|---|---|---|---|---|---|")
+    print("| Pair | Shots | Cuts ±80 ms | Coverage of the cuts | Movements planned → measured | of these ±80 ms | Median "
+          "| visible movements on an accent | Drop |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    rows = result["pairs"]
     for d, x in [*rows.items(), ("**all**", {m: result[m] for m in ("off", "on")})]:
         def both(f):
             return f"{f(x['off'])} → {f(x['on'])}"
@@ -241,33 +383,117 @@ def report(work: Path, known: bool = True) -> dict:
         def drop(r):
             return ", ".join(f"{e:+d} ms" for e in r["drop_error_ms"]) or ("not measurable" if r.get("drops") else "–")
         print(f"| {d} | {both(lambda r: r.get('shots', ''))} | {both(lambda r: pct(r['cut_80']))} | "
+              + both(lambda r: pct(r["cut_coverage"])) + " | "
               + both(lambda r: f"{r['planned']}/{r.get('planned_measured', r.get('measured'))}")
               + f" | {both(hits)} | {both(med)} | " + both(lambda r: f"{r['visible_80']}/{r['visible']}")
               + f" | {both(drop)} |")
     for d, x in rows.items():
         same = x["off"]["excerpt_start"] == x["on"]["excerpt_start"] and x["off"]["duration"] == x["on"]["duration"]
-        print(f"{d}: same song part and length: {same}; shared clips {len(set(x['off']['clips']) & set(x['on']['clips']))}"
-              f" of {len(x['off']['clips'])}/{len(x['on']['clips'])}; not passed off {x['off']['violations']} on {x['on']['violations']};"
+        print(f"{d}: same song part and length: {same}; shared clips {x['clips']['shared']} of {x['clips']['off']}/"
+              f"{x['clips']['on']}; not passed off {x['off']['violations']} on {x['on']['violations']};"
               f" not measured on {x['on']['unmeasured']}")
-    return result
+    print(json.dumps({m: result[m] for m in ("off", "on")}, indent=1))
+
+
+# ---- the owner's comparison: which version is which stays apart from the videos
+def blind(work: Path) -> dict:
+    import secrets
+    out = work / "blind"
+    out.mkdir(exist_ok=True)
+    info = json.loads((work / "pairs.json").read_text()) if (work / "pairs.json").is_file() else {}
+    key = {}
+    for k, name in enumerate(pairs_of(work), 1):
+        if not all((work / f"{name}_{m}/reel.mp4").is_file() for m in ("off", "on")):
+            continue
+        number = f"{info.get(name, {}).get('number', k):02d}"
+        order = ["off", "on"] if secrets.randbelow(2) else ["on", "off"]
+        for letter, mode in zip("AB", order):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(work / f"{name}_{mode}/reel.mp4"), "-map", "0:v:0",
+                            "-map", "0:a:0", "-c", "copy", "-map_metadata", "-1", "-movflags", "+faststart",
+                            str(out / f"{number}-{letter}.mp4")], check=True)
+        key[number] = {"pair": name, "song": info.get(name, {}).get("song", name),
+                       "blind_key": {letter: {"off": "old", "on": "new"}[mode] for letter, mode in zip("AB", order)}}
+    if key:
+        (out / f"key-{'-'.join(key)}.json").write_text(json.dumps(key, indent=1))
+    print(f"{len(key)} pairs prepared for the comparison")
+    return key
+
+
+PAGE = """<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Vergleich A / B</title><style>
+body{font:16px/1.5 system-ui,sans-serif;margin:0 auto;max-width:900px;padding:16px;background:#111;color:#eee}
+section{margin:0 0 48px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}video{width:100%;background:#000}
+button{font:inherit;padding:12px;border:1px solid #555;background:#222;color:#eee;border-radius:8px;cursor:pointer}
+.pick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}button.on{background:#2f7d4f;border-color:#2f7d4f}
+#bar{position:sticky;bottom:0;background:#111;padding:12px 0;border-top:1px solid #333}output{user-select:all}
+</style><h1>Welches Reel würdest du eher veröffentlichen?</h1>
+<p>Pro Paar gleicher Song, gleiche Stelle, gleiche Clips zur Auswahl. Welche Fassung neu ist, steht hier nirgends.
+Am besten mit Ton und jedes ganz ansehen.</p><main></main><div id="bar"><button id="copy">Ergebnis kopieren</button>
+<output></output></div><script>
+const pairs=__PAIRS__,key="ab-"+pairs.join(""),votes=JSON.parse(localStorage.getItem(key)||"{}"),main=document.querySelector("main");
+const show=()=>{document.querySelector("output").value=pairs.filter(p=>votes[p]).map(p=>p+votes[p]).join(" ");
+document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",votes[b.dataset.p]===b.dataset.v))};
+for(const p of pairs){const s=document.createElement("section");s.innerHTML=`<h2>Paar ${p}</h2><div class="two">`+["A","B"].map(v=>
+`<div><h3>${v}</h3><video controls playsinline preload="metadata" src="${p}-${v}.mp4"></video></div>`).join("")+`</div><div class="pick">`+
+[["A","A ist besser"],["=","kein Unterschied"],["B","B ist besser"]].map(([v,t])=>`<button data-p="${p}" data-v="${v}">${t}</button>`).join("")+`</div>`;
+main.append(s)}
+document.addEventListener("play",e=>document.querySelectorAll("video").forEach(v=>v!==e.target&&v.pause()),true);
+main.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){votes[b.dataset.p]=b.dataset.v;localStorage.setItem(key,JSON.stringify(votes));show()}});
+document.querySelector("#copy").onclick=()=>navigator.clipboard.writeText(document.querySelector("output").value);show();
+</script></html>
+"""
+
+
+def page(folder: Path) -> Path:
+    numbers = sorted(p.name[:2] for p in folder.glob("[0-9][0-9]-A.mp4") if (folder / f"{p.name[:2]}-B.mp4").is_file())
+    (folder / "index.html").write_text(PAGE.replace("__PAIRS__", json.dumps(numbers)), encoding="utf-8")
+    print(f"{len(numbers)} pairs in {folder / 'index.html'}")
+    return folder / "index.html"
+
+
+def votes(folder: Path, answer: str) -> dict:
+    """The owner's answer ("01A 02B 03=") against the key; ties and missing pairs are said, never guessed."""
+    from carlecool.blind_evaluation import summarize
+    key = {n: k for p in sorted(folder.glob("key-*.json")) for n, k in json.loads(p.read_text()).items()}
+    given = {a[:2]: a[2:] for a in answer.split()}
+    if set(given) - set(key) or not set(given.values()) <= {"A", "B", "="}:
+        raise ValueError("The answer names a pair without a key, or something other than A, B or =")
+    out = summarize([{"track_id": str(key[n]["song"]), "blind_key": key[n]["blind_key"],
+                      "choice": "tie" if v == "=" else v} for n, v in sorted(given.items())])
+    out["not_answered"] = sorted(set(key) - set(given))
+    print(json.dumps(out, indent=1))
+    return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["fetch", "render", "report", "child"])
+    ap.add_argument("step", choices=["fetch", "render", "report", "child", "join", "blind", "page", "votes"])
     ap.add_argument("work", type=Path)
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--only", default="")
     ap.add_argument("--modes", default="off,on")
     ap.add_argument("--songs", type=Path)
+    ap.add_argument("--real", type=int, default=0, choices=range(0, 31), metavar="0-30")
+    ap.add_argument("--first", type=int, default=1)
+    ap.add_argument("--answer", default="")
     a = ap.parse_args()
     work = a.work.resolve()
     if a.step == "fetch":
-        fetch(work)
+        fetch(work, a.real, a.only, a.first)
+    elif a.step == "join":
+        join(work)
+    elif a.step == "blind":
+        blind(work)
+    elif a.step == "page":
+        page(work)
+    elif a.step == "votes":
+        votes(work, a.answer)
     elif a.step == "child":
         child(work, a.only)
     elif a.step == "render":
-        names = [d for d in PAIRS if not a.only or d in a.only.split(",")]
+        names = wanted(pairs_of(work), a.only)
+        if (work / "pairs.json").is_file():
+            a.songs = work / "songs"
         if not a.songs:
             import wave
             import numpy as np
@@ -281,7 +507,7 @@ def main() -> None:
             for line in pool.map(render, [(work, d, m, a.songs) for d in names for m in a.modes.split(",")]):
                 print(line, flush=True)
     else:
-        report(work, known=not a.songs)
+        report(work, known=not (a.songs or (work / "pairs.json").is_file()))
 
 
 if __name__ == "__main__":
