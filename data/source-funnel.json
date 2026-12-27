@@ -2,78 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-21T11:58:28+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 3,
-     "content_excluded": 90,
-     "missing_cache": 9,
-     "raw_hits": 2,
-     "searches": 8
-    },
-    "europeana": {
-     "raw_hits": 17,
-     "searches": 1
-    },
-    "peertube": {
-     "content_excluded": 1,
-     "download_errors": 1,
-     "raw_hits": 44,
-     "searches": 3
-    },
-    "pixabay": {
-     "cap_reached": 3,
-     "content_excluded": 62,
-     "missing_cache": 14,
-     "raw_hits": 509,
-     "searches": 16,
-     "used": 2
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "raw_hits": 71,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 4,
-     "raw_hits": 53,
-     "searches": 10
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1508,
-    "downloaded": 9,
-    "library": {
-     "catalogued_director": 126,
-     "eligible": 7,
-     "reserve_locked": 0,
-     "selected": 2,
-     "with_file": 52
-    },
-    "library_rendered": 0,
-    "on_theme": 15,
-    "on_theme_left_out": {},
-    "reachable": 70,
-    "rendered": 2,
-    "screen_time": {
-     "pxb-143431": 8.63,
-     "pxb-28436": 3.62
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 8
-    }
-   },
-   "run": "50792886700",
-   "theme": "athletics",
-   "used_ids": [
-    "pxb-143431",
-    "pxb-28436"
-   ]
-  },
-  {
    "at": "2026-12-21T12:27:21+00:00",
    "counts": {
     "coverr": {
@@ -7647,6 +7575,68 @@
    "run": "52112435220",
    "theme": "archive",
    "used_ids": []
+  },
+  {
+   "at": "2026-12-27T16:25:25+00:00",
+   "counts": {
+    "coverr": {
+     "searches": 8
+    },
+    "peertube": {
+     "missing_cache": 4
+    },
+    "pixabay": {
+     "content_excluded": 66,
+     "missing_cache": 1,
+     "raw_hits": 302,
+     "searches": 10
+    },
+    "upload": {
+     "used": 4
+    },
+    "wikimedia": {
+     "content_excluded": 2,
+     "missing_cache": 2,
+     "raw_hits": 17,
+     "searches": 10
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 7,
+    "catalogued": 1664,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 73,
+     "eligible": 21,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 22
+    },
+    "library_rendered": 4,
+    "on_theme": 26,
+    "on_theme_left_out": {},
+    "reachable": 31,
+    "rendered": 4,
+    "screen_time": {
+     "scene-196b588d5107fb86cd9b3c75483470e6": 2.21,
+     "scene-1d4922accf441472d7eb03f12690bb13": 1.29,
+     "scene-7ed35754a1d0c08f7f2e9d9a768ef791": 1.75,
+     "scene-fe0fbb40915ae1e819d5ebfd5c9eb4d0": 1.71
+    },
+    "stock": {
+     "candidates": 9,
+     "on_theme": 5
+    }
+   },
+   "run": "52136504052",
+   "theme": "american_football",
+   "used_ids": [
+    "scene-196b588d5107fb86cd9b3c75483470e6",
+    "scene-fe0fbb40915ae1e819d5ebfd5c9eb4d0",
+    "scene-1d4922accf441472d7eb03f12690bb13",
+    "scene-7ed35754a1d0c08f7f2e9d9a768ef791"
+   ]
   }
  ]
 }
