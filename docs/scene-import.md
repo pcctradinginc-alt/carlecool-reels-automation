@@ -66,7 +66,8 @@ not monitor chats. Never assume that someone else's compilation is cleared.
 Clips are stored as release assets of the PRIVATE repository
 `pcctradinginc-alt/carlecool-footage` (no extra provider, no storage fee for release
 assets; up to 1,000 files per release, each below 2 GiB; clips are spread over 16
-releases). The code refuses to read or write if that repository is not private.
+releases). When a release holds 950 files, new ones go to a further release of the same name with
+`-part2`, `-part3` … (created by the code). Every file stays where it is, and all parts are read. The code refuses to read or write if that repository is not private.
 
 1. Actions variables (already set): `CARLECOOL_SCENE_STORE=github`,
    `FOOTAGE_REPO=pcctradinginc-alt/carlecool-footage`.
