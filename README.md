@@ -240,7 +240,9 @@ The smoke test synthesizes a tone and visual test pattern, renders a shortened 2
 - `carlecool/soundcloud.py`: latest 20 uploaded public tracks.
 - `carlecool/audio.py`, `carlecool/analysis.py`: original-only audio lookup and BPM/energy/mood.
 - `carlecool/keywords.py`, `carlecool/video.py`: 60 licensed-stock queries organized into three aesthetic lanes.
-- `carlecool/render.py`: portrait video montage.
+- `carlecool/edit.py`: every decision about the edit, handed over as a locked plan (`edit_plan.py`);
+  `carlecool/render.py` turns it into the video, `carlecool/reel_check.py` measures the finished file.
+  Who decides what: `docs/architecture.md`.
 - `carlecool/review.py`, `carlecool/mailstore.py`: private exact-MP4 Gmail transfer, public metadata-only review Issue; no posting.
 - `carlecool/approve.py`, `carlecool/instagram.py`: fixed-asset approval, audit log and Meta publishing.
 - `.github/workflows/daily-reel.yml`, `approve-reel.yml`, `test.yml`: workflow orchestration and tests.

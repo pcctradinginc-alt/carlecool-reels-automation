@@ -7,6 +7,7 @@ import wave
 from pathlib import Path
 
 import numpy as np
+import reel_source
 import pytest
 from PIL import Image
 
@@ -164,8 +165,7 @@ def test_song_part_properties_prefer_the_recurring_section(tmp_path):
 
 
 def test_main_records_the_song_part_properties_per_reel():
-    from carlecool import main
-    src = Path(main.__file__).read_text()
+    src = reel_source.text()
     assert '"song_part": dict(getattr(features, "part_scores", ()) or ())' in src
     assert "window=(length_choice[\"min\"], length_choice[\"max\"])" in src
 

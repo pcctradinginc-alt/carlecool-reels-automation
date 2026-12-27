@@ -62,7 +62,7 @@ def test_strongest_clip_opens_and_can_close_the_loop():
 
 
 def test_at_most_two_clips_per_motif_and_opening_must_fit_the_style():
-    from carlecool.main import MAX_PER_MOTIF, motif_of
+    from carlecool.reel_footage import MAX_PER_MOTIF, motif_of
     from carlecool.video import Video
     from carlecool.look import strongest_opening
     assert MAX_PER_MOTIF == 2

@@ -1,8 +1,7 @@
 """Public song naming: 'carl e cool - <title>' on Instagram audio, captions and reviews."""
-from pathlib import Path
 from unittest.mock import MagicMock
 
-from carlecool.main import caption_for
+from carlecool.reel_delivery import caption_for
 from carlecool.naming import song_label
 from carlecool.soundcloud import Track
 from carlecool.video import Video

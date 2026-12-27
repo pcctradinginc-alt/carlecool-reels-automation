@@ -4,6 +4,7 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
+import reel_source
 import pytest
 from PIL import Image
 
@@ -105,8 +106,7 @@ def test_render_applies_the_formats_and_main_records_them():
     assert "apply_format(\n                brief.story_format, plan.shots" in esrc
     assert "formats.tease_intact(plan.shots, plan.format)" in esrc
     assert "gain=formats.SYNC_GAIN if brief.story_format == \"perfect_sync\"" in Path(edit_sync.__file__).read_text()
-    from carlecool import main
-    msrc = Path(main.__file__).read_text()
+    msrc = reel_source.text()
     assert '"format": (details.get("story_format") or {}).get("format")' in msrc
     assert "story_format=over.pop(\"story_format\", (format_choice or {}).get(\"format\"))" in msrc
 

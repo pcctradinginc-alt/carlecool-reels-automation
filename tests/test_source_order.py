@@ -3,12 +3,13 @@ Pixabay and Coverr only when the clip is really good."""
 import ast
 from pathlib import Path
 
+import reel_source
 import pytest
 
-from carlecool import library, main, source_order as so
+from carlecool import library, reel_direction, reel_footage, reel_run, source_order as so
 from carlecool.video import Video
 
-SRC = Path(main.__file__).read_text(encoding="utf-8")
+SRC = reel_source.text()
 
 
 def v(source, n=0, **kw):
@@ -77,8 +78,8 @@ def fill(monkeypatch, tmp_path, selected, candidates, places=8, archive=(0, .2),
     monkeypatch.setattr(theme_gate, "clip_reason", lambda x: None)
     monkeypatch.setattr(quarantine, "rights_issue", lambda x: None)
     monkeypatch.setattr(quarantine, "file_issue", lambda p: None)
-    monkeypatch.setattr(main, "text_screen_on", lambda: False)
-    monkeypatch.setattr(main, "motif_of", lambda x: None)
+    monkeypatch.setattr(reel_footage, "text_screen_on", lambda: False)
+    monkeypatch.setattr(reel_footage, "motif_of", lambda x: None)
     monkeypatch.setattr(video, "landscape_equal", lambda: True)
     monkeypatch.setattr(video, "coverr_blocked", lambda: None)
     monkeypatch.setattr(media, "is_portrait", lambda p: True)
@@ -88,19 +89,19 @@ def fill(monkeypatch, tmp_path, selected, candidates, places=8, archive=(0, .2),
         fetched.append(url)
         Path(target).write_bytes(b"x")
         return Path(target)
-    monkeypatch.setattr(main, "download_video", get)
-    monkeypatch.setattr(main, "fetch_owned_stock", lambda x, target: get(x.url, target))
+    monkeypatch.setattr(reel_footage, "download_video", get)
+    monkeypatch.setattr(reel_footage, "fetch_owned_stock", lambda x, target: get(x.url, target))
     selected, paths = list(selected), [tmp_path / f"{x.id}.mp4" for x in selected]
 
     def accept(x, p):
         selected.append(x)
         paths.append(p)
-    run = main.ReelRun(accept=accept, archival=[], candidates=list(candidates), footage_library={"clips": entries or {}},
+    run = reel_run.ReelRun(accept=accept, archival=[], candidates=list(candidates), footage_library={"clips": entries or {}},
                        homecoming_fallback=set(), landscape_reserve=[], long_memory=set(memory),
                        motif_count=collections.Counter(), output_dir=tmp_path, paths=paths, planned_shots=planned,
                        portrait_paths=set(paths), selected=selected, sporty=False, stock_limit=places,
                        unique=lambda *a, **k: True, direction_plan={"cut": {"archive": list(archive)}})
-    main._fill_with_stock(run)
+    reel_footage._fill_with_stock(run)
     return fetched, run
 
 
@@ -137,7 +138,7 @@ def direct(monkeypatch, tmp_path, clips, planned=10, plan=None, signature=None):
     monkeypatch.setattr(sig, "largest_face_ratio", lambda p: 0.0)
     monkeypatch.setattr(sync_v4, "enabled", lambda: False)
     monkeypatch.setattr(theme_gate, "topic_strength", lambda *a, **k: 1.0)
-    monkeypatch.setattr(main, "classic_pipeline", lambda: False)
+    monkeypatch.setattr(reel_run, "classic_pipeline", lambda: False)
     selected = [v(s, n) for n, (s, _, _) in enumerate(clips)]
     by = {x.id: c for x, c in zip(selected, clips)}
     monkeypatch.setattr(director_scoring, "features", lambda video, dna, plan, **k: {"id": video.id})
@@ -145,11 +146,11 @@ def direct(monkeypatch, tmp_path, clips, planned=10, plan=None, signature=None):
     monkeypatch.setattr(director_scoring, "opening_fit", lambda *a: None)
     monkeypatch.setattr(director_scoring, "payoff_fit", lambda *a: None)
     monkeypatch.setattr(director_scoring, "ending_fit", lambda *a: None)
-    run = main.ReelRun(director_v2="woodkid", direction_plan=plan or {"cut": {"archive": [0, 1]}},
+    run = reel_run.ReelRun(director_v2="woodkid", direction_plan=plan or {"cut": {"archive": [0, 1]}},
                        paths=[tmp_path / str(n) for n in range(len(clips))], planned_shots=planned, previews=[],
                        reel_length=16.0, selected=selected, shot_dna=[{"quality": q} for _, q, _ in clips],
                        signature_slots=dict(signature or {}), theme="ocean")
-    main._direct(run)
+    reel_direction._direct(run)
     left = run.take("director_left_out")
     return [so.source(x) for i, x in enumerate(selected) if i not in left], run, notes
 
@@ -166,7 +167,7 @@ def test_weak_stock_goes_even_when_places_stay_empty_but_never_costs_the_reel(mo
     kept, _, notes = direct(monkeypatch, tmp_path, own + [("pixabay", .45, .8), ("coverr", .8, .4), ("coverr", .6, .7)])
     assert kept == ["own"] * 7 + ["coverr"] and not notes                 # only the good one stays, two places empty
     kept, run, notes = direct(monkeypatch, tmp_path, own[:2] + [("pixabay", .4, .1 * n) for n in range(9)])
-    need = main.needed_distinct(10, 16.0) + 1
+    need = reel_run.needed_distinct(10, 16.0) + 1
     assert kept == ["own"] * 2 + ["pixabay"] * (need - 2)
     left = run.take("director_left_out")
     assert left == set(range(2, 2 + 11 - need))                           # the weakest are the ones that went
@@ -200,26 +201,26 @@ def _dna(look, luma=0.5, quality=.6):
 
 def coherent(monkeypatch, looks, left, spare, scene_out=(), title=lambda i: "runner", weak=()):
     from carlecool import semantic, storytelling, theme_gate
-    monkeypatch.setattr(main, "classic_pipeline", lambda: False)
+    monkeypatch.setattr(reel_run, "classic_pipeline", lambda: False)
     monkeypatch.setattr(semantic, "semantic_enabled", lambda: False)
     monkeypatch.setattr(theme_gate, "clip_reason", lambda video: None if "runner" in video.title else "not running")
     monkeypatch.setattr(storytelling, "scene_outliers", lambda *a, **k: set(scene_out))
     selected = [Video(f"scene-{n:032x}", "upload", title=title(n)) for n in range(len(looks))]
-    run = main.ReelRun(archival=[], paths=[Path(f"{n}.mp4") for n in range(len(looks))], people_queries=[], planned_shots=5,
+    run = reel_run.ReelRun(archival=[], paths=[Path(f"{n}.mp4") for n in range(len(looks))], people_queries=[], planned_shots=5,
                        reel_length=7.7, required_session=None, scene={"scene_reject": ()},
                        scene_prompts=("running",) if scene_out else (), selected=selected,
                        shot_dna=[_dna(k) for k in looks], signature_slots={}, sporty=False, theme="running",
                        director_left_out=set(left), director_spare=list(spare), director_weak_stock=set(weak))
-    main._check_theme_and_coherence(run)
+    reel_footage._check_theme_and_coherence(run)
     return [i for i in range(len(looks)) if i not in run.take("left_out")]
 
 
 def test_spare_clips_move_up_instead_of_losing_the_reel(monkeypatch):
     looks = [0, 1, 2, 3, 3, 3, 3, 4, 5]                 # 7 clips kept, 4 of them the same picture; 2 spare ones
     assert coherent(monkeypatch, looks, {7, 8}, [8, 7]) == [0, 1, 2, 3, 8]        # the better spare one, only as many as needed
-    with pytest.raises(main.QualityTooLow):
+    with pytest.raises(reel_run.QualityTooLow):
         coherent(monkeypatch, looks, {7, 8}, [])        # left out for another reason: stays out, no Reel as before
-    with pytest.raises(main.QualityTooLow):
+    with pytest.raises(reel_run.QualityTooLow):
         coherent(monkeypatch, looks[:7] + [3, 2], {7, 8}, [8, 7])                 # spare clips that look the same do not help
 
 
@@ -237,7 +238,7 @@ def test_the_scene_check_counts_the_spare_clips_and_the_mail_names_weak_stock(mo
     assert coherent(monkeypatch, looks, {6, 7, 8}, [6, 8, 7], scene_out=(0, 1), weak=(8, 7)) == [2, 3, 4, 5, 6] and not notes
     assert coherent(monkeypatch, looks, {6, 7, 8}, [6, 8, 7], scene_out=(0, 1, 6), weak=(8, 7)) == [2, 3, 4, 5, 8]
     assert [n[0] for n in notes] == ["Stockmaterial"] and notes[0][1].startswith("1 Clips")
-    with pytest.raises(main.QualityTooLow, match="selected scene"):
+    with pytest.raises(reel_run.QualityTooLow, match="selected scene"):
         coherent(monkeypatch, looks, {6, 7, 8}, [6, 8, 7], scene_out=(0, 1, 2, 6, 7, 8), weak=(8, 7))
 
 

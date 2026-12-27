@@ -4,6 +4,7 @@ import shutil
 import subprocess
 
 import numpy as np
+import reel_source
 import pytest
 from PIL import Image, ImageDraw, ImageFont
 
@@ -138,7 +139,5 @@ def test_text_heavy_clips_are_screened_after_download(tmp_path):
         return out
     assert burnin.text_share(clip("titled", 0.45)) >= burnin.TEXT_HEAVY
     assert burnin.text_share(clip("clean", None)) == 0.0
-    from pathlib import Path
-    from carlecool import main
-    src = Path(main.__file__).read_text()
+    src = reel_source.text()
     assert "burnin.text_share(path)" in src and "share >= burnin.TEXT_HEAVY" in src

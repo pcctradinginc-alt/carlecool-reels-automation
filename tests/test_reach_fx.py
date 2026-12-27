@@ -104,5 +104,5 @@ def test_classic_pipeline_zooms_like_reel_73(monkeypatch):
     monkeypatch.setenv("CARLECOOL_PIPELINE", "classic")
     plan = reach.plan("lana", _features(), starts, durs, _look(5), motion=moving, strategy="push")
     assert plan[0]["zoom"][0] == "push" and all(p["zoom"] for p in plan[1:-1])
-    from carlecool import main
-    assert main.classic_pipeline()
+    from carlecool import reel_run
+    assert reel_run.classic_pipeline()

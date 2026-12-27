@@ -7,7 +7,7 @@
    the frame pair, so general and sport sync use one definition. This removed the earlier
    ~167 ms difference between the two paths (test `test_one_timing_definition_for_frame_differences`).
 2. **Fine**: `look.refine_impulse` decodes the clip around the candidate at full frame rate and
-   moves the impulse to the exact frame (`render.py`, motion alignment).
+   moves the impulse to the exact frame (`edit_sync.py`, motion alignment).
 
 ## V3 additions
 

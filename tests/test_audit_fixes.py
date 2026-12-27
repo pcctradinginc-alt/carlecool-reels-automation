@@ -7,6 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
+import reel_source
 import pytest
 
 from carlecool import analysis, critic, direction, director_scoring, reach, rotation, score_audit, theme_gate
@@ -87,7 +88,7 @@ def test_the_critic_audit_counts_each_reel_once():
 
 def test_the_visual_critic_score_decides_nothing():
     """It may be printed and stored; no branch of the pipeline may compare it."""
-    tree = ast.parse(Path("carlecool/main.py").read_text(encoding="utf-8"))
+    tree = ast.parse(reel_source.text())
     for node in ast.walk(tree):
         if isinstance(node, ast.Compare):
             text = ast.unparse(node)
@@ -131,7 +132,7 @@ def test_a_query_only_clip_needs_the_strict_picture_check():
     query = rule["terms"][rule["topics"][0]][0]
     assert theme_gate.query_only("Two people walking at golden hour", query, rule)
     assert not theme_gate.query_only("", "", rule)
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "_theme_gate.query_only(" in src and "strict_scene |=" in src
 
 
@@ -277,7 +278,7 @@ def test_every_director_has_emotion_and_reference_probes():
 
 
 def test_the_probes_reach_the_clip_choice():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "emotion_score=emo_probe[i]" in src
     assert "reference_fit" in src and "REF_WEIGHT" in src
 

@@ -39,15 +39,15 @@ def test_record_keeps_two_days(tmp_path):
 
 
 def test_main_applies_the_plan(monkeypatch):
-    from carlecool import main, video
+    from carlecool import reel_footage, video
     waited = []
     monkeypatch.setattr(providers, "coverr_plan", lambda: {"action": "wait", "budget": 45, "wait_s": 600, "reason": "t"})
     monkeypatch.setattr(video, "COVERR_MAX_REQUESTS", 35)
-    main.apply_coverr_plan(sleep=waited.append)
+    reel_footage.apply_coverr_plan(sleep=waited.append)
     assert waited == [600] and video.COVERR_MAX_REQUESTS == 35
     monkeypatch.setattr(providers, "coverr_plan", lambda: {"action": "skip", "budget": 0, "wait_s": 0, "reason": "t"})
     monkeypatch.setitem(video.COVERR_BLOCK, "status", None)
-    main.apply_coverr_plan(sleep=waited.append)
+    reel_footage.apply_coverr_plan(sleep=waited.append)
     assert video.coverr_blocked() == 429
     monkeypatch.setitem(video.COVERR_BLOCK, "status", None)
 
@@ -63,16 +63,16 @@ def test_budget_after_waiting_counts_what_is_still_in_the_hour():
 
 def test_retry_never_waits_beyond_its_cap(monkeypatch):
     """Run 46241194804: two Coverr waits (attempt + theme retry) hit the 90-min job limit."""
-    from carlecool import main, video
+    from carlecool import reel_footage, video
     waited = []
     monkeypatch.setenv("CARLECOOL_COVERR_MAX_WAIT_S", "1200")
     monkeypatch.setattr(providers, "coverr_plan", lambda: {"action": "wait", "budget": 30, "wait_s": 2400, "reason": "t"})
     monkeypatch.setitem(video.COVERR_BLOCK, "status", None)
-    plan = main.apply_coverr_plan(sleep=waited.append)
+    plan = reel_footage.apply_coverr_plan(sleep=waited.append)
     assert waited == [] and plan["action"] == "skip" and video.coverr_blocked() == 429
     monkeypatch.setitem(video.COVERR_BLOCK, "status", None)
     monkeypatch.setattr(providers, "coverr_plan", lambda: {"action": "wait", "budget": 30, "wait_s": 600, "reason": "t"})
-    main.apply_coverr_plan(sleep=waited.append)
+    reel_footage.apply_coverr_plan(sleep=waited.append)
     assert waited == [600]
 
 
@@ -83,18 +83,18 @@ def test_reel_job_has_live_logs_and_room_for_the_retry():
 
 def test_retry_uses_what_is_left_of_the_hour(monkeypatch):
     """1 Dec (run 46587102693): both retries skipped Coverr with 18 requests left → 1 clip."""
-    from carlecool import main, video
+    from carlecool import reel_footage, video
     monkeypatch.setenv("CARLECOOL_COVERR_MAX_WAIT_S", "1200")
     monkeypatch.setattr(providers, "coverr_plan",
                         lambda: {"action": "wait", "budget": 38, "wait_s": 3600, "reason": "t", "remaining": 18})
     monkeypatch.setitem(video.COVERR_BLOCK, "status", 429)
     monkeypatch.setattr(video, "COVERR_MAX_REQUESTS", 35)
-    plan = main.apply_coverr_plan(sleep=lambda s: None)
+    plan = reel_footage.apply_coverr_plan(sleep=lambda s: None)
     assert plan["action"] == "go" and plan["budget"] == 16 and video.COVERR_MAX_REQUESTS == 16
     assert video.coverr_blocked() is None
     monkeypatch.setattr(providers, "coverr_plan",
                         lambda: {"action": "skip", "budget": 0, "wait_s": 0, "reason": "t", "remaining": 5})
-    assert main.apply_coverr_plan(sleep=lambda s: None)["action"] == "skip"
+    assert reel_footage.apply_coverr_plan(sleep=lambda s: None)["action"] == "skip"
     monkeypatch.setitem(video.COVERR_BLOCK, "status", None)
 
 
@@ -108,13 +108,13 @@ def test_plan_reports_what_is_left():
 
 def test_first_attempt_leaves_a_reserve_for_the_retry(monkeypatch):
     """2 Dec (run 46934533504): the first attempt used 22 of 29; retries had 7 left."""
-    from carlecool import main, video
+    from carlecool import reel_footage, video
     monkeypatch.delenv("CARLECOOL_COVERR_MAX_WAIT_S", raising=False)
     monkeypatch.setattr(providers, "coverr_plan", lambda: {"action": "go", "budget": 27, "wait_s": 0, "reason": "t"})
     monkeypatch.setattr(video, "COVERR_MAX_REQUESTS", 40)
-    main.apply_coverr_plan(sleep=lambda s: None)
+    reel_footage.apply_coverr_plan(sleep=lambda s: None)
     assert video.COVERR_MAX_REQUESTS == 17
     monkeypatch.setattr(providers, "coverr_plan", lambda: {"action": "go", "budget": 20, "wait_s": 0, "reason": "t"})
     monkeypatch.setattr(video, "COVERR_MAX_REQUESTS", 40)
-    main.apply_coverr_plan(sleep=lambda s: None)
+    reel_footage.apply_coverr_plan(sleep=lambda s: None)
     assert video.COVERR_MAX_REQUESTS == 20        # too little for a reserve: the first attempt gets all

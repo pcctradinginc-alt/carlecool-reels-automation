@@ -198,9 +198,9 @@ def test_sync_facts_are_compact_complete_and_carry_no_sources():
 
 
 def test_every_variant_stores_its_own_sync_values():
-    from carlecool import main
-    a = main.edit_facts({"v3": {"validation": {"cut_sync_within_80ms": 1.0}}}, [])
-    b = main.edit_facts({"v3": {"validation": {"cut_sync_within_80ms": .5}}}, [])
+    from carlecool import reel_delivery
+    a = reel_delivery.edit_facts({"v3": {"validation": {"cut_sync_within_80ms": 1.0}}}, [])
+    b = reel_delivery.edit_facts({"v3": {"validation": {"cut_sync_within_80ms": .5}}}, [])
     assert (a["sync"]["cut_within_80ms"], b["sync"]["cut_within_80ms"]) == (1.0, .5)
 
 

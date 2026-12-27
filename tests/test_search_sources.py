@@ -2,6 +2,7 @@
 the preselection, Coverr wasted requests on long phrases, archives searched shot descriptions."""
 from pathlib import Path
 
+import reel_source
 from carlecool import performance, search_terms, themes, video
 
 
@@ -27,7 +28,7 @@ def test_commit_json_sends_the_repository_path_not_the_runner_path(tmp_path):
 
 
 def test_rotation_credits_only_clips_in_the_final_edit():
-    src = (Path(performance.__file__).resolve().parent / "main.py").read_text()
+    src = reel_source.text()
     assert "search_rotation.note_selected(selected)" not in src
     assert "search_rotation.note_selected(used_clips)" in src
 

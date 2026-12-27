@@ -6,7 +6,7 @@ approval step rejected them as an unknown source.
 import pytest
 
 from carlecool import approve, licences
-from carlecool.main import caption_for
+from carlecool.reel_delivery import caption_for
 from carlecool.video import Video
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from carlecool import clip_motion as cm, clip_windows as cw, main, scene_store, sync_v4
+from carlecool import clip_motion as cm, clip_windows as cw, reel_footage, scene_store, sync_v4
 from carlecool.cinematic import Shot
 from carlecool.scene_store_github import PREFIX
 from test_scene_store_github import REPO, make
@@ -200,7 +200,7 @@ def test_private_clips_stay_whole_only_with_v4(tmp_path, monkeypatch, switch, wh
     videos = [SimpleNamespace(id="scene-" + "a" * 32, source="upload", homecoming=False),
               SimpleNamespace(id="coverr-1", source="coverr", homecoming=False)]
     paths = [tmp_path / "a.mp4", tmp_path / "b.mp4"]
-    main.analyse_shots(videos, paths, tmp_path, None)
+    reel_footage.analyse_shots(videos, paths, tmp_path, None)
     assert (paths[0] == tmp_path / "a.mp4") is whole and paths[1] != tmp_path / "b.mp4"
 
 

@@ -1,7 +1,7 @@
 """Caption formatting and live TikTok reconciliation regression checks."""
 from types import SimpleNamespace
 
-from carlecool.main import caption_for
+from carlecool.reel_delivery import caption_for
 from carlecool.soundcloud import Track
 from carlecool.state import load_state, is_already_attempted_sha
 

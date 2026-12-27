@@ -1,12 +1,11 @@
 import json
 from datetime import datetime, timezone
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
 
 from carlecool.analysis import beat_cut_lengths
-from carlecool.main import caption_for
+from carlecool.reel_delivery import caption_for
 from carlecool.soundcloud import Track
 from carlecool.state import pick_track
 from carlecool.video import Video, fallback_videos, search_coverr, _check_host
@@ -165,7 +164,7 @@ def test_coverr_error_on_later_lane_keeps_earlier_clips(monkeypatch):
 
 
 def test_failing_fill_in_clip_is_skipped_not_fatal():
-    from carlecool.main import fill_up
+    from carlecool.reel_footage import fill_up
     accepted = []
     clips = [Video(i, "coverr") for i in ("a", "bad", "b", "c")]
 

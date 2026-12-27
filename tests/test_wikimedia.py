@@ -7,7 +7,7 @@ import pytest
 
 from carlecool import wikimedia
 from carlecool.approve import validate_footage_rights
-from carlecool.main import caption_for
+from carlecool.reel_delivery import caption_for
 from carlecool.soundcloud import Track
 from carlecool.video import Video
 

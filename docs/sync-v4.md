@@ -2,7 +2,7 @@
 
 Switch: `CARLECOOL_SYNC_V4` (repository variable, read by `daily-reel.yml` and `revise-reel.yml`).
 Default in the code **off**. The owner decided on 24 December 2026 to switch it on with phase 6 (the
-variable is `on`); how to take it back is at the end of this document. Code: `carlecool/sync_v4.py`, used by `render.py`.
+variable is `on`); how to take it back is at the end of this document. Code: `carlecool/sync_v4.py`, used by `edit_sync.py`.
 
 ## Behind the switch
 
@@ -227,7 +227,7 @@ publication, no approval request) showed what was missing. Changed, all of it on
 | Crop, grade, grain or a flash hid a movement that was clear in the clip | every synced shot is measured after rendering. Not clear, a clear movement beside the accent, or a picture that stands still: the shot is rendered again, moved by exactly the measured error, else from the next best moment of the same clip, three times at most (`sync_plan.again`) |
 | The fast opening push pulled the movement about 0.1 s forward | the same zoom at an even pace on these shots |
 | Slow motion softened the hit | the slowed shot is previewed; not clear: real time |
-| Clips with a clear movement were given up first | they are given up last (`main.py`); all checks before are unchanged |
+| Clips with a clear movement were given up first | they are given up last (`reel_direction.py`); all checks before are unchanged |
 | Only 40 % of the private scenes of a Reel had to have a clear movement, although 1014 of 2089 have one | 70 %, and "clear" is judged as the planner does; 20 % stay calm for the breaks (`scene_store.beat_mix`). Rights, quality and repeat checks come first, as before |
 | The pixel difference missed cuts between similar pictures | `validation.flow_cuts` first, the pixel difference only for cuts it does not see |
 
