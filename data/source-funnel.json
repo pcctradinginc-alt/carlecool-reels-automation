@@ -2,91 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-20T10:17:09+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 7,
-     "content_excluded": 41,
-     "missing_cache": 27,
-     "searches": 9,
-     "used": 1
-    },
-    "europeana": {
-     "content_excluded": 3,
-     "raw_hits": 6,
-     "scene_failed": 1,
-     "searches": 2
-    },
-    "nara": {
-     "missing_cache": 6
-    },
-    "peertube": {
-     "missing_cache": 6
-    },
-    "pixabay": {
-     "cap_reached": 4,
-     "content_excluded": 62,
-     "missing_cache": 28,
-     "raw_hits": 582,
-     "searches": 14
-    },
-    "prelinger": {
-     "content_excluded": 14,
-     "missing_cache": 15,
-     "raw_hits": 53,
-     "searches": 1,
-     "used": 1
-    },
-    "upload": {
-     "used": 2
-    },
-    "wikimedia": {
-     "content_excluded": 1,
-     "raw_hits": 8,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1472,
-    "downloaded": 12,
-    "library": {
-     "catalogued_director": 47,
-     "eligible": 4,
-     "reserve_locked": 3,
-     "selected": 7,
-     "with_file": 28
-    },
-    "library_rendered": 3,
-    "on_theme": 22,
-    "on_theme_left_out": {
-     "11HBktj6GE": "look-alike cut",
-     "eu-906_data_euscreenXL_https___www_openbeelden_nl_media_1235883": "scene check"
-    },
-    "reachable": 46,
-    "rendered": 4,
-    "screen_time": {
-     "CY42HAIDv4": 5.12,
-     "pl-chi_000027": 3.21,
-     "scene-964a498cae84e6546ffd1ed44894ea32": 1.54,
-     "scene-a33701af0f23ff98c7d1908257c934a2": 2.75
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 15
-    }
-   },
-   "run": "50610759392",
-   "theme": "classic_hollywood",
-   "used_ids": [
-    "scene-a33701af0f23ff98c7d1908257c934a2",
-    "scene-964a498cae84e6546ffd1ed44894ea32",
-    "pl-chi_000027",
-    "CY42HAIDv4"
-   ]
-  },
-  {
    "at": "2026-12-20T12:23:21+00:00",
    "counts": {
     "coverr": {
@@ -7636,6 +7551,94 @@
     "scene-74c8ade8e16f8afcbc0ae5e9f55d2709",
     "scene-3c409806a0c31d7c768b8da74a0baabc",
     "scene-57e89ca061d5a7df1dd0dc6384401cac"
+   ]
+  },
+  {
+   "at": "2026-12-27T00:15:11+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 2,
+     "searches": 8
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "missing_cache": 2,
+     "raw_hits": 2,
+     "searches": 1
+    },
+    "openverse": {
+     "content_excluded": 1,
+     "raw_hits": 20,
+     "searches": 1
+    },
+    "peertube": {
+     "missing_cache": 4,
+     "used": 2
+    },
+    "pixabay": {
+     "content_excluded": 73,
+     "missing_cache": 14,
+     "raw_hits": 540,
+     "searches": 19,
+     "used": 1
+    },
+    "prelinger": {
+     "content_excluded": 19,
+     "raw_hits": 33,
+     "searches": 1
+    },
+    "upload": {
+     "scene_failed": 1,
+     "used": 2
+    },
+    "wikimedia": {
+     "content_excluded": 3,
+     "missing_cache": 16,
+     "raw_hits": 10,
+     "scene_failed": 1,
+     "searches": 12
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1652,
+    "downloaded": 10,
+    "library": {
+     "catalogued_director": 101,
+     "eligible": 14,
+     "reserve_locked": 4,
+     "selected": 5,
+     "with_file": 29
+    },
+    "library_rendered": 4,
+    "on_theme": 20,
+    "on_theme_left_out": {
+     "scene-36c691858f8a44ed6e08ca19c6f3f0e3": "scene check",
+     "wm-3b9be999bd48": "scene check"
+    },
+    "reachable": 37,
+    "rendered": 5,
+    "screen_time": {
+     "pt-170c18e8-7172-44ae-a259-5c7c89039ee1": 2.46,
+     "pt-38e9dc9a-192f-4834-8206-faa40298ec88": 3.8,
+     "pxb-78700": 5.96,
+     "scene-2cece61244db8a5e3aa33127a6b0e803": 3.67,
+     "scene-33c865dba44a7b8c1d8ca55764d6a529": 3.71
+    },
+    "stock": {
+     "candidates": 8,
+     "on_theme": 2
+    }
+   },
+   "run": "52024186783",
+   "theme": "vintage_motorsport",
+   "used_ids": [
+    "pxb-78700",
+    "pt-38e9dc9a-192f-4834-8206-faa40298ec88",
+    "scene-2cece61244db8a5e3aa33127a6b0e803",
+    "scene-33c865dba44a7b8c1d8ca55764d6a529",
+    "pt-170c18e8-7172-44ae-a259-5c7c89039ee1"
    ]
   }
  ]
