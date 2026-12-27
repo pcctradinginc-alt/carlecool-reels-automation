@@ -276,8 +276,8 @@ share of such clips was raised; its effect on real songs was not yet measured wh
 `.github/workflows/sync-v4-pairs.yml` (started by hand only): two pairs per director, each with another of the owner's
 songs, real private clips, 1080x1920. Both halves of a pair get the same song, the same part of it, the same fixed pool
 of clips and the same draws; only `CARLECOOL_SYNC_V4` differs. Nothing is mailed or published. The videos and logs are
-in the private repository, this table has no title and no clip. Pairs 13 to 30 use other songs and themes (inputs
-`pairs` = 30, `first` = 13).
+in the private repository, this table has no title and no clip. The assignment asked for 30 pairs; twelve were made (the
+reason is below). The other 18 are defined and could still be started (inputs `pairs` = 30, `first` = 13).
 
 **Both versions are measured with the same instrument.** Production judges its own cuts with the detector the edit was
 planned with: V3 with the coarser one (`transients`), V4 with the finer one (`band_accents`). The tables of phases 5 and
@@ -334,9 +334,23 @@ The goals hold for all twelve together, **not for every single Reel**:
   of the movements; it is the most frequent violation left.
 * The dark frames in dexter_navy (nightlife, 60 with V3, 90 with V4) are dark club scenes of the archive, in which people
   can still be made out. diamond_visuals has 5 and 3 dark frames, as many with V3.
-* Better numbers do not prove a better film. For that there is the blind comparison: `sync_v4_pairs.py page` builds a
-  page with A and B, `votes` compares the answers with the key. It speaks of a preference only from 12 clear votes and
-  p < 0.05 (`blind_evaluation.py`); no vote has been given yet.
+* Better numbers do not prove a better film, and the owner's blind comparison did not show one either, see below.
+
+### The owner's blind comparison: 6 to 6
+
+The owner saw all twelve pairs as A and B without knowing which was which (`sync_v4_pairs.py page`) and chose one of
+each: **six times V4, six times V3**, no ties (`votes`, exact two-sided p = 1.0). A preference would have needed 10 of 12.
+Every director has one of each.
+
+* **V4 hits the music more exactly, and the owner does not visibly prefer it.** Twelve pairs cannot rule out a small
+  preference in either direction (95 % interval for V4: 21 to 79 %).
+* The measured values do not predict the choice. Of the ten pairs in which V4 has more measured movements on the music,
+  V4 was chosen in four; of the eight with more cuts on the beat, in four. The version with the larger share of visible
+  movements on an accent was chosen in 9 of 12 (p = 0.15). That is the best of six values looked at afterwards, so it is
+  a question for later, not a result.
+* **Pairs 13 to 30 are not made.** The assignment asked for 30; the owner decided on 27 December 2026 to stop at twelve.
+  V4 would have to win 15 of the other 18 for a preference. The goal of 30 pairs is therefore not met, on purpose.
+* V4 stays on: it meets the technical goals over all twelve pairs, and nothing speaks for going back.
 
 A first run of the same day lost six of the twelve pairs without saying so: the processes ended within seconds. The
 most likely reason is a compiler cache that two parallel first starts shared; since every start has its own, all 24
