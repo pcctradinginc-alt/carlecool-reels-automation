@@ -1,52 +1,52 @@
 {
- "n_good": 105,
+ "n_good": 106,
  "n_bad": 75,
  "min_verdicts": 20,
  "status": "calibrated",
- "median_good": 0.756,
+ "median_good": 0.757,
  "median_bad": 0.749,
- "retry_below": 0.752,
+ "retry_below": 0.753,
  "plan_parts": {
   "coherence": {
    "status": "predictive",
-   "gap": 0.036,
-   "n": 96,
+   "gap": 0.037,
+   "n": 97,
    "multiplier": 1.5
   },
   "quality": {
    "status": "neutral",
    "gap": 0.009,
-   "n": 96,
+   "n": 97,
    "multiplier": 1.0
   },
   "opening": {
    "status": "inverted",
    "gap": -0.14,
-   "n": 96,
+   "n": 97,
    "multiplier": 0.5
   },
   "variety": {
    "status": "inverted",
    "gap": -0.04,
-   "n": 96,
+   "n": 97,
    "multiplier": 0.5
   },
   "distinct": {
    "status": "neutral",
    "gap": 0.0,
-   "n": 96,
+   "n": 97,
    "multiplier": 1.0
   },
   "fresh": {
    "status": "neutral",
    "gap": 0.0,
-   "n": 96,
+   "n": 97,
    "multiplier": 1.0
   },
   "moment": {
    "status": "predictive",
    "gap": 0.067,
-   "n": 96,
+   "n": 97,
    "multiplier": 1.5
   }
  },
