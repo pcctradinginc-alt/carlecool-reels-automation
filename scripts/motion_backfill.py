@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from carlecool import clip_motion, scene_store  # noqa: E402
+from carlecool import clip_motion, scene_bundle, scene_store  # noqa: E402
 
 BATCH = 50
 
@@ -103,6 +103,7 @@ def main(argv=None) -> int:
             clip_motion.put_batch(client, bucket, batch)
             done += batch.values()
             print(f"{len(done)} stored, {sum(failed.values())} failed, {time.monotonic() - began:.0f} s", flush=True)
+    scene_bundle.refresh_after_import()
     result = {**summary(done), "failed": dict(failed), "minutes": round((time.monotonic() - began) / 60, 1),
               "measuring_s_per_clip": round(seconds / max(1, len(done)), 2),
               "still_missing": len(todo) - len(done)}

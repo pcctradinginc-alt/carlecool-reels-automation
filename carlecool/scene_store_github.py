@@ -3,11 +3,13 @@
 Owner, 18 Dec: "kostenloser GitHub-Speicher" instead of S3/R2. This class speaks the few
 boto3 calls scene_store / scene_import use, so both stores share one code path:
 
-    get_object, put_object, upload_file, download_file, get_paginator("list_objects_v2")
+    get_object, put_object, upload_file, download_file, get_paginator("list_objects_v2"),
+    delete_object (bundles only: every other file of the archive is refused)
 
 Mapping of an S3 key ``scene-import/v1/<folder>/<name>`` to GitHub:
   * one release per folder (tag ``scenes-v1-<folder>``), the file is a release asset;
   * ``motion`` holds the movement data of the clips (clip_motion.py), apart from the index;
+  * ``bundle`` holds copies of all index and motion files in one zip (scene_bundle.py);
   * clips are spread over 16 releases by the first hex digit of the scene id
     (``scenes-v1-clips-0`` … ``-f``): GitHub allows 1,000 assets per release, each < 2 GiB.
 
@@ -118,7 +120,7 @@ class GitHubReleases:
         if not key.startswith(PREFIX):
             raise ValueError("Key outside the scene store")
         folder, _, name = key[len(PREFIX):].partition("/")
-        if folder not in ("clips", "index", "inbox", "motion") or not NAME.fullmatch(name) or "/" in name:
+        if folder not in ("clips", "index", "inbox", "motion", "bundle") or not NAME.fullmatch(name) or "/" in name:
             raise ValueError("Invalid scene store key")
         tag = f"scenes-v1-{folder}"
         if folder == "clips":
@@ -209,6 +211,16 @@ class GitHubReleases:
     def download_file(self, Bucket, Key, Filename):
         Path(Filename).write_bytes(self._fetch(Key))
 
+    def delete_object(self, Bucket, Key):
+        """Bundles only: they are copies of files that stay. Nothing else in the archive can be deleted here."""
+        tag, name = self.locate(Key)
+        if tag != "scenes-v1-bundle":
+            raise PermissionError("Only a bundle may be deleted")
+        asset = self._list(tag).get(name)
+        if asset:
+            self._request("DELETE", f"{API}/repos/{self.repo}/releases/assets/{asset['id']}").close()
+            del self._assets[tag][name]
+
     def get_paginator(self, name):
         if name != "list_objects_v2":
             raise NotImplementedError(name)
@@ -219,9 +231,10 @@ class GitHubReleases:
             def paginate(Bucket, Prefix):
                 folder = Prefix[len(PREFIX):].rstrip("/") if Prefix.startswith(PREFIX) else ""
                 tags = ([f"scenes-v1-clips-{h}" for h in "0123456789abcdef"] if folder == "clips"
-                        else [f"scenes-v1-{folder}"] if folder in ("index", "inbox", "motion") else [])
-                keys = [PREFIX + folder + "/" + n for t in tags for n in sorted(store._list(t))]
-                yield {"Contents": [{"Key": k} for k in keys]}
+                        else [f"scenes-v1-{folder}"] if folder in ("index", "inbox", "motion", "bundle") else [])
+                yield {"Contents": [{"Key": PREFIX + folder + "/" + n, "Size": a.get("size"),
+                                     "Digest": a.get("digest"), "LastModified": a.get("created_at")}
+                                    for t in tags for n, a in sorted(store._list(t).items())]}
         return _Pages()
 
 

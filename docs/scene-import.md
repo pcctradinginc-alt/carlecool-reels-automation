@@ -142,6 +142,19 @@ Reel metadata can include opaque clip IDs, topics and a private evidence referen
 Remove an index from the private prefix to withdraw a batch before the next run.
 An existing preview must be rejected separately. Import never publishes a reel.
 
+### One bundle instead of hundreds of requests (GitHub storage)
+
+GitHub allows 5,000 requests an hour for the account, shared by all runs and imports. Read file by
+file, the archive took 638 of them (446 index and 182 movement files, 27 Dec) and four minutes.
+`carlecool/scene_bundle.py` keeps exact copies of these files in one zip (release `scenes-v1-bundle`):
+
+- The listing of the store decides. Removed files are not used, new files are read, and a copy counts
+  only if its SHA-256 is the one GitHub lists for the file. Without a usable bundle every file is read.
+- Every import and every movement backfill renews the bundle at its end. The three newest are kept.
+  Only bundles can be deleted by the code; index, movement, inbox and clip files cannot.
+- Count: `python -m carlecool.scene_bundle`. Write now: `python -m carlecool.scene_bundle --apply`, or
+  start "Private scenes — measure movement" with `dry_run` off.
+
 Tests: python -m pytest -q tests/test_scene_import.py (FFmpeg, Tesseract,
 Python 3.11+, requirements.txt and pytest). The fixture uses a memory store and
 a deterministic classifier. Production requires OpenCLIP weights and storage.
