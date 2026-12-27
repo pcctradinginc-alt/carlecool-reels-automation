@@ -1,7 +1,8 @@
 # Who decides what
 
-One area of responsibility, one place that decides. The hand-overs are the values named below; nothing else is passed
-back and forth. `tests/test_stage_borders.py` and `tests/test_edit_plan.py` keep it that way.
+One area of responsibility, one place that decides. Around the edit the hand-overs are strict: an order goes in, a
+locked plan comes out (`tests/test_stage_borders.py`, `tests/test_edit_plan.py`). Between the stages of `main.py` they
+are not strict yet, see [below](#not-strict-yet).
 
 | Area | Decides | Module | Hands over |
 |---|---|---|---|
@@ -24,25 +25,48 @@ nothing of that was touched.
     reel_delivery → Brief → edit.plan_edit → EditPlan (locked) → render → reel_check
                                                  ↑ retake: another moment of the same clip
 
-* `Brief.of` checks the order: approved clips, permitted sizes, exclusions. Afterwards it cannot be changed.
-* `EditPlan.hand_over` checks the plan before anything is rendered. A plan that names a clip that is not permitted, has a
-  gap, or an impossible time stops the Reel. Weaknesses that the renderer has always bridged (a clip shorter than its
-  shot, a few missing frames) are named in `edit_plan_notes`.
+* `Brief.of` checks the order: approved clips, permitted sizes, exclusions. Its fields cannot be exchanged afterwards.
+* `EditPlan.hand_over` checks the plan before anything is rendered and refuses it (`PlanError`) when a shot uses a clip
+  that is not permitted, starts behind the end of its clip, or when the shots miss the length of the Reel by more than
+  6 frames (a quarter of a second). A refused plan leads to a new attempt, as too little material does. Small
+  weaknesses the renderer has always bridged (a clip a little shorter than its shot, a few missing frames) are named
+  in `edit_plan_notes`.
+* After that everything the renderer follows is fixed, inside too: shots, tempo, framing, look, moves, effects, pans,
+  payoff, format. `facts`, `twist` and `specials` stay open, they are only reported.
 * A locked plan can change in one way only: `replace` puts another moment of the **same** clip into the same place, when
   the finished shot does not show its movement. Every change is in `edit_plan_changes` with its reason.
 
 Before, one function of 1,415 lines took these decisions while it was rendering, and counters had to be undone
 when a shot was rendered twice.
 
+## Not strict yet
+
+The stages of `main.py` still share named values through `ReelRun` instead of one checked object: Creative Direction
+hands 36 names to Footage and 51 to Delivery, Footage hands 16 to Delivery and 10 back to Creative Direction. Two
+decisions about clips are also taken outside Footage: Creative Direction leaves clips out that do not fit the director,
+and Delivery leaves out clips that belong to neither world of a mix. The stages were moved as they were; giving them one
+checked object each is a step of its own.
+
 ## How the change was checked
 
-Six real orders of the main program were recorded and rendered with the old and the new code in 98 variations (all six
-directors, former looks, Sync V4 on and off, formats, twists, wide and unmoved clips, clips with text, 60 fps clips,
-second takes, forced faults): the videos are the same bit for bit, and in 96 of the 98 so are the reports. The other two
-shrink the file for the mail; there the encoder gives slightly different pictures on every run, with the old code too. The
-logs have the same lines, apart from the new notes of the plan. These orders run through 943 of the 970 statements of the old function; of
-the other 27, six refuse a wrong order and most are fallbacks for clips that cannot be measured.
+Three real orders of the main program (Sport, Woodkid, Anthony Mandler) were recorded, each with Sync V4 on and off, and
+rendered with the old and the new code in 98 variations: all six directors, former looks, formats, twists, wide and
+unmoved clips, clips with text, 60 fps clips, second takes, forced faults. To keep this affordable the pictures were
+270 x 480 and the clips reduced. The videos are the same bit for bit. So are the reports, except where the plan adds a
+note or the file is shrunk for the mail (there the encoder gives slightly different pictures on every run, with the old
+code too). These orders run through 943 of the 970 statements of the old function. An independent audit added 664
+random orders with a stand-in for the encoder and compared every command given to it.
 
-The 49 functions of `main.py` moved word for word; a comparison of their syntax trees proves it.
+Of the 49 functions of `main.py`, 38 moved word for word and 10 differ only in where they find a shared name or an
+import (comparison of the syntax trees). `_render` has the two changes below.
+
+## What is different
+
+* A plan with a lost shot or an impossible start is refused; before, it was rendered.
+* In a mix of two worlds, a clip of neither world cannot become the payoff.
+* A second take of a shot sees the final moments of all other shots of its clip; before, only those of the earlier ones.
+  In 7 of the 664 random orders it therefore shows another moment.
+* A low-resolution HDR clip in landscape, shown whole over a blurred copy, gets no punch-in any more. This was the rule
+  for all other clips shown whole; HDR clips escaped it by accident.
 
 To take it back: "Revert" on the pull request. No data and no setting changes.

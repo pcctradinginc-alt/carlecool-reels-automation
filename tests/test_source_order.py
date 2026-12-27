@@ -138,7 +138,7 @@ def direct(monkeypatch, tmp_path, clips, planned=10, plan=None, signature=None):
     monkeypatch.setattr(sig, "largest_face_ratio", lambda p: 0.0)
     monkeypatch.setattr(sync_v4, "enabled", lambda: False)
     monkeypatch.setattr(theme_gate, "topic_strength", lambda *a, **k: 1.0)
-    monkeypatch.setattr(reel_run, "classic_pipeline", lambda: False)
+    monkeypatch.setenv("CARLECOOL_PIPELINE", "cinematic")
     selected = [v(s, n) for n, (s, _, _) in enumerate(clips)]
     by = {x.id: c for x, c in zip(selected, clips)}
     monkeypatch.setattr(director_scoring, "features", lambda video, dna, plan, **k: {"id": video.id})
@@ -201,7 +201,7 @@ def _dna(look, luma=0.5, quality=.6):
 
 def coherent(monkeypatch, looks, left, spare, scene_out=(), title=lambda i: "runner", weak=()):
     from carlecool import semantic, storytelling, theme_gate
-    monkeypatch.setattr(reel_run, "classic_pipeline", lambda: False)
+    monkeypatch.setenv("CARLECOOL_PIPELINE", "cinematic")
     monkeypatch.setattr(semantic, "semantic_enabled", lambda: False)
     monkeypatch.setattr(theme_gate, "clip_reason", lambda video: None if "runner" in video.title else "not running")
     monkeypatch.setattr(storytelling, "scene_outliers", lambda *a, **k: set(scene_out))

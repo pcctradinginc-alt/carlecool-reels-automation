@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import funnel, licences, reel_run
 from .aesthetic import editorial_brief
+from .edit_plan import PlanError
 from .naming import song_label
 from .reel_run import classic_pipeline, journal_note, QualityTooLow, regular_slot
 from .render import render_reel
@@ -137,6 +138,8 @@ def _render(run: "ReelRun") -> None:
         if any(sum(kind == g and i not in left_out for i, kind in groups.items()) < 2 for g in mix.GROUPS):
             raise QualityTooLow(f"{mix.LABEL}: too few usable clips in one of the {len(mix.GROUPS)} worlds")
         story_cfg.update(mix_groups=groups, mix_theme=mix.THEME)
+        if emotion:  # a clip of neither world is out of this Reel, so it cannot become the payoff
+            emotion = [None if i in left_out else v for i, v in enumerate(emotion)]
         if hasattr(mix, "openers"):  # BLUR CLUB: out of the blur into one sharp ballet scene
             opening_pool = mix.openers(groups, shot_dna, left_out)
             sharp = mix.payoffs(groups, shot_dna, left_out)
@@ -172,6 +175,12 @@ def _render(run: "ReelRun") -> None:
         twist_choice = {"active": False, "reason": "one-scene test"}
 
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
+        try:
+            return ordered(rank, target, **over)
+        except PlanError as exc:  # nothing was rendered: another attempt instead of a slot without a Reel
+            raise QualityTooLow(str(exc)) from exc
+
+    def ordered(rank: int, target: Path | None, **over) -> dict:
         return render_reel(audio, paths, features, target or out, reel_length,
                            pace=over.pop("pace", None) or style_pkg.pace_for(profile["pace"], style_name),
                            analog=profile["analog"], cover=cover,

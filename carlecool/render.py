@@ -481,7 +481,7 @@ def _report(brief: Brief, plan: EditPlan, retake, layers: Layers, facts: ShotFac
     from .direction import motion_matches
     sync, shots, notes = retake.sync, plan.shots, plan.facts
     return {
-        "duration": probe_duration(brief.output), "scenes": len(shots), **checked, "story_format": plan.format,
+        "duration": probe_duration(brief.output), "scenes": len(shots), **checked, "story_format": dict(plan.format) if plan.format else plan.format,
         "sync_points": [round(p, 4) for p in plan.points], "song_structure": reel_check.song_report(plan, checked),
         "clip_windows": sync.windows or None,
         "sync_plan": dict(sync.report, tempo_used=sum(sh in sync.speeds for sh in shots),
@@ -498,7 +498,7 @@ def _report(brief: Brief, plan: EditPlan, retake, layers: Layers, facts: ShotFac
         "cover_endcard": layers.card is not None and layers.card.name == "cover_card.png",
         "cover_frame_ms": layers.cover_frame_ms,
         "motion_matched": notes["motion_matched"], "loop_sealed": plan.loop_sealed, "opening_clip": plan.opening,
-        "payoff": plan.payoff or None,
+        "payoff": dict(plan.payoff) or None,
         "seamless_loop": {"audio_crossfade": round(min(LOOP_CROSSFADE, brief.features.excerpt_start, brief.length / 4), 3)},
         "smart_cropped_shots": facts.count("cropped"), "text_in_picture": retake.framer.text_report(),
         "dissolves": sum(1 for item in plan.look if item["dissolve_in"] > 0), "slowmo_shots": facts.count("slowed"),

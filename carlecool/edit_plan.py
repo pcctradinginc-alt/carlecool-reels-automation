@@ -1,8 +1,8 @@
 """The two hand-overs around the edit: what is ordered (Brief) and what is rendered (EditPlan).
 
-    main.py   → Brief     material, song and the director's wishes; nobody changes it afterwards
-    edit.py   → EditPlan  every decision about shots, music, story, effects, look, tempo and framing
-    render.py             renders the plan and decides nothing about it
+    reel_delivery.py → Brief     material, song and the director's wishes; its fields cannot be exchanged afterwards
+    edit.py          → EditPlan  every decision about shots, music, story, effects, look, tempo and framing
+    render.py                    renders the plan and decides nothing about it
 
 A plan is checked and then locked (`hand_over`). After that the only way to change it is `replace`, used when a
 finished shot does not show its movement: it swaps one shot, keeps its place and length, and is logged with its
@@ -13,6 +13,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
 from .cinematic import FPS, Shot
@@ -137,13 +138,26 @@ def action_mode() -> bool:
     return os.getenv("CARLECOOL_ACTION", "").strip().lower() in ("1", "true", "yes", "on")
 
 
+class PlanError(ValueError):
+    """This edit must not be rendered. Delivery turns it into a new attempt (QualityTooLow)."""
+
+
+BRIDGED = FPS // 4       # frames the renderer may bridge by holding the last picture; more is a lost shot
+
+
 class Locked(AttributeError):
     """The plan was handed over; only `replace` may change it."""
 
 
+def _fixed(values) -> MappingProxyType:
+    """A copy that can be read but not changed."""
+    return MappingProxyType(dict(values))
+
+
 @dataclass
 class EditPlan:
-    """The whole edit. Lists named per shot have one entry per shot."""
+    """The whole edit. Lists named per shot have one entry per shot. After the hand-over everything the renderer
+    follows is fixed; `facts`, `twist` and `specials` are kept for the report."""
     frames: int
     shots: list = field(default_factory=list)            # Shot(source_index, source_offset, duration)
     # story
@@ -202,23 +216,25 @@ class EditPlan:
         rendered; weaknesses the renderer can bridge are named in `notes`."""
         n = len(self.shots)
         if not n:
-            raise ValueError("Edit plan: no shots")
+            raise PlanError("Edit plan: no shots")
         for name in ("tempo", "framing", "look", "moves"):
             if len(getattr(self, name)) != n:
-                raise ValueError(f"Edit plan: {name} has {len(getattr(self, name))} entries for {n} shots")
+                raise PlanError(f"Edit plan: {name} has {len(getattr(self, name))} entries for {n} shots")
         for i, shot in enumerate(self.shots):
             k = shot.source_index
             if not 0 <= k < len(brief.videos) or k in brief.exclude_sources:
-                raise ValueError(f"Edit plan: shot {i + 1} uses footage that is not permitted in this Reel")
-            if shot.duration <= 0 or shot.source_offset < 0:
-                raise ValueError(f"Edit plan: shot {i + 1} has no valid time in its clip")
+                raise PlanError(f"Edit plan: shot {i + 1} uses footage that is not permitted in this Reel")
+            if shot.duration <= 0 or not 0 <= shot.source_offset < durations[k]:
+                raise PlanError(f"Edit plan: shot {i + 1} has no valid time in its clip")
             need = (shot.duration + self.tail(i)) / self.tempo[i][0]
             if self.tempo[i][1] is False and shot.source_offset + need > durations[k] + 1 / FPS:
                 self.notes.append(f"shot {i + 1}: clip {shot.source_offset + need - durations[k]:.2f} s too short, it is repeated")
         for i, effect in self.effects.items():
             if not 0 <= i < n or effect.get("partner") in brief.exclude_sources:
-                raise ValueError("Edit plan: an effect points to footage that is not in this Reel")
+                raise PlanError("Edit plan: an effect points to footage that is not in this Reel")
         planned = round(sum(s.duration for s in self.shots) * FPS)
+        if abs(planned - self.frames) > BRIDGED:
+            raise PlanError(f"Edit plan: the shots fill {planned} of {self.frames} frames")
         if planned != self.frames:
             self.notes.append(f"shots add up to {planned} of {self.frames} frames")
         lost = [round(p, 2) for p in self.points if not 0 <= p < self.frames / FPS]
@@ -227,8 +243,12 @@ class EditPlan:
         for note in self.notes:
             print("Edit plan:", note)
         self.durations = tuple(durations)
-        for name in ("shots", "tempo", "framing", "look", "moves", "points", "protected", "functions"):
+        for name in ("shots", "tempo", "framing", "points", "protected", "functions"):
             setattr(self, name, tuple(getattr(self, name)))
+        self.look, self.moves = tuple(map(_fixed, self.look)), tuple(map(_fixed, self.moves))
+        self.effects = _fixed({i: _fixed(effect) for i, effect in self.effects.items()})
+        self.pans, self.payoff = _fixed(self.pans), _fixed(self.payoff)
+        self.format = _fixed(self.format) if self.format else self.format
         self.__dict__["_locked"] = True
         return self
 
@@ -243,7 +263,7 @@ class EditPlan:
         gone = self.points_in(i)
         put = lambda values, value: tuple(value if n == i else v for n, v in enumerate(values))  # noqa: E731
         self.__dict__.update(shots=put(self.shots, shot), tempo=put(self.tempo, tempo), framing=put(self.framing, framing),
-                             look=put(self.look, dict(self.look[i], slowmo=slowmo)),
+                             look=put(self.look, _fixed({**self.look[i], "slowmo": slowmo})),
                              points=tuple(sorted([p for p in self.points if p not in gone] + list(points))))
         if i == self.payoff.get("slot") and self.payoff.get("motion_accent_s") is not None:
-            self.payoff["motion_accent_s"] = round(accent, 3)
+            self.__dict__["payoff"] = _fixed({**self.payoff, "motion_accent_s": round(accent, 3)})

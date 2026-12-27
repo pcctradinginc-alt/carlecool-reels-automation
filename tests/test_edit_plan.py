@@ -44,6 +44,12 @@ def test_a_plan_that_cannot_be_rendered_stops_before_anything_is_rendered(tmp_pa
         _plan([Shot(0, 0, 2), Shot(2, 0, 2)], look=[LOOK]).hand_over(brief, [9.0] * 3)
     with pytest.raises(ValueError, match="footage that is not in this Reel"):       # the second half of a split screen
         _plan([Shot(0, 0, 4)], effects={0: {"kind": "split_screen", "partner": 1}}).hand_over(brief, [9.0] * 3)
+    # audit of 27 Dec: a lost shot or a start behind the end of the clip was only noted, and rendered
+    for shots, frames, why in (([Shot(0, 0, 4)], 96 + edit_plan.BRIDGED + 1, "the shots fill 96 of 103 frames"),
+                               ([Shot(0, 0, 4)], 96 - edit_plan.BRIDGED - 1, "the shots fill 96 of 89 frames"),
+                               ([Shot(0, 0, 2), Shot(2, 9.0, 2)], None, "shot 2 has no valid time")):
+        with pytest.raises(edit_plan.PlanError, match=why):
+            _plan(shots, **({"frames": frames} if frames else {})).hand_over(brief, [9.0] * 3)
     assert not brief.work.exists()
 
 
@@ -58,13 +64,17 @@ def test_weaknesses_the_renderer_can_bridge_are_named(tmp_path):
 
 
 def test_after_the_hand_over_only_another_moment_of_the_same_clip_is_possible(tmp_path):
-    plan = _plan(SHOTS, points=[0.7, 1.9, 3.0], payoff={"slot": 1, "motion_accent_s": 1.9})
+    plan = _plan(SHOTS, points=[0.7, 1.9, 3.0], payoff={"slot": 1, "motion_accent_s": 1.9}, effects={2: {"kind": "freeze"}},
+                 format={"format": "perfect_sync"})
     plan.hand_over(_brief(tmp_path), [9.0] * 3)
     for name, value in (("shots", []), ("points", []), ("effects", {}), ("anything", 1)):
         with pytest.raises(Locked):
             setattr(plan, name, value)
     with pytest.raises(TypeError):
         plan.shots[0] = Shot(0, 0, 1.5)
+    for inner in (plan.look[0], plan.moves[0], plan.effects, plan.effects[2], plan.pans, plan.payoff, plan.format):    # not only the outside
+        with pytest.raises(TypeError):
+            inner["slowmo"] = 2.0
     how = dict(tempo=sync_v4.REAL_TIME, framing=Framing("whole"), slowmo=1.0, points=[2.1], accent=2.1, why="hidden")
     for other in (Shot(1, 3.0, 1.0), Shot(0, 3.0, 1.2)):        # another clip, another length
         with pytest.raises(Locked):
