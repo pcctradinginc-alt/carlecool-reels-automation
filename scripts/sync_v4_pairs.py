@@ -290,7 +290,11 @@ def ears(video: Path, cuts: list, duration: float, count: int) -> dict:
 
 
 def measure(folder: Path, truth: list, records: dict) -> dict:
-    from carlecool import clip_motion, render as production, sync_plan, validation
+    from carlecool import clip_motion, sync_plan, validation
+    try:
+        from carlecool.reel_check import measure_sync  # its place once render.py is split up (docs/architecture.md)
+    except ImportError:
+        from carlecool.render import measure_sync
     meta = json.loads((folder / "meta.json").read_text())
     video, v = folder / "reel.mp4", meta["v3"]["validation"]
     facts, cuts = meta.get("reel_facts") or {}, meta["cut_times"]
@@ -327,7 +331,7 @@ def measure(folder: Path, truth: list, records: dict) -> dict:
             "cut_coverage": same.get("cut_measurement_coverage"),
             "cuts": len(cuts), "ears": ears(video, cuts, float(meta["duration"]), len(heard)),
             "planned": len(points), "planned_measured": len(errors), "planned_errors_ms": errors,
-            "v3_eye": _v3_eye(production.measure_sync(video, points, 24, cuts)),
+            "v3_eye": _v3_eye(measure_sync(video, points, 24, cuts)),
             "impulses": {
                 "offered": sum(i["strength"] >= sync_plan.MIN_STRENGTH for c in used
                                for i in (records.get(c) or {}).get("impulses") or ()),
