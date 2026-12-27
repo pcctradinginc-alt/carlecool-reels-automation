@@ -52,6 +52,23 @@ def _dna(cid: str) -> dict:
         return {}
 
 
+def private_values(ids) -> dict[str, dict]:
+    """The measured numbers of the owner's own scenes among `ids`, for score_audit.py: the public library does not
+    hold those scenes. Numbers only, no title and no file."""
+    from . import scene_store
+    from .score_audit import CLIP_KEYS, is_private
+    ids = [str(c) for c in ids if is_private(c)]
+    if not ids or not scene_store.configured():
+        return {}
+    try:
+        clips = scene_store.runtime()[2]
+    except Exception as exc:
+        print("Values of the exchanged scenes not kept:", type(exc).__name__)
+        return {}
+    return {c: {k: round(float(v), 4) for k in CLIP_KEYS if isinstance(v := (clips[c].get("dna") or {}).get(k), (int, float))}
+            for c in ids if c in clips}
+
+
 def _embedding(cid: str) -> str | None:
     return _dna(cid).get("embedding")
 
@@ -128,6 +145,7 @@ def record(old: dict, replaced: list[str], issue: int) -> dict:
     kept_dna = [_dna(str(s.get("id"))) for s in sources.values()
                 if str(s.get("id")) not in replaced and s.get("used", True)]
     kept_dna = [d for d in kept_dna if d]
+    values = private_values(sources)
     for cid in replaced:
         if cid in known:
             continue
@@ -136,7 +154,7 @@ def record(old: dict, replaced: list[str], issue: int) -> dict:
                               "title": str(s.get("title") or "")[:80], "theme": facts.get("theme"),
                               "director": facts.get("director"), "at": now, "embedding": _embedding(cid),
                               "kept_ids": [str(k) for k in sources if k not in replaced],
-                              "diagnosis": diagnose(_dna(cid), kept_dna)})
+                              "diagnosis": diagnose(_dna(cid), kept_dna), **({"values": values} if values else {})})
         d = data["clips"][-1]["diagnosis"]
         print(f"Replaced clip {cid} ({data['clips'][-1]['motif'] or '?'}): "
               + ("; ".join(x["label"] for x in d) if d else "no clear technical cause - motif/content"))

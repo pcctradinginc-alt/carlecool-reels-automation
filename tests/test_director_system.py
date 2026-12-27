@@ -387,7 +387,7 @@ def test_score_audit_auc_and_permission():
     assert score_audit.auc([1, 1], [1, 1]) == 0.5
     assert score_audit.auc([], [1]) is None
     for status, allowed in (("not predictive", False), ("insufficient", False), ("misleading", False), ("validated", True)):
-        report = {"reels": {"storyboard": {"stock": {"status": status}}}}
+        report = {"at": datetime.now(BERLIN).isoformat(), "reels": {"storyboard": {"stock": {"status": status}}}}
         assert score_audit.decides("reels", "storyboard", "stock", report) is allowed
         assert not score_audit.decides("reels", "storyboard", "private", report)  # proven for stock only
     assert not score_audit.decides("reels", "storyboard", "stock", {})

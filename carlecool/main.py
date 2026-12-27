@@ -236,15 +236,12 @@ def analyse_shots(selected, paths: list, output_dir: Path, ref_world: str | None
         try:
             dna = shot_analysis.cached_analyze(Path(path), clip=clip, references=refs)
             try:  # owner, 10 Dec: a weakness that made the owner replace clips counts against this one.
-                # 27 Dec: it lowers the measured quality only when proven (score_audit.py); the owner's
-                # bar for stock clips keeps it either way (_direct), so that bar is as strict as before
+                # 27 Dec: every quality check keeps it; the ranking adds it back while it is not proven
+                # (director_scoring.rated)
                 from .replaced import trait_penalty
-                from .score_audit import decides, source_of
                 pen = trait_penalty(dna)
                 if pen and dna.get("quality") is not None:
-                    dna = ({**dna, "quality": round(float(dna["quality"]) - pen, 4)}
-                           if decides("clips", "learned_traits", source_of([selected[i].id])) else
-                           {**dna, "learned_penalty": pen})
+                    dna = {**dna, "quality": round(float(dna["quality"]) - pen, 4), "learned_penalty": pen}
             except Exception as exc:
                 from .health import note
                 note("learning", "replaced-clip trait penalty not applied", "warn", exc)
@@ -1562,13 +1559,13 @@ def _direct(run: "ReelRun") -> None:
         shot_dna, probe_clip, director_scoring.reference_prompts(director_v2, direction_plan.get("bildwelt")))
     auth_probe = director_scoring.probe_scores(shot_dna, probe_clip, director_scoring.AUTHENTIC_PROMPTS,
                                                director_scoring.STAGED_PROMPTS)
-    scores, feats_all = {}, {}
+    scores, feats_all, checked = {}, {}, {}
     people, emotion = {}, {}
     from .emotion_calibration import threshold as emotion_threshold
     moment_cut, probe_cut = emotion_threshold("moment"), emotion_threshold("probe", director_v2)
     for i, video in enumerate(selected):
         dna = shot_dna[i] if i < len(shot_dna) else None
-        feats_all[i], scores[i] = director_scoring.rated(
+        feats_all[i], scores[i], checked[i] = director_scoring.rated(
             weights, video, dna, direction_plan,
             topic_strength=theme_gate.topic_strength(video.title or "", video.query or ""),
             uses=uses.get(str(video.id), 0),
@@ -1620,7 +1617,7 @@ def _direct(run: "ReelRun") -> None:
             print(f"Director {director_v2}: left out {selected[i].id} ({why}; score {scores[i]['score']})")
     floor = direction_plan.get("quality_floor") or {}
     if floor:
-        below = [i for i in usable if any(feats_all[i].get(k) is not None and feats_all[i][k] < float(v)
+        below = [i for i in usable if any(checked[i].get(k) is not None and checked[i][k] < float(v)
                                           for k, v in floor.items())]
         drop(sorted(below, key=lambda i: scores[i]["score"] or 0), "below the director's image quality floor",
              floor=keep_min)
@@ -1633,9 +1630,7 @@ def _direct(run: "ReelRun") -> None:
     # Owner, 26 Dec: Pixabay and Coverr "nur wenn wirklich guter Content". The weak ones go first of all,
     # down to the clips this Reel needs at least; what then remains is a reserve and is said in the mail.
     def quality(i):
-        dna = (shot_dna[i] or {}) if i < len(shot_dna) else {}
-        q = dna.get("quality")
-        return q - (dna.get("learned_penalty") or 0.0) if isinstance(q, (int, float)) else None
+        return (shot_dna[i] or {}).get("quality") if i < len(shot_dna) else None
     weak = [i for i in usable if i not in left and source_order.is_stock(selected[i])
             and not source_order.good(quality(i), scores[i]["bar"])]
     weak.sort(key=lambda i: (scores[i]["score"] or 0) + (quality(i) or 0))

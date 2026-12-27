@@ -1,7 +1,12 @@
 # Bewertungen: welche entscheiden, welche nur berichten
 
-Stand 27. Dezember 2026. Zuständig ist genau ein Modul: `carlecool/score_audit.py`. Es läuft täglich mit dem
-Performance-Workflow und schreibt `data/score-audit.json`. Von Hand: `python -m carlecool.score_audit`.
+Stand 27. Dezember 2026, nach dem unabhängigen Audit. Zuständig ist genau ein Modul: `carlecool/score_audit.py`.
+Es läuft alle vier Stunden mit dem Performance-Workflow und schreibt `data/score-audit.json`. Von Hand:
+`python -m carlecool.score_audit`.
+
+**Kurz:** Keine Bewertung ist belegt. Von selbst entscheidet deshalb keine mehr. Zwei unbelegte Werte wirken bei
+Stock trotzdem weiter und drei beim Privatarchiv, weil deine Ablehnungsgründe sie verlangen (siehe „Was bewusst
+weiter entscheidet“). Das ist zurzeit bei allen sechs Regisseuren der Fall.
 
 ## Die Regel
 
@@ -12,11 +17,19 @@ Stockmaterial und für das private Archiv **getrennt**:
 2. Das ältere Drittel muss in die richtige Richtung zeigen. Bestätigt wird auf den neueren zwei Dritteln
    (mindestens 40 Reels, davon je 10 gute und 10 schlechte), die beim Finden nicht dabei waren.
 3. Die Untergrenze des Intervalls muss über 0,5 (Zufall) liegen, auch nach Korrektur dafür, dass viele
-   Bewertungen gleichzeitig geprüft werden.
+   Bewertungen gleichzeitig und dieselben wachsenden Daten immer wieder geprüft werden. In 750 Simulationen mit
+   reinem Zufall und 31 Prüfungen nacheinander galt eine Bewertung 3-mal irgendwann als belegt (0,4 %). Eine
+   deutlich richtige (69 %) wurde in 60 von 60 Fällen erkannt, meist nach 112 Reels.
+4. Der Bericht darf höchstens 14 Tage alt sein. Fällt der Workflow länger aus, ist nichts mehr belegt.
 
 Sonst wird sie weiter gemessen und gespeichert, entscheidet aber nichts. Besteht sie die Prüfung später,
 wirkt sie von selbst wieder, und nur für das Material, für das sie belegt ist. Fällt sie wieder durch, hört
-sie auf zu wirken. „Irreführend“ heißt: dieselbe strenge Prüfung bestanden, aber in die falsche Richtung.
+sie auf zu wirken. „Irreführend“ heißt: in beiden Teilen in die falsche Richtung, korrigiert für die Zahl der
+Bewertungen. Dafür reicht weniger Strenge als für einen Beleg, denn eine Warnung lässt nur etwas weg.
+
+**Prüfungen sind davon ausgenommen:** Qualitätsgrenze des Regisseurs, deine Grenze für Pixabay und Coverr und die
+Mindestqualität der Bibliothek rechnen immer mit dem strengeren Wert, also mit dem Abzug für gelernte Schwächen
+und mit `moment`. Nur beim Ordnen der Clips fallen beide weg.
 
 ## Ergebnis auf den heutigen Daten
 
@@ -35,7 +48,8 @@ verworfenes. 50 % ist Münzwurf. In Klammern das 90-%-Intervall.
 | menschliche Momente (`moment`) | 46 + 35 | 55 % (45–65) | nicht belegt | 5 + 10 | 88 % (72–100) | zu wenig Daten |
 | Qualität des ersten Clips (`opening`) | 23 + 7 | 60 % (41–77) | zu wenig Daten | 0 + 0 | – | zu wenig Daten |
 | erstes Bild, gemessen (`first_frame`) | 23 + 28 | 43 % (29–56) | zu wenig Daten | 5 + 10 | 39 % (16–65) | zu wenig Daten |
-| Clip-Wertung des Regisseurs (`clip_fit`) | 27 + 32 | 54 % (41–66) | zu wenig Daten | 3 + 10 | 70 % (47–90) | zu wenig Daten |
+| Nähe zu Referenzbildern (`reference`) | 9 + 1 | – | zu wenig Daten | 0 + 0 | – | zu wenig Daten |
+| Clip-Wertung des Regisseurs (neu, ohne `moment`) (`clip_fit`) | 0 + 0 | – | zu wenig Daten | 0 + 0 | – | zu wenig Daten |
 | Szenenfunktion (neu) (`functions`) | 0 + 0 | – | zu wenig Daten | 0 + 0 | – | zu wenig Daten |
 | Summe mit festen Gewichten (neu) (`storyboard`) | 0 + 0 | – | zu wenig Daten | 0 + 0 | – | zu wenig Daten |
 | Visual Critic (`critic`) | 100 + 65 | 55 % (48–62) | nicht belegt | 5 + 10 | 78 % (52–96) | zu wenig Daten |
@@ -55,36 +69,62 @@ Verglichen werden nur Clips desselben Reels, also bei gleichem Regisseur, Thema 
 **Keine einzige Bewertung ist belegt.** Am nächsten dran ist die Schnittfolge (`coherence`). Der Wert für „menschliche
 Momente“ (`moment`) zeigt bei Stockclips verlässlich in die falsche Richtung: Der Clip, den du behalten hast,
 hatte in nur 3 von 10 Vergleichen den höheren Wert, in der älteren wie in der neueren Hälfte.
-Für das private Archiv gibt es erst 15 entschiedene Reels und keinen ausgetauschten Clip. Dort lässt sich noch
-nichts sagen, auch nichts Gutes.
+Für das private Archiv gibt es erst 15 entschiedene Reels und drei Reels mit ausgetauschten Szenen (465, 487,
+504). Deren Messwerte wurden damals nicht mitgespeichert, sie zählen deshalb nicht. Ab jetzt werden bei jedem
+Austausch sechs Zahlen je Szene aufgehoben, ohne Titel und ohne Datei. Dort lässt sich noch nichts sagen, auch
+nichts Gutes.
 
 ## Alle kreativen Bewertungen und ihre Wirkung
 
-| Bewertung | Wo | Wirkung bis 27. Dezember | Wirkung jetzt |
-|---|---|---|---|
-| `coherence`, `quality`, `opening`, `variety`, `distinct`, `fresh`, `moment`, `reference` und ihre Summe | `critic.plan_score` | 30 % der Wahl zwischen drei Schnittfassungen, sobald ein Ablehnungsgrund aktiv war (54 der letzten 60 Reels) | nur Bericht |
-| Clip-Wertung des Regisseurs, Mittel der Fassung (`clip_fit`) | `critic.plan_score` | bis 70 % derselben Wahl | nur Bericht |
-| Passung zur Szenenfunktion (`functions`) | `coherence.function_score` | 30 % des Regisseur-Anteils | nur Bericht |
-| Gemessenes erstes Bild (`first_frame`) | `opening.candidate_score` | 20 % derselben Wahl | nur Bericht. Als **Schutz** (die Bewegungskorrektur darf den Einstieg nicht verschlechtern) unverändert |
-| Gelernte Gewichte 0,5 / 1,5 je Teil | `calibration.py` | veränderten die Summe, auf denselben Daten gelernt und geprüft | entfernt |
-| Gelernte Schwächen ausgetauschter Clips | `replaced.trait_penalty` | bis 0,08 Abzug in der Clipauswahl, traf 765 von 1.641 Bibliotheksclips | nur Bericht. In deiner Qualitätsgrenze für Stock bleibt der Abzug |
-| `moment` im Regisseur-Profil (Emotion, Authentizität) | `director_scoring` | ordnete Clips | bei Stock aus (irreführend), privat unverändert. Deine Stockgrenze nimmt den strengeren der beiden Werte |
-| Visual Critic am fertigen Video | `critic.review` | keine | keine (Bericht) |
-| Performance-Modell | `performance.py` | keine (`report_only`) | keine |
-| Songwertung, Themenwertung | `programme.py`, `themes.py` | Auswahl von Song und Thema | unverändert, hier nicht prüfbar: Jedes Reel hat nur einen Song und ein Thema |
-| Bestes Fenster innerhalb eines Clips | `shot_analysis.py`, `clip_windows.py` | Startpunkt im Clip | unverändert, dafür gibt es keine Urteile |
-| Suchmuster-Lernen | `quality_learning.py` | keine (0 Beobachtungen) | keine |
+„Rückweg“ heißt: Besteht der Wert die Prüfung, wirkt er von selbst wieder.
+
+### Von der Prüfung gesteuert
+
+| Bewertung | Wo | Wirkung bis 27. Dezember | Wirkung jetzt | Rückweg |
+|---|---|---|---|---|
+| `coherence` | `critic.plan_score` | Teil der Wahl zwischen drei Schnittfassungen | **wirkt**, wenn dein Ablehnungsgrund „passt nicht zusammen“ oder „falsches Bild“ aktiv ist. Sonst nur Bericht | ja |
+| `first_frame` | `opening.candidate_score` | 20 % derselben Wahl | **wirkt**, wenn „schwacher Einstieg“ aktiv ist. Sonst nur Bericht. Als Schutz (die Bewegungskorrektur darf den Einstieg nicht verschlechtern) unverändert | ja |
+| `moment` (Mittel der Fassung) | `critic.plan_score` | Teil derselben Wahl | Privat: **wirkt**, wenn „zu wenig Emotion“ oder „keine Geschichte“ aktiv ist. Stock: aus, weil irreführend | ja |
+| `fresh`, `variety`, `quality`, `reference` | `critic.plan_score` | Teil derselben Wahl | **wirken** nur mit dem passenden Ablehnungsgrund. Sonst nur Bericht | ja |
+| `distinct`, `opening`, `functions`, `clip_fit`, Summe | `critic.plan_score` | Teil derselben Wahl, `clip_fit` bis 70 % | nur Bericht (`opening` ersetzt `first_frame`, wenn das erste Bild nicht messbar ist) | ja |
+| gelernte Schwächen ausgetauschter Clips | `replaced.trait_penalty` | bis 0,08 Abzug in der Clipauswahl, traf 765 von 1.641 Bibliotheksclips | beim Ordnen aus, in allen Qualitätsprüfungen unverändert | ja |
+| `moment` eines Clips im Regisseur-Profil | `director_scoring` | ordnete Clips | Stock: beim Ordnen aus. Privat unverändert, dort beschreibt es das Profil | ja |
+| gelernte Gewichte 0,5 / 1,5 je Teil | `calibration.py` | veränderten die Summe, auf denselben Daten gelernt und geprüft | entfernt | – |
+
+### Entscheiden weiter, obwohl unbelegt
+
+Diese Werte ordnen oder wählen aus. Für keinen gibt es heute einen Beleg, und die Prüfung schaltet sie nicht. Sie
+sind Regeln des Schnitts oder deine Vorgaben. Ohne sie bliebe nur eine zufällige Auswahl.
+
+| Bewertung | Wo | Wirkung |
+|---|---|---|
+| Clip-Wertung des Regisseurs (`director_fit`) | `director_scoring`, `library`, `main._direct` | ordnet alle Clips. Sie beschreibt das Profil. Geprüft (10 ausgetauschte Clips: 52 %), aber ohne Schalter |
+| Bildqualität und Nähe zu Referenzbildern eines Clips | `library.candidates`, `curation`, `stylegate` | ordnen Bibliothek und Stock. Geprüft (46 % und 57 %), aber ohne Schalter |
+| private Szenen: Bildqualität plus Zufall | `scene_store.hydrate` | ordnet die Vorauswahl deiner Szenen |
+| Lob und Ablehnung je Clip und Motiv | `decisions.adjustment` | −0,30 bis +0,10, trifft 974 von 1.641 Bibliotheksclips. Folgt direkt aus deinen Entscheidungen |
+| Ähnlichkeit zu ausgetauschten Clips | `replaced.look_alike_penalty` | 0,08 Abzug bei neuen Clips, die fast gleich aussehen |
+| Reihenfolge im Schnitt | `coherence.sequence` | ordnet die Einstellungen nach Nähe von Farbe, Bewegung und Bildinhalt |
+| Ausreißer und Fast-Doppelte | `coherence.outliers`, `near_duplicates` | nehmen Clips aus der Auswahl |
+| Eröffnung, Höhepunkt, Ende | `look.strongest_opening`, `reach.special_opening`, `director_scoring.opening_fit`, `payoff_fit`, `ending_fit` | wählen den Clip für diese Stelle |
+| Songwertung, Themenwertung | `programme.py`, `themes.py` | Auswahl von Song und Thema. Hier nicht prüfbar: Jedes Reel hat nur einen Song und ein Thema |
+| bestes Fenster innerhalb eines Clips | `shot_analysis.py`, `clip_windows.py` | Startpunkt im Clip. Dafür gibt es keine Urteile |
+
+### Ohne Wirkung
+
+Visual Critic am fertigen Video (`critic.review`), Performance-Modell (`report_only`), Suchmuster-Lernen
+(`quality_learning.py`, 0 Beobachtungen).
 
 ### Was bewusst weiter entscheidet
 
 Das sind Vorgaben von dir, keine Vorhersagen:
 
-- **Deine Ablehnungsgründe** (`verdicts.feedback`). „Schwacher Einstieg“ zieht zum besseren ersten Bild,
-  „Wiederholung“ zur abwechslungsreicheren Fassung und so weiter. Sie sind der Hauptgrund einer Wahl.
-- **Mindestanteile im Regisseur-Profil** (Archiv, Personen, Emotion, Zeitlupe).
-- **Das Profil des Regisseurs** bei der Clipauswahl. Es beschreibt den Regisseur. Ob es deinen Geschmack trifft, ist
-  bisher nicht belegt (10 ausgetauschte Clips) und wird weiter beobachtet.
-- Reihenfolge deiner Quellen, Qualitätsgrenze für Pixabay und Coverr, Lob und Tausch einzelner Clips.
+- **Deine Ablehnungsgründe** (`verdicts.feedback`, die letzten acht je Regisseur). „Schwacher Einstieg“ zieht zum
+  besseren ersten Bild, „Wiederholung“ zur abwechslungsreicheren Fassung und so weiter. Dein Grund ist sicher,
+  der Messwert dafür ist es nicht: Dass er dein Problem behebt, ist nicht belegt. Einem Wert, der für dieses
+  Material irreführend ist, wird nicht gefolgt. Im Log steht dann `not followed, misleading here`.
+- **Mindestanteile im Regisseur-Profil** (Archiv, Personen, Emotion, Zeitlupe). Die Emotion wird dabei auch bei Stock
+  mit `moment` erkannt.
+- Reihenfolge deiner Quellen, Qualitätsgrenze für Pixabay und Coverr.
 - Alle Rechte-, Themen-, Qualitäts- und Freigabeprüfungen. Sie sind nicht Teil dieser Änderung.
 
 Gibt es keinen dieser Gründe, wird die erste Fassung genommen. Der Grund jeder Wahl steht im Log
@@ -107,6 +147,8 @@ mehr gelesen.
 - 151 der 217 Entscheidungen stammen von Regisseuren, die es nicht mehr gibt.
 - Ein Verwerfen hat viele Gründe, auch Song oder Thema. Nur bei den Clipvergleichen ist beides gleich.
 - „Nicht belegt“ heißt nicht „falsch“. Es heißt, dass die Daten es nicht hergeben.
+- Werden gelernte Schwächen einmal belegt, wirken die Grenzen aus **allen** Austauschen. Geprüft werden immer die
+  Grenzen aus den Austauschen davor.
 - Dass die Reels dadurch besser werden, ist **nicht** gezeigt. Gezeigt ist nur, dass nichts Belegtes wegfällt.
 
 ## Zurücknehmen

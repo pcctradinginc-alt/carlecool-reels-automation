@@ -23,8 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install requests only
-        run: pip install requests
+      - name: Install requests and numpy only (score_audit.py computes intervals)
+        run: pip install requests numpy
       - name: Fetch analytics, update the model (GET only on Zernio)
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}

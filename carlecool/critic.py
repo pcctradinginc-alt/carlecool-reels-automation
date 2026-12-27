@@ -134,9 +134,16 @@ def choose(boards: list[dict], *, boost: dict | None = None, source: str = "stoc
     weights, why = {}, []
     asked = {("first_frame" if k == "opening" and all(b.get("first_frame") is not None for b in boards) else k):
              float(f) - 1 for k, f in (boost or {}).items() if float(f) > 1}
+    # his reason is certain, the value that stands for it is not: one that points the wrong way for this
+    # material would do the opposite of what he asked for
+    wrong = sorted(k for k in asked if "misleading" in (score_audit.status("reels", k, source, report),
+                                                        score_audit.status("clips", k, source, report)))
+    asked = {k: v for k, v in asked.items() if k not in wrong}
     if asked:
         weights.update(asked)
         why.append("owner: " + ", ".join(sorted(asked)))
+    if wrong:
+        why.append("not followed, misleading here: " + ", ".join(wrong))
     if any(b.get("steered") for b in boards):
         weights["steered"] = STEER_WEIGHT
         why.append("director's minimum shares")

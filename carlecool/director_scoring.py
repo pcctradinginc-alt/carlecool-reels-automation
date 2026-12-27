@@ -125,21 +125,29 @@ def features(video, dna: dict | None, plan: dict, *, topic_strength: float | Non
     return f
 
 
-def rated(weights: dict[str, int], video, dna: dict | None, plan: dict, **measured) -> tuple[dict, dict]:
-    """(features, score) of one clip. When score_audit found the clip's `moment` misleading for this kind of
-    material, it does not rank the clip. `bar` is what the owner's bar for stock clips is held against: the
-    lower one of both, so that nothing passes that was refused before."""
+def rated(weights: dict[str, int], video, dna: dict | None, plan: dict, **measured) -> tuple[dict, dict, dict]:
+    """(features for the ranking, score, features for the checks) of one clip.
+
+    The checks (quality floor of the director, the owner's bar for stock clips) see everything that was measured,
+    with the penalty for learned weaknesses, exactly as before score_audit.py. The ranking leaves out what is not
+    proven: the learned penalty, and the clip's `moment` for stock. For the owner's scenes `moment` stays: it is
+    how a director's profile describes emotion, and there are too few answers yet to judge it.
+    `parts` belong to the checks; `bar` is the lower of both scores: nothing passes that was refused before."""
     from . import score_audit
-    feats = features(video, dna, plan, **measured)
-    result = dict(score(weights, feats))
-    result["bar"] = result["score"]
+    checked = features(video, dna, plan, **measured)
+    full = score(weights, checked)
     source = score_audit.source_of([getattr(video, "id", "")])
-    if (dna or {}).get("moment") is not None and score_audit.status("clips", "moment", source) == "misleading":
-        feats = features(video, {k: v for k, v in dna.items() if k != "moment"}, plan, **measured)
-        without = score(weights, feats)
-        bars = [v for v in (result["score"], without["score"]) if v is not None]
-        result = dict(without, bar=min(bars) if bars else None)
-    return feats, result
+    ranked = dict(dna or {})
+    if ranked.get("learned_penalty") and not score_audit.decides("clips", "learned_traits", source):
+        ranked["quality"] = round(float(ranked["quality"]) + float(ranked["learned_penalty"]), 4)
+    if source == "stock" and not score_audit.decides("clips", "moment", source):
+        ranked.pop("moment", None)
+    if ranked == (dna or {}):
+        return checked, dict(full, bar=full["score"]), checked
+    feats = features(video, ranked, plan, **measured)
+    result = score(weights, feats)
+    bars = [v for v in (full["score"], result["score"]) if v is not None]
+    return feats, dict(result, parts=full["parts"], bar=min(bars) if bars else None), checked
 
 
 def score(weights: dict[str, int], feats: dict[str, float | None]) -> dict:

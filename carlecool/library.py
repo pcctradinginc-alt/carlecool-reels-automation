@@ -165,10 +165,10 @@ def v2_fit(entry: dict, director: str, theme: str | None, plan: dict | None, rul
     reason = theme_gate.topic_reason(title, query, rule) if rule else None
     video = Video(str(entry.get("id") or ""), str(entry.get("source") or "coverr"), title=title)
     from . import direction
-    _, result = director_scoring.rated(direction.profile(director).get("scoring") or {}, video, entry.get("dna") or {},
-                                       plan or {"director": director},
-                                       topic_strength=theme_gate.topic_strength(title, query, rule) if rule else None,
-                                       uses=uses if uses is not None else len(entry.get("runs") or []))
+    _, result, _ = director_scoring.rated(direction.profile(director).get("scoring") or {}, video, entry.get("dna") or {},
+                                          plan or {"director": director},
+                                          topic_strength=theme_gate.topic_strength(title, query, rule) if rule else None,
+                                          uses=uses if uses is not None else len(entry.get("runs") or []))
     fit = {"score": result["score"], "bar": result["bar"], "coverage": result["coverage"], "parts": result["parts"],
            "version": direction.version(director), "at": _now()}
     themes_ok = dict(((entry.get("director_fit") or {}).get(director) or {}).get("themes") or {})
