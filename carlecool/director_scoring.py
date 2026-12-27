@@ -23,10 +23,10 @@ director_report.py collects the per-director outcomes that such a check needs.
 How the score acts on a Reel (main._direct): (1) clips below a director's quality floor are
 left out (Woodkid), (2) surplus clips with the lowest director score are left out, (3) the
 opening and the payoff clip follow the director's dramaturgy fit, (4) archive / people
-shares are steered towards the director's ranges, (5) the storyboard choice mixes it with
-the critic's storyboard score (critic_audit.critic_weight: 0.3 critic while the critic is not
-validated). It never admits an off-theme clip (topic_gate runs first) and the technical gates
-stay binding.
+shares are steered towards the director's ranges. It is the owner's description of a director,
+not a forecast of what he likes: score_audit.py watches whether it is one, and since 27 Dec it
+no longer takes part in the choice between the three edits. It never admits an off-theme clip
+(topic_gate runs first) and the technical gates stay binding.
 """
 from __future__ import annotations
 
@@ -123,6 +123,23 @@ def features(video, dna: dict | None, plan: dict, *, topic_strength: float | Non
     f["technical"] = _mean([_n("quality", dna.get("quality")), _n("sharpness", dna.get("sharpness")),
                             None if noise is None else 1.0 - noise, res])
     return f
+
+
+def rated(weights: dict[str, int], video, dna: dict | None, plan: dict, **measured) -> tuple[dict, dict]:
+    """(features, score) of one clip. When score_audit found the clip's `moment` misleading for this kind of
+    material, it does not rank the clip. `bar` is what the owner's bar for stock clips is held against: the
+    lower one of both, so that nothing passes that was refused before."""
+    from . import score_audit
+    feats = features(video, dna, plan, **measured)
+    result = dict(score(weights, feats))
+    result["bar"] = result["score"]
+    source = score_audit.source_of([getattr(video, "id", "")])
+    if (dna or {}).get("moment") is not None and score_audit.status("clips", "moment", source) == "misleading":
+        feats = features(video, {k: v for k, v in dna.items() if k != "moment"}, plan, **measured)
+        without = score(weights, feats)
+        bars = [v for v in (result["score"], without["score"]) if v is not None]
+        result = dict(without, bar=min(bars) if bars else None)
+    return feats, result
 
 
 def score(weights: dict[str, int], feats: dict[str, float | None]) -> dict:
@@ -272,50 +289,3 @@ def reference_prompts(director: str | None, bildwelt: str | None) -> tuple[str, 
     if bildwelt and bildwelt in worlds:
         return worlds[bildwelt]
     return tuple(p for ps in worlds.values() for p in ps)
-
-
-# ------------------------------------------------------------------ narrative function
-# P1 13 Dec: every slot of the edit has a dramaturgic function (coherence.slot_functions:
-# hook, establishing, development, accent, contrast, atmosphere, climax, resolution, loop);
-# the clip in it is judged for THAT function, not only for itself.
-
-def function_fit(function: str, f: dict, people: bool | None = None, dna: dict | None = None,
-                 dramaturgy: dict | None = None) -> float | None:
-    dram = dramaturgy or {}
-    m = f.get("motion")
-    calm = None if m is None else 1.0 - m
-    wide = None if not dna or not dna.get("shot_size") else (1.0 if dna["shot_size"] == "wide" else 0.3)
-    if function == "hook":
-        return opening_fit(dram.get("opening"), f, people) or _mix([(m, 0.5), (f.get("composition"), 0.5)])
-    if function == "establishing":
-        return _mix([(wide, 0.5), (f.get("composition"), 0.3), (f.get("narrative"), 0.2)])
-    if function == "accent":
-        return _mix([(m, 0.7), (f.get("composition"), 0.3)])
-    if function == "climax":
-        return payoff_fit(dram.get("payoff"), f, people, dna) or _mix([(m, 0.5), (f.get("emotion"), 0.5)])
-    if function in ("atmosphere", "contrast"):
-        return _mix([(calm, 0.5), (f.get("light_color"), 0.5)])
-    if function == "resolution":
-        return _mix([(f.get("emotion"), 0.5), (calm, 0.3), (f.get("narrative"), 0.2)])
-    if function == "loop":
-        return ending_fit(dram.get("ending"), f) or m
-    return _mix([(f.get("narrative"), 0.6), (f.get("originality"), 0.4)])  # development
-
-
-def narrative_score(board, functions: list[str], clip_features: dict, clip_people: dict | None = None,
-                    dna: list | None = None, dramaturgy: dict | None = None) -> float | None:
-    """Duration-weighted fit of each shot's clip to its slot function (None = not measurable)."""
-    vals = []
-    for i, shot in enumerate(board):
-        if i >= len(functions):
-            break
-        f = clip_features.get(shot.source_index)
-        if not f:
-            continue
-        d = dna[shot.source_index] if dna and shot.source_index < len(dna) else None
-        v = function_fit(functions[i], f, (clip_people or {}).get(shot.source_index), d, dramaturgy)
-        if v is not None:
-            vals.append((v, shot.duration))
-    total = sum(d for _v, d in vals)
-    return round(sum(v * d for v, d in vals) / total, 4) if total else None
-

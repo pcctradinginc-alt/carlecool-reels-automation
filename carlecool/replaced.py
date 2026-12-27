@@ -211,10 +211,10 @@ def motif_scores() -> dict[str, int]:
     return {m: int(round(v)) for m, v in out.items() if round(v)}
 
 
-def learned_floors() -> dict[str, float]:
+def learned_floors(clips: list[dict] | None = None) -> dict[str, float]:
     """Traits that explained at least two replacements → floor = median value of those clips."""
     vals: dict[str, list[float]] = {}
-    for c in load()["clips"]:
+    for c in load()["clips"] if clips is None else clips:
         for d in c.get("diagnosis") or []:
             if d.get("trait") in LEARNED and d.get("value") is not None:
                 vals.setdefault(d["trait"], []).append(float(d["value"]))

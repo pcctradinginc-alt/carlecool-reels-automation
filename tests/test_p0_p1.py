@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from carlecool import (calibration, direction, director_report, director_scoring, emotion_calibration, programme,
+from carlecool import (critic, direction, director_report, director_scoring, emotion_calibration, programme,
                        run_class, storytelling)
 
 
@@ -106,14 +106,15 @@ def test_the_report_no_longer_counts_every_old_reel_as_a_test():
 
 # ---------------------------------------------------------------- 8 narrative / 9 authenticity
 def test_scene_functions_change_the_storyboard_score():
-    feats = {0: {"motion": 0.9, "composition": 0.5}, 1: {"motion": 0.1, "light_color": 0.9, "composition": 0.5}}
+    dna = [{"motion": 30.0, "shot_size": "wide"}, {"motion": 4.0, "shot_size": "close"}]
     Shot = SimpleNamespace
     calm_on_climax = [Shot(source_index=1, duration=1.0), Shot(source_index=0, duration=1.0)]
     fast_on_climax = [Shot(source_index=0, duration=1.0), Shot(source_index=1, duration=1.0)]
     funcs = ["climax", "atmosphere"]
-    a = director_scoring.narrative_score(fast_on_climax, funcs, feats, dramaturgy={"payoff": "energy"})
-    b = director_scoring.narrative_score(calm_on_climax, funcs, feats, dramaturgy={"payoff": "energy"})
+    a = critic.plan_score(fast_on_climax, dna, functions=funcs)["functions"]
+    b = critic.plan_score(calm_on_climax, dna, functions=funcs)["functions"]
     assert a > b + 0.3
+    assert critic.plan_score(fast_on_climax, dna, functions=["climax"])["functions"] is None  # not measurable
 
 
 def test_authenticity_is_judged_on_the_picture_more_than_the_provider():
@@ -186,8 +187,12 @@ def test_every_feedback_parameter_has_an_effect_in_the_code():
 
 # ---------------------------------------------------------------- 15 critic validation
 def test_calibration_counts_each_reel_once():
-    assert calibration.weighted_median([(0.2, 1), (0.9, 3)]) == 0.9
-    src = Path("carlecool/calibration.py").read_text(encoding="utf-8")
+    from carlecool import score_audit
+    favourite = {"issue": 1, "decision": "published", "critic": 0.9}
+    assert score_audit.judge_reels([(0.9, 1)] * 3 + [(0.2, 0)] * 3)["n_good"] == 3
+    out = score_audit.audit({"decisions": [favourite]}, {"verdicts": []})["reels"]["critic"]["stock"]
+    assert out["n_good"] == 1
+    src = Path("carlecool/score_audit.py").read_text(encoding="utf-8")
     assert "* w)" not in src
 
 

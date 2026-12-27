@@ -235,11 +235,16 @@ def analyse_shots(selected, paths: list, output_dir: Path, ref_world: str | None
     for i, path in enumerate(paths):
         try:
             dna = shot_analysis.cached_analyze(Path(path), clip=clip, references=refs)
-            try:  # owner, 10 Dec: a weakness that made the owner replace clips counts against this one
+            try:  # owner, 10 Dec: a weakness that made the owner replace clips counts against this one.
+                # 27 Dec: it lowers the measured quality only when proven (score_audit.py); the owner's
+                # bar for stock clips keeps it either way (_direct), so that bar is as strict as before
                 from .replaced import trait_penalty
+                from .score_audit import decides, source_of
                 pen = trait_penalty(dna)
                 if pen and dna.get("quality") is not None:
-                    dna = {**dna, "quality": round(float(dna["quality"]) - pen, 4)}
+                    dna = ({**dna, "quality": round(float(dna["quality"]) - pen, 4)}
+                           if decides("clips", "learned_traits", source_of([selected[i].id])) else
+                           {**dna, "learned_penalty": pen})
             except Exception as exc:
                 from .health import note
                 note("learning", "replaced-clip trait penalty not applied", "warn", exc)
@@ -688,8 +693,6 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
         print(f"Creative brief: {creative_brief.get('creative_concept')} | format {format_choice['format']} "
               f"({format_choice['reason']}) | twist {twist_choice.get('type') if twist_choice.get('active') else 'none'} "
               f"({twist_choice.get('reason')}) | branding {branding_choice['variant']}")
-    from . import critic as _critic_world  # owner, 10 Dec: storyboard calibration per world
-    _critic_world.WORLD = "night" if style_variant == "night" or style_name == "night" else (style_name or "")
     from . import pixabay as _pixabay_cat
     sport_topic = _people_gate.PEOPLE_ALL
     if director_v2:  # V2: the Pixabay sports category only for themes about a sport
@@ -1565,13 +1568,12 @@ def _direct(run: "ReelRun") -> None:
     moment_cut, probe_cut = emotion_threshold("moment"), emotion_threshold("probe", director_v2)
     for i, video in enumerate(selected):
         dna = shot_dna[i] if i < len(shot_dna) else None
-        f = director_scoring.features(video, dna, direction_plan,
-                                      topic_strength=theme_gate.topic_strength(video.title or "", video.query or ""),
-                                      uses=uses.get(str(video.id), 0),
-                                      emotion_score=emo_probe[i] if i < len(emo_probe) else None,
-                                      authenticity_score=auth_probe[i] if i < len(auth_probe) else None)
-        feats_all[i] = f
-        scores[i] = director_scoring.score(weights, f)
+        feats_all[i], scores[i] = director_scoring.rated(
+            weights, video, dna, direction_plan,
+            topic_strength=theme_gate.topic_strength(video.title or "", video.query or ""),
+            uses=uses.get(str(video.id), 0),
+            emotion_score=emo_probe[i] if i < len(emo_probe) else None,
+            authenticity_score=auth_probe[i] if i < len(auth_probe) else None)
         try:
             # largest_face_ratio returns 0.0 without OpenCV: then "not measured", never "no people"
             people[i] = largest_face_ratio(Path(paths[i])) > 0.0 if face_check else None
@@ -1631,9 +1633,11 @@ def _direct(run: "ReelRun") -> None:
     # Owner, 26 Dec: Pixabay and Coverr "nur wenn wirklich guter Content". The weak ones go first of all,
     # down to the clips this Reel needs at least; what then remains is a reserve and is said in the mail.
     def quality(i):
-        return (shot_dna[i] or {}).get("quality") if i < len(shot_dna) else None
+        dna = (shot_dna[i] or {}) if i < len(shot_dna) else {}
+        q = dna.get("quality")
+        return q - (dna.get("learned_penalty") or 0.0) if isinstance(q, (int, float)) else None
     weak = [i for i in usable if i not in left and source_order.is_stock(selected[i])
-            and not source_order.good(quality(i), scores[i]["score"])]
+            and not source_order.good(quality(i), scores[i]["bar"])]
     weak.sort(key=lambda i: (scores[i]["score"] or 0) + (quality(i) or 0))
     drop(weak, "stock below the owner's quality bar")
     weak_spare = [i for i in reversed(weak) if i in left]
@@ -2131,10 +2135,12 @@ def _render(run: "ReelRun") -> None:
                              + REF_WEIGHT * ((scores[v.id].get("reference_fit") or 0.5) - 0.5) * 2)))
             for i, v in enumerate(selected)}
         story_cfg["max_shot_s"] = float(direction_plan["cut"]["max"])
-        # P1 13 Dec: each slot's dramaturgic function is judged in the storyboard choice
-        story_cfg["clip_features"] = run.take("director_features") or {}
-        story_cfg["clip_people"] = run.take("people_flags") or {}
-        story_cfg["dramaturgy"] = dict(direction_plan.get("dramaturgy") or {})
+        # what may choose between the three edits (critic.choose): the profile's minimum shares, and
+        # values proven for this kind of material
+        story_cfg["steer"] = {i: (scores.get(v.id) or {}).get("steer") or 0.0 for i, v in enumerate(selected)}
+    if story_cfg:
+        from .score_audit import source_of
+        story_cfg = dict(story_cfg, material=source_of(v.id for i, v in enumerate(selected) if i not in left_out))
     from . import mixes
     mix = mixes.of(run.take("theme"))
     if mix:
@@ -2697,8 +2703,8 @@ def _record_library_usage(run: "ReelRun", details: dict, reel_facts: dict) -> No
 
 
 def _rendered_plan(details: dict) -> dict | None:
-    """Storyboard parts of the edit that was rendered (owner, 10 Dec: critic calibration per part)."""
-    boards = sorted(details.get("storyboards") or [], key=lambda b: -float(b.get("total") or 0))
+    """What was measured of the edit that was rendered (owner, 10 Dec; judged by score_audit.py)."""
+    boards = details.get("storyboards") or []  # in the order of the choice
     if not boards:
         return None
     pick = boards[min(int(details.get("variant_rank") or 0), len(boards) - 1)]

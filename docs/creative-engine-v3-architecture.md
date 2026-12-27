@@ -14,7 +14,8 @@ unchanged.
 3. Search — the duo's `camera_language` + `footage_strategy.prompts` join the CLIP wanted list,
    `negative_rules` the unwanted list (`stylegate`).
 4. `_render` → `render.render_reel(v3_director=..., twist=...)`:
-   three storyboards scored **plus the opening score** (`opening.candidate_score`, weight 0.2) →
+   three storyboards measured, the opening on its first frame (`opening.candidate_score`), one chosen by
+   `critic.choose` ([scores.md](scores.md)) →
    frame-exact cuts → **match-cut ordering** (`sampling.match_order`, image descriptors) →
    motion alignment → format → loop seal → **sampling plan** (`sampling.plan`) → per-shot FFmpeg
    (effects after grain) → **part frame check / correction pass** → join → audio mux →

@@ -3,7 +3,7 @@ import base64
 
 import numpy as np
 
-from carlecool import calibration, coherence, critic
+from carlecool import coherence, critic, score_audit
 from carlecool.cinematic import plan_cuts_from_beats
 
 
@@ -21,12 +21,14 @@ def test_same_motif_is_repetition_only_in_sequence():
 
 
 def test_plan_calibration_per_part():
-    good = [{"issue": i, "decision": "published", "plan": {"fresh": 0.9, "coherence": 0.4}} for i in range(15)]
-    bad = [{"issue": 100 + i, "decision": "discarded", "plan": {"fresh": 0.5, "coherence": 0.6}} for i in range(10)]
-    out = calibration.plan_calibration({"decisions": good + bad}, {"verdicts": []})
-    assert out["fresh"]["status"] == "predictive" and out["fresh"]["multiplier"] > 1
-    assert out["coherence"]["status"] == "inverted" and out["coherence"]["multiplier"] < 1
-    assert out["quality"]["status"] == "insufficient"
+    rows = [{"issue": i, "decision": "published" if i % 2 else "discarded",
+             "plan": {"fresh": 0.9 if i % 2 else 0.5, "coherence": 0.4 if i % 2 else 0.6}} for i in range(1, 81)]
+    out = score_audit.audit({"decisions": rows}, {"verdicts": []})["reels"]
+    assert out["fresh"]["stock"]["status"] == "validated"
+    assert out["coherence"]["stock"]["status"] == "misleading"
+    assert out["quality"]["stock"]["status"] == "insufficient"
+    few = score_audit.audit({"decisions": rows[:25]}, {"verdicts": []})["reels"]
+    assert few["fresh"]["stock"]["status"] == "insufficient"
     assert "fresh" in critic.PLAN_WEIGHTS
 
 
@@ -65,7 +67,7 @@ def test_published_is_not_automatically_good(tmp_path, monkeypatch):
     decisions = {"decisions": [{"issue": 1, "decision": "published"}, {"issue": 2, "decision": "published"},
                                {"issue": 3, "decision": "revision"}]}
     verdicts = {"verdicts": [{"issue": 2, "verdict": "rejected"}]}
-    rows = {d["issue"]: (lab, w) for d, lab, w in calibration.labelled(decisions, verdicts)}
+    rows = {d["issue"]: (lab, w) for d, lab, w in score_audit.labelled(decisions, verdicts)}
     assert rows[1] == (1, 1) and rows[2] == (0, 1) and 3 not in rows
 
 
@@ -73,7 +75,7 @@ def test_rejection_gives_the_previous_reel_no_bonus():
     # audit, 13 Dec: a reject reason (sync, footage, song part) is no "the last one was better"
     decisions = {"decisions": [{"issue": 1, "decision": "published"}, {"issue": 2, "decision": "published"}]}
     legacy = {"verdicts": [{"issue": 2, "verdict": "worse_than_previous", "previous": 1}]}
-    rows = {d["issue"]: (lab, w) for d, lab, w in calibration.labelled(decisions, legacy)}
+    rows = {d["issue"]: (lab, w) for d, lab, w in score_audit.labelled(decisions, legacy)}
     assert rows[1] == (1, 1) and rows[2] == (0, 1)
 
 

@@ -93,7 +93,7 @@ Owner-Sperren, Minderjährige und Archivausschlüsse bleiben unverändert.
 | Sonderübergänge pro 20 s | Übergangsplan | `look.plan_look`, `reach.plan` | `direction.cap_specials`: nicht erlaubte Arten entfernen, Rest nach Priorität bis zur Obergrenze | Übergänge im Render | `special_ok` ist hart. Test `test_special_transitions_*` |
 | Farbwelt | Palette der Bildwelt (hex) | Regisseurdatei | Leitfarbe pro Reel (Dexter: am wenigsten genutzte, sonst Basis) | `colorbalance`-Tönung (Stärke durch Feedback reduzierbar) | Mittlere Sättigung und Luma der Frames in `docs/director-comparison.json` |
 | Dramaturgie (Einstieg, Höhepunkt, Ende) | Bewertungsdimensionen | `director_scoring.opening_fit/payoff_fit/ending_fit` | gewichtete Merkmale je Art | Opener-Wahl, Payoff-Kandidaten, Schluss-Einstellung vor dem Loop-Seal (`direction.choose_ending`) | `details.ending_clip`, Payoff im Reel-Fakt |
-| Bewertungsgewichte (Summe 100) | 8 Dimensionen | Shot DNA, Quelle, Themenstärke, Historie | `director_scoring.score`: renormiert über gemessene Dimensionen, `coverage` = gemessener Anteil | Qualitätsuntergrenze (Woodkid), Überschussauswahl, 70 % der Storyboard-Wahl | `director_fit` pro Bibliotheksclip, `clip_score_mean` je Reel |
+| Bewertungsgewichte (Summe 100) | 8 Dimensionen | Shot DNA, Quelle, Themenstärke, Historie | `director_scoring.score`: renormiert über gemessene Dimensionen, `coverage` = gemessener Anteil | Qualitätsuntergrenze (Woodkid), Überschussauswahl | `director_fit` pro Bibliotheksclip, `clip_score_mean` je Reel |
 
 Nicht gefälscht, weil nicht messbar: Snare-, Hi-Hat-, Klavier- und Streichererkennung (nur
 Kick, Downbeat, Struktur, Energie und Hook sind vorhanden), Whip-Pan, Objekt-Verdeckung,
@@ -122,8 +122,8 @@ Themengebundene Gründe zählen nur beim selben Thema. Die Hebel:
 | Grund | Hebel |
 |---|---|
 | Thema/Bildwelt falsch, Kohärenz | Gewicht für Kohärenz und Referenz im Storyboard |
-| Einstieg | Gewicht des Openers |
-| Emotion, Höhepunkt, keine Geschichte | Gewicht des Moments |
+| Einstieg | Fassung mit dem besseren gemessenen ersten Bild |
+| Emotion, Höhepunkt, keine Geschichte | Gewicht des Moments bei der Wahl der Fassung |
 | Abwechslung, Wiederholung | Gewichte „fresh“ und „variety“ |
 | zu schnell / zu langsam / zu wenig Dynamik | Schnittdichte |
 | zu viele Effekte / zu künstlich | Obergrenze der Sonderübergänge −1 pro Signal |
@@ -133,14 +133,8 @@ Themengebundene Gründe zählen nur beim selben Thema. Die Hebel:
 
 ## 7. Critic-Audit
 
-`python -m carlecool.critic_audit` berechnet die ROC-AUC (Mann-Whitney) des Visual Critic und
-jedes Storyboard-Teils auf den gelabelten Owner-Entscheidungen, mit Bootstrap-Intervall. Der
-Lauf erfolgt täglich im Performance-Workflow.
-
-Stand 13.12.2026: Critic-Score AUC **0,501** (90 %: 0,41–0,59, n = 85 gut + 33 schlecht), also
-**nicht prädiktiv**. Der Storyboard-Score liegt bei AUC 0,71, aber n = 20, das reicht nicht.
-Folge: Bei der Storyboard-Wahl zählt der Critic-Score mit 30 %, die gemessenen Clip-Scores des
-Regisseurs mit 70 %. Erst ein validierter Score (n ≥ 40, untere Intervallgrenze > 0,5) bekommt 60 %.
+Seit 27.12.2026 ersetzt durch `carlecool/score_audit.py`. Welche Bewertung entscheiden darf und welche nur
+berichtet, steht mit allen Zahlen in [scores.md](scores.md).
 
 ## 8. Prüfliste vor jeder Mail
 
