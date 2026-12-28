@@ -11,7 +11,7 @@ impossible_loop    The opening clip is a steady, continuous movement; the closin
 perfect_sync       Real movement carries the rhythm: more shots get their movement impulse on
                    the beat (lower threshold), each refined to the exact frame and measured.
 
-Pure planning on the storyboard (lists of cinematic.Shot); render.py applies it. No model,
+Pure planning on the storyboard (lists of cinematic.Shot); edit.py applies it. No model,
 no paid service.
 """
 from __future__ import annotations

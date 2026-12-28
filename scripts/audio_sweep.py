@@ -56,7 +56,11 @@ def measure(name, y, truth, bpm, window=(9.0 + 1 / 30, 13.0)):
         f = analysis.analyze_audio(str(p), sum(window) / 2, window=window)
     start, length = float(f.excerpt_start), float(f.reel_length)
     det = np.asarray(f.beats) + start
-    inside = truth[(truth >= start) & (truth <= start + length)]
+    # Half-open like the player: the beat ON the end is the first beat of the next repeat, and
+    # AudioFeatures.beats leaves it out. Counting it reported one whole beat of "error" (96 BPM:
+    # 624 ms). Its position is what loop_error_ms measures. One frame of slack at both ends.
+    slack = 1 / 24
+    inside = truth[(truth >= start - slack) & (truth < start + length - slack)]
     errs = [float(np.min(np.abs(det - t))) * 1000 for t in inside] if len(det) else []
     # loop error against the TRUE grid at the excerpt (also right after a tempo change):
     # the excerpt should span exactly n true bars from the true beat at its start

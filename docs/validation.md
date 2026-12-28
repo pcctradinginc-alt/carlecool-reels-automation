@@ -53,7 +53,7 @@ Built on the #73 state, as the owner chose. The cinematic pipeline (`CARLECOOL_P
   - Checkpoint fix with a migration log; only same-age snapshots are compared.
   - Factor report (pipeline, director, theme, hook) as report only.
   - Revision requests as a signal.
-  - Critic calibration from n ≥ 20 verdicts.
+  - Critic calibration from n ≥ 20 verdicts (since 27 Dec: `score_audit.py`, see `scores.md`).
   - Central budgets.
 
 **Evidence of better quality: none yet.** It can only come from blind comparisons against #73 and the owner's verdicts.

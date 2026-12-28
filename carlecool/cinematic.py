@@ -361,16 +361,20 @@ def cut_strengths(intervals: list[float], downbeats, kicks=(), hook_at: float = 
 
 
 def merge_to_count(intervals: list[float], count: int, max_len: float = 4.5,
-                   strengths: list[float] | None = None) -> list[float]:
+                   strengths: list[float] | None = None, protected=()) -> list[float]:
     """Owner, 28 Nov ("nur 1 Bild doppelt"): with fewer clips than planned shots, merge
     neighbouring shots (cuts stay on the beat grid) instead of showing a clip again.
     Never longer than `max_len` per shot; the first cut (hook) is kept. With `strengths`
-    (cut_strengths) the musically weakest cut is removed first, else the shortest pair."""
+    (cut_strengths) the musically weakest cut is removed first, else the shortest pair. `protected` (Sync V4):
+    cut times that stay whatever the count (end of a break, drop)."""
+    from .song_structure import _edges, pinned
     out = list(intervals)
     weights = list(strengths) if strengths is not None and len(strengths) == len(out) - 1 else None
     while len(out) > max(1, count):
+        edges = _edges(out) if protected else None
         pairs = [((weights[i] if weights else 0.0), out[i] + out[i + 1], i)
-                 for i in range(1, len(out) - 1) if out[i] + out[i + 1] <= max_len]
+                 for i in range(1, len(out) - 1) if out[i] + out[i + 1] <= max_len
+                 and not (edges and pinned(edges[i + 1], protected))]
         if not pairs:
             break
         _, _, i = min(pairs)

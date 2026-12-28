@@ -112,7 +112,7 @@ def test_no_variant_b_file_means_nothing_to_deliver(tmp_path):
 
 
 def test_variant_b_metadata_is_its_own_reel(tmp_path):
-    from carlecool.main import write_trend_variant
+    from carlecool.reel_delivery import write_trend_variant
     out = tmp_path / "variant_b" / "b.mp4"
     out.parent.mkdir()
     out.write_bytes(b"video-b")
@@ -136,7 +136,7 @@ def test_variant_b_metadata_is_its_own_reel(tmp_path):
 def test_variant_b_never_keeps_a_s_edit_facts(tmp_path):
     # audit, 13 Dec: B copied A's opening clip, roles and library count
     from types import SimpleNamespace
-    from carlecool.main import write_trend_variant
+    from carlecool.reel_delivery import write_trend_variant
     out = tmp_path / "variant_b" / "b.mp4"
     out.parent.mkdir()
     out.write_bytes(b"video-b")

@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 
+import reel_source
 from carlecool import history, library
 from carlecool.video import Video
 
@@ -55,7 +56,7 @@ def test_library_fills_with_oldest_locked(tmp_path, monkeypatch):
 
 
 def test_main_uses_lock_for_every_source():
-    src = Path("carlecool/main.py").read_text()
+    src = reel_source.text()
     assert "locked = locked_video_ids(previews" in src
     assert src.count("| locked") >= 8 and "candidates_fresh_first" in src
 

@@ -110,6 +110,36 @@ def test_the_strongest_moment_is_found_and_opens_the_finished_reel(tmp_path, mon
     assert abs(peak["duration"] - 12.0) < 0.1
 
 
+def test_only_moments_without_a_cut_before_them_are_measured(monkeypatch):
+    """The loop seam shows the footage right before the opening: a cut in there would be seen."""
+    asked = []
+    monkeypatch.setattr(opening, "candidate_score", lambda v, at, tl=None: asked.append(at) or {"score": at, "motion": 0.0, "black": at > 7.9})
+    best = opening.strongest_moment("clip", 10.0, 1.5, lead_s=2.0, allow=lambda at: at >= 5.06)
+    assert min(asked) >= 5.06 and len(asked) == 16 and 7.5 < best["offset"] <= 7.9 and best["measured"] == 16
+    assert opening.strongest_moment("clip", 10.0, 1.5, allow=lambda at: False) is None
+
+
+def test_nothing_moves_the_opening_of_the_test_afterwards(monkeypatch):
+    """Sync V4 plans the first and the last shot last of all; in a peak Reel the first one is the test itself."""
+    from types import SimpleNamespace as Some
+    from carlecool import clip_windows, edit
+    from carlecool.cinematic import Shot
+    monkeypatch.setattr(clip_windows, "_samples", lambda *a: ())
+    monkeypatch.setattr(opening, "strongest_moment", lambda *a, lead_s=0.0, **k: {"offset": 4.0, "score": 0.9, "motion": 1.0, "measured": 9} if lead_s == 2.0 else None)
+    steps, shots = [], [Shot(1, 0.5, 1.0), Shot(0, 0.0, 1.0), Shot(2, 0.0, 1.0), Shot(1, 0.0, 2.0)]
+    sync = Some(records={}, points=[], report={"on": 1}, timeline=lambda k: None, recheck=lambda stage, board: steps.append(stage),
+                slots=lambda board: set(), second_pass=lambda board, stay: board, repair_windows=lambda board, kept, sealed: board,
+                ends=lambda board, free, sealed: steps.append("ends") or board)
+    for strategy, first, done in (("peak", 4.0, ["opening", "loop seam"]), ("music", 2.0, ["loop seam", "ends"])):
+        steps.clear()
+        brief = Some(hook_strategy=strategy, has_dna=False, story_format=None, story={}, hook_base=None, reserved=set(), videos=["a", "b", "c"])
+        plan = edit.EditPlan(120, shots=list(shots), opening=1)
+        edit._story(brief, Some(durations=[9.0] * 3), plan, sync)
+        edit._last_movements(brief, plan, sync)
+        assert plan.shots[0].source_offset == first and plan.loop_sealed and steps == done
+        assert bool(plan.facts.get("opening_peak")) == (strategy == "peak")
+
+
 def test_the_arm_is_remembered_for_balancing(monkeypatch):
     import base64
     from carlecool import review

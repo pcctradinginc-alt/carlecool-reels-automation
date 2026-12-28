@@ -2,7 +2,7 @@
 
 Measured: duration, A/V start and end, effective frame rate, the real cut positions, black
 frames, unplanned frozen frames, loudness, true peak / clipping, unexpected silence, the loop
-(audio length against the musical phrase, picture seam), and — from render.measure_sync —
+(audio length against the musical phrase, picture seam), and — from reel_check.measure_sync —
 the real distance of each movement impulse to its music accent.
 
 Rules (independent audit, 15 Dec 2026):
@@ -90,6 +90,71 @@ def transients(y: np.ndarray, sr: int = AUDIO_SR) -> list[tuple[float, float]]:
     return out
 
 
+def errors_to_plan(found: list[float], planned: list[float], heard: list[float]) -> list[float]:
+    """Sync V4: distance (ms) of each movement to the accent it was planned on, as heard in the file."""
+    return [round((t - a) * 1000, 1) for t, p in zip(found, planned)
+            for a in [_nearest(heard, p, 0.05)] if a is not None]
+
+
+# Sync V4: kick, snare body and snare crack / attack, each listened to on its own
+ACCENT_BANDS = ((35.0, 130.0), (150.0, 500.0), (1800.0, 6000.0))
+BAND_BELOW_DB = 22.0        # a band hit this far below the loudest moment of the mix is not heard
+BAND_STEP_DB = 6.0          # louder after the attack than in the 60 ms before: a hit, not the flicker of noise
+STEP_AFTER_S = 0.05
+
+
+def _level_curve(x: np.ndarray, sr: int) -> tuple[np.ndarray, int]:
+    """Level in dB (20 ms energy), one value per ms, starting 10 ms into the signal."""
+    hop, half = max(1, sr // 1000), max(1, int(0.010 * sr))
+    c = np.concatenate([[0.0], np.cumsum(np.asarray(x, dtype=np.float64) ** 2)])
+    at = np.arange(half, len(x) - half, hop)
+    return 10 * np.log10((c[at + half] - c[at - half]) / (2 * half) + 1e-10), hop
+
+
+def band_accents(y: np.ndarray, sr: int = AUDIO_SR) -> list[tuple[float, float]]:
+    """Accents of a dense mix (time of the attack in s, rise in dB), Sync V4 only.
+
+    `transients` needs the WHOLE mix to get 6 dB louder within 40 ms. In a mastered song with a steady
+    bass and samples a kick or snare rarely does that (measured on the ten songs, 24 Dec: 7-46 % of the
+    beats). Here the same detector, with the same limits, listens to the mix and to three bands. Hits
+    of several bands within 60 ms are one accent; its time is that of the brightest one (a low band
+    shows the attack late and soft)."""
+    y = np.asarray(y, dtype=np.float32)
+    full = transients(y, sr)
+    if len(y) < sr // 4:
+        return full
+    spec, freqs = np.fft.rfft(y), np.fft.rfftfreq(len(y), 1 / sr)
+    loudest = float(_level_curve(y, sr)[0].max())
+
+    def heard(sound, found, rank):
+        level, hop = _level_curve(sound, sr)
+        power = np.concatenate([[0.0], np.cumsum(np.asarray(sound, dtype=np.float64) ** 2)])
+
+        def mean_db(t0, t1):
+            i, j = max(0, int(t0 * sr)), min(len(sound), int(t1 * sr))
+            return 10 * np.log10((power[j] - power[i]) / max(1, j - i) + 1e-10)
+        for t, r in found:
+            i = max(0, int((t - 0.010) * sr / hop))
+            if float(level[i:i + 40].max(initial=-100.0)) >= loudest - BAND_BELOW_DB \
+                    and mean_db(t, t + STEP_AFTER_S) - mean_db(t - 0.065, t - 0.005) >= BAND_STEP_DB:
+                yield t, r, rank
+    hits = list(heard(y, full, len(ACCENT_BANDS)))
+    for rank, (lo, hi) in enumerate(ACCENT_BANDS):
+        # half-octave edges: a steep filter would ring before the attack
+        octaves = np.log2(np.maximum(freqs, 1e-3))
+        low = np.clip((octaves - np.log2(lo)) * 2 + 1, 0, 1)
+        high = np.clip(1 - (octaves - np.log2(hi)) * 2, 0, 1)
+        band = np.fft.irfft(spec * np.sin(low * np.pi / 2) ** 2 * np.sin(high * np.pi / 2) ** 2, len(y))
+        hits += heard(band, transients(band, sr), rank)
+    groups: list[list] = []
+    for hit in sorted(hits):
+        if groups and hit[0] - groups[-1][0][0] < 0.06:
+            groups[-1].append(hit)
+        else:
+            groups.append([hit])
+    return [(max(g, key=lambda h: h[2])[0], max(h[1] for h in g)) for g in groups]
+
+
 def _nearest(times: list[float], t: float, window: float = MATCH_WINDOW_S) -> float | None:
     if not times:
         return None
@@ -112,6 +177,30 @@ def audio_vs_plan(audible: list[float], planned: list[float], duration: float | 
             slope = float(np.polyfit(ts, ds, 1)[0])
             out["audio_drift_ms"] = round(slope * float(ts.max() - ts.min()), 1)
     return out
+
+
+def offset_to_source(y: np.ndarray, source: np.ndarray, sr: int = AUDIO_SR, reach: float = 0.5) -> dict:
+    """Where the exported sound sits against the song itself. `source`: the song from the planned
+    start on. Offset (ms, + = too late) of the whole Reel and drift between its first and last third, by
+    cross-correlation; None when the two do not match clearly."""
+    def lag(a, b):
+        n = min(len(a), len(b))
+        if n < sr // 2:
+            return None
+        a, b = np.asarray(a[:n], dtype=np.float64), np.asarray(b[:n], dtype=np.float64)
+        power = np.sqrt((a ** 2).sum() * (b ** 2).sum())
+        if power < 1e-6:
+            return None
+        size = 1 << int(np.ceil(np.log2(2 * n)))
+        corr = np.fft.irfft(np.fft.rfft(a, size) * np.conj(np.fft.rfft(b, size)), size)
+        k = int(reach * sr)
+        near = np.r_[corr[-k:], corr[:k + 1]] / power
+        best = int(np.argmax(near))
+        return None if near[best] < 0.5 else (best - k) / sr * 1000
+    third = min(len(y), len(source)) // 3
+    whole, first, last = lag(y, source), lag(y[:third], source[:third]), lag(y[2 * third:], source[2 * third:])
+    return {"audio_offset_vs_plan_ms": None if whole is None else round(whole, 1),
+            "audio_drift_ms": None if None in (first, last) else round(last - first, 1)}
 
 
 def musical_loop(audible: list[float], audio_duration: float | None, beat_period: float | None) -> dict:
@@ -155,6 +244,33 @@ def detect_cuts(frames: np.ndarray, fps: int) -> list[float]:
         if d[i] > floor and d[i] >= left and d[i] >= right:
             cuts.append(round((i + 1) / fps, 4))
     return cuts
+
+
+STILL_CHANGE, STILL_S = 0.25, 0.3     # mean change of the grey picture below it, this long: a frozen picture
+
+
+def stands_still(path: Path, fps: int) -> bool:
+    """Would `measure` call a part of this (rendered) shot a frozen picture?"""
+    run = longest = 0
+    for step in np.abs(np.diff(decode_gray(path, fps), axis=0)).mean(axis=(1, 2)):
+        run = run + 1 if step < STILL_CHANGE else 0
+        longest = max(longest, run)
+    return longest >= int(STILL_S * fps)
+
+
+def flow_cuts(path: Path) -> list[float] | None:
+    """Sync V4: cuts as clip_motion finds them, a new picture that no movement explains. On the twelve proof
+    Reels (real clips, 23 Dec) it sees all 123 planned cuts and 80 other changes; the pixel difference
+    above sees 119 and 143 others. None when the file cannot be measured that way."""
+    from . import clip_motion
+    frames, times = clip_motion.decode(path)
+    if len(frames) < 6:
+        return None
+    times = times - times[0]
+    fresh = clip_motion.fresh_frames(frames, between=True)
+    mid, _, error, area = clip_motion.motion(frames[fresh], times[fresh])
+    half = float(np.median(np.diff(times))) / 2      # a cut is the first frame of the new shot
+    return [round(t + half, 4) for t in clip_motion.find_cuts(mid, error, area)]
 
 
 def _probe(path: Path) -> dict:
@@ -235,7 +351,11 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
             unmeasurable_cuts: set[int] = frozenset(), gate: dict | None = None,
             loop_seam: float | None = None, loop_planned: bool = False, loop_rendered: bool = False,
             motion_required: bool = False, offbeat_cuts: set[int] = frozenset(),
-            beat_period: float | None = None, audible: list[tuple[float, float]] | None = None) -> dict:
+            beat_period: float | None = None, audible: list[tuple[float, float]] | None = None,
+            song: np.ndarray | None = None, dense: bool = False) -> dict:
+    """`song`: the song from the planned start on. With it the offset and drift of the sound are measured
+    against the song itself, not estimated from the accents heard (`audio_offset_method`).
+    `dense` (Sync V4): listen with the ear for dense mixes (band_accents)."""
     path = Path(path)
     frames = decode_gray(path, fps)
     frame_ms = 1000.0 / fps
@@ -264,14 +384,27 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
 
     # ---- audible accents in the DELIVERED audio (times on the video clock)
     if audible is None:
-        audible = transients(decode_audio(path))
+        audible = (band_accents if dense else transients)(decode_audio(path))
     a_shift = (out["av_start_offset_ms"] or 0.0) / 1000.0
     heard = [round(t + a_shift, 4) for t, _ in audible]
     out["audible_accents"] = len(heard)
-    out.update(audio_vs_plan(heard, list(music_events), vdur))
+    out.update(audio_vs_plan(heard, list(music_events), vdur), audio_offset_method="accents")
+    if song is not None:
+        # the nearest accent is no proof of an offset (24 Dec: corrections of up to 160 ms on correct files)
+        exact = offset_to_source(decode_audio(path), song)
+        if exact["audio_offset_vs_plan_ms"] is not None:
+            exact["audio_offset_vs_plan_ms"] = round(exact["audio_offset_vs_plan_ms"] + a_shift * 1000, 1)
+            out.update(exact, audio_offset_method="song")
 
     # ---- cuts: found in the picture, then against what is HEARD at that moment
     found = detect_cuts(frames, fps)
+    if dense:
+        # the more exact eye first; the pixel difference only for a planned cut that one does not see
+        # (flat pictures without texture give the optical flow nothing to follow)
+        exact = flow_cuts(path) or []
+        missed = [t for c in planned_cuts if _nearest(exact, c, 0.12) is None
+                  for t in [_nearest(found, c, 0.12)] if t is not None]
+        found = sorted({*exact, *missed})
     cut_errors, offbeat, no_picture, no_audio, matched = [], 0, 0, 0, 0
     for k, c in enumerate(planned_cuts):
         if k in offbeat_cuts:
@@ -291,6 +424,7 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
             continue
         cut_errors.append(round((near - accent) * 1000, 1))
     checkable = len(planned_cuts) - offbeat
+    out["cuts_found_s"] = found
     out.update({"cuts_planned": len(planned_cuts), "cuts_found_in_picture": len(found), "cuts_matched": matched,
                 "cuts_intentionally_off_grid": offbeat, "cuts_unmeasurable": no_picture + no_audio,
                 "cuts_not_found_in_picture": no_picture, "cuts_without_audible_accent": no_audio,
@@ -300,11 +434,17 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
     out.update(_stats(cut_errors, "cut_sync"))
     out["cut_measurement_coverage"] = round(len(cut_errors) / checkable, 3) if checkable else None
 
-    # ---- movement impulses (render.measure_sync: full-frame-rate impulse search in the finished file)
+    # ---- movement impulses (reel_check.measure_sync: full-frame-rate impulse search in the finished file)
     # An impulse found in the export is compared with the accent HEARD there; a planned point
     # without a measurable impulse, or without an audible accent, stays unverified.
     found_motion = (motion or {}).get("found_s")
-    if found_motion is not None:
+    planned_at = (motion or {}).get("planned_s")
+    if planned_at is not None:
+        # Sync V4: against the accent it was PLANNED on, as heard in this file; never against another
+        # sound that happens to be near. A planned accent nobody hears here stays unverified.
+        here = [t + a_shift for t, _ in band_accents(decode_audio(path))]
+        m_err = errors_to_plan(found_motion, planned_at, here)
+    elif found_motion is not None:
         m_err = [round((t - a) * 1000, 1) for t in found_motion for a in [_nearest(heard, t)] if a is not None]
     else:
         m_err = list((motion or {}).get("errors_ms") or [])
@@ -327,17 +467,17 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
 
         def planned(t):
             return any(a0 - 0.5 / fps <= t <= a1 + 0.5 / fps for a0, a1 in planned_holds)
-        dup = [i for i in range(len(d)) if d[i] < 0.25 and not planned((i + 1) / fps)]
+        dup = [i for i in range(len(d)) if d[i] < STILL_CHANGE and not planned((i + 1) / fps)]
         out["duplicate_frames_unplanned"] = len(dup)
         runs, run = [], 0
         for i in range(len(d)):
             if i in set(dup):
                 run += 1
             else:
-                if run >= int(0.3 * fps):
+                if run >= int(STILL_S * fps):
                     runs.append(run)
                 run = 0
-        if run >= int(0.3 * fps):
+        if run >= int(STILL_S * fps):
             runs.append(run)
         out["unplanned_freezes"] = len(runs)
     out.update({"audio": audio_stats(path)})
@@ -347,7 +487,9 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
     # ---- loop: audio content across the seam; file length only reported
     out["length_error_ms"] = None if vdur is None else round(abs(vdur - planned_length) * 1000, 1)
     # the player wraps when the PICTURE ends: that is the seam the beat has to cross
-    out.update(musical_loop(heard, vdur if vdur is not None else adur, beat_period))
+    # always with the same ear, V4 or not: the dense one also hears accents between the beats
+    at_seam = [round(t + a_shift, 4) for t, _ in transients(decode_audio(path))] if dense else heard
+    out.update(musical_loop(at_seam, vdur if vdur is not None else adur, beat_period))
     loop_err = out["loop_audio_error_ms"]
     av_end_ok = out["av_end_offset_ms"] is not None and abs(out["av_end_offset_ms"]) <= frame_ms + 0.5
     seam_ok = loop_seam is not None and loop_seam <= 2.0
@@ -419,3 +561,38 @@ def verdict(m: dict, gate: dict, frame_ms: float, *, motion_required: bool = Fal
     status = {"failed": "limited", "unverified": "unverified", "passed": "ok"}[technical]
     return {"technical": technical, "status": status, "creative": "awaiting owner review",
             "violations": fails, "unmeasured": unmeasured}
+
+
+def sync_facts(details: dict) -> dict | None:
+    """The compact sync result of one rendered edit for reel_facts: it travels with the approval
+    into data/state.json, so V3 and V4 Reels can be compared later. Numbers and fixed labels
+    only (no file names, clips or links). None = nothing was measured for this edit."""
+    m = (details.get("v3") or {}).get("validation") or {}
+    if not m:
+        return None
+    engine = details.get("sync_engine") or {}
+    ver = m.get("verdict") or {}
+    share = m.get("motion_unmeasurable_share")
+    dropped: dict[str, int] = {}
+    for d in engine.get("dropped") or []:
+        dropped[d["stage"]] = dropped.get(d["stage"], 0) + 1
+    structure = details.get("song_structure") or {}
+    marks = [c["error_ms"] for c in structure.get("protected_cuts") or []]
+    kinds: dict[str, int] = {}
+    for e in structure.get("events") or []:
+        name = e["type"] + (" (uncertain)" if e.get("uncertain") else "")
+        kinds[name] = kinds.get(name, 0) + 1
+    return {
+        "structure": {"events": kinds, "protected_cuts": len(marks), "measured": sum(m is not None for m in marks),
+                      "within_one_frame": sum(m is not None and abs(m) <= 1000 / 24 + 0.5 for m in marks)}
+        if structure else None,
+        "engine": engine.get("version", "v3"),
+        "cut_within_80ms": m.get("cut_sync_within_80ms"), "cut_median_ms": m.get("cut_sync_median_abs_ms"),
+        "cut_coverage": m.get("cut_measurement_coverage"),
+        "motion_within_80ms": m.get("motion_sync_within_80ms"), "motion_median_ms": m.get("motion_sync_median_abs_ms"),
+        "motion_coverage": None if share is None else round(1 - share, 3),
+        "motion_planned": m.get("motion_events_planned"), "motion_measured": m.get("motion_events_measured"),
+        "motion_dropped": dropped, "median_ms": m.get("median_sync_error_ms"),
+        "technical": ver.get("technical"), "violations": list(ver.get("violations") or []),
+        "unmeasured": list(ver.get("unmeasured") or []),
+    }

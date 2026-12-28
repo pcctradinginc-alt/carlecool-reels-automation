@@ -9,7 +9,7 @@ A v2 director (directors/<name>.json with a "v2" block) is turned into ONE plan 
   first); the others use the base colour of their world. The colour becomes an FFmpeg tint.
 * Look – the director's look, overridden by the world (NOIR WATER = 100 % black and white),
   plus the shares the renderer must reach: slow motion and black and white as screen-time
-  ranges (look.plan_look), and the cap of special transitions per 20 s (render.py).
+  ranges (look.plan_look), and the cap of special transitions per 20 s (edit.py).
 * Cut rules – average / minimum / maximum shot length, enforced on the beat grid by
   `shape_cuts` before the storyboard is built.
 
@@ -215,12 +215,14 @@ def reel_plan(director: str, theme: str | None, previews: list[dict], run_key: s
     colour = choose_colour(director, bildwelt, previews, run_key)
     cut = dict(v2.get("cut") or {})
     bw = world.get("bw", cut.get("bw"))
-    strength = (0.07 if v2.get("palette_policy") == "dominant_per_reel" else 0.04) * float(feedback.get("tint_factor") or 1.0)
+    theme_cfg = (directors.get(director) or {}).get("themes", {}).get(theme or "", {})
+    # a theme may ask for one stronger colour (blur_club joins club, ballet and street takes)
+    strength = float(theme_cfg.get("tint") or 0) or (0.07 if v2.get("palette_policy") == "dominant_per_reel" else 0.04)
+    strength *= float(feedback.get("tint_factor") or 1.0)
     grade = list(world.get("grade") or [])
     if colour and not (bw and bw[0] >= 1.0):
         grade.append(tint_filter(colour[1], strength))
     look = dict(world.get("look") or {})
-    theme_cfg = (directors.get(director) or {}).get("themes", {}).get(theme or "", {})
     if theme_cfg.get("group_interlude"):
         look["group_interlude"] = True
     trans = dict(v2.get("transitions") or {})
@@ -237,6 +239,8 @@ def reel_plan(director: str, theme: str | None, previews: list[dict], run_key: s
             look.update(bw_share=1.0, bw_share_range=None)
         else:
             look.update(bw_share=0.0, bw_share_range=list(bw))
+            if theme_cfg.get("tint"):  # one colour for every shot: no single grey one in between
+                look.update(bw_share_range=None)
     cap = list(trans.get("special_per_20s") or [0, 99])
     if feedback.get("effects_cut") and cap[1] < 99:
         # audit 13 Dec (F11): the owner's "fewer effects" lowers the cap, never below the profile minimum
@@ -306,7 +310,7 @@ def paced(cut: dict, pace_factor: float | None) -> dict:
     return dict(cut, avg=avg)
 
 
-def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> list[float]:
+def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24, protected=()) -> list[float]:
     """Reshape a beat-grid cut plan to the director's shot-length rules.
 
     1. Shots longer than `max` are split (at the musical hit nearest to the middle).
@@ -314,7 +318,9 @@ def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> 
     3. While the average is above the range, the longest shot that can be split into two
        shots ≥ min is split; while it is below, the shortest adjacent pair whose sum ≤ max
        is merged. Cuts stay on the hits where possible; the total length never changes.
+    `protected` (Sync V4): cuts that are neither removed nor moved.
     """
+    from .song_structure import pinned
     if not cut or not intervals:
         return list(intervals)
     lo, hi = float(cut["avg"][0]), float(cut["avg"][1])
@@ -363,6 +369,10 @@ def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> 
             j = i - 1
         else:
             j = i - 1 if d[i - 1] <= d[i + 1] else i
+            if pinned(edges[j + 1], protected):
+                j = i if j == i - 1 else i - 1
+        if pinned(edges[j + 1], protected):
+            break
         if d[j] + d[j + 1] > mx + 1e-6 and len(d) > 2:
             # merging would break the maximum: move the cut instead so both reach the minimum
             a, b = edges[j], edges[j + 2]
@@ -378,7 +388,8 @@ def shape_cuts(intervals: list[float], cut: dict, hits=(), *, fps: int = 24) -> 
             if not any(split(k) for k in order):
                 break
         elif avg < lo - 1e-6 and len(d) > 1:
-            pairs = sorted((d[k] + d[k + 1], k) for k in range(len(d) - 1) if d[k] + d[k + 1] <= mx + 1e-6)
+            pairs = sorted((d[k] + d[k + 1], k) for k in range(len(d) - 1) if d[k] + d[k + 1] <= mx + 1e-6
+                           and not pinned(edges[k + 1], protected))
             if not pairs:
                 break
             merge(pairs[0][1])

@@ -117,7 +117,7 @@ def test_more_curated_home_movie_collections_public_domain_only_with_credit():
 
 
 def test_caption_names_each_archive_used():
-    from carlecool.main import caption_for
+    from carlecool.reel_delivery import caption_for
     from carlecool.video import Video
     vids = [Video("pl-a", "prelinger", creator_name="California Revealed (public domain)"),
             Video("pl-b", "prelinger", creator_name="Prelinger Archives (public domain)")]

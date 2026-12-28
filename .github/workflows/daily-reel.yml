@@ -191,6 +191,7 @@ jobs:
       CARLECOOL_LEARNING: ${{ vars.CARLECOOL_LEARNING || 'report_only' }}
       CARLECOOL_BRANDING: ${{ vars.CARLECOOL_BRANDING || '' }}
       CARLECOOL_TWIST: ${{ vars.CARLECOOL_TWIST || '' }}
+      CARLECOOL_SYNC_V4: ${{ vars.CARLECOOL_SYNC_V4 || 'off' }}  # movement sync V4 (docs/sync-v4.md); on only after the owner's review
       # Song pool override without a commit: repo variable CARLECOOL_SONG_POOL=all (see data/song-pool.json)
       CARLECOOL_SONG_POOL: ${{ vars.CARLECOOL_SONG_POOL || '' }}
       CARLECOOL_SEMANTIC: ${{ vars.CARLECOOL_SEMANTIC == 'off' && 'off' || 'on' }}
@@ -319,12 +320,14 @@ jobs:
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -m carlecool.providers
+        # 28 Dec: bookkeeping never costs a finished Reel. The mail still goes out, "Run health" turns the run red
+        run: python -m carlecool.providers || python -c "from carlecool.health import note; note('providers', 'step failed, see its log', 'error')"
       - name: Catalogue the footage library
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -m carlecool.library
+        # 28 Dec: bookkeeping never costs a finished Reel. The mail still goes out, "Run health" turns the run red
+        run: python -m carlecool.library || python -c "from carlecool.health import note; note('library', 'step failed, see its log', 'error')"
       - name: Keep the footage library files
         if: ${{ always() }}
         uses: actions/cache/save@v4

@@ -4,7 +4,7 @@
   "label": "DEXTER NAVY × GORDON VON STEINER",
   "active": true,
   "order": 1,
-  "version": "3.1.0",
+  "version": "3.2.0",
   "summary": "Euphorie, Freiheit, Jugend und urbane Energie: echte Street Photography, ungewöhnliche Perspektiven, schnelle musikalische Schnitte und eine dominante Neonfarbe pro Video.",
   "world": "dexter_navy",
   "variant": null,
@@ -873,7 +873,7 @@
   },
   "v3": {
     "id": "dexter_navy",
-    "version": "3.1.0",
+    "version": "3.2.0",
     "identity": "YOUTH CULTURE",
     "creative_director": "Dexter Navy",
     "creative_partner": "Gordon von Steiner",
@@ -940,8 +940,10 @@
     "editing_grammar": {
       "techniques": [
         "freeze",
+        "step_print",
         "match_cut"
       ],
+      "freeze_flash": true,
       "max_effect_share": 0.2
     },
     "creative_twist": {

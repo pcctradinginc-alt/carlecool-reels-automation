@@ -1,0 +1,266 @@
+"""The controlled V3 / V4 pairs on real songs (scripts/sync_v4_pairs.py, .github/workflows/sync-v4-pairs.yml)."""
+import importlib.util
+import json
+import subprocess
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+import yaml
+
+spec = importlib.util.spec_from_file_location("sync_pairs", "scripts/sync_v4_pairs.py")
+sp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sp)
+WORKFLOW = Path(".github/workflows/sync-v4-pairs.yml")
+
+
+def test_thirty_fixed_pairs_five_per_director_and_two_in_the_first_twelve():
+    from carlecool import theme_gate
+    pairs = sp.real_pairs(30)
+    assert len(pairs) == 30 and [p["number"] for p in pairs.values()] == list(range(1, 31))
+    for director in sp.REAL:
+        mine = [p for p in pairs.values() if p["director"] == director]
+        assert len(mine) == 5 and len({(p["theme"], p["turn"]) for p in mine}) == 5
+        assert all(theme_gate.topic_rule(director, p["theme"]) for p in mine), director  # a theme of this director
+    first = list(sp.real_pairs(12).items())
+    assert first == list(pairs.items())[:12] and {d: sum(p["director"] == d for _, p in first) for d in sp.REAL} == dict.fromkeys(sp.REAL, 2)
+    assert sp.wanted(pairs, "sport") == ["01-sport", "07-sport", "13-sport", "19-sport", "25-sport"]
+    assert sp.wanted(pairs, "02-woodkid") == ["02-woodkid"] and len(sp.wanted(pairs, "")) == 30
+
+
+def test_a_theme_that_comes_back_gets_other_clips():
+    clips = {f"c{i:02d}": {"private_scene": True, "consent": True, "source": "upload", "director": "sport",
+                           "theme": "running", "dna": {"quality": i / 40}} for i in range(24)}
+    first, second = sp.permitted(clips, "sport", "running"), sp.permitted(clips, "sport", "running", 1)
+    assert len(first) == len(second) == sp.POOL == len(set(second)) and len(set(first) & set(second)) == 8  # 24 clips
+
+
+def test_every_pair_gets_its_own_song_and_no_title_is_printed(monkeypatch, tmp_path, capsys):
+    tracks = [SimpleNamespace(id=str(i), title=f"secret {i}") for i in range(14)]
+
+    def locate(track, target):
+        if track.id == "1":
+            raise FileNotFoundError
+        target.write_bytes(track.id.encode())
+        return target
+    monkeypatch.setattr("carlecool.soundcloud.fetch_tracks", lambda s, session=None, pool=None: tracks[:10] if pool else tracks[5:])
+    monkeypatch.setattr("carlecool.audio.locate_original", locate)
+    monkeypatch.setattr("carlecool.songpool.load", lambda: {"mode": "playlist"})
+    pairs = sp.real_pairs(12)
+    sp.load_songs(tmp_path, pairs, 12)
+    used = [p["song"] for p in pairs.values()]
+    assert len(set(used)) == 12 and used[0] == 1 and used[1] == 14   # song 2 has no file: the next free one
+    assert (tmp_path / "songs/02-woodkid.mp3").read_bytes() == b"13"
+    assert pairs["02-woodkid"]["track"] == "13"          # the list of songs changes, the id does not
+    assert "secret" not in capsys.readouterr().out
+    # each job knows only its own director: a repeated song would be no independent vote, so it stops instead
+    for total, name in ((12, "02-woodkid"), (30, "15-dexter_navy")):
+        only = {name: dict(sp.real_pairs(30)[name])}
+        monkeypatch.setattr("carlecool.audio.locate_original", locate if total == 30 else lambda t, target: 1 / 0)
+        with pytest.raises(RuntimeError, match="no song of its own"):
+            sp.load_songs(tmp_path, only, total)
+
+
+def test_soundcloud_is_asked_for_one_token_only(monkeypatch):
+    import requests
+    asked = []
+    monkeypatch.setattr(requests.Session, "post", lambda self, *a, **k: asked.append(a) or SimpleNamespace(ok=True))
+    session = sp._one_token()
+    assert session.post("x") is session.post("x") and len(asked) == 1
+
+
+def test_both_halves_differ_only_in_the_switch_and_run_with_the_edit_settings_of_production(monkeypatch, tmp_path):
+    (tmp_path / "pairs.json").write_text(json.dumps(sp.real_pairs(1)))
+    seen = {}
+
+    def run(cmd, **kw):
+        if "child" in cmd:
+            seen[kw["env"]["CARLECOOL_SYNC_V4"]] = {k: v for k, v in kw["env"].items() if k not in ("CARLECOOL_SYNC_V4", "NUMBA_CACHE_DIR")}
+            return SimpleNamespace(returncode=1, stdout="", stderr="")
+        return SimpleNamespace(returncode=0)
+    monkeypatch.setenv("CARLECOOL_LEARNING", "on")
+    monkeypatch.setenv("FOOTAGE_TOKEN", "x")
+    monkeypatch.setattr(sp.subprocess, "run", run)
+    (tmp_path / "songs").mkdir()
+    (tmp_path / "songs/01-sport.mp3").write_bytes(b"x")
+    for mode in ("off", "on"):
+        assert "FAILED" in sp.render((tmp_path, "01-sport", mode, tmp_path / "songs"))
+    assert set(seen) == {"off", "on"} and seen["off"] == seen["on"]
+    assert not {"CARLECOOL_LEARNING", "FOOTAGE_TOKEN"} & set(seen["on"])
+    daily = yaml.safe_load(Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8"))["jobs"]["reel"]["env"]
+    scheduled, value = daily["CARLECOOL_PIPELINE"].split("||")[:2]
+    assert "github.event_name == 'schedule'" in scheduled and f"&& '{seen['on']['CARLECOOL_PIPELINE']}'" in value
+    # a production that failed ends the step red, also when the others came through
+    monkeypatch.setattr(sp, "render", lambda job: f"{job[1]} {job[2]}: " + ("FAILED (exit 1)" if job[2] == "on" else "ok"))
+    monkeypatch.setattr("sys.argv", ["x", "render", str(tmp_path)])
+    with pytest.raises(SystemExit):
+        sp.main()
+
+
+def test_both_halves_of_a_pair_get_the_same_draw(monkeypatch, tmp_path):
+    import secrets
+    from carlecool import clip_motion, main, quality_gate, scene_store
+    (tmp_path / "pool.json").write_text(json.dumps({"clips": {}, "records": {}, "chosen": {"01-sport": [], "02-woodkid": []}}))
+    for module, name in ((secrets, "token_hex"), (clip_motion, "register"), (quality_gate, "inspect_reel"),
+                         (scene_store, "runtime"), (scene_store, "motion")):
+        monkeypatch.setattr(module, name, getattr(module, name))    # child() replaces them: put back afterwards
+    draws = []
+    monkeypatch.setattr(main, "process", lambda publish: draws.append((publish, secrets.token_hex(8))))
+    for name, mode in (("01-sport", "off"), ("01-sport", "on"), ("02-woodkid", "on")):
+        monkeypatch.setenv("CARLECOOL_SYNC_V4", mode)
+        sp.child(tmp_path, name)
+    assert draws[0] == draws[1] and draws[0][0] is False and draws[0][1] != draws[2][1]
+
+
+def test_other_ears_hear_the_beat_and_say_what_chance_would_reach(tmp_path):
+    clicks = "aevalsrc='if(lt(mod(t,0.5),0.02),sin(2*PI*1500*t),0)':d=6"      # a click at 0, 0.5, 1.0 …
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", clicks, str(tmp_path / "a.wav")], check=True)
+    on = sp.ears(tmp_path / "a.wav", [1.0, 2.5, 4.0], 6.0, 11)
+    off = sp.ears(tmp_path / "a.wav", [1.25, 2.75, 4.25], 6.0, 11)
+    assert set(on) == {"flux", "percussive", "energy"}
+    for ear in on:
+        assert on[ear][0] == 3 and off[ear][0] == 0 and .2 < on[ear][1] < .4, ear      # 160 of 500 ms
+    assert sp.ears(tmp_path / "a.wav", [1.0], 6.0, 0)["flux"] == [0, 0.0]
+
+
+def test_a_finished_file_is_measured_with_every_instrument(tmp_path):
+    """The real modules on a small film: a cut on every click, one of them 0.25 s late."""
+    cuts, colours = [1.0, 2.0, 3.25, 4.0, 5.0], ["red", "blue", "white", "black", "green", "gray"]
+    parts = [b - a for a, b in zip([0, *cuts], [*cuts, 6.0])]
+    inputs = [x for c, d in zip(colours, parts) for x in ("-f", "lavfi", "-t", str(d), "-i", f"color=c={c}:s=108x192:r=24")]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-f", "lavfi", "-i",
+                    "aevalsrc='if(lt(mod(t,0.5),0.02),sin(2*PI*1500*t),0)':d=6:s=44100", "-filter_complex",
+                    "".join(f"[{i}:v]" for i in range(6)) + "concat=n=6:v=1[v]", "-map", "[v]", "-map", "6:a",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", str(tmp_path / "reel.mp4")], check=True)
+    (tmp_path / "meta.json").write_text(json.dumps({
+        "v3": {"validation": {"audio_drift_ms": 0.0, "audio_offset_vs_plan_ms": 0.0}}, "cut_times": cuts, "duration": 6.0,
+        "sync_points": [1.5], "edit_plan": [{"source_index": 0}], "video_ids": ["a"], "coherence": .5}))
+    out = sp.measure(tmp_path, [], {})
+    assert out["cuts"] == 5 and out["cut_80"] == .8 and out["cut_coverage"] == 1.0
+    assert {e: hits for e, (hits, _) in out["ears"].items()} == {"flux": 4, "percussive": 4, "energy": 4}
+    assert out["planned"] == 1 and out["planned_measured"] == 0 and out["v3_eye"] == [0, 0]      # plain colours do not move
+
+
+def _video(path, colour):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c={colour}:s=64x112:r=24:d=1", "-f", "lavfi",
+                    "-i", "sine=d=1", "-shortest", "-metadata", "title=on or off", "-pix_fmt", "yuv420p", str(path)], check=True)
+
+
+def _gray(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                         capture_output=True, check=True).stdout
+    return sum(raw) / len(raw)
+
+
+@pytest.fixture
+def compared(tmp_path):
+    pairs = {n: dict(p, song=p["number"]) for n, p in sp.real_pairs(3).items()}
+    (tmp_path / "pairs.json").write_text(json.dumps(pairs))
+    for name in list(pairs)[:2]:      # the third pair failed: it is left out, not replaced
+        _video(tmp_path / f"{name}_off/reel.mp4", "black")
+        _video(tmp_path / f"{name}_on/reel.mp4", "white")
+    return tmp_path, sp.blind(tmp_path)
+
+
+def test_the_blind_copies_match_their_key_and_tell_nothing_themselves(compared):
+    work, key = compared
+    assert set(key) == {"01", "02"} and {p.name for p in (work / "blind").iterdir()} == {
+        "01-A.mp4", "01-B.mp4", "02-A.mp4", "02-B.mp4", "key-01-02.json"}
+    for number, k in key.items():
+        for letter in "AB":
+            path = work / f"blind/{number}-{letter}.mp4"
+            assert (_gray(path) > 128) is (k["blind_key"][letter] == "new")
+            assert b"on or off" not in path.read_bytes()
+    page = sp.page(work / "blind").read_text()
+    assert '["01", "02"]' in page and "blind_key" not in page and '"new"' not in page and "key-01" not in page
+
+
+def test_the_letters_are_drawn_for_every_pair(monkeypatch, compared):
+    work, _ = compared
+    drawn = iter([1, 0])
+    monkeypatch.setattr("secrets.randbelow", lambda n: next(drawn))
+    assert [k["blind_key"]["A"] for k in sp.blind(work).values()] == ["old", "new"]
+
+
+def test_the_answer_is_counted_against_the_key(compared):
+    work, key = compared
+    new = {n: next(v for v, side in k["blind_key"].items() if side == "new") for n, k in key.items()}
+    out = sp.votes(work / "blind", f"01{new['01']} 02=")
+    assert (out["new_wins"], out["old_wins"], out["ties"]) == (1, 0, 1)
+    assert out["status"] == "insufficient_or_inconclusive" and out["not_answered"] == []
+    assert sp.votes(work / "blind", f"01{new['01']}")["not_answered"] == ["02"]
+    for wrong in ("03A", "01C", "01A 01B"):
+        with pytest.raises(ValueError):
+            sp.votes(work / "blind", wrong)
+
+
+def _row(planned, errors, cut=1.0, drift=0.0):
+    side = {"cut_80": cut, "cut_median_ms": 10.0, "cut_coverage": 0.9, "planned": planned, "planned_measured": len(errors),
+            "planned_errors_ms": errors, "drift_ms": drift, "audio_offset_ms": 0.0, "visible": 5, "visible_80": 2, "chance": .4,
+            "cuts": 5, "ears": {"flux": [3, .4]}, "v3_eye": [1, 1],
+            "drop_error_ms": [], "shots": 6, "excerpt_start": 0, "duration": 17, "violations": [], "unmeasured": [],
+            "impulses": {"offered": 9, "planned": planned, "dropped": {"loop": 1}, "measured": len(errors),
+                         "not_measurable": planned - len(errors), "unused": 3, "unused_on_accent": 1}}
+    return {"theme": "x", "off": side, "on": side, "clips": {"off": 5, "on": 5, "shared": 5}}
+
+
+def test_what_was_not_measured_is_never_counted_as_reached(tmp_path):
+    (tmp_path / "report-a.json").write_text(json.dumps({"pairs": {"01-sport": _row(4, [10.0, 20.0])}}))
+    (tmp_path / "report-b.json").write_text(json.dumps({"pairs": {"02-woodkid": _row(0, [], cut=None, drift=None)}}))
+    on = sp.join(tmp_path)["on"]
+    assert on["reels"] == 2 and on["planned"] == 4 and on["measured"] == 2 and on["coverage"] == 0.5
+    assert on["reached"] == {"cuts": 1, "cut_coverage": 2, "movements": 0, "drift": 1, "all": 0}  # 2 of 4 planned: not 80 %
+    assert on["ears"] == {"flux": [6, 4.0]} and on["cuts"] == 10 and on["v3_eye"] == [2, 2] and on["visible_chance"] == .4
+    assert on["without_movement"] == 1 and on["drift_unmeasured"] == 1 and on["dropped"] == 2
+    assert on["impulses"]["not_measurable"] == 2 and on["impulses"]["unused"] == 6
+
+
+def test_both_versions_are_measured_by_the_same_ear():
+    src = Path("scripts/sync_v4_pairs.py").read_text(encoding="utf-8")
+    assert "accents = validation.band_accents(" in src and "audible=accents, dense=True" in src
+    assert 'v.get("cut_sync' not in src and 'v.get("cut_measurement' not in src and "validation.transients(" not in src
+
+
+def test_the_workflow_starts_by_hand_and_keeps_every_video_private():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    flow = yaml.safe_load(text)
+    assert set(flow[True]) == {"workflow_dispatch"} and flow["permissions"] == {"contents": "read"}
+    assert "carlecool.main --mode" not in text and "approve" not in text and "REVIEW_EMAIL" not in text
+    steps = [s for j in flow["jobs"].values() for s in j["steps"]]
+    for step in steps:
+        if "upload-artifact" in (step.get("uses") or ""):
+            assert step["with"]["path"].endswith(".json")   # numbers only
+    artifacts = {s["with"]["path"] for s in steps if "upload-artifact" in (s.get("uses") or "")}
+    assert artifacts == {"report-${{ matrix.director }}.json", "parts/report.json"}      # never the key, never a log
+    render = next(s for s in steps if " render " in (s.get("run") or ""))
+    assert "env" not in render
+    # access only for the three steps that need it, never for the whole workflow or a job
+    assert "secrets." not in json.dumps([flow["env"], *[{k: v for k, v in j.items() if k != "steps"} for j in flow["jobs"].values()]])
+    assert sum("secrets." in json.dumps(s) for s in steps) == 3
+    assert flow["env"]["FOOTAGE_REPO"] == "${{ vars.FOOTAGE_REPO }}"
+    writes = [line for s in steps for line in (s.get("run") or "").splitlines() if "gh release" in line]
+    assert len(writes) == 2 and all('-R "$FOOTAGE_REPO"' in line for line in writes)
+    prepare = flow["jobs"]["prepare"]["steps"][0]["run"]
+    assert prepare.index(".private") < prepare.index("release create")
+
+
+def test_a_pair_that_was_not_produced_is_named_and_never_counted(tmp_path, capsys):
+    """Run 52088601513 lost 6 of 12 pairs and still ended green, with a table that did not say so."""
+    (tmp_path / "pool.json").write_text(json.dumps({"records": {}, "chosen": {}, "clips": {}}))
+    (tmp_path / "pairs.json").write_text(json.dumps({"01-sport": {"director": "sport", "theme": "running"}}))
+    result = sp.report(tmp_path, known=False)
+    assert result["missing"] == {"01-sport": ["off", "on"]} and result["pairs"] == {} and result["on"]["reels"] == 0
+    assert "01-sport: NOT PRODUCED (off, on)" in capsys.readouterr().out
+    assert WORKFLOW.read_text().count("if: ${{ !cancelled() }}") == 5      # a lost pair makes the job red, the others are still measured
+
+
+def test_a_job_that_died_without_a_report_is_named_too(monkeypatch, tmp_path):
+    (tmp_path / "report-a.json").write_text(json.dumps({"pairs": {"01-sport": _row(4, [10.0])}, "missing": {"07-sport": ["on"]}}))
+    missing = sp.join(tmp_path, 8)["missing"]
+    assert missing["07-sport"] == ["on"] and missing["02-woodkid"] == ["off", "on"] and len(missing) == 7 and "01-sport" not in missing
+    assert "09-dexter_navy" not in missing and list(sp.join(tmp_path, 8, 8)["missing"]) == ["07-sport", "08-woodkid"]
+    monkeypatch.setattr("sys.argv", ["x", "join", str(tmp_path), "--real", "8"])
+    with pytest.raises(SystemExit):
+        sp.main()
+    assert 'join parts --real "$PAIRS" --first "$FIRST"' in WORKFLOW.read_text()

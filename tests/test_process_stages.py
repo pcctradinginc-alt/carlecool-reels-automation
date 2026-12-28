@@ -3,7 +3,7 @@ ReelRun must be kept by an earlier stage, or the daily run fails with a KeyError
 import ast
 import inspect
 
-from carlecool import main
+from carlecool import main, reel_run
 
 
 def _calls(fn, method):
@@ -37,12 +37,12 @@ def test_every_taken_name_was_kept_before():
 
 
 def test_reel_run_keeps_only_bound_names():
-    run = main.ReelRun(a=1)
+    run = reel_run.ReelRun(a=1)
     run.keep({"b": 2}, "b", "c")
     assert run.take("a", "b") == (1, 2) and "c" not in run
 
 
 def test_stage_variables_named_like_methods_do_not_shadow_them():
-    run = main.ReelRun(keep={"clip"}, take=1)
+    run = reel_run.ReelRun(keep={"clip"}, take=1)
     run.keep({"keep": {"x"}}, "keep")
     assert run.take("keep", "take") == ({"x"}, 1)

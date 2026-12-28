@@ -7,7 +7,9 @@
    beat the attack is searched on the percussive component's 1 ms envelope; the median shift is
    applied to all beats and a beat with its own clear attack moves onto it. No correction when
    fewer than 8 beats show a clear attack or the shifts scatter (IQR > 15 ms) — real songs with
-   soft hits are left alone. The kick onsets get the same shift (same envelope, same lag). The
+   soft hits are left alone. Since 24 Dec a song with at least 100 measured beats and an IQR of up
+   to 35 ms gets the common shift (no beat moves onto its own hit): all ten songs are 40–46 ms late,
+   five of them were left uncorrected before. The kick onsets get the same shift (same envelope, same lag). The
    production log prints `Beat timing: …`, and `AudioFeatures.beat_correction_ms` keeps it.
 2. **Octave fold at 65 BPM** instead of 70: a true 70 BPM track (tracked 69.85) was doubled.
 3. **Irregular end beat**: the tracker squeezes the last beats of a track (80 BPM: 0.750 → 0.604 s);
@@ -27,32 +29,35 @@ the start (local tempo). Synthetic only: says nothing about real mixes.
 | Case | Detected BPM (after) | Beat error median before → after (ms) | Beat error max after (ms) | Loop error after (ms) |
 |---|---|---|---|---|
 | straight 70 | 69.8 | 35.5 → 0.4 | 1.2 | 0.3 |
-| straight 80 | 80.7 | 35.5 → 0.6 | 145.8 | 5.0 |
+| straight 80 | 80.7 | 35.5 → 0.6 | 1.6 | 5.0 |
 | straight 90 | 89.1 | 36.0 → 1.0 | 1.9 | 0.3 |
-| straight 92 | 92.3 | 36.5 → 0.5 | 120.5 | 5.2 |
-| straight 96 | 95.7 | 34.4 → 0.6 | 624.3 | 0.0 |
-| straight 100 | 99.4 | 35.7 → 0.3 | 1.1 | 1.0 |
+| straight 92 | 92.3 | 36.5 → 0.5 | 1.3 | 5.2 |
+| straight 96 | 95.7 | 34.4 → 0.6 | 1.3 | 0.0 |
+| straight 100 | 99.4 | 35.7 → 0.4 | 1.1 | 1.0 |
 | straight 110 | 112.3 | 37.9 → 0.3 | 1.2 | 0.1 |
-| straight 120 | 117.5 | 37.3 → 0.8 | 1.7 | 1.0 |
-| straight 128 | 129.2 | 38.4 → 0.9 | 468.0 | 0.0 |
+| straight 120 | 117.5 | 37.3 → 0.8 | 1.5 | 1.0 |
+| straight 128 | 129.2 | 38.4 → 0.8 | 1.9 | 0.0 |
 | straight 140 | 143.6 | 36.4 → 0.6 | 1.6 | 0.3 |
-| straight 144 | 143.6 | 32.8 → 0.6 | 416.1 | 0.0 |
+| straight 144 | 143.6 | 32.8 → 0.6 | 1.4 | 0.0 |
 | straight 150 | 152.0 | 36.3 → 0.4 | 1.1 | 0.0 |
 | straight 160 | 161.5 | 37.1 → 0.3 | 1.0 | 0.0 |
-| straight 175 | 172.3 | 37.9 → 0.8 | 341.6 | 0.4 |
-| swing 96 | 112.3 | 118.1 → 103.1 | 242.7 | 480.0 |
+| straight 175 | 172.3 | 37.9 → 0.8 | 1.9 | 0.4 |
+| swing 96 | 112.3 | 118.1 → 105.3 | 242.7 | 480.0 |
 | half-time feel 140 | 143.6 | 36.4 → 0.6 | 1.6 | 0.3 |
 | weak percussion 120 | 123.0 | 30.6 → 30.6 | 51.5 | 5.0 |
-| 4 s silent intro 110 | 112.3 | 40.6 → 1.0 | 544.7 | 21.1 |
-| break 20–26 s 128 | 129.2 | 35.8 → 0.7 | 468.4 | 16.0 |
+| 4 s silent intro 110 | 112.3 | 40.6 → 1.0 | 1.9 | 21.1 |
+| break 20–26 s 128 | 129.2 | 35.8 → 0.7 | 15.5 | 16.0 |
 | syncopated 100 | 99.4 | 262.2 → 299.6 | 300.6 | 10.0 |
-| tempo change 120→126 at 25 s | 123.0 | 36.9 → 0.4 | 476.4 | 0.6 |
+| tempo change 120→126 at 25 s | 123.0 | 36.9 → 0.4 | 1.0 | 0.6 |
 
 ### Reading the table honestly
 
 - Straight grooves at 70–175 BPM: median beat error ≤ 1 ms (was 35–38 ms); loop error ≤ 5.2 ms.
-- **Max beat error of 120–625 ms in 7 cases**: the tracker misses or adds a beat somewhere in the
-  excerpt. The median is unaffected; individual cuts there can be off by up to half a beat. Not fixed.
+- **Correction (Sync V4, 23 Dec 2026):** this table used to show a max beat error of 120–625 ms
+  in nine cases, explained as missed or added beats. That was a fault of the sweep: it counted
+  the beat exactly ON the excerpt end, which is the first beat of the next repeat and is left
+  out of `AudioFeatures.beats` on purpose. Without it the max is ≤ 2 ms for every straight tempo.
+  No beat was missing. The position of the end is what the loop error measures.
 - **Swing 96**: tempo tracked at 112 BPM, loop error 480 ms — **fails**.
 - **Syncopated 100**: beats follow the audible off-beat hits (≈ 300 ms from the notated grid) —
   musically defensible, but not the notated grid.

@@ -2,8 +2,9 @@
 import json
 from pathlib import Path
 
+import reel_source
 from carlecool import approve, licences, pixabay
-from carlecool.main import footage_credits
+from carlecool.reel_delivery import footage_credits
 from carlecool.video import Video, _check_host
 
 
@@ -82,7 +83,7 @@ def test_workflows_pass_the_secret():
 
 
 def test_night_and_studio_archive_never_sunny_home_movies():
-    src = Path("carlecool/main.py").read_text()
+    src = reel_source.text()
     assert 'if style_variant == "night" or scene.get("prelinger") is False:' in src
     lana = json.loads(Path("directors/lana.json").read_text())["themes"]["studio"]
     assert lana["archive"] == 1 and lana["prelinger"] is False and lana["archive_prompts"]

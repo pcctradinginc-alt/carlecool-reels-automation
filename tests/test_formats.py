@@ -4,10 +4,11 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
+import reel_source
 import pytest
 from PIL import Image
 
-from carlecool import formats, render, review
+from carlecool import edit, edit_sync, formats, reel_check, render, review
 from carlecool.cinematic import Shot
 
 
@@ -96,17 +97,16 @@ def test_the_finished_reel_seam_is_measured(tmp_path):
     clip = tmp_path / "loop.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(render.FPS), "-i", str(d / "%03d.png"),
                     "-pix_fmt", "yuv420p", str(clip)], check=True)
-    seam = render.measure_loop_seam(clip)
+    seam = reel_check.measure_loop_seam(clip)
     assert seam is not None and seam > 2  # end (frame 39) → start (frame 0) is a big jump in this pan
 
 
 def test_render_applies_the_formats_and_main_records_them():
-    rsrc = Path(render.__file__).read_text()
-    assert "_apply_format(\n            story_format, storyboard" in rsrc
-    assert "formats_mod.tease_intact(storyboard, format_info)" in rsrc
-    assert "gain=formats_mod.SYNC_GAIN if story_format == \"perfect_sync\"" in rsrc
-    from carlecool import main
-    msrc = Path(main.__file__).read_text()
+    esrc = Path(edit.__file__).read_text()
+    assert "apply_format(\n                brief.story_format, plan.shots" in esrc
+    assert "formats.tease_intact(plan.shots, plan.format)" in esrc
+    assert "gain=formats.SYNC_GAIN if brief.story_format == \"perfect_sync\"" in Path(edit_sync.__file__).read_text()
+    msrc = reel_source.text()
     assert '"format": (details.get("story_format") or {}).get("format")' in msrc
     assert "story_format=over.pop(\"story_format\", (format_choice or {}).get(\"format\"))" in msrc
 
@@ -120,12 +120,12 @@ def test_apply_format_unfinished_action_moves_payoff_and_sync_point():
     board = _board()
     payoff = {"slot": 4, "clip": 0, "motion_accent_s": 5.2}
     # payoff shot 4 starts at 5.0 s with offset 1.0 → impulse at 1.2 s of the source: no lead-in
-    out, info, points = render._apply_format("unfinished_action", board, dict(payoff), feats, [None] * 7,
+    out, info, points = edit.apply_format("unfinished_action", board, dict(payoff), feats, [None] * 7,
                                              DURS, {}, set(), [5.5])
     assert info["applied"] is False and out == board
     board[4] = Shot(0, 5.5, 1.25)  # impulse now at 6.0 s of the clip
     p = dict(payoff, motion_accent_s=5.5)
-    out, info, points = render._apply_format("unfinished_action", board, p, feats, [None] * 7, DURS, {}, set(), [5.5])
+    out, info, points = edit.apply_format("unfinished_action", board, p, feats, [None] * 7, DURS, {}, set(), [5.5])
     assert info["applied"] and p["slot"] == info["resolution_slot"] and points[-1] == info["accent_s"]
     assert info["accent_s"] == pytest.approx(6.875)  # the strongest beat (energy 1.0) in the second half
 

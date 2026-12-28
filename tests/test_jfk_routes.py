@@ -30,7 +30,7 @@ def test_import_segments_skip_titles_and_end():
 def test_jfklibrary_is_a_registered_source():
     from carlecool.approve import REQUIRED_CREDITS
     from carlecool.licences import DEFAULTS
-    from carlecool.main import footage_credits
+    from carlecool.reel_delivery import footage_credits
     from carlecool.video import Video
     assert "jfklibrary" in REQUIRED_CREDITS and "jfklibrary" in DEFAULTS
     credits = footage_credits([Video("jfk-a-0", "jfklibrary", title="x")])

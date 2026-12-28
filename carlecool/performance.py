@@ -808,16 +808,16 @@ def main() -> int:
             from . import decisions
             data_d = decisions.refresh()
             commit_json(decisions.PATH, "decisions: owner's publish / discard decisions [skip ci]", replace=True)
-            from . import calibration, verdicts  # Phase 5: critic vs the owner's verdicts
-            cal = calibration.calibrate_all(data_d, verdicts.load())
-            calibration.PATH.write_text(json.dumps(cal, indent=1) + "\n", encoding="utf-8")
-            commit_json(calibration.PATH, f"calibration: critic {cal['status']} [skip ci]", replace=True)
-            from . import critic_audit  # V2: ROC-AUC audit decides the critic's weight
-            report = critic_audit.audit(data_d, verdicts.load())
-            critic_audit.PATH.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-            commit_json(critic_audit.PATH, f"critic audit: AUC {report['critic_score']['auc']} [skip ci]", replace=True)
         except Exception as exc:
-            print("ERROR: decisions or calibration not refreshed:", type(exc).__name__)
+            print("ERROR: decisions not refreshed:", type(exc).__name__)
+            return 1
+        try:  # which scores may decide (score_audit.py, 27 Dec)
+            from . import library, replaced, score_audit, verdicts
+            report = score_audit.audit(data_d, verdicts.load(), replaced.load(), library.load().get("clips") or {})
+            score_audit.PATH.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            commit_json(score_audit.PATH, f"score audit: {len(score_audit.proven(report))} scores proven [skip ci]", replace=True)
+        except Exception as exc:
+            print("ERROR: score audit not refreshed:", type(exc).__name__)
             return 1
     return 0
 
