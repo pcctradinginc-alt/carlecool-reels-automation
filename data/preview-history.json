@@ -9755,6 +9755,38 @@
         "space": "tight",
         "bpm": 86.1
       }
+    },
+    {
+      "at": "2026-12-28T20:24:09+00:00",
+      "kind": "daily",
+      "run_id": 52375466527,
+      "track_id": "2437525050",
+      "video_ids": [
+        "scene-0d7838da61696267613252d441e6aabf",
+        "scene-ee51bab4f598fe88b8f009271b5a3ce3",
+        "scene-696e70ad2546a9491159958291bb95d4",
+        "scene-793c9f35cdd2eae0b3c8ce77764ac421"
+      ],
+      "sha256": "1d457e939f9200cba57c9af94bd8cf6a16adfe9e629b1741b01f328e2440fb05",
+      "trigger": "schedule",
+      "style": "woodkid",
+      "theme": "ballet_dance",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "narrative",
+      "director": "woodkid",
+      "bildwelt": "royal_color",
+      "dominant_colour": "Antique Gold",
+      "director_version": "3.1.0",
+      "slot": "2026-12-28-5",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 92.3
+      }
     }
   ]
 }
