@@ -498,6 +498,7 @@ def _report(brief: Brief, plan: EditPlan, retake, layers: Layers, facts: ShotFac
         "cover_endcard": layers.card is not None and layers.card.name == "cover_card.png",
         "cover_frame_ms": layers.cover_frame_ms,
         "motion_matched": notes["motion_matched"], "loop_sealed": plan.loop_sealed, "opening_clip": plan.opening,
+        "opening_peak": notes.get("opening_peak"),
         "payoff": dict(plan.payoff) or None,
         "seamless_loop": {"audio_crossfade": round(min(LOOP_CROSSFADE, brief.features.excerpt_start, brief.length / 4), 3)},
         "smart_cropped_shots": facts.count("cropped"), "text_in_picture": retake.framer.text_report(),

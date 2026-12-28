@@ -167,7 +167,7 @@ def test_a_mix_is_balanced_again_after_format_and_loop(monkeypatch):
     monkeypatch.setattr(edit, "_balance_again", lambda *a: balanced.append(a))
     monkeypatch.setattr(edit.look_mod, "seal_loop", lambda shots, durations: (shots, False))
     for groups, base, n in (({0: "a"}, None, 1), (None, None, 1), ({0: "a"}, [{}], 1)):       # not in a plain Reel or a hook comparison
-        brief = Some(story={"mix_groups": groups}, has_dna=False, story_format=None, hook_base=base)
+        brief = Some(story={"mix_groups": groups}, has_dna=False, story_format=None, hook_base=base, hook_strategy="music")
         edit._story(brief, Some(durations=[9.0]), Some(shots=[Shot(0, 0, 1.0)], format=None), Some(recheck=lambda *a: None))
         assert len(balanced) == n
 

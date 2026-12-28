@@ -292,6 +292,16 @@ def _render(run: "ReelRun") -> None:
     run.keep(locals(), "details", "direction_report", "hook_variants", "pair", "quality", "used_clips")
 
 
+def _opening_facts(arm: str | None, details: dict) -> dict:
+    from . import opening_test
+    if not arm:
+        return {}
+    if opening_test.realised(arm, details):
+        return {"opening_arm": arm}
+    print("Opening test: this Reel does not count (the edit could not open on the planned moment)")
+    return {"opening_arm_missed": arm}
+
+
 def _write_metadata(run: "ReelRun") -> None:
     """Caption, reel facts, metadata of A and its variants, preview files."""
     from . import captions
@@ -371,6 +381,8 @@ def _write_metadata(run: "ReelRun") -> None:
         **({"edit_arm": run.take("edit")["arm"], "edit_pair": run.take("edit")["pair"],
             "edit_take": (run.take("edit_take") or {}).get("id")}
            if (run.take("edit") or {}).get("pair") else {}),
+        # owner, 23 Dec: opening test; a peak Reel counts only when the edit really opens on it
+        **_opening_facts(run.take("opening_arm"), details),
         "goodvibes_turn": goodvibes,  # owner, 11 Dec: warm turn on the climax
         "hook_at": round(float(getattr(features, "hook_at", 0.0) or 0.0), 2),
     }

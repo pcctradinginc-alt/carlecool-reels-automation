@@ -374,7 +374,7 @@ def _payoff_cut(brief: Brief, clips: Clips, cuts: Cuts) -> None:
     features, emotion, story, rules = brief.features, brief.emotion, brief.story, cuts.rules
     # Hook Intelligence (owner, 1 Dec): "music" moves only the first cut onto the first
     # musical accent (kick / bar) between 0.8 and 2.2 s — the pictures stay as they are.
-    if brief.hook_strategy == "music" and len(cuts.intervals) > 2:
+    if brief.hook_strategy in ("music", "peak") and len(cuts.intervals) > 2:  # opening test: same first cut in both arms
         from .reach import music_entry_cut
         cuts.intervals = song_structure.guard(cuts.intervals, music_entry_cut(
             cuts.intervals, getattr(features, "kicks", ()) or (), getattr(features, "downbeats", ()) or (),
@@ -696,6 +696,8 @@ def _story(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> None:
             locked.add(plan.payoff["slot"])
         plan.shots, plan.ending_clip = choose_ending(plan.shots, story["ending_fit"], durations, locked)
         sync.recheck("ending", plan.shots)
+    if brief.hook_strategy == "peak" and len(plan.shots) > 2:
+        _open_on_peak(brief, clips, plan, sync)
     open_end = list(plan.shots)
     plan.shots, plan.loop_sealed = look_mod.seal_loop(plan.shots, durations)
     if (plan.format or {}).get("format") == "unfinished_action" and plan.format.get("applied"):
@@ -708,6 +710,25 @@ def _story(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> None:
     sync.recheck("loop seam", plan.shots)
     if story.get("mix_groups") and not brief.hook_base:
         _balance_again(brief, clips, plan, sync)
+
+
+def _open_on_peak(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> None:
+    """Opening test (opening_test.py): the strongest measured moment of the opening clip starts the Reel. The loop
+    seam needs the last shot's length of footage before it, without a cut of the clip (as clip_windows.repair asks)."""
+    from . import clip_windows, opening
+    first, lead = plan.shots[0], plan.shots[-1].duration
+    k, video, room = first.source_index, brief.videos[first.source_index], clips.durations[first.source_index]
+    look_at = clip_windows._samples(str(video), room)
+    clean = lambda at: clip_windows.acceptable(at - lead, lead + first.duration, sync.records.get(k), look_at)  # noqa: E731
+    found = next((m for how in ({"lead_s": lead, "allow": clean}, {"lead_s": lead}, {}) if (m := opening.strongest_moment(
+        video, room, first.duration, timeline=sync.timeline(k), **how))), None)
+    if found is None:
+        return
+    plan.shots = [Shot(k, found["offset"], first.duration), *plan.shots[1:]]
+    plan.facts["opening_peak"] = dict(found, clip=k, chosen=k == plan.opening)
+    print(f"Opening test: clip {k} opens at {found['offset']:.2f} s (score {found['score']}, best of "
+          f"{found['measured']} measured moments)")
+    sync.recheck("opening", plan.shots)
 
 
 def _balance_again(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> None:
@@ -742,8 +763,9 @@ def _last_movements(brief: Brief, plan: EditPlan, sync: MusicSync) -> None:
         done = sync.slots(plan.shots)
         fixed = _reserved(brief, plan.shots) | {s for s in (payoff, story_format.get("resolution_slot")) if s is not None}
         plan.shots = sync.second_pass(plan.shots, fixed)
-        # An opening that a format or a hook moment has fixed stays as it is
-        if not (story_format.get("applied") and story_format.get("format") == "unfinished_action"):
+        # An opening that a format, a hook moment or the opening test has fixed stays as it is
+        if not plan.facts.get("opening_peak") and not (
+                story_format.get("applied") and story_format.get("format") == "unfinished_action"):
             tail = len(plan.shots) - 1
             free = [i for i in (0, tail) if plan.shots[i].source_index not in brief.reserved and i not in done
                     and i != payoff]
