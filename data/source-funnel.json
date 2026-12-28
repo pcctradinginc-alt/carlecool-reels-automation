@@ -2,83 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-21T17:36:16+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 7,
-     "content_excluded": 47,
-     "missing_cache": 6,
-     "raw_hits": 15,
-     "searches": 32
-    },
-    "europeana": {
-     "missing_cache": 1,
-     "scene_failed": 1,
-     "used": 1
-    },
-    "peertube": {
-     "missing_cache": 1,
-     "scene_failed": 4
-    },
-    "pixabay": {
-     "cap_reached": 25,
-     "content_excluded": 263,
-     "missing_cache": 25,
-     "raw_hits": 1250,
-     "scene_failed": 5,
-     "searches": 36,
-     "used": 3
-    },
-    "wikimedia": {
-     "content_excluded": 15,
-     "missing_cache": 4,
-     "raw_hits": 161,
-     "searches": 42,
-     "used": 1
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 5,
-    "catalogued": 1513,
-    "downloaded": 10,
-    "library": {
-     "catalogued_director": 46,
-     "eligible": 5,
-     "reserve_locked": 2,
-     "selected": 5,
-     "with_file": 28
-    },
-    "library_rendered": 2,
-    "on_theme": 23,
-    "on_theme_left_out": {
-     "scene-33f41bc91a8d15afde6acaf06efe9ca4": "look-alike cut"
-    },
-    "reachable": 46,
-    "rendered": 5,
-    "screen_time": {
-     "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642": 1.84,
-     "pxb-174226": 3.66,
-     "pxb-212642": 1.83,
-     "pxb-339103": 2.88,
-     "wm-fe9f97765d02": 0.88
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 16
-    }
-   },
-   "run": "50855317941",
-   "theme": "soccer",
-   "used_ids": [
-    "eu-1906_data_euscreenXL_https___www_openbeelden_nl_media_617642",
-    "pxb-174226",
-    "pxb-339103",
-    "pxb-212642",
-    "wm-fe9f97765d02"
-   ]
-  },
-  {
    "at": "2026-12-21T20:29:48+00:00",
    "counts": {
     "coverr": {
@@ -7628,6 +7551,35 @@
     "homecoming-7371f5bc-wedding-hug",
     "RumYOD3gR2"
    ]
+  },
+  {
+   "at": "2026-12-28T02:10:17+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 3,
+     "searches": 8
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "raw_hits": 15,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 8,
+     "raw_hits": 350,
+     "refetched": 9,
+     "searches": 8
+    },
+    "wikimedia": {
+     "content_excluded": 4,
+     "raw_hits": 29,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "52206812823",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
