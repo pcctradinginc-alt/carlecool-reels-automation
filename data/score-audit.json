@@ -1,6 +1,6 @@
 {
  "version": 1,
- "at": "2026-12-28T06:23:08+00:00",
+ "at": "2026-12-28T19:00:03+00:00",
  "decisions": 218,
  "labelled": 195,
  "reels": {
@@ -311,17 +311,17 @@
    "stock": {
     "reels": 25,
     "exchanged": 45,
-    "right": 0.305,
+    "right": 0.304,
     "ci90": [
      0.231,
-     0.393
+     0.391
     ],
     "status": "misleading",
     "older": 0.286,
-    "newer": 0.325,
+    "newer": 0.323,
     "newer_bounds": [
-     0.14,
-     0.465
+     0.145,
+     0.457
     ]
    },
    "private": {
@@ -336,17 +336,17 @@
    "stock": {
     "reels": 27,
     "exchanged": 51,
-    "right": 0.458,
+    "right": 0.457,
     "ci90": [
-     0.396,
-     0.52
+     0.394,
+     0.517
     ],
     "status": "not predictive",
     "older": 0.428,
-    "newer": 0.492,
+    "newer": 0.489,
     "newer_bounds": [
-     0.302,
-     0.635
+     0.3,
+     0.632
     ]
    },
    "private": {
@@ -399,17 +399,17 @@
    "stock": {
     "reels": 27,
     "exchanged": 51,
-    "right": 0.473,
+    "right": 0.472,
     "ci90": [
-     0.405,
-     0.54
+     0.403,
+     0.538
     ],
     "status": "not predictive",
     "older": 0.481,
-    "newer": 0.465,
+    "newer": 0.462,
     "newer_bounds": [
-     0.302,
-     0.588
+     0.301,
+     0.584
     ]
    },
    "private": {
