@@ -245,7 +245,8 @@ def test_look_plan_follows_the_music():
 def test_lana_look_renders_with_dissolves_slowmo_and_leaks(tmp_path, monkeypatch):
     import subprocess
     from carlecool.analysis import AudioFeatures
-    from carlecool.render import probe_duration, render_reel
+    from carlecool.media import probe_duration
+    from carlecool.render import render_reel
     monkeypatch.setenv("REEL_WIDTH", "270")
     monkeypatch.setenv("REEL_HEIGHT", "480")
     a, b = tmp_path / "a.mp4", tmp_path / "b.mp4"

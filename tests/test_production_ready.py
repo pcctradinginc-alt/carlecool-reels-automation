@@ -6,7 +6,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-from carlecool import curation, direction, history, main, material, production_journal, programme, theme_gate
+import reel_source
+from carlecool import curation, direction, history, main, material, production_journal, programme, reel_footage, reel_run, theme_gate
 
 
 def test_the_render_step_has_the_token_for_the_journal():
@@ -27,7 +28,7 @@ def test_manual_tests_lock_their_clips_for_ten_days_too():
 
 
 def test_locked_clips_stay_as_reserve_behind_fresh_ones():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "candidates = fresh + oldest_first([v for v in candidates if v.id in long_memory], used_at)" in src
     assert "if len(fresh) >= 16:" not in src
 
@@ -75,9 +76,9 @@ def test_quota_misses_are_deviations_not_stops():
 
 
 def test_quota_drops_never_go_below_the_quality_minimum():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "quota_floor = max(keep_min, needed_distinct(planned_shots, reel_length) + 1)" in src
-    assert main.needed_distinct(12, 18.0) == 5
+    assert reel_run.needed_distinct(12, 18.0) == 5
 
 
 def test_each_attempt_is_journalled_separately(monkeypatch):
@@ -96,8 +97,8 @@ def test_each_attempt_is_journalled_separately(monkeypatch):
 def test_shortage_first_shortens_the_same_theme_then_switches(monkeypatch, tmp_path):
     for k in ("CARLECOOL_THEME", "CARLECOOL_LENGTH", "CARLECOOL_THEME_PINNED", "CARLECOOL_THEME_EXCLUDE"):
         monkeypatch.delenv(k, raising=False)
-    monkeypatch.setattr(main, "LAST_DIRECTOR", "dexter_navy")
-    monkeypatch.setattr(main, "LAST_THEME", "motorsport")
+    monkeypatch.setattr(reel_run, "LAST_DIRECTOR", "dexter_navy")
+    monkeypatch.setattr(reel_run, "LAST_THEME", "motorsport")
     assert main.retry_same_theme_shorter(Exception("x"))
     import os
     assert os.environ["CARLECOOL_THEME"] == "motorsport" and os.environ["CARLECOOL_LENGTH"] == "short"
@@ -108,9 +109,9 @@ def test_shortage_first_shortens_the_same_theme_then_switches(monkeypatch, tmp_p
     (tmp_path / "output" / "thumbs").mkdir(parents=True)
     (tmp_path / "output" / "stock_00.mp4").write_bytes(b"x")
     (tmp_path / "output" / "thumbs" / "t.jpg").write_bytes(b"x")
-    monkeypatch.setattr(main, "ATTEMPT", 1)
+    monkeypatch.setattr(reel_run, "ATTEMPT", 1)
     main.reset_attempt()
-    assert main.ATTEMPT == 2 and not (tmp_path / "output" / "stock_00.mp4").exists()
+    assert reel_run.ATTEMPT == 2 and not (tmp_path / "output" / "stock_00.mp4").exists()
     assert (tmp_path / "output" / "thumbs").is_dir() and not any((tmp_path / "output" / "thumbs").iterdir())
 
 
@@ -123,7 +124,7 @@ def test_a_slot_run_dispatch_is_a_regular_slot():
 
 
 def test_v2_reels_fetch_enough_clips_and_keep_the_signature_inserts():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "stock_limit = max(stock_limit, min(18, planned_shots + 4))" in src
     assert "not _sig_gate.TOPIC" not in src
     assert "scene_out -= set((signature_slots or {}).values())" in src
@@ -231,7 +232,7 @@ def test_signature_inserts_pass_every_theme_check():
         flag = SimpleNamespace(id="iYPyDjkeQV", title="American flag waving", query="american flag")
         runner = SimpleNamespace(id="r1", title="Athlete running on track", query="athletics")
         assert theme_gate.violations([flag, runner])  # unmarked: off theme
-        main.theme_gate_mark("iYPyDjkeQV")
+        reel_footage.theme_gate_mark("iYPyDjkeQV")
         assert theme_gate.violations([flag, runner]) == []
         assert theme_gate.clip_reason(SimpleNamespace(id="x", title="American flag", query="")) is not None
         theme_gate.use_topic("woodkid", "athletics")  # a new attempt starts without marks
@@ -240,7 +241,7 @@ def test_signature_inserts_pass_every_theme_check():
         theme_gate.use_topic(None, None)
     src = Path("carlecool/delivery_check.py").read_text(encoding="utf-8")
     assert 'if s.get("signature"):' in src
-    assert "signature=str(v.id) in theme_gate_ids()" in Path("carlecool/main.py").read_text(encoding="utf-8")
+    assert "signature=str(v.id) in theme_gate_ids()" in reel_source.text()
 
 
 def test_sport_sprint_clips_tagged_athletics_belong_to_running():

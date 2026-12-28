@@ -1,7 +1,7 @@
 """Creative Engine V3: the creative brief — the duo's joint plan, made BEFORE the footage is
 searched (brief section 15.1). Visual direction (director) and narrative / attention
 direction (partner) meet here; main.py stores it, its roles and prompts steer the CLIP
-selection (v3.wanted_prompts), its format steers the storyboard (render._apply_format), its
+selection (v3.wanted_prompts), its format steers the storyboard (edit.apply_format), its
 twist the sampling plan. A fallback concept is part of the brief: when the material does not
 carry the format, the Reel says so (story_format.applied = false) instead of pretending.
 """

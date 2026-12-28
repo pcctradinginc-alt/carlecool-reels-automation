@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-from carlecool import main as m, review
+from carlecool import main as m, reel_run, review
 
 
 def _meta(path: Path, variant):
@@ -70,11 +70,11 @@ def test_last_resort_switches_director(monkeypatch):
     monkeypatch.setenv("CARLECOOL_THEME_EXCLUDE", "drive")
     monkeypatch.setenv("CARLECOOL_DIRECTORS", "lana,night")  # retired V1 directors (manual tests only)
     monkeypatch.delenv("CARLECOOL_REGULAR", raising=False)
-    monkeypatch.setattr(m, "LAST_DIRECTOR", "night")
-    assert m.retry_director_after(m.QualityTooLow("4 clips"))
+    monkeypatch.setattr(reel_run, "LAST_DIRECTOR", "night")
+    assert m.retry_director_after(reel_run.QualityTooLow("4 clips"))
     assert directors.active() == ["lana"]
     assert not __import__("os").environ.get("CARLECOOL_THEME_EXCLUDE")
-    assert not m.retry_director_after(m.QualityTooLow("again"))   # only once
+    assert not m.retry_director_after(reel_run.QualityTooLow("again"))   # only once
 
 
 def test_a_regular_slot_mails_exactly_one_video(tmp_path, monkeypatch):

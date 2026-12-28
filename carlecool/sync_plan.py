@@ -25,7 +25,7 @@ from .sync_v4 import MARGIN_END, MARGIN_START, REAL_TIME, TOLERANCE_S, key, moti
 WEIGHTS = {"accent": 0.40, "strength": 0.25, "confidence": 0.25, "quality": 0.10}
 MAX_TRIES = 8                # previews per shot
 BESIDE_BEAT = 0.5            # worth of a heard onset between the beats
-TAIL_COST = 0.05             # no source left for a dissolve: the next cut is then hard (render.py)
+TAIL_COST = 0.05             # no source left for a dissolve: the next cut is then hard (edit.py)
 HEARD_S = 0.05               # a tracked beat and the sound that belongs to it
 NO_CLEAN_WINDOW = 0.4        # a clip whose every window runs across a cut or is black
 SECOND = 0.5                 # worth of a second hit in the same shot
@@ -47,7 +47,7 @@ NO_ACCENT_INSIDE = 0.2       # … and of a shot without any accent for a moveme
 
 
 def accents(features, board, strengths: dict, marks=(), hook=None, heard=None) -> dict[float, float]:
-    """{accent inside a shot: strength 0–1}. `strengths`: render._accent_strengths; `marks`: end of
+    """{accent inside a shot: strength 0–1}. `strengths`: edit_sync.accent_strengths; `marks`: end of
     a break and drop — the first accents after them count most. `heard`: the accents really audible in
     this song part (validation.band_accents, also used on the finished file). A beat nobody hears is
     no accent; a heard one counts at the moment it is heard."""

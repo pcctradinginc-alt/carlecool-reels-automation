@@ -1,7 +1,7 @@
 """Audit 13 Dec: one test factor per Reel, the others at control."""
-from pathlib import Path
 
-from carlecool import experiments, main, performance
+import reel_source
+from carlecool import experiments, performance
 
 
 def test_factor_rotates_and_can_be_forced(monkeypatch):
@@ -33,7 +33,7 @@ def test_multi_factor_reels_do_not_decide_the_length():
 
 
 def test_main_holds_the_other_factors_at_control():
-    src = Path(main.__file__).read_text()
+    src = reel_source.text()
     assert "experiments.choose(edition, hook_batch=hook_batch)" in src
     assert 'experiments.CONTROL["excerpt"]' in src and "length" not in experiments.FACTORS
     assert 'experiments.CONTROL["hook_strategy"]' in src and 'hook_line = ""  # control' in src

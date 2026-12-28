@@ -3,9 +3,10 @@
 from pathlib import Path
 from types import SimpleNamespace
 
+import reel_source
 import pytest
 
-from carlecool import main, stylegate, theme_gate, video
+from carlecool import reel_run, stylegate, theme_gate, video
 
 RUN_TITLES_OFF = ["Horses in the mountains", "Slow-motion surfing", "Woman playing tennis with a friend",
                   "horse racing, racehorse, jockey, starting gate, race track", "dragon boat racing paddling",
@@ -78,12 +79,12 @@ def test_violations_name_every_off_theme_clip(motorsport):
 def test_focus_minimum_fails_instead_of_filling_up(monkeypatch):
     monkeypatch.setenv("CARLECOOL_MIN_QUALITY", "on")
     monkeypatch.setitem(video.COVERR_BLOCK, "status", None)  # whatever ran before: another message then
-    with pytest.raises(main.QualityTooLow, match="motorsport clips"):
-        main.check_quality([Path("a"), Path("b"), Path("c")], 12, {}, length=18.0, what="motorsport clips")
+    with pytest.raises(reel_run.QualityTooLow, match="motorsport clips"):
+        reel_run.check_quality([Path("a"), Path("b"), Path("c")], 12, {}, length=18.0, what="motorsport clips")
 
 
 def test_every_selection_path_uses_the_gate():
-    src = (Path(main.__file__)).read_text()
+    src = reel_source.text()
     assert "themes.sports_title_ok(" not in src  # no path keeps the weaker "any sport" rule
     assert src.count("_theme_gate.clip_reason(") >= 3  # library, stock, every selected clip
     assert "_theme_gate.violations(used_clips)" in src  # rendered sources re-checked

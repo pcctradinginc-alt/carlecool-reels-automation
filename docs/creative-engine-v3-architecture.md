@@ -6,6 +6,8 @@ unchanged.
 
 ## Order of a production (carlecool/main.py)
 
+Which module decides what since 27 Dec 2026: [architecture.md](architecture.md).
+
 1. `_choose_song` — song, excerpt and **length window** (`performance.choose_length(..., director=)`:
    the length plan intersected with the duo's `duration`). Start check validates all v3 blocks.
 2. `_choose_style_and_theme` — **story first**: format (`formats.choose` with the duo's weights),
@@ -13,13 +15,13 @@ unchanged.
    are decided *before* the footage search. The brief is printed and stored.
 3. Search — the duo's `camera_language` + `footage_strategy.prompts` join the CLIP wanted list,
    `negative_rules` the unwanted list (`stylegate`).
-4. `_render` → `render.render_reel(v3_director=..., twist=...)`:
+4. `_render` → `render.render_reel(v3_director=..., twist=...)` → `edit.plan_edit` (the plan):
    three storyboards measured, the opening on its first frame (`opening.candidate_score`), one chosen by
    `critic.choose` ([scores.md](scores.md)) →
    frame-exact cuts → **match-cut ordering** (`sampling.match_order`, image descriptors) →
-   motion alignment → format → loop seal → **sampling plan** (`sampling.plan`) → per-shot FFmpeg
+   motion alignment → format → loop seal → **sampling plan** (`sampling.plan`) → locked `EditPlan` → per-shot FFmpeg
    (effects after grain) → **part frame check / correction pass** → join → audio mux →
-   **post-render validation** (`validation.measure`, `opening.measure`, `sampling.measure_matches`).
+   **post-render validation** (`reel_check.check`: `validation.measure`, `opening.measure`, `sampling.measure_matches`).
 5. `_write_metadata` — reel facts (requested vs achieved length, learning, twist, branding,
    verdict), `creative_brief`, then `output/production_manifest.json` (`manifest.write`, git-ignored).
 

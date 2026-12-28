@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 
+import reel_source
 import pytest
 
 from carlecool import (critic, direction, director_report, director_scoring, emotion_calibration, programme,
@@ -144,8 +145,8 @@ def test_an_edge_frame_that_contradicts_the_scene_takes_the_clip_out(monkeypatch
 
 # ---------------------------------------------------------------- 11 motion / 12 song / 13 feedback
 def test_motion_peaks_are_synced_for_every_v2_director():
-    src = Path("carlecool/render.py").read_text(encoding="utf-8")
-    assert "v2_sync" in src and "motion_peaks_on_beat" in src
+    assert "v2_sync" in Path("carlecool/edit_sync.py").read_text(encoding="utf-8")
+    assert "motion_peaks_on_beat" in Path("carlecool/render.py").read_text(encoding="utf-8")
 
 
 def test_a_fitting_song_beats_a_slightly_less_used_misfit(monkeypatch):
@@ -173,9 +174,9 @@ def test_every_feedback_parameter_has_an_effect_in_the_code():
             ("too_many_effects", "wrong_colour", "no_story", "weak_ending", "too_fast", "picture_and_sound",
              "coherence", "weak_opening")]
     fb = verdicts.feedback("x", "woodkid", rows)
-    consumers = {"boost": "carlecool/render.py", "sync": "carlecool/render.py", "pace_factor": "carlecool/render.py",
+    consumers = {"boost": "carlecool/edit.py", "sync": "carlecool/edit.py", "pace_factor": "carlecool/edit.py",
                  "effects_cut": "carlecool/direction.py", "tint_factor": "carlecool/direction.py",
-                 "story": "carlecool/main.py", "weak_ending": "carlecool/main.py"}
+                 "story": "carlecool/reel_delivery.py", "weak_ending": "carlecool/reel_direction.py"}
     for key in fb:
         if key == "signals":
             continue  # a count for the report
@@ -205,13 +206,13 @@ def test_the_comparison_can_run_on_the_real_library_pool():
 
 
 def test_identity_misses_are_journalled_and_offline_renders_stay_undeliverable():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert 'journal_note(rule_deviations=direction_report["rule_deviations"])' in src
     assert "Offline or non-production render cannot be delivered" in Path("carlecool/review.py").read_text(encoding="utf-8")
 
 
 def test_archive_clips_survive_the_look_alike_cut():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "_dir_arch.is_archive(v)" in src
     assert direction.is_archive(SimpleNamespace(source="owned", archival=True))
     assert direction.is_archive(SimpleNamespace(source="prelinger"))
@@ -246,5 +247,5 @@ def test_slow_motion_goes_to_shots_whose_source_has_the_frames_first():
 
 
 def test_woodkid_selection_steers_towards_high_frame_rate_clips():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "want_slow and slow_ok.get(i)" in src and "slow-motion capable" in src

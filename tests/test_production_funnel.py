@@ -1,8 +1,8 @@
 """Audit 13 Dec: one production funnel per Reel, from the catalogue to the owner's verdict."""
 import json
-from pathlib import Path
 
-from carlecool import decisions, funnel, library, main
+import reel_source
+from carlecool import decisions, funnel, library, reel_delivery
 
 
 def test_production_stages_are_saved_with_the_run(tmp_path, monkeypatch):
@@ -47,7 +47,7 @@ def test_library_reserve_explains_more_used_than_eligible(monkeypatch):
 
 
 def test_main_records_every_stage():
-    src = Path(main.__file__).read_text()
+    src = reel_source.text()
     for stage in ("catalogued=", "reachable=", "on_theme=", "downloaded=", "accepted=", "rendered=", "screen_time("):
         assert stage in src
     assert "production_funnel=funnel.production_record()" in src
@@ -58,6 +58,6 @@ def test_variants_get_their_own_rendered_count_and_screen_time():
     clips = [SimpleNamespace(id="a"), SimpleNamespace(id="b")]
     details = {"used_sources": [1], "edit_plan": [{"source_index": 1, "duration": 2.5},
                                                   {"source_index": 1, "duration": 1.0}]}
-    out = main.variant_funnel({"catalogued": 9, "rendered": 2, "screen_time": {"a": 9.0}}, details, clips)
+    out = reel_delivery.variant_funnel({"catalogued": 9, "rendered": 2, "screen_time": {"a": 9.0}}, details, clips)
     assert out == {"catalogued": 9, "rendered": 1, "screen_time": {"b": 3.5}}
-    assert main.variant_funnel(None, details, clips) is None
+    assert reel_delivery.variant_funnel(None, details, clips) is None

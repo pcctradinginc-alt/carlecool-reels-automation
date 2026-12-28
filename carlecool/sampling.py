@@ -15,7 +15,7 @@ split_screen  from a beat on, the frame splits into two 9:8 bands: the shot's ow
 match_cut     the order of free shots is changed so consecutive shots share shape / position /
               colour, measured on decoded frames (vision.similarity), never on names
 
-Every plan carries its musical reason; render.py verifies the rendered result (verify_*).
+Every plan carries its musical reason; render.py has the rendered result verified (verify_part).
 recursive_zoom and collage are named in v3.TECHNIQUES but not built yet: plan() reports them
 as "not implemented" when a duo asks for them, it never pretends.
 """
@@ -381,7 +381,7 @@ def verify(effect: dict, part_frames: list[np.ndarray], fps: int) -> dict:
         held = [diff(i, i + 1) for i in range(k, len(f) - 1)]
         return {"verified": bool(held) and max(held) < 1.0, "held_frames": len(held) + 1}
     if kind == "reverse":
-        return {"verified": None, "why": "checked against the source in render.verify_reverse"}
+        return {"verified": None, "why": "checked against the source in verify_part"}
     if kind == "step_print":
         h = int(effect["hold"])
         inside = statistics.median(diff(i, i + 1) for i in range(len(f) - 1) if (i + 1) % h)
@@ -421,6 +421,20 @@ def verify_ramp(effect: dict, part_frames, source_frames, fps: int) -> dict:
     if slow + real < 3:
         return {"verified": None, "why": "too little movement after the hit"}
     return {"verified": slow >= 0.8 * (slow + real), "frames_at_half_speed": slow, "frames_checked": slow + real}
+
+
+def verify_part(effect: dict, part, source, offset: float, frames_: int, fps: int) -> dict:
+    """Did the effect really render? Measured on the finished, lossless shot and its clip from `offset`."""
+    from . import vision
+    shown = vision.frames(part, 0.0, frames_, fps)
+    if effect["kind"] == "reverse":
+        a, b = global_shift(vision.frames(source, offset, frames_, fps)), global_shift(shown)
+        if abs(a) < 0.05:
+            return {"verified": None, "why": "no measurable global movement"}
+        return {"verified": bool(a * b < 0), "source_shift": round(a, 3), "rendered_shift": round(b, 3)}
+    if effect["kind"] == "impact_ramp":
+        return verify_ramp(effect, shown, vision.frames(source, offset, 2 * frames_, 2 * fps), fps)
+    return verify(effect, shown, fps)
 
 
 def global_shift(frames_: list[np.ndarray]) -> float:

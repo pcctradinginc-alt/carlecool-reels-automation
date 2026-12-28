@@ -190,7 +190,7 @@ def test_a_reject_reason_never_pulls_with_a_value_that_points_the_wrong_way():
 
 
 def test_the_renderer_asks_with_everything_the_choice_needs_and_renders_the_answer(monkeypatch, tmp_path):
-    """The wiring between main, renderer and critic.choose, on a small film."""
+    """The wiring between the modules, the renderer and critic.choose, on a small film."""
     from carlecool import opening, render
     from tests.test_sync_v4 import _clip as film, _song
     for k, v in {"CARLECOOL_SYNC_V4": "off", "REEL_WIDTH": "270", "REEL_HEIGHT": "480", "CARLECOOL_TEXT_AVOID": "off"}.items():
@@ -243,13 +243,13 @@ def test_an_unproven_moment_does_not_rank_stock_and_never_opens_the_stock_bar(mo
 
 def test_every_quality_check_keeps_the_learned_penalty_and_only_the_ranking_leaves_it_out(monkeypatch, tmp_path):
     """Audit of 27 Dec: the penalty was taken out of `quality` itself, and three checks became weaker."""
-    from carlecool import library, main, shot_analysis
+    from carlecool import library, reel_footage, shot_analysis
     monkeypatch.setattr(shot_analysis, "cached_analyze", lambda *a, **k: {"quality": 0.38})
     monkeypatch.setattr(shot_analysis, "cut_to_window", lambda path, *a: path)
     monkeypatch.setattr(replaced, "trait_penalty", lambda dna, floors=None: 0.08)
     monkeypatch.setattr("carlecool.semantic.semantic_enabled", lambda: False)
     _use(monkeypatch, {})
-    dna = main.analyse_shots([Video("1", "pixabay")], [tmp_path / "a.mp4"], tmp_path, None)[0]
+    dna = reel_footage.analyse_shots([Video("1", "pixabay")], [tmp_path / "a.mp4"], tmp_path, None)[0]
     assert dna["quality"] == 0.3 and dna["learned_penalty"] == 0.08
     data = {"clips": {}}
     assert not library.add(data, Video("1", "pixabay"), tmp_path / "a.mp4", dna, director="sport", theme="running", run_id=None)
@@ -266,7 +266,7 @@ def test_every_quality_check_keeps_the_learned_penalty_and_only_the_ranking_leav
 
 
 def test_the_directors_quality_floor_is_held_against_the_stricter_value(monkeypatch, tmp_path):
-    from carlecool import main
+    from carlecool import reel_run
     from tests import test_source_order as so
     real = director_scoring.rated
     monkeypatch.setattr(director_scoring, "rated", lambda *a, **k: (dict(real(*a, **k)[0], technical=.9), real(*a, **k)[1],
@@ -274,7 +274,7 @@ def test_the_directors_quality_floor_is_held_against_the_stricter_value(monkeypa
     clips = [("own", .6, .8)] * 9
     clip = so.v("own", 4).id
     _, run, _ = so.direct(monkeypatch, tmp_path, clips, plan={"cut": {"archive": [0, 1]}, "quality_floor": {"technical": .45}}, planned=9)
-    assert run.take("director_left_out") == {4} and main.needed_distinct(9, 16.0) < 9
+    assert run.take("director_left_out") == {4} and reel_run.needed_distinct(9, 16.0) < 9
 
 
 def test_learned_weaknesses_move_library_clips_only_when_proven(monkeypatch):
@@ -294,7 +294,7 @@ def test_learned_weaknesses_move_library_clips_only_when_proven(monkeypatch):
 
 
 def test_the_production_hands_the_material_and_the_minimum_shares_to_the_renderer(monkeypatch, tmp_path):
-    from carlecool import main
+    from carlecool import reel_delivery, reel_run
 
     class Stop(Exception):
         pass
@@ -303,7 +303,7 @@ def test_the_production_hands_the_material_and_the_minimum_shares_to_the_rendere
     def render_reel(*args, story=None, **kw):
         got.update(story)
         raise Stop
-    monkeypatch.setattr(main, "render_reel", render_reel)
+    monkeypatch.setattr(reel_delivery, "render_reel", render_reel)
     monkeypatch.setattr("carlecool.style.look", lambda *a: {})
     monkeypatch.setattr("carlecool.style.grade_filters", lambda *a: [])
     own, stock = [Video(f"scene-{n:032x}", "owned") for n in range(4)], [Video(str(n), "pixabay") for n in range(4)]
@@ -314,11 +314,11 @@ def test_the_production_hands_the_material_and_the_minimum_shares_to_the_rendere
                      twist_choice=None, profile={"pace": 1, "analog": 0}, scene={}, signature_slots={}, reel_length=10.0,
                      output_dir=tmp_path, out=tmp_path / "r.mp4", style_name="cinematic",
                      director_scores={selected[1].id: {"score": 0.5, "steer": 0.08}})
-        run = main.ReelRun(**known)
+        run = reel_run.ReelRun(**known)
         monkeypatch.setattr(run, "take", lambda *names: tuple(known.get(n) for n in names) if len(names) > 1 else known.get(names[0]))
         got.clear()
         with pytest.raises(Stop):
-            main._render(run)
+            reel_delivery._render(run)
         assert got["material"] == material
         assert got["steer"] == {i: 0.08 if i == 1 else 0.0 for i in range(len(selected))}
 

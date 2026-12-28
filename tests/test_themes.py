@@ -172,31 +172,31 @@ def test_club_sport_theme_uses_its_own_derived_references():
 
 def test_a_theme_without_material_gets_one_retry_with_another(monkeypatch):
     """Run 46240423202: Night 'studio' had 4 usable clips → no Reel that day."""
-    from carlecool import main as m
+    from carlecool import main as m, reel_run
     monkeypatch.delenv("CARLECOOL_THEME", raising=False)
     monkeypatch.setenv("CARLECOOL_THEME_EXCLUDE", "")  # registered, so the retry's value is undone
     monkeypatch.setenv("CARLECOOL_LENGTH", "")
-    monkeypatch.setattr(m, "LAST_THEME", "studio")
-    assert m.retry_theme_after(m.QualityTooLow("4 clips"))
+    monkeypatch.setattr(reel_run, "LAST_THEME", "studio")
+    assert m.retry_theme_after(reel_run.QualityTooLow("4 clips"))
     assert themes.choose("lana", "night", [], "x") != "studio"
-    assert not m.retry_theme_after(m.QualityTooLow("again"))       # only once
+    assert not m.retry_theme_after(reel_run.QualityTooLow("again"))       # only once
     monkeypatch.delenv("CARLECOOL_THEME_EXCLUDE")
     monkeypatch.setenv("CARLECOOL_THEME", "studio")
-    assert not m.retry_theme_after(m.QualityTooLow("forced"))      # a forced test theme fails as before
+    assert not m.retry_theme_after(reel_run.QualityTooLow("forced"))      # a forced test theme fails as before
 
 
 def test_theme_retry_switches_to_short_length_unless_forced(monkeypatch):
     """29 Nov: the retry kept 17 shots (11 distinct clips needed) and failed again."""
-    from carlecool import main as m
+    from carlecool import main as m, reel_run
     monkeypatch.delenv("CARLECOOL_THEME", raising=False)
     monkeypatch.setenv("CARLECOOL_THEME_EXCLUDE", "")  # registered, so the retry's value is undone
     monkeypatch.setenv("CARLECOOL_LENGTH", "")
-    monkeypatch.setattr(m, "LAST_THEME", "studio")
-    assert m.retry_theme_after(m.QualityTooLow("4 clips"))
+    monkeypatch.setattr(reel_run, "LAST_THEME", "studio")
+    assert m.retry_theme_after(reel_run.QualityTooLow("4 clips"))
     assert m.os.environ["CARLECOOL_LENGTH"] == "short"
     monkeypatch.delenv("CARLECOOL_THEME_EXCLUDE")
     monkeypatch.setenv("CARLECOOL_LENGTH", "long")
-    assert m.retry_theme_after(m.QualityTooLow("4 clips"))
+    assert m.retry_theme_after(reel_run.QualityTooLow("4 clips"))
     assert m.os.environ["CARLECOOL_LENGTH"] == "long"  # a forced length is kept
 
 
