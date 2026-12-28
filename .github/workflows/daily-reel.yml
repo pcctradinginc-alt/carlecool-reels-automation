@@ -320,12 +320,14 @@ jobs:
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -m carlecool.providers
+        # 28 Dec: bookkeeping never costs a finished Reel. The mail still goes out, "Run health" turns the run red
+        run: python -m carlecool.providers || python -c "from carlecool.health import note; note('providers', 'step failed, see its log', 'error')"
       - name: Catalogue the footage library
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -m carlecool.library
+        # 28 Dec: bookkeeping never costs a finished Reel. The mail still goes out, "Run health" turns the run red
+        run: python -m carlecool.library || python -c "from carlecool.health import note; note('library', 'step failed, see its log', 'error')"
       - name: Keep the footage library files
         if: ${{ always() }}
         uses: actions/cache/save@v4

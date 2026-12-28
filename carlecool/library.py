@@ -658,7 +658,8 @@ def main() -> int:
         except Exception as exc:
             # 1 Dec: an unreadable remote catalogue was treated as empty and main was
             # overwritten with this run's clips only (198 → 7). Never again: no commit.
-            print("Library: main catalogue unreadable, nothing committed:", type(exc).__name__)
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            print("Library: main catalogue unreadable, nothing committed:", type(exc).__name__, status or "")
             return 1
         try:  # owner review, 11 Dec: durable copies of valuable public-domain clips
             persist_valuable(data)
