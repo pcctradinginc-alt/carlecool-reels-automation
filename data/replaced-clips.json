@@ -1599,7 +1599,20 @@
     "BJogaVgeBu",
     "IeMyIRNIQ8"
    ],
-   "diagnosis": []
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "blurry",
+     "label": "unscharf",
+     "z": -1.94,
+     "value": 1169.1604
+    }
+   ]
   },
   {
    "id": "pxb-205216",
