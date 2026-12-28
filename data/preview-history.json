@@ -9722,6 +9722,39 @@
         "space": "tight",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-28T16:54:37+00:00",
+      "kind": "daily",
+      "run_id": 52339895302,
+      "track_id": "2437525062",
+      "video_ids": [
+        "scene-aa54596d20d93ab314b46bfec45f19de",
+        "scene-061b5d897686551964215fad61b569f1",
+        "scene-f7ec0795b6f940836fd4d0414c06670b",
+        "scene-c5fd175f8d9a123f8172c251247d4b4c",
+        "scene-6395887fa0c6f0748fa9bc1fc34030f4"
+      ],
+      "sha256": "451d10fdcbf3ae2877026463c773a5b28aadb2d10253a88717622d025878da1f",
+      "trigger": "workflow_dispatch",
+      "style": "sport",
+      "theme": "running",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "start",
+      "length_bucket": "very_short",
+      "director": "sport",
+      "bildwelt": "impact",
+      "dominant_colour": "Ember",
+      "director_version": "3.2.0",
+      "slot": "2026-12-28-4",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 86.1
+      }
     }
   ]
 }
