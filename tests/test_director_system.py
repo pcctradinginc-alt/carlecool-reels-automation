@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from carlecool import (critic_audit, delivery_check, direction, director_report, directors, look,
+from carlecool import (delivery_check, direction, director_report, directors, look,
                        production_journal as journal, programme, rotation, theme_gate, verdicts)
 
 BERLIN = ZoneInfo("Europe/Berlin")
@@ -381,12 +381,16 @@ def test_all_new_rejection_reasons_exist_in_the_worker():
 
 # ------------------------------------------------------------------ critic audit and report
 
-def test_critic_audit_auc_and_weight():
-    assert critic_audit.auc([1, 2, 3], [0, 0.5]) == 1.0
-    assert critic_audit.auc([1, 1], [1, 1]) == 0.5
-    assert critic_audit.auc([], [1]) is None
-    assert critic_audit.critic_weight({"plan_total": {"status": "not predictive"}}) == critic_audit.UNVALIDATED_WEIGHT
-    assert critic_audit.critic_weight({"plan_total": {"status": "validated"}}) == critic_audit.VALIDATED_WEIGHT
+def test_score_audit_auc_and_permission():
+    from carlecool import score_audit
+    assert score_audit.auc([1, 2, 3], [0, 0.5]) == 1.0
+    assert score_audit.auc([1, 1], [1, 1]) == 0.5
+    assert score_audit.auc([], [1]) is None
+    for status, allowed in (("not predictive", False), ("insufficient", False), ("misleading", False), ("validated", True)):
+        report = {"at": datetime.now(BERLIN).isoformat(), "reels": {"storyboard": {"stock": {"status": status}}}}
+        assert score_audit.decides("reels", "storyboard", "stock", report) is allowed
+        assert not score_audit.decides("reels", "storyboard", "private", report)  # proven for stock only
+    assert not score_audit.decides("reels", "storyboard", "stock", {})
 
 
 def test_director_report_keeps_missing_values_null():

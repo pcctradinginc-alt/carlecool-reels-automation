@@ -24,9 +24,7 @@ from .music_structure import align_to_structure
 
 
 FRAMED_UPSCALE_LIMIT = 3.0  # crop upscale beyond this → framed presentation
-OPENING_WEIGHT = 0.2  # Creative Engine V3: share of the measured opening in the storyboard choice
 OPENING_LOSS = 0.03   # Sync V4: the measured opening may lose this much when its movement goes on the music
-NARRATIVE_WEIGHT = 0.3  # P1 13 Dec: share of the scene-function fit in the director part of the storyboard choice
 # Picture clean-up and grain (see grain_filter).
 CLEAN_UP = os.getenv("CARLECOOL_CLEANUP", "on").strip().lower() not in ("off", "false", "0", "no")
 DENOISE = "hqdn3d=1.2:0.9:4:3"
@@ -862,40 +860,16 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
     seed0 = str(features.excerpt_start)
     storyboard_scores: list[dict] = []
     if dna and len(dna) == len(videos) and any(dna):
-        # Package D (27 Nov): three storyboards, scored before rendering; the best is rendered
-        # (variant_rank 1 = the second best, for the critic's one re-edit).
-        from . import critic, coherence
+        # Package D (27 Nov): three storyboards, measured before rendering; critic.choose picks one
+        # (variant_rank 1 = the next one, for a second version).
+        from . import coherence, critic
         boards = []
         _open_tl: dict = {}
         for k, suffix in enumerate(("", "|b", "|c")):
             # three different edits: other clip rotation + another emphasis of the coherence engine
             board, matched_any = make_board(seed0 + suffix, coherence.VARIANTS[k])
-            scored = critic.plan_score(board, dna, fit=fit, boost=feedback.get("boost"))
-            clip_scores = (story or {}).get("clip_scores")
-            if clip_scores:
-                # V2 (critic audit 13 Dec: ROC-AUC 0.50 on 118 owner verdicts): an unvalidated
-                # aesthetic score never decides alone; the director's measured clip scores
-                # (director_scoring) take the rest of the weight.
-                from .critic_audit import FEEDBACK_WEIGHT, critic_weight
-                w = critic_weight()
-                if not w and any(float(v) != 1.0 for v in (feedback.get("boost") or {}).values()):
-                    # unvalidated storyboard score: it only carries the owner's own feedback levers
-                    w = FEEDBACK_WEIGHT
-                known = [(clip_scores[sh.source_index], sh.duration) for sh in board
-                         if clip_scores.get(sh.source_index) is not None]
-                director_part = (sum(v * d for v, d in known) / sum(d for _v, d in known)) if known else None
-                # P1 13 Dec: narrative function of every scene (director_scoring.function_fit)
-                from .director_scoring import narrative_score
-                narrative = (narrative_score(board, list(slot_plan), story.get("clip_features") or {},
-                                             story.get("clip_people"), dna, story.get("dramaturgy"))
-                             if story.get("clip_features") and len(slot_plan) == len(board) else None)
-                scored = dict(scored, narrative_total=narrative)
-                if director_part is not None and narrative is not None:
-                    director_part = (1 - NARRATIVE_WEIGHT) * director_part + NARRATIVE_WEIGHT * narrative
-                scored = dict(scored, critic_total=scored["total"], director_total=None if director_part is None
-                              else round(director_part, 4), critic_weight=w)
-                if director_part is not None:
-                    scored["total"] = round(w * scored["critic_total"] + (1 - w) * director_part, 4)
+            scored = critic.plan_score(board, dna, fit=fit, functions=list(slot_plan),
+                                       clip_scores=(story or {}).get("clip_scores"), steer=(story or {}).get("steer"))
             if v3_cfg:
                 # Creative Engine V3: the opening of each candidate, measured on its first frame
                 from . import opening as opening_mod
@@ -905,16 +879,17 @@ def render_reel(audio: Path, videos: list[Path], features: AudioFeatures, output
                 op = opening_mod.candidate_score(videos[k0], board[0].source_offset, _open_tl[k0])
                 if op is not None:
                     opening_report.append({"variant": k, **op})
-                    scored = dict(scored, opening=op["score"], before_opening=scored["total"])
-                    scored["total"] = round((1 - OPENING_WEIGHT) * scored["total"] + OPENING_WEIGHT * op["score"], 4)
-            boards.append((scored["total"], k, board, matched_any, scored, dict(payoff_info), list(slot_plan)))
-        boards.sort(key=lambda x: (-x[0], x[1]))
+                    scored["first_frame"] = op["score"]
+            boards.append((k, board, matched_any, scored, dict(payoff_info), list(slot_plan)))
+        order, picked = critic.choose([b[3] for b in boards], boost=feedback.get("boost"),
+                                      source=(story or {}).get("material") or "stock")
+        boards = [boards[i] for i in order]
         pick = boards[min(variant_rank, len(boards) - 1)]
-        storyboard, motion_matched = pick[2], pick[3]
-        payoff_info, slot_plan = pick[5], pick[6]
-        storyboard_scores = [dict(b[4], variant=b[1]) for b in boards]
-        print("Storyboards: " + ", ".join(f"#{b[1]} {b[0]:.3f}" for b in boards)
-              + f" → rendering #{pick[1]}")
+        storyboard, motion_matched = pick[1], pick[2]
+        payoff_info, slot_plan = pick[4], pick[5]
+        storyboard_scores = [dict(b[3], variant=b[0], picked=picked) for b in boards]  # best first
+        print("Storyboards: " + ", ".join(f"#{b[0]} {b[3]['total']:.3f}" for b in boards)
+              + f" → rendering #{pick[0]} ({picked})")
     else:
         storyboard, motion_matched = make_board(seed0)
     storyboard = look_mod.frame_exact(storyboard, total_frames, FPS)

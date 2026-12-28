@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from carlecool import main, stylegate, theme_gate
+from carlecool import main, stylegate, theme_gate, video
 
 RUN_TITLES_OFF = ["Horses in the mountains", "Slow-motion surfing", "Woman playing tennis with a friend",
                   "horse racing, racehorse, jockey, starting gate, race track", "dragon boat racing paddling",
@@ -77,6 +77,7 @@ def test_violations_name_every_off_theme_clip(motorsport):
 
 def test_focus_minimum_fails_instead_of_filling_up(monkeypatch):
     monkeypatch.setenv("CARLECOOL_MIN_QUALITY", "on")
+    monkeypatch.setitem(video.COVERR_BLOCK, "status", None)  # whatever ran before: another message then
     with pytest.raises(main.QualityTooLow, match="motorsport clips"):
         main.check_quality([Path("a"), Path("b"), Path("c")], 12, {}, length=18.0, what="motorsport clips")
 

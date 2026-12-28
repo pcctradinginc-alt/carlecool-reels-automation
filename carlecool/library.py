@@ -164,12 +164,12 @@ def v2_fit(entry: dict, director: str, theme: str | None, plan: dict | None, rul
     title, query = str(entry.get("title") or ""), str(entry.get("query") or "")
     reason = theme_gate.topic_reason(title, query, rule) if rule else None
     video = Video(str(entry.get("id") or ""), str(entry.get("source") or "coverr"), title=title)
-    feats = director_scoring.features(video, entry.get("dna") or {}, plan or {"director": director},
-                                      topic_strength=theme_gate.topic_strength(title, query, rule) if rule else None,
-                                      uses=uses if uses is not None else len(entry.get("runs") or []))
     from . import direction
-    result = director_scoring.score(direction.profile(director).get("scoring") or {}, feats)
-    fit = {"score": result["score"], "coverage": result["coverage"], "parts": result["parts"],
+    _, result, _ = director_scoring.rated(direction.profile(director).get("scoring") or {}, video, entry.get("dna") or {},
+                                          plan or {"director": director},
+                                          topic_strength=theme_gate.topic_strength(title, query, rule) if rule else None,
+                                          uses=uses if uses is not None else len(entry.get("runs") or []))
+    fit = {"score": result["score"], "bar": result["bar"], "coverage": result["coverage"], "parts": result["parts"],
            "version": direction.version(director), "at": _now()}
     themes_ok = dict(((entry.get("director_fit") or {}).get(director) or {}).get("themes") or {})
     if theme:
@@ -227,8 +227,10 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     from .stylegate import blocked_words, flag_mismatch
     from . import decisions, quarantine
     clip_scores, motif_scores = decisions.scores()
-    from . import replaced
-    floors = replaced.learned_floors()
+    from . import replaced, score_audit
+    # weaknesses learned from exchanged clips: only when they were proven on later exchanges
+    floors = {s: replaced.learned_floors() if score_audit.decides("clips", "learned_traits", s) else {}
+              for s in ("stock", "private")}
     pool = []
     entries = data.get("clips") or {}
     creators = Counter(e.get("creator_name") for e in entries.values() if e.get("creator_name"))
@@ -280,7 +282,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
             score += 0.05 if theme and e.get("theme") == theme else 0.0
         score += COMMONS_BONUS if e.get("source") == "wikimedia" else 0.0  # owner, 11 Dec: use Commons
         score += decisions.adjustment(video, clip_scores, motif_scores)
-        score -= replaced.trait_penalty(dna, floors)  # owner, 10 Dec: weaknesses of replaced clips
+        score -= replaced.trait_penalty(dna, floors[score_audit.source_of([cid])])
         if clip_scores.get(cid, 0) < 0:
             counts["negative_feedback_ranked_not_banned"] += 1
         score += 0.02 * max(0, min(3, creators.get(e.get("creator_name"), 0) - 1))  # Phase 2: clips of the same producer / series fit together

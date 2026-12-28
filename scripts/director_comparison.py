@@ -179,8 +179,8 @@ def produce(assets: Path, director: str, theme: str) -> dict:
             "rules": {k: v for k, v in comp.items() if k.endswith("_ok")},
             "identity_failed": comp.get("identity_failed"), "identity_unverified": comp.get("identity_unverified"),
             "archive_share": comp.get("archive_share"), "people_share": comp.get("people_share"),
-            "narrative_total": next((b.get("narrative_total") for b in meta.get("storyboard_scores") or []
-                                     if b.get("narrative_total") is not None), None),
+            "functions": next((b.get("functions") for b in meta.get("storyboards") or []
+                               if b.get("functions") is not None), None),
             "motion_peaks_on_beat": meta.get("motion_peaks_on_beat"),
             "clips_used": sorted({(meta.get("video_ids") or [])[s["source_index"]] for s in shots
                                   if s.get("source_index") is not None

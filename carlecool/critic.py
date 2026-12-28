@@ -1,9 +1,11 @@
 """Storyboard choice + independent Visual Critic (owner's plan, package D, 27 Nov).
 
-1. Three storyboards, keep the best (`plan_score`): render.py builds three candidate edits
-   (different clip rotations, each ordered by the coherence engine) and scores them BEFORE
-   rendering — coherence of the transitions, quality of the clip windows used, strength of
-   the opening, variety of shot sizes, no repeated clips. Only the best one is rendered.
+1. Three storyboards: render.py builds three candidate edits (different clip rotations, each
+   ordered by the coherence engine) and `plan_score` measures them BEFORE rendering —
+   coherence of the transitions, quality of the clip windows used, strength of the opening,
+   variety of shot sizes, no repeated clips. `choose` picks one. Since 27 Dec the measured
+   values only take part when score_audit.py proved them on the owner's later answers;
+   what he asked for himself (reject reasons, a director's minimum shares) always acts.
 
 2. The Visual Critic (`review`) judges the RENDERED video, separately from the director:
    does it look monotonous, incoherent, over-processed, choppy, does the loop jump? It
@@ -22,13 +24,14 @@ from pathlib import Path
 
 SAMPLE_FPS = 4
 W, H = 54, 96
-RETRY_BELOW = 0.55          # starting value; calibration.retry_threshold() replaces it once calibrated
+RETRY_BELOW = 0.55          # starting value; the flag is recorded, nothing acts on it
 SIZES = ("wide", "medium", "close", "detail")
 
 
 PLAN_WEIGHTS = {"coherence": 0.3, "quality": 0.2, "opening": 0.15, "variety": 0.15, "distinct": 0.05, "fresh": 0.1,
-                "moment": 0.05}
-WORLD = ""  # the Reel's director world (lana / night / rubin): calibration per world (main sets it)
+                "moment": 0.05}  # of the recorded total: fixed, so the same number means the same thing for ever
+PROVEN_WEIGHT = 0.2   # in the choice, for a proven value without a weight above
+STEER_WEIGHT = 0.12   # a director's minimum shares count like one reject reason of the owner
 
 
 def human_moment(shots, dna) -> float:
@@ -68,9 +71,17 @@ def reference_fit(dna, pool):
             for i, v in raw.items()}
 
 
-def plan_score(shots, dna: list[dict | None], *, fit=None, boost=None) -> dict:
-    """Score of a storyboard before rendering (0..1, higher = better) with its parts."""
-    from .coherence import reel_coherence
+def _screen_time_mean(shots, values: dict) -> float | None:
+    known = [(float(values[s.source_index]), s.duration) for s in shots if values.get(s.source_index) is not None]
+    return round(sum(v * d for v, d in known) / sum(d for _v, d in known), 4) if known else None
+
+
+def plan_score(shots, dna: list[dict | None], *, fit=None, functions=None, clip_scores=None, steer=None) -> dict:
+    """What is measured of a storyboard before rendering (0..1, higher = better), and their fixed mix.
+
+    functions: the dramaturgic function of every shot (coherence.slot_functions); clip_scores: the
+    director's score per clip; steer: bonus of the clips that a director's minimum shares ask for."""
+    from .coherence import function_score, reel_coherence
     n = len(shots)
     if n == 0:
         return {"total": 0.0}
@@ -101,17 +112,52 @@ def plan_score(shots, dna: list[dict | None], *, fit=None, boost=None) -> dict:
             elapsed += shot.duration
         parts["reference"] = .65 * full / total_len + .35 * hook / min(3., total_len)
         weights["reference"] = .18
-    for key, factor in (boost or {}).items():
-        if key in weights:
-            weights[key] *= factor
-    from .calibration import plan_multipliers
-    for k, m in plan_multipliers(WORLD).items():  # learned from the owner's verdicts (calibration.py)
-        if k in weights:
-            weights[k] *= m
     norm = sum(weights.values()) or 1.0
     parts["total"] = round(sum(weights[k] * parts[k] for k in weights) / norm, 4)
     parts["seconds"] = round(total_len, 2)
+    parts["functions"] = function_score(shots, dna, functions)
+    parts["clip_fit"] = _screen_time_mean(shots, clip_scores or {})
+    parts["steered"] = (round(sum(s.duration for s in shots if (steer or {}).get(s.source_index)) / total_len, 4)
+                        if steer else None)
     return parts
+
+
+def choose(boards: list[dict], *, boost: dict | None = None, source: str = "stock",
+           report: dict | None = None) -> tuple[list[int], str]:
+    """(numbers of the candidate edits, best first; why). `boards` = plan_score of each.
+
+    Only three things may prefer one edit to another: the owner's own reject reasons
+    (verdicts.feedback), the minimum shares of the director's profile, and values proven for this kind of
+    material (score_audit). With none of them the first edit is taken, which follows the starting weights
+    of the coherence engine; a tie goes to the earlier edit."""
+    from . import score_audit
+    weights, why = {}, []
+    asked = {("first_frame" if k == "opening" and all(b.get("first_frame") is not None for b in boards) else k):
+             float(f) - 1 for k, f in (boost or {}).items() if float(f) > 1}
+    # his reason is certain, the value that stands for it is not: one that points the wrong way for this
+    # material would do the opposite of what he asked for
+    wrong = sorted(k for k in asked if "misleading" in (score_audit.status("reels", k, source, report),
+                                                        score_audit.status("clips", k, source, report)))
+    asked = {k: v for k, v in asked.items() if k not in wrong}
+    if asked:
+        weights.update(asked)
+        why.append("owner: " + ", ".join(sorted(asked)))
+    if wrong:
+        why.append("not followed, misleading here: " + ", ".join(wrong))
+    if any(b.get("steered") for b in boards):
+        weights["steered"] = STEER_WEIGHT
+        why.append("director's minimum shares")
+    proven = [k for k in score_audit.PLAN_KEYS if score_audit.decides("reels", k, source, report)]
+    for k in proven:
+        key = score_audit.PLAN_KEYS[k]
+        weights[key] = weights.get(key, 0.0) + PLAN_WEIGHTS.get(key, PROVEN_WEIGHT)
+    if proven:
+        why.append("proven: " + ", ".join(proven))
+
+    def value(b):
+        return round(sum(w * float(b[k]) for k, w in weights.items() if b.get(k) is not None), 6)
+    order = sorted(range(len(boards)), key=lambda i: (-value(boards[i]), i))
+    return order, "; ".join(why) or "first edit"
 
 
 def _frames(path: Path):
@@ -263,7 +309,6 @@ def review(path: Path, details: dict, *, compression: bool = True) -> dict:
         score = 0.7 * score + 0.3 * min(1.0, coh / 0.75)
     score = round(score, 3)
     serious = any(i.startswith(("incoherent", "monotonous", "over-processed", "the same clip")) for i in issues)
-    from .calibration import retry_threshold
     return {"score": score, "technical": technical, "aesthetic": issues, "issues": technical + issues,
-            "retry": (serious or score < retry_threshold(RETRY_BELOW)) and not material_limited,
+            "retry": (serious or score < RETRY_BELOW) and not material_limited,
             "material_limited": material_limited, "measures": measures}

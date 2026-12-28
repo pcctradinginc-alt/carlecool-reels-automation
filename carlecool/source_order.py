@@ -43,7 +43,7 @@ def good(quality, score) -> bool:
 def good_entry(entry: dict, director: str | None) -> bool:
     """The same bar for a clip of the footage library."""
     fit = (entry.get("director_fit") or {}).get(director) or {}
-    return good((entry.get("dna") or {}).get("quality"), fit.get("score"))
+    return good((entry.get("dna") or {}).get("quality"), fit.get("bar", fit.get("score")))
 
 
 def free_places(selected: list, places: int, archive_max: int | None, weak: int = 0) -> int:
