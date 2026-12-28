@@ -66,7 +66,8 @@ not monitor chats. Never assume that someone else's compilation is cleared.
 Clips are stored as release assets of the PRIVATE repository
 `pcctradinginc-alt/carlecool-footage` (no extra provider, no storage fee for release
 assets; up to 1,000 files per release, each below 2 GiB; clips are spread over 16
-releases). The code refuses to read or write if that repository is not private.
+releases). When a release holds 950 files, new ones go to a further release of the same name with
+`-part2`, `-part3` … (created by the code). Every file stays where it is, and all parts are read. The code refuses to read or write if that repository is not private.
 
 1. Actions variables (already set): `CARLECOOL_SCENE_STORE=github`,
    `FOOTAGE_REPO=pcctradinginc-alt/carlecool-footage`.
@@ -141,6 +142,19 @@ history and approval path. The public catalogue excludes private records.
 Reel metadata can include opaque clip IDs, topics and a private evidence reference.
 Remove an index from the private prefix to withdraw a batch before the next run.
 An existing preview must be rejected separately. Import never publishes a reel.
+
+### One bundle instead of hundreds of requests (GitHub storage)
+
+GitHub allows 5,000 requests an hour for the account, shared by all runs and imports. Read file by
+file, the archive took 638 of them (446 index and 182 movement files, 27 Dec) and four minutes.
+`carlecool/scene_bundle.py` keeps exact copies of these files in one zip (release `scenes-v1-bundle`):
+
+- The listing of the store decides. Removed files are not used, new files are read, and a copy counts
+  only if its SHA-256 is the one GitHub lists for the file. Without a usable bundle every file is read.
+- Every import and every movement backfill renews the bundle at its end. The three newest are kept.
+  Only bundles can be deleted by the code; index, movement, inbox and clip files cannot.
+- Count: `python -m carlecool.scene_bundle`. Write now: `python -m carlecool.scene_bundle --apply`, or
+  start "Private scenes — measure movement" with `dry_run` off.
 
 Tests: python -m pytest -q tests/test_scene_import.py (FFmpeg, Tesseract,
 Python 3.11+, requirements.txt and pytest). The fixture uses a memory store and

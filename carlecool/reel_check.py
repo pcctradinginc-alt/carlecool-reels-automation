@@ -1,0 +1,184 @@
+"""The finished Reel measured against its plan: the Quality side of the renderer.
+
+Everything is read from the delivered MP4, decoded again: movements and cuts against the sound, the loop seam, the
+opening, match cuts, the length. At most two targeted corrections follow (the sound against the picture), each with
+a new check of the file. Nothing else is smoothed over; what fails or cannot be measured is reported.
+"""
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+
+from . import opening, sampling, song_structure, sync_plan, sync_v4, validation
+from .cinematic import FPS
+from .edit_plan import Brief, EditPlan
+from .media import run
+
+
+def measure_loop_seam(path: Path) -> float | None:
+    """Movement across the loop seam of the finished Reel (formats.seam_ratio)."""
+    import numpy as np
+    from . import formats
+    w, h, k = 96, 168, 4
+    try:
+        tail = subprocess.run(["ffmpeg", "-v", "error", "-sseof", f"-{(k + 1) / FPS:.4f}", "-i", str(path),
+                               "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                              capture_output=True, timeout=60).stdout
+        head = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-frames:v", str(k),
+                               "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                              capture_output=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    size = w * h
+    t_frames = [np.frombuffer(tail[i * size:(i + 1) * size], dtype=np.uint8).reshape(h, w)
+                for i in range(len(tail) // size)][-k:]
+    h_frames = [np.frombuffer(head[i * size:(i + 1) * size], dtype=np.uint8).reshape(h, w)
+                for i in range(len(head) // size)][:k]
+    if len(t_frames) < k or len(h_frames) < k:
+        return None
+    return formats.seam_ratio(t_frames + h_frames)
+
+
+def measure_sync(path: Path, points: list[float], fps: float, cuts: list[float] | None = None) -> dict | None:
+    """Audit 16 Dec: after rendering, the REAL distance between each planned picture impulse
+    and its music accent, measured in the finished video at full frame rate."""
+    from . import look as look_mod
+    if not points:
+        return None
+    errors, found_s = [], []
+    cuts = sorted(cuts or [])
+    for p in points:
+        lo = max([c for c in cuts if c <= p] or [0.0]) + 1.5 / fps
+        hi = min([c for c in cuts if c > p] or [p + 1.0]) - 1.5 / fps
+        found = look_mod.refine_impulse(path, p, lo=lo, hi=hi)  # None without clear evidence
+        if found is not None:
+            errors.append(round((found - p) * 1000))
+            found_s.append(found)
+    if not errors:
+        return None
+    frame_ms = 1000 / fps
+    import statistics
+    # found_s: impulse times in the export; validation compares them with the HEARD accents
+    return {"points": len(errors), "planned": len(points), "found_s": found_s,
+            "median_abs_ms": int(statistics.median(abs(e) for e in errors)),
+            "within_one_frame": sum(1 for e in errors if abs(e) <= frame_ms + 1), "errors_ms": errors}
+
+
+def check(brief: Brief, plan: EditPlan, retakes, shots: "ShotFacts", output: Path, mux) -> dict:
+    """What the finished file really shows. `mux(start)` joins picture and sound again from another song second."""
+    # Sync V4: the finished file is measured with the detector the movements were planned with
+    v4_plan = bool(retakes.sync.report)
+    sync = sync_plan.measure(output, plan.points, plan.cut_times) if v4_plan else \
+        measure_sync(output, plan.points, FPS, plan.cut_times)
+    if sync:
+        print(f"Motion sync measured in the Reel: {sync['within_one_frame']}/{sync['points']} "
+              f"impulses within one frame of the beat (median {sync['median_abs_ms']} ms)"
+              + (f"; {len(plan.points)} planned, errors {sync['errors_ms']} ms" if v4_plan else ""))
+    seam = measure_loop_seam(output)
+    report = _director_check(brief, plan, retakes, shots, output, mux, sync, seam) if brief.v3 else None
+    if plan.format is not None:
+        print(f"Story format: {plan.format['format']} ({'applied' if plan.format.get('applied') else 'fallback'})"
+              + (f"; loop seam {seam}" if seam is not None else ""))
+    return {"motion_sync": sync, "loop_seam": seam, "v3": report}
+
+
+def _director_check(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
+    """Creative Engine V3: the finished MP4 decoded again (validation.py, opening.py)."""
+    measured = _measured(brief, plan, retakes, shots, output, mux, sync, seam)
+    cuts, matches = plan.cut_times, plan.facts["matches"]
+    strategy = opening.strategy_of((plan.format or {}).get("format"), brief.hook_strategy,
+                                   bool(matches and matches[0][0] == 0))
+    opened = opening.measure(output, FPS, cuts[0] if cuts else None,
+                             (brief.v3.get("hook_strategy") or {}).get("openings"), strategy)
+    found = sampling.measure_matches(output, [cuts[i] for i, _ in matches if i < len(cuts)], FPS) if matches else []
+    verdict = measured.get("verdict") or {}
+    print(f"Sound against the plan: {measured.get('audio_offset_vs_plan_ms')} ms, drift "
+          f"{measured.get('audio_drift_ms')} ms (measured by: {measured.get('audio_offset_method')})")
+    if sync_v4.enabled():
+        print("Sync V4, finished file: " + ", ".join(f"{k} {measured.get(k)}" for k in (
+            "audio_offset_vs_plan_ms", "audio_drift_ms", "cut_sync_within_80ms", "cut_measurement_coverage",
+            "cuts_not_found_in_picture", "cuts_without_audible_accent", "motion_sync_within_80ms",
+            "motion_events_planned", "motion_events_measured", "median_sync_error_ms")))
+    print(f"V3 validation: {verdict.get('status')}; violations {verdict.get('violations') or 'none'}; "
+          f"unmeasured {verdict.get('unmeasured') or 'none'}")
+    print(f"Opening (first 2 s): score {opened.get('score')} {opened.get('flags') or ''}")
+    return {"validation": measured, "opening": opened, "opening_candidates": plan.facts.get("opening_candidates", []),
+            "sampling": {"effects": shots.effects, "skipped": plan.facts["effects_skipped"]},
+            "corrections": shots.corrections,
+            "match_cuts": {"planned": [{"cut": i + 1, "similarity": sc} for i, sc in matches], "measured": found},
+            "twist": plan.twist}
+
+
+def _measured(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
+    features, starts, cuts, length = brief.features, plan.starts, plan.cut_times, brief.length
+    holds = []
+    for i, eff in plan.effects.items():
+        if eff["kind"] == "freeze":
+            holds.append((starts[i] + eff["hold_from_frame"] / FPS, starts[i] + plan.shots[i].duration))
+        elif eff["kind"] == "stutter":
+            holds.append((starts[i], starts[i] + plan.shots[i].duration))
+    events = sorted({round(float(t), 4) for name in ("beats", "kicks", "downbeats")
+                     for t in (getattr(features, name, ()) or ())})
+    # off-beat cuts are marked from the PLAN (> 120 ms from every planned music event),
+    # before the export is looked at; only these are left out of the sync check
+    marked = events + list(retakes.sync.heard or ())    # Sync V4: a cut placed on a heard accent is checked too
+    offbeat = {k for k, c in enumerate(cuts) if not marked or min(abs(c - e) for e in marked) > 0.12}
+    part = brief.work / "song_part.wav"   # the song as planned, not as muxed
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{float(features.excerpt_start):.4f}", "-t",
+         f"{length:.4f}", "-i", str(brief.audio), "-vn", str(part)])
+    song = validation.decode_audio(part)
+
+    def look() -> dict:
+        return validation.measure(
+            output, fps=FPS, planned_cuts=cuts, music_events=events, motion=dict(sync or {}, planned=len(plan.points)),
+            planned_holds=holds, planned_length=float(length),
+            unmeasurable_cuts={k for k in range(len(cuts)) if plan.look[k + 1]["dissolve_in"] > 0},
+            gate=brief.v3.get("quality_gate"), loop_seam=seam, offbeat_cuts=offbeat,
+            beat_period=(60.0 / float(features.bpm)) if getattr(features, "bpm", 0) else None,
+            motion_required=bool((brief.v3.get("motion_sync") or {}).get("required")),
+            loop_planned=bool((plan.format or {}).get("format") == "impossible_loop"
+                              or "loop" in str(brief.story.get("dramaturgy") or "") or plan.loop_sealed),
+            loop_rendered=bool(plan.loop_sealed), song=song, dense=sync_v4.enabled())
+    try:
+        measured = _sound_in_place(look, mux, float(features.excerpt_start), shots.corrections)
+        measured["render_attempts"] = 1 + sum(1 for c in shots.corrections if c.get("fix") == "audio re-muxed")
+        return measured
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        return {"error": f"{type(exc).__name__}: {exc}"[:200],
+                "verdict": {"status": "unmeasured", "violations": [], "unmeasured": ["all"]}}
+
+
+def _sound_in_place(look, mux, start: float, corrections: list) -> dict:
+    """Independent audit (P0.4): at most two TARGETED corrections, each a new export of the delivered file and a
+    new check of it. Correctable here: the audio sitting against the plan (global offset) or ending off the
+    picture. Everything else stays a reported failure for the owner — never smoothed over."""
+    measured, watched = look(), ("audio_offset_vs_plan_ms", "av_end_offset_ms", "av_start_offset_ms")
+    for attempt in (1, 2):
+        fixable = [v for v in (measured.get("verdict") or {}).get("violations") or []
+                   if v.startswith(("audio offset vs plan", "A/V end", "A/V start"))]
+        # only a measurement against the song itself may move the sound; an estimate from the
+        # accents heard stays a reported failure
+        exact = measured.get("audio_offset_method") == "song"
+        if not exact:
+            fixable = [v for v in fixable if not v.startswith("audio offset vs plan")]
+        if not fixable:
+            break
+        shift = (measured.get("audio_offset_vs_plan_ms") or 0.0) / 1000.0 if exact else 0.0
+        before = {k: measured.get(k) for k in watched}
+        start = max(0.0, start + shift)
+        mux(start)
+        measured = look()
+        technical = (measured.get("verdict") or {}).get("technical")
+        corrections.append({"pass": attempt, "reason": fixable, "fix": "audio re-muxed",
+                            "excerpt_start_shift_ms": round(shift * 1000, 1), "before": before,
+                            "after": {k: measured.get(k) for k in before}, "technical_after": technical})
+        print(f"Correction pass {attempt}: {', '.join(fixable)} → audio re-muxed "
+              f"({shift * 1000:+.0f} ms), new check: {technical}")
+    return measured
+
+
+def song_report(plan: EditPlan, checked: dict) -> dict | None:
+    """Breaks and drops of the song against the cuts found in the file."""
+    events = plan.facts["song_events"]
+    return song_structure.report(events, plan.protected, plan.facts["structure_notes"], [0.0, *plan.cut_times],
+                                 ((checked["v3"] or {}).get("validation") or {}).get("cuts_found_s")) if events else None

@@ -81,6 +81,37 @@ def test_private_scenes_fill_most_slots_before_stock(monkeypatch, tmp_path):
     assert len(private) == 11 and other == []
 
 
+def test_the_owners_scenes_may_fill_every_slot_and_scarcity_is_reported(monkeypatch, tmp_path):
+    from carlecool import health
+    notes = []
+    monkeypatch.setattr(health, "note", lambda *a, **k: notes.append(a))
+    monkeypatch.setattr(scene_store, "hydrate", lambda *a, **k: None)
+    assert library.PRIVATE_SHARE == 1.0
+    real = monkeypatch.setenv
+    monkeypatch.setattr(monkeypatch, "setenv", lambda k, v: real(k, "on" if k == "CARLECOOL_PRIVATE_SCENES" else v))
+    first(monkeypatch, tmp_path, [scene(n, f"f{n}", 0.5, 0.6) for n in range(14)], 20, private_limit=14)
+    assert notes == []
+    first(monkeypatch, tmp_path, [scene(n, f"f{n}", 0.5, 0.6) for n in range(3)], 20, private_limit=14)
+    assert [n[0] for n in notes] == ["Eigenes Material"] and "ballet dance: 3 freie Szenen" in notes[0][1]
+
+
+def test_an_unreadable_archive_is_an_error_in_the_mail_not_scarce_material(monkeypatch, tmp_path):
+    from carlecool import health
+    from carlecool.scene_store_github import AccessDenied
+    notes = []
+    monkeypatch.setattr(health, "note", lambda *a, **k: notes.append(a))
+
+    def denied(*a, **k):
+        raise AccessDenied("GitHub storage: HTTP 401 on GET")
+    monkeypatch.setattr(scene_store, "hydrate", denied)
+    real = monkeypatch.setenv
+    monkeypatch.setattr(monkeypatch, "setenv", lambda k, v: real(k, "on" if k == "CARLECOOL_PRIVATE_SCENES" else v))
+    private, other = first(monkeypatch, tmp_path, [], 20)
+    assert private == [] and len(other) == 7                      # the Reel is still made
+    assert len(notes) == 1 and notes[0][0] == "Privates Archiv" and notes[0][2] == "error"
+    assert "FOOTAGE_TOKEN abgelaufen" in notes[0][1]
+
+
 def test_a_small_theme_keeps_the_old_share(monkeypatch, tmp_path):
     private, other = first(monkeypatch, tmp_path, [scene(n, f"f{n}", 0.5, 0.6) for n in range(3)], 20)
     assert len(private) == 3 and len(other) == 4

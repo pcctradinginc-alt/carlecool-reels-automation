@@ -181,6 +181,48 @@ THEME_ROUTES = {
     "new_york": (("dexter_navy", "new_york"), ("dexter_navy", "street_culture")),
     "tennis": (("woodkid", "tennis"),),
     "athletics": (("woodkid", "athletics"),),
+    # owner delivery of 23 Dec
+    "los_angeles": (("dexter_navy", "los_angeles"),),
+    "classic_hollywood": (("anthony_mandler", "classic_hollywood"), ("dexter_navy", "los_angeles")),
+    "running": (("sport", "running"), ("anthony_mandler", "running")),
+    "classic_cars": (("woodkid", "classic_cars"), ("anthony_mandler", "road_trip")),
+    "night_driving": (("dexter_navy", "night_driving"), ("woodkid", "classic_cars")),
+    "american_football": (("sport", "american_football"), ("anthony_mandler", "american_football")),
+    "summer_holidays": (("anthony_mandler", "summer_holidays"), ("anthony_mandler", "road_trip")),
+    "london_paris": (("dexter_navy", "london_paris"),),
+    "road_trip": (("anthony_mandler", "road_trip"),),
+    "cosmic_lab": (("visual_sampling", "cosmic_lab"),),
+    # every other rotating theme, so that a later delivery needs no code change
+    # parties and crowds without a visible DJ are no music machines; clips of a DJ at the decks
+    # are delivered as music_machines and reach both directors
+    "nightlife_dj": (("dexter_navy", "nightlife_dj"),),
+    "music_machines": (("visual_sampling", "music_machines"), ("dexter_navy", "nightlife_dj")),
+    "studio": (("dexter_navy", "studio"),),
+    "tokyo": (("dexter_navy", "tokyo"),),
+    "rooftop_friends": (("dexter_navy", "rooftop_friends"),),
+    "photography": (("dexter_navy", "photography"),),
+    "skate_bmx": (("dexter_navy", "skate_bmx"), ("diamond_visuals", "street_sports")),
+    "surfing": (("anthony_mandler", "surf_culture"), ("anthony_mandler", "surf_friends"),
+                ("dexter_navy", "surfing")),
+    "motorsport": (("woodkid", "motorsport"), ("dexter_navy", "motorsport"),
+                   ("anthony_mandler", "vintage_motorsport")),
+    "boxing": (("woodkid", "boxing"), ("anthony_mandler", "boxing_history")),
+    "swimming": (("woodkid", "swimming"),),
+    "equestrian": (("woodkid", "equestrian"),),
+    "monuments": (("woodkid", "monuments"),),
+    "ocean": (("woodkid", "ocean"),),
+    "mountains_volcano": (("woodkid", "mountains_volcano"),),
+    "elegance": (("woodkid", "elegance"),),
+    "soccer": (("sport", "soccer"),),
+    "baseball": (("anthony_mandler", "baseball"),),
+    "ranch_rodeo": (("anthony_mandler", "ranch_rodeo"),),
+    "family_archives": (("anthony_mandler", "family_archives"),
+                        ("anthony_mandler", "family_homecoming")),
+    "kindness": (("anthony_mandler", "kindness"),),
+    "road_trip_friends": (("anthony_mandler", "road_trip_friends"),),
+    "mechanical_orchestra": (("visual_sampling", "mechanical_orchestra"),),
+    "archive_remix": (("visual_sampling", "archive_remix"),),
+    "infinite_motion": (("visual_sampling", "infinite_motion"),),
 }
 LICENSED_THEMES = ARCHIVE_THEMES | {"ballet_dance"} | set(THEME_ROUTES)
 ARCHIVE_DIRECTORS = {"sport", "woodkid", "diamond_visuals", "dexter_navy", "anthony_mandler", "visual_sampling"}
@@ -194,6 +236,18 @@ def licensed_archive(item):
             and item.get("owner_reviewed") is True
             and item.get("download_authorized") is True
             and item.get("consent") is True)
+
+
+def overlay_zones(item):
+    """Zones (x0, y0, x1, y1 as shares of the picture) with an app button or caption that the
+    reviewed crop must leave out by zooming."""
+    zones = item.get("avoid") or []
+    if len(zones) > 5 or any(
+        len(z) != 4 or not all(type(v) in (int, float) and 0 <= v <= 1 for v in z)
+        or z[0] >= z[2] or z[1] >= z[3] for z in zones
+    ):
+        raise ValueError("Invalid overlay zone")
+    return [tuple(z) for z in zones]
 
 
 def archive_routes(theme):

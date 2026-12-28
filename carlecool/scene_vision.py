@@ -228,12 +228,30 @@ def track(src, start, length):
     return np.array(xs)[:, 0], smoothed, h, w, min(fps, 60)
 
 
-def fit_letterbox(src, start, length, dest, rows):
-    """Retain the complete active image on a blurred portrait background."""
+def free_columns(avoid):
+    """Widest upright strip (left, right as shares of the width) beside every overlay zone."""
+    edges = [0.0]
+    strips = []
+    for x0, x1 in sorted((z[0], z[2]) for z in avoid):
+        strips.append((edges[-1], x0))
+        edges.append(max(edges[-1], x1))
+    strips.append((edges[-1], 1.0))
+    left, right = max(strips, key=lambda s: s[1] - s[0])
+    if right - left < 0.5:
+        raise ValueError("Overlay covers the active image")
+    return left, right
+
+
+def fit_letterbox(src, start, length, dest, rows, avoid=()):
+    """Retain the complete active image on a blurred portrait background; app buttons at a side
+    (``avoid``) are cut off, for recordings too small for the reviewed 9:16 crop."""
     top, height = rows
+    left, right = free_columns(avoid)
     if not (type(top) is int and type(height) is int and top >= 0 and height >= 300):
         raise ValueError("Invalid active image")
-    filters = (f"crop=iw:{height}:0:{top},fps=30,split=2[base][shot];"
+    columns = (f"crop=iw:{height}:0:{top}" if (left, right) == (0.0, 1.0) else
+               f"crop=trunc(iw*{right - left:.4f}/2)*2:{height}:trunc(iw*{left:.4f}/2)*2:{top}")
+    filters = (f"{columns},fps=30,split=2[base][shot];"
                "[base]scale=180:320:force_original_aspect_ratio=increase,"
                "crop=180:320,gblur=sigma=12,scale=720:1280,setsar=1[bg];"
                "[shot]scale=720:1280:force_original_aspect_ratio=decrease:"

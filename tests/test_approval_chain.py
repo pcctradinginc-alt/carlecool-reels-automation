@@ -12,7 +12,7 @@ import pytest
 from carlecool import masterstore
 from carlecool.approve import verify_artifact
 from carlecool.mailstore import SAFE_OUTPUT, fetch_reel_from_sent
-from carlecool.main import variant_b_path
+from carlecool.reel_delivery import variant_b_path
 from carlecool.review import create_review, encode_issue_data, send_review_email
 from test_public_gmail import FakeIMAP, FakeSMTP
 

@@ -63,7 +63,7 @@ Built **on top of** v4 (the reverted Creative v5 replaced the v4 search lanes an
 
 ### Song naming and end title card
 
-- **Pexels:** removed (owner, 13 Dec — Pexels issues no new API keys). Stock comes from Pixabay and Coverr.
+- **Pexels:** removed (owner, 13 Dec — Pexels issues no new API keys). Stock comes from Pixabay and Coverr, after the own archive and the free archives and only when the clip is good (docs/source-order.md).
 - **Song name everywhere:** `carl e cool - <title>` (spelling of the Apple Music/Deezer profile; override with variable `CARLECOOL_ARTIST_NAME`) on Instagram's audio label (`audio_name` / Zernio `audioName`), caption, review mail and approval issue. TikTok has no API field for the sound name.
 - **Caption:** first line `🎧 carl e cool - <title>`, then footage credits and hashtags (no track link line).
 - **Smart 9:16 crop for landscape clips:** instead of a centre crop (which keeps only the middle ~32 % and often misses the subject), each shot's frames are analysed (motion spread to subject width, plus detail and a mild centre prior) and the 9:16 window is placed on the most interesting area; if the subject moves, the crop pans smoothly (eased, speed-limited). Portrait clips are untouched. Disable with variable `CARLECOOL_SMART_CROP=false`.
@@ -240,7 +240,9 @@ The smoke test synthesizes a tone and visual test pattern, renders a shortened 2
 - `carlecool/soundcloud.py`: latest 20 uploaded public tracks.
 - `carlecool/audio.py`, `carlecool/analysis.py`: original-only audio lookup and BPM/energy/mood.
 - `carlecool/keywords.py`, `carlecool/video.py`: 60 licensed-stock queries organized into three aesthetic lanes.
-- `carlecool/render.py`: portrait video montage.
+- `carlecool/edit.py`: every decision about the edit, handed over as a locked plan (`edit_plan.py`);
+  `carlecool/render.py` turns it into the video, `carlecool/reel_check.py` measures the finished file.
+  Who decides what: `docs/architecture.md`.
 - `carlecool/review.py`, `carlecool/mailstore.py`: private exact-MP4 Gmail transfer, public metadata-only review Issue; no posting.
 - `carlecool/approve.py`, `carlecool/instagram.py`: fixed-asset approval, audit log and Meta publishing.
 - `.github/workflows/daily-reel.yml`, `approve-reel.yml`, `test.yml`: workflow orchestration and tests.

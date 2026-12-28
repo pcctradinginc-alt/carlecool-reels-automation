@@ -557,7 +557,7 @@ def test_licensed_dance_needs_the_same_evidence_and_exact_bytes(monkeypatch):
     assert not owner_reviewed(batch.CameraJob(good), "b" * 64)
     monkeypatch.setattr(batch, "restore", lambda *_: pytest.fail("must stop before the file"))
     for change in ({"licence_url": ""}, {"licence": ""}, {"consent": False}, {"download_authorized": False},
-                   {"owner_reviewed": False}, {"theme": "motorsport"}):
+                   {"owner_reviewed": False}, {"theme": "classic_tennis"}):
         with pytest.raises(ValueError):
             batch.import_camera(batch.CameraJob(dict(good, **change)), None, "test")
 
@@ -583,3 +583,64 @@ def test_licensed_theme_scenes_reach_only_their_named_directors(monkeypatch):
     assert offered("anthony_mandler", "friendship") and offered("dexter_navy", "rooftop_friends")
     assert not offered("woodkid", "ballet_dance") and not offered("dexter_navy", "new_york")
     assert not offered("diamond_visuals", "grace_grit") and not offered("diamond_visuals", "street_sports")
+
+
+def test_every_rotating_theme_can_take_an_owner_delivery():
+    """A new delivery must not need a code change: each rotating theme of an active director
+    is reached by the archive, either directly or through one of the collections."""
+    from carlecool import camera_batch as batch, directors
+    reached = {route for theme in batch.LICENSED_THEMES - {"ballet_dance"}
+               for route in batch.archive_routes(theme)} | set(batch.ROUTES)
+    # new recordings of tennis, skating and streetball go to skate_bmx, tennis and the basketball
+    # collection instead; visual_sampling/grace_grit draws on the ballet and hip-hop collections itself
+    missing = {(name, theme) for name in batch.ARCHIVE_DIRECTORS
+               for theme, spec in directors.get(name)["themes"].items()
+               if spec.get("rotation") != "off" and (name, theme) not in reached}
+    assert missing <= {("anthony_mandler", "classic_tennis"), ("anthony_mandler", "california_skate"),
+                       ("dexter_navy", "streetball"), ("visual_sampling", "grace_grit")}
+
+
+def test_a_party_without_a_dj_is_no_music_machine():
+    from carlecool.camera_batch import archive_routes
+    assert archive_routes("nightlife_dj") == [("dexter_navy", "nightlife_dj")]
+    assert archive_routes("music_machines") == [("dexter_navy", "nightlife_dj"),
+                                                ("visual_sampling", "music_machines")]
+
+
+def test_an_app_button_is_left_out_by_zooming(tmp_path):
+    from carlecool import camera_batch as batch, scene_vision
+    src, out = tmp_path / "s.mp4", tmp_path / "o.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                    "color=c=gray:s=1000x1590:r=30:d=3,drawbox=y=1500:w=500:h=90:c=red:t=fill",
+                    "-pix_fmt", "yuv420p", str(src)], check=True)
+    zones = batch.overlay_zones({"avoid": [[0, 0.88, 1, 1]]})
+    assert scene_vision.portrait(src, 0, 3, out, avoid=zones, allow_text=True) is None
+    ok, frame = scene_vision.cv2.VideoCapture(str(out)).read()
+    assert ok and frame.shape[:2] == (1280, 720)
+    assert int(frame[..., 2].max()) - int(frame[..., 0].min()) < 40          # no red left
+    assert batch.overlay_zones({}) == []
+    for bad in ([[0, 0.5, 1]], [[0, 0.9, 1, 0.8]], [[0, 0, 1, 2]], [["0", 0, 1, 1]]):
+        with pytest.raises(ValueError):
+            batch.overlay_zones({"avoid": bad})
+
+
+@pytest.mark.parametrize("title, kept", [("Paris at night, sports ground below the Eiffel Tower", True),
+                                         ("Paris at night with a christmas tree", False)])
+def test_a_reviewed_clip_is_checked_by_its_own_title(tmp_path, monkeypatch, title, kept):
+    from carlecool.camera_batch import CameraJob
+    src = tmp_path / "source.media"
+    src.write_bytes(b"film")
+    job = CameraJob(theme="london_paris", director="dexter_navy", rights="licensed", licence="Permission",
+                    licence_url="https://example.org/p", owner_reviewed=True, download_authorized=True,
+                    consent=True, sha256=hashlib.sha256(b"film").hexdigest(), title=title, id="X",
+                    windows=[[0, 5]])
+    monkeypatch.setattr(imp.owner_footage, "probe", lambda p: {"width": 1000, "height": 1634, "fps": 60, "duration": 9})
+    monkeypatch.setattr(vision, "portrait", lambda p, s, n, out, **kw: out.write_bytes(b"cut") and None)
+    monkeypatch.setattr(vision, "fingerprints", lambda p: ["0"] * 3)
+    monkeypatch.setattr(vision, "duplicate", lambda sig, known: False)
+    monkeypatch.setattr(imp.quarantine, "file_issue", lambda p: None)
+    monkeypatch.setattr(imp.shot_analysis, "analyze", lambda p, clip=None: {"quality": 0.5, "duration": 5.0})
+    entries = []
+    stats = imp.analyze(src, job, tmp_path, {}, object(), lambda d: None, lambda c, e, p: entries.append(e))
+    assert len(entries) == int(kept) and stats.get("policy", 0) == int(not kept)
+    assert not kept or entries[0]["title"] == title

@@ -57,7 +57,7 @@ def test_foreign_or_empty_set_fails_closed():
 def test_manual_song_pick_by_title_or_id():
     import pytest
     from types import SimpleNamespace
-    from carlecool.main import pick_song
+    from carlecool.reel_direction import pick_song
     tracks = [SimpleNamespace(id="1", title="carl e cool - donkey (eah)"),
               SimpleNamespace(id="2437525044", title="carl e cool - hardcorevibes")]
     assert pick_song(tracks, "") is None

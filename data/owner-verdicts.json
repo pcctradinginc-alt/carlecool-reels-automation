@@ -832,6 +832,269 @@
    "production": "regular",
    "track_id": "2437525044",
    "excerpt": "second"
+  },
+  {
+   "issue": 502,
+   "verdict": "rejected",
+   "at": "2026-12-23T13:32:05+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound"
+   ],
+   "theme": "grace_grit",
+   "director": "diamond_visuals",
+   "director_version": "3.3.0",
+   "slot": "2026-12-23",
+   "production": "regular",
+   "track_id": "2437525053",
+   "excerpt": "hook"
+  },
+  {
+   "issue": 510,
+   "verdict": "rejected",
+   "at": "2026-12-23T16:45:51+00:00",
+   "reason": "opening",
+   "reasons": [
+    "opening",
+    "emotion"
+   ],
+   "theme": "california_skate",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2437525047",
+   "excerpt": "second"
+  },
+  {
+   "issue": 512,
+   "verdict": "rejected",
+   "at": "2026-12-23T18:08:39+00:00",
+   "reason": "footage_or_theme",
+   "reasons": [
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics"
+   ],
+   "theme": "running",
+   "director": "sport",
+   "director_version": "3.1.0",
+   "slot": "2026-12-23-4",
+   "production": "regular",
+   "track_id": "2437525056",
+   "excerpt": "start",
+   "scenes": [
+    10
+   ],
+   "scene_clips": [
+    "vX4nZgcRrJ"
+   ]
+  },
+  {
+   "issue": 518,
+   "verdict": "rejected",
+   "at": "2026-12-23T21:25:54+00:00",
+   "reason": "off_theme",
+   "reasons": [
+    "off_theme",
+    "footage_or_theme",
+    "opening",
+    "emotion"
+   ],
+   "theme": "elegance",
+   "director": "woodkid",
+   "director_version": "3.1.0",
+   "slot": "2026-12-23-5",
+   "production": "regular",
+   "track_id": "2437525050",
+   "excerpt": "start"
+  },
+  {
+   "issue": 527,
+   "verdict": "rejected",
+   "at": "2026-12-24T16:20:31+00:00",
+   "reason": "opening",
+   "reasons": [
+    "opening",
+    "emotion"
+   ],
+   "theme": "california_skate",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": "2026-12-24-2",
+   "production": "regular",
+   "track_id": "2437525056",
+   "excerpt": "hook"
+  },
+  {
+   "issue": 529,
+   "verdict": "rejected",
+   "at": "2026-12-25T14:23:06+00:00",
+   "reason": "song_part",
+   "reasons": [
+    "song_part"
+   ],
+   "theme": "rooftop_friends",
+   "director": "dexter_navy",
+   "director_version": "3.2.0",
+   "slot": "2026-12-24-5",
+   "production": "regular",
+   "track_id": "2437525044",
+   "excerpt": "start"
+  },
+  {
+   "issue": 530,
+   "verdict": "rejected",
+   "at": "2026-12-25T14:22:30+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion"
+   ],
+   "theme": "classic_cars",
+   "director": "woodkid",
+   "director_version": "3.1.0",
+   "slot": "2026-12-25",
+   "production": "regular",
+   "track_id": "2437525050",
+   "excerpt": "second"
+  },
+  {
+   "issue": 531,
+   "verdict": "rejected",
+   "at": "2026-12-25T14:22:03+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion"
+   ],
+   "theme": "baseball",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": "2026-12-25-2",
+   "production": "regular",
+   "track_id": "2437525041",
+   "excerpt": "start"
+  },
+  {
+   "issue": 532,
+   "verdict": "rejected",
+   "at": "2026-12-25T14:21:33+00:00",
+   "reason": "opening",
+   "reasons": [
+    "opening",
+    "emotion"
+   ],
+   "theme": "california_skate",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": "2026-12-25-3",
+   "production": "regular",
+   "track_id": "2437525062",
+   "excerpt": "hook"
+  },
+  {
+   "issue": 533,
+   "verdict": "rejected",
+   "at": "2026-12-25T20:18:09+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "opening",
+    "emotion"
+   ],
+   "theme": "soccer",
+   "director": "sport",
+   "director_version": "3.2.0",
+   "slot": "2026-12-25-4",
+   "production": "regular",
+   "track_id": "2437525038",
+   "excerpt": "start"
+  },
+  {
+   "issue": 534,
+   "verdict": "rejected",
+   "at": "2026-12-25T21:57:11+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "opening",
+    "emotion",
+    "too_little_dynamics",
+    "weak_ending",
+    "missing_climax"
+   ],
+   "theme": "infinite_motion",
+   "director": "visual_sampling",
+   "director_version": "3.1.0",
+   "slot": "2026-12-25-5",
+   "production": "regular",
+   "track_id": "2437525053",
+   "excerpt": "second"
+  },
+  {
+   "issue": 535,
+   "verdict": "rejected",
+   "at": "2026-12-26T08:02:42+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "footage_or_theme",
+    "opening",
+    "emotion",
+    "too_little_emotion",
+    "too_little_dynamics",
+    "weak_ending",
+    "missing_climax"
+   ],
+   "theme": "photography",
+   "director": "dexter_navy",
+   "director_version": "3.2.0",
+   "slot": "2026-12-26",
+   "production": "regular",
+   "track_id": "2437525035",
+   "excerpt": "start"
+  },
+  {
+   "issue": 538,
+   "verdict": "rejected",
+   "at": "2026-12-26T21:15:06+00:00",
+   "reason": "opening",
+   "reasons": [
+    "opening",
+    "emotion",
+    "weak_ending",
+    "missing_climax"
+   ],
+   "theme": "running",
+   "director": "sport",
+   "director_version": "3.2.0",
+   "slot": "2026-12-26-4",
+   "production": "regular",
+   "track_id": "2437525041",
+   "excerpt": "second"
+  },
+  {
+   "issue": 540,
+   "verdict": "rejected",
+   "at": "2026-12-26T22:25:08+00:00",
+   "reason": "footage_or_theme",
+   "reasons": [
+    "footage_or_theme"
+   ],
+   "theme": "street_sports",
+   "director": "diamond_visuals",
+   "director_version": "3.4.0",
+   "slot": "2026-12-26-5",
+   "production": "regular",
+   "track_id": "2437525062",
+   "excerpt": "second"
   }
  ],
  "trend_choices": [

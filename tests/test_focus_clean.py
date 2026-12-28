@@ -1,8 +1,8 @@
 """Owner, 13 Dec: a motorsport Reel came out mixed (turntable insert, a Drew Barrymore
 childhood photo, a presidential trip). Focus Reels stay on the sport; minors and politics never."""
-from pathlib import Path
 from types import SimpleNamespace as N
 
+import reel_source
 from carlecool import stylegate
 
 
@@ -24,6 +24,6 @@ def test_political_archive_titles_are_blocked():
 
 
 def test_focus_reels_skip_signature_inserts_and_the_trend_variant():
-    src = (Path(__file__).resolve().parents[1] / "carlecool" / "main.py").read_text()
+    src = reel_source.text()
     assert "if signature.enabled() and not themes.focus()" in src
     assert "elif themes.focus():" in src and "Trend variant B: skipped for the focus Reel" in src

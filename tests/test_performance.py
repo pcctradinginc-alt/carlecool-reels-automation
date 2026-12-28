@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 from carlecool import captions, performance
 from carlecool.approve import validate_footage_rights
-from carlecool.main import caption_for
+from carlecool.reel_delivery import caption_for
 from carlecool.video import Video
 
 

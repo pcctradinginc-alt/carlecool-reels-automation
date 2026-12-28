@@ -9,7 +9,7 @@ import urllib.parse
 import pytest
 
 from carlecool import scene_store
-from carlecool.scene_store_github import GitHubReleases, PREFIX
+from carlecool.scene_store_github import FULL, GitHubReleases, PREFIX
 
 REPO = "owner/carlecool-footage"
 
@@ -48,6 +48,9 @@ class FakeGitHub:
         m, p = req.get_method(), url.path
         if m == "GET" and p == f"/repos/{REPO}":
             return self._resp(200, {"private": self.private})
+        refs = f"/repos/{REPO}/git/matching-refs/tags/"
+        if m == "GET" and p.startswith(refs):
+            return self._resp(200, [{"ref": f"refs/tags/{t}"} for t in sorted(self.releases) if t.startswith(p[len(refs):])])
         if m == "GET" and p.startswith(f"/repos/{REPO}/releases/tags/"):
             tag = p.rsplit("/", 1)[1]
             if tag not in self.releases:
@@ -67,6 +70,8 @@ class FakeGitHub:
             name = urllib.parse.parse_qs(url.query)["name"][0]
             data = req.data if isinstance(req.data, bytes) else req.data.read()
             assert name not in rel[1]["assets"], "upload over an existing asset must delete it first"
+            if len(rel[1]["assets"]) >= 1000:                    # GitHub's limit for one release
+                raise self._err(422)
             self.next_id += 1
             rel[1]["assets"][name] = (self.next_id, data)
             return self._resp(201, {"id": self.next_id, "name": name, "size": len(data)})
@@ -162,3 +167,125 @@ def test_workflows_pass_the_token_only_to_the_steps_that_need_it():
     assert steps.count("secrets.FOOTAGE_TOKEN") == 1    # only the render step
     imp = Path(".github/workflows/scene-import.yml").read_text()
     assert "vars.CARLECOOL_SCENE_STORE == 'github'" in imp and "FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}" in imp
+
+
+def test_an_ended_token_is_named_and_a_coming_end_is_announced(monkeypatch):
+    from datetime import datetime, timezone
+    from carlecool import health
+    from carlecool.scene_store_github import AccessDenied, expiry
+    gh = FakeGitHub()
+
+    def ended(req, timeout=None):
+        raise gh._err(401)
+    with pytest.raises(AccessDenied, match="HTTP 401"):
+        GitHubReleases(REPO, "t0ken", opener=ended)
+
+    def named(req, timeout=None):
+        r = gh.open(req, timeout)
+        r.headers["github-authentication-token-expiration"] = "2027-01-02 08:19:33 UTC"
+        return r
+    client = GitHubReleases(REPO, "t0ken", opener=named)
+    assert client.expires == datetime(2027, 1, 2, 8, 19, 33, tzinfo=timezone.utc)
+    assert GitHubReleases(REPO, "t0ken", opener=gh.open).expires is None        # a token without an end
+    assert expiry("2027-01-02 09:19:33 +0100") == client.expires and expiry("soon") is None and expiry(None) is None
+    notes = []
+    monkeypatch.setattr(health, "note", lambda *a, **k: notes.append(a))
+    scene_store.warn_expiry(None)
+    scene_store.warn_expiry(client.expires, datetime(2026, 12, 1, tzinfo=timezone.utc))
+    assert notes == []
+    scene_store.warn_expiry(client.expires, datetime(2026, 12, 26, tzinfo=timezone.utc))
+    assert len(notes) == 1 and "02.01.2027" in notes[0][1] and "t0ken" not in notes[0][1]
+
+
+# ---- more than 1,000 files in one folder
+def index_file(n, **clip):
+    return f"{n:04d}.json", json.dumps({"clips": {f"scene-{n:032x}": clip or {"n": n}}}).encode()
+
+
+def filled(numbers, tag="scenes-v1-index", gh=None):
+    """A release as it stands today, put there without the class under test."""
+    gh = gh or FakeGitHub()
+    gh.next_id += 1
+    gh.releases[tag] = {"id": gh.next_id, "assets": {}}
+    for n in numbers:
+        gh.next_id += 1
+        name, data = index_file(n)
+        gh.releases[tag]["assets"][name] = (gh.next_id, data)
+    return gh
+
+
+def fresh(gh):
+    return GitHubReleases(REPO, "t0ken", opener=gh.open)
+
+
+def put_index(store, n, **clip):
+    name, data = index_file(n, **clip)
+    store.put_object(Bucket=REPO, Key=f"{PREFIX}index/{name}", Body=data)
+
+
+def sizes(gh, tag="scenes-v1-index"):
+    return {t[len(tag):]: len(r["assets"]) for t, r in sorted(gh.releases.items()) if t.startswith(tag)}
+
+
+def test_a_folder_grows_past_the_limit_of_one_release():
+    gh = filled(range(0, 1880, 2))                                   # 940 files today, even numbers
+    before = dict(gh.releases["scenes-v1-index"]["assets"])
+    store = fresh(gh)
+    for n in range(1, 2001, 2):                                      # 1,000 more, sorted in between
+        put_index(store, n)
+    assert sizes(gh) == {"": FULL, "-part2": FULL, "-part3": 1940 - 2 * FULL}
+    assert before.items() <= gh.releases["scenes-v1-index"]["assets"].items()        # nothing was moved
+    for reader in (store, fresh(gh)):
+        clips = scene_store.catalog(reader, REPO)
+        assert list(clips) == [f"scene-{n:032x}" for n in sorted([*range(0, 1880, 2), *range(1, 2001, 2)])]
+    assert scene_store.read_json(fresh(gh), REPO, PREFIX + "index/1999.json")["clips"]
+
+
+def test_a_file_counts_once_and_the_name_decides_whichever_part_it_is_in():
+    gh = filled(range(FULL))
+    put_index(fresh(gh), 5000)
+    put_index(fresh(gh), 7, corrected=True)                          # the old one is in part 1, which is full
+    both = {**{n: d for n, (_, d) in gh.releases["scenes-v1-index"]["assets"].items()},
+            **{n: d for n, (_, d) in gh.releases["scenes-v1-index-part2"]["assets"].items()}}
+    assert sum(sizes(gh).values()) == len(both) == FULL + 1
+    assert scene_store.catalog(fresh(gh), REPO)[f"scene-{7:032x}"] == {"corrected": True}
+    # one clip in two batches: the later NAME wins, also when it is in the earlier part
+    gh.releases["scenes-v1-index"]["assets"]["9999.json"] = (1, json.dumps({"clips": {f"scene-{5000:032x}": {"n": "last"}}}).encode())
+    assert scene_store.catalog(fresh(gh), REPO)[f"scene-{5000:032x}"] == {"n": "last"}
+
+
+def test_further_parts_are_found_after_files_were_withdrawn_from_the_first():
+    gh = filled(range(FULL))
+    put_index(fresh(gh), 5000)
+    for name in list(gh.releases["scenes-v1-index"]["assets"])[:600]:
+        del gh.releases["scenes-v1-index"]["assets"][name]
+    assert f"scene-{5000:032x}" in scene_store.catalog(fresh(gh), REPO)
+    put_index(fresh(gh), 5001)                                       # the room is used again
+    assert sizes(gh) == {"": FULL - 600 + 1, "-part2": 1}
+
+
+def test_clip_shards_and_movement_data_get_their_own_parts(tmp_path):
+    clip = tmp_path / "c.mp4"
+    clip.write_bytes(b"video")
+    cid = "scene-2" + "b" * 31
+    gh = filled(range(FULL), "scenes-v1-clips-2")
+    filled(range(3), "scenes-v1-clips-3", gh)
+    filled(range(FULL), "scenes-v1-motion", gh)
+    fresh(gh).upload_file(str(clip), REPO, PREFIX + "clips/" + cid + ".mp4")
+    fresh(gh).put_object(Bucket=REPO, Key=PREFIX + "motion/new.json", Body=b"{}")
+    assert set(gh.releases) == {"scenes-v1-clips-2", "scenes-v1-clips-2-part2", "scenes-v1-clips-3",
+                                "scenes-v1-motion", "scenes-v1-motion-part2"}
+    fresh(gh).download_file(REPO, PREFIX + "clips/" + cid + ".mp4", str(tmp_path / "back.mp4"))
+    assert (tmp_path / "back.mp4").read_bytes() == b"video"
+    keys = [o["Key"] for p in fresh(gh).get_paginator("list_objects_v2").paginate(Bucket=REPO, Prefix=PREFIX + "clips/")
+            for o in p["Contents"]]
+    assert PREFIX + "clips/" + cid + ".mp4" in keys and len(keys) == FULL + 4
+
+
+def test_finding_the_parts_costs_one_request_for_the_whole_store():
+    gh = filled(range(5))
+    store = fresh(gh)
+    gh.calls.clear()
+    for folder in ("index", "motion", "bundle", "clips", "inbox"):
+        list(store.get_paginator("list_objects_v2").paginate(Bucket=REPO, Prefix=PREFIX + folder + "/"))
+    assert sum("matching-refs" in path for _, _, path, _ in gh.calls) == 1

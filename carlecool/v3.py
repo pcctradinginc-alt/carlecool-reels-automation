@@ -52,7 +52,8 @@ CONSUMERS = {  # key -> the functions that read it ("module.function"; checked b
 MEMORY_DIMENSIONS = ("platform", "track", "director_version", "format", "duration", "opening", "loop", "twist",
                      "motion_sync", "technique")
 
-TECHNIQUES = ("stutter", "reverse", "freeze", "match_cut", "split_screen", "recursive_zoom", "collage")
+TECHNIQUES = ("stutter", "reverse", "freeze", "match_cut", "split_screen", "step_print", "impact_ramp",
+              "recursive_zoom", "collage")
 TWISTS = ("time_reversal", "repetition_with_variation", "surprising_match_cut", "circular_narrative",
           "scale_transformation", "unexpected_reveal")
 OPENINGS = ("immediate_action", "unfinished_action", "emotional_close_up", "unexpected_object",

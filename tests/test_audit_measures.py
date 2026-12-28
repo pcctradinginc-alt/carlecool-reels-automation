@@ -1,7 +1,7 @@
 """Audit, 13 Dec: placeholder zeros and copied variant facts must not mislead the learning."""
 import inspect
 
-from carlecool import main, performance
+from carlecool import performance, reel_delivery
 
 
 def test_instagram_completion_zero_is_missing_not_zero():
@@ -12,6 +12,6 @@ def test_instagram_completion_zero_is_missing_not_zero():
 
 
 def test_trend_variant_reports_its_own_payoff():
-    src = inspect.getsource(main.edit_facts)
+    src = inspect.getsource(reel_delivery.edit_facts)
     assert '"payoff": details.get("payoff")' in src
-    assert "edit_facts(details, selected" in inspect.getsource(main.write_trend_variant)
+    assert "edit_facts(details, selected" in inspect.getsource(reel_delivery.write_trend_variant)

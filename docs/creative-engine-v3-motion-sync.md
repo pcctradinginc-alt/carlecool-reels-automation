@@ -7,7 +7,7 @@
    the frame pair, so general and sport sync use one definition. This removed the earlier
    ~167 ms difference between the two paths (test `test_one_timing_definition_for_frame_differences`).
 2. **Fine**: `look.refine_impulse` decodes the clip around the candidate at full frame rate and
-   moves the impulse to the exact frame (`render.py`, motion alignment).
+   moves the impulse to the exact frame (`edit_sync.py`, motion alignment).
 
 ## V3 additions
 
@@ -36,3 +36,5 @@ measured cut bias afterwards −0.1 to −0.3 ms.
 - Classified visual events (ball contact, landing, footfall): every impulse is a general movement peak.
 - Automatic re-render passes to improve motion sync (the brief allows two); only the part-length
   correction exists (validation doc).
+
+Sync V4 (movement grid, slow motion, checks after storyboard changes): `docs/sync-v4.md`.

@@ -25,6 +25,7 @@ jobs:
       # so they lost private clips and fell back to stock clips shown before)
       CARLECOOL_PRIVATE_SCENES: ${{ vars.CARLECOOL_PRIVATE_SCENES }}
       CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
+      CARLECOOL_SYNC_V4: ${{ vars.CARLECOOL_SYNC_V4 || 'off' }}  # movement sync V4 (docs/sync-v4.md); on only after the owner's review
       FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
       STOCK_S3_BUCKET: ${{ vars.STOCK_S3_BUCKET }}
       MASTER_S3_BUCKET: ${{ vars.MASTER_S3_BUCKET }}

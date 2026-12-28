@@ -1,126 +1,126 @@
 {
- "at": "2026-12-23T00:28:34+00:00",
+ "at": "2026-12-27T20:40:22+00:00",
  "min_n": 40,
- "decisions": 200,
- "labelled": 177,
+ "decisions": 218,
+ "labelled": 195,
  "critic_score": {
-  "auc": 0.545,
+  "auc": 0.589,
   "ci90": [
-   0.473,
-   0.613
+   0.516,
+   0.653
   ],
-  "n_good": 102,
-  "n_bad": 61,
-  "status": "not predictive"
+  "n_good": 106,
+  "n_bad": 75,
+  "status": "validated"
  },
  "plan_total": {
-  "auc": 0.328,
+  "auc": 0.332,
   "ci90": [
-   0.23,
-   0.433
+   0.247,
+   0.422
   ],
-  "n_good": 48,
-  "n_bad": 31,
+  "n_good": 52,
+  "n_bad": 45,
   "status": "not predictive"
  },
  "plan_parts": {
   "coherence": {
-   "auc": 0.61,
+   "auc": 0.639,
    "ci90": [
-    0.505,
-    0.716
+    0.553,
+    0.724
    ],
-   "n_good": 48,
-   "n_bad": 31,
+   "n_good": 52,
+   "n_bad": 45,
    "status": "validated"
   },
   "quality": {
-   "auc": 0.506,
+   "auc": 0.52,
    "ci90": [
-    0.395,
-    0.618
+    0.412,
+    0.606
    ],
-   "n_good": 48,
-   "n_bad": 31,
+   "n_good": 52,
+   "n_bad": 45,
    "status": "not predictive"
   },
   "opening": {
-   "auc": 0.359,
+   "auc": 0.337,
    "ci90": [
-    0.262,
-    0.47
+    0.243,
+    0.43
    ],
-   "n_good": 48,
-   "n_bad": 31,
+   "n_good": 52,
+   "n_bad": 45,
    "status": "not predictive"
   },
   "variety": {
-   "auc": 0.423,
+   "auc": 0.471,
    "ci90": [
-    0.321,
-    0.528
+    0.384,
+    0.563
    ],
-   "n_good": 48,
-   "n_bad": 31,
+   "n_good": 52,
+   "n_bad": 45,
    "status": "not predictive"
   },
   "distinct": {
-   "auc": 0.555,
+   "auc": 0.573,
    "ci90": [
-    0.452,
-    0.659
+    0.484,
+    0.663
    ],
-   "n_good": 48,
-   "n_bad": 31,
+   "n_good": 52,
+   "n_bad": 45,
    "status": "not predictive"
   },
   "fresh": {
-   "auc": 0.45,
+   "auc": 0.417,
    "ci90": [
-    0.37,
-    0.53
+    0.343,
+    0.486
    ],
-   "n_good": 48,
-   "n_bad": 31,
+   "n_good": 52,
+   "n_bad": 45,
    "status": "not predictive"
   },
   "moment": {
-   "auc": 0.528,
+   "auc": 0.549,
    "ci90": [
-    0.415,
-    0.635
+    0.454,
+    0.647
    ],
-   "n_good": 48,
-   "n_bad": 31,
+   "n_good": 52,
+   "n_bad": 45,
    "status": "not predictive"
   }
  },
  "critic_score_by_director": {
   "anthony_mandler": {
-   "auc": 0.84,
+   "auc": 0.903,
    "ci90": [
-    0.6,
+    0.708,
     1.0
    ],
-   "n_good": 5,
-   "n_bad": 5,
+   "n_good": 8,
+   "n_bad": 9,
    "status": "insufficient"
   },
   "dexter_navy": {
-   "auc": 0.667,
+   "auc": 0.7,
    "ci90": [
-    0.25,
-    1.0
+    0.4,
+    0.95
    ],
    "n_good": 4,
-   "n_bad": 3,
+   "n_bad": 5,
    "status": "insufficient"
   },
   "diamond_visuals": {
-   "auc": 1.0,
+   "auc": 0.667,
    "ci90": null,
    "n_good": 1,
-   "n_bad": 1,
+   "n_bad": 3,
    "status": "insufficient"
   },
   "lana": {
@@ -141,13 +141,13 @@
    "status": "insufficient"
   },
   "sport": {
-   "auc": 0.6,
+   "auc": 0.571,
    "ci90": [
-    0.3,
-    1.0
+    0.286,
+    0.857
    ],
-   "n_good": 5,
-   "n_bad": 4,
+   "n_good": 6,
+   "n_bad": 7,
    "status": "insufficient"
   },
   "the_blaze": {
@@ -161,20 +161,20 @@
    "status": "insufficient"
   },
   "visual_sampling": {
-   "auc": 0.5,
+   "auc": 0.667,
    "ci90": null,
    "n_good": 2,
-   "n_bad": 2,
+   "n_bad": 3,
    "status": "insufficient"
   },
   "woodkid": {
    "auc": 0.444,
    "ci90": [
-    0.083,
-    0.806
+    0.148,
+    0.759
    ],
    "n_good": 9,
-   "n_bad": 4,
+   "n_bad": 6,
    "status": "insufficient"
   }
  },

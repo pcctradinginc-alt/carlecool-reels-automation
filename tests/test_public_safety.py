@@ -1,6 +1,8 @@
 """Guard against accidentally exposing music in public GitHub artifacts."""
 from pathlib import Path
 
+import reel_source
+
 
 def test_media_workflows_do_not_upload_artifacts_or_depend_on_private_repo():
     daily = Path('.github/workflows/daily-reel.yml').read_text()
@@ -18,5 +20,5 @@ def test_owner_approval_is_mandatory_and_direct_publish_closed():
     assert 'github.event.comment.user.login == github.repository_owner' in workflow
     assert "github.event.comment.body == '/publish'" in workflow
     assert 'PUBLISH_ENABLED' in workflow
-    cli = Path('carlecool/main.py').read_text()
+    cli = reel_source.text()
     assert 'Direct publication is disabled' in cli

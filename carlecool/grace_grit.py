@@ -6,6 +6,9 @@ the 70/30 target; the final timeline must still contain both groups.
 from __future__ import annotations
 
 THEME = "grace_grit"
+LABEL = "GRACE & GRIT"
+GROUPS = ("ballet", "hiphop")
+MIN_CLIPS = {"ballet": 2, "hiphop": 2}
 DIRECTOR = "visual_sampling"  # original route, also used to recognize legacy catalogues
 DIRECTORS = frozenset({DIRECTOR, "diamond_visuals"})
 TARGET = 0.70

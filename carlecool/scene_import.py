@@ -16,6 +16,7 @@ from urllib.parse import parse_qs, urlsplit
 import requests
 
 from . import (
+    clip_motion,
     directors,
     library,
     owner_footage,
@@ -232,7 +233,8 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             stats["below_rank"] += 1
         del kept[limit:]
 
-    from .camera_batch import CameraJob, montage_windows
+    from .camera_batch import CameraJob, montage_windows, overlay_zones
+    zones = overlay_zones(job) if reviewed else []
     logos = [] if reviewed else scene_vision.watermarks(src, info["duration"])
     if logos:
         stats["logo_zones"] = len(logos)
@@ -250,10 +252,10 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             stats["duplicate"] += 1
             continue
         if reviewed and job.get("active_rows"):
-            scene_vision.fit_letterbox(src, start, length, piece, job["active_rows"])
+            scene_vision.fit_letterbox(src, start, length, piece, job["active_rows"], zones)
             reason = None
         elif reviewed:
-            reason = scene_vision.portrait(src, start, length, piece, allow_text=True)
+            reason = scene_vision.portrait(src, start, length, piece, avoid=zones, allow_text=True)
         else:
             reason = scene_vision.portrait(src, start, length, piece, avoid=logos)
         if reason == "text" and logos and isinstance(job, CameraJob) and job.get("windows"):
@@ -295,6 +297,10 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
         spec = directors.get(director)["themes"][theme]
         words = spec.get("words") or []
         title = theme.replace("_", " ") + " " + " ".join(map(str, words[:2]))
+        if reviewed and job.get("title"):
+            # The clip keeps its editorial title: check that one. The theme's search words are
+            # no description ("london paris london street" was refused for the word "london").
+            title = str(job["title"])[:120]
         # Public production logs may include Video fields. Keep source URLs and
         # evidence only in the private manifest; use its stable reference externally.
         ref = "urn:carlecool:private:" + cid
@@ -397,6 +403,7 @@ def run(job, client, bucket, *, local_file=None):
         if not clip:
             raise RuntimeError("CLIP unavailable")
         predict = scene_vision.classifier(clip, job)
+        moves = {}
         index = {
             "clips": {},
             "request": {k: v for k, v in req.items() if k != "url"},
@@ -420,6 +427,10 @@ def run(job, client, bucket, *, local_file=None):
                 ExtraArgs={"ContentType": "video/mp4"},
             )
             index["clips"][cid] = entry
+            try:  # movement data for Sync V4; the import never depends on it
+                moves[cid] = clip_motion.measure(piece)
+            except Exception as exc:  # noqa: BLE001
+                print("Movement not measured:", type(exc).__name__)
 
         describe = scene_vision.describer(clip)
         analysis_job = CameraJob(job) if isinstance(job, CameraJob) else dict(job)
@@ -447,6 +458,10 @@ def run(job, client, bucket, *, local_file=None):
                 != index["clips"].keys()
             ):
                 raise RuntimeError("Index verification failed")
+            try:
+                clip_motion.put_batch(client, bucket, moves)
+            except Exception as exc:  # noqa: BLE001 - the backfill picks these clips up later
+                print("Movement data not stored:", type(exc).__name__)
         return stats
 
 
@@ -547,6 +562,8 @@ def main():
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
                 print(f"- Request {i}: {msg}", file=out)
+    from .scene_bundle import refresh_after_import
+    refresh_after_import()
     return int(failed)
 
 

@@ -1,12 +1,11 @@
 import json
 from datetime import datetime, timezone
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
 
 from carlecool.analysis import beat_cut_lengths
-from carlecool.main import caption_for
+from carlecool.reel_delivery import caption_for
 from carlecool.soundcloud import Track
 from carlecool.state import pick_track
 from carlecool.video import Video, fallback_videos, search_coverr, _check_host
@@ -164,8 +163,10 @@ def test_coverr_error_on_later_lane_keeps_earlier_clips(monkeypatch):
     assert len(result) == 8 and session.get.call_count == 2
 
 
-def test_failing_fill_in_clip_is_skipped_not_fatal():
-    from carlecool.main import fill_up
+def test_failing_fill_in_clip_is_skipped_not_fatal(monkeypatch):
+    from carlecool import video as video_mod
+    from carlecool.reel_footage import fill_up
+    monkeypatch.setitem(video_mod.COVERR_BLOCK, "status", None)   # the 403 below must not reach the next test
     accepted = []
     clips = [Video(i, "coverr") for i in ("a", "bad", "b", "c")]
 
