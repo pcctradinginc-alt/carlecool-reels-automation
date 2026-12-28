@@ -1,0 +1,121 @@
+name: Sync V4 — compare with V3 on real songs (private, no mail, no publishing)
+# Manual start only. The same private clips, song, song part and seed with CARLECOOL_SYNC_V4 off and on
+# (scripts/sync_v4_pairs.py). The measured numbers are an artifact. The videos, their A / B key and the logs
+# go to one release of the PRIVATE repository and nowhere else.
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: 'Pairs in total, 1 to 30 (six per round, one per director); each needs its own song'
+        type: string
+        default: '12'
+      first:
+        description: 'Start with this pair (13 = continue after the first twelve)'
+        type: string
+        default: '1'
+permissions:
+  contents: read
+concurrency:
+  group: sync-v4-pairs
+  cancel-in-progress: false
+env:
+  PAIRS: ${{ inputs.pairs || '12' }}
+  FIRST: ${{ inputs.first || '1' }}
+  FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
+  TAG: ab-sync-v4-${{ github.run_number }}
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Private place for the videos
+        env:
+          GH_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$PAIRS" =~ ^([1-9]|[12][0-9]|30)$ && "$FIRST" =~ ^([1-9]|[12][0-9]|30)$ ]] || { echo "::error::1 to 30"; exit 1; }
+          [[ "$(gh api "repos/$FOOTAGE_REPO" --jq .private)" == true ]] || { echo "::error::The target is not private"; exit 1; }
+          gh release create "$TAG" -R "$FOOTAGE_REPO" --title "Vergleich A/B, V3 und V4" --notes "Testvideos, nicht zur Veröffentlichung" >/dev/null
+  pairs:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        director: [sport, woodkid, dexter_navy, anthony_mandler, visual_sampling, diamond_visuals]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install FFmpeg and core dependencies (no apt)
+        timeout-minutes: 9
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
+          python scripts/setup_ffmpeg.py
+      - name: Private clips and own songs
+        env:
+          CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
+          CARLECOOL_PRIVATE_SCENES: ${{ vars.CARLECOOL_PRIVATE_SCENES }}
+          FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+          SOUNDCLOUD_CLIENT_ID: ${{ secrets.SOUNDCLOUD_CLIENT_ID }}
+          SOUNDCLOUD_CLIENT_SECRET: ${{ secrets.SOUNDCLOUD_CLIENT_SECRET }}
+          SC_ALLOW_OFFICIAL_DOWNLOADS: ${{ vars.SC_ALLOW_OFFICIAL_DOWNLOADS }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: PYTHONPATH=. python scripts/sync_v4_pairs.py fetch "$RUNNER_TEMP/pairs" --real "$PAIRS" --first "$FIRST" --only "${{ matrix.director }}"
+      - name: Render each pair (no access to anything)
+        run: PYTHONPATH=. python scripts/sync_v4_pairs.py render "$RUNNER_TEMP/pairs" --jobs 2
+      - name: Measure the finished files
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=. python scripts/sync_v4_pairs.py report "$RUNNER_TEMP/pairs" | tee -a "$GITHUB_STEP_SUMMARY"
+          cp "$RUNNER_TEMP/pairs/report.json" "report-${{ matrix.director }}.json"
+      - name: Videos as A and B, key and logs into the private repository
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=. python scripts/sync_v4_pairs.py blind "$RUNNER_TEMP/pairs"
+          cd "$RUNNER_TEMP/pairs"
+          zip -q "blind/logs-${{ matrix.director }}.zip" ./*/log.txt ./*/meta.json pairs.json pool.json
+          gh release upload "$TAG" blind/* -R "$FOOTAGE_REPO" --clobber >/dev/null
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: sync-v4-${{ matrix.director }}
+          path: report-${{ matrix.director }}.json
+          retention-days: 30
+  report:
+    needs: pairs
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - name: All pairs together
+        run: |
+          set -euo pipefail
+          python scripts/sync_v4_pairs.py join parts --real "$PAIRS" --first "$FIRST" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: sync-v4-all
+          path: parts/report.json
+          retention-days: 90
