@@ -61871,7 +61871,7 @@
   },
   "pxb-120681": {
    "added": "2026-12-11T10:15:41+00:00",
-   "checked_at": "2026-12-28T16:51:01+00:00",
+   "checked_at": "2026-12-28T21:25:11+00:00",
    "creator_name": "Matthias_Groeneveld",
    "creator_url": "https://pixabay.com/videos/id-120681/",
    "director": "sport",
@@ -61925,7 +61925,7 @@
    },
    "height": 720,
    "id": "pxb-120681",
-   "last_used": "2026-12-28T16:51:01+00:00",
+   "last_used": "2026-12-28T21:25:11+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-120681/",
@@ -61936,7 +61936,8 @@
     "52016392571",
     "52024159807",
     "52092805727",
-    "52339895302"
+    "52339895302",
+    "52380739788"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -61950,8 +61951,9 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-27T00:01:48+00:00",
-     "coverage": 1.0,
+     "at": "2026-12-28T21:24:06+00:00",
+     "bar": 0.5796,
+     "coverage": 0.9,
      "parts": {
       "authenticity": 0.482,
       "composition": 0.851,
@@ -61959,10 +61961,10 @@
       "light_color": 0.751,
       "motion": 0.29,
       "narrative": 1.0,
-      "originality": 0.25,
+      "originality": 0.143,
       "technical": 0.519
      },
-     "score": 0.5849,
+     "score": 0.5874,
      "themes": {
       "running": true
      },
@@ -62120,7 +62122,7 @@
   },
   "pxb-189733": {
    "added": "2026-12-11T10:17:00+00:00",
-   "checked_at": "2026-12-28T16:51:07+00:00",
+   "checked_at": "2026-12-28T21:25:11+00:00",
    "creator_name": "Amorn_mimi",
    "creator_url": "https://pixabay.com/videos/id-189733/",
    "director": "sport",
@@ -62174,7 +62176,7 @@
    },
    "height": 1440,
    "id": "pxb-189733",
-   "last_used": "2026-12-28T16:51:07+00:00",
+   "last_used": "2026-12-28T21:25:11+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-189733/",
@@ -62184,7 +62186,8 @@
     "52016392571",
     "52024159807",
     "52092805727",
-    "52339895302"
+    "52339895302",
+    "52380739788"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -62217,8 +62220,8 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-28T16:49:31+00:00",
-     "bar": 0.6009,
+     "at": "2026-12-28T21:24:06+00:00",
+     "bar": 0.597,
      "coverage": 0.9,
      "parts": {
       "authenticity": 0.42,
@@ -62227,10 +62230,10 @@
       "light_color": 0.65,
       "motion": 0.775,
       "narrative": 1.0,
-      "originality": 0.2,
-      "technical": 0.521
+      "originality": 0.167,
+      "technical": 0.493
      },
-     "score": 0.6262,
+     "score": 0.6243,
      "themes": {
       "running": true
      },
@@ -62940,7 +62943,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-28T16:49:31+00:00",
+     "at": "2026-12-28T21:24:06+00:00",
      "bar": 0.3837,
      "coverage": 0.9,
      "parts": {
@@ -77113,7 +77116,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-28T16:49:32+00:00",
+     "at": "2026-12-28T21:24:06+00:00",
      "bar": 0.703,
      "coverage": 0.9,
      "parts": {
@@ -77872,7 +77875,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-28T16:49:32+00:00",
+     "at": "2026-12-28T21:24:06+00:00",
      "bar": 0.4828,
      "coverage": 0.9,
      "parts": {
@@ -78326,7 +78329,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-28T16:49:32+00:00",
+     "at": "2026-12-28T21:24:06+00:00",
      "bar": 0.7181,
      "coverage": 0.9,
      "parts": {
@@ -79119,7 +79122,7 @@
      "version": "2.0.0"
     },
     "sport": {
-     "at": "2026-12-28T16:49:32+00:00",
+     "at": "2026-12-28T21:24:06+00:00",
      "bar": 0.4125,
      "coverage": 0.9,
      "parts": {
@@ -81065,7 +81068,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-28T16:49:32+00:00",
+     "at": "2026-12-28T21:24:06+00:00",
      "bar": 0.4268,
      "coverage": 0.9,
      "parts": {
@@ -81743,7 +81746,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-28T16:49:32+00:00",
+     "at": "2026-12-28T21:24:06+00:00",
      "bar": 0.4553,
      "coverage": 0.9,
      "parts": {
@@ -83079,7 +83082,7 @@
    ],
    "director_fit": {
     "sport": {
-     "at": "2026-12-28T16:49:32+00:00",
+     "at": "2026-12-28T21:24:06+00:00",
      "bar": 0.4116,
      "coverage": 0.9,
      "parts": {
