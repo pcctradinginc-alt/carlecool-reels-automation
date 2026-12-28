@@ -2,46 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-22T14:18:20+00:00",
-   "counts": {
-    "coverr": {
-     "refetched": 1
-    },
-    "europeana": {
-     "raw_hits": 6,
-     "refetched": 4,
-     "searches": 5
-    },
-    "nara": {
-     "refetched": 1
-    },
-    "peertube": {
-     "content_excluded": 8,
-     "raw_hits": 124,
-     "refetched": 1,
-     "searches": 9
-    },
-    "pixabay": {
-     "refetched": 4
-    },
-    "prelinger": {
-     "content_excluded": 64,
-     "raw_hits": 130,
-     "refetched": 1,
-     "searches": 3
-    },
-    "wikimedia": {
-     "content_excluded": 10,
-     "raw_hits": 47,
-     "searches": 9
-    }
-   },
-   "kind": "library",
-   "run": "51074492838",
-   "theme": "archive",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-22T15:30:59+00:00",
    "counts": {
     "coverr": {
@@ -7558,6 +7518,81 @@
     "scene-ee51bab4f598fe88b8f009271b5a3ce3",
     "scene-696e70ad2546a9491159958291bb95d4",
     "scene-793c9f35cdd2eae0b3c8ce77764ac421"
+   ]
+  },
+  {
+   "at": "2026-12-28T21:26:38+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 108,
+     "missing_cache": 13,
+     "raw_hits": 4,
+     "searches": 8
+    },
+    "europeana": {
+     "missing_cache": 5
+    },
+    "openverse": {
+     "content_excluded": 1,
+     "raw_hits": 20,
+     "searches": 1
+    },
+    "pixabay": {
+     "content_excluded": 58,
+     "missing_cache": 26,
+     "raw_hits": 288,
+     "searches": 8
+    },
+    "upload": {
+     "used": 5
+    },
+    "wikimedia": {
+     "content_excluded": 1,
+     "missing_cache": 2,
+     "raw_hits": 20,
+     "searches": 12
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1672,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 76,
+     "eligible": 34,
+     "reserve_locked": 0,
+     "selected": 13,
+     "with_file": 29
+    },
+    "library_rendered": 5,
+    "on_theme": 51,
+    "on_theme_left_out": {
+     "scene-4b58e24569ae8cb41e3fce3777b1f49f": "look-alike cut",
+     "scene-8404db509d2be2f8f355b9e301adf503": "look-alike cut"
+    },
+    "reachable": 47,
+    "rendered": 5,
+    "screen_time": {
+     "scene-2d954f01a441423c367db6cff9d87ba2": 0.83,
+     "scene-31aaaecf2f2f348e887a5b86281c5238": 2.21,
+     "scene-572be52a309d5b9634d8e6979fcae83f": 0.96,
+     "scene-5b680ddad831f0e595c87e5963b8b967": 1.46,
+     "scene-edd9bac2d4fe8f1fe3e3cfabe2c46d8c": 1.96
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "run": "52380739788",
+   "theme": "running",
+   "used_ids": [
+    "scene-2d954f01a441423c367db6cff9d87ba2",
+    "scene-572be52a309d5b9634d8e6979fcae83f",
+    "scene-31aaaecf2f2f348e887a5b86281c5238",
+    "scene-5b680ddad831f0e595c87e5963b8b967",
+    "scene-edd9bac2d4fe8f1fe3e3cfabe2c46d8c"
    ]
   }
  ]
