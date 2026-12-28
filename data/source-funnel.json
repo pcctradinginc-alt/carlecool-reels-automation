@@ -2,86 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-22T15:30:59+00:00",
-   "counts": {
-    "coverr": {
-     "cap_reached": 3,
-     "content_excluded": 85,
-     "missing_cache": 5,
-     "raw_hits": 2,
-     "searches": 8,
-     "used": 3
-    },
-    "europeana": {
-     "missing_cache": 2,
-     "raw_hits": 13,
-     "searches": 1
-    },
-    "nara": {
-     "missing_cache": 1
-    },
-    "pixabay": {
-     "cap_reached": 1,
-     "content_excluded": 74,
-     "missing_cache": 12,
-     "raw_hits": 304,
-     "searches": 15
-    },
-    "prelinger": {
-     "content_excluded": 15,
-     "raw_hits": 72,
-     "searches": 1
-    },
-    "upload": {
-     "used": 2
-    },
-    "wikimedia": {
-     "content_excluded": 5,
-     "missing_cache": 1,
-     "raw_hits": 23,
-     "searches": 1
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1535,
-    "downloaded": 9,
-    "library": {
-     "catalogued_director": 138,
-     "eligible": 15,
-     "reserve_locked": 0,
-     "selected": 3,
-     "with_file": 61
-    },
-    "library_rendered": 2,
-    "on_theme": 22,
-    "on_theme_left_out": {},
-    "reachable": 70,
-    "rendered": 5,
-    "screen_time": {
-     "MVjSuYAXox": 2.83,
-     "QIdEIyWGzv": 2.83,
-     "SsuGLqRNWe": 4.29,
-     "scene-7dfcacc085432d7f2a1d31caac297d6a": 4.21,
-     "scene-efc3d73e17d3e75f87b38fb843e5eac7": 2.79
-    },
-    "stock": {
-     "candidates": 9,
-     "on_theme": 7
-    }
-   },
-   "run": "51063586369",
-   "theme": "equestrian",
-   "used_ids": [
-    "scene-efc3d73e17d3e75f87b38fb843e5eac7",
-    "scene-7dfcacc085432d7f2a1d31caac297d6a",
-    "SsuGLqRNWe",
-    "MVjSuYAXox",
-    "QIdEIyWGzv"
-   ]
-  },
-  {
    "at": "2026-12-22T16:06:29+00:00",
    "counts": {
     "coverr": {
@@ -7594,6 +7514,38 @@
     "scene-5b680ddad831f0e595c87e5963b8b967",
     "scene-edd9bac2d4fe8f1fe3e3cfabe2c46d8c"
    ]
+  },
+  {
+   "at": "2026-12-28T23:54:31+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 30,
+     "raw_hits": 2,
+     "refetched": 6,
+     "searches": 7
+    },
+    "europeana": {
+     "raw_hits": 4,
+     "searches": 2
+    },
+    "peertube": {
+     "raw_hits": 44,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 14,
+     "raw_hits": 285,
+     "refetched": 6,
+     "searches": 7
+    },
+    "wikimedia": {
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "52411195227",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
