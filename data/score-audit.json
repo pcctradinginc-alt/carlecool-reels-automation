@@ -1,8 +1,8 @@
 {
  "version": 1,
- "at": "2026-12-27T20:59:10+00:00",
- "decisions": 217,
- "labelled": 194,
+ "at": "2026-12-28T04:47:31+00:00",
+ "decisions": 218,
+ "labelled": 195,
  "reels": {
   "coherence": {
    "stock": {
@@ -22,11 +22,11 @@
     ]
    },
    "private": {
-    "n_good": 5,
+    "n_good": 6,
     "n_bad": 10,
-    "right": 0.78,
+    "right": 0.817,
     "ci90": [
-     0.4,
+     0.5,
      1.0
     ],
     "status": "insufficient"
@@ -50,12 +50,12 @@
     ]
    },
    "private": {
-    "n_good": 5,
+    "n_good": 6,
     "n_bad": 10,
-    "right": 0.6,
+    "right": 0.5,
     "ci90": [
-     0.34,
-     0.86
+     0.233,
+     0.767
     ],
     "status": "insufficient"
    }
@@ -78,12 +78,12 @@
     ]
    },
    "private": {
-    "n_good": 5,
+    "n_good": 6,
     "n_bad": 10,
-    "right": 0.48,
+    "right": 0.525,
     "ci90": [
-     0.25,
-     0.7
+     0.3,
+     0.75
     ],
     "status": "insufficient"
    }
@@ -106,12 +106,12 @@
     ]
    },
    "private": {
-    "n_good": 5,
+    "n_good": 6,
     "n_bad": 10,
-    "right": 0.63,
+    "right": 0.692,
     "ci90": [
-     0.34,
-     0.89
+     0.433,
+     0.925
     ],
     "status": "insufficient"
    }
@@ -134,12 +134,12 @@
     ]
    },
    "private": {
-    "n_good": 5,
+    "n_good": 6,
     "n_bad": 10,
-    "right": 0.38,
+    "right": 0.325,
     "ci90": [
-     0.17,
-     0.6
+     0.133,
+     0.542
     ],
     "status": "insufficient"
    }
@@ -162,11 +162,11 @@
     ]
    },
    "private": {
-    "n_good": 5,
+    "n_good": 6,
     "n_bad": 10,
-    "right": 0.88,
+    "right": 0.9,
     "ci90": [
-     0.72,
+     0.75,
      1.0
     ],
     "status": "insufficient"
@@ -203,12 +203,12 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 5,
+    "n_good": 6,
     "n_bad": 10,
-    "right": 0.39,
+    "right": 0.475,
     "ci90": [
-     0.16,
-     0.65
+     0.217,
+     0.733
     ],
     "status": "insufficient"
    }
@@ -295,12 +295,12 @@
     ]
    },
    "private": {
-    "n_good": 5,
+    "n_good": 6,
     "n_bad": 10,
-    "right": 0.78,
+    "right": 0.817,
     "ci90": [
-     0.52,
-     0.96
+     0.6,
+     0.983
     ],
     "status": "insufficient"
    }
@@ -311,17 +311,17 @@
    "stock": {
     "reels": 25,
     "exchanged": 45,
-    "right": 0.299,
+    "right": 0.305,
     "ci90": [
-     0.225,
-     0.389
+     0.231,
+     0.393
     ],
     "status": "misleading",
     "older": 0.286,
-    "newer": 0.313,
+    "newer": 0.325,
     "newer_bounds": [
-     0.119,
-     0.46
+     0.14,
+     0.465
     ]
    },
    "private": {
@@ -336,17 +336,17 @@
    "stock": {
     "reels": 27,
     "exchanged": 51,
-    "right": 0.455,
+    "right": 0.458,
     "ci90": [
-     0.393,
-     0.515
+     0.396,
+     0.52
     ],
     "status": "not predictive",
     "older": 0.428,
-    "newer": 0.486,
+    "newer": 0.492,
     "newer_bounds": [
-     0.297,
-     0.629
+     0.302,
+     0.635
     ]
    },
    "private": {
