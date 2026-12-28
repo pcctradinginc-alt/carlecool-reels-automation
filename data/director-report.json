@@ -2,8 +2,8 @@
  "since": null,
  "directors": {
   "anthony_mandler": {
-   "deliveries": 22,
-   "regular": 18,
+   "deliveries": 23,
+   "regular": 19,
    "manual_tests": 3,
    "revisions": 6,
    "one_off_tests": 1,
@@ -34,12 +34,13 @@
     "family_archives": 1,
     "kindness": 1,
     "vintage_motorsport": 1,
-    "friendship": 1
+    "friendship": 1,
+    "family_homecoming": 1
    },
    "songs_used": 10,
    "versions": {
     "2.0.0": 8,
-    "3.1.0": 14
+    "3.1.0": 15
    },
    "platforms": {
     "tiktok": {
@@ -568,8 +569,8 @@
   }
  },
  "production_success": {
-  "slots": 123,
-  "delivered": 120,
+  "slots": 124,
+  "delivered": 121,
   "success_rate": 0.976,
   "directors": {
    "unknown": {
@@ -591,8 +592,8 @@
     "success_rate": 0.9
    },
    "anthony_mandler": {
-    "slots": 18,
-    "delivered": 18,
+    "slots": 19,
+    "delivered": 19,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
@@ -643,6 +644,11 @@
     "success_rate": 1.0
    },
    "anthony_mandler/family_archives": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "anthony_mandler/family_homecoming": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
