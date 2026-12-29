@@ -2,42 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-23T02:27:13+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 21,
-     "refetched": 1,
-     "searches": 7
-    },
-    "europeana": {
-     "content_excluded": 1,
-     "download_errors": 1,
-     "raw_hits": 4,
-     "refetched": 4,
-     "searches": 2
-    },
-    "nara": {
-     "refetched": 1
-    },
-    "peertube": {
-     "refetched": 1
-    },
-    "pixabay": {
-     "content_excluded": 12,
-     "raw_hits": 202,
-     "refetched": 4,
-     "searches": 6
-    },
-    "prelinger": {
-     "refetched": 1
-    }
-   },
-   "kind": "library",
-   "run": "51226063452",
-   "theme": "library",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-23T03:47:58+00:00",
    "counts": {
     "coverr": {
@@ -7565,6 +7529,88 @@
     "scene-cf0ba53cb8db878ad9c20d402e20ebae",
     "scene-b94ea078078b0a0c967d3bec803986e9",
     "scene-f2fd378de4935b546e290046e620651e"
+   ]
+  },
+  {
+   "at": "2026-12-29T20:29:50+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 5,
+     "missing_cache": 2,
+     "searches": 8
+    },
+    "europeana": {
+     "content_excluded": 2,
+     "raw_hits": 3,
+     "searches": 1
+    },
+    "nara": {
+     "missing_cache": 1
+    },
+    "peertube": {
+     "missing_cache": 2
+    },
+    "pixabay": {
+     "cap_reached": 1,
+     "content_excluded": 59,
+     "missing_cache": 7,
+     "raw_hits": 321,
+     "searches": 8
+    },
+    "prelinger": {
+     "content_excluded": 24,
+     "raw_hits": 76,
+     "searches": 1
+    },
+    "upload": {
+     "scene_failed": 1,
+     "used": 4
+    },
+    "wikimedia": {
+     "content_excluded": 2,
+     "missing_cache": 1,
+     "raw_hits": 46,
+     "searches": 10
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 5,
+    "catalogued": 1675,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 189,
+     "eligible": 29,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 41
+    },
+    "library_rendered": 4,
+    "on_theme": 36,
+    "on_theme_left_out": {
+     "scene-183fd9ee229a78ebd8c0c97ea4719e21": "look-alike cut",
+     "scene-e1305016987ad0231befdb96a6fcdbe6": "scene check"
+    },
+    "reachable": 59,
+    "rendered": 4,
+    "screen_time": {
+     "scene-2af88ddba3839c2a42a4ee4545837937": 3.29,
+     "scene-6a854d536fccc867ff4d642f473207fa": 0.83,
+     "scene-a4885292f3417f97df547fabab743a43": 2.12,
+     "scene-e614915778dfdae0903db80efedab0d2": 2.12
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 7
+    }
+   },
+   "run": "52604620212",
+   "theme": "streetball",
+   "used_ids": [
+    "scene-a4885292f3417f97df547fabab743a43",
+    "scene-2af88ddba3839c2a42a4ee4545837937",
+    "scene-6a854d536fccc867ff4d642f473207fa",
+    "scene-e614915778dfdae0903db80efedab0d2"
    ]
   }
  ]
