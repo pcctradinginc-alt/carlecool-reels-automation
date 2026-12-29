@@ -2,81 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-22T16:06:29+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 82,
-     "missing_cache": 10,
-     "raw_hits": 1,
-     "searches": 20
-    },
-    "europeana": {
-     "raw_hits": 7,
-     "searches": 3
-    },
-    "pixabay": {
-     "content_excluded": 66,
-     "missing_cache": 31,
-     "raw_hits": 2405,
-     "scene_failed": 1,
-     "searches": 56,
-     "used": 1
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "raw_hits": 72,
-     "searches": 1
-    },
-    "upload": {
-     "used": 3
-    },
-    "wikimedia": {
-     "raw_hits": 9,
-     "scene_failed": 1,
-     "searches": 3
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 7,
-    "catalogued": 1538,
-    "downloaded": 14,
-    "library": {
-     "catalogued_director": 135,
-     "eligible": 14,
-     "reserve_locked": 0,
-     "selected": 7,
-     "with_file": 55
-    },
-    "library_rendered": 3,
-    "on_theme": 29,
-    "on_theme_left_out": {
-     "pxb-227859": "scene check",
-     "wm-0e2017b95961": "scene check"
-    },
-    "reachable": 73,
-    "rendered": 4,
-    "screen_time": {
-     "pxb-110442": 1.67,
-     "scene-065a09c6bb4a41b667879ce53f4e89fa": 3.63,
-     "scene-80c1315c7c4e1c3dcd4334d92a189cf9": 3.38,
-     "scene-a459aa725ef40c4c0088b0fd6459f10f": 4.88
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 15
-    }
-   },
-   "run": "51100593548",
-   "theme": "ballet_dance",
-   "used_ids": [
-    "pxb-110442",
-    "scene-80c1315c7c4e1c3dcd4334d92a189cf9",
-    "scene-a459aa725ef40c4c0088b0fd6459f10f",
-    "scene-065a09c6bb4a41b667879ce53f4e89fa"
-   ]
-  },
-  {
    "at": "2026-12-22T17:14:34+00:00",
    "counts": {
     "coverr": {
@@ -7544,6 +7469,46 @@
    },
    "kind": "library",
    "run": "52411195227",
+   "theme": "library",
+   "used_ids": []
+  },
+  {
+   "at": "2026-12-29T04:17:02+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 18,
+     "raw_hits": 2,
+     "refetched": 1,
+     "searches": 10
+    },
+    "europeana": {
+     "refetched": 4,
+     "searches": 3
+    },
+    "nara": {
+     "refetched": 1
+    },
+    "peertube": {
+     "raw_hits": 45,
+     "refetched": 1,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 11,
+     "raw_hits": 308,
+     "refetched": 4,
+     "searches": 7
+    },
+    "prelinger": {
+     "refetched": 1
+    },
+    "wikimedia": {
+     "raw_hits": 1,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "52446840699",
    "theme": "library",
    "used_ids": []
   }
