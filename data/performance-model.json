@@ -1106,7 +1106,7 @@
   },
   "observations_all": 94,
   "compare_at": "d2",
-  "built_at": "2026-12-28T18:59:07+00:00",
+  "built_at": "2026-12-29T02:56:36+00:00",
   "within_song": {
     "instagram": {
       "relative": {
@@ -3202,19 +3202,20 @@
       "goal": false
     }
   },
+  "opening_test": {},
   "song_hooks": {},
   "music_interest": {
     "status": "ok",
     "tiktok": {
       "7d": {
         "clicks": 0,
-        "views": 1769,
+        "views": 1423,
         "status": "ok",
         "per_1000_views": 0.0
       },
       "28d": {
         "clicks": 0,
-        "views": 17927,
+        "views": 17076,
         "status": "partial",
         "per_1000_views": null
       }
@@ -3222,7 +3223,7 @@
     "instagram": {
       "7d": {
         "clicks": 0,
-        "views": 386,
+        "views": 374,
         "status": "ok",
         "per_1000_views": 0.0
       },
