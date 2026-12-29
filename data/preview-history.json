@@ -9921,6 +9921,40 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-29T17:30:30+00:00",
+      "kind": "daily",
+      "run_id": 52573709215,
+      "track_id": "2437525053",
+      "video_ids": [
+        "scene-aa7fbd4f25b12b3fac52654e8f293709",
+        "scene-cfc159e39ced6f219eeb84a6554af610",
+        "scene-6609c10f73f12243b01df6778dab17e0",
+        "scene-69828b26a0bf5b3fa30735dbcb37b5cd",
+        "scene-0ff35a78d95b85cb5ecc2a2083c5905e"
+      ],
+      "sha256": "95ee345d8b7c7e16bfac0124015a07e0eb19b75b2df9b8bcd3379bde3ad50389",
+      "trigger": "schedule",
+      "style": "sport",
+      "theme": "american_football",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "second",
+      "length_bucket": "very_short",
+      "director": "sport",
+      "bildwelt": "impact",
+      "dominant_colour": "Chalk",
+      "director_version": "3.2.0",
+      "opening_arm": "usual",
+      "slot": "2026-12-29-4",
+      "music": {
+        "tempo": "mid",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 123.0
+      }
     }
   ]
 }
