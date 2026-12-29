@@ -12592,6 +12592,310 @@
    "hook_strategy": "music",
    "scenes": 1,
    "length_s": 9.78
+  },
+  {
+   "issue": 559,
+   "decision": "published",
+   "video_ids": [
+    "scene-c1076e0a9903ccaac75ac1088a1d9419",
+    "scene-09c2c4b14b4b2592fe5c21355046a214",
+    "scene-8fb79b1acbfb179fc306bcd7606e85c8",
+    "scene-36582d7367652036e7ea05dfe9e8467b",
+    "scene-a7b103f6cf3758e2dbee20b55702200e"
+   ],
+   "run_id": 52453199366,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1675,
+    "downloaded": 18,
+    "library": {
+     "catalogued_director": 115,
+     "eligible": 32,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 35
+    },
+    "library_rendered": 5,
+    "on_theme": 48,
+    "on_theme_left_out": {
+     "scene-18b1c99f6ccc507be367d7f2ef76d15c": "scene check",
+     "scene-9c0df2d2c9071bec07b5ec3ebb99b47e": "look-alike cut"
+    },
+    "reachable": 53,
+    "rendered": 5,
+    "screen_time": {
+     "scene-09c2c4b14b4b2592fe5c21355046a214": 1.58,
+     "scene-36582d7367652036e7ea05dfe9e8467b": 3.96,
+     "scene-8fb79b1acbfb179fc306bcd7606e85c8": 1.58,
+     "scene-a7b103f6cf3758e2dbee20b55702200e": 2.42,
+     "scene-c1076e0a9903ccaac75ac1088a1d9419": 3.21
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 16
+    }
+   },
+   "motifs": [
+    "surf friends",
+    "surfing"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "surf_friends",
+   "opening_clip": "scene-36582d7367652036e7ea05dfe9e8467b",
+   "pipeline": "cinematic",
+   "critic": 0.744,
+   "coherence": 0.4257,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "clip_fit": 0.8314,
+    "coherence": 0.3999,
+    "distinct": 0.8571,
+    "first_frame": 0.9235,
+    "fresh": 1.0,
+    "functions": 0.3983,
+    "moment": 0.6595,
+    "opening": 0.4028,
+    "picked": "owner: coherence, first_frame, moment; director's minimum shares",
+    "quality": 0.4422,
+    "seconds": 12.75,
+    "steered": 1.0,
+    "total": 0.4447,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 2,
+   "hook_strategy": "peak",
+   "scenes": 7,
+   "length_s": 12.77
+  },
+  {
+   "issue": 561,
+   "decision": "published",
+   "video_ids": [
+    "scene-8659e6bbcde4f563c5314a326831185f"
+   ],
+   "run_id": 52519075168,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1656,
+    "downloaded": 10,
+    "library": {
+     "catalogued_director": 121,
+     "eligible": 4,
+     "reserve_locked": 2,
+     "selected": 7,
+     "with_file": 42
+    },
+    "library_rendered": 1,
+    "on_theme": 14,
+    "on_theme_left_out": {
+     "scene-242adced6b17a4a27985082de0b3383a": "look-alike cut",
+     "wV5xiLVt8D": "look-alike cut"
+    },
+    "reachable": 57,
+    "rendered": 1,
+    "screen_time": {
+     "scene-8659e6bbcde4f563c5314a326831185f": 11.71
+    },
+    "stock": {
+     "candidates": 15,
+     "on_theme": 8
+    }
+   },
+   "motifs": [
+    "california skate"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "california_skate",
+   "opening_clip": "scene-8659e6bbcde4f563c5314a326831185f",
+   "pipeline": "cinematic",
+   "critic": 1.0,
+   "coherence": null,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "clip_fit": null,
+    "coherence": 0.5,
+    "distinct": 1.0,
+    "first_frame": 0.7937,
+    "fresh": 0.5,
+    "functions": null,
+    "moment": 0.948,
+    "opening": 0.4316,
+    "picked": "first edit",
+    "quality": 0.4316,
+    "seconds": 11.71,
+    "steered": null,
+    "total": 0.5235,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 2,
+   "hook_strategy": "music",
+   "scenes": 1,
+   "length_s": 11.71
+  },
+  {
+   "issue": 562,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-242adced6b17a4a27985082de0b3383a",
+    "scene-16681708a658e2b260727aa9cde530ef",
+    "wm-98f1ebae92e8",
+    "scene-d306187416d73041b9cf772123eca809",
+    "wm-a95f02b191a0"
+   ],
+   "run_id": 52519078747,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1656,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 121,
+     "eligible": 4,
+     "reserve_locked": 4,
+     "selected": 8,
+     "with_file": 42
+    },
+    "library_rendered": 5,
+    "on_theme": 16,
+    "on_theme_left_out": {},
+    "reachable": 57,
+    "rendered": 5,
+    "screen_time": {
+     "scene-16681708a658e2b260727aa9cde530ef": 1.0,
+     "scene-242adced6b17a4a27985082de0b3383a": 2.42,
+     "scene-d306187416d73041b9cf772123eca809": 5.88,
+     "wm-98f1ebae92e8": 1.96,
+     "wm-a95f02b191a0": 4.38
+    },
+    "stock": {
+     "candidates": 15,
+     "on_theme": 8
+    }
+   },
+   "motifs": [
+    "california skate",
+    "skatepark"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "california_skate",
+   "opening_clip": "scene-d306187416d73041b9cf772123eca809",
+   "pipeline": "cinematic",
+   "critic": 0.885,
+   "coherence": 0.4622,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "clip_fit": 0.7617,
+    "coherence": 0.4916,
+    "distinct": 0.75,
+    "first_frame": 0.7987,
+    "fresh": 1.0,
+    "functions": 0.4509,
+    "moment": 0.4785,
+    "opening": 0.4492,
+    "picked": "owner: coherence, first_frame, moment; director's minimum shares",
+    "quality": 0.4593,
+    "seconds": 15.62,
+    "steered": 0.7173,
+    "total": 0.4682,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 2,
+   "hook_strategy": "music",
+   "scenes": 8,
+   "length_s": 15.61
+  },
+  {
+   "issue": 563,
+   "decision": "published",
+   "video_ids": [
+    "scene-aa7fbd4f25b12b3fac52654e8f293709",
+    "scene-cfc159e39ced6f219eeb84a6554af610",
+    "scene-6609c10f73f12243b01df6778dab17e0",
+    "scene-69828b26a0bf5b3fa30735dbcb37b5cd",
+    "scene-0ff35a78d95b85cb5ecc2a2083c5905e"
+   ],
+   "run_id": 52573709215,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1675,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 76,
+     "eligible": 23,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 33
+    },
+    "library_rendered": 5,
+    "on_theme": 28,
+    "on_theme_left_out": {
+     "scene-44e099aba75e3eaae5088bfad7b02c44": "look-alike cut"
+    },
+    "reachable": 42,
+    "rendered": 5,
+    "screen_time": {
+     "scene-0ff35a78d95b85cb5ecc2a2083c5905e": 1.0,
+     "scene-6609c10f73f12243b01df6778dab17e0": 0.92,
+     "scene-69828b26a0bf5b3fa30735dbcb37b5cd": 1.33,
+     "scene-aa7fbd4f25b12b3fac52654e8f293709": 1.38,
+     "scene-cfc159e39ced6f219eeb84a6554af610": 2.84
+    },
+    "stock": {
+     "candidates": 9,
+     "on_theme": 5
+    }
+   },
+   "motifs": [
+    "american football"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "american_football",
+   "opening_clip": "scene-aa7fbd4f25b12b3fac52654e8f293709",
+   "pipeline": "cinematic",
+   "critic": 0.915,
+   "coherence": 0.5374,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "clip_fit": 0.7081,
+    "coherence": 0.5374,
+    "distinct": 0.8333,
+    "first_frame": 0.7402,
+    "fresh": 1.0,
+    "functions": 0.5304,
+    "moment": 0.2721,
+    "opening": 0.4099,
+    "picked": "owner: coherence, first_frame, fresh, moment",
+    "quality": 0.4282,
+    "seconds": 7.46,
+    "steered": 0.0,
+    "total": 0.4636,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 7.45
   }
  ]
 }
