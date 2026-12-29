@@ -101,17 +101,23 @@ def render_reel(audio: Path, videos: list[Path], features, output: Path, length:
     picture = _join(brief, plan, parts, layers.grain, shots)
 
     def mux(start: float) -> None:
-        _run([*QUIET, "-i", str(picture), "-i", str(brief.audio),
-              "-filter_complex", loop_audio_graph(brief.audio, start, brief.length),
-              # Exact frame count, no "-t": a rounded -t dropped the last frame (video 1 frame
-              # shorter than the audio → a hitch at the loop point). The audio graph is trimmed
-              # to exactly the same length.
-              "-map", "0:v:0", "-map", "[a]", "-frames:v", str(brief.frames),
-              "-c:v", "copy", *REEL_AAC, "-movflags", "+faststart", str(brief.output)])
+        _mux(picture, brief.audio, start, brief.length, brief.output)
     mux(features.excerpt_start)
     small = brief.fit_email and _fit_email(brief.output)
     return _report(brief, plan, retake, layers, shots, bool(small),
                    reel_check.check(brief, plan, retake, shots, brief.output, mux))
+
+
+def _mux(picture: Path, audio: Path, start: float, length: float, output: Path) -> None:
+    """The finished picture and its sound in one file, both to their own end.
+
+    No "-t" and no "-frames:v" here: `_join` gives the picture its exact number of frames and the audio graph is cut
+    to the same length. A rounded -t dropped the last frame (a hitch at the loop point); a frame limit on the copied
+    picture made FFmpeg drop the last sound of quiet song parts (dry run 52380739788: 99 ms of silence at the loop).
+    """
+    _run([*QUIET, "-i", str(picture), "-i", str(audio),
+          "-filter_complex", loop_audio_graph(audio, start, length),
+          "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", *REEL_AAC, "-movflags", "+faststart", str(output)])
 
 
 # ---------------------------------------------------------------- what lies over and on the pictures
