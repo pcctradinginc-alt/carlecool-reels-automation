@@ -19,7 +19,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import look as look_mod, reach, reel_check, reframe, sampling, sync_v4
+from . import beat_zoom, look as look_mod, reach, reel_check, reframe, sampling, sync_v4
 from .cinematic import FPS
 from .edit import plan_edit
 from .edit_plan import Brief, EditPlan
@@ -317,8 +317,9 @@ def _picture(brief: Brief, plan: EditPlan, layers: Layers, i: int, got: dict) ->
     # A shot that starts between two source frames began one frame too late in ffmpeg: everything in
     # it was shown up to 47 ms early. start_time=0 keeps the clock (Sync V4 only).
     chain.append(f"fps={FPS}:start_time=0" if sync_v4.enabled() else f"fps={FPS}")
-    if axial:
-        chain.append(reframe.axial_filter(fx["zoom"], shot.duration, FPS))
+    zooms = plan.beat.get(i, ())
+    if axial or zooms:
+        chain.append(reframe.axial_filter(fx["zoom"] if axial else None, shot.duration, FPS, beat_zoom.expression(zooms)))
     if CLEAN_UP:
         # Light spatial + temporal denoise BEFORE the look: removes the stock clips'
         # compression noise/blocking, so the film grain is not stacked on artefacts.

@@ -9,7 +9,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from . import opening, sampling, song_structure, sync_plan, sync_v4, validation
+from . import beat_zoom, opening, sampling, song_structure, sync_plan, sync_v4, validation
 from .cinematic import FPS
 from .edit_plan import Brief, EditPlan
 from .media import run
@@ -74,12 +74,18 @@ def check(brief: Brief, plan: EditPlan, retakes, shots: "ShotFacts", output: Pat
         print(f"Motion sync measured in the Reel: {sync['within_one_frame']}/{sync['points']} "
               f"impulses within one frame of the beat (median {sync['median_abs_ms']} ms)"
               + (f"; {len(plan.points)} planned, errors {sync['errors_ms']} ms" if v4_plan else ""))
+    zooms = [dict(z, shot=i + 1) for i, found in sorted(plan.beat.items()) for z in found]
+    seen = beat_zoom.measure(output, zooms)
+    if seen:
+        print(f"Zoom on the beat: {seen['measured']} of {seen['planned']} seen in the Reel, {seen['within_80ms']} within "
+              f"80 ms (median {seen['median_abs_ms']} ms), shots {sorted(i + 1 for i in plan.beat)}")
+        seen["shots"] = [{k: z[k] for k in ("shot", "accent_s", "amount")} for z in zooms]
     seam = measure_loop_seam(output)
     report = _director_check(brief, plan, retakes, shots, output, mux, sync, seam) if brief.v3 else None
     if plan.format is not None:
         print(f"Story format: {plan.format['format']} ({'applied' if plan.format.get('applied') else 'fallback'})"
               + (f"; loop seam {seam}" if seam is not None else ""))
-    return {"motion_sync": sync, "loop_seam": seam, "v3": report}
+    return {"motion_sync": sync, "loop_seam": seam, "v3": report, "beat_zoom": seen}
 
 
 def _director_check(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:

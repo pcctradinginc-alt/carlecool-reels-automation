@@ -61,6 +61,7 @@ class Brief:
     height: int = 1920
     v3: dict = field(default_factory=dict)       # the director's Creative Engine V3 block
     techniques: tuple = ()
+    beat_zoom: str = "on"        # small zoom on the beat: "after_opening" (not in the first shot) or "off"
 
     @classmethod
     def of(cls, audio, videos, features, output, length: float, **wishes) -> "Brief":
@@ -89,6 +90,8 @@ class Brief:
             raise ValueError("Only 1080x1920 production or 270x480 offline test rendering permitted")
         if brief.pace not in ("slow", "medium", "fast") or type(brief.analog) is not int or not 0 <= brief.analog <= 100:
             raise ValueError("Invalid creative editing controls")
+        if brief.beat_zoom not in ("on", "after_opening", "off"):
+            raise ValueError("Invalid zoom on the beat")
         return brief
 
     @property
@@ -179,6 +182,7 @@ class EditPlan:
     moves: list = field(default_factory=list)            # per shot: zoom, flash
     pans: dict = field(default_factory=dict)             # cut → direction of a matching pan
     effects: dict = field(default_factory=dict)          # shot → sampling effect
+    beat: dict = field(default_factory=dict)             # shot → small zooms on the beat (beat_zoom.plan)
     specials: dict | None = None                         # the director's special transitions, counted
     durations: tuple = ()                                # of the clips
     # how it was decided (report only)
@@ -247,6 +251,7 @@ class EditPlan:
             setattr(self, name, tuple(getattr(self, name)))
         self.look, self.moves = tuple(map(_fixed, self.look)), tuple(map(_fixed, self.moves))
         self.effects = _fixed({i: _fixed(effect) for i, effect in self.effects.items()})
+        self.beat = _fixed({i: tuple(map(_fixed, zooms)) for i, zooms in self.beat.items()})
         self.pans, self.payoff = _fixed(self.pans), _fixed(self.payoff)
         self.format = _fixed(self.format) if self.format else self.format
         self.__dict__["_locked"] = True

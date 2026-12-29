@@ -283,6 +283,7 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
         return "nicht gemessen" if x is None else f"{round(100 * float(x))} %"
     if val and not val.get("error"):
         cov = val.get("cut_measurement_coverage")
+        zoom = metadata.get("beat_zoom") or {}
         rows.append(("SYNC", f"Schnitte ±80 ms zum hörbaren Schlag im fertigen Video: {pct(val.get('cut_sync_within_80ms'))} "
                              f"({val.get('cuts_checked_against_audio', val.get('cuts_checked_against_music', 0))} von "
                              f"{(val.get('cuts_planned') or 0) - (val.get('cuts_intentionally_off_grid') or 0)} geprüft"
@@ -294,6 +295,8 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
                              f"Bewegung ±80 ms: {pct(val.get('motion_sync_within_80ms'))} "
                              f"({val.get('motion_events_measured', 0)}/{val.get('motion_events_planned', 0)} gemessen) · "
                              f"Median {val.get('median_sync_error_ms', 'nicht gemessen')} ms"
+                             + (f" · Kleiner Zoom auf dem Schlag, wo der Clip keine passende Bewegung hat: {zoom['within_80ms']} von "
+                                f"{zoom['planned']} im Video nachgemessen" if zoom.get("planned") else "")
                              + (f" · Ton gegenüber Plan {val['audio_offset_vs_plan_ms']:+.0f} ms"
                                 if val.get('audio_offset_vs_plan_ms') is not None else " · Ton gegenüber Plan nicht gemessen")))
         loop = val.get("loop") or {}

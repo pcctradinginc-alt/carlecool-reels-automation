@@ -59,6 +59,24 @@ def order(monkeypatch, tmp_path, render_reel, left_out=frozenset({1, 3}), **more
     reel_delivery._render(run)
 
 
+def test_running_comparisons_are_not_decided_by_the_zoom_on_the_beat(monkeypatch, tmp_path):
+    class Stop(Exception):
+        pass
+
+    def ordered(**known):
+        seen = {}
+
+        def render_reel(*args, beat_zoom=None, **kw):
+            seen["zoom"] = beat_zoom
+            raise Stop
+        with pytest.raises(Stop):
+            order(monkeypatch, tmp_path, render_reel, **known)
+        return seen["zoom"]
+    assert ordered() == "on"
+    assert ordered(opening_arm="usual") == ordered(opening_arm="peak") == "after_opening"
+    assert ordered(edit={"arm": "montage"}) == ordered(hook_batch=True) == "off"
+
+
 def test_clips_that_were_left_out_never_reach_the_edit(monkeypatch, tmp_path):
     class Stop(Exception):
         pass

@@ -174,6 +174,10 @@ def _render(run: "ReelRun") -> None:
         opening_pool, opening_fit, no_bookend = {one_scene}, None, set()
         twist_choice = {"active": False, "reason": "one-scene test"}
 
+    # Sync V4: the small zoom on the beat must not decide a running comparison. Both arms of the one-scene test and
+    # all hook variants go without it; in the opening test both arms open without it.
+    zoom = "off" if hook_batch or run.take("edit") else "after_opening" if run.take("opening_arm") else "on"
+
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         try:
             return ordered(rank, target, **over)
@@ -205,7 +209,7 @@ def _render(run: "ReelRun") -> None:
                            story_format=over.pop("story_format", (format_choice or {}).get("format")),
                            v3_director=director_v2, twist=dict(twist_choice) if twist_choice else None, **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
-                           exclude_sources=left_out,
+                           exclude_sources=left_out, beat_zoom=zoom,
                            soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay")})
     from . import critic
     pair = None

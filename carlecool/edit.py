@@ -7,7 +7,7 @@
     board     which clip shows where (three edits, critic.choose picks one)
     sync      movements on the accents (edit_sync.py, the only place that puts them there)
     story     format, ending, loop seam, mix of two worlds
-    effects   sampling techniques, then look, transitions, slow motion and framing
+    effects   sampling techniques, then look, transitions, slow motion and framing, last the zoom on the beat
 
 Nothing is rendered here, and nothing after it decides about the edit again.
 """
@@ -18,7 +18,7 @@ import subprocess
 import zlib
 from dataclasses import dataclass, field
 
-from . import look as look_mod, song_structure, sync_plan, sync_v4
+from . import beat_zoom, look as look_mod, song_structure, sync_plan, sync_v4
 from .analysis import AudioFeatures
 from .cinematic import FPS, Shot, build_storyboard, plan_cuts, plan_cuts_from_beats, snap_to_frames
 from .edit_plan import Brief, EditPlan, action_mode
@@ -87,10 +87,10 @@ def include_person(board, people, durations, locked):
 
 
 def apply_format(name, storyboard, payoff_info, features, videos, source_durations, timelines, locked,
-                 sync_points, impulses=None):
+                 sync_points, impulses=None, synced=frozenset()):
     """Audit 16 Dec: realise the Reel's story format on the storyboard (formats.py). Returns
     (storyboard, info, sync_points); info["applied"] False = the material did not allow it.
-    `impulses` (Sync V4): measured movement per sync point, see sync_v4.recheck."""
+    `impulses` (Sync V4): measured movement per sync point, see sync_v4.recheck; `synced`: shots that have one."""
     from . import formats
     info = {"format": name, "applied": False}
     if name == "unfinished_action":
@@ -145,7 +145,7 @@ def apply_format(name, storyboard, payoff_info, features, videos, source_duratio
                 timelines[sh.source_index] = look_mod.motion_timeline(videos[sh.source_index])
         planned = formats.loop_opener(storyboard, source_durations, timelines,
                                       locked=set(locked) | ({payoff_info["slot"]} if payoff_info.get("slot") is not None
-                                                            else set()))
+                                                            else set()), synced=synced)
         if planned is None:
             info["why_not"] = "no clip long and steady enough for both loop halves"
             print(f"Format {name}: not possible ({info['why_not']})")
@@ -207,6 +207,7 @@ def plan_edit(brief: Brief) -> tuple[EditPlan, "Retakes"]:
     framer = Framer(brief, clips.durations, plan, sync, _look(brief, clips, plan, sync))
     framer.frame_all()
     plan.points = sync.points
+    plan.beat = _beat_zooms(brief, plan, sync)
     plan.facts.update(song_events=cuts.events, structure_notes=cuts.notes)
     return plan.hand_over(brief, clips.durations), Retakes(plan, sync, framer)
 
@@ -687,14 +688,16 @@ def _story(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> None:
         if not brief.hook_base:
             plan.shots, plan.format, sync.points = apply_format(
                 brief.story_format, plan.shots, plan.payoff, brief.features, brief.videos, durations, sync.timelines,
-                _reserved(brief, plan.shots), sync.points, impulses=sync.impulses)
+                _reserved(brief, plan.shots), sync.points, impulses=sync.impulses,
+                synced=sync.slots(plan.shots) if sync.v4 else frozenset())
             sync.recheck("story format", plan.shots)
     if story.get("ending_fit"):
         from .direction import choose_ending
         locked = {0} | _reserved(brief, plan.shots)
         if plan.payoff.get("slot") is not None:
             locked.add(plan.payoff["slot"])
-        plan.shots, plan.ending_clip = choose_ending(plan.shots, story["ending_fit"], durations, locked)
+        plan.shots, plan.ending_clip = choose_ending(plan.shots, story["ending_fit"], durations, locked,
+                                                     sync.slots(plan.shots) if sync.v4 else frozenset())
         sync.recheck("ending", plan.shots)
     if brief.hook_strategy == "peak" and len(plan.shots) > 2:
         _open_on_peak(brief, clips, plan, sync)
@@ -899,3 +902,14 @@ def _hard_cuts(clips: Clips, plan: EditPlan, sync: MusicSync) -> None:
             plan.look[i]["dissolve_in"] = 0.0
             if plan.specials and plan.specials.get("dissolve"):
                 plan.specials["dissolve"] -= 1
+
+
+def _beat_zooms(brief: Brief, plan: EditPlan, sync: MusicSync) -> dict[int, list]:
+    """Sync V4: where the clip brings no movement onto the music, the picture itself moves a little on the beat."""
+    if not sync.report or brief.beat_zoom == "off":
+        return {}
+    busy = sync.slots(plan.shots) | set(plan.effects) | ({0} if brief.beat_zoom == "after_opening" else set())
+    grid, calm = sync.accents(plan.shots), song_structure.calm_spans(sync.song_events, brief.length)
+    zooms = {i: beat_zoom.plan(start, shot.duration, grid, calm, beat_zoom.amount_for(brief.v3_director))
+             for i, (start, shot) in enumerate(zip(plan.starts, plan.shots)) if i not in busy}
+    return {i: found for i, found in zooms.items() if found}
