@@ -39248,7 +39248,7 @@
   },
   "pxb-160217": {
    "added": "2026-12-08T07:17:08+00:00",
-   "checked_at": "2026-12-28T20:20:26+00:00",
+   "checked_at": "2026-12-29T18:38:21+00:00",
    "creator_name": "J_Leonard",
    "creator_url": "https://pixabay.com/videos/id-160217/",
    "director": "woodkid",
@@ -39302,7 +39302,7 @@
    },
    "height": 1280,
    "id": "pxb-160217",
-   "last_used": "2026-12-28T20:20:26+00:00",
+   "last_used": "2026-12-29T18:38:21+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-160217/",
@@ -39315,7 +39315,8 @@
     "49393367252",
     "49717890019",
     "49750550657",
-    "52375466527"
+    "52375466527",
+    "52585204439"
    ],
    "seconds": 8.0,
    "source": "pixabay",
@@ -69988,7 +69989,7 @@
      "version": "2.0.0"
     },
     "woodkid": {
-     "at": "2026-12-28T20:12:27+00:00",
+     "at": "2026-12-29T18:30:14+00:00",
      "bar": 0.5262,
      "coverage": 0.88,
      "parts": {
@@ -86498,17 +86499,17 @@
   },
   "pxb-28543": {
    "added": "2026-12-14T19:08:44+00:00",
-   "checked_at": "2026-12-18T22:15:18+00:00",
+   "checked_at": "2026-12-29T18:38:21+00:00",
    "creator_name": "wowfactorfilms",
    "creator_url": "https://pixabay.com/videos/id-28543/",
-   "director": "the_blaze",
+   "director": "woodkid",
    "dna": {
     "blockiness": 1.054,
     "camera_direction": -127.6,
     "camera_motion": 0.278,
     "contrast": 0.6642,
     "edge_in": {
-     "embedding": "9BovsNckySnyqOmq0KUCKuSnJiycJz4pjisyrGclLCQHpU2le6ShKOgVvKTQqIWnfqyzoa+rSihepigrCqZbJMOp0CKVKC2q9yVfKiEljieNprGLCSWGHC6cMirjLLwolCuApRUlnixtpdQnMqpsrjKmMSobGxomzrDRqhGl0aX8J0YkdStJKxIjryXhq58kBqggptshHCOvJm0nDKqxoryTLyLwIA8pOR9BJHarhhZdrROq8hJoqbQSKJ7tKW4nMJnJKD2q1KCdmwQoBqXCKEIZLJhOKkMwRakEKLyryCizqiApxp+1opSk1StZJD6d8iSiogcpdajpmzwqdiKUnVoOr6VBqyim/SQeH3Gb9CkapBuVuKV0GiiqWqtfIEoqxCd2pYihpak/K0epmaLVHx01FSYTrEElxg6bpEUrtSFLnfKLiCwjqqQopC50KW4qtCdvoHIp+CYfKyUmVKiKrM0gspx8qRWs/qWeoL6dAihTKD8aHhvsqBCnhCblKbuoOCNhplCiiyI7mlmoO589HJasDjCAKcOi5J4EKggnbiSSIC8hHR+4qUyo2CT7KAQeoakXprKdu6UBLAEl+SC4Gh+h7SY5HBKru6wIpTMufaKDrPekxSqVJXAKryK4II+ltC2EqIcu9J1MHdMqwiYPLIysfiqGnnEk2yDgq14qj6mToTkZR60CKeckW6jfJ0yoAahxKkEpu6xyINOh7il/IWYatiQypQYdjqiPqLijJp8/IqshIR56qamhSajbJjEm26vAIyek+6qjmOUKCimHoRume6QgHqgpriYKIvmrCKiXrM8RJa4atXIokyUzKWemLKNaJY0f6JwnqXCWNKAbqtAYVCi2IxQieC5+KRUo36KOImksGie6p7ummKHQKYShjaPEo9cXdCkbnAojtikDoHCltKvGJVOuMSi/KP+f/KYpo0WmhbAGJV0jbBwtpF4l6ZV3JSUt9SnlpiQOHyU4o1utUSoNpdsXoiSXpCGo5i3ZJ38h5hhznhmouqUopbqr6SK1KwCh46UpKI8sZhSUpuohoaLFqmucbB5GqpakgyDQKOwl55m9olwilyRwJG4vsKLOLDwnzAscoUUqm5RlJc6rRamSKzirFR0xKF8pu6NKLAWooSSbrIkiqyKspQgkqCQ2qhSuG6HxpiIkeyEYqTkm0SXxIlelLiUXqy+tyqIbLo+kOx5+ojGiziT8KkOhI6O1lEKZuCqcJiWitSselbWkYaV5o2yiahWcqi0qWyOMHa+qDiefqlGk8qN7om8ojC5PKG6mlCk1mkiXbKAWmHirWqj3KTenzaxmqA6iVy6dKtsjqCGmqQekJqdUKtonj6hxJg2kDK0eImWq9aadqg==",
+     "embedding": "9BovsNckySnyqOmq0KUCKuSnJiycJz4pjisyrGclLCQHpU2le6ShKOgVvKTQqIWnfqyzoa+rSihepigrCqZbJMOp0CKVKC2q9yVfKiEljieNprKLCSWGHC6cMirjLLwolCuApRUlnixtpdQnMqpsrjKmMSobGxomzrDRqhGl0aX8J0YkdStJKxIjryXhq58kBqggptshHCOvJm0nDKqxor2TLyLwIA8pOR9BJHarhhZdrROq8hJoqbQSKJ7tKW4nMJnJKD2q1KCdmwQoBqXCKEIZLJhOKkMwRakEKLyryCizqiApxp+1opSk1StZJD6d8iSiogcpdajpmzwqdiKUnVoOr6VBqyim/SQeH3Gb9CkapBqVuKV0GiiqWqtfIEoqxCd2pYihpak/K0epmaLVHx01FSYTrEElxg6bpEUrtSFLnfKLiCwjqqQopC50KW4qtCdvoHIp+CYfKyUmVKiKrM0gspx8qRWs/qWeoL6dAihTKD8aHhvsqBCnhCblKbuoOCNhplCiiyI7mlmoO589HJasDjCAKcOi5J4EKggnbiSSIC8hHR+4qUyo2CT7KAQeoakXprKdu6UBLAEl+SC4Gh+h7SY5HBKru6wIpTMufaKDrPekxSqVJXAKryK4II+ltC2EqIcu9J1MHdMqwiYPLIysfiqGnnEk2yDgq14qj6mToTkZR60CKeckW6jfJ0yoAahxKkEpu6xyINOh7il/IWYatiQypQYdjqiPqLijJp8/IqshIR56qamhSajbJjEm26vAIyek+6qjmOUKCimHoRume6QgHqgpriYKIvmrCKiXrNARJa4atXIokyUzKWemLKNaJY0f6JwnqXCWNKAbqtAYVCi2IxQieC5+KRUo36KOImksGie6p7ummKHQKYShjaPEo9cXdCkbnAojtikDoHCltKvGJVOuMSi/KP+f/KYpo0WmhbAGJV0jbBwtpF4l6ZV3JSUt9SnlpiQOHyU4o1utUSoNpdsXoiSXpCGo5i3ZJ38h5hhznhmouqUopbqr6SK1KwCh46UpKI8sZhSUpuohoaLFqmucbB5GqpakgyDQKOwl55m9olwilyRwJG4vsKLOLDwnzAscoUUqm5RlJc6rRamSKzirFR0xKF8pu6NKLAWooSSbrIkiqyKspQgkqCQ2qhSuG6HxpiIkeyEYqTkm0SXxIlelLiUXqy+tyqIbLo+kOx5+ojGiziT8KkOhI6O1lEKZuCqcJiWitSsdlbWkYaV5o2yiahWcqi0qWyOMHa+qDiefqlGk8qN7om8ojC5PKG6mlCk1mkmXbKAWmHirWqj3KTenzaxmqA6iVy6dKtsjqCGmqQekJqdUKtonj6hxJg2kDK0eImWq9aadqg==",
      "lab": [
       57.68,
       0.19,
@@ -86517,7 +86518,7 @@
      "luma": 0.5511990189552307
     },
     "edge_out": {
-     "embedding": "wyqUoBCmaSTdq0ahQxj5Lbym9SxsJ84XZh46IdMrHp8KrPMZDyH7HzKrfaJaHXWZ7CS9HiKnb53RqJIlaaHIIKGsHizpJjaneCvKJcKmHCvgKjepkKmWG/cs2SHJLFWggSLUqHsglCqrICUkpaitrfYccSZaqj4oXK6urVOg1qb0limkKiVrKTUr8CYcqsKlgxnyquygZi07KsgqRCBkl0EmcSIMpvOgYCj/HbKprwYRorGtl6S9pw+mQqD7J/8kCyWzJzOsCiN0JyUcSyauoMujoyp8K6ItaKjTJBKsaSWNqkwntKRmqBIkwB+do30qE6LWGh4sUanjobMsOxlnH7OoQKFDqJqpxiTqqFwkXSmCqBOqB6qtJvYkKKcyJTig5Cj2peumea3pJTukKiQOKuk0z6PGJkMqoqoVoeYmYKSBqPilKimOopwtGy3EIVMoKZ7SKrQqbSzYKCItxKK3qcma5pATLdCnSquIqtGnRKeiqk2pYyfWo8ypQaENmDGsiqZQqDiorCXFnC6rCan4IzuskjA7lRQpWhaMKKcodh27GQGdd6B9rDujlx9LLlkiuCVcrMOpv6tEJKChpaNIqCElg5RxqQqkrquNJNErmal3qC0ZE6U4mDGliCcdqHIgnC0tKJksBybHHLOdnBnvLXSq2CyVqF4n8CobqvcmjKEqJ5Mkuay2pIQoXCJDKLSeu6dkJfcpJaycGx2oaKnboX2Y/CdTpOwZVqYzm3YcPZxcIaOoDh0Hq8Sl8p9fpQ4m5piSJEyoXKMcpRmlUylan7Mes6bDk1Ym1y3eqpqet5muJVAQoqnrtBGjmimlKcuppRwDK/8f6CS9J7iKRaHLqtccTSgdn1EjHy9NKcIiHCSGo6kuZyUCHRYdUabpI5orDSNzHnynOirxF7QYGhU2oN8p56r3m8+sK5ilKO8hZKjTn+KdV63FKC0NUCZsKf8coaCmK18jsSXdp0urQytpIoGseSguookhyaGboAQp4CeYpAMoISL/oUargCgBrLOpVByyLpCo2KcRJIsoOyhyJLMaT62HpjKamiHQqu+WPyR/plQsS6CKKoCguymJm4ot+6PzK3gcB6PuqjIsmSGzoESinR3KJxapwCnapPYl/yBdIXGlLS3HrnmnQCfuI2onaydxGyOuo6Xdn0oZQKBvJT8oiCmqH9ymVqhapiCnFaBmLIuq0SjCCcOd3Z9GKwykEiTYIAknLivKLEmgsSy7pCmbJKwdqZOlaqFjrBgopSvIpQSrHqXmrT0my5QrJ14ruCtDJC2hdS33J7IgEKIDJYKsByYXsIOqhKlwJz0hTywxpF+eshk7p78lnp1QJTwpMKfHKDitrKWCJTWuEqxrqg==",
+     "embedding": "wyqUoBCmaSTdq0ahQxj5Lbym9SxsJ84XZh46IdMrHp8KrPMZDyH7HzKrfaJZHXWZ7CS9HiKnb53RqJIlaaHIIKGsHizpJjaneCvKJcKmHCvgKjepkKmWG/cs2SHJLFWggSLUqHsglCqrICUkpaitrfYccSZaqj4oXK6urVOg1qbzlimkKiVrKTUr8CYcqsKlgxnyquygZi07KsgqRCBkl0EmciIMpvOgYCj/HbKprAYRorGtl6S9pw+mQqD7J/8kCyWzJzOsCiN0JyUcSyauoMujoyp8K6ItaKjTJBKsaSWNqkwntKRmqBIkwB+do30qE6LWGh4sUanjobMsPBlnH7OoQKFDqJqpxyTqqFwkXSmCqBOqB6qtJvYkKKcyJTig5Cj2peumea3pJTukKiQOKuk0z6PGJkMqoqoVoeYmYKSBqPilKimOopwtGy3EIVMoKZ7SKrQqbSzYKCItxKK3qcma5pATLdCnSquIqtGnRKeiqk2pYyfWo8ypQaENmDGsiqZQqDiorCXFnC6rCan3IzuskjA7lRQpWhaMKKcodh27GQGdd6B9rDujlx9LLlkiuCVcrMOpv6tEJKChpaNIqCElg5RxqQqkrquNJNErmal3qC0ZE6U4mDGliCcdqHIgnC0tKJksBybHHLOdnBnvLXSq2CyVqF4n8CobqvcmjKEqJ5Mkuay2pIQoXCJDKLSeu6dkJfcpJaycGx2oaKnboX2Y/CdTpOwZVqYzm3YcPZxcIaOoDh0Hq8Sl8p9fpQ0m5piSJEyoXKMcpRmlUylan7Mes6bDk1Ym1y3eqpqet5muJVEQoqnrtBGjmimlKcupphwDK/8f6CS9J7mKRaHLqtccTSgdn1EjHy9NKcIiHCSGo6kuZyUCHRYdUabpI5orDSNzHnynOirxF7QYGhU2oN8p56r2m8+sK5ilKPAhZKjTn+KdV63FKC0NUCZsKf8coaCmK18jsSXdp0urQytpIoGseSguookhyaGboAQp4CeYpAMoICL/oUargCgBrLOpVByyLpCo2KcRJIsoOyhyJLMaT62HpjGamiHQqu+WPyR/plQsS6CKKoCguymJm4ot+6PzK3gcB6PuqjIsmSGzoESinR3KJxapwCnapPYl/yBdIXGlLS3HrnmnQCfuI2onaydxGyOuo6Xdn0oZQKBvJT8oiCmqH9ymVqhapiCnFaBmLIuq0SjECcOd3Z9GKwykEiTYIAknLivKLEmgsSy7pCmbJKwdqZOlaqFjrBgopSvIpQSrHqXmrT0my5QrJ14ruCtDJC2hdS33J7IgEKIDJYKsByYXsIOqhKlwJz0hTywxpF+eshk7p78lnp1QJTwpMKfHKDitrKWCJTWuEqxrqg==",
      "lab": [
       49.36,
       0.6,
@@ -86525,7 +86526,7 @@
      ],
      "luma": 0.4713020622730255
     },
-    "embedding": "4hiGrJ4jWyeyqfKoQqJfLEOgDSvZIzgodyf8ot8n3CNNp9CgiqCGJVylUqUlpXql5aV4nT2pWh54pigl9ZCUEDKpECpMKdeoVCZeKpQT5SgGmdej0KLzHc0keSUBLrGaJygqqLYiNyx+qGkmeqw/rQKlTiopoUIpurBirbukYaGqHecl0CjhK8UmBCTKq7MjUCDdqP2j/ikEKQIqgKP+HjIj+SA9pSohlyNcHaSoNB9QpvKpt5DPpV6gxKWNKMgipKQmJ/uozBlGJnQmFiTBIxenhiYpKmIuLacQJB+tjCcWqs8onRSnqu8ecShwoE8o2yGxH04skKhNphwtiCGtDrOkqaHWq5Om7yfMJACV6SqGp7uov50SHE+mZKTCHBUn5SdzqFSmXKxVJ42oqp6CIi42VJgHp1snmqgiHx0rYKBnn7mbiStCqews6S1iIWQpwKXOJcYoHCrGJ+4p4qJJq+aj5h5FpZKrfqU8pnal45z0pHMeWyixqNensSMgKtuqjZ7IpPijvyGBpXCki6V7GYKsqDDwJAEYhpJ1KAAmeiYuHJ0VnBUYrCGlSyJ3K/gkaxbDqbCnMqmCJuMa+ZINqA+g8SVapO2fRqs/pdss+qVsqnChPyIzIm+kWyeim8Kc0S6ZpU4uwhkwn7cdPqRkLcKs+CxpqZQk+CrJq3Iob6XOIwic9K23KOslpqKLJ8Cl56eyJ28nFasvEiikHhXYmt8gAihHpzykVJ/vprmiMBAgGRScG577qQ+lQaW7IPslzaQqIB2qWqg5nBgbxiZ1G6ejxadVJbkkoy6wpSalHaRipUoj+qwttsoksydYKACjHpilIeYVFyUin6GfRqFuqX8YoiayFz+cJDDnKTsqiZf5pKYt1igRoxKkc6aMKIkgaKWgIZqkJSq+oHqg3iVcnPUVraj3IpGtzCYjKXIlfar+pCSlIa9jJRokVB+pJHsIJqOWKvQoFCQlp5ip5SamH7atNSjNhK2ZMKTDG0wdAC3ipEskHyJrp4umZhaiq9yojB7qLfmlBKRrJx0rzSFIoP+XM6iTqBogLB0SrT6f0x7OBBIpnx0qJt2atiUpI3EuZ6CKKPma/6KNqT0rdptCke2poKYfJ+2oNSgTIpUme6KhKa2obiuVrqmjQCY+pcUmRyNqo/eu3KYyonIl+R4qoH0kzSgVDkql/qHgq/OqXSXsLMuonijOHvKk8iFyLJ+kaqWAJt4mlykTJxaazSzHIQql+6Qopm6l0pxerBwjYia1IZer1CTJrGadypo3ky4oOS0ZJFempymfJgSf2qf3HhasK6W3pcio5Kz3o6kSii50JTqmu52YphUbI6MKJ5OQg6jwKMuo7qldIwWsrKYZqQ==",
+    "embedding": "4hiGrJ4jWyeyqfKoQqJfLEOgDSvZIzgodyf8ot8n3CNNp9CgiqCGJVylUqUlpXql5aV4nT2pWh54pigl9ZCUEDKpECpMKdeoVCZeKpQT5SgGmdej0KLzHc0keSUBLrGaJygqqLYiNyx+qGkmeqw/rQKlTiopoUIpurBirbukYaGqHeYl0CjhK8UmBCTKq7MjUCDdqP2j/ikEKQIqgKP+HjIj+SA9pSohlyNcHaSoNB9QpvKpt5DPpV6gxKWNKMgipKQmJ/uozBlGJnQmFiTBIxenhiYpKmIuLacQJB+tjCcWqs8onRSnqu8ecShwoE8o2yGxH04skKhNphwtiCGsDrOkqaHWq5Om7yfMJACV6SqGp7uov50SHE+mZKTCHBUn5SdzqFSmXKxVJ42oqp6CIi42VJgHp1snmqgiHx0rYKBnn7mbiStCqews6S1iIWQpwKXOJcYoHCrGJ+4p4qJJq+aj5h5FpZKrfqU8pnal45z0pHMeWyixqNensSMgKtuqjZ7IpPijvyGBpXCki6V7GYKsqDDwJAEYh5J1KAAmeiYuHJ0VnBUYrCGlSyJ3K/gkaxbDqbCnMqmCJuMa+ZINqA+g8SVapO2fRqs/pdss+qVsqnChPyIzIm+kWyeim8Kc0S6ZpU4uwhkwn7cdPqRkLcKs+CxpqZQk+CrJq3Iob6XOIwic9K23KOslpqKLJ8Cl56eyJ28nFasuEiikHhXXmt8gAihHpzykVJ/vprmiLxAgGRScG577qQ+lQaW7IPslzaQpIB2qWqg5nBgbxiZ1G6ejxadVJbkkoy6wpSalHaRipUoj+qwttsoksydYKACjHpilIeYVFyUin6GfRqFuqX8YoiayFz+cJDDnKTsqiZf5pKYt1igRoxKkc6aMKIkgaKWgIZqkJSq+oHqg3iVcnPUVraj3IpGtzCYjKXIlfar+pCSlIa9jJRokVB+pJHoIJqOWKvQoFCQlp5ip5SamH7atNSjOhK2ZMKTDG0wdAC3ipEskHyJrp4umZhaiq9yojB7qLfmlBKRrJx0rzSFIoP+XM6iTqBogLB0SrT6f0x7OBBIpnx0qJt2atiUpI3EuZ6CKKPma/6KNqT0rdptCke2poKYfJ+2oNSgTIpUme6KhKa2obiuVrqmjQCY+pcUmRyNro/eu3KYyonIl+R4qoH0kzSgVDkql/qHgq/OqXSXsLMuonijOHvKk8iFyLJ+kaqWAJt4mlykTJxaazSzHIQql+6Qopm6l0pxerBwjYia1IZer1CTJrGadypo3ky4oOS0ZJFempymfJgSf2qf3HhasK6W3pcio5Kz3o6kSii50JTqmu52YphQbI6MKJ5KQg6jwKMuo7qldIwWsrKYZqQ==",
     "hdr": false,
     "height": 720,
     "lab": [
@@ -86533,11 +86534,12 @@
      0.31,
      -5.58
     ],
+    "learned_penalty": 0.03,
     "luma": 0.5208,
     "moment": -0.0686,
     "motion": 22.4523,
     "noise": 6.205,
-    "quality": 0.4712,
+    "quality": 0.4412,
     "ref_score": null,
     "samples": 7,
     "sharpness": 833.6559,
@@ -86551,7 +86553,7 @@
    },
    "height": 720,
    "id": "pxb-28543",
-   "last_used": "2026-12-18T22:15:18+00:00",
+   "last_used": "2026-12-29T18:38:21+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-28543/",
@@ -86561,12 +86563,13 @@
     "49381722613",
     "49390771021",
     "49393367252",
-    "50396476482"
+    "50396476482",
+    "52585204439"
    ],
    "seconds": 7.25,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2019/10/31/28543-370332702_medium.mp4",
-   "theme": "homecoming_kindness",
+   "theme": "ballet_dance",
    "title": "porsche, speedster, convertible, cars, 911, oldtimer, luxury, vintage car",
    "width": 1280,
    "window": [
@@ -108715,8 +108718,9 @@
    "director": "woodkid",
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-22T14:05:53+00:00",
-     "coverage": 1.0,
+     "at": "2026-12-29T18:30:14+00:00",
+     "bar": 0.6016,
+     "coverage": 0.88,
      "parts": {
       "authenticity": 0.495,
       "composition": 0.681,
@@ -108727,11 +108731,11 @@
       "originality": 0.5,
       "technical": 0.476
      },
-     "score": 0.6016,
+     "score": 0.6171,
      "themes": {
       "ballet_dance": true
      },
-     "version": "2.0.0"
+     "version": "3.1.0"
     },
     "dexter_navy": {
      "at": "2026-12-22T11:47:02+00:00",
@@ -109250,8 +109254,9 @@
    "director": "woodkid",
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-22T14:05:53+00:00",
-     "coverage": 1.0,
+     "at": "2026-12-29T18:30:14+00:00",
+     "bar": 0.6615,
+     "coverage": 0.88,
      "parts": {
       "authenticity": 0.75,
       "composition": 0.718,
@@ -109262,11 +109267,11 @@
       "originality": 0.5,
       "technical": 0.49
      },
-     "score": 0.7171,
+     "score": 0.6615,
      "themes": {
       "ballet_dance": true
      },
-     "version": "2.0.0"
+     "version": "3.1.0"
     },
     "dexter_navy": {
      "at": "2026-12-22T11:47:02+00:00",
@@ -113179,8 +113184,9 @@
    "director": "woodkid",
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-22T14:05:53+00:00",
-     "coverage": 1.0,
+     "at": "2026-12-29T18:30:14+00:00",
+     "bar": 0.6789,
+     "coverage": 0.88,
      "parts": {
       "authenticity": 0.75,
       "composition": 0.736,
@@ -113191,11 +113197,11 @@
       "originality": 0.5,
       "technical": 0.627
      },
-     "score": 0.7325,
+     "score": 0.6789,
      "themes": {
       "ballet_dance": true
      },
-     "version": "2.0.0"
+     "version": "3.1.0"
     },
     "dexter_navy": {
      "at": "2026-12-22T11:47:03+00:00",
@@ -130990,7 +130996,7 @@
    ],
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-28T20:12:27+00:00",
+     "at": "2026-12-29T18:30:14+00:00",
      "bar": 0.6694,
      "coverage": 0.88,
      "parts": {
@@ -131085,7 +131091,7 @@
    ],
    "director_fit": {
     "woodkid": {
-     "at": "2026-12-28T20:12:27+00:00",
+     "at": "2026-12-29T18:30:14+00:00",
      "bar": 0.6513,
      "coverage": 0.88,
      "parts": {
