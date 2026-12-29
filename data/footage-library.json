@@ -9850,7 +9850,7 @@
    },
    "height": 0,
    "id": "iYPyDjkeQV",
-   "last_used": "2026-12-29T12:27:43+00:00",
+   "last_used": "2026-12-29T12:38:40+00:00",
    "page_url": "https://coverr.co/videos/usa-flag",
    "query": "american flag",
    "runs": [
@@ -9867,14 +9867,15 @@
     "52299672646",
     "52299675671",
     "52453199366",
-    "52519075168"
+    "52519075168",
+    "52519078747"
    ],
    "seconds": 8.0,
    "source": "coverr",
    "theme": "california_skate",
    "title": "USA Flag ",
    "width": 0,
-   "checked_at": "2026-12-29T12:27:43+00:00",
+   "checked_at": "2026-12-29T12:38:40+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "source_url": "https://cdn.coverr.co/videos/coverr-usa-flag-4487/1080p.mp4?download=true",
@@ -14589,7 +14590,7 @@
    },
    "height": 1080,
    "id": "wm-98f1ebae92e8",
-   "last_used": "2026-12-29T12:23:10+00:00",
+   "last_used": "2026-12-29T12:34:43+00:00",
    "licence": "CC BY 3.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Iso-Villunen_Skatepark,_Tampere,_Finland.webm",
@@ -14633,7 +14634,7 @@
      "version": "3.4.0"
     },
     "anthony_mandler": {
-     "at": "2026-12-29T12:23:05+00:00",
+     "at": "2026-12-29T12:34:40+00:00",
      "bar": 0.6646,
      "coverage": 0.75,
      "parts": {
@@ -14652,7 +14653,23 @@
      },
      "version": "3.1.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-29T12:40:42+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": true,
+     "positions": [
+      4
+     ],
+     "run": "52519078747",
+     "seconds": 1.96,
+     "slot": "2026-12-29-3",
+     "theme": "california_skate",
+     "version": "3.1.0"
+    }
+   ]
   },
   "wm-9f6b3e5b854b": {
    "added": "2026-11-29T14:52:24+00:00",
@@ -14777,7 +14794,7 @@
    },
    "height": 1080,
    "id": "wm-a95f02b191a0",
-   "last_used": "2026-12-29T12:23:09+00:00",
+   "last_used": "2026-12-29T12:34:42+00:00",
    "licence": "CC BY 3.0 (Wikimedia Commons)",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "page_url": "https://commons.wikimedia.org/wiki/File:Ilosaarirock_Skateboarding_Competition-_Slalom.webm",
@@ -14801,7 +14818,7 @@
    ],
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-29T12:23:05+00:00",
+     "at": "2026-12-29T12:34:40+00:00",
      "bar": 0.6601,
      "coverage": 0.75,
      "parts": {
@@ -14858,7 +14875,24 @@
      },
      "version": "3.3.0"
     }
-   }
+   },
+   "usage": [
+    {
+     "at": "2026-12-29T12:40:42+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      3,
+      5
+     ],
+     "run": "52519078747",
+     "seconds": 4.38,
+     "slot": "2026-12-29-3",
+     "theme": "california_skate",
+     "version": "3.1.0"
+    }
+   ]
   },
   "wm-ac9d17abff9f": {
    "added": "2026-11-28T20:19:09+00:00",
@@ -66123,7 +66157,7 @@
    ],
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-29T12:23:06+00:00",
+     "at": "2026-12-29T12:34:40+00:00",
      "bar": 0.6771,
      "coverage": 0.75,
      "parts": {
@@ -106935,7 +106969,7 @@
    "director": "anthony_mandler",
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-29T12:23:06+00:00",
+     "at": "2026-12-29T12:34:40+00:00",
      "bar": 0.7228,
      "coverage": 0.75,
      "parts": {
@@ -130332,7 +130366,7 @@
      "version": "3.4.0"
     },
     "anthony_mandler": {
-     "at": "2026-12-29T12:23:05+00:00",
+     "at": "2026-12-29T12:34:40+00:00",
      "bar": 0.6425,
      "coverage": 0.75,
      "parts": {
@@ -130401,7 +130435,7 @@
    },
    "height": 720,
    "id": "pxb-49791",
-   "last_used": "2026-12-29T12:23:11+00:00",
+   "last_used": "2026-12-29T12:34:44+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-49791/",
@@ -130577,7 +130611,7 @@
    "director": "anthony_mandler",
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-29T12:23:06+00:00",
+     "at": "2026-12-29T12:34:40+00:00",
      "bar": 0.6671,
      "coverage": 0.75,
      "parts": {
@@ -130646,7 +130680,7 @@
    },
    "height": 2160,
    "id": "NwAKTDPZMr",
-   "last_used": "2026-12-29T12:23:15+00:00",
+   "last_used": "2026-12-29T12:34:48+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/blonde-skateboarder-using-his-smartphone-while-sitting-on-a-ramp-nwaktdpzmr",
@@ -130698,12 +130732,12 @@
   },
   "T1usAjw76V": {
    "added": "2026-12-24T16:06:22+00:00",
-   "checked_at": "2026-12-29T12:27:43+00:00",
+   "checked_at": "2026-12-29T12:38:40+00:00",
    "director": "anthony_mandler",
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-29T12:23:06+00:00",
-     "bar": 0.5844,
+     "at": "2026-12-29T12:34:40+00:00",
+     "bar": 0.5819,
      "coverage": 0.75,
      "parts": {
       "authenticity": 0.411,
@@ -130712,10 +130746,10 @@
       "light_color": 0.737,
       "motion": 0.677,
       "narrative": 1.0,
-      "originality": 0.25,
+      "originality": 0.2,
       "technical": 0.454
      },
-     "score": 0.6851,
+     "score": 0.6818,
      "themes": {
       "california_skate": true
      },
@@ -130771,7 +130805,7 @@
    },
    "height": 2160,
    "id": "T1usAjw76V",
-   "last_used": "2026-12-29T12:27:43+00:00",
+   "last_used": "2026-12-29T12:38:40+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/man-rolling-his-skateboard-wheel-t1usajw76v",
@@ -130780,7 +130814,8 @@
     "51611262969",
     "52299672646",
     "52299675671",
-    "52519075168"
+    "52519075168",
+    "52519078747"
    ],
    "seconds": 8.0,
    "source": "coverr",
@@ -135268,7 +135303,7 @@
   },
   "IeMyIRNIQ8": {
    "added": "2026-12-28T13:07:56+00:00",
-   "checked_at": "2026-12-29T05:08:42+00:00",
+   "checked_at": "2026-12-29T12:38:40+00:00",
    "director": "anthony_mandler",
    "dna": {
     "blockiness": 0.93,
@@ -135320,19 +135355,20 @@
    },
    "height": 0,
    "id": "IeMyIRNIQ8",
-   "last_used": "2026-12-29T05:08:42+00:00",
+   "last_used": "2026-12-29T12:38:40+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/man-getting-into-his-land-rover-iemyirniq8",
    "query": "land rover",
    "runs": [
     "52299672646",
-    "52453199366"
+    "52453199366",
+    "52519078747"
    ],
    "seconds": 8.0,
    "source": "coverr",
    "source_url": "https://cdn.coverr.co/videos/coverr-man-getting-into-his-land-rover-6998/1080p.mp4?download=true",
-   "theme": "surf_friends",
+   "theme": "california_skate",
    "title": "Man getting into his Land Rover",
    "width": 0,
    "window": [
@@ -135394,7 +135430,7 @@
    },
    "height": 2160,
    "id": "fYiaxJCu4S",
-   "last_used": "2026-12-29T12:23:12+00:00",
+   "last_used": "2026-12-29T12:34:46+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/man-on-a-skateboard-fyiaxjcu4s",
@@ -135414,7 +135450,7 @@
    ],
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-29T12:23:05+00:00",
+     "at": "2026-12-29T12:34:40+00:00",
      "bar": 0.6388,
      "coverage": 0.75,
      "parts": {
