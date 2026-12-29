@@ -1095,6 +1095,22 @@
    "production": "regular",
    "track_id": "2437525062",
    "excerpt": "second"
+  },
+  {
+   "issue": 562,
+   "verdict": "rejected",
+   "at": "2026-12-29T13:17:02+00:00",
+   "reason": "coherence",
+   "reasons": [
+    "coherence"
+   ],
+   "theme": "california_skate",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": "2026-12-29-3",
+   "production": "regular",
+   "track_id": "2437525041",
+   "excerpt": "hook"
   }
  ],
  "trend_choices": [
