@@ -135653,6 +135653,80 @@
     1.0,
     8.0
    ]
+  },
+  "pxb-325564": {
+   "added": "2026-12-29T04:15:50+00:00",
+   "checked_at": "2026-12-29T04:15:50+00:00",
+   "creator_name": "MagicTV",
+   "creator_url": "https://pixabay.com/videos/id-325564/",
+   "director": "dexter_navy",
+   "dna": {
+    "blockiness": 1.026,
+    "camera_direction": -90.4,
+    "camera_motion": 0.146,
+    "contrast": 0.382,
+    "edge_in": {
+     "embedding": "MCgFo8asxSiJpMOnhqoBHjCh9KdYIEUq158Fqf0XfCnuqwqomadoqqwbvqvrqBcmViijq1Krn6WBl8QqCK2tIculpyk9JcEoxaV3pVosI6cYn+CltCjvn+geJKTxJ0Mn7aa8qMGhRS1Ip8kgK6Eum3SnTCk2qYYoQbGZoy8oqSZxpdycSqf6nAokz6HAqd6jHiT3IrOkuS9bLxkqmiTrqzgN0qR5pdCfsidgo6ApvBXVIFWjYKgaqZwkyKTKFFMa6qRrJ+OkYYyTLLokpqRFIWCkVCe4pTQjyqRApHKllxXflCimQh4BmAQjkB9NpykwCiRIoMuj6ZcqrLqTZyTcH3miVRmGqYOlOBpWHgWsqaGuH18fTaoCpSqoZhwXKPWVTZ4jLEymna5FIDuY1KJpmGk09qFEJMMW+afcovonzSktKIYq56atIkUopCzvJFIqkqjVjPIdMCznHwwtw56rp8qhviMkMWimBaBun3YgGigqKJ2cqCqfptymriAsi7Mp56gGp/4m+igeqgmhp6VlJWms6SsyqC+ohCegHjcpAKgDo3qolpykqHshhx5BKBqkTiwTrJirZymCGyqpFiUQqU+th6PCnLMUOailqeEh4CaUrCwf9CjiIvynHKh3IWEnvy+5JokvP6vdoR8lbqrMIeyogaGtp78oRie+qW6pT6kHrPArO67vJDWcFyIwJQmkUajyI4IhKKLGJyucQKvsooslohvwJ/6WCqArqPgh/i9wpXCUViULqm2dqKUUJSEigpfWKB8kbaHVpVqgSqUFJ3moy6RTKfsm3KqvqzcleiS5sNSdz6hxtHSnRyBxLfCePKWfKg4RcKdKmCSnaiYWqPqkAxpQKSKth6Qeo/6oPKZuresn8R8rqY0ZCSY6JhslMKzaIcoiWSiep24lTCgdqXwowiMuLCokdLEwovWlMKhGpKmhiij5KZcpnyPio1MhIakyLC0k76TzJGGkJylDKWIknyxUmaCcn6EWKs0lBy1sqdQl2Rg4rFsqGSo7msMrd6p5LaecQaMqnA8UQBhOKhGqS53Frh8sNht+LLGlgSVkqJUoeJD1KbSgCCn9KeUrTCe7I98tOi/erFwtJijhpnUn1ia1Iqsf9p9nqborKKX3ptKgpSo0pPMgg6aOKZau3aYoINapgawroHIhyiP3GbAma6UxKVyoGiYGqm0be6DMqFurziv+qBMkxqk8IZGYZixzIZcpuSL4omAigRDBLRCc7aQbpEqrShsKrK0s4iBFpfKlFiXCnQoog5vOJvApGSoXqlkpNSv6J6CqlKl4oMMhCyjgMQwZEqIlJg2nGCl+H0Up1qT1o6yoeaQ0pZOmYyQepIakTasApaCpVKXeKA==",
+     "lab": [
+      52.93,
+      -0.5,
+      -9.48
+     ],
+     "luma": 0.4966762661933899
+    },
+    "edge_out": {
+     "embedding": "4KS6oP+rDBp+qOija6xupHgkfaeXJ/UnGyODqguh3yTEpFkjsqVEqfAj7K0ppaIkUyFdqOysWR/WDeEnDa29J7Alayceg5so7ZX1oFcq8Kb6opmg5CUZmGckaorzKqQls6YHp/uinSnNpe0glaghIn6pOCT7ogYkPLCIn6UiI5fhF6+hyajVqSSnqKWOqXea0CaTIsElMi67LiQnhSTxqTGaL6UGqccYfimIHGEkSCdbIU6rNqerqCUfCCMnqEUZC6kgJIWOc59oLeYiXqBBoNahiChIo4WirRX8I+SNLiLqokwd8xbiKg2iAaHPqWwvTyAZpBSPDZ9SqYGllSf5GysenZT8qBakCSTgGayoaZykpzsR/6VDm6uo3iJgKQ0llCWGK2+ko63dny0nsiUjJKA1SRogJWimaKjXomMoNSnoI3wsAaWCnhsd4S1hJjUmeah+IEeg4ijfoist1qiPF/6ZKCDCMGmq1KkxIrEloCaYJ0YhwS1AqeAeHynnHmMlzKnmpzogNSrBqBWkjhjHHT2lFikUqTqnSSWHG4Yn1CLbpCCllCV0pIIgG54xJyEjOCd8rHaiBypzHECgnSdBo0OsSqbUpJuaPKNHmRkkMSX3qaQnUSulJqyoKqKlJesioy3roZAvQqQpn5slI6gImWOrVqdBGy0nmSaOqdyrRagHq2wpFrADJt6j/SOQJm+bQaDwHk4l55y5KgaSl6azpLQlg6SnJn6n2qCkqhOgEC0jpE6kaiSbqNCjWKEWpK0r0Ca0JR4kaqgSorkmsyPVJQenLymQKLUohazpp+QikCTJsWeVJSGotemshaO8LR+ooqEBK5skaKbumz6icytCp5GmYSPFKHmrtao+oWeoaadKrIgioSLCo3AgCSAFGGwpUKzwGdcjCCYRoV0osyi5qLoq6CFjKNQl5rGfpGqeL5qkG2MiOyRIKvQmrCeTqLsfXqlQKaEjkKNfkSkhfCs+nzocBSsFJZORaqUXJ0chyCclphcdWxybrNElayzfJLAoWakuKp4hkaOmCG0Y7qTNJlyrcqgXrgosDiRYLQskkiTNqCwmTSRNKNyhYiY0Kh0pNCfVJtks4S7Eqw0shSUSpGQnmJt1JbQk4akhqe0o+aHUpyGkbyjWpWYgRKaNLEqp9qh3I++pj6qIpHMmfps3JvslLB0JJskgRihZpaGosR0wrP6kDyshougRRKVWpJ2m+iw0JSUpbRhKpXog7CQdLjGk0KbVIUmqyZ6vq2Qtvgtmm0Cgsp2QHrkpM6TKJtQmoSgxHuQqeCy6KJ2s2qnXmJWjcCkfMrShSSSiGGul6p4xJKskQCR9pN+msJzdpLqiZZRYp3mog6VWmR6pbqfkKQ==",
+     "lab": [
+      52.44,
+      -0.53,
+      -8.89
+     ],
+     "luma": 0.4922870695590973
+    },
+    "embedding": "thmtpW+t5Sdypbanu6khm1MboKkqIu0ojiBMpx8gxSrVqO+hZ6VRqXyYcK0mqZskHSdBqxCs8qGtJC0q5KwFJiwb9CkeJvwmBaQEoeYr0aCho/2joCmvG14hGqG8Kikoy6gFqZOmCS2xovAQNaa+IaqoIiZhpKImMbGppJkoziNJn+mch6gzpyYcSZnWqXuk2SVSHWIdDjBkLgcp3yTzqgQbY6f/pYWhcClQodwlxSAVIH+okqbRqN0c6yKDow0aZKlSJ6KiO6DTK9UlF6I8G8qajCacqBWjI6Tko0imJKDLoCgZNh56KcMchJdeqB8veCSaofKdGSCRqscitB5GJOKiAZ53qfmmhZ+AHVmpvJjWo+og+ahCnPmnHx67Ka0kBhaoK/Wox63Soq4lAxwRIxU1CqPOI96hl6h+Gako5CkjJ/kp8aZEFDAnMi3uJRQpe6eSItmjMSxSmHYsfaULqO2d5iBtMMSox6UFID0mBym0KDwbGCuPptygWihOIzIqdai2pv4kaSnbqGelhp3rJMCnjSxoqB6mPycUEUInlZ5op9andJ2OoQkSMB+aKloWfinerN6oQik5kV+miiWbpfCrr55MpSWcs6aepWkhJCYTrFokyymPJKSlZaaIJaEgIi6bIhwwSqn2ojwoialBH2OpVaEqnjgm5SjWqderdKZbq/Ap8a7AJ9yebpicJ+OY3qU4IpYlxqNNKTUIgqdapCgojKJmJq2kmqNnqDWibS7FpEwd8CXOqASgv6DWIeUosiJJKZ0g06USpJCS256zJmGogx+CKeoobatfqGQkzCVssQOWE6gdtXqrZRx/LIulCKPCKT4i0qOnnNKkOyrMqDahzCJ4KNKsxKjmoIqpdabgrKYlWCFZp6ufHCR4I1MoeqzsILAiZyjinz4lkCiQqPgo+iZwK4wiNLFSplqjHKc+GSEYiin1J44nACOjqGwc0KmOKgsmWKQ1CO0UrCdLJVMkcCx4HDMeLqj3J5QkbSymqLkgKZXrrJsoUyrKnSArYqleLLyMMqYkpF2ggqQ4KX6q1KWqrREs6KYjLSYYHyThpwko1iDaKGSezyhGKn8rbybJJKUsDS5yrActDSgsppAkWJv1HggjqqQdp4crcqHXpm2jMyoho/4g8KcjLMmq2qgAI4yqbKs0pNAjgR8fIKMilaXLJgygWySCqeCkoRq8qT6oVyxspmwm5qg2lEykcC2jI9snNSSGm1Mm1SKhLkibyKQ/mmerWSKJrA8shpgxE46nFCAQm+oo2BhfKLUozyYUqCQpMSz6Jxqqg6mEpm2LZCYoNAabKyPhEOOjrySjIkEmoyLWoYWpH6Q9pM2nKh3/pJ2m9akjojOoGKgNKQ==",
+    "hdr": false,
+    "height": 1440,
+    "lab": [
+     53.14,
+     -0.47,
+     -9.21
+    ],
+    "luma": 0.4989,
+    "moment": -0.0115,
+    "motion": 10.9184,
+    "noise": 15.156,
+    "quality": 0.5841,
+    "ref_score": null,
+    "samples": 23,
+    "sharpness": 5583.0434,
+    "shot_size": "medium",
+    "subject_motion": 0.581,
+    "subject_x": 0.537,
+    "subject_y": 0.482,
+    "version": 2,
+    "warmth": -9.3,
+    "width": 2560
+   },
+   "height": 1440,
+   "id": "pxb-325564",
+   "last_used": "2026-12-29T04:15:50+00:00",
+   "licence": "Pixabay Content License (free for commercial use)",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "page_url": "https://pixabay.com/videos/id-325564/",
+   "query": "tokyo crossing",
+   "runs": [
+    "52446840699"
+   ],
+   "seconds": 8.0,
+   "source": "pixabay",
+   "source_url": "https://cdn.pixabay.com/video/2026/01/02/325564_medium.mp4",
+   "theme": "tokyo",
+   "title": "traffic, intersection, city, tokyo, cars, pedestrians, crosswalk, urban, bustling, busy, daytime, japan, crowded, zebra-crossing, movement, transit, cityscape, transport, vehicle, people",
+   "width": 2560,
+   "window": [
+    15.25,
+    8.0
+   ]
   }
  }
 }
