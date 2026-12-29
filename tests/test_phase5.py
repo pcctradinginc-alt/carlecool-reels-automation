@@ -1,5 +1,5 @@
 """Phase 5 (27 Nov): checkpoint fix, comparable observations, factor report, calibration."""
-from carlecool import calibration, decisions, performance
+from carlecool import decisions, performance, score_audit
 
 
 def _post(at, cps):
@@ -38,13 +38,12 @@ def test_revision_requests_are_a_signal_and_calibration_waits_for_enough_verdict
     assert d["decision"] == "revision" and d["pipeline"] == "classic" and d["critic"] == 0.7
     clips, _ = decisions.scores(got)
     assert clips.get("x", 0) == 0  # a revision request does not move the ranking
-    few = calibration.calibrate({"decisions": [{"issue": 1, "decision": "published", "critic": 0.9}]},
-                                {"verdicts": [{"issue": 2}]})
-    assert few["status"] == "insufficient"
-    many = {"decisions": [{"issue": i, "decision": "published", "critic": 0.85} for i in range(12)]
-                         + [{"issue": 100 + i, "decision": "discarded", "critic": 0.55} for i in range(10)]}
-    cal = calibration.calibrate(many, {"verdicts": []})
-    assert cal["status"] == "calibrated" and cal["retry_below"] == 0.7
-    flat = {"decisions": [{"issue": i, "decision": "published", "critic": 0.6} for i in range(12)]
-                         + [{"issue": 100 + i, "decision": "discarded", "critic": 0.8} for i in range(10)]}
-    assert calibration.calibrate(flat, {"verdicts": []})["status"] == "not predictive"
+    def critic(rows, verdicts=()):
+        rows = [{"issue": i, "decision": d, "critic": c} for i, (d, c) in enumerate(rows, 1)]
+        return score_audit.audit({"decisions": rows}, {"verdicts": list(verdicts)})["reels"]["critic"]["stock"]["status"]
+    assert critic([("published", 0.9)], [{"issue": 2}]) == "insufficient"
+    good, bad = ("published", 0.85), ("discarded", 0.55)
+    assert critic([good, bad] * 11) == "insufficient"  # 22 Reels were enough until 27 Dec
+    assert critic([good, bad] * 40) == "validated"
+    assert critic([("published", 0.6), ("discarded", 0.8)] * 40) == "misleading"
+    assert critic([("published", 0.7), ("discarded", 0.7)] * 40) == "not predictive"

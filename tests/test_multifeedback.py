@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from carlecool import critic, decisions, render, shot_analysis, themes, verdicts, wikimedia
+from carlecool import critic, decisions, edit, shot_analysis, themes, verdicts, wikimedia
 from carlecool.cinematic import Shot
 from carlecool.video import Video
 
@@ -45,7 +45,7 @@ def test_invalid_feedback(bad):
 
 
 def test_timing():
-    times = render.closer_to_beats([.875, 1.125, 1], [1, 2], 1)
+    times = edit.closer_to_beats([.875, 1.125, 1], [1, 2], 1)
     assert times == [1, 1, 1]
     assert verdicts.parse_rejection("/reject") == []
 
@@ -67,10 +67,10 @@ def test_sport_pairs(monkeypatch, sport, pair):
 
 def test_person_insert_keeps_roles_and_durations():
     shots = [Shot(i, 0, 1) for i in range(5)]
-    out, src = render.include_person(shots, [5], [2]*6, {1, 3})
+    out, src = edit.include_person(shots, [5], [2]*6, {1, 3})
     assert src == 5 and [s.source_index for s in out] == [0, 1, 5, 3, 4]
-    assert render.include_person(out, [5], [2]*6, set())[1] is None
-    assert render.include_person(shots, [5], [2]*5+[.4], set())[1] is None
+    assert edit.include_person(out, [5], [2]*6, set())[1] is None
+    assert edit.include_person(shots, [5], [2]*5+[.4], set())[1] is None
 
 
 def test_reference_cache_and_opening(tmp_path, monkeypatch):

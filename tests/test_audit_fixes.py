@@ -7,9 +7,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
+import reel_source
 import pytest
 
-from carlecool import analysis, critic_audit, direction, director_scoring, reach, rotation, theme_gate
+from carlecool import analysis, critic, direction, director_scoring, reach, rotation, score_audit, theme_gate
 
 BERLIN = ZoneInfo("Europe/Berlin")
 
@@ -66,22 +67,28 @@ def test_a_failed_slot_does_not_hold_up_the_next_one():
 # ---------------------------------------------------------------- F02 / F03 critic
 
 def test_an_unvalidated_storyboard_score_does_not_decide():
-    assert critic_audit.UNVALIDATED_WEIGHT == 0.0
-    assert 0 < critic_audit.FEEDBACK_WEIGHT <= 0.3
-    src = Path("carlecool/render.py").read_text(encoding="utf-8")
-    # only the owner's own feedback levers bring the storyboard score back in
-    assert "FEEDBACK_WEIGHT" in src and 'feedback.get("boost")' in src
+    keys = {k: 0.0 for k in score_audit.PLAN_KEYS.values()}
+    boards = [dict(keys), {k: 1.0 for k in keys}]  # the second edit is better in every measured value ...
+    assert critic.choose(boards, report={}) == ([0, 1], "first edit")  # ... none of them is proven
+    for status in ("insufficient", "not predictive", "misleading"):
+        report = {"reels": {k: {"stock": {"status": status}} for k in score_audit.PLAN_KEYS}}
+        assert critic.choose(boards, report=report)[0] == [0, 1]
+    # only the owner's own feedback levers bring a measured value back in
+    order, why = critic.choose(boards, boost={"fresh": 1.12}, report={})
+    assert order == [1, 0] and why == "owner: fresh"
+    assert 'boost=brief.story.get("feedback", {}).get("boost")' in Path("carlecool/edit.py").read_text(encoding="utf-8")
 
 
 def test_the_critic_audit_counts_each_reel_once():
-    rows = [({"critic": 0.8}, True, 3), ({"critic": 0.2}, False, 2), ({"critic": None}, True, 1)]
-    good, bad = critic_audit._split(rows, lambda d: d.get("critic"))
-    assert good == [0.8] and bad == [0.2]
+    rows = [{"issue": i, "decision": d, "critic": c} for i, (d, c) in enumerate(
+        [("published", 0.8), ("discarded", 0.2), ("published", None), ("revision", 0.9)], 1)]
+    seen = score_audit.audit({"decisions": rows}, {"verdicts": []})["reels"]["critic"]["stock"]
+    assert (seen["n_good"], seen["n_bad"]) == (1, 1)  # no copies for favourites or a second platform
 
 
 def test_the_visual_critic_score_decides_nothing():
     """It may be printed and stored; no branch of the pipeline may compare it."""
-    tree = ast.parse(Path("carlecool/main.py").read_text(encoding="utf-8"))
+    tree = ast.parse(reel_source.text())
     for node in ast.walk(tree):
         if isinstance(node, ast.Compare):
             text = ast.unparse(node)
@@ -125,7 +132,7 @@ def test_a_query_only_clip_needs_the_strict_picture_check():
     query = rule["terms"][rule["topics"][0]][0]
     assert theme_gate.query_only("Two people walking at golden hour", query, rule)
     assert not theme_gate.query_only("", "", rule)
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "_theme_gate.query_only(" in src and "strict_scene |=" in src
 
 
@@ -242,7 +249,7 @@ def test_snares_and_hihats_are_told_apart_from_kicks():
 
 
 def test_dexter_cuts_on_snares_too():
-    src = Path("carlecool/render.py").read_text(encoding="utf-8")
+    src = Path("carlecool/edit.py").read_text(encoding="utf-8")
     assert 'getattr(features, "snares", ())' in src
     assert analysis.AudioFeatures(bpm=120, energy=0.5, excerpt_start=0, mood="x", seconds=1).snares == ()
 
@@ -271,7 +278,7 @@ def test_every_director_has_emotion_and_reference_probes():
 
 
 def test_the_probes_reach_the_clip_choice():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "emotion_score=emo_probe[i]" in src
     assert "reference_fit" in src and "REF_WEIGHT" in src
 

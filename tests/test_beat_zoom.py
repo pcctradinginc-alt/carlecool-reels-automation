@@ -4,7 +4,8 @@ import subprocess
 import numpy as np
 import pytest
 
-from carlecool import beat_zoom as bz, direction, formats, reframe, render, review, sync_v4, validation
+from carlecool import beat_zoom as bz, direction, edit, formats, reframe, render, review, validation
+from carlecool.edit_plan import Brief, EditPlan, Framing, Locked
 from carlecool.cinematic import FPS, Shot
 from test_sync_v4 import _song, needs_ffmpeg
 
@@ -93,7 +94,7 @@ def test_in_a_shaking_picture_nothing_is_claimed(tmp_path):
 
 
 # ---- whole Reel
-def _still_reel(tmp_path, monkeypatch, mode):
+def _still_reel(tmp_path, monkeypatch, mode, **wishes):
     """Five clips in which nothing moves by itself."""
     for k, v in {"CARLECOOL_SYNC_V4": mode, "REEL_WIDTH": "270", "REEL_HEIGHT": "480", "CARLECOOL_TEXT_AVOID": "off"}.items():
         monkeypatch.setenv(k, v)
@@ -102,9 +103,9 @@ def _still_reel(tmp_path, monkeypatch, mode):
         (tmp_path / str(i)).mkdir(exist_ok=True)
         clips.append(_video(tmp_path / str(i) / "c.mp4", f"crop=540:960,hue=h={60 * i},noise=alls=6:allf=t", 5.0))
     audio, f = _song(tmp_path)
-    out = tmp_path / mode / "r.mp4"
+    out = tmp_path / wishes.get("beat_zoom", mode) / "r.mp4"
     return out, render.render_reel(audio, clips, f, out, 10.0, fit_email=False, dna=[{}] * 5, v3_director="sport",
-                                   look={"cut_rules": {"min": 1.0, "avg": [1.8, 2.2], "max": 2.2, "sync": "downbeat"}})
+                                   look={"cut_rules": {"min": 1.0, "avg": [1.8, 2.2], "max": 2.2, "sync": "downbeat"}}, **wishes)
 
 
 @needs_ffmpeg
@@ -127,6 +128,56 @@ def test_switched_off_there_is_no_zoom(tmp_path, monkeypatch):
     assert "Zoom" not in dict(review.v3_rows({"v3": d["v3"]}))["SYNC"]
 
 
+@needs_ffmpeg
+def test_in_the_opening_test_the_first_shot_has_no_zoom_and_a_comparison_has_none_at_all(tmp_path, monkeypatch):
+    """The opening test compares openings and the one-scene test cuts: the zoom must not decide either of them."""
+    _, d = _still_reel(tmp_path, monkeypatch, "on", beat_zoom="after_opening")
+    shots = {z["shot"] for z in d["beat_zoom"]["shots"]}
+    assert len(shots) >= 2 and 1 not in shots
+    assert _still_reel(tmp_path, monkeypatch, "on", beat_zoom="off")[1]["beat_zoom"] is None
+
+
+# ---- decided in the edit, not in the renderer
+class _Sync:
+    """What the edit knows about the movements when it comes to the zooms."""
+    song_events, report = (), {"synced": [2]}
+
+    def slots(self, board):
+        return {1}
+
+    def accents(self, board):
+        return {k * 0.5: 1.0 for k in range(20)}
+
+
+def _planned(tmp_path, how="on", sync=None, director="sport"):
+    brief = Brief.of(tmp_path / "a.wav", ["0", "1", "2", "3"], None, tmp_path / "r.mp4", 8.0, v3_director=director, beat_zoom=how)
+    plan = EditPlan(brief.frames, shots=[Shot(i, 0.0, 2.0) for i in range(4)], effects={2: {"kind": "stutter"}})
+    plan.beat = edit._beat_zooms(brief, plan, sync or _Sync())
+    return brief, plan
+
+
+def test_a_shot_with_a_movement_or_an_effect_gets_no_zoom(tmp_path):
+    assert set(_planned(tmp_path)[1].beat) == {0, 3}
+    assert set(_planned(tmp_path, "after_opening")[1].beat) == {3} and _planned(tmp_path, "off")[1].beat == {}
+    assert _planned(tmp_path, director="woodkid")[1].beat[0][0]["amount"] == .05
+    without_v4 = _Sync()
+    without_v4.report = None
+    assert _planned(tmp_path, sync=without_v4)[1].beat == {}
+    with pytest.raises(ValueError):
+        _planned(tmp_path, "sometimes")
+
+
+def test_after_the_hand_over_the_zooms_are_fixed_too(tmp_path):
+    brief, plan = _planned(tmp_path)
+    plan.tempo, plan.framing = [(1.0, False)] * 4, [Framing()] * 4
+    plan.look, plan.moves = [{"dissolve_in": 0.0} for _ in range(4)], [{} for _ in range(4)]
+    plan.hand_over(brief, [9.0] * 4)
+    with pytest.raises(Locked):
+        plan.beat = {}
+    with pytest.raises(TypeError):
+        plan.beat[0][0]["amount"] = 0.5
+
+
 # ---- later exchanges of clips leave a planned movement alone
 def test_of_two_nearly_equal_endings_the_one_without_a_movement_on_the_music_is_taken():
     board = [Shot(i, 0.0, 2.0) for i in range(5)]
@@ -141,12 +192,11 @@ def test_the_loop_opens_with_a_steady_clip_whose_shot_has_no_movement_on_the_mus
     steady, nearly, jumpy = np.full(60, 5.0), np.r_[np.full(59, 5.0), 6.0], np.r_[np.zeros(50), np.full(10, 30.0)]
     lines = {0: jumpy, 1: steady, 2: nearly, 3: jumpy, 4: jumpy}
 
-    def opened(points, impulses):
-        return render._apply_format("impossible_loop", board, {}, None, [None] * 5, [9.0] * 5, lines, set(), points,
-                                    impulses=impulses)[1]["clip"]
-    moved = {sync_v4.key(3.0): (1, 1.0)}
-    assert opened([], None) == 1
-    assert opened([3.0], moved) == 2
+    def opened(*synced):
+        return edit.apply_format("impossible_loop", board, {}, None, [None] * 5, [9.0] * 5, lines, set(), [],
+                                 synced=set(synced))[1]["clip"]
+    assert opened() == 1
+    assert opened(1) == 2
     lines[2] = np.r_[np.full(30, 4.0), np.full(30, 6.0)]     # clearly less steady: the seam matters more
-    assert opened([3.0], moved) == 1
+    assert opened(1) == 1
     assert formats.loop_opener(board, [9.0] * 5, lines)[1] == 1

@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from carlecool import look, render, sync_v4, validation
+from carlecool import edit, edit_sync, framing, look, render, sync_v4, validation
 from carlecool.analysis import AudioFeatures
 from carlecool.cinematic import Shot
 
@@ -155,7 +155,7 @@ def test_a_movement_cut_off_at_the_end_of_the_clip_is_not_a_point():
     impulses, dropped = {}, []
     refine, look.refine_impulse = look.refine_impulse, lambda *a, **k: 3.2
     try:
-        shots, points = render._refine_sync([Shot(0, 2.0, 2.0)], [None], [1.0], ["x"], [4.0], impulses=impulses)
+        shots, points = edit_sync.refine_sync([Shot(0, 2.0, 2.0)], [None], [1.0], ["x"], [4.0], impulses=impulses)
     finally:
         look.refine_impulse = refine
     assert points == [1.0] and shots[0].source_offset == 2.0
@@ -164,10 +164,10 @@ def test_a_movement_cut_off_at_the_end_of_the_clip_is_not_a_point():
 
 
 def test_the_renderer_checks_after_every_stage():
-    text = Path(render.__file__).read_text(encoding="utf-8")
+    text = "".join(Path(m.__file__).read_text(encoding="utf-8") for m in (edit, edit_sync))
     for stage in ("alignment", "hook comparison", "story format", "ending", "loop seam", "mix balance"):
-        assert f'recheck("{stage}")' in text, stage
-    assert '"text avoidance", sync_dropped' in text
+        assert f'recheck("{stage}", ' in text, stage
+    assert 'recheck_shot(' in (framed := Path(framing.__file__).read_text(encoding="utf-8")) and '"text avoidance"' in framed
 
 
 # ---- two grids
@@ -198,9 +198,9 @@ def test_sync_facts_are_compact_complete_and_carry_no_sources():
 
 
 def test_every_variant_stores_its_own_sync_values():
-    from carlecool import main
-    a = main.edit_facts({"v3": {"validation": {"cut_sync_within_80ms": 1.0}}}, [])
-    b = main.edit_facts({"v3": {"validation": {"cut_sync_within_80ms": .5}}}, [])
+    from carlecool import reel_delivery
+    a = reel_delivery.edit_facts({"v3": {"validation": {"cut_sync_within_80ms": 1.0}}}, [])
+    b = reel_delivery.edit_facts({"v3": {"validation": {"cut_sync_within_80ms": .5}}}, [])
     assert (a["sync"]["cut_within_80ms"], b["sync"]["cut_within_80ms"]) == (1.0, .5)
 
 

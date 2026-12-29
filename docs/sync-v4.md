@@ -2,7 +2,7 @@
 
 Switch: `CARLECOOL_SYNC_V4` (repository variable, read by `daily-reel.yml` and `revise-reel.yml`).
 Default in the code **off**. The owner decided on 24 December 2026 to switch it on with phase 6 (the
-variable is `on`); how to take it back is at the end of this document. Code: `carlecool/sync_v4.py`, used by `render.py`.
+variable is `on`); how to take it back is at the end of this document. Code: `carlecool/sync_v4.py`, used by `edit_sync.py`.
 
 ## Behind the switch
 
@@ -227,7 +227,7 @@ publication, no approval request) showed what was missing. Changed, all of it on
 | Crop, grade, grain or a flash hid a movement that was clear in the clip | every synced shot is measured after rendering. Not clear, a clear movement beside the accent, or a picture that stands still: the shot is rendered again, moved by exactly the measured error, else from the next best moment of the same clip, three times at most (`sync_plan.again`) |
 | The fast opening push pulled the movement about 0.1 s forward | the same zoom at an even pace on these shots |
 | Slow motion softened the hit | the slowed shot is previewed; not clear: real time |
-| Clips with a clear movement were given up first | they are given up last (`main.py`); all checks before are unchanged |
+| Clips with a clear movement were given up first | they are given up last (`reel_direction.py`); all checks before are unchanged |
 | Only 40 % of the private scenes of a Reel had to have a clear movement, although 1014 of 2089 have one | 70 %, and "clear" is judged as the planner does; 20 % stay calm for the breaks (`scene_store.beat_mix`). Rights, quality and repeat checks come first, as before |
 | The pixel difference missed cuts between similar pictures | `validation.flow_cuts` first, the pixel difference only for cuts it does not see |
 
@@ -235,6 +235,8 @@ No quality, rights or approval check and no threshold was changed. A movement is
 accent it was planned on, never with another sound that happens to be near.
 
 ## Results: six pairs, real private clips, synthetic songs with known events
+
+For the cuts, V3 is measured with a coarser detector than V4 here; phase 7 uses the same ones for both.
 
 | off → on | Goal | Result |
 |---|---|---|
@@ -268,6 +270,123 @@ movement was not measurable, and the coverage of the cuts is below 80 % in three
 clips with a clear movement in the edit, and few audible accents inside short shots. That is why the
 share of such clips was raised; its effect on real songs was not yet measured when this was written.
 
+# Phase 7: twelve controlled pairs with the owner's songs (27 December 2026)
+
+`.github/workflows/sync-v4-pairs.yml` (started by hand only): two pairs per director, each with another of the owner's
+songs, real private clips, 1080x1920, with the settings of the production. Both halves of a pair get the same song, the
+same part of it, the same fixed pool of clips and the same draws; only `CARLECOOL_SYNC_V4` differs. Nothing is mailed or
+published. The videos and logs are in the private repository, this table has no title and no clip. The assignment asked
+for 30 pairs; twelve were made (the reason is below). Each pair has a song of its own, so with the 20 songs that are
+available at most 20 such pairs are possible, not 30.
+
+**In short:** measured with V4's own detectors V4 meets every goal over the twelve pairs. Measured with detectors that
+neither version plans with, its lead is small: clear for one of three, not for the other two. The owner did not prefer it.
+
+## Measured with V4's own detectors
+
+V4 plans on the accents of `band_accents` and finds movements with `sync_plan.measure`; this table judges both versions
+with exactly these two. That is the right check of "does V4 do what it plans", and the goals of the assignment are held
+against it. It is **not** a fair comparison with V3, which plans on the beats and kicks of librosa.
+
+| V3 → V4, 12 Reels each | Goal | Result | V4 reaches it |
+|---|---|---|---|
+| Cuts within 80 ms, of the measured ones | ≥ 90 % | 84 % (11 Reels) → 100 % | yes |
+| … of all 103 planned cuts | | 65 % → 89 % | |
+| Coverage of the cuts | ≥ 80 % | 72 % → 88 % | yes |
+| Movements within 80 ms | ≥ 80 % | 100 % (3 measured) → 97 % (30 measured) | yes |
+| Coverage of the movements | ≥ 80 % | 18 % (3 of 17) → 81 % (30 of 37) | just, not secured |
+| Median error of the movements | ≤ 45 ms | 65 ms → 13 ms | yes |
+| Drift of the sound | ≤ 1 frame | 0 ms → 0 ms | yes |
+| Break end / drop | ≤ 1 frame | no break or drop inside the twelve song parts | not measurable |
+
+"Not secured": with 37 movements the true coverage may lie anywhere between 66 and 91 % (95 % interval).
+
+## Measured with detectors neither version plans with
+
+The same number of accents per song for every detector. "Chance" is the share a randomly placed cut would reach.
+
+| All 103 planned cuts within 80 ms of an accent | V3 | V4 | Chance | Difference, 12 pairs |
+|---|---|---|---|---|
+| Change of the sound spectrum | 79 % | 84 % | 42 % | not significant (p = 0.28) |
+| Percussive part only | 77 % | 73 % | 42 % | not significant (p = 0.44) |
+| Rise of the loudness | 51 % | 65 % | 42 % | clear (p = 0.001) |
+
+| Movements | V3 | V4 |
+|---|---|---|
+| Planned movements found by V3's measure (`measure_sync`) | 11 of 17, 10 within 80 ms | 11 of 37, 8 within 80 ms |
+| Visible movements on an accent (chance 40 % for both) | 29 of 66 (44 %) | 38 of 68 (56 %), difference not significant (p = 0.40) |
+
+So both versions cut on the music, far more often than by chance. V4 follows the loudness better, which is what one hears as
+a hit; for the other two there is no proven difference. Each version finds its own movements better than those of the
+other one. A first run on the same day, without the settings of the production, gave the same picture with the
+same songs (spectrum 72 → 80 %, percussive 74 → 72 %, loudness 50 → 64 %, p = 0.05).
+
+## Impulses and single pairs
+
+| Movements | V3 | V4 |
+|---|---|---|
+| Clear impulses in the clips shown | 123 | 137 |
+| Planned on an accent | 17 | 37 |
+| Measured in the MP4 | 3 | 30 |
+| Planned, not measurable in the MP4 | 14 | 7 |
+| Not used although visible in the shot | 62 | 43 |
+| … of these on an accent anyway | 26 | 13 |
+| Given up because the shot changed later | 0 | 1 |
+| Reels without a planned movement | 6 | 1 |
+
+| Pair | Theme | Cuts ±80 ms | Coverage of the cuts | Movements measured | … within 80 ms | Visible ones on an accent |
+|---|---|---|---|---|---|---|
+| 01 sport | running | 100 % → 100 % | 56 % → 100 % | 0 of 2 → 3 of 4 | 0 → 3 | 2 of 4 → 3 of 7 |
+| 02 woodkid | ballet_dance | – → 100 % | 0 % → 50 % | 0 of 0 → 0 of 0 | 0 → 0 | 0 of 1 → 1 of 3 |
+| 03 dexter_navy | streetball | 83 % → 100 % | 60 % → 80 % | 0 of 0 → 1 of 1 | 0 → 1 | 3 of 5 → 1 of 4 |
+| 04 anthony_mandler | california_skate | 40 % → 100 % | 83 % → 100 % | 0 of 0 → 2 of 2 | 0 → 2 | 1 of 1 → 2 of 4 |
+| 05 visual_sampling | archive_remix | 75 % → 100 % | 62 % → 69 % | 2 of 5 → 3 of 5 | 2 → 3 | 2 of 6 → 3 of 4 |
+| 06 diamond_visuals | grace_grit | 100 % → 100 % | 100 % → 100 % | 1 of 3 → 3 of 3 | 1 → 3 | 2 of 3 → 3 of 4 |
+| 07 sport | basketball | 100 % → 100 % | 89 % → 100 % | 0 of 2 → 1 of 3 | 0 → 1 | 1 of 6 → 2 of 4 |
+| 08 woodkid | boxing | 100 % → 100 % | 25 % → 75 % | 0 of 0 → 3 of 3 | 0 → 3 | 2 of 11 → 6 of 10 |
+| 09 dexter_navy | nightlife_dj | 80 % → 100 % | 100 % → 100 % | 0 of 0 → 3 of 5 | 0 → 2 | 6 of 14 → 4 of 11 |
+| 10 anthony_mandler | road_trip | 88 % → 100 % | 89 % → 89 % | 0 of 0 → 2 of 2 | 0 → 2 | 3 of 5 → 4 of 6 |
+| 11 visual_sampling | infinite_motion | 64 % → 100 % | 100 % → 100 % | 0 of 3 → 6 of 6 | 0 → 6 | 3 of 4 → 5 of 6 |
+| 12 diamond_visuals | street_sports | 100 % → 100 % | 100 % → 89 % | 0 of 2 → 3 of 3 | 0 → 3 | 4 of 6 → 4 of 5 |
+
+The goals hold for all twelve together, **not for every single Reel**:
+
+* All goals at once are met in 6 of 12 Reels (V3: 0). The one for cuts in 12 (V3: 5), the coverage of the cuts in 9
+  (V3: 7), all those for movements in 7 (V3: 0).
+* woodkid (ballet) still has no movement on the music. Of the 16 clips of the fixed pool few pass the director's checks,
+  and none in the edit has a movement that is clear and fits an accent. Production chooses from more clips than this
+  pool; whether that is enough there was not measured.
+* One movement missed its accent clearly although the plan had it on it (115 ms, dexter_navy nightlife). The first
+  run measured four of the six movements of this pair differently from an independent repetition: dark, flickering
+  club pictures are at the limit of what can be measured.
+* The musical loop is outside its limit in 9 of 12 Reels with V4 and in 8 with V3. That is a matter of the song part, not
+  of the movements; it is the most frequent violation left.
+* The dark frames in dexter_navy (nightlife, 187 with V3, 133 with V4) are dark club scenes of the archive.
+* Better numbers do not prove a better film, and the owner's blind comparison did not show one either.
+
+### The owner's blind comparison: 6 to 6
+
+The owner saw all twelve pairs of the **first run** as A and B without knowing which was which (`sync_v4_pairs.py page`):
+same songs, same places in them, nearly the same clips, but without the settings of the production. They chose one of
+each: **six times V4, six times V3**, no ties (`votes`, exact two-sided p = 1.0). A preference would have needed 10 of
+12. Every director has one of each. The videos of the second run were not voted on.
+
+* **V4 hits its own accents more exactly, and the owner does not visibly prefer it.** Twelve pairs cannot rule out a small
+  preference in either direction (95 % interval for V4: 21 to 79 %).
+* The measured values do not predict the choice. Of the ten pairs in which V4 had more measured movements on the music,
+  V4 was chosen in four; of the eight with more cuts on the beat, in four. The version with the larger share of visible
+  movements on an accent was chosen in 9 of 12 (p = 0.15). That is the best of six values looked at afterwards, so it is
+  a question for later, not a result.
+* **Pairs 13 to 30 are not made.** The assignment asked for 30; the owner decided on 27 December 2026 to stop at twelve.
+  V4 would have to win 15 of the other 18 for a preference. The goal of 30 pairs is therefore not met, on purpose.
+* V4 stays on: it meets the technical goals over all twelve pairs, is not worse with any other detector beyond chance, and
+  nothing speaks for going back.
+
+An earlier start of the same day lost six of the twelve pairs without saying so: the processes ended within seconds. The
+most likely reason is a compiler cache that two parallel first starts shared; since every start has its own, all 24
+productions came through, twice. A pair that is missing is now named in the report and turns the run red. Production
+starts one Reel at a time and is not affected.
+
 ## A small zoom on the beat (`beat_zoom.py`)
 
 Many clips have no movement that fits the music. With V4 on such a shot now moves by itself: within two
@@ -281,6 +400,10 @@ and eases back within 0.45 s.
 | In a break | none |
 | Per shot | one; two from 2.6 s on, at least 1.2 s apart |
 | Which accent | the strongest one heard |
+| In a running comparison | the one-scene test and the hook variants: none; the opening test: none in the first shot, in both arms |
+
+The edit decides it as the last step (`edit._beat_zooms`), it is part of the locked plan (`EditPlan.beat`), and the
+renderer only draws it.
 
 It is measured in the finished file by the growth of the picture (`beat_zoom.measure`), reported as
 `beat_zoom` and shown in the mail. **It does not count as a movement of the clip:** the motion check
@@ -289,7 +412,7 @@ and its limits in `validation.py` are unchanged, and a Reel without any movement
 Planned movements are also kept more often. The ending and the loop format exchange clips after the
 planning; of two nearly equal clips (0.05) they now take the one whose shot has no movement on the music.
 
-Results on the same six Reels with real private clips (V4 before → with the zoom):
+Results on the same six Reels with real private clips, synthetic songs (26 December, V4 before → with the zoom):
 
 | Director | Shots with a movement on the music | … or a zoom on the beat | Zooms planned → told apart in the file | Largest distance |
 |---|---|---|---|---|

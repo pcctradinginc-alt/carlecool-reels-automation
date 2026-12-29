@@ -29,7 +29,8 @@ from .budgets import LIBRARY_FILES as MAX_FILES  # ~10–15 MB each → well ins
 MEMORY_REELS = 6
 CATALOG_TARGET = 3000
 LIBRARY_SHARE = 0.5        # at most half of a Reel's stock clips come from the library
-PRIVATE_SHARE = 0.8        # owner, 22 Dec: private scenes first, stock only fills up what is missing
+PRIVATE_SHARE = 1.0        # owner, 26 Dec: own scenes may fill every slot, stock only fills up what is missing (22 Dec: 0.8)
+LOW_OWN = 0.6              # fewer free scenes of the owner than this share of the wanted ones: say so in the mail
 PER_FILM = 2               # scenes of one original film per Reel (main.MAX_PER_MOTIF)
 MIN_QUALITY = 0.35         # shot_analysis quality of the kept window
 FIELDS = ("id", "source", "title", "query", "page_url", "licence", "licence_url", "creator_name",
@@ -163,12 +164,12 @@ def v2_fit(entry: dict, director: str, theme: str | None, plan: dict | None, rul
     title, query = str(entry.get("title") or ""), str(entry.get("query") or "")
     reason = theme_gate.topic_reason(title, query, rule) if rule else None
     video = Video(str(entry.get("id") or ""), str(entry.get("source") or "coverr"), title=title)
-    feats = director_scoring.features(video, entry.get("dna") or {}, plan or {"director": director},
-                                      topic_strength=theme_gate.topic_strength(title, query, rule) if rule else None,
-                                      uses=uses if uses is not None else len(entry.get("runs") or []))
     from . import direction
-    result = director_scoring.score(direction.profile(director).get("scoring") or {}, feats)
-    fit = {"score": result["score"], "coverage": result["coverage"], "parts": result["parts"],
+    _, result, _ = director_scoring.rated(direction.profile(director).get("scoring") or {}, video, entry.get("dna") or {},
+                                          plan or {"director": director},
+                                          topic_strength=theme_gate.topic_strength(title, query, rule) if rule else None,
+                                          uses=uses if uses is not None else len(entry.get("runs") or []))
+    fit = {"score": result["score"], "bar": result["bar"], "coverage": result["coverage"], "parts": result["parts"],
            "version": direction.version(director), "at": _now()}
     themes_ok = dict(((entry.get("director_fit") or {}).get(director) or {}).get("themes") or {})
     if theme:
@@ -226,8 +227,10 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     from .stylegate import blocked_words, flag_mismatch
     from . import decisions, quarantine
     clip_scores, motif_scores = decisions.scores()
-    from . import replaced
-    floors = replaced.learned_floors()
+    from . import replaced, score_audit
+    # weaknesses learned from exchanged clips: only when they were proven on later exchanges
+    floors = {s: replaced.learned_floors() if score_audit.decides("clips", "learned_traits", s) else {}
+              for s in ("stock", "private")}
     pool = []
     entries = data.get("clips") or {}
     creators = Counter(e.get("creator_name") for e in entries.values() if e.get("creator_name"))
@@ -279,7 +282,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
             score += 0.05 if theme and e.get("theme") == theme else 0.0
         score += COMMONS_BONUS if e.get("source") == "wikimedia" else 0.0  # owner, 11 Dec: use Commons
         score += decisions.adjustment(video, clip_scores, motif_scores)
-        score -= replaced.trait_penalty(dna, floors)  # owner, 10 Dec: weaknesses of replaced clips
+        score -= replaced.trait_penalty(dna, floors[score_audit.source_of([cid])])
         if clip_scores.get(cid, 0) < 0:
             counts["negative_feedback_ranked_not_banned"] += 1
         score += 0.02 * max(0, min(3, creators.get(e.get("creator_name"), 0) - 1))  # Phase 2: clips of the same producer / series fit together
@@ -304,9 +307,10 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     return finish((chosen + deferred)[:limit])
 
 
-def private_first(pool: list, entries: dict, limit: int, private_limit: int) -> list:
+def private_first(pool: list, entries: dict, limit: int, private_limit: int, director: str | None = None) -> list:
     """Private scenes first (at most PER_FILM per film, `private_limit` in all); the other
-    library clips only fill up to `limit`. The order inside both groups is kept."""
+    library clips only fill up to `limit`: archives in the owner's order (source_order), then good
+    stock, weak stock only at the very end. The order inside every group is kept."""
     from collections import Counter
     from .scene_store import source_of
     films: Counter = Counter()
@@ -326,6 +330,9 @@ def private_first(pool: list, entries: dict, limit: int, private_limit: int) -> 
         by_id = {v.id: v for v in private}
         private = [by_id[c] for c in scene_store.beat_mix(by_id, private_limit, scene_store.motion())]
     private = private[:private_limit]
+    from . import source_order
+    other.sort(key=lambda v: (source_order.rank(v), source_order.is_stock(v)
+                              and not source_order.good_entry(entries.get(v.id) or {}, director)))
     return private + other[:max(0, limit - len(private))]
 
 
@@ -340,12 +347,16 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
     what unlocked clips cannot, and then the clip used longest ago comes first.
     `prefer`: clips the owner kept in a "replace" revision come first (lock does not apply)."""
     from .history import oldest_first
-    if os.getenv("CARLECOOL_PRIVATE_SCENES") == "on":
+    reachable = os.getenv("CARLECOOL_PRIVATE_SCENES") == "on"
+    if reachable:
         from .scene_store import hydrate
         try:
             hydrate(data, director, theme, exclude, prefer, locked, max(limit, private_limit), used_at=used_at, plan=plan)
         except Exception as exc:
             print("::warning::Private scene selection failed:", type(exc).__name__)
+            from .scene_store import report_failure
+            report_failure(exc)
+            reachable = False
     if prefer:
         pool = candidates(data, director=director, theme=theme, exclude=set(exclude) - set(prefer),
                           limit=max(limit * 4, 40), plan=plan)
@@ -360,13 +371,21 @@ def candidates_fresh_first(data: dict, *, director: str | None, theme: str | Non
                        limit=len(data.get("clips") or {}) if private_limit else limit,
                        diagnostics=diagnostics, plan=plan, used_at=used_at)
     if private_limit:
-        fresh = private_first(fresh, data["clips"], limit, private_limit)
+        fresh = private_first(fresh, data["clips"], limit, private_limit, director)
+        own = sum((data["clips"].get(v.id) or {}).get("private_scene") is True for v in fresh)
+        if reachable and own < private_limit * LOW_OWN:     # owner, 26 Dec: "sag, wenn irgendwo Material eng ist"
+            from .health import note
+            note("Eigenes Material", f"knapp für {(theme or '?').replace('_', ' ')}: {own} freie Szenen, "
+                 f"gewünscht sind {private_limit}. Den Rest füllen freie Archive, danach gutes Stockmaterial")
         if diagnostics is not None:
             diagnostics["selected"] = len(fresh)
     if len(fresh) >= limit or not locked:
         return fresh
     reserve = candidates(data, director=director, theme=theme,
                          exclude=set(exclude) | {v.id for v in fresh}, limit=max(limit * 4, 20), plan=plan)
+    if private_limit:       # owner, 26 Dec: a stock clip is not shown again soon unless it is really good
+        from .source_order import good_entry, is_stock
+        reserve = [v for v in reserve if not is_stock(v) or good_entry(data["clips"].get(v.id) or {}, director)]
     picked = oldest_first(reserve, used_at)[:limit - len(fresh)]
     if diagnostics is not None:  # audit, 13 Dec: "3 eligible, 4 used" = 3 unlocked + 1 locked reserve
         diagnostics["reserve_locked"] = len(picked)
@@ -639,7 +658,8 @@ def main() -> int:
         except Exception as exc:
             # 1 Dec: an unreadable remote catalogue was treated as empty and main was
             # overwritten with this run's clips only (198 → 7). Never again: no commit.
-            print("Library: main catalogue unreadable, nothing committed:", type(exc).__name__)
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            print("Library: main catalogue unreadable, nothing committed:", type(exc).__name__, status or "")
             return 1
         try:  # owner review, 11 Dec: durable copies of valuable public-domain clips
             persist_valuable(data)

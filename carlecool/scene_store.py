@@ -69,24 +69,20 @@ def read_json(client, bucket, key):
 
 
 def catalog(client, bucket):
+    from . import scene_bundle      # one file instead of one request per batch, when it is there
     clips = {}
     titles = {}
-    for page in client.get_paginator("list_objects_v2").paginate(
-        Bucket=bucket, Prefix=PREFIX + "index/"
-    ):
-        for obj in page.get("Contents", []):
-            if obj["Key"].endswith(".json"):
-                # Index batches are immutable and content-addressed. Reuse reads
-                # only within this client, while still listing newly added batches.
-                cache = getattr(client, "_camera_index_cache", None)
-                if cache is None or obj["Key"] not in cache:
-                    batch = read_json(client, bucket, obj["Key"])
-                    if cache is not None:
-                        cache[obj["Key"]] = batch
-                else:
-                    batch = cache[obj["Key"]]
-                clips.update({k: dict(v) for k, v in batch["clips"].items()})
-                titles.update(batch.get("selection_titles", {}))
+    listed = [obj for obj in scene_bundle.listing(client, bucket, "index/") if obj["Key"].endswith(".json")]
+    # Index batches are immutable and content-addressed. Reuse reads
+    # only within this client, while still listing newly added batches.
+    cache = getattr(client, "_camera_index_cache", None)
+    known = {} if cache is None else cache
+    new = [obj for obj in listed if obj["Key"] not in known]
+    known.update(zip([obj["Key"] for obj in new], scene_bundle.read_all(client, bucket, new)))
+    for obj in listed:      # in the order of the listing: a later batch wins, as ever
+        batch = known[obj["Key"]]
+        clips.update({k: dict(v) for k, v in batch["clips"].items()})
+        titles.update(batch.get("selection_titles", {}))
     for entry in clips.values():
         title = titles.get(entry.get("source_hash"))
         if title and entry.get("shared_ballet") and entry.get("consent") is True:
@@ -97,7 +93,33 @@ def catalog(client, bucket):
 @lru_cache(maxsize=1)
 def runtime():
     client, bucket = store()
+    warn_expiry(getattr(client, "expires", None))
     return client, bucket, catalog(client, bucket)
+
+
+EXPIRY_DAYS = 14
+
+
+def warn_expiry(end, now=None) -> None:
+    """Tell the owner in the review mail before the archive's token ends. 25 Dec: it ended silently, and
+    ten runs were made without a single scene of the owner."""
+    if end is None:
+        return
+    from datetime import datetime, timezone
+    from .health import note
+    days = (end - (now or datetime.now(timezone.utc))).total_seconds() / 86400
+    if days <= EXPIRY_DAYS:
+        note("Privates Archiv", f"Zugangstoken FOOTAGE_TOKEN endet am {end:%d.%m.%Y}. Bitte vorher ein neues anlegen "
+             "(docs/scene-import.md), sonst fehlt danach dein Material")
+
+
+def report_failure(exc: BaseException) -> None:
+    """The owner's own material is missing in this Reel: never only a line in the log."""
+    from .health import note
+    from .scene_store_github import AccessDenied
+    why = ("Zugangstoken FOOTAGE_TOKEN abgelaufen oder ungültig, bitte neu anlegen (docs/scene-import.md)"
+           if isinstance(exc, AccessDenied) else f"nicht lesbar ({type(exc).__name__})")
+    note("Privates Archiv", f"dein Material fehlt in diesem Reel: {why}", "error")
 
 
 @lru_cache(maxsize=1)

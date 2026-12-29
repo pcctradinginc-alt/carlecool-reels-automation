@@ -9,7 +9,7 @@ Die tägliche Freigabe-Mail zeigt vier Links:
 1. **Nur TikTok** → bestätigte Aktion \`/publish tiktok\`
 2. **Nur Instagram** → bestätigte Aktion \`/publish instagram\`
 3. **TikTok & Instagram** → bestätigte Aktion \`/publish both\`
-4. **Ablehnen und Gründe auswählen** → \`/reject\`
+4. **Nicht veröffentlichen** → \`/reject\`
 
 Ein Link öffnet lediglich eine Bestätigungsseite. Du markierst dort die bewusste Zustimmung und klickst **Jetzt Veröffentlichung freigeben** bzw. **Ablehnen und Feedback senden**. Es ist kein GitHub-Kommentar erforderlich.
 
@@ -41,7 +41,7 @@ Pro Bildwelt zählen die letzten acht Ablehnungen. Pro Signal wirken höchstens 
     - **Repository secret** \`APPROVAL_LINK_SECRET\` = derselbe zufällige Schlüssel aus Schritt 7.
     - **Repository variable** \`APPROVAL_BASE_URL\` = echte HTTPS-Worker-URL **ohne abschließenden Schrägstrich**.
 12. Nächsten täglichen Review-Mail-Lauf starten. Die vier unterschiedlichen Links werden dann automatisch mit maximal 48 Stunden Gültigkeit erzeugt. Sie sind an das Freigabe-Issue, die GitHub-Run-ID und den SHA-256-Hash des Videos gebunden. Keine Links oder Geheimnisse in Screenshots oder öffentlich teilen.
-13. **Zuerst den „Ablehnen und Gründe auswählen“-Link an einem Testentwurf prüfen.** Nur die Bestätigungsseite öffnen, nichts sollte passieren; beim expliziten zweiten Klick muss das entsprechende GitHub-Issue geschlossen werden und es darf kein TikTok-/Instagram-Post entstehen. Danach separate Veröffentlichungstests auf einem neuen Entwurf durchführen.
+13. **Zuerst den „Nicht veröffentlichen“-Link an einem Testentwurf prüfen.** Nur die Bestätigungsseite öffnen, nichts sollte passieren; beim expliziten zweiten Klick muss das entsprechende GitHub-Issue geschlossen werden und es darf kein TikTok-/Instagram-Post entstehen. Danach separate Veröffentlichungstests auf einem neuen Entwurf durchführen.
 
 ## Sicherheit
 

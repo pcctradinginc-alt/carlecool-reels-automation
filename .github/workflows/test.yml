@@ -38,3 +38,5 @@ jobs:
         run: python scripts/offline_smoke.py
       - name: Offline run of the one-scene test (both arms, never publish)
         run: python scripts/offline_edit_smoke.py
+      - name: Offline run of the opening test (both arms, never publish)
+        run: python scripts/offline_opening_smoke.py

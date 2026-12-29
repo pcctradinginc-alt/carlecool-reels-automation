@@ -9,7 +9,7 @@ window is judged by itself instead:
   * footage an earlier shot of the same clip already showed comes last;
   * the clip's best window (shot_analysis) is a bonus, no longer a limit.
 
-The text check has always looked at the shown window (render._text_free); moving away from text
+The text check has always looked at the shown window (framing.text_free); moving away from text
 now also keeps clear of cuts.
 """
 from __future__ import annotations

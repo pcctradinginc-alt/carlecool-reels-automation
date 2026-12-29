@@ -12369,6 +12369,229 @@
    "hook_strategy": "music",
    "scenes": 6,
    "length_s": 10.15
+  },
+  {
+   "issue": 538,
+   "decision": "discarded",
+   "video_ids": [
+    "aUfIe8NovQ",
+    "lWxIsgzJom",
+    "pxb-148198",
+    "pxb-84885"
+   ],
+   "run_id": 51977959313,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1620,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 53,
+     "eligible": 9,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 20
+    },
+    "library_rendered": 1,
+    "on_theme": 26,
+    "on_theme_left_out": {},
+    "reachable": 38,
+    "rendered": 4,
+    "screen_time": {
+     "aUfIe8NovQ": 2.88,
+     "lWxIsgzJom": 1.96,
+     "pxb-148198": 0.83,
+     "pxb-84885": 2.12
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 17
+    }
+   },
+   "motifs": [
+    "personal training",
+    "running race",
+    "running shoes"
+   ],
+   "style": "sport",
+   "variant": null,
+   "theme": "running",
+   "opening_clip": "pxb-148198",
+   "pipeline": "cinematic",
+   "critic": 0.728,
+   "coherence": 0.3857,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "incoherent: scenes do not belong together"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.59,
+    "coherence": 0.4396,
+    "critic_total": 0.4712,
+    "critic_weight": 0.3,
+    "director_total": 0.641,
+    "distinct": 0.8,
+    "fresh": 1.0,
+    "moment": 0.4185,
+    "narrative_total": 0.698,
+    "opening": 0.8122,
+    "quality": 0.4307,
+    "seconds": 7.79,
+    "total": 0.6344,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 2,
+   "hook_strategy": "music",
+   "scenes": 5,
+   "length_s": 7.81
+  },
+  {
+   "issue": 540,
+   "decision": "discarded",
+   "video_ids": [
+    "geDDHDUlTL",
+    "4Gl3dZyOeS",
+    "PsT3MK42MI",
+    "BpCX1Shg1r",
+    "Iu8cjPV0F6"
+   ],
+   "run_id": 52002146991,
+   "production": {
+    "accepted": 7,
+    "catalogued": 1621,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 13,
+     "eligible": 9,
+     "reserve_locked": 0,
+     "selected": 7,
+     "with_file": 8
+    },
+    "library_rendered": 1,
+    "on_theme": 15,
+    "on_theme_left_out": {
+     "ov-8606d105-80ff-4729-b69d-f0d6b089d257": "scene check",
+     "pxb-115663": "look-alike cut"
+    },
+    "reachable": 22,
+    "rendered": 5,
+    "screen_time": {
+     "4Gl3dZyOeS": 3.12,
+     "BpCX1Shg1r": 1.08,
+     "Iu8cjPV0F6": 1.54,
+     "PsT3MK42MI": 1.75,
+     "geDDHDUlTL": 0.96
+    },
+    "stock": {
+     "candidates": 14,
+     "on_theme": 6
+    }
+   },
+   "motifs": [
+    "american flag",
+    "basketball court",
+    "land rover",
+    "skateboarding"
+   ],
+   "style": "diamond_visuals",
+   "variant": null,
+   "theme": "street_sports",
+   "opening_clip": "4Gl3dZyOeS",
+   "pipeline": "cinematic",
+   "critic": 0.744,
+   "coherence": 0.4253,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "before_opening": 0.5057,
+    "coherence": 0.4253,
+    "critic_total": 0.5202,
+    "critic_weight": 0.3,
+    "director_total": 0.4995,
+    "distinct": 0.8333,
+    "fresh": 1.0,
+    "moment": 0.5765,
+    "narrative_total": 0.5762,
+    "opening": 0.9473,
+    "quality": 0.4655,
+    "seconds": 8.46,
+    "total": 0.594,
+    "variant": 0.0,
+    "variety": 0.4
+   },
+   "archival": 2,
+   "hook_strategy": "emotion",
+   "scenes": 6,
+   "length_s": 8.47
+  },
+  {
+   "issue": 549,
+   "decision": "published",
+   "video_ids": [
+    "scene-f502e473bb76b5e80372305c247303b1"
+   ],
+   "run_id": 52098939305,
+   "production": {
+    "accepted": 6,
+    "catalogued": 1651,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 112,
+     "eligible": 3,
+     "reserve_locked": 3,
+     "selected": 5,
+     "with_file": 15
+    },
+    "library_rendered": 1,
+    "on_theme": 18,
+    "on_theme_left_out": {},
+    "reachable": 33,
+    "rendered": 1,
+    "screen_time": {
+     "scene-f502e473bb76b5e80372305c247303b1": 9.79
+    },
+    "stock": {
+     "candidates": 18,
+     "on_theme": 12
+    }
+   },
+   "motifs": [
+    "california skate"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "california_skate",
+   "opening_clip": "scene-f502e473bb76b5e80372305c247303b1",
+   "pipeline": "cinematic",
+   "critic": 1.0,
+   "coherence": null,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "before_opening": 0.5141,
+    "coherence": 0.5,
+    "distinct": 1.0,
+    "fresh": 0.5,
+    "moment": 0.895,
+    "opening": 0.9283,
+    "quality": 0.354,
+    "seconds": 9.79,
+    "total": 0.5969,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 1,
+   "length_s": 9.78
   }
  ]
 }

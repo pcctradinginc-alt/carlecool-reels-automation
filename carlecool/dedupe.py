@@ -40,7 +40,7 @@ def _dhash_at(path: Path, at: float) -> int:
 
 
 def signature(path: Path, clip=None) -> Signature | None:
-    from .render import probe_duration
+    from .media import probe_duration
     try:
         duration = probe_duration(Path(path))
         spots = [max(0.0, duration * f) for f in (0.15, 0.5, 0.85)]

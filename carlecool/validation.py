@@ -2,7 +2,7 @@
 
 Measured: duration, A/V start and end, effective frame rate, the real cut positions, black
 frames, unplanned frozen frames, loudness, true peak / clipping, unexpected silence, the loop
-(audio length against the musical phrase, picture seam), and — from render.measure_sync —
+(audio length against the musical phrase, picture seam), and — from reel_check.measure_sync —
 the real distance of each movement impulse to its music accent.
 
 Rules (independent audit, 15 Dec 2026):
@@ -434,7 +434,7 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
     out.update(_stats(cut_errors, "cut_sync"))
     out["cut_measurement_coverage"] = round(len(cut_errors) / checkable, 3) if checkable else None
 
-    # ---- movement impulses (render.measure_sync: full-frame-rate impulse search in the finished file)
+    # ---- movement impulses (reel_check.measure_sync: full-frame-rate impulse search in the finished file)
     # An impulse found in the export is compared with the accent HEARD there; a planned point
     # without a measurable impulse, or without an audible accent, stays unverified.
     found_motion = (motion or {}).get("found_s")

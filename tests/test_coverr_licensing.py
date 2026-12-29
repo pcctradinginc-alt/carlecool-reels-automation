@@ -3,7 +3,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from carlecool.video import _coverr_creator_metadata, record_coverr_download, Video
-from carlecool.main import caption_for
+from carlecool.reel_delivery import caption_for
 from carlecool.soundcloud import Track
 
 

@@ -85,6 +85,22 @@ def test_rejection_is_recorded_without_a_previous_reel():
     assert all(r["verdict"] == "rejected" and "previous" not in r for r in rows)
 
 
+def test_mail_has_one_reject_button_and_no_reason_list(monkeypatch):
+    """Owner, 15 Dec: the reasons are chosen on the page, not repeated in the mail."""
+    from carlecool.approval_links import QUICK_REASONS
+    monkeypatch.setenv("APPROVAL_REASON_LINKS", "on")
+    links = approval_links(ISSUE, META, 42, base_url="https://carlecool-approval.example.workers.dev",
+                           secret=SECRET, now=1780000000)
+    html = review_html(ISSUE, META, direct_links=links)
+    plain = review_plain_text(ISSUE, META, direct_links=links)
+    assert html.count(">Nicht veröffentlichen</a>") == 1 and links["discard"] in html
+    assert "Nicht veröffentlichen" in plain and links["discard"] in plain
+    for code, label in QUICK_REASONS.items():
+        assert label not in html and label not in plain
+        assert links[f"discard-{code}"] not in html and links[f"discard-{code}"] not in plain
+    assert "GRUND ANKLICKEN" not in html
+
+
 def test_reasons_stay_on_confirmation_page_even_when_quick_links_are_enabled(monkeypatch):
     from carlecool.approval_links import CHOICES, QUICK_REASONS
 

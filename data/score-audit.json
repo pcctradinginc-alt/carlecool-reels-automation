@@ -1,0 +1,424 @@
+{
+ "version": 1,
+ "at": "2026-12-29T12:29:51+00:00",
+ "decisions": 218,
+ "labelled": 195,
+ "reels": {
+  "coherence": {
+   "stock": {
+    "n_good": 46,
+    "n_bad": 35,
+    "right": 0.616,
+    "ci90": [
+     0.513,
+     0.718
+    ],
+    "status": "not predictive",
+    "older": 0.557,
+    "newer": 0.644,
+    "newer_bounds": [
+     0.386,
+     0.847
+    ]
+   },
+   "private": {
+    "n_good": 6,
+    "n_bad": 10,
+    "right": 0.817,
+    "ci90": [
+     0.5,
+     1.0
+    ],
+    "status": "insufficient"
+   }
+  },
+  "quality": {
+   "stock": {
+    "n_good": 46,
+    "n_bad": 35,
+    "right": 0.52,
+    "ci90": [
+     0.411,
+     0.624
+    ],
+    "status": "not predictive",
+    "older": 0.536,
+    "newer": 0.514,
+    "newer_bounds": [
+     0.228,
+     0.741
+    ]
+   },
+   "private": {
+    "n_good": 6,
+    "n_bad": 10,
+    "right": 0.5,
+    "ci90": [
+     0.233,
+     0.767
+    ],
+    "status": "insufficient"
+   }
+  },
+  "variety": {
+   "stock": {
+    "n_good": 46,
+    "n_bad": 35,
+    "right": 0.447,
+    "ci90": [
+     0.347,
+     0.552
+    ],
+    "status": "not predictive",
+    "older": 0.368,
+    "newer": 0.498,
+    "newer_bounds": [
+     0.235,
+     0.706
+    ]
+   },
+   "private": {
+    "n_good": 6,
+    "n_bad": 10,
+    "right": 0.525,
+    "ci90": [
+     0.3,
+     0.75
+    ],
+    "status": "insufficient"
+   }
+  },
+  "distinct": {
+   "stock": {
+    "n_good": 46,
+    "n_bad": 35,
+    "right": 0.589,
+    "ci90": [
+     0.488,
+     0.693
+    ],
+    "status": "not predictive",
+    "older": 0.725,
+    "newer": 0.508,
+    "newer_bounds": [
+     0.248,
+     0.714
+    ]
+   },
+   "private": {
+    "n_good": 6,
+    "n_bad": 10,
+    "right": 0.692,
+    "ci90": [
+     0.433,
+     0.925
+    ],
+    "status": "insufficient"
+   }
+  },
+  "fresh": {
+   "stock": {
+    "n_good": 46,
+    "n_bad": 35,
+    "right": 0.429,
+    "ci90": [
+     0.348,
+     0.51
+    ],
+    "status": "not predictive",
+    "older": 0.357,
+    "newer": 0.471,
+    "newer_bounds": [
+     0.271,
+     0.629
+    ]
+   },
+   "private": {
+    "n_good": 6,
+    "n_bad": 10,
+    "right": 0.325,
+    "ci90": [
+     0.133,
+     0.542
+    ],
+    "status": "insufficient"
+   }
+  },
+  "moment": {
+   "stock": {
+    "n_good": 46,
+    "n_bad": 35,
+    "right": 0.552,
+    "ci90": [
+     0.449,
+     0.653
+    ],
+    "status": "not predictive",
+    "older": 0.725,
+    "newer": 0.486,
+    "newer_bounds": [
+     0.216,
+     0.701
+    ]
+   },
+   "private": {
+    "n_good": 6,
+    "n_bad": 10,
+    "right": 0.9,
+    "ci90": [
+     0.75,
+     1.0
+    ],
+    "status": "insufficient"
+   }
+  },
+  "opening": {
+   "stock": {
+    "n_good": 23,
+    "n_bad": 7,
+    "right": 0.602,
+    "ci90": [
+     0.41,
+     0.77
+    ],
+    "status": "insufficient"
+   },
+   "private": {
+    "n_good": 0,
+    "n_bad": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   }
+  },
+  "first_frame": {
+   "stock": {
+    "n_good": 23,
+    "n_bad": 28,
+    "right": 0.429,
+    "ci90": [
+     0.289,
+     0.556
+    ],
+    "status": "insufficient"
+   },
+   "private": {
+    "n_good": 6,
+    "n_bad": 10,
+    "right": 0.475,
+    "ci90": [
+     0.217,
+     0.733
+    ],
+    "status": "insufficient"
+   }
+  },
+  "reference": {
+   "stock": {
+    "n_good": 9,
+    "n_bad": 1,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   },
+   "private": {
+    "n_good": 0,
+    "n_bad": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   }
+  },
+  "clip_fit": {
+   "stock": {
+    "n_good": 0,
+    "n_bad": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   },
+   "private": {
+    "n_good": 0,
+    "n_bad": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   }
+  },
+  "functions": {
+   "stock": {
+    "n_good": 0,
+    "n_bad": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   },
+   "private": {
+    "n_good": 0,
+    "n_bad": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   }
+  },
+  "storyboard": {
+   "stock": {
+    "n_good": 0,
+    "n_bad": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   },
+   "private": {
+    "n_good": 0,
+    "n_bad": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   }
+  },
+  "critic": {
+   "stock": {
+    "n_good": 100,
+    "n_bad": 65,
+    "right": 0.55,
+    "ci90": [
+     0.477,
+     0.625
+    ],
+    "status": "not predictive",
+    "older": 0.444,
+    "newer": 0.578,
+    "newer_bounds": [
+     0.398,
+     0.72
+    ]
+   },
+   "private": {
+    "n_good": 6,
+    "n_bad": 10,
+    "right": 0.817,
+    "ci90": [
+     0.6,
+     0.983
+    ],
+    "status": "insufficient"
+   }
+  }
+ },
+ "clips": {
+  "moment": {
+   "stock": {
+    "reels": 25,
+    "exchanged": 45,
+    "right": 0.304,
+    "ci90": [
+     0.231,
+     0.391
+    ],
+    "status": "misleading",
+    "older": 0.286,
+    "newer": 0.323,
+    "newer_bounds": [
+     0.145,
+     0.457
+    ]
+   },
+   "private": {
+    "reels": 0,
+    "exchanged": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   }
+  },
+  "quality": {
+   "stock": {
+    "reels": 27,
+    "exchanged": 51,
+    "right": 0.457,
+    "ci90": [
+     0.394,
+     0.517
+    ],
+    "status": "not predictive",
+    "older": 0.428,
+    "newer": 0.489,
+    "newer_bounds": [
+     0.3,
+     0.632
+    ]
+   },
+   "private": {
+    "reels": 0,
+    "exchanged": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   }
+  },
+  "ref_score": {
+   "stock": {
+    "reels": 12,
+    "exchanged": 32,
+    "right": 0.566,
+    "ci90": [
+     0.456,
+     0.654
+    ],
+    "status": "insufficient"
+   },
+   "private": {
+    "reels": 0,
+    "exchanged": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   }
+  },
+  "director_fit": {
+   "stock": {
+    "reels": 8,
+    "exchanged": 10,
+    "right": 0.524,
+    "ci90": [
+     0.373,
+     0.712
+    ],
+    "status": "insufficient"
+   },
+   "private": {
+    "reels": 0,
+    "exchanged": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   }
+  },
+  "learned_traits": {
+   "stock": {
+    "reels": 27,
+    "exchanged": 51,
+    "right": 0.472,
+    "ci90": [
+     0.403,
+     0.538
+    ],
+    "status": "not predictive",
+    "older": 0.481,
+    "newer": 0.462,
+    "newer_bounds": [
+     0.301,
+     0.584
+    ]
+   },
+   "private": {
+    "reels": 0,
+    "exchanged": 0,
+    "right": null,
+    "ci90": null,
+    "status": "insufficient"
+   }
+  }
+ }
+}

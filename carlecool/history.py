@@ -193,6 +193,8 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
     for key in ("edit_arm", "edit_pair", "edit_take"):  # one-scene test (edit_test.py)
         if facts.get(key):
             new_entry[key] = str(facts[key])
+    if facts.get("opening_arm"):  # opening test (opening_test.py): balances the arms
+        new_entry["opening_arm"] = str(facts["opening_arm"])
     if facts.get("slot"):
         new_entry["slot"] = str(facts["slot"])
     if isinstance(facts.get("music"), dict):  # measured classes of the song part really used

@@ -4,9 +4,10 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 
+import reel_source
 import pytest
 
-from carlecool import (calibration, direction, director_report, director_scoring, emotion_calibration, programme,
+from carlecool import (critic, direction, director_report, director_scoring, emotion_calibration, programme,
                        run_class, storytelling)
 
 
@@ -106,14 +107,15 @@ def test_the_report_no_longer_counts_every_old_reel_as_a_test():
 
 # ---------------------------------------------------------------- 8 narrative / 9 authenticity
 def test_scene_functions_change_the_storyboard_score():
-    feats = {0: {"motion": 0.9, "composition": 0.5}, 1: {"motion": 0.1, "light_color": 0.9, "composition": 0.5}}
+    dna = [{"motion": 30.0, "shot_size": "wide"}, {"motion": 4.0, "shot_size": "close"}]
     Shot = SimpleNamespace
     calm_on_climax = [Shot(source_index=1, duration=1.0), Shot(source_index=0, duration=1.0)]
     fast_on_climax = [Shot(source_index=0, duration=1.0), Shot(source_index=1, duration=1.0)]
     funcs = ["climax", "atmosphere"]
-    a = director_scoring.narrative_score(fast_on_climax, funcs, feats, dramaturgy={"payoff": "energy"})
-    b = director_scoring.narrative_score(calm_on_climax, funcs, feats, dramaturgy={"payoff": "energy"})
+    a = critic.plan_score(fast_on_climax, dna, functions=funcs)["functions"]
+    b = critic.plan_score(calm_on_climax, dna, functions=funcs)["functions"]
     assert a > b + 0.3
+    assert critic.plan_score(fast_on_climax, dna, functions=["climax"])["functions"] is None  # not measurable
 
 
 def test_authenticity_is_judged_on_the_picture_more_than_the_provider():
@@ -143,8 +145,8 @@ def test_an_edge_frame_that_contradicts_the_scene_takes_the_clip_out(monkeypatch
 
 # ---------------------------------------------------------------- 11 motion / 12 song / 13 feedback
 def test_motion_peaks_are_synced_for_every_v2_director():
-    src = Path("carlecool/render.py").read_text(encoding="utf-8")
-    assert "v2_sync" in src and "motion_peaks_on_beat" in src
+    assert "v2_sync" in Path("carlecool/edit_sync.py").read_text(encoding="utf-8")
+    assert "motion_peaks_on_beat" in Path("carlecool/render.py").read_text(encoding="utf-8")
 
 
 def test_a_fitting_song_beats_a_slightly_less_used_misfit(monkeypatch):
@@ -172,9 +174,9 @@ def test_every_feedback_parameter_has_an_effect_in_the_code():
             ("too_many_effects", "wrong_colour", "no_story", "weak_ending", "too_fast", "picture_and_sound",
              "coherence", "weak_opening")]
     fb = verdicts.feedback("x", "woodkid", rows)
-    consumers = {"boost": "carlecool/render.py", "sync": "carlecool/render.py", "pace_factor": "carlecool/render.py",
+    consumers = {"boost": "carlecool/edit.py", "sync": "carlecool/edit.py", "pace_factor": "carlecool/edit.py",
                  "effects_cut": "carlecool/direction.py", "tint_factor": "carlecool/direction.py",
-                 "story": "carlecool/main.py", "weak_ending": "carlecool/main.py"}
+                 "story": "carlecool/reel_delivery.py", "weak_ending": "carlecool/reel_direction.py"}
     for key in fb:
         if key == "signals":
             continue  # a count for the report
@@ -186,8 +188,12 @@ def test_every_feedback_parameter_has_an_effect_in_the_code():
 
 # ---------------------------------------------------------------- 15 critic validation
 def test_calibration_counts_each_reel_once():
-    assert calibration.weighted_median([(0.2, 1), (0.9, 3)]) == 0.9
-    src = Path("carlecool/calibration.py").read_text(encoding="utf-8")
+    from carlecool import score_audit
+    favourite = {"issue": 1, "decision": "published", "critic": 0.9}
+    assert score_audit.judge_reels([(0.9, 1)] * 3 + [(0.2, 0)] * 3)["n_good"] == 3
+    out = score_audit.audit({"decisions": [favourite]}, {"verdicts": []})["reels"]["critic"]["stock"]
+    assert out["n_good"] == 1
+    src = Path("carlecool/score_audit.py").read_text(encoding="utf-8")
     assert "* w)" not in src
 
 
@@ -200,13 +206,13 @@ def test_the_comparison_can_run_on_the_real_library_pool():
 
 
 def test_identity_misses_are_journalled_and_offline_renders_stay_undeliverable():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert 'journal_note(rule_deviations=direction_report["rule_deviations"])' in src
     assert "Offline or non-production render cannot be delivered" in Path("carlecool/review.py").read_text(encoding="utf-8")
 
 
 def test_archive_clips_survive_the_look_alike_cut():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "_dir_arch.is_archive(v)" in src
     assert direction.is_archive(SimpleNamespace(source="owned", archival=True))
     assert direction.is_archive(SimpleNamespace(source="prelinger"))
@@ -241,5 +247,5 @@ def test_slow_motion_goes_to_shots_whose_source_has_the_frames_first():
 
 
 def test_woodkid_selection_steers_towards_high_frame_rate_clips():
-    src = Path("carlecool/main.py").read_text(encoding="utf-8")
+    src = reel_source.text()
     assert "want_slow and slow_ok.get(i)" in src and "slow-motion capable" in src

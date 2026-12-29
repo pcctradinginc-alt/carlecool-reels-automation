@@ -7,7 +7,7 @@ import pytest
 
 from carlecool import wikimedia
 from carlecool.approve import validate_footage_rights
-from carlecool.main import caption_for
+from carlecool.reel_delivery import caption_for
 from carlecool.soundcloud import Track
 from carlecool.video import Video
 
@@ -71,7 +71,7 @@ def test_ken_burns_turns_a_photo_into_a_5s_clip(tmp_path, monkeypatch):
                     "-frames:v", "1", str(photo)], check=True)
     monkeypatch.setattr(wikimedia, "urlparse", lambda u: SimpleNamespace(hostname=wikimedia.MEDIA_HOST))
     out = wikimedia._ken_burns(str(photo), tmp_path / "kb.mp4", "k")
-    from carlecool.render import probe_dimensions, probe_duration
+    from carlecool.media import probe_dimensions, probe_duration
     assert probe_dimensions(out) == (1920, 1440)
     assert abs(probe_duration(out) - wikimedia.PHOTO_SECONDS) < 0.1
 

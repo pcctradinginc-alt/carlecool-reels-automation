@@ -163,6 +163,21 @@ def function_fit(function: str, dna: dict | None, motion_rank: float | None) -> 
     return score / parts if parts else 0.5
 
 
+def _motion_ranks(dna) -> dict[int, float]:
+    order = sorted((k for k, d in enumerate(dna) if d and d.get("motion") is not None), key=lambda k: dna[k]["motion"])
+    return {k: pos / max(1, len(order) - 1) for pos, k in enumerate(order)}
+
+
+def function_score(shots, dna, functions: list[str] | None) -> float | None:
+    """How well the clips fit the function of their place (function_fit), weighted by screen time."""
+    if not functions or len(functions) != len(shots):
+        return None
+    ranks, total = _motion_ranks(dna), sum(s.duration for s in shots)
+    fits = [(function_fit(f, dna[s.source_index] if s.source_index < len(dna) else None, ranks.get(s.source_index)),
+             s.duration) for f, s in zip(functions, shots)]
+    return round(sum(v * d for v, d in fits) / total, 4) if total else None
+
+
 MATCH_CUT_BONUS = 0.12  # a strong visual link (form / colour / subject) on a musical accent
 MATCH_CUT_LINK = 0.62   # owner, 28 Nov: more match cuts
 
@@ -183,9 +198,7 @@ def sequence(shots, energies: list[float], dna: list[dict | None], source_durati
     if len(free) < 2 or not any(dna):
         return list(shots), None
     embs = {k: _emb(d) for k, d in enumerate(dna)}
-    known = [k for k, d in enumerate(dna) if d and d.get("motion") is not None]
-    order = sorted(known, key=lambda k: dna[k]["motion"])
-    motion_ranks = {k: pos / max(1, len(order) - 1) for pos, k in enumerate(order)}
+    motion_ranks = _motion_ranks(dna)
     e_order = sorted(range(n), key=lambda i: (energies[i], i))
     e_rank = {i: pos / max(1, n - 1) for pos, i in enumerate(e_order)}
     cache: dict[tuple[int, int], float] = {}
@@ -300,6 +313,22 @@ def pool_coherence(dna: list[dict | None], used: set[int] | None = None) -> floa
     embs = {i: _emb(dna[i]) for i in idx}
     vals = [transition(dna[a], dna[b], embs.get(a), embs.get(b))["total"] for a in idx for b in idx if a != b]
     return round(sum(vals) / len(vals), 4) if vals else None
+
+
+def next_in_line(dna: list[dict | None], left_out: set[int], spare: list[int], missing: int,
+                 strict: set[int] | frozenset[int] = frozenset(), bonus: dict[int, float] | None = None) -> list[int]:
+    """Clips that were only given up because there were enough (`spare`, best first) take the places the
+    checks above emptied. Each one has to pass both of those checks against the clips that stay."""
+    taken: list[int] = []
+    for i in spare:
+        if len(taken) >= missing:
+            break
+        pool = [d if j == i or j in taken or j not in left_out else None for j, d in enumerate(dna)]
+        others = {j for j, d in enumerate(pool) if d and j != i}
+        if not pool[i] or i in outliers(pool, others, 0, strict=strict, bonus=bonus) or i in near_duplicates(pool, others, 0):
+            continue
+        taken.append(i)
+    return taken
 
 
 NEAR_DUPLICATE = 0.93  # CLIP cosine: two clips that show practically the same picture

@@ -8,6 +8,7 @@ from __future__ import annotations
 import base64
 
 import argparse
+import hashlib
 from html import escape as html_escape
 from email.message import EmailMessage
 from email.utils import make_msgid
@@ -15,8 +16,10 @@ from .mailstore import MAX_ATTACHMENT_BYTES
 import json
 import os
 from pathlib import Path
+import re
 import smtplib
 import subprocess
+import time
 
 import requests
 
@@ -38,18 +41,53 @@ def decode_issue_data(body: str) -> dict:
     return data
 
 
+READ_WAITS = (2, 8)  # seconds before the second and the third try of a read
+PASSING = (429, 500, 502, 503, 504)  # answers that go away by themselves
+
+
+def read_again(send):
+    """Answer of a READ, tried again when GitHub fails for a moment.
+
+    28 Dec (runs 52001835281, 52238974668): one failed read of the footage catalogue threw a
+    finished Reel away. Only for reads: a write that is sent twice could post twice. Every
+    other answer (404: the file is new, 401/403: no access) is raised at once, as before."""
+    for wait in (*READ_WAITS, None):
+        try:
+            response = send()
+            response.raise_for_status()
+            return response
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            asked = None
+            problem = exc
+        except requests.HTTPError as exc:
+            asked = (getattr(exc.response, 'headers', None) or {}).get('Retry-After')
+            status = getattr(exc.response, 'status_code', None)
+            if status not in PASSING and not (status == 403 and asked):  # 403 + Retry-After: too fast
+                raise
+            problem = exc
+        if wait is None:
+            raise problem
+        time.sleep(min(30, max(wait, int(asked))) if str(asked or '').isdigit() else wait)
+
+
 def github_request(method: str, path: str, *, json_body=None, token=None, repo=None, session=None):
     repo = repo or os.environ['GITHUB_REPOSITORY']
     token = token or os.environ['GH_TOKEN']
     if not repo.count('/') == 1:
         raise ValueError('Invalid GitHub repository')
     session = session or requests
-    response = session.request(method, f'https://api.github.com/repos/{repo}/{path.lstrip("/")}',
+
+    def send():
+        return session.request(method, f'https://api.github.com/repos/{repo}/{path.lstrip("/")}',
                                headers={'Authorization': f'Bearer {token}',
                                         'Accept': 'application/vnd.github+json',
                                         'X-GitHub-Api-Version': '2022-11-28'},
                                json=json_body, timeout=30)
-    response.raise_for_status()
+    if method.upper() == 'GET':
+        response = read_again(send)
+    else:
+        response = send()
+        response.raise_for_status()
     return response.json() if response.content else {}
 
 
@@ -59,21 +97,34 @@ def contents_bytes(item: dict, *, token=None, session=None) -> bytes:
     1 Dec: data/footage-library.json reached 1,044,213 bytes; for files of 1–100 MB the
     contents API returns an EMPTY "content" (encoding "none"), which was read as an empty
     catalogue and the library was overwritten with only the newest clips. Large files are
-    fetched from the item's download_url instead; an unreadable file raises (never "empty")."""
+    fetched on their own; an unreadable file raises (never "empty").
+
+    28 Dec: first the exact version the item names (`git_url`), then `download_url`, a cache
+    that may be five minutes old. Both must match the item's size and checksum."""
     content = item.get("content") or ""
     if content and item.get("encoding", "base64") == "base64":
         return base64.b64decode(content)
     if item.get("size", 0) == 0 and not item.get("download_url"):
         return b""
-    url = str(item.get("download_url") or "")
-    if not url.startswith("https://raw.githubusercontent.com/"):
+    urls = [url for url, start in ((str(item.get("git_url") or ""), "https://api.github.com/repos/"),
+                                   (str(item.get("download_url") or ""), "https://raw.githubusercontent.com/"))
+            if url.startswith(start)]
+    if not urls:
         raise ValueError("Large repository file without a raw download URL")
     token = token or os.environ.get("GH_TOKEN", "")
-    r = (session or requests).get(url, headers={"Authorization": f"Bearer {token}"} if token else {}, timeout=60)
-    r.raise_for_status()
-    if item.get("size") and len(r.content) != int(item["size"]):
-        raise ValueError("Repository file download is incomplete")
-    return r.content
+    headers = {"Accept": "application/vnd.github.raw+json"} | ({"Authorization": f"Bearer {token}"} if token else {})
+    for url in urls:
+        try:
+            body = read_again(lambda: (session or requests).get(url, headers=headers, timeout=60)).content
+            if item.get("size") and len(body) != int(item["size"]):
+                raise ValueError("Repository file download is incomplete")
+            sha = str(item.get("sha") or "")
+            if re.fullmatch("[0-9a-f]{40}", sha) and hashlib.sha1(b"blob %d\0" % len(body) + body).hexdigest() != sha:
+                raise ValueError("Repository file download is another version")
+            return body
+        except (requests.RequestException, ValueError) as exc:
+            problem = exc
+    raise problem
 
 
 def make_preview(video: Path, destination: Path) -> Path | None:
@@ -372,7 +423,7 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
             f"{tag}auf TikTok: {direct_links['tiktok']}\n"
             f"{tag}auf Instagram: {direct_links['instagram']}\n"
             f"{tag}auf TikTok & Instagram: {direct_links['both']}\n"
-            f"Ablehnen und Gründe auswählen (Mehrfachauswahl): {direct_links['discard']}\n\n"
+            f"Nicht veröffentlichen (Gründe auf der Seite wählen, Mehrfachauswahl): {direct_links['discard']}\n\n"
             "Jeder Link öffnet eine Bestätigungsseite. Erst ein zweiter Klick "
             "mit ausdrücklicher Zustimmung löst die Entscheidung aus.\n"
             "Die Ablehnung verwirft den Entwurf und meldet dein Urteil "
@@ -500,6 +551,10 @@ def director_rows(metadata: dict) -> list[tuple[str, str]]:
     if facts.get("edit_arm"):
         rows.append(("TEST", "Ein-Szenen-Test, Paar " + str(facts["edit_pair"]) + ": "
                      + ("eine Szene ohne Schnitt" if facts["edit_arm"] == "one_scene" else "Montage (Vergleich)")))
+    if facts.get("opening_arm") or facts.get("opening_arm_missed"):
+        rows.append(("TEST", "Anfangs-Test: " + (
+            "zählt nicht, der geplante Einstieg war mit diesem Material nicht möglich" if facts.get("opening_arm_missed")
+            else "stärkstes Bild zuerst" if facts["opening_arm"] == "peak" else "bisheriger Einstieg (Vergleich)")))
     if facts.get("material_fallback"):
         rows.append(("MATERIAL", str(facts["material_fallback"])))
     if checks:
@@ -596,7 +651,8 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             (f"{tag} auf TikTok" if tag else "Nur TikTok", "tiktok", "/publish tiktok"),
             (f"{tag} auf Instagram" if tag else "Nur Instagram", "instagram", "/publish instagram"),
             (f"{tag} auf TikTok & Instagram" if tag else "TikTok & Instagram", "both", "/publish both"),
-            ("Ablehnen und Gründe auswählen (Mehrfachauswahl)" if direct_links else
+            # owner, 15 Dec: one button only; the reasons are ticked on the page it opens
+            ("Nicht veröffentlichen" if direct_links else
              "Ablehnen – nicht veröffentlichen", "discard", "/reject"),
         )
         choice_rows = ''.join(
@@ -605,7 +661,7 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
             'border:1px solid #e4ded7;border-radius:9px;color:#202b36;'
             f'font-size:14px;font-weight:700;padding:12px 14px;text-decoration:none">{h(name)}</a>'
             f'<span style="padding-left:12px;font-size:12px;color:#5d6774">'
-            f'{("Bestätigungsseite öffnen" if (direct_links or {}).get(choice) else "Kommentar: " + command)}</span>'
+            f'{("Gründe auf der Seite wählen (Mehrfachauswahl)" if choice == "discard" else "Bestätigungsseite öffnen") if (direct_links or {}).get(choice) else "Kommentar: " + command}</span>'
             '</td></tr>' for name, choice, command in publication_options
         )
         action_area = (

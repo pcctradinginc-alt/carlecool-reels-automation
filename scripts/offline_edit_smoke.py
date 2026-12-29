@@ -42,7 +42,7 @@ def child():
     main.process(False)
 
 
-def run(root, slot):
+def run(root, slot, **extra):
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB_", "GH_"))}
     env.update(CARLECOOL_OFFLINE_SMOKE="1", CARLECOOL_WIKIMEDIA="off", CARLECOOL_PEERTUBE="off",
                CARLECOOL_OPENVERSE="off", CARLECOOL_ARCHIVES="off", CARLECOOL_SEMANTIC="off",
@@ -51,31 +51,38 @@ def run(root, slot):
                CARLECOOL_REGULAR="1", CARLECOOL_SLOT=slot, CARLECOOL_PRIVATE_SCENES="on", COVERR_API_KEY="",
                SOUNDCLOUD_CLIENT_ID="", SOUNDCLOUD_CLIENT_SECRET="", PUBLISH_ENABLED="false",
                PYTHONPATH=str(ROOT), PYTHONDONTWRITEBYTECODE="1")
+    env.update(extra)
     shutil.rmtree(root / "output", ignore_errors=True)
     subprocess.run([sys.executable, str(Path(__file__).resolve()), "--child"], cwd=root, env=env, check=True)
     return json.loads((root / "output/reel_metadata.json").read_text())
 
 
+def prepare(root):
+    """Synthetic songs, stock and an empty history in `root`; returns the history file."""
+    for folder in ("assets/audio", "assets/stock", "data"):
+        (root / folder).mkdir(parents=True)
+    for number in ("1000", "1001"):
+        ffmpeg("-f", "lavfi", "-i", "aevalsrc='(0.25+0.75*gte(t,12))*(0.8*sin(2*PI*55*t)*exp(-25*mod(t,0.5))"
+               "+0.15*sin(2*PI*330*t))':s=44100:d=32", "-c:a", "libmp3lame", str(root / f"assets/audio/{number}.mp3"))
+    ffmpeg("-f", "lavfi", "-i", "testsrc2=size=270x480:rate=30", "-t", "8", "-pix_fmt", "yuv420p", str(root / "assets/take.mp4"))
+    write_moving_body(root / "assets/stock/one.mp4")
+    ffmpeg("-f", "lavfi", "-i", "testsrc=size=270x480:rate=24", "-t", "8", "-pix_fmt", "yuv420p", str(root / "assets/stock/two.mp4"))
+    (root / "assets/stock/manifest.json").write_text(json.dumps({"clips": [
+        {"id": n, "file": n + ".mp4", "title": f"Skateboarder skateboarding {n}", "license_confirmed": True,
+         "commercial_social_allowed": True} for n in ("one", "two")]}))
+    (root / "data/tracks.json").write_text(json.dumps([
+        {"id": n, "title": f"TEST AUDIO {n}", "permalink_url": "https://soundcloud.com/carlecool",
+         "created_at": "2026-11-15T00:00:00Z", "genre": "Electronic"} for n in ("1000", "1001")]))
+    (root / "data/state.json").write_text(json.dumps({"published": [], "pending": None}))
+    history = root / "data/preview-history.json"
+    history.write_text(json.dumps({"version": 1, "previews": []}))
+    return history
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for folder in ("assets/audio", "assets/stock", "data"):
-            (root / folder).mkdir(parents=True)
-        for number in ("1000", "1001"):
-            ffmpeg("-f", "lavfi", "-i", "aevalsrc='(0.25+0.75*gte(t,12))*(0.8*sin(2*PI*55*t)*exp(-25*mod(t,0.5))"
-                   "+0.15*sin(2*PI*330*t))':s=44100:d=32", "-c:a", "libmp3lame", str(root / f"assets/audio/{number}.mp3"))
-        ffmpeg("-f", "lavfi", "-i", "testsrc2=size=270x480:rate=30", "-t", "8", "-pix_fmt", "yuv420p", str(root / "assets/take.mp4"))
-        write_moving_body(root / "assets/stock/one.mp4")
-        ffmpeg("-f", "lavfi", "-i", "testsrc=size=270x480:rate=24", "-t", "8", "-pix_fmt", "yuv420p", str(root / "assets/stock/two.mp4"))
-        (root / "assets/stock/manifest.json").write_text(json.dumps({"clips": [
-            {"id": n, "file": n + ".mp4", "title": f"Skateboarder skateboarding {n}", "license_confirmed": True,
-             "commercial_social_allowed": True} for n in ("one", "two")]}))
-        (root / "data/tracks.json").write_text(json.dumps([
-            {"id": n, "title": f"TEST AUDIO {n}", "permalink_url": "https://soundcloud.com/carlecool",
-             "created_at": "2026-11-15T00:00:00Z", "genre": "Electronic"} for n in ("1000", "1001")]))
-        (root / "data/state.json").write_text(json.dumps({"published": [], "pending": None}))
-        history = root / "data/preview-history.json"
-        history.write_text(json.dumps({"version": 1, "previews": []}))
+        history = prepare(root)
         done = {}
         for slot in (PAIR + "-2", PAIR + "-3"):
             meta = run(root, slot)

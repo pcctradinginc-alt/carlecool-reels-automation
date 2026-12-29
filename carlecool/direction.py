@@ -9,7 +9,7 @@ A v2 director (directors/<name>.json with a "v2" block) is turned into ONE plan 
   first); the others use the base colour of their world. The colour becomes an FFmpeg tint.
 * Look – the director's look, overridden by the world (NOIR WATER = 100 % black and white),
   plus the shares the renderer must reach: slow motion and black and white as screen-time
-  ranges (look.plan_look), and the cap of special transitions per 20 s (render.py).
+  ranges (look.plan_look), and the cap of special transitions per 20 s (edit.py).
 * Cut rules – average / minimum / maximum shot length, enforced on the beat grid by
   `shape_cuts` before the storyboard is built.
 

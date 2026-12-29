@@ -355,10 +355,9 @@ def test_only_executed_changes_count_as_applied():
 
 
 def test_hook_winner_does_not_steer_in_report_only(monkeypatch):
-    """main reads the song's hook winner; only a gated CONTROLLED_APPLICATION may use it."""
-    import inspect
-    from carlecool import main as main_mod
-    src = inspect.getsource(main_mod)
+    """The hook stage reads the song's hook winner; only a gated CONTROLLED_APPLICATION may use it."""
+    import reel_source
+    src = reel_source.text()
     i = src.index('winner = winner if winner in hook_experiment.STRATEGIES else None')
     gate = src[i:i + 600]
     assert 'learning_mode() != "controlled_application"' in gate and "model_gate(perf_model)" in gate

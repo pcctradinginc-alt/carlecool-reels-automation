@@ -1,6 +1,6 @@
 """Owner, 22 Dec: Anthony Mandler takes over the warm themes of the former director The Blaze."""
-from pathlib import Path
 
+import reel_source
 import pytest
 
 from carlecool import direction, directors, human_moments, scene_store, theme_gate, themes, v3
@@ -56,5 +56,5 @@ def test_own_clips_are_offered_first(theme):
     theme_gate.use_topic("anthony_mandler", theme)
     found = human_moments.owner_stock(theme, "x", set())
     assert len(found) >= 20 and {v.source for v in found} == {"owned"}
-    source = Path(themes.__file__).with_name("main.py").read_text()
+    source = reel_source.text()
     assert "owner_stock(theme, edition, excluded) + candidates" in source

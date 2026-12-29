@@ -338,7 +338,7 @@ def largest_face_ratio(path: Path, *, samples: int = 4, width: int = 480) -> flo
         import cv2
     except ImportError:
         return 0.0
-    from .render import probe_dimensions
+    from .media import probe_dimensions
     src_w, src_h = probe_dimensions(path)
     if src_w <= 0 or src_h <= 0:
         return 0.0

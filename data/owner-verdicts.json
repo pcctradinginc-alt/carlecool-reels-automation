@@ -1079,6 +1079,38 @@
    "production": "regular",
    "track_id": "2437525041",
    "excerpt": "second"
+  },
+  {
+   "issue": 540,
+   "verdict": "rejected",
+   "at": "2026-12-26T22:25:08+00:00",
+   "reason": "footage_or_theme",
+   "reasons": [
+    "footage_or_theme"
+   ],
+   "theme": "street_sports",
+   "director": "diamond_visuals",
+   "director_version": "3.4.0",
+   "slot": "2026-12-26-5",
+   "production": "regular",
+   "track_id": "2437525062",
+   "excerpt": "second"
+  },
+  {
+   "issue": 562,
+   "verdict": "rejected",
+   "at": "2026-12-29T13:17:02+00:00",
+   "reason": "coherence",
+   "reasons": [
+    "coherence"
+   ],
+   "theme": "california_skate",
+   "director": "anthony_mandler",
+   "director_version": "3.1.0",
+   "slot": "2026-12-29-3",
+   "production": "regular",
+   "track_id": "2437525041",
+   "excerpt": "hook"
   }
  ],
  "trend_choices": [
