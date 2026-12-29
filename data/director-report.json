@@ -2,8 +2,8 @@
  "since": null,
  "directors": {
   "anthony_mandler": {
-   "deliveries": 25,
-   "regular": 21,
+   "deliveries": 26,
+   "regular": 22,
    "manual_tests": 3,
    "revisions": 6,
    "one_off_tests": 1,
@@ -35,19 +35,20 @@
     "kindness": 1,
     "vintage_motorsport": 1,
     "friendship": 1,
-    "family_homecoming": 1
+    "family_homecoming": 1,
+    "surf_friends": 1
    },
    "songs_used": 10,
    "versions": {
     "2.0.0": 8,
-    "3.1.0": 17
+    "3.1.0": 18
    },
    "platforms": {
     "tiktok": {
-     "posts": 7,
+     "posts": 8,
      "median_views": 240.0,
-     "median_completion": 0.0198,
-     "median_avg_watch_ms": 2730.0,
+     "median_completion": 0.018,
+     "median_avg_watch_ms": 2535.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
@@ -569,9 +570,9 @@
   }
  },
  "production_success": {
-  "slots": 129,
-  "delivered": 126,
-  "success_rate": 0.977,
+  "slots": 131,
+  "delivered": 127,
+  "success_rate": 0.969,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -592,10 +593,10 @@
     "success_rate": 0.9
    },
    "anthony_mandler": {
-    "slots": 21,
-    "delivered": 21,
-    "failed_or_open": 0,
-    "success_rate": 1.0
+    "slots": 23,
+    "delivered": 22,
+    "failed_or_open": 1,
+    "success_rate": 0.957
    },
    "sport": {
     "slots": 13,
@@ -634,9 +635,9 @@
     "success_rate": 1.0
    },
    "anthony_mandler/california_skate": {
-    "attempts": 15,
+    "attempts": 16,
     "delivered": 10,
-    "success_rate": 0.667
+    "success_rate": 0.625
    },
    "anthony_mandler/classic_hollywood": {
     "attempts": 1,
@@ -664,6 +665,11 @@
     "success_rate": 1.0
    },
    "anthony_mandler/summer_holidays": {
+    "attempts": 1,
+    "delivered": 1,
+    "success_rate": 1.0
+   },
+   "anthony_mandler/surf_friends": {
     "attempts": 1,
     "delivered": 1,
     "success_rate": 1.0
