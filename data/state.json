@@ -20358,7 +20358,14 @@
       }
     }
   ],
-  "pending": null,
+  "pending": {
+    "track_id": "2437525038",
+    "sha256": "a63c8478b37984dbbd8236b97d0713aff41e37c4f268cd80711c9ca5a0d34d85",
+    "at": "2026-12-29T12:35:06.886709+00:00",
+    "issue_number": 559,
+    "target": "tiktok",
+    "provider": "zernio"
+  },
   "reconciled": [
     {
       "track_id": "2373071753",
