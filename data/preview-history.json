@@ -9986,6 +9986,39 @@
         "space": "tight",
         "bpm": 86.1
       }
+    },
+    {
+      "at": "2026-12-29T20:31:25+00:00",
+      "kind": "daily",
+      "run_id": 52604620212,
+      "track_id": "2437525047",
+      "video_ids": [
+        "scene-a4885292f3417f97df547fabab743a43",
+        "scene-2af88ddba3839c2a42a4ee4545837937",
+        "scene-6a854d536fccc867ff4d642f473207fa",
+        "scene-e614915778dfdae0903db80efedab0d2"
+      ],
+      "sha256": "3606f252ca8fdc139f46a024152eec582dc00e85598a15881177291b041d80b8",
+      "trigger": "workflow_dispatch",
+      "style": "dexter_navy",
+      "theme": "streetball",
+      "trend_bucket": "signature",
+      "hook_strategy": "peak",
+      "excerpt": "hook",
+      "length_bucket": "very_short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Deep Purple",
+      "director_version": "3.2.0",
+      "opening_arm": "peak",
+      "slot": "2026-12-29-5",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 143.6
+      }
     }
   ]
 }
