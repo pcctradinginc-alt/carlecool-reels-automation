@@ -1,8 +1,8 @@
 {
  "version": 1,
- "at": "2026-12-29T12:29:51+00:00",
- "decisions": 218,
- "labelled": 195,
+ "at": "2026-12-29T22:13:47+00:00",
+ "decisions": 222,
+ "labelled": 199,
  "reels": {
   "coherence": {
    "stock": {
@@ -22,12 +22,12 @@
     ]
    },
    "private": {
-    "n_good": 6,
-    "n_bad": 10,
-    "right": 0.817,
+    "n_good": 9,
+    "n_bad": 11,
+    "right": 0.778,
     "ci90": [
-     0.5,
-     1.0
+     0.556,
+     0.98
     ],
     "status": "insufficient"
    }
@@ -50,12 +50,12 @@
     ]
    },
    "private": {
-    "n_good": 6,
-    "n_bad": 10,
-    "right": 0.5,
+    "n_good": 9,
+    "n_bad": 11,
+    "right": 0.434,
     "ci90": [
-     0.233,
-     0.767
+     0.212,
+     0.667
     ],
     "status": "insufficient"
    }
@@ -78,12 +78,12 @@
     ]
    },
    "private": {
-    "n_good": 6,
-    "n_bad": 10,
-    "right": 0.525,
+    "n_good": 9,
+    "n_bad": 11,
+    "right": 0.52,
     "ci90": [
-     0.3,
-     0.75
+     0.338,
+     0.712
     ],
     "status": "insufficient"
    }
@@ -106,12 +106,12 @@
     ]
    },
    "private": {
-    "n_good": 6,
-    "n_bad": 10,
-    "right": 0.692,
+    "n_good": 9,
+    "n_bad": 11,
+    "right": 0.717,
     "ci90": [
-     0.433,
-     0.925
+     0.52,
+     0.899
     ],
     "status": "insufficient"
    }
@@ -134,12 +134,12 @@
     ]
    },
    "private": {
-    "n_good": 6,
-    "n_bad": 10,
-    "right": 0.325,
+    "n_good": 9,
+    "n_bad": 11,
+    "right": 0.348,
     "ci90": [
-     0.133,
-     0.542
+     0.167,
+     0.525
     ],
     "status": "insufficient"
    }
@@ -162,12 +162,12 @@
     ]
    },
    "private": {
-    "n_good": 6,
-    "n_bad": 10,
-    "right": 0.9,
+    "n_good": 9,
+    "n_bad": 11,
+    "right": 0.818,
     "ci90": [
-     0.75,
-     1.0
+     0.636,
+     0.96
     ],
     "status": "insufficient"
    }
@@ -184,8 +184,8 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 0,
-    "n_bad": 0,
+    "n_good": 3,
+    "n_bad": 1,
     "right": null,
     "ci90": null,
     "status": "insufficient"
@@ -203,12 +203,12 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 6,
-    "n_bad": 10,
-    "right": 0.475,
+    "n_good": 9,
+    "n_bad": 11,
+    "right": 0.47,
     "ci90": [
-     0.217,
-     0.733
+     0.253,
+     0.697
     ],
     "status": "insufficient"
    }
@@ -238,8 +238,8 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 0,
-    "n_bad": 0,
+    "n_good": 2,
+    "n_bad": 1,
     "right": null,
     "ci90": null,
     "status": "insufficient"
@@ -254,8 +254,8 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 0,
-    "n_bad": 0,
+    "n_good": 2,
+    "n_bad": 1,
     "right": null,
     "ci90": null,
     "status": "insufficient"
@@ -270,8 +270,8 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 0,
-    "n_bad": 0,
+    "n_good": 3,
+    "n_bad": 1,
     "right": null,
     "ci90": null,
     "status": "insufficient"
@@ -295,12 +295,12 @@
     ]
    },
    "private": {
-    "n_good": 6,
-    "n_bad": 10,
-    "right": 0.817,
+    "n_good": 9,
+    "n_bad": 11,
+    "right": 0.818,
     "ci90": [
-     0.6,
-     0.983
+     0.646,
+     0.96
     ],
     "status": "insufficient"
    }
