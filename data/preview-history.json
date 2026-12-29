@@ -9820,6 +9820,40 @@
         "space": "tight",
         "bpm": 123.0
       }
+    },
+    {
+      "at": "2026-12-29T05:12:26+00:00",
+      "kind": "daily",
+      "run_id": 52453199366,
+      "track_id": "2437525038",
+      "video_ids": [
+        "scene-c1076e0a9903ccaac75ac1088a1d9419",
+        "scene-09c2c4b14b4b2592fe5c21355046a214",
+        "scene-8fb79b1acbfb179fc306bcd7606e85c8",
+        "scene-36582d7367652036e7ea05dfe9e8467b",
+        "scene-a7b103f6cf3758e2dbee20b55702200e"
+      ],
+      "sha256": "a63c8478b37984dbbd8236b97d0713aff41e37c4f268cd80711c9ca5a0d34d85",
+      "trigger": "workflow_dispatch",
+      "style": "anthony_mandler",
+      "theme": "surf_friends",
+      "trend_bucket": "signature",
+      "hook_strategy": "peak",
+      "excerpt": "hook",
+      "length_bucket": "short",
+      "director": "anthony_mandler",
+      "bildwelt": "tropico",
+      "dominant_colour": "Dusty Pink",
+      "director_version": "3.1.0",
+      "opening_arm": "peak",
+      "slot": "2026-12-29",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 152.0
+      }
     }
   ]
 }
