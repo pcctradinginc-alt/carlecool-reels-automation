@@ -12896,6 +12896,75 @@
    "hook_strategy": "music",
    "scenes": 6,
    "length_s": 7.45
+  },
+  {
+   "issue": 567,
+   "decision": "published",
+   "video_ids": [
+    "scene-b353eb14bf04ba21bae7eee7bc754332"
+   ],
+   "run_id": 52743193201,
+   "production": {
+    "accepted": 5,
+    "catalogued": 1660,
+    "downloaded": 11,
+    "library": {
+     "catalogued_director": 126,
+     "eligible": 4,
+     "reserve_locked": 2,
+     "selected": 7,
+     "with_file": 56
+    },
+    "library_rendered": 1,
+    "on_theme": 15,
+    "on_theme_left_out": {
+     "scene-e5c8eb29557b4978bfe926f6b4d8dc17": "look-alike cut"
+    },
+    "reachable": 72,
+    "rendered": 1,
+    "screen_time": {
+     "scene-b353eb14bf04ba21bae7eee7bc754332": 9.21
+    },
+    "stock": {
+     "candidates": 16,
+     "on_theme": 9
+    }
+   },
+   "motifs": [
+    "skate"
+   ],
+   "style": "anthony_mandler",
+   "variant": null,
+   "theme": "california_skate",
+   "opening_clip": "scene-b353eb14bf04ba21bae7eee7bc754332",
+   "pipeline": "cinematic",
+   "critic": 1.0,
+   "coherence": null,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": []
+   },
+   "plan": {
+    "clip_fit": null,
+    "coherence": 0.5,
+    "distinct": 1.0,
+    "first_frame": 0.8051,
+    "fresh": 0.5,
+    "functions": null,
+    "moment": 0.311,
+    "opening": 0.4517,
+    "picked": "first edit",
+    "quality": 0.4517,
+    "seconds": 9.21,
+    "steered": null,
+    "total": 0.4986,
+    "variant": 0.0,
+    "variety": 0.5
+   },
+   "archival": 1,
+   "hook_strategy": "music",
+   "scenes": 1,
+   "length_s": 9.19
   }
  ]
 }
