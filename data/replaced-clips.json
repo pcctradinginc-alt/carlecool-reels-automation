@@ -2184,7 +2184,26 @@
     "pxb-205193",
     "scene-98a1a95fcdcef25a617e05078714bc81"
    ],
-   "diagnosis": [],
+   "diagnosis": [
+    {
+     "trait": "motif",
+     "label": "Bildinhalt passt nicht zum Rest des Reels",
+     "z": null,
+     "value": null
+    },
+    {
+     "trait": "noisy",
+     "label": "verrauscht",
+     "z": 2.03,
+     "value": 13.45
+    },
+    {
+     "trait": "colour",
+     "label": "Farbe fällt aus dem Reel",
+     "z": -1.63,
+     "value": -0.41
+    }
+   ],
    "values": {
     "scene-0a313411e5fcf61245d7e7ab2b4c6454": {
      "moment": 0.0042,
