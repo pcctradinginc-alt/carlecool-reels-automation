@@ -2,19 +2,19 @@
  "since": null,
  "directors": {
   "anthony_mandler": {
-   "deliveries": 28,
-   "regular": 24,
+   "deliveries": 30,
+   "regular": 26,
    "manual_tests": 3,
    "revisions": 6,
    "one_off_tests": 1,
    "unclassified": 0,
-   "published": 10,
+   "published": 11,
    "published_by_class": {
-    "unknown": 10
+    "unknown": 11
    },
    "discarded": 10,
    "rejected": 10,
-   "approval_rate": 0.5,
+   "approval_rate": 0.524,
    "rejection_reasons": {
     "opening": 9,
     "emotion": 9,
@@ -23,7 +23,7 @@
     "footage_or_theme": 2
    },
    "themes": {
-    "california_skate": 13,
+    "california_skate": 15,
     "baseball": 2,
     "basketball_history": 2,
     "surf_culture": 1,
@@ -41,7 +41,7 @@
    "songs_used": 10,
    "versions": {
     "2.0.0": 8,
-    "3.1.0": 20
+    "3.1.0": 22
    },
    "platforms": {
     "tiktok": {
@@ -509,8 +509,8 @@
    }
   },
   "woodkid": {
-   "deliveries": 22,
-   "regular": 10,
+   "deliveries": 23,
+   "regular": 11,
    "manual_tests": 9,
    "revisions": 3,
    "one_off_tests": 3,
@@ -535,6 +535,7 @@
    "themes": {
     "ballet_dance": 11,
     "equestrian": 2,
+    "ocean": 2,
     "tennis": 1,
     "mountains_volcano": 1,
     "monuments": 1,
@@ -542,13 +543,12 @@
     "motorsport": 1,
     "athletics": 1,
     "elegance": 1,
-    "ocean": 1,
     "classic_cars": 1
    },
    "songs_used": 8,
    "versions": {
     "2.0.0": 17,
-    "3.1.0": 5
+    "3.1.0": 6
    },
    "platforms": {
     "tiktok": {
@@ -571,8 +571,8 @@
   }
  },
  "production_success": {
-  "slots": 134,
-  "delivered": 131,
+  "slots": 137,
+  "delivered": 134,
   "success_rate": 0.978,
   "directors": {
    "unknown": {
@@ -582,10 +582,10 @@
     "success_rate": 1.0
    },
    "woodkid": {
-    "slots": 11,
-    "delivered": 10,
+    "slots": 12,
+    "delivered": 11,
     "failed_or_open": 1,
-    "success_rate": 0.909
+    "success_rate": 0.917
    },
    "dexter_navy": {
     "slots": 11,
@@ -594,8 +594,8 @@
     "success_rate": 0.909
    },
    "anthony_mandler": {
-    "slots": 24,
-    "delivered": 24,
+    "slots": 26,
+    "delivered": 26,
     "failed_or_open": 0,
     "success_rate": 1.0
    },
@@ -636,9 +636,9 @@
     "success_rate": 1.0
    },
    "anthony_mandler/california_skate": {
-    "attempts": 16,
-    "delivered": 11,
-    "success_rate": 0.688
+    "attempts": 18,
+    "delivered": 13,
+    "success_rate": 0.722
    },
    "anthony_mandler/classic_hollywood": {
     "attempts": 1,
@@ -846,9 +846,9 @@
     "success_rate": 0.5
    },
    "woodkid/ocean": {
-    "attempts": 1,
-    "delivered": 0,
-    "success_rate": 0.0
+    "attempts": 2,
+    "delivered": 1,
+    "success_rate": 0.5
    },
    "woodkid/tennis": {
     "attempts": 3,
