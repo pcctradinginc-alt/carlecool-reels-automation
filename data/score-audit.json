@@ -1,6 +1,6 @@
 {
  "version": 1,
- "at": "2026-12-30T16:04:31+00:00",
+ "at": "2026-12-30T22:05:13+00:00",
  "decisions": 223,
  "labelled": 200,
  "reels": {
@@ -309,24 +309,24 @@
  "clips": {
   "moment": {
    "stock": {
-    "reels": 25,
-    "exchanged": 45,
+    "reels": 26,
+    "exchanged": 46,
     "right": 0.304,
     "ci90": [
-     0.231,
-     0.391
+     0.229,
+     0.388
     ],
     "status": "misleading",
     "older": 0.286,
-    "newer": 0.323,
+    "newer": 0.324,
     "newer_bounds": [
-     0.145,
-     0.457
+     0.155,
+     0.45
     ]
    },
    "private": {
-    "reels": 0,
-    "exchanged": 0,
+    "reels": 1,
+    "exchanged": 2,
     "right": null,
     "ci90": null,
     "status": "insufficient"
@@ -334,24 +334,24 @@
   },
   "quality": {
    "stock": {
-    "reels": 27,
-    "exchanged": 51,
-    "right": 0.457,
+    "reels": 28,
+    "exchanged": 52,
+    "right": 0.448,
     "ci90": [
-     0.394,
-     0.517
+     0.386,
+     0.508
     ],
     "status": "not predictive",
-    "older": 0.428,
-    "newer": 0.489,
+    "older": 0.418,
+    "newer": 0.481,
     "newer_bounds": [
-     0.3,
-     0.632
+     0.292,
+     0.624
     ]
    },
    "private": {
-    "reels": 0,
-    "exchanged": 0,
+    "reels": 1,
+    "exchanged": 2,
     "right": null,
     "ci90": null,
     "status": "insufficient"
@@ -378,12 +378,12 @@
   },
   "director_fit": {
    "stock": {
-    "reels": 8,
-    "exchanged": 10,
-    "right": 0.524,
+    "reels": 9,
+    "exchanged": 11,
+    "right": 0.518,
     "ci90": [
-     0.373,
-     0.712
+     0.376,
+     0.707
     ],
     "status": "insufficient"
    },
@@ -397,24 +397,24 @@
   },
   "learned_traits": {
    "stock": {
-    "reels": 27,
-    "exchanged": 51,
-    "right": 0.472,
+    "reels": 28,
+    "exchanged": 52,
+    "right": 0.47,
     "ci90": [
-     0.403,
-     0.538
+     0.402,
+     0.537
     ],
     "status": "not predictive",
-    "older": 0.481,
-    "newer": 0.462,
+    "older": 0.476,
+    "newer": 0.463,
     "newer_bounds": [
-     0.301,
-     0.584
+     0.3,
+     0.586
     ]
    },
    "private": {
-    "reels": 0,
-    "exchanged": 0,
+    "reels": 1,
+    "exchanged": 2,
     "right": null,
     "ci90": null,
     "status": "insufficient"
