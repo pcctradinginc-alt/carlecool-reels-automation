@@ -1,8 +1,8 @@
 {
  "version": 1,
- "at": "2026-12-30T06:18:31+00:00",
- "decisions": 222,
- "labelled": 199,
+ "at": "2026-12-30T16:04:31+00:00",
+ "decisions": 223,
+ "labelled": 200,
  "reels": {
   "coherence": {
    "stock": {
@@ -22,12 +22,12 @@
     ]
    },
    "private": {
-    "n_good": 9,
+    "n_good": 10,
     "n_bad": 11,
-    "right": 0.778,
+    "right": 0.8,
     "ci90": [
-     0.556,
-     0.98
+     0.609,
+     0.991
     ],
     "status": "insufficient"
    }
@@ -50,12 +50,12 @@
     ]
    },
    "private": {
-    "n_good": 9,
+    "n_good": 10,
     "n_bad": 11,
-    "right": 0.434,
+    "right": 0.427,
     "ci90": [
-     0.212,
-     0.667
+     0.209,
+     0.645
     ],
     "status": "insufficient"
    }
@@ -78,12 +78,12 @@
     ]
    },
    "private": {
-    "n_good": 9,
+    "n_good": 10,
     "n_bad": 11,
-    "right": 0.52,
+    "right": 0.545,
     "ci90": [
-     0.338,
-     0.712
+     0.345,
+     0.727
     ],
     "status": "insufficient"
    }
@@ -106,12 +106,12 @@
     ]
    },
    "private": {
-    "n_good": 9,
+    "n_good": 10,
     "n_bad": 11,
-    "right": 0.717,
+    "right": 0.745,
     "ci90": [
-     0.52,
-     0.899
+     0.555,
+     0.909
     ],
     "status": "insufficient"
    }
@@ -134,12 +134,12 @@
     ]
    },
    "private": {
-    "n_good": 9,
+    "n_good": 10,
     "n_bad": 11,
-    "right": 0.348,
+    "right": 0.318,
     "ci90": [
-     0.167,
-     0.525
+     0.164,
+     0.482
     ],
     "status": "insufficient"
    }
@@ -162,12 +162,12 @@
     ]
    },
    "private": {
-    "n_good": 9,
+    "n_good": 10,
     "n_bad": 11,
-    "right": 0.818,
+    "right": 0.755,
     "ci90": [
-     0.636,
-     0.96
+     0.555,
+     0.918
     ],
     "status": "insufficient"
    }
@@ -184,7 +184,7 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 3,
+    "n_good": 4,
     "n_bad": 1,
     "right": null,
     "ci90": null,
@@ -203,12 +203,12 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 9,
+    "n_good": 10,
     "n_bad": 11,
-    "right": 0.47,
+    "right": 0.45,
     "ci90": [
-     0.253,
-     0.697
+     0.227,
+     0.664
     ],
     "status": "insufficient"
    }
@@ -270,7 +270,7 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 3,
+    "n_good": 4,
     "n_bad": 1,
     "right": null,
     "ci90": null,
@@ -295,12 +295,12 @@
     ]
    },
    "private": {
-    "n_good": 9,
+    "n_good": 10,
     "n_bad": 11,
-    "right": 0.818,
+    "right": 0.836,
     "ci90": [
-     0.646,
-     0.96
+     0.682,
+     0.955
     ],
     "status": "insufficient"
    }
