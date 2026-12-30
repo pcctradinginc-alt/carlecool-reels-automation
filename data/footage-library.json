@@ -3954,7 +3954,7 @@
   },
   "HruP2FwK9p": {
    "added": "2026-11-29T14:53:01+00:00",
-   "director": "woodkid",
+   "director": "anthony_mandler",
    "dna": {
     "blockiness": 1.052,
     "camera_direction": 52.0,
@@ -4005,7 +4005,7 @@
    },
    "height": 0,
    "id": "HruP2FwK9p",
-   "last_used": "2026-12-30T06:26:04+00:00",
+   "last_used": "2026-12-30T11:54:34+00:00",
    "page_url": "https://coverr.co/videos/hand-on-a-steering-wheel-hrup2fwk9p",
    "query": "land rover",
    "runs": [
@@ -4013,14 +4013,15 @@
     "49619794737",
     "50387091653",
     "52604620212",
-    "52693586813"
+    "52693586813",
+    "52743190243"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "ocean",
+   "theme": "california_skate",
    "title": "Hand on a steering wheel",
    "width": 0,
-   "checked_at": "2026-12-30T06:26:04+00:00",
+   "checked_at": "2026-12-30T11:54:34+00:00",
    "director_fit": {
     "sport": {
      "at": "2026-12-15T19:00:48+00:00",
@@ -8330,7 +8331,7 @@
    },
    "height": 2160,
    "id": "esEZh8SE8X",
-   "last_used": "2026-12-23T11:55:12+00:00",
+   "last_used": "2026-12-30T11:50:27+00:00",
    "page_url": "https://coverr.co/videos/man-skateboarding-down-the-road-esezh8se8x",
    "query": "skateboarder",
    "runs": [
@@ -8354,8 +8355,9 @@
    ],
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-23T11:51:02+00:00",
-     "coverage": 1.0,
+     "at": "2026-12-30T11:50:20+00:00",
+     "bar": 0.6295,
+     "coverage": 0.75,
      "parts": {
       "authenticity": 0.675,
       "composition": 0.648,
@@ -8363,10 +8365,10 @@
       "light_color": 0.586,
       "motion": 0.445,
       "narrative": 1.0,
-      "originality": 0.25,
+      "originality": 0.2,
       "technical": 0.521
      },
-     "score": 0.7064,
+     "score": 0.6295,
      "themes": {
       "california_skate": true
      },
@@ -39810,8 +39812,8 @@
   },
   "j9ZtGgPrC6": {
    "added": "2026-12-08T07:42:00+00:00",
-   "checked_at": "2026-12-29T20:27:26+00:00",
-   "director": "dexter_navy",
+   "checked_at": "2026-12-30T11:54:34+00:00",
+   "director": "anthony_mandler",
    "dna": {
     "blockiness": 1.105,
     "camera_direction": 112.4,
@@ -39862,7 +39864,7 @@
    },
    "height": 0,
    "id": "j9ZtGgPrC6",
-   "last_used": "2026-12-29T20:27:26+00:00",
+   "last_used": "2026-12-30T11:54:34+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "page_url": "https://coverr.co/videos/united-states-flag-in-the-sky",
@@ -39874,11 +39876,12 @@
     "49393367252",
     "49429998920",
     "50276158986",
-    "52604620212"
+    "52604620212",
+    "52743190243"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "streetball",
+   "theme": "california_skate",
    "title": "United States flag in the sky ",
    "width": 0,
    "source_url": "https://cdn.coverr.co/videos/coverr-united-states-flag-in-the-sky-1325/1080p.mp4?download=true",
@@ -66198,7 +66201,7 @@
    ],
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-29T12:34:40+00:00",
+     "at": "2026-12-30T11:50:21+00:00",
      "bar": 0.6771,
      "coverage": 0.75,
      "parts": {
@@ -83074,7 +83077,7 @@
    },
    "height": 720,
    "id": "pxb-2343",
-   "last_used": "2026-12-26T21:25:34+00:00",
+   "last_used": "2026-12-30T11:50:26+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-2343/",
@@ -83094,8 +83097,9 @@
    ],
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-23T11:35:58+00:00",
-     "coverage": 1.0,
+     "at": "2026-12-30T11:50:21+00:00",
+     "bar": 0.5218,
+     "coverage": 0.75,
      "parts": {
       "authenticity": 0.392,
       "composition": 0.359,
@@ -83106,7 +83110,7 @@
       "originality": 0.5,
       "technical": 0.511
      },
-     "score": 0.5218,
+     "score": 0.5925,
      "themes": {
       "california_skate": true
      },
@@ -106893,7 +106897,7 @@
   },
   "pxb-275515": {
    "added": "2026-12-17T20:44:43+00:00",
-   "checked_at": "2026-12-23T11:54:57+00:00",
+   "checked_at": "2026-12-30T11:54:19+00:00",
    "creator_name": "blackmarketmusic",
    "creator_url": "https://pixabay.com/videos/id-275515/",
    "director": "anthony_mandler",
@@ -106928,11 +106932,12 @@
      1.93,
      -7.24
     ],
+    "learned_penalty": 0.03,
     "luma": 0.3006,
     "moment": 0.0293,
     "motion": 10.7903,
     "noise": 3.724,
-    "quality": 0.514,
+    "quality": 0.484,
     "ref_score": null,
     "samples": 12,
     "sharpness": 244.0219,
@@ -106946,7 +106951,7 @@
    },
    "height": 1440,
    "id": "pxb-275515",
-   "last_used": "2026-12-23T11:54:57+00:00",
+   "last_used": "2026-12-30T11:54:19+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-275515/",
@@ -106954,17 +106959,56 @@
    "runs": [
     "50151613637",
     "51319768364",
-    "51322747958"
+    "51322747958",
+    "52743190243"
    ],
    "seconds": 8.0,
    "source": "pixabay",
    "source_url": "https://cdn.pixabay.com/video/2025/04/29/275515_medium.mp4",
    "theme": "california_skate",
-   "title": "skateboard, skateboarding, skateboarder, woman, riding, balance, skatepark, graffiti, urban, pavement, wheel, sneaker, jeans, close-up, low-angle, motion, street-sport, recreation, outdoor, concrete, ",
+   "title": "skateboarding, skateboard, urban, street, lifestyle, graffiti, artistic, youth, cool, trendy, skater, movement, sport, casual, tricks, balance, style, dynamic, expressive, concrete",
    "width": 2560,
    "window": [
     0.03,
     8.0
+   ],
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-30T11:57:18+00:00",
+     "bar": 0.5568,
+     "coverage": 0.75,
+     "parts": {
+      "authenticity": 0.742,
+      "composition": 0.006,
+      "emotion": 0.985,
+      "light_color": 0.687,
+      "motion": 0.433,
+      "narrative": 1.0,
+      "originality": 0.2,
+      "technical": 0.578
+     },
+     "score": 0.5568,
+     "themes": {
+      "california_skate": true
+     },
+     "version": "3.1.0"
+    }
+   },
+   "usage": [
+    {
+     "at": "2026-12-30T11:57:18+00:00",
+     "director": "anthony_mandler",
+     "opening": false,
+     "payoff": false,
+     "positions": [
+      5
+     ],
+     "run": "52743190243",
+     "seconds": 1.38,
+     "slot": "2026-12-30-2",
+     "theme": "california_skate",
+     "version": "3.1.0"
+    }
    ]
   },
   "pxb-275523": {
@@ -107101,7 +107145,7 @@
    "director": "anthony_mandler",
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-29T12:34:40+00:00",
+     "at": "2026-12-30T11:50:21+00:00",
      "bar": 0.7228,
      "coverage": 0.75,
      "parts": {
@@ -126092,7 +126136,7 @@
   },
   "pxb-275516": {
    "added": "2026-12-23T11:40:29+00:00",
-   "checked_at": "2026-12-23T11:54:40+00:00",
+   "checked_at": "2026-12-30T11:54:02+00:00",
    "creator_name": "blackmarketmusic",
    "creator_url": "https://pixabay.com/videos/id-275516/",
    "director": "anthony_mandler",
@@ -126127,11 +126171,12 @@
      3.17,
      4.26
     ],
+    "learned_penalty": 0.03,
     "luma": 0.429,
     "moment": -0.0007,
     "motion": 22.7765,
     "noise": 5.371,
-    "quality": 0.4775,
+    "quality": 0.4475,
     "ref_score": null,
     "samples": 11,
     "sharpness": 639.7227,
@@ -126145,14 +126190,15 @@
    },
    "height": 1440,
    "id": "pxb-275516",
-   "last_used": "2026-12-23T11:54:40+00:00",
+   "last_used": "2026-12-30T11:54:02+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-275516/",
    "query": "skateboarding",
    "runs": [
     "51319768364",
-    "51322747958"
+    "51322747958",
+    "52743190243"
    ],
    "seconds": 8.0,
    "source": "pixabay",
