@@ -10154,6 +10154,37 @@
         "space": "tight",
         "bpm": 136.0
       }
+    },
+    {
+      "at": "2026-12-30T18:33:09+00:00",
+      "kind": "revision",
+      "run_id": 52812864620,
+      "track_id": "2437525056",
+      "video_ids": [
+        "scene-db1686e9ee47c71ad76cbcf090377781",
+        "scene-4b58e24569ae8cb41e3fce3777b1f49f",
+        "scene-98a1a95fcdcef25a617e05078714bc81",
+        "scene-359a1aeef1cc678913fea55f3de158cb"
+      ],
+      "sha256": "cc9e18e1b4c346df5e75c8bceab5197d59cfb3c907ea50fe60babc706b6cd395",
+      "trigger": "issue_comment",
+      "style": "sport",
+      "theme": "running",
+      "trend_bucket": "signature",
+      "hook_strategy": "motion",
+      "excerpt": "hook",
+      "length_bucket": "very_short",
+      "director": "sport",
+      "bildwelt": "impact",
+      "dominant_colour": "Carbon",
+      "director_version": "3.2.0",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "tight",
+        "bpm": 136.0
+      }
     }
   ]
 }
