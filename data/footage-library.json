@@ -4005,7 +4005,7 @@
    },
    "height": 0,
    "id": "HruP2FwK9p",
-   "last_used": "2026-12-30T11:54:34+00:00",
+   "last_used": "2026-12-30T12:08:47+00:00",
    "page_url": "https://coverr.co/videos/hand-on-a-steering-wheel-hrup2fwk9p",
    "query": "land rover",
    "runs": [
@@ -4014,14 +4014,15 @@
     "50387091653",
     "52604620212",
     "52693586813",
-    "52743190243"
+    "52743190243",
+    "52743193201"
    ],
    "seconds": 8.0,
    "source": "coverr",
    "theme": "california_skate",
    "title": "Hand on a steering wheel",
    "width": 0,
-   "checked_at": "2026-12-30T11:54:34+00:00",
+   "checked_at": "2026-12-30T12:08:47+00:00",
    "director_fit": {
     "sport": {
      "at": "2026-12-15T19:00:48+00:00",
@@ -5091,7 +5092,7 @@
   },
   "OZfZXy4k4x": {
    "added": "2026-11-27T20:18:37+00:00",
-   "director": "woodkid",
+   "director": "anthony_mandler",
    "dna": {
     "blockiness": 0.909,
     "camera_direction": 20.3,
@@ -5142,21 +5143,22 @@
    },
    "height": 0,
    "id": "OZfZXy4k4x",
-   "last_used": "2026-12-30T06:26:04+00:00",
+   "last_used": "2026-12-30T12:08:47+00:00",
    "page_url": "https://coverr.co/videos/ripped-usa-flag-ozfzxy4k4x",
    "query": "american flag",
    "runs": [
     "46062134646",
     "47548206871",
     "49419450035",
-    "52693586813"
+    "52693586813",
+    "52743193201"
    ],
    "seconds": 8.0,
    "source": "coverr",
-   "theme": "ocean",
+   "theme": "california_skate",
    "title": "Ripped USA flag",
    "width": 0,
-   "checked_at": "2026-12-30T06:26:04+00:00",
+   "checked_at": "2026-12-30T12:08:47+00:00",
    "licence": "Coverr License (free for commercial use)",
    "licence_url": "https://coverr.co/license",
    "director_fit": {
@@ -8331,7 +8333,7 @@
    },
    "height": 2160,
    "id": "esEZh8SE8X",
-   "last_used": "2026-12-30T11:50:27+00:00",
+   "last_used": "2026-12-30T12:03:17+00:00",
    "page_url": "https://coverr.co/videos/man-skateboarding-down-the-road-esezh8se8x",
    "query": "skateboarder",
    "runs": [
@@ -8355,7 +8357,7 @@
    ],
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-30T11:50:20+00:00",
+     "at": "2026-12-30T12:03:07+00:00",
      "bar": 0.6295,
      "coverage": 0.75,
      "parts": {
@@ -66201,7 +66203,7 @@
    ],
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-30T11:50:21+00:00",
+     "at": "2026-12-30T12:03:08+00:00",
      "bar": 0.6771,
      "coverage": 0.75,
      "parts": {
@@ -83077,7 +83079,7 @@
    },
    "height": 720,
    "id": "pxb-2343",
-   "last_used": "2026-12-30T11:50:26+00:00",
+   "last_used": "2026-12-30T12:03:12+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-2343/",
@@ -83097,7 +83099,7 @@
    ],
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-30T11:50:21+00:00",
+     "at": "2026-12-30T12:03:08+00:00",
      "bar": 0.5218,
      "coverage": 0.75,
      "parts": {
@@ -107145,7 +107147,7 @@
    "director": "anthony_mandler",
    "director_fit": {
     "anthony_mandler": {
-     "at": "2026-12-30T11:50:21+00:00",
+     "at": "2026-12-30T12:03:08+00:00",
      "bar": 0.7228,
      "coverage": 0.75,
      "parts": {
@@ -126190,7 +126192,7 @@
    },
    "height": 1440,
    "id": "pxb-275516",
-   "last_used": "2026-12-30T11:54:02+00:00",
+   "last_used": "2026-12-30T12:03:16+00:00",
    "licence": "Pixabay Content License (free for commercial use)",
    "licence_url": "https://pixabay.com/service/license-summary/",
    "page_url": "https://pixabay.com/videos/id-275516/",
@@ -126209,7 +126211,29 @@
    "window": [
     2.19,
     8.0
-   ]
+   ],
+   "director_fit": {
+    "anthony_mandler": {
+     "at": "2026-12-30T12:03:08+00:00",
+     "bar": 0.615,
+     "coverage": 0.75,
+     "parts": {
+      "authenticity": 0.594,
+      "composition": 0.275,
+      "emotion": 0.714,
+      "light_color": 0.705,
+      "motion": 0.627,
+      "narrative": 1.0,
+      "originality": 0.25,
+      "technical": 0.53
+     },
+     "score": 0.615,
+     "themes": {
+      "california_skate": true
+     },
+     "version": "3.1.0"
+    }
+   }
   },
   "aUfIe8NovQ": {
    "added": "2026-12-23T16:52:48+00:00",
@@ -136240,6 +136264,155 @@
    "source": "peertube",
    "theme": "american_football",
    "title": "Positions in (American) Football",
+   "width": 0,
+   "window": [
+    0.0,
+    8.0
+   ]
+  },
+  "4J9irpIHzA": {
+   "added": "2026-12-30T12:08:37+00:00",
+   "checked_at": "2026-12-30T12:08:37+00:00",
+   "director": "anthony_mandler",
+   "dna": {
+    "blockiness": 1.063,
+    "camera_direction": 79.0,
+    "camera_motion": 2.804,
+    "contrast": 0.866,
+    "edge_in": {
+     "embedding": "/Slgqkot8Z9SqRenBSWIK5+klyCPoFQityQSLGao+hkJonuls6IWpJQppqSuqJeoM6Z2oliloybcKEchrKbeKqylPycJJhsq3qeAK4oix5zaoParkSp0JV8oExlAnbQrnBxyJvYpwSi/p12jHp6tGhutARebKRMpU7M6oJoigK0xIW4hlqV/JRMiaqfFqQQityYKIkGiBiVZLd0lnRQxpVckmyBWrHIp7SATIPKrfRLnJRKuq6k6DISlyaVnFm6b2Z+TKAyooqbQJn8r0yKyqUko6amWHNCqLqguoaaslSqEpNginySHKUcaUCm4Jz6oK6q6qX0mmyUcrR4p0y1JJBGgjSk7IEmWKB6Rpi8cX6iEJxQcjCb2JCGheqTiGd4qDRSzGM2qmqDAKi8mI51MGK41Oqpsle8ktyRFGGUsEiRDpFghnCDjpOIkXhw/HWKmtyJTqC0mRiFdKMSpkBRvqxYhk6QdH4IR6hhiqeIfhpYSJqAhsi8goEQkSA70oxettqdTnJYowip/ogaolamCoquqvin3pKgsXJ2FqI8ePKgXJCSlCKeDrNWiXZFDK42lm6EVp9OYRSjRpDMYv6iOqmMoWyT3I0YY3hUrJd8sLKiZqyGqPCa4KQaqhasAl3MYKiwQq5ktKxL6H0selqSkpXEjWyNgphmrtiTEqWIp3aW/n7Wf4rB4qS2mzqkXLEciCqHpKD2oMhDDKC6pYrIBIbsgKSlfJQQouCWZG5ghKSxJKcypCihspEeca6iWnhmblZyAosYqBhmeIVSpKR3gKH2iPqwUnlklb6/AJH6Y3qlZoG6ov62ttYUmzCAcmdQqGSgNIm+YyCdhpx8rkqpJrFCl2hrzpbKmhiaTmw2sqJQ2qNSpwShsndAnuyW+KdknCiLiptqkgCiEmh6k6JR9HAYkICSfIGwq3qhkJaue5SITqrOkDB/bliaf2yaPmsYp8KgBpmEjh6i/qAuiJSRfKj+UGyvqJ6ulABGaKDWi7KIsqekoBhllKFWpaS4GJqSfiyXYMDUknqUVqD0oyiDnEoUonSzdHkwpDa5hGkYp2yrfJm4kZKSwoCeoUJ7JKAiiiiG1JY4pWygIpasmB5yXHgWi1qcGKFegPqPwKCitvaA1KAYVoaUbplAc46fOJFoveZ/0qKcpzpk/HcYnSiV/J6GqyqU1LFiqYhyGqfikuykapyemWSy3JC6nhqjpKkEmbCTBp9Sk550cKfsi7ZQFJh2gPiM4rNwX2ahJJl+ncKi4oaulHqNGqracaxPkDnWo6qpmpMOp0Z05KB6uRxrAqp2n5B22JoWkdyjBJwkomCxlp0oo6w13jcqkTB/0I4Gofx68Jlkq+iGSKlapcaoRqg==",
+     "lab": [
+      66.64,
+      -1.9,
+      0.91
+     ],
+     "luma": 0.6541025042533875
+    },
+    "edge_out": {
+     "embedding": "ciYsoL4sFaObHaiqRJ9fKbWjGSZnn5AppxxsKDCoASYyph+pfKQ3n0od0CC7oSCkj5vQpAmgpZsrKggkFqn8KBSm36haI84YDKiyKt4p65ICqJmp2i0uKTIeI5wUppEoFii4KDQkEyl9q8uY+SIvKt6jn5vFKiKleLPSIqeaJa5SGa8oJSEvrAUqNaoyrGSowBUZJ6agSSn1Ko4qJKbSHGwp/CauqzImLqF3pEuvyqHTHxmvNKjLI2eq0aq0H5odiqbtKRGSCiVrKEQp+CgEqfUqm6qEpECtxKVSnIKp/CSTqRcqPp3/JAuoPh8qIiGqXqMWol0l1SGzqG4k6C2gJiOmM6BQpiQgM6n2I6KjYKDnISOpVqbeJeunZaMNKeUnXhBbJpSqDak9JWuY/KaUnI80I6ijqGsjIh1qHgctwp4oqewo/yiEpBkmVygJJlmtGqPmqM2juZ5kpPOoeqbBsKqcVCIAME2pYp/dqeKVCKTEpUCcNjBupBYbpJ4DK2+p7aLxo1ElnCmSJFulmqiuKMWsEi43Gcmf2h0jqNcqaKPXk+QdnqQuqyWnSCWrKLCnzaPpqE2oOCzqFDieHyUbqrOpUZ2lqD8ZTKaSE80ulSToqhogJSuKLE6hRqzHnMIf7SnerX4uA54MHSmpDKPJJQspk6S1ouSkyCUyrHUi+pY/qUQlhLDYGbak0K3zLEkp5aMDKXolSKOiJDmgLbAWE3khGyuMmgih3xyOIqggRC6PHoCcMCsaJU8jIqrfI9yob6FZIz4snyWEonWkeCKdKu2NTCXPITEog60PkIakDJGwqNypNqyPtD8jsCgjHcApwSOzkxciU6VQql0s3BxwmYWiOB11KKiqhaRvqAmrHKiKpp6ocCa6oq4rySYmJe0dHiOrJiKjkCpAIjUoSCDMJoydYaPjKDgp9aa7pMUp5KaPrWGsIqSNJdul1isVKBUmZyXKrF6iuKmwq36kfitUJQ8oGKAEJ9GjCCWWIhKiqqZrpZmdI6cDGhcifSwGnQusdp9OMY8khaDboKMrkSM0JGApmSk6q2YpkK9CJE0piwyXJikdm6htp5KnsaRlKQag7SIxJ2oljC27oyGlvR8fqOeh1Z9eLGgpZ6uyHkioiaRFJUOnFhyQq0sg6BnrLOkojSPnpnopBqoYJs8o1SxgJQyhFR6+LlioZSHrJG+EnCTtnoqlpCqtKYKo1qVoKM6hzSyZpP6UDyFJJIgqppjuKXqV9poPjhsq8qsbKDSolaegn8Qhn6SDrBWm2iFLpPKm3J7nqfAh3qEYJjypqCL1p3ukHSY4IsOqRajNFOAmzC1TozcgRqy8nqymAhwwIRKrsyLIKDgkSyfHn3upb6jPqw==",
+     "lab": [
+      44.57,
+      -0.93,
+      -1.78
+     ],
+     "luma": 0.4332413077354431
+    },
+    "embedding": "MCWkq2ctFgxnqd+nASg9K7IJSiElnpEmARrAK+moDh6lCOejTKV4pQEoSZ5xpr2mfJ+zpz2lORzbK6ecdakiKk+kyx9SJNUoLafqKbsfUKFlklarYCnmJDEln6GZphwrzxQIJ/8qeCrPpNyda6iMotarfKTNJYomPLMzqFcU7qz/Gv4gLqVwppklQqmyq8CfnyXoJHAcJiVBLF4oWKENpyYnPCSsqncoYCM7IASslxkjJsetqajfm4qnFpzjJEygA6S6KA+nMabrJ+UpMCWnphYnRacen+aomqs3oEiszCmDHhImiSNRJXqk2ioMF9Cnjqo9qGQmoSBcrGUnSSyNJPqg4SUkHVOiCx3DF+GhJKWuKKicMCUEJGOjTqPMJbYqwaItIsSqz6e1KrEk9aVno2Q2oajJpDGgtCBzlRMsHyJTpPIfyh3ZoW0mUSdtITWo6hubqDMjySAQKCemXKBcp5Gjl6A+KiukW6KfqJgdbx29I1whri5BmTIiqyQxF5uqgaVHo+MkLCuvpAKmq6mOFG2qnyvTnbkphBb5pAgjtqZpHQypbqZJrRKlCiKOKkuk9KTrpRIUkykwD1yVvqfmqWIo2SEKHk8mmBk6HSEtgqaWq0Gn5SUvKwipMqwxlReYdS5IrQstpB+bJweSBhsaCZAmLKOzp6mpzyWxq2gkOKLbGGETf7GHoqulnKo0LKAiK6VzK5Obl5C0KOCmkLGFJVYd7yrzIHIkkSejDJUeaCzeKZ2pxyVGnzqUfqUSnD6fz5xbnO4qr50IIV6l/CI4KQSn6KiaJJQlTKstHmSiaKfNHzqnSatktrckDROynyMrNCcXH3uWsyUwqEMpXKjEql2kpJ9JGuKo6SHpotOqZaZhqVelUClnmB8oDx4FJ4ojMCLHpPmHoinynG0hfZwjKEIiqyKDI6Qp5qj0GWkg8SPmqUilhJ23JMec9SRdnWAo/6OOp38keKdWqDSkXChcKJCh2CqaKPqfVx91KBqi2Bj2qQworhzIJpupSi4tI+affx7/MHgl4aCgposlgSK6GbUoOCtCqtApu64jHaIqMSwCIe0dt6YDqCKmnJ8VKUgavxQcJFooyCkSIoIlD6Fio4eg4aR0KD6hjKVxKUqtJ6YnJz0aC6ibpLEfQaRHJ6wvEKNKqZMpW53dIEInGSevJJGl5pyTLIqpvyHYpSqk2iYApA+gRyzPIseoFainKfWeuyjVpAmnBiD9KDohU6doKIga9ppQrNUZ9ajqIp+luKgdo4yc2aL8rCCkNhoknFWpl6jSpvWmBhjMKLKtYJGpqb+owSSJJTClFCfyJWwkki3EpoQndqbmkhuioCBwI3SqMiT9JZ8oViPIKH2o/qgvqg==",
+    "hdr": false,
+    "height": 900,
+    "lab": [
+     52.94,
+     -1.33,
+     -1.13
+    ],
+    "learned_penalty": 0.03,
+    "luma": 0.5158,
+    "moment": 0.0197,
+    "motion": 40.5572,
+    "noise": 13.479,
+    "quality": 0.5065,
+    "ref_score": null,
+    "samples": 13,
+    "sharpness": 4095.5204,
+    "shot_size": "medium",
+    "subject_motion": 3.474,
+    "subject_x": 0.49,
+    "subject_y": 0.431,
+    "version": 2,
+    "warmth": -1.4,
+    "width": 1920
+   },
+   "height": 2160,
+   "id": "4J9irpIHzA",
+   "last_used": "2026-12-30T12:08:37+00:00",
+   "licence": "Coverr License (free for commercial use)",
+   "licence_url": "https://coverr.co/license",
+   "page_url": "https://coverr.co/videos/doing-a-jump-on-a-skateboard-4j9irpihza",
+   "query": "skateboarding",
+   "runs": [
+    "52743193201"
+   ],
+   "seconds": 8.0,
+   "source": "coverr",
+   "source_url": "https://cdn.coverr.co/videos/coverr-doing-a-jump-on-a-skateboard-8331/1080p.mp4?download=true",
+   "theme": "california_skate",
+   "title": "Doing a jump on a skateboard",
+   "width": 4608,
+   "window": [
+    5.3,
+    8.0
+   ]
+  },
+  "pt-f7e1bd7c-a957-4983-94da-c4fa3f0d8686": {
+   "added": "2026-12-30T12:08:44+00:00",
+   "checked_at": "2026-12-30T12:08:44+00:00",
+   "creator_name": "impalcature (tubocatodico.bida.im)",
+   "creator_url": "https://tubocatodico.bida.im/videos/watch/f7e1bd7c-a957-4983-94da-c4fa3f0d8686",
+   "director": "anthony_mandler",
+   "dna": {
+    "blockiness": 0.995,
+    "camera_direction": -143.7,
+    "camera_motion": 1.103,
+    "contrast": 0.5648,
+    "edge_in": {
+     "embedding": "EpqVq9yr4iV6p3+mRqQkHWed5iYdJs8jXyGeniItbCrVF+kadSbAJ50VJqnXKruTmJ8hJLKqOiUIqOctHamBIo4gySr2JngdDyCMIIgoLig8mDibvSaXKiEk8KMhLF0lRak3GIqkxSZNnXEoXqtCp/ehBx3DKj8mTKz/qrIhrRpHGjUlUSTJqwokBKgHrKWmwhukGpmq8i13K40o5quEpsEgzqcZqc6lpicPI3alfaUqLg6so6H/olyo5CJho68jZ58dp0CmiZpdJ2SVHKlMpr+l+SRzrDqIeKhzqB+kZp+8puUgOavRGCweBCa/nwswKBtKKBkijyo1qkAmNaAZJtqsZSgNpDUlwqjXJUCoEqwmpasQmqgWJGcid6kEo5UoO6RVKXiohKivGIYojp9VKO00Qx4KqLWnwB5Qp2simStIKo+ZcJbEJmAoLzKzE6elJKRcmwkmy5dFH0EkOqllq8im4iR3MHskS6lMFRqgZyNyLPefISmJqR+mGizKJzstkSG0oysi0R5RqcypaKIroiejOSviJCqkNg7enEwR9qiWI2sYs6VvKYahkia2Km6kBSmerWCdUC7JJFub3hvMpMkts6igHPwfoKcKoxIo1JuerXOpSCrApT2uu6fnpBihfStrrD4wxaqhI5wXuaH7IAashKMtrGQqJiMHrHSpIaIEoKgZbrFbKXCgSR8ZJsYo7yexICwo8qKFK+akPqrrI90oIh0SKBcngyQGqyWbkyigqIYpbSPgoI0sexwZHcUsiBzLpVgsYCORoKKqjyT2KBCmIanYKOgaDanUKKYo5CY4rmmcrir0tPOdVCiDJxSsXhvzFq6f7qW2nXetViQxJeWnjKe8IXepVCtpn7yooK2SqQGeyCPvp32sZSt5qHSfD5VbnDgmFSR0pK2jNCjrpc8kqybLIrcmPrL/pemqtqTCIRGkp6nxLN8hSyRcoH4kjKVoJFMi9B05paah6qCkHLqhKiT2G4ssi6lZls+nNRiRknUldibHJU6pGijlqQ0ojqRmLbmpwSQbqNSoMCCgJJ0bixzErZopaqWcomkq96F2GRgfcx+2IXylCiVPKGEs+yQ0JOkn4C2xplcozqYAI/oMQpr9KLio/aQPIBOmaSQlJrOhRCUArZal6KjbKmSsrpwaKrUi4qUBGXwsbSQyo64igaFaJGqm7CvvoDqinyaCrOSqUSM6IqWa+6Z0JQ6gRimWngAr36dCK4wkfSQiIu+cXpYtJNik8yLprJ4uOyyBqIcgl6rsmqYsHqh3HCgejCY7JzwiMCTVI5Ss6ay7pWinrCsfMISjmipxml2QuSsdqoYlYZ34pPaphZ/uIYGsP6vZpMYm+Kc7EUOaXRdeoA==",
+     "lab": [
+      61.73,
+      3.55,
+      -2.98
+     ],
+     "luma": 0.5935233235359192
+    },
+    "edge_out": {
+     "embedding": "Eadhoo0jmqU5JMsk5SKEIbQfKCYcJoMlcqe3IQEg9iXALqQe6ymoprwYqx0CHrqHYSZkHGKfAyhcAI+l2KygKY0aJia9JmMmGCOOqn+o2BVlI4yq2iFHkPgknR0flZci2ygeGkwhxyl8J78fOSLeKf+owaBbJA+oMKlqrFQljKiHokYiJRqLrgooPJzfrDClJCtUoU2aVSouKZ4mBKmFqM0jpqCLoB2dCxIEpoSaEybJKMMewpjvqDyoqSFKpMUdnqj8K1uX7B22KPYZaRjNJnEmdZwHKmkvoaiOqxypuh2RoG6grqf/o8empikDnI6jiaCZq/ohiqXaqbcdRCWXIVKk9aKUp3wiaaWlGbChjZP+HQ2qVxrIJLQlQqGuGgcogij9JEomYKp7HDQoJqbwJEw3S5/pnO0kY51gplEZfCmzpG0oxabcKOMX5i8oKuKr1aC8p4AoqR3KqlUir6ESLL8gRik5JbCVaiQkpZqkfyERqksjGyB5pTocwyHoJTIffxkgoSOmPR+2HBChUiSVGfEjVjIkHNEkZ5kAJ28kUKrxDMuhN6FHoCSnEaJdpVkntKd5rAwgoaf0J6GkySB+mKEo6yNbqk8jMaZrpOwd6qqepemZC6JgndilDJ8fH+Se06SIsB0sK6g7I1Wi1RytMUmpuJ5Pr7KlzyLgrA2so6X9I6Ecma56oDCW6SMwKNokDiGHK78haSTcHV+ljSyJqnUnOiiSnnKskx5JpSKlmanFJBckXSL+oWkgXxgyKVKkRiAYJawiKiLzI1yjYRwwIrub1Rv2HaoiAqqipa0lvaDkqPElvCxUt/+iDx2PqPkpUSFHoXgJOh5Ap7WnJ6hWKRylXhr1HcQpnivjpJsopqmKpiOlBgzFnz2rvCbppNUi4KmMpVMh4ySYIHoiTybRGQgidB2hpsqX5h6dKdYTfRrKGWybTK0eHeWotyi1pTse0p/zmTCqshavpLgmBqk7JwSp4yWNKT4cgpx+pmioJy7hJx8QTyikKIUohSstFLClqKGwpgQY2JrDIoyly6bip9sYJiRRqU4gAa0XIdAgdCd4o68jzijXoPumZSc+IQkkoKa6JV8jyygUKSElYJQHJfim9KQWKg6p+6QjIPSnrKNaJ/oi4qTTpRwoZ6PqHsYvYpp9nrGkIKZIJLupiSnIpAoq4ioeJnijzBy4qcaWhCS4J1WqpCllrDKjbySmpE6qNajEItQlhqV1JI2saKcDIMwlSSQoITQocB1KJ+qpEp/FqI4lhKq6K4CkcyVFLGKlBKifJkUc7SR1JaakcSQMqE8krionmAMiUSg6JwAbcSsiHDMn9qTZIzcmFJwMHr6t56dNpTueKwmZIhiYLSCFpg==",
+     "lab": [
+      51.46,
+      7.64,
+      -24.01
+     ],
+     "luma": 0.4902980923652649
+    },
+    "embedding": "kqUTqxQldCUXo6qXthxHITijuSrvIh0kn6NzJYAqmihcIvehrCUQoPWgUaigJMedTCYIKYqrSydCmtgrVKiYJU0YEigCJwklFB0uo1si059oH8Glcx/lJD2W3aVGLPInTqDbEBknMShWluiWsqldIf+maJ5NJpCfqqr6rZsglagMJL0dFSPDq8UoHJ3CrIqpSSQ7GhGkSSxALGgonauTpo8dv6fZGkGjdyZemFeUgh6vLJmoSahnnBCqWh8aFfwl66RZKOWmZKBCKDCk2KQ+FUKb4SZdqWwox6iQqCalBigYqA0Un6jIoZseBSkxpUotnhcpmZolnyK2qb0kLyQGIuilZCQWpXUfMaSDhkSoMacbp9Oh5KVWJDacQaj9pM0ksijDJnupHKyjJAgpwqBHIcE2BptSqF2f7yPUpGUmyCbMFlMj9KS9JXQjLTJGKaOoS6jzCY0kax0Yokokp6ePnNmkMihdMBEjAyD6lKSfQB6jKboaFR2tmY2mzStiKfspNSD8o9SkfB4Ip+eo/yZhob6pOS9TnLscoCRcnDcW7J3io/qhlKeWIoCiQB0YKrmjEiRfrXwb8CofJSyn2Bxkn50p6qdBny4iFqJcnawqy6LxrUAewya4IZmp9KBuoaKkYCv2rZkveaq4JOajlaMdLKKpOZ3zqssm2h7CrL+oV6OGHSQdfbKtGe8iyJaeHf0ozZ/LKNImeKdIJ2CjWKYkpkEkdydZFXyYMJBNqKugLSqHJY8qryclpd8p/hjjHFgpRhxUoE4oDiQLoNSo5SMyJGulw6cQKSkgviNlm54ffSkzrcqdtizItjao9CvkJUKpT5y3nLekfSTKpaSqsiDpIAEWbKbqHByWQC1Ko2WrKKpHqhgfbiGsFi+qkiwyEN6gFKompdIi+SfAo9OjDCn0pSoY8SF3JFccSazRpkiqzKQapcWnFa9PKfWgvChmqRCe7agEJwEm7xwBo8SQBqBLIq6m4SlRnGUrnqh/I4uf/ihXGcGY7yPtH4ygOCTBp8mYJqcLKMiWBh75opGnAZw2oB6fZqUesEwoc6m+oXAoSKINHaIeyCQ2JFudKxUZKC4qDpoyF9omlCxIqRkrxR6pHgEfyaFUKoqeYJfcltmfHR29JPelwiYHq/waXqgcKcql3KMNJ9mpJakPKD0ilCbaoQIlUqBmKZSlZSwoqFKVQyPIq3OqdicMpb0hEZgEJlGh6ilyn54kgR1BKQcV4SMeJXYgJR0OICgovRnmpqIonJpTpXQehKSfJaAoQqBhKhSkRCExGtkgNCoKKG6s7arPqD+mGCgzMiCfWyyHJcIaUi2op4Qk2JzJIKmcOZX0Hqes96hppegh+KqWIs4eryGJnQ==",
+    "hdr": false,
+    "height": 720,
+    "lab": [
+     56.27,
+     5.31,
+     -5.48
+    ],
+    "learned_penalty": 0.03,
+    "luma": 0.5391,
+    "moment": -0.0287,
+    "motion": 49.6906,
+    "noise": 11.242,
+    "quality": 0.3895,
+    "ref_score": null,
+    "samples": 9,
+    "sharpness": 2044.0569,
+    "shot_size": "medium",
+    "subject_motion": 3.339,
+    "subject_x": 0.484,
+    "subject_y": 0.37,
+    "version": 2,
+    "warmth": -6.54,
+    "width": 1280
+   },
+   "height": 0,
+   "id": "pt-f7e1bd7c-a957-4983-94da-c4fa3f0d8686",
+   "keep": true,
+   "last_used": "2026-12-30T12:08:44+00:00",
+   "licence": "Public domain dedication (CC0, PeerTube)",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page_url": "https://tubocatodico.bida.im/videos/watch/f7e1bd7c-a957-4983-94da-c4fa3f0d8686",
+   "query": "skatepark",
+   "release_asset": "pt-f7e1bd7c-a957-4983-94da-c4fa3f0d8686.mp4",
+   "runs": [
+    "52743193201"
+   ],
+   "seconds": 8.0,
+   "source": "peertube",
+   "theme": "california_skate",
+   "title": "Quando Bergamo era il nostro skatepark - Parte 2",
    "width": 0,
    "window": [
     0.0,
