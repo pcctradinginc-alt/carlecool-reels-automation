@@ -2,74 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-23T22:54:38+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 31,
-     "missing_cache": 39,
-     "raw_hits": 4,
-     "searches": 8
-    },
-    "peertube": {
-     "missing_cache": 1
-    },
-    "pixabay": {
-     "content_excluded": 13,
-     "missing_cache": 64,
-     "raw_hits": 703,
-     "searches": 15
-    },
-    "prelinger": {
-     "missing_cache": 26
-    },
-    "upload": {
-     "used": 3
-    },
-    "wikimedia": {
-     "content_excluded": 4,
-     "missing_cache": 1,
-     "raw_hits": 15,
-     "searches": 2
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 7,
-    "catalogued": 1569,
-    "downloaded": 11,
-    "library": {
-     "catalogued_director": 150,
-     "eligible": 19,
-     "reserve_locked": 0,
-     "selected": 8,
-     "with_file": 68
-    },
-    "library_rendered": 3,
-    "on_theme": 30,
-    "on_theme_left_out": {
-     "scene-688dc50943dca58cd76b5d2fb661b2de": "look-alike cut"
-    },
-    "reachable": 86,
-    "rendered": 3,
-    "screen_time": {
-     "scene-3068adf1173d6d172fd5d2eb9c800e7f": 3.17,
-     "scene-560fc69bcc8c6640843bb6e207b8d6d7": 2.83,
-     "scene-d63251f561a04fdbdf51dd0f898bf3b6": 5.25
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 11
-    }
-   },
-   "run": "51452509819",
-   "theme": "ocean",
-   "used_ids": [
-    "scene-3068adf1173d6d172fd5d2eb9c800e7f",
-    "scene-560fc69bcc8c6640843bb6e207b8d6d7",
-    "scene-d63251f561a04fdbdf51dd0f898bf3b6"
-   ]
-  },
-  {
    "at": "2026-12-23T23:57:21+00:00",
    "counts": {
     "coverr": {
@@ -7606,6 +7538,44 @@
     "scene-4f651ff5399103f47c8bf3109442db38",
     "VpLFU1gBdL"
    ]
+  },
+  {
+   "at": "2026-12-30T20:48:31+00:00",
+   "counts": {
+    "coverr": {
+     "content_excluded": 1,
+     "searches": 9
+    },
+    "dvids": {
+     "refetched": 1
+    },
+    "europeana": {
+     "refetched": 1
+    },
+    "nara": {
+     "refetched": 2
+    },
+    "peertube": {
+     "raw_hits": 45,
+     "refetched": 3,
+     "searches": 3
+    },
+    "pixabay": {
+     "raw_hits": 450,
+     "searches": 9
+    },
+    "prelinger": {
+     "refetched": 2
+    },
+    "wikimedia": {
+     "refetched": 3,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "52836498146",
+   "theme": "library",
+   "used_ids": []
   }
  ]
 }
