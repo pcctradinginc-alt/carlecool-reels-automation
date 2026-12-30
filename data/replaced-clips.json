@@ -2159,6 +2159,342 @@
     "1sYsg5MtjD"
    ],
    "diagnosis": []
+  },
+  {
+   "id": "pxb-120681",
+   "issue": 568,
+   "motif": "runner",
+   "title": "marathon, runner, road race, street, city, athlete, running, race, crowd, specta",
+   "theme": "running",
+   "director": "sport",
+   "at": "2026-12-30T18:28:00+00:00",
+   "embedding": "TCVYLvEYkKnDpRKcz6jcJC4cZab8oMOldp/Co5ARep/fnO6kR54rqUcnwRFtqdChqKeqoDOkCaOgJWsoyKpkKlGpOigtKholo6syLGcUGBvZJsSpJCbfKLAlrKDvJxgjWSWZobsjZyPDqD8p5yOqKBGl1Ke0pB4bKrHHIjemn6mEpMIZd6c2p+koKKmSqx6qUhxhJoWmJS3HKbEpdqkHHtGdZqwGos8iyp3gFbikaZ28KlknXiiHqRqryJ80n9Em3qIKJpOqTiu5JTMm8wsEKL4jSyfZIVsu8KbIqcoocqhRJBUfB51ZI2unKSVDpr8skhJsI02k66KuqU6NUqysKyGsJigSoIKlMiPNJkOoJixeoOOjwKpnHyalqZ6hDyydXyYGKwWjuaw0JC+sSSavIVI1xSlpqHMo2hMUJr8kWhxXJFEoLyUcJOSljiguL/Go86W7qLMepSdfJ4+hb6hirtercywlMt+jgyi7npglhRvLpWOpUSG+q2CnTimeJU8uRSCSI/8lzSndoGSfjQzhGxMsyih4kJqnPijtoiOkBKmGoNAf4CbxqSykGygwpmgoLhR9pwesky0rI+qopKGApxEmDyCoooYpzKLLnC4qaiVcrByfvaI0JkmioKZ2KOsNaighqKQoNZrQJZKhdqiWHKgqLKWWIO+ZbqiPq4KjiSZ7qJYmjK77IXyhmKzAotokWKlfKTspJaH7KnOpDq5sKKsgOiGCJeGpdpT0pZSnnanwpEUmiyakJ3Sc9CTUHW0lECi/G3soxClMnD6pu6WdKxuqrqP4Ju0hUiN1qemhjCaWrrklTaxXtc2geCp8H8at46s2psAlfKP6nM4cNCnoKMsmbKjIKQueUiKmqFCvLSP3ob4q2p+nq0uu4iQFLNul2qggD82lPyg4qlGcLymlGAMpfqgsKlErj6lLKs4S7KgZokonXq6XKgIpi6AmqV4gAKUmqcMi6R4HJVeoBp1AJ8ggZSzRHp8p4KTnG5Ic6ym8KM2oSqVzp1wjWSh+JNcj5KcpMHulVKQ3p9mjUpzPI8KfpiMopAgqV6m2pPWdrKw4mWMekSCkJVIiFSx+LIUhI6S8l0Aj6Socq3ksoaWYqFMprSRhJQWrkp1qpQshZyWbI76p8yK7pcqnyyRIqCiyihpdE4ijpagEoBIqnSZeJHUo4JnQKeClJSeBmgglOiK8qjSpKSRJIhqhDqMcJIIsxSVwKwIpnSqNJxIryqYwIu4qg6RiqNEsB6uzqKkssi32HvUcFyYaKCYkNxtCLW8gDx5CqCcWTyzlIM8eN6Wip8mc4iXzLPwkAyZbIPCbmi+GIJ4k5p4kplCWOA9rmYGsbx9rKlanACZNKRopTyitqQ==",
+   "kept_ids": [
+    "scene-0a313411e5fcf61245d7e7ab2b4c6454",
+    "scene-1a815db601a268a634e03da009bcb492",
+    "scene-8404db509d2be2f8f355b9e301adf503",
+    "scene-c1a8ce4fa2cf829ed5689fecc4f6437c",
+    "scene-4b58e24569ae8cb41e3fce3777b1f49f",
+    "scene-808db55464d12e04fb3cc8101d3aeb76",
+    "scene-5f85efa24e34297a05b95c4f2122b0af",
+    "scene-34948dacfefbb44c7bfd027a91a69e06",
+    "scene-6234199dbfdbed942e71838aaeaa89b2",
+    "pxb-390360",
+    "pxb-189733",
+    "pxb-205193",
+    "scene-98a1a95fcdcef25a617e05078714bc81"
+   ],
+   "diagnosis": [],
+   "values": {
+    "scene-0a313411e5fcf61245d7e7ab2b4c6454": {
+     "moment": 0.0042,
+     "quality": 0.3943,
+     "sharpness": 396.6974,
+     "noise": 4.3,
+     "blockiness": 0.985
+    },
+    "scene-1a815db601a268a634e03da009bcb492": {
+     "moment": -0.0041,
+     "quality": 0.3672,
+     "sharpness": 413.8631,
+     "noise": 4.338,
+     "blockiness": 0.847
+    },
+    "scene-8404db509d2be2f8f355b9e301adf503": {
+     "moment": 0.0483,
+     "quality": 0.4617,
+     "sharpness": 122.7821,
+     "noise": 2.456,
+     "blockiness": 0.987
+    },
+    "scene-c1a8ce4fa2cf829ed5689fecc4f6437c": {
+     "moment": -0.0193,
+     "quality": 0.4088,
+     "sharpness": 482.2404,
+     "noise": 4.424,
+     "blockiness": 0.981
+    },
+    "scene-4b58e24569ae8cb41e3fce3777b1f49f": {
+     "moment": 0.0032,
+     "quality": 0.4326,
+     "sharpness": 1893.0327,
+     "noise": 9.312,
+     "blockiness": 0.954
+    },
+    "scene-808db55464d12e04fb3cc8101d3aeb76": {
+     "moment": 0.0611,
+     "quality": 0.4552,
+     "sharpness": 275.182,
+     "noise": 3.643,
+     "blockiness": 1.026
+    },
+    "scene-5f85efa24e34297a05b95c4f2122b0af": {
+     "moment": 0.0062,
+     "quality": 0.4472,
+     "sharpness": 2253.4967,
+     "noise": 11.403,
+     "blockiness": 0.926
+    },
+    "scene-34948dacfefbb44c7bfd027a91a69e06": {
+     "moment": -0.0096,
+     "quality": 0.4842,
+     "sharpness": 2013.8745,
+     "noise": 9.321,
+     "blockiness": 1.007
+    },
+    "scene-6234199dbfdbed942e71838aaeaa89b2": {
+     "moment": 0.0254,
+     "quality": 0.4204,
+     "sharpness": 493.0529,
+     "noise": 3.805,
+     "blockiness": 0.865
+    },
+    "scene-aff0e2126fe1fa2c6edbca11651ba919": {
+     "moment": -0.0198,
+     "quality": 0.4643,
+     "sharpness": 1596.7912,
+     "noise": 8.315,
+     "blockiness": 1.044
+    },
+    "scene-59a087a0d0a95d50106567ba0b83d166": {
+     "moment": 0.0138,
+     "quality": 0.5437,
+     "sharpness": 1897.3343,
+     "noise": 9.309,
+     "blockiness": 1.043
+    },
+    "scene-98a1a95fcdcef25a617e05078714bc81": {
+     "moment": -0.0024,
+     "quality": 0.4424,
+     "sharpness": 1851.0579,
+     "noise": 9.296,
+     "blockiness": 1.043
+    }
+   }
+  },
+  {
+   "id": "scene-aff0e2126fe1fa2c6edbca11651ba919",
+   "issue": 568,
+   "motif": "running",
+   "title": "running sprint sprinter",
+   "theme": "running",
+   "director": "sport",
+   "at": "2026-12-30T18:28:00+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "scene-0a313411e5fcf61245d7e7ab2b4c6454",
+    "scene-1a815db601a268a634e03da009bcb492",
+    "scene-8404db509d2be2f8f355b9e301adf503",
+    "scene-c1a8ce4fa2cf829ed5689fecc4f6437c",
+    "scene-4b58e24569ae8cb41e3fce3777b1f49f",
+    "scene-808db55464d12e04fb3cc8101d3aeb76",
+    "scene-5f85efa24e34297a05b95c4f2122b0af",
+    "scene-34948dacfefbb44c7bfd027a91a69e06",
+    "scene-6234199dbfdbed942e71838aaeaa89b2",
+    "pxb-390360",
+    "pxb-189733",
+    "pxb-205193",
+    "scene-98a1a95fcdcef25a617e05078714bc81"
+   ],
+   "diagnosis": [],
+   "values": {
+    "scene-0a313411e5fcf61245d7e7ab2b4c6454": {
+     "moment": 0.0042,
+     "quality": 0.3943,
+     "sharpness": 396.6974,
+     "noise": 4.3,
+     "blockiness": 0.985
+    },
+    "scene-1a815db601a268a634e03da009bcb492": {
+     "moment": -0.0041,
+     "quality": 0.3672,
+     "sharpness": 413.8631,
+     "noise": 4.338,
+     "blockiness": 0.847
+    },
+    "scene-8404db509d2be2f8f355b9e301adf503": {
+     "moment": 0.0483,
+     "quality": 0.4617,
+     "sharpness": 122.7821,
+     "noise": 2.456,
+     "blockiness": 0.987
+    },
+    "scene-c1a8ce4fa2cf829ed5689fecc4f6437c": {
+     "moment": -0.0193,
+     "quality": 0.4088,
+     "sharpness": 482.2404,
+     "noise": 4.424,
+     "blockiness": 0.981
+    },
+    "scene-4b58e24569ae8cb41e3fce3777b1f49f": {
+     "moment": 0.0032,
+     "quality": 0.4326,
+     "sharpness": 1893.0327,
+     "noise": 9.312,
+     "blockiness": 0.954
+    },
+    "scene-808db55464d12e04fb3cc8101d3aeb76": {
+     "moment": 0.0611,
+     "quality": 0.4552,
+     "sharpness": 275.182,
+     "noise": 3.643,
+     "blockiness": 1.026
+    },
+    "scene-5f85efa24e34297a05b95c4f2122b0af": {
+     "moment": 0.0062,
+     "quality": 0.4472,
+     "sharpness": 2253.4967,
+     "noise": 11.403,
+     "blockiness": 0.926
+    },
+    "scene-34948dacfefbb44c7bfd027a91a69e06": {
+     "moment": -0.0096,
+     "quality": 0.4842,
+     "sharpness": 2013.8745,
+     "noise": 9.321,
+     "blockiness": 1.007
+    },
+    "scene-6234199dbfdbed942e71838aaeaa89b2": {
+     "moment": 0.0254,
+     "quality": 0.4204,
+     "sharpness": 493.0529,
+     "noise": 3.805,
+     "blockiness": 0.865
+    },
+    "scene-aff0e2126fe1fa2c6edbca11651ba919": {
+     "moment": -0.0198,
+     "quality": 0.4643,
+     "sharpness": 1596.7912,
+     "noise": 8.315,
+     "blockiness": 1.044
+    },
+    "scene-59a087a0d0a95d50106567ba0b83d166": {
+     "moment": 0.0138,
+     "quality": 0.5437,
+     "sharpness": 1897.3343,
+     "noise": 9.309,
+     "blockiness": 1.043
+    },
+    "scene-98a1a95fcdcef25a617e05078714bc81": {
+     "moment": -0.0024,
+     "quality": 0.4424,
+     "sharpness": 1851.0579,
+     "noise": 9.296,
+     "blockiness": 1.043
+    }
+   }
+  },
+  {
+   "id": "scene-59a087a0d0a95d50106567ba0b83d166",
+   "issue": 568,
+   "motif": "running",
+   "title": "running sprint sprinter",
+   "theme": "running",
+   "director": "sport",
+   "at": "2026-12-30T18:28:00+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "scene-0a313411e5fcf61245d7e7ab2b4c6454",
+    "scene-1a815db601a268a634e03da009bcb492",
+    "scene-8404db509d2be2f8f355b9e301adf503",
+    "scene-c1a8ce4fa2cf829ed5689fecc4f6437c",
+    "scene-4b58e24569ae8cb41e3fce3777b1f49f",
+    "scene-808db55464d12e04fb3cc8101d3aeb76",
+    "scene-5f85efa24e34297a05b95c4f2122b0af",
+    "scene-34948dacfefbb44c7bfd027a91a69e06",
+    "scene-6234199dbfdbed942e71838aaeaa89b2",
+    "pxb-390360",
+    "pxb-189733",
+    "pxb-205193",
+    "scene-98a1a95fcdcef25a617e05078714bc81"
+   ],
+   "diagnosis": [],
+   "values": {
+    "scene-0a313411e5fcf61245d7e7ab2b4c6454": {
+     "moment": 0.0042,
+     "quality": 0.3943,
+     "sharpness": 396.6974,
+     "noise": 4.3,
+     "blockiness": 0.985
+    },
+    "scene-1a815db601a268a634e03da009bcb492": {
+     "moment": -0.0041,
+     "quality": 0.3672,
+     "sharpness": 413.8631,
+     "noise": 4.338,
+     "blockiness": 0.847
+    },
+    "scene-8404db509d2be2f8f355b9e301adf503": {
+     "moment": 0.0483,
+     "quality": 0.4617,
+     "sharpness": 122.7821,
+     "noise": 2.456,
+     "blockiness": 0.987
+    },
+    "scene-c1a8ce4fa2cf829ed5689fecc4f6437c": {
+     "moment": -0.0193,
+     "quality": 0.4088,
+     "sharpness": 482.2404,
+     "noise": 4.424,
+     "blockiness": 0.981
+    },
+    "scene-4b58e24569ae8cb41e3fce3777b1f49f": {
+     "moment": 0.0032,
+     "quality": 0.4326,
+     "sharpness": 1893.0327,
+     "noise": 9.312,
+     "blockiness": 0.954
+    },
+    "scene-808db55464d12e04fb3cc8101d3aeb76": {
+     "moment": 0.0611,
+     "quality": 0.4552,
+     "sharpness": 275.182,
+     "noise": 3.643,
+     "blockiness": 1.026
+    },
+    "scene-5f85efa24e34297a05b95c4f2122b0af": {
+     "moment": 0.0062,
+     "quality": 0.4472,
+     "sharpness": 2253.4967,
+     "noise": 11.403,
+     "blockiness": 0.926
+    },
+    "scene-34948dacfefbb44c7bfd027a91a69e06": {
+     "moment": -0.0096,
+     "quality": 0.4842,
+     "sharpness": 2013.8745,
+     "noise": 9.321,
+     "blockiness": 1.007
+    },
+    "scene-6234199dbfdbed942e71838aaeaa89b2": {
+     "moment": 0.0254,
+     "quality": 0.4204,
+     "sharpness": 493.0529,
+     "noise": 3.805,
+     "blockiness": 0.865
+    },
+    "scene-aff0e2126fe1fa2c6edbca11651ba919": {
+     "moment": -0.0198,
+     "quality": 0.4643,
+     "sharpness": 1596.7912,
+     "noise": 8.315,
+     "blockiness": 1.044
+    },
+    "scene-59a087a0d0a95d50106567ba0b83d166": {
+     "moment": 0.0138,
+     "quality": 0.5437,
+     "sharpness": 1897.3343,
+     "noise": 9.309,
+     "blockiness": 1.043
+    },
+    "scene-98a1a95fcdcef25a617e05078714bc81": {
+     "moment": -0.0024,
+     "quality": 0.4424,
+     "sharpness": 1851.0579,
+     "noise": 9.296,
+     "blockiness": 1.043
+    }
+   }
   }
  ],
  "kept": [
@@ -2836,6 +3172,26 @@
    "id": "scene-bdc888b8450fc23c6ab5795212c89681",
    "issue": 505,
    "motif": "california skate"
+  },
+  {
+   "id": "scene-8404db509d2be2f8f355b9e301adf503",
+   "issue": 568,
+   "motif": "running"
+  },
+  {
+   "id": "scene-c1a8ce4fa2cf829ed5689fecc4f6437c",
+   "issue": 568,
+   "motif": "running"
+  },
+  {
+   "id": "scene-5f85efa24e34297a05b95c4f2122b0af",
+   "issue": 568,
+   "motif": "running"
+  },
+  {
+   "id": "scene-34948dacfefbb44c7bfd027a91a69e06",
+   "issue": 568,
+   "motif": "running"
   }
  ]
 }
