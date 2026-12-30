@@ -2,48 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-23T20:01:49+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 2,
-     "raw_hits": 1,
-     "refetched": 1,
-     "searches": 6
-    },
-    "europeana": {
-     "download_errors": 2,
-     "raw_hits": 17,
-     "refetched": 3,
-     "searches": 1
-    },
-    "nara": {
-     "refetched": 1
-    },
-    "peertube": {
-     "content_excluded": 3,
-     "raw_hits": 30,
-     "refetched": 1,
-     "searches": 2
-    },
-    "pixabay": {
-     "content_excluded": 1,
-     "raw_hits": 260,
-     "refetched": 5,
-     "searches": 6
-    },
-    "prelinger": {
-     "refetched": 1
-    },
-    "wikimedia": {
-     "searches": 4
-    }
-   },
-   "kind": "library",
-   "run": "51424397644",
-   "theme": "library",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-23T20:12:35+00:00",
    "counts": {
     "coverr": {
@@ -7590,6 +7548,45 @@
    "used_ids": [
     "scene-b353eb14bf04ba21bae7eee7bc754332"
    ]
+  },
+  {
+   "at": "2026-12-30T14:33:24+00:00",
+   "counts": {
+    "europeana": {
+     "content_excluded": 1,
+     "raw_hits": 36,
+     "refetched": 3,
+     "searches": 9
+    },
+    "nara": {
+     "refetched": 2
+    },
+    "peertube": {
+     "content_excluded": 3,
+     "download_errors": 4,
+     "raw_hits": 105,
+     "refetched": 1,
+     "searches": 7
+    },
+    "prelinger": {
+     "content_excluded": 54,
+     "download_errors": 1,
+     "raw_hits": 143,
+     "refetched": 5,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 2,
+     "quality_failed": 2,
+     "raw_hits": 39,
+     "refetched": 1,
+     "searches": 12
+    }
+   },
+   "kind": "library",
+   "run": "52766396962",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
