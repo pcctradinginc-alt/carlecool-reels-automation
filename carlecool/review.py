@@ -416,7 +416,7 @@ def chapter_row(metadata: dict) -> list[tuple[str, str]]:
     mix = metadata.get("blur_club_mix") or {}
     parts = [f"{say(g)} {round(100 * mix[g + '_share'])} %" for g in GROUPS if mix.get(g + "_share")]
     return [("KAPITEL", f"[{c['code']}] {c.get('name')} · Variante {c.get('variant')}: {text} · {say(c.get('colour'))}")] \
-        + ([("BILDANTEILE", " · ".join(parts) + " (dieses Reel) · Richtwert über alle Reels: " + ", ".join(
+        + ([("BILDANTEILE", " · ".join(parts)), ("RICHTWERT", "über alle Reels, nicht je Reel: " + " · ".join(
             f"{say(g)} {round(100 * share)} %" for g, share in settings()["shares"][settings()["phase"]].items()))] if parts else [])
 
 

@@ -67,7 +67,8 @@ def test_the_mail_speaks_of_this_film_and_not_of_another_director():
             assert "California" not in text and "Skate." not in text and "Chicago" not in text
     ep = html.unescape(review_html(URL, CHAPTER))
     assert "[0x] SYSTEM OVERLOAD: Spannung → Explosion → Ekstase. Grace against chaos." in ep
-    assert "Tanz 100 % (dieses Reel) · Richtwert über alle Reels: Ballett 60 %" in ep
+    plain = review_plain_text(URL, CHAPTER)
+    assert "BILDANTEILE Tanz 100 %\n" in plain and "RICHTWERT über alle Reels, nicht je Reel: Ballett 60 %" in plain
 
 
 def test_the_mail_reports_one_loop_measurement():
