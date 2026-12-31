@@ -425,7 +425,8 @@ def _write_metadata(run: "ReelRun") -> None:
         performance.note_applied(v3_state.get("learning"), "question", False, True)
     if (details.get("chapter") or {}).get("code"):      # the EP has its own text and no part in the caption tests
         from . import blur_club
-        caption_copy = dict(caption_copy, **blur_club.caption(details["chapter"]["code"]))
+        caption_copy = dict(caption_copy, **blur_club.caption(details["chapter"]["code"], {
+            g: (details.get("blur_club_mix") or {}).get(f"{g}_share") for g in blur_club.GROUPS} if details.get("blur_club_mix") else None))
         print("Hashtags (BLUR CLUB):", " ".join(caption_copy["hashtags"]))
     reel_facts = {
         "style": style_name, "variant": style_variant, "style_basis": style_decision.get("basis"),

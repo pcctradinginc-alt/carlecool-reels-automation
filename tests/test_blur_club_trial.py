@@ -50,3 +50,10 @@ def test_the_field_reaches_manual_runs_only():
     line = next(x for x in text.splitlines() if "CARLECOOL_FOOTAGE:" in x)
     assert "github.event_name == 'schedule' || inputs.slot_run == true) && inputs.footage || ''" in line and "!(" in line
     assert yaml.safe_load(text)[True]["workflow_dispatch"]["inputs"]["footage"]["default"] == ""
+
+
+def test_no_hashtag_says_ballet_when_no_ballet_is_shown():
+    both = blur_club.caption("0x", {"ballet": 0.4, "dance": 0.6})["hashtags"]
+    assert both == blur_club.caption("0x")["hashtags"] == ["#carlecool", "#blurclub", "#undergroundballet", "#experimentaldance", "#jerseyclub"]
+    assert blur_club.caption("0x", {"ballet": 0.0, "dance": 1.0})["hashtags"] == [
+        "#carlecool", "#blurclub", "#streetdance", "#experimentaldance", "#jerseyclub"]

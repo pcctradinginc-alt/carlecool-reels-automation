@@ -172,7 +172,8 @@ Workflow „make and review Reel“: `mode: dry-run`, `style: diamond_visuals`, 
 laufenden Tests. Aus einem anderen Branch als `main` ist nur dieser Weg erlaubt.
 
 **Test nur mit bestimmten Aufnahmen:** Feld `footage`, zum Beispiel `CEC-HIP-056:075`. Das Reel besteht dann ausschließlich aus
-Szenen dieser Aufnahmen; die Bildwelten richten sich nach dem, was sie zeigen. Alle Rechte- und Pflichtprüfungen gelten
+Szenen dieser Aufnahmen; die Bildwelten richten sich nach dem, was sie zeigen. Ohne Ballett im Bild steht statt
+`#undergroundballet` der Hashtag `#streetdance` in der Caption (`hashtag_without_ballet`). Alle Rechte- und Pflichtprüfungen gelten
 weiter. Geplante Reels kennen das Feld nicht.
 
 ## Drei Vorschläge am Tag
