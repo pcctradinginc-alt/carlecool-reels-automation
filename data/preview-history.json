@@ -10329,6 +10329,39 @@
         "space": "spacious",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-31T10:52:34+00:00",
+      "kind": "test",
+      "run_id": 52949090489,
+      "track_id": "2461963977",
+      "video_ids": [
+        "scene-65a1614b56677fef8eeb8d002ec9b568",
+        "scene-2f7fe7e94a99fabbfc310fd692393aff",
+        "scene-116f50c588d20b22396f50c625edf903"
+      ],
+      "sha256": "97d43b3eb97981064b9a2d0f2791494dba4ec686ab3d2930bdcf7a4d4911b3bf",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "urban_raw",
+      "dominant_colour": "Acid Concrete",
+      "director_version": "3.5.0",
+      "chapter": "0x",
+      "variant": "C",
+      "colour_world": "urban_raw",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "groove",
+        "space": "spacious",
+        "bpm": 143.6
+      }
     }
   ]
 }
