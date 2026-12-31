@@ -9,6 +9,8 @@ import tempfile
 from functools import lru_cache
 from pathlib import Path
 
+from . import licences
+
 PREFIX = "scene-import/v1/"
 ID = re.compile(r"scene-[0-9a-f]{32}")
 MAX_BYTES = 480_000_000
@@ -87,6 +89,7 @@ def catalog(client, bucket):
         title = titles.get(entry.get("source_hash"))
         if title and entry.get("shared_ballet") and entry.get("consent") is True:
             entry["title"] = title
+        licences.with_author(entry)
     return clips
 
 
@@ -267,6 +270,7 @@ def hydrate(data, director, theme, exclude, prefer, locked, limit, used_at=None,
         and e.get("private_scene") is True
         and (cid not in exclude or cid in prefer)
         and e.get("consent") is True
+        and (e.get("creator_name") or not licences.needs_author(e))     # CC BY without a known author: not usable
         and (((e["director"] == director or (e["director"], e["theme"], director) in INHERITED)
               and e["theme"] == theme)
              or (e.get("shared_ballet") is True and e["theme"] == "ballet_dance"

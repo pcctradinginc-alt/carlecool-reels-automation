@@ -2,122 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-24T01:35:37+00:00",
-   "counts": {
-    "upload": {
-     "used": 5
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1585,
-    "downloaded": 14,
-    "library": {
-     "catalogued_director": 48,
-     "eligible": 0,
-     "reserve_locked": 0,
-     "selected": 14,
-     "with_file": 17
-    },
-    "library_rendered": 5,
-    "on_theme": 0,
-    "on_theme_left_out": {},
-    "reachable": 17,
-    "rendered": 5,
-    "screen_time": {
-     "scene-17b5f51695c476df5c1fbbc9dc12f761": 2.58,
-     "scene-1f7189a7f7392fbda788a923ac38ef6b": 1.33,
-     "scene-44532cb06c2575a2e8ae59b4359e65b3": 1.25,
-     "scene-7bf806fc55bfbb090379fe23cf42d0fb": 1.25,
-     "scene-ad4aa8b15f8cc1963a300ea35ce8fb28": 1.25
-    },
-    "stock": {
-     "candidates": 0,
-     "on_theme": 0
-    }
-   },
-   "run": "51452598224",
-   "theme": "grace_grit",
-   "used_ids": [
-    "scene-7bf806fc55bfbb090379fe23cf42d0fb",
-    "scene-1f7189a7f7392fbda788a923ac38ef6b",
-    "scene-17b5f51695c476df5c1fbbc9dc12f761",
-    "scene-ad4aa8b15f8cc1963a300ea35ce8fb28",
-    "scene-44532cb06c2575a2e8ae59b4359e65b3"
-   ]
-  },
-  {
-   "at": "2026-12-24T02:39:55+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 1,
-     "refetched": 7,
-     "searches": 15
-    },
-    "europeana": {
-     "raw_hits": 3,
-     "refetched": 1,
-     "searches": 1
-    },
-    "peertube": {
-     "raw_hits": 43,
-     "searches": 3
-    },
-    "pixabay": {
-     "content_excluded": 2,
-     "raw_hits": 563,
-     "refetched": 3,
-     "searches": 12
-    },
-    "wikimedia": {
-     "content_excluded": 4,
-     "raw_hits": 15,
-     "refetched": 1,
-     "searches": 2
-    }
-   },
-   "kind": "library",
-   "run": "51492239882",
-   "theme": "library",
-   "used_ids": []
-  },
-  {
-   "at": "2026-12-24T03:44:43+00:00",
-   "counts": {
-    "coverr": {
-     "refetched": 4,
-     "searches": 11
-    },
-    "europeana": {
-     "raw_hits": 17,
-     "searches": 1
-    },
-    "peertube": {
-     "content_excluded": 1,
-     "raw_hits": 15,
-     "searches": 2
-    },
-    "pixabay": {
-     "raw_hits": 450,
-     "refetched": 7,
-     "searches": 10
-    },
-    "prelinger": {
-     "refetched": 1
-    },
-    "wikimedia": {
-     "content_excluded": 3,
-     "raw_hits": 36,
-     "searches": 4
-    }
-   },
-   "kind": "library",
-   "run": "51502245022",
-   "theme": "library",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-24T07:09:58+00:00",
    "counts": {
     "upload": {
@@ -7487,6 +7371,154 @@
     "scene-4345edbeecbff1c91e56eefb18086216",
     "scene-3b9841a32dd7647433be7ac0e99738ad",
     "scene-fcd9270307db09ac06c1c91e61227835"
+   ]
+  },
+  {
+   "at": "2026-12-31T10:32:13+00:00",
+   "counts": {
+    "upload": {
+     "used": 9
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 10,
+    "catalogued": 1713,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 1
+    },
+    "library_rendered": 9,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 1,
+    "rendered": 9,
+    "screen_time": {
+     "scene-23539e4bd03b9ad28905ef209df27821": 1.71,
+     "scene-5be00c46468e5034fed28a0080e6fa52": 1.71,
+     "scene-665a531488144904c05dda81b5e4fb91": 1.46,
+     "scene-70800a5259f81eb1c7f1b876855c97bf": 2.54,
+     "scene-734ef378d74958ecf3d176e98132a1e5": 0.46,
+     "scene-781b56529cf9ca491a51d8754cd98ed5": 1.5,
+     "scene-98d45e05acea8a49b0e956276a336016": 1.67,
+     "scene-e396cc13cd77e0902490bb22f8709ecf": 1.71,
+     "scene-ed3c37c8f02c7a1e65bf568fe5c6d47d": 0.88
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "52947683040",
+   "theme": "blur_club",
+   "used_ids": [
+    "scene-665a531488144904c05dda81b5e4fb91",
+    "scene-70800a5259f81eb1c7f1b876855c97bf",
+    "scene-98d45e05acea8a49b0e956276a336016",
+    "scene-781b56529cf9ca491a51d8754cd98ed5",
+    "scene-734ef378d74958ecf3d176e98132a1e5",
+    "scene-23539e4bd03b9ad28905ef209df27821",
+    "scene-e396cc13cd77e0902490bb22f8709ecf",
+    "scene-ed3c37c8f02c7a1e65bf568fe5c6d47d",
+    "scene-5be00c46468e5034fed28a0080e6fa52"
+   ]
+  },
+  {
+   "at": "2026-12-31T10:42:46+00:00",
+   "counts": {
+    "upload": {
+     "used": 8
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 9,
+    "catalogued": 1713,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 1
+    },
+    "library_rendered": 8,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 1,
+    "rendered": 8,
+    "screen_time": {
+     "scene-22fdaf81d7c84d93e05dc1ab151bde82": 0.83,
+     "scene-3a6fd700527809ec2e97bacf3349a1b8": 1.92,
+     "scene-3c005a5ea92726c63b81ece0a95b07e9": 0.88,
+     "scene-6da544ddc147d70f094c78de170f5c30": 1.71,
+     "scene-b416e490100d83cc5baa81127c67ace8": 2.54,
+     "scene-c0752a7b5bd877a687dd90fe0969de21": 1.67,
+     "scene-c8779cf6f71847dcbaf2dc2346e627f3": 1.5,
+     "scene-fd41cecba37a208a8486f98a4eefc1b8": 2.58
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "52949076480",
+   "theme": "blur_club",
+   "used_ids": [
+    "scene-3c005a5ea92726c63b81ece0a95b07e9",
+    "scene-c0752a7b5bd877a687dd90fe0969de21",
+    "scene-6da544ddc147d70f094c78de170f5c30",
+    "scene-22fdaf81d7c84d93e05dc1ab151bde82",
+    "scene-fd41cecba37a208a8486f98a4eefc1b8",
+    "scene-c8779cf6f71847dcbaf2dc2346e627f3",
+    "scene-3a6fd700527809ec2e97bacf3349a1b8",
+    "scene-b416e490100d83cc5baa81127c67ace8"
+   ]
+  },
+  {
+   "at": "2026-12-31T10:51:22+00:00",
+   "counts": {
+    "upload": {
+     "used": 3
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 10,
+    "catalogued": 1700,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 1
+    },
+    "library_rendered": 3,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 1,
+    "rendered": 3,
+    "screen_time": {
+     "scene-116f50c588d20b22396f50c625edf903": 3.42,
+     "scene-2f7fe7e94a99fabbfc310fd692393aff": 6.79,
+     "scene-65a1614b56677fef8eeb8d002ec9b568": 3.42
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "52949090489",
+   "theme": "blur_club",
+   "used_ids": [
+    "scene-65a1614b56677fef8eeb8d002ec9b568",
+    "scene-2f7fe7e94a99fabbfc310fd692393aff",
+    "scene-116f50c588d20b22396f50c625edf903"
    ]
   }
  ]
