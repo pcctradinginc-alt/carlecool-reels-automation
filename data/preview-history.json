@@ -10217,6 +10217,40 @@
         "space": "tight",
         "bpm": 152.0
       }
+    },
+    {
+      "at": "2026-12-31T06:28:05+00:00",
+      "kind": "daily",
+      "run_id": 52914488862,
+      "track_id": "2437525044",
+      "video_ids": [
+        "scene-1d763a29d29313fcb811575f1128a93a",
+        "scene-e6e37fbcdf7eac089ef70ff80abfa991",
+        "scene-4345edbeecbff1c91e56eefb18086216",
+        "scene-3b9841a32dd7647433be7ac0e99738ad",
+        "scene-fcd9270307db09ac06c1c91e61227835"
+      ],
+      "sha256": "2f6978debbba1f517e2d2201da1e230f8d47d80d20a35e269ef85a4869d64a2d",
+      "trigger": "workflow_dispatch",
+      "style": "dexter_navy",
+      "theme": "photography",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "hook",
+      "length_bucket": "very_short",
+      "director": "dexter_navy",
+      "bildwelt": "urban",
+      "dominant_colour": "Sodium Orange",
+      "director_version": "3.2.0",
+      "opening_arm": "usual",
+      "slot": "2026-12-31",
+      "music": {
+        "tempo": "mid",
+        "sound": "bright",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 99.4
+      }
     }
   ]
 }
