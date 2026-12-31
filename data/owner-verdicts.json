@@ -1111,6 +1111,24 @@
    "production": "regular",
    "track_id": "2437525041",
    "excerpt": "hook"
+  },
+  {
+   "issue": 571,
+   "verdict": "rejected",
+   "at": "2026-12-31T07:33:22+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound",
+    "coherence",
+    "off_theme"
+   ],
+   "theme": "photography",
+   "director": "dexter_navy",
+   "director_version": "3.2.0",
+   "slot": "2026-12-31",
+   "production": "regular",
+   "track_id": "2437525044",
+   "excerpt": "hook"
   }
  ],
  "trend_choices": [
