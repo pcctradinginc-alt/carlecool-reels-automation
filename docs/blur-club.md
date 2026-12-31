@@ -101,7 +101,29 @@ weiter. Alles andere ruht und geht mit `regular` unverändert weiter: [Projektmo
 `sync-v4-pairs.yml` mit `set: blur_club` erzeugt alle neun Reels zweimal, mit Sync V4 aus und an, aus denselben Clips,
 demselben Song und Songteil. Der Bericht zählt Schnitte und Bewegungen getrennt. Videos gehen nur ins private Archiv.
 
-<!-- sync-results -->
+### Ergebnis vom 31. Dezember (neun Paare, Lauf 52949116220)
+
+| | V4 aus | V4 an |
+|---|---|---|
+| **Schnitte** auf einem hörbaren Akzent (±80 ms) | 65 % | 90 % |
+| Schnitte im fertigen Bild gefunden | 82 % | 94 % |
+| Mittlerer Fehler der Schnitte | 24 ms | 14 ms |
+| **Bewegungen** geplant / im Reel gemessen | 6 / 3 | 10 / 9 |
+| davon auf dem Akzent (±80 ms) | 67 % | 100 % (Median 21 ms) |
+| Reels ohne geplante Bewegung | 5 | 3 |
+| Alle sichtbaren Bewegungen auf einem Akzent (Zufall: 46 %) | 54 % | 46 % |
+| Drop: Abstand des Bildes | nicht messbar | −20 bis +12 ms |
+| Reels, die alle Ziele erreichen | 0 | 3 |
+
+**Lesart.** Die Schnitte sind klar genauer, und die geplanten Bewegungen sitzen. Eine unabhängige Messung über zwei von
+drei anderen Verfahren bestätigt die Schnitte (32 und 34 von 41, Zufall 20); das dritte sieht keinen Vorteil (22 von 41).
+
+**Nicht erreicht.**
+- Nur zehn Bewegungen in neun Reels sind geplant. Alle übrigen sichtbaren Bewegungen liegen nicht besser als Zufall.
+- [ff] A, B und C haben keine geplante Bewegung: Im hellen, ruhigen Material fehlen deutliche Impulse.
+- Sechs der neun Reels schließen musikalisch nicht nahtlos (Abstand 57 bis 380 ms zum Takt).
+- Reels der Form C bestehen oft aus nur zwei oder drei Einstellungen.
+- [ff] C: Die Prüfung meldet übersteuerten Ton, mit und ohne V4.
 
 ## Bewusst noch nicht gebaut (P2)
 
