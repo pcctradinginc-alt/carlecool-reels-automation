@@ -71,6 +71,9 @@ def footage_credits(videos) -> str:
         parts.append("DVIDS (dvidshub.net, public domain" + (": " + "; ".join(who) if who else "") + "). "
                      "The appearance of U.S. Department of War (DoW) visual information does not imply or "
                      "constitute DoW endorsement")
+    authors = licences.author_credit(videos)
+    if authors:
+        parts.append(authors)
     return ("🎬 " + " · ".join(parts)) if parts else ""
 
 
