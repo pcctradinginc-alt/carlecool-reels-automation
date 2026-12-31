@@ -43,6 +43,9 @@ LEAK = ("light_yellow", "peach_pink", "bubblegum_pink")     # the light in the c
 EFFECTS = ("blur_to_sharp", "motion_echo", "double_exposure")
 MOVEMENTS = ("calm", "strong")
 SOFT = 0.15            # a world this far from its share is corrected in the edit, less is left to the pictures
+LEDGER = 9             # the shares are looked at over so many Reels that came for approval: three days
+STEP = 0.2             # no share of one Reel moves further than this to make up for the last ones
+BEHIND = 0.1           # a dancing world this far behind (in Reels) opens the next one
 MIN_BODY = 0.5         # ballet and dance together: the least screen time of dancing bodies
 
 CLUB_THEMES = ("nightlife_dj", "music_machines")
@@ -174,6 +177,30 @@ def shares_of(chapter: dict | None) -> dict:
     return {g: v / sum(raw.values()) for g, v in raw.items()}
 
 
+def behind(previews) -> dict:
+    """What the last LEDGER Reels of the EP owe each world, in Reels: + is too little screen time so far, − too much.
+    Only Reels that came for approval count, private tests do not."""
+    chapters = settings()["chapters"]
+    rows = [p for p in previews or () if p.get("theme") == THEME and p.get("kind") == "daily"
+            and p.get("chapter") in chapters and isinstance(p.get("worlds"), dict)][-LEDGER:]
+    return {g: round(sum(shares_of(chapters[p["chapter"]])[g] - float(p["worlds"].get(g) or 0) for p in rows), 4) for g in GROUPS}
+
+
+def made_up(shares: dict, owed: dict) -> dict:
+    """The shares of the next Reel: a world that is behind gets more, one that is ahead gets less, in the proportion in
+    which they are. Never under half of what the chapter wants, and a world the chapter does without stays out."""
+    pace = min(1.0, STEP / max(STEP, *(abs(v) for v in owed.values())))
+    raw = {g: max(s / 2, s + pace * owed[g]) if s else 0.0 for g, s in shares.items()}
+    return {g: v / sum(raw.values()) for g, v in raw.items()}
+
+
+def _opens(owed: dict) -> str | None:
+    """The dancing world whose turn it is to open. The clip that opens also closes the Reel (loop) and fills a fifth to
+    a half of it, and the liveliest clip wins: over nine Reels that was street dance nine times (31 Dec)."""
+    world = max(("ballet", "dance"), key=lambda g: owed[g])
+    return world if owed[world] > BEHIND else None
+
+
 def _aim() -> dict:
     return (REEL or {}).get("shares") or shares_of(None)
 
@@ -208,16 +235,21 @@ def use(track_id, variant: str = "", previews=(), run_key: str = "") -> dict:
     if chosen["form"] == "effect":
         effect = chapter["effects"][0] if wanted else \
             _rarest(chapter["effects"], [str(p.get("carry")) for p in mine], run_key)
+    owed = dict.fromkeys(GROUPS, 0.0) if wanted else behind(previews)
     colour = chosen["colour"] if wanted else _colour_due([str(p.get("colour_world")) for p in shown])
     REEL = {"colour": colour, "palette": chapter["palette"]["name"],
             "zones": zones(code, colour),
             "code": code, "variant": name, "name": chapter["name"], "form": chosen["form"], "effect": effect,
-            "start_s": float(chosen["start_s"]), "bars": int(chosen["bars"]), "shares": shares_of(chapter),
+            "start_s": float(chosen["start_s"]), "bars": int(chosen["bars"]), "shares": made_up(shares_of(chapter), owed),
+            "opens": _opens(owed),
             "scenes": chapter["scenes"], "movement": chapter["movement"], "payoff": tuple(chapter["payoff"]),
             "cut": dict(doc["long_cut"] if chosen["form"] == "long" else chapter["cut"])}
     print(f"BLUR CLUB [{code}] {chapter['name']}, variant {name}: {chosen['form']}"
           + (f" ({effect})" if effect else "") + f", {chapter['palette']['name']} / {colour}, {doc['look']['name']} at {doc['look']['intensity']:.0%}, "
           f"from {chosen['start_s']:.2f} s, {chosen['bars']} bars")
+    if any(owed.values()):
+        print("BLUR CLUB shares: behind by " + ", ".join(f"{g} {v:+.2f}" for g, v in owed.items()) + " Reels, so this one aims at "
+              + ", ".join(f"{g} {v:.0%}" for g, v in REEL["shares"].items()) + (f" and opens with {REEL['opens']}" if REEL["opens"] else ""))
     return REEL
 
 
@@ -469,7 +501,7 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
         there = Counter(g for g in map(group, index.values()) if g)
         if not there:
             raise ValueError("BLUR CLUB: none of the chosen recordings can be used")
-        REEL["shares"] = {g: there[g] / sum(there.values()) for g in GROUPS}
+        REEL.update(shares={g: there[g] / sum(there.values()) for g in GROUPS}, opens=None)
         print(f"BLUR CLUB trial with chosen recordings only: {dict(there)} scenes")
     need = least({})
     records = scene_store.motion() if reel and sync_v4.enabled() else {}
@@ -548,8 +580,10 @@ def _sharpness(dna, i):
 
 
 def openers(groups, dna, left_out=()) -> set:
-    """The first second belongs to a dancing body, never to a crowd or a light."""
-    return {i for i, g in groups.items() if g in ("ballet", "dance") and i not in left_out}
+    """The first second belongs to a dancing body, never to a crowd or a light: to the world whose turn it is, where it
+    has a clip left."""
+    bodies = {i for i, g in groups.items() if g in ("ballet", "dance") and i not in left_out}
+    return {i for i in bodies if groups[i] == (REEL or {}).get("opens")} or bodies
 
 
 def payoffs(groups, dna, left_out=()) -> dict:

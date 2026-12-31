@@ -207,6 +207,9 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
     for key in ("chapter", "variant", "carry", "colour_world"):  # BLUR CLUB: the next Reel takes another variant
         if (facts.get("ep") or {}).get(key):
             new_entry[key] = str(facts["ep"][key])
+    if new_entry.get("chapter") and metadata.get("blur_club_mix"):  # ... and makes up for a world that fell behind
+        new_entry["worlds"] = {k.removesuffix("_share"): round(float(v), 3) for k, v in metadata["blur_club_mix"].items()
+                               if k.endswith("_share")}
     if facts.get("opening_arm"):  # opening test (opening_test.py): balances the arms
         new_entry["opening_arm"] = str(facts["opening_arm"])
     if facts.get("slot"):

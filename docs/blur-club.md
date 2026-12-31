@@ -38,6 +38,19 @@ Das sind Richtwerte über viele Reels. Jedes Kapitel hat eigene Anteile, im Mitt
 Gestoppt wird ein Reel nur, wenn eine fremde Szene darin ist oder weniger als die Hälfte tanzende Körper zeigt.
 Abweichungen über 15 Punkte stehen als `far_off` im Bericht.
 
+**Ausgleich über mehrere Reels** (Vorgabe vom 31. Dezember: Ballett soll insgesamt überwiegen). Jedes Reel, das zur Freigabe
+kommt, hinterlässt im Verlauf, wie viel Zeit jede Bildwelt hatte (`worlds` in `data/preview-history.json`). Das nächste
+schaut auf die letzten neun Vorschläge, also drei Tage, und holt nach, was fehlt (`blur_club.behind`, `made_up`):
+
+- **Anteile:** Eine Welt im Rückstand bekommt mehr, eine im Vorsprung weniger, im Verhältnis zum Abstand. Kein Anteil
+  verschiebt sich in einem Reel um mehr als etwa 20 Punkte oder unter die Hälfte dessen, was das Kapitel will.
+- **Eröffnung:** Liegt Ballett oder Tanz mehr als ein Zehntel Reel zurück, eröffnet diese Welt. Der erste Clip schließt wegen des
+  Loops auch das Reel und füllt ein Fünftel bis die Hälfte davon. In den neun Demo-Reels war das neunmal Street Dance, weil
+  der lebhafteste Clip gewinnt. Deshalb lag Ballett bei 47 % statt 60 %; an Material fehlte es nicht.
+
+Es bleibt ein Richtwert: Kein Reel wird deswegen gestoppt, und ein einzelnes [0x]-Reel nur mit Tanz bleibt erlaubt. Private
+Tests zählen nicht mit. Von Hand gewählte Varianten, Vergleiche und Tests mit bestimmten Aufnahmen bleiben, wie sie sind.
+
 - **Ballett:** nur Szenen mit der Freigabe `shared_ballet`; keine Paraden.
 - **Tanz:** Hip-Hop, Straßentanz und dunkle Stepptanz-Szenen (mittlere Helligkeit ≤ 0,34). Aller Stepptanz zählt
   als ein Originalvideo, also höchstens eine Szene je Reel.
