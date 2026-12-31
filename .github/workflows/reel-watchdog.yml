@@ -18,6 +18,8 @@ permissions:
 concurrency:
   group: carlecool-check-overdue
   cancel-in-progress: false
+env:
+  CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
 jobs:
   check:
     if: >-
@@ -35,6 +37,7 @@ jobs:
           sparse-checkout: |
             carlecool
             data/rotation.json
+            data/blur-club.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:

@@ -94,7 +94,8 @@ def pair_choice(decision: dict) -> dict | None:
 
 def bucket(previews: list[dict], run_key: str) -> str:
     """70 / 20 / 10 over all Reels: the bucket furthest below its share comes next."""
-    used = [p.get("trend_bucket") for p in previews if p.get("trend_bucket") in SHARES]
+    from .project import of_project
+    used = [p.get("trend_bucket") for p in of_project(previews) if p.get("trend_bucket") in SHARES]
     n = len(used) + 1
     deficit = {b: SHARES[b] * n - used.count(b) for b in SHARES}
     best = max(deficit.values())

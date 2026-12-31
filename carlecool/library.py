@@ -674,7 +674,7 @@ def main() -> int:
         try:  # fingerprints of replaced clips that were catalogued only now (replaced.py)
             from . import replaced
             if replaced.backfill():
-                commit_json(replaced.PATH, "replaced: fingerprints of replaced clips [skip ci]",
+                commit_json(replaced.file_now(), "replaced: fingerprints of replaced clips [skip ci]",
                             merge_remote=replaced.merge)
         except Exception as exc:
             from .health import note

@@ -66,8 +66,9 @@ def current() -> str:
 
 def selection_history(previews) -> list[dict]:
     """The history a rotation choice of THIS run looks at: a regular production only counts
-    regular productions; a manual test sees everything (it still varies)."""
-    return regular(previews) if current() == "regular" else list(previews or [])
+    regular productions; a manual test sees everything (it still varies). Reels of a project mode are no turn of the rotation."""
+    from .project import of_project
+    return regular(of_project(previews)) if current() == "regular" else of_project(previews)
 
 
 def training(entries) -> list[dict]:

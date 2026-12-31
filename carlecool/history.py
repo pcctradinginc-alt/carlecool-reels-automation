@@ -127,6 +127,17 @@ def oldest_first(videos: list, used: dict[str, str]) -> list:
     return sorted(videos, key=lambda v: used.get(getattr(v, "id", v), ""))
 
 
+def newest(entries: list[dict]) -> list[dict]:
+    """The last HISTORY_LIMIT Reels of each project: a long EP phase never pushes the others' history out."""
+    left: dict = {}
+    keep = []
+    for entry in reversed(entries):
+        left[entry.get("project")] = left.get(entry.get("project"), HISTORY_LIMIT) - 1
+        if left[entry.get("project")] >= 0:
+            keep.append(entry)
+    return keep[::-1]
+
+
 def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
                             token: str, repo: str, session=None) -> bool:
     """Optimistically append once to GitHub after SMTP delivery succeeds.
@@ -204,6 +215,9 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
         new_entry["music"] = {k: v for k, v in facts["music"].items()
                               if k in ("tempo", "sound", "drive", "space", "bpm", "percussive", "dynamics",
                                        "timbre_hz", "energy")}
+    from . import project
+    if project.exclusive():     # no turn of the regular rotation (project.of_project)
+        new_entry["project"] = project.EP
     # Only the canonical repository-relative path is used; no user-controlled URL.
     from .review import github_request
     for attempt in range(4):
@@ -214,7 +228,7 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
         if any(x.get("run_id") == run_id for x in entries):
             return False
         # Keep full rounds of metadata for long-term balancing.
-        updated = {"version": 1, "previews": (entries + [new_entry])[-HISTORY_LIMIT:]}
+        updated = {"version": 1, "previews": newest(entries + [new_entry])}
         payload = {
             "message": f"history: record private preview run {run_id}",
             "content": base64.b64encode((json.dumps(updated, ensure_ascii=False, indent=2)

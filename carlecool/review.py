@@ -12,6 +12,7 @@ import hashlib
 from html import escape as html_escape
 from email.message import EmailMessage
 from email.utils import make_msgid
+from . import project
 from .mailstore import MAX_ATTACHMENT_BYTES
 import json
 import os
@@ -247,10 +248,11 @@ def facts_rows(metadata: dict) -> list[tuple[str, str]]:
         (metadata.get("creative_profile") or {}).get("pace", "medium"), "Musikalisch")
     trend = (metadata.get("reel_facts") or {}).get("trend_id")
     v2_rows = director_rows(metadata)
+    now = project.mail_rows(metadata)
     if v2_rows:
-        return [("THEMA", theme_name or "–")] + chapter_row(metadata) + v2_rows + format_row(metadata) + v3_rows(metadata) + [("BILDER", sources),
+        return now + [("THEMA", theme_name or "–")] + chapter_row(metadata) + v2_rows + format_row(metadata) + v3_rows(metadata) + [("BILDER", sources),
                                                            ("QUALITÄT", _quality_short(metadata))] + _health_row()
-    return [("STIL", style_name), ("THEMA", theme_name or "–"),
+    return now + [("STIL", style_name), ("THEMA", theme_name or "–"),
             ("VIDEO", f"{round(float(metadata.get('duration', 15) or 15))} s · 9:16"),
             ("IM BILD", ", ".join(seen) or "–"), ("BILDER", sources), ("SCHNITT", pace),
             ("TREND", str(trend).replace("-", " ").title() if trend else "–"),
@@ -785,6 +787,7 @@ def send_review_email(issue_url: str, metadata: dict, original_path: Path | None
                       *, message_id: str | None = None, run_id: int | None = None,
                       before_send=None) -> bool:
     """Send exact hashed original + metadata privately; never upload a GitHub artifact."""
+    project.require(metadata)       # no mail for a Reel of another project
     sender = os.getenv('GMAIL_ADDRESS', '').strip()
     password = os.getenv('GMAIL_APP_PASSWORD', '').replace(' ', '')
     recipient = os.getenv('REVIEW_EMAIL', '').strip()
@@ -850,6 +853,7 @@ def create_review(metadata: dict, *, run_id: int, token: str, repo: str,
         raise ValueError('Render metadata incomplete')
     if run_id <= 0:
         raise ValueError('Need a real GitHub Actions run ID')
+    project.require(metadata)       # no approval for a Reel of another project
     # The GitHub issue is the single persistent awaiting-review record.
     payload = {'run_id': run_id, 'sha256': metadata['sha256'], 'track_id': metadata['track_id'],
                'video_ids': metadata['video_ids'], 'footage_sources': metadata['footage_sources'],

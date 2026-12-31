@@ -13,7 +13,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import funnel, reel_run
+from . import funnel, project, reel_run
 from .reel_delivery import _render, _write_metadata
 from .reel_direction import _choose_song, _choose_style_and_theme, _direct, _plan_hooks, _plan_story
 from .reel_footage import (_add_archive_footage, _check_theme_and_coherence, _fill_with_stock, _prepare_shots,
@@ -28,9 +28,11 @@ MAX_ATTEMPTS = 5  # same theme shorter, then other themes of the same director
 
 def process(publish: bool, *, track_id: str | None = None, creative_profile: dict | None = None) -> None:
     import time as _time
+    project.start()             # the one switch: no Reel outside the active project
     reel_run.PRODUCTION_STARTED = _time.time()
     run = ReelRun(publish=publish, track_id=track_id, creative_profile=creative_profile)
     _choose_song(run)
+    project.require({"track_id": getattr(run.peek("track"), "id", None), "reel_facts": {"theme": run.peek("theme_v2")}})
     _choose_style_and_theme(run)
     _search_stock(run)
     _select_stock_and_library(run)

@@ -58,8 +58,9 @@ def hook_test(previews: list[dict], run_key: str, strategies=None) -> str:
     """Balanced assignment: the least-used opening in the preview history (ties by run)."""
     import hashlib
     pool = tuple(s for s in (strategies or HOOK_TESTS) if s in HOOK_TESTS) or HOOK_TESTS
+    from .project import of_project
     used = {s: 0 for s in pool}
-    for p in previews:
+    for p in of_project(previews):
         if p.get("hook_strategy") in used:
             used[p["hook_strategy"]] += 1
     low = min(used.values())

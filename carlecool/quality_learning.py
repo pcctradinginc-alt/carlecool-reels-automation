@@ -41,7 +41,9 @@ def validate(data: dict) -> dict:
     return data
 
 
-def load(path: Path = PATH) -> dict:
+def load(path: Path | None = None) -> dict:
+    from .project import learned
+    path = path or learned(PATH)
     try:
         return validate(json.loads(path.read_text(encoding="utf-8")))
     except (OSError, ValueError, TypeError):

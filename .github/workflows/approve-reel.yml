@@ -23,6 +23,7 @@ permissions:
   contents: write
   issues: write
 env:
+  CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
   PYTHONUNBUFFERED: '1'   # log lines appear as they happen
 jobs:
   publish:

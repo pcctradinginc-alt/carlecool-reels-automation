@@ -13,6 +13,8 @@ concurrency:
   group: carlecool-director-comparison
   cancel-in-progress: false
 
+env:
+  CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
 jobs:
   compare:
     runs-on: ubuntu-latest

@@ -121,7 +121,8 @@ def avoided_for(director: str, kind: str, rows: list[dict] | None = None, last: 
     rows = load().get("verdicts", []) if rows is None else rows
     reason = {"song": "director_song", "theme": "director_theme"}[kind]
     field = {"song": "track_id", "theme": "theme"}[kind]
-    mine = [r for r in rows if r.get("director") == director][-last:]
+    # verdicts on the EP say nothing about the other themes and must not push theirs out of the window
+    mine = [r for r in rows if r.get("director") == director and r.get("theme") != "blur_club"][-last:]
     return {str(r[field]) for r in mine if r.get(field) and reason in reason_set(r)}
 
 

@@ -17,6 +17,8 @@ permissions:
 concurrency:
   group: motion-backfill
   cancel-in-progress: false
+env:
+  CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
 jobs:
   measure:
     if: github.ref == 'refs/heads/main'

@@ -5,6 +5,8 @@ on:
   pull_request:
 permissions:
   contents: read
+env:
+  CARLECOOL_ACTIVE_PROJECT: regular   # the tests choose the project mode themselves
 jobs:
   checks:
     runs-on: ubuntu-24.04

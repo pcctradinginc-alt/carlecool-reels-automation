@@ -8,6 +8,8 @@ permissions:
 concurrency:
   group: carlecool-daily-reel
   cancel-in-progress: false
+env:
+  CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
 jobs:
   revise:
     if: >-

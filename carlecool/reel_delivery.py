@@ -319,6 +319,7 @@ def _write_metadata(run: "ReelRun") -> None:
     from . import directors
     from . import hook_experiment
     from . import performance
+    from . import project
     from . import quarantine
     from . import sport_edit
     from . import style as style_pkg
@@ -381,8 +382,9 @@ def _write_metadata(run: "ReelRun") -> None:
         "archival": sum(1 for v in selected if v.source in ("prelinger", "nasa", "wikimedia", "openverse", "nara", "dvids", "peertube", "europeana", "jfklibrary")),
         "question": bool(caption_copy["question"]), "hashtags": caption_copy["hashtags"],
         # owner, 20 Dec: hashtag test (captions.HASHTAG_ARMS), compared in performance.py
-        "hashtag_arm": caption_copy["arm"], "hashtag_content": caption_copy["content_tags"],
-        "theme": theme,
+        # the EP is no part of the hashtag test
+        "hashtag_arm": None if (details.get("chapter") or {}).get("code") else caption_copy["arm"], "hashtag_content": caption_copy["content_tags"],
+        "theme": theme, "project": project.mode(),
         "theme_group": (directors.theme_group(directors.current(), roof_theme) or {}).get("id"),
         "theme_group_label": (directors.theme_group(directors.current(), roof_theme) or {}).get("label"),
         # audit, 13 Dec: the one factor this Reel tests (performance compares only these Reels)

@@ -5,7 +5,7 @@ auf, wie eine Erinnerung. Diamond Visuals führt Regie (Profil 3.5.0), es gibt k
 Stand: 31. Dezember 2026, nach Freigabe des Audits durch den Eigentümer.
 
 Alle Werte stehen in [`data/blur-club.json`](../data/blur-club.json) und nirgends sonst. Der Code dazu ist
-`carlecool/blur_club.py`; Farbe `grading.zone_grade`, Effekte `sampling.carry`, Programm `rotation.blur_club_day`.
+`carlecool/blur_club.py`; Farbe `grading.zone_grade`, Effekte `sampling.carry`, Tagesplan `rotation.blur_club_day`.
 
 ## Kapitel und Varianten
 
@@ -90,14 +90,11 @@ Workflow „make and review Reel“: `mode: dry-run`, `style: diamond_visuals`, 
 `song: <Track-ID>`, `variant: A | B | C`. Es kommt eine private Test-Mail ohne Freigabeknopf und ohne Eintrag in den
 laufenden Tests. Aus einem anderen Branch als `main` ist nur dieser Weg erlaubt.
 
-## Drei Vorschläge am Tag (vorbereitet, ausgeschaltet)
+## Drei Vorschläge am Tag
 
-`data/rotation.json` → `blur_club.from` ist `null`. Mit einem Datum gehört ab diesem Tag alles der EP: drei Reels um
-05:17, 12:17 und 20:47, eines je Kapitel; die Kapitel rücken jeden Tag eine Uhrzeit weiter. Rotation, Sportplatz,
-Ein-Szenen-Test und Eröffnungstest ruhen so lange und gehen danach unverändert weiter.
-
-**Eingeschaltet wird das erst, wenn der Eigentümer die neun Test-Reels bewertet und die Pause freigegeben hat.**
-Zurück geht es mit `null`.
+Steht die Repository-Variable `CARLECOOL_ACTIVE_PROJECT` auf `blur_club`, gehört jeder Tag der EP: drei Reels um 05:17,
+12:17 und 20:47 (`data/rotation.json` → `blur_club.slots`), eines je Kapitel; die Kapitel rücken jeden Tag eine Uhrzeit
+weiter. Alles andere ruht und geht mit `regular` unverändert weiter: [Projektmodus](project-mode.md).
 
 ## Schnitt und Bewegung getrennt messen
 

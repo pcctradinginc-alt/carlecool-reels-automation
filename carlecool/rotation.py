@@ -9,9 +9,10 @@ positions mod 5 are always four different duos (no repeat on one day); 4·d runs
 every residue mod 5, so over every 5 days each duo has each time slot exactly once and
 4 Reels in all (balanced count and time of day).
 
-BLUR CLUB: from data/rotation.json "blur_club": {"from": …} on (null = off) the day has only its slots, one Reel per
-chapter of the EP; the chapters move one slot further each day. Everything else rests, nothing of it is lost: with
-"from" back to null the rotation goes on as if it had never stopped.
+Project mode (project.py, repository variable CARLECOOL_ACTIVE_PROJECT): "blur_club" gives the day only the slots of
+data/rotation.json "blur_club", one Reel per song of the EP; the songs move one slot further each day. "paused" gives it
+none. Everything else rests, nothing of it is lost: the rotation counts by date, so back on "regular" it goes on as if
+it had never stopped.
 """
 from __future__ import annotations
 
@@ -57,15 +58,12 @@ def epoch() -> date:
 
 
 def blur_club_day(day: date) -> dict[int, tuple[str, str]]:
-    """{slot number: (theme, song)} while the EP has the whole day; {} = the normal rotation. A plan that cannot be
-    read stops the slot instead of quietly making other Reels."""
-    try:
-        plan = json.loads(CONFIG.read_text(encoding="utf-8")).get("blur_club") or {}
-    except OSError:
+    """{slot number: (theme, song)} while the EP is the active project; {} = the normal rotation. A plan that cannot
+    be read stops the slot instead of quietly making other Reels."""
+    from . import blur_club, project
+    if not project.exclusive():
         return {}
-    if not plan.get("from") or day < date.fromisoformat(str(plan["from"])):
-        return {}
-    from . import blur_club
+    plan = json.loads(CONFIG.read_text(encoding="utf-8"))["blur_club"]
     chapters = list(blur_club.settings()["chapters"].values())
     numbers = [int(n) for n in plan["slots"]]
     if len(numbers) != len(chapters) or not set(numbers) <= set(range(1, len(times_for(day)) + 1)):
@@ -130,15 +128,21 @@ def director_for(day: date, number: int) -> str:
 
 
 def _slot(day: date, number: int) -> Slot:
+    from . import project
+    if project.mode() == project.PAUSED:
+        raise project.ProjectLocked(project.locked(None, None))
     ep = blur_club_day(day)
     if not ep:
         return Slot(day, number, director_for(day, number))
     if number not in ep:
-        raise ValueError(f"slot {number} rests while BLUR CLUB has the day")
+        raise ValueError(f"slot {number} rests while BLUR CLUB is the active project")
     return Slot(day, number, "diamond_visuals", *ep[number])
 
 
 def slots(day: date) -> list[Slot]:
+    from . import project
+    if project.mode() == project.PAUSED:
+        return []
     return [_slot(day, n) for n in blur_club_day(day) or range(1, len(times_for(day)) + 1)]
 
 
@@ -229,7 +233,9 @@ def guard_output(now: datetime | None = None, delivered=None) -> dict:
     if slot is None:
         due = due_slots(now)
         today = now_berlin(now).date()
-        why = (f"rotation starts {epoch().isoformat()}" if today < epoch() else
+        from . import project
+        why = ("production is paused" if project.mode() == project.PAUSED else
+               f"rotation starts {epoch().isoformat()}" if today < epoch() else
                "before the first slot (05:17 Berlin)" if not due else
                f"all {len(due)} due slots delivered or awaiting reconciliation")
         return {"skip": True, "reason": why, "uncertain": list(UNCERTAIN)}

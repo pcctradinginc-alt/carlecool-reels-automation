@@ -13,6 +13,8 @@ on:
     paths: ['carlecool/scene_*.py', '.github/workflows/scene-import.yml', 'tests/test_scene_import.py']
 permissions:
   contents: read
+env:
+  CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
 jobs:
   verify:
     runs-on: ubuntu-24.04
