@@ -54,15 +54,15 @@ def test_the_surface_the_name_and_the_numbers_are_found(recording, monkeypatch, 
     assert found["app"] == app and not found["refused"]
     assert found["creator"]["creator_handle"] == handle and found["creator"]["seen_counts"] == numbers
     assert found["creator"]["creator_role"] == "uploader" and found["creator"]["metadata_confidence"] == "read"
-    assert not any(overlaps(found["area"], box) for _, box in words)
-    assert found["width"] / W > 0.7                         # not a needlessly small picture
+    assert not any(overlaps(area, box) for _, box in words for area in found["areas"])
+    assert (found["areas"][0][3] - found["areas"][0][1]) * 9 / 16 / W > 0.7                         # not a needlessly small picture
     assert creators.named(found["creator"]) == []           # read from the picture: never in a caption
     json.dumps(found)
 
 
 def test_a_film_with_signs_in_it_is_no_app_recording(recording):
     found = social_ui.study(recording([("BRONX", (.3, .2, .5, .24)), ("23", (.45, .5, .5, .53))]))
-    assert found["app"] == "" and found["area"] is None and found["creator"] == {}
+    assert found["app"] == "" and found["areas"] == [] and found["creator"] == {} and found["refused"]
 
 
 @pytest.mark.parametrize("mark", ["@studio.k", "TikTok", "©", "CapCut", "www.studio.com"])
@@ -74,7 +74,8 @@ def test_a_mark_inside_the_film_asks_for_the_clean_original(recording, monkeypat
 def test_a_dance_is_not_cut_in_half(recording, monkeypatch):
     monkeypatch.setattr(social_ui, "MIN_SIDE", 300)
     side = recording(IG, x=lambda k: 0.80 + 0.08 * (k % 2))     # the dancer moves behind the buttons
-    assert social_ui.study(side, "ballet_dance")["refused"] == "movement cut off"
+    found = social_ui.study(side)
+    assert social_ui.framing(side, found["areas"], found["rows"], "ballet_dance")["refused"] == "movement cut off"
 
 
 def test_a_picture_that_would_be_too_small_is_refused(recording):
@@ -95,11 +96,25 @@ def test_numbers_as_the_apps_write_them(text, value):
 
 
 def test_the_largest_clean_picture():
-    assert social_ui.largest(1080, 1920, []) == (0, 0, 1080, 1920)
-    x0, y0, x1, y1 = social_ui.largest(1180, 2556, [(0, 0, 1, .13), (.87, .4, 1, 1), (0, .77, 1, 1)])
+    assert social_ui.places(1080, 1920, [])[0] == (0, 0, 1080, 1920)
+    x0, y0, x1, y1 = social_ui.places(1180, 2556, [(0, 0, 1, .13), (.87, .4, 1, 1), (0, .77, 1, 1)])[0]
     assert y0 >= .13 * 2556 - 1 and y1 <= .77 * 2556 + 1 and (x1 <= .87 * 1180 + 1 or y1 <= .4 * 2556 + 1)
     assert (y1 - y0) * 9 / 16 > 900
-    assert social_ui.largest(1080, 1920, [(0, 0, 1, 1)]) is None
+    assert social_ui.places(1080, 1920, [(0, 0, 1, 1)]) == []
+
+
+def test_the_cut_goes_up_for_the_head_and_down_for_the_legs(recording, monkeypatch):
+    src, areas = recording([], rows=(0, 1)), [(0, 300, 460, 1050), (0, 100, 460, 800)]
+    monkeypatch.setattr(social_ui, "moved", lambda *a: 0.9)
+    monkeypatch.setattr(social_ui, "faces", lambda frame: [])
+    assert social_ui.framing(src, areas, (0, 1))["area"] == list(areas[0])             # nothing speaks against the largest
+    monkeypatch.setattr(social_ui, "faces", lambda frame: [(.3, .2, .5, .3)])
+    head = social_ui.framing(src, areas, (0, 1))
+    assert head["area"] == list(areas[1]) and "Kopf teilweise angeschnitten" not in head["warnings"]
+    assert "Kopf teilweise angeschnitten" in social_ui.framing(src, areas[:1], (0, 1))["warnings"]
+    monkeypatch.setattr(social_ui, "faces", lambda frame: [])
+    monkeypatch.setattr(social_ui, "moved", lambda pairs, a: 0.95 if a[1] * H < 200 else 0.6)
+    assert social_ui.framing(src, areas, (0, 1))["area"] == list(areas[1])
 
 
 def test_the_cut_stays_inside_the_clean_area(recording, tmp_path):

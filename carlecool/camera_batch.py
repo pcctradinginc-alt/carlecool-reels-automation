@@ -82,15 +82,14 @@ def import_camera(item, client, bucket):
         if item.get("app_recording") is True:
             # a recording with the app around the film: find the clean picture and read whose post it is
             from . import social_ui
-            seen = social_ui.study(path, item["theme"])
+            seen = social_ui.study(path)
             given = creators.merge(given, seen["creator"])
             if seen["refused"]:
                 if seen["refused"] == "mark in the film":
                     given["clean_original_needed"] = True
                 creators.remember(client, item["sha256"], given)
                 return {"accepted": 0, "refused: " + seen["refused"]: 1}
-            job["area"] = seen["area"]
-            job["prep"] = {k: seen[k] for k in ("app", "width", "motion", "warnings") if k in seen}
+            job["app_surface"] = {k: seen[k] for k in ("app", "areas", "rows")}
         if len(given) > 1:      # before the scenes: a refusal must be known when they arrive
             creators.remember(client, item["sha256"], given)
         stats = run(CameraJob(job), client, bucket, local_file=path)

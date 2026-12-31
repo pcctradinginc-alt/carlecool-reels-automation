@@ -31,6 +31,8 @@ MIN_DANCE = 0.7         # dance is only shown whole: no scene without the legs
 WARN_MOTION = 0.8
 DANCE = {"ballet_dance", "hiphop_archive"}
 PAD = 0.012
+STATUS_BAR = 0.05       # clock and battery stand above this line
+PLACES = 0.85           # a cut that much smaller is taken when it keeps the head or the legs
 
 APP_WORDS = {
     "instagram": {"reels", "freunde", "friends", "folgen", "follow", "gefolgt", "kommentar", "mehr"},
@@ -199,9 +201,10 @@ def zones(per_frame, mask, rows) -> list[tuple]:
     stay = scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame])
     out = []
     # top: clock and battery, then the app's own heading (back arrow, "Reels")
-    top = [b[3] for b in stay if b[3] < 0.16] + [b[3] + PAD for b in _boxes(mask, 0, 0, 0.16, 0.16) if b[3] < 0.13]
+    top = [b for b in stay if b[3] < 0.16] + [b for b in _boxes(mask, 0, 0, 0.16, 0.16) if b[3] < 0.13]
     if top:
-        out.append((0.0, 0.0, 1.0, max(top)))
+        out.append((0.0, 0.0, 1.0, max([b[3] for b in top if b[1] < STATUS_BAR] or [0.0]) + PAD))
+        out += [(max(0.0, b[0] - PAD), 0.0, min(1.0, b[2] + PAD), b[3] + PAD) for b in top if b[1] >= STATUS_BAR]
     # column on the right: at least three numbers or icons above each other
     column = [b for b in stay if b[0] >= 0.8 and b[1] >= 0.25 and b[3] - b[1] < 0.09]
     icons = [b for b in _boxes(mask, 0.8, 0.25, 1, 0.97) if b[3] - b[1] < 0.06 and b[2] - b[0] < 0.12]
@@ -224,26 +227,32 @@ def zones(per_frame, mask, rows) -> list[tuple]:
     return [tuple(round(v, 4) for v in z) for z in out]
 
 
-def largest(w: int, h: int, avoid) -> tuple[int, int, int, int] | None:
-    """The largest 9:16 picture (px: x0, y0, x1, y1) that touches no zone, widened to the free width at its height, so
-    that the cut can follow the movement."""
-    full = min(h, w * 16 / 9)
-    for size in np.arange(1.0, 0.2, -0.01):
-        ch, best = full * size, None
-        cw = ch * 9 / 16
-        for y in np.arange(0, h - ch + 1, max(1.0, h * 0.005)):
-            edges = [(0.0, float(w))]
+def places(w: int, h: int, avoid) -> list[tuple[int, int, int, int]]:
+    """Clean 9:16 pictures (px: x0, y0, x1, y1) that touch no zone, the largest first, then others further up or down of
+    nearly the same size. Each is widened to the free width at its height, so that the cut can follow the movement."""
+    full, found = min(h, w * 16 / 9), []
+    for y in np.arange(0, h * 0.6, h * 0.01):
+        for size in np.arange(1.0, 0.2, -0.01):
+            ch = full * size
+            cw = ch * 9 / 16
+            if y + ch > h:
+                continue
+            free = [(0.0, float(w))]
             for x0, y0, x1, y1 in avoid:
-                if y1 * h <= y or y0 * h >= y + ch:
-                    continue
-                edges = [p for a, b in edges for p in ((a, min(b, x0 * w)), (max(a, x1 * w), b)) if p[1] - p[0] >= cw]
-            for a, b in edges:
-                rank = (b - a, -abs(y + ch / 2 - h / 2))
-                if b - a >= cw and (best is None or rank > best[0]):
-                    best = (rank, (int(np.ceil(a)), int(np.ceil(y)), int(b), int(y + ch)))
-        if best:
-            return best[1]
-    return None
+                if y1 * h > y and y0 * h < y + ch:
+                    free = [p for a, b in free for p in ((a, min(b, x0 * w)), (max(a, x1 * w), b)) if p[1] - p[0] >= cw]
+            if free:
+                a, b = max(free, key=lambda p: p[1] - p[0])
+                found.append((ch, (int(np.ceil(a)), int(np.ceil(y)), int(b), int(y + ch))))
+                break
+    found.sort(key=lambda f: (-round(f[0]), abs(f[1][1] + f[0] / 2 - h / 2)))
+    found = [area for ch, area in found if ch >= PLACES * found[0][0]]
+    out: list[tuple[int, int, int, int]] = []
+    # the largest, the highest and the lowest are always offered
+    for area in found[:1] + sorted(found, key=lambda a: a[1])[:1] + sorted(found, key=lambda a: -a[3])[:1] + found:
+        if all(abs(area[1] - o[1]) >= 0.03 * h for o in out):
+            out.append(area)
+    return out
 
 
 def moved(frames_pairs, area) -> float:
@@ -258,14 +267,16 @@ def moved(frames_pairs, area) -> float:
     return round(inside / total, 3) if total else 1.0
 
 
-def pairs(src, rows, n: int = 24):
-    """Neighbouring small frames, only the film's own rows (the running song title below is no movement)."""
+def pairs(src, rows, start: float = 0.0, length: float | None = None, n: int = 24):
+    """Neighbouring small frames, only the film's own rows (empty bars of the app are no movement)."""
     cap, out = cv2.VideoCapture(str(src)), []
     try:
         total, fps = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)), cap.get(cv2.CAP_PROP_FPS) or 30
+        first, count = start * fps, (length * fps if length else total)
         for k in range(n):
             two = []
-            for f in (int(total * (k + 0.5) / n), int(total * (k + 0.5) / n + fps / 10)):
+            at = int(first + count * (k + 0.5) / n)
+            for f in (at, at + round(fps / 10)):
                 cap.set(cv2.CAP_PROP_POS_FRAMES, min(f, total - 1))
                 ok, im = cap.read()
                 if ok:
@@ -280,26 +291,66 @@ def pairs(src, rows, n: int = 24):
     return out
 
 
-def heads(frames, area) -> tuple[int, int]:
-    """(faces found, faces the area cuts into)."""
-    finder = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    found = cut = 0
-    for f in frames:
-        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
-        scale = 540 / g.shape[1]
-        g = cv2.resize(g, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
-        h, w = g.shape
-        for x, y, a, b in finder.detectMultiScale(g, 1.1, 8, minSize=(40, 40)):
-            x0, y0, x1, y1 = area[0] * w, area[1] * h, area[2] * w, area[3] * h
-            share = max(0, min(x + a, x1) - max(x, x0)) * max(0, min(y + b, y1) - max(y, y0)) / (a * b)
-            if share > 0.05:        # a face completely outside is another matter: moved() counts it
-                found += 1
-                cut += int(share < 0.9)
-    return found, cut
+def faces(frame) -> list[tuple[float, float, float, float]]:
+    """Faces from the front and from both sides, as shares of the picture."""
+    front, side = (cv2.CascadeClassifier(cv2.data.haarcascades + f"haarcascade_{n}.xml") for n in ("frontalface_default", "profileface"))
+    g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    g = cv2.resize(g, (540, round(g.shape[0] * 540 / g.shape[1])), interpolation=cv2.INTER_AREA)
+    h, w = g.shape
+    found = [tuple(r) for finder in (front, side) for r in finder.detectMultiScale(g, 1.1, 4, minSize=(44, 44))]
+    found += [(w - x - a, y, a, b) for x, y, a, b in side.detectMultiScale(cv2.flip(g, 1), 1.1, 4, minSize=(44, 44))]
+    return [(float(x / w), float(y / h), float((x + a) / w), float((y + b) / h)) for x, y, a, b in found]
 
 
-def study(src, theme: str = "") -> dict:
-    """Everything the import needs to know about one recording. `refused` names why no clean scene can be cut from it."""
+def heads_cut(found, area) -> float:
+    """Share of the pictures with a face in which the area cuts into it (or leaves it out)."""
+    with_face = [f for f in found if f]
+    if len(with_face) < 2:          # one picture alone can be a wrong find
+        return 0.0
+    x0, y0, x1, y1 = area
+
+    def kept(b):
+        # a face needs a little room above it: the finder starts at the forehead
+        top = b[1] - 0.25 * (b[3] - b[1])
+        return max(0.0, min(b[2], x1) - max(b[0], x0)) * max(0.0, min(b[3], y1) - max(top, y0)) / ((b[2] - b[0]) * (b[3] - top))
+    return sum(any(kept(b) < 0.8 for b in f) for f in with_face) / len(with_face)
+
+
+def framing(src, areas, rows, theme: str = "", start: float = 0.0, length: float | None = None) -> dict:
+    """The place for one scene that keeps heads and movement: {area, width, motion, warnings, refused}."""
+    cap = cv2.VideoCapture(str(src))
+    w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    fps, total = cap.get(cv2.CAP_PROP_FPS) or 30, int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    seen = []
+    for k in range(10):
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(start * fps + (length * fps if length else total) * (k + 0.5) / 10))
+        ok, frame = cap.read()
+        if ok:
+            seen.append(faces(frame))
+    cap.release()
+    moving = pairs(src, rows, start, length)
+
+    def judge(area):
+        share = (area[0] / w, area[1] / h, area[2] / w, area[3] / h)
+        return moved(moving, share), heads_cut(seen, share)
+    judged = [(area, *judge(tuple(area))) for area in areas]
+    # the first (largest) place wins unless another one clearly keeps more
+    area, motion, cut = max(judged, key=lambda j: (round(j[1] - 0.6 * j[2], 1), j[0] == judged[0][0]))
+    out = {"area": [int(v) for v in area], "width": int((area[3] - area[1]) * 9 / 16), "motion": motion, "warnings": [], "refused": ""}
+    if motion < (MIN_DANCE if theme in DANCE else MIN_MOTION):
+        out["refused"] = "movement cut off"
+    if motion < WARN_MOTION:
+        out["warnings"].append(f"Bewegung angeschnitten ({round(100 * motion)} % im Bild)")
+    if cut > 0.25:
+        out["warnings"].append("Kopf teilweise angeschnitten")
+    if out["width"] < 720:
+        out["warnings"].append(f"geringe Auflösung nach dem Zuschnitt ({out['width']} px breit)")
+    return out
+
+
+def study(src) -> dict:
+    """What the import needs to know about one recording: app, creator, zones and the clean places. `refused` names why no
+    clean scene can be cut from it."""
     frames = pictures(src)
     if len(frames) < 4:
         raise ValueError("No frames")
@@ -307,32 +358,22 @@ def study(src, theme: str = "") -> dict:
     per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
     app = app_of(per_frame)
     rows = film_rows(frames)
-    result = {"app": app, "size": [w, h], "creator": {}, "zones": [], "area": None, "warnings": [], "refused": ""}
+    result = {"app": app, "size": [w, h], "creator": {}, "zones": [], "rows": list(rows), "areas": [], "marks": [], "refused": ""}
     if not app:
-        return result
+        return dict(result, refused="no app surface found")
     result["creator"] = poster(per_frame, app)
     seen = counts(per_frame)
     if seen:
         names = LABELS.get((app, len(seen)))
         result["creator"]["seen_counts"] = dict(zip(names, seen)) if names else {"numbers": seen}
     result["zones"] = zones(per_frame, still_edges(frames), rows)
-    area = largest(w, h, result["zones"])
-    if not area or (area[3] - area[1]) * 9 / 16 < MIN_SIDE:
+    areas = places(w, h, result["zones"])
+    if not areas or (areas[0][3] - areas[0][1]) * 9 / 16 < MIN_SIDE:
         return dict(result, refused="crop too small")
-    share = (area[0] / w, area[1] / h, area[2] / w, area[3] / h)
-    result.update(area=list(area), width=int((area[3] - area[1]) * 9 / 16), motion=moved(pairs(src, rows), share),
-                  marks=marks(per_frame, share))
-    result["faces"], result["faces_cut"] = heads(frames, share)
+    result["areas"] = [list(a) for a in areas]
+    result["marks"] = sorted({m for a in areas for m in marks(per_frame, (a[0] / w, a[1] / h, a[2] / w, a[3] / h))})
     if result["marks"]:
-        return dict(result, refused="mark in the film")
-    if result["motion"] < (MIN_DANCE if theme in DANCE else MIN_MOTION):
-        return dict(result, refused="movement cut off")
-    if result["motion"] < WARN_MOTION:
-        result["warnings"].append(f"Bewegung angeschnitten ({round(100 * result['motion'])} % im Bild)")
-    if result["faces_cut"] > 0.3 * max(result["faces"], 3):
-        result["warnings"].append("Kopf teilweise angeschnitten")
-    if result["width"] < 720:
-        result["warnings"].append(f"geringe Auflösung nach dem Zuschnitt ({result['width']} px breit)")
+        result["refused"] = "mark in the film"
     return result
 
 
@@ -356,8 +397,7 @@ def sheet(src, found: dict) -> bytes:
         h, w = im.shape[:2]
         for z in found["zones"]:
             cv2.rectangle(im, (int(z[0] * w), int(z[1] * h)), (int(z[2] * w) - 1, int(z[3] * h) - 1), (0, 0, 255), 6)
-        if found["area"]:
-            a = found["area"]
+        for a in [found["area"]] if found.get("area") else []:
             cv2.rectangle(im, (a[0], a[1]), (a[2], a[3]), (0, 255, 0), 8)
         out.append(cv2.resize(im, (360, round(360 * h / w)), interpolation=cv2.INTER_AREA))
     return cv2.imencode(".jpg", np.hstack(out), [cv2.IMWRITE_JPEG_QUALITY, 80])[1].tobytes()
@@ -379,7 +419,9 @@ def main(ids) -> int:
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "original.mov"
             client.download_file(bucket, scene_store.PREFIX + "inbox/" + sha + ".mov", str(path))
-            found = study(path, theme)
+            found = study(path)
+            if found["areas"] and not found["refused"]:
+                found.update(framing(path, found["areas"], found["rows"], theme))
             picture = sheet(path, found)
         for suffix, body in (("json", json.dumps(found, ensure_ascii=False, indent=1).encode()), ("jpg", picture)):
             url = f"/repos/{client.repo}/contents/catalog/ui-check/{name}.{suffix}"

@@ -16,7 +16,7 @@ from . import directors, shot_analysis
 MIN_SCENE = 3.2  # camera take long enough for a clip of at least 3.0 s (0.1 s trimmed each side)
 
 
-def windows(src, duration, area=None):
+def windows(src, duration):
     # Decode once at low resolution. Use timestamps, including for variable frame rate.
     result = subprocess.run(
         [
@@ -30,8 +30,7 @@ def windows(src, duration, area=None):
             str(src),
             "-an",
             "-vf",
-            (f"crop={area[2] - area[0]}:{area[3] - area[1]}:{area[0]}:{area[1]}," if area else "")
-            + "scale=256:-2,select='gt(scene,0.28)',metadata=print:file=-",
+            "scale=256:-2,select='gt(scene,0.28)',metadata=print:file=-",
             "-f",
             "null",
             "-",
@@ -308,7 +307,8 @@ def portrait(src, start, length, dest, avoid=(), *, allow_text=False, area=None)
             "-",
             "-an",
             "-vf",
-            "scale=720:1280:flags=lanczos,setsar=1",
+            # an app recording keeps its full sharpness; all other imports stay at the size of the archive
+            f"scale={'1080:1920' if area and cw > 720 else '720:1280'}:flags=lanczos,setsar=1",
             "-c:v",
             "libx264",
             "-threads",

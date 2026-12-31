@@ -236,12 +236,13 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     from . import social_ui
     from .camera_batch import CameraJob, montage_windows, overlay_zones
     zones = overlay_zones(job) if reviewed else []
-    area = tuple(job["area"]) if reviewed and job.get("area") else None      # clean picture of an app recording (social_ui)
+    surface = job.get("app_surface") if reviewed else None      # recording with an app around the film (social_ui)
+    area = None
     logos = [] if reviewed else scene_vision.watermarks(src, info["duration"])
     if logos:
         stats["logo_zones"] = len(logos)
-    windows = (montage_windows(info["duration"], job.get("windows")) if isinstance(job, CameraJob) and (job.get("windows") or not area)
-               else scene_vision.windows(src, info["duration"], area))
+    windows = (montage_windows(info["duration"], job.get("windows")) if isinstance(job, CameraJob)
+               else scene_vision.windows(src, info["duration"]))
     for window in windows:
         stats["windows"] += 1
         if not window:
@@ -256,8 +257,10 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
         if reviewed and job.get("active_rows"):
             scene_vision.fit_letterbox(src, start, length, piece, job["active_rows"], zones)
             reason = None
-        elif area:
-            reason = scene_vision.portrait(src, start, length, piece, allow_text=True, area=area)
+        elif surface:
+            shot = social_ui.framing(src, surface["areas"], surface["rows"], job["theme"], start, length)
+            area = tuple(shot["area"])
+            reason = shot["refused"].replace(" ", "_") or scene_vision.portrait(src, start, length, piece, allow_text=True, area=area)
             left = "" if reason else social_ui.left_over(piece)       # the finished cut is read once more
             reason = reason or ("app_left" if left == "app" else None)
         elif reviewed:
@@ -318,8 +321,8 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             licence_url=ref,
             licence=owner_footage.RIGHTS[job["rights"]],
             query=theme.replace("_", " "),
-            width=720,
-            height=1280,
+            width=int(dna.get("width") or 720) if area else 720,
+            height=int(dna.get("height") or 1280) if area else 1280,
             duration=dna["duration"],
             vertical=True,
         )
@@ -361,8 +364,8 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             "attribution": str(job.get("attribution") or "")[:200] or None,
         }
         if area:
-            prep = dict(job.get("prep") or {})
-            entry["prep"] = dict(prep, warnings=[*prep.get("warnings", []), *(["Schrift im Bild"] if left == "text" else [])])
+            entry["prep"] = {"app": surface["app"], "width": shot["width"], "motion": shot["motion"],
+                             "warnings": shot["warnings"] + (["Schrift im Bild"] if left == "text" else [])}
         # strongest first: relevance to the director's theme, then the "moment" (peak of
         # action / emotion inside the clip), then picture quality
         rank = score + 0.05 * (dna.get("moment") or 0) + 0.05 * (dna.get("quality") or 0)
