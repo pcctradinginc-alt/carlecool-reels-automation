@@ -156,12 +156,15 @@ def test_buttons_stand_still_before_a_moving_picture():
     assert not social_ui.buttons(moving)
     for f in moving:
         for y in (480, 580, 680, 780):
-            f[y:y + 26, 480:506] = 250
+            f[y:y + 20, 480:500] = 250
     assert len(social_ui.buttons(moving)) == 4
-    still = [f.copy() for f in [moving[0]] * 8]                                 # lit windows behind a camera that stands still
-    for k, f in enumerate(still):
-        f[300:800, 40 + 20 * k:200 + 20 * k] = 90                               # ... and somebody dances in front of the house
-    assert not social_ui.buttons(still)
+    # the same column in a picture that stands still cannot be told from buttons: in doubt it counts as an app
+    assert len(social_ui.buttons([moving[0]] * 8)) == 4
+    windows = [np.roll(base, (23 * k, 37 * k), axis=(0, 1)).copy() for k in range(8)]
+    for k, f in enumerate(windows):                                             # lit windows of a house: not white, not all of one size
+        for y, size, light in ((480, 20, 140), (560, 44, 200), (700, 16, 130)):
+            f[y:y + size, 480:500] = light
+    assert not social_ui.buttons(windows)
 
 
 def test_without_text_recognition_nothing_passes(tmp_path, monkeypatch):

@@ -221,7 +221,9 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
         raise ValueError("Invalid resolution or frame rate")
     if not 2 <= info["duration"] <= 7200:
         raise ValueError("Duration outside 2s-2h")
-    marks = [e["marks"] for e in existing.values()]
+    # A recording that came in with the app around it before is cut anew: its old cuts do not count as the same picture.
+    marks = [e["marks"] for e in existing.values()
+             if not (reviewed and job.get("app_surface") and e.get("source_hash") == origin and not e.get("prep"))]
     stats = Counter()
     cap = max_per_source()
     kept = []  # (match, quality, cid, entry, piece, signature) — published at the end
@@ -249,7 +251,7 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             stats["short"] += 1
             continue
         start, length = window
-        cid = "scene-" + digest(f"{origin}:{start}:{length}".encode())[:32]
+        cid = "scene-" + digest(f"{origin}:{start}:{length}{':clean' if surface else ''}".encode())[:32]
         piece = work / (cid + ".mp4")
         if cid in existing:
             stats["duplicate"] += 1

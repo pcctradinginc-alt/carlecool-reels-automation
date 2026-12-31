@@ -2,6 +2,7 @@
 
 The recordings are drawn here; the words are given instead of read, so the tests need no text recognition."""
 import json
+import subprocess
 
 import cv2
 import numpy as np
@@ -199,3 +200,19 @@ def test_only_marked_deliveries_take_this_way_and_older_ones_stay_as_they_were(m
     words = [("Hello", (0, 0, .1, .1)), ("1", (.5, .5, .6, .6))]
     monkeypatch.setattr(scene_vision, "words", lambda frame, width=540: iter(words))
     assert list(scene_vision.text_boxes(None)) == [(0, 0, .1, .1)]      # as before: single signs are no text
+
+
+def test_a_phone_recording_is_recognised_without_being_told(monkeypatch, tmp_path):
+    for size, phone in (((1180, 2556), True), ((1080, 2340), True), ((1080, 1920), False), ((1920, 1080), False)):
+        path = tmp_path / f"{size[0]}x{size[1]}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=gray:s={size[0]}x{size[1]}:r=10:d=0.4", str(path)], check=True)
+        assert social_ui.phone_screen(path) is phone
+
+
+def test_a_recording_can_be_cut_anew_without_its_app():
+    from carlecool import blur_club
+    old = {"private_scene": True, "consent": True, "shared_ballet": True, "theme": "ballet_dance", "camera_id": "CEC-BAL-071",
+           "title": "Ballet dance - Silhouette choreography against bright window", "dna": {"palette": {"luma": 0.4}}}
+    assert blur_club.group(old) is None                                          # buttons and numbers are in the picture
+    assert blur_club.group(dict(old, prep={"app": "instagram"})) == "ballet"     # cut from the clean picture
+    assert blur_club.group(dict(old, camera_id="CEC-BAL-040")) == "ballet"

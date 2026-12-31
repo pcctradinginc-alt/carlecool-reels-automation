@@ -63,8 +63,10 @@ not monitor chats. Never assume that someone else's compilation is cleared.
 nicht. Rechte, Einwilligung, Nacktheit, Minderjährige, KI-Bilder, Waffen und Politik werden weiter geprüft.
 
 **Aufnahme aus Instagram, TikTok oder YouTube mit sichtbarer App.** In der Lieferliste `"app_recording": true` setzen.
-Knöpfe, Zahlen und Caption werden dann durch den Zuschnitt entfernt und der Username gelesen. Regeln, Rechte und das
-Korrekturformular: [creators.md](creators.md).
+Knöpfe, Zahlen und Caption werden dann durch den Zuschnitt entfernt und der Username gelesen. Eine Aufnahme im Format
+eines ganzen Handybildschirms (mindestens 1,95-mal so hoch wie breit) wird auch ohne die Angabe so behandelt. Liegen von
+derselben Aufnahme alte Schnitte mit App-Oberfläche im Archiv, legt eine erneute Lieferung saubere daneben. Regeln, Rechte
+und das Korrekturformular: [creators.md](creators.md).
 
 ## One-time setup
 
