@@ -10,6 +10,11 @@ Original in-house director profile, not a collaboration or endorsement. Referenc
 
 Grundlage: Einzelbilder aus acht Videos plus Interviews; keine vollständige Sichtung. Schnittlängen grob gemessen. Settings are original editorial design choices: 8–16s, 0.8–1.5s average cuts (since 3.3.0), kick grid, selective match cuts/freezes/split screen, maximum effect share 25%, no dissolve; one palette per Reel, see 3.3.0 below. Only two active themes: GRACE & GRIT (target 60% of regular Diamond Visuals reels) and STREET SPORTS (40%, basketball, streetball, skateboarding and BMX). Streetwear and hip-hop remain visual vocabulary rather than standalone themes. Approved archival assets remain shared. Text in owner footage is not an exclusion merely for being text. Existing library rights, consent, content and quality gates remain.
 
+## 3.5.0 – BLUR CLUB als eigene Reihe (31 Dec 2026)
+
+Das Thema `blur_club` ist jetzt die Reel-Reihe zur EP: drei Kapitel, drei Farbwelten, ein tragender Effekt. Alles dazu
+steht in [blur-club.md](blur-club.md). GRACE & GRIT und STREET SPORTS bleiben unverändert bei 60/40.
+
 ## 3.3.0 – die kombinierte Handschrift (22 Dec 2026)
 
 **Das Bild kommt von Diamond Visuals, der Schnitt von Biz Biasia, das Licht von Tyrus.** Ein Ort, eine Farbwelt, eine verblüffende Idee, ein fiebriger Höhepunkt.

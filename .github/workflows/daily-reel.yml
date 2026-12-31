@@ -86,6 +86,12 @@ on:
         type: string
         required: false
         default: ''
+      variant:
+        description: 'BLUR CLUB only (theme blur_club + song): A = cut, B = one effect, C = long takes; empty = the one shown least'
+        type: choice
+        required: false
+        default: ''
+        options: ['', A, B, C]
       hook_experiment:
         description: 'Manual hook experiment (review mode; separate test mails, never a regular slot)'
         type: boolean
@@ -114,7 +120,14 @@ jobs:
       style: ${{ steps.check.outputs.style }}
       theme: ${{ steps.check.outputs.theme }}
       slot: ${{ steps.check.outputs.slot }}
+      song: ${{ steps.check.outputs.song }}
     steps:
+      # code that is not on main yet: only a private test mail, never a Reel that could be approved
+      - name: A trial from another branch is a private test mail and nothing else
+        if: ${{ github.ref != 'refs/heads/main' && (inputs.mode != 'dry-run' || inputs.hook_experiment == true || inputs.slot_run == true) }}
+        run: |
+          echo "::error::From another branch only mode dry-run is allowed"
+          exit 1
       - uses: actions/checkout@v4
         with:
           # owner, 17 Dec: queued runs must see the history the previous run wrote, not the
@@ -174,8 +187,10 @@ jobs:
       CARLECOOL_DIRECTORS: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && vars.CARLECOOL_DIRECTORS || '' }}
       CARLECOOL_REGULAR: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && '1' || '' }}
       CARLECOOL_SLOT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.date || '' }}
-      CARLECOOL_SONG: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.song || '' }}
-      CARLECOOL_THEME: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.theme || '' }}
+      # in a regular slot both are empty, except while BLUR CLUB has the day (data/rotation.json)
+      CARLECOOL_SONG: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.song || !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.song || '' }}
+      CARLECOOL_THEME: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.theme || !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.theme || '' }}
+      CARLECOOL_VARIANT: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.variant || '' }}
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
       CARLECOOL_PIPELINE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
@@ -211,8 +226,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # owner, 17 Dec: latest main, so a queued run sees the previous run's history
-          ref: main
+          # owner, 17 Dec: latest main, so a queued run sees the previous run's history. A trial from another
+          # branch runs that branch's code (its newest commit), with the history of main (step below)
+          ref: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'main' || github.ref }}
           # History is written via the GitHub API; no git token on disk.
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -253,6 +269,17 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/contents/data/provider-usage.json?ref=main" --jq .content \
             | base64 -d > /tmp/provider-usage.json && mv /tmp/provider-usage.json data/provider-usage.json \
             || echo "Provider usage: keeping the checked-out file"
+      - name: Trial from another branch — history and bookkeeping as on main
+        if: ${{ github.ref != 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for name in preview-history state search-rotation licence-log performance-model; do
+            gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/data/$name.json?ref=main" > "/tmp/$name.json"
+            python -m json.tool "/tmp/$name.json" > /dev/null
+            mv "/tmp/$name.json" "data/$name.json"
+          done
       - name: Restore the footage library files
         # Package B (27 Nov): proven clips stay between runs in the free Actions cache.
         uses: actions/cache/restore@v4

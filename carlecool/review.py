@@ -248,7 +248,7 @@ def facts_rows(metadata: dict) -> list[tuple[str, str]]:
     trend = (metadata.get("reel_facts") or {}).get("trend_id")
     v2_rows = director_rows(metadata)
     if v2_rows:
-        return [("THEMA", theme_name or "–")] + v2_rows + format_row(metadata) + v3_rows(metadata) + [("BILDER", sources),
+        return [("THEMA", theme_name or "–")] + chapter_row(metadata) + v2_rows + format_row(metadata) + v3_rows(metadata) + [("BILDER", sources),
                                                            ("QUALITÄT", _quality_short(metadata))] + _health_row()
     return [("STIL", style_name), ("THEMA", theme_name or "–"),
             ("VIDEO", f"{round(float(metadata.get('duration', 15) or 15))} s · 9:16"),
@@ -345,6 +345,29 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
         rows.append(("TECHNIK", text))
         rows.append(("KREATIV", "deine Abnahme – die Technikprüfung ersetzt sie nicht"))
     return rows
+
+
+CHAPTER_DE = {"cut": "nur der Schnitt", "effect": "ein Effekt", "long": "lange Einstellungen",
+              "blur_to_sharp": "Unschärfe wird genau auf dem Drop scharf", "motion_echo": "Bewegungsecho hinter dem Akzent",
+              "double_exposure": "Doppelbelichtung", "urban_raw": "Urban Raw", "cover_pastel": "Cover Pastel",
+              "neon_pastel": "Neon-Pastell", "ballet": "Ballett", "dance": "Tanz", "club": "Club", "light": "Lichtkunst"}
+
+
+def chapter_row(metadata: dict) -> list[tuple[str, str]]:
+    """BLUR CLUB: which Reel of the EP this is, and whether its effect was found in the finished picture."""
+    from .blur_club import GROUPS
+    c = metadata.get("chapter") or {}
+    if not c.get("code"):
+        return []
+    say = lambda key: CHAPTER_DE.get(key, str(key))  # noqa: E731
+    shown, text = c.get("effect_shown") or [], say(c.get("form"))
+    if c.get("effect"):
+        text = say(c["effect"]) + (" ✓" if True in shown else " ✗ nicht im Bild" if False in shown else
+                                   " (n. messbar)" if shown else " – nicht umsetzbar in diesem Songteil")
+    mix = metadata.get("blur_club_mix") or {}
+    parts = [f"{say(g)} {round(100 * mix[g + '_share'])} %" for g in GROUPS if mix.get(g + "_share")]
+    return [("KAPITEL", f"[{c['code']}] {c.get('name')} · Variante {c.get('variant')}: {text} · {say(c.get('colour'))}")] \
+        + ([("BILDANTEILE", " · ".join(parts))] if parts else [])
 
 
 def format_row(metadata: dict) -> list[tuple[str, str]]:
@@ -499,6 +522,9 @@ def mail_subject(metadata: dict) -> str:
     if direction.is_v2(facts.get("director")):
         name, _, theme = lineup(metadata).partition(" | ")
         test = "" if facts.get("production") == "regular" else " | TEST"
+        ep = facts.get("ep") or {}
+        if ep:   # three Reels of one EP: the subject says which one this is
+            theme = f"BLUR CLUB [{ep.get('chapter')}] {ep.get('variant')}"
         return f"CARLECOOL | {name} | {theme or '–'} | {song}{test}"
     line = lineup(metadata)
     return f"CarleCool | {line + ' | ' if line else ''}Video zur Freigabe: {song}"

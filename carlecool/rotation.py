@@ -8,6 +8,10 @@ slots: slot position p on V3 day d gets ORDER_V3[(4·d + p) mod 5]. Four consecu
 positions mod 5 are always four different duos (no repeat on one day); 4·d runs through
 every residue mod 5, so over every 5 days each duo has each time slot exactly once and
 4 Reels in all (balanced count and time of day).
+
+BLUR CLUB: from data/rotation.json "blur_club": {"from": …} on (null = off) the day has only its slots, one Reel per
+chapter of the EP; the chapters move one slot further each day. Everything else rests, nothing of it is lost: with
+"from" back to null the rotation goes on as if it had never stopped.
 """
 from __future__ import annotations
 
@@ -52,11 +56,31 @@ def epoch() -> date:
         return DEFAULT_EPOCH
 
 
+def blur_club_day(day: date) -> dict[int, tuple[str, str]]:
+    """{slot number: (theme, song)} while the EP has the whole day; {} = the normal rotation. A plan that cannot be
+    read stops the slot instead of quietly making other Reels."""
+    try:
+        plan = json.loads(CONFIG.read_text(encoding="utf-8")).get("blur_club") or {}
+    except OSError:
+        return {}
+    if not plan.get("from") or day < date.fromisoformat(str(plan["from"])):
+        return {}
+    from . import blur_club
+    chapters = list(blur_club.settings()["chapters"].values())
+    numbers = [int(n) for n in plan["slots"]]
+    if len(numbers) != len(chapters) or not set(numbers) <= set(range(1, len(times_for(day)) + 1)):
+        raise ValueError("rotation.json, blur_club: one slot of the day per chapter")
+    return {n: (blur_club.THEME, str(chapters[(day.toordinal() + k) % len(chapters)]["track_id"]))
+            for k, n in enumerate(sorted(numbers))}
+
+
 @dataclass(frozen=True)
 class Slot:
     day: date          # Berlin calendar day
     number: int        # one-based
     director: str
+    theme: str = ""    # only while the EP has the day: the director chooses otherwise
+    song: str = ""
 
     @property
     def key(self) -> str:
@@ -73,7 +97,8 @@ class Slot:
     def as_dict(self) -> dict:
         return {"key": self.key, "day": self.day.isoformat(), "slot": self.number,
                 "time": times_for(self.day)[self.number - 1].strftime("%H:%M"), "director": self.director,
-                "rotation_index": self.index, "epoch": epoch().isoformat()}
+                "rotation_index": self.index, "epoch": epoch().isoformat(),
+                **({"theme": self.theme, "song": self.song} if self.theme else {})}
 
 
 def slot_index(day: date, number: int) -> int:
@@ -104,8 +129,17 @@ def director_for(day: date, number: int) -> str:
     return ORDER[((day - FIVE_FROM).days + position) % len(ORDER)]
 
 
+def _slot(day: date, number: int) -> Slot:
+    ep = blur_club_day(day)
+    if not ep:
+        return Slot(day, number, director_for(day, number))
+    if number not in ep:
+        raise ValueError(f"slot {number} rests while BLUR CLUB has the day")
+    return Slot(day, number, "diamond_visuals", *ep[number])
+
+
 def slots(day: date) -> list[Slot]:
-    return [Slot(day, n, director_for(day, n)) for n in range(1, len(times_for(day)) + 1)]
+    return [_slot(day, n) for n in blur_club_day(day) or range(1, len(times_for(day)) + 1)]
 
 
 def parse_key(key: str) -> Slot:
@@ -121,7 +155,7 @@ def parse_key(key: str) -> Slot:
         raise ValueError("invalid slot key")
     if not 1 <= number <= len(times_for(day)):
         raise ValueError("invalid slot key")
-    return Slot(day, number, director_for(day, number))
+    return _slot(day, number)
 
 
 def now_berlin(now: datetime | None = None) -> datetime:
@@ -225,8 +259,10 @@ def main(argv: list[str]) -> int:
             print("No regular Reel now:", out["reason"])
         else:
             print(f"Regular slot {out['key']} ({out['time']} Berlin): director {out['director']}"
-                  f" (rotation index {out['rotation_index']})")
-            lines += [f"date={out['key']}", f"style={out['director']}", f"slot={out['slot']}"]
+                  f" (rotation index {out['rotation_index']})"
+                  + (f", {out['theme']}, song {out['song']}" if out.get("theme") else ""))
+            lines += [f"date={out['key']}", f"style={out['director']}", f"slot={out['slot']}",
+                      f"theme={out.get('theme', '')}", f"song={out.get('song', '')}"]
         target = os.getenv("GITHUB_OUTPUT")
         if target:
             with open(target, "a", encoding="utf-8") as stream:
@@ -236,7 +272,7 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) == 4 and argv[1] == "plan":
         for s in plan(date.fromisoformat(argv[2]), int(argv[3])):
-            print(s.key.ljust(13), times_for(s.day)[s.number - 1].strftime("%H:%M"), s.director)
+            print(s.key.ljust(13), times_for(s.day)[s.number - 1].strftime("%H:%M"), s.director, s.theme, s.song)
         return 0
     print("usage: python -m carlecool.rotation guard | plan <YYYY-MM-DD> <days>")
     return 2

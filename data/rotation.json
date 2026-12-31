@@ -17,5 +17,14 @@
   "five_from": "2026-12-15",
   "sport_slot": 4,
   "v3_from": "2026-12-16",
-  "_about_v3": "Creative Engine V3: set v3_from (YYYY-MM-DD, Berlin day) after the owner merges the V3 branch; from that day the five duos (rotation.ORDER_V3) rotate over the four free slots (carlecool/rotation.py). null = the four-director rotation stays."
+  "_about_v3": "Creative Engine V3: set v3_from (YYYY-MM-DD, Berlin day) after the owner merges the V3 branch; from that day the five duos (rotation.ORDER_V3) rotate over the four free slots (carlecool/rotation.py). null = the four-director rotation stays.",
+  "_about_blur_club": "BLUR CLUB: set from (YYYY-MM-DD, Berlin day) ONLY after the owner has rated the nine test Reels and approved the pause of the rotation and the running tests. From that day three Reels a day, one per chapter of the EP, in these slots; all other slots rest. null = off.",
+  "blur_club": {
+    "from": null,
+    "slots": [
+      1,
+      3,
+      5
+    ]
+  }
 }
