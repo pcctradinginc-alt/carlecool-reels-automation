@@ -439,6 +439,30 @@ def test_black_stretches_are_cut_off(tmp_path):
 
 
 # ---------------------------------------------------------------- the line at the start
+def test_the_green_of_the_title_arrives_in_the_video(tmp_path):
+    """Owner, 31 Dec: the title in the signature green, same font. Measured after encoding, where thin strokes lose colour."""
+    from PIL import Image
+
+    from carlecool import hooktext
+    size, green = (1080, 1920), np.array([0x7E, 0xD9, 0x57])
+    lead = blur_club.zones("0x", "neon_pastel")["sign"]
+    png = hooktext.make_signature_png("carl e cool", "blur club [0x]", *size, tmp_path / "title.png", lead)
+    usual = hooktext.make_signature_png("carl e cool", "blur club [0x]", *size, tmp_path / "usual.png")
+    solid = np.array(Image.open(png))
+    solid = (solid[..., 3] > 250) & (np.abs(solid[..., :3].astype(int) - green).max(-1) < 6)      # the middle of the strokes
+    assert solid.sum() > 800
+    for behind in ("0x26242f", "0xd8cfd6"):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color={behind}:s=1080x1920:r=24:d=0.25", "-i", str(png),
+                        "-filter_complex", "overlay=0:0,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-b:v", "8M",
+                        str(tmp_path / "a.mp4")], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp_path / "a.mp4"), "-frames:v", "1", str(tmp_path / "a.png")], check=True)
+        seen = np.median(np.array(Image.open(tmp_path / "a.png").convert("RGB"))[solid], axis=0)
+        assert np.abs(seen - green).max() < 16, seen                                              # it was 42 away before
+    # the same place and nearly the same width as every other Reel
+    a, b = (Image.open(p).getchannel("A").point(lambda v: 255 * (v > 200)).getbbox() for p in (png, usual))
+    assert max(abs(x - y) for x, y in zip(a, b)) <= 4
+
+
 def test_the_signature_line_has_the_green_of_the_cover_and_stays_readable(tmp_path):
     from PIL import Image
 
