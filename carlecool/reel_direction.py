@@ -67,8 +67,10 @@ def _choose_song(run: "ReelRun") -> None:
     config.validate()
     state = load_state()
     previews = load_preview_history()
-    from . import songpool
-    pool = songpool.load()
+    from . import mixes, songpool
+    own_songs = mixes.of(os.getenv("CARLECOOL_THEME", "").strip().lower())
+    own_songs = own_songs if hasattr(own_songs, "song_pool") else None   # BLUR CLUB: the songs of its EP
+    pool = own_songs.song_pool() if own_songs else songpool.load()
     tracks = fetch_tracks(config, pool=pool)
     if not tracks:
         raise RuntimeError("No public SoundCloud tracks found")
@@ -209,9 +211,12 @@ def _choose_song(run: "ReelRun") -> None:
     from . import experiments
     experiment = experiments.choose(edition, hook_batch=hook_batch)
     experiment_overrides: list[str] = []
+    chapter = own_songs.use(track.id, os.getenv("CARLECOOL_VARIANT", ""), previews, edition) if own_songs else None
+    if chapter:
+        experiment = "chapter"  # the variant is the one factor: no running test counts this Reel
     # Opening test (owner, 23 Dec): while it runs it is the one factor of every normal Reel
     from . import opening_test
-    opening_arm = (None if edit or hook_batch or winner or classic_pipeline()
+    opening_arm = (None if edit or hook_batch or winner or classic_pipeline() or chapter
                    else opening_test.assign(previews, director_v2, edition))
     if opening_arm:
         experiment = "opening"
@@ -232,12 +237,19 @@ def _choose_song(run: "ReelRun") -> None:
             lo, hi = edit_test.window(takes)
             length_choice = {"bucket": performance.bucket((lo + hi) / 2), "target": round((lo + hi) / 2, 2),
                              "min": lo, "max": hi, "reason": "one-scene test"}
+    if chapter:
+        from . import song_markers
+        part = own_songs.song_part(chapter, song_markers.load(str(track.id)).get("bpm") or 140.0)
+        fixed_start = part["fixed_start"]
+        length_choice = {"bucket": performance.bucket(part["target"]), "target": part["target"], "min": part["min"],
+                         "max": part["max"], "reason": f"chapter {chapter['code']}, {chapter['bars']} bars"}
     print(f"Reel length: {length_choice['bucket']} ({length_choice['min']:.0f}–{length_choice['max']:.0f} s, "
           f"whole bars; {length_choice['reason']})")
     from .verdicts import avoid_excerpt
     avoid_part = avoid_excerpt(track.id)
     if fixed_start is not None:
-        excerpt_choice = {"excerpt": "start", "reason": "profile: beginning"}
+        excerpt_choice = {"excerpt": "chapter", "reason": f"variant {chapter['variant']}"} if chapter else \
+            {"excerpt": "start", "reason": "profile: beginning"}
         experiment_overrides.append("excerpt")
     elif experiment == "excerpt" or os.getenv("CARLECOOL_EXCERPT", "").strip():
         excerpt_choice = performance.choose_excerpt(track.id, previews, edition, avoid_part)
@@ -394,7 +406,9 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     direction_plan = (_direction.reel_plan(director_v2, theme, previews, edition,
                                            feedback=_director_feedback(theme, director_v2))
                       if director_v2 else {})
-    from . import v3 as v3_mod
+    from . import mixes, v3 as v3_mod
+    if hasattr(mixes.of(theme), "direct"):
+        direction_plan = mixes.of(theme).direct(direction_plan)
     if direction_plan:
         print("Direction: " + _direction.summary_line(direction_plan))
         _people_gate.WANTED[director_v2] = tuple(dict.fromkeys(
@@ -427,6 +441,9 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
         if peak_opening and format_choice["format"] in opening_test.OWN_OPENER:
             format_choice = {"format": "perfect_sync",
                              "reason": f"opening test: {format_choice['format']} has its own opener"}
+        if getattr(mixes.of(theme), "REEL", None):   # BLUR CLUB: the variant is the idea, nothing on top of it
+            twist_choice = {"active": False, "reason": "chapter variant"}
+            format_choice = {"format": "perfect_sync", "reason": "chapter variant"}
         branding_choice = branding_mod.choose(director_v2, (run.take("edit") or {}).get("pair") or edition)
         if not os.getenv("CARLECOOL_SIGNATURE"):
             os.environ["CARLECOOL_SIGNATURE"] = "on" if branding_choice["signature"] else "off"
@@ -621,15 +638,13 @@ def _direct(run: "ReelRun") -> None:
     if mix:
         entries = run.take("footage_library").get("clips", {})
         mix_groups = {i: mix.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
-    # BLUR CLUB: a blurred crowd shows no measurable person, but it is the opening of this theme
-    mix_keep = mix.openers(mix_groups, shot_dna) if mix and hasattr(mix, "openers") else set()
 
     def drop(candidates, why, limit=None, floor=None):
         n = 0
         for i in candidates:
             if len(usable) - len(left) <= (quota_floor if floor is None else floor) or (limit is not None and n >= limit):
                 break
-            if i in left or i in mix_keep:
+            if i in left:
                 continue
             if mix_groups and floor is None and not mix.keeps_mix(
                     i, mix_groups, [j for j in usable if j not in left], max(planned_shots + 2, quota_floor)):

@@ -836,8 +836,8 @@ def _look(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> dict[i
             if s.source_index not in fps:
                 fps[s.source_index] = look_mod.probe_fps(brief.videos[s.source_index])
         slowable = [look_mod.slowmo_factor(float(look.get("slowmo") or 1.0), fps[s.source_index], FPS) > 1.0 for s in board]
-        if brief.story.get("mix_theme") == "blur_club":
-            # slow motion stretches the way to the movement: a shot synced to the music stays in real time
+        if "carry" in brief.story:
+            # BLUR CLUB: slow motion stretches the way to the movement: a shot synced to the music stays in real time
             slowable = [ok and not any(a <= p < a + d for p in sync.points) for ok, a, d in zip(slowable, starts, lengths)]
     mono = [is_mono(dna[s.source_index]) if dna and s.source_index < len(dna) else None for s in board]
     plan.look = look_mod.plan_look(look, brief.features, starts, lengths,

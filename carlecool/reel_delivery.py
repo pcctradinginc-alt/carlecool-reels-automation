@@ -135,12 +135,13 @@ def _render(run: "ReelRun") -> None:
         entries = run.take("footage_library").get("clips", {})
         groups = {i: mix.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
         left_out = set(left_out) | {i for i, kind in groups.items() if not kind}
-        if any(sum(kind == g and i not in left_out for i, kind in groups.items()) < 2 for g in mix.GROUPS):
-            raise QualityTooLow(f"{mix.LABEL}: too few usable clips in one of the {len(mix.GROUPS)} worlds")
+        if mix.missing(groups, left_out):
+            raise QualityTooLow(f"{mix.LABEL}: too few usable clips of {', '.join(mix.missing(groups, left_out))}")
         story_cfg.update(mix_groups=groups, mix_theme=mix.THEME)
         if emotion:  # a clip of neither world is out of this Reel, so it cannot become the payoff
             emotion = [None if i in left_out else v for i, v in enumerate(emotion)]
-        if hasattr(mix, "openers"):  # BLUR CLUB: out of the blur into one sharp ballet scene
+        if hasattr(mix, "openers"):  # BLUR CLUB: a dancing body opens, a sharp dancing scene is the payoff
+            story_cfg.update(mix.story())
             opening_pool = mix.openers(groups, shot_dna, left_out)
             sharp = mix.payoffs(groups, shot_dna, left_out)
             emotion = [sharp.get(i) for i in range(len(selected))]
@@ -177,6 +178,7 @@ def _render(run: "ReelRun") -> None:
     # Sync V4: the small zoom on the beat must not decide a running comparison. Both arms of the one-scene test and
     # all hook variants go without it; in the opening test both arms open without it.
     zoom = "off" if hook_batch or run.take("edit") else "after_opening" if run.take("opening_arm") else "on"
+    zoom = (story_cfg or {}).get("beat_zoom") or zoom
 
     def render_variant(rank: int, target: Path | None = None, **over) -> dict:
         try:
@@ -209,7 +211,7 @@ def _render(run: "ReelRun") -> None:
                            story_format=over.pop("story_format", (format_choice or {}).get("format")),
                            v3_director=director_v2, twist=dict(twist_choice) if twist_choice else None, **over,
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
-                           exclude_sources=left_out, beat_zoom=zoom,
+                           exclude_sources=left_out, beat_zoom=zoom, end_card=(story_cfg or {}).get("end_card", True),
                            soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay")})
     from . import critic
     pair = None
@@ -284,8 +286,8 @@ def _render(run: "ReelRun") -> None:
             if not shares["ok"]:
                 raise QualityTooLow(f"{mix.LABEL}: final mix does not meet the target tolerance")
         if hasattr(mix, "signature"):
-            details["blur_to_sharp"] = mix.signature(details, groups, shot_dna)
-            print(f"{mix.LABEL} blur → sharp:", details["blur_to_sharp"])
+            details["chapter"] = mix.signature(details, groups, shot_dna)
+            print(f"{mix.LABEL} chapter:", details["chapter"])
     if off_theme_used:  # last line of defence: no off-theme clip ever reaches a review mail
         raise QualityTooLow("Theme gate: the edit used clips outside the theme: " + ", ".join(off_theme_used)
                             + ". No review mail sent.")
@@ -387,6 +389,9 @@ def _write_metadata(run: "ReelRun") -> None:
            if (run.take("edit") or {}).get("pair") else {}),
         # owner, 23 Dec: opening test; a peak Reel counts only when the edit really opens on it
         **_opening_facts(run.take("opening_arm"), details),
+        # BLUR CLUB: chapter and variant, so the next Reel of the chapter is another one
+        **({"ep": {"chapter": details["chapter"]["code"], "variant": details["chapter"]["variant"],
+                   "carry": details["chapter"]["effect"]}} if (details.get("chapter") or {}).get("code") else {}),
         "goodvibes_turn": goodvibes,  # owner, 11 Dec: warm turn on the climax
         "hook_at": round(float(getattr(features, "hook_at", 0.0) or 0.0), 2),
     }

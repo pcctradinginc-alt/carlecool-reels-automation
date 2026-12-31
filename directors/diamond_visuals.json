@@ -125,13 +125,13 @@
       "weight": 2
     },
     "blur_club": {
-      "label": "BLUR CLUB – Underground Club × Ballet × Dance",
+      "label": "BLUR CLUB – Ballet × Street Dance × Underground Club",
       "topics": [
-        "dj",
-        "nightlife",
         "ballet",
         "dance",
-        "hiphop"
+        "hiphop",
+        "nightlife",
+        "light_art"
       ],
       "require": "title",
       "exclusive": [
@@ -141,14 +141,13 @@
       "people": "all",
       "rotation": "off",
       "words": [
-        "underground club",
-        "dj night",
+        "ballet dancer",
+        "ballet performance",
+        "street dance",
+        "nightclub dancing",
         "club crowd",
         "dance floor",
-        "nightclub dancing",
-        "ballet performance",
-        "ballet dancer",
-        "street dance"
+        "light trails"
       ],
       "roles": [],
       "archive": 0,
@@ -158,11 +157,7 @@
         "out of the blur",
         "the night comes into focus"
       ],
-      "music": {
-        "tempo": "fast",
-        "drive": "groove",
-        "sound": "dark"
-      },
+      "music": {},
       "bildwelten": [
         "club_red",
         "night_haze",
@@ -178,11 +173,6 @@
         "curves=all='0/0.035 1/1'"
       ],
       "tint": 0.2,
-      "mix": {
-        "club": 0.5,
-        "ballet": 0.3,
-        "dance": 0.2
-      },
       "private_only": true
     }
   },

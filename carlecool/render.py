@@ -161,7 +161,7 @@ class Layers:
     def _end_card(self, brief: Brief) -> None:
         """Owner feedback: the cover belongs at the END only. The loop stays seamless through the audio crossfade
         and a hard cut on the downbeat back to shot 1."""
-        if brief.title_card is None:
+        if brief.title_card is None or not brief.end_card:
             return
         from .titlecard import COVER_CARD_SECONDS, TITLE_SECONDS, make_cover_card, make_title_card
         title, artist = brief.title_card
