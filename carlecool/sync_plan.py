@@ -14,6 +14,12 @@ every clear impulse of a clip (clip_motion.py) is tried on every accent inside t
   * tempo 0.92–1.08 only when two impulses then hit two accents, and only with enough source
     frames (no repeated ones);
   * no clear impulse: the shot keeps its cut on the music and is NOT counted as motion sync.
+
+`care` (a story that lives from movement, data/blur-club.json "movement"; None = as before): every clear movement of the
+finished Reel should belong to the music, not only the planned one. Then a movement beside every heard accent costs as
+much as a hit is worth, a shot without a hit shows a stretch of its clip that is quiet between the accents, or one
+whose landing, stop, start or turn (clip_motion.events) lies on an accent, and both halves of the loop are judged
+together. Nothing is moved inside a clip: the choreography stays, only its start changes.
 """
 from __future__ import annotations
 
@@ -41,6 +47,9 @@ MIN_LEAD = 0.15              # … and a rival movement nearly as fast can overt
 MAX_RENDERS = 3              # other placements rendered for a shot whose movement does not show
 CLOSE_S = 0.08               # … when none does: within the sync limit is better than not at all
 MATCH_S = 0.3                # finished file: search range around the accent
+ON_ACCENT_S = 0.06           # `care`: this close to a heard accent a movement belongs to it (the limit is 0.08)
+EVENT_NEAR_S = 0.03          # ... and a landing or a stop is put this exactly
+FAR = 0.02                   # ... cost per second a shot moves away from the stretch chosen for it
 CUT_REACH = 0.25             # a cut belongs to a sound this close (validation.MATCH_WINDOW_S)
 SILENT_CUT, MOVED_CUT = 1.0, 0.6   # cost of a cut nobody hears / of moving one as far as allowed
 NO_ACCENT_INSIDE = 0.2       # … and of a shot without any accent for a movement: never worth a silent cut
@@ -131,9 +140,10 @@ def with_movement(paths: dict) -> set:
 
 
 def placements(source: int, start: float, length: float, duration: float, record, grid: dict,
-               samples=(), best=None, near=None, shown=None) -> list[dict]:
+               samples=(), best=None, near=None, shown=None, care=None, heard=()) -> list[dict]:
     """Every way to put a movement of this clip on an accent of this shot, best first.
     `shown(offset, length)`: the impulses still clear in that window at 24 fps; others do not count."""
+    second = (care or {}).get("second", SECOND)
     found = (record or {}).get("impulses") or []
     cuts = (record or {}).get("cuts") or ()
     inside = [a for a in sorted(grid) if start + MARGIN_START < a < start + length - MARGIN_END]
@@ -168,6 +178,8 @@ def placements(source: int, start: float, length: float, duration: float, record
             a = min(inside, key=lambda x: abs(x - at))
             if abs(a - at) <= TOLERANCE_S / 2 and a not in hits:
                 hits[a] = im
+            elif care:
+                beside += _beside(im, at, care, heard)
             else:
                 beside += BESIDE * im["strength"] * im["confidence"]
         if not hits:
@@ -178,7 +190,7 @@ def placements(source: int, start: float, length: float, duration: float, record
             quality += 0.4 * max(0.0, min(offset + span, sum(best)) - max(offset, best[0])) / span
         values = sorted((WEIGHTS["accent"] * grid[a] + WEIGHTS["strength"] * im["strength"]
                          + WEIGHTS["confidence"] * im["confidence"] for a, im in hits.items()), reverse=True)
-        score = values[0] + SECOND * sum(values[1:]) + WEIGHTS["quality"] * quality - beside
+        score = values[0] + second * sum(values[1:]) + WEIGHTS["quality"] * quality - beside
         return {"score": round(score - (TEMPO_COST if speed != 1.0 else 0.0)
                                - (TAIL_COST if offset > room - TAIL_S else 0.0), 4), "shot": Shot(source, round(offset, 4), length),
                 "speed": speed, "hits": {key(a): (source, im["t"]) for a, im in hits.items()}, "poor": bad}
@@ -193,6 +205,44 @@ def placements(source: int, start: float, length: float, duration: float, record
                     if TEMPO[0] <= speed <= TEMPO[1] and fresh * speed >= MIN_FRESH_FPS:
                         out.append(rate(one["t"] - (a - start) * speed, round(speed, 5), one))
     return sorted((c for c in out if c), key=lambda c: -c["score"])
+
+
+def _beside(im, at: float, care: dict, heard) -> float:
+    """What a clear movement at `at` costs when no heard accent is near."""
+    if any(abs(at - h) <= ON_ACCENT_S for h in heard):
+        return 0.0
+    return care["beside"] * (0.5 + im["strength"])
+
+
+def quiet(source: int, start: float, length: float, duration: float, record, grid: dict, *, care: dict, heard=(),
+          current=0.0, samples=(), shown=None, happens=(), near=None, taken=(), apart=()) -> dict | None:
+    """The best stretch of this clip for a shot without a movement on an accent: as few clear movements beside the
+    music as possible, then a landing, stop, start or turn on an accent, then close to the stretch chosen before.
+    {"offset", "score", "beside", "event"}; None: no clean stretch. `apart`: starts that were rendered already."""
+    room = duration - length
+    if room < -1e-6:
+        return None
+    inside = [a for a in sorted(grid) if start + MARGIN_START < a < start + length - MARGIN_END]
+    offsets = {round(min(max(0.0, current), room), 4), *(round(k * 0.1, 4) for k in range(int(room / 0.1) + 1))}
+    offsets |= {round(e["t"] - (a - start), 4) for e in happens for a in inside if 0 <= e["t"] - (a - start) <= room}
+    best = None
+    for offset in sorted(offsets, key=lambda o: abs(o - current)):
+        if (near is not None and abs(offset - current) > PAYOFF_NEAR_S) or any(abs(offset - x) < 0.15 for x in apart):
+            continue
+        if crossing(offset, length, (record or {}).get("cuts") or ()) or (samples and poor(offset, length, samples)) \
+                or _overlap((offset, offset + length), taken) > 1 / FPS:
+            continue
+        seen = [im for im in (shown(offset, length) if shown else (record or {}).get("impulses") or ())
+                if im["strength"] >= MIN_STRENGTH and offset < im["t"] < offset + length]
+        costs = [c for im in seen if (c := _beside(im, start + im["t"] - offset, care, heard))]
+        on = [(care["events"] * grid[a] * e["strength"], a, e) for e in happens for a in inside
+              if abs(start + e["t"] - offset - a) <= EVENT_NEAR_S]
+        top = max(on, key=lambda x: x[0], default=None)
+        score = (top[0] if top else 0.0) + 0.1 * (len(seen) - len(costs)) - sum(costs) - FAR * abs(offset - current)
+        if best is None or score > best["score"] + 1e-9:
+            best = {"offset": offset, "score": round(score, 4), "beside": len(costs),
+                    "event": None if top is None else {"kind": top[2]["kind"], "at_s": round(top[1], 3)}}
+    return best
 
 
 def _why(record, start, length, duration, grid, shown=None) -> dict:
@@ -308,7 +358,8 @@ def _exchange(board, value, fixed, durations, groups, coherence, report, spare=(
 
 
 def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep_clip=frozenset(), payoff=None,
-         calm=(), samples=lambda k: (), best=lambda k: None, shown=None, preview=None, groups=None, coherence=lambda b: None, spare=()) -> dict:
+         calm=(), samples=lambda k: (), best=lambda k: None, shown=None, preview=None, groups=None, coherence=lambda b: None, spare=(),
+         care=None, heard=(), happens=lambda k: ()) -> dict:
     """{"board", "points", "impulses", "speeds" (Shot → playback speed), "report"}.
 
     `fixed`: shots nobody touches; `keep_clip`: shots that keep their clip; `payoff`: slot of the
@@ -317,6 +368,7 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
     report: dict = {"exchanged": [], "synced": [], "tempo": {}, "no_clear_impulse": [], "not_placeable": [], "tried": {}, "why": {}}
     cache: dict = {}
     windows: dict = {}
+    quieter: dict = {}
 
     def ways(source, i):
         if (source, i) not in cache:
@@ -324,8 +376,19 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
             cache[source, i] = placements(source, starts[i], sh.duration, durations[source], records.get(source), grid,
                                           samples(source), best(source),
                                           (sh.source_offset, sh.source_offset + sh.duration) if i == payoff else None,
-                                          (lambda o, n: shown(source, o, n)) if shown else None)
+                                          (lambda o, n: shown(source, o, n)) if shown else None, care, heard)
         return cache[source, i]
+
+    def still(source, i, taken=()):
+        """The quiet stretch of this clip for shot i (`care`)."""
+        sh = board[i]
+        if (source, i, len(taken)) not in quieter:
+            quieter[source, i, len(taken)] = quiet(
+                source, starts[i], sh.duration, durations[source], records.get(source), grid, care=care, heard=heard,
+                current=sh.source_offset if source == sh.source_index else 0.0, samples=samples(source),
+                shown=(lambda o, n: shown(source, o, n)) if shown else None, happens=happens(source),
+                near=True if i == payoff else None, taken=taken)
+        return quieter[source, i, len(taken)]
 
     def clean(source, length):
         key_ = (source, round(length, 3))
@@ -340,6 +403,9 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
             fits = (records.get(source) or {}).get("fits") or {}
             return 0.5 * max(fits.get("hold", 0.0), fits.get("flow", 0.0)) - 0.3 * fits.get("hit", 0.0)
         got = ways(source, i)
+        if care:
+            calmer = still(source, i)
+            return max(got[0]["score"] if got else -9.0, calmer["score"] if calmer else -NO_CLEAN_WINDOW)
         if got:
             return max(0.0, got[0]["score"])
         return 0.0 if clean(source, board[i].duration) else -NO_CLEAN_WINDOW
@@ -394,7 +460,12 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
             report["tried"][i + 1] = [len(ways(k, i)), tries.get(i, 0)]
             report["why"][i + 1] = _why(records[k], starts[i], sh.duration, durations[k], grid,
                                         (lambda o, n, k=k: shown(k, o, n)) if shown else None)
-        if i != payoff and _overlap((sh.source_offset, sh.source_offset + sh.duration), taken.get(k, ())) > 1 / FPS:
+        if care:
+            calmer = still(k, i, taken.get(k, []))
+            if calmer is not None:
+                board[i] = Shot(k, round(calmer["offset"], 4), sh.duration)
+                report.setdefault("quiet", {})[i + 1] = {x: calmer[x] for x in ("beside", "event")}
+        elif i != payoff and _overlap((sh.source_offset, sh.source_offset + sh.duration), taken.get(k, ())) > 1 / FPS:
             board[i] = Shot(k, choose(sh.duration, durations[k], sh.source_offset, records.get(k), samples(k), best(k),
                                       taken[k]), sh.duration)
         taken.setdefault(k, []).append((board[i].source_offset, board[i].source_offset + sh.duration))
@@ -403,7 +474,7 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
 
 
 def ends(board, grid: dict, records: dict, durations, slots, *, sealed=False, allow=lambda shot: True,
-         samples=lambda k: (), best=lambda k: None, shown=None, preview=None) -> dict:
+         samples=lambda k: (), best=lambda k: None, shown=None, preview=None, care=None, heard=(), happens=lambda k: ()) -> dict:
     """The first and the last shot, planned when their clips are final (after format, ending and loop).
 
     They keep their clip and play in real time; only the moment inside the clip moves. `allow(shot)`:
@@ -413,6 +484,8 @@ def ends(board, grid: dict, records: dict, durations, slots, *, sealed=False, al
     board, starts = list(board), _starts(board)
     last = len(board) - 1
     out: dict = {"points": [], "impulses": {}, "synced": []}
+    if care and sealed and slots:
+        return _loop_pair(board, starts, grid, records, durations, allow, samples, best, shown, preview, care, heard)
 
     def moved(i, shot):
         """The board with this shot, and with its partner when the loop is closed; None = not possible."""
@@ -463,6 +536,65 @@ def ends(board, grid: dict, records: dict, durations, slots, *, sealed=False, al
     return dict(out, board=board)
 
 
+def _loop_pair(board, starts, grid, records, durations, allow, samples, best, shown, preview, care, heard) -> dict:
+    """`ends` for a closed loop with `care`: both halves are one piece of the same clip, so every place for it is
+    judged by the movements of both, the ones on accents and the ones beside them."""
+    last = len(board) - 1
+    head, tail = board[0], board[last]
+    k, span = head.source_index, tail.duration + head.duration
+    record, room = records.get(k), durations[k] - span
+    if k != tail.source_index or room < -1e-6:
+        return {"board": board, "points": [], "impulses": {}, "synced": []}
+    view = (lambda o, n: shown(k, o, n)) if shown else None
+    taken = [(s.source_offset, s.source_offset + s.duration) for s in board[1:last] if s.source_index == k]
+    halves = ((0, tail.duration, head.duration), (last, 0.0, tail.duration))      # slot, place in the piece, length
+
+    def judged(offset):
+        """(score, {slot: movements on accents}) of the piece that starts at `offset`."""
+        if offset < 0 or offset > room + 1e-6 or crossing(offset, span, (record or {}).get("cuts") or ()) \
+                or (samples(k) and poor(offset, span, samples(k))) or _overlap((offset, offset + span), taken) > 1 / FPS:
+            return None
+        score = 0.0
+        for slot, at, length in halves:
+            for im in (view(offset + at, length) if view else (record or {}).get("impulses") or ()):
+                when = starts[slot] + im["t"] - offset - at
+                if im["strength"] < MIN_STRENGTH or not starts[slot] <= when <= starts[slot] + length:
+                    continue
+                cost = _beside(im, when, care, heard)
+                score += -cost if cost else 0.3
+        return score
+    options = []
+    for slot, at, length in halves:
+        for c in placements(k, starts[slot], length, durations[k], record, grid, samples(k), best(k), None, view, care, heard):
+            offset = round(c["shot"].source_offset - at, 4)
+            if c["speed"] == 1.0 and not c["poor"] and (score := judged(offset)) is not None:
+                options.append((round(score + 0.5 * max(0.0, c["score"]), 4), offset, slot, c))
+    for offset in [tail.source_offset, *(round(n * 0.1, 4) for n in range(int(max(0.0, room) / 0.1) + 1))]:
+        if (score := judged(offset)) is not None:
+            options.append((round(score - FAR * abs(offset - tail.source_offset), 4), offset, None, None))
+    tries = 0
+    for _, offset, slot, c in sorted(options, key=lambda o: (-o[0], abs(o[1] - tail.source_offset))):
+        hits: dict = {}
+        if c is not None:
+            if preview is not None:
+                if tries >= 2 * MAX_TRIES:
+                    continue
+                tries += 1
+                c = confirm(c, starts[slot], preview)
+                if c is None:
+                    continue
+                offset = round(c["shot"].source_offset - (tail.duration if slot == 0 else 0.0), 4)
+                if judged(offset) is None:
+                    continue
+            hits = c["hits"]
+        first = Shot(k, round(offset + tail.duration, 4), head.duration)
+        if not allow(first):
+            continue
+        new = [first, *board[1:last], Shot(k, round(offset, 4), tail.duration)]
+        return {"board": new, "points": sorted(hits), "impulses": dict(hits), "synced": [slot + 1] if hits else []}
+    return {"board": board, "points": [], "impulses": {}, "synced": []}
+
+
 def seen_in_shot(part, points, length: float) -> tuple[int, float | None]:
     """How many of these accents (seconds after the shot's start) carry a clear movement in the rendered
     shot, at most one frame beside: the instrument of the finished file, before the Reel is joined. And how
@@ -472,8 +604,23 @@ def seen_in_shot(part, points, length: float) -> tuple[int, float | None]:
     return seen, errors[0] / 1000 if not seen and len(points) == len(errors) == 1 else None
 
 
+def movements(part, start: float, length: float, heard) -> tuple[int, int]:
+    """(on, beside): the clear movements of a rendered shot that belong to a heard accent, and the others."""
+    from . import clip_motion
+    frames, times = clip_motion.decode(part)
+    if len(frames) < 6:
+        return 0, 0
+    fresh = clip_motion.fresh_frames(frames, between=True)
+    mid, speed, error, _ = clip_motion.motion(frames[fresh], (times - times[0])[fresh])
+    half = 0.5 / FPS
+    found = [m["t"] for m in clip_motion.impulses(mid, clip_motion.smooth(mid, speed), [-half, length - half], error)
+             if m["strength"] >= MIN_STRENGTH and m["t"] <= length]
+    on = sum(any(abs(start + t - h) <= CLOSE_S for h in heard or ()) for t in found)
+    return on, len(found) - on
+
+
 def another(board, i: int, grid: dict, records: dict, durations, takes: list, *, tail=0.0, payoff=None,
-            samples=lambda k: (), best=lambda k: None, shown=None, preview=None) -> dict | None:
+            samples=lambda k: (), best=lambda k: None, shown=None, preview=None, care=None, heard=(), happens=lambda k: ()) -> dict | None:
     """The next placement of shot i with its clip, in real time, that was not rendered yet: the last one moved
     by what its movement was late or early in the picture, else the next best one."""
     tried, last = [t["shot"] for t in takes], takes[-1]
@@ -488,12 +635,12 @@ def another(board, i: int, grid: dict, records: dict, durations, takes: list, *,
         return (a >= 0 and round(a * FPS) not in old and a + sh.duration + tail <= durations[k]
                 and _overlap((a, a + sh.duration), taken) <= 1 / FPS
                 and not crossing(a, sh.duration, (records.get(k) or {}).get("cuts") or ()))
-    if last.get("late") is not None:
+    if last.get("late") is not None and last["points"]:
         a, p = round(last["shot"].source_offset + last["late"], 4), last["points"][0]
         if possible(a) and not (samples(k) and poor(a, sh.duration, samples(k))):
             return {"shot": Shot(k, a, sh.duration), "points": [p], "impulses": {key(p): (k, a + p - start)}, "slowmo": 1.0}
     for c in placements(k, start, sh.duration, durations[k], records.get(k), grid, samples(k), best(k), near,
-                        (lambda o, n: shown(k, o, n)) if shown else None):
+                        (lambda o, n: shown(k, o, n)) if shown else None, care, heard):
         if c["speed"] != 1.0 or c["score"] <= 0 or c["poor"] or tries >= MAX_TRIES:
             continue
         if preview is not None:
@@ -501,6 +648,16 @@ def another(board, i: int, grid: dict, records: dict, durations, takes: list, *,
             c = confirm(c, start, preview)
         if c is not None and possible(c["shot"].source_offset):
             return {"shot": c["shot"], "points": sorted(c["hits"]), "impulses": dict(c["hits"]), "slowmo": 1.0}
+    if care:        # no other movement fits: a calmer stretch, away from the ones that were rendered
+        view = (lambda o, n: shown(k, o, n)) if shown else None
+        calm = quiet(k, start, sh.duration, durations[k] - tail, records.get(k), grid, care=care, heard=heard,
+                     current=tried[0].source_offset, samples=samples(k), shown=view, happens=happens(k),
+                     near=True if i == payoff else None,
+                     taken=taken,
+                     apart=[t.source_offset for t in tried])
+        if calm is not None and possible(calm["offset"]):
+            return {"shot": Shot(k, calm["offset"], sh.duration), "points": [], "impulses": {},
+                    "slowmo": last.get("slowmo", 1.0)}
     return None
 
 
@@ -511,9 +668,9 @@ def next_take(takes: list, propose) -> dict | None:
     def worth(t):
         beside = abs(t["late"]) if t.get("late") is not None else 9.0       # clear, but more than a frame beside
         close = 1 - beside / (2 * CLOSE_S) if beside <= CLOSE_S else 0.0
-        return 2 * (t["seen"] + close) - len(t["points"]) - bool(t.get("still"))
+        return 2 * (t["seen"] + close) - len(t["points"]) - bool(t.get("still")) - 1.5 * (t.get("stray") or 0)
     last = takes[-1]
-    if (last["seen"] >= len(last["points"]) and not last.get("still")) or len(takes) > MAX_RENDERS + 1:
+    if (last["seen"] >= len(last["points"]) and not last.get("still") and not last.get("stray")) or len(takes) > MAX_RENDERS + 1:
         return None
     new = propose(takes) if len(takes) <= MAX_RENDERS else None
     if new is not None:

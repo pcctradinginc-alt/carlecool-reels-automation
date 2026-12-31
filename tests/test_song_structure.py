@@ -61,7 +61,8 @@ def test_events_are_cut_to_the_excerpt():
 # ---- the owner's markers
 def test_the_template_has_every_song_of_the_pool_and_no_values():
     data = json.loads(Path("data/song-markers.json").read_text(encoding="utf-8"))
-    assert len(data["songs"]) == 10
+    assert len(data["songs"]) == 13            # ten of the pool and the three of the EP (made at one tempo)
+    assert sorted(s["bpm"] for s in data["songs"].values() if s.get("steady")) == [140.0, 141.0, 141.0]
     for track, entry in data["songs"].items():
         assert track.isdigit() and entry["title"] and set(song_markers.FIELDS) <= set(entry)
         song_markers.check(entry)      # filled-in values must stay readable

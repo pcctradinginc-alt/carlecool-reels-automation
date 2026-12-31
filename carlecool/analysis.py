@@ -432,12 +432,21 @@ def _librosa_features(y22: np.ndarray, sr: int, max_seconds: float, genre: str,
     print("Beat timing: " + (f"moved onto the attack by {correction['median_ms']} ms "
                              f"(IQR {correction['iqr_ms']} ms, {correction['snapped']} beats on their own hit)"
                              if correction["applied"] else f"unchanged ({correction['why']})"))
-    marked = markers or {}
+    marked = dict(markers or {})
     first_one = None
+    if marked.get("steady"):
+        from . import validation        # the ear the cuts are placed with, over the whole song
+        exact = song_markers.steady_grid(validation.band_accents(y22, sr), marked["bpm"])
+        print(f"One tempo: {exact[0]:.3f} BPM, first beat at {exact[1]:.3f} s, fit {exact[2]:.2f}" if exact else
+              "One tempo: the accents do not stand on one grid, the tracked beats are used")
+        if exact:
+            marked.update(grid=exact, bpm=exact[0])
     if "bpm" in marked or "first_downbeat_s" in marked:
         beat_times, first_one = song_markers.beat_grid(beat_times, marked, track_seconds)
         beat_frames = librosa.time_to_frames(beat_times, sr=sr, hop_length=hop)
         bpm = marked.get("bpm", bpm)
+        if "grid" in marked and "first_downbeat_s" not in marked:
+            first_one = None            # the grid knows the beats; which of them is the "one" is heard in the bass
     shift_s = correction["median_ms"] / 1000.0 if correction["applied"] else 0.0
     # Kick/bass onsets (<150 Hz) mark the "one" in most electronic and pop music.
     mel = librosa.feature.melspectrogram(y=y22, sr=sr, hop_length=hop, n_mels=64, fmax=8000)

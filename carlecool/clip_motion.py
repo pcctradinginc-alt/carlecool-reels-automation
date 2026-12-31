@@ -79,8 +79,9 @@ def fresh_frames(frames, between: bool = False) -> np.ndarray:
     return out
 
 
-def motion(frames, times):
-    """(middle of each step, subject speed in heights / s, unexplained change, unexplained area)."""
+def motion(frames, times, ways: list | None = None):
+    """(middle of each step, subject speed in heights / s, unexplained change, unexplained area). `ways` collects the
+    direction (right, down) the moving part takes against the camera in each step, in heights / s."""
     import cv2
     h, w = frames.shape[1:]
     g = frames.astype(np.float32)
@@ -93,7 +94,10 @@ def motion(frames, times):
     for i, (a, b) in enumerate(zip(g, g[1:])):
         v = flow.calc(b, a, None)
         camera = np.median(v.reshape(-1, 2), axis=0)
-        speed[i] = np.percentile(np.hypot(v[..., 0] - camera[0], v[..., 1] - camera[1]), 90) / h
+        fast = np.hypot(v[..., 0] - camera[0], v[..., 1] - camera[1])
+        speed[i] = np.percentile(fast, 90) / h
+        if ways is not None:
+            ways.append((v[fast >= speed[i] * h].mean(axis=0) - camera) / h / max(1e-3, float(times[i + 1] - times[i])))
         moved = cv2.remap(a, xs + v[..., 0], ys + v[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         rest = np.abs(moved.astype(np.float32) - b)[4:-4, 4:-4] / 40
         # empty (black or even) parts say nothing: compare with the part that shows something
@@ -158,6 +162,45 @@ def impulses(mid, curve, cuts=(), error=None) -> list[dict]:
                     "confidence": round(0.4 + 0.3 * min(1.0, (rise - MIN_RISE) / 0.35)
                                         + 0.3 * min(1.0, (above - MIN_ABOVE) / 2.0), 2)})
     return out
+
+
+EVENT_SPEED = 0.3           # picture heights per second on the moving side of a stop or a start
+EVENT_CHANGE = 0.35         # the still side has at most this share of that speed
+EVENT_TURN = -0.5           # cosine between the way before and after: at least 120 degrees
+EVENT_GAP_S = 0.3
+
+
+def events(mid, curve, ways, cuts=(), error=None) -> list[dict]:
+    """What a dancer does besides the fast strokes (`impulses`): [{"t", "kind", "strength"}] with
+    "land" (a way down ends: a jump, a foot on the floor), "stop", "start" and "turn" (the way reverses: a swing, the top
+    of a jump, a change of direction). One moment is one event, the clearest one counts."""
+    ways, found = np.asarray(ways, dtype=float).reshape(-1, 2), []
+    for i in range(2, len(mid) - 2):
+        if any(abs(c - mid[i]) < 0.25 for c in cuts):
+            continue
+        a = (mid >= mid[i] - 0.21) & (mid < mid[i] - 0.02)
+        b = (mid > mid[i] + 0.02) & (mid <= mid[i] + 0.21)
+        if a.sum() < 3 or b.sum() < 3 or (error is not None and float(error[a | b].mean()) >= CUT_ERROR):
+            continue
+        before, after = float(curve[a].mean()), float(curve[b].mean())
+        top, low = max(before, after), min(before, after)
+        one, two = ways[a].mean(axis=0), ways[b].mean(axis=0)
+        kind = None
+        if top >= EVENT_SPEED and low <= EVENT_CHANGE * top:
+            kind = "start" if after > before else "land" if one[1] > 0.7 * float(np.hypot(*one)) else "stop"
+            clear = 1 - low / top
+        elif low >= 0.5 * EVENT_SPEED and top >= EVENT_SPEED:
+            straight = min(float(np.hypot(*one)) / before, float(np.hypot(*two)) / after)
+            cosine = float(one @ two) / max(1e-6, float(np.hypot(*one)) * float(np.hypot(*two)))
+            if cosine <= EVENT_TURN and straight >= 0.4:
+                kind, clear = "turn", -cosine * straight
+        if kind:
+            found.append({"t": round(float(mid[i]), 4), "kind": kind, "strength": round(min(1.0, top) * min(1.0, clear), 2)})
+    out: list[dict] = []
+    for e in sorted(found, key=lambda e: -e["strength"]):
+        if all(abs(e["t"] - o["t"]) >= EVENT_GAP_S for o in out):
+            out.append(e)
+    return sorted(out, key=lambda e: e["t"])
 
 
 def _runs(flags, times, shortest: float) -> list[list[float]]:
@@ -249,8 +292,19 @@ def _at_reel_rate(path: str):
     ticks = np.arange(0.0, float(times[-1]) + 1e-6, 1 / REEL_FPS)
     right = np.clip(np.searchsorted(times, ticks), 1, len(times) - 1)
     near = np.where(ticks - times[right - 1] <= times[right] - ticks, right - 1, right)
-    mid, speed, error, _ = motion(frames[near], ticks)
-    return mid, speed, error
+    ways: list = []
+    mid, speed, error, _ = motion(frames[near], ticks, ways)
+    return mid, speed, error, np.array(ways)
+
+
+def happenings(path) -> list[dict]:
+    """The events (landing, stop, start, turn) of a whole clip at the Reel's 24 frames."""
+    data = _at_reel_rate(str(path))
+    if data is None:
+        return []
+    mid, speed, error, ways = data
+    cuts = (for_file(Path(path)) or {}).get("cuts") or ()
+    return events(mid, smooth(mid, speed, cuts), ways, cuts, error)
 
 
 def shown(path, offset: float, length: float) -> list[dict]:
@@ -260,7 +314,7 @@ def shown(path, offset: float, length: float) -> list[dict]:
     data = _at_reel_rate(str(path))
     if data is None:
         return []
-    mid, speed, error = data
+    mid, speed, error, _ = data
     inside = (mid >= offset) & (mid <= offset + length)
     if inside.sum() < 5:
         return []

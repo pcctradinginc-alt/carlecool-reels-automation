@@ -24,6 +24,7 @@
    "palette": {"name": "Dirty Lavender", "lead": {"urban_raw": "#c0b5d9", "cover_pastel": "#c0b5d9", "neon_pastel": "#b48cff"}, "neon": ["#b48cff", "#8fdcff"]},
    "shares": {"ballet": 0.70, "dance": 0.10, "club": 0.15, "light": 0.05},
    "scenes": {"luma": [0.12, 0.45], "movement": "calm"},
+   "movement": {"beside": 0.5, "second": 0.4, "events": 0.2},
    "payoff": ["ballet"],
    "cut": {"avg": [1.4, 2.4], "min": 0.7, "max": 4.5, "slowmo": [0.1, 0.3]},
    "effects": ["blur_to_sharp", "double_exposure"],
@@ -41,6 +42,7 @@
    "palette": {"name": "Acid Concrete", "lead": {"urban_raw": "#b7c4a2", "cover_pastel": "#c4dcae", "neon_pastel": "#c8f25c"}, "neon": ["#c8f25c", "#ff5fb0"]},
    "shares": {"ballet": 0.45, "dance": 0.35, "club": 0.20, "light": 0.0},
    "scenes": {"luma": [0.05, 0.50], "movement": "strong"},
+   "movement": {"beside": 0.4, "second": 0.8, "events": 0.4},
    "payoff": ["ballet", "dance"],
    "cut": {"avg": [0.8, 1.5], "min": 0.4, "max": 3.0, "slowmo": [0.0, 0.1]},
    "effects": ["motion_echo", "blur_to_sharp"],
@@ -57,6 +59,7 @@
    "palette": {"name": "Peach Afterglow", "lead": {"urban_raw": "#ecd89f", "cover_pastel": "#f1adaa", "neon_pastel": "#ff8fb8"}, "neon": ["#ff6fb5", "#7ff0c8"]},
    "shares": {"ballet": 0.65, "dance": 0.15, "club": 0.10, "light": 0.10},
    "scenes": {"luma": [0.38, 0.75], "movement": "calm"},
+   "movement": {"beside": 0.5, "second": 0.4, "events": 0.2},
    "payoff": ["ballet"],
    "cut": {"avg": [1.6, 2.8], "min": 0.8, "max": 5.0, "slowmo": [0.2, 0.5]},
    "effects": ["double_exposure", "blur_to_sharp"],
@@ -67,5 +70,5 @@
    }
   }
  },
- "long_cut": {"avg": [3.6, 5.6], "min": 2.0, "max": 8.5, "slowmo": [0.0, 0.5]}
+ "long_cut": {"avg": [3.2, 5.6], "min": 2.0, "max": 8.5, "slowmo": [0.0, 0.5]}
 }

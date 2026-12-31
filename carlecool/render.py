@@ -23,7 +23,7 @@ from . import beat_zoom, look as look_mod, reach, reel_check, reframe, sampling,
 from .cinematic import FPS
 from .edit import plan_edit
 from .edit_plan import Brief, EditPlan
-from .media import LOOP_CROSSFADE, REEL_AAC, count_frames, filter_path, loop_audio_graph, probe_duration, run as _run
+from .media import LOOP_CROSSFADE, REEL_AAC, count_frames, filter_path, loop_audio_graph, loop_gain, probe_duration, run as _run
 
 # Picture clean-up and grain (see grain_filter).
 CLEAN_UP = os.getenv("CARLECOOL_CLEANUP", "on").strip().lower() not in ("off", "false", "0", "no")
@@ -100,23 +100,26 @@ def render_reel(audio: Path, videos: list[Path], features, output: Path, length:
     parts = [_shot(brief, plan, layers, shots, i, retake) for i in range(len(plan.shots))]
     picture = _join(brief, plan, parts, layers.grain, shots)
 
-    def mux(start: float) -> None:
-        _mux(picture, brief.audio, start, brief.length, brief.output)
+    small = []
+
+    def mux(start: float, trim: float = 0.0) -> None:
+        _mux(picture, brief.audio, start, brief.length, brief.output, trim)
+        small[:] = [brief.fit_email and _fit_email(brief.output)]
     mux(features.excerpt_start)
-    small = brief.fit_email and _fit_email(brief.output)
-    return _report(brief, plan, retake, layers, shots, bool(small),
-                   reel_check.check(brief, plan, retake, shots, brief.output, mux))
+    checked = reel_check.check(brief, plan, retake, shots, brief.output, mux)
+    return _report(brief, plan, retake, layers, shots, bool(small[0]), checked)
 
 
-def _mux(picture: Path, audio: Path, start: float, length: float, output: Path) -> None:
-    """The finished picture and its sound in one file, both to their own end.
+def _mux(picture: Path, audio: Path, start: float, length: float, output: Path, trim: float = 0.0) -> None:
+    """The finished picture and its sound in one file, both to their own end. The sound is the song and nothing else:
+    clips are joined without theirs. `trim` (dB): the correction after a true peak that was too high.
 
     No "-t" and no "-frames:v" here: `_join` gives the picture its exact number of frames and the audio graph is cut
     to the same length. A rounded -t dropped the last frame (a hitch at the loop point); a frame limit on the copied
     picture made FFmpeg drop the last sound of quiet song parts (dry run 52380739788: 99 ms of silence at the loop).
     """
     _run([*QUIET, "-i", str(picture), "-i", str(audio),
-          "-filter_complex", loop_audio_graph(audio, start, length),
+          "-filter_complex", loop_audio_graph(audio, start, length, round(loop_gain(audio, start, length) + trim, 2)),
           "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", *REEL_AAC, "-movflags", "+faststart", str(output)])
 
 

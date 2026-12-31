@@ -54,7 +54,7 @@ SCENE_FLASHES = 2      # ... and in a scene: cuts and contrast of the edit come 
 SMOOTH_S = (0.2, 0.4)  # length of the light trail that swallows a strobe
 BLACK = 18             # mean grey level (0–255) below which the graded picture is just black
 LIT_S = 2.5            # shortest usable stretch without black
-LONG_SHOTS = 3         # a "long" Reel: two or three takes ...
+LONG_SHOTS = 4         # a "long" Reel: three takes, the one around the loop is cut in two by the start of the video ...
 LONG_TAKE_S = 7.0      # ... each from a scene that could carry half of it
 
 REEL: dict | None = None   # chapter and variant of the Reel being made (use / reset)
@@ -83,6 +83,8 @@ def check(doc: dict) -> dict:
             raise ValueError(f"blur-club.json, {code}: scenes")
         if not c["effects"] or set(c["effects"]) - set(EFFECTS) or not c["payoff"] or set(c["payoff"]) - {"ballet", "dance"}:
             raise ValueError(f"blur-club.json, {code}: effects or payoff")
+        if set(c["movement"]) != {"beside", "second", "events"} or not all(0 <= v <= 1 for v in c["movement"].values()):
+            raise ValueError(f"blur-club.json, {code}: movement")
         if set(c["palette"]["lead"]) != set(COLOURS) or not c["palette"]["neon"]:
             raise ValueError(f"blur-club.json, {code}: palette")
         for name, v in c["variants"].items():
@@ -163,7 +165,7 @@ def use(track_id, variant: str = "", previews=(), run_key: str = "") -> dict:
             "zones": dict(doc["colours"][colour], lead=chapter["palette"]["lead"][colour], neon=chapter["palette"]["neon"]),
             "code": code, "variant": name, "name": chapter["name"], "form": chosen["form"], "effect": effect,
             "start_s": float(chosen["start_s"]), "bars": int(chosen["bars"]), "shares": shares_of(chapter),
-            "scenes": chapter["scenes"], "payoff": tuple(chapter["payoff"]),
+            "scenes": chapter["scenes"], "movement": chapter["movement"], "payoff": tuple(chapter["payoff"]),
             "cut": dict(doc["long_cut"] if chosen["form"] == "long" else chapter["cut"])}
     print(f"BLUR CLUB [{code}] {chapter['name']}, variant {name}: {chosen['form']}"
           + (f" ({effect})" if effect else "") + f", {chapter['palette']['name']} / {colour}, "
@@ -482,7 +484,9 @@ def story() -> dict:
         return {}
     # One idea per Reel: the cut alone, one carrying effect, or long takes with the small zoom on the beat.
     # No end card: the signature line at the start names artist and track code, the last frame meets the first.
-    out = {"carry": REEL["effect"], "beat_zoom": "on" if REEL["form"] == "long" else "off", "end_card": False}
+    # The loop is planned first: one clip opens and closes the Reel in one movement (edit._cuts_for_loop).
+    out = {"carry": REEL["effect"], "beat_zoom": "on" if REEL["form"] == "long" else "off", "end_card": False, "loop": True,
+           "movement": REEL["movement"]}       # every visible movement belongs to the music (sync_plan, `care`)
     if REEL["form"] == "long":
         out.update(max_shots=LONG_SHOTS, max_shot_s=REEL["cut"]["max"])
     return out
@@ -534,24 +538,32 @@ def stage(board, durations, groups, eligible, slot, scores, locked=()):
 
 
 def _takes(board, durations, groups, eligible, scores) -> list:
-    """The few takes of a long Reel: a dancing body opens, another world answers, a sharp dancing scene ends it. Each
-    clip once, cut times stay, and a take that already fits its place stays too."""
+    """The few takes of a long Reel: a dancing body opens it, other worlds answer, and the take of the opening ends it:
+    played again and again, that is one long take. Every other clip once, cut times stay, and a take that already fits
+    its place stays too. Where the opening clip is too short for that, a sharp dancing scene ends the Reel."""
     from .cinematic import Shot
     from .grace_grit import _free_offset
     out, last = list(board), len(board) - 1
     bodies = [i for i in eligible if groups.get(i) in ("ballet", "dance")]
     sharp = sorted((i for i in eligible if i < len(scores) and scores[i] is not None), key=lambda i: -scores[i])
     placed: dict = {}
+    first = out[0].source_index
+    if last > 1 and first in bodies and durations[first] >= out[0].duration + out[last].duration:
+        placed = {0: first, last: first}
+        if out[last].source_index != first:
+            out[last] = Shot(first, 0.0, out[last].duration)       # its moment follows from the seal (look.seal_loop)
     for k in dict.fromkeys((last, 0, *range(1, last))):
+        if k in placed:
+            continue
         now = out[k].source_index
         if k == last:
             wishes, fits = [*sharp, *bodies], now in sharp
         elif k == 0:
             wishes, fits = bodies, now in bodies
         else:
-            end = groups.get(placed[last])
-            wishes = sorted((i for i in eligible if groups.get(i) in GROUPS), key=lambda i: (groups[i] == end, i))
-            fits = groups.get(now) in GROUPS and groups.get(now) != end
+            near = [groups.get(placed[j]) for j in (k - 1, k + 1) if j in placed]
+            wishes = sorted((i for i in eligible if groups.get(i) in GROUPS), key=lambda i: (near.count(groups[i]), i))
+            fits = groups.get(now) in GROUPS and groups.get(now) not in near
         if fits and now not in placed.values():
             placed[k] = now
             continue

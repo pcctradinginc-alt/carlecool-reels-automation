@@ -167,6 +167,12 @@ class Clips:
     moments: set = field(default_factory=set)            # clips with the human moment (its slot is fixed)
     no_bookend: set = field(default_factory=set)         # never the first or last picture
     motion: list[float] | None = None                    # movement of every clip, measured when needed
+    clean: list[float] | None = None                     # longest stretch without a cut of the clip (story "loop")
+
+    @property
+    def usable(self) -> list[float]:
+        """How long a shot of each clip may be."""
+        return self.clean or self.durations
 
 
 @dataclass
@@ -178,6 +184,7 @@ class Cuts:
     protected: list = field(default_factory=list)        # cuts on them
     notes: list = field(default_factory=list)
     payoff_slot: int | None = None
+    loop_clips: set | None = None                        # clips that can open and close the Reel in one movement
 
 
 def plan_edit(brief: Brief) -> tuple[EditPlan, "Retakes"]:
@@ -192,6 +199,8 @@ def plan_edit(brief: Brief) -> tuple[EditPlan, "Retakes"]:
     heard = heard_accents(brief.audio, brief.features.excerpt_start, brief.length, brief.work) \
         if sync_v4.enabled() and not brief.hook_base else None
     _cuts_on_heard(brief, clips, cuts, heard)
+    if brief.story.get("loop"):
+        _cuts_for_loop(brief, clips, cuts, heard)
     plan = EditPlan(brief.frames, twist=dict(brief.twist), protected=cuts.protected)
     board = _Board(brief, clips, cuts, plan)
     board.opening()
@@ -237,9 +246,11 @@ class Retakes:
         sync.impulses.update(take["impulses"])
         shot, tempo, framing = self.framer.place(i, [take["shot"] if n == i else s for n, s in enumerate(plan.shots)],
                                                  take["slowmo"])
-        plan.replace(i, shot=shot, tempo=tempo, framing=framing, slowmo=take["slowmo"], accent=take["points"][0],
+        plan.replace(i, shot=shot, tempo=tempo, framing=framing, slowmo=take["slowmo"],
+                     accent=take["points"][0] if take["points"] else None,
                      points=[p for p in sync.points if p in take["points"]],
-                     why="the finished shot did not show its movement clearly on the accent")
+                     why="the finished shot did not show its movement clearly on the accent" if take["points"] else
+                     "the finished shot showed movements beside the music")
         return True
 
 
@@ -256,6 +267,14 @@ def _clips(brief: Brief) -> Clips:
         if len(background) >= 4:
             clips.base = background
         clips.no_bookend |= clips.moments
+    if brief.story.get("loop"):
+        from . import clip_motion
+        from .clip_windows import CUT_CLEAR_S
+        clips.clean = []
+        for video, duration in zip(brief.videos, durations):
+            found = sorted((clip_motion.for_file(video) or {}).get("cuts") or ())
+            starts = [0.0, *(c + CUT_CLEAR_S for c in found)]
+            clips.clean.append(max(b - a for a, b in zip(starts, [*found, duration])))
     return clips
 
 
@@ -417,6 +436,61 @@ def _cuts_on_heard(brief: Brief, clips: Clips, cuts: Cuts, heard: list | None) -
     print(f"Sync V4, cuts: {moved} of {len(cuts.intervals) - 1} moved onto an audible accent")
 
 
+LOOP_CHOICE = 3           # so many opening clips should be able to close the loop
+LOOP_ROOM_S = 0.1         # footage the two halves of the loop need beyond their own length
+
+
+def _cuts_for_loop(brief: Brief, clips: Clips, cuts: Cuts, heard: list | None) -> None:
+    """The loop is planned before the clips (story "loop"): the last shot runs into the first one, so ONE clip has to
+    carry both without a cut of its own. Where fewer than LOOP_CHOICE opening clips are long enough, the first and the
+    last cut move to other accents until they are; the cuts between them stay."""
+    pool = [i for i in clips.base if i not in clips.moments and (not brief.opening_pool or i in brief.opening_pool)]
+    rooms = {i: clips.usable[i] - LOOP_ROOM_S for i in pool}
+    if not rooms:
+        return
+    limit = sorted(rooms.values(), reverse=True)[min(LOOP_CHOICE, len(rooms)) - 1]
+    before = cuts.intervals
+    if len(before) < 3 or before[0] + before[-1] > limit:
+        shot_min, shot_max = _limits(brief)
+        cuts.intervals = loop_cuts(before, limit, sorted({*(heard or ()), *(getattr(brief.features, "beats", ()) or ())}),
+                                   shot_min, min(shot_max, max(clips.usable[i] for i in clips.base)), cuts.protected)
+        print(f"Loop: first and last shot {before[0] + before[-1]:.2f} → {cuts.intervals[0] + cuts.intervals[-1]:.2f} s "
+              f"({len(before)} → {len(cuts.intervals)} shots), the opening clips carry {limit:.2f} s")
+        if cuts.payoff_slot is not None:
+            cuts.payoff_slot = min(cuts.payoff_slot, len(cuts.intervals) - 1)
+    need = cuts.intervals[0] + cuts.intervals[-1]
+    cuts.loop_clips = {i for i, seconds in rooms.items() if seconds >= need} if len(cuts.intervals) > 2 else set()
+    print(f"Loop: {len(cuts.loop_clips)} of {len(rooms)} opening clips can also close the Reel ({need:.2f} s in one piece)")
+
+
+def loop_cuts(intervals, limit: float, places, shot_min: float, shot_max: float, protected=()) -> list[float]:
+    """The same edit with a first and a last shot that together last at most `limit` seconds: their cuts move to the
+    nearest `places` (accents) that allow it. At least three shots; no way found: unchanged."""
+    total = sum(intervals)
+    inner = [sum(intervals[:i]) for i in range(1, len(intervals))]
+    first, last = (inner[0], inner[-1]) if len(inner) > 1 else (min(total, limit) * 0.45, total - min(total, limit) * 0.45)
+    spots = sorted({round(p * FPS) / FPS for p in places if 0 < p < total} | {first, last})
+    best = None
+    for a in spots:
+        for b in spots:
+            if b - a < shot_min or a < min(shot_min, first) - 1e-6 or total - b < min(shot_min, total - last) - 1e-6 \
+                    or a + total - b > limit + 1e-6:
+                continue
+            kept = [c for c in inner if a + shot_min <= c <= b - shot_min and c not in (first, last)]
+            edges = [0.0, a, *kept, b, total]
+            if any(not any(abs(p - e) < 1e-3 for e in edges) for p in protected):
+                continue
+            over = sum(max(0.0, y - x - max(shot_max, *intervals)) for x, y in zip(edges, edges[1:]))
+            cost = (over > 1e-6, over, abs(a - first) + abs(b - last) + 0.5 * (len(inner) - len(kept) - 2))
+            if best is None or cost < best[0]:
+                best = (cost, edges)
+    if best is None or best[0][0]:
+        return list(intervals)
+    out = [round(y - x, 4) for x, y in zip(best[1], best[1][1:])]
+    out[-1] = round(total - sum(out[:-1]), 4)
+    return out
+
+
 # ---------------------------------------------------------------- which clip shows where
 class _Board:
     """The storyboard: the opening, three different edits and the choice between them."""
@@ -435,6 +509,7 @@ class _Board:
             from .reach import special_opening
             clips.motion = [look_mod.motion_score(p) for p in brief.videos]
             pool = [i for i in clips.base if i in brief.opening_pool and i not in clips.moments]
+            pool = [i for i in pool if i in (cuts.loop_clips or ())] or pool
             fit = reference_fit(brief.dna or [], pool)
             if not fit and brief.opening_fit:
                 from statistics import median
@@ -466,7 +541,7 @@ class _Board:
         """One edit: (shots, payoff facts, functions, moved by motion)."""
         brief, clips, story = self.brief, self.clips, self.brief.story
         payoff: dict = {}
-        board = build_storyboard(self.cuts.intervals, [clips.durations[i] for i in clips.base], seed=seed,
+        board = build_storyboard(self.cuts.intervals, [clips.usable[i] for i in clips.base], seed=seed,
                                  no_bookend={clips.base.index(i) for i in clips.no_bookend if i in clips.base})
         board = [Shot(clips.base[s.source_index], s.source_offset, s.duration) for s in board]
         if brief.signature_slots and len(clips.base) < len(brief.videos):
@@ -621,10 +696,10 @@ def _music(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> None:
         if payoff.get("slot") is not None:
             locked.add(payoff["slot"])
         if hasattr(mix, "stage"):
-            board, clip = mix.stage(board, clips.durations, groups, clips.base, payoff.get("slot"), brief.emotion or [])
+            board, clip = mix.stage(board, clips.usable, groups, clips.base, payoff.get("slot"), brief.emotion or [])
             if clip is not None:
                 payoff.update(clip=clip, score=brief.emotion[clip])
-        board = mix.balance(board, clips.durations, groups, clips.base, locked)
+        board = mix.balance(board, clips.usable, groups, clips.base, locked)
     matches: list = []
     if brief.v3 and ("match_cut" in brief.techniques or plan.twist.get("means") == "match_cut") and len(board) > 3:
         # Creative Engine V3: free shots reordered for shape / position / colour matches,
@@ -742,14 +817,14 @@ def _balance_again(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) 
     mix, before = mixes.of(brief.story.get("mix_theme")), list(plan.shots)
     staged = plan.shots
     if hasattr(mix, "stage"):
-        staged, clip = mix.stage(plan.shots, clips.durations, groups, clips.base, payoff.get("slot"),
+        staged, clip = mix.stage(plan.shots, clips.usable, groups, clips.base, payoff.get("slot"),
                                  brief.emotion or [], {resolution})
         if clip is not None:
             payoff.update(clip=clip, score=brief.emotion[clip])
     if staged == plan.shots and mix.ratio(plan.shots, groups)["ok"]:
         return
     locked = _bookends(before) | {s for s in (payoff.get("slot"), resolution) if s is not None}
-    plan.shots = mix.balance(staged, clips.durations, groups, clips.base, locked, reuse=True)
+    plan.shots = mix.balance(staged, clips.usable, groups, clips.base, locked, reuse=True)
     t = 0.0
     for old, new in zip(before, plan.shots):
         if old != new:  # the movement placed on the music went with the old take

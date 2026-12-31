@@ -104,6 +104,10 @@ class MusicSync:
             "best": lambda k: clip_windows.best_of(dna[k], durations[k]) if dna and k < len(dna) else None,
             "shown": lambda k, offset, span: clip_motion.shown(videos[k], offset, span),
             "preview": lambda k, offset, span, speed: clip_motion.preview(str(videos[k]), offset, span, speed)}
+        self.care = brief.story.get("movement") if heard else None      # every visible movement belongs to the music
+        self.shown: dict[int, tuple[int, int]] = {}      # finished shot → its clear movements on and beside the accents
+        self.whole = {**self.views, "care": self.care, "heard": tuple(heard or ()),
+                      "happens": lambda k: clip_motion.happenings(videos[k]) if self.care else ()}
 
     # ---- shared by the steps
     def recheck(self, stage: str, board) -> None:
@@ -143,7 +147,7 @@ class MusicSync:
         brief, dna = self.brief, self.brief.dna
         from . import coherence
         return sync_plan.plan(
-            board, self.accents(board), self.records, self.clips.durations, **how, **self.views,
+            board, self.accents(board), self.records, self.clips.durations, **how, **self.whole,
             calm=song_structure.calm_spans(self.song_events, brief.length),
             spare=[k for k in self.clips.base if k not in self.clips.moments],
             groups=brief.story.get("mix_groups"),
@@ -300,7 +304,7 @@ class MusicSync:
             videos[sh.source_index], sh.source_offset, self.timelines.get(sh.source_index)) or {}).get("score", 0.0)
         before = seen(board[0]) if free else 0.0
         outer = sync_plan.ends(board, self.accents(board), self.records, self.clips.durations, free, sealed=sealed,
-                               allow=lambda sh: seen(sh) >= before - OPENING_LOSS, **self.views)
+                               allow=lambda sh: seen(sh) >= before - OPENING_LOSS, **self.whole)
         self.points = sorted(self.points + outer["points"])
         self.impulses.update(outer["impulses"])
         self.report["ends"] = outer["synced"]
@@ -344,11 +348,16 @@ class MusicSync:
     def seen(self, plan, i: int, part: Path) -> dict | None:
         """What the finished shot shows of its movements (None: it has none on the music)."""
         here = plan.points_in(i) if self.report else []
-        if not here:
+        if not here and not (self.report and self.care):
             return None
         shot, tempo = plan.shots[i], plan.tempo[i]
         seen, late = sync_plan.seen_in_shot(part, [p - plan.starts[i] for p in here], shot.duration)
-        return {"shot": shot, "points": here, "slowmo": plan.look[i]["slowmo"], "seen": seen,
+        stray = None
+        if self.care:       # crop, grade and speed bring out movements that were weak in the clip
+            on, beside = sync_plan.movements(part, plan.starts[i], shot.duration, self.heard)
+            stray = beside
+            self.shown[i] = (on, beside)
+        return {"shot": shot, "points": here, "slowmo": plan.look[i]["slowmo"], "seen": seen, "stray": stray,
                 "late": late if tempo == sync_v4.REAL_TIME else None, "beside": late, "still": validation.stands_still(part, FPS),
                 "impulses": {sync_v4.key(p): self.impulses[sync_v4.key(p)] for p in here if sync_v4.key(p) in self.impulses}}
 
@@ -360,8 +369,11 @@ class MusicSync:
                  or (i == payoff and (plan.format or {}).get("applied")))
         take = None if bound else sync_plan.next_take(takes, lambda rendered: sync_plan.another(
             plan.shots, i, self.accents(plan.shots), self.records, self.clips.durations, rendered, tail=plan.tail(i),
-            payoff=payoff, **self.views))
+            payoff=payoff, **self.whole))
         last = takes[-1]
+        if last.get("stray"):
+            print(f"Sync check, shot {i + 1}: {last['stray']} clear movements beside the music in the finished shot"
+                  + (f"; again from {take['shot'].source_offset:.2f} s of the clip" if take else ""))
         if last["seen"] < len(last["points"]) or last["still"]:
             print(f"Sync check, shot {i + 1}: {last['seen']} of {len(last['points'])} movements clear in the finished shot"
                   + (f", {last['beside'] * 1000:+.0f} ms beside" if last["beside"] is not None else "")

@@ -12,7 +12,7 @@ from pathlib import Path
 from . import beat_zoom, opening, sampling, song_structure, sync_plan, sync_v4, validation
 from .cinematic import FPS
 from .edit_plan import Brief, EditPlan
-from .media import run
+from .media import TRUE_PEAK, run
 
 
 def measure_loop_seam(path: Path) -> float | None:
@@ -147,6 +147,8 @@ def _measured(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
             loop_rendered=bool(plan.loop_sealed), song=song, dense=sync_v4.enabled())
     try:
         measured = _sound_in_place(look, mux, float(features.excerpt_start), shots.corrections)
+        if brief.story.get("loop"):
+            measured["twice"] = _twice(brief, output, features)
         measured["render_attempts"] = 1 + sum(1 for c in shots.corrections if c.get("fix") == "audio re-muxed")
         return measured
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
@@ -154,14 +156,30 @@ def _measured(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
                 "verdict": {"status": "unmeasured", "violations": [], "unmeasured": ["all"]}}
 
 
+def _twice(brief, output: Path, features) -> dict:
+    """The finished file as the platforms show it, twice in a row (validation.played_twice)."""
+    start, joint = float(features.excerpt_start), brief.work / "song_joint.wav"
+    around = None
+    if start >= validation.JOINT_S:         # the song at the place where the Reel starts: what the repeat should sound like
+        run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{start - validation.JOINT_S:.4f}", "-t",
+             f"{2 * validation.JOINT_S:.4f}", "-i", str(brief.audio), "-vn", str(joint)])
+        around = validation.decode_audio(joint)
+    found = validation.played_twice(output, fps=FPS, period=60.0 / float(features.bpm) if features.bpm else None, song=around)
+    print("Played twice: " + ("clean repeat" if not found["problems"] else "; ".join(found["problems"]))
+          + f" (beat {found.get('beat_error_ms')} ms, level {found.get('level_jump_db')} dB, picture {found.get('picture_error')}, "
+          f"light {found.get('light_step')}, movement ×{found.get('speed_ratio')})")
+    return found
+
+
 def _sound_in_place(look, mux, start: float, corrections: list) -> dict:
     """Independent audit (P0.4): at most two TARGETED corrections, each a new export of the delivered file and a
     new check of it. Correctable here: the audio sitting against the plan (global offset) or ending off the
-    picture. Everything else stays a reported failure for the owner — never smoothed over."""
-    measured, watched = look(), ("audio_offset_vs_plan_ms", "av_end_offset_ms", "av_start_offset_ms")
+    picture, and peaks the encoder lifted over the limit (one gain for the whole sound, no limiter). Everything
+    else stays a reported failure for the owner — never smoothed over."""
+    measured, watched, trim = look(), ("audio_offset_vs_plan_ms", "av_end_offset_ms", "av_start_offset_ms", "true_peak_dbfs"), 0.0
     for attempt in (1, 2):
         fixable = [v for v in (measured.get("verdict") or {}).get("violations") or []
-                   if v.startswith(("audio offset vs plan", "A/V end", "A/V start"))]
+                   if v.startswith(("audio offset vs plan", "A/V end", "A/V start", "true peak"))]
         # only a measurement against the song itself may move the sound; an estimate from the
         # accents heard stays a reported failure
         exact = measured.get("audio_offset_method") == "song"
@@ -172,14 +190,16 @@ def _sound_in_place(look, mux, start: float, corrections: list) -> dict:
         shift = (measured.get("audio_offset_vs_plan_ms") or 0.0) / 1000.0 if exact else 0.0
         before = {k: measured.get(k) for k in watched}
         start = max(0.0, start + shift)
-        mux(start)
+        over = max(0.0, (measured.get("true_peak_dbfs") if measured.get("true_peak_dbfs") is not None else -99.0) - TRUE_PEAK)
+        trim -= round(over + 0.1, 2) if over else 0.0
+        mux(start, trim) if trim else mux(start)
         measured = look()
         technical = (measured.get("verdict") or {}).get("technical")
         corrections.append({"pass": attempt, "reason": fixable, "fix": "audio re-muxed",
-                            "excerpt_start_shift_ms": round(shift * 1000, 1), "before": before,
+                            "excerpt_start_shift_ms": round(shift * 1000, 1), "gain_trim_db": round(trim, 2), "before": before,
                             "after": {k: measured.get(k) for k in before}, "technical_after": technical})
         print(f"Correction pass {attempt}: {', '.join(fixable)} → audio re-muxed "
-              f"({shift * 1000:+.0f} ms), new check: {technical}")
+              f"({shift * 1000:+.0f} ms, {trim:+.1f} dB), new check: {technical}")
     return measured
 
 
