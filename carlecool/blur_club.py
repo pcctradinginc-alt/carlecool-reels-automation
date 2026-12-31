@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -87,10 +88,20 @@ def check(doc: dict) -> dict:
         for name, v in c["variants"].items():
             if v["form"] not in FORMS or v["colour"] not in COLOURS or v["start_s"] < 0 or not 4 <= v["bars"] <= 9:
                 raise ValueError(f"blur-club.json, {code}/{name}: form, colour, start_s or bars")
+    if any(not re.fullmatch(r"#[a-z0-9]+", t) for t in doc["hashtags"] + sum((c.get("hashtags", []) for c in chapters.values()), [])):
+        raise ValueError("blur-club.json: hashtags")
     middle = {g: sum(c["shares"][g] for c in chapters.values()) / len(chapters) for g in GROUPS}
     if any(abs(middle[g] - doc["shares"]["start"][g]) > 0.011 for g in GROUPS):
         raise ValueError(f"blur-club.json: the chapters give {middle}, not the shares of the first phase")
     return doc
+
+
+def caption(code: str) -> dict:
+    """Text and hashtags of a chapter for the caption (owner, 31 Dec). A genre is only tagged where the owner named it."""
+    doc = settings()
+    chapter = doc["chapters"][code]
+    return {"chapter_title": f"BLUR CLUB [{code}] — {chapter['name'].title()}", "claim": doc["claim"], "question": "",
+            "search_line": "", "hashtags": ["#carlecool", *doc["hashtags"], *chapter.get("hashtags", [])], "content_tags": []}
 
 
 @lru_cache(maxsize=1)

@@ -12,7 +12,7 @@ import hashlib
 from html import escape as html_escape
 from email.message import EmailMessage
 from email.utils import make_msgid
-from . import project
+from . import creators, project
 from .mailstore import MAX_ATTACHMENT_BYTES
 import json
 import os
@@ -29,7 +29,8 @@ MARKER_END = '\nEND_CARLECOOL_APPROVAL_JSON -->'
 
 
 def encode_issue_data(data: dict) -> str:
-    return MARKER_START + json.dumps(data, ensure_ascii=False, sort_keys=True) + MARKER_END
+    # "@" as an escape: a creator's name in the public issue must never notify a GitHub user of that name
+    return MARKER_START + json.dumps(data, ensure_ascii=False, sort_keys=True).replace("@", "\\u0040") + MARKER_END
 
 
 def decode_issue_data(body: str) -> dict:
@@ -472,7 +473,7 @@ def review_plain_text(issue_url: str, metadata: dict, *, direct_links: dict | No
         + _trend_line(metadata) +
         f"Musik: {metadata.get('permalink', '')}\n"
         + (f"Spotify (für die Bio): {_spotify()}\n" if _spotify() else "") + "\n"
-        f"Caption:\n{metadata.get('caption', '')}\n"
+        f"Caption:\n{metadata.get('caption', '')}\n\n" + creators.mail_text(metadata)
     )
 
 
@@ -756,7 +757,7 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
         + '</table>'
         '<p style="font-size:13px;color:#79818e;margin:22px 0 20px">'
         '▶ Dein Video liegt als <b>CarleCool-Original.mp4</b> im Anhang.</p>'
-        + action_area + clip_html +
+        + action_area + clip_html + creators.mail_html(metadata) +
         f'<p style="margin:28px 0 0;font-size:12px;color:#87909a">{song}</p>'
         '<p style="border-top:1px solid #eeeae4;margin:26px 0 0;padding-top:20px;'
         'font-size:11px;line-height:1.6;color:#9499a2">'
@@ -847,6 +848,11 @@ def send_review_email(issue_url: str, metadata: dict, original_path: Path | None
     return True
 
 
+def mentions_as_text(caption: str) -> str:
+    """The caption in a public GitHub issue: "@name" would notify a GitHub user of that name, who has nothing to do with it."""
+    return re.sub(r"@(?=[A-Za-z0-9])", "@\u200b", str(caption))
+
+
 def create_review(metadata: dict, *, run_id: int, token: str, repo: str,
                   mail_message_id: str | None = None, session=None) -> dict:
     if not metadata.get('sha256') or not metadata.get('track_id'):
@@ -858,6 +864,7 @@ def create_review(metadata: dict, *, run_id: int, token: str, repo: str,
     payload = {'run_id': run_id, 'sha256': metadata['sha256'], 'track_id': metadata['track_id'],
                'video_ids': metadata['video_ids'], 'footage_sources': metadata['footage_sources'],
                'caption': metadata['caption'], 'created_from': 'daily-review',
+               **({'caption_tiktok': metadata['caption_tiktok']} if metadata.get('caption_tiktok') else {}),
                'mail_message_id': mail_message_id or make_msgid(domain='carlecool.invalid'),
                'creative_profile': metadata.get('creative_profile'),
                'master_storage': metadata.get('master_storage'),
@@ -878,7 +885,8 @@ def create_review(metadata: dict, *, run_id: int, token: str, repo: str,
     body = (f"## CarleCool – Reel zum Freigeben\n\n"
             f"**Track:** {metadata.get('song_label') or metadata['title']}\n\n"
             "**Privates Original:** Gmail-Anhang, nicht bei GitHub gespeichert.\n\n"
-            f"**Caption:**\n\n{metadata['caption']}\n\n"
+            f"**Caption:**\n\n{mentions_as_text(metadata['caption'])}\n\n"
+            + (f"**Caption auf TikTok:**\n\n{mentions_as_text(metadata['caption_tiktok'])}\n\n" if metadata.get('caption_tiktok') else '') +
             f"**Creative Profile:** `{metadata.get('creative_profile', {}).get('preset', 'default')}` "
             f"· Tempo `{metadata.get('creative_profile', {}).get('pace', 'medium')}` "
             f"· Analog `{metadata.get('creative_profile', {}).get('analog', 65)}%`\n\n"

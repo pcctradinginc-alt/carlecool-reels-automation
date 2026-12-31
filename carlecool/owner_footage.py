@@ -41,6 +41,13 @@ RIGHTS = {
     "own-recording": "Own recording of the owner (CarleCool) – all rights with the owner",
     "licensed": "Licensed by the owner (CarleCool) – licence recorded per clip",
 }
+
+
+def selected(rights, licence) -> bool:
+    """Did the owner choose and deliver this video in person? (Films found under a free licence were chosen by search.)"""
+    return rights == "own-recording" or (rights == "licensed" and str(licence or "").startswith("Owner confirmed "))
+
+
 # the V2 directors and the sport director (owner, 14 Dec: hand-picked Pexels clips for sport)
 V2 = ("dexter_navy", "woodkid", "anthony_mandler", "diamond_visuals", "sport", "visual_sampling")
 

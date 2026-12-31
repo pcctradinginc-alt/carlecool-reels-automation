@@ -59,6 +59,13 @@ For licensed footage also include the licence name and HTTPS evidence. The owner
 trusted agent submits a request after checking these declarations. This workflow does
 not monitor chats. Never assume that someone else's compilation is cleared.
 
+**Selbst ausgewähltes Material.** Für Lieferungen des Owners gelten die Geschmackswörter (Schnee, Glasfassade, Balkon ...)
+nicht. Rechte, Einwilligung, Nacktheit, Minderjährige, KI-Bilder, Waffen und Politik werden weiter geprüft.
+
+**Aufnahme aus Instagram, TikTok oder YouTube mit sichtbarer App.** In der Lieferliste `"app_recording": true` setzen.
+Knöpfe, Zahlen und Caption werden dann durch den Zuschnitt entfernt und der Username gelesen. Regeln, Rechte und das
+Korrekturformular: [creators.md](creators.md).
+
 ## One-time setup
 
 ### Free: private GitHub repository (recommended)

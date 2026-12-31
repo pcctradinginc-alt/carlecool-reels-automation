@@ -167,7 +167,15 @@ def links() -> dict:
         return {}
 
 
+def own_handle() -> str:
+    """The artist's own account name (the same on Instagram and TikTok)."""
+    return str(links().get("handle") or "")
+
+
 def head(song_label: str, chosen: dict, soundcloud_url: str = "") -> str:
+    if chosen.get("chapter_title"):     # BLUR CLUB (owner, 31 Dec)
+        text = f"{chosen['chapter_title']}\n{chosen['claim']}\n\n🎧 Music by @{own_handle()}\n"
+        return text + (f"{SOUNDCLOUD_LINE}: {_short_url(soundcloud_url)}\n" if _short_url(soundcloud_url) else "")
     if links().get("spotify_artist"):
         # owner, 29 Nov: links in TikTok / Instagram captions are not clickable, so no URL.
         # Owner, 30 Nov: one line "🟢 on Spotify: artist - song" (replaces the 🎧 line,

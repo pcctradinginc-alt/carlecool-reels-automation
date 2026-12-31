@@ -6,7 +6,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from . import scene_store
+from . import creators, scene_store
 from .scene_store_github import GitHubReleases
 
 
@@ -77,7 +77,21 @@ def import_camera(item, client, bucket):
         if hashlib.sha256(existing).hexdigest() != item["sha256"]:
             raise ValueError("Archive verification failed")
         del existing
-        job = {k: v for k, v in item.items() if k != "parts"}
+        job = {k: v for k, v in item.items() if k not in ("parts", "creator")}
+        given = dict(item.get("creator") or {}, id=item["id"])
+        if item.get("app_recording") is True:
+            # a recording with the app around the film: find the clean picture and read whose post it is
+            from . import social_ui
+            seen = social_ui.study(path)
+            given = creators.merge(given, seen["creator"])
+            if seen["refused"]:
+                if seen["refused"] == "mark in the film":
+                    given["clean_original_needed"] = True
+                creators.remember(client, item["sha256"], given)
+                return {"accepted": 0, "refused: " + seen["refused"]: 1}
+            job["app_surface"] = {k: seen[k] for k in ("app", "areas", "rows")}
+        if len(given) > 1:      # before the scenes: a refusal must be known when they arrive
+            creators.remember(client, item["sha256"], given)
         stats = run(CameraJob(job), client, bucket, local_file=path)
         if item.get("collection_check") is True:
             return stats

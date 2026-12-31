@@ -64,10 +64,18 @@ def languages():
 
 def text_boxes(frame):
     """Readable text as (left, top, right, bottom), each a fraction of the frame."""
+    for text, box in words(frame):
+        if sum(c.isalnum() for c in text) >= 2:
+            yield box
+
+
+def words(frame, width=540, block=False):
+    """Every readable word: (text, (left, top, right, bottom)), the box as fractions of the frame. `block`: the picture is
+    one column of lines (single digits are only found that way)."""
     h, w = frame.shape[:2]
-    img = cv2.resize(frame, (540, round(h * 540 / w)))
+    img = cv2.resize(frame, (width, round(h * width / w)))
     result = subprocess.run(
-        ["tesseract", "stdin", "stdout", "-l", languages(), "--psm", "11", "tsv"],
+        ["tesseract", "stdin", "stdout", "-l", languages(), "--psm", "6" if block else "11", "tsv"],
         input=cv2.imencode(".png", img)[1].tobytes(),
         capture_output=True,
         timeout=20,
@@ -76,8 +84,8 @@ def text_boxes(frame):
     for row in csv.DictReader(
         io.StringIO(result.stdout.decode()), delimiter="\t", quoting=csv.QUOTE_NONE
     ):
-        if float(row["conf"]) >= 45 and sum(c.isalnum() for c in row["text"]) >= 2:
-            yield (
+        if float(row["conf"]) >= 45 and row["text"].strip():
+            yield row["text"].strip(), (
                 int(row["left"]) / img.shape[1],
                 int(row["top"]) / len(img),
                 (int(row["left"]) + int(row["width"])) / img.shape[1],
@@ -187,7 +195,9 @@ def nearest(x, free):
     return min((min(max(x, a), b) for a, b in free), key=lambda v: abs(v - x))
 
 
-def frames(src, start, length):
+def frames(src, start, length, area=None):
+    """(number, fps, picture); with `area` (px: x0, y0, x1, y1) only that part of the picture."""
+    x0, y0, x1, y1 = area or (0, 0, None, None)
     cap = cv2.VideoCapture(str(src))
     try:
         cap.set(cv2.CAP_PROP_POS_MSEC, start * 1000)
@@ -196,15 +206,15 @@ def frames(src, start, length):
             ok, frame = cap.read()
             if not ok:
                 break
-            yield i, fps, frame
+            yield i, fps, frame[y0:y1, x0:x1]
     finally:
         cap.release()
 
 
-def track(src, start, length):
+def track(src, start, length, area=None):
     # Follow coherent foreground movement. A temporal median suppresses sudden camera jumps.
     xs, prev = [], None
-    for i, fps, frame in frames(src, start, length):
+    for i, fps, frame in frames(src, start, length, area):
         h, w = frame.shape[:2]
         if i % max(1, round(fps / 6)):
             continue
@@ -264,8 +274,9 @@ def fit_letterbox(src, start, length, dest, rows, avoid=()):
                     str(dest)], check=True, timeout=180)
 
 
-def portrait(src, start, length, dest, avoid=(), *, allow_text=False):
-    indices, centers, h, w, fps = track(src, start, length)
+def portrait(src, start, length, dest, avoid=(), *, allow_text=False, area=None):
+    """9:16 cut that follows the movement and leaves out the `avoid` zones; with `area` inside that part of the picture."""
+    indices, centers, h, w, fps = track(src, start, length, area)
     for zoom in (1.0, 0.78, 0.64):
         ch = int(min(h, w * 16 / 9) * zoom) // 2 * 2
         cw = int(ch * 9 / 16) // 2 * 2
@@ -297,7 +308,8 @@ def portrait(src, start, length, dest, avoid=(), *, allow_text=False):
             "-",
             "-an",
             "-vf",
-            "scale=720:1280:flags=lanczos,setsar=1",
+            # an app recording keeps its full sharpness; all other imports stay at the size of the archive
+            f"scale={'1080:1920' if area and cw > 720 else '720:1280'}:flags=lanczos,setsar=1",
             "-c:v",
             "libx264",
             "-threads",
@@ -318,7 +330,7 @@ def portrait(src, start, length, dest, avoid=(), *, allow_text=False):
         with subprocess.Popen(
             cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL
         ) as enc:
-            for i, rate, frame in frames(src, start, length):
+            for i, rate, frame in frames(src, start, length, area):
                 if i / rate < count / fps - 0.00001:
                     continue
                 x = nearest(int(np.clip(np.interp(i, indices, centers) * w - cw / 2, 0, w - cw)), free)
