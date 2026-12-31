@@ -2,55 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-24T07:30:46+00:00",
-   "counts": {
-    "upload": {
-     "scene_failed": 1,
-     "used": 5
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 9,
-    "catalogued": 1618,
-    "downloaded": 14,
-    "library": {
-     "catalogued_director": 4,
-     "eligible": 0,
-     "reserve_locked": 0,
-     "selected": 14,
-     "with_file": 0
-    },
-    "library_rendered": 5,
-    "on_theme": 0,
-    "on_theme_left_out": {
-     "scene-8978e08896cda5677ce97d09081f9754": "scene check"
-    },
-    "reachable": 0,
-    "rendered": 5,
-    "screen_time": {
-     "scene-262a523a7ffe0a8a73df0cd8f574f8c1": 4.12,
-     "scene-424fd2696b672160f7f23f3e2ff9aadc": 1.67,
-     "scene-4938038eb08a96454725d75baa42f36d": 0.88,
-     "scene-856b6d58058316837da67c8dfd8b0ebf": 0.88,
-     "scene-e461b9a4c52b505e270c3ec3658d11f7": 0.83
-    },
-    "stock": {
-     "candidates": 0,
-     "on_theme": 0
-    }
-   },
-   "run": "51535191648",
-   "theme": "blur_club",
-   "used_ids": [
-    "scene-262a523a7ffe0a8a73df0cd8f574f8c1",
-    "scene-e461b9a4c52b505e270c3ec3658d11f7",
-    "scene-856b6d58058316837da67c8dfd8b0ebf",
-    "scene-424fd2696b672160f7f23f3e2ff9aadc",
-    "scene-4938038eb08a96454725d75baa42f36d"
-   ]
-  },
-  {
    "at": "2026-12-24T07:40:15+00:00",
    "counts": {
     "upload": {
@@ -7418,6 +7369,46 @@
     "scene-89629eae3c70e19ce5af8b04335c50d6",
     "scene-aa60d9f13e64d2b1a193222688d8c5e3",
     "scene-620f9be5242182dac445b891db3a1179"
+   ]
+  },
+  {
+   "at": "2026-12-31T16:30:28+00:00",
+   "counts": {
+    "upload": {
+     "used": 2
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 10,
+    "catalogued": 1701,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 0
+    },
+    "library_rendered": 2,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 0,
+    "rendered": 2,
+    "screen_time": {
+     "scene-1d94ee654b7ac56bb1aae28a1b5871b6": 5.79,
+     "scene-73de8b6576560e814c945193f8335ecd": 4.46
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "52999022091",
+   "theme": "blur_club",
+   "used_ids": [
+    "scene-73de8b6576560e814c945193f8335ecd",
+    "scene-1d94ee654b7ac56bb1aae28a1b5871b6"
    ]
   }
  ]
