@@ -297,7 +297,9 @@ def played_twice(path: Path, *, fps: int, period: float | None, song: np.ndarray
                 k = int(0.1 * AUDIO_SR)
                 level = lambda part: 10 * np.log10(float(np.mean(np.asarray(part, dtype=np.float64) ** 2)) + 1e-9)  # noqa: E731
                 return level(x[at:at + k]) - level(x[at - k:at])
-            judge("level_jump_db", round(float(jump(twice, n) - jump(song, len(song) // 2)), 1), lambda x: abs(x) <= LEVEL_JUMP_DB,
+            here, there = float(jump(twice, n)), float(jump(song, len(song) // 2))
+            # a smaller step than the song itself makes there is a smooth repeat; more than it, or the other way, is a jump
+            judge("level_jump_db", round(here - min(max(here, min(there, 0.0)), max(there, 0.0)), 1), lambda x: abs(x) <= LEVEL_JUMP_DB,
                   "level at the repeat against the song (dB)")
     else:
         out["unmeasured"].append("sound at the repeat")

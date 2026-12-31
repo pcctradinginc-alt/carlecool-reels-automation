@@ -14,7 +14,10 @@ Nothing is painted over or invented; what cannot be framed cleanly is left out.
 from __future__ import annotations
 
 import re
+import subprocess
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from difflib import SequenceMatcher
 
 import cv2
 import numpy as np
@@ -412,14 +415,108 @@ def study(src) -> dict:
 
 def left_over(piece) -> str:
     """The finished cut once more: "app" when something of the surface is still there, "text" for other lasting text."""
-    frames = pictures(piece, 6)
-    per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
+    per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in pictures(piece, 6)]
+    if left_over_words(per_frame):
+        return "app"
+    return "text" if scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame], share=0.6) else ""
+
+
+def left_over_words(per_frame) -> bool:
+    """Words and numbers of an app's surface in at least two readings."""
     known = set().union(*APP_WORDS.values()) - {"you", "live", "mehr", "shop", "friends", "freunde"}
     app = sum(any(t.lower().strip(".,•· ") in known or CLOCK.fullmatch(t) for t, _ in words) for words in per_frame)
     column = [sum(b[0] > 0.8 and number(t) is not None for t, b in words) for words in per_frame]
-    if app >= 2 or sum(n >= 2 for n in column) >= 3:
-        return "app"
-    return "text" if scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame], share=0.6) else ""
+    return app >= 2 or sum(n >= 2 for n in column) >= 3
+
+
+# ---- the finished Reel --------------------------------------------------------------------------
+READS = 4               # readings per second of the finished Reel
+STAYS = 0.006           # a laid-over line keeps its height this exactly (share of the picture); lettering in the film drifts
+LASTS = 0.5             # ... in at least this share of the readings of a shot
+OWN_PAD = 0.012
+READERS = 4             # text recognition runs beside itself; the order of the readings stays
+
+
+def lasting_lines(per_frame) -> list[tuple]:
+    """Lines at one height in at least half of the readings: a title, a subtitle, also one whose words keep changing.
+    Two readings with the same words, or three with others, are the least that counts."""
+    rows = [[(t, b) for t, b in rows_of(words) if sum(c.isalpha() for c in t) >= 3 or number(t) is not None and len(t) >= 2]
+            for words in per_frame]
+    need, out = max(2, int(np.ceil(LASTS * len(per_frame)))), []
+    for text, box in (r for frame in rows for r in frame):
+        middle = (box[1] + box[3]) / 2
+        same = [next(((t, b) for t, b in frame if abs((b[1] + b[3]) / 2 - middle) <= STAYS
+                      and min(b[2], box[2]) > max(b[0], box[0])), None) for frame in rows]
+        same = [s for s in same if s]
+        alike = sum(SequenceMatcher(None, text.lower(), t.lower()).ratio() >= 0.6 for t, _ in same)
+        if len(same) >= max(need, 3) or alike >= need:
+            if not any(abs((b[1] + b[3]) / 2 - middle) <= 2 * STAYS for b in out):
+                out.append(box)
+    return out
+
+
+def buttons(frames) -> bool:
+    """A column of small shapes near the right edge that stands still while the picture behind it moves. Where the
+    picture itself stands still nothing can be told apart; then only words and numbers count."""
+    grey = np.array([cv2.cvtColor(cv2.resize(f, (54, 96), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for f in frames], np.float32)
+    side = grey[:, 24:92, 38:]
+    if len(frames) < 4 or float(np.percentile(side.std(axis=0), 50)) < 6:
+        return False
+    icons = [b for b in _boxes(still_edges(frames), 0.72, 0.25, 1, 0.97)
+             if 0.012 < b[3] - b[1] < 0.06 and 0.02 < b[2] - b[0] < 0.12]
+    for a in icons:
+        line = [b for b in icons if abs((b[0] + b[2]) - (a[0] + a[2])) / 2 < 0.02]
+        if len({round((b[1] + b[3]) / 2, 1) for b in line}) >= 3:
+            return True
+    return False
+
+
+def finished(path, cuts=(), own=()) -> dict:
+    """The delivered Reel, every shot over its whole length: text that lies over the film and anything of an app.
+
+    `own`: (box, until_s) of the Reel's own lines. {"clean", "found": [{"shot", "what", "from_s", "to_s"}], "readings"};
+    clean is None when nothing could be read (no text recognition): that is never a pass. What was read is not kept."""
+    cap = cv2.VideoCapture(str(path))
+    try:
+        fps, total = cap.get(cv2.CAP_PROP_FPS) or 24.0, int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        if not total:
+            return {"clean": None, "found": [], "readings": 0, "error": "no picture"}
+        edges = [0, *(round(c * fps) for c in sorted(cuts)), total]
+        wanted = {}
+        for shot, (a, b) in enumerate(zip(edges, edges[1:]), 1):
+            n = max(4, round((b - a) / fps * READS))
+            for f in sorted({min(b - 1, a + int((b - a) * (k + 0.5) / n)) for k in range(n)}):
+                wanted[f] = shot
+        shots: dict[int, list] = {}
+        for f in range(total):
+            ok, frame = cap.read()
+            if not ok:
+                break
+            if f in wanted:         # 4 K or not: read at one size, and only that is kept
+                small = cv2.resize(frame, (READ_WIDTH, round(frame.shape[0] * READ_WIDTH / frame.shape[1])), interpolation=cv2.INTER_AREA)
+                shots.setdefault(wanted[f], []).append((f / fps, small))
+    finally:
+        cap.release()
+    found, readings = [], 0
+    read = lambda picture: list(scene_vision.words(picture[1], READ_WIDTH))     # noqa: E731
+    try:
+        with ThreadPoolExecutor(READERS) as pool:
+            read_of = {shot: list(pool.map(read, seen)) for shot, seen in sorted(shots.items())}
+        for shot, pictures_ in sorted(shots.items()):
+            per_frame = []
+            for (at, _), words in zip(pictures_, read_of[shot]):
+                mine = [box for box, until in own if at <= until + 0.1]
+                per_frame.append([(t, b) for t, b in words if not any(
+                    m[0] - OWN_PAD <= (b[0] + b[2]) / 2 <= m[2] + OWN_PAD and m[1] - OWN_PAD <= (b[1] + b[3]) / 2 <= m[3] + OWN_PAD
+                    for m in mine)])
+                readings += 1
+            what = ("app" if left_over_words(per_frame) or buttons([f for _, f in pictures_]) else
+                    "mark" if marks(per_frame, (0, 0, 1, 1)) else "text" if lasting_lines(per_frame) else "")
+            if what:
+                found.append({"shot": shot, "what": what, "from_s": round(pictures_[0][0], 2), "to_s": round(pictures_[-1][0], 2)})
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:        # no tesseract, or it did not answer
+        return {"clean": None, "found": found, "readings": readings, "error": type(exc).__name__}
+    return {"clean": not found, "found": found, "readings": readings}
 
 
 # ---- trial on originals of the archive ----------------------------------------------------------
@@ -456,6 +553,14 @@ def main(ids) -> int:
             if found["areas"] and not found["refused"]:
                 found.update(framing(path, found["areas"], found["rows"], theme))
             picture = sheet(path, found)
+            # the check of the finished Reel (finished) on real material: the recording itself has to fail, its cuts to pass
+            whole = finished(path)
+            cuts = []
+            for cid in sorted(c for c, e in clips.items() if e["source_hash"] == sha)[:4]:
+                cut = Path(td) / f"{cid}.mp4"
+                client.download_file(bucket, scene_store.PREFIX + "clips/" + cid + ".mp4", str(cut))
+                cuts.append(dict(finished(cut), clip=cid))
+            found["finished"] = {"recording": whole, "cuts": cuts}
         for suffix, body in (("json", json.dumps(found, ensure_ascii=False, indent=1).encode()), ("jpg", picture)):
             url = f"/repos/{client.repo}/contents/catalog/ui-check/{name}.{suffix}"
             try:
@@ -470,7 +575,9 @@ def main(ids) -> int:
         print(f"{name}: app {found['app'] or 'none'}; user name {'read' if who.get('creator_handle') else 'not read'}"
               f" ({who.get('read_share', 0)}); numbers {'read' if who.get('seen_counts') else 'not read'}; clean picture "
               f"{found.get('width', 0)} px wide; movement kept {found.get('motion', '-')}; {found['refused'] or 'usable'}"
-              + (f"; {len(found['warnings'])} remark(s)" if found["warnings"] else ""), flush=True)
+              + (f"; {len(found['warnings'])} remark(s)" if found.get("warnings") else "")
+              + f"; final check: recording {'passes' if whole['clean'] else 'stopped'} ({'+'.join(sorted({f['what'] for f in whole['found']})) or '-'})"
+              + f", {sum(bool(c['clean']) for c in cuts)} of {len(cuts)} cuts pass", flush=True)
     return 0
 
 

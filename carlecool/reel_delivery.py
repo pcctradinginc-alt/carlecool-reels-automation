@@ -250,11 +250,23 @@ def _render(run: "ReelRun") -> None:
                            hdr_sources={i: d["hdr"] for i, d in enumerate(shot_dna) if d and d.get("hdr")},
                            exclude_sources=left_out, beat_zoom=zoom, end_card=(story_cfg or {}).get("end_card", True),
                            soft_sources={i for i, v in enumerate(selected) if v.source in ("coverr", "pixabay")})
+    def leave_out(clips: set[int]) -> str:
+        """The next render does without these clips. Returns why that is not possible, or ""."""
+        nonlocal left_out, opening_pool, emotion
+        without = set(left_out) | clips
+        thin = mixes.missing(mix, groups, without) if mix else []
+        if thin:
+            return f"too few clips of {', '.join(thin)} would be left"
+        left_out = without
+        opening_pool = {i for i in opening_pool or () if i not in without} or None
+        emotion = [None if i in without else v for i, v in enumerate(emotion)] if emotion else emotion
+        return ""
     from . import critic
     pair = None
     hook_variants = []
     try:
-        details = render_variant(0)
+        details = _with_must_haves(render_variant, out, leave_out) if (story_cfg or {}).get("must") \
+            else render_variant(0)
         verdict = _theme_gate.judge(critic.review(out, details),
                                     _theme_gate.edit_issues(selected, details, left_out))
         print(f"Visual critic: {verdict['score']} {verdict['issues'] or 'no issues'}")
@@ -337,6 +349,16 @@ def _render(run: "ReelRun") -> None:
     search_rotation.note_selected(used_clips)  # adaptive search: terms whose clips are in the Reel
     search_rotation.save()
     run.keep(locals(), "details", "direction_report", "hook_variants", "pair", "quality", "used_clips")
+
+
+def _with_must_haves(render_variant, out: Path, leave_out) -> dict:
+    """The first edit that meets every must-have (quality_gate.deliverable), or no Reel at all."""
+    from . import quality_gate, social_ui
+    try:
+        return quality_gate.deliverable(
+            render_variant, lambda details: social_ui.finished(out, details["cut_times"], details.get("own_text") or ()), leave_out)
+    except quality_gate.Rejected as exc:
+        raise QualityTooLow(str(exc)) from exc
 
 
 def _opening_facts(arm: str | None, details: dict) -> dict:

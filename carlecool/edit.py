@@ -476,7 +476,9 @@ def loop_cuts(intervals, limit: float, places, shot_min: float, shot_max: float,
             if b - a < shot_min or a < min(shot_min, first) - 1e-6 or total - b < min(shot_min, total - last) - 1e-6 \
                     or a + total - b > limit + 1e-6:
                 continue
-            kept = [c for c in inner if a + shot_min <= c <= b - shot_min and c not in (first, last)]
+            # a protected cut that was the first or the last one may become one in the middle: then a take more fits in
+            kept = [c for c in inner if a + shot_min - 1e-6 <= c <= b - shot_min + 1e-6
+                    and (c not in (first, last) or any(abs(c - p) < 1e-3 for p in protected))]
             edges = [0.0, a, *kept, b, total]
             if any(not any(abs(p - e) < 1e-3 for e in edges) for p in protected):
                 continue

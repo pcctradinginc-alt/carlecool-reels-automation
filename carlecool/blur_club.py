@@ -510,7 +510,7 @@ def story() -> dict:
     # One idea per Reel: the cut alone, one carrying effect, or long takes with the small zoom on the beat.
     # No end card: the signature line at the start names artist and track code, the last frame meets the first.
     # The loop is planned first: one clip opens and closes the Reel in one movement (edit._cuts_for_loop).
-    out = {"carry": REEL["effect"], "beat_zoom": "on" if REEL["form"] == "long" else "off", "end_card": False, "loop": True,
+    out = {"carry": REEL["effect"], "beat_zoom": "on" if REEL["form"] == "long" else "off", "end_card": False, "loop": True, "must": True,
            "movement": REEL["movement"]}       # every visible movement belongs to the music (sync_plan, `care`)
     if REEL["form"] == "long":
         out.update(max_shots=LONG_SHOTS, max_shot_s=REEL["cut"]["max"])

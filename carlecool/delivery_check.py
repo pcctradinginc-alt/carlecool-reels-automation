@@ -17,6 +17,12 @@ Items:
   rules       the director's hard cut rules (min / max shot, special transitions) hold
   one_video   a regular slot delivers exactly one video (no variant B, no hook batch)
   slot        a regular slot is reserved for THIS run in the production journal
+
+Only for the BLUR CLUB EP, all of them hard:
+  text, sound, cuts, loop   the must-haves measured on the finished file (quality_gate.required); a Reel without
+              these measurements is not delivered
+  creators    exactly the confirmed creators of the shown clips are named, and no scene with open rights is in it
+  project     song and theme belong to the active project
 """
 from __future__ import annotations
 
@@ -97,6 +103,20 @@ def checklist(metadata: dict, *, slot: str | None = None, run_id: int | None = N
         soft = [k[:-3] for k, v in report.items() if k.endswith("_ok") and v is False]
         out.append(_item("rules_soft", not soft, "outside the director's range: " + ", ".join(soft) if soft
                          else "all measured shares in range", hard=False))
+    if (facts.get("theme") or "") == "blur_club":
+        from . import creators, project
+        measured = {i.get("item"): i for i in metadata.get("must_haves") or []}
+        for name in ("text", "sound", "cuts", "loop"):
+            found = measured.get(name) or {"ok": False, "detail": "not measured"}
+            out.append(_item(name, found["ok"] is True, str(found["detail"])))
+        try:
+            creators.check(metadata)
+            names = sorted(creators.expected(metadata.get("footage_sources") or [], "instagram"))
+            out.append(_item("creators", True, "named: " + " ".join(names) if names else "no confirmed creator among the shown clips"))
+        except RuntimeError as exc:
+            out.append(_item("creators", False, str(exc)))
+        why = project.locked(metadata.get("track_id"), facts.get("theme"))
+        out.append(_item("project", not why, why or f"active project {project.mode()}"))
     if slot:
         one = facts.get("trend_variant") not in ("B",) and not metadata.get("hook_variants") \
             and not facts.get("hook_mode")

@@ -177,6 +177,20 @@ class Layers:
             print("Look: Super 8 film gate")
         return layers
 
+    def own_text(self) -> list[tuple]:
+        """(box as shares of the picture, until second) of the lines this Reel carries itself; the check of the finished
+        picture (social_ui.finished) does not take them for text left in the film."""
+        from . import hooktext
+        from PIL import Image
+        out = []
+        for png, until in [(self.signature, hooktext.SIGNATURE_UNTIL), (self.hook, self.hook_until), *((p, off) for p, _, off in self.words)]:
+            if png is not None:
+                with Image.open(png) as image:
+                    box, (w, h) = image.getchannel("A").getbbox(), image.size
+                if box:
+                    out.append((tuple(round(v / s, 4) for v, s in zip(box, (w, h, w, h))), round(until, 3)))
+        return out
+
     def _end_card(self, brief: Brief) -> None:
         """Owner feedback: the cover belongs at the END only. The loop stays seamless through the audio crossfade
         and a hard cut on the downbeat back to shot 1."""
@@ -525,7 +539,7 @@ def _report(brief: Brief, plan: EditPlan, retake, layers: Layers, facts: ShotFac
         "sync_engine": {"version": "v4" if sync.v4 else "v3", "dropped": sync.dropped,
                         "retimed_shots": [i + 1 for i, placed in sorted(sync.retimed.items()) if placed],
                         "realtime_shots": [i + 1 for i, placed in sorted(sync.retimed.items()) if not placed]},
-        "cut_times": [round(c, 4) for c in plan.cut_times],
+        "cut_times": [round(c, 4) for c in plan.cut_times], "own_text": layers.own_text(),
         # which downloaded clips really appear in the Reel (26 Nov: licence log, memory)
         "used_sources": sorted({shot.source_index for shot in shots}),
         "resolution": f"{brief.width}x{brief.height}", "fps": FPS, "pace": brief.pace, "analog": brief.analog,

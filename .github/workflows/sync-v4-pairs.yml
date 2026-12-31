@@ -66,6 +66,16 @@ jobs:
           set -euo pipefail
           python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
           python scripts/setup_ffmpeg.py
+      - name: Text recognition for the final check of the EP Reels (small package; without it no such Reel passes)
+        if: ${{ inputs.set == 'blur_club' }}
+        timeout-minutes: 8
+        run: |
+          for try in 1 2 3; do
+            timeout 60 sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 || true
+            timeout 90 sudo apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-deu > /dev/null && break
+            sleep 10
+          done
+          tesseract --version | head -1
       - name: Private clips and own songs
         env:
           CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}

@@ -161,7 +161,7 @@ def test_a_chapter_sets_the_shot_lengths():
     told = blur_club.story()
     assert told["max_shots"] == blur_club.LONG_SHOTS and told["beat_zoom"] == "on" and told["carry"] is None
     blur_club.use(SONGS["ff"], "B")
-    assert blur_club.story() == {"carry": "double_exposure", "beat_zoom": "off", "end_card": False, "loop": True,
+    assert blur_club.story() == {"carry": "double_exposure", "beat_zoom": "off", "end_card": False, "loop": True, "must": True,
                                  "movement": DOC["chapters"]["ff"]["movement"]}
 
 

@@ -49,15 +49,27 @@ für den ganzen Film. Nur wenn sonst zu wenige Filme übrig wären, kommt der am
 
 Das erste Bild gehört einem tanzenden Körper, der Höhepunkt einer scharfen Tanzszene.
 
-## Farbe in Zonen
+## Farbe: Signature Look B
 
-40 % Urban Raw, 40 % Cover Pastel, 20 % Neon-Pastell, gezählt über die Reels. Statt einer Tönung über das ganze
-Bild behandelt `zone_grade` jede Zone für sich:
+Ein Master-Look für alle Kapitel, Stärke 45 %. Er steht mit seiner Palette in `data/blur-club.json` → `look`; Kapitel und
+Farbwelten dürfen nur Farben aus dieser Palette nennen, sonst bricht `blur_club.check` ab.
 
-- **Haut** behält ihre Farbe, **Schwarz** bleibt schwarz, mittlere Töne werden roh und entsättigt.
-- **Lichter** tragen die Farbe des Kapitels, voll nur im Höhepunkt und in jeder dritten Szene.
-- **Farbiges Licht** (Clublampen, Neon) wechselt zur nächsten Neonfarbe des Kapitels.
-- **Tageslicht:** halbe Tönung; farbige Dinge wie ein gelbes Trikot behalten ihren Ton.
+| Gruppe | Farben |
+|---|---|
+| Urban Base | Charcoal `#191A20`, Dark Lavender `#3F3A5C`, Concrete Grey `#5D6670`, Silver Grey `#A6A4AA`, Soft White `#DAD5D2` |
+| Cover Pastel | Lavender `#C0B5D9`, Dusty Pink `#F1ADAA`, Pastel Green `#C4DCAE`, Pastel Blue `#8FDCFF`, Soft Yellow `#ECD89F` |
+| Electronic Accents | Electric Lavender `#B48CFF`, Acid Green `#C8F25C`, Electric Pink `#FF5FB0`, Mint `#7FF0C8` |
+
+- **In allen Kapiteln gleich:** Kontrastkurve (Charcoal bis Soft White), kühle Schatten in Dark Lavender, entsättigte
+  Mitteltöne in Concrete Grey, feines Korn, sehr leichte Halation nur an den hellsten Lichtern.
+- **Je Kapitel verschieden:** nur Lichtfarbe und elektronischer Akzent.
+- **Angleichung:** Vorher rücken Belichtung, Farbstich und Sättigung jeder Szene ein Stück zur gemeinsamen Mitte. Haut und
+  farbiges Licht werden an den Originalfarben erkannt; Haut behält ihren Ton.
+- **Gewichtung** 40 % Urban Raw, 40 % Cover Pastel, 20 % Neon-Pastell: gezählt über die Reels, nicht im einzelnen Bild.
+
+Messung an 13 Szenen: Die Farbstärke streute im Original um ±9,2, jetzt um ±2,6 bis 3,5; der Farbton der Schatten statt um
+±7,0 nur noch um ±2,0. Die Texte für [0x] und [ff] fehlten in der Vorgabe; dort gilt weiter das freigegebene Konzept
+(Acid Concrete, Peach Afterglow).
 
 ## Der tragende Effekt
 
@@ -76,6 +88,43 @@ Effekt ab, und nur Variante B trägt überhaupt einen.
 **Warum das Echo erst hinter dem Akzent beginnt:** Lag es über der ganzen Einstellung, war nur 1 von 19 Bewegungen
 noch auf ihrem Schlag messbar. Beginnt es drei Bilder nach dem Akzent und schwillt über acht Bilder an, sind es 15
 von 19 (ohne Echo 14). Bewegungen, die ein Effekt verdeckt, zählen nicht als synchron und stehen unter `dropped`.
+
+## Loop, Ton und Bewegung
+
+- **Loop zuerst:** Vor der Clip-Auswahl steht fest, wie lang erste und letzte Einstellung zusammen sein dürfen. Beide kommen aus
+  **einem** Clip, ohne Schnitt darin, sodass die Bewegung über den Neustart weiterläuft. Kein Überblenden, kein Rückwärtslauf.
+- **Songtempo** wird über alle Akzente des Songs auf die Hundertstel genau gemessen (`song_markers.steady_grid`). Ein ganzer
+  Takt mehr oder weniger bleibt so auch am Ende des Reels genau auf dem Raster.
+- **Ton:** nur der Song, ein einziger fester Pegel für den ganzen Teil (`media.loop_gain`), kein Limiter und keine
+  Dynamikregelung. Obergrenze −1 dBTP; hebt der Encoder eine Spitze darüber, wird einmal leiser neu exportiert.
+- **Bewegung:** Schläge, Landungen, Stopps, Starts und Richtungswechsel kommen auf hörbare Akzente. Geht das nicht, zeigt die
+  Einstellung ein ruhiges Stück des Clips. Jede gerenderte Einstellung wird nachgemessen. Wie streng das ist, steht je
+  Kapitel unter `movement`: [0x] am strengsten, [00] und [ff] lassen der Choreografie mehr Raum.
+
+## Pflichtprüfung vor der Mail
+
+Jedes fertige Reel muss alle Punkte erfüllen. Was sich nicht messen lässt, gilt als nicht erfüllt.
+
+| Punkt | Bedingung | Reparatur |
+|---|---|---|
+| `text` | keine Schrift und keine App-Symbole, vier Lesungen je Sekunde über jede ganze Einstellung (`social_ui.finished`) | einmal ohne die betroffenen Clips |
+| `sound` | kein Clipping, höchstens −1 dBTP, keine Lücke, Ton und Bild gleich lang | der Renderer korrigiert selbst |
+| `cuts` | mindestens 90 % der sichtbaren Schnitte höchstens 80 ms neben einem Akzent | einmal eine andere Anordnung |
+| `loop` | zweimal hintereinander abgespielt: Takt, Pegel, Knacken, Schnitt, Licht | einmal eine andere Anordnung |
+| `creators` | in der Caption genau die bestätigten Creator der gezeigten Clips, keine Szene mit offenen Rechten | – |
+| `project` | Song und Thema gehören zum aktiven Projekt | – |
+
+Es gibt höchstens **einen** Reparaturversuch. Scheitert auch er, wird das Reel verworfen; der Grund steht im Protokoll. Die
+künstlerische Bewertung ist davon getrennt und bleibt beim Eigentümer, ebenso die Freigabe.
+
+**Was als Schrift zählt:** Zeilen, die über mindestens die halbe Einstellung auf derselben Höhe stehen, auch wechselnde
+Untertitel; dazu Wörter, Uhrzeit, Zahlen und die Symbolspalte einer App sowie @Namen. Schrift, die sich mit der Szene bewegt
+(ein bedrucktes Shirt), zählt nicht. Steht die Kamera still und hängt ein Schild im Bild, wird im Zweifel verworfen. Die eigene
+Zeile am Anfang ist bis zu ihrem geplanten Ende ausgenommen. Gelesener Text wird nicht gespeichert.
+
+**Zwei Loop-Messungen.** Die ältere (`musical loop`) vergleicht nur den letzten klaren Schlag mit dem ersten und erwartet ganze
+Schläge dazwischen. Bei synkopierten Rhythmen meldet sie auch für rechnerisch exakte Loops 100 bis 210 ms. Sie steht
+unverändert im Bericht; für die Pflichtprüfung zählt das zweimal abgespielte Reel (`validation.played_twice`).
 
 ## Sicherheit
 

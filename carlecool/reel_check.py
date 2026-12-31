@@ -149,11 +149,50 @@ def _measured(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
         measured = _sound_in_place(look, mux, float(features.excerpt_start), shots.corrections)
         if brief.story.get("loop"):
             measured["twice"] = _twice(brief, output, features)
+            parts = [brief.work / f"clip_{i:03}.mp4" for i in range(len(plan.shots))]
+            measured["cuts_on_music"] = cuts_on_music(output, cuts, events, measured.get("cuts_found_s") or [], parts)
         measured["render_attempts"] = 1 + sum(1 for c in shots.corrections if c.get("fix") == "audio re-muxed")
         return measured
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
         return {"error": f"{type(exc).__name__}: {exc}"[:200],
                 "verdict": {"status": "unmeasured", "violations": [], "unmeasured": ["all"]}}
+
+
+def cuts_on_music(output: Path, cuts, events, found, parts) -> dict:
+    """Every visible cut of the finished file against the music there: the accent heard next to it, else the planned beat.
+
+    `found`: cuts the detectors saw. A cut they miss (two dark pictures) is looked up in the file itself: its frame has to
+    be the first one of the next shot and the one before the last one of the shot before. Two shots that look the same
+    there show no cut; it counts as invisible and not as met."""
+    import numpy as np
+    whole = validation.decode_gray(output, FPS).astype(np.float32)
+    heard = [t for t, _ in validation.band_accents(validation.decode_audio(output))]
+    out = {"planned": len(cuts), "visible": 0, "measured": 0, "within_80ms": 0, "errors_ms": []}
+    for k, cut in enumerate(cuts):
+        seen = min((t for t in found if abs(t - cut) <= 0.12), key=lambda t: abs(t - cut), default=None)
+        if seen is None:
+            before, after = (validation.decode_gray(p, FPS).astype(np.float32) for p in parts[k:k + 2])
+            n = round(cut * FPS)
+            unlike = lambda a, b: float(np.abs(a - b).mean())  # noqa: E731
+            if not len(before) or not len(after) or not 0 < n < len(whole):
+                out["visible"] += 1
+                continue
+            step = unlike(before[-1], after[0])
+            if step < 4.0:
+                continue
+            if unlike(whole[n], after[0]) < 0.4 * step and unlike(whole[n - 1], before[-1]) < 0.4 * step:
+                seen = n / FPS
+        out["visible"] += 1
+        if seen is None:
+            continue
+        near = [t for t in heard if abs(t - seen) <= validation.MATCH_WINDOW_S] or list(events)
+        if near:
+            error = min((seen - t for t in near), key=abs)
+            out["measured"] += 1
+            out["within_80ms"] += abs(error) <= 0.08
+            out["errors_ms"].append(round(error * 1000, 1))
+    out["share"] = round(out["within_80ms"] / out["measured"], 3) if out["measured"] else None
+    return out
 
 
 def _twice(brief, output: Path, features) -> dict:

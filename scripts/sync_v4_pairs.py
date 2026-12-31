@@ -262,6 +262,8 @@ def child(work: Path, name: str) -> None:
         finally:
             os.environ["CARLECOOL_OFFLINE_SMOKE"] = "1"
     quality_gate.inspect_reel = full_size
+    # a Reel of the EP that misses a must-have is never delivered; here it is measured all the same, and the report says so
+    quality_gate.refuse = lambda items: None
     # one draw for both halves of a pair: colour world, experiment and format come from this run key
     import hashlib
     import secrets
@@ -404,6 +406,11 @@ def measure(folder: Path, truth: list, records: dict) -> dict:
                               if (near := min(found, key=lambda c: abs(c - d), default=9e9)) and abs(near - d) <= .12],
             "drop_planned_ms": [round((min(cuts, key=lambda c: abs(c - d)) - d) * 1000) for d in drops],
             "drops": len(drops), "ep": ep, "coherence": meta.get("coherence"),
+            "must": None if not meta.get("must_haves") else {i["item"]: i["ok"] for i in meta["must_haves"]},
+            "must_missed": [f"{i['item']}: {i['detail']}" for i in meta.get("must_haves") or () if not i["ok"]],
+            "repair": meta.get("gate_repair"), "true_peak": (v.get("audio") or {}).get("true_peak_dbfs"),
+            "lufs": (v.get("audio") or {}).get("integrated_lufs"), "loop_old_ms": v.get("loop_audio_error_ms"),
+            "twice": v.get("twice"),
             "violations": (v.get("verdict") or {}).get("violations"), "unmeasured": (v.get("verdict") or {}).get("unmeasured")}
 
 
@@ -470,6 +477,8 @@ def summary(rows: dict) -> dict:
                          for e in (r[0]["ears"] if r else ())},
                 "v3_eye": [sum(x["v3_eye"][k] for x in r) for k in (0, 1)],
                 "drop_error_ms": [e for x in r for e in x["drop_error_ms"]],
+                "must": {k: sum(bool(x["must"][k]) for x in r if x.get("must")) for k in ("text", "sound", "cuts", "loop")}
+                | {"all": sum(all(x["must"].values()) for x in r if x.get("must")), "reels": sum(bool(x.get("must")) for x in r)},
                 "reached": {**{k: sum(g[k] for g in goals) for k in ("cuts", "cut_coverage", "movements", "drift")},
                             "all": sum(all(g.values()) for g in goals)}}
     return {"off": total("off"), "on": total("on"), "goals": GOALS}
@@ -527,6 +536,19 @@ def table(result: dict) -> None:
                                        for m in ("off", "on")) + " |")
     print("| planned movements found by V3's eye, of these ±80 ms | "
           + " | ".join(f"{result[m]['v3_eye'][0]} of {result[m]['planned']}, {result[m]['v3_eye'][1]}" for m in ("off", "on")) + " |\n")
+    if result["on"].get("must", {}).get("reels"):
+        print("| Must-haves of the EP (V4 on) | text | sound | cuts | loop | true peak | LUFS | old loop measure | movements |")
+        print("|---|---|---|---|---|---|---|---|---|")
+        for d, x in rows.items():
+            r = x["on"]
+            print(f"| {d} | " + " | ".join("yes" if r["must"][k] else "**no**" for k in ("text", "sound", "cuts", "loop"))
+                  + f" | {r['true_peak']} | {r['lufs']} | {r['loop_old_ms']} ms | {r['visible_80']}/{r['visible']} |")
+        print()
+        for d, x in rows.items():
+            for m in ("off", "on"):
+                if x[m].get("must_missed") or x[m].get("repair"):
+                    print(f"{d} {m}: missed {x[m]['must_missed']}; repair {x[m]['repair']}")
+        print()
     for d, without in (result.get("missing") or {}).items():
         print(f"{d}: NOT PRODUCED ({', '.join(without)}), not part of any number above")
     for d, x in rows.items():
