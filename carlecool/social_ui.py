@@ -45,8 +45,8 @@ COUNT = re.compile(r"(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(tsd|mio|k|m|b)?\
 MARK = re.compile(r"tiktok|capcut|kwai|snapchat|likee|©|\(c\)|copyright|www\.|\.com\b|^@[a-z0-9._]{3,}$|filmed|shot\s?by|edit(ed)?\s?by|"
                   r"prod\.", re.I)
 NOT_A_NAME = FOLLOW | {"mehr", "more", "reels", "original", "audio", "originalton", "original-audio", "anzeige", "gesponsert", "sponsored"}
-LABELS = {("instagram", 5): ("likes", "comments", "reposts", "shares", "saves"), ("tiktok", 4): ("likes", "comments", "saves", "shares"),
-          ("instagram", 4): ("likes", "comments", "reposts", "shares")}
+LABELS = {("instagram", 5): ("likes", "comments", "reposts", "shares", "saves"), ("tiktok", 4): ("likes", "comments", "saves", "shares")}
+STRIPS = ((0.0, 0.74, 0.86, 0.93), (0.8, 0.4, 1.0, 0.92))       # name and caption; the column of buttons
 
 
 # ---- looking ------------------------------------------------------------------------------------
@@ -90,6 +90,25 @@ def film_rows(frames) -> tuple[float, float]:
                 continue
             best, start = max(best, (start, y), key=lambda b: b[1] - b[0]), None
     return best[0] / 200, best[1] / 200
+
+
+def surface_words(frames, groups: int = 3) -> list[list[tuple[str, tuple]]]:
+    """The app's own words, freed from the film: it stands still in front of a moving picture, so only what is bright in
+    every picture of a group stays. One reading per group; what the groups agree on is taken as read."""
+    out = []
+    for k in range(groups):
+        still = np.min([cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames[k::groups]], axis=0).astype(np.int32)
+        ink = np.clip(255 - (still - 110) * 255 // 110, 0, 255).astype(np.uint8)       # dark letters on white
+        h, w = ink.shape
+        seen = []
+        for x0, y0, x1, y1 in STRIPS:
+            part = cv2.cvtColor(ink[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)], cv2.COLOR_GRAY2BGR)
+            part = cv2.copyMakeBorder(part, 20, 20, 20, 20, cv2.BORDER_CONSTANT, value=(255, 255, 255))
+            ph, pw = part.shape[:2]
+            for text, (a, b, c, d) in scene_vision.words(part, 2 * pw):
+                seen.append((text, (x0 + (a * pw - 20) / w, y0 + (b * ph - 20) / h, x0 + (c * pw - 20) / w, y0 + (d * ph - 20) / h)))
+        out.append(seen)
+    return out
 
 
 # ---- reading ------------------------------------------------------------------------------------
@@ -196,7 +215,7 @@ def _boxes(mask, x0, y0, x1, y1) -> list[tuple]:
             for a, b, c, d, size in stats[1:n] if size >= 12]
 
 
-def zones(per_frame, mask, rows) -> list[tuple]:
+def zones(per_frame, mask, rows, surface=()) -> list[tuple]:
     """The areas of the app: top bar, column of buttons, name and caption with everything below."""
     stay = scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame])
     out = []
@@ -213,10 +232,11 @@ def zones(per_frame, mask, rows) -> list[tuple]:
     if len({round((b[1] + b[3]) / 2, 1) for b in column}) >= 3:
         out.append((max(0.0, min(b[0] for b in column) - PAD), max(0.0, min(b[1] for b in column) - PAD), 1.0, 1.0))
     # bottom: from the line with the follow button (or the first lasting text) down
-    low = [min(b[1] for t, b in words if b[1] > 0.6 and b[0] < 0.75 and (t.lower() in FOLLOW or t.startswith("@")))
-           for words in per_frame if any(b[1] > 0.6 and b[0] < 0.75 and (t.lower() in FOLLOW or t.startswith("@")) for t, b in words)]
-    first = [b[1] for b in stay if b[1] > 0.7 and b[0] < 0.6]
-    y = min(([float(np.median(low)) - 0.006] if len(low) >= 0.3 * len(per_frame) else []) + first, default=None)
+    def line(words):
+        return min((b[1] for t, b in words if b[1] > 0.6 and b[0] < 0.75 and (t.lower().strip("•· ") in FOLLOW or t.startswith("@"))),
+                   default=None)
+    low = [y for y in map(line, list(per_frame) + list(surface)) if y is not None]
+    y = float(np.median(low)) - 0.012 if len(low) >= 3 else min((b[1] for b in stay if b[1] > 0.7 and b[0] < 0.6), default=None)
     if y is not None:
         out.append((0.0, max(0.0, y - PAD), 1.0, 1.0))
     # what is no film at all
@@ -361,12 +381,13 @@ def study(src) -> dict:
     result = {"app": app, "size": [w, h], "creator": {}, "zones": [], "rows": list(rows), "areas": [], "marks": [], "refused": ""}
     if not app:
         return dict(result, refused="no app surface found")
-    result["creator"] = poster(per_frame, app)
-    seen = counts(per_frame)
-    if seen:
-        names = LABELS.get((app, len(seen)))
-        result["creator"]["seen_counts"] = dict(zip(names, seen)) if names else {"numbers": seen}
-    result["zones"] = zones(per_frame, still_edges(frames), rows)
+    surface = surface_words(frames)
+    result["creator"] = poster(surface, app)
+    seen = counts(surface)
+    names = LABELS.get((app, len(seen)))
+    if names:       # one number missed would shift all the others: then none is kept
+        result["creator"]["seen_counts"] = dict(zip(names, seen))
+    result["zones"] = zones(per_frame, still_edges(frames), rows, surface)
     areas = places(w, h, result["zones"])
     if not areas or (areas[0][3] - areas[0][1]) * 9 / 16 < MIN_SIDE:
         return dict(result, refused="crop too small")

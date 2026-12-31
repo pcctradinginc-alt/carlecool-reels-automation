@@ -325,6 +325,7 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             height=int(dna.get("height") or 1280) if area else 1280,
             duration=dna["duration"],
             vertical=True,
+            owner_selected=owner_footage.selected(job["rights"], job.get("licence")),
         )
         if stylegate.blocked_words(video) or quarantine.rights_issue(video):
             stats["policy"] += 1

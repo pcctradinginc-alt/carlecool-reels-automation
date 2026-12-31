@@ -36,9 +36,19 @@ def recording(tmp_path, monkeypatch):
                 cv2.rectangle(im, (int(a * W), int(b * H)), (int(c * W), int(d * H)), (255, 255, 255), 2)
             out.write(im)
         out.release()
-        monkeypatch.setattr(scene_vision, "words", lambda frame, width=540: iter(words))
+        monkeypatch.setattr(scene_vision, "words", lambda frame, width=540: iter(within(frame, words)))
         return path
     return make
+
+
+def within(frame, words):
+    """The given words as a reader of this picture would report them (the whole one or one strip of the surface)."""
+    h, w = frame.shape[:2]
+    for x0, y0, x1, y1 in social_ui.STRIPS:
+        if (h - 40, w - 40) == (int(y1 * H) - int(y0 * H), int(x1 * W) - int(x0 * W)):
+            return [(t, (((a - x0) * W + 20) / w, ((b - y0) * H + 20) / h, ((c - x0) * W + 20) / w, ((d - y0) * H + 20) / h))
+                    for t, (a, b, c, d) in words if x0 <= a and c <= x1 and y0 <= b and d <= y1]
+    return words
 
 
 def overlaps(area, box):
@@ -87,6 +97,27 @@ def test_readings_that_do_not_agree_are_no_reading():
     assert social_ui.poster([good] * 7 + [bad] * 3, "instagram")["creator_handle"] == "ada"
     assert social_ui.poster([good] * 5 + [bad] * 5, "instagram") == {}
     assert social_ui.counts([[("636", (.9, .5, .95, .51))]] * 5 + [[("686", (.9, .5, .95, .51))]] * 5) == []
+
+
+def test_one_missed_number_drops_them_all(recording, monkeypatch):
+    monkeypatch.setattr(social_ui, "MIN_SIDE", 300)
+    assert "seen_counts" not in social_ui.study(recording([w for w in IG if w[0] != "2"]))["creator"]
+
+
+def test_the_film_disappears_and_the_surface_stays():
+    text = np.zeros((400, 400), bool)
+    text[300:372, 40:60] = True
+    frames = [np.full((400, 400, 3), v, np.uint8) for v in (30, 240, 90, 200, 60, 255, 40, 180, 20)]
+    for f in frames:
+        f[text] = 255
+    got = []
+    original, scene_vision.words = scene_vision.words, lambda im, width=540: got.append(im) or iter(())
+    try:
+        assert social_ui.surface_words(frames) == [[], [], []]
+    finally:
+        scene_vision.words = original
+    name = got[0][20:-20, 20:-20, 0]
+    assert name[10:60, 42:58].max() == 0 and name[10:60, 100:].min() == 255       # letters black, the film white
 
 
 @pytest.mark.parametrize("text, value", [("636", 636), ("15,3 Tsd.", 15300), ("1.204", 1204), ("2,1 Mio.", 2100000), ("12.4K", 12400),

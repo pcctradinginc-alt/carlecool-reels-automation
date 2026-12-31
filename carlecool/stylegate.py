@@ -327,6 +327,12 @@ def _dance_title(title: str) -> bool:
                for t in topics for k in terms.get(t, ()) if _norm(k).strip())
 
 
+# owner, 31 Dec: "nimm die übrigen 7 auf, ich habe sie ja selbst ausgewählt, also nicht scheitern an deinen Stilregeln".
+# Seasons, places, looks and everyday words are taste and do not apply to what the owner delivered in person. This stays:
+PROTECTED = frozenset(BLOCK_WORDS[:BLOCK_WORDS.index("toy car")]) | {
+    "nude", "naked", "topless", "teen", "teens", "teenager", "teenagers", "kid", "kids", "child", "children"}
+
+
 def blocked_words(video) -> str | None:
     """The first block word in the title (any list) or in the tags (synthetic looks only).
     Skaters may be men or women; feel-good moments may show men, couples and children
@@ -344,7 +350,10 @@ def blocked_words(video) -> str | None:
     feel_good = is_feel_good(raw)
     topic_terms = _topic_terms()
     dance = _dance_title(title)
+    own = getattr(video, "owner_selected", False)
     for word in BLOCK_WORDS:
+        if own and word not in PROTECTED:
+            continue
         if dance and any(_norm(word).strip() == _norm(o).strip() for o in DANCE_OK):
             continue
         if skate and word in MALE_WORDS:
