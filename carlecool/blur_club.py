@@ -35,8 +35,10 @@ MIN_CHOSEN = 4         # a trial with chosen recordings: scenes it needs at leas
 RESERVE = 1            # clips a quota leaves above MIN_CLIPS: the scene check comes later and may take one
 FORMS = ("cut", "effect", "long")
 COLOURS = ("urban_raw", "cover_pastel", "neon_pastel")
-# from the darkest lights to the brightest, one order for the whole EP: concrete, the pink and violet of the ground, its sky, the warm light
-LIGHT_ORDER = ("concrete_grey", "silver_grey", "bubblegum_pink", "soft_lilac", "dream_lavender", "cloud_blue", "peach_pink", "light_yellow")
+# Neighbours on the cover and on the colour wheel. A chapter runs along this chain in one direction, from its darkest
+# lights to its brightest, so that every transition is soft; concrete and silver stand before it.
+CHAIN = ("cloud_blue", "dream_lavender", "soft_lilac", "bubblegum_pink", "peach_pink", "light_yellow")
+CONCRETE = ("concrete_grey", "silver_grey")
 LEAK = ("light_yellow", "peach_pink", "bubblegum_pink")     # the light in the corner of the cover, from its source outwards
 EFFECTS = ("blur_to_sharp", "motion_echo", "double_exposure")
 MOVEMENTS = ("calm", "strong")
@@ -103,7 +105,10 @@ def check(doc: dict) -> dict:
             raise ValueError(f"blur-club.json, {code}: effects or payoff")
         if set(c["movement"]) != {"beside", "second", "events"} or not all(0 <= v <= 1 for v in c["movement"].values()):
             raise ValueError(f"blur-club.json, {code}: movement")
-        if (set(c["palette"]["lights"]) - set(LIGHT_ORDER) or min(c["palette"]["lights"].values(), default=0) <= 0
+        lights = [n for n in c["palette"]["lights"] if n not in CONCRETE]
+        way = [CHAIN.index(n) for n in lights if n in CHAIN]
+        if (not lights or len(way) < len(lights) or way not in (sorted(way), sorted(way, reverse=True))
+                or list(c["palette"]["lights"])[-len(lights):] != lights or min(c["palette"]["lights"].values()) <= 0
                 or not 0 < c["palette"]["accent_strength"] <= 1):
             raise ValueError(f"blur-club.json, {code}: palette")
         for name, v in c["variants"].items():
@@ -131,7 +136,7 @@ def zones(code: str, colour: str) -> dict:
     tone = dict(look["tone"], black=name[look["tone"]["black"]], white=name[look["tone"]["white"]])
     return {**{k: look[k] for k in ("intensity", "even", "base", "skin", "shadows", "mids", "film")}, "tone": tone,
             "shade": name[look["shade"]], "mid": name[look["mid"]], **doc["colours"][colour],
-            "colours": [(name[n], w) for n, w in sorted(lights["lights"].items(), key=lambda x: LIGHT_ORDER.index(x[0]))],
+            "colours": [(name[n], w) for n, w in lights["lights"].items()],
             "accent": name[lights["accent"]], "accent_strength": lights["accent_strength"],
             "sign": name["signature_green"], "leak": [name[n] for n in LEAK]}
 

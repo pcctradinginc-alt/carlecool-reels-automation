@@ -27,16 +27,16 @@
   "film": {"grain": 3, "halation": 0.10, "halation_from": 0.80, "halation_tint": [1.0, 0.62, 0.50]}
  },
  "colours": {
-  "urban_raw": {"share": 0.40, "lights": 0.90, "glow": 0.80, "trace": 0.6},
-  "cover_pastel": {"share": 0.40, "lights": 2.20, "glow": 0.95, "trace": 0.6},
-  "neon_pastel": {"share": 0.20, "lights": 1.50, "glow": 1.40, "trace": 0.6}
+  "urban_raw": {"share": 0.40, "lights": 1.25, "glow": 0.80, "trace": 0.7},
+  "cover_pastel": {"share": 0.40, "lights": 2.20, "glow": 0.95, "trace": 0.7},
+  "neon_pastel": {"share": 0.20, "lights": 1.50, "glow": 1.40, "trace": 0.7}
  },
  "chapters": {
   "00": {
    "track_id": "2461963971",
    "name": "INITIALIZATION",
    "idea": "blur, movement, clarity",
-   "palette": {"name": "Dirty Lavender", "lights": {"silver_grey": 0.5, "bubblegum_pink": 1.5, "soft_lilac": 2, "dream_lavender": 3, "cloud_blue": 2}, "accent": "signature_green", "accent_strength": 0.7},
+   "palette": {"name": "Dirty Lavender", "lights": {"silver_grey": 0.5, "bubblegum_pink": 1.5, "soft_lilac": 2, "dream_lavender": 3, "cloud_blue": 2.5}, "accent": "signature_green", "accent_strength": 0.7},
    "shares": {"ballet": 0.70, "dance": 0.10, "club": 0.15, "light": 0.05},
    "scenes": {"luma": [0.12, 0.45], "movement": "calm"},
    "movement": {"beside": 0.5, "second": 0.4, "events": 0.2},
@@ -54,7 +54,7 @@
    "name": "SYSTEM OVERLOAD",
    "hashtags": ["#jerseyclub"],
    "idea": "tension, explosion, ecstasy",
-   "palette": {"name": "Acid Concrete", "lights": {"silver_grey": 4, "bubblegum_pink": 2, "dream_lavender": 2}, "accent": "signature_green", "accent_strength": 1.0},
+   "palette": {"name": "Acid Concrete", "lights": {"silver_grey": 2.5, "dream_lavender": 2, "bubblegum_pink": 2.5}, "accent": "signature_green", "accent_strength": 1.0},
    "shares": {"ballet": 0.45, "dance": 0.35, "club": 0.20, "light": 0.0},
    "scenes": {"luma": [0.05, 0.50], "movement": "strong"},
    "movement": {"beside": 0.4, "second": 0.8, "events": 0.4},
@@ -71,7 +71,7 @@
    "track_id": "2461963974",
    "name": "AFTERGLOW",
    "idea": "echo, memory, dissolution",
-   "palette": {"name": "Peach Afterglow", "lights": {"silver_grey": 0.5, "bubblegum_pink": 3, "dream_lavender": 1, "peach_pink": 4, "light_yellow": 1.5}, "accent": "pastel_lime", "accent_strength": 0.5},
+   "palette": {"name": "Peach Afterglow", "lights": {"silver_grey": 0.3, "dream_lavender": 0.8, "bubblegum_pink": 3, "peach_pink": 4, "light_yellow": 1.5}, "accent": "pastel_lime", "accent_strength": 0.5},
    "shares": {"ballet": 0.65, "dance": 0.15, "club": 0.10, "light": 0.10},
    "scenes": {"luma": [0.38, 0.75], "movement": "calm"},
    "movement": {"beside": 0.5, "second": 0.4, "events": 0.2},

@@ -72,9 +72,8 @@ def test_three_chapters_share_one_look_and_differ_only_in_their_light():
         assert np.abs(r[dark] - ramps[0][dark]).max() < 0.05           # ... and exactly the same shadows
         assert (np.diff(r[:, 0]) > 0).all()                            # no step in the curve
         assert (r[dark][1:, 2] < 0).all()                              # cool
-    order = [[c for c, _ in z["colours"]] for z in WORLDS]                 # one palette in one order, only weighed differently
-    master = [blur_club.palette()[n] for n in blur_club.LIGHT_ORDER]
-    assert all(o == [c for c in master if c in o] for o in order)
+    master = set(blur_club.palette().values())                              # one palette, only weighed differently
+    assert all({c for c, _ in z["colours"]} | {z["accent"], z["sign"], *z["leak"]} <= master for z in WORLDS)
     lights = {c: lab(grading.zone_grade(rgb("#e6e6e6"), blur_club.zones(c, "cover_pastel")))[1:] for c in DOC["chapters"]}
     assert min(np.linalg.norm(a - b) for i, a in lights.items() for j, b in lights.items() if i < j) > 4
     assert lights["00"][1] < -5 and lights["ff"][1] > 5                        # cool sky, warm morning
@@ -230,7 +229,8 @@ def test_settings_name_a_broken_colour():
                    lambda d: d["look"].update(intensity=1.2), lambda d: d["look"].update(shade="petrol"),
                    lambda d: d["chapters"]["ff"]["palette"].update(accent="#ff6fb5"),
                    lambda d: d["chapters"]["ff"]["palette"].update(accent_strength=1.5),
-                   lambda d: d["chapters"]["0x"]["palette"].update(lights={"charcoal": 1})):
+                   lambda d: d["chapters"]["0x"]["palette"].update(lights={"charcoal": 1}),
+                   lambda d: d["chapters"]["ff"]["palette"].update(lights={"peach_pink": 1, "cloud_blue": 1, "light_yellow": 1})):
         doc = copy.deepcopy(DOC)
         change(doc)
         with pytest.raises(ValueError, match="blur-club.json"):
