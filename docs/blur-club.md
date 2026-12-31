@@ -146,6 +146,9 @@ Jedes fertige Reel muss alle Punkte erfüllen. Was sich nicht messen lässt, gil
 | `creators` | in der Caption genau die bestätigten Creator der gezeigten Clips, keine Szene mit offenen Rechten | – |
 | `project` | Song und Thema gehören zum aktiven Projekt | – |
 
+Springt das Bild am Loop, eröffnet die Reparatur mit einem anderen Clip, wo es einen gibt: Derselbe Clip käme zum selben
+Ergebnis (31. Dezember: eine Aufnahme, in der jedes achte Bild doppelt ist).
+
 Es gibt höchstens **einen** Reparaturversuch. Scheitert auch er, wird das Reel verworfen; der Grund steht im Protokoll. Die
 künstlerische Bewertung ist davon getrennt und bleibt beim Eigentümer, ebenso die Freigabe.
 

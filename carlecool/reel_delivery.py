@@ -261,13 +261,17 @@ def _render(run: "ReelRun") -> None:
         opening_pool = {i for i in opening_pool or () if i not in without} or None
         emotion = [None if i in without else v for i, v in enumerate(emotion)] if emotion else emotion
         return ""
+
+    def other_opening(clip: int) -> bool:
+        """The next render opens with another clip than this one, where there is another one that may open."""
+        return bool(set(opening_pool or ()) - {clip}) and not leave_out({clip})
     from . import critic
     pair = None
     hook_variants = []
     try:
         if (story_cfg or {}).get("must"):
             _without_text({i: p for i, p in enumerate(paths) if i not in left_out}, leave_out)
-        details = _with_must_haves(render_variant, out, leave_out) if (story_cfg or {}).get("must") \
+        details = _with_must_haves(render_variant, out, leave_out, other_opening) if (story_cfg or {}).get("must") \
             else render_variant(0)
         verdict = _theme_gate.judge(critic.review(out, details),
                                     _theme_gate.edit_issues(selected, details, left_out))
@@ -362,12 +366,23 @@ def _without_text(paths: dict, leave_out) -> None:
           + (f", {len(kept)} stay (too few others)" if kept else ""))
 
 
-def _with_must_haves(render_variant, out: Path, leave_out) -> dict:
+def _with_must_haves(render_variant, out: Path, leave_out, other_opening) -> dict:
     """The first edit that meets every must-have (quality_gate.deliverable), or no Reel at all."""
     from . import quality_gate, social_ui
+    made: dict = {}
+
+    def render(rank: int) -> dict:
+        nonlocal made
+        # One clip opens and closes the Reel: a repeat that shows would come back with the same clip (31 Dec: a recording
+        # with every eighth picture held).
+        if rank and (made.get("loop_seam") or 0) > quality_gate.SEAM and other_opening(made["edit_plan"][0]["source_index"]):
+            print("Quality gate: the repair opens with another clip")
+        made = render_variant(rank)
+        return made
+
     try:
         return quality_gate.deliverable(
-            render_variant, lambda details: social_ui.finished(out, details["cut_times"], details.get("own_text") or ()), leave_out)
+            render, lambda details: social_ui.finished(out, details["cut_times"], details.get("own_text") or ()), leave_out)
     except quality_gate.Rejected as exc:
         raise QualityTooLow(str(exc)) from exc
 
