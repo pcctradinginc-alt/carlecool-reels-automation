@@ -159,7 +159,7 @@ def cover_luts(cover: Path | None, videos: list[Path], work: Path,
 # black stays black.
 
 ZONE_SIZE = 33
-GLOW_FROM = (26, 48)     # strength from which a colour counts as coloured light: in a dark picture, in daylight
+GLOW_FROM = (26, 48)     # strength from which a colour counts as coloured light: in a dark picture, by day
 
 
 def _step(x, lo: float, hi: float):
@@ -189,14 +189,19 @@ def zone_grade(rgb: np.ndarray, zones: dict, strength: float = 1.0) -> np.ndarra
     body = skin(lab)[..., None]
     out = ab * (zones["base"] * (1 - body) + zones["skin"] * body)
     # coloured light (club lamps, neon signs): hue of the nearest neon colour, strength kept
-    start = float(zones.get("glow_from", GLOW_FROM[0]))
-    glow = (_step(chroma, start, start + 22)[..., None]) * (1 - body)
+    day = float(zones.get("day", 0.0))
+    start = GLOW_FROM[0] + (GLOW_FROM[1] - GLOW_FROM[0]) * day
     accents = np.stack([hex_lab(c)[1:] for c in zones["neon"]])
     accents = accents / np.linalg.norm(accents, axis=1, keepdims=True)
-    near = accents[np.argmax((ab / (chroma[..., None] + 1e-6)) @ accents.T, axis=-1)]
+    alike = (ab / (chroma[..., None] + 1e-6)) @ accents.T
+    near = accents[np.argmax(alike, axis=-1)]
+    # by day only colours that are close already: a yellow shirt must not turn blue
+    glow = (_step(chroma, start, start + 22) * (1 - day * (1 - _step(alike.max(axis=-1), 0.5, 0.85))))[..., None] * (1 - body)
     out = out * (1 - glow) + near * np.minimum(chroma, 80.0)[..., None] * zones["glow"] * glow
     # lead colour in the lights, a cool or warm shade in the shadows; both leave skin and coloured light alone
     free = (1 - body) * (1 - glow)
+    # by day a light area is a window or a wall and not a lamp: half the tint, none on things with a colour of their own
+    free = free * (1 - 0.5 * day) * (1 - day * _step(chroma, 16, 36))[..., None]
     high = (_step(light, 52, 88) * (1 - 0.5 * _step(light, 94, 100)))[..., None]
     low = (_step(light, 5, 16) * (1 - _step(light, 26, 46)))[..., None]
     out = out + hex_lab(zones["lead"])[1:] * zones["lights"] * high * free \
@@ -213,8 +218,7 @@ def zone_lut(src_stats, zones: dict, *, strength: float = 1.0, size: int = ZONE_
                                     "luma"), size=size)
     # a strong colour is a lamp in a dark club, but a tree or a painted wall in daylight
     day = float(_step(np.asarray(mean[0], dtype=float), 28, 46))
-    zones = dict(zones, glow_from=GLOW_FROM[0] + (GLOW_FROM[1] - GLOW_FROM[0]) * day)
-    return np.clip(zone_grade(even, zones, strength), 0.0, 1.0)
+    return np.clip(zone_grade(even, dict(zones, day=day), strength), 0.0, 1.0)
 
 
 def zone_luts(zones: dict, videos: list[Path], work: Path, full=frozenset()) -> list[Path | None]:

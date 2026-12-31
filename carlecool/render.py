@@ -265,7 +265,8 @@ def _render_shot(brief: Brief, plan: EditPlan, layers: Layers, facts: ShotFacts,
     _full_length(part, frames, i, facts)
     if effect:
         facts.effects.append({"shot": i + 1, **effect,
-                              **sampling.verify_part(effect, part, source, shot.source_offset, frames, FPS)})
+                              **sampling.verify_part(effect, part, source, shot.source_offset, frames, FPS,
+                                                     brief.videos[effect["partner"]] if "partner" in effect else None)})
     return part
 
 
@@ -332,6 +333,8 @@ def _picture(brief: Brief, plan: EditPlan, layers: Layers, i: int, got: dict) ->
         # Light spatial + temporal denoise BEFORE the look: removes the stock clips'
         # compression noise/blocking, so the film grain is not stacked on artefacts.
         chain.append(DENOISE)
+    if effect:
+        chain += sampling.lens(effect, FPS, max(1, round((shot.duration + plan.tail(i)) * FPS)), width)
     chain += _grade(brief, plan, layers, i)
     if k in brief.soft_sources:
         # 25 Nov: modern digital stock is much crisper than the archive films; a slight
@@ -400,6 +403,11 @@ def _overlays(brief: Brief, plan: EditPlan, layers: Layers, i: int, got: dict) -
             brief.width, brief.height,
             [f"eq=saturation={layers.saturation:.3f}:contrast={layers.contrast:.3f}"] + list(brief.style_grade)
             + (["hue=s=0"] if styling.get("bw") else []))   # a black-and-white shot stays so in both bands
+    if effect and effect["kind"] == "double_exposure":
+        lut = layers.luts[effect["partner"]]
+        out.append(sampling.second_exposure(
+            effect, brief.videos[effect["partner"]], FPS, brief.width, brief.height,
+            [f"lut3d=file={filter_path(lut)}:interp=tetrahedral"] if lut is not None else []))
     got["leak"] = bool(styling["leak"] and layers.leak is not None)
     if got["leak"]:
         # Warm light leak blooming in and out at the start of the shot (Lana).

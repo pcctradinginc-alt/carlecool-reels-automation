@@ -48,12 +48,13 @@ STREET_WORDS = ("street dance", "dance on the night street")  # imported with th
 PLACES = ("street", "concrete", "bridge", "archway", "urban", "crossing", "crosswalk", "staircase", "stairs", "night",
           "fog", "dark", "courtyard", "industrial", "backlight", "dust", "sidewalk", "sneakers", "hooded")
 DARK = 0.34            # mean brightness (0–1) up to which step dance fits the underground
-MAX_FLASHES = 3        # per second, WCAG 2.3.1
+MAX_FLASHES = 3        # per second in the finished Reel, WCAG 2.3.1
+SCENE_FLASHES = 2      # ... and in a scene: cuts and contrast of the edit come on top
 SMOOTH_S = (0.2, 0.4)  # length of the light trail that swallows a strobe
 BLACK = 18             # mean grey level (0–255) below which the graded picture is just black
 LIT_S = 2.5            # shortest usable stretch without black
 LONG_SHOTS = 3         # a "long" Reel: two or three takes ...
-LONG_TAKE_S = 7.8      # ... each from a scene that could carry half of it
+LONG_TAKE_S = 7.0      # ... each from a scene that could carry half of it
 
 REEL: dict | None = None   # chapter and variant of the Reel being made (use / reset)
 
@@ -319,7 +320,7 @@ def _source_fps(path) -> float:
 def steady(video, *, smooth: bool = True):
     """The scene, safe to watch: unchanged, with light trails instead of strobe, or None."""
     before = flashes_per_second(video.path)
-    if before <= MAX_FLASHES:
+    if before <= SCENE_FLASHES:
         return video
     if smooth:
         source, fps = Path(video.path), _source_fps(video.path)
@@ -330,7 +331,7 @@ def steady(video, *, smooth: bool = True):
                             "medium", "-crf", "16", "-pix_fmt", "yuv420p", str(out)],
                            check=True, capture_output=True, timeout=300)
             after = flashes_per_second(out)
-            if after <= MAX_FLASHES:
+            if after <= SCENE_FLASHES:
                 print(f"BLUR CLUB strobe: {video.id} {before} → {after} flashes/s (light trails)")
                 return replace(video, path=str(out))
             os.unlink(out)
@@ -482,6 +483,8 @@ def stage(board, durations, groups, eligible, slot, scores, locked=()):
     Cut times stay. The opening, the ending and `locked` slots are not touched."""
     from .cinematic import Shot
     from .grace_grit import _free_offset
+    if (REEL or {}).get("form") == "long":
+        return _takes(board, durations, groups, eligible, scores), None
     out, clip = list(board), None
     keep = {0, len(out) - 1} | {k for k in locked if k is not None}
 
@@ -519,13 +522,44 @@ def stage(board, durations, groups, eligible, slot, scores, locked=()):
     return out, clip
 
 
+def _takes(board, durations, groups, eligible, scores) -> list:
+    """The few takes of a long Reel: a dancing body opens, another world answers, a sharp dancing scene ends it. Each
+    clip once, cut times stay, and a take that already fits its place stays too."""
+    from .cinematic import Shot
+    from .grace_grit import _free_offset
+    out, last = list(board), len(board) - 1
+    bodies = [i for i in eligible if groups.get(i) in ("ballet", "dance")]
+    sharp = sorted((i for i in eligible if i < len(scores) and scores[i] is not None), key=lambda i: -scores[i])
+    placed: dict = {}
+    for k in dict.fromkeys((last, 0, *range(1, last))):
+        now = out[k].source_index
+        if k == last:
+            wishes, fits = [*sharp, *bodies], now in sharp
+        elif k == 0:
+            wishes, fits = bodies, now in bodies
+        else:
+            end = groups.get(placed[last])
+            wishes = sorted((i for i in eligible if groups.get(i) in GROUPS), key=lambda i: (groups[i] == end, i))
+            fits = groups.get(now) in GROUPS and groups.get(now) != end
+        if fits and now not in placed.values():
+            placed[k] = now
+            continue
+        choice = next((i for i in wishes if i not in placed.values() and durations[i] + 1e-6 >= out[k].duration), None)
+        placed[k] = now if choice is None else choice
+        if choice is not None:
+            out[k] = Shot(choice, _free_offset(choice, out[k].duration, durations, []) or 0.0, out[k].duration)
+    return out
+
+
 def signature(details, groups, dna) -> dict:
     """What this Reel is within the EP, read from the finished edit."""
     shots = details.get("edit_plan") or []
-    first = shots[0].get("source_index") if shots else None
+    first, last = (shots[0].get("source_index"), shots[-1].get("source_index")) if shots else (None, None)
+    payoff = last if (REEL or {}).get("form") == "long" else (details.get("payoff") or {}).get("clip")
     return {**{k: (REEL or {}).get(k) for k in ("code", "variant", "name", "form", "effect", "colour")},
-            "opening": groups.get(first), "payoff": groups.get((details.get("payoff") or {}).get("clip")),
-            "clips": len({s.get("source_index") for s in shots})}
+            "opening": groups.get(first), "payoff": groups.get(payoff),
+            "clips": len({s.get("source_index") for s in shots}),
+            "effect_shown": [e.get("verified") for e in (((details.get("v3") or {}).get("sampling") or {}).get("effects") or ())]}
 
 
 # ------------------------------------------------------------------ screen time
@@ -560,7 +594,8 @@ def balance(board, durations, groups, eligible, locked=(), reuse=False):
     available = [i for i in eligible if groups.get(i) in GROUPS]
 
     def error(now):
-        return sum(max(0.0, abs(now[g] - aim[g] * total) - slack * total) for g in GROUPS) + now["other"]
+        bodies = max(0.0, MIN_BODY * total - now["ballet"] - now["dance"])
+        return sum(max(0.0, abs(now[g] - aim[g] * total) - slack * total) for g in GROUPS) + bodies + now["other"]
     for _ in range(2 * len(out)):
         now = dict.fromkeys((*GROUPS, "other"), 0.0)
         for sh in out:

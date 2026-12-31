@@ -334,6 +334,33 @@ def test_balance_only_corrects_a_world_that_is_far_off():
     assert blur_club.balance([Shot(5, 0.0, 5.0), Shot(99, 0.0, 5.0)], [6.0] * 100, groups, range(19))[1].source_index != 99
 
 
+def test_a_long_reel_opens_and_ends_on_dancing_bodies():
+    from carlecool.cinematic import Shot
+    blur_club.use(SONGS["00"], "C")
+    groups = {0: "ballet", 1: "ballet", 2: "dance", 3: "club", 4: "light", 5: "ballet"}
+    lengths, scores = [9.0, 9.0, 9.0, 9.0, 9.0, 4.0], [0.6, 1.0, None, None, None, 0.9]
+    board = [Shot(4, 0.0, 3.4), Shot(1, 0.0, 3.6), Shot(4, 3.4, 6.4)]
+    out, clip = blur_club.stage(board, lengths, groups, range(6), None, scores)
+    assert [groups[s.source_index] for s in out] == ["ballet", "dance", "ballet"] and clip is None
+    assert out[-1].source_index == 1 and len({s.source_index for s in out}) == 3
+    assert [s.duration for s in out] == [3.4, 3.6, 6.4]                        # the cuts stay on the music
+    assert blur_club.stage(out, lengths, groups, range(6), None, scores)[0] == out
+    fits = [Shot(2, 1.0, 3.4), Shot(3, 2.0, 3.6), Shot(1, 0.5, 6.4)]           # a board that fits is left alone
+    assert blur_club.stage(fits, lengths, groups, range(6), None, scores)[0] == fits
+    details = {"edit_plan": [{"source_index": s.source_index, "duration": s.duration} for s in out], "payoff": {}}
+    assert blur_club.signature(details, groups, [])["payoff"] == "ballet"
+
+
+def test_dancing_bodies_fill_at_least_half_of_every_form():
+    from carlecool.cinematic import Shot
+    groups = {0: "ballet", 1: "club", 2: "light", 3: "ballet"}
+    for variant in "ABC":
+        blur_club.use(SONGS["00"], variant)
+        board = [Shot(0, 0.0, 3.0), Shot(1, 0.0, 4.0), Shot(2, 0.0, 3.0)]
+        assert not blur_club.ratio(board, groups)["ok"]
+        assert blur_club.ratio(blur_club.balance(board, [9.0] * 4, groups, range(4), {0}), groups)["ok"]
+
+
 # ---------------------------------------------------------------- opening and payoff
 
 def test_a_dancer_opens_and_a_sharp_dancing_scene_is_the_payoff():
@@ -351,7 +378,7 @@ def test_a_dancer_opens_and_a_sharp_dancing_scene_is_the_payoff():
     edit = {"edit_plan": [{"source_index": 2}, {"source_index": 0}, {"source_index": 5}], "payoff": {"clip": 5}}
     assert blur_club.signature(edit, groups, dna) == {
         "code": "0x", "variant": "A", "name": "SYSTEM OVERLOAD", "form": "cut", "effect": None, "colour": "urban_raw",
-        "opening": "ballet", "payoff": "dance", "clips": 3}
+        "opening": "ballet", "payoff": "dance", "clips": 3, "effect_shown": []}
 
 
 def test_stage_sets_the_payoff_and_removes_a_doubled_clip():
@@ -390,7 +417,7 @@ def test_strobe_is_measured_and_smoothed(tmp_path):
     assert blur_club.flashes_per_second(strobe.path) >= 7
     safe = blur_club.steady(strobe)
     assert safe.id == strobe.id and safe.path != strobe.path
-    assert blur_club.flashes_per_second(safe.path) <= blur_club.MAX_FLASHES
+    assert blur_club.flashes_per_second(safe.path) <= blur_club.SCENE_FLASHES < blur_club.MAX_FLASHES
     assert blur_club.steady(strobe, smooth=False) is None  # ballet stays sharp: another scene instead
 
 

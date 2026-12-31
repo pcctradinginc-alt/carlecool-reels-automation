@@ -81,6 +81,10 @@ def test_coloured_club_light_takes_the_hue_of_the_chapter():
     red = lab(grading.zone_grade(rgb("#d01038"), zones))
     assert min(abs(hue(red) - hue(grading.hex_lab(c))) for c in chapter["neon"]) < 6
     assert chroma(red) > 40                                            # it still glows
+    # by day a strong colour is a thing, not a lamp: a yellow shirt never turns blue or pink
+    violet = dict(WORLDS[2], day=1.0)
+    shirt = lab(grading.zone_grade(rgb("#ffd21c"), violet))
+    assert chroma(shirt) < 0.6 * chroma(lab(rgb("#ffd21c"))) and abs(hue(shirt) - hue(lab(rgb("#ffd21c")))) < 25
     raw = dict(zones, **DOC["colours"]["urban_raw"])
     assert chroma(lab(grading.zone_grade(rgb("#d01038"), raw))) < 0.6 * chroma(red)
 
