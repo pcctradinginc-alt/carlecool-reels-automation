@@ -10473,6 +10473,152 @@
         "bpm": 143.6
       },
       "project": "blur_club"
+    },
+    {
+      "at": "2026-12-31T15:55:41+00:00",
+      "kind": "test",
+      "run_id": 52993522121,
+      "track_id": "2461963977",
+      "video_ids": [
+        "scene-46529f4ca759225daa92c46a12ec5f36",
+        "scene-85245e6deee47a8b1ec51f3d464ba977",
+        "scene-8975550ce042e6bfa686aea492739078",
+        "scene-a363f385334fbaa5259ca161a2de968f",
+        "scene-cc5d52ad6cbc92184505bd9f3744bce2",
+        "scene-89629eae3c70e19ce5af8b04335c50d6",
+        "scene-aa60d9f13e64d2b1a193222688d8c5e3",
+        "scene-620f9be5242182dac445b891db3a1179"
+      ],
+      "sha256": "949e432036da41231a4c24a856153330553c1a3b151c2a530a8e995205a01e7d",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "urban_raw",
+      "dominant_colour": "Acid Concrete",
+      "director_version": "3.5.0",
+      "chapter": "0x",
+      "variant": "A",
+      "colour_world": "urban_raw",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "spacious",
+        "bpm": 141.0
+      },
+      "project": "blur_club"
+    },
+    {
+      "at": "2026-12-31T16:31:41+00:00",
+      "kind": "daily",
+      "run_id": 52999022091,
+      "track_id": "2461963974",
+      "video_ids": [
+        "scene-73de8b6576560e814c945193f8335ecd",
+        "scene-1d94ee654b7ac56bb1aae28a1b5871b6"
+      ],
+      "sha256": "89ff683e8b46817468246b1fd3a86bb213decc1d641e095ed9dea1e00944e9cf",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "short",
+      "director": "diamond_visuals",
+      "bildwelt": "cover_pastel",
+      "dominant_colour": "Peach Afterglow",
+      "director_version": "3.5.0",
+      "chapter": "ff",
+      "variant": "B",
+      "carry": "double_exposure",
+      "colour_world": "cover_pastel",
+      "music": {
+        "tempo": "fast",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "spacious",
+        "bpm": 143.6
+      },
+      "project": "blur_club"
+    },
+    {
+      "at": "2026-12-31T16:41:34+00:00",
+      "kind": "daily",
+      "run_id": 53001265932,
+      "track_id": "2461963977",
+      "video_ids": [
+        "scene-46529f4ca759225daa92c46a12ec5f36",
+        "scene-85245e6deee47a8b1ec51f3d464ba977",
+        "scene-8975550ce042e6bfa686aea492739078",
+        "scene-a363f385334fbaa5259ca161a2de968f",
+        "scene-cc5d52ad6cbc92184505bd9f3744bce2",
+        "scene-89629eae3c70e19ce5af8b04335c50d6",
+        "scene-aa60d9f13e64d2b1a193222688d8c5e3",
+        "scene-620f9be5242182dac445b891db3a1179"
+      ],
+      "sha256": "949e432036da41231a4c24a856153330553c1a3b151c2a530a8e995205a01e7d",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "urban_raw",
+      "dominant_colour": "Acid Concrete",
+      "director_version": "3.5.0",
+      "chapter": "0x",
+      "variant": "A",
+      "colour_world": "urban_raw",
+      "music": {
+        "bpm": 141.0,
+        "drive": "sparse",
+        "sound": "warm",
+        "space": "spacious",
+        "tempo": "fast"
+      },
+      "project": "blur_club"
+    },
+    {
+      "at": "2026-12-31T16:53:05+00:00",
+      "kind": "daily",
+      "run_id": 53001281965,
+      "track_id": "2461963971",
+      "video_ids": [
+        "scene-d0f11c552b4f160a6c2f49ba86ea2fd8",
+        "scene-c204b414e5126a6712ae3deaf929d8a7",
+        "scene-5dda4995c48d2dcc10c87e3cca1800b4"
+      ],
+      "sha256": "2677cfde976a808b7b4c99c8f382c5afefb1ccbb4a47b3f95eea4aa1f4779106",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "cover_pastel",
+      "dominant_colour": "Dirty Lavender",
+      "director_version": "3.5.0",
+      "chapter": "00",
+      "variant": "C",
+      "colour_world": "cover_pastel",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "spacious",
+        "bpm": 140.0
+      },
+      "project": "blur_club"
     }
   ]
 }
