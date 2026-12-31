@@ -53,7 +53,10 @@ NOT_A_NAME = FOLLOW | {"mehr", "more", "reels", "original", "audio", "originalto
 LABELS = {("instagram", 5): ("likes", "comments", "reposts", "shares", "saves"), ("tiktok", 4): ("likes", "comments", "saves", "shares")}
 ICON = 0.014            # taller than this is no letter of the surface
 COLUMN = (0.06, 0.38)   # the column of buttons: half its width with the widest number, and where it starts at the latest
-CUT = 2                 # version of the clean cut; an older one of the same recording makes room for a new one
+NAME_LINE = 0.782       # Instagram on the whole screen of a phone: picture, name and follow button stand from here on (six recordings)
+PHONE = 1.95            # as narrow as the whole screen of a phone
+CUT = 3                 # version of the clean cut; an older one of the same recording makes room for a new one
+CLEAN = 2               # the oldest version whose cuts may be shown (four with a rest are in data/blocked-clips.json)
 STRIPS = ((0.0, 0.74, 0.86, 0.93), (0.8, 0.4, 1.0, 0.92))       # name and caption; the column of buttons
 
 
@@ -234,9 +237,10 @@ def _boxes(mask, x0, y0, x1, y1) -> list[tuple]:
             for a, b, c, d, size in stats[1:n] if size >= 12]
 
 
-def zones(per_frame, mask, rows, surface=(), column_of=(), fields=()) -> list[tuple]:
+def zones(per_frame, mask, rows, surface=(), column_of=(), fields=(), name_line=None) -> list[tuple]:
     """The areas of the app: top bar, column of buttons (`column_of`: as `buttons` saw it), name and caption with everything
-    below, from the badge above them on (`fields`: as `badges` saw it)."""
+    below, from the badge above them on (`fields`: as `badges` saw it), from `name_line` on at the latest: a white name on a
+    light floor is not read, and then only the caption below it was taken for the surface."""
     stay = scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame])
     out = []
     # top: clock and battery, then the app's own heading (back arrow, "Reels")
@@ -263,6 +267,8 @@ def zones(per_frame, mask, rows, surface=(), column_of=(), fields=()) -> list[tu
     y = float(np.median(low)) - 0.012 if len(low) >= 3 else min((b[1] for b in stay if b[1] > 0.7 and b[0] < 0.6), default=None)
     if fields:
         y = min([b[1] for b in fields] + ([y] if y is not None else []))
+    if name_line is not None:
+        y = min(name_line, name_line if y is None else y)
     if y is not None:
         out.append((0.0, max(0.0, y - PAD), 1.0, 1.0))
     # what is no film at all
@@ -399,7 +405,7 @@ def phone_screen(src) -> bool:
     cap = cv2.VideoCapture(str(src))
     w, h = cap.get(cv2.CAP_PROP_FRAME_WIDTH), cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
     cap.release()
-    return w > 0 and h / w >= 1.95
+    return w > 0 and h / w >= PHONE
 
 
 def study(src) -> dict:
@@ -422,7 +428,8 @@ def study(src) -> dict:
     names = LABELS.get((app, len(seen)))
     if names:       # one number missed would shift all the others: then none is kept
         result["creator"]["seen_counts"] = dict(zip(names, seen))
-    result["zones"] = zones(per_frame, still_edges(frames), rows, surface, column, fields)
+    result["zones"] = zones(per_frame, still_edges(frames), rows, surface, column, fields,
+                            NAME_LINE if app == "instagram" and h / w >= PHONE else None)
     areas = places(w, h, result["zones"])
     if not areas or (areas[0][3] - areas[0][1]) * 9 / 16 < MIN_SIDE:
         return dict(result, refused="crop too small")
@@ -434,8 +441,13 @@ def study(src) -> dict:
 
 
 def clean(entry) -> bool:
-    """Whether this cut of the archive was made by today's rules for recordings of an app."""
-    return (entry.get("prep") or {}).get("v", 1) >= CUT
+    """Whether this cut of a recording of an app was made without the app around it."""
+    return version(entry) >= CLEAN
+
+
+def version(entry) -> int:
+    """By which rules this cut was made; below CUT it makes room when its recording is delivered again."""
+    return (entry.get("prep") or {}).get("v", 1)
 
 
 def left_over(piece) -> str:

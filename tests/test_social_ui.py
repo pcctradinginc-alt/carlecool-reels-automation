@@ -282,7 +282,24 @@ def test_buttons_in_the_finished_cut_are_an_app(monkeypatch):
     assert social_ui.left_over("cut.mp4") == "app"
 
 
+def test_a_name_nobody_could_read_is_not_in_the_cut(recording, monkeypatch):
+    """31 Dec: a white name on a light floor. Only the caption below it was read, and the name stayed in four cuts."""
+    mask, caption = np.zeros((585, 270), np.uint8), [[("Because", (.04, .858, .18, .87))]] * 6
+    low = lambda **k: min(z[1] for z in social_ui.zones(caption, mask, (0, 1), **k) if z[3] == 1.0)
+    assert low() > .83                                                                  # where the cut ended before
+    assert low(name_line=social_ui.NAME_LINE) <= .772                                   # above the picture and the name
+    badge = [(.04, .74, .36, .77)]
+    assert low(name_line=social_ui.NAME_LINE, fields=badge) < .735                      # what stands higher still counts
+    seen = []
+    zones = social_ui.zones
+    monkeypatch.setattr(social_ui, "zones", lambda *a: seen.append(a[-1]) or zones(*a))
+    social_ui.study(recording(IG))
+    assert seen == [social_ui.NAME_LINE]
+
+
 def test_an_older_clean_cut_makes_room_for_a_new_one():
+    assert social_ui.CLEAN < social_ui.CUT and social_ui.version({"prep": {"v": 2}}) < social_ui.CUT
+    assert social_ui.clean({"prep": {"v": social_ui.CLEAN}})                            # seen one by one, they stay in use
     assert not social_ui.clean({}) and not social_ui.clean({"prep": {"app": "instagram"}})
     assert social_ui.clean({"prep": {"v": social_ui.CUT}})
     from carlecool import blur_club
