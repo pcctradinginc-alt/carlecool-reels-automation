@@ -225,7 +225,8 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     # A recording that came in with the app around it before is cut anew: its old cuts do not count as the same picture.
     # So does a cut by an older version of the clean picture.
     marks = [e["marks"] for e in existing.values()
-             if not (reviewed and job.get("app_surface") and e.get("source_hash") == origin and not social_ui.clean(e))]
+             if not (reviewed and job.get("app_surface") and e.get("source_hash") == origin
+                     and social_ui.version(e) < social_ui.CUT)]
     stats = Counter()
     cap = max_per_source()
     kept = []  # (match, quality, cid, entry, piece, signature) — published at the end

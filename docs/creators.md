@@ -8,7 +8,9 @@ eigene Engine: `carlecool/creators.py` und `carlecool/social_ui.py` hängen an d
 1. **Original:** bleibt unverändert im privaten Archiv (`inbox/<SHA-256>.mov`). Bearbeitet werden nur Kopien.
 2. **App-Oberfläche:** Steht in der Lieferliste `"app_recording": true`, sucht `social_ui.study` die Flächen der App
    (Statuszeile, Überschrift, Knopfspalte rechts, Name und Caption unten) und liest Username und sichtbare Zahlen. Die
-   Knopfspalte wird an ihrer Form erkannt (`social_ui.buttons`), auch wenn keine Zahl darunter gelesen wurde.
+   Knopfspalte wird an ihrer Form erkannt (`social_ui.buttons`), auch wenn keine Zahl darunter gelesen wurde. Name und
+   „Folgen“ stehen bei Instagram immer auf derselben Höhe; dort endet der Ausschnitt auch dann, wenn die Schrift zu blass
+   zum Lesen ist (`NAME_LINE`).
 3. **Ausschnitt:** `social_ui.framing` wählt je Szene den saubersten 9:16-Ausschnitt: zuerst den größten, höher oder
    tiefer nur, wenn dadurch deutlich mehr Kopf oder Bewegung bleibt. Den Schnitt macht wie bisher `scene_vision.portrait`.
 4. **Zweite Kontrolle:** Der fertige Clip wird noch einmal gelesen. Reste der App sperren ihn, andere Schrift gibt einen
