@@ -10512,6 +10512,40 @@
         "bpm": 141.0
       },
       "project": "blur_club"
+    },
+    {
+      "at": "2026-12-31T16:31:41+00:00",
+      "kind": "daily",
+      "run_id": 52999022091,
+      "track_id": "2461963974",
+      "video_ids": [
+        "scene-73de8b6576560e814c945193f8335ecd",
+        "scene-1d94ee654b7ac56bb1aae28a1b5871b6"
+      ],
+      "sha256": "89ff683e8b46817468246b1fd3a86bb213decc1d641e095ed9dea1e00944e9cf",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "short",
+      "director": "diamond_visuals",
+      "bildwelt": "cover_pastel",
+      "dominant_colour": "Peach Afterglow",
+      "director_version": "3.5.0",
+      "chapter": "ff",
+      "variant": "B",
+      "carry": "double_exposure",
+      "colour_world": "cover_pastel",
+      "music": {
+        "tempo": "fast",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "spacious",
+        "bpm": 143.6
+      },
+      "project": "blur_club"
     }
   ]
 }
