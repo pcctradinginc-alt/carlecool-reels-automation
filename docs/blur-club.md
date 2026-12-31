@@ -147,6 +147,9 @@ Zeile am Anfang ist bis zu ihrem geplanten Ende ausgenommen. Gelesener Text wird
 |---|---|
 | 10 Bildschirmaufnahmen aus Instagram, 1180 × 2556, mit wechselnden Captions, bewegten Tänzern und verschiedenen Oberflächen | alle 10 Rohaufnahmen gestoppt |
 | automatischer Zuschnitt derselben Aufnahmen | 7 sauber, 1 gestoppt (Hinweiszeile der App im Bild), 1 abgelehnt (Bewegung abgeschnitten), 1 nicht als App erkannt und deshalb nicht verwendet |
+| 21 weitere Aufnahmen (CEC-SKB-017, CEC-HIP-056 bis 075), erster Import | 20 Schnitte aus 15 Aufnahmen; in dreien blieb ein Rest der App (059, 067, 075), 4 nicht als App erkannt, 2 abgelehnt (Bewegung abgeschnitten) |
+| dieselben sieben Problemfälle mit der Erkennung nach Form | 058, 059, 062, 063 und 075 sauber; 067 wird wegen heller Flächen am Rand weiter gestoppt, 056 ist zu klein und bleibt draußen |
+| Schild „Mit Edits erstellt“ (`social_ui.badges`) | in beiden Aufnahmen gefunden, die es haben; 0 Fehlalarme in 105 anderen Videos |
 | 34 saubere Videos ohne App (Lieferung vom 31. Dezember) | alle 48 gelesenen Schnitte bestehen |
 | 86 echte Schnitte, dazu dieselben mit gezeichneter Knopfspalte | 0 Fehlalarme, 82 von 86 Spalten gefunden (drei der vier verfehlten vor hellem Grund) |
 
@@ -175,6 +178,12 @@ laufenden Tests. Aus einem anderen Branch als `main` ist nur dieser Weg erlaubt.
 Szenen dieser Aufnahmen; die Bildwelten richten sich nach dem, was sie zeigen. Ohne Ballett im Bild steht statt
 `#undergroundballet` der Hashtag `#streetdance` in der Caption (`hashtag_without_ballet`). Alle Rechte- und Pflichtprüfungen gelten
 weiter. Geplante Reels kennen das Feld nicht.
+
+**Ein gelungenes Testvideo zur Freigabe schicken:** Feld `approve_run` mit der Run-ID des Tests. Es entsteht kein neues Reel,
+sondern genau diese Datei kommt mit Freigabeknopf. Sie wird dreifach erkannt: am Verlauf auf `main`, an der Test-Mail im
+Postfach des Owners und an ihrem SHA-256. Danach geht sie durch dieselbe Prüfliste wie jedes Reel (`carlecool/promote.py`).
+Kam der Test aus einem anderen Branch, den Workflow zuerst dort starten: Er legt nur eine private Kopie ab. Die Freigabe kommt
+erst von `main`, sobald der Code des Tests dort ist, und je Datei nur einmal.
 
 ## Drei Vorschläge am Tag
 

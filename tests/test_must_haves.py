@@ -1,6 +1,7 @@
 """The must-haves of a BLUR CLUB Reel: measured on the finished file, one repair, otherwise no mail."""
 import subprocess
 
+import cv2
 import numpy as np
 import pytest
 
@@ -169,6 +170,21 @@ def test_buttons_stand_still_before_a_moving_picture():
         for y, size, light in ((480, 20, 140), (560, 44, 200), (700, 16, 130)):
             f[y:y + size, 480:500] = light
     assert not social_ui.buttons(windows)
+
+
+def test_a_badge_nobody_can_read_is_still_an_app(tmp_path, reader):
+    """CEC-HIP-075: text recognition did not read "Mit Edits erstellt" on its coloured field, the cut passed."""
+    path = tmp_path / "badge.mp4"
+    out = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 24, (540, 960))
+    rng = np.random.default_rng(7)
+    for k in range(48):
+        im = np.repeat(np.repeat(rng.integers(20, 160, (32, 18, 3), np.uint8), 30, axis=0), 30, axis=1)
+        im[915:958, 30:225] = (230, 30, 150)
+        out.write(im)
+    out.release()
+    reader(lambda n: [])
+    found = social_ui.finished(path)
+    assert not found["clean"] and found["found"][0]["what"] == "app"
 
 
 def test_without_text_recognition_nothing_passes(tmp_path, monkeypatch):

@@ -143,6 +143,52 @@ def _fetch_reel_once(approval: dict, target: Path, *, connection=None) -> tuple[
 
 
 
+def fetch_test_from_sent(run_id: int, sha256: str, *, connection=None) -> dict:
+    """The metadata of one private test video, from the mail it went out with (carlecool/promote.py). A test mail has no
+    approval issue that knows its Message-ID: it is found by the run and the SHA-256 in its own headers."""
+    address = os.environ['GMAIL_ADDRESS'].strip()
+    own = connection is None
+    if own:
+        connection = imaplib.IMAP4_SSL('imap.gmail.com', 993, timeout=120)
+    try:
+        if own:
+            connection.login(address, os.environ['GMAIL_APP_PASSWORD'].replace(' ', ''))
+        typ, _ = connection.select(_sent_mailbox(connection), readonly=True)
+        if typ != 'OK':
+            raise RuntimeError('Cannot access Gmail Sent mailbox')
+        typ, ids = connection.search(None, 'X-GM-RAW', '"filename:reel_metadata.json newer_than:14d"')
+        if typ != 'OK' or not ids:
+            raise RuntimeError('Cannot search the Gmail Sent mailbox')
+
+        def read(number, part):
+            typ, items = connection.fetch(number, f'(BODY.PEEK[{part}])')
+            raw = next((x[1] for x in items or [] if isinstance(x, tuple) and isinstance(x[1], bytes)), None)
+            if typ != 'OK' or raw is None:
+                raise RuntimeError('Cannot fetch a Gmail message')
+            return BytesParser(policy=policy.default).parsebytes(raw)
+
+        def wanted(msg):
+            return (msg.get('X-CarleCool-Run-ID') == str(run_id) and parseaddr(str(msg['From']))[1].lower() == address.lower()
+                    and re.sub(r'\s+', '', str(msg.get('X-CarleCool-SHA256', ''))) == sha256)
+        found = [n for n in ids[0].split() if wanted(read(n, 'HEADER'))]
+        if len(found) != 1:
+            raise RuntimeError('Exactly one test mail of this video must exist in Gmail Sent')
+        msg = read(found[0], '')
+    finally:
+        if own:
+            try:
+                connection.logout()
+            except Exception:
+                pass
+    parts = [p for p in msg.iter_attachments() if p.get_filename() == 'reel_metadata.json']
+    if not wanted(msg) or len(parts) != 1:
+        raise RuntimeError('Reel metadata must be attached exactly once')
+    metadata = json.loads(parts[0].get_payload(decode=True))
+    if metadata.get('sha256') != sha256 or not SAFE_OUTPUT.fullmatch(str(metadata.get('output', ''))):
+        raise ValueError('Attached metadata belongs to another file')
+    return metadata
+
+
 def fetch_owned_audio_from_sent(track_id: str, destination: Path, *, connection=None) -> Path:
     """Get an owner's manually emailed song master from the private Gmail Sent mailbox.
 

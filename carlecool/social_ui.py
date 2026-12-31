@@ -442,7 +442,7 @@ def left_over(piece) -> str:
     """The finished cut once more: "app" when something of the surface is still there, "text" for other lasting text."""
     frames = pictures(piece, 6)
     per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
-    if left_over_words(per_frame) or buttons(frames):
+    if left_over_words(per_frame) or buttons(frames) or badges(frames):
         return "app"
     return "text" if scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame], share=0.6) else ""
 
@@ -553,7 +553,7 @@ def badges(frames) -> list[tuple]:
     field = ((move.max(axis=2) < 24) & (colour > 150) & (light > 120)).astype(np.uint8)
     n, _, stats, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(field, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)))
     return [(a / w, b / h, (a + c) / w, (b + d) / h) for a, b, c, d, size in stats[1:n]
-            if b > 0.6 * h and a < 0.2 * w and 0.2 < c / w < 0.45 and 0.02 < d / h < 0.045 and size > 0.85 * c * d]
+            if b > 0.6 * h and a < 0.2 * w and 0.2 < c / w < 0.45 and 0.02 < d / h < 0.06 and size > 0.85 * c * d]
 
 
 def finished(path, cuts=(), own=(), tell=False, reads=READS) -> dict:
@@ -596,7 +596,8 @@ def finished(path, cuts=(), own=(), tell=False, reads=READS) -> dict:
                     m[0] - OWN_PAD <= (b[0] + b[2]) / 2 <= m[2] + OWN_PAD and m[1] - OWN_PAD <= (b[1] + b[3]) / 2 <= m[3] + OWN_PAD
                     for m in mine)])
                 readings += 1
-            hits = {"app": surface_in(per_frame) + [("button", b) for b in buttons([f for _, f in pictures_])],
+            shown = [f for _, f in pictures_]
+            hits = {"app": surface_in(per_frame) + [("button", b) for b in buttons(shown)] + [("badge", b) for b in badges(shown)],
                     "mark": signed(per_frame), "text": lasting_lines(per_frame)}
             what = next((k for k, v in hits.items() if v), "")
             if what:
