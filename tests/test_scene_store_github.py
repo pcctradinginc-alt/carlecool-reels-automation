@@ -161,10 +161,18 @@ def test_backend_selection_and_configuration(monkeypatch):
 
 def test_workflows_pass_the_token_only_to_the_steps_that_need_it():
     from pathlib import Path
-    daily = Path(".github/workflows/daily-reel.yml").read_text()
-    head, _, steps = daily.partition("\n    steps:")
-    assert "secrets.FOOTAGE_TOKEN" not in head          # job-level env holds no secret
-    assert steps.count("secrets.FOOTAGE_TOKEN") == 1    # only the render step
+    import yaml
+    text = Path(".github/workflows/daily-reel.yml").read_text()
+    daily, with_token = yaml.safe_load(text), []
+    for name, job in daily["jobs"].items():
+        assert "secrets.FOOTAGE_TOKEN" not in str({k: v for k, v in job.items() if k != "steps"})   # job-level env holds no secret
+        with_token += [(name, step) for step in job["steps"] if "secrets.FOOTAGE_TOKEN" in str(step)]
+    assert text.count("secrets.FOOTAGE_TOKEN") == len(with_token) == 3
+    # the render step, and the private copy of a test video that comes for approval (put there, fetched from there)
+    assert [name for name, _ in with_token] == ["approve_test", "approve_test", "reel"]
+    fetch, keep, render = (step["run"] for _, step in with_token)
+    assert "gh release download" in fetch and "gh release create" in keep and "--jq .private" in keep
+    assert "carlecool.main --mode" in render
     imp = Path(".github/workflows/scene-import.yml").read_text()
     assert "vars.CARLECOOL_SCENE_STORE == 'github'" in imp and "FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}" in imp
 

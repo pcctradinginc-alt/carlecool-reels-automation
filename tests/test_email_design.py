@@ -49,3 +49,42 @@ def test_smoke_emails_do_not_pretend_approval_is_enabled():
     assert "kein Freigabelink" in content
     assert "href=\"https://github.com" not in content
     assert "TESTVORSCHAU" in review_plain_text("", META)
+
+
+CHAPTER = {**META, "reel_facts": {"director": "diamond_visuals", "theme": "blur_club"}, "chapter": {"code": "0x", "name": "SYSTEM OVERLOAD", "variant": "A", "form": "cut", "colour": "urban_raw"},
+           "blur_club_mix": {"ballet_share": 0.0, "dance_share": 1.0, "club_share": 0.0, "light_share": 0.0},
+           "creative_brief": {"creative_director": "Diamond Visuals", "creative_partner": "Tyrus", "identity": "X",
+                              "creative_concept": "Chicago DIY music culture"}}
+MUSTS = [{"item": i, "ok": True, "detail": "fine", "repair": ""} for i in ("text", "sound", "cuts", "loop")]
+OLD_LOOP = {"loop": {"rendered": True, "measured": True, "seam_ratio": 1.3}, "loop_audio_error_ms": 206.0,
+            "twice": {"beat_error_ms": 9.4}, "verdict": {"violations": ["musical loop: 206.0"], "unmeasured": []}}
+
+
+def test_the_mail_speaks_of_this_film_and_not_of_another_director():
+    """Owner, 31 Dec: an EP Reel was announced with "California Nostalgia und ein bisschen Skate"."""
+    for meta in (META, CHAPTER):
+        for text in (html.unescape(review_html(URL, meta)), review_plain_text(URL, meta)):
+            assert "California" not in text and "Skate." not in text and "Chicago" not in text
+    ep = html.unescape(review_html(URL, CHAPTER))
+    assert "[0x] SYSTEM OVERLOAD: Spannung → Explosion → Ekstase. Grace against chaos." in ep
+    assert "Tanz 100 % (dieses Reel) · Richtwert über alle Reels: Ballett 60 %" in ep
+
+
+def test_the_mail_reports_one_loop_measurement():
+    """Owner, 31 Dec: the old and the new loop measure stood side by side and contradicted each other."""
+    meta = {**CHAPTER, "must_haves": MUSTS, "v3": {"validation": OLD_LOOP}}
+    text = review_plain_text(URL, meta)
+    assert "nahtlos ✓" in text and "9,4 ms" in text and "Pflichtprüfung bestanden ✓" in text
+    assert "206" not in text and "nicht verifiziert" not in text and "nicht bestanden" not in text
+    failed = [{**m, "ok": m["item"] != "loop", "detail": "a click at the seam"} for m in MUSTS]
+    text = review_plain_text(URL, {**meta, "must_haves": failed})
+    assert "nicht nahtlos ✗ · a click at the seam" in text and "Pflichtprüfung nicht bestanden: Loop" in text
+    other = {**OLD_LOOP, "verdict": {"violations": ["musical loop: 206.0", "true peak"], "unmeasured": ["cuts"]}}
+    text = review_plain_text(URL, {**meta, "v3": {"validation": other}})
+    assert "Hinweis: true peak" in text and "Messlücken: cuts" in text                # everything else stays visible
+    assert "206.0 ms neben dem Takt" in review_plain_text(URL, {**meta, "must_haves": []})      # other directors as before
+
+
+def test_the_mail_names_the_file_that_is_attached():
+    assert "CarleCool-Original.mp4" in review_html(URL, META)
+    assert "CarleCool-Preview.mp4" in review_html(URL, {**META, "master_storage": "actions-cache"})
