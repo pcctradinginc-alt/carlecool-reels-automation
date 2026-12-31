@@ -161,16 +161,20 @@ def test_backend_selection_and_configuration(monkeypatch):
 
 def test_workflows_pass_the_token_only_to_the_steps_that_need_it():
     from pathlib import Path
-    import yaml
+    import re
     text = Path(".github/workflows/daily-reel.yml").read_text()
-    daily, with_token = yaml.safe_load(text), []
-    for name, job in daily["jobs"].items():
-        assert "secrets.FOOTAGE_TOKEN" not in str({k: v for k, v in job.items() if k != "steps"})   # job-level env holds no secret
-        with_token += [(name, step) for step in job["steps"] if "secrets.FOOTAGE_TOKEN" in str(step)]
+    before, jobs = text.split("\njobs:\n")
+    assert "secrets.FOOTAGE_TOKEN" not in before
+    parts, with_token = re.split(r"^  ([a-z_]+):\n", jobs, flags=re.M)[1:], []
+    assert parts[::2] == ["approve_test", "guard", "reel"]
+    for name, job in zip(parts[::2], parts[1::2]):
+        head, steps = job.split("\n    steps:\n")
+        assert "secrets.FOOTAGE_TOKEN" not in head      # job-level env holds no secret
+        with_token += [(name, step) for step in re.split(r"^      - ", steps, flags=re.M) if "secrets.FOOTAGE_TOKEN" in step]
     assert text.count("secrets.FOOTAGE_TOKEN") == len(with_token) == 3
     # the render step, and the private copy of a test video that comes for approval (put there, fetched from there)
     assert [name for name, _ in with_token] == ["approve_test", "approve_test", "reel"]
-    fetch, keep, render = (step["run"] for _, step in with_token)
+    fetch, keep, render = (step for _, step in with_token)
     assert "gh release download" in fetch and "gh release create" in keep and "--jq .private" in keep
     assert "carlecool.main --mode" in render
     imp = Path(".github/workflows/scene-import.yml").read_text()
