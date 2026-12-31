@@ -1129,6 +1129,22 @@
    "production": "regular",
    "track_id": "2437525044",
    "excerpt": "hook"
+  },
+  {
+   "issue": 577,
+   "verdict": "rejected",
+   "at": "2026-12-31T12:22:05+00:00",
+   "reason": "picture_and_sound",
+   "reasons": [
+    "picture_and_sound"
+   ],
+   "theme": "blur_club",
+   "director": "diamond_visuals",
+   "director_version": "3.5.0",
+   "slot": "2026-12-31-3",
+   "production": "regular",
+   "track_id": "2461963974",
+   "excerpt": "chapter"
   }
  ],
  "trend_choices": [
