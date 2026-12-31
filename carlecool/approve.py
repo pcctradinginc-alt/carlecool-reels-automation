@@ -8,7 +8,7 @@ import json
 import os
 from pathlib import Path
 
-from . import post_limit
+from . import post_limit, project
 from .config import Settings
 from .instagram import Instagram
 from .review import decode_issue_data, github_request
@@ -72,6 +72,7 @@ def verify_artifact(issue: dict, metadata: dict, video: Path, *, run_id: int) ->
     if 'carlecool-review' not in [x.get('name') for x in issue.get('labels', [])]:
         raise ValueError('Issue is not labeled as a CarleCool review')
     approval = decode_issue_data(issue.get('body', ''))
+    project.require(approval)       # approvals of a resting project stay open and are never published
     if approval['run_id'] != run_id:
         raise ValueError('Artifact workflow run ID does not match approval')
     hasher = hashlib.sha256()
@@ -340,6 +341,7 @@ def main():
         if issue.get('state') != 'open' or 'carlecool-review' not in [x.get('name') for x in issue.get('labels', [])]:
             raise ValueError('No active, labeled review issue')
         data = decode_issue_data(issue.get('body', ''))
+        project.require(data)       # before the video is even fetched
         print(data['run_id'])
         return
     if args.fetch:

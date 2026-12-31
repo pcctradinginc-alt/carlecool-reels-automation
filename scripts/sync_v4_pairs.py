@@ -627,6 +627,8 @@ def main() -> None:
     a = ap.parse_args()
     work = a.work.resolve()
     if a.step == "fetch":
+        from carlecool import project
+        project.comparison(a.ep)        # comparison Reels are productions too
         fetch(work, a.real, a.only, a.first, a.ep)
     elif a.step == "join":
         if join(work, a.real, a.first, a.ep)["missing"]:

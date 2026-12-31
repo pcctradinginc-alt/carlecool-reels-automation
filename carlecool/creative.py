@@ -156,7 +156,9 @@ def validate_profile(profile: dict) -> dict:
     return result
 
 
-def load_profile(path: Path = PROFILE_PATH) -> dict:
+def load_profile(path: Path | None = None) -> dict:
+    from .project import learned
+    path = path or learned(PROFILE_PATH)
     if not path.is_file():
         return validate_profile(default_profile())
     return validate_profile(json.loads(path.read_text(encoding="utf-8")))

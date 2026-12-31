@@ -108,6 +108,8 @@ permissions:
   contents: write
   actions: read
   issues: write
+env:
+  CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
 jobs:
   guard:
     # Only a successful delivery step in a completed run counts; skipped jobs do not.
@@ -187,7 +189,7 @@ jobs:
       CARLECOOL_DIRECTORS: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && vars.CARLECOOL_DIRECTORS || '' }}
       CARLECOOL_REGULAR: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && '1' || '' }}
       CARLECOOL_SLOT: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.date || '' }}
-      # in a regular slot both are empty, except while BLUR CLUB has the day (data/rotation.json)
+      # in a regular slot both are empty, except while BLUR CLUB is the active project (carlecool/project.py)
       CARLECOOL_SONG: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.song || !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.song || '' }}
       CARLECOOL_THEME: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.theme || !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.theme || '' }}
       CARLECOOL_VARIANT: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.variant || '' }}
@@ -235,6 +237,8 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
+      - name: Active project (blur_club only makes the EP, paused makes nothing)
+        run: python -m carlecool.project
       - name: Install portable FFmpeg and core Python dependencies (no apt)
         timeout-minutes: 9
         shell: bash

@@ -17,6 +17,7 @@ concurrency:
   group: carlecool-publish   # never while a publication is running
   cancel-in-progress: false
 env:
+  CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
   PYTHONUNBUFFERED: '1'   # log lines appear as they happen
 jobs:
   tidy:

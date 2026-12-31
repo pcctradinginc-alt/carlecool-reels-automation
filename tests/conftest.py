@@ -35,6 +35,12 @@ def _gates_reset(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _regular_project(monkeypatch):
+    """The live project mode never changes what other tests check (tests/test_project.py sets its own)."""
+    monkeypatch.setenv("CARLECOOL_ACTIVE_PROJECT", "regular")
+
+
+@pytest.fixture(autouse=True)
 def _edit_test_off(monkeypatch):
     """The live one-scene test plan never changes the rotation other tests check."""
     monkeypatch.setenv("CARLECOOL_EDIT_TEST", "off")

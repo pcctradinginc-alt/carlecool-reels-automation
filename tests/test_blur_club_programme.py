@@ -1,14 +1,14 @@
-"""Three proposals a day for the EP: prepared, switched off, and nothing of the running plan changes until then."""
+"""Three proposals a day for the EP while it is the active project (tests/test_project.py: the switch itself)."""
 import json
 import subprocess
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from pathlib import Path
 
 import pytest
 import yaml
 
-from carlecool import blur_club, delivery_check, edit_test, production_journal, reel_watchdog, review, rotation
+from carlecool import blur_club, delivery_check, production_journal, reel_watchdog, review, rotation
 
 START = date(2027, 1, 11)
 SLOT = "(github.event_name == 'schedule' || inputs.slot_run == true)"
@@ -18,28 +18,22 @@ SONGS = {c["track_id"]: code for code, c in blur_club.settings()["chapters"].ite
 
 @pytest.fixture
 def on(monkeypatch, tmp_path):
+    monkeypatch.setenv("CARLECOOL_ACTIVE_PROJECT", "blur_club")
+
     def write(**plan):
         doc = json.loads(Path("data/rotation.json").read_text(encoding="utf-8"))
-        doc["blur_club"] = {"from": START.isoformat(), "slots": [1, 3, 5], **plan}
+        doc["blur_club"] = {**doc["blur_club"], **plan}
         path = tmp_path / "rotation.json"
         path.write_text(json.dumps(doc))
         monkeypatch.setattr(rotation, "CONFIG", path)
-    write()
     return write
 
 
-def test_it_is_off_and_the_rotation_is_untouched(on, monkeypatch):
-    real = Path("data/rotation.json")
-    assert json.loads(real.read_text(encoding="utf-8"))["blur_club"]["from"] is None
-    monkeypatch.setattr(rotation, "CONFIG", real)
+def test_without_the_ep_the_rotation_is_untouched():
     days = rotation.plan(date(2026, 12, 31), 40)
     assert len(days) == 40 * rotation.DAILY_REELS and not any(s.theme or s.song for s in days)
     assert all(s.director == rotation.director_for(s.day, s.number) for s in days)
     assert {s.director for s in days} == {*rotation.ORDER_V3, "sport"}
-    # switched on for a later day: every day before it stays exactly as it was
-    on()
-    before = (START - date(2026, 12, 31)).days
-    assert rotation.plan(date(2026, 12, 31), before) == days[:before * rotation.DAILY_REELS]
 
 
 def test_three_reels_a_day_one_per_chapter_and_every_chapter_at_every_time(on):
@@ -59,7 +53,6 @@ def test_slots_that_rest_are_neither_due_nor_overdue(on):
     assert len(overdue) == 3 and blocked == []
     with pytest.raises(ValueError, match="rests"):
         rotation.parse_key(f"{START}-4")
-    assert rotation.parse_key(f"{START - timedelta(days=1)}-4").director == "sport"
 
 
 def test_the_guard_hands_theme_and_song_to_the_run(on, monkeypatch, tmp_path, capsys):
@@ -86,24 +79,11 @@ def test_without_the_ep_the_guard_hands_over_nothing(monkeypatch, tmp_path):
     assert "theme=\n" in out.read_text() and out.read_text().endswith("song=\n")
 
 
-def test_running_tests_rest_and_go_on_afterwards(on, monkeypatch):
-    monkeypatch.setattr(edit_test, "config", lambda: {"from": "2026-12-22", "target": 9, "slots": [2, 5], "director": "anthony_mandler",
-                                                      "theme": "california_skate"})
-    monkeypatch.setattr(edit_test, "published", lambda day: {"one_scene": 0, "montage": 0})
-    monkeypatch.setattr(edit_test, "open_takes", lambda *a: [{"id": "x"}])
-    before = START - timedelta(days=1)
-    assert edit_test.active(before) and edit_test.assignment(f"{before}-5")
-    assert not edit_test.active(START) and edit_test.assignment(f"{START}-5") is None
-
-
 def test_a_broken_plan_stops_and_never_makes_other_reels(on):
     on(slots=[1, 3])
     with pytest.raises(ValueError, match="one slot of the day per chapter"):
         rotation.slots(START)
     on(slots=[1, 3, 9])
-    with pytest.raises(ValueError):
-        rotation.slots(START)
-    on(**{"from": "soon"})
     with pytest.raises(ValueError):
         rotation.slots(START)
 

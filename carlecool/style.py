@@ -186,7 +186,8 @@ def rotate_style(previews: list[dict], run_key: str = "") -> str:
     import hashlib
     rotation = tuple(_directors.active()) or ROTATION
     used = {s: 0 for s in rotation}
-    for entry in previews:
+    from .project import of_project
+    for entry in of_project(previews):
         if entry.get("style") in used and entry.get("kind", "daily") == "daily":
             used[entry["style"]] += 1
     low = min(used.values())

@@ -20,6 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .project import learned
+
 PATH = Path(__file__).resolve().parent.parent / "data" / "replaced-clips.json"
 LOOK_ALIKE = 0.88      # CLIP cosine: same motif / framing as a replaced clip
 PENALTY = 0.08         # subtracted from the reference similarity (ranking, REF_FLOOR)
@@ -36,9 +38,14 @@ def merge(remote: dict, local: dict) -> dict:
                 clips=list(clips.values()), kept=list(kept.values()))
 
 
+def file_now() -> Path:
+    """Where the active project stores its replaced clips (project.learned)."""
+    return learned(PATH, write=True)
+
+
 def load() -> dict:
     try:
-        data = json.loads(PATH.read_text(encoding="utf-8"))
+        data = json.loads(learned(PATH).read_text(encoding="utf-8"))
         return data if isinstance(data, dict) else {"version": 1, "clips": [], "kept": []}
     except (OSError, ValueError):
         return {"version": 1, "clips": [], "kept": []}
@@ -163,7 +170,7 @@ def record(old: dict, replaced: list[str], issue: int) -> dict:
         if cid not in replaced and s.get("used", True) and cid not in kept_known:
             data.setdefault("kept", []).append({"id": cid, "issue": int(issue),
                                                 "motif": str(s.get("motif") or "").lower()})
-    PATH.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    file_now().write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     global _VECS
     _VECS = None
     return data
@@ -187,7 +194,7 @@ def backfill() -> int:
                 c["diagnosis"] = diag
                 n += 1
     if n:
-        PATH.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        file_now().write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return n
 
 

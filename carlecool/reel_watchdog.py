@@ -2,7 +2,7 @@
 import os
 from datetime import datetime, timedelta
 
-from . import production_journal as journal, rotation
+from . import production_journal as journal, project, rotation
 from .review import github_request
 
 WORKFLOW = "actions/workflows/daily-reel.yml"
@@ -25,10 +25,10 @@ def inspect_slots(now, read):
             # SENDING can mean an accepted SMTP message. Never clear or resend it.
             blocked.append(slot.key)
             continue
-        if int(row.get("attempts", 0)) >= rotation.MAX_ATTEMPTS:
+        if journal.tries(row) >= rotation.MAX_ATTEMPTS:
             blocked.append(slot.key)
             continue
-        stamp = row.get("reserved_at")
+        stamp = None if journal.of_another_project(row) else row.get("reserved_at")
         if stamp and now - datetime.fromisoformat(stamp) < timedelta(minutes=40):
             continue
         overdue.append(slot.key)
@@ -50,7 +50,7 @@ def check(now=None, read=journal.read, request=github_request):
                 count += 1
         else:
             print("Daily workflow active or queued, recheck on completion")
-    summary = (f"Berlin {now:%Y-%m-%d %H:%M} | overdue: {', '.join(overdue) or '-'} | "
+    summary = (f"Berlin {now:%Y-%m-%d %H:%M} | project: {project.mode()} | overdue: {', '.join(overdue) or '-'} | "
                f"blocked: {', '.join(blocked) or '-'} | guarded runs requested: {count}")
     print(summary)
     if os.getenv("GITHUB_STEP_SUMMARY"):

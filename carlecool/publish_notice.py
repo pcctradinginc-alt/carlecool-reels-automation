@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 
 from . import post_limit
 from .approve import resolve_publish_target
-from .review import github_request
+from .review import decode_issue_data, github_request
 
 
 def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
@@ -28,7 +28,8 @@ def _safe_link(value, platform):
     return None
 
 
-def describe(state, issue, target, outcomes, ai_unconfirmed=False):
+def describe(state, issue, target, outcomes, ai_unconfirmed=False, resting=""):
+    """`resting`: why the active project does not allow this Reel (project.locked)."""
     requested = {"tiktok": ["tiktok"], "instagram": ["instagram"], "both": ["tiktok", "instagram"]}[target]
     record = next((r for r in reversed(state.get("published", [])) if r.get("approval_issue") == issue), None)
     if record:
@@ -48,6 +49,8 @@ def describe(state, issue, target, outcomes, ai_unconfirmed=False):
         limit = post_limit.notice(state, issue, target)
         if limit:
             return f"Limit erreicht ({post_limit.MAX_POSTS} Posts in 24 Stunden)", limit
+    if resting and outcomes.get("source") == "failure":
+        return "Nicht veröffentlicht: anderer Projektmodus", resting + " Es wurde nichts hochgeladen."
     for key, reason in (
         ("preflight", "Veröffentlichungsziel oder Zugang nicht freigegeben."),
         ("source", "Freigabe oder Original-Referenz konnte nicht bestätigt werden."),
@@ -57,6 +60,17 @@ def describe(state, issue, target, outcomes, ai_unconfirmed=False):
         if outcomes.get(key) == "failure":
             return "Nicht veröffentlicht", reason + " Es wurde in diesem Lauf kein Upload gestartet."
     return "Veröffentlichung nicht bestätigt", "Bitte Workflow und Zernio prüfen. Keine automatische Wiederholung eines möglicherweise gestarteten Uploads."
+
+
+def _resting(issue: int) -> str:
+    from . import project
+    try:
+        data = decode_issue_data(github_request("GET", f"issues/{issue}").get("body", ""))
+        return project.locked(data.get("track_id"), (data.get("reel_facts") or {}).get("theme"))
+    except project.ProjectLocked as exc:
+        return str(exc)
+    except Exception:       # the notice goes out anyway
+        return ""
 
 
 def main():
@@ -73,7 +87,7 @@ def main():
         state = json.loads(_contents_bytes(item))
     except Exception:
         state = {}
-    subject, body = describe(state, issue, target, outcomes, os.getenv("AI_LICENSE_CONFIRMED") != "true")
+    subject, body = describe(state, issue, target, outcomes, os.getenv("AI_LICENSE_CONFIRMED") != "true", _resting(issue))
     repo = os.environ["GITHUB_REPOSITORY"]
     run = int(os.environ["GITHUB_RUN_ID"])
     msg = EmailMessage()

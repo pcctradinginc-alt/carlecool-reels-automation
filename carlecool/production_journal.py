@@ -127,8 +127,17 @@ def _now():
 
 def attempts(date) -> int:
     """How often the slot was reserved (0 = never tried); the guard tries fresh slots first."""
-    record, _sha = read(date)
-    return int((record or {}).get("attempts") or 0)
+    return tries(read(date)[0])
+
+
+def of_another_project(record) -> bool:
+    """An open slot last tried before the project mode was changed: it starts afresh."""
+    from . import project
+    return bool(record) and record.get("status") in OPEN and record.get("project", project.REGULAR) != project.mode()
+
+
+def tries(record) -> int:
+    return 0 if of_another_project(record) else int((record or {}).get("attempts") or 0)
 
 
 def reserve(date, director, run_id, slot=None):
@@ -141,13 +150,20 @@ def reserve(date, director, run_id, slot=None):
         if check(date):  # reconciles against Gmail Sent; raises when uncertain
             raise RuntimeError(f"slot {date} already delivered; nothing to do")
         record, sha = read(date)
+    from . import project
+    now = project.mode()
+    if of_another_project(record):      # nothing of this slot was mailed; what was tried stays noted
+        record = {"events": (list(record.get("events") or []) + [
+            {"at": _now(), "run_id": run_id, "project": {"from": record.get("project", project.REGULAR), "to": now},
+             "director": record.get("director"), "decisions": record.get("decisions")}])[-20:]}
     if record and record.get("director") and record["director"] != director:
         raise RuntimeError(f"slot {date} belongs to {record['director']}, not {director}")
     if record and record.get("status") not in (None, *OPEN):
         raise RuntimeError("Unknown journal state")
     record = dict(record or {}, status="RESERVED", director=director, slot=slot or record and record.get("slot"),
                   run_id=run_id, reserved_at=_now(),
-                  attempts=int((record or {}).get("attempts") or 0) + 1)
+                  attempts=int((record or {}).get("attempts") or 0) + 1,
+                  **({"project": now} if now != project.REGULAR else {}))
     record.setdefault("first_reserved_at", record["reserved_at"])
     write(date, record, sha, f"production journal {date}: reserve {director} (attempt {record['attempts']})")
     return record

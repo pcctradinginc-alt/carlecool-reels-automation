@@ -48,7 +48,10 @@ def published(state: dict | None = None) -> dict[str, int]:
 
 
 def active() -> bool:
+    from . import project
     cfg = _read(CONFIG)
+    if project.mode() != project.REGULAR:
+        return False            # the test rests and goes on afterwards
     if not cfg.get("on") or os.getenv("CARLECOOL_OPENING_TEST", "").strip().lower() == "off":
         return False
     return min(published().values()) < int(cfg["target"])

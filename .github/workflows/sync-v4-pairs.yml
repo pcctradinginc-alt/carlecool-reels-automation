@@ -24,6 +24,7 @@ concurrency:
   group: sync-v4-pairs
   cancel-in-progress: false
 env:
+  CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
   PAIRS: ${{ inputs.pairs || '12' }}
   FIRST: ${{ inputs.first || '1' }}
   WHICH: ${{ inputs.set == 'blur_club' && '--ep' || format('--real {0} --first {1}', inputs.pairs || '12', inputs.first || '1') }}

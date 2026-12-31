@@ -71,6 +71,20 @@ def prepare_replacement(old: dict, ids: list[str], issue_number: int) -> Path:
     return Path("output/reel_metadata.json")
 
 
+def keep_to_project(old: dict, issue_number: int) -> None:
+    """Refused before anything is changed when the Reel does not belong to the active project. A BLUR CLUB Reel stays
+    one in every mode: same director, theme and variant."""
+    from . import project
+    facts = old.get("reel_facts") or {}
+    why = project.locked(old.get("track_id"), facts.get("theme"))
+    if why:
+        github_request("POST", f"issues/{issue_number}/comments", json_body={"body": "⏸️ Keine Überarbeitung. " + why})
+        raise project.ProjectLocked(why)
+    if facts.get("theme") == project.EP:
+        os.environ.update(CARLECOOL_STYLE=project.DIRECTOR, CARLECOOL_THEME=project.EP,
+                          CARLECOOL_VARIANT=str((facts.get("ep") or {}).get("variant") or ""))
+
+
 def require_owner():
     # Workflow enforces the same condition at dispatch, but verify independently.
     if (not os.getenv("GITHUB_ACTIONS") == "true"
@@ -92,6 +106,7 @@ def revise(issue_number: int, command: str) -> str:
     if "carlecool-review" not in labels:
         raise ValueError("This is not a current CarleCool review issue")
     old = decode_issue_data(issue.get("body", ""))
+    keep_to_project(old, issue_number)
     rejected_ids = parse_replace(command, old) if replacing else []
     revision = int(old.get("revision_number", 0)) + 1
     if revision > 5:
@@ -184,25 +199,27 @@ def revise(issue_number: int, command: str) -> str:
         print(f"Style for this song remembered: {chosen[-1]}")
     profile["style"] = "auto"
     # Explicit owner revision after successful delivery is the only signal.
+    from .project import learned
     from .quality_learning import PATH as LEARN_PATH, load as load_learning, observe
     updated_learning = observe(load_learning(), instructions)
-    LEARN_PATH.parent.mkdir(parents=True, exist_ok=True)
-    LEARN_PATH.write_text(json.dumps(updated_learning, indent=2) + "\n", encoding="utf-8")
-    PROFILE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    PROFILE_PATH.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n",
+    profile_file, learn_file = learned(PROFILE_PATH, write=True), learned(LEARN_PATH, write=True)
+    learn_file.parent.mkdir(parents=True, exist_ok=True)
+    learn_file.write_text(json.dumps(updated_learning, indent=2) + "\n", encoding="utf-8")
+    profile_file.parent.mkdir(parents=True, exist_ok=True)
+    profile_file.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n",
                             encoding="utf-8")
     try:
         subprocess.run(["git", "config", "user.name", "CarleCool Creative Bot"], check=True)
         subprocess.run(["git", "config", "user.email",
                         "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-        to_add = [str(PROFILE_PATH), str(LEARN_PATH)]
+        to_add = [str(profile_file), str(learn_file)]
         if songstyle.PATH.is_file():
             to_add.append(str(songstyle.PATH))
         if rejected_ids:
             to_add.append(str(BLOCKED_PATH))
             from . import replaced
-            if replaced.PATH.is_file():
-                to_add.append(str(replaced.PATH))
+            if replaced.file_now().is_file():
+                to_add.append(str(replaced.file_now()))
         subprocess.run(["git", "add", *to_add], check=True)
         changes = subprocess.run(["git", "diff", "--cached", "--quiet"])
         if changes.returncode:
