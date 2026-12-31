@@ -190,6 +190,10 @@ Mit `again: <Nummer>` entstehen die Reels eines früheren Vergleichs noch einmal
 frühere Fassung, „an“ die heutige; der Bericht sagt je Reel, ob der Schnitt gleich blieb. So lässt sich ein neuer Look fair
 vergleichen.
 
+Mit `mail: <Nummer> <Reel> …` (zum Beispiel `12 02-00-B 05-0x-B 07-ff-A`) wird nichts erzeugt: Der Workflow schickt dem
+Eigentümer die genannten neuen Fassungen eines fertigen Vergleichs, je Reel eine private Mail mit Übersicht (Cover, vorher,
+nachher). Ein Freigabeknopf ist nicht dabei.
+
 ### Vor den Pflichtprüfungen (31. Dezember, neun Paare, Lauf 52949116220)
 
 | | V4 aus | V4 an |

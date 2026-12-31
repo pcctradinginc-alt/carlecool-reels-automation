@@ -7,6 +7,8 @@
     python scripts/sync_v4_pairs.py blind  WORK               WORK/blind: both versions as A and B, the key apart
     python scripts/sync_v4_pairs.py page   DIR                DIR/index.html: compare A and B, copy the answer
     python scripts/sync_v4_pairs.py votes  DIR --answer "01A 02B 03="    the answer against the key
+    python scripts/sync_v4_pairs.py sheet  DIR --only 02-00-B,…          DIR/sheet.jpg: the cover beside stills of both versions
+    python scripts/sync_v4_pairs.py mail   DIR --only 02-00-B,…          each new version to the owner, with the sheet (private)
 
 --real N: the first N of 30 fixed pairs (five per director) with the owner's own songs, never the same song twice
 (with fewer songs than pairs it stops: a repeated song is no independent vote), and other clips when a theme comes
@@ -623,6 +625,115 @@ def blind(work: Path) -> dict:
     return key
 
 
+def halves(folder: Path, only: str) -> dict:
+    """{pair: {"old": (video, meta), "new": (video, meta)}} of a finished comparison that lies in `folder` (the files of
+    its release, the logs unpacked below it). The new version is the V4 half, the old one the half it was compared with."""
+    out = {}
+    for path in sorted(folder.glob("key-*.json")):
+        for number, entry in json.loads(path.read_text()).items():
+            if entry["pair"] in only.split(","):
+                out[entry["pair"]] = {v: (folder / f"{number}-{letter}.mp4", json.loads(next(folder.glob(
+                    f"*/{entry['pair']}_{'on' if v == 'new' else 'off'}/meta.json")).read_text()))
+                    for letter, v in entry["blind_key"].items()}
+    missing = set(filter(None, only.split(","))) - set(out)
+    if missing or not out:
+        raise SystemExit(f"Not in this comparison: {', '.join(sorted(missing)) or 'no pair named'}")
+    return dict(sorted(out.items()))
+
+
+def sheet(folder: Path, only: str, stills: int = 7) -> Path:
+    """The cover with its palette, and for each Reel the same moments before and after."""
+    from io import BytesIO
+    from PIL import Image, ImageDraw
+
+    from carlecool import blur_club, hooktext
+    doc = blur_club.settings()
+    reels, w, h, gap = halves(folder, only), 216, 384, 12
+    left, line = 620, h + 34
+    page = Image.new("RGB", (left + stills * (w + gap) + gap, 2 * len(reels) * line + 40), "#101014")
+    draw, font, small = ImageDraw.Draw(page), hooktext._font(26), hooktext._font(18)
+    with Image.open(ROOT / doc["look"]["cover"]["file"]) as cover:
+        page.paste(cover.convert("RGB").resize((left - 2 * gap, left - 2 * gap), Image.LANCZOS), (gap, 40))
+    y = left + 40
+    for part in ("background", "light", "typography", "urban"):
+        for name, colour in doc["look"]["palette"][part].items():
+            draw.rectangle((gap, y, gap + 70, y + 34), fill=colour)
+            draw.text((gap + 84, y + 6), f"{name.replace('_', ' ')}  {colour}", font=small, fill="#dddddd")
+            y += 42
+        y += 14
+    for row, (name, both) in enumerate(reels.items()):
+        chapter = doc["chapters"][name.split("-")[1]]
+        for k, version in enumerate(("old", "new")):
+            video, meta = both[version]
+            top = (2 * row + k) * line + 6
+            draw.text((left, top), f"[{name.split('-')[1]}] {name[-1]}  {chapter['palette']['name']}  ·  "
+                      + ("vorher" if version == "old" else "nachher, Palette vom Cover"), font=font, fill="#ffffff")
+            t, middles = 0.0, []
+            for shot in both["new"][1]["edit_plan"]:
+                middles.append(t + float(shot["duration"]) / 2)
+                t += float(shot["duration"])
+            grid = [middles[round(i * (len(middles) - 1) / max(1, stills - 1))] for i in range(stills)] if len(middles) >= stills \
+                else [t * (i + 0.5) / stills for i in range(stills)]
+            for i, at in enumerate(grid):
+                still = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{at:.3f}", "-i", str(video), "-frames:v", "1", "-vf",
+                                        f"scale={w}:{h}:flags=lanczos", "-f", "image2pipe", "-c:v", "png", "-"],
+                                       capture_output=True, check=True).stdout
+                page.paste(Image.open(BytesIO(still)), (left + i * (w + gap), top + 32))
+    page.save(folder / "sheet.jpg", quality=88)
+    print(f"{len(reels)} Reels in {folder / 'sheet.jpg'}")
+    return folder / "sheet.jpg"
+
+
+def mail(folder: Path, only: str) -> int:
+    """The new version of each Reel to the owner's own address, one mail per Reel with the sheet in it. No approval
+    button and no issue: nothing can be published from here."""
+    import smtplib
+    from email.message import EmailMessage
+
+    from carlecool import blur_club
+    from carlecool.review import MAX_ATTACHMENT_BYTES, make_full_hd_copy
+    sender, recipient = (os.getenv(k, "").strip() for k in ("GMAIL_ADDRESS", "REVIEW_EMAIL"))
+    password = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")
+    if not all((sender, recipient, password)):
+        raise SystemExit("The mail access is not set up")
+    picture, reels, out = sheet(folder, only).read_bytes(), halves(folder, only), []
+    for name, both in reels.items():
+        video, meta = both["new"]
+        code, variant = name.split("-")[1:]
+        chapter = blur_club.settings()["chapters"][code]
+        if video.stat().st_size > MAX_ATTACHMENT_BYTES:
+            video = make_full_hd_copy(video, folder / f"mail-{name}.mp4")
+        if video is None:
+            raise SystemExit(f"{name}: too large for a mail")
+        must = [i for i in meta.get("must_haves") or ()]
+        text = "\n".join([
+            f"BLUR CLUB [{code}] {chapter['name']}, Variante {variant}: {chapter['palette']['name']}",
+            "Farben am Originalcover gemessen, Signature Look B mit 45 %.",
+            "Schnitt und Ausgangsmaterial wie im vorhandenen Demo: " + ("ja" if same_cut(both["old"][1], meta) else
+                                                                      "Schnittzeiten gleich, einzelne Ausschnitte nicht"
+                                                                      if both["old"][1]["cut_times"] == meta["cut_times"] else "nein"),
+            "Pflichtpunkte: " + ", ".join(f"{ {'text': 'keine Schrift', 'sound': 'Ton', 'cuts': 'Schnitte', 'loop': 'Loop'}.get(i['item'], i['item'])} "
+                                          + ("erfüllt" if i["ok"] else "NICHT erfüllt") for i in must),
+            "", "Die Übersicht zeigt das Cover und dieselben Momente vorher und nachher. Private Vorschau zur Bewertung; nichts ist",
+            "veröffentlicht, und aus dieser Mail lässt sich nichts veröffentlichen."])
+        msg = EmailMessage()
+        msg["From"], msg["To"] = sender, recipient
+        msg["Subject"] = f"FARBVERGLEICH | BLUR CLUB [{code}] {variant} | {chapter['palette']['name']} | Palette vom Cover"
+        msg.set_content(text)
+        body = text.replace("&", "&amp;").replace("<", "&lt;").replace("\n", "<br>")
+        msg.add_alternative(f'<p style="font:16px/1.5 sans-serif">{body}</p><img src="cid:sheet" style="width:100%">', subtype="html")
+        msg.get_payload()[-1].add_related(picture, maintype="image", subtype="jpeg", cid="<sheet>")
+        msg.add_attachment(video.read_bytes(), maintype="video", subtype="mp4", filename=f"BLUR-CLUB-{code}-{variant}.mp4")
+        out.append(msg)
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as smtp:
+        smtp.login(sender, password)
+        for msg in out:
+            if smtp.send_message(msg):
+                raise SystemExit("The mail server refused the owner's address")
+    print(f"{len(out)} private mails sent")
+    return len(out)
+
+
 PAGE = """<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Vergleich A / B</title><style>
 body{font:16px/1.5 system-ui,sans-serif;margin:0 auto;max-width:900px;padding:16px;background:#111;color:#eee}
@@ -673,7 +784,7 @@ def votes(folder: Path, answer: str) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["fetch", "render", "report", "child", "join", "blind", "page", "votes"])
+    ap.add_argument("step", choices=["fetch", "render", "report", "child", "join", "blind", "page", "votes", "sheet", "mail"])
     ap.add_argument("work", type=Path)
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--only", default="")
@@ -699,6 +810,10 @@ def main() -> None:
         page(work)
     elif a.step == "votes":
         votes(work, a.answer)
+    elif a.step == "sheet":
+        sheet(work, a.only)
+    elif a.step == "mail":
+        mail(work, a.only)
     elif a.step == "child":
         child(work, a.only)
     elif a.step == "render":
