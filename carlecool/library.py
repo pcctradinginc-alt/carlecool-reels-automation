@@ -233,7 +233,8 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
               for s in ("stock", "private")}
     pool = []
     entries = data.get("clips") or {}
-    creators = Counter(e.get("creator_name") for e in entries.values() if e.get("creator_name"))
+    creators = Counter(e.get("creator_name") for e in entries.values()
+                       if e.get("creator_name") and not e.get("private_scene"))      # there it is a credit, no series
     from . import direction, theme_gate
     v2 = direction.is_v2(director)
     rule = theme_gate.topic_rule(director, theme) if v2 else None
