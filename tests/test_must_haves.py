@@ -214,3 +214,51 @@ def test_the_mail_waits_for_every_must_have(monkeypatch):
     assert hard(track_id="1") & ours == {"project"}
     other = {"track_id": "1", "reel_facts": {"theme": "grace_grit", "director": "x"}, "footage_sources": []}
     assert not {i["item"] for i in delivery_check.checklist(other)} & ours      # all other directors: as before
+
+
+# ---------------------------------------------------------------- before the edit
+def test_a_cut_nobody_hears_is_left_out_instead_of_kept():
+    from carlecool import sync_plan
+    heard = [1.0, 2.0, 3.0, 4.0, 4.65, 7.0]                 # 5.0 is silent and 4.65 too close to the cut at 4.0
+    plan = [1.0, 1.0, 1.0, 1.0, 1.0, 3.0]
+    asked = dict(shot_min=0.8, shot_max=4.5, beat=0.4)
+    assert sync_plan.cuts_on_heard(plan, heard, (), **asked)[:4] == plan[:4]                   # the others: as before
+    fewer = sync_plan.cuts_on_heard(plan, heard, (), **asked, fewer=True)
+    edges = [round(sum(fewer[:k]), 3) for k in range(1, len(fewer))]
+    assert len(fewer) == 5 and sum(fewer) == pytest.approx(8.0)
+    assert all(min(abs(e - h) for h in heard) <= 0.03 for e in edges)
+    assert len(sync_plan.cuts_on_heard([1.0, 1.0, 1.0], [9.0], (), fewer=True)) == 3           # never fewer than three shots
+    assert 5.0 in [round(sum(x[:k]), 3) for x in [sync_plan.cuts_on_heard(plan, heard, (5.0,), **asked, fewer=True)] for k in range(1, len(x))]
+
+
+def test_a_drop_is_cut_where_it_is_heard():
+    from carlecool import song_structure
+    events = ({"type": "drop", "time_s": 6.89}, {"type": "break_end", "time_s": 3.0}, {"type": "stop", "time_s": 6.9})
+    moved = song_structure.on_heard(events, [1.0, 3.4, 6.808])
+    assert [e["time_s"] for e in moved] == [6.808, 3.0, 6.9]
+    assert song_structure.on_heard(events, None) == events
+
+
+def test_the_loop_moves_its_cuts_only_to_accents():
+    from carlecool import edit
+    heard = [1.7, 3.4, 3.83, 7.66, 10.2, 11.9]
+    got = edit.loop_cuts([6.8, 6.8], 8.0, heard, 2.0, 8.5)                      # two shots: no invented place in between
+    edges = [round(sum(got[:k]), 2) for k in range(1, len(got))]
+    assert len(got) >= 3 and got[0] + got[-1] <= 8.0
+    assert all(min(abs(e - h) for h in [*heard, 6.8]) <= 0.03 for e in edges)
+
+
+def test_clips_with_text_stay_out_as_long_as_enough_others_remain(monkeypatch, tmp_path):
+    from carlecool import reel_delivery
+    clip = film(tmp_path / "c.mp4", [(5.0, True)])
+    asked = []
+
+    def finished(path, cuts=(), reads=4):
+        asked.append((list(cuts), reads))
+        return {"clean": False, "found": [{"shot": 1, "what": "text"}, {"shot": 2, "what": "app"}]}
+    monkeypatch.setattr(social_ui, "finished", finished)
+    assert social_ui.with_text({7: clip}) == {7: "app"} and asked == [([2.0], 2)]
+    monkeypatch.setattr(social_ui, "with_text", lambda paths: {1: "text", 2: "app", 3: "text"})
+    out = []
+    reel_delivery._without_text({k: clip for k in range(5)}, lambda c: "too few" if len(out) == 2 else out.append(c) or "")
+    assert out == [{2}, {1}]                    # an app first

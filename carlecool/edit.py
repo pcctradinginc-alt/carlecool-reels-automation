@@ -190,14 +190,14 @@ class Cuts:
 def plan_edit(brief: Brief) -> tuple[EditPlan, "Retakes"]:
     """Every decision about this Reel: the locked plan, and who answers when a finished shot hides its movement."""
     brief.work.mkdir(parents=True, exist_ok=True)
-    cuts = _first_cuts(brief)
+    # what people really hear in this song part
+    heard = heard_accents(brief.audio, brief.features.excerpt_start, brief.length, brief.work) \
+        if sync_v4.enabled() and not brief.hook_base else None
+    cuts = _first_cuts(brief, heard)
     clips = _clips(brief)
     _cuts_for_these_clips(brief, clips, cuts)
     _directors_cuts(brief, clips, cuts)
     _payoff_cut(brief, clips, cuts)
-    # what people really hear in this song part
-    heard = heard_accents(brief.audio, brief.features.excerpt_start, brief.length, brief.work) \
-        if sync_v4.enabled() and not brief.hook_base else None
     _cuts_on_heard(brief, clips, cuts, heard)
     if brief.story.get("loop"):
         _cuts_for_loop(brief, clips, cuts, heard)
@@ -284,7 +284,7 @@ def _limits(brief: Brief) -> tuple[float, float]:
     return float(rules.get("min") or 0.5), float(rules.get("max") or 4.5)
 
 
-def _first_cuts(brief: Brief) -> Cuts:
+def _first_cuts(brief: Brief, heard: list | None = None) -> Cuts:
     """Cuts from the song alone, with the owner's feedback on pace and sync."""
     features, feedback = brief.features, brief.story.get("feedback", {})
     intervals = plan_intervals(features, brief.length, brief.pace, brief.cut_density * feedback.get("pace_factor", 1.))
@@ -295,6 +295,8 @@ def _first_cuts(brief: Brief) -> Cuts:
     if sync_v4.enabled() and not brief.single_take:
         # Sync V4, phase 2: cuts on the end of a break and on a drop, kept by every later step
         cuts.events = tuple(getattr(features, "song_events", ()) or ())
+        if brief.story.get("must"):         # every cut has to be on the music: a drop where it is heard
+            cuts.events = song_structure.on_heard(cuts.events, heard)
         shot_min, shot_max = _limits(brief)
         if cuts.events:
             cuts.protected = song_structure.pins(cuts.events, brief.length, max(shot_min, 0.5))
@@ -431,9 +433,15 @@ def _cuts_on_heard(brief: Brief, clips: Clips, cuts: Cuts, heard: list | None) -
     planned = cuts.intervals
     cuts.intervals = sync_plan.cuts_on_heard(
         planned, heard, cuts.protected, shot_min,
-        min(shot_max, max((clips.durations[i] for i in clips.base), default=shot_max)), sync_plan.beat_of(brief.features))
-    moved = sum(abs(sum(cuts.intervals[:i]) - sum(planned[:i])) > 0.5 / FPS for i in range(1, len(cuts.intervals)))
-    print(f"Sync V4, cuts: {moved} of {len(cuts.intervals) - 1} moved onto an audible accent")
+        min(shot_max, max((clips.durations[i] for i in clips.base), default=shot_max)), sync_plan.beat_of(brief.features),
+        fewer=bool(brief.story.get("must")))
+    old, new = ([sum(x[:i]) for i in range(1, len(x))] for x in (planned, cuts.intervals))
+    if cuts.payoff_slot is not None and len(new) < len(old):       # the payoff stays the shot it was
+        middle = sum(planned[:cuts.payoff_slot]) + planned[cuts.payoff_slot] / 2
+        cuts.payoff_slot = sum(t <= middle for t in new)
+    moved = sum(all(abs(t - o) > 0.5 / FPS for o in old) for t in new)
+    print(f"Sync V4, cuts: {moved} of {len(new)} moved onto an audible accent"
+          + (f", {len(old) - len(new)} without one left out" if len(new) < len(old) else ""))
 
 
 LOOP_CHOICE = 3           # so many opening clips should be able to close the loop
@@ -452,8 +460,11 @@ def _cuts_for_loop(brief: Brief, clips: Clips, cuts: Cuts, heard: list | None) -
     before = cuts.intervals
     if len(before) < 3 or before[0] + before[-1] > limit:
         shot_min, shot_max = _limits(brief)
-        cuts.intervals = loop_cuts(before, limit, sorted({*(heard or ()), *(getattr(brief.features, "beats", ()) or ())}),
-                                   shot_min, min(shot_max, max(clips.usable[i] for i in clips.base)), cuts.protected)
+        for places in ({*(heard or ())}, {*(heard or ()), *(getattr(brief.features, "beats", ()) or ())}):
+            cuts.intervals = loop_cuts(before, limit, sorted(places), shot_min,
+                                       min(shot_max, max(clips.usable[i] for i in clips.base)), cuts.protected)
+            if len(cuts.intervals) > 2 and cuts.intervals[0] + cuts.intervals[-1] <= limit + 1e-3:
+                break           # on accents people hear; a beat nobody hears is only the way out
         print(f"Loop: first and last shot {before[0] + before[-1]:.2f} → {cuts.intervals[0] + cuts.intervals[-1]:.2f} s "
               f"({len(before)} → {len(cuts.intervals)} shots), the opening clips carry {limit:.2f} s")
         if cuts.payoff_slot is not None:
@@ -469,7 +480,7 @@ def loop_cuts(intervals, limit: float, places, shot_min: float, shot_max: float,
     total = sum(intervals)
     inner = [sum(intervals[:i]) for i in range(1, len(intervals))]
     first, last = (inner[0], inner[-1]) if len(inner) > 1 else (min(total, limit) * 0.45, total - min(total, limit) * 0.45)
-    spots = sorted({round(p * FPS) / FPS for p in places if 0 < p < total} | {first, last})
+    spots = sorted({round(p * FPS) / FPS for p in places if 0 < p < total} | set(inner))
     best = None
     for a in spots:
         for b in spots:

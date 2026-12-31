@@ -265,6 +265,8 @@ def _render(run: "ReelRun") -> None:
     pair = None
     hook_variants = []
     try:
+        if (story_cfg or {}).get("must"):
+            _without_text({i: p for i, p in enumerate(paths) if i not in left_out}, leave_out)
         details = _with_must_haves(render_variant, out, leave_out) if (story_cfg or {}).get("must") \
             else render_variant(0)
         verdict = _theme_gate.judge(critic.review(out, details),
@@ -349,6 +351,15 @@ def _render(run: "ReelRun") -> None:
     search_rotation.note_selected(used_clips)  # adaptive search: terms whose clips are in the Reel
     search_rotation.save()
     run.keep(locals(), "details", "direction_report", "hook_variants", "pair", "quality", "used_clips")
+
+
+def _without_text(paths: dict, leave_out) -> None:
+    """Clips that show text stay out of the edit, as long as every world keeps enough clips."""
+    from . import social_ui
+    found = social_ui.with_text(paths)
+    kept = [i for i in sorted(found, key=lambda i: ("app", "mark", "text").index(found[i])) if leave_out({i})]
+    print(f"Text in the clips: {len(found)} of {len(paths)} show some, {len(found) - len(kept)} left out"
+          + (f", {len(kept)} stay (too few others)" if kept else ""))
 
 
 def _with_must_haves(render_variant, out: Path, leave_out) -> dict:

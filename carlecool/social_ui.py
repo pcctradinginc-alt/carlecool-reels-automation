@@ -443,6 +443,7 @@ READS = 4               # readings per second of the finished Reel
 STAYS = 0.006           # a laid-over line keeps its height this exactly (share of the picture); lettering in the film drifts
 LASTS = 0.5             # ... in at least this share of the readings of a shot
 OWN_PAD = 0.012
+STRETCH_S = 2.0         # a clip is judged in stretches of this length before the edit
 READERS = 4             # text recognition runs beside itself; the order of the readings stays
 
 
@@ -520,7 +521,7 @@ def buttons(frames) -> list[tuple]:
     return best if len(best) >= 3 else []
 
 
-def finished(path, cuts=(), own=(), tell=False) -> dict:
+def finished(path, cuts=(), own=(), tell=False, reads=READS) -> dict:
     """The delivered Reel, every shot over its whole length: text that lies over the film and anything of an app.
 
     `own`: (box, until_s) of the Reel's own lines. {"clean", "found": [{"shot", "what", "from_s", "to_s"}], "readings"};
@@ -534,7 +535,7 @@ def finished(path, cuts=(), own=(), tell=False) -> dict:
         edges = [0, *(round(c * fps) for c in sorted(cuts)), total]
         wanted = {}
         for shot, (a, b) in enumerate(zip(edges, edges[1:]), 1):
-            n = max(4, round((b - a) / fps * READS))
+            n = max(4, round((b - a) / fps * reads))
             for f in sorted({min(b - 1, a + int((b - a) * (k + 0.5) / n)) for k in range(n)}):
                 wanted[f] = shot
         shots: dict[int, list] = {}
@@ -569,6 +570,20 @@ def finished(path, cuts=(), own=(), tell=False) -> dict:
     except (OSError, subprocess.SubprocessError, ValueError) as exc:        # no tesseract, or it did not answer
         return {"clean": None, "found": found, "readings": readings, "error": type(exc).__name__}
     return {"clean": not found, "found": found, "readings": readings}
+
+
+def with_text(paths: dict) -> dict:
+    """{key: "app" | "mark" | "text"} of the clips (key → file) that show text somewhere, looked at in stretches as long as
+    a shot. Read before the edit: then the finished Reel seldom needs its one repair for it, and its check stays the judge."""
+    out = {}
+    for key, path in paths.items():
+        cap = cv2.VideoCapture(str(path))
+        seconds = cap.get(cv2.CAP_PROP_FRAME_COUNT) / (cap.get(cv2.CAP_PROP_FPS) or 24.0)
+        cap.release()
+        found = finished(path, [STRETCH_S * k for k in range(1, max(1, int(seconds / STRETCH_S)))], reads=2)["found"]
+        if found:
+            out[key] = min((f["what"] for f in found), key=("app", "mark", "text").index)
+    return out
 
 
 # ---- trial on originals of the archive ----------------------------------------------------------

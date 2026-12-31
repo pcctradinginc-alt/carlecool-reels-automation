@@ -122,6 +122,19 @@ Untertitel; dazu Wörter, Uhrzeit, Zahlen und die Symbolspalte einer App sowie @
 (ein bedrucktes Shirt), zählt nicht. Steht die Kamera still und hängt ein Schild im Bild, wird im Zweifel verworfen. Die eigene
 Zeile am Anfang ist bis zu ihrem geplanten Ende ausgenommen. Gelesener Text wird nicht gespeichert.
 
+**Geprüft an echten Aufnahmen (31. Dezember).**
+
+| Material | Ergebnis |
+|---|---|
+| 10 Bildschirmaufnahmen aus Instagram, 1180 × 2556, mit wechselnden Captions, bewegten Tänzern und verschiedenen Oberflächen | alle 10 Rohaufnahmen gestoppt |
+| automatischer Zuschnitt derselben Aufnahmen | 7 sauber, 1 gestoppt (Hinweiszeile der App im Bild), 1 abgelehnt (Bewegung abgeschnitten), 1 nicht als App erkannt und deshalb nicht verwendet |
+| 34 saubere Videos ohne App (Lieferung vom 31. Dezember) | alle 48 gelesenen Schnitte bestehen |
+| 86 echte Schnitte, dazu dieselben mit gezeichneter Knopfspalte | 0 Fehlalarme, 82 von 86 Spalten gefunden (drei der vier verfehlten vor hellem Grund) |
+
+Acht dieser Aufnahmen (CEC-BAL-071 bis 078) lagen seit Dezember mit Schnitten **samt App-Oberfläche** im Archiv. Die EP nimmt
+von ihnen nur noch saubere Schnitte (`blur_club.WITH_APP`). Grenze: Ein eingebranntes Bildlogo ohne lesbare Schrift wird
+nicht erkannt.
+
 **Zwei Loop-Messungen.** Die ältere (`musical loop`) vergleicht nur den letzten klaren Schlag mit dem ersten und erwartet ganze
 Schläge dazwischen. Bei synkopierten Rhythmen meldet sie auch für rechnerisch exakte Loops 100 bis 210 ms. Sie steht
 unverändert im Bericht; für die Pflichtprüfung zählt das zweimal abgespielte Reel (`validation.played_twice`).

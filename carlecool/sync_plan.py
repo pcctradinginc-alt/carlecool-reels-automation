@@ -52,6 +52,7 @@ EVENT_NEAR_S = 0.03          # ... and a landing or a stop is put this exactly
 FAR = 0.02                   # ... cost per second a shot moves away from the stretch chosen for it
 CUT_REACH = 0.25             # a cut belongs to a sound this close (validation.MATCH_WINDOW_S)
 SILENT_CUT, MOVED_CUT = 1.0, 0.6   # cost of a cut nobody hears / of moving one as far as allowed
+LEFT_OUT_CUT = 0.85          # … of leaving a cut out (`fewer`): better than a silent one, worse than any audible place
 NO_ACCENT_INSIDE = 0.2       # … and of a shot without any accent for a movement: never worth a silent cut
 
 
@@ -86,13 +87,14 @@ def beat_of(features) -> float:
     return gaps[len(gaps) // 2] if gaps else 0.0
 
 
-def cuts_on_heard(intervals, heard, protected=(), shot_min=0.5, shot_max=4.5, beat=0.0) -> list[float]:
+def cuts_on_heard(intervals, heard, protected=(), shot_min=0.5, shot_max=4.5, beat=0.0, fewer=False) -> list[float]:
     """The planned cuts on the accents people really hear. A cut on a silent beat moves onto an audible
     accent, the nearest one first and at most one beat away (a song that is only heard on every second beat
     was cut on the silent ones); all cuts are placed together, so none blocks a better place of the next.
     Among equally audible places a shot with an accent left inside wins: only there a movement can land.
     Cuts on a break end or drop stay, and so do the limits of the shot lengths (a shot that is already
-    shorter or longer than allowed must not get worse). No sound near: the cut stays on its beat."""
+    shorter or longer than allowed must not get worse). No sound near: the cut stays on its beat, or with `fewer`
+    it goes and two shots become one, as long as that one is not too long and three shots remain."""
     edges = [0.0]
     for d in intervals:
         edges.append(edges[-1] + float(d))
@@ -111,16 +113,20 @@ def cuts_on_heard(intervals, heard, protected=(), shot_min=0.5, shot_max=4.5, be
                 here[at] = min(here.get(at, 9.0), MOVED_CUT * abs(t - e) / reach)
         places.append(here)
     places.append({edges[-1]: 0.0})
-    best = {0.0: (0.0, (0.0,))}                             # last edge → (cost, all edges so far)
+    best = {(0.0, 0): (0.0, (0.0,))}                        # (last edge, cuts left out) → (cost, all edges so far)
+    spare = max(0, len(intervals) - 3) if fewer else 0
     for n in range(1, len(places)):
         length = edges[n] - edges[n - 1]
         low, high = min(shot_min, length) - 1e-6, max(shot_max, length) + 1e-6
         now = {}
+        if spare and n < len(places) - 1 and not song_structure.pinned(edges[n], protected):
+            now = {(last, out + 1): (c + LEFT_OUT_CUT, path) for (last, out), (c, path) in best.items() if out < spare}
         for at, cost in places[n].items():
-            ways = [(c + cost + (0.0 if any(last + MARGIN_START < h < at - MARGIN_END for h in heard) else NO_ACCENT_INSIDE),
-                     path + (at,)) for last, (c, path) in best.items() if low <= at - last <= high]
-            if ways:
-                now[at] = min(ways)
+            for (last, out), (c, path) in best.items():
+                if low <= at - last <= high:
+                    way = (c + cost + (0.0 if any(last + MARGIN_START < h < at - MARGIN_END for h in heard) else NO_ACCENT_INSIDE),
+                           path + (at,))
+                    now[at, out] = min(now.get((at, out), way), way)
         best = now
         if not best:
             return list(intervals)
