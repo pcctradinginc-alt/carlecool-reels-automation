@@ -435,3 +435,22 @@ def test_black_stretches_are_cut_off(tmp_path):
     assert out.path != part.path and out.duration == pytest.approx(3.0, abs=0.05)
     assert blur_club.lit(out) is out
     assert blur_club.lit(_write(tmp_path / "black.mp4", [4] * 48 + [70] * 24)) is None
+
+
+# ---------------------------------------------------------------- the line at the start
+def test_the_signature_line_takes_the_light_of_the_chapter_and_stays_readable(tmp_path):
+    from PIL import Image
+
+    from carlecool import hooktext
+    lead = DOC["chapters"]["0x"]["palette"]["lead"]["neon_pastel"]
+    own = Image.open(hooktext.make_signature_png("carl e cool", "blur club [0x]", 540, 960, tmp_path / "a.png", lead))
+    usual = Image.open(hooktext.make_signature_png("carl e cool", "blur club [0x]", 540, 960, tmp_path / "b.png"))
+
+    def ink(image):          # the brightest solid pixel of the line
+        return max((p for p in image.getdata() if p[3] > 200), key=lambda p: sum(p[:3]))
+    assert min(ink(own)[:3]) > 160 and ink(usual)[1] > ink(usual)[0] + 40      # light pastel here, the usual green elsewhere
+    window = Image.new("RGBA", own.size, (200, 220, 170, 255))                 # a bright window in the colour of the chapter
+    seen = Image.alpha_composite(window, own).convert("L")
+    box = own.getbbox()
+    values = list(seen.crop(box).getdata())
+    assert max(values) - min(values) > 110

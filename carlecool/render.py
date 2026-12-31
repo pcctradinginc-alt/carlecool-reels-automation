@@ -206,7 +206,8 @@ class Layers:
             self.words.append((png, start, end))
         if brief.title_card and hooktext.signature_enabled():
             self.signature = hooktext.make_signature_png(brief.title_card[0], brief.title_card[1], *size,
-                                                         brief.work / "signature.png")
+                                                         brief.work / "signature.png",
+                                                         ((brief.look or {}).get("zones") or {}).get("lead", ""))
         if brief.hook_text and not self.words:
             self.hook = hooktext.make_png(brief.hook_text, *size, brief.work / "hook_text.png", sport=sport)
 
