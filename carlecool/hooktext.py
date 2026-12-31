@@ -181,6 +181,7 @@ def make_png(text: str, width: int, height: int, path: Path, *, sport=False) -> 
 # Owner, 16 Dec: a recurring, discreet Carl E Cool signature in the Twin Peaks look within the
 # first two seconds (the end title card reaches only the few who watch to the end).
 SIGNATURE_FROM, SIGNATURE_UNTIL = 0.15, 2.0
+SIGNATURE_BOLD = 0.5      # at 1080 pixels of width
 
 
 def signature_enabled() -> bool:
@@ -190,7 +191,9 @@ def signature_enabled() -> bool:
 
 def make_signature_png(artist: str, title: str, width: int, height: int, path: Path, colour: str = "") -> Path | None:
     """Small 'carl e cool · title' line, green condensed, just below the platform's top bar. `colour` (#rrggbb): this
-    colour on a dark shadow instead, for Reels with their own palette (BLUR CLUB: the green of the lettering on the cover)."""
+    colour on a dark shadow instead, for Reels with their own palette (BLUR CLUB: the green of the lettering on the cover).
+    It is drawn solid and SIGNATURE_BOLD pixels wider on each side: a video keeps colour at half the resolution, and in
+    strokes as thin as the font has them #7ed957 arrived as #73af5a (owner, 31 Dec)."""
     from PIL import Image, ImageColor, ImageDraw, ImageFilter
     ink, halo = TWIN_PEAKS_GREEN[:3], GLOW
     if colour:
@@ -206,9 +209,14 @@ def make_signature_png(artist: str, title: str, width: int, height: int, path: P
     condense = CONDENSE if Path(getattr(font, "path", "")).name.startswith("texgyreadventor") else 1.0
     w_line = int(probe.textlength(text, font=font)) + 8
     line_h = int(font.size * 1.35)
-    line = Image.new("RGBA", (w_line, line_h), (0, 0, 0, 0))
-    ImageDraw.Draw(line).text((0, 0), text, font=font, fill=ink + (220,))
+    fine = 4 if colour else 1       # drawn larger first: half a pixel can be drawn only then
+    line = Image.new("RGBA", (w_line * fine, line_h * fine), ink + (0,) if colour else (0, 0, 0, 0))
+    ImageDraw.Draw(line).text((0, 0), text, font=_font(font.size * fine), fill=ink + (255 if colour else 220,),
+                              stroke_width=round(SIGNATURE_BOLD * fine * width / 1080) if colour else 0)
     line = line.resize((max(1, int(w_line * condense)), line_h), Image.LANCZOS)
+    if colour:                      # making it smaller lets the colour overshoot at the edges: only the shape is kept
+        shape, line = line.getchannel("A"), Image.new("RGBA", line.size, ink)
+        line.putalpha(shape)
     x, y = (width - line.width) // 2, int(height * (SAFE_TOP + 0.015))
     glow = Image.new("RGBA", line.size, halo)
     glow.putalpha(line.getchannel("A").point(lambda a: int(a * halo[3] / 255)))

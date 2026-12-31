@@ -84,7 +84,8 @@ durchläuft; einen Sprung lässt `blur_club.check` nicht zu.
   Angleichung der Szenen untereinander. Kein Licht wird farbiger als auf dem Cover, ein neutrales Grau bleibt grau.
 - **Farbiges Licht** nimmt die nächste Farbe des Covers an: Rot wird Pink, Orange wird Pfirsich. Grünes Licht bekommt das Grün
   der Typografie. Es wird nichts grün, was es nicht schon war; deshalb kommt das Grün wieder, aber nicht in jeder Szene.
-- **Erkennungszeichen:** Die kleine Zeile am Anfang steht im Signature Green.
+- **Erkennungszeichen:** Die kleine Zeile am Anfang steht im Signature Green, voll deckend und einen halben Pixel kräftiger
+  als sonst (gleiche Schrift). Vorher kam im fertigen Video nur `#73AF5A` statt `#7ED957` an, jetzt `#7CD258`.
 - **Lichtleck:** ein schwacher Schein in den Lichtfarben des Covers auf jeder fünften Einstellung, nie an der Naht des Loops.
 - **Bildauswahl:** Silhouetten, Dunst, Schatten und verwischte Bewegung zählen beim Kapitel als passender Ort.
 - **Haut** wird an den Originalfarben erkannt und behält ihren Ton.
