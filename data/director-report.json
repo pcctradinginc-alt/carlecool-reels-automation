@@ -63,8 +63,8 @@
    }
   },
   "dexter_navy": {
-   "deliveries": 13,
-   "regular": 10,
+   "deliveries": 14,
+   "regular": 11,
    "manual_tests": 2,
    "revisions": 2,
    "one_off_tests": 1,
@@ -73,24 +73,25 @@
    "published_by_class": {
     "unknown": 4
    },
-   "discarded": 5,
-   "rejected": 5,
-   "approval_rate": 0.444,
+   "discarded": 6,
+   "rejected": 6,
+   "approval_rate": 0.4,
    "rejection_reasons": {
+    "picture_and_sound": 4,
     "opening": 4,
     "emotion": 4,
-    "picture_and_sound": 3,
+    "coherence": 3,
     "weak_ending": 2,
     "missing_climax": 2,
-    "coherence": 2,
     "footage_or_theme": 2,
     "too_little_emotion": 2,
     "repetition": 1,
     "song_part": 1,
-    "too_little_dynamics": 1
+    "too_little_dynamics": 1,
+    "off_theme": 1
    },
    "themes": {
-    "photography": 2,
+    "photography": 3,
     "studio": 1,
     "surfing": 1,
     "london_paris": 1,
@@ -107,7 +108,7 @@
    "versions": {
     "2.0.0": 9,
     "3.1.0": 1,
-    "3.2.0": 3
+    "3.2.0": 4
    },
    "platforms": {
     "tiktok": {
@@ -129,11 +130,11 @@
    }
   },
   "diamond_visuals": {
-   "deliveries": 8,
+   "deliveries": 13,
    "regular": 3,
    "manual_tests": 2,
    "revisions": 0,
-   "one_off_tests": 3,
+   "one_off_tests": 8,
    "unclassified": 0,
    "published": 1,
    "published_by_class": {
@@ -154,15 +155,16 @@
     "footage_or_theme": 1
    },
    "themes": {
+    "blur_club": 6,
     "grace_grit": 4,
-    "street_sports": 3,
-    "blur_club": 1
+    "street_sports": 3
    },
-   "songs_used": 7,
+   "songs_used": 9,
    "versions": {
     "3.2.0": 1,
     "3.3.0": 4,
-    "3.4.0": 3
+    "3.4.0": 3,
+    "3.5.0": 5
    },
    "platforms": {
     "tiktok": {
@@ -226,7 +228,7 @@
      "posts": 52,
      "median_views": 208.0,
      "median_completion": 0.0087,
-     "median_avg_watch_ms": 1960.0,
+     "median_avg_watch_ms": 1930.0,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     },
@@ -571,9 +573,9 @@
   }
  },
  "production_success": {
-  "slots": 139,
-  "delivered": 136,
-  "success_rate": 0.978,
+  "slots": 140,
+  "delivered": 137,
+  "success_rate": 0.979,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -588,10 +590,10 @@
     "success_rate": 0.917
    },
    "dexter_navy": {
-    "slots": 11,
-    "delivered": 10,
+    "slots": 12,
+    "delivered": 11,
     "failed_or_open": 1,
-    "success_rate": 0.909
+    "success_rate": 0.917
    },
    "anthony_mandler": {
     "slots": 26,
@@ -696,8 +698,8 @@
     "success_rate": 1.0
    },
    "dexter_navy/photography": {
-    "attempts": 2,
-    "delivered": 2,
+    "attempts": 3,
+    "delivered": 3,
     "success_rate": 1.0
    },
    "dexter_navy/rooftop_friends": {
