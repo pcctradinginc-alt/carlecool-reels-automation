@@ -171,7 +171,7 @@ class Layers:
         layers._end_card(brief)
         layers._text(brief)
         if any(item["leak"] for item in plan.look):
-            layers.leak = look_mod.make_light_leak(brief.width, brief.height, brief.work / "light_leak.png")
+            layers.leak = look_mod.make_light_leak(brief.width, brief.height, brief.work / "light_leak.png", (zones or {}).get("leak", ()))
         if look_mod.film_gate_on(look, f"{brief.features.excerpt_start}|{os.getenv('GITHUB_RUN_ID', '')}"):
             layers.gate = look_mod.make_film_gate(brief.width, brief.height, brief.work / "film_gate.png")
             print("Look: Super 8 film gate")
@@ -232,7 +232,7 @@ class Layers:
         if brief.title_card and hooktext.signature_enabled():
             self.signature = hooktext.make_signature_png(brief.title_card[0], brief.title_card[1], *size,
                                                          brief.work / "signature.png",
-                                                         ((brief.look or {}).get("zones") or {}).get("lead", ""))
+                                                         ((brief.look or {}).get("zones") or {}).get("sign", ""))
         if brief.hook_text and not self.words:
             self.hook = hooktext.make_png(brief.hook_text, *size, brief.work / "hook_text.png", sport=sport)
 

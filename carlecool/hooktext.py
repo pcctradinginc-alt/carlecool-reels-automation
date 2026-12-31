@@ -189,12 +189,12 @@ def signature_enabled() -> bool:
 
 
 def make_signature_png(artist: str, title: str, width: int, height: int, path: Path, colour: str = "") -> Path | None:
-    """Small 'carl e cool · title' line, green condensed, just below the platform's top bar. `colour` (#rrggbb): a light
-    version of this colour on a dark shadow instead, for Reels whose own lights are coloured."""
+    """Small 'carl e cool · title' line, green condensed, just below the platform's top bar. `colour` (#rrggbb): this
+    colour on a dark shadow instead, for Reels with their own palette (BLUR CLUB: the green of the lettering on the cover)."""
     from PIL import Image, ImageColor, ImageDraw, ImageFilter
     ink, halo = TWIN_PEAKS_GREEN[:3], GLOW
     if colour:
-        ink, halo = tuple((255 + c) // 2 for c in ImageColor.getrgb(colour)), (0, 0, 0, 210)
+        ink, halo = ImageColor.getrgb(colour), (0, 0, 0, 210)
     text = " · ".join(x.strip().lower() for x in (artist, title) if x and x.strip())
     font = _font(max(12, int(width * 0.03)))
     if not text or font is None:
@@ -215,7 +215,7 @@ def make_signature_png(artist: str, title: str, width: int, height: int, path: P
     shadow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     shadow.alpha_composite(glow, (x, y))
     shadow = shadow.filter(ImageFilter.GaussianBlur(radius=max(2, width // 220)))
-    if colour:   # the blur thins the shadow out: twice, so that the line stays readable on a bright window
+    for _ in range(2 if colour else 0):   # the blur thins the shadow out: laid over itself, the line stays readable on a bright window
         shadow = Image.alpha_composite(shadow, shadow)
     layer.alpha_composite(line, (x, y))
     path.parent.mkdir(parents=True, exist_ok=True)

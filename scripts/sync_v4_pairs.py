@@ -12,6 +12,9 @@
 (with fewer songs than pairs it stops: a repeated song is no independent vote), and other clips when a theme comes
 back. Runs on GitHub (.github/workflows/sync-v4-pairs.yml), because the songs are only loaded there.
 --ep instead of --real: the nine Reels of BLUR CLUB (three chapters, variants A, B, C), each with its own song part.
+--again DIR (with --ep, then `render --modes on`): the Reels of an earlier comparison once more, from exactly the same
+clips, to compare a new look. DIR holds the files of its private release; its V4 half becomes "off", today's version is
+"on", and the report says whether the cut stayed the same.
 
 One pair per director through carlecool.main (preview, offline, no mail, no publication): the same
 permitted private clips, song and song part; only CARLECOOL_SYNC_V4 differs. Three of the six songs
@@ -205,7 +208,34 @@ def load_songs(work: Path, pairs: dict, total: int) -> None:
     print(f"{len(ids)} songs, used: " + ", ".join(f"{n} song {p['song']}" for n, p in pairs.items()))
 
 
-def fetch(work: Path, real: int = 0, only: str = "", first: int = 1, ep: bool = False) -> None:
+def earlier(folder: Path, work: Path, pairs: dict) -> dict:
+    """{pair: its clips} of an earlier comparison; its V4 half is laid into WORK as the "off" half."""
+    key = {k["pair"]: (n, k["blind_key"]) for p in folder.glob("key-*.json") for n, k in json.loads(p.read_text()).items()}
+    chosen: dict = {}
+    for path in folder.glob("*/pool.json"):
+        chosen.update({n: c for n, c in json.loads(path.read_text())["chosen"].items() if n in pairs})
+    for name in pairs:
+        if name not in key or name not in chosen:
+            raise SystemExit(f"{name}: not in the earlier comparison")
+        number, letters = key[name]
+        logs = next(folder.glob(f"*/{name}_on"))
+        half = work / f"{name}_off"
+        half.mkdir(parents=True, exist_ok=True)
+        shutil.copy(folder / f"{number}-{next(x for x, v in letters.items() if v == 'new')}.mp4", half / "reel.mp4")
+        for file in ("meta.json", "log.txt"):
+            shutil.copy(logs / file, half / file)
+    return chosen
+
+
+def same_cut(old: dict, new: dict) -> bool:
+    """The same clips, moments and cut times in both versions."""
+    def plan(meta):
+        ids = meta.get("video_ids") or []
+        return [(ids[s["source_index"]], *(round(float(s.get(k) or 0), 2) for k in ("source_offset", "duration"))) for s in meta["edit_plan"]]
+    return plan(old) == plan(new) and [round(t, 2) for t in old["cut_times"]] == [round(t, 2) for t in new["cut_times"]]
+
+
+def fetch(work: Path, real: int = 0, only: str = "", first: int = 1, ep: bool = False, again: Path | None = None) -> None:
     from carlecool import scene_store
     if real or ep:
         pairs = ep_pairs() if ep else real_pairs(real)
@@ -218,8 +248,14 @@ def fetch(work: Path, real: int = 0, only: str = "", first: int = 1, ep: bool = 
     client, bucket, clips = scene_store.runtime()
     (work / "clips").mkdir(parents=True, exist_ok=True)
     records = scene_store.motion()
-    chosen = {n: ep_clips(clips, p, records) if "chapter" in p else permitted(clips, p["director"], p["theme"], p["turn"])
-              for n, p in pairs.items()}
+    if again:
+        chosen = earlier(again, work, pairs)
+        gone = {c for part in chosen.values() for c in part if (clips.get(c) or {}).get("consent") is not True}
+        if gone:        # taken back since then: never used again, and another clip would be another film
+            raise SystemExit(f"{len(gone)} clips of the earlier comparison are no longer released")
+    else:
+        chosen = {n: ep_clips(clips, p, records) if "chapter" in p else permitted(clips, p["director"], p["theme"], p["turn"])
+                  for n, p in pairs.items()}
     ids = sorted(set().union(*chosen.values()))
 
     def get(cid):
@@ -435,6 +471,7 @@ def report(work: Path, known: bool = True) -> dict:
             rows[d] = {"theme": theme, **{m: measure(work / f"{d}_{m}", truth, records) for m in ("off", "on")}}
             both = [set(rows[d][m].pop("clips")) for m in ("off", "on")]  # no clip names in the report
             rows[d]["clips"] = {"off": len(both[0]), "on": len(both[1]), "shared": len(both[0] & both[1])}
+            rows[d]["same_cut"] = same_cut(*(json.loads((work / f"{d}_{m}/meta.json").read_text()) for m in ("off", "on")))
     result = {"pairs": rows, "missing": missing, **summary(rows)}
     (work / "report.json").write_text(json.dumps(result, indent=1))
     table(result)
@@ -556,7 +593,7 @@ def table(result: dict) -> None:
             print(f"{d}: carrying effect {x['on']['ep'].get('carry') or 'none planned'}; seen in the picture: "
                   f"off {x['off']['ep']['shown']}, on {x['on']['ep']['shown']}")
         same = x["off"]["excerpt_start"] == x["on"]["excerpt_start"] and x["off"]["duration"] == x["on"]["duration"]
-        print(f"{d}: same song part and length: {same}; shared clips {x['clips']['shared']} of {x['clips']['off']}/"
+        print(f"{d}: same song part and length: {same}; same cut: {x.get('same_cut')}; shared clips {x['clips']['shared']} of {x['clips']['off']}/"
               f"{x['clips']['on']}; not passed off {x['off']['violations']} on {x['on']['violations']};"
               f" not measured on {x['on']['unmeasured']}")
     print(json.dumps({m: result[m] for m in ("off", "on")}, indent=1))
@@ -645,13 +682,14 @@ def main() -> None:
     ap.add_argument("--real", type=int, default=0, choices=range(0, 31), metavar="0-30")
     ap.add_argument("--first", type=int, default=1)
     ap.add_argument("--ep", action="store_true", help="the nine Reels of BLUR CLUB")
+    ap.add_argument("--again", type=Path, help="files of an earlier comparison (with --ep)")
     ap.add_argument("--answer", default="")
     a = ap.parse_args()
     work = a.work.resolve()
     if a.step == "fetch":
         from carlecool import project
         project.comparison(a.ep)        # comparison Reels are productions too
-        fetch(work, a.real, a.only, a.first, a.ep)
+        fetch(work, a.real, a.only, a.first, a.ep, a.again.resolve() if a.again and a.ep else None)
     elif a.step == "join":
         if join(work, a.real, a.first, a.ep)["missing"]:
             raise SystemExit("Not every pair of this comparison was made")

@@ -353,7 +353,7 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
 CHAPTER_DE = {"cut": "nur der Schnitt", "effect": "ein Effekt", "long": "lange Einstellungen",
               "blur_to_sharp": "Unschärfe wird genau auf dem Drop scharf", "motion_echo": "Bewegungsecho hinter dem Akzent",
               "double_exposure": "Doppelbelichtung", "urban_raw": "Urban Raw", "cover_pastel": "Cover Pastel",
-              "neon_pastel": "Neon-Pastell", "ballet": "Ballett", "dance": "Tanz", "club": "Club", "light": "Lichtkunst"}
+              "neon_pastel": "Electronic Accents", "ballet": "Ballett", "dance": "Tanz", "club": "Club", "light": "Lichtkunst"}
 
 
 def chapter_row(metadata: dict) -> list[tuple[str, str]]:

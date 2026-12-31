@@ -65,7 +65,7 @@ Farbwelten dürfen nur Farben aus dieser Palette nennen, sonst bricht `blur_club
 - **Je Kapitel verschieden:** nur Lichtfarbe und elektronischer Akzent.
 - **Angleichung:** Vorher rücken Belichtung, Farbstich und Sättigung jeder Szene ein Stück zur gemeinsamen Mitte. Haut und
   farbiges Licht werden an den Originalfarben erkannt; Haut behält ihren Ton.
-- **Gewichtung** 40 % Urban Raw, 40 % Cover Pastel, 20 % Neon-Pastell: gezählt über die Reels, nicht im einzelnen Bild.
+- **Gewichtung** 40 % Urban Raw, 40 % Cover Pastel, 20 % Electronic Accents: gezählt über die Reels, nicht im einzelnen Bild.
 
 Messung an 13 Szenen: Die Farbstärke streute im Original um ±9,2, jetzt um ±2,6 bis 3,5; der Farbton der Schatten statt um
 ±7,0 nur noch um ±2,0. Die Texte für [0x] und [ff] fehlten in der Vorgabe; dort gilt weiter das freigegebene Konzept

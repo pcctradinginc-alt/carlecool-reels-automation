@@ -155,12 +155,18 @@ def cover_luts(cover: Path | None, videos: list[Path], work: Path,
 #
 # A cover match moves the whole picture towards the cover; with a pastel cover that is a pastel filter over
 # everything. Here each zone has its own rule: one tone curve for the whole EP, deep cool shadows, midtones that
-# lose some colour, the lead colour of the chapter in the lights only, coloured light keeps its strength and takes
-# the hue of the chapter, skin keeps its hue. The rules describe the full look; `intensity` is how much of it lies
-# over the picture, so every scene keeps its own character.
+# lose some colour, the colours of the cover flowing into each other in the lights, coloured light takes the nearest
+# colour of the cover (green light the green of its lettering), skin keeps its hue. A chapter only weighs the same
+# colours differently. The rules describe the full look; `intensity` is how much of it lies over the picture, so
+# every scene keeps its own character.
 
 ZONE_SIZE = 33
 GLOW_FROM = (26, 48)     # strength from which a colour counts as coloured light: in a dark picture, by day
+LIGHTS = (48, 80)        # lightness in which the lights take their colour; the colours of the cover follow each other from here ...
+LIGHTS_END = 95          # ... to here, from the shade of the figure to the source of the light
+PASTEL_CAP = 1.8         # coloured light is at most this much stronger than its colour on the cover
+GREENISH = 0.80          # cosine: only light that is green already takes the green of the lettering
+LEAN = np.radians(25)    # the cover has no red: red light becomes its pink, orange light its peach
 
 
 def _step(x, lo: float, hi: float):
@@ -187,12 +193,40 @@ def tone_curve(light: np.ndarray, tone: dict) -> np.ndarray:
     return black + (white - black) * bent
 
 
+def cover_colours(path, named: dict[str, str]) -> dict[str, tuple[str, float]]:
+    """The colours a cover really has: {name: (#rrggbb, share of the picture)}. `named` are colours read by eye; each
+    pixel belongs to the nearest one (CIE Lab), the median of its area is the colour. Lettering (strong green, dark) and
+    its glow are left out: it is measured from itself, see tests/test_cover_palette.py."""
+    from PIL import Image
+    with Image.open(path) as image:
+        lab = rgb_to_lab(np.asarray(image.convert("RGB").resize((500, 500), Image.BOX), dtype=float) / 255).reshape(-1, 3)
+    chroma, hue = np.hypot(lab[:, 1], lab[:, 2]), np.degrees(np.arctan2(lab[:, 2], lab[:, 1])) % 360
+    ground = lab[~((hue > 120) & (hue < 150) & (chroma > 25)) & (lab[:, 0] > 62)]
+    near = np.argmin(np.stack([np.linalg.norm(ground - hex_lab(c), axis=1) for c in named.values()]), axis=0)
+    out = {}
+    for i, name in enumerate(named):
+        r, g, b = np.round(np.clip(lab_to_rgb(np.median(ground[near == i], axis=0)), 0, 1) * 255).astype(int)
+        out[name] = (f"#{r:02x}{g:02x}{b:02x}", float((near == i).mean()))
+    return out
+
+
+def light_colours(light: np.ndarray, colours) -> np.ndarray:
+    """a and b of the lights: the colours of the cover one after the other with soft transitions. colours: [(#rrggbb,
+    weight), …] in the order of the cover; the weight is how much of the way from LIGHTS to LIGHTS_END a colour gets."""
+    weights = np.array([w for _, w in colours], dtype=float)
+    ends = np.cumsum(weights) / weights.sum()
+    middle = LIGHTS[0] + (LIGHTS_END - LIGHTS[0]) * (ends - weights / weights.sum() / 2)
+    ab = np.stack([hex_lab(c)[1:] for c, _ in colours])
+    return np.stack([np.interp(light, middle, ab[:, k]) for k in (0, 1)], axis=-1)
+
+
 def zone_grade(rgb: np.ndarray, zones: dict, clip: np.ndarray | None = None) -> np.ndarray:
     """One colour world on RGB values 0–1. `clip`: the same colours (Lab) before the clip was evened out; what is skin and
     what is coloured light is decided there, because a calmed red lamp has the colour of skin.
     zones: tone (see tone_curve), base (share of the original colour that stays), skin (the same for skin), mid and mids
-    (colour of the midtones and how strong), shade and shadows (the same for the shadows), lead and lights (for the
-    lights), neon (hues for coloured light), glow (its share of strength that stays), intensity (0–1, the whole look)."""
+    (colour of the midtones and how strong), shade and shadows (the same for the shadows), colours and lights (for the
+    lights, see light_colours), accent and accent_strength (for green light), glow (share of its strength that coloured
+    light keeps), intensity (0–1, the whole look)."""
     lab = rgb_to_lab(np.clip(rgb, 0, 1))
     light, ab = lab[..., 0], lab[..., 1:]
     chroma = np.hypot(ab[..., 0], ab[..., 1])
@@ -200,26 +234,36 @@ def zone_grade(rgb: np.ndarray, zones: dict, clip: np.ndarray | None = None) -> 
     hue, strong = clip[..., 1:], np.hypot(clip[..., 1], clip[..., 2])
     body = skin(clip)[..., None]
     out = ab * (zones["base"] * (1 - body) + zones["skin"] * body)
-    # coloured light (club lamps, neon signs): hue of the nearest neon colour, strength kept
+    # coloured light (club lamps, neon signs): the nearest colour of the cover, as strong as the cover allows it
     day = float(zones.get("day", 0.0))
     start = GLOW_FROM[0] + (GLOW_FROM[1] - GLOW_FROM[0]) * day
-    accents = np.stack([hex_lab(c)[1:] for c in zones["neon"]])
-    accents = accents / np.linalg.norm(accents, axis=1, keepdims=True)
-    alike = (hue / (strong[..., None] + 1e-6)) @ accents.T
-    near = accents[np.argmax(alike, axis=-1)]
+    accents = np.stack([hex_lab(c)[1:] for c in [zones["accent"], *(c for c, _ in zones["colours"])]])
+    size = np.linalg.norm(accents, axis=1)
+    accents, cap = accents / size[:, None], size * PASTEL_CAP
+    cap[0] = max(size[0], 60.0) * zones["accent_strength"]      # the lettering is meant to shine
+    unit = hue / (strong[..., None] + 1e-6)
+    leaned = unit @ np.array([[np.cos(LEAN), -np.sin(LEAN)], [np.sin(LEAN), np.cos(LEAN)]])
+    alike = leaned @ accents.T
+    green = unit @ accents[0]
+    alike[..., 0] = np.where(green >= GREENISH, 2.0, -1.0)
+    alike[..., 1:][..., size[1:] < 8] = -1.0                    # concrete has no hue to give
+    choice = np.argmax(alike, axis=-1)
+    near = accents[choice]
+    # a calmed lamp of the pastel colours stays calm, green light keeps the strength it has in the clip
+    held = np.where(choice == 0, np.maximum(chroma, strong), chroma)
     # by day only colours that are close already: a yellow shirt must not turn blue
-    glow = (_step(strong, start, start + 22) * (1 - day * (1 - _step(alike.max(axis=-1), 0.5, 0.85))))[..., None] * (1 - body)
-    out = out * (1 - glow) + near * np.minimum(chroma, 80.0)[..., None] * zones["glow"] * glow
-    # lead colour in the lights, concrete in the midtones, a cool shade in the shadows; all leave skin and coloured light alone
+    glow = (_step(strong, start, start + 22) * (1 - day * (1 - _step((unit * near).sum(axis=-1), 0.5, 0.85))))[..., None] * (1 - body)
+    out = out * (1 - glow) + near * np.minimum(held * zones["glow"], cap[choice])[..., None] * glow
+    # the cover in the lights, concrete in the midtones, a cool shade in the shadows; all leave skin and coloured light alone
     free = (1 - body) * (1 - glow)
     low = (_step(light, 3, 12) * (1 - _step(light, 24, 46)))[..., None]
     middle = (_step(light, 24, 46) * (1 - _step(light, 52, 80)))[..., None]
     out = out + hex_lab(zones["shade"])[1:] * zones["shadows"] * low * free \
         + hex_lab(zones["mid"])[1:] * zones["mids"] * middle * free
-    # by day a light area is a window or a wall and not a lamp: half the tint, none on things with a colour of their own
-    free = free * (1 - 0.5 * day) * (1 - day * _step(strong, 16, 36))[..., None]
-    high = (_step(light, 52, 88) * (1 - 0.5 * _step(light, 94, 100)))[..., None]
-    out = out + hex_lab(zones["lead"])[1:] * zones["lights"] * high * free
+    # by day a light area is a window or a wall and not a lamp: less of the tint, none on things with a colour of their own
+    free = free * (1 - 0.35 * day) * (1 - day * _step(strong, 16, 36))[..., None]
+    high = (_step(light, *LIGHTS) * (1 - 0.5 * _step(light, 90, 100)))[..., None]
+    out = out + light_colours(light, zones["colours"]) * zones["lights"] * high * free
     graded = np.concatenate([tone_curve(light, zones["tone"])[..., None], out], axis=-1)
     return lab_to_rgb(lab + zones["intensity"] * (graded - lab))
 

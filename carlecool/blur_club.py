@@ -18,6 +18,7 @@ import json
 import os
 import re
 import subprocess
+from collections import Counter
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
@@ -30,9 +31,13 @@ CONFIG = Path(__file__).resolve().parent.parent / "data" / "blur-club.json"
 GROUPS = ("ballet", "dance", "club", "light")
 MIN_CLIPS = {"ballet": 3, "dance": 1, "club": 1, "light": 0}   # fewer usable scenes than this: no Reel
 LEAST = {"ballet": 2, "dance": 1, "club": 1, "light": 0}       # ... and what must be left after the last check
+MIN_CHOSEN = 4         # a trial with chosen recordings: scenes it needs at least
 RESERVE = 1            # clips a quota leaves above MIN_CLIPS: the scene check comes later and may take one
 FORMS = ("cut", "effect", "long")
 COLOURS = ("urban_raw", "cover_pastel", "neon_pastel")
+# from the darkest lights to the brightest, one order for the whole EP: concrete, the pink and violet of the ground, its sky, the warm light
+LIGHT_ORDER = ("concrete_grey", "silver_grey", "bubblegum_pink", "soft_lilac", "dream_lavender", "cloud_blue", "peach_pink", "light_yellow")
+LEAK = ("light_yellow", "peach_pink", "bubblegum_pink")     # the light in the corner of the cover, from its source outwards
 EFFECTS = ("blur_to_sharp", "motion_echo", "double_exposure")
 MOVEMENTS = ("calm", "strong")
 SOFT = 0.15            # a world this far from its share is corrected in the edit, less is left to the pictures
@@ -47,7 +52,8 @@ LIGHT_WORDS = ("light", "lights", "rope", "silhouette", "kaleidoscope", "pattern
 PARADE_WORDS = ("parade", "majorette", "majorettes", "procession")
 STREET_WORDS = ("street dance", "dance on the night street")  # imported with the ballet, but urban dance
 PLACES = ("street", "concrete", "bridge", "archway", "urban", "crossing", "crosswalk", "staircase", "stairs", "night",
-          "fog", "dark", "courtyard", "industrial", "backlight", "dust", "sidewalk", "sneakers", "hooded")
+          "fog", "dark", "courtyard", "industrial", "backlight", "dust", "sidewalk", "sneakers", "hooded",
+          "silhouette", "silhouettes", "haze", "smoke", "mist", "blurred", "light trails", "shadow")   # the figure on the cover
 # Phone recordings that were cut before the import knew app surfaces: buttons, numbers and names are in every one of
 # their old cuts (measured 31 Dec). A clean cut of the same recording ("prep") is welcome.
 WITH_APP = frozenset(f"CEC-BAL-07{n}" for n in range(1, 9))
@@ -57,6 +63,7 @@ SCENE_FLASHES = 2      # ... and in a scene: cuts and contrast of the edit come 
 SMOOTH_S = (0.2, 0.4)  # length of the light trail that swallows a strobe
 BLACK = 18             # mean grey level (0–255) below which the graded picture is just black
 LIT_S = 2.5            # shortest usable stretch without black
+LEAK_EVERY = 5         # a light leak on every fifth shot, never on the seam of the loop
 LONG_SHOTS = 4         # a "long" Reel: three takes, the one around the loop is cut in two by the start of the video ...
 LONG_TAKE_S = 7.0      # ... each from a scene that could carry half of it
 
@@ -82,7 +89,7 @@ def check(doc: dict) -> dict:
         raise ValueError("blur-club.json: look")
     chapters = doc["chapters"]
     for c in chapters.values():     # one palette for the whole EP: a chapter names its lights, it brings no colour of its own
-        named += [*c["palette"]["lead"].values(), *c["palette"]["neon"]]
+        named += [*c["palette"]["lights"], c["palette"]["accent"]]
     if set(named) - set(colours):
         raise ValueError(f"blur-club.json: not in the master palette: {', '.join(sorted(set(named) - set(colours)))}")
     if len({c["track_id"] for c in chapters.values()}) != len(chapters):
@@ -96,7 +103,8 @@ def check(doc: dict) -> dict:
             raise ValueError(f"blur-club.json, {code}: effects or payoff")
         if set(c["movement"]) != {"beside", "second", "events"} or not all(0 <= v <= 1 for v in c["movement"].values()):
             raise ValueError(f"blur-club.json, {code}: movement")
-        if set(c["palette"]["lead"]) != set(COLOURS) or not c["palette"]["neon"]:
+        if (set(c["palette"]["lights"]) - set(LIGHT_ORDER) or min(c["palette"]["lights"].values(), default=0) <= 0
+                or not 0 < c["palette"]["accent_strength"] <= 1):
             raise ValueError(f"blur-club.json, {code}: palette")
         for name, v in c["variants"].items():
             if v["form"] not in FORMS or v["colour"] not in COLOURS or v["start_s"] < 0 or not 4 <= v["bars"] <= 9:
@@ -116,14 +124,16 @@ def palette(doc: dict | None = None) -> dict[str, str]:
 
 def zones(code: str, colour: str) -> dict:
     """The grade of one Reel. Contrast, shadows, midtones, skin and film texture are the same in all chapters
-    (blur-club.json "look"); only the colour of the lights and the electronic accents belong to the chapter, and how
-    strong they are to the colour world."""
+    (blur-club.json "look") and so is the palette, measured on the cover of the EP; a chapter only weighs its colours,
+    and the colour world says how strong they are."""
     doc, name = settings(), palette()
     look, lights = doc["look"], doc["chapters"][code]["palette"]
     tone = dict(look["tone"], black=name[look["tone"]["black"]], white=name[look["tone"]["white"]])
     return {**{k: look[k] for k in ("intensity", "even", "base", "skin", "shadows", "mids", "film")}, "tone": tone,
             "shade": name[look["shade"]], "mid": name[look["mid"]], **doc["colours"][colour],
-            "lead": name[lights["lead"][colour]], "neon": [name[n] for n in lights["neon"]]}
+            "colours": [(name[n], w) for n, w in sorted(lights["lights"].items(), key=lambda x: LIGHT_ORDER.index(x[0]))],
+            "accent": name[lights["accent"]], "accent_strength": lights["accent_strength"],
+            "sign": name["signature_green"], "leak": [name[n] for n in LEAK]}
 
 
 def caption(code: str) -> dict:
@@ -217,13 +227,14 @@ def song_part(reel: dict, bpm: float) -> dict:
 
 def direct(plan: dict) -> dict:
     """The director's plan with this chapter's shot lengths and colours. Its colour world is a grade in zones
-    (grading.zone_grade) instead of a tint over the whole picture; no black-and-white Reel, no flash, no zoom punch."""
+    (grading.zone_grade) instead of a tint over the whole picture, with a faint light leak now and then as in the corner of
+    the cover; no black-and-white Reel, no flash, no zoom punch."""
     if not REEL:
         return plan
     cut = dict(plan.get("cut") or {}, **REEL["cut"])
-    look = dict(plan.get("look") or {}, slowmo_share=list(cut["slowmo"]), zones=REEL["zones"], transitions=[], flash=False,
-                punch_in_above=None, bw_share=0.0, bw_share_range=None)
-    return dict(plan, cut=cut, look=look, grade=[], dominant_colour=REEL["palette"], colour_hex=REEL["zones"]["lead"])
+    look = dict(plan.get("look") or {}, slowmo_share=list(cut["slowmo"]), zones=REEL["zones"], transitions=["light_leak"], flash=False,
+                light_leaks=True, leak_every=LEAK_EVERY, leak_inside=True, punch_in_above=None, bw_share=0.0, bw_share_range=None)
+    return dict(plan, cut=cut, look=look, grade=[], dominant_colour=REEL["palette"], colour_hex=max(REEL["zones"]["colours"], key=lambda c: c[1])[0])
 
 
 def flashing(path) -> int | None:
@@ -235,8 +246,31 @@ def flashing(path) -> int | None:
 
 # ------------------------------------------------------------------ which scene belongs here
 
+def chosen() -> frozenset[str]:
+    """Recordings a trial is made of and nothing else (CARLECOOL_FOOTAGE, form of the daily Reel, manual runs only):
+    "CEC-HIP-056 CEC-HIP-060:063". Empty in every regular run."""
+    out: set[str] = set()
+    for part in re.split(r"[\s,]+", os.getenv("CARLECOOL_FOOTAGE", "").strip().upper()):
+        if not part:
+            continue
+        found = re.fullmatch(r"(CEC-[A-Z0-9]{2,5}-)(\d{3})(?::(\d{3}))?", part)
+        if not found or int(found[3] or found[2]) < int(found[2]):
+            raise ValueError("CARLECOOL_FOOTAGE: names of recordings such as CEC-HIP-056 or CEC-HIP-056:060")
+        out |= {f"{found[1]}{n:03d}" for n in range(int(found[2]), int(found[3] or found[2]) + 1)}
+    return frozenset(out)
+
+
+def least(clips: dict | None = None) -> dict:
+    """Usable scenes each world needs. In a trial with chosen recordings: MIN_CHOSEN of whatever they show."""
+    if not chosen():
+        return LEAST if clips is None else MIN_CLIPS
+    return {g: MIN_CHOSEN if share >= max(_aim().values()) else 0 for g, share in _aim().items()}
+
+
 def group(entry):
     if not entry.get("private_scene") or entry.get("consent") is not True:
+        return None
+    if chosen() and entry.get("camera_id") not in chosen():
         return None
     from .theme_gate import _has, _norm
     if entry.get("camera_id") in WITH_APP and not entry.get("prep"):
@@ -320,8 +354,8 @@ def rested(ids, index: dict, used_at: dict, need: int, now: datetime | None = No
 
 def counts(limit: int, shares: dict | None = None) -> dict:
     """How many scenes of each world are offered to the edit."""
-    limit = max(11, limit)
-    return {g: max(MIN_CLIPS[g] + RESERVE if MIN_CLIPS[g] else 0, round(limit * s), 1 if s else 0)
+    limit, need = max(11, limit), least({})
+    return {g: max(need[g] + RESERVE if need[g] else 0, round(limit * s), 1 if s else 0)
             for g, s in (shares or shares_of(None)).items()}
 
 
@@ -419,6 +453,13 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
     from . import library, scene_store, sync_v4
     _, _, index = scene_store.runtime()
     reel = REEL or {}
+    if chosen() and REEL:       # the shares of the worlds that were chosen, whatever the chapter wants otherwise
+        there = Counter(g for g in map(group, index.values()) if g)
+        if not there:
+            raise ValueError("BLUR CLUB: none of the chosen recordings can be used")
+        REEL["shares"] = {g: there[g] / sum(there.values()) for g in GROUPS}
+        print(f"BLUR CLUB trial with chosen recordings only: {dict(there)} scenes")
+    need = least({})
     records = scene_store.motion() if reel and sync_v4.enabled() else {}
     picked, films = [], set()
     for kind, count in counts(limit, reel.get("shares")).items():
@@ -427,7 +468,7 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
         members = {cid: e for cid, e in index.items() if group(e) == kind}
         if reel.get("form") == "long":  # one take has to carry half of the Reel
             takes = {cid: e for cid, e in members.items() if float(e.get("seconds") or 0) >= LONG_TAKE_S}
-            members = takes if len({film(e) for e in takes.values()}) > MIN_CLIPS[kind] else members
+            members = takes if len({film(e) for e in takes.values()}) > need[kind] else members
         want = 2 * count  # reserve: the strobe and black checks and the film rule leave scenes out
         eligible = rested(suited(members, records, reel.get("scenes"), 3 * want), index, used_at, want)
         eligible |= set(prefer) & set(members)
@@ -454,14 +495,14 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
                 safe.append(video)
                 films.add(source)
         for video in again:  # a second scene of one film only where the Reel would fail without it
-            if len(safe) >= MIN_CLIPS[kind]:
+            if len(safe) >= need[kind]:
                 break
             video = _usable(video, kind)
             if video is not None:
                 print(f"BLUR CLUB: {video.id} is a second scene of its film (too few other {kind} films)")
                 safe.append(video)
-        if len(safe) < MIN_CLIPS[kind]:
-            raise ValueError(f"BLUR CLUB needs at least {MIN_CLIPS[kind]} usable {kind} clips")
+        if len(safe) < need[kind]:
+            raise ValueError(f"BLUR CLUB needs at least {need[kind]} usable {kind} clips")
         print(f"BLUR CLUB {kind}: {len(safe)} of {count} scenes ({len(members)} in the archive, {len(eligible)} fit "
               "the chapter and are rested)")
         picked.extend(safe)
@@ -482,7 +523,8 @@ def keeps_mix(i, groups, remaining, need):
     kind = groups.get(i)
     if kind not in GROUPS:
         return True
-    floor = max(MIN_CLIPS[kind] + RESERVE if MIN_CLIPS[kind] else 0, round(need * _aim()[kind]))
+    few = least({})[kind]
+    floor = max(few + RESERVE if few else 0, round(need * _aim()[kind]))
     return sum(groups.get(j) == kind for j in remaining) > floor
 
 

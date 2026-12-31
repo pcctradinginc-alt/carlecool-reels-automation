@@ -92,6 +92,11 @@ on:
         required: false
         default: ''
         options: ['', A, B, C]
+      footage:
+        description: 'BLUR CLUB only: make this trial of these archive recordings and nothing else, e.g. CEC-HIP-056:075'
+        type: string
+        required: false
+        default: ''
       hook_experiment:
         description: 'Manual hook experiment (review mode; separate test mails, never a regular slot)'
         type: boolean
@@ -193,6 +198,7 @@ jobs:
       CARLECOOL_SONG: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.song || !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.song || '' }}
       CARLECOOL_THEME: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.theme || !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.theme || '' }}
       CARLECOOL_VARIANT: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.variant || '' }}
+      CARLECOOL_FOOTAGE: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.footage || '' }}
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
       CARLECOOL_PIPELINE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}

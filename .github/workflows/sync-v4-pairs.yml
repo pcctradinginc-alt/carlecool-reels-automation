@@ -18,6 +18,10 @@ on:
         description: 'Start with this pair (13 = continue after the first twelve)'
         type: string
         default: '1'
+      again:
+        description: 'blur_club only: number of an earlier comparison, e.g. 11. Same clips once more, its V4 Reels against today''s version (a new look)'
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -30,6 +34,7 @@ env:
   WHICH: ${{ inputs.set == 'blur_club' && '--ep' || format('--real {0} --first {1}', inputs.pairs || '12', inputs.first || '1') }}
   FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
   TAG: ab-sync-v4-${{ github.run_number }}
+  AGAIN: ${{ inputs.set == 'blur_club' && inputs.again || '' }}
 jobs:
   prepare:
     runs-on: ubuntu-24.04
@@ -40,6 +45,7 @@ jobs:
           GH_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
         run: |
           set -euo pipefail
+          [[ -z "$AGAIN" || "$AGAIN" =~ ^[0-9]{1,5}$ ]] || { echo "::error::again: a number"; exit 1; }
           [[ "$PAIRS" =~ ^([1-9]|[12][0-9]|30)$ && "$FIRST" =~ ^([1-9]|[12][0-9]|30)$ ]] || { echo "::error::1 to 30"; exit 1; }
           [[ "$(gh api "repos/$FOOTAGE_REPO" --jq .private)" == true ]] || { echo "::error::The target is not private"; exit 1; }
           gh release create "$TAG" -R "$FOOTAGE_REPO" --title "Vergleich A/B, V3 und V4" --notes "Testvideos, nicht zur Veröffentlichung" >/dev/null
@@ -76,6 +82,16 @@ jobs:
             sleep 10
           done
           tesseract --version | head -1
+      - name: Files of the earlier comparison (private)
+        if: ${{ env.AGAIN != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+          CHAPTER: ${{ matrix.director }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/again/logs"
+          gh release download "ab-sync-v4-$AGAIN" -R "$FOOTAGE_REPO" -D "$RUNNER_TEMP/again" -p "logs-$CHAPTER.zip" -p 'key-*.json' -p '*.mp4'
+          unzip -q "$RUNNER_TEMP/again/logs-$CHAPTER.zip" -d "$RUNNER_TEMP/again/logs"
       - name: Private clips and own songs
         env:
           CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
@@ -86,9 +102,9 @@ jobs:
           SC_ALLOW_OFFICIAL_DOWNLOADS: ${{ vars.SC_ALLOW_OFFICIAL_DOWNLOADS }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: PYTHONPATH=. python scripts/sync_v4_pairs.py fetch "$RUNNER_TEMP/pairs" $WHICH --only "${{ matrix.director }}"
+        run: PYTHONPATH=. python scripts/sync_v4_pairs.py fetch "$RUNNER_TEMP/pairs" $WHICH --only "${{ matrix.director }}" ${AGAIN:+--again "$RUNNER_TEMP/again"}
       - name: Render each pair (no access to anything)
-        run: PYTHONPATH=. python scripts/sync_v4_pairs.py render "$RUNNER_TEMP/pairs" --jobs 2
+        run: PYTHONPATH=. python scripts/sync_v4_pairs.py render "$RUNNER_TEMP/pairs" --jobs 2 ${AGAIN:+--modes on}
       - name: Measure the finished files
         if: ${{ !cancelled() }}
         run: |

@@ -265,12 +265,16 @@ def test_the_workflow_starts_by_hand_and_keeps_every_video_private():
     assert artifacts == {"report-${{ matrix.director }}.json", "parts/report.json"}      # never the key, never a log
     render = next(s for s in steps if " render " in (s.get("run") or ""))
     assert "env" not in render
-    # access only for the three steps that need it, never for the whole workflow or a job
+    # access only for the four steps that need it, never for the whole workflow or a job
     assert "secrets." not in json.dumps([flow["env"], *[{k: v for k, v in j.items() if k != "steps"} for j in flow["jobs"].values()]])
-    assert sum("secrets." in json.dumps(s) for s in steps) == 3
+    assert [s["name"].split(" (")[0] for s in steps if "secrets." in json.dumps(s)] == [
+        "Private place for the videos", "Files of the earlier comparison", "Private clips and own songs",
+        "Videos as A and B, key and logs into the private repository"]
     assert flow["env"]["FOOTAGE_REPO"] == "${{ vars.FOOTAGE_REPO }}"
-    writes = [line for s in steps for line in (s.get("run") or "").splitlines() if "gh release" in line]
-    assert len(writes) == 2 and all('-R "$FOOTAGE_REPO"' in line for line in writes)
+    release = [line for s in steps for line in (s.get("run") or "").splitlines() if "gh release" in line]
+    assert len(release) == 3 and all('-R "$FOOTAGE_REPO"' in line for line in release)
+    reads = [line for line in release if "release download" in line]
+    assert len(reads) == 1 and '-D "$RUNNER_TEMP/again"' in reads[0]        # outside the checkout, never an artifact
     prepare = flow["jobs"]["prepare"]["steps"][0]["run"]
     assert prepare.index(".private") < prepare.index("release create")
 
@@ -300,3 +304,47 @@ def test_a_job_that_died_without_a_report_is_named_too(monkeypatch, tmp_path):
     with pytest.raises(SystemExit):
         sp.main()
     assert set(sp.ep_pairs()) <= set(json.loads((tmp_path / "report.json").read_text())["missing"])
+
+
+def test_an_earlier_comparison_comes_back_with_its_own_clips_and_its_v4_half_as_the_old_look(monkeypatch, tmp_path):
+    from carlecool import scene_store
+    old, work = tmp_path / "again", tmp_path / "work"
+    logs = old / "logs"
+    (logs / "01-00-A_on").mkdir(parents=True)
+    (logs / "01-00-A_on/meta.json").write_text('{"half": "v4"}')
+    (logs / "01-00-A_on/log.txt").write_text("log")
+    (logs / "pool.json").write_text(json.dumps({"chosen": {"01-00-A": ["b", "a"], "02-00-B": ["c"]}}))
+    (old / "key-01-02.json").write_text(json.dumps({"01": {"pair": "01-00-A", "song": "1", "blind_key": {"A": "new", "B": "old"}}}))
+    (old / "01-A.mp4").write_bytes(b"v4")
+    (old / "01-B.mp4").write_bytes(b"v3")
+    clips = {c: {"consent": True, "sha256": __import__("hashlib").sha256(c.encode()).hexdigest()} for c in "abc"}
+
+    class Store:
+        def download_file(self, bucket, key, target):
+            Path(target).write_bytes(Path(key).stem.encode())
+    monkeypatch.setattr(sp, "load_songs", lambda work, pairs, total: None)
+    monkeypatch.setattr(scene_store, "runtime", lambda: (Store(), "b", clips))
+    monkeypatch.setattr(scene_store, "motion", lambda: {})
+    sp.fetch(work, only="01-00-A", ep=True, again=old)
+    assert json.loads((work / "pool.json").read_text())["chosen"] == {"01-00-A": ["b", "a"]}      # no other clip, same order
+    assert (work / "01-00-A_off/reel.mp4").read_bytes() == b"v4" and "v4" in (work / "01-00-A_off/meta.json").read_text()
+    clips["a"]["consent"] = False                       # taken back since then
+    with pytest.raises(SystemExit, match="no longer released"):
+        sp.fetch(work, only="01-00-A", ep=True, again=old)
+    with pytest.raises(SystemExit, match="02-00-B: not in the earlier comparison"):
+        sp.fetch(work, only="02-00-B", ep=True, again=old)
+
+
+def test_the_same_cut_means_the_same_clips_moments_and_times():
+    def meta(offset=1.0, cut=2.0, ids=("x", "y")):
+        return {"video_ids": list(ids), "cut_times": [cut], "edit_plan": [
+            {"source_index": 0, "source_offset": offset, "duration": 2.0}, {"source_index": 1, "source_offset": 0.5, "duration": 1.0}]}
+    assert sp.same_cut(meta(), meta(1.001)) and not sp.same_cut(meta(), meta(1.2))
+    assert not sp.same_cut(meta(), meta(cut=2.2)) and not sp.same_cut(meta(), meta(ids=("x", "z")))
+
+
+def test_an_earlier_comparison_is_named_by_its_number_and_only_for_the_ep():
+    text = WORKFLOW.read_text()
+    assert "AGAIN: ${{ inputs.set == 'blur_club' && inputs.again || '' }}" in text
+    assert '[[ -z "$AGAIN" || "$AGAIN" =~ ^[0-9]{1,5}$ ]]' in text and "${AGAIN:+--modes on}" in text
+    assert yaml.safe_load(text)[True]["workflow_dispatch"]["inputs"]["again"]["default"] == ""

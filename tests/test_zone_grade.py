@@ -40,16 +40,28 @@ def hue(v):
     return float(np.degrees(np.arctan2(v[2], v[1])))
 
 
-def test_the_master_palette_is_the_one_the_owner_gave():
+def test_the_master_palette_is_measured_on_the_cover():
+    """The colours read by eye (owner, 31 Dec) only say which area is meant; the values come from the picture itself."""
+    from PIL import Image
     look = DOC["look"]
     assert look["intensity"] == 0.45
     assert [c.upper() for c in look["palette"]["urban"].values()] == ["#191A20", "#3F3A5C", "#5D6670", "#A6A4AA", "#DAD5D2"]
-    assert [c.upper() for c in look["palette"]["pastel"].values()] == ["#C0B5D9", "#F1ADAA", "#C4DCAE", "#8FDCFF", "#ECD89F"]
-    assert [c.upper() for c in look["palette"]["electronic"].values()] == ["#B48CFF", "#C8F25C", "#FF5FB0", "#7FF0C8"]
+    by_eye = {"bubblegum_pink": "#f4a4cd", "dream_lavender": "#b5b4d6", "cloud_blue": "#bccdd6", "soft_lilac": "#c9a6cf",
+              "peach_pink": "#ffb8ba", "light_yellow": "#fce79e"}
+    cover = blur_club.CONFIG.parent.parent / look["cover"]["file"]
+    found, given = grading.cover_colours(cover, by_eye), {**look["palette"]["background"], **look["palette"]["light"]}
+    assert set(found) == set(given) and abs(sum(share for _, share in found.values()) - 1) < 1e-6
+    for name, (colour, share) in found.items():
+        assert np.linalg.norm(grading.hex_lab(colour) - grading.hex_lab(given[name])) < 2.0 and share > 0.05, name
+    with Image.open(cover) as image:        # the lettering, from itself: the letter u and the 1
+        letters = {"signature_green": image.crop((721, 815, 743, 835)), "pastel_lime": image.crop((899, 790, 911, 900))}
+        for name, part in letters.items():
+            seen = np.median(grading.rgb_to_lab(np.asarray(part.convert("RGB")).reshape(-1, 3) / 255), axis=0)
+            assert np.linalg.norm(seen - grading.hex_lab(look["palette"]["typography"][name])) < 2.0, name
 
 
 def test_three_chapters_share_one_look_and_differ_only_in_their_light():
-    own = {"lead", "neon", "share", "lights", "glow", "trace"}
+    own = {"colours", "accent", "accent_strength", "share", "lights", "glow", "trace"}
     shared = [{k: v for k, v in z.items() if k not in own} for z in WORLDS]
     assert all(s == shared[0] for s in shared)
     greys = np.linspace(0.02, 1, 25)[:, None] * np.ones(3)
@@ -60,8 +72,12 @@ def test_three_chapters_share_one_look_and_differ_only_in_their_light():
         assert np.abs(r[dark] - ramps[0][dark]).max() < 0.05           # ... and exactly the same shadows
         assert (np.diff(r[:, 0]) > 0).all()                            # no step in the curve
         assert (r[dark][1:, 2] < 0).all()                              # cool
-    lights = {c: hue(lab(grading.zone_grade(rgb("#e6e6e6"), blur_club.zones(c, "cover_pastel")))) for c in DOC["chapters"]}
-    assert min(abs(a - b) for a in lights.values() for b in lights.values() if a != b) > 40
+    order = [[c for c, _ in z["colours"]] for z in WORLDS]                 # one palette in one order, only weighed differently
+    master = [blur_club.palette()[n] for n in blur_club.LIGHT_ORDER]
+    assert all(o == [c for c in master if c in o] for o in order)
+    lights = {c: lab(grading.zone_grade(rgb("#e6e6e6"), blur_club.zones(c, "cover_pastel")))[1:] for c in DOC["chapters"]}
+    assert min(np.linalg.norm(a - b) for i, a in lights.items() for j, b in lights.items() if i < j) > 4
+    assert lights["00"][1] < -5 and lights["ff"][1] > 5                        # cool sky, warm morning
 
 
 @pytest.mark.parametrize("zones", WORLDS)
@@ -82,21 +98,37 @@ def test_the_look_lies_over_the_picture_with_its_intensity(zones):
                                                          grading.zone_grade(colours, dict(zones, intensity=1.0))))
     assert np.abs((some - start) - 0.45 * (full - start)).max() < 0.05
     assert chroma(lab(grading.zone_grade(rgb("#777777"), zones))) < 3.0        # no pastel filter over the whole picture
+    assert zones["intensity"] * zones["lights"] < 1.0                          # a light is never more colourful than on the cover
 
 
-def test_the_lead_colour_lives_in_the_lights():
+def test_the_colours_of_the_cover_flow_through_the_lights():
+    greys = np.linspace(0.45, 1, 60)[:, None] * np.ones(3)
     for code in DOC["chapters"]:
         zones, raw = blur_club.zones(code, "cover_pastel"), blur_club.zones(code, "urban_raw")
-        light, lead = lab(grading.zone_grade(rgb("#e6e6e6"), zones)), grading.hex_lab(zones["lead"])
-        assert chroma(light) > 6 and abs(hue(light) - hue(lead)) < 8, code
+        ramp = grading.rgb_to_lab(grading.zone_grade(greys, zones))[:, 1:]
+        assert np.linalg.norm(np.diff(ramp, axis=0), axis=1).max() < 2.5, code        # soft, never an edge
+        assert np.ptp(ramp[20:], axis=0).max() > 5, code                             # ... and more than one colour
         grey = rgb("#c6c6c6")
+        assert chroma(lab(grading.zone_grade(grey, zones))) > 6, code
         assert chroma(lab(grading.zone_grade(grey, raw))) < 0.6 * chroma(lab(grading.zone_grade(grey, zones))), code
+    first, last = (grading.light_colours(np.array([x]), [("#f1a8cc", 1), ("#c7bcdb", 3)])[0] for x in (0, 100))
+    assert np.allclose(first, grading.hex_lab("#f1a8cc")[1:]) and np.allclose(last, grading.hex_lab("#c7bcdb")[1:])
+
+
+def test_green_light_takes_the_green_of_the_lettering():
+    lamp, sign = rgb("#10d840"), grading.hex_lab("#7ed957")
+    for code in DOC["chapters"]:
+        seen = lab(grading.zone_grade(lamp, dict(blur_club.zones(code, "neon_pastel"), day=0.0)))
+        assert abs(hue(seen) - hue(sign)) < abs(hue(lab(lamp)) - hue(sign)) + 1 and chroma(seen) > 45, code
+    # nothing else is dragged there: a yellow or an orange lamp never turns green
+    for colour in ("#ffd21c", "#ff8a10"):
+        assert hue(lab(grading.zone_grade(rgb(colour), blur_club.zones("0x", "neon_pastel")))) < hue(lab(rgb(colour))) + 3
 
 
 def test_coloured_club_light_moves_towards_the_hue_of_the_chapter():
     zones = blur_club.zones("ff", "neon_pastel")
     red, before = lab(grading.zone_grade(rgb("#d01038"), zones)), lab(rgb("#d01038"))
-    pink = hue(grading.hex_lab(zones["neon"][0]))
+    pink = hue(grading.hex_lab("#f1a8cc"))
     assert abs(hue(red) - pink) < abs(hue(before) - pink) - 8 and chroma(red) > 40     # on its way, and it still glows
     # by day a strong colour is a thing, not a lamp: a yellow shirt never turns blue or pink
     violet = dict(blur_club.zones("00", "neon_pastel"), day=1.0)
@@ -173,8 +205,8 @@ def test_the_plan_carries_the_colour_world_and_no_flash():
     plan = blur_club.direct(direction.reel_plan(D, "blur_club", [], "x", bildwelt=blur_club.REEL["colour"]))
     assert plan["bildwelt"] == "neon_pastel" and plan["dominant_colour"] == "Acid Concrete" and plan["grade"] == []
     look = plan["look"]
-    assert look["zones"]["neon"] == ["#c8f25c", "#ff5fb0"] and look["zones"]["intensity"] == 0.45
-    assert look["flash"] is False and look["transitions"] == [] and look["bw_share"] == 0.0
+    assert look["zones"]["accent"] == "#7ed957" and look["zones"]["intensity"] == 0.45
+    assert look["flash"] is False and look["transitions"] == ["light_leak"] and look["bw_share"] == 0.0
     assert {direction.choose_bildwelt(D, "blur_club", [], str(i)) for i in range(40)} == set(blur_club.COLOURS)
     # every other theme keeps its grade
     other = direction.reel_plan(D, "street_sports", [], "x")
@@ -193,11 +225,33 @@ def test_no_flash_only_where_the_theme_asks_for_it():
 
 def test_settings_name_a_broken_colour():
     for change in (lambda d: d["colours"]["urban_raw"].update(share=0.5),
-                   lambda d: d["chapters"]["00"]["palette"].update(neon=[]),
+                   lambda d: d["chapters"]["00"]["palette"].update(lights={}),
                    lambda d: d["chapters"]["00"]["variants"]["A"].update(colour="club_red"),
                    lambda d: d["look"].update(intensity=1.2), lambda d: d["look"].update(shade="petrol"),
-                   lambda d: d["chapters"]["ff"]["palette"].update(neon=["#ff6fb5"])):
+                   lambda d: d["chapters"]["ff"]["palette"].update(accent="#ff6fb5"),
+                   lambda d: d["chapters"]["ff"]["palette"].update(accent_strength=1.5),
+                   lambda d: d["chapters"]["0x"]["palette"].update(lights={"charcoal": 1})):
         doc = copy.deepcopy(DOC)
         change(doc)
         with pytest.raises(ValueError, match="blur-club.json"):
             blur_club.check(doc)
+
+
+def test_a_faint_leak_in_the_light_of_the_cover_never_on_the_seam(tmp_path):
+    from PIL import Image
+
+    from carlecool import look as look_mod
+
+    class Song:
+        hook_at, beats, beat_energy, energy, structure_events, downbeats = 0.0, [], [], 0.5, (), ()
+    blur_club.use(DOC["chapters"]["ff"]["track_id"], "A")
+    look = blur_club.direct(direction.reel_plan(D, "blur_club", [], "x", bildwelt="cover_pastel"))["look"]
+    for n in (2, 4, 6, 7, 11):
+        shots = look_mod.plan_look(look, Song, [float(i) for i in range(n)], [1.0] * n)
+        leaks = [i for i, s in enumerate(shots) if s["leak"]]
+        assert not {0, n - 1} & set(leaks) and len(leaks) <= 1 + n // 5, n
+    own = np.asarray(Image.open(look_mod.make_light_leak(216, 384, tmp_path / "own.png", look["zones"]["leak"])).convert("RGBA")).astype(float)
+    usual = np.asarray(Image.open(look_mod.make_light_leak(216, 384, tmp_path / "usual.png")).convert("RGBA")).astype(float)
+    assert own[..., 3].max() < 0.85 * usual[..., 3].max() and (own[..., 3] > 8).mean() < 0.75
+    source = tuple(int(look["zones"]["leak"][0][k:k + 2], 16) for k in (1, 3, 5))
+    assert np.abs(own[30, 198, :3] - source).max() < 14
