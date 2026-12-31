@@ -2,39 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-24T07:09:58+00:00",
-   "counts": {
-    "upload": {
-     "scene_failed": 1
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1614,
-    "downloaded": 14,
-    "library": {
-     "catalogued_director": 4,
-     "eligible": 0,
-     "reserve_locked": 0,
-     "selected": 14,
-     "with_file": 0
-    },
-    "on_theme": 0,
-    "on_theme_left_out": {
-     "scene-8978e08896cda5677ce97d09081f9754": "scene check"
-    },
-    "reachable": 0,
-    "stock": {
-     "candidates": 0,
-     "on_theme": 0
-    }
-   },
-   "run": "51532035061",
-   "theme": "blur_club",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-24T07:26:18+00:00",
    "counts": {
     "upload": {
@@ -7519,6 +7486,54 @@
     "scene-65a1614b56677fef8eeb8d002ec9b568",
     "scene-2f7fe7e94a99fabbfc310fd692393aff",
     "scene-116f50c588d20b22396f50c625edf903"
+   ]
+  },
+  {
+   "at": "2026-12-31T10:59:27+00:00",
+   "counts": {
+    "upload": {
+     "used": 6
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 12,
+    "catalogued": 1701,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 15,
+     "with_file": 1
+    },
+    "library_rendered": 6,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 1,
+    "rendered": 6,
+    "screen_time": {
+     "scene-2604662e76c1651d841f2ca22baa1aef": 1.71,
+     "scene-3655bd35f3adf4eb5abbf562ebe95766": 2.59,
+     "scene-7ab915047892f29999b8bae1ba2de2fe": 1.71,
+     "scene-80dafadda5322f8d4a416aa84090f986": 2.54,
+     "scene-8fabc4c7c47674390f081c4b5c6b3b7d": 3.46,
+     "scene-b741d2fe5ee2d574dc01455584aff053": 1.71
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "52950607015",
+   "theme": "blur_club",
+   "used_ids": [
+    "scene-80dafadda5322f8d4a416aa84090f986",
+    "scene-2604662e76c1651d841f2ca22baa1aef",
+    "scene-3655bd35f3adf4eb5abbf562ebe95766",
+    "scene-b741d2fe5ee2d574dc01455584aff053",
+    "scene-7ab915047892f29999b8bae1ba2de2fe",
+    "scene-8fabc4c7c47674390f081c4b5c6b3b7d"
    ]
   }
  ]
