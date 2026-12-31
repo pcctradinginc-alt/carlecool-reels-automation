@@ -67,9 +67,10 @@ def test_combined_grammar_330():
     from carlecool import director_scoring
     d = "diamond_visuals"
     doc = directors.get(d)
-    assert doc["version"] == doc["v3"]["version"] == direction.version(d) == "3.4.0"
+    assert doc["version"] == doc["v3"]["version"] == direction.version(d) == "3.5.0"
     worlds = doc["v2"]["bildwelten"]
-    assert set(worlds) == {"street_editorial", "night_haze", "mono_graphic", "contrast", "club_red"}
+    assert set(worlds) == {"street_editorial", "night_haze", "mono_graphic", "contrast",
+                           "urban_raw", "cover_pastel", "neon_pastel"}   # the last three only for BLUR CLUB
     allowed = {"street_sports": {"street_editorial", "night_haze", "mono_graphic"},
                "grace_grit": {"contrast", "mono_graphic"}}
     for theme, expected in allowed.items():

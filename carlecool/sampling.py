@@ -15,6 +15,11 @@ split_screen  from a beat on, the frame splits into two 9:8 bands: the shot's ow
 match_cut     the order of free shots is changed so consecutive shots share shape / position /
               colour, measured on decoded frames (vision.similarity), never on names
 
+One carrying effect for a whole Reel (BLUR CLUB, `carry`), each tied to the drop of its song part:
+blur_to_sharp   the shots before the drop come out of the blur, frame by frame, and are sharp exactly on it
+motion_echo     after a clear stroke behind the drop the last movements swell up in the picture like a delay
+double_exposure a second world shines through one calm shot, fading in and out
+
 Every plan carries its musical reason; render.py has the rendered result verified (verify_part).
 recursive_zoom and collage are named in v3.TECHNIQUES but not built yet: plan() reports them
 as "not implemented" when a duo asks for them, it never pretends.
@@ -26,6 +31,7 @@ import statistics
 import numpy as np
 
 IMPLEMENTED = ("stutter", "reverse", "freeze", "split_screen", "step_print", "impact_ramp", "match_cut")
+CARRYING = ("blur_to_sharp", "motion_echo", "double_exposure")
 ORDER = ("stutter", "freeze", "reverse", "split_screen", "step_print", "impact_ramp")
 MATCH_MIN = 0.62          # a cut counts as a match cut from this similarity on
 STUTTER_REPEATS = 3       # at most 1 + 3 plays of the fragment; at least 1 + 1 (what fits in the shot)
@@ -43,6 +49,21 @@ RAMP_BEFORE_S = 0.25      # real time before the hit ...
 RAMP_AFTER_S = 0.35       # ... and room to see it slow down
 REVERSE_MAX_S = 2.5
 STEADY_MIN = 0.9
+BLUR_SIGMA = 26.0         # at 1080 pixels width: bodies and lights stay readable as shapes, faces do not
+BLUR_CURVE = 1.6          # fast out of the blur at first, the last step to full sharpness is small
+BLUR_BARS = 2             # the blur begins this many bars before the drop, at the start of a shot
+BLUR_MAX_S = 4.5
+BLUR_HIDES = 0.3          # share of the blur above which a movement cannot be seen on its accent
+ECHO_LAG = 3              # frames between two echoes: 125 ms at 24 fps
+ECHO_WEIGHTS = (9, 4, 3, 2)   # the picture of now carries half of the light, so the movement stays on its accent
+ECHO_SHOTS = 2
+ECHO_WAIT = 3             # frames after the stroke that stay clean: with the echo over it 1 of 19 strokes could still be
+ECHO_SWELL = 8            # found on its accent, with the echo behind it (3 frames, swelling for 8) 15 of 19
+ECHO_MIN_S = 0.45         # shortest echo worth showing, from its full strength on
+DOUBLE_MIN_S = 1.4
+DOUBLE_OPACITY = 0.75
+CHECK_SIZE = (216, 384)   # pictures for checking a carrying effect: fine enough to tell sharp from soft
+DOUBLE_FADE = 0.3         # share of the shot for fading in, and again for fading out
 
 
 def _beats_in(beats, a, b):
@@ -226,6 +247,92 @@ def plan(storyboard, features, timelines: dict, source_durations, techniques, *,
     return {"effects": out, "skipped": skipped}
 
 
+def carry(kind: str, board, *, fps: int, turn: float | None, bar: float, points=(), locked=frozenset(), groups=None,
+          luma=None, durations=(), spare=()) -> tuple[dict, str]:
+    """({slot: effect}, why not) for the one effect that carries a Reel. `turn`: the drop of this song part."""
+    from .formats import starts as _starts
+    st, n = _starts(board), len(board)
+    ends = [a + sh.duration for a, sh in zip(st, board)]
+    if kind == "double_exposure":
+        return _double_exposure(board, st, points, locked, groups or {}, luma or {}, durations, spare)
+    if turn is None:
+        return {}, "no drop in this song part"
+    if kind == "blur_to_sharp":
+        first = next((i for i in range(1, n) if ends[i] > turn - BLUR_BARS * bar + 1 / fps), None)
+        while first is not None and turn - st[first] > BLUR_MAX_S:
+            first += 1
+        slots = [i for i in range(first, n - 1) if st[i] < turn - 1 / fps] if first is not None else []
+        if not slots or turn - st[slots[0]] < 1.0 or set(slots) & set(locked):
+            return {}, "no second of picture before the drop"
+        begin = st[slots[0]]
+        return {i: {"kind": "blur_to_sharp", "sigma": BLUR_SIGMA, "from_s": round(begin - st[i], 4), "sharp_s": round(turn - st[i], 4),
+                    "drop_s": round(turn, 3), "reason": f"out of the blur from {begin:.2f} s, sharp on the drop at {turn:.2f} s"}
+                for i in slots}, ""
+    if kind == "motion_echo":
+        after = [i for i in range(1, n - 1) if i not in locked and st[i] >= turn - 1 / fps]
+        for pick in (max, min):   # behind the last stroke of the shot; where no room is left, behind the first one
+            out = {}
+            for i in after:
+                strokes = [p - st[i] for p in points if st[i] - 1e-3 <= p < ends[i] - 1e-3]
+                begin = pick(strokes) + ECHO_WAIT / fps if strokes else 0.0
+                if board[i].duration - begin - ECHO_SWELL / fps >= ECHO_MIN_S and len(out) < ECHO_SHOTS:
+                    out[i] = {"kind": "motion_echo", "lag": ECHO_LAG, "weights": list(ECHO_WEIGHTS), "from_s": round(begin, 4),
+                              "swell_s": round(ECHO_SWELL / fps, 4), "drop_s": round(turn, 3),
+                              "reason": f"echo from {st[i] + begin:.2f} s on, " + ("behind the stroke" if strokes else "after the drop")}
+            if out:
+                return out, ""
+        return {}, "no free shot with room for an echo after the drop"
+    raise ValueError(f"unknown carrying effect {kind!r}")
+
+
+def _double_exposure(board, st, points, locked, groups, luma, durations, spare) -> tuple[dict, str]:
+    """A dancing shot with a second world in it, a calm one if there is one: a dark clip with lights shines through best."""
+    free = [i for i in range(1, len(board) - 1) if i not in locked and board[i].duration >= DOUBLE_MIN_S]
+    strokes = {i: sum(st[i] - 1e-3 <= p < st[i] + board[i].duration for p in points) for i in free}
+    order = ("light", "club", "ballet", "dance")
+    for i in sorted(free, key=lambda i: (groups.get(board[i].source_index) not in ("ballet", "dance"), strokes[i] > 0,
+                                         -board[i].duration, i)):
+        own, length = board[i].source_index, board[i].duration
+        rest = [k for k in spare if k != own and groups.get(k) != groups.get(own) and durations[k] >= length + 0.1]
+        if not rest:
+            continue
+        shown = {sh.source_index for sh in board}
+        other = min(rest, key=lambda k: (order.index(groups.get(k)) if groups.get(k) in order else 9, k in shown,
+                                         luma.get(k, 0.5), k))
+        return {i: {"kind": "double_exposure", "partner": other, "partner_offset": round((durations[other] - length) / 2, 3),
+                    "opacity": DOUBLE_OPACITY, "length_s": round(length, 4),
+                    "reason": f"{groups.get(other)} shines through {groups.get(own)} from {st[i]:.2f} s on"}}, ""
+    return {}, "no second world with enough footage" if free else "no shot long enough between opening and ending"
+
+
+def hidden(effect: dict, at: float) -> bool:
+    """Is a movement `at` seconds after the start of the shot lost in this effect?"""
+    if effect["kind"] == "blur_to_sharp":
+        return blur_at(effect, at) > BLUR_HIDES * effect["sigma"]
+    if effect["kind"] == "motion_echo":
+        return at > effect["from_s"]
+    edge = DOUBLE_FADE / 2 * effect["length_s"]
+    return edge < at < effect["length_s"] - edge
+
+
+def blur_at(effect: dict, t: float) -> float:
+    """Blur (sigma at 1080 pixels width) `t` seconds after the start of the shot."""
+    a, b = float(effect["from_s"]), float(effect["sharp_s"])
+    return 0.0 if t >= b else float(effect["sigma"]) * (1 - max(0.0, min(1.0, (t - a) / (b - a)))) ** BLUR_CURVE
+
+
+def lens(effect: dict, fps: int, frames: int, width: int) -> list[str]:
+    """The focus pull, before grade and grain: the lens is out of focus, the film is not. One blur value per frame."""
+    if effect["kind"] != "blur_to_sharp":
+        return []
+    values = [blur_at(effect, k / fps) * width / 1080 for k in range(frames)]
+    last = next((k for k, v in enumerate(values) if v < 0.3), frames)      # below that nobody sees a difference
+    if not last:
+        return []
+    steps = ";".join(f"{max(0.0, (k - 0.5) / fps):.4f} gblur sigma {values[k]:.2f}" for k in range(last))
+    return [f"sendcmd=c='{steps}'", f"gblur=sigma={values[0]:.2f}:steps=2:enable='lt(t,{(last - 0.5) / fps:.4f})'"]
+
+
 def _moving(tl, start: float, length: float) -> bool:
     """Does this window move more than the clip's median?"""
     from .look import TIMELINE_FPS
@@ -273,7 +380,40 @@ def filters(effect: dict, fps: int, frames: int, width: int, height: int) -> lis
         # (shuffleframes lost the last one or two pictures of a shot whose length is no multiple of h)
         return [f"tmix=frames={h}", f"tpad=stop_mode=clone:stop={2 * h}", f"trim=start_frame={h - 1}",
                 f"setpts=N/{fps}/TB", f"framestep={h}", f"setpts=N*{h}/{fps}/TB", f"fps={fps}"]
+    if kind == "motion_echo":
+        begin, swell = float(effect["from_s"]), max(1, round(float(effect["swell_s"]) * fps))
+        if begin <= 0:
+            return [f"tmix=frames={_echo_size(effect)}:weights='{_echo_row(effect, 1.0, ' ')}'"]
+        first = round(begin * fps)
+        steps = ";".join(f"{(first + k - 0.5) / fps:.4f} tmix weights {_echo_row(effect, k / swell, '|')}"
+                         for k in range(1, swell + 1))
+        return [f"sendcmd=c='{steps}'", f"tmix=frames={_echo_size(effect)}:weights='{_echo_row(effect, 0.0, ' ')}'"]
+    if kind == "double_exposure":
+        return ["format=gbrp"]   # screen in RGB: on YUV planes it tints everything
     return []
+
+
+def _echo_size(effect: dict) -> int:
+    return int(effect["lag"]) * (len(effect["weights"]) - 1) + 1
+
+
+def _echo_row(effect: dict, strength: float, sep: str) -> str:
+    """Weights for tmix, the oldest picture first; the picture of now always counts in full."""
+    row = [0.0] * _echo_size(effect)
+    for k, weight in enumerate(effect["weights"]):
+        row[-1 - k * int(effect["lag"])] = weight if k == 0 else weight * strength
+    return sep.join(f"{w:g}" for w in (round(w, 2) for w in row))
+
+
+def second_exposure(effect: dict, partner_source, fps: int, width: int, height: int, grade: list[str]) -> tuple[list[str], str, str]:
+    """The second picture of a double exposure as one overlay input: fades in from black and out again."""
+    length = float(effect["length_s"])
+    fade = DOUBLE_FADE * length
+    prep = (f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,crop={width}:{height},"
+            f"fps={fps}:start_time=0,setsar=1," + "".join(g + "," for g in grade)
+            + f"format=gbrp,fade=t=in:st=0:d={fade:.3f},fade=t=out:st={length - fade:.3f}:d={fade:.3f}")
+    return (["-ss", f"{float(effect['partner_offset']):.3f}", "-i", str(partner_source)], prep,
+            f"blend=all_mode=screen:all_opacity={float(effect['opacity']):.2f}")
 
 
 def split_overlays(effect: dict, source, partner_source, shot_offset: float, fps: int, width: int,
@@ -423,9 +563,64 @@ def verify_ramp(effect: dict, part_frames, source_frames, fps: int) -> dict:
     return {"verified": slow >= 0.8 * (slow + real), "frames_at_half_speed": slow, "frames_checked": slow + real}
 
 
-def verify_part(effect: dict, part, source, offset: float, frames_: int, fps: int) -> dict:
+def _detail(frame) -> np.ndarray:
+    """The picture without grade, light and grain: its shapes of middle size, normalised."""
+    import cv2
+    g = cv2.cvtColor(np.asarray(frame), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    g = cv2.GaussianBlur(g, (0, 0), 0.8) - cv2.GaussianBlur(g, (0, 0), 6)
+    return (g - g.mean()) / (float(g.std()) + 1e-3)
+
+
+def _crisp(frame) -> float:
+    """Energy of fine shapes against the coarse ones: falls in the blur, does not depend on contrast."""
+    import cv2
+    g = cv2.cvtColor(np.asarray(frame), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    fine = cv2.GaussianBlur(g, (0, 0), 0.8) - cv2.GaussianBlur(g, (0, 0), 2.5)
+    return float(fine.std()) / (float(cv2.GaussianBlur(g, (0, 0), 2.5).std()) + 1e-3)
+
+
+def verify_carry(effect: dict, shown, source, partner=(), fps: int = 24) -> dict:
+    """The carrying effects against their own footage (same moments, no effect)."""
+    n = min(len(shown), len(source))
+    if n < 6:
+        return {"verified": None, "why": "shot not decodable"}
+    if effect["kind"] == "blur_to_sharp":
+        share = [_crisp(shown[k]) / (_crisp(source[k]) + 1e-4) for k in range(n)]
+        level = [blur_at(effect, k / fps) / effect["sigma"] for k in range(n)]
+        soft, clear = [s for s, v in zip(share, level) if v > 0.5], [s for s, v in zip(share, level) if v < 0.03]
+        out = {"sharpness_in_blur": round(statistics.median(soft), 2) if soft else None,
+               "sharpness_at_end": round(statistics.median(clear), 2) if clear else None}
+        if not soft and not clear:
+            return {"verified": None, "why": "only a middle part of the way out of the blur", **out}
+        return {"verified": (not soft or out["sharpness_in_blur"] < 0.6) and (not clear or out["sharpness_at_end"] > 0.6), **out}
+    if effect["kind"] == "motion_echo":
+        lag, count, shares = int(effect["lag"]), len(effect["weights"]), []
+        full = round((float(effect["from_s"]) + (float(effect["swell_s"]) if effect["from_s"] else 0.0)) * fps)
+        for k in range(max(full, lag * (count - 1)), n):
+            past = [_detail(source[k - j * lag]) for j in range(count)]
+            if float(np.abs(past[0] - past[1]).mean()) < 0.1:
+                continue   # nothing moved: an echo cannot be seen or measured
+            fit, *_ = np.linalg.lstsq(np.stack([p.ravel() for p in past], 1), _detail(shown[k]).ravel(), rcond=None)
+            if fit.sum() > 0.2:
+                shares.append(float(fit[1:].sum() / fit.sum()))
+        if len(shares) < 3:
+            return {"verified": None, "why": "too little movement in the shot"}
+        return {"verified": 0.15 < statistics.median(shares) < 0.8, "echo_share": round(statistics.median(shares), 2)}
+    middle = [k for k in range(n // 3, 2 * n // 3) if k < len(partner)]
+    if not middle:
+        return {"verified": None, "why": "second picture not decodable"}
+    a = statistics.median(float((_detail(shown[k]) * _detail(source[k])).mean()) for k in middle)
+    b = statistics.median(float((_detail(shown[k]) * _detail(partner[k])).mean()) for k in middle)
+    return {"verified": bool(a > 0.1 and b > 0.1), "first_picture": round(a, 2), "second_picture": round(b, 2)}
+
+
+def verify_part(effect: dict, part, source, offset: float, frames_: int, fps: int, partner=None) -> dict:
     """Did the effect really render? Measured on the finished, lossless shot and its clip from `offset`."""
     from . import vision
+    if effect["kind"] in CARRYING:
+        look = lambda path, at: vision.frames(path, at, frames_, fps, *CHECK_SIZE)  # noqa: E731
+        return verify_carry(effect, look(part, 0.0), look(source, offset),
+                            look(partner, float(effect["partner_offset"])) if partner else (), fps)
     shown = vision.frames(part, 0.0, frames_, fps)
     if effect["kind"] == "reverse":
         a, b = global_shift(vision.frames(source, offset, frames_, fps)), global_shift(shown)

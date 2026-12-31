@@ -62,6 +62,7 @@ class Brief:
     v3: dict = field(default_factory=dict)       # the director's Creative Engine V3 block
     techniques: tuple = ()
     beat_zoom: str = "on"        # small zoom on the beat: "after_opening" (not in the first shot) or "off"
+    end_card: bool = True        # cover or title at the end; the signature at the start does not depend on it
 
     @classmethod
     def of(cls, audio, videos, features, output, length: float, **wishes) -> "Brief":

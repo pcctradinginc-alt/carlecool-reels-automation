@@ -110,6 +110,13 @@ class MusicSync:
         if self.v4:
             self.points = sync_v4.recheck(self.points, self.impulses, board, stage, self.dropped, self._tempos(board))
 
+    def release(self, points, why: str) -> None:
+        """Points that a later step hides on purpose."""
+        self.points = [p for p in self.points if p not in points]
+        for p in points:
+            self.dropped.append({"at_s": round(float(p), 3), "stage": "effects", "why": why})
+            print(f"Sync point {p:.2f} s removed: {why}")
+
     def recheck_shot(self, i: int, board, tempo, stage: str) -> list[dict]:
         """The points of one shot that moved to another moment; returns what was dropped."""
         if not self.v4:

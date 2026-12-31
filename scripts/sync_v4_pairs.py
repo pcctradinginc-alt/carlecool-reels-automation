@@ -11,6 +11,7 @@
 --real N: the first N of 30 fixed pairs (five per director) with the owner's own songs, never the same song twice
 (with fewer songs than pairs it stops: a repeated song is no independent vote), and other clips when a theme comes
 back. Runs on GitHub (.github/workflows/sync-v4-pairs.yml), because the songs are only loaded there.
+--ep instead of --real: the nine Reels of BLUR CLUB (three chapters, variants A, B, C), each with its own song part.
 
 One pair per director through carlecool.main (preview, offline, no mail, no publication): the same
 permitted private clips, song and song part; only CARLECOOL_SYNC_V4 differs. Three of the six songs
@@ -24,7 +25,7 @@ whether V4 does what it plans, not whether that is right; `ears` and `v3_eye` ar
   visible   EVERY clear movement in the file, planned or not, against the heard accents
   ears      every planned cut against the onsets of three common detectors neither version plans with
   v3_eye    the planned movements found by the detector V3 is judged with in production
-  drop      the cut nearest to the known drop
+  drop      the cut nearest to the known drop (BLUR CLUB: the drop the song analysis found, not one set by ear)
   impulses  what the clips offered, what was planned, dropped, measured, not measurable and left unused
 What cannot be measured is listed and never counted as a hit. Videos stay in WORK or go to the private
 repository: nothing from the private archive goes into the public repository or an artifact.
@@ -62,6 +63,47 @@ REAL = {    # five themes per director, each with enough clips in the private ar
 }
 
 
+EP_DROPS = {"00": (55.79, 73.92), "0x": (33.85, 47.47, 101.93, 105.36), "ff": (59.68, 73.31, 92.79)}
+EP_WORLDS = {"ballet": 16, "dance": 8, "club": 8, "light": 4}    # clips on offer, twice what one Reel looks at
+
+
+def ep_pairs() -> dict:
+    """{"01-00-A": {"director", "theme", "turn", "number", "chapter", "variant", "track"}}: the nine Reels of the EP."""
+    from carlecool import blur_club
+    out = {}
+    for code, chapter in blur_club.settings()["chapters"].items():
+        for turn, variant in enumerate("ABC"):
+            out[f"{len(out) + 1:02d}-{code}-{variant}"] = {
+                "director": "diamond_visuals", "theme": blur_club.THEME, "number": len(out) + 1, "turn": turn,
+                "chapter": code, "variant": variant, "track": str(chapter["track_id"]), "drops": list(EP_DROPS[code])}
+    return out
+
+
+def ep_clips(clips: dict, pair: dict, records: dict) -> list[str]:
+    """Scenes for one Reel of the EP: those that fit its chapter, long ones for a long Reel, films in turn, and other
+    ones for each variant."""
+    from carlecool import blur_club
+    reel, out = blur_club.use(pair["track"], pair["variant"]), []
+    try:
+        for world, size in EP_WORLDS.items():
+            mine = {c: e for c, e in clips.items() if blur_club.group(e) == world}
+            if reel["form"] == "long":
+                mine = {c: e for c, e in mine.items() if float(e.get("seconds") or 0) >= blur_club.LONG_TAKE_S} or mine
+            fits = blur_club.suited(mine, records, reel["scenes"], 3 * size)
+            rounds: dict = {}
+            order = []
+            for c in sorted(fits, key=lambda c: (-float((clips[c].get("dna") or {}).get("quality") or 0), c)):
+                film = blur_club.film(clips[c])
+                rounds[film] = rounds.get(film, 0) + 1
+                order.append((rounds[film], len(order), c))
+            order = [c for _, _, c in sorted(order)]
+            part = order[pair["turn"] * size:(pair["turn"] + 1) * size]
+            out += (part + [c for c in order if c not in part])[:size]
+    finally:
+        blur_club.reset()
+    return out
+
+
 def real_pairs(count: int) -> dict:
     """{"01-sport": {"director", "theme", "turn", "number"}}: round by round, one pair per director."""
     out = {}
@@ -83,8 +125,8 @@ def pairs_of(work: Path) -> dict:
 
 
 def wanted(names, only: str) -> list[str]:
-    chosen = {x for x in only.split(",") if x}
-    return [n for n in names if not chosen or n in chosen or n.split("-", 1)[-1] in chosen]
+    chosen = {x for x in only.split(",") if x}      # "02-woodkid", "sport", "0x" (a chapter)
+    return [n for n in names if not chosen or chosen & {n, n.split("-", 1)[-1], *n.split("-")[1:2]}]
 
 
 def permitted(clips: dict, director: str, theme: str, turn: int = 0) -> list[str]:
@@ -134,9 +176,18 @@ def load_songs(work: Path, pairs: dict, total: int) -> None:
     from carlecool.config import Settings
     from carlecool.soundcloud import fetch_tracks
     once = _one_token()
+    (work / "songs").mkdir(parents=True, exist_ok=True)
+    if all("chapter" in pair for pair in pairs.values()):
+        from carlecool import blur_club
+        tracks = {str(t.id): t for t in fetch_tracks(Settings(), once, blur_club.song_pool())}
+        for name, pair in pairs.items():      # the song of its chapter and no other
+            found = Path(locate_original(tracks[pair["track"]], work / "songs" / f"{name}.mp3"))
+            if found != work / "songs" / f"{name}.mp3":
+                shutil.copy(found, work / "songs" / f"{name}{found.suffix}")
+            pair["song"] = pair["track"]
+        return
     tracks = {t.id: t for t in [*fetch_tracks(Settings(), once, songpool.load()), *fetch_tracks(Settings(), once)]}
     ids = list(tracks)
-    (work / "songs").mkdir(parents=True, exist_ok=True)
     for name, pair in pairs.items():
         # its own song; without a usable file the next one that belongs to no other pair (the jobs do not see each other)
         for i in range(pair["number"] - 1, len(ids), total):
@@ -154,10 +205,10 @@ def load_songs(work: Path, pairs: dict, total: int) -> None:
     print(f"{len(ids)} songs, used: " + ", ".join(f"{n} song {p['song']}" for n, p in pairs.items()))
 
 
-def fetch(work: Path, real: int = 0, only: str = "", first: int = 1) -> None:
+def fetch(work: Path, real: int = 0, only: str = "", first: int = 1, ep: bool = False) -> None:
     from carlecool import scene_store
-    if real:
-        pairs = real_pairs(real)
+    if real or ep:
+        pairs = ep_pairs() if ep else real_pairs(real)
         pairs = {n: pairs[n] for n in wanted(pairs, only) if pairs[n]["number"] >= first}
         work.mkdir(parents=True, exist_ok=True)
         load_songs(work, pairs, real)
@@ -166,9 +217,10 @@ def fetch(work: Path, real: int = 0, only: str = "", first: int = 1) -> None:
         pairs = {d: {"director": d, "theme": theme, "turn": 0} for d, (theme, _) in PAIRS.items()}
     client, bucket, clips = scene_store.runtime()
     (work / "clips").mkdir(parents=True, exist_ok=True)
-    chosen = {n: permitted(clips, p["director"], p["theme"], p["turn"]) for n, p in pairs.items()}
-    ids = sorted(set().union(*chosen.values()))
     records = scene_store.motion()
+    chosen = {n: ep_clips(clips, p, records) if "chapter" in p else permitted(clips, p["director"], p["theme"], p["turn"])
+              for n, p in pairs.items()}
+    ids = sorted(set().union(*chosen.values()))
 
     def get(cid):
         target = work / "clips" / f"{cid}.mp4"
@@ -220,6 +272,8 @@ def child(work: Path, name: str) -> None:
 def render(job) -> str:
     work, name, mode, songs = job
     director, theme = pairs_of(work)[name]
+    pair = json.loads((work / "pairs.json").read_text())[name] if (work / "pairs.json").is_file() else {}
+    song = pair["track"] if "chapter" in pair else "1000"      # BLUR CLUB knows its chapter by the song
     out = work / f"{name}_{mode}"
     shutil.rmtree(out, ignore_errors=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -230,10 +284,10 @@ def render(job) -> str:
         if songs:
             source = next(p for p in (songs / f"{name}{s}" for s in (".mp3", ".wav", ".flac", ".m4a")) if p.is_file())
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-vn", "-c:a", "libmp3lame", "-b:a", "256k",
-                        str(root / "assets/audio/1000.mp3")], check=True)
+                        str(root / f"assets/audio/{song}.mp3")], check=True)
         (root / "assets/stock/manifest.json").write_text(json.dumps({"clips": []}))
         (root / "data/tracks.json").write_text(json.dumps([{
-            "id": "1000", "title": "TEST AUDIO", "permalink_url": "https://soundcloud.com/carlecool",
+            "id": song, "title": "TEST AUDIO", "permalink_url": "https://soundcloud.com/carlecool",
             "created_at": "2026-11-15T00:00:00Z", "genre": "Electronic"}]))
         (root / "data/state.json").write_text(json.dumps({"published": [], "pending": None}))
         (root / "data/preview-history.json").write_text(json.dumps({"version": 1, "previews": []}))
@@ -250,6 +304,8 @@ def render(job) -> str:
                    # two productions that start together must not share librosa's compiled code: written by both
                    # at once it made every later one end without a word (run 52088601513, 6 of 12 pairs)
                    NUMBA_CACHE_DIR=str(root / "numba"), PYTHONFAULTHANDLER="1", PYTHONUNBUFFERED="1")
+        if "chapter" in pair:
+            env["CARLECOOL_VARIANT"] = pair["variant"]
         if not songs:
             env["CARLECOOL_EXCERPT"] = "start"  # their events are known from the start; a real song: as in production
         done = subprocess.run([sys.executable, str(Path(__file__).resolve()), "child", str(work), "--only", name],
@@ -258,7 +314,7 @@ def render(job) -> str:
         (out / "log.txt").write_text(done.stdout + "\n" + done.stderr)
         if done.returncode:
             return f"{name} {mode}: FAILED (exit {done.returncode}), see log.txt"
-        shutil.copy(root / "output/carlecool_1000.mp4", out / "reel.mp4")
+        shutil.copy(root / f"output/carlecool_{song}.mp4", out / "reel.mp4")
         shutil.copy(root / "output/reel_metadata.json", out / "meta.json")
     return f"{name} {mode}: ok"
 
@@ -321,6 +377,9 @@ def measure(folder: Path, truth: list, records: dict) -> dict:
     ids = meta.get("video_ids") or []
     used = sorted({ids[s["source_index"]] for s in meta["edit_plan"] if s["source_index"] < len(ids)})
     points = [float(p) for p in meta.get("sync_points") or []]
+    ep = dict(facts.get("ep") or {})
+    if ep:      # did its carrying effect really show in the picture?
+        ep["shown"] = [e.get("verified") for e in ((meta["v3"].get("sampling") or {}).get("effects") or ())]
     unused = [o for t, o in zip(seen, off) if min((abs(t - p) for p in points), default=9.0) > .08]
     # how much of the Reel lies within 80 ms of a heard accent: what chance alone would reach
     grid = [k / 1000 for k in range(0, int(meta["duration"] * 1000), 5)]
@@ -344,7 +403,7 @@ def measure(folder: Path, truth: list, records: dict) -> dict:
             "drop_error_ms": [round((near - d) * 1000) for d in drops
                               if (near := min(found, key=lambda c: abs(c - d), default=9e9)) and abs(near - d) <= .12],
             "drop_planned_ms": [round((min(cuts, key=lambda c: abs(c - d)) - d) * 1000) for d in drops],
-            "drops": len(drops), "coherence": meta.get("coherence"),
+            "drops": len(drops), "ep": ep, "coherence": meta.get("coherence"),
             "violations": (v.get("verdict") or {}).get("violations"), "unmeasured": (v.get("verdict") or {}).get("unmeasured")}
 
 
@@ -358,12 +417,14 @@ def report(work: Path, known: bool = True) -> dict:
     import statistics
     import structure_sweep
     rows, missing, records = {}, {}, json.loads((work / "pool.json").read_text())["records"]
+    info = json.loads((work / "pairs.json").read_text()) if (work / "pairs.json").is_file() else {}
     for d, (director, theme) in pairs_of(work).items():
         without = [m for m in ("off", "on") if not (work / f"{d}_{m}/meta.json").is_file()]
         if without:
             missing[d] = without
         else:
-            truth = structure_sweep.song(**PAIRS[director][1])[1] if known else []
+            truth = structure_sweep.song(**PAIRS[director][1])[1] if known else [
+                ("drop", t) for t in info.get(d, {}).get("drops") or ()]
             rows[d] = {"theme": theme, **{m: measure(work / f"{d}_{m}", truth, records) for m in ("off", "on")}}
             both = [set(rows[d][m].pop("clips")) for m in ("off", "on")]  # no clip names in the report
             rows[d]["clips"] = {"off": len(both[0]), "on": len(both[1]), "shared": len(both[0] & both[1])}
@@ -414,7 +475,7 @@ def summary(rows: dict) -> dict:
     return {"off": total("off"), "on": total("on"), "goals": GOALS}
 
 
-def join(folder: Path, real: int = 0, first: int = 1) -> dict:
+def join(folder: Path, real: int = 0, first: int = 1, ep: bool = False) -> dict:
     """One report from the reports of several jobs (report-*.json). A job that died left no report: its pairs are
     known from the plan (real, first) and are named too."""
     rows, missing = {}, {}
@@ -424,7 +485,7 @@ def join(folder: Path, real: int = 0, first: int = 1) -> dict:
         missing.update(part.get("missing") or {})
     if not rows:
         raise SystemExit("No report to join")
-    missing.update({n: ["off", "on"] for n, p in real_pairs(real).items() if p["number"] >= first and n not in rows and n not in missing})
+    missing.update({n: ["off", "on"] for n, p in (ep_pairs() if ep else real_pairs(real)).items() if p["number"] >= first and n not in rows and n not in missing})
     result = {"pairs": dict(sorted(rows.items())), "missing": dict(sorted(missing.items())), **summary(rows)}
     (folder / "report.json").write_text(json.dumps(result, indent=1))
     table(result)
@@ -469,6 +530,9 @@ def table(result: dict) -> None:
     for d, without in (result.get("missing") or {}).items():
         print(f"{d}: NOT PRODUCED ({', '.join(without)}), not part of any number above")
     for d, x in rows.items():
+        if x["on"].get("ep"):
+            print(f"{d}: carrying effect {x['on']['ep'].get('carry') or 'none planned'}; seen in the picture: "
+                  f"off {x['off']['ep']['shown']}, on {x['on']['ep']['shown']}")
         same = x["off"]["excerpt_start"] == x["on"]["excerpt_start"] and x["off"]["duration"] == x["on"]["duration"]
         print(f"{d}: same song part and length: {same}; shared clips {x['clips']['shared']} of {x['clips']['off']}/"
               f"{x['clips']['on']}; not passed off {x['off']['violations']} on {x['on']['violations']};"
@@ -558,13 +622,14 @@ def main() -> None:
     ap.add_argument("--songs", type=Path)
     ap.add_argument("--real", type=int, default=0, choices=range(0, 31), metavar="0-30")
     ap.add_argument("--first", type=int, default=1)
+    ap.add_argument("--ep", action="store_true", help="the nine Reels of BLUR CLUB")
     ap.add_argument("--answer", default="")
     a = ap.parse_args()
     work = a.work.resolve()
     if a.step == "fetch":
-        fetch(work, a.real, a.only, a.first)
+        fetch(work, a.real, a.only, a.first, a.ep)
     elif a.step == "join":
-        if join(work, a.real, a.first)["missing"]:
+        if join(work, a.real, a.first, a.ep)["missing"]:
             raise SystemExit("Not every pair of this comparison was made")
     elif a.step == "blind":
         blind(work)

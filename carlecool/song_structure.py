@@ -364,7 +364,7 @@ def build_steps(a: float, b: float, beats, mn: float, mx: float) -> list[float]:
     beat = (b - a) / len(inside)
     least, most = max(1, math.ceil(mn / beat - 1e-6)), int(mx / beat + 1e-6)
     left, steps = len(inside), []
-    if most < least:
+    if most < least or left < 2 * least:     # not even two shots fit: the build stays one shot
         return []
     while left >= least:
         step = min(most, max(least, left // 2))

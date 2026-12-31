@@ -70,9 +70,10 @@ def open_takes(cfg: dict, previews: list[dict], day: date | None = None) -> list
 
 
 def active(day: date) -> bool:
+    from .rotation import blur_club_day
     cfg = config()
-    if not cfg.get("from") or day < date.fromisoformat(cfg["from"]):
-        return False
+    if not cfg.get("from") or day < date.fromisoformat(cfg["from"]) or blur_club_day(day):
+        return False    # also while BLUR CLUB has the day: the test rests and goes on afterwards
     if min(published(day).values()) >= int(cfg["target"]):
         return False
     return bool(open_takes(cfg, _read(HISTORY).get("previews") or [], day))

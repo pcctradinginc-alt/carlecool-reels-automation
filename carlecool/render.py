@@ -120,6 +120,12 @@ def _mux(picture: Path, audio: Path, start: float, length: float, output: Path) 
           "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", *REEL_AAC, "-movflags", "+faststart", str(output)])
 
 
+def _full_colour(plan: EditPlan) -> set[int]:
+    """Clips that show a colour world at full strength: the payoff and every third clip, in the order they appear."""
+    order = list(dict.fromkeys(shot.source_index for shot in plan.shots))
+    return set(order[::3]) | {k for k in (plan.payoff.get("clip"),) if k is not None}
+
+
 # ---------------------------------------------------------------- what lies over and on the pictures
 @dataclass
 class Layers:
@@ -140,14 +146,16 @@ class Layers:
 
     @classmethod
     def of(cls, brief: Brief, plan: EditPlan) -> "Layers":
-        from .grading import cover_luts, reference_stats
+        from .grading import cover_luts, reference_stats, zone_luts
         look, level = brief.look, brief.analog / 100.0
         grain = int(round(6 * level))
         if look and grain:
             grain += int(look.get("grain_boost") or 0)  # 35 mm texture is part of both style worlds
         if brief.grain_extra:
             grain = max(0, grain + int(brief.grain_extra))  # trend variant B recipe (e.g. warm grain)
-        layers = cls(cover_luts(brief.cover, brief.videos, brief.work, reference=reference_stats(brief.ref_world)),
+        zones = (look or {}).get("zones")   # a theme with its own colour world instead of the cover match
+        layers = cls(zone_luts(zones, brief.videos, brief.work, _full_colour(plan)) if zones else
+                     cover_luts(brief.cover, brief.videos, brief.work, reference=reference_stats(brief.ref_world)),
                      1.0 - 0.25 * level, 1.0 - 0.07 * level, grain)
         layers._end_card(brief)
         layers._text(brief)
@@ -161,7 +169,7 @@ class Layers:
     def _end_card(self, brief: Brief) -> None:
         """Owner feedback: the cover belongs at the END only. The loop stays seamless through the audio crossfade
         and a hard cut on the downbeat back to shot 1."""
-        if brief.title_card is None:
+        if brief.title_card is None or not brief.end_card:
             return
         from .titlecard import COVER_CARD_SECONDS, TITLE_SECONDS, make_cover_card, make_title_card
         title, artist = brief.title_card
@@ -198,7 +206,8 @@ class Layers:
             self.words.append((png, start, end))
         if brief.title_card and hooktext.signature_enabled():
             self.signature = hooktext.make_signature_png(brief.title_card[0], brief.title_card[1], *size,
-                                                         brief.work / "signature.png")
+                                                         brief.work / "signature.png",
+                                                         ((brief.look or {}).get("zones") or {}).get("lead", ""))
         if brief.hook_text and not self.words:
             self.hook = hooktext.make_png(brief.hook_text, *size, brief.work / "hook_text.png", sport=sport)
 
@@ -257,7 +266,8 @@ def _render_shot(brief: Brief, plan: EditPlan, layers: Layers, facts: ShotFacts,
     _full_length(part, frames, i, facts)
     if effect:
         facts.effects.append({"shot": i + 1, **effect,
-                              **sampling.verify_part(effect, part, source, shot.source_offset, frames, FPS)})
+                              **sampling.verify_part(effect, part, source, shot.source_offset, frames, FPS,
+                                                     brief.videos[effect["partner"]] if "partner" in effect else None)})
     return part
 
 
@@ -324,6 +334,8 @@ def _picture(brief: Brief, plan: EditPlan, layers: Layers, i: int, got: dict) ->
         # Light spatial + temporal denoise BEFORE the look: removes the stock clips'
         # compression noise/blocking, so the film grain is not stacked on artefacts.
         chain.append(DENOISE)
+    if effect:
+        chain += sampling.lens(effect, FPS, max(1, round((shot.duration + plan.tail(i)) * FPS)), width)
     chain += _grade(brief, plan, layers, i)
     if k in brief.soft_sources:
         # 25 Nov: modern digital stock is much crisper than the archive films; a slight
@@ -354,7 +366,7 @@ def _grade(brief: Brief, plan: EditPlan, layers: Layers, i: int) -> list[str]:
     lut = layers.luts[shot.source_index]
     if lut is not None:
         chain.append(f"lut3d=file={filter_path(lut)}:interp=tetrahedral")
-    if brief.cinematic and brief.dna and i > 0:
+    if brief.cinematic and brief.dna and i > 0 and not look.get("zones"):   # zones even out the exposure themselves
         chain += shot_match(brief.dna, plan.shots[i - 1].source_index, shot.source_index)
     chain.append(f"eq=saturation={layers.saturation:.3f}:contrast={layers.contrast:.3f}:gamma=1.015"
                  + (f":brightness={styling['brightness']:.4f}" if styling["brightness"] else ""))
@@ -392,6 +404,11 @@ def _overlays(brief: Brief, plan: EditPlan, layers: Layers, i: int, got: dict) -
             brief.width, brief.height,
             [f"eq=saturation={layers.saturation:.3f}:contrast={layers.contrast:.3f}"] + list(brief.style_grade)
             + (["hue=s=0"] if styling.get("bw") else []))   # a black-and-white shot stays so in both bands
+    if effect and effect["kind"] == "double_exposure":
+        lut = layers.luts[effect["partner"]]
+        out.append(sampling.second_exposure(
+            effect, brief.videos[effect["partner"]], FPS, brief.width, brief.height,
+            [f"lut3d=file={filter_path(lut)}:interp=tetrahedral"] if lut is not None else []))
     got["leak"] = bool(styling["leak"] and layers.leak is not None)
     if got["leak"]:
         # Warm light leak blooming in and out at the start of the shot (Lana).

@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "note": "BLUR CLUB EP: the one place for songs, chapters, shares, colours and variants (carlecool/blur_club.py, docs/blur-club.md). Shares are guide values over many Reels, never a reason to stop one.",
+ "label": "BLUR CLUB EP",
+ "playlist_url": "https://soundcloud.com/carlecool/sets/blur-club",
+ "phase": "start",
+ "shares": {
+  "start": {"ballet": 0.60, "dance": 0.20, "club": 0.15, "light": 0.05},
+  "goal": {"ballet": 0.45, "dance": 0.35, "club": 0.15, "light": 0.05}
+ },
+ "film_rest_days": 5,
+ "colours": {
+  "urban_raw": {"share": 0.40, "base": 0.34, "skin": 0.72, "lights": 0.35, "shadows": 0.30, "glow": 0.45, "trace": 0.5, "shade": "#5d6670", "exposure": [40, 22]},
+  "cover_pastel": {"share": 0.40, "base": 0.42, "skin": 0.80, "lights": 1.0, "shadows": 0.45, "glow": 0.70, "trace": 0.3, "shade": "#5a5f78", "exposure": [44, 22]},
+  "neon_pastel": {"share": 0.20, "base": 0.40, "skin": 0.78, "lights": 0.55, "shadows": 0.60, "glow": 1.0, "trace": 0.4, "shade": "#3f3a5c", "exposure": [36, 23]}
+ },
+ "chapters": {
+  "00": {
+   "track_id": "2461963971",
+   "name": "INITIALIZATION",
+   "idea": "blur, movement, clarity",
+   "palette": {"name": "Dirty Lavender", "lead": {"urban_raw": "#c0b5d9", "cover_pastel": "#c0b5d9", "neon_pastel": "#b48cff"}, "neon": ["#b48cff", "#8fdcff"]},
+   "shares": {"ballet": 0.70, "dance": 0.10, "club": 0.15, "light": 0.05},
+   "scenes": {"luma": [0.12, 0.45], "movement": "calm"},
+   "payoff": ["ballet"],
+   "cut": {"avg": [1.4, 2.4], "min": 0.7, "max": 4.5, "slowmo": [0.1, 0.3]},
+   "effects": ["blur_to_sharp", "double_exposure"],
+   "variants": {
+    "A": {"start_s": 73.92, "bars": 8, "form": "cut", "colour": "urban_raw"},
+    "B": {"start_s": 48.93, "bars": 8, "form": "effect", "colour": "cover_pastel"},
+    "C": {"start_s": 48.93, "bars": 8, "form": "long", "colour": "cover_pastel"}
+   }
+  },
+  "0x": {
+   "track_id": "2461963977",
+   "name": "SYSTEM OVERLOAD",
+   "idea": "tension, explosion, ecstasy",
+   "palette": {"name": "Acid Concrete", "lead": {"urban_raw": "#b7c4a2", "cover_pastel": "#c4dcae", "neon_pastel": "#c8f25c"}, "neon": ["#c8f25c", "#ff5fb0"]},
+   "shares": {"ballet": 0.45, "dance": 0.35, "club": 0.20, "light": 0.0},
+   "scenes": {"luma": [0.05, 0.50], "movement": "strong"},
+   "payoff": ["ballet", "dance"],
+   "cut": {"avg": [0.8, 1.5], "min": 0.4, "max": 3.0, "slowmo": [0.0, 0.1]},
+   "effects": ["motion_echo", "blur_to_sharp"],
+   "variants": {
+    "A": {"start_s": 47.47, "bars": 8, "form": "cut", "colour": "urban_raw"},
+    "B": {"start_s": 27.03, "bars": 8, "form": "effect", "colour": "neon_pastel"},
+    "C": {"start_s": 98.52, "bars": 8, "form": "long", "colour": "urban_raw"}
+   }
+  },
+  "ff": {
+   "track_id": "2461963974",
+   "name": "AFTERGLOW",
+   "idea": "echo, memory, dissolution",
+   "palette": {"name": "Peach Afterglow", "lead": {"urban_raw": "#ecd89f", "cover_pastel": "#f1adaa", "neon_pastel": "#ff8fb8"}, "neon": ["#ff6fb5", "#7ff0c8"]},
+   "shares": {"ballet": 0.65, "dance": 0.15, "club": 0.10, "light": 0.10},
+   "scenes": {"luma": [0.38, 0.75], "movement": "calm"},
+   "payoff": ["ballet"],
+   "cut": {"avg": [1.6, 2.8], "min": 0.8, "max": 5.0, "slowmo": [0.2, 0.5]},
+   "effects": ["double_exposure", "blur_to_sharp"],
+   "variants": {
+    "A": {"start_s": 52.87, "bars": 8, "form": "cut", "colour": "cover_pastel"},
+    "B": {"start_s": 104.40, "bars": 6, "form": "effect", "colour": "cover_pastel"},
+    "C": {"start_s": 85.13, "bars": 8, "form": "long", "colour": "neon_pastel"}
+   }
+  }
+ },
+ "long_cut": {"avg": [3.6, 5.6], "min": 2.0, "max": 8.5, "slowmo": [0.0, 0.5]}
+}

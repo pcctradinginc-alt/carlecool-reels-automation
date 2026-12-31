@@ -149,3 +149,87 @@ def cover_luts(cover: Path | None, videos: list[Path], work: Path,
         except (OSError, ValueError, subprocess.SubprocessError):
             luts.append(None)
     return luts
+
+
+# ---------------------------------------------------------------- colour in zones (BLUR CLUB)
+#
+# A cover match moves the whole picture towards the cover; with a pastel cover that is a pastel filter over
+# everything. Here each zone has its own rule: the world stays raw (little colour in the midtones), the lead colour
+# lives in the lights only, coloured light keeps its strength and takes the hue of the chapter, skin keeps its hue,
+# black stays black.
+
+ZONE_SIZE = 33
+GLOW_FROM = (26, 48)     # strength from which a colour counts as coloured light: in a dark picture, by day
+
+
+def _step(x, lo: float, hi: float):
+    t = np.clip((x - lo) / (hi - lo), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def hex_lab(colour: str) -> np.ndarray:
+    return rgb_to_lab(np.array([int(colour[i:i + 2], 16) / 255.0 for i in (1, 3, 5)]))
+
+
+def skin(lab: np.ndarray) -> np.ndarray:
+    """0–1: how much a colour looks like skin of any tone (hue of orange to yellow-red, moderate strength)."""
+    chroma, hue = np.hypot(lab[..., 1], lab[..., 2]), np.degrees(np.arctan2(lab[..., 2], lab[..., 1]))
+    return (_step(hue, 18, 34) * (1 - _step(hue, 72, 86)) * _step(chroma, 6, 14) * (1 - _step(chroma, 46, 62))
+            * _step(lab[..., 0], 12, 24))
+
+
+def zone_grade(rgb: np.ndarray, zones: dict, strength: float = 1.0) -> np.ndarray:
+    """One colour world on RGB values 0–1.
+    zones: base (share of the original colour that stays), skin (the same for skin), lead and lights (colour of the
+    lights and how strong), shade and shadows (colour of the shadows and how strong), neon (hues for coloured light)
+    and glow (its share of strength that stays)."""
+    lab = rgb_to_lab(np.clip(rgb, 0, 1))
+    light, ab = lab[..., 0], lab[..., 1:]
+    chroma = np.hypot(ab[..., 0], ab[..., 1])
+    body = skin(lab)[..., None]
+    out = ab * (zones["base"] * (1 - body) + zones["skin"] * body)
+    # coloured light (club lamps, neon signs): hue of the nearest neon colour, strength kept
+    day = float(zones.get("day", 0.0))
+    start = GLOW_FROM[0] + (GLOW_FROM[1] - GLOW_FROM[0]) * day
+    accents = np.stack([hex_lab(c)[1:] for c in zones["neon"]])
+    accents = accents / np.linalg.norm(accents, axis=1, keepdims=True)
+    alike = (ab / (chroma[..., None] + 1e-6)) @ accents.T
+    near = accents[np.argmax(alike, axis=-1)]
+    # by day only colours that are close already: a yellow shirt must not turn blue
+    glow = (_step(chroma, start, start + 22) * (1 - day * (1 - _step(alike.max(axis=-1), 0.5, 0.85))))[..., None] * (1 - body)
+    out = out * (1 - glow) + near * np.minimum(chroma, 80.0)[..., None] * zones["glow"] * glow
+    # lead colour in the lights, a cool or warm shade in the shadows; both leave skin and coloured light alone
+    free = (1 - body) * (1 - glow)
+    # by day a light area is a window or a wall and not a lamp: half the tint, none on things with a colour of their own
+    free = free * (1 - 0.5 * day) * (1 - day * _step(chroma, 16, 36))[..., None]
+    high = (_step(light, 52, 88) * (1 - 0.5 * _step(light, 94, 100)))[..., None]
+    low = (_step(light, 5, 16) * (1 - _step(light, 26, 46)))[..., None]
+    out = out + hex_lab(zones["lead"])[1:] * zones["lights"] * high * free \
+        + hex_lab(zones["shade"])[1:] * zones["shadows"] * low * free
+    graded = np.concatenate([light[..., None], out], axis=-1)
+    return lab_to_rgb(lab + strength * (graded - lab))
+
+
+def zone_lut(src_stats, zones: dict, *, strength: float = 1.0, size: int = ZONE_SIZE) -> np.ndarray:
+    """Exposure of the clip evened out (as in transfer_lut, colour untouched), then the zones."""
+    mean, std = src_stats
+    level, spread = zones["exposure"]
+    even = transfer_lut(src_stats, (np.array([level, *mean[1:]], dtype=float), np.array([spread, *std[1:]], dtype=float),
+                                    "luma"), size=size)
+    # a strong colour is a lamp in a dark club, but a tree or a painted wall in daylight
+    day = float(_step(np.asarray(mean[0], dtype=float), 28, 46))
+    return np.clip(zone_grade(even, dict(zones, day=day), strength), 0.0, 1.0)
+
+
+def zone_luts(zones: dict, videos: list[Path], work: Path, full=frozenset()) -> list[Path | None]:
+    """One LUT per clip. `full`: the clips that show the colour world at full strength; the lights of all others
+    carry only a trace of it, so the colour comes and goes instead of lying over the whole Reel."""
+    luts: list[Path | None] = []
+    for index, video in enumerate(videos):
+        world = zones if index in full else dict(zones, lights=zones["lights"] * zones.get("trace", 1.0))
+        try:
+            stats = lab_stats(video, video=True)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            stats = (np.array([zones["exposure"][0], 0.0, 0.0]), np.array([zones["exposure"][1], 1.0, 1.0]))
+        luts.append(write_cube(zone_lut(stats, world), work / f"zones_{index:02d}.cube", size=ZONE_SIZE))
+    return luts

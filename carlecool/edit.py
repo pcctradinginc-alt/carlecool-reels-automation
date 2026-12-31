@@ -783,6 +783,9 @@ def _effects(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> Non
     """Creative Engine V3: sampling techniques of the duo (and a twist that needs one). Never on a shot whose
     movement was put on the music, never on the loop seam or the format's tease / resolution: the measured
     sync cannot get worse."""
+    if "carry" in brief.story:
+        _carrying_effect(brief, clips, plan, sync)
+        return
     twist, board, durations = plan.twist, plan.shots, clips.durations
     force = twist.get("means") if twist.get("means") in ("reverse", "stutter") else None
     if not brief.v3 or not (set(brief.techniques) - {"match_cut"} or force):
@@ -822,6 +825,33 @@ def _effects(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> Non
             twist["reason"] += f"; no shot for {force}"
 
 
+def _carrying_effect(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> None:
+    """BLUR CLUB: at most one effect, on the drop of the song part, and no other technique next to it."""
+    from . import sampling
+    kind, features = brief.story["carry"], brief.features
+    plan.facts["effects_skipped"] = {}
+    if not kind:
+        return
+    drops = [float(e["time_s"]) for e in song_structure.sure(sync.song_events, "drop") if 1.0 < e["time_s"] < brief.length - 1.0]
+    hook = float(getattr(features, "hook_at", 0.0) or 0.0)
+    drop = min(drops, key=lambda t: abs(t - brief.length / 2)) if drops else hook if 1.0 < hook < brief.length - 1.0 else None
+    bars = sorted(float(d) for d in (getattr(features, "downbeats", ()) or ()))
+    plan.effects, why = sampling.carry(
+        kind, plan.shots, fps=FPS, turn=drop, bar=(bars[-1] - bars[0]) / (len(bars) - 1) if len(bars) > 1 else 2.0,
+        points=sync.points, locked=_reserved(brief, plan.shots), groups=brief.story.get("mix_groups"),
+        durations=clips.durations, spare=clips.base,
+        luma={i: float(d["luma"]) for i, d in enumerate(brief.dna or []) if d and d.get("luma") is not None})
+    for i, eff in sorted(plan.effects.items()):
+        print(f"Carrying effect, shot {i + 1}: {eff['kind']} – {eff['reason']}")
+    lost = [p for p in sync.points for i, eff in plan.effects.items()
+            if plan.starts[i] - 1e-3 <= p < plan.starts[i] + plan.shots[i].duration and sampling.hidden(eff, p - plan.starts[i])]
+    if lost:   # named, not counted: under the effect nobody sees such a movement on its accent
+        sync.release(lost, f"under the {kind.replace('_', ' ')}")
+    if not plan.effects:
+        plan.facts["effects_skipped"] = {kind: why}
+        print(f"Carrying effect {kind}: not used ({why})")
+
+
 def _look(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> dict[int, float]:
     """The director's look on this edit: dissolves, slow motion, light, zooms and special transitions. Returns
     the measured frame rates of the clips it had to look at."""
@@ -836,8 +866,8 @@ def _look(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> dict[i
             if s.source_index not in fps:
                 fps[s.source_index] = look_mod.probe_fps(brief.videos[s.source_index])
         slowable = [look_mod.slowmo_factor(float(look.get("slowmo") or 1.0), fps[s.source_index], FPS) > 1.0 for s in board]
-        if brief.story.get("mix_theme") == "blur_club":
-            # slow motion stretches the way to the movement: a shot synced to the music stays in real time
+        if "carry" in brief.story:
+            # BLUR CLUB: slow motion stretches the way to the movement: a shot synced to the music stays in real time
             slowable = [ok and not any(a <= p < a + d for p in sync.points) for ok, a, d in zip(slowable, starts, lengths)]
     mono = [is_mono(dna[s.source_index]) if dna and s.source_index < len(dna) else None for s in board]
     plan.look = look_mod.plan_look(look, brief.features, starts, lengths,
@@ -849,7 +879,7 @@ def _look(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> dict[i
         clips.motion = [look_mod.motion_score(p) for p in brief.videos]
     plan.moves = reach.plan(brief.ref_world, brief.features, starts, lengths, plan.look,
                             motion=[clips.motion[s.source_index] for s in board],
-                            strategy=reach.picture_strategy(brief.hook_strategy))
+                            strategy=reach.picture_strategy(brief.hook_strategy), flashes=(look or {}).get("flash", True))
     if plan.loop_sealed and len(board) > 1:
         plan.moves[-1].update(zoom=None, flash=0.0)  # loop seam: last frame = first frame
     if sync.report:

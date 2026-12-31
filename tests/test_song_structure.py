@@ -158,6 +158,17 @@ def test_the_calm_part_before_a_build_is_never_cut_faster_than_needed(name):
     assert len(build) >= 2 and all(a >= b - .05 for a, b in zip(build, build[1:]))
 
 
+@pytest.mark.parametrize("count", range(4, 13))
+def test_a_build_too_short_for_two_shots_stays_one_shot(count):
+    """31 Dec, BLUR CLUB [ff] variant C: a short build with long shots divided by zero."""
+    beat = 60 / 141
+    beats = [round(i * beat, 3) for i in range(count)]
+    for mn, mx in ((2.0, 8.5), (3.6, 5.6), (0.4, 8.5), (6.0, 6.2)):
+        cuts = ss.build_steps(0.0, count * beat, beats, mn, mx)
+        edges = [0.0, *cuts, count * beat]
+        assert not cuts or min(b - a for a, b in zip(edges, edges[1:])) >= mn - 0.05
+
+
 def test_a_build_gets_shorter_towards_the_drop():
     beats = np.arange(0, 12, .5)
     events = [ev("break_start", 2, 8), ev("build", 4, 8), ev("drop", 8)]
