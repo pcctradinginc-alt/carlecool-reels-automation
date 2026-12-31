@@ -131,7 +131,7 @@ def test_both_halves_of_a_pair_get_the_same_draw(monkeypatch, tmp_path):
     import secrets
     from carlecool import clip_motion, main, quality_gate, scene_store
     (tmp_path / "pool.json").write_text(json.dumps({"clips": {}, "records": {}, "chosen": {"01-sport": [], "02-woodkid": []}}))
-    for module, name in ((secrets, "token_hex"), (clip_motion, "register"), (quality_gate, "inspect_reel"),
+    for module, name in ((secrets, "token_hex"), (clip_motion, "register"), (quality_gate, "inspect_reel"), (quality_gate, "refuse"),
                          (scene_store, "runtime"), (scene_store, "motion")):
         monkeypatch.setattr(module, name, getattr(module, name))    # child() replaces them: put back afterwards
     draws = []
