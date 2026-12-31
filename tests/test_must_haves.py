@@ -71,6 +71,28 @@ def test_one_repair_that_fits_the_fault_and_no_second_one():
     assert ranks == [0, 0] and out.startswith("Must-haves not met: text: shot 2: app")        # discarded, with its reason
 
 
+def test_a_repeat_that_shows_is_repaired_with_another_opening_clip(monkeypatch):
+    """31 Dec: the same clip opened again and the repair came to the same seam."""
+    from carlecool import reel_delivery, social_ui
+    monkeypatch.setattr(social_ui, "finished", lambda *a: CLEAN)
+
+    def made(first, **over):
+        return details(**over) | {"edit_plan": [{"source_index": first}, {"source_index": 7}], "cut_times": []}
+
+    def deliver(renders, may=True):
+        asked, ranks, todo = [], [], iter(renders)
+        out = reel_delivery._with_must_haves(lambda rank: ranks.append(rank) or next(todo), "x.mp4", lambda clips: "",
+                                             lambda clip: asked.append(clip) or may)
+        return asked, ranks, out
+    asked, ranks, out = deliver([made(4, loop_seam=2.11), made(5)])
+    assert asked == [4] and ranks == [0, 1] and out["gate_repair"]["helped"]
+    asked, ranks, _ = deliver([made(4, loop_seam=2.11), made(4)], may=False)
+    assert asked == [4] and ranks == [0, 1]                                      # no other one there: only the arrangement changes
+    asked, ranks, _ = deliver([made(4, v={"cuts_on_music": {}}), made(4)])
+    assert asked == [] and ranks == [0, 1]                                       # the clip was not the fault
+    assert deliver([made(4)])[0] == []
+
+
 def test_no_repair_where_a_new_edit_cannot_help():
     ranks, _, out = run([details()], [{"clean": None, "found": [], "error": "FileNotFoundError"}])
     assert ranks == [0] and "could not be checked" in out
