@@ -73,7 +73,15 @@ def check(doc: dict) -> dict:
         raise ValueError("blur-club.json: unknown phase")
     if set(doc["colours"]) != set(COLOURS) or abs(sum(c["share"] for c in doc["colours"].values()) - 1) > 1e-6:
         raise ValueError(f"blur-club.json: the shares of {', '.join(COLOURS)} must add up to 1")
+    colours, look = palette(doc), doc["look"]
+    named = [look["shade"], look["mid"], look["tone"]["black"], look["tone"]["white"]]
+    if not 0 < look["intensity"] <= 1 or not all(re.fullmatch(r"#[0-9a-f]{6}", c) for c in colours.values()):
+        raise ValueError("blur-club.json: look")
     chapters = doc["chapters"]
+    for c in chapters.values():     # one palette for the whole EP: a chapter names its lights, it brings no colour of its own
+        named += [*c["palette"]["lead"].values(), *c["palette"]["neon"]]
+    if set(named) - set(colours):
+        raise ValueError(f"blur-club.json: not in the master palette: {', '.join(sorted(set(named) - set(colours)))}")
     if len({c["track_id"] for c in chapters.values()}) != len(chapters):
         raise ValueError("blur-club.json: one song, one chapter")
     for code, c in chapters.items():
@@ -96,6 +104,23 @@ def check(doc: dict) -> dict:
     if any(abs(middle[g] - doc["shares"]["start"][g]) > 0.011 for g in GROUPS):
         raise ValueError(f"blur-club.json: the chapters give {middle}, not the shares of the first phase")
     return doc
+
+
+def palette(doc: dict | None = None) -> dict[str, str]:
+    """The master palette: name → #rrggbb."""
+    return {name: colour for part in (doc or settings())["look"]["palette"].values() for name, colour in part.items()}
+
+
+def zones(code: str, colour: str) -> dict:
+    """The grade of one Reel. Contrast, shadows, midtones, skin and film texture are the same in all chapters
+    (blur-club.json "look"); only the colour of the lights and the electronic accents belong to the chapter, and how
+    strong they are to the colour world."""
+    doc, name = settings(), palette()
+    look, lights = doc["look"], doc["chapters"][code]["palette"]
+    tone = dict(look["tone"], black=name[look["tone"]["black"]], white=name[look["tone"]["white"]])
+    return {**{k: look[k] for k in ("intensity", "even", "base", "skin", "shadows", "mids", "film")}, "tone": tone,
+            "shade": name[look["shade"]], "mid": name[look["mid"]], **doc["colours"][colour],
+            "lead": name[lights["lead"][colour]], "neon": [name[n] for n in lights["neon"]]}
 
 
 def caption(code: str) -> dict:
@@ -162,13 +187,13 @@ def use(track_id, variant: str = "", previews=(), run_key: str = "") -> dict:
             _rarest(chapter["effects"], [str(p.get("carry")) for p in mine], run_key)
     colour = chosen["colour"] if wanted else _colour_due([str(p.get("colour_world")) for p in shown])
     REEL = {"colour": colour, "palette": chapter["palette"]["name"],
-            "zones": dict(doc["colours"][colour], lead=chapter["palette"]["lead"][colour], neon=chapter["palette"]["neon"]),
+            "zones": zones(code, colour),
             "code": code, "variant": name, "name": chapter["name"], "form": chosen["form"], "effect": effect,
             "start_s": float(chosen["start_s"]), "bars": int(chosen["bars"]), "shares": shares_of(chapter),
             "scenes": chapter["scenes"], "movement": chapter["movement"], "payoff": tuple(chapter["payoff"]),
             "cut": dict(doc["long_cut"] if chosen["form"] == "long" else chapter["cut"])}
     print(f"BLUR CLUB [{code}] {chapter['name']}, variant {name}: {chosen['form']}"
-          + (f" ({effect})" if effect else "") + f", {chapter['palette']['name']} / {colour}, "
+          + (f" ({effect})" if effect else "") + f", {chapter['palette']['name']} / {colour}, {doc['look']['name']} at {doc['look']['intensity']:.0%}, "
           f"from {chosen['start_s']:.2f} s, {chosen['bars']} bars")
     return REEL
 

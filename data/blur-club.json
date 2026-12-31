@@ -11,17 +11,30 @@
   "goal": {"ballet": 0.45, "dance": 0.35, "club": 0.15, "light": 0.05}
  },
  "film_rest_days": 5,
+ "look": {
+  "name": "Signature Look B",
+  "intensity": 0.45,
+  "palette": {
+   "urban": {"charcoal": "#191a20", "dark_lavender": "#3f3a5c", "concrete_grey": "#5d6670", "silver_grey": "#a6a4aa", "soft_white": "#dad5d2"},
+   "pastel": {"lavender": "#c0b5d9", "dusty_pink": "#f1adaa", "pastel_green": "#c4dcae", "pastel_blue": "#8fdcff", "soft_yellow": "#ecd89f"},
+   "electronic": {"electric_lavender": "#b48cff", "acid_green": "#c8f25c", "electric_pink": "#ff5fb0", "mint": "#7ff0c8"}
+  },
+  "even": {"exposure": [40, 22], "cast": 0.45, "colour": 11},
+  "tone": {"black": "charcoal", "white": "soft_white", "contrast": 0.30},
+  "base": 0.20, "skin": 0.85, "shade": "dark_lavender", "shadows": 0.85, "mid": "concrete_grey", "mids": 0.80,
+  "film": {"grain": 3, "halation": 0.10, "halation_from": 0.80, "halation_tint": [1.0, 0.62, 0.50]}
+ },
  "colours": {
-  "urban_raw": {"share": 0.40, "base": 0.34, "skin": 0.72, "lights": 0.35, "shadows": 0.30, "glow": 0.45, "trace": 0.5, "shade": "#5d6670", "exposure": [40, 22]},
-  "cover_pastel": {"share": 0.40, "base": 0.42, "skin": 0.80, "lights": 1.0, "shadows": 0.45, "glow": 0.70, "trace": 0.3, "shade": "#5a5f78", "exposure": [44, 22]},
-  "neon_pastel": {"share": 0.20, "base": 0.40, "skin": 0.78, "lights": 0.55, "shadows": 0.60, "glow": 1.0, "trace": 0.4, "shade": "#3f3a5c", "exposure": [36, 23]}
+  "urban_raw": {"share": 0.40, "lights": 0.55, "glow": 0.70, "trace": 0.6},
+  "cover_pastel": {"share": 0.40, "lights": 1.90, "glow": 0.90, "trace": 0.6},
+  "neon_pastel": {"share": 0.20, "lights": 0.90, "glow": 1.30, "trace": 0.6}
  },
  "chapters": {
   "00": {
    "track_id": "2461963971",
    "name": "INITIALIZATION",
    "idea": "blur, movement, clarity",
-   "palette": {"name": "Dirty Lavender", "lead": {"urban_raw": "#c0b5d9", "cover_pastel": "#c0b5d9", "neon_pastel": "#b48cff"}, "neon": ["#b48cff", "#8fdcff"]},
+   "palette": {"name": "Dirty Lavender", "lead": {"urban_raw": "lavender", "cover_pastel": "lavender", "neon_pastel": "electric_lavender"}, "neon": ["electric_lavender", "pastel_blue"]},
    "shares": {"ballet": 0.70, "dance": 0.10, "club": 0.15, "light": 0.05},
    "scenes": {"luma": [0.12, 0.45], "movement": "calm"},
    "movement": {"beside": 0.5, "second": 0.4, "events": 0.2},
@@ -39,7 +52,7 @@
    "name": "SYSTEM OVERLOAD",
    "hashtags": ["#jerseyclub"],
    "idea": "tension, explosion, ecstasy",
-   "palette": {"name": "Acid Concrete", "lead": {"urban_raw": "#b7c4a2", "cover_pastel": "#c4dcae", "neon_pastel": "#c8f25c"}, "neon": ["#c8f25c", "#ff5fb0"]},
+   "palette": {"name": "Acid Concrete", "lead": {"urban_raw": "pastel_green", "cover_pastel": "pastel_green", "neon_pastel": "acid_green"}, "neon": ["acid_green", "electric_pink"]},
    "shares": {"ballet": 0.45, "dance": 0.35, "club": 0.20, "light": 0.0},
    "scenes": {"luma": [0.05, 0.50], "movement": "strong"},
    "movement": {"beside": 0.4, "second": 0.8, "events": 0.4},
@@ -56,7 +69,7 @@
    "track_id": "2461963974",
    "name": "AFTERGLOW",
    "idea": "echo, memory, dissolution",
-   "palette": {"name": "Peach Afterglow", "lead": {"urban_raw": "#ecd89f", "cover_pastel": "#f1adaa", "neon_pastel": "#ff8fb8"}, "neon": ["#ff6fb5", "#7ff0c8"]},
+   "palette": {"name": "Peach Afterglow", "lead": {"urban_raw": "soft_yellow", "cover_pastel": "dusty_pink", "neon_pastel": "electric_pink"}, "neon": ["electric_pink", "mint"]},
    "shares": {"ballet": 0.65, "dance": 0.15, "club": 0.10, "light": 0.10},
    "scenes": {"luma": [0.38, 0.75], "movement": "calm"},
    "movement": {"beside": 0.5, "second": 0.4, "events": 0.2},

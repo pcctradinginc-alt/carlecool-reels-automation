@@ -443,7 +443,7 @@ def test_the_signature_line_takes_the_light_of_the_chapter_and_stays_readable(tm
     from PIL import Image
 
     from carlecool import hooktext
-    lead = DOC["chapters"]["0x"]["palette"]["lead"]["neon_pastel"]
+    lead = blur_club.zones("0x", "neon_pastel")["lead"]
     own = Image.open(hooktext.make_signature_png("carl e cool", "blur club [0x]", 540, 960, tmp_path / "a.png", lead))
     usual = Image.open(hooktext.make_signature_png("carl e cool", "blur club [0x]", 540, 960, tmp_path / "b.png"))
 

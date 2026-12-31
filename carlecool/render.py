@@ -47,12 +47,14 @@ def hdr_to_sdr(transfer: str = "smpte2084") -> str:
             "tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
 
 
-def halation_filter(index: int, opacity: float = 0.18) -> str:
+def halation_filter(index: int, opacity: float = 0.18, start: float = 0.72, tint=(1.0, 0.45, 0.2)) -> str:
     """Film halation: a warm glow bleeding around bright highlights, the same on every
-    clip (25 Nov, homogeneous look) — digital and archive footage share one emulsion."""
+    clip (25 Nov, homogeneous look) — digital and archive footage share one emulsion.
+    `start`: brightness a light needs to glow; `tint`: colour of the glow (red, green, blue)."""
+    red, green, blue = tint
     return (f"split=2[hs{index}][hb{index}];"
-            f"[hb{index}]format=gbrp,colorlevels=rimin=0.72:gimin=0.72:bimin=0.72,"
-            f"gblur=sigma=14,colorchannelmixer=rr=1.0:gg=0.45:bb=0.2[hg{index}];"
+            f"[hb{index}]format=gbrp,colorlevels=rimin={start:.2f}:gimin={start:.2f}:bimin={start:.2f},"
+            f"gblur=sigma=14,colorchannelmixer=rr={red}:gg={green}:bb={blue}[hg{index}];"
             # blend in RGB: a screen blend on YUV chroma planes tints everything magenta
             f"[hs{index}]format=gbrp[hh{index}];"
             f"[hh{index}][hg{index}]blend=all_mode=screen:all_opacity={opacity:.2f},format=yuv420p")
@@ -137,6 +139,7 @@ class Layers:
     saturation: float
     contrast: float
     grain: int
+    halation: dict = field(default_factory=dict)         # of a theme with its own film (halation_filter)
     card: Path | None = None
     card_start: float | None = None
     cover_frame_ms: int = 0
@@ -160,6 +163,11 @@ class Layers:
         layers = cls(zone_luts(zones, brief.videos, brief.work, _full_colour(plan)) if zones else
                      cover_luts(brief.cover, brief.videos, brief.work, reference=reference_stats(brief.ref_world)),
                      1.0 - 0.25 * level, 1.0 - 0.07 * level, grain)
+        if zones:       # one film for the whole EP: tone, colour and texture come from its look and nowhere else
+            film = zones["film"]
+            layers.saturation = layers.contrast = 1.0
+            layers.grain = film["grain"]
+            layers.halation = {"opacity": film["halation"], "start": film["halation_from"], "tint": film["halation_tint"]}
         layers._end_card(brief)
         layers._text(brief)
         if any(item["leak"] for item in plan.look):
@@ -347,7 +355,7 @@ def _picture(brief: Brief, plan: EditPlan, layers: Layers, i: int, got: dict) ->
     elif CLEAN_UP:
         chain.append(SHARPEN)  # gentle, luma only, after the grade
     if FILM_TEXTURE:
-        chain.append(halation_filter(i))
+        chain.append(halation_filter(i, **layers.halation))
     if fx["flash"]:
         chain += reach.flash_filter(fx["flash"])  # film-splice flash on the beat
     if styling.get("whip_in"):
@@ -371,9 +379,10 @@ def _grade(brief: Brief, plan: EditPlan, layers: Layers, i: int) -> list[str]:
         chain.append(f"lut3d=file={filter_path(lut)}:interp=tetrahedral")
     if brief.cinematic and brief.dna and i > 0 and not look.get("zones"):   # zones even out the exposure themselves
         chain += shot_match(brief.dna, plan.shots[i - 1].source_index, shot.source_index)
-    chain.append(f"eq=saturation={layers.saturation:.3f}:contrast={layers.contrast:.3f}:gamma=1.015"
+    chain.append(f"eq=saturation={layers.saturation:.3f}:contrast={layers.contrast:.3f}:gamma={'1' if look.get('zones') else '1.015'}"
                  + (f":brightness={styling['brightness']:.4f}" if styling["brightness"] else ""))
-    chain.extend(brief.style_grade)
+    if not look.get("zones"):        # a theme with its own look takes no second grade from a style, scene or trend
+        chain.extend(brief.style_grade)
     if look.get("gate_weave") and not (plan.loop_sealed and i in (0, len(plan.shots) - 1)):
         # Super 8 gate weave: the frame drifts by a few pixels (crop + rescale).
         ph = i * 2.3
