@@ -566,9 +566,18 @@ def cap_specials(shot_look: list[dict], reach_fx: list[dict], starts: list[float
 SYNCED_BONUS = 0.05   # Sync V4: an ending must be this much better to take a shot whose movement is on the music
 
 
+def _doubled(board) -> set:
+    """Where a clip stands next to itself. "loop": the opening clip is second to last, right before the last slot
+    that the loop seal (look.seal_loop) gives back to it."""
+    clips = [s.source_index for s in board]
+    return {i for i, (a, b) in enumerate(zip(clips, clips[1:])) if a == b} | ({"loop"} if clips[-2] == clips[0] else set())
+
+
 def choose_ending(board, fit: dict[int, float], source_durations: list[float], locked: set[int], synced=frozenset()):
     """Put the clip that best fits the director's ending into the last slot (before the loop
     seal), swapping it with the shot that held it. Returns (board, chosen source or None).
+    The last slot mostly holds the opening clip: a swap that would put it next to itself is left out, then the
+    next best ending is tried (run 52585204439: the same clip twice in a row).
     `synced` (Sync V4): shots with a movement on the music; of two nearly equal endings the other one is taken."""
     from .cinematic import Shot
     if not fit or len(board) < 4:
@@ -577,19 +586,19 @@ def choose_ending(board, fit: dict[int, float], source_durations: list[float], l
     cands = [(fit[s.source_index] - (SYNCED_BONUS if k in synced else 0.0), k) for k, s in enumerate(board[1:last], start=1)
              if s.source_index in fit and k not in locked
              and source_durations[s.source_index] >= board[last].duration]
-    if not cands:
-        return board, None
-    best_fit, k = max(cands)
-    current = fit.get(board[last].source_index)
-    if current is not None and current >= best_fit:
-        return board, board[last].source_index
-    a, b = board[k], board[last]
-    if source_durations[b.source_index] < a.duration:
-        return board, None
-    out = list(board)
-    out[last] = Shot(a.source_index, min(a.source_offset, max(0.0, source_durations[a.source_index] - b.duration)), b.duration)
-    out[k] = Shot(b.source_index, min(b.source_offset, max(0.0, source_durations[b.source_index] - a.duration)), a.duration)
-    return out, a.source_index
+    current, before = fit.get(board[last].source_index), _doubled(board)
+    for best_fit, k in sorted(cands, reverse=True):
+        if current is not None and current >= best_fit:
+            return board, board[last].source_index
+        a, b = board[k], board[last]
+        if source_durations[b.source_index] < a.duration:
+            continue
+        out = list(board)
+        out[last] = Shot(a.source_index, min(a.source_offset, max(0.0, source_durations[a.source_index] - b.duration)), b.duration)
+        out[k] = Shot(b.source_index, min(b.source_offset, max(0.0, source_durations[b.source_index] - a.duration)), a.duration)
+        if not _doubled(out) - before:
+            return out, a.source_index
+    return board, None
 
 
 def motion_matches(board, dna: list) -> int | None:
