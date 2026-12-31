@@ -36,7 +36,7 @@ def recording(tmp_path, monkeypatch):
                 cv2.rectangle(im, (int(a * W), int(b * H)), (int(c * W), int(d * H)), (255, 255, 255), 2)
             out.write(im)
         out.release()
-        monkeypatch.setattr(scene_vision, "words", lambda frame, width=540: iter(within(frame, words)))
+        monkeypatch.setattr(scene_vision, "words", lambda frame, width=540, block=False: iter(within(frame, words)))
         return path
     return make
 
@@ -104,20 +104,32 @@ def test_one_missed_number_drops_them_all(recording, monkeypatch):
     assert "seen_counts" not in social_ui.study(recording([w for w in IG if w[0] != "2"]))["creator"]
 
 
+def test_a_rest_of_the_profile_picture_is_no_name():
+    words = [("»", (.05, .80, .07, .81)), ("9", (.08, .80, .09, .81)), ("olivia_inara", (.17, .80, .4, .81)), ("Folgen", (.65, .81, .78, .825))]
+    assert social_ui.poster([words] * 3, "instagram")["creator_handle"] == "olivia_inara"
+
+
+def test_a_name_read_in_pieces_is_no_name():
+    """ "olivia_inara" must never become the account "olivia"."""
+    words = [("olivia", (.17, .80, .27, .81)), ("inara", (.285, .80, .38, .81)), ("Folgen", (.65, .81, .78, .825))]
+    assert social_ui.poster([words] * 3, "instagram") == {}
+
+
 def test_the_film_disappears_and_the_surface_stays():
     text = np.zeros((400, 400), bool)
-    text[300:372, 40:60] = True
+    text[300:305, 40:60] = True          # as tall as a letter
+    text[320:360, 40:60] = True          # an icon
     frames = [np.full((400, 400, 3), v, np.uint8) for v in (30, 240, 90, 200, 60, 255, 40, 180, 20)]
     for f in frames:
         f[text] = 255
     got = []
-    original, scene_vision.words = scene_vision.words, lambda im, width=540: got.append(im) or iter(())
+    original, scene_vision.words = scene_vision.words, lambda im, width=540, block=False: got.append(im) or iter(())
     try:
         assert social_ui.surface_words(frames) == [[], [], []]
     finally:
         scene_vision.words = original
     name = got[0][20:-20, 20:-20, 0]
-    assert name[10:60, 42:58].max() == 0 and name[10:60, 100:].min() == 255       # letters black, the film white
+    assert name[5:8, 42:58].max() == 0 and name[24:].min() == 255 and name[:, 100:].min() == 255       # only the letter is left
 
 
 @pytest.mark.parametrize("text, value", [("636", 636), ("15,3 Tsd.", 15300), ("1.204", 1204), ("2,1 Mio.", 2100000), ("12.4K", 12400),

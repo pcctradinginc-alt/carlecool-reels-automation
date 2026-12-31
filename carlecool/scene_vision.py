@@ -69,12 +69,13 @@ def text_boxes(frame):
             yield box
 
 
-def words(frame, width=540):
-    """Every readable word: (text, (left, top, right, bottom)), the box as fractions of the frame."""
+def words(frame, width=540, block=False):
+    """Every readable word: (text, (left, top, right, bottom)), the box as fractions of the frame. `block`: the picture is
+    one column of lines (single digits are only found that way)."""
     h, w = frame.shape[:2]
     img = cv2.resize(frame, (width, round(h * width / w)))
     result = subprocess.run(
-        ["tesseract", "stdin", "stdout", "-l", languages(), "--psm", "11", "tsv"],
+        ["tesseract", "stdin", "stdout", "-l", languages(), "--psm", "6" if block else "11", "tsv"],
         input=cv2.imencode(".png", img)[1].tobytes(),
         capture_output=True,
         timeout=20,

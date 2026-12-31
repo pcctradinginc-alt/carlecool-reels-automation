@@ -44,8 +44,10 @@ CLOCK = re.compile(r"\d{1,2}[:.]\d{2}")
 COUNT = re.compile(r"(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(tsd|mio|k|m|b)?\.?", re.I)
 MARK = re.compile(r"tiktok|capcut|kwai|snapchat|likee|©|\(c\)|copyright|www\.|\.com\b|^@[a-z0-9._]{3,}$|filmed|shot\s?by|edit(ed)?\s?by|"
                   r"prod\.", re.I)
+NAME = re.compile(r"[a-z0-9._-]{3,30}")
 NOT_A_NAME = FOLLOW | {"mehr", "more", "reels", "original", "audio", "originalton", "original-audio", "anzeige", "gesponsert", "sponsored"}
 LABELS = {("instagram", 5): ("likes", "comments", "reposts", "shares", "saves"), ("tiktok", 4): ("likes", "comments", "saves", "shares")}
+ICON = 0.014            # taller than this is no letter of the surface
 STRIPS = ((0.0, 0.74, 0.86, 0.93), (0.8, 0.4, 1.0, 0.92))       # name and caption; the column of buttons
 
 
@@ -102,10 +104,15 @@ def surface_words(frames, groups: int = 3) -> list[list[tuple[str, tuple]]]:
         h, w = ink.shape
         seen = []
         for x0, y0, x1, y1 in STRIPS:
-            part = cv2.cvtColor(ink[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)], cv2.COLOR_GRAY2BGR)
+            part = ink[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)].copy()
+            # everything taller than a letter is an icon or the profile picture; never the flat "_" of a user name
+            n, shapes, stats, _ = cv2.connectedComponentsWithStats((part < 160).astype(np.uint8))
+            drop = [i for i in range(1, n) if stats[i, 3] > ICON * h]
+            part[cv2.dilate(np.isin(shapes, drop).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0] = 255
+            part = cv2.cvtColor(part, cv2.COLOR_GRAY2BGR)
             part = cv2.copyMakeBorder(part, 20, 20, 20, 20, cv2.BORDER_CONSTANT, value=(255, 255, 255))
             ph, pw = part.shape[:2]
-            for text, (a, b, c, d) in scene_vision.words(part, 2 * pw):
+            for text, (a, b, c, d) in scene_vision.words(part, 2 * pw, x0 > 0.5):
                 seen.append((text, (x0 + (a * pw - 20) / w, y0 + (b * ph - 20) / h, x0 + (c * pw - 20) / w, y0 + (d * ph - 20) / h)))
         out.append(seen)
     return out
@@ -166,14 +173,19 @@ def poster(per_frame, platform: str) -> dict:
         button = next((b for t, b in low if t.lower().strip("•· ") in FOLLOW), None)
         at = next((t for t, b in low if re.fullmatch(r"@[\w.\-]{3,30}", t)), None)
         beside = [(b[0], t) for t, b in low if button and b[2] <= button[0] + 0.01 and abs(b[1] + b[3] - button[1] - button[3]) < 0.045
-                  and t.lower() not in NOT_A_NAME] if button else []
+                  and t.lower() not in NOT_A_NAME and NAME.fullmatch(t.lower().rstrip(".,•·"))] if button else []
         # on Instagram the name is the upper of two lines beside the button
         if button and beside:
             top = min(b[1] for t, b in low if (b[0], t) in beside)
             beside = [(x, t) for (x, t) in beside if any(t == t2 and b[0] == x and b[1] < top + 0.012 for t2, b in low)]
         raw = at or (min(beside)[1] if beside else "")
+        if beside and not at:       # a name has no gap: another word right beside it means that it was read in pieces
+            mine = next(b for t, b in low if (b[0], t) == min(beside))
+            if any(b is not mine and abs(b[1] + b[3] - mine[1] - mine[3]) < 0.01 and -0.005 < b[0] - mine[2] < 0.03
+                   and sum(c.isalnum() for c in t) >= 2 for t, b in low if t.lower() not in NOT_A_NAME):
+                raw = ""
         text = raw.lstrip("@").lower().rstrip(".,•·")
-        names.append(text if re.fullmatch(r"[a-z0-9._-]{3,30}", text) and not text.isdigit() else "")
+        names.append(text if NAME.fullmatch(text) and not text.isdigit() else "")
     name = steady(names)
     if not name:
         return {}
