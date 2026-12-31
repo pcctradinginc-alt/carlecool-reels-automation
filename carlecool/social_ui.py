@@ -539,6 +539,7 @@ def main(ids) -> int:
     import base64
     import json
     import tempfile
+    import time
     from pathlib import Path
 
     from . import scene_store
@@ -563,14 +564,21 @@ def main(ids) -> int:
             found["finished"] = {"recording": whole, "cuts": cuts}
         for suffix, body in (("json", json.dumps(found, ensure_ascii=False, indent=1).encode()), ("jpg", picture)):
             url = f"/repos/{client.repo}/contents/catalog/ui-check/{name}.{suffix}"
-            try:
-                old = {"sha": client._json("GET", url)["sha"]}
-            except RuntimeError as exc:
-                if "HTTP 404" not in str(exc):
-                    raise
-                old = {}
-            client._json("PUT", url, {"message": "Trial of the app surface detection",
-                                      "content": base64.b64encode(body).decode(), **old})
+            for attempt in range(6):        # trials side by side write into the same repository
+                try:
+                    old = {"sha": client._json("GET", url)["sha"]}
+                except RuntimeError as exc:
+                    if "HTTP 404" not in str(exc):
+                        raise
+                    old = {}
+                try:
+                    client._json("PUT", url, {"message": "Trial of the app surface detection",
+                                              "content": base64.b64encode(body).decode(), **old})
+                    break
+                except RuntimeError as exc:
+                    if attempt == 5 or "HTTP 409" not in str(exc):
+                        raise
+                    time.sleep(2 + 3 * attempt)
         who = found["creator"]
         print(f"{name}: app {found['app'] or 'none'}; user name {'read' if who.get('creator_handle') else 'not read'}"
               f" ({who.get('read_share', 0)}); numbers {'read' if who.get('seen_counts') else 'not read'}; clean picture "
