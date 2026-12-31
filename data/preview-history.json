@@ -10291,6 +10291,44 @@
         "space": "spacious",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-31T10:44:18+00:00",
+      "kind": "test",
+      "run_id": 52949076480,
+      "track_id": "2461963977",
+      "video_ids": [
+        "scene-3c005a5ea92726c63b81ece0a95b07e9",
+        "scene-c0752a7b5bd877a687dd90fe0969de21",
+        "scene-6da544ddc147d70f094c78de170f5c30",
+        "scene-22fdaf81d7c84d93e05dc1ab151bde82",
+        "scene-fd41cecba37a208a8486f98a4eefc1b8",
+        "scene-c8779cf6f71847dcbaf2dc2346e627f3",
+        "scene-3a6fd700527809ec2e97bacf3349a1b8",
+        "scene-b416e490100d83cc5baa81127c67ace8"
+      ],
+      "sha256": "4d3c8559912d01226e6d7b1fcbb3c347f79f1c04ced362826a89ab990e1daec6",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "urban_raw",
+      "dominant_colour": "Acid Concrete",
+      "director_version": "3.5.0",
+      "chapter": "0x",
+      "variant": "A",
+      "colour_world": "urban_raw",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "spacious",
+        "bpm": 143.6
+      }
     }
   ]
 }
