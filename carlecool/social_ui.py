@@ -38,7 +38,7 @@ STATUS_BAR = 0.05       # clock and battery stand above this line
 PLACES = 0.85           # a cut that much smaller is taken when it keeps the head or the legs
 
 APP_WORDS = {
-    "instagram": {"reels", "freunde", "friends", "folgen", "follow", "gefolgt", "kommentar", "mehr"},
+    "instagram": {"reels", "freunde", "friends", "folgen", "follow", "gefolgt", "kommentar", "mehr", "edits"},
     "tiktok": {"entdecken", "explore", "following", "you", "dich", "posteingang", "inbox", "profil", "profile", "shop", "live"},
     "youtube": {"shorts", "abonnieren", "subscribe", "remix"},
 }
@@ -52,6 +52,8 @@ NAME = re.compile(r"[a-z0-9._-]{3,30}")
 NOT_A_NAME = FOLLOW | {"mehr", "more", "reels", "original", "audio", "originalton", "original-audio", "anzeige", "gesponsert", "sponsored"}
 LABELS = {("instagram", 5): ("likes", "comments", "reposts", "shares", "saves"), ("tiktok", 4): ("likes", "comments", "saves", "shares")}
 ICON = 0.014            # taller than this is no letter of the surface
+COLUMN = (0.06, 0.38)   # the column of buttons: half its width with the widest number, and where it starts at the latest
+CUT = 2                 # version of the clean cut; an older one of the same recording makes room for a new one
 STRIPS = ((0.0, 0.74, 0.86, 0.93), (0.8, 0.4, 1.0, 0.92))       # name and caption; the column of buttons
 
 
@@ -197,15 +199,16 @@ def poster(per_frame, platform: str) -> dict:
             "read_share": round(names.count(name) / len(names), 2)}
 
 
-def app_of(per_frame) -> str:
-    """Which app this is, or "" when the recording shows none."""
+def app_of(per_frame, column=()) -> str:
+    """Which app this is, or "" when the recording shows none. With its column of buttons in the picture, two words are
+    enough: a post opened from a profile shows no headings, and small words in front of a busy picture are often missed."""
     seen = Counter()
     for words in per_frame:
         texts = {t.lower().strip(".,!•· ") for t, b in words if b[1] < 0.16 or b[1] > 0.7}
         for app, own in APP_WORDS.items():
             seen[app] += len(texts & own)
     app, n = seen.most_common(1)[0] if seen else ("", 0)
-    return app if n >= len(per_frame) else ""       # one word per frame on average
+    return app if n >= (min(2, len(per_frame)) if column else len(per_frame)) else ""       # else one word per frame on average
 
 
 def marks(per_frame, inside) -> list[str]:
@@ -231,8 +234,9 @@ def _boxes(mask, x0, y0, x1, y1) -> list[tuple]:
             for a, b, c, d, size in stats[1:n] if size >= 12]
 
 
-def zones(per_frame, mask, rows, surface=()) -> list[tuple]:
-    """The areas of the app: top bar, column of buttons, name and caption with everything below."""
+def zones(per_frame, mask, rows, surface=(), column_of=()) -> list[tuple]:
+    """The areas of the app: top bar, column of buttons (`column_of`: as `buttons` saw it), name and caption with everything
+    below."""
     stay = scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame])
     out = []
     # top: clock and battery, then the app's own heading (back arrow, "Reels")
@@ -245,7 +249,11 @@ def zones(per_frame, mask, rows, surface=()) -> list[tuple]:
     icons = [b for b in _boxes(mask, 0.8, 0.25, 1, 0.97) if b[3] - b[1] < 0.06 and b[2] - b[0] < 0.12]
     middle = float(np.median([(b[0] + b[2]) / 2 for b in column or icons])) if column or icons else 0.0
     column += [b for b in icons if abs((b[0] + b[2]) / 2 - middle) < 0.03]      # what stands above or below the numbers
-    if len({round((b[1] + b[3]) / 2, 1) for b in column}) >= 3:
+    if column_of:       # seen as shapes: no number has to be read
+        middle = float(np.median([(b[0] + b[2]) / 2 for b in column_of]))
+        column = [b for b in column if abs((b[0] + b[2]) / 2 - middle) < 0.03]
+        column += [*column_of, (middle - COLUMN[0], COLUMN[1], middle, COLUMN[1])]
+    if column_of or len({round((b[1] + b[3]) / 2, 1) for b in column}) >= 3:
         out.append((max(0.0, min(b[0] for b in column) - PAD), max(0.0, min(b[1] for b in column) - PAD), 1.0, 1.0))
     # bottom: from the line with the follow button (or the first lasting text) down
     def line(words):
@@ -253,6 +261,9 @@ def zones(per_frame, mask, rows, surface=()) -> list[tuple]:
                    default=None)
     low = [y for y in map(line, list(per_frame) + list(surface)) if y is not None]
     y = float(np.median(low)) - 0.012 if len(low) >= 3 else min((b[1] for b in stay if b[1] > 0.7 and b[0] < 0.6), default=None)
+    badge = [b[1] for words in [*per_frame, *surface] for t, b in words if t.lower().strip(".,•· ") == "edits" and b[1] > 0.6 and b[0] < 0.4]
+    if len(badge) >= 2:     # "Mit Edits erstellt" stands above the name, on a coloured field a little taller than its letters
+        y = min(y if y is not None else 1.0, float(np.median(badge)) - 0.012)
     if y is not None:
         out.append((0.0, max(0.0, y - PAD), 1.0, 1.0))
     # what is no film at all
@@ -400,7 +411,8 @@ def study(src) -> dict:
         raise ValueError("No frames")
     h, w = frames[0].shape[:2]
     per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
-    app = app_of(per_frame)
+    column = buttons(frames)
+    app = app_of(per_frame, column)
     rows = film_rows(frames)
     result = {"app": app, "size": [w, h], "creator": {}, "zones": [], "rows": list(rows), "areas": [], "marks": [], "refused": ""}
     if not app:
@@ -411,7 +423,7 @@ def study(src) -> dict:
     names = LABELS.get((app, len(seen)))
     if names:       # one number missed would shift all the others: then none is kept
         result["creator"]["seen_counts"] = dict(zip(names, seen))
-    result["zones"] = zones(per_frame, still_edges(frames), rows, surface)
+    result["zones"] = zones(per_frame, still_edges(frames), rows, surface, column)
     areas = places(w, h, result["zones"])
     if not areas or (areas[0][3] - areas[0][1]) * 9 / 16 < MIN_SIDE:
         return dict(result, refused="crop too small")
@@ -422,10 +434,16 @@ def study(src) -> dict:
     return result
 
 
+def clean(entry) -> bool:
+    """Whether this cut of the archive was made by today's rules for recordings of an app."""
+    return (entry.get("prep") or {}).get("v", 1) >= CUT
+
+
 def left_over(piece) -> str:
     """The finished cut once more: "app" when something of the surface is still there, "text" for other lasting text."""
-    per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in pictures(piece, 6)]
-    if left_over_words(per_frame):
+    frames = pictures(piece, 6)
+    per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
+    if left_over_words(per_frame) or buttons(frames):
         return "app"
     return "text" if scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame], share=0.6) else ""
 
@@ -609,9 +627,12 @@ def main(ids) -> int:
     import time
     from pathlib import Path
 
-    from . import scene_store
+    from . import creators, scene_store
     client, bucket, clips = scene_store.runtime()
     known = {str(e.get("camera_id")): (e["source_hash"], str(e.get("theme") or "")) for e in clips.values() if e.get("camera_id")}
+    theme_of = {name[:8]: theme for name, (_, theme) in known.items()}
+    for sha, record in creators.read(client)[0].items():        # originals without a single usable cut
+        known.setdefault(str(record.get("id")), (sha, theme_of.get(str(record.get("id"))[:8], "")))
     for name in ids:
         sha, theme = known[name]
         with tempfile.TemporaryDirectory() as td:

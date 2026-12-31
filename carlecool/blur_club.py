@@ -57,8 +57,9 @@ PLACES = ("street", "concrete", "bridge", "archway", "urban", "crossing", "cross
           "fog", "dark", "courtyard", "industrial", "backlight", "dust", "sidewalk", "sneakers", "hooded",
           "silhouette", "silhouettes", "haze", "smoke", "mist", "blurred", "light trails", "shadow")   # the figure on the cover
 # Phone recordings that were cut before the import knew app surfaces: buttons, numbers and names are in every one of
-# their old cuts (measured 31 Dec). A clean cut of the same recording ("prep") is welcome.
-WITH_APP = frozenset(f"CEC-BAL-07{n}" for n in range(1, 9))
+# their old cuts (measured 31 Dec); in two later ones the crop left a strip of the buttons (seen 31 Dec). A clean cut of
+# the same recording by today's rules (social_ui.clean) is welcome.
+WITH_APP = frozenset([*(f"CEC-BAL-07{n}" for n in range(1, 9)), "CEC-HIP-059", "CEC-HIP-067"])
 DARK = 0.34            # mean brightness (0–1) up to which step dance fits the underground
 MAX_FLASHES = 3        # per second in the finished Reel, WCAG 2.3.1
 SCENE_FLASHES = 2      # ... and in a scene: cuts and contrast of the edit come on top
@@ -282,8 +283,10 @@ def group(entry):
     if chosen() and entry.get("camera_id") not in chosen():
         return None
     from .theme_gate import _has, _norm
-    if entry.get("camera_id") in WITH_APP and not entry.get("prep"):
-        return None
+    if entry.get("camera_id") in WITH_APP:
+        from .social_ui import clean
+        if not clean(entry):
+            return None
     title, theme = _norm(str(entry.get("title") or "")), entry.get("theme")
 
     def names(words):

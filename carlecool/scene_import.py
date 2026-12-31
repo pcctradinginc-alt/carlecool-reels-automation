@@ -211,6 +211,7 @@ def owner_reviewed(job, origin):
 
 
 def analyze(src, job, work, existing, clip, predict, publish, describe=None):
+    from . import social_ui
     info = owner_footage.probe(src)
     with src.open("rb") as stream:
         origin = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -222,8 +223,9 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
     if not 2 <= info["duration"] <= 7200:
         raise ValueError("Duration outside 2s-2h")
     # A recording that came in with the app around it before is cut anew: its old cuts do not count as the same picture.
+    # So does a cut by an older version of the clean picture.
     marks = [e["marks"] for e in existing.values()
-             if not (reviewed and job.get("app_surface") and e.get("source_hash") == origin and not e.get("prep"))]
+             if not (reviewed and job.get("app_surface") and e.get("source_hash") == origin and not social_ui.clean(e))]
     stats = Counter()
     cap = max_per_source()
     kept = []  # (match, quality, cid, entry, piece, signature) — published at the end
@@ -235,7 +237,6 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             stats["below_rank"] += 1
         del kept[limit:]
 
-    from . import social_ui
     from .camera_batch import CameraJob, montage_windows, overlay_zones
     zones = overlay_zones(job) if reviewed else []
     surface = job.get("app_surface") if reviewed else None      # recording with an app around the film (social_ui)
@@ -251,7 +252,7 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             stats["short"] += 1
             continue
         start, length = window
-        cid = "scene-" + digest(f"{origin}:{start}:{length}{':clean' if surface else ''}".encode())[:32]
+        cid = "scene-" + digest(f"{origin}:{start}:{length}{f':clean{social_ui.CUT}' if surface else ''}".encode())[:32]
         piece = work / (cid + ".mp4")
         if cid in existing:
             stats["duplicate"] += 1
@@ -367,7 +368,7 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             "attribution": str(job.get("attribution") or "")[:200] or None,
         }
         if area:
-            entry["prep"] = {"app": surface["app"], "width": shot["width"], "motion": shot["motion"],
+            entry["prep"] = {"v": social_ui.CUT, "app": surface["app"], "width": shot["width"], "motion": shot["motion"],
                              "warnings": shot["warnings"] + (["Schrift im Bild"] if left == "text" else [])}
         # strongest first: relevance to the director's theme, then the "moment" (peak of
         # action / emotion inside the clip), then picture quality
