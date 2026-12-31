@@ -61,6 +61,36 @@ def test_every_pair_gets_its_own_song_and_no_title_is_printed(monkeypatch, tmp_p
             sp.load_songs(tmp_path, only, total)
 
 
+def test_the_nine_reels_of_the_ep_each_with_their_own_song_and_scenes(monkeypatch, tmp_path):
+    from carlecool import blur_club
+    pairs = sp.ep_pairs()
+    assert list(pairs)[:4] == ["01-00-A", "02-00-B", "03-00-C", "04-0x-A"] and len(pairs) == 9
+    assert sp.wanted(pairs, "0x") == ["04-0x-A", "05-0x-B", "06-0x-C"] and sp.wanted(pairs, "05-0x-B") == ["05-0x-B"]
+    config = blur_club.settings()["chapters"]
+    for p in pairs.values():          # every known drop lies inside the part of the song this Reel plays, or the part has none
+        reel = blur_club.use(p["track"], p["variant"])
+        assert p["track"] == str(config[p["chapter"]]["track_id"]) and reel["variant"] == p["variant"]
+        assert len(p["drops"]) == len(set(p["drops"]))
+    blur_club.reset()
+    clips = {}
+    for world, theme in (("ballet", "ballet_dance"), ("dance", "hiphop"), ("club", "nightlife_dj"), ("light", "light_art")):
+        for n in range(40):
+            clips[f"{world}{n:02d}"] = {"id": f"{world}{n:02d}", "world": world, "theme": theme, "seconds": 9.0 if n % 2 else 4.0,
+                                        "source_hash": f"{world}-film-{n % 20}", "dna": {"quality": n / 40, "luma": .2}}
+    monkeypatch.setattr(blur_club, "group", lambda e: e["world"])
+    a, b, c = (sp.ep_clips(clips, pairs[n], {}) for n in ("01-00-A", "02-00-B", "03-00-C"))
+    assert len(a) == len(set(a)) == sum(sp.EP_WORLDS.values()) and not set(a) & set(b)     # other scenes for each variant
+    assert {clips[i]["seconds"] for i in c} == {9.0}                                       # a long Reel needs long scenes
+    assert len({clips[i]["source_hash"] for i in a if clips[i]["world"] == "ballet"}) == sp.EP_WORLDS["ballet"]
+    assert blur_club.REEL is None
+    tracks = [SimpleNamespace(id=t, title="secret") for t in (config["0x"]["track_id"], config["00"]["track_id"])]
+    monkeypatch.setattr("carlecool.soundcloud.fetch_tracks", lambda s, session=None, pool=None: tracks)
+    monkeypatch.setattr("carlecool.audio.locate_original", lambda t, target: target.write_bytes(str(t.id).encode()) and target)
+    only = {n: pairs[n] for n in sp.wanted(pairs, "00")}
+    sp.load_songs(tmp_path, only, 9)
+    assert all((tmp_path / f"songs/{n}.mp3").read_text() == str(config["00"]["track_id"]) for n in only)
+
+
 def test_soundcloud_is_asked_for_one_token_only(monkeypatch):
     import requests
     asked = []
@@ -263,4 +293,10 @@ def test_a_job_that_died_without_a_report_is_named_too(monkeypatch, tmp_path):
     monkeypatch.setattr("sys.argv", ["x", "join", str(tmp_path), "--real", "8"])
     with pytest.raises(SystemExit):
         sp.main()
-    assert 'join parts --real "$PAIRS" --first "$FIRST"' in WORKFLOW.read_text()
+    text = WORKFLOW.read_text()      # the report knows the plan of the jobs, for both sets of pairs
+    assert "join parts $WHICH" in text and 'fetch "$RUNNER_TEMP/pairs" $WHICH' in text
+    assert "&& '--ep' || format('--real {0} --first {1}', inputs.pairs || '12', inputs.first || '1')" in text
+    monkeypatch.setattr("sys.argv", ["x", "join", str(tmp_path), "--ep"])
+    with pytest.raises(SystemExit):
+        sp.main()
+    assert set(sp.ep_pairs()) <= set(json.loads((tmp_path / "report.json").read_text())["missing"])

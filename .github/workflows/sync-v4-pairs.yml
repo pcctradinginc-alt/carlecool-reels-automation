@@ -5,6 +5,11 @@ name: Sync V4 — compare with V3 on real songs (private, no mail, no publishing
 on:
   workflow_dispatch:
     inputs:
+      set:
+        description: 'directors = real songs across all directors, blur_club = the nine Reels of the EP'
+        type: choice
+        options: [directors, blur_club]
+        default: directors
       pairs:
         description: 'Pairs in total, 1 to 30 (six per round, one per director); each needs its own song'
         type: string
@@ -21,6 +26,7 @@ concurrency:
 env:
   PAIRS: ${{ inputs.pairs || '12' }}
   FIRST: ${{ inputs.first || '1' }}
+  WHICH: ${{ inputs.set == 'blur_club' && '--ep' || format('--real {0} --first {1}', inputs.pairs || '12', inputs.first || '1') }}
   FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
   TAG: ab-sync-v4-${{ github.run_number }}
 jobs:
@@ -43,7 +49,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        director: [sport, woodkid, dexter_navy, anthony_mandler, visual_sampling, diamond_visuals]
+        # one job per director, or per chapter of the EP
+        director: ${{ fromJSON(inputs.set == 'blur_club' && '["00","0x","ff"]' || '["sport","woodkid","dexter_navy","anthony_mandler","visual_sampling","diamond_visuals"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,7 +75,7 @@ jobs:
           SC_ALLOW_OFFICIAL_DOWNLOADS: ${{ vars.SC_ALLOW_OFFICIAL_DOWNLOADS }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: PYTHONPATH=. python scripts/sync_v4_pairs.py fetch "$RUNNER_TEMP/pairs" --real "$PAIRS" --first "$FIRST" --only "${{ matrix.director }}"
+        run: PYTHONPATH=. python scripts/sync_v4_pairs.py fetch "$RUNNER_TEMP/pairs" $WHICH --only "${{ matrix.director }}"
       - name: Render each pair (no access to anything)
         run: PYTHONPATH=. python scripts/sync_v4_pairs.py render "$RUNNER_TEMP/pairs" --jobs 2
       - name: Measure the finished files
@@ -112,7 +119,7 @@ jobs:
       - name: All pairs together
         run: |
           set -euo pipefail
-          python scripts/sync_v4_pairs.py join parts --real "$PAIRS" --first "$FIRST" | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/sync_v4_pairs.py join parts $WHICH | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
