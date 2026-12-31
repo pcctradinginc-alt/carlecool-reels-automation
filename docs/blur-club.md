@@ -221,20 +221,25 @@ drei anderen Verfahren bestätigt die Schnitte (32 und 34 von 41, Zufall 20); da
 
 ### Mit Pflichtprüfungen (31. Dezember, neun Paare)
 
-| | vorher (52949116220) | erster Lauf (52975363564) | zweiter Lauf (52981684339) |
-|---|---|---|---|
-| Reels, die alle Pflichtpunkte erfüllen | nicht geprüft | 5 von 9 | **9 von 9** |
-| Schnitte ±80 ms | 90 % | 93 % | **100 %** |
-| Mittlerer Fehler der Schnitte | 14 ms | 11,6 ms | **8,2 ms** |
-| Sichtbare Bewegungen auf einem Akzent (Zufall 46 bis 47 %) | 46 % | 82 % (18 von 22) | **95 %** (21 von 22) |
-| Übersteuerter Ton | 1 von 9 | 0 | **0** (höchste Spitze −1,2 dBTP) |
-| Zweimal abgespielt ohne Bruch | nicht geprüft | 9 von 9 | **9 von 9** (Taktfehler 5 bis 31 ms) |
-| Reels mit Schrift oder App im Bild | nicht geprüft | 1 (verworfen) | **0**, eines davon nach seiner einen Reparatur |
+| | vorher (52949116220) | erster Lauf (52975363564) | zweiter Lauf (52981684339) | Palette vom Cover (52990289013) |
+|---|---|---|---|---|
+| Reels, die alle Pflichtpunkte erfüllen | nicht geprüft | 5 von 9 | 9 von 9 | **9 von 9** |
+| Schnitte ±80 ms | 90 % | 93 % | 100 % | **100 %** |
+| Mittlerer Fehler der Schnitte | 14 ms | 11,6 ms | 8,2 ms | **8,2 ms** |
+| Sichtbare Bewegungen auf einem Akzent (Zufall 46 bis 47 %) | 46 % | 82 % (18 von 22) | 95 % (21 von 22) | **92 %** (23 von 25) |
+| Übersteuerter Ton | 1 von 9 | 0 | 0 | **0** (höchste Spitze −1,2 dBTP) |
+| Zweimal abgespielt ohne Bruch | nicht geprüft | 9 von 9 | 9 von 9 | **9 von 9** (Taktfehler 5 bis 31 ms) |
+| Reels mit Schrift oder App im Bild | nicht geprüft | 1 (verworfen) | 0, eines davon nach seiner einen Reparatur | **0**, ohne Reparatur |
 
 Damit jeder Schnitt sitzt, entfällt ein Schnitt, unter dem kein Akzent zu hören ist; Clips mit Schrift fallen schon vor dem
 Schnitt heraus. Die Maßstäbe sind dieselben geblieben.
 
-**Weiter schwach.** Die 95 % stehen auf nur 22 messbaren Bewegungen in neun Reels, [ff] A hat gar keine. Die ältere Loop-Messung
+Der letzte Lauf hat die neun Reels aus denselben Clips noch einmal erzeugt, nur mit der Palette vom Cover. Identisch geschnitten
+sind davon vier (02, 03, 05, 08); bei den anderen fünf hat V4 das gefärbte Bild neu vermessen und einzelne Ausschnitte
+verschoben. Anteil des Bildes in einer Farbe des Covers, alte gegen neue Palette: [00] B 10 → 12 %, [0x] B 20 → 16 % (vorher fast
+nur umgefärbtes Gelbgrün, jetzt Lavendel, Cloud Blue und Rosa), [ff] B 9 → 15 %. Der Look bleibt mit 45 % Stärke bewusst dezent.
+
+**Weiter schwach.** Die 92 % stehen auf nur 25 messbaren Bewegungen in neun Reels, [ff] A hat nur eine. Die ältere Loop-Messung
 meldet bei sechs Reels weiter 83 bis 204 ms (siehe „Zwei Loop-Messungen“).
 
 ## Bewusst noch nicht gebaut (P2)

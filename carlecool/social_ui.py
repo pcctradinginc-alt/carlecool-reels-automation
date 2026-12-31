@@ -234,9 +234,9 @@ def _boxes(mask, x0, y0, x1, y1) -> list[tuple]:
             for a, b, c, d, size in stats[1:n] if size >= 12]
 
 
-def zones(per_frame, mask, rows, surface=(), column_of=()) -> list[tuple]:
+def zones(per_frame, mask, rows, surface=(), column_of=(), fields=()) -> list[tuple]:
     """The areas of the app: top bar, column of buttons (`column_of`: as `buttons` saw it), name and caption with everything
-    below."""
+    below, from the badge above them on (`fields`: as `badges` saw it)."""
     stay = scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame])
     out = []
     # top: clock and battery, then the app's own heading (back arrow, "Reels")
@@ -261,9 +261,8 @@ def zones(per_frame, mask, rows, surface=(), column_of=()) -> list[tuple]:
                    default=None)
     low = [y for y in map(line, list(per_frame) + list(surface)) if y is not None]
     y = float(np.median(low)) - 0.012 if len(low) >= 3 else min((b[1] for b in stay if b[1] > 0.7 and b[0] < 0.6), default=None)
-    badge = [b[1] for words in [*per_frame, *surface] for t, b in words if t.lower().strip(".,•· ") == "edits" and b[1] > 0.6 and b[0] < 0.4]
-    if len(badge) >= 2:     # "Mit Edits erstellt" stands above the name, on a coloured field a little taller than its letters
-        y = min(y if y is not None else 1.0, float(np.median(badge)) - 0.012)
+    if fields:
+        y = min([b[1] for b in fields] + ([y] if y is not None else []))
     if y is not None:
         out.append((0.0, max(0.0, y - PAD), 1.0, 1.0))
     # what is no film at all
@@ -411,7 +410,7 @@ def study(src) -> dict:
         raise ValueError("No frames")
     h, w = frames[0].shape[:2]
     per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
-    column = buttons(frames)
+    column, fields = buttons(frames), badges(frames)
     app = app_of(per_frame, column)
     rows = film_rows(frames)
     result = {"app": app, "size": [w, h], "creator": {}, "zones": [], "rows": list(rows), "areas": [], "marks": [], "refused": ""}
@@ -423,7 +422,7 @@ def study(src) -> dict:
     names = LABELS.get((app, len(seen)))
     if names:       # one number missed would shift all the others: then none is kept
         result["creator"]["seen_counts"] = dict(zip(names, seen))
-    result["zones"] = zones(per_frame, still_edges(frames), rows, surface, column)
+    result["zones"] = zones(per_frame, still_edges(frames), rows, surface, column, fields)
     areas = places(w, h, result["zones"])
     if not areas or (areas[0][3] - areas[0][1]) * 9 / 16 < MIN_SIDE:
         return dict(result, refused="crop too small")
@@ -481,11 +480,14 @@ def in_place(per_frame, wanted, times: int = 2) -> list[tuple]:
 
 
 def surface_in(per_frame) -> list[tuple]:
-    """Words of an app, a clock at the top, or at least two numbers above each other at the right edge."""
+    """Words of an app, a clock at the top, or at least two numbers above each other at the right edge (their middles stand
+    on one line; two branches read as "7" somewhere at the edge do not)."""
     out = in_place(per_frame, lambda t: t.lower().strip(".,•· ") in SURE_WORDS)
     out += [s for s in in_place(per_frame, lambda t: CLOCK.fullmatch(t.strip())) if s[1][3] < 0.12]
     column = [s for s in in_place(per_frame, lambda t: number(t) is not None, 3) if s[1][0] > 0.8]
-    return out + (column if len({round(b[1], 2) for _, b in column}) >= 2 else [])
+    above = [s for s in column if any(round(s[1][1], 2) != round(o[1][1], 2) and
+                                      abs(s[1][0] + s[1][2] - o[1][0] - o[1][2]) / 2 < COLUMN[0] for o in column)]
+    return out + above
 
 
 def signed(per_frame) -> list[tuple]:
@@ -537,6 +539,21 @@ def buttons(frames) -> list[tuple]:
             if len(line) > len(best):
                 best = list(line)
     return best if len(best) >= 3 else []
+
+
+def badges(frames) -> list[tuple]:
+    """The field "Mit Edits erstellt" above the name: strongly coloured, still, always as wide and as flat (measured on 21
+    recordings: found in the two that have it, at one place to a thousandth, and nothing else taken for it)."""
+    if len(frames) < 4:
+        return []
+    w, h = 540, 960
+    small = [cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA) for f in frames]
+    move = np.percentile(small, 85, axis=0) - np.percentile(small, 15, axis=0)
+    _, colour, light = cv2.split(cv2.cvtColor(np.median(small, axis=0).astype(np.uint8), cv2.COLOR_BGR2HSV))
+    field = ((move.max(axis=2) < 24) & (colour > 150) & (light > 120)).astype(np.uint8)
+    n, _, stats, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(field, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)))
+    return [(a / w, b / h, (a + c) / w, (b + d) / h) for a, b, c, d, size in stats[1:n]
+            if b > 0.6 * h and a < 0.2 * w and 0.2 < c / w < 0.45 and 0.02 < d / h < 0.045 and size > 0.85 * c * d]
 
 
 def finished(path, cuts=(), own=(), tell=False, reads=READS) -> dict:

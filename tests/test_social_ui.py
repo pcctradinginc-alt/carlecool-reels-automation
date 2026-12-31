@@ -255,12 +255,20 @@ def test_a_button_nobody_read_is_not_in_the_cut():
 
 
 def test_the_edits_badge_is_part_of_the_surface():
-    mask, badge = np.zeros((585, 270), np.uint8), ("Edits", (.19, .752, .25, .764))
-    words = [[("Folgen", (.65, .81, .78, .825))] + ([badge] if n in (1, 4) else []) for n in range(6)]
-    low = min(z[1] for z in social_ui.zones(words, mask, (0, 1)) if z[3] == 1.0)
-    assert low < .74                                                        # the coloured field around the letters too
-    assert social_ui.left_over_words([[badge]] * 2)
-    assert min(z[1] for z in social_ui.zones([w[:1] for w in words], mask, (0, 1)) if z[3] == 1.0) > .78
+    rng, mask, words = np.random.default_rng(5), np.zeros((585, 270), np.uint8), [[("Folgen", (.65, .81, .78, .825))]] * 6
+    pictures = [np.repeat(np.repeat(rng.integers(20, 200, (32, 18, 3), np.uint8), 30, axis=0), 30, axis=1) for _ in range(8)]
+    assert social_ui.badges(pictures) == []
+    passing = [f.copy() for f in pictures]
+    for n, f in enumerate(passing):
+        f[600 + 8 * n:629 + 8 * n, 22:196] = (230, 30, 150)                 # something coloured that moves is film
+    assert social_ui.badges(passing) == []
+    for f in pictures:
+        f[711:740, 22:196] = (230, 30, 150)
+    found = social_ui.badges(pictures)
+    assert len(found) == 1 and abs(found[0][1] - .74) < .005
+    low = min(z[1] for z in social_ui.zones(words, mask, (0, 1), (), (), found) if z[3] == 1.0)
+    assert low < .735 and min(z[1] for z in social_ui.zones(words, mask, (0, 1)) if z[3] == 1.0) > .78
+    assert social_ui.left_over_words([[("Edits", (.19, .95, .25, .965))]] * 2)      # and a rest of it is a rest of the app
 
 
 def test_buttons_in_the_finished_cut_are_an_app(monkeypatch):
@@ -278,4 +286,4 @@ def test_an_older_clean_cut_makes_room_for_a_new_one():
     assert not social_ui.clean({}) and not social_ui.clean({"prep": {"app": "instagram"}})
     assert social_ui.clean({"prep": {"v": social_ui.CUT}})
     from carlecool import blur_club
-    assert {"CEC-HIP-059", "CEC-HIP-067"} <= blur_club.WITH_APP             # a strip of the buttons is in their first cuts
+    assert {"CEC-HIP-059", "CEC-HIP-067", "CEC-HIP-075"} <= blur_club.WITH_APP      # a rest of the app is in their first cuts

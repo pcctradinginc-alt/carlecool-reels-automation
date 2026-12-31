@@ -147,6 +147,10 @@ def test_the_own_line_at_the_start_is_not_a_fault_and_an_app_is(tmp_path, reader
     assert social_ui.finished(path)["found"][0]["what"] == "mark"
     reader(lambda n: [("12,4K", (.9, .5, .96, .51)), ("318", (.9, .6, .96, .61))] if n > 7 else [])
     assert social_ui.finished(path)["found"][0]["what"] == "app"                 # the numbers under the buttons
+    reader(lambda n: [("99", (.90, .5, .94, .51)), ("251 Tsd.", (.867, .6, .972, .61))] if n > 7 else [])
+    assert social_ui.finished(path)["found"][0]["what"] == "app"                 # a wide number has the same middle
+    reader(lambda n: [("7", (.961, .121, 1.0, .144)), ("7", (.87, .49, .919, .514))])      # twigs and a window (CEC-HIP-059)
+    assert social_ui.finished(path)["clean"]
 
 
 def test_buttons_stand_still_before_a_moving_picture():
