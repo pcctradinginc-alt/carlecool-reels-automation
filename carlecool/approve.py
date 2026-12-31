@@ -139,6 +139,10 @@ def validate_footage_rights(approval: dict) -> None:
             label = {'nasa': 'NASA', 'nara': 'National Archives', 'wikimedia': 'Wikimedia Commons', 'dvids': 'DVIDS'}.get(
                 name, name.capitalize())
             raise RuntimeError(f'{label} credit missing from approved caption ({missing})')
+    for entry in sources:       # own archive, CC BY: only with the author's name
+        if entry.get('provider') == 'upload' and str(entry.get('licence') or '').startswith('CC BY') and not (
+                entry.get('creator') and entry['creator'] in caption):
+            raise RuntimeError('Author credit of a CC BY scene missing from approved caption')
 
 
 def publish_via_zernio(issue_number: int, approval: dict, metadata: dict,

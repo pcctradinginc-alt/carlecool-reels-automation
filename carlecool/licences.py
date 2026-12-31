@@ -12,6 +12,7 @@ from __future__ import annotations
 import base64
 from datetime import datetime, timezone
 import json
+import re
 import time
 
 import requests
@@ -42,6 +43,40 @@ DEFAULTS = {
     "upload": ("Own recording or licence of the owner (CarleCool)", ""),
     "ai": ("AI-generated footage (LTX-2.3); distribution subject to applicable terms", "https://huggingface.co/Lightricks/LTX-2.3/blob/main/LICENSE"),
 }
+
+
+CC_BY = re.compile(r"(?:Creative Commons Attribution|CC BY) (\d\.\d)")
+PLACE = re.compile(r"\s*\(([^()]+)\)\s*$")     # "Name (YouTube)"
+
+
+def needs_author(entry: dict) -> bool:
+    """A scene of the private archive under CC BY: free to use as long as its author is named."""
+    return bool(CC_BY.search(str((entry.get("provenance") or {}).get("licence") or "")))
+
+
+def with_author(entry: dict) -> dict:
+    """The author and the real licence of a CC BY scene as clip fields (31 Dec: the name was only kept in the private
+    index, so the caption never carried the credit the licence asks for)."""
+    if needs_author(entry):
+        facts = entry["provenance"]
+        named = str(facts.get("attribution") or "")
+        place = PLACE.search(named)
+        entry["creator_name"] = PLACE.sub("", named).strip()
+        entry["licence"] = (f"CC BY {CC_BY.search(facts['licence'])[1]}" + (f" ({place[1]})" if place else ""))
+        entry["licence_url"] = facts.get("licence_url") or entry.get("licence_url")
+    return entry
+
+
+def author_credit(videos) -> str:
+    """"Name, Name (YouTube, CC BY 3.0, edited)" for the uploads that need it, one group per licence."""
+    groups: dict[str, list[str]] = {}
+    for v in videos:
+        licence = str(getattr(v, "licence", "") or "")
+        if v.source == "upload" and licence.startswith("CC BY") and v.creator_name:
+            place = PLACE.search(licence)
+            terms = ", ".join(([place[1]] if place else []) + [PLACE.sub("", licence), "edited"])
+            groups.setdefault(terms, []).append(v.creator_name)
+    return " · ".join(f"{', '.join(dict.fromkeys(names))} ({terms})" for terms, names in groups.items())
 
 
 def _contents_bytes(item, **kw):  # >1 MB files (review.contents_bytes); defined before any __main__ use
