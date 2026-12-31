@@ -310,13 +310,13 @@ def _overlap(window, taken) -> float:
     return max((min(window[1], b) - max(window[0], a) for a, b in taken), default=0.0)
 
 
-def _exchange(board, value, fixed, durations, groups, coherence, report, spare=()):
+def _exchange(board, value, fixed, durations, groups, coherence, report, spare=(), most=None):
     """Two free shots change clips, or a clip of the Reel's pool that is not in the edit yet takes a
-    shot, while the plan gains more than the edit loses."""
+    shot, while the plan gains more than the edit loses. `most`: so many exchanges, else one for every four shots."""
     board = list(board)
     free = [i for i in range(len(board)) if i not in fixed]
     base = coherence(board)
-    for _ in range(max(1, len(board) // 4)):
+    for _ in range(most or max(1, len(board) // 4)):
         best = None
 
         def offer(gain, out, *what):
@@ -401,7 +401,10 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
         middle = starts[i] + board[i].duration / 2
         if any(a <= middle < b for a, b in calm):     # the break belongs to calm and flowing pictures
             fits = (records.get(source) or {}).get("fits") or {}
-            return 0.5 * max(fits.get("hold", 0.0), fits.get("flow", 0.0)) - 0.3 * fits.get("hit", 0.0)
+            calm_ = 0.5 * max(fits.get("hold", 0.0), fits.get("flow", 0.0)) - 0.3 * fits.get("hit", 0.0)
+            # with `care` a break is no free ticket: a stroke that shows while nothing is heard is beside the music too
+            window = still(source, i) if care else None
+            return calm_ + (min(0.0, window["score"]) if window else -NO_CLEAN_WINDOW if care else 0.0)
         got = ways(source, i)
         if care:
             calmer = still(source, i)
@@ -410,7 +413,7 @@ def plan(board, grid: dict, records: dict, durations, *, fixed=frozenset(), keep
             return max(0.0, got[0]["score"])
         return 0.0 if clean(source, board[i].duration) else -NO_CLEAN_WINDOW
     board = _exchange(board, value, set(fixed) | set(keep_clip) | {payoff}, durations, groups, coherence, report,
-                      spare)
+                      spare, len(board) if care else None)
 
     taken: dict[int, list] = {}
     for i in fixed:

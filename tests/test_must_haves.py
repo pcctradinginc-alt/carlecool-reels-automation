@@ -137,8 +137,16 @@ def test_the_own_line_at_the_start_is_not_a_fault_and_an_app_is(tmp_path, reader
     reader(lambda n: [line] if n < 8 else [])
     assert not social_ui.finished(path, (), [((.29, .125, .71, .155), 0.5)])["clean"]      # it stays longer than planned
     for word, box in (("Reels", (.2, .09, .35, .11)), ("12:41", (.1, .02, .2, .04)), ("@studio.k", (.1, .5, .4, .52))):
-        reader(lambda n, w=word, b=box: [(w, b)] if n in (3, 9) else [])        # twice is enough
+        reader(lambda n, w=word, b=box: [(w, b)] if n in (3, 9) else [])        # twice at one place is enough
         assert social_ui.finished(path)["found"][0]["what"] in ("app", "mark"), word
+        reader(lambda n, w=word, b=box: [(w, tuple(v + .03 * n for v in b))] if n in (3, 9) else [])     # imagined here and there
+        assert social_ui.finished(path)["clean"], word
+    reader(lambda n: [("\u00a9", (.5, .5, .54, .52))])                          # a lamp; with a name beside it, a mark
+    assert social_ui.finished(path)["clean"]
+    reader(lambda n: [("\u00a9", (.5, .5, .54, .52)), ("Studio", (.55, .5, .7, .52))] if n in (3, 9) else [])
+    assert social_ui.finished(path)["found"][0]["what"] == "mark"
+    reader(lambda n: [("12,4K", (.9, .5, .96, .51)), ("318", (.9, .6, .96, .61))] if n > 7 else [])
+    assert social_ui.finished(path)["found"][0]["what"] == "app"                 # the numbers under the buttons
 
 
 def test_buttons_stand_still_before_a_moving_picture():
@@ -149,8 +157,11 @@ def test_buttons_stand_still_before_a_moving_picture():
     for f in moving:
         for y in (480, 580, 680, 780):
             f[y:y + 26, 480:506] = 250
-    assert social_ui.buttons(moving)
-    assert not social_ui.buttons([moving[0]] * 8)                               # a still picture: nothing can be told apart
+    assert len(social_ui.buttons(moving)) == 4
+    still = [f.copy() for f in [moving[0]] * 8]                                 # lit windows behind a camera that stands still
+    for k, f in enumerate(still):
+        f[300:800, 40 + 20 * k:200 + 20 * k] = 90                               # ... and somebody dances in front of the house
+    assert not social_ui.buttons(still)
 
 
 def test_without_text_recognition_nothing_passes(tmp_path, monkeypatch):

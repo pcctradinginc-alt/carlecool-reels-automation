@@ -42,6 +42,7 @@ APP_WORDS = {
     "tiktok": {"entdecken", "explore", "following", "you", "dich", "posteingang", "inbox", "profil", "profile", "shop", "live"},
     "youtube": {"shorts", "abonnieren", "subscribe", "remix"},
 }
+SURE_WORDS = set().union(*APP_WORDS.values()) - {"you", "live", "mehr", "shop", "friends", "freunde"}     # these are said in films too
 FOLLOW = {"folgen", "follow", "gefolgt", "following", "abonnieren", "subscribe", "abonniert", "subscribed"}
 CLOCK = re.compile(r"\d{1,2}[:.]\d{2}")
 COUNT = re.compile(r"(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(tsd|mio|k|m|b)?\.?", re.I)
@@ -423,7 +424,7 @@ def left_over(piece) -> str:
 
 def left_over_words(per_frame) -> bool:
     """Words and numbers of an app's surface in at least two readings."""
-    known = set().union(*APP_WORDS.values()) - {"you", "live", "mehr", "shop", "friends", "freunde"}
+    known = SURE_WORDS
     app = sum(any(t.lower().strip(".,•· ") in known or CLOCK.fullmatch(t) for t, _ in words) for words in per_frame)
     column = [sum(b[0] > 0.8 and number(t) is not None for t, b in words) for words in per_frame]
     return app >= 2 or sum(n >= 2 for n in column) >= 3
@@ -435,6 +436,37 @@ STAYS = 0.006           # a laid-over line keeps its height this exactly (share 
 LASTS = 0.5             # ... in at least this share of the readings of a shot
 OWN_PAD = 0.012
 READERS = 4             # text recognition runs beside itself; the order of the readings stays
+
+
+def in_place(per_frame, wanted, times: int = 2) -> list[tuple]:
+    """Lines and words that `wanted` accepts and that were read `times` times with the same text at the same place. An app
+    stands still on the screen; what text recognition imagines in a moving picture is somewhere else every time."""
+    seen: list[list] = []
+    for n, words in enumerate(per_frame):
+        for text, box in {(t.lower().strip(".,•· "), b) for t, b in [*rows_of(words), *words] if wanted(t)}:
+            x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+            same = next((s for s in seen if s[0] == text and abs(s[1] - x) <= 2 * STAYS and abs(s[2] - y) <= STAYS), None)
+            if same is None:
+                seen.append([text, x, y, {n}, box])
+            else:
+                same[3].add(n)
+    return [(s[0], s[4]) for s in seen if len(s[3]) >= times]
+
+
+def surface_in(per_frame) -> list[tuple]:
+    """Words of an app, a clock at the top, or at least two numbers above each other at the right edge."""
+    out = in_place(per_frame, lambda t: t.lower().strip(".,•· ") in SURE_WORDS)
+    out += [s for s in in_place(per_frame, lambda t: CLOCK.fullmatch(t.strip())) if s[1][3] < 0.12]
+    column = [s for s in in_place(per_frame, lambda t: number(t) is not None, 3) if s[1][0] > 0.8]
+    return out + (column if len({round(b[1], 2) for _, b in column}) >= 2 else [])
+
+
+def signed(per_frame) -> list[tuple]:
+    """Names and marks of an author or of another app. A lone © is mostly a lamp or a wheel: it counts with words beside it."""
+    def wanted(text):
+        hit = MARK.search(text)
+        return hit and (hit[0].lower() not in ("©", "(c)") or sum(c.isalnum() for c in text.replace(hit[0], "")) >= 4)
+    return in_place(per_frame, wanted)
 
 
 def lasting_lines(per_frame) -> list[tuple]:
@@ -450,32 +482,41 @@ def lasting_lines(per_frame) -> list[tuple]:
         same = [s for s in same if s]
         alike = sum(SequenceMatcher(None, text.lower(), t.lower()).ratio() >= 0.6 for t, _ in same)
         if len(same) >= max(need, 3) or alike >= need:
-            if not any(abs((b[1] + b[3]) / 2 - middle) <= 2 * STAYS for b in out):
-                out.append(box)
+            if not any(abs((b[1] + b[3]) / 2 - middle) <= 2 * STAYS for _, b in out):
+                out.append((text, box))
     return out
 
 
-def buttons(frames) -> bool:
-    """A column of small shapes near the right edge that stands still while the picture behind it moves. Where the
-    picture itself stands still nothing can be told apart; then only words and numbers count."""
-    grey = np.array([cv2.cvtColor(cv2.resize(f, (54, 96), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for f in frames], np.float32)
-    side = grey[:, 24:92, 38:]
-    if len(frames) < 4 or float(np.percentile(side.std(axis=0), 50)) < 6:
-        return False
-    icons = [b for b in _boxes(still_edges(frames), 0.72, 0.25, 1, 0.97)
-             if 0.012 < b[3] - b[1] < 0.06 and 0.02 < b[2] - b[0] < 0.12]
+def buttons(frames) -> list[tuple]:
+    """A column of small shapes near the right edge that stand still while the picture right around each of them moves.
+    Lit windows behind a camera that stands still have still surroundings; they are no buttons."""
+    if len(frames) < 4:
+        return []
+    grey = np.array([cv2.cvtColor(cv2.resize(f, (270, 480), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for f in frames], np.float32)
+    moves, icons = grey.std(axis=0), []
+    for b in _boxes(still_edges(frames), 0.72, 0.25, 1, 0.97):
+        w, h = b[2] - b[0], b[3] - b[1]
+        if not (0.012 < h < 0.06 and 0.02 < w < 0.12):
+            continue
+        x0, y0, x1, y1 = (int(round(v * s)) for v, s in zip(b, (270, 480, 270, 480)))
+        px, py = max(4, (x1 - x0) // 2), max(4, (y1 - y0) // 2)
+        ring = moves[max(0, y0 - py):y1 + py, max(0, x0 - px):x1 + px].copy()
+        ring[min(py, y0) - 1:min(py, y0) + y1 - y0 + 1, min(px, x0) - 1:min(px, x0) + x1 - x0 + 1] = np.nan
+        if np.isfinite(ring).any() and float(np.nanmedian(ring)) >= 8:
+            icons.append(b)
     for a in icons:
         line = [b for b in icons if abs((b[0] + b[2]) - (a[0] + a[2])) / 2 < 0.02]
         if len({round((b[1] + b[3]) / 2, 1) for b in line}) >= 3:
-            return True
-    return False
+            return line
+    return []
 
 
-def finished(path, cuts=(), own=()) -> dict:
+def finished(path, cuts=(), own=(), tell=False) -> dict:
     """The delivered Reel, every shot over its whole length: text that lies over the film and anything of an app.
 
     `own`: (box, until_s) of the Reel's own lines. {"clean", "found": [{"shot", "what", "from_s", "to_s"}], "readings"};
-    clean is None when nothing could be read (no text recognition): that is never a pass. What was read is not kept."""
+    clean is None when nothing could be read (no text recognition): that is never a pass. What was read is not kept,
+    except with `tell`, for the private report of a trial."""
     cap = cv2.VideoCapture(str(path))
     try:
         fps, total = cap.get(cv2.CAP_PROP_FPS) or 24.0, int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -510,10 +551,12 @@ def finished(path, cuts=(), own=()) -> dict:
                     m[0] - OWN_PAD <= (b[0] + b[2]) / 2 <= m[2] + OWN_PAD and m[1] - OWN_PAD <= (b[1] + b[3]) / 2 <= m[3] + OWN_PAD
                     for m in mine)])
                 readings += 1
-            what = ("app" if left_over_words(per_frame) or buttons([f for _, f in pictures_]) else
-                    "mark" if marks(per_frame, (0, 0, 1, 1)) else "text" if lasting_lines(per_frame) else "")
+            hits = {"app": surface_in(per_frame) + [("button", b) for b in buttons([f for _, f in pictures_])],
+                    "mark": signed(per_frame), "text": lasting_lines(per_frame)}
+            what = next((k for k, v in hits.items() if v), "")
             if what:
-                found.append({"shot": shot, "what": what, "from_s": round(pictures_[0][0], 2), "to_s": round(pictures_[-1][0], 2)})
+                found.append({"shot": shot, "what": what, "from_s": round(pictures_[0][0], 2), "to_s": round(pictures_[-1][0], 2),
+                              **({"read": {k: [[t, [round(float(x), 3) for x in b]] for t, b in v] for k, v in hits.items() if v}} if tell else {})})
     except (OSError, subprocess.SubprocessError, ValueError) as exc:        # no tesseract, or it did not answer
         return {"clean": None, "found": found, "readings": readings, "error": type(exc).__name__}
     return {"clean": not found, "found": found, "readings": readings}
@@ -555,13 +598,20 @@ def main(ids) -> int:
                 found.update(framing(path, found["areas"], found["rows"], theme))
             picture = sheet(path, found)
             # the check of the finished Reel (finished) on real material: the recording itself has to fail, its cuts to pass
-            whole = finished(path)
+            whole = finished(path, tell=True)
+            made = None
+            if found.get("area") and not found["refused"]:      # what the import makes of it today
+                x0, y0, x1, y1 = (int(v) // 2 * 2 for v in found["area"])
+                piece = Path(td) / "area.mp4"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-an", "-vf", f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0},scale=720:-2",
+                                "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", str(piece)], check=True)
+                made = finished(piece, tell=True)
             cuts = []
             for cid in sorted(c for c, e in clips.items() if e["source_hash"] == sha)[:4]:
                 cut = Path(td) / f"{cid}.mp4"
                 client.download_file(bucket, scene_store.PREFIX + "clips/" + cid + ".mp4", str(cut))
-                cuts.append(dict(finished(cut), clip=cid))
-            found["finished"] = {"recording": whole, "cuts": cuts}
+                cuts.append(dict(finished(cut, tell=True), clip=cid))
+            found["finished"] = {"recording": whole, "area": made, "cuts": cuts}
         for suffix, body in (("json", json.dumps(found, ensure_ascii=False, indent=1).encode()), ("jpg", picture)):
             url = f"/repos/{client.repo}/contents/catalog/ui-check/{name}.{suffix}"
             for attempt in range(6):        # trials side by side write into the same repository
@@ -585,6 +635,7 @@ def main(ids) -> int:
               f"{found.get('width', 0)} px wide; movement kept {found.get('motion', '-')}; {found['refused'] or 'usable'}"
               + (f"; {len(found['warnings'])} remark(s)" if found.get("warnings") else "")
               + f"; final check: recording {'passes' if whole['clean'] else 'stopped'} ({'+'.join(sorted({f['what'] for f in whole['found']})) or '-'})"
+              + (f", clean picture {'passes' if made['clean'] else 'stopped'} ({'+'.join(sorted({f['what'] for f in made['found']})) or '-'})" if made else "")
               + f", {sum(bool(c['clean']) for c in cuts)} of {len(cuts)} cuts pass", flush=True)
     return 0
 

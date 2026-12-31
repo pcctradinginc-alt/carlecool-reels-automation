@@ -147,6 +147,22 @@ def test_a_calm_stretch_beats_movements_beside_the_music():
     assert sync_plan.quiet(0, 10.0, 9.0, 8.0, record, grid, care=CARE) is None
 
 
+def test_a_clip_without_a_calm_place_leaves_the_shot():
+    """In a break of the song too: a stroke that shows while nothing is heard is beside the music."""
+    from carlecool.cinematic import Shot
+    board = [Shot(0, 0.0, 2.0), Shot(1, 0.0, 2.0), Shot(2, 0.0, 2.0), Shot(3, 0.0, 2.0), Shot(4, 0.0, 2.0)]
+    restless = {"impulses": [{"t": t, "strength": 0.6, "lead": 0.5} for t in (0.4, 0.9, 1.4, 1.9)], "cuts": [], "fits": {"flow": 0.5}}
+    records = {k: dict(restless, impulses=restless["impulses"] if k in (1, 2, 3) else []) for k in range(8)}
+    how = dict(fixed={0, 4}, spare=[5, 6, 7], groups=["dance"] * 8, calm=[(0.0, 10.0)], care=CARE, heard=[])
+    got = sync_plan.plan(board, {}, records, [2.2] * 8, **how)
+    assert {s.source_index for s in got["board"]} == {0, 4, 5, 6, 7} and len(got["report"]["exchanged"]) == 3
+    assert all(got["report"]["quiet"][i]["beside"] == 0 for i in (2, 3, 4))
+    other = sync_plan.plan(board, {}, records, [2.2] * 8, **dict(how, groups=["dance"] * 5 + ["club"] * 3))
+    assert [s.source_index for s in other["board"]] == [0, 1, 2, 3, 4]           # never a clip of another world
+    before = sync_plan.plan(board, {}, records, [2.2] * 8, **dict(how, care=None, heard=()))
+    assert [s.source_index for s in before["board"]] == [0, 1, 2, 3, 4]          # all other directors: as before
+
+
 def test_the_finished_shot_is_looked_at_again(tmp_path):
     def stroke(at):
         """Still, then one quick stroke."""
