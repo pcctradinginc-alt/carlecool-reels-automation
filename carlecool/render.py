@@ -120,6 +120,12 @@ def _mux(picture: Path, audio: Path, start: float, length: float, output: Path) 
           "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", *REEL_AAC, "-movflags", "+faststart", str(output)])
 
 
+def _full_colour(plan: EditPlan) -> set[int]:
+    """Clips that show a colour world at full strength: the payoff and every third clip, in the order they appear."""
+    order = list(dict.fromkeys(shot.source_index for shot in plan.shots))
+    return set(order[::3]) | {k for k in (plan.payoff.get("clip"),) if k is not None}
+
+
 # ---------------------------------------------------------------- what lies over and on the pictures
 @dataclass
 class Layers:
@@ -140,14 +146,16 @@ class Layers:
 
     @classmethod
     def of(cls, brief: Brief, plan: EditPlan) -> "Layers":
-        from .grading import cover_luts, reference_stats
+        from .grading import cover_luts, reference_stats, zone_luts
         look, level = brief.look, brief.analog / 100.0
         grain = int(round(6 * level))
         if look and grain:
             grain += int(look.get("grain_boost") or 0)  # 35 mm texture is part of both style worlds
         if brief.grain_extra:
             grain = max(0, grain + int(brief.grain_extra))  # trend variant B recipe (e.g. warm grain)
-        layers = cls(cover_luts(brief.cover, brief.videos, brief.work, reference=reference_stats(brief.ref_world)),
+        zones = (look or {}).get("zones")   # a theme with its own colour world instead of the cover match
+        layers = cls(zone_luts(zones, brief.videos, brief.work, _full_colour(plan)) if zones else
+                     cover_luts(brief.cover, brief.videos, brief.work, reference=reference_stats(brief.ref_world)),
                      1.0 - 0.25 * level, 1.0 - 0.07 * level, grain)
         layers._end_card(brief)
         layers._text(brief)
@@ -354,7 +362,7 @@ def _grade(brief: Brief, plan: EditPlan, layers: Layers, i: int) -> list[str]:
     lut = layers.luts[shot.source_index]
     if lut is not None:
         chain.append(f"lut3d=file={filter_path(lut)}:interp=tetrahedral")
-    if brief.cinematic and brief.dna and i > 0:
+    if brief.cinematic and brief.dna and i > 0 and not look.get("zones"):   # zones even out the exposure themselves
         chain += shot_match(brief.dna, plan.shots[i - 1].source_index, shot.source_index)
     chain.append(f"eq=saturation={layers.saturation:.3f}:contrast={layers.contrast:.3f}:gamma=1.015"
                  + (f":brightness={styling['brightness']:.4f}" if styling["brightness"] else ""))

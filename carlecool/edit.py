@@ -849,7 +849,7 @@ def _look(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync) -> dict[i
         clips.motion = [look_mod.motion_score(p) for p in brief.videos]
     plan.moves = reach.plan(brief.ref_world, brief.features, starts, lengths, plan.look,
                             motion=[clips.motion[s.source_index] for s in board],
-                            strategy=reach.picture_strategy(brief.hook_strategy))
+                            strategy=reach.picture_strategy(brief.hook_strategy), flashes=(look or {}).get("flash", True))
     if plan.loop_sealed and len(board) > 1:
         plan.moves[-1].update(zoom=None, flash=0.0)  # loop seam: last frame = first frame
     if sync.report:

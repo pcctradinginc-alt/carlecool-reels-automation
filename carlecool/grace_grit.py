@@ -57,11 +57,6 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director=DIRECTOR)
     return picked
 
 
-def missing(groups, left_out=()) -> list[str]:
-    """Worlds without which there is no Reel, once every check has taken its clips."""
-    return [g for g in GROUPS if sum(kind == g and i not in left_out for i, kind in groups.items()) < 2]
-
-
 def keeps_mix(i, groups, remaining, need):
     """May clip `i` be left out? Not when its world would then have too few clips for its share.
 

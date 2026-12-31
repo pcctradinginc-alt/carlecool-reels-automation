@@ -170,7 +170,8 @@ def test_on_demand_only_and_other_mixes_untouched():
     assert "blur_club" not in programme.theme_candidates(D)
     assert mixes.of("grace_grit").TARGET == 0.7 and mixes.of("street_sports") is None and mixes.of(None) is None
     both = {0: "ballet", 1: "ballet", 2: "hiphop", 3: "hiphop"}
-    assert mixes.of("grace_grit").missing(both) == [] and mixes.of("grace_grit").missing(both, {3}) == ["hiphop"]
+    grit = mixes.of("grace_grit")
+    assert mixes.missing(grit, both) == [] and mixes.missing(grit, both, {3}) == ["hiphop"]   # two of each, as before
     normal = direction.reel_plan(D, "street_sports", [], "x")
     if normal["bildwelt"] != "mono_graphic":
         assert normal["grade"][-1] == direction.tint_filter(normal["colour_hex"], 0.07)
@@ -295,8 +296,8 @@ def test_the_scene_check_may_still_take_a_clip_after_the_quotas():
             left.discard(i)
     for g, least in blur_club.MIN_CLIPS.items():
         assert sum(groups[i] == g for i in left) - 1 >= least or g == "light"
-    assert blur_club.missing(groups, set(groups) - left) == []
-    assert blur_club.missing(groups, {i for i, g in groups.items() if g == "club"}) == ["club"]
+    assert mixes.missing(blur_club, groups, set(groups) - left) == []
+    assert mixes.missing(blur_club, groups, {i for i, g in groups.items() if g == "club"}) == ["club"]
 
 
 # ---------------------------------------------------------------- screen time
@@ -349,7 +350,7 @@ def test_a_dancer_opens_and_a_sharp_dancing_scene_is_the_payoff():
     assert set(blur_club.payoffs(groups, dna)) == {3, 5}
     edit = {"edit_plan": [{"source_index": 2}, {"source_index": 0}, {"source_index": 5}], "payoff": {"clip": 5}}
     assert blur_club.signature(edit, groups, dna) == {
-        "code": "0x", "variant": "A", "name": "SYSTEM OVERLOAD", "form": "cut", "effect": None,
+        "code": "0x", "variant": "A", "name": "SYSTEM OVERLOAD", "form": "cut", "effect": None, "colour": "urban_raw",
         "opening": "ballet", "payoff": "dance", "clips": 3}
 
 
@@ -391,6 +392,12 @@ def test_strobe_is_measured_and_smoothed(tmp_path):
     assert safe.id == strobe.id and safe.path != strobe.path
     assert blur_club.flashes_per_second(safe.path) <= blur_club.MAX_FLASHES
     assert blur_club.steady(strobe, smooth=False) is None  # ballet stays sharp: another scene instead
+
+
+def test_the_finished_reel_is_checked_too(tmp_path):
+    calm = _write(tmp_path / "calm.mp4", [40 + (i % 48) for i in range(96)])
+    strobe = _write(tmp_path / "strobe.mp4", [230 if i % 3 == 0 else 20 for i in range(96)])
+    assert blur_club.flashing(calm.path) is None and blur_club.flashing(strobe.path) >= 7
 
 
 def test_black_stretches_are_cut_off(tmp_path):

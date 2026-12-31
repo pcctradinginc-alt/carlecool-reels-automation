@@ -132,7 +132,8 @@ def enabled() -> bool:
 
 
 def plan(style: str | None, features, starts: list[float], durations: list[float],
-         shot_look: list[dict], motion: list[float] | None = None, strategy: str = "push") -> list[dict]:
+         shot_look: list[dict], motion: list[float] | None = None, strategy: str = "push",
+         flashes: bool = True) -> list[dict]:
     """Per shot: {"zoom": None | ("push"|"in"|"out", amount), "flash": 0..1}.
 
     `motion`: motion score of each shot's source (None = unknown → no zoom on it)."""
@@ -142,6 +143,8 @@ def plan(style: str | None, features, starts: list[float], durations: list[float
         return out
     from .look import shot_energy
     fx = FX.get(_directors.current() or "") or FX.get(style or "", DEFAULT)
+    if not flashes:
+        fx = dict(fx, flash=0.0, flashes=0)
     if os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "classic":
         still = [True] * n  # #73 code: push on the opener, drift on every interior shot
     else:
@@ -167,10 +170,10 @@ def plan(style: str | None, features, starts: list[float], durations: list[float
         is_hook = hook > 0 and abs(starts[i] - hook) < 0.15
         if not is_hook and rank[i] < FLASH_RANK:
             continue
-        if all(abs(starts[i] - starts[j]) >= FLASH_GAP for j in chosen):
-            chosen.append(i)
         if len(chosen) >= fx["flashes"]:
             break
+        if all(abs(starts[i] - starts[j]) >= FLASH_GAP for j in chosen):
+            chosen.append(i)
     for i in chosen:
         out[i]["flash"] = fx["flash"]
     return out

@@ -202,15 +202,15 @@ def tint_filter(hex_colour: str, strength: float) -> str:
 
 
 def reel_plan(director: str, theme: str | None, previews: list[dict], run_key: str,
-              feedback: dict | None = None) -> dict:
-    """The one direction plan of this Reel (stored in reel_facts.direction).
+              feedback: dict | None = None, bildwelt: str | None = None) -> dict:
+    """The one direction plan of this Reel (stored in reel_facts.direction). `bildwelt`: fixed by the theme.
     `feedback` (verdicts.feedback for this director): "Falsche Farbwelt" / "zu künstlich"
     weaken the colour tint, "Zu viele Effekte" lowers the special-transition cap."""
     feedback = feedback or {}
     if not is_v2(director):
         return {}
     v2 = profile(director)
-    bildwelt = choose_bildwelt(director, theme, previews, run_key)
+    bildwelt = bildwelt or choose_bildwelt(director, theme, previews, run_key)
     world = (v2.get("bildwelten") or {}).get(bildwelt or "") or {}
     colour = choose_colour(director, bildwelt, previews, run_key)
     cut = dict(v2.get("cut") or {})

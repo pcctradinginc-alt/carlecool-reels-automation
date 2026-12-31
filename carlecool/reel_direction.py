@@ -403,10 +403,11 @@ def _choose_style_and_theme(run: "ReelRun") -> None:
     from . import theme_gate as _topic_gate, direction as _direction
     topic_rule = _topic_gate.use_topic(directors.current(), theme) if director_v2 else _topic_gate.use_topic(None, None)
     from .verdicts import feedback as _director_feedback
-    direction_plan = (_direction.reel_plan(director_v2, theme, previews, edition,
-                                           feedback=_director_feedback(theme, director_v2))
-                      if director_v2 else {})
     from . import mixes, v3 as v3_mod
+    direction_plan = (_direction.reel_plan(director_v2, theme, previews, edition,
+                                           feedback=_director_feedback(theme, director_v2),
+                                           bildwelt=(getattr(mixes.of(theme), "REEL", None) or {}).get("colour"))
+                      if director_v2 else {})
     if hasattr(mixes.of(theme), "direct"):
         direction_plan = mixes.of(theme).direct(direction_plan)
     if direction_plan:
