@@ -71,7 +71,7 @@ def author_credit(videos) -> str:
     """"Name, Name (YouTube, CC BY 3.0, edited)" for the uploads that need it, one group per licence."""
     groups: dict[str, list[str]] = {}
     for v in videos:
-        licence = str(v.licence or "")
+        licence = str(getattr(v, "licence", "") or "")
         if v.source == "upload" and licence.startswith("CC BY") and v.creator_name:
             place = PLACE.search(licence)
             terms = ", ".join(([place[1]] if place else []) + [PLACE.sub("", licence), "edited"])
