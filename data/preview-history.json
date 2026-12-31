@@ -10362,6 +10362,80 @@
         "space": "spacious",
         "bpm": 143.6
       }
+    },
+    {
+      "at": "2026-12-31T11:00:50+00:00",
+      "kind": "test",
+      "run_id": 52950607015,
+      "track_id": "2461963971",
+      "video_ids": [
+        "scene-80dafadda5322f8d4a416aa84090f986",
+        "scene-2604662e76c1651d841f2ca22baa1aef",
+        "scene-3655bd35f3adf4eb5abbf562ebe95766",
+        "scene-b741d2fe5ee2d574dc01455584aff053",
+        "scene-7ab915047892f29999b8bae1ba2de2fe",
+        "scene-8fabc4c7c47674390f081c4b5c6b3b7d"
+      ],
+      "sha256": "94bb8ceea62f1f642bf0e3e2340c6876cb2e4b994808791e90139c2ae10e98e4",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "urban_raw",
+      "dominant_colour": "Dirty Lavender",
+      "director_version": "3.5.0",
+      "chapter": "00",
+      "variant": "A",
+      "colour_world": "urban_raw",
+      "music": {
+        "tempo": "slow",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 69.8
+      }
+    },
+    {
+      "at": "2026-12-31T11:09:23+00:00",
+      "kind": "test",
+      "run_id": 52950765433,
+      "track_id": "2461963971",
+      "video_ids": [
+        "scene-caecffbc59824a45646ae5fbf52b905d",
+        "scene-74c4af2a9aa65cee812ed2d88c6b9c18",
+        "scene-4e2654d44376c753a9898c0c0099d41d",
+        "scene-3d6dda7da0f8f4860c1a41bdd957f1c6",
+        "scene-405ad74d8f6a422f293cb1f0b9385052",
+        "scene-a23522dcaf21294a7beef5da319eaa00"
+      ],
+      "sha256": "624550b4ec05f0ab6971f0e540e0dc260bdda20d79c4fab21c05a88bff83b2cd",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "cover_pastel",
+      "dominant_colour": "Dirty Lavender",
+      "director_version": "3.5.0",
+      "chapter": "00",
+      "variant": "B",
+      "carry": "blur_to_sharp",
+      "colour_world": "cover_pastel",
+      "music": {
+        "tempo": "slow",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "spacious",
+        "bpm": 69.8
+      },
+      "project": "blur_club"
     }
   ]
 }
