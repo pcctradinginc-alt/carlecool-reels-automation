@@ -7,11 +7,16 @@
     python scripts/sync_v4_pairs.py blind  WORK               WORK/blind: both versions as A and B, the key apart
     python scripts/sync_v4_pairs.py page   DIR                DIR/index.html: compare A and B, copy the answer
     python scripts/sync_v4_pairs.py votes  DIR --answer "01A 02B 03="    the answer against the key
+    python scripts/sync_v4_pairs.py sheet  DIR --only 02-00-B,…          DIR/sheet.jpg: the cover beside stills of both versions
+    python scripts/sync_v4_pairs.py mail   DIR --only 02-00-B,…          each new version to the owner, with the sheet (private)
 
 --real N: the first N of 30 fixed pairs (five per director) with the owner's own songs, never the same song twice
 (with fewer songs than pairs it stops: a repeated song is no independent vote), and other clips when a theme comes
 back. Runs on GitHub (.github/workflows/sync-v4-pairs.yml), because the songs are only loaded there.
 --ep instead of --real: the nine Reels of BLUR CLUB (three chapters, variants A, B, C), each with its own song part.
+--again DIR (with --ep, then `render --modes on`): the Reels of an earlier comparison once more, from exactly the same
+clips, to compare a new look. DIR holds the files of its private release; its V4 half becomes "off", today's version is
+"on", and the report says whether the cut stayed the same.
 
 One pair per director through carlecool.main (preview, offline, no mail, no publication): the same
 permitted private clips, song and song part; only CARLECOOL_SYNC_V4 differs. Three of the six songs
@@ -205,7 +210,34 @@ def load_songs(work: Path, pairs: dict, total: int) -> None:
     print(f"{len(ids)} songs, used: " + ", ".join(f"{n} song {p['song']}" for n, p in pairs.items()))
 
 
-def fetch(work: Path, real: int = 0, only: str = "", first: int = 1, ep: bool = False) -> None:
+def earlier(folder: Path, work: Path, pairs: dict) -> dict:
+    """{pair: its clips} of an earlier comparison; its V4 half is laid into WORK as the "off" half."""
+    key = {k["pair"]: (n, k["blind_key"]) for p in folder.glob("key-*.json") for n, k in json.loads(p.read_text()).items()}
+    chosen: dict = {}
+    for path in folder.glob("*/pool.json"):
+        chosen.update({n: c for n, c in json.loads(path.read_text())["chosen"].items() if n in pairs})
+    for name in pairs:
+        if name not in key or name not in chosen:
+            raise SystemExit(f"{name}: not in the earlier comparison")
+        number, letters = key[name]
+        logs = next(folder.glob(f"*/{name}_on"))
+        half = work / f"{name}_off"
+        half.mkdir(parents=True, exist_ok=True)
+        shutil.copy(folder / f"{number}-{next(x for x, v in letters.items() if v == 'new')}.mp4", half / "reel.mp4")
+        for file in ("meta.json", "log.txt"):
+            shutil.copy(logs / file, half / file)
+    return chosen
+
+
+def same_cut(old: dict, new: dict) -> bool:
+    """The same clips, moments and cut times in both versions."""
+    def plan(meta):
+        ids = meta.get("video_ids") or []
+        return [(ids[s["source_index"]], *(round(float(s.get(k) or 0), 2) for k in ("source_offset", "duration"))) for s in meta["edit_plan"]]
+    return plan(old) == plan(new) and [round(t, 2) for t in old["cut_times"]] == [round(t, 2) for t in new["cut_times"]]
+
+
+def fetch(work: Path, real: int = 0, only: str = "", first: int = 1, ep: bool = False, again: Path | None = None) -> None:
     from carlecool import scene_store
     if real or ep:
         pairs = ep_pairs() if ep else real_pairs(real)
@@ -218,8 +250,14 @@ def fetch(work: Path, real: int = 0, only: str = "", first: int = 1, ep: bool = 
     client, bucket, clips = scene_store.runtime()
     (work / "clips").mkdir(parents=True, exist_ok=True)
     records = scene_store.motion()
-    chosen = {n: ep_clips(clips, p, records) if "chapter" in p else permitted(clips, p["director"], p["theme"], p["turn"])
-              for n, p in pairs.items()}
+    if again:
+        chosen = earlier(again, work, pairs)
+        gone = {c for part in chosen.values() for c in part if (clips.get(c) or {}).get("consent") is not True}
+        if gone:        # taken back since then: never used again, and another clip would be another film
+            raise SystemExit(f"{len(gone)} clips of the earlier comparison are no longer released")
+    else:
+        chosen = {n: ep_clips(clips, p, records) if "chapter" in p else permitted(clips, p["director"], p["theme"], p["turn"])
+                  for n, p in pairs.items()}
     ids = sorted(set().union(*chosen.values()))
 
     def get(cid):
@@ -262,6 +300,8 @@ def child(work: Path, name: str) -> None:
         finally:
             os.environ["CARLECOOL_OFFLINE_SMOKE"] = "1"
     quality_gate.inspect_reel = full_size
+    # a Reel of the EP that misses a must-have is never delivered; here it is measured all the same, and the report says so
+    quality_gate.refuse = lambda items: None
     # one draw for both halves of a pair: colour world, experiment and format come from this run key
     import hashlib
     import secrets
@@ -404,6 +444,11 @@ def measure(folder: Path, truth: list, records: dict) -> dict:
                               if (near := min(found, key=lambda c: abs(c - d), default=9e9)) and abs(near - d) <= .12],
             "drop_planned_ms": [round((min(cuts, key=lambda c: abs(c - d)) - d) * 1000) for d in drops],
             "drops": len(drops), "ep": ep, "coherence": meta.get("coherence"),
+            "must": None if not meta.get("must_haves") else {i["item"]: i["ok"] for i in meta["must_haves"]},
+            "must_missed": [f"{i['item']}: {i['detail']}" for i in meta.get("must_haves") or () if not i["ok"]],
+            "repair": meta.get("gate_repair"), "true_peak": (v.get("audio") or {}).get("true_peak_dbfs"),
+            "lufs": (v.get("audio") or {}).get("integrated_lufs"), "loop_old_ms": v.get("loop_audio_error_ms"),
+            "twice": v.get("twice"),
             "violations": (v.get("verdict") or {}).get("violations"), "unmeasured": (v.get("verdict") or {}).get("unmeasured")}
 
 
@@ -428,6 +473,7 @@ def report(work: Path, known: bool = True) -> dict:
             rows[d] = {"theme": theme, **{m: measure(work / f"{d}_{m}", truth, records) for m in ("off", "on")}}
             both = [set(rows[d][m].pop("clips")) for m in ("off", "on")]  # no clip names in the report
             rows[d]["clips"] = {"off": len(both[0]), "on": len(both[1]), "shared": len(both[0] & both[1])}
+            rows[d]["same_cut"] = same_cut(*(json.loads((work / f"{d}_{m}/meta.json").read_text()) for m in ("off", "on")))
     result = {"pairs": rows, "missing": missing, **summary(rows)}
     (work / "report.json").write_text(json.dumps(result, indent=1))
     table(result)
@@ -470,6 +516,8 @@ def summary(rows: dict) -> dict:
                          for e in (r[0]["ears"] if r else ())},
                 "v3_eye": [sum(x["v3_eye"][k] for x in r) for k in (0, 1)],
                 "drop_error_ms": [e for x in r for e in x["drop_error_ms"]],
+                "must": {k: sum(bool(x["must"][k]) for x in r if x.get("must")) for k in ("text", "sound", "cuts", "loop")}
+                | {"all": sum(all(x["must"].values()) for x in r if x.get("must")), "reels": sum(bool(x.get("must")) for x in r)},
                 "reached": {**{k: sum(g[k] for g in goals) for k in ("cuts", "cut_coverage", "movements", "drift")},
                             "all": sum(all(g.values()) for g in goals)}}
     return {"off": total("off"), "on": total("on"), "goals": GOALS}
@@ -527,6 +575,19 @@ def table(result: dict) -> None:
                                        for m in ("off", "on")) + " |")
     print("| planned movements found by V3's eye, of these ±80 ms | "
           + " | ".join(f"{result[m]['v3_eye'][0]} of {result[m]['planned']}, {result[m]['v3_eye'][1]}" for m in ("off", "on")) + " |\n")
+    if result["on"].get("must", {}).get("reels"):
+        print("| Must-haves of the EP (V4 on) | text | sound | cuts | loop | true peak | LUFS | old loop measure | movements |")
+        print("|---|---|---|---|---|---|---|---|---|")
+        for d, x in rows.items():
+            r = x["on"]
+            print(f"| {d} | " + " | ".join("yes" if r["must"][k] else "**no**" for k in ("text", "sound", "cuts", "loop"))
+                  + f" | {r['true_peak']} | {r['lufs']} | {r['loop_old_ms']} ms | {r['visible_80']}/{r['visible']} |")
+        print()
+        for d, x in rows.items():
+            for m in ("off", "on"):
+                if x[m].get("must_missed") or x[m].get("repair"):
+                    print(f"{d} {m}: missed {x[m]['must_missed']}; repair {x[m]['repair']}")
+        print()
     for d, without in (result.get("missing") or {}).items():
         print(f"{d}: NOT PRODUCED ({', '.join(without)}), not part of any number above")
     for d, x in rows.items():
@@ -534,7 +595,7 @@ def table(result: dict) -> None:
             print(f"{d}: carrying effect {x['on']['ep'].get('carry') or 'none planned'}; seen in the picture: "
                   f"off {x['off']['ep']['shown']}, on {x['on']['ep']['shown']}")
         same = x["off"]["excerpt_start"] == x["on"]["excerpt_start"] and x["off"]["duration"] == x["on"]["duration"]
-        print(f"{d}: same song part and length: {same}; shared clips {x['clips']['shared']} of {x['clips']['off']}/"
+        print(f"{d}: same song part and length: {same}; same cut: {x.get('same_cut')}; shared clips {x['clips']['shared']} of {x['clips']['off']}/"
               f"{x['clips']['on']}; not passed off {x['off']['violations']} on {x['on']['violations']};"
               f" not measured on {x['on']['unmeasured']}")
     print(json.dumps({m: result[m] for m in ("off", "on")}, indent=1))
@@ -562,6 +623,115 @@ def blind(work: Path) -> dict:
         (out / f"key-{'-'.join(key)}.json").write_text(json.dumps(key, indent=1))
     print(f"{len(key)} pairs prepared for the comparison")
     return key
+
+
+def halves(folder: Path, only: str) -> dict:
+    """{pair: {"old": (video, meta), "new": (video, meta)}} of a finished comparison that lies in `folder` (the files of
+    its release, the logs unpacked below it). The new version is the V4 half, the old one the half it was compared with."""
+    out = {}
+    for path in sorted(folder.glob("key-*.json")):
+        for number, entry in json.loads(path.read_text()).items():
+            if entry["pair"] in only.split(","):
+                out[entry["pair"]] = {v: (folder / f"{number}-{letter}.mp4", json.loads(next(folder.glob(
+                    f"*/{entry['pair']}_{'on' if v == 'new' else 'off'}/meta.json")).read_text()))
+                    for letter, v in entry["blind_key"].items()}
+    missing = set(filter(None, only.split(","))) - set(out)
+    if missing or not out:
+        raise SystemExit(f"Not in this comparison: {', '.join(sorted(missing)) or 'no pair named'}")
+    return dict(sorted(out.items()))
+
+
+def sheet(folder: Path, only: str, stills: int = 7) -> Path:
+    """The cover with its palette, and for each Reel the same moments before and after."""
+    from io import BytesIO
+    from PIL import Image, ImageDraw
+
+    from carlecool import blur_club, hooktext
+    doc = blur_club.settings()
+    reels, w, h, gap = halves(folder, only), 216, 384, 12
+    left, line = 620, h + 34
+    page = Image.new("RGB", (left + stills * (w + gap) + gap, 2 * len(reels) * line + 40), "#101014")
+    draw, font, small = ImageDraw.Draw(page), hooktext._font(26), hooktext._font(18)
+    with Image.open(ROOT / doc["look"]["cover"]["file"]) as cover:
+        page.paste(cover.convert("RGB").resize((left - 2 * gap, left - 2 * gap), Image.LANCZOS), (gap, 40))
+    y = left + 40
+    for part in ("background", "light", "typography", "urban"):
+        for name, colour in doc["look"]["palette"][part].items():
+            draw.rectangle((gap, y, gap + 70, y + 34), fill=colour)
+            draw.text((gap + 84, y + 6), f"{name.replace('_', ' ')}  {colour}", font=small, fill="#dddddd")
+            y += 42
+        y += 14
+    for row, (name, both) in enumerate(reels.items()):
+        chapter = doc["chapters"][name.split("-")[1]]
+        for k, version in enumerate(("old", "new")):
+            video, meta = both[version]
+            top = (2 * row + k) * line + 6
+            draw.text((left, top), f"[{name.split('-')[1]}] {name[-1]}  {chapter['palette']['name']}  ·  "
+                      + ("vorher" if version == "old" else "nachher, Palette vom Cover"), font=font, fill="#ffffff")
+            t, middles = 0.0, []
+            for shot in both["new"][1]["edit_plan"]:
+                middles.append(t + float(shot["duration"]) / 2)
+                t += float(shot["duration"])
+            grid = [middles[round(i * (len(middles) - 1) / max(1, stills - 1))] for i in range(stills)] if len(middles) >= stills \
+                else [t * (i + 0.5) / stills for i in range(stills)]
+            for i, at in enumerate(grid):
+                still = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{at:.3f}", "-i", str(video), "-frames:v", "1", "-vf",
+                                        f"scale={w}:{h}:flags=lanczos", "-f", "image2pipe", "-c:v", "png", "-"],
+                                       capture_output=True, check=True).stdout
+                page.paste(Image.open(BytesIO(still)), (left + i * (w + gap), top + 32))
+    page.save(folder / "sheet.jpg", quality=88)
+    print(f"{len(reels)} Reels in {folder / 'sheet.jpg'}")
+    return folder / "sheet.jpg"
+
+
+def mail(folder: Path, only: str) -> int:
+    """The new version of each Reel to the owner's own address, one mail per Reel with the sheet in it. No approval
+    button and no issue: nothing can be published from here."""
+    import smtplib
+    from email.message import EmailMessage
+
+    from carlecool import blur_club
+    from carlecool.review import MAX_ATTACHMENT_BYTES, make_full_hd_copy
+    sender, recipient = (os.getenv(k, "").strip() for k in ("GMAIL_ADDRESS", "REVIEW_EMAIL"))
+    password = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")
+    if not all((sender, recipient, password)):
+        raise SystemExit("The mail access is not set up")
+    picture, reels, out = sheet(folder, only).read_bytes(), halves(folder, only), []
+    for name, both in reels.items():
+        video, meta = both["new"]
+        code, variant = name.split("-")[1:]
+        chapter = blur_club.settings()["chapters"][code]
+        if video.stat().st_size > MAX_ATTACHMENT_BYTES:
+            video = make_full_hd_copy(video, folder / f"mail-{name}.mp4")
+        if video is None:
+            raise SystemExit(f"{name}: too large for a mail")
+        must = [i for i in meta.get("must_haves") or ()]
+        text = "\n".join([
+            f"BLUR CLUB [{code}] {chapter['name']}, Variante {variant}: {chapter['palette']['name']}",
+            "Farben am Originalcover gemessen, Signature Look B mit 45 %.",
+            "Schnitt und Ausgangsmaterial wie im vorhandenen Demo: " + ("ja" if same_cut(both["old"][1], meta) else
+                                                                      "Schnittzeiten gleich, einzelne Ausschnitte nicht"
+                                                                      if both["old"][1]["cut_times"] == meta["cut_times"] else "nein"),
+            "Pflichtpunkte: " + ", ".join(f"{ {'text': 'keine Schrift', 'sound': 'Ton', 'cuts': 'Schnitte', 'loop': 'Loop'}.get(i['item'], i['item'])} "
+                                          + ("erfüllt" if i["ok"] else "NICHT erfüllt") for i in must),
+            "", "Die Übersicht zeigt das Cover und dieselben Momente vorher und nachher. Private Vorschau zur Bewertung; nichts ist",
+            "veröffentlicht, und aus dieser Mail lässt sich nichts veröffentlichen."])
+        msg = EmailMessage()
+        msg["From"], msg["To"] = sender, recipient
+        msg["Subject"] = f"FARBVERGLEICH | BLUR CLUB [{code}] {variant} | {chapter['palette']['name']} | Palette vom Cover"
+        msg.set_content(text)
+        body = text.replace("&", "&amp;").replace("<", "&lt;").replace("\n", "<br>")
+        msg.add_alternative(f'<p style="font:16px/1.5 sans-serif">{body}</p><img src="cid:sheet" style="width:100%">', subtype="html")
+        msg.get_payload()[-1].add_related(picture, maintype="image", subtype="jpeg", cid="<sheet>")
+        msg.add_attachment(video.read_bytes(), maintype="video", subtype="mp4", filename=f"BLUR-CLUB-{code}-{variant}.mp4")
+        out.append(msg)
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as smtp:
+        smtp.login(sender, password)
+        for msg in out:
+            if smtp.send_message(msg):
+                raise SystemExit("The mail server refused the owner's address")
+    print(f"{len(out)} private mails sent")
+    return len(out)
 
 
 PAGE = """<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -614,7 +784,7 @@ def votes(folder: Path, answer: str) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["fetch", "render", "report", "child", "join", "blind", "page", "votes"])
+    ap.add_argument("step", choices=["fetch", "render", "report", "child", "join", "blind", "page", "votes", "sheet", "mail"])
     ap.add_argument("work", type=Path)
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--only", default="")
@@ -623,13 +793,14 @@ def main() -> None:
     ap.add_argument("--real", type=int, default=0, choices=range(0, 31), metavar="0-30")
     ap.add_argument("--first", type=int, default=1)
     ap.add_argument("--ep", action="store_true", help="the nine Reels of BLUR CLUB")
+    ap.add_argument("--again", type=Path, help="files of an earlier comparison (with --ep)")
     ap.add_argument("--answer", default="")
     a = ap.parse_args()
     work = a.work.resolve()
     if a.step == "fetch":
         from carlecool import project
         project.comparison(a.ep)        # comparison Reels are productions too
-        fetch(work, a.real, a.only, a.first, a.ep)
+        fetch(work, a.real, a.only, a.first, a.ep, a.again.resolve() if a.again and a.ep else None)
     elif a.step == "join":
         if join(work, a.real, a.first, a.ep)["missing"]:
             raise SystemExit("Not every pair of this comparison was made")
@@ -639,6 +810,10 @@ def main() -> None:
         page(work)
     elif a.step == "votes":
         votes(work, a.answer)
+    elif a.step == "sheet":
+        sheet(work, a.only)
+    elif a.step == "mail":
+        mail(work, a.only)
     elif a.step == "child":
         child(work, a.only)
     elif a.step == "render":

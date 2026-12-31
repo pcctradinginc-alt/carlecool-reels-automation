@@ -23,7 +23,7 @@ from . import beat_zoom, look as look_mod, reach, reel_check, reframe, sampling,
 from .cinematic import FPS
 from .edit import plan_edit
 from .edit_plan import Brief, EditPlan
-from .media import LOOP_CROSSFADE, REEL_AAC, count_frames, filter_path, loop_audio_graph, probe_duration, run as _run
+from .media import LOOP_CROSSFADE, REEL_AAC, count_frames, filter_path, loop_audio_graph, loop_gain, probe_duration, run as _run
 
 # Picture clean-up and grain (see grain_filter).
 CLEAN_UP = os.getenv("CARLECOOL_CLEANUP", "on").strip().lower() not in ("off", "false", "0", "no")
@@ -47,12 +47,14 @@ def hdr_to_sdr(transfer: str = "smpte2084") -> str:
             "tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
 
 
-def halation_filter(index: int, opacity: float = 0.18) -> str:
+def halation_filter(index: int, opacity: float = 0.18, start: float = 0.72, tint=(1.0, 0.45, 0.2)) -> str:
     """Film halation: a warm glow bleeding around bright highlights, the same on every
-    clip (25 Nov, homogeneous look) — digital and archive footage share one emulsion."""
+    clip (25 Nov, homogeneous look) — digital and archive footage share one emulsion.
+    `start`: brightness a light needs to glow; `tint`: colour of the glow (red, green, blue)."""
+    red, green, blue = tint
     return (f"split=2[hs{index}][hb{index}];"
-            f"[hb{index}]format=gbrp,colorlevels=rimin=0.72:gimin=0.72:bimin=0.72,"
-            f"gblur=sigma=14,colorchannelmixer=rr=1.0:gg=0.45:bb=0.2[hg{index}];"
+            f"[hb{index}]format=gbrp,colorlevels=rimin={start:.2f}:gimin={start:.2f}:bimin={start:.2f},"
+            f"gblur=sigma=14,colorchannelmixer=rr={red}:gg={green}:bb={blue}[hg{index}];"
             # blend in RGB: a screen blend on YUV chroma planes tints everything magenta
             f"[hs{index}]format=gbrp[hh{index}];"
             f"[hh{index}][hg{index}]blend=all_mode=screen:all_opacity={opacity:.2f},format=yuv420p")
@@ -100,23 +102,26 @@ def render_reel(audio: Path, videos: list[Path], features, output: Path, length:
     parts = [_shot(brief, plan, layers, shots, i, retake) for i in range(len(plan.shots))]
     picture = _join(brief, plan, parts, layers.grain, shots)
 
-    def mux(start: float) -> None:
-        _mux(picture, brief.audio, start, brief.length, brief.output)
+    small = []
+
+    def mux(start: float, trim: float = 0.0) -> None:
+        _mux(picture, brief.audio, start, brief.length, brief.output, trim)
+        small[:] = [brief.fit_email and _fit_email(brief.output)]
     mux(features.excerpt_start)
-    small = brief.fit_email and _fit_email(brief.output)
-    return _report(brief, plan, retake, layers, shots, bool(small),
-                   reel_check.check(brief, plan, retake, shots, brief.output, mux))
+    checked = reel_check.check(brief, plan, retake, shots, brief.output, mux)
+    return _report(brief, plan, retake, layers, shots, bool(small[0]), checked)
 
 
-def _mux(picture: Path, audio: Path, start: float, length: float, output: Path) -> None:
-    """The finished picture and its sound in one file, both to their own end.
+def _mux(picture: Path, audio: Path, start: float, length: float, output: Path, trim: float = 0.0) -> None:
+    """The finished picture and its sound in one file, both to their own end. The sound is the song and nothing else:
+    clips are joined without theirs. `trim` (dB): the correction after a true peak that was too high.
 
     No "-t" and no "-frames:v" here: `_join` gives the picture its exact number of frames and the audio graph is cut
     to the same length. A rounded -t dropped the last frame (a hitch at the loop point); a frame limit on the copied
     picture made FFmpeg drop the last sound of quiet song parts (dry run 52380739788: 99 ms of silence at the loop).
     """
     _run([*QUIET, "-i", str(picture), "-i", str(audio),
-          "-filter_complex", loop_audio_graph(audio, start, length),
+          "-filter_complex", loop_audio_graph(audio, start, length, round(loop_gain(audio, start, length) + trim, 2)),
           "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", *REEL_AAC, "-movflags", "+faststart", str(output)])
 
 
@@ -134,6 +139,7 @@ class Layers:
     saturation: float
     contrast: float
     grain: int
+    halation: dict = field(default_factory=dict)         # of a theme with its own film (halation_filter)
     card: Path | None = None
     card_start: float | None = None
     cover_frame_ms: int = 0
@@ -157,14 +163,33 @@ class Layers:
         layers = cls(zone_luts(zones, brief.videos, brief.work, _full_colour(plan)) if zones else
                      cover_luts(brief.cover, brief.videos, brief.work, reference=reference_stats(brief.ref_world)),
                      1.0 - 0.25 * level, 1.0 - 0.07 * level, grain)
+        if zones:       # one film for the whole EP: tone, colour and texture come from its look and nowhere else
+            film = zones["film"]
+            layers.saturation = layers.contrast = 1.0
+            layers.grain = film["grain"]
+            layers.halation = {"opacity": film["halation"], "start": film["halation_from"], "tint": film["halation_tint"]}
         layers._end_card(brief)
         layers._text(brief)
         if any(item["leak"] for item in plan.look):
-            layers.leak = look_mod.make_light_leak(brief.width, brief.height, brief.work / "light_leak.png")
+            layers.leak = look_mod.make_light_leak(brief.width, brief.height, brief.work / "light_leak.png", (zones or {}).get("leak", ()))
         if look_mod.film_gate_on(look, f"{brief.features.excerpt_start}|{os.getenv('GITHUB_RUN_ID', '')}"):
             layers.gate = look_mod.make_film_gate(brief.width, brief.height, brief.work / "film_gate.png")
             print("Look: Super 8 film gate")
         return layers
+
+    def own_text(self) -> list[tuple]:
+        """(box as shares of the picture, until second) of the lines this Reel carries itself; the check of the finished
+        picture (social_ui.finished) does not take them for text left in the film."""
+        from . import hooktext
+        from PIL import Image
+        out = []
+        for png, until in [(self.signature, hooktext.SIGNATURE_UNTIL), (self.hook, self.hook_until), *((p, off) for p, _, off in self.words)]:
+            if png is not None:
+                with Image.open(png) as image:
+                    box, (w, h) = image.getchannel("A").getbbox(), image.size
+                if box:
+                    out.append((tuple(round(v / s, 4) for v, s in zip(box, (w, h, w, h))), round(until, 3)))
+        return out
 
     def _end_card(self, brief: Brief) -> None:
         """Owner feedback: the cover belongs at the END only. The loop stays seamless through the audio crossfade
@@ -207,7 +232,7 @@ class Layers:
         if brief.title_card and hooktext.signature_enabled():
             self.signature = hooktext.make_signature_png(brief.title_card[0], brief.title_card[1], *size,
                                                          brief.work / "signature.png",
-                                                         ((brief.look or {}).get("zones") or {}).get("lead", ""))
+                                                         ((brief.look or {}).get("zones") or {}).get("sign", ""))
         if brief.hook_text and not self.words:
             self.hook = hooktext.make_png(brief.hook_text, *size, brief.work / "hook_text.png", sport=sport)
 
@@ -344,7 +369,7 @@ def _picture(brief: Brief, plan: EditPlan, layers: Layers, i: int, got: dict) ->
     elif CLEAN_UP:
         chain.append(SHARPEN)  # gentle, luma only, after the grade
     if FILM_TEXTURE:
-        chain.append(halation_filter(i))
+        chain.append(halation_filter(i, **layers.halation))
     if fx["flash"]:
         chain += reach.flash_filter(fx["flash"])  # film-splice flash on the beat
     if styling.get("whip_in"):
@@ -368,9 +393,10 @@ def _grade(brief: Brief, plan: EditPlan, layers: Layers, i: int) -> list[str]:
         chain.append(f"lut3d=file={filter_path(lut)}:interp=tetrahedral")
     if brief.cinematic and brief.dna and i > 0 and not look.get("zones"):   # zones even out the exposure themselves
         chain += shot_match(brief.dna, plan.shots[i - 1].source_index, shot.source_index)
-    chain.append(f"eq=saturation={layers.saturation:.3f}:contrast={layers.contrast:.3f}:gamma=1.015"
+    chain.append(f"eq=saturation={layers.saturation:.3f}:contrast={layers.contrast:.3f}:gamma={'1' if look.get('zones') else '1.015'}"
                  + (f":brightness={styling['brightness']:.4f}" if styling["brightness"] else ""))
-    chain.extend(brief.style_grade)
+    if not look.get("zones"):        # a theme with its own look takes no second grade from a style, scene or trend
+        chain.extend(brief.style_grade)
     if look.get("gate_weave") and not (plan.loop_sealed and i in (0, len(plan.shots) - 1)):
         # Super 8 gate weave: the frame drifts by a few pixels (crop + rescale).
         ph = i * 2.3
@@ -513,7 +539,7 @@ def _report(brief: Brief, plan: EditPlan, retake, layers: Layers, facts: ShotFac
         "sync_engine": {"version": "v4" if sync.v4 else "v3", "dropped": sync.dropped,
                         "retimed_shots": [i + 1 for i, placed in sorted(sync.retimed.items()) if placed],
                         "realtime_shots": [i + 1 for i, placed in sorted(sync.retimed.items()) if not placed]},
-        "cut_times": [round(c, 4) for c in plan.cut_times],
+        "cut_times": [round(c, 4) for c in plan.cut_times], "own_text": layers.own_text(),
         # which downloaded clips really appear in the Reel (26 Nov: licence log, memory)
         "used_sources": sorted({shot.source_index for shot in shots}),
         "resolution": f"{brief.width}x{brief.height}", "fps": FPS, "pace": brief.pace, "analog": brief.analog,

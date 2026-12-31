@@ -1,4 +1,4 @@
-name: Sync V4 — compare with V3 on real songs (private, no mail, no publishing)
+name: Sync V4 — compare with V3 on real songs (private, no publishing)
 # Manual start only. The same private clips, song, song part and seed with CARLECOOL_SYNC_V4 off and on
 # (scripts/sync_v4_pairs.py). The measured numbers are an artifact. The videos, their A / B key and the logs
 # go to one release of the PRIVATE repository and nowhere else.
@@ -18,6 +18,14 @@ on:
         description: 'Start with this pair (13 = continue after the first twelve)'
         type: string
         default: '1'
+      again:
+        description: 'blur_club only: number of an earlier comparison, e.g. 11. Same clips once more, its V4 Reels against today''s version (a new look)'
+        type: string
+        default: ''
+      mail:
+        description: 'Only send Reels of a finished BLUR CLUB comparison to the owner (private, no approval button): its number and the Reels, e.g. 12 02-00-B 05-0x-B 07-ff-A'
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -30,8 +38,47 @@ env:
   WHICH: ${{ inputs.set == 'blur_club' && '--ep' || format('--real {0} --first {1}', inputs.pairs || '12', inputs.first || '1') }}
   FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
   TAG: ab-sync-v4-${{ github.run_number }}
+  AGAIN: ${{ inputs.set == 'blur_club' && inputs.again || '' }}
 jobs:
+  mail:
+    if: ${{ inputs.mail != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MAIL: ${{ inputs.mail }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install FFmpeg and core dependencies (no apt)
+        timeout-minutes: 9
+        run: |
+          set -euo pipefail
+          [[ "$MAIL" =~ ^[0-9]{1,5}(\ [0-9]{2}-(00|0x|ff)-[ABC]){1,9}$ ]] || { echo "::error::mail: a number and the names of the Reels"; exit 1; }
+          python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
+          python scripts/setup_ffmpeg.py
+      - name: Files of the comparison to send (private)
+        env:
+          GH_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release download "ab-sync-v4-${MAIL%% *}" -R "$FOOTAGE_REPO" -D "$RUNNER_TEMP/done"
+          for part in "$RUNNER_TEMP"/done/logs-*.zip; do unzip -q "$part" -d "${part%.zip}"; done
+      - name: One private mail per Reel, to the owner only
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
+        run: |
+          set -euo pipefail
+          reels="${MAIL#* }"
+          PYTHONPATH=. python scripts/sync_v4_pairs.py mail "$RUNNER_TEMP/done" --only "${reels// /,}"
   prepare:
+    if: ${{ inputs.mail == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -40,6 +87,7 @@ jobs:
           GH_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
         run: |
           set -euo pipefail
+          [[ -z "$AGAIN" || "$AGAIN" =~ ^[0-9]{1,5}$ ]] || { echo "::error::again: a number"; exit 1; }
           [[ "$PAIRS" =~ ^([1-9]|[12][0-9]|30)$ && "$FIRST" =~ ^([1-9]|[12][0-9]|30)$ ]] || { echo "::error::1 to 30"; exit 1; }
           [[ "$(gh api "repos/$FOOTAGE_REPO" --jq .private)" == true ]] || { echo "::error::The target is not private"; exit 1; }
           gh release create "$TAG" -R "$FOOTAGE_REPO" --title "Vergleich A/B, V3 und V4" --notes "Testvideos, nicht zur Veröffentlichung" >/dev/null
@@ -66,6 +114,26 @@ jobs:
           set -euo pipefail
           python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
           python scripts/setup_ffmpeg.py
+      - name: Text recognition for the final check of the EP Reels (small package; without it no such Reel passes)
+        if: ${{ inputs.set == 'blur_club' }}
+        timeout-minutes: 8
+        run: |
+          for try in 1 2 3; do
+            timeout 60 sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 || true
+            timeout 90 sudo apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-deu > /dev/null && break
+            sleep 10
+          done
+          tesseract --version | head -1
+      - name: Files of the earlier comparison (private)
+        if: ${{ env.AGAIN != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+          CHAPTER: ${{ matrix.director }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/again/logs"
+          gh release download "ab-sync-v4-$AGAIN" -R "$FOOTAGE_REPO" -D "$RUNNER_TEMP/again" -p "logs-$CHAPTER.zip" -p 'key-*.json' -p '*.mp4'
+          unzip -q "$RUNNER_TEMP/again/logs-$CHAPTER.zip" -d "$RUNNER_TEMP/again/logs"
       - name: Private clips and own songs
         env:
           CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
@@ -76,9 +144,9 @@ jobs:
           SC_ALLOW_OFFICIAL_DOWNLOADS: ${{ vars.SC_ALLOW_OFFICIAL_DOWNLOADS }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: PYTHONPATH=. python scripts/sync_v4_pairs.py fetch "$RUNNER_TEMP/pairs" $WHICH --only "${{ matrix.director }}"
+        run: PYTHONPATH=. python scripts/sync_v4_pairs.py fetch "$RUNNER_TEMP/pairs" $WHICH --only "${{ matrix.director }}" ${AGAIN:+--again "$RUNNER_TEMP/again"}
       - name: Render each pair (no access to anything)
-        run: PYTHONPATH=. python scripts/sync_v4_pairs.py render "$RUNNER_TEMP/pairs" --jobs 2
+        run: PYTHONPATH=. python scripts/sync_v4_pairs.py render "$RUNNER_TEMP/pairs" --jobs 2 ${AGAIN:+--modes on}
       - name: Measure the finished files
         if: ${{ !cancelled() }}
         run: |
@@ -103,7 +171,7 @@ jobs:
           retention-days: 30
   report:
     needs: pairs
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.mail == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

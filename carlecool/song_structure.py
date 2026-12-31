@@ -275,6 +275,15 @@ def sure(events, *kinds) -> list[dict]:
     return [e for e in events or () if e["type"] in kinds and e["confidence"] >= SURE]
 
 
+def on_heard(events, heard, reach: float = 0.25) -> tuple[dict, ...]:
+    """The end of a break and a drop at the moment they are heard. The analysis finds them from loudness, up to an
+    eighth beside the stroke; a cut placed there would be visibly off the music."""
+    def nearest(t: float) -> float:
+        near = min(heard or (), key=lambda h: abs(h - t), default=t)
+        return round(near, 4) if abs(near - t) <= reach else t
+    return tuple(dict(e, time_s=nearest(float(e["time_s"]))) if e["type"] in ("break_end", "drop") else e for e in events)
+
+
 def calm_spans(events, length: float) -> list[tuple[float, float]]:
     """(from, to) of every sure break inside the Reel."""
     out = []

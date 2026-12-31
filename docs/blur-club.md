@@ -49,15 +49,46 @@ für den ganzen Film. Nur wenn sonst zu wenige Filme übrig wären, kommt der am
 
 Das erste Bild gehört einem tanzenden Körper, der Höhepunkt einer scharfen Tanzszene.
 
-## Farbe in Zonen
+## Farbe: Signature Look B, gemessen am Originalcover
 
-40 % Urban Raw, 40 % Cover Pastel, 20 % Neon-Pastell, gezählt über die Reels. Statt einer Tönung über das ganze
-Bild behandelt `zone_grade` jede Zone für sich:
+Das Cover der EP ist die verbindliche Farbreferenz (Vorgabe vom 31. Dezember). Es liegt verkleinert als
+[`data/blur-club-cover.jpg`](../data/blur-club-cover.jpg) im Repository; die Prüfsumme des Originals `BLUR 1.png` steht in
+`data/blur-club.json` → `look.cover`. Die Palette darunter ist aus dem Bild gemessen, nicht geschätzt
+(`grading.cover_colours`): Jeder Bildpunkt gehört zur nächstgelegenen der nach Augenmaß genannten Farben (CIE Lab), der
+Median der Fläche ist der Farbwert. Ein Test misst das bei jedem Lauf nach (Abweichung unter ΔE 2).
 
-- **Haut** behält ihre Farbe, **Schwarz** bleibt schwarz, mittlere Töne werden roh und entsättigt.
-- **Lichter** tragen die Farbe des Kapitels, voll nur im Höhepunkt und in jeder dritten Szene.
-- **Farbiges Licht** (Clublampen, Neon) wechselt zur nächsten Neonfarbe des Kapitels.
-- **Tageslicht:** halbe Tönung; farbige Dinge wie ein gelbes Trikot behalten ihren Ton.
+| Gruppe | Farbe | gemessen | nach Augenmaß | Anteil am Grund |
+|---|---|---|---|---|
+| Hintergrund | Dream Lavender | `#C7BCDB` | `#B5B4D6` | 20 % |
+| | Soft Lilac | `#D5B2D2` | `#C9A6CF` | 20 % |
+| | Bubblegum Pink | `#F1A8CC` | `#F4A4CD` | 20 % |
+| | Cloud Blue | `#C5CAD9` | `#BCCDD6` | 11 % |
+| Lichtüberlagerung | Peach Pink | `#F0B8B6` | `#FFB8BA` | 22 % |
+| | Light Yellow | `#F1DBA3` | `#FCE79E` | 8 % |
+| Typografie | Signature Green | `#7ED957` | `#82D64E` | Schriftzug „blur" |
+| | Pastel Lime | `#CFEEB5` | `#D0EDAE` | die „1" |
+| Urban Raw | Charcoal, Dark Lavender, Concrete, Silver, Soft White | `#191A20` `#3F3A5C` `#5D6670` `#A6A4AA` `#DAD5D2` | unverändert | nicht vom Cover |
+
+**Eine Palette, drei Gewichtungen.** Auf dem Cover liegen die Farben als Kette nebeneinander: Cloud Blue, Dream Lavender, Soft
+Lilac, Bubblegum Pink, Peach Pink, Light Yellow. In den Lichtern fließen sie genauso ineinander, vom dunkelsten zum hellsten
+Licht. Ein Kapitel legt nur fest, wie viel Raum jede Farbe bekommt (`palette.lights`) und in welcher Richtung es die Kette
+durchläuft; einen Sprung lässt `blur_club.check` nicht zu.
+
+| Kapitel | Dominant | Sekundär | Akzent |
+|---|---|---|---|
+| `[00]` Dirty Lavender | Lavendel, Cloud Blue, Lilac | Bubblegum Pink | Signature Green, 70 % |
+| `[0x]` Acid Concrete | Beton und tiefe Schatten | Bubblegum Pink, Lavendel | Signature Green, 100 % |
+| `[ff]` Peach Afterglow | Peach, Pink, Lichtgelb | Lavendel | Pastel Lime, 50 % |
+
+- **In allen Kapiteln gleich:** Stärke 45 %, Kontrastkurve, kühle Schatten, entsättigte Mitteltöne, Korn, Halation und die
+  Angleichung der Szenen untereinander. Kein Licht wird farbiger als auf dem Cover, ein neutrales Grau bleibt grau.
+- **Farbiges Licht** nimmt die nächste Farbe des Covers an: Rot wird Pink, Orange wird Pfirsich. Grünes Licht bekommt das Grün
+  der Typografie. Es wird nichts grün, was es nicht schon war; deshalb kommt das Grün wieder, aber nicht in jeder Szene.
+- **Erkennungszeichen:** Die kleine Zeile am Anfang steht im Signature Green.
+- **Lichtleck:** ein schwacher Schein in den Lichtfarben des Covers auf jeder fünften Einstellung, nie an der Naht des Loops.
+- **Bildauswahl:** Silhouetten, Dunst, Schatten und verwischte Bewegung zählen beim Kapitel als passender Ort.
+- **Haut** wird an den Originalfarben erkannt und behält ihren Ton.
+- **Gewichtung** 40 % Urban Raw, 40 % Cover Pastel, 20 % Electronic Accents: gezählt über die Reels, nicht im einzelnen Bild.
 
 ## Der tragende Effekt
 
@@ -77,6 +108,59 @@ Effekt ab, und nur Variante B trägt überhaupt einen.
 noch auf ihrem Schlag messbar. Beginnt es drei Bilder nach dem Akzent und schwillt über acht Bilder an, sind es 15
 von 19 (ohne Echo 14). Bewegungen, die ein Effekt verdeckt, zählen nicht als synchron und stehen unter `dropped`.
 
+## Loop, Ton und Bewegung
+
+- **Loop zuerst:** Vor der Clip-Auswahl steht fest, wie lang erste und letzte Einstellung zusammen sein dürfen. Beide kommen aus
+  **einem** Clip, ohne Schnitt darin, sodass die Bewegung über den Neustart weiterläuft. Kein Überblenden, kein Rückwärtslauf.
+- **Songtempo** wird über alle Akzente des Songs auf die Hundertstel genau gemessen (`song_markers.steady_grid`). Ein ganzer
+  Takt mehr oder weniger bleibt so auch am Ende des Reels genau auf dem Raster.
+- **Ton:** nur der Song, ein einziger fester Pegel für den ganzen Teil (`media.loop_gain`), kein Limiter und keine
+  Dynamikregelung. Obergrenze −1 dBTP; hebt der Encoder eine Spitze darüber, wird einmal leiser neu exportiert.
+- **Bewegung:** Schläge, Landungen, Stopps, Starts und Richtungswechsel kommen auf hörbare Akzente. Geht das nicht, zeigt die
+  Einstellung ein ruhiges Stück des Clips. Jede gerenderte Einstellung wird nachgemessen. Wie streng das ist, steht je
+  Kapitel unter `movement`: [0x] am strengsten, [00] und [ff] lassen der Choreografie mehr Raum.
+
+## Pflichtprüfung vor der Mail
+
+Jedes fertige Reel muss alle Punkte erfüllen. Was sich nicht messen lässt, gilt als nicht erfüllt.
+
+| Punkt | Bedingung | Reparatur |
+|---|---|---|
+| `text` | keine Schrift und keine App-Symbole, vier Lesungen je Sekunde über jede ganze Einstellung (`social_ui.finished`) | einmal ohne die betroffenen Clips |
+| `sound` | kein Clipping, höchstens −1 dBTP, keine Lücke, Ton und Bild gleich lang | der Renderer korrigiert selbst |
+| `cuts` | mindestens 90 % der sichtbaren Schnitte höchstens 80 ms neben einem Akzent | einmal eine andere Anordnung |
+| `loop` | zweimal hintereinander abgespielt: Takt, Pegel, Knacken, Schnitt, Licht | einmal eine andere Anordnung |
+| `creators` | in der Caption genau die bestätigten Creator der gezeigten Clips, keine Szene mit offenen Rechten | – |
+| `project` | Song und Thema gehören zum aktiven Projekt | – |
+
+Es gibt höchstens **einen** Reparaturversuch. Scheitert auch er, wird das Reel verworfen; der Grund steht im Protokoll. Die
+künstlerische Bewertung ist davon getrennt und bleibt beim Eigentümer, ebenso die Freigabe.
+
+**Was als Schrift zählt:** Zeilen, die über mindestens die halbe Einstellung auf derselben Höhe stehen, auch wechselnde
+Untertitel; dazu Wörter, Uhrzeit, Zahlen und die Symbolspalte einer App sowie @Namen. Schrift, die sich mit der Szene bewegt
+(ein bedrucktes Shirt), zählt nicht. Steht die Kamera still und hängt ein Schild im Bild, wird im Zweifel verworfen. Die eigene
+Zeile am Anfang ist bis zu ihrem geplanten Ende ausgenommen. Gelesener Text wird nicht gespeichert.
+
+**Geprüft an echten Aufnahmen (31. Dezember).**
+
+| Material | Ergebnis |
+|---|---|
+| 10 Bildschirmaufnahmen aus Instagram, 1180 × 2556, mit wechselnden Captions, bewegten Tänzern und verschiedenen Oberflächen | alle 10 Rohaufnahmen gestoppt |
+| automatischer Zuschnitt derselben Aufnahmen | 7 sauber, 1 gestoppt (Hinweiszeile der App im Bild), 1 abgelehnt (Bewegung abgeschnitten), 1 nicht als App erkannt und deshalb nicht verwendet |
+| 21 weitere Aufnahmen (CEC-SKB-017, CEC-HIP-056 bis 075), erster Import | 20 Schnitte aus 15 Aufnahmen; in dreien blieb ein Rest der App (059, 067, 075), 4 nicht als App erkannt, 2 abgelehnt (Bewegung abgeschnitten) |
+| dieselben sieben Problemfälle mit der Erkennung nach Form | 058, 059, 062, 063 und 075 sauber; 067 wird wegen heller Flächen am Rand weiter gestoppt, 056 ist zu klein und bleibt draußen |
+| Schild „Mit Edits erstellt“ (`social_ui.badges`) | in beiden Aufnahmen gefunden, die es haben; 0 Fehlalarme in 105 anderen Videos |
+| 34 saubere Videos ohne App (Lieferung vom 31. Dezember) | alle 48 gelesenen Schnitte bestehen |
+| 86 echte Schnitte, dazu dieselben mit gezeichneter Knopfspalte | 0 Fehlalarme, 82 von 86 Spalten gefunden (drei der vier verfehlten vor hellem Grund) |
+
+Acht dieser Aufnahmen (CEC-BAL-071 bis 078) lagen seit Dezember mit Schnitten **samt App-Oberfläche** im Archiv. Die EP nimmt
+von ihnen nur noch saubere Schnitte (`blur_club.WITH_APP`). Grenze: Ein eingebranntes Bildlogo ohne lesbare Schrift wird
+nicht erkannt.
+
+**Zwei Loop-Messungen.** Die ältere (`musical loop`) vergleicht nur den letzten klaren Schlag mit dem ersten und erwartet ganze
+Schläge dazwischen. Bei synkopierten Rhythmen meldet sie auch für rechnerisch exakte Loops 100 bis 210 ms. Sie steht
+unverändert im Bericht; für die Pflichtprüfung zählt das zweimal abgespielte Reel (`validation.played_twice`).
+
 ## Sicherheit
 
 - Szenen mit mehr als zwei Blitzen pro Sekunde werden geglättet oder weggelassen.
@@ -90,6 +174,17 @@ Workflow „make and review Reel“: `mode: dry-run`, `style: diamond_visuals`, 
 `song: <Track-ID>`, `variant: A | B | C`. Es kommt eine private Test-Mail ohne Freigabeknopf und ohne Eintrag in den
 laufenden Tests. Aus einem anderen Branch als `main` ist nur dieser Weg erlaubt.
 
+**Test nur mit bestimmten Aufnahmen:** Feld `footage`, zum Beispiel `CEC-HIP-056:075`. Das Reel besteht dann ausschließlich aus
+Szenen dieser Aufnahmen; die Bildwelten richten sich nach dem, was sie zeigen. Ohne Ballett im Bild steht statt
+`#undergroundballet` der Hashtag `#streetdance` in der Caption (`hashtag_without_ballet`). Alle Rechte- und Pflichtprüfungen gelten
+weiter. Geplante Reels kennen das Feld nicht.
+
+**Ein gelungenes Testvideo zur Freigabe schicken:** Feld `approve_run` mit der Run-ID des Tests. Es entsteht kein neues Reel,
+sondern genau diese Datei kommt mit Freigabeknopf. Sie wird dreifach erkannt: am Verlauf auf `main`, an der Test-Mail im
+Postfach des Owners und an ihrem SHA-256. Danach geht sie durch dieselbe Prüfliste wie jedes Reel (`carlecool/promote.py`).
+Kam der Test aus einem anderen Branch, den Workflow zuerst dort starten: Er legt nur eine private Kopie ab. Die Freigabe kommt
+erst von `main`, sobald der Code des Tests dort ist, und je Datei nur einmal.
+
 ## Drei Vorschläge am Tag
 
 Steht die Repository-Variable `CARLECOOL_ACTIVE_PROJECT` auf `blur_club`, gehört jeder Tag der EP: drei Reels um 05:17,
@@ -101,7 +196,15 @@ weiter. Alles andere ruht und geht mit `regular` unverändert weiter: [Projektmo
 `sync-v4-pairs.yml` mit `set: blur_club` erzeugt alle neun Reels zweimal, mit Sync V4 aus und an, aus denselben Clips,
 demselben Song und Songteil. Der Bericht zählt Schnitte und Bewegungen getrennt. Videos gehen nur ins private Archiv.
 
-### Ergebnis vom 31. Dezember (neun Paare, Lauf 52949116220)
+Mit `again: <Nummer>` entstehen die Reels eines früheren Vergleichs noch einmal aus genau denselben Clips. „Aus“ ist dann die
+frühere Fassung, „an“ die heutige; der Bericht sagt je Reel, ob der Schnitt gleich blieb. So lässt sich ein neuer Look fair
+vergleichen.
+
+Mit `mail: <Nummer> <Reel> …` (zum Beispiel `12 02-00-B 05-0x-B 07-ff-A`) wird nichts erzeugt: Der Workflow schickt dem
+Eigentümer die genannten neuen Fassungen eines fertigen Vergleichs, je Reel eine private Mail mit Übersicht (Cover, vorher,
+nachher). Ein Freigabeknopf ist nicht dabei.
+
+### Vor den Pflichtprüfungen (31. Dezember, neun Paare, Lauf 52949116220)
 
 | | V4 aus | V4 an |
 |---|---|---|
@@ -124,6 +227,29 @@ drei anderen Verfahren bestätigt die Schnitte (32 und 34 von 41, Zufall 20); da
 - Sechs der neun Reels schließen musikalisch nicht nahtlos (Abstand 57 bis 380 ms zum Takt).
 - Reels der Form C bestehen oft aus nur zwei oder drei Einstellungen.
 - [ff] C: Die Prüfung meldet übersteuerten Ton, mit und ohne V4.
+
+### Mit Pflichtprüfungen (31. Dezember, neun Paare)
+
+| | vorher (52949116220) | erster Lauf (52975363564) | zweiter Lauf (52981684339) | Palette vom Cover (52990289013) |
+|---|---|---|---|---|
+| Reels, die alle Pflichtpunkte erfüllen | nicht geprüft | 5 von 9 | 9 von 9 | **9 von 9** |
+| Schnitte ±80 ms | 90 % | 93 % | 100 % | **100 %** |
+| Mittlerer Fehler der Schnitte | 14 ms | 11,6 ms | 8,2 ms | **8,2 ms** |
+| Sichtbare Bewegungen auf einem Akzent (Zufall 46 bis 47 %) | 46 % | 82 % (18 von 22) | 95 % (21 von 22) | **92 %** (23 von 25) |
+| Übersteuerter Ton | 1 von 9 | 0 | 0 | **0** (höchste Spitze −1,2 dBTP) |
+| Zweimal abgespielt ohne Bruch | nicht geprüft | 9 von 9 | 9 von 9 | **9 von 9** (Taktfehler 5 bis 31 ms) |
+| Reels mit Schrift oder App im Bild | nicht geprüft | 1 (verworfen) | 0, eines davon nach seiner einen Reparatur | **0**, ohne Reparatur |
+
+Damit jeder Schnitt sitzt, entfällt ein Schnitt, unter dem kein Akzent zu hören ist; Clips mit Schrift fallen schon vor dem
+Schnitt heraus. Die Maßstäbe sind dieselben geblieben.
+
+Der letzte Lauf hat die neun Reels aus denselben Clips noch einmal erzeugt, nur mit der Palette vom Cover. Identisch geschnitten
+sind davon vier (02, 03, 05, 08); bei den anderen fünf hat V4 das gefärbte Bild neu vermessen und einzelne Ausschnitte
+verschoben. Anteil des Bildes in einer Farbe des Covers, alte gegen neue Palette: [00] B 10 → 12 %, [0x] B 20 → 16 % (vorher fast
+nur umgefärbtes Gelbgrün, jetzt Lavendel, Cloud Blue und Rosa), [ff] B 9 → 15 %. Der Look bleibt mit 45 % Stärke bewusst dezent.
+
+**Weiter schwach.** Die 92 % stehen auf nur 25 messbaren Bewegungen in neun Reels, [ff] A hat nur eine. Die ältere Loop-Messung
+meldet bei sechs Reels weiter 83 bis 204 ms (siehe „Zwei Loop-Messungen“).
 
 ## Bewusst noch nicht gebaut (P2)
 

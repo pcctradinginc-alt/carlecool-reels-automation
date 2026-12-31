@@ -161,7 +161,8 @@ def test_a_chapter_sets_the_shot_lengths():
     told = blur_club.story()
     assert told["max_shots"] == blur_club.LONG_SHOTS and told["beat_zoom"] == "on" and told["carry"] is None
     blur_club.use(SONGS["ff"], "B")
-    assert blur_club.story() == {"carry": "double_exposure", "beat_zoom": "off", "end_card": False}
+    assert blur_club.story() == {"carry": "double_exposure", "beat_zoom": "off", "end_card": False, "loop": True, "must": True,
+                                 "movement": DOC["chapters"]["ff"]["movement"]}
 
 
 def test_on_demand_only_and_other_mixes_untouched():
@@ -438,17 +439,18 @@ def test_black_stretches_are_cut_off(tmp_path):
 
 
 # ---------------------------------------------------------------- the line at the start
-def test_the_signature_line_takes_the_light_of_the_chapter_and_stays_readable(tmp_path):
+def test_the_signature_line_has_the_green_of_the_cover_and_stays_readable(tmp_path):
     from PIL import Image
 
     from carlecool import hooktext
-    lead = DOC["chapters"]["0x"]["palette"]["lead"]["neon_pastel"]
+    lead = blur_club.zones("0x", "neon_pastel")["sign"]
+    assert lead == "#7ed957" == blur_club.zones("ff", "cover_pastel")["sign"]
     own = Image.open(hooktext.make_signature_png("carl e cool", "blur club [0x]", 540, 960, tmp_path / "a.png", lead))
     usual = Image.open(hooktext.make_signature_png("carl e cool", "blur club [0x]", 540, 960, tmp_path / "b.png"))
 
     def ink(image):          # the brightest solid pixel of the line
         return max((p for p in image.getdata() if p[3] > 200), key=lambda p: sum(p[:3]))
-    assert min(ink(own)[:3]) > 160 and ink(usual)[1] > ink(usual)[0] + 40      # light pastel here, the usual green elsewhere
+    assert max(abs(a - b) for a, b in zip(ink(own), (126, 217, 87))) < 12 and ink(usual)[:3] != ink(own)[:3]
     window = Image.new("RGBA", own.size, (200, 220, 170, 255))                 # a bright window in the colour of the chapter
     seen = Image.alpha_composite(window, own).convert("L")
     box = own.getbbox()

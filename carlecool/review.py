@@ -271,8 +271,9 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
     rows = []
     if brief:
         rows.append(("DUO", f"{brief.get('creative_director')} × {brief.get('creative_partner')} · {brief.get('identity')}"))
-        if brief.get("creative_concept"):
-            rows.append(("KONZEPT", str(brief["creative_concept"])))
+        idea = chapter_idea(metadata)       # a Reel of the EP follows its chapter, not the director's own concept
+        if idea or brief.get("creative_concept"):
+            rows.append(("KONZEPT", idea or str(brief["creative_concept"])))
     dur = metadata.get("duration")
     req, got = facts.get("length_requested"), facts.get("length_achieved")
     rows.append(("DAUER", ("nicht gemessen" if dur is None else f"{float(dur):.2f} s gerendert")
@@ -306,7 +307,7 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
         state = ("verifiziert" if loop.get("verified") else "gemessen, nicht verifiziert" if loop.get("measured")
                  else "gerendert, nicht messbar" if loop.get("rendered") else "kein Loop")
         lae = val.get("loop_audio_error_ms")
-        rows.append(("LOOP", f"{state} · Bildnaht {loop.get('seam_ratio', '–')}× · Schlag über die Naht "
+        rows.append(must_loop(metadata) or ("LOOP", f"{state} · Bildnaht {loop.get('seam_ratio', '–')}× · Schlag über die Naht "
                              + ("nicht gemessen (" + str(val.get('loop_evidence') or 'keine Akzente') + ")" if lae is None
                                 else f"{lae} ms neben dem Takt")
                              + (" · Tonende passt nicht zum Bild" if loop.get("av_end_ok") is False else "")))
@@ -333,7 +334,9 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
     exp = facts.get("experiment")
     rows.append(("EXPERIMENT", f"Faktor {exp}" if exp else "Kontrolle"))
     ver = val.get("verdict") or {}
-    if ver:
+    if metadata.get("must_haves"):
+        rows += [("TECHNIK", must_line(metadata)), ("KREATIV", "deine Abnahme – die Technikprüfung ersetzt sie nicht")]
+    elif ver:
         # audit 15 Dec: the technical check of the delivered file and the owner's creative
         # acceptance are two different things; gaps are named, never shown as a pass
         tech = ver.get("technical") or ("failed" if ver.get("violations") or ver.get("status") == "limited"
@@ -350,15 +353,58 @@ def v3_rows(metadata: dict) -> list[tuple[str, str]]:
     return rows
 
 
-CHAPTER_DE = {"cut": "nur der Schnitt", "effect": "ein Effekt", "long": "lange Einstellungen",
+MUST_DE = {"text": "Schrift", "sound": "Ton", "cuts": "Schnitte", "loop": "Loop"}
+
+
+def must_loop(metadata: dict) -> tuple[str, str] | None:
+    """The one loop measurement that counts for a Reel with must-haves: played twice in a row. The older one (last clear beat
+    against the first) also reports exact loops of syncopated songs; it stays in the attached metadata, not beside this."""
+    item = next((i for i in metadata.get("must_haves") or [] if i.get("item") == "loop"), None)
+    if item is None:
+        return None
+    twice = ((metadata.get("v3") or {}).get("validation") or {}).get("twice") or {}
+    if item["ok"] is not True:
+        return "LOOP", f"nicht nahtlos ✗ · {item['detail']}"
+    beat = twice.get("beat_error_ms")
+    return "LOOP", "nahtlos ✓ · zweimal hintereinander abgespielt, ohne Sprung in Bild oder Ton" + (
+        f" · Takt an der Naht {str(beat).replace('.', ',')} ms" if beat is not None else "")
+
+
+def must_line(metadata: dict) -> str:
+    items = metadata["must_haves"]
+    bad = [i for i in items if i["ok"] is not True]
+    text = ("Pflichtprüfung nicht bestanden: " + "; ".join(f"{MUST_DE.get(i['item'], i['item'])} ({i['detail']})" for i in bad) if bad else
+            "Pflichtprüfung bestanden ✓ (" + ", ".join(MUST_DE.get(i["item"], i["item"]) for i in items) + ")")
+    ver = (((metadata.get("v3") or {}).get("validation") or {}).get("verdict") or {})
+    notes = [v for v in ver.get("violations") or [] if not v.startswith("musical loop")]
+    return text + (" · Hinweis: " + "; ".join(notes) if notes else "") \
+        + (" · Messlücken: " + ", ".join(ver["unmeasured"]) if ver.get("unmeasured") else "")
+
+
+CHAPTER_DE = {"00": "Unschärfe → Bewegung → Klarheit", "0x": "Spannung → Explosion → Ekstase", "ff": "Nachhall → Erinnerung → Auflösung",
+              "cut": "nur der Schnitt", "effect": "ein Effekt", "long": "lange Einstellungen",
               "blur_to_sharp": "Unschärfe wird genau auf dem Drop scharf", "motion_echo": "Bewegungsecho hinter dem Akzent",
               "double_exposure": "Doppelbelichtung", "urban_raw": "Urban Raw", "cover_pastel": "Cover Pastel",
-              "neon_pastel": "Neon-Pastell", "ballet": "Ballett", "dance": "Tanz", "club": "Club", "light": "Lichtkunst"}
+              "neon_pastel": "Electronic Accents", "ballet": "Ballett", "dance": "Tanz", "club": "Club", "light": "Lichtkunst"}
+
+
+def chapter_idea(metadata: dict) -> str:
+    return CHAPTER_DE.get(str((metadata.get("chapter") or {}).get("code")), "")
+
+
+def intro(metadata: dict) -> str:
+    """One sentence about THIS film: the chapter of the EP, or the theme (it used to promise nostalgia and skate for every one)."""
+    from . import blur_club
+    if chapter_idea(metadata):
+        c = metadata["chapter"]
+        return f"[{c['code']}] {c.get('name')}: {chapter_idea(metadata)}. {blur_club.settings()['claim']}"
+    theme = lineup(metadata).partition(" | ")[2]
+    return f"Thema: {theme}." if theme else ""
 
 
 def chapter_row(metadata: dict) -> list[tuple[str, str]]:
     """BLUR CLUB: which Reel of the EP this is, and whether its effect was found in the finished picture."""
-    from .blur_club import GROUPS
+    from .blur_club import GROUPS, settings
     c = metadata.get("chapter") or {}
     if not c.get("code"):
         return []
@@ -370,7 +416,8 @@ def chapter_row(metadata: dict) -> list[tuple[str, str]]:
     mix = metadata.get("blur_club_mix") or {}
     parts = [f"{say(g)} {round(100 * mix[g + '_share'])} %" for g in GROUPS if mix.get(g + "_share")]
     return [("KAPITEL", f"[{c['code']}] {c.get('name')} · Variante {c.get('variant')}: {text} · {say(c.get('colour'))}")] \
-        + ([("BILDANTEILE", " · ".join(parts))] if parts else [])
+        + ([("BILDANTEILE", " · ".join(parts)), ("RICHTWERT", "über alle Reels, nicht je Reel: " + " · ".join(
+            f"{say(g)} {round(100 * share)} %" for g, share in settings()["shares"][settings()["phase"]].items()))] if parts else [])
 
 
 def format_row(metadata: dict) -> list[tuple[str, str]]:
@@ -745,8 +792,7 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
         f'<h1 style="font-size:34px;letter-spacing:-1.3px;line-height:1.1;margin:0 0 18px">'
         f'{title}</h1>'
         '<p style="color:#616c79;font-size:15px;line-height:1.7;margin:0 0 20px">'
-        f'Dein neuer {duration}-Sekunden-Film ist da. Ruhe, Analog-Texturen, '
-        'California Nostalgia und ein bisschen Skate. Schau dir erst den '
+        f'Dein neuer {duration}-Sekunden-Film ist da. {h(intro(metadata))} Schau dir erst den '
         'MP4-Anhang an – anschließend entscheidest du über den nächsten Schnitt.</p>'
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"'
         ' style="background:#f8f6f2;border:1px solid #efebe5;border-radius:10px">'
@@ -756,7 +802,8 @@ def review_html(issue_url: str, metadata: dict, *, direct_links: dict | None = N
                   for k, v in facts_rows(metadata))
         + '</table>'
         '<p style="font-size:13px;color:#79818e;margin:22px 0 20px">'
-        '▶ Dein Video liegt als <b>CarleCool-Original.mp4</b> im Anhang.</p>'
+        + ('▶ Dein Video liegt als <b>CarleCool-Preview.mp4</b> in Full HD im Anhang. Veröffentlicht würde das Original in voller Qualität.</p>'
+           if metadata.get("master_storage") else '▶ Dein Video liegt als <b>CarleCool-Original.mp4</b> im Anhang.</p>')
         + action_area + clip_html + creators.mail_html(metadata) +
         f'<p style="margin:28px 0 0;font-size:12px;color:#87909a">{song}</p>'
         '<p style="border-top:1px solid #eeeae4;margin:26px 0 0;padding-top:20px;'
@@ -899,9 +946,10 @@ def create_review(metadata: dict, *, run_id: int, token: str, repo: str,
             "solange `PUBLISH_ENABLED` nicht bewusst aktiviert wurde. "
             "Das exakte Original wird aus Gmail Sent abgerufen und per SHA-256 geprüft. "
             "Eine Linköffnung allein veröffentlicht nichts.\n\n"
-            "**Überarbeiten:** `/revise mehr natur, weniger skate` oder z.B. "
-            "`/revise preset_rubin_lana`, `/revise more_mpc`, "
-            "`/revise slower_cuts`, `/revise more_americana`. "
+            + ("**Überarbeiten:** `/revise slower_cuts`. " if chapter_idea(metadata) else
+               "**Überarbeiten:** `/revise mehr natur, weniger skate` oder z.B. "
+               "`/revise preset_rubin_lana`, `/revise more_mpc`, "
+               "`/revise slower_cuts`, `/revise more_americana`. ") +
             "Der neue Entwurf erhält einen eigenen Prüfwert und eine neue Freigabe.\n\n"
             "**Verwerfen:** `/reject` kommentieren.\n\n"
             "**Achtung:** Die Originaldatei bleibt nur in deinem privaten Gmail-Postfach. "

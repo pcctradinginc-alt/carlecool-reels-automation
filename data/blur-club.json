@@ -4,6 +4,7 @@
  "label": "BLUR CLUB EP",
  "claim": "Grace against chaos.",
  "hashtags": ["#blurclub", "#undergroundballet", "#experimentaldance"],
+ "hashtag_without_ballet": "#streetdance",
  "playlist_url": "https://soundcloud.com/carlecool/sets/blur-club",
  "phase": "start",
  "shares": {
@@ -11,19 +12,35 @@
   "goal": {"ballet": 0.45, "dance": 0.35, "club": 0.15, "light": 0.05}
  },
  "film_rest_days": 5,
+ "look": {
+  "name": "Signature Look B",
+  "intensity": 0.45,
+  "cover": {"file": "data/blur-club-cover.jpg", "original": "BLUR 1.png", "sha256": "1665178c112e2a08f79ed692e0544527888426a58a09e5cb3c3863567035fd36"},
+  "palette": {
+   "urban": {"charcoal": "#191a20", "dark_lavender": "#3f3a5c", "concrete_grey": "#5d6670", "silver_grey": "#a6a4aa", "soft_white": "#dad5d2"},
+   "background": {"dream_lavender": "#c7bcdb", "soft_lilac": "#d5b2d2", "bubblegum_pink": "#f1a8cc", "cloud_blue": "#c5cad9"},
+   "light": {"peach_pink": "#f0b8b6", "light_yellow": "#f1dba3"},
+   "typography": {"signature_green": "#7ed957", "pastel_lime": "#cfeeb5"}
+  },
+  "even": {"exposure": [40, 22], "cast": 0.45, "colour": 11},
+  "tone": {"black": "charcoal", "white": "soft_white", "contrast": 0.30},
+  "base": 0.20, "skin": 0.85, "shade": "dark_lavender", "shadows": 0.85, "mid": "concrete_grey", "mids": 0.80,
+  "film": {"grain": 3, "halation": 0.10, "halation_from": 0.80, "halation_tint": [1.0, 0.62, 0.50]}
+ },
  "colours": {
-  "urban_raw": {"share": 0.40, "base": 0.34, "skin": 0.72, "lights": 0.35, "shadows": 0.30, "glow": 0.45, "trace": 0.5, "shade": "#5d6670", "exposure": [40, 22]},
-  "cover_pastel": {"share": 0.40, "base": 0.42, "skin": 0.80, "lights": 1.0, "shadows": 0.45, "glow": 0.70, "trace": 0.3, "shade": "#5a5f78", "exposure": [44, 22]},
-  "neon_pastel": {"share": 0.20, "base": 0.40, "skin": 0.78, "lights": 0.55, "shadows": 0.60, "glow": 1.0, "trace": 0.4, "shade": "#3f3a5c", "exposure": [36, 23]}
+  "urban_raw": {"share": 0.40, "lights": 1.25, "glow": 0.80, "trace": 0.7},
+  "cover_pastel": {"share": 0.40, "lights": 2.20, "glow": 0.95, "trace": 0.7},
+  "neon_pastel": {"share": 0.20, "lights": 1.50, "glow": 1.40, "trace": 0.7}
  },
  "chapters": {
   "00": {
    "track_id": "2461963971",
    "name": "INITIALIZATION",
    "idea": "blur, movement, clarity",
-   "palette": {"name": "Dirty Lavender", "lead": {"urban_raw": "#c0b5d9", "cover_pastel": "#c0b5d9", "neon_pastel": "#b48cff"}, "neon": ["#b48cff", "#8fdcff"]},
+   "palette": {"name": "Dirty Lavender", "lights": {"silver_grey": 0.5, "bubblegum_pink": 1.5, "soft_lilac": 2, "dream_lavender": 3, "cloud_blue": 2.5}, "accent": "signature_green", "accent_strength": 0.7},
    "shares": {"ballet": 0.70, "dance": 0.10, "club": 0.15, "light": 0.05},
    "scenes": {"luma": [0.12, 0.45], "movement": "calm"},
+   "movement": {"beside": 0.5, "second": 0.4, "events": 0.2},
    "payoff": ["ballet"],
    "cut": {"avg": [1.4, 2.4], "min": 0.7, "max": 4.5, "slowmo": [0.1, 0.3]},
    "effects": ["blur_to_sharp", "double_exposure"],
@@ -38,9 +55,10 @@
    "name": "SYSTEM OVERLOAD",
    "hashtags": ["#jerseyclub"],
    "idea": "tension, explosion, ecstasy",
-   "palette": {"name": "Acid Concrete", "lead": {"urban_raw": "#b7c4a2", "cover_pastel": "#c4dcae", "neon_pastel": "#c8f25c"}, "neon": ["#c8f25c", "#ff5fb0"]},
+   "palette": {"name": "Acid Concrete", "lights": {"silver_grey": 2.5, "dream_lavender": 2, "bubblegum_pink": 2.5}, "accent": "signature_green", "accent_strength": 1.0},
    "shares": {"ballet": 0.45, "dance": 0.35, "club": 0.20, "light": 0.0},
    "scenes": {"luma": [0.05, 0.50], "movement": "strong"},
+   "movement": {"beside": 0.4, "second": 0.8, "events": 0.4},
    "payoff": ["ballet", "dance"],
    "cut": {"avg": [0.8, 1.5], "min": 0.4, "max": 3.0, "slowmo": [0.0, 0.1]},
    "effects": ["motion_echo", "blur_to_sharp"],
@@ -54,9 +72,10 @@
    "track_id": "2461963974",
    "name": "AFTERGLOW",
    "idea": "echo, memory, dissolution",
-   "palette": {"name": "Peach Afterglow", "lead": {"urban_raw": "#ecd89f", "cover_pastel": "#f1adaa", "neon_pastel": "#ff8fb8"}, "neon": ["#ff6fb5", "#7ff0c8"]},
+   "palette": {"name": "Peach Afterglow", "lights": {"silver_grey": 0.3, "dream_lavender": 0.8, "bubblegum_pink": 3, "peach_pink": 4, "light_yellow": 1.5}, "accent": "pastel_lime", "accent_strength": 0.5},
    "shares": {"ballet": 0.65, "dance": 0.15, "club": 0.10, "light": 0.10},
    "scenes": {"luma": [0.38, 0.75], "movement": "calm"},
+   "movement": {"beside": 0.5, "second": 0.4, "events": 0.2},
    "payoff": ["ballet"],
    "cut": {"avg": [1.6, 2.8], "min": 0.8, "max": 5.0, "slowmo": [0.2, 0.5]},
    "effects": ["double_exposure", "blur_to_sharp"],
@@ -67,5 +86,5 @@
    }
   }
  },
- "long_cut": {"avg": [3.6, 5.6], "min": 2.0, "max": 8.5, "slowmo": [0.0, 0.5]}
+ "long_cut": {"avg": [3.2, 5.6], "min": 2.0, "max": 8.5, "slowmo": [0.0, 0.5]}
 }

@@ -12,5 +12,5 @@ def of(theme: str | None):
 
 def missing(mix, groups: dict, left_out=()) -> list[str]:
     """Worlds with too few clips for a Reel once every check has taken its own (two each unless the mix says less)."""
-    least = getattr(mix, "LEAST", None) or dict.fromkeys(mix.GROUPS, 2)
+    least = mix.least() if hasattr(mix, "least") else dict.fromkeys(mix.GROUPS, 2)
     return [g for g in mix.GROUPS if sum(kind == g and i not in left_out for i, kind in groups.items()) < least[g]]

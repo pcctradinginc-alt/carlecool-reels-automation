@@ -2,6 +2,7 @@
 
 The recordings are drawn here; the words are given instead of read, so the tests need no text recognition."""
 import json
+import subprocess
 
 import cv2
 import numpy as np
@@ -199,3 +200,90 @@ def test_only_marked_deliveries_take_this_way_and_older_ones_stay_as_they_were(m
     words = [("Hello", (0, 0, .1, .1)), ("1", (.5, .5, .6, .6))]
     monkeypatch.setattr(scene_vision, "words", lambda frame, width=540: iter(words))
     assert list(scene_vision.text_boxes(None)) == [(0, 0, .1, .1)]      # as before: single signs are no text
+
+
+def test_a_phone_recording_is_recognised_without_being_told(monkeypatch, tmp_path):
+    for size, phone in (((1180, 2556), True), ((1080, 2340), True), ((1080, 1920), False), ((1920, 1080), False)):
+        path = tmp_path / f"{size[0]}x{size[1]}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=gray:s={size[0]}x{size[1]}:r=10:d=0.4", str(path)], check=True)
+        assert social_ui.phone_screen(path) is phone
+
+
+def test_a_recording_can_be_cut_anew_without_its_app():
+    from carlecool import blur_club
+    old = {"private_scene": True, "consent": True, "shared_ballet": True, "theme": "ballet_dance", "camera_id": "CEC-BAL-071",
+           "title": "Ballet dance - Silhouette choreography against bright window", "dna": {"palette": {"luma": 0.4}}}
+    assert blur_club.group(old) is None                                          # buttons and numbers are in the picture
+    assert blur_club.group(dict(old, prep={"app": "instagram"})) is None         # an older version of the clean cut
+    assert blur_club.group(dict(old, prep={"v": social_ui.CUT, "app": "instagram"})) == "ballet"     # cut from the clean picture
+    assert blur_club.group(dict(old, camera_id="CEC-BAL-040")) == "ballet"
+
+
+FROM_PROFILE = [w for w in IG if w[0] not in ("Reels", "Freunde", "636", "2", "25", "15", "36")]     # opened from a profile
+ICONS = [(.893, y, .953, y + .025) for y in (.42, .50, .58, .66, .74)]
+
+
+def with_buttons(recording, monkeypatch, words, reads):
+    """A recording whose buttons are drawn, of whose words only `reads(n)` are recognised in picture n."""
+    path = recording(words + [("", box) for box in ICONS])
+    turn = iter(range(10 ** 6))
+    monkeypatch.setattr(scene_vision, "words", lambda frame, width=540, block=False: iter(
+        within(frame, reads(next(turn)) if frame.shape[:2] == (H, W) else words)))
+    monkeypatch.setattr(social_ui, "MIN_SIDE", 300)
+    return path
+
+
+def test_a_post_from_a_profile_is_recognised_by_its_buttons(recording, monkeypatch):
+    """31 Dec: four of 21 recordings were refused, because hardly a word was read and no number at all."""
+    path = with_buttons(recording, monkeypatch, FROM_PROFILE, lambda n: FROM_PROFILE if n in (2, 7) else [])
+    assert len(social_ui.buttons(social_ui.pictures(path))) >= 3
+    found = social_ui.study(path)
+    assert found["app"] == "instagram" and not found["refused"]
+    assert not any(overlaps(area, box) for box in ICONS + [b for _, b in FROM_PROFILE] for area in found["areas"])
+    monkeypatch.setattr(social_ui, "buttons", lambda frames: [])            # without them two words are no proof
+    path = with_buttons(recording, monkeypatch, FROM_PROFILE, lambda n: FROM_PROFILE if n in (2, 7) else [])
+    assert social_ui.study(path)["refused"] == "no app surface found"
+
+
+def test_a_button_nobody_read_is_not_in_the_cut():
+    """The widest number and the first button stay outside, even when neither was seen."""
+    mask, words = np.zeros((585, 270), np.uint8), [[("Folgen", (.65, .81, .78, .825))]] * 6
+    seen = [(.893, y, .953, y + .025) for y in (.58, .66, .74)]
+    zone = next(z for z in social_ui.zones(words, mask, (0, 1), (), seen) if z[2] == 1.0 and z[0] > 0.5)
+    assert zone[0] <= .867 and zone[1] <= .40                               # "251 Tsd." and the heart above it
+    assert not [z for z in social_ui.zones(words, mask, (0, 1)) if z[0] > 0.5]
+
+
+def test_the_edits_badge_is_part_of_the_surface():
+    rng, mask, words = np.random.default_rng(5), np.zeros((585, 270), np.uint8), [[("Folgen", (.65, .81, .78, .825))]] * 6
+    pictures = [np.repeat(np.repeat(rng.integers(20, 200, (32, 18, 3), np.uint8), 30, axis=0), 30, axis=1) for _ in range(8)]
+    assert social_ui.badges(pictures) == []
+    passing = [f.copy() for f in pictures]
+    for n, f in enumerate(passing):
+        f[600 + 8 * n:629 + 8 * n, 22:196] = (230, 30, 150)                 # something coloured that moves is film
+    assert social_ui.badges(passing) == []
+    for f in pictures:
+        f[711:740, 22:196] = (230, 30, 150)
+    found = social_ui.badges(pictures)
+    assert len(found) == 1 and abs(found[0][1] - .74) < .005
+    low = min(z[1] for z in social_ui.zones(words, mask, (0, 1), (), (), found) if z[3] == 1.0)
+    assert low < .735 and min(z[1] for z in social_ui.zones(words, mask, (0, 1)) if z[3] == 1.0) > .78
+    assert social_ui.left_over_words([[("Edits", (.19, .95, .25, .965))]] * 2)      # and a rest of it is a rest of the app
+
+
+def test_buttons_in_the_finished_cut_are_an_app(monkeypatch):
+    pictures = [np.full((960, 540, 3), 40 + 10 * k, np.uint8) for k in range(6)]
+    monkeypatch.setattr(scene_vision, "words", lambda frame, width=540, block=False: iter(()))
+    monkeypatch.setattr(social_ui, "pictures", lambda src, n=14: pictures)
+    assert social_ui.left_over("cut.mp4") == ""
+    for f in pictures:
+        for y in (480, 580, 680, 780):
+            f[y:y + 20, 480:500] = 250
+    assert social_ui.left_over("cut.mp4") == "app"
+
+
+def test_an_older_clean_cut_makes_room_for_a_new_one():
+    assert not social_ui.clean({}) and not social_ui.clean({"prep": {"app": "instagram"}})
+    assert social_ui.clean({"prep": {"v": social_ui.CUT}})
+    from carlecool import blur_club
+    assert {"CEC-HIP-059", "CEC-HIP-067", "CEC-HIP-075"} <= blur_club.WITH_APP      # a rest of the app is in their first cuts

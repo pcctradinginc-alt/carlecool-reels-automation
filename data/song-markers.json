@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Song seconds. null = not filled in (analysis decides), [] = none in this song. See docs/sync-v4.md.",
+ "note": "Song seconds. null = not filled in (analysis decides), [] = none in this song. steady = one tempo from the first to the last bar. See docs/sync-v4.md.",
  "songs": {
   "2437525035": {
    "title": "mishabu",
@@ -77,6 +77,33 @@
   "2437525062": {
    "title": "see clear",
    "bpm": null,
+   "first_downbeat_s": null,
+   "breaks": null,
+   "drops": null,
+   "stops": null
+  },
+  "2461963971": {
+   "title": "INITIALIZATION [00]",
+   "bpm": 140.0,
+   "steady": true,
+   "first_downbeat_s": null,
+   "breaks": null,
+   "drops": null,
+   "stops": null
+  },
+  "2461963977": {
+   "title": "SYSTEM OVERLOAD [0x]",
+   "bpm": 141.0,
+   "steady": true,
+   "first_downbeat_s": null,
+   "breaks": null,
+   "drops": null,
+   "stops": null
+  },
+  "2461963974": {
+   "title": "AFTERGLOW [ff]",
+   "bpm": 141.0,
+   "steady": true,
    "first_downbeat_s": null,
    "breaks": null,
    "drops": null,

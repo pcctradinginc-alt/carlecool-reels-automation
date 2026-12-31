@@ -29,6 +29,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .media import TRUE_PEAK
+
 SMALL_W, SMALL_H = 36, 64
 WINDOWS_MS = (40, 80, 120)
 AUDIO_SR = 22050
@@ -221,6 +223,111 @@ def musical_loop(audible: list[float], audio_duration: float | None, beat_period
     k = max(1, round(seam / period))
     return {"loop_audio_error_ms": round(abs(seam - k * period) * 1000, 1), "loop_beat_period_s": round(period, 4),
             "loop_seam_interval_s": round(seam, 4), "loop_evidence": "audible accents across the seam"}
+
+
+# ---- the Reel played twice, as the platforms do (story "loop")
+JOINT_S = 0.5               # sound looked at on both sides of the repeat
+JOINT_BEATS = 12            # beats before and after the repeat whose accents give the grid
+GRID_FIT = 0.35             # accents that stand on quarter beats at all; below, there is nothing to compare
+LEVEL_JUMP_DB = 3.0         # louder or quieter across the repeat than the song itself is there
+CLICK = 3.0                 # a step this many times higher than any other within 0.1 s
+LIGHT_STEP = 8.0            # grey levels (0-255) more than between two neighbouring frames there: a visible jump of light
+
+
+def _grid_shift(before, after, period: float) -> float | None:
+    """How far (s) the accents after the repeat stand beside the quarter-beat grid of those before it."""
+    def vector(hits):
+        weights = np.array([min(r, 20.0) for _, r in hits])
+        return (np.exp(-8j * np.pi * np.array([t for t, _ in hits]) / period) @ weights) / weights.sum()
+    if len(before) < 4 or len(after) < 4:
+        return None
+    a, b = vector(before), vector(after)
+    if min(abs(a), abs(b)) < GRID_FIT:
+        return None
+    return float(-np.angle(b * np.conj(a)) / (8 * np.pi) * period)
+
+
+def played_twice(path: Path, *, fps: int, period: float | None, song: np.ndarray | None = None) -> dict:
+    """The finished file played twice, and what an eye and an ear would notice at the repeat.
+
+    sound: does the second round begin whole bars after the first one, are its accents on the same grid, does the level
+    move as in the song itself (`song`: JOINT_S before and after the start of the excerpt), is there a click?
+    picture: is there a cut, a jump of light or colour, does the movement keep its speed?
+    `musical_loop` compares only the last clear hit with the first one and expects whole beats between them; a groove
+    that ends on an off-beat hit fails there although the repeat is exact. Both are reported."""
+    from . import clip_motion
+    out: dict = {"problems": [], "unmeasured": []}
+
+    def judge(key, value, ok, words):
+        out[key] = value
+        if value is None:
+            out["unmeasured"].append(words)
+        elif not ok(value):
+            out["problems"].append(f"{words}: {value}")
+    colour = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"fps={fps},scale={SMALL_W}:{SMALL_H}:flags=area",
+                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, timeout=300).stdout
+    size = SMALL_W * SMALL_H * 3
+    count = len(colour) // size
+    seconds, frame_ms = count / fps, 1000.0 / fps
+    # ---- sound
+    y = decode_audio(path)
+    n = int(round(seconds * AUDIO_SR))
+    if period and count and len(y) > AUDIO_SR:
+        once = np.zeros(n, dtype=np.float32)
+        once[:min(n, len(y))] = y[:n]
+        twice = np.concatenate([once, once])
+        hits = band_accents(twice)
+        bars = seconds / (4 * period)
+        length_ms = round(abs(bars - round(bars)) * 4 * period * 1000, 1)
+        near = JOINT_BEATS * period
+        shift = _grid_shift([h for h in hits if seconds - near <= h[0] < seconds - 0.02],
+                            [h for h in hits if seconds - 0.02 <= h[0] < seconds + near], period)
+        out["bars"], out["grid_shift_ms"] = round(bars, 3), None if shift is None else round(shift * 1000, 1)
+        judge("beat_error_ms", length_ms if shift is None else round(max(length_ms, abs(shift * 1000)), 1),
+              lambda x: x <= frame_ms + 0.5, "beat across the repeat (ms)")
+        step = np.abs(np.diff(twice[n - AUDIO_SR // 10:n + AUDIO_SR // 10]))
+        middle = AUDIO_SR // 10 - 1
+        usual = float(np.delete(step, np.arange(middle - 24, middle + 25)).max())
+        here = float(step[middle - 24:middle + 25].max())
+        out["click"] = round(here / max(usual, 1e-4), 2)
+        if here > 0.02 and out["click"] > CLICK:
+            out["problems"].append(f"click at the repeat: ×{out['click']}")
+        if song is not None and len(song) >= 1.9 * JOINT_S * AUDIO_SR:
+            def jump(x, at):
+                k = int(0.1 * AUDIO_SR)
+                level = lambda part: 10 * np.log10(float(np.mean(np.asarray(part, dtype=np.float64) ** 2)) + 1e-9)  # noqa: E731
+                return level(x[at:at + k]) - level(x[at - k:at])
+            here, there = float(jump(twice, n)), float(jump(song, len(song) // 2))
+            # a smaller step than the song itself makes there is a smooth repeat; more than it, or the other way, is a jump
+            judge("level_jump_db", round(here - min(max(here, min(there, 0.0)), max(there, 0.0)), 1), lambda x: abs(x) <= LEVEL_JUMP_DB,
+                  "level at the repeat against the song (dB)")
+    else:
+        out["unmeasured"].append("sound at the repeat")
+    # ---- picture
+    k = min(count // 2, fps)
+    if k < 6:
+        out["unmeasured"].append("picture at the repeat")
+        return out
+    raw = np.frombuffer(colour[:count * size], dtype=np.uint8).reshape(count, SMALL_H, SMALL_W, 3).astype(np.float32)
+    joint = np.concatenate([raw[-k:], raw[:k]])
+    mean = joint.mean(axis=(1, 2))                                   # per frame: red, green, blue
+    steps = np.abs(np.diff(mean, axis=0)).max(axis=1)
+    beside = np.delete(steps, k - 1)
+    judge("light_step", round(float(steps[k - 1] - np.percentile(beside, 90)), 1), lambda x: x <= LIGHT_STEP,
+          "jump of light or colour at the repeat")
+    frames, times = clip_motion.decode(path)
+    if len(frames) >= 12:
+        pair = np.concatenate([frames[-min(k, len(frames) // 2):], frames[:min(k, len(frames) // 2)]])
+        middle = len(pair) // 2 - 1
+        mid, speed, error, area = clip_motion.motion(pair, np.arange(len(pair)) / fps)
+        judge("picture_error", round(float(error[middle]), 2), lambda x: middle not in {
+            int(np.argmin(np.abs(mid - c))) for c in clip_motion.find_cuts(mid, error, area)}, "cut at the repeat")
+        curve = clip_motion.smooth(mid, np.where(np.arange(len(mid)) == middle, np.nan_to_num(np.median(speed[[middle - 1, middle + 1]])), speed))
+        a, b = float(np.median(curve[middle - 5:middle])), float(np.median(curve[middle + 1:middle + 6]))
+        out["speed_ratio"] = round(max(a, b, 0.05) / max(min(a, b), 0.05), 1)
+    else:
+        out["unmeasured"].append("movement at the repeat")
+    return out
 
 
 def decode_gray(path: Path, fps: int) -> np.ndarray:
@@ -481,6 +588,7 @@ def measure(path: Path, *, fps: int, planned_cuts: list[float], music_events: li
             runs.append(run)
         out["unplanned_freezes"] = len(runs)
     out.update({"audio": audio_stats(path)})
+    out["true_peak_dbfs"] = out["audio"].get("true_peak_dbfs")
     silences = [s for s in out["audio"].get("silences") or [] if 0.2 < s < (vdur or 0) - 0.5]
     out["unexpected_silence"] = bool(silences)
 
@@ -555,6 +663,8 @@ def verdict(m: dict, gate: dict, frame_ms: float, *, motion_required: bool = Fal
         fails.append(f"unplanned frozen picture: {m['unplanned_freezes']}×")
     if (m.get("audio") or {}).get("clipping"):
         fails.append("audio clipping")
+    if m.get("true_peak_dbfs") is not None and m["true_peak_dbfs"] > TRUE_PEAK:
+        fails.append(f"true peak: {m['true_peak_dbfs']}")
     if m.get("unexpected_silence"):
         fails.append("unexpected silence")
     technical = "failed" if fails else ("unverified" if unmeasured else "passed")

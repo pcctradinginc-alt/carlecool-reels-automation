@@ -92,6 +92,16 @@ on:
         required: false
         default: ''
         options: ['', A, B, C]
+      footage:
+        description: 'BLUR CLUB only: make this trial of these archive recordings and nothing else, e.g. CEC-HIP-056:075'
+        type: string
+        required: false
+        default: ''
+      approve_run:
+        description: 'Send a private test video for approval as it is: its run id. From main; on the branch of the trial it only keeps a private copy. Makes no new Reel, the other inputs are ignored'
+        type: string
+        required: false
+        default: ''
       hook_experiment:
         description: 'Manual hook experiment (review mode; separate test mails, never a regular slot)'
         type: boolean
@@ -111,7 +121,73 @@ permissions:
 env:
   CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
 jobs:
+  approve_test:
+    # The owner liked a test video: the same file, not a new render (carlecool/promote.py). Publishes nothing.
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.approve_run != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RUN: ${{ inputs.approve_run }}
+      FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
+      CARLECOOL_MASTER_STORE: ${{ vars.CARLECOOL_MASTER_STORE || '' }}
+      APPROVAL_BASE_URL: ${{ vars.APPROVAL_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install portable FFmpeg and core Python dependencies (no apt)
+        timeout-minutes: 9
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]{6,20}$ ]] || { echo "::error::approve_run: the run id of the test video"; exit 1; }
+          python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
+          python scripts/setup_ffmpeg.py
+      - name: The master of the test video (Actions cache of its own branch)
+        uses: actions/cache/restore@v4
+        with:
+          path: masters
+          key: carlecool-master-${{ inputs.approve_run }}
+      - name: The private copy, when the trial was made on another branch
+        if: ${{ github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          compgen -G "masters/$RUN/*.mp4" > /dev/null || gh release download "test-video-$RUN" -R "$FOOTAGE_REPO" -p '*.mp4' -D "masters/$RUN"
+      - name: It is that very file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m carlecool.promote "$RUN" --check
+      - name: Keep a private copy for main (no approval from another branch)
+        if: ${{ github.ref != 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$FOOTAGE_REPO" --jq .private)" == true ]] || { echo "::error::The target is not private"; exit 1; }
+          gh release create "test-video-$RUN" "masters/$RUN"/*.mp4 -R "$FOOTAGE_REPO" --latest=false --title "Testvideo $RUN" --notes "Wartet auf die Freigabe durch den Owner" > /dev/null
+      - name: Send this test video for approval
+        if: ${{ github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
+          APPROVAL_LINK_SECRET: ${{ secrets.APPROVAL_LINK_SECRET }}
+          APPROVAL_REASON_LINKS: ${{ vars.APPROVAL_REASON_LINKS || '' }}
+        run: python -m carlecool.promote "$RUN" && rm -r "masters/$RUN"      # the new run keeps its own copy
+      - name: Keep the full-quality master for publication
+        if: ${{ github.ref == 'refs/heads/main' && vars.CARLECOOL_MASTER_STORE == 'actions-cache' }}
+        uses: actions/cache/save@v4
+        with:
+          path: masters
+          key: carlecool-master-${{ github.run_id }}
   guard:
+    if: ${{ !inputs.approve_run }}
     # Only a successful delivery step in a completed run counts; skipped jobs do not.
     runs-on: ubuntu-24.04
     timeout-minutes: 3
@@ -193,6 +269,7 @@ jobs:
       CARLECOOL_SONG: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.song || !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.song || '' }}
       CARLECOOL_THEME: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && needs.guard.outputs.theme || !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.theme || '' }}
       CARLECOOL_VARIANT: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.variant || '' }}
+      CARLECOOL_FOOTAGE: ${{ !(github.event_name == 'schedule' || inputs.slot_run == true) && inputs.footage || '' }}
       CARLECOOL_LENGTH: ${{ inputs.length || 'auto' }}
       CARLECOOL_EXCERPT: ${{ inputs.excerpt || 'auto' }}
       CARLECOOL_PIPELINE: ${{ (github.event_name == 'schedule' || inputs.slot_run == true) && 'cinematic' || (needs.guard.outputs.capacity != '' && 'cinematic') || inputs.pipeline || vars.CARLECOOL_PIPELINE || 'cinematic' }}
@@ -246,6 +323,16 @@ jobs:
           set -euo pipefail
           python -m pip install --disable-pip-version-check --retries 2 --timeout 30 -r requirements.txt 'imageio-ffmpeg==0.6.0'
           python scripts/setup_ffmpeg.py
+      - name: Text recognition for the final check of the EP Reels (small package; without it no such Reel passes)
+        if: ${{ vars.CARLECOOL_ACTIVE_PROJECT == 'blur_club' }}
+        timeout-minutes: 8
+        run: |
+          for try in 1 2 3; do
+            timeout 60 sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 || true
+            timeout 90 sudo apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-deu > /dev/null && break
+            sleep 10
+          done
+          tesseract --version | head -1
       - name: Cache only public pretrained model weights (never artist media)
         if: ${{ vars.CARLECOOL_SEMANTIC != 'off' }}
         uses: actions/cache@v4

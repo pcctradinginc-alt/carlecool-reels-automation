@@ -76,7 +76,8 @@ def plan_look(look: dict | None, features, starts: list[float], durations: list[
         if jitter:
             byte = hashlib.sha256(f"{seed}|{i}".encode()).digest()[0]
             plan[i]["brightness"] = round((byte / 255.0 * 2 - 1) * jitter, 4)
-        if look.get("light_leaks") and i % max(2, int(look.get("leak_every") or 3)) == 1:
+        if (look.get("light_leaks") and i % max(2, int(look.get("leak_every") or 3)) == 1
+                and not (look.get("leak_inside") and i == n - 1)):
             plan[i]["leak"] = True
     # Black and white (owner, 27 Nov: "entweder schwarzweiß oder farbe"): never mixed
     # inside one Reel. The style's B/W share of the reference images becomes the share of
@@ -162,8 +163,9 @@ def slowmo_factor(wanted: float, src_fps: float, fps: int) -> float:
     return round(min(wanted, src_fps / fps), 3)
 
 
-def make_light_leak(width: int, height: int, dest: Path) -> Path | None:
-    """Warm amber/rose glow from the upper corner, alpha ≤ ~0.4 (Pillow; None if missing)."""
+def make_light_leak(width: int, height: int, dest: Path, colours=()) -> Path | None:
+    """Warm amber/rose glow from the upper corner, alpha ≤ ~0.4 (Pillow; None if missing). `colours` (#rrggbb, from the
+    source outwards): a softer leak of a theme with its own palette."""
     try:
         from PIL import Image
         import numpy as np
@@ -176,6 +178,10 @@ def make_light_leak(width: int, height: int, dest: Path) -> Path | None:
     mix = np.clip(yy / h * 1.6, 0, 1)[..., None]
     amber, rose = np.array([255, 170, 80], np.float32), np.array([255, 110, 120], np.float32)
     rgb = amber * (1 - mix) + rose * mix
+    if colours:
+        own = np.array([[int(c[k:k + 2], 16) for k in (1, 3, 5)] for c in colours], np.float32)
+        rgb = np.stack([np.interp(d, np.linspace(0.1, 0.8, len(own)), own[:, k]) for k in range(3)], axis=-1)
+        alpha = alpha * 0.8
     rgba = np.dstack([rgb, alpha[..., None] * 255]).astype(np.uint8)
     dest.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(rgba, "RGBA").resize((width, height), Image.BICUBIC).save(dest)

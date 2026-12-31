@@ -123,7 +123,7 @@ def test_the_mail_names_chapter_variant_and_effect(monkeypatch):
             "blur_club_mix": {"ballet_share": .55, "dance_share": .25, "club_share": .2, "light_share": 0.0}}
     assert "BLUR CLUB [0x] B" in review.mail_subject(base) and review.mail_subject(base).endswith("TEST")
     rows = dict(review.chapter_row(base))
-    assert rows["KAPITEL"] == "[0x] SYSTEM OVERLOAD · Variante B: Bewegungsecho hinter dem Akzent ✓ · Neon-Pastell"
+    assert rows["KAPITEL"] == "[0x] SYSTEM OVERLOAD · Variante B: Bewegungsecho hinter dem Akzent ✓ · Electronic Accents"
     assert rows["BILDANTEILE"] == "Ballett 55 % · Tanz 25 % · Club 20 %"
     for shown, say in (([False], "✗ nicht im Bild"), ([], "nicht umsetzbar"), ([None], "n. messbar")):
         assert say in dict(review.chapter_row(dict(base, chapter=dict(base["chapter"], effect_shown=shown))))["KAPITEL"]

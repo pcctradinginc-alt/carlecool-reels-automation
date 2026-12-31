@@ -258,8 +258,8 @@ class EditPlan:
         self.__dict__["_locked"] = True
         return self
 
-    def replace(self, i: int, *, shot: Shot, tempo, framing: Framing, slowmo: float, points: list, accent: float,
-                why: str) -> None:
+    def replace(self, i: int, *, shot: Shot, tempo, framing: Framing, slowmo: float, points: list,
+                accent: float | None, why: str) -> None:
         """Another moment for shot i after the hand-over: same place, same length, other time in its clip."""
         old = self.shots[i]
         if shot.duration != old.duration or shot.source_index != old.source_index:
@@ -272,4 +272,4 @@ class EditPlan:
                              look=put(self.look, _fixed({**self.look[i], "slowmo": slowmo})),
                              points=tuple(sorted([p for p in self.points if p not in gone] + list(points))))
         if i == self.payoff.get("slot") and self.payoff.get("motion_accent_s") is not None:
-            self.__dict__["payoff"] = _fixed({**self.payoff, "motion_accent_s": round(accent, 3)})
+            self.__dict__["payoff"] = _fixed({**self.payoff, "motion_accent_s": None if accent is None else round(accent, 3)})

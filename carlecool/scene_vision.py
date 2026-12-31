@@ -2,6 +2,7 @@
 
 import csv
 import io
+import os
 import itertools
 import re
 import subprocess
@@ -80,6 +81,7 @@ def words(frame, width=540, block=False):
         capture_output=True,
         timeout=20,
         check=True,
+        env={**os.environ, "OMP_THREAD_LIMIT": "1"},    # several pictures are read at once; its own threads only get in the way
     )
     for row in csv.DictReader(
         io.StringIO(result.stdout.decode()), delimiter="\t", quoting=csv.QUOTE_NONE

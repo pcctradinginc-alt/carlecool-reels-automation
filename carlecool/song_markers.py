@@ -7,6 +7,11 @@ the analysis finds.
 All times are seconds of the SONG, not of the Reel. null = not filled in, the analysis decides.
 A list replaces what the analysis found for that kind; an empty list says "there is none". A stop
 may be one time (it lasts one beat) or [from, to]. Times are used exactly as written.
+
+"steady": true (with "bpm") says that the song was made at ONE tempo from the first to the last bar (a drum machine,
+a DAW). The beat tracker does not know that: it follows every hit, and on [0x] of the BLUR CLUB EP it followed the
+dotted quarters (95.7 instead of 141 BPM), so eight bars were cut 0.9 s too long and the loop jumped. For such a song
+the exact tempo is measured over ALL its accents at once (steady_grid) and the beats stand exactly on that grid.
 """
 from __future__ import annotations
 
@@ -16,7 +21,9 @@ from pathlib import Path
 
 import numpy as np
 
-PATH = Path("data/song-markers.json")
+PATH = Path(__file__).resolve().parent.parent / "data" / "song-markers.json"
+NEAR_BPM = 2.0                      # the exact tempo is looked for this close to the written one
+STEADY_FIT = 0.5                    # accents on the half or quarter beats of one tempo; scattered ones reach about 0.1
 FIELDS = ("bpm", "first_downbeat_s", "breaks", "drops", "stops")
 
 
@@ -41,6 +48,12 @@ def check(entry: dict) -> dict:
             raise ValueError(f"bpm outside 40–220: {out['bpm']}")
     if entry.get("first_downbeat_s") is not None:
         out["first_downbeat_s"] = _time(entry["first_downbeat_s"])
+    if entry.get("steady") is not None:
+        if not isinstance(entry["steady"], bool):
+            raise ValueError("steady must be true or false")
+        if entry["steady"] and "bpm" not in out:
+            raise ValueError("steady needs the bpm")
+        out["steady"] = entry["steady"]
     for key in ("breaks", "drops", "stops"):
         if entry.get(key) is None:
             continue
@@ -69,14 +82,46 @@ def load(track_id, path: Path | None = None) -> dict:
     return out
 
 
+def steady_grid(accents, bpm: float) -> tuple[float, float, float] | None:
+    """(exact BPM, second of the first beat, fit 0–1) of a song with one tempo near `bpm`, from all its accents
+    [(s, rise in dB)]; None when they do not stand on one grid.
+
+    How well a tempo explains the accents is the length of their mean vector on a circle of one beat, and of a half and
+    a quarter beat. Over two minutes a tempo that is 0.1 BPM wrong has already turned away from them."""
+    if len(accents) < 32:
+        return None
+    t = np.array([a[0] for a in accents], dtype=float)
+    w = np.minimum([a[1] for a in accents], 20.0)
+    w = w / w.sum()
+
+    def vectors(tempo):         # one row per 1, 2 and 4 steps in a beat
+        return np.array([np.exp(-2j * np.pi * k * np.multiply.outer(np.asarray(tempo) / 60.0, t)) @ w for k in (1, 2, 4)])
+    best = float(bpm)
+    for reach, step in ((NEAR_BPM, 0.02), (0.05, 0.001)):
+        tempi = np.arange(best - reach, best + reach + step / 2, step)
+        best = float(tempi[int(np.argmax(np.abs(vectors(tempi)).sum(axis=0)))])
+    v = vectors(best)
+    fit = float(np.abs(v[1:]).max())
+    if fit < STEADY_FIT:
+        return None
+    turn = np.arange(0.0, 1.0, 0.001)      # where in the beat the grid stands: all three circles agree there
+    agree = sum((z * np.exp(2j * np.pi * k * turn)).real for k, z in zip((1, 2, 4), v))
+    return round(best, 3), round(float(turn[int(np.argmax(agree))]) * 60.0 / best, 4), round(fit, 3)
+
+
 def beat_grid(tracked, markers: dict, seconds: float) -> tuple[np.ndarray, int]:
     """(beats, index of the first beat that is a "one") from the markers.
 
     With bpm the grid runs from first_downbeat_s (else from the first tracked beat) in both
     directions; a tracked beat within 12 % of a beat is followed, so a rounded bpm cannot drift
-    away over the song. Without bpm the tracked beats stay and only the "one" is set."""
+    away over the song. Without bpm the tracked beats stay and only the "one" is set.
+    A song with one tempo ("grid" from steady_grid) has its beats exactly on the grid."""
     tracked = np.asarray(tracked, dtype=float)
     first = markers.get("first_downbeat_s")
+    if "grid" in markers:
+        period, beat = 60.0 / markers["grid"][0], markers["grid"][1]
+        beats = np.arange(beat % period, seconds, period)
+        return beats, 0 if first is None else int(np.argmin(np.abs(beats - first))) % 4
     if "bpm" not in markers:
         k = int(np.argmin(np.abs(tracked - first)))
         return tracked, k % 4

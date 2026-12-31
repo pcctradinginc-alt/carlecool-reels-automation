@@ -79,10 +79,13 @@ def import_camera(item, client, bucket):
         del existing
         job = {k: v for k, v in item.items() if k not in ("parts", "creator")}
         given = dict(item.get("creator") or {}, id=item["id"])
-        if item.get("app_recording") is True:
+        from . import social_ui
+        told = item.get("app_recording") is True
+        seen = social_ui.study(path) if told or social_ui.phone_screen(path) else None
+        if seen and not told and not seen["app"] and social_ui.finished(path)["clean"]:
+            seen = None         # as narrow as a phone, but nothing of an app in it
+        if seen:
             # a recording with the app around the film: find the clean picture and read whose post it is
-            from . import social_ui
-            seen = social_ui.study(path)
             given = creators.merge(given, seen["creator"])
             if seen["refused"]:
                 if seen["refused"] == "mark in the film":

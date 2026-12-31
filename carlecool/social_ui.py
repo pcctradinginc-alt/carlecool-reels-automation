@@ -14,7 +14,10 @@ Nothing is painted over or invented; what cannot be framed cleanly is left out.
 from __future__ import annotations
 
 import re
+import subprocess
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from difflib import SequenceMatcher
 
 import cv2
 import numpy as np
@@ -35,10 +38,11 @@ STATUS_BAR = 0.05       # clock and battery stand above this line
 PLACES = 0.85           # a cut that much smaller is taken when it keeps the head or the legs
 
 APP_WORDS = {
-    "instagram": {"reels", "freunde", "friends", "folgen", "follow", "gefolgt", "kommentar", "mehr"},
+    "instagram": {"reels", "freunde", "friends", "folgen", "follow", "gefolgt", "kommentar", "mehr", "edits"},
     "tiktok": {"entdecken", "explore", "following", "you", "dich", "posteingang", "inbox", "profil", "profile", "shop", "live"},
     "youtube": {"shorts", "abonnieren", "subscribe", "remix"},
 }
+SURE_WORDS = set().union(*APP_WORDS.values()) - {"you", "live", "mehr", "shop", "friends", "freunde"}     # these are said in films too
 FOLLOW = {"folgen", "follow", "gefolgt", "following", "abonnieren", "subscribe", "abonniert", "subscribed"}
 CLOCK = re.compile(r"\d{1,2}[:.]\d{2}")
 COUNT = re.compile(r"(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(tsd|mio|k|m|b)?\.?", re.I)
@@ -48,6 +52,8 @@ NAME = re.compile(r"[a-z0-9._-]{3,30}")
 NOT_A_NAME = FOLLOW | {"mehr", "more", "reels", "original", "audio", "originalton", "original-audio", "anzeige", "gesponsert", "sponsored"}
 LABELS = {("instagram", 5): ("likes", "comments", "reposts", "shares", "saves"), ("tiktok", 4): ("likes", "comments", "saves", "shares")}
 ICON = 0.014            # taller than this is no letter of the surface
+COLUMN = (0.06, 0.38)   # the column of buttons: half its width with the widest number, and where it starts at the latest
+CUT = 2                 # version of the clean cut; an older one of the same recording makes room for a new one
 STRIPS = ((0.0, 0.74, 0.86, 0.93), (0.8, 0.4, 1.0, 0.92))       # name and caption; the column of buttons
 
 
@@ -193,15 +199,16 @@ def poster(per_frame, platform: str) -> dict:
             "read_share": round(names.count(name) / len(names), 2)}
 
 
-def app_of(per_frame) -> str:
-    """Which app this is, or "" when the recording shows none."""
+def app_of(per_frame, column=()) -> str:
+    """Which app this is, or "" when the recording shows none. With its column of buttons in the picture, two words are
+    enough: a post opened from a profile shows no headings, and small words in front of a busy picture are often missed."""
     seen = Counter()
     for words in per_frame:
         texts = {t.lower().strip(".,!•· ") for t, b in words if b[1] < 0.16 or b[1] > 0.7}
         for app, own in APP_WORDS.items():
             seen[app] += len(texts & own)
     app, n = seen.most_common(1)[0] if seen else ("", 0)
-    return app if n >= len(per_frame) else ""       # one word per frame on average
+    return app if n >= (min(2, len(per_frame)) if column else len(per_frame)) else ""       # else one word per frame on average
 
 
 def marks(per_frame, inside) -> list[str]:
@@ -227,8 +234,9 @@ def _boxes(mask, x0, y0, x1, y1) -> list[tuple]:
             for a, b, c, d, size in stats[1:n] if size >= 12]
 
 
-def zones(per_frame, mask, rows, surface=()) -> list[tuple]:
-    """The areas of the app: top bar, column of buttons, name and caption with everything below."""
+def zones(per_frame, mask, rows, surface=(), column_of=(), fields=()) -> list[tuple]:
+    """The areas of the app: top bar, column of buttons (`column_of`: as `buttons` saw it), name and caption with everything
+    below, from the badge above them on (`fields`: as `badges` saw it)."""
     stay = scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame])
     out = []
     # top: clock and battery, then the app's own heading (back arrow, "Reels")
@@ -241,7 +249,11 @@ def zones(per_frame, mask, rows, surface=()) -> list[tuple]:
     icons = [b for b in _boxes(mask, 0.8, 0.25, 1, 0.97) if b[3] - b[1] < 0.06 and b[2] - b[0] < 0.12]
     middle = float(np.median([(b[0] + b[2]) / 2 for b in column or icons])) if column or icons else 0.0
     column += [b for b in icons if abs((b[0] + b[2]) / 2 - middle) < 0.03]      # what stands above or below the numbers
-    if len({round((b[1] + b[3]) / 2, 1) for b in column}) >= 3:
+    if column_of:       # seen as shapes: no number has to be read
+        middle = float(np.median([(b[0] + b[2]) / 2 for b in column_of]))
+        column = [b for b in column if abs((b[0] + b[2]) / 2 - middle) < 0.03]
+        column += [*column_of, (middle - COLUMN[0], COLUMN[1], middle, COLUMN[1])]
+    if column_of or len({round((b[1] + b[3]) / 2, 1) for b in column}) >= 3:
         out.append((max(0.0, min(b[0] for b in column) - PAD), max(0.0, min(b[1] for b in column) - PAD), 1.0, 1.0))
     # bottom: from the line with the follow button (or the first lasting text) down
     def line(words):
@@ -249,6 +261,8 @@ def zones(per_frame, mask, rows, surface=()) -> list[tuple]:
                    default=None)
     low = [y for y in map(line, list(per_frame) + list(surface)) if y is not None]
     y = float(np.median(low)) - 0.012 if len(low) >= 3 else min((b[1] for b in stay if b[1] > 0.7 and b[0] < 0.6), default=None)
+    if fields:
+        y = min([b[1] for b in fields] + ([y] if y is not None else []))
     if y is not None:
         out.append((0.0, max(0.0, y - PAD), 1.0, 1.0))
     # what is no film at all
@@ -380,6 +394,14 @@ def framing(src, areas, rows, theme: str = "", start: float = 0.0, length: float
     return out
 
 
+def phone_screen(src) -> bool:
+    """A picture as narrow as the whole screen of a phone: a screen recording, whatever its delivery list says."""
+    cap = cv2.VideoCapture(str(src))
+    w, h = cap.get(cv2.CAP_PROP_FRAME_WIDTH), cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
+    cap.release()
+    return w > 0 and h / w >= 1.95
+
+
 def study(src) -> dict:
     """What the import needs to know about one recording: app, creator, zones and the clean places. `refused` names why no
     clean scene can be cut from it."""
@@ -388,7 +410,8 @@ def study(src) -> dict:
         raise ValueError("No frames")
     h, w = frames[0].shape[:2]
     per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
-    app = app_of(per_frame)
+    column, fields = buttons(frames), badges(frames)
+    app = app_of(per_frame, column)
     rows = film_rows(frames)
     result = {"app": app, "size": [w, h], "creator": {}, "zones": [], "rows": list(rows), "areas": [], "marks": [], "refused": ""}
     if not app:
@@ -399,7 +422,7 @@ def study(src) -> dict:
     names = LABELS.get((app, len(seen)))
     if names:       # one number missed would shift all the others: then none is kept
         result["creator"]["seen_counts"] = dict(zip(names, seen))
-    result["zones"] = zones(per_frame, still_edges(frames), rows, surface)
+    result["zones"] = zones(per_frame, still_edges(frames), rows, surface, column, fields)
     areas = places(w, h, result["zones"])
     if not areas or (areas[0][3] - areas[0][1]) * 9 / 16 < MIN_SIDE:
         return dict(result, refused="crop too small")
@@ -410,16 +433,193 @@ def study(src) -> dict:
     return result
 
 
+def clean(entry) -> bool:
+    """Whether this cut of the archive was made by today's rules for recordings of an app."""
+    return (entry.get("prep") or {}).get("v", 1) >= CUT
+
+
 def left_over(piece) -> str:
     """The finished cut once more: "app" when something of the surface is still there, "text" for other lasting text."""
     frames = pictures(piece, 6)
     per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
-    known = set().union(*APP_WORDS.values()) - {"you", "live", "mehr", "shop", "friends", "freunde"}
-    app = sum(any(t.lower().strip(".,•· ") in known or CLOCK.fullmatch(t) for t, _ in words) for words in per_frame)
-    column = [sum(b[0] > 0.8 and number(t) is not None for t, b in words) for words in per_frame]
-    if app >= 2 or sum(n >= 2 for n in column) >= 3:
+    if left_over_words(per_frame) or buttons(frames) or badges(frames):
         return "app"
     return "text" if scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame], share=0.6) else ""
+
+
+def left_over_words(per_frame) -> bool:
+    """Words and numbers of an app's surface in at least two readings."""
+    known = SURE_WORDS
+    app = sum(any(t.lower().strip(".,•· ") in known or CLOCK.fullmatch(t) for t, _ in words) for words in per_frame)
+    column = [sum(b[0] > 0.8 and number(t) is not None for t, b in words) for words in per_frame]
+    return app >= 2 or sum(n >= 2 for n in column) >= 3
+
+
+# ---- the finished Reel --------------------------------------------------------------------------
+READS = 4               # readings per second of the finished Reel
+STAYS = 0.006           # a laid-over line keeps its height this exactly (share of the picture); lettering in the film drifts
+LASTS = 0.5             # ... in at least this share of the readings of a shot
+OWN_PAD = 0.012
+STRETCH_S = 2.0         # a clip is judged in stretches of this length before the edit
+READERS = 4             # text recognition runs beside itself; the order of the readings stays
+
+
+def in_place(per_frame, wanted, times: int = 2) -> list[tuple]:
+    """Lines and words that `wanted` accepts and that were read `times` times with the same text at the same place. An app
+    stands still on the screen; what text recognition imagines in a moving picture is somewhere else every time."""
+    seen: list[list] = []
+    for n, words in enumerate(per_frame):
+        for text, box in {(t.lower().strip(".,•· "), b) for t, b in [*rows_of(words), *words] if wanted(t)}:
+            x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+            same = next((s for s in seen if s[0] == text and abs(s[1] - x) <= 2 * STAYS and abs(s[2] - y) <= STAYS), None)
+            if same is None:
+                seen.append([text, x, y, {n}, box])
+            else:
+                same[3].add(n)
+    return [(s[0], s[4]) for s in seen if len(s[3]) >= times]
+
+
+def surface_in(per_frame) -> list[tuple]:
+    """Words of an app, a clock at the top, or at least two numbers above each other at the right edge (their middles stand
+    on one line; two branches read as "7" somewhere at the edge do not)."""
+    out = in_place(per_frame, lambda t: t.lower().strip(".,•· ") in SURE_WORDS)
+    out += [s for s in in_place(per_frame, lambda t: CLOCK.fullmatch(t.strip())) if s[1][3] < 0.12]
+    column = [s for s in in_place(per_frame, lambda t: number(t) is not None, 3) if s[1][0] > 0.8]
+    above = [s for s in column if any(round(s[1][1], 2) != round(o[1][1], 2) and
+                                      abs(s[1][0] + s[1][2] - o[1][0] - o[1][2]) / 2 < COLUMN[0] for o in column)]
+    return out + above
+
+
+def signed(per_frame) -> list[tuple]:
+    """Names and marks of an author or of another app. A lone © is mostly a lamp or a wheel: it counts with words beside it."""
+    def wanted(text):
+        hit = MARK.search(text)
+        return hit and (hit[0].lower() not in ("©", "(c)") or sum(c.isalnum() for c in text.replace(hit[0], "")) >= 4)
+    return in_place(per_frame, wanted)
+
+
+def lasting_lines(per_frame) -> list[tuple]:
+    """Lines at one height in at least half of the readings: a title, a subtitle, also one whose words keep changing.
+    Two readings with the same words, or three with others, are the least that counts."""
+    rows = [[(t, b) for t, b in rows_of(words) if sum(c.isalpha() for c in t) >= 3 or number(t) is not None and len(t) >= 2]
+            for words in per_frame]
+    need, out = max(2, int(np.ceil(LASTS * len(per_frame)))), []
+    for text, box in (r for frame in rows for r in frame):
+        middle = (box[1] + box[3]) / 2
+        same = [next(((t, b) for t, b in frame if abs((b[1] + b[3]) / 2 - middle) <= STAYS
+                      and min(b[2], box[2]) > max(b[0], box[0])), None) for frame in rows]
+        same = [s for s in same if s]
+        alike = sum(SequenceMatcher(None, text.lower(), t.lower()).ratio() >= 0.6 for t, _ in same)
+        if len(same) >= max(need, 3) or alike >= need:
+            if not any(abs((b[1] + b[3]) / 2 - middle) <= 2 * STAYS for _, b in out):
+                out.append((text, box))
+    return out
+
+
+def buttons(frames) -> list[tuple]:
+    """A column of small white shapes of one size near the right edge. In the darkest picture over time only what is white in
+    every reading stays bright: the buttons of an app, hardly ever anything of a film (measured on 86 real cuts: none taken
+    for buttons; 82 of 86 columns drawn into them found)."""
+    if len(frames) < 4:
+        return []
+    w, h = 540, 960
+    grey = np.array([cv2.cvtColor(cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for f in frames])
+    darkest = np.percentile(grey, 10, axis=0).astype(np.uint8)
+    white = ((cv2.morphologyEx(darkest, cv2.MORPH_TOPHAT, np.ones((25, 25), np.uint8)) >= 100) & (darkest >= 150)).astype(np.uint8)
+    icons = sorted((b for b in _boxes(cv2.dilate(white, np.ones((3, 3), np.uint8)), 0.8, 0.25, 1, 0.97)
+                    if 0.012 < b[3] - b[1] < 0.06 and 0.02 < b[2] - b[0] < 0.12), key=lambda b: b[1])
+    best: list[tuple] = []
+    for a in icons:
+        line: list[tuple] = []
+        for b in icons:
+            if abs((b[0] + b[2]) - (a[0] + a[2])) / 2 < 0.015 and 0.5 < (b[3] - b[1]) / (a[3] - a[1]) < 2:
+                if line and not 0.03 <= (b[1] + b[3] - line[-1][1] - line[-1][3]) / 2 <= 0.2:
+                    line = []
+                line.append(b)
+            if len(line) > len(best):
+                best = list(line)
+    return best if len(best) >= 3 else []
+
+
+def badges(frames) -> list[tuple]:
+    """The field "Mit Edits erstellt" above the name: strongly coloured, still, always as wide and as flat (measured on 21
+    recordings: found in the two that have it, at one place to a thousandth, and nothing else taken for it)."""
+    if len(frames) < 4:
+        return []
+    w, h = 540, 960
+    small = [cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA) for f in frames]
+    move = np.percentile(small, 85, axis=0) - np.percentile(small, 15, axis=0)
+    _, colour, light = cv2.split(cv2.cvtColor(np.median(small, axis=0).astype(np.uint8), cv2.COLOR_BGR2HSV))
+    field = ((move.max(axis=2) < 24) & (colour > 150) & (light > 120)).astype(np.uint8)
+    n, _, stats, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(field, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)))
+    return [(a / w, b / h, (a + c) / w, (b + d) / h) for a, b, c, d, size in stats[1:n]
+            if b > 0.6 * h and a < 0.2 * w and 0.2 < c / w < 0.45 and 0.02 < d / h < 0.06 and size > 0.85 * c * d]
+
+
+def finished(path, cuts=(), own=(), tell=False, reads=READS) -> dict:
+    """The delivered Reel, every shot over its whole length: text that lies over the film and anything of an app.
+
+    `own`: (box, until_s) of the Reel's own lines. {"clean", "found": [{"shot", "what", "from_s", "to_s"}], "readings"};
+    clean is None when nothing could be read (no text recognition): that is never a pass. What was read is not kept,
+    except with `tell`, for the private report of a trial."""
+    cap = cv2.VideoCapture(str(path))
+    try:
+        fps, total = cap.get(cv2.CAP_PROP_FPS) or 24.0, int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        if not total:
+            return {"clean": None, "found": [], "readings": 0, "error": "no picture"}
+        edges = [0, *(round(c * fps) for c in sorted(cuts)), total]
+        wanted = {}
+        for shot, (a, b) in enumerate(zip(edges, edges[1:]), 1):
+            n = max(4, round((b - a) / fps * reads))
+            for f in sorted({min(b - 1, a + int((b - a) * (k + 0.5) / n)) for k in range(n)}):
+                wanted[f] = shot
+        shots: dict[int, list] = {}
+        for f in range(total):
+            ok, frame = cap.read()
+            if not ok:
+                break
+            if f in wanted:         # 4 K or not: read at one size, and only that is kept
+                small = cv2.resize(frame, (READ_WIDTH, round(frame.shape[0] * READ_WIDTH / frame.shape[1])), interpolation=cv2.INTER_AREA)
+                shots.setdefault(wanted[f], []).append((f / fps, small))
+    finally:
+        cap.release()
+    found, readings = [], 0
+    read = lambda picture: list(scene_vision.words(picture[1], READ_WIDTH))     # noqa: E731
+    try:
+        with ThreadPoolExecutor(READERS) as pool:
+            read_of = {shot: list(pool.map(read, seen)) for shot, seen in sorted(shots.items())}
+        for shot, pictures_ in sorted(shots.items()):
+            per_frame = []
+            for (at, _), words in zip(pictures_, read_of[shot]):
+                mine = [box for box, until in own if at <= until + 0.1]
+                per_frame.append([(t, b) for t, b in words if not any(
+                    m[0] - OWN_PAD <= (b[0] + b[2]) / 2 <= m[2] + OWN_PAD and m[1] - OWN_PAD <= (b[1] + b[3]) / 2 <= m[3] + OWN_PAD
+                    for m in mine)])
+                readings += 1
+            shown = [f for _, f in pictures_]
+            hits = {"app": surface_in(per_frame) + [("button", b) for b in buttons(shown)] + [("badge", b) for b in badges(shown)],
+                    "mark": signed(per_frame), "text": lasting_lines(per_frame)}
+            what = next((k for k, v in hits.items() if v), "")
+            if what:
+                found.append({"shot": shot, "what": what, "from_s": round(pictures_[0][0], 2), "to_s": round(pictures_[-1][0], 2),
+                              **({"read": {k: [[t, [round(float(x), 3) for x in b]] for t, b in v] for k, v in hits.items() if v}} if tell else {})})
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:        # no tesseract, or it did not answer
+        return {"clean": None, "found": found, "readings": readings, "error": type(exc).__name__}
+    return {"clean": not found, "found": found, "readings": readings}
+
+
+def with_text(paths: dict) -> dict:
+    """{key: "app" | "mark" | "text"} of the clips (key → file) that show text somewhere, looked at in stretches as long as
+    a shot. Read before the edit: then the finished Reel seldom needs its one repair for it, and its check stays the judge."""
+    out = {}
+    for key, path in paths.items():
+        cap = cv2.VideoCapture(str(path))
+        seconds = cap.get(cv2.CAP_PROP_FRAME_COUNT) / (cap.get(cv2.CAP_PROP_FPS) or 24.0)
+        cap.release()
+        found = finished(path, [STRETCH_S * k for k in range(1, max(1, int(seconds / STRETCH_S)))], reads=2)["found"]
+        if found:
+            out[key] = min((f["what"] for f in found), key=("app", "mark", "text").index)
+    return out
 
 
 # ---- trial on originals of the archive ----------------------------------------------------------
@@ -442,11 +642,15 @@ def main(ids) -> int:
     import base64
     import json
     import tempfile
+    import time
     from pathlib import Path
 
-    from . import scene_store
+    from . import creators, scene_store
     client, bucket, clips = scene_store.runtime()
     known = {str(e.get("camera_id")): (e["source_hash"], str(e.get("theme") or "")) for e in clips.values() if e.get("camera_id")}
+    theme_of = {name[:8]: theme for name, (_, theme) in known.items()}
+    for sha, record in creators.read(client)[0].items():        # originals without a single usable cut
+        known.setdefault(str(record.get("id")), (sha, theme_of.get(str(record.get("id"))[:8], "")))
     for name in ids:
         sha, theme = known[name]
         with tempfile.TemporaryDirectory() as td:
@@ -456,21 +660,46 @@ def main(ids) -> int:
             if found["areas"] and not found["refused"]:
                 found.update(framing(path, found["areas"], found["rows"], theme))
             picture = sheet(path, found)
+            # the check of the finished Reel (finished) on real material: the recording itself has to fail, its cuts to pass
+            whole = finished(path, tell=True)
+            made = None
+            if found.get("area") and not found["refused"]:      # what the import makes of it today
+                x0, y0, x1, y1 = (int(v) // 2 * 2 for v in found["area"])
+                piece = Path(td) / "area.mp4"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-an", "-vf", f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0},scale=720:-2",
+                                "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", str(piece)], check=True)
+                made = finished(piece, tell=True)
+            cuts = []
+            for cid in sorted(c for c, e in clips.items() if e["source_hash"] == sha)[:4]:
+                cut = Path(td) / f"{cid}.mp4"
+                client.download_file(bucket, scene_store.PREFIX + "clips/" + cid + ".mp4", str(cut))
+                cuts.append(dict(finished(cut, tell=True), clip=cid))
+            found["finished"] = {"recording": whole, "area": made, "cuts": cuts}
         for suffix, body in (("json", json.dumps(found, ensure_ascii=False, indent=1).encode()), ("jpg", picture)):
             url = f"/repos/{client.repo}/contents/catalog/ui-check/{name}.{suffix}"
-            try:
-                old = {"sha": client._json("GET", url)["sha"]}
-            except RuntimeError as exc:
-                if "HTTP 404" not in str(exc):
-                    raise
-                old = {}
-            client._json("PUT", url, {"message": "Trial of the app surface detection",
-                                      "content": base64.b64encode(body).decode(), **old})
+            for attempt in range(6):        # trials side by side write into the same repository
+                try:
+                    old = {"sha": client._json("GET", url)["sha"]}
+                except RuntimeError as exc:
+                    if "HTTP 404" not in str(exc):
+                        raise
+                    old = {}
+                try:
+                    client._json("PUT", url, {"message": "Trial of the app surface detection",
+                                              "content": base64.b64encode(body).decode(), **old})
+                    break
+                except RuntimeError as exc:
+                    if attempt == 5 or "HTTP 409" not in str(exc):
+                        raise
+                    time.sleep(2 + 3 * attempt)
         who = found["creator"]
         print(f"{name}: app {found['app'] or 'none'}; user name {'read' if who.get('creator_handle') else 'not read'}"
               f" ({who.get('read_share', 0)}); numbers {'read' if who.get('seen_counts') else 'not read'}; clean picture "
               f"{found.get('width', 0)} px wide; movement kept {found.get('motion', '-')}; {found['refused'] or 'usable'}"
-              + (f"; {len(found['warnings'])} remark(s)" if found["warnings"] else ""), flush=True)
+              + (f"; {len(found['warnings'])} remark(s)" if found.get("warnings") else "")
+              + f"; final check: recording {'passes' if whole['clean'] else 'stopped'} ({'+'.join(sorted({f['what'] for f in whole['found']})) or '-'})"
+              + (f", clean picture {'passes' if made['clean'] else 'stopped'} ({'+'.join(sorted({f['what'] for f in made['found']})) or '-'})" if made else "")
+              + f", {sum(bool(c['clean']) for c in cuts)} of {len(cuts)} cuts pass", flush=True)
     return 0
 
 
