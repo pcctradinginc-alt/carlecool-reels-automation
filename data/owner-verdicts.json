@@ -1145,6 +1145,22 @@
    "production": "regular",
    "track_id": "2461963974",
    "excerpt": "chapter"
+  },
+  {
+   "issue": 579,
+   "verdict": "rejected",
+   "at": "2026-12-31T16:38:46+00:00",
+   "reason": "too_little_variety",
+   "reasons": [
+    "too_little_variety"
+   ],
+   "theme": "blur_club",
+   "director": "diamond_visuals",
+   "director_version": "3.5.0",
+   "slot": null,
+   "production": "manual_test",
+   "track_id": "2461963974",
+   "excerpt": "chapter"
   }
  ],
  "trend_choices": [
