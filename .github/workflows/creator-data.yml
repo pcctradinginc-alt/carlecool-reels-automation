@@ -1,0 +1,57 @@
+name: Creator data
+# The owner's form: who made or is seen in an archived video, and what may be done with it. Stored in the private
+# footage repository (catalog/creators.json). What is typed here never appears in this public log.
+on:
+  workflow_dispatch:
+    inputs:
+      original:
+        description: 'Kennung aus der Mail (z. B. CEC-HIP-024) oder der gelesene Username'
+        type: string
+        required: true
+      name:
+        description: 'Name des Creators (optional)'
+        type: string
+      handle:
+        description: 'Username ohne @'
+        type: string
+      platform:
+        description: 'Plattform dieses Usernames'
+        type: choice
+        options: ['unverändert', 'instagram', 'tiktok', 'youtube']
+      tiktok_handle:
+        description: 'Username auf TikTok, falls anders (optional)'
+        type: string
+      role:
+        description: 'Rolle im Video'
+        type: choice
+        options: ['unverändert', 'dancer (Tanz)', 'choreographer (Choreografie)', 'filmmaker (Film)', 'artist (Künstler)', 'uploader (nur gepostet)']
+      permission:
+        description: 'Nutzungsrechte'
+        type: choice
+        options: ['unverändert', 'granted (Creator erlaubt Bearbeitung, Musik und Promotion)', 'owner_attested (von mir bestätigt)', 'unclear (ungeklärt, sperrt)', 'denied (abgelehnt, sperrt)']
+permissions:
+  contents: read
+concurrency:
+  group: carlecool-creator-data
+env:
+  CARLECOOL_ACTIVE_PROJECT: ${{ vars.CARLECOOL_ACTIVE_PROJECT }}   # what is produced right now (carlecool/project.py)
+jobs:
+  store:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Store the entry in the private repository
+        env:
+          CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
+          CARLECOOL_PRIVATE_SCENES: ${{ vars.CARLECOOL_PRIVATE_SCENES }}
+          FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
+          FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+        run: python -m carlecool.creators

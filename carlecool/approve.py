@@ -8,7 +8,7 @@ import json
 import os
 from pathlib import Path
 
-from . import post_limit, project
+from . import creators, post_limit, project
 from .config import Settings
 from .instagram import Instagram
 from .review import decode_issue_data, github_request
@@ -93,6 +93,9 @@ def verify_artifact(issue: dict, metadata: dict, video: Path, *, run_id: int) ->
         raise ValueError('Footage identity changed')
     if metadata.get('caption') != approval['caption']:
         raise ValueError('Caption changed after review')
+    if (metadata.get('caption_tiktok') or None) != (approval.get('caption_tiktok') or None):
+        raise ValueError('TikTok caption changed after review')
+    creators.check(metadata)        # rights of every shown scene, and only confirmed creators are mentioned
     return approval
 
 
@@ -186,7 +189,7 @@ def publish_via_zernio(issue_number: int, approval: dict, metadata: dict,
     # Any crash or 207 now leaves a pending record, stopping accidental retries.
     media_url = client.upload(video)
     response = client.publish(
-        media_url=media_url, caption=approval['caption'], target=target,
+        media_url=media_url, caption=approval['caption'], target=target, tiktok_caption=approval.get('caption_tiktok') or '',
         instagram_id=os.getenv('ZERNIO_INSTAGRAM_ACCOUNT_ID', ''),
         tiktok_id=os.getenv('ZERNIO_TIKTOK_ACCOUNT_ID', ''),
         ai_generated=any(item.get('provider') == 'ai' for item in approval['footage_sources']),

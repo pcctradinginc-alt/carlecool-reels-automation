@@ -161,7 +161,7 @@ class Zernio:
     def publish(self, *, media_url: str, caption: str, target: str,
                 instagram_id: str, tiktok_id: str,
                 ai_generated: bool, sha256: str, issue_number: int,
-                audio_name: str = "", cover_frame_ms: int | None = None) -> dict:
+                audio_name: str = "", cover_frame_ms: int | None = None, tiktok_caption: str = "") -> dict:
         media_url = _check_media_url(media_url, upload=False)
         requested = {
             "instagram": ["instagram"], "tiktok": ["tiktok"],
@@ -172,7 +172,10 @@ class Zernio:
         ids = {"instagram": instagram_id, "tiktok": tiktok_id}
         if any(not ids[name] for name in requested):
             raise RuntimeError("A requested Zernio account ID is missing")
-        platforms = [{"platform": name, "accountId": ids[name]} for name in requested]
+        platforms = [{"platform": name, "accountId": ids[name],
+                      # a creator can have another user name there: Zernio's own text for one platform
+                      **({"customContent": tiktok_caption} if name == "tiktok" and tiktok_caption else {})}
+                     for name in requested]
         body = {
             "content": caption,
             "mediaItems": [{"url": media_url, "type": "video"}],

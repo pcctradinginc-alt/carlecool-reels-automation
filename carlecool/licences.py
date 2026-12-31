@@ -67,15 +67,16 @@ def with_author(entry: dict) -> dict:
     return entry
 
 
-def author_credit(videos) -> str:
-    """"Name, Name (YouTube, CC BY 3.0, edited)" for the uploads that need it, one group per licence."""
+def author_credit(sources) -> str:
+    """"Name, Name (YouTube, CC BY 3.0, edited)" for the shown uploads that need it, one group per licence.
+    `sources`: licence records (proof)."""
     groups: dict[str, list[str]] = {}
-    for v in videos:
-        licence = str(getattr(v, "licence", "") or "")
-        if v.source == "upload" and licence.startswith("CC BY") and v.creator_name:
+    for s in sources:
+        licence = str(s.get("licence") or "")
+        if s.get("provider") == "upload" and s.get("used", True) and licence.startswith("CC BY") and s.get("creator"):
             place = PLACE.search(licence)
             terms = ", ".join(([place[1]] if place else []) + [PLACE.sub("", licence), "edited"])
-            groups.setdefault(terms, []).append(v.creator_name)
+            groups.setdefault(terms, []).append(s["creator"])
     return " · ".join(f"{', '.join(dict.fromkeys(names))} ({terms})" for terms, names in groups.items())
 
 

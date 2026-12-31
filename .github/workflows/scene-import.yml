@@ -8,9 +8,13 @@ on:
       request:
         description: 'Public Commons, approved direct or YouTube JSON, or private inbox filename'
         type: string
-        required: true
+        required: false
+      study:
+        description: 'Trial only: ids of archived originals whose app surface is looked for (changes nothing)'
+        type: string
+        required: false
   pull_request:
-    paths: ['carlecool/scene_*.py', '.github/workflows/scene-import.yml', 'tests/test_scene_import.py']
+    paths: ['carlecool/scene_*.py', 'carlecool/social_ui.py', 'carlecool/creators.py', '.github/workflows/scene-import.yml', 'tests/test_scene_import.py', 'tests/test_social_ui.py']
 permissions:
   contents: read
 env:
@@ -30,10 +34,34 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg tesseract-ocr
           python -m pip install -r requirements.txt pytest
-          python -m pytest -q tests/test_scene_import.py tests/test_scene_store_github.py tests/test_scene_bundle.py
+          python -m pytest -q tests/test_scene_import.py tests/test_scene_store_github.py tests/test_scene_bundle.py tests/test_social_ui.py tests/test_creators.py
+  study:
+    if: github.event_name == 'workflow_dispatch' && inputs.study != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg tesseract-ocr tesseract-ocr-deu
+          python -m pip install -r requirements.txt
+      - name: Look for the app surface (names and pictures only go into the private repository)
+        env:
+          OMP_THREAD_LIMIT: '1'
+          STUDY: ${{ inputs.study }}
+          CARLECOOL_SCENE_STORE: ${{ vars.CARLECOOL_SCENE_STORE }}
+          CARLECOOL_PRIVATE_SCENES: ${{ vars.CARLECOOL_PRIVATE_SCENES }}
+          FOOTAGE_REPO: ${{ vars.FOOTAGE_REPO }}
+          FOOTAGE_TOKEN: ${{ secrets.FOOTAGE_TOKEN }}
+        run: python -m carlecool.social_ui "$STUDY"
   import:
     needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.study
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:

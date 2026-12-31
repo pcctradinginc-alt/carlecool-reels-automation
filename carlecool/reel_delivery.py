@@ -8,7 +8,7 @@ import json
 import os
 from pathlib import Path
 
-from . import funnel, licences, reel_run
+from . import creators, funnel, licences, reel_run
 from .aesthetic import editorial_brief
 from .edit_plan import PlanError
 from .naming import song_label
@@ -17,20 +17,49 @@ from .render import render_reel
 
 
 def caption_for(track, videos, copy: dict | None = None) -> str:
-    """Song line (+ Spotify note / search line / question from captions.py when `copy` is
-    given), hashtags, then ONE compact credits line at the very end (owner, 29 Nov:
-    "Quellen schlichter und kleiner" — below the fold, the text stays readable)."""
+    """The caption with all clips counted as shown (tests and tools; a Reel uses caption_parts and compose)."""
+    return compose(caption_parts(track, videos, copy), [_source(v) for v in videos])["caption"]
+
+
+def _source(video) -> dict:
+    """The few licence facts of a clip the caption needs."""
+    return {"provider": video.source, "creator": getattr(video, "creator_name", ""), "licence": getattr(video, "licence", "")}
+
+
+def compose(parts: dict, sources: list[dict]) -> dict:
+    """{"caption", "caption_tiktok"}: text, confirmed creators, hashtags, then ONE compact credits line at the very end
+    (owner, 29 Nov: "Quellen schlichter und kleiner" — below the fold, the text stays readable). Creators and authors
+    come from the clips that are shown. TikTok gets its own text only when a creator is called differently there."""
+    author = licences.author_credit(sources)
+    credits = "🎬 " + " · ".join(parts["credits"] + ([author] if author else [])) if parts["credits"] or author else ""
+
+    def text(platform):
+        people = creators.line(sources, platform)
+        return "\n\n".join(x for x in (parts["head"].rstrip() + ("\n" + people if people else ""), parts["tags"], credits) if x)
+    caption, tiktok = text("instagram"), text("tiktok")
+    return {"caption": caption, "caption_tiktok": tiktok if tiktok != caption else None}
+
+
+def caption_parts(track, videos, copy: dict | None = None) -> dict:
+    """Song line (+ Spotify note / search line / question from captions.py when `copy` is given), hashtags and the
+    credits of the stock and archive providers."""
     from . import captions
     caption = captions.head(song_label(track.title), copy, getattr(track, "permalink_url", "") or "") if copy else f"🎧 {song_label(track.title)}\n"
     if any(v.source == "ai" for v in videos):
         caption += "✨ Enthält KI-generierte Filmszenen (LTX-2.3)\n"
     tags = captions.tail(copy) if copy else "#carlecool #instrumental #electronic #rap #producer"
-    credits = footage_credits(videos)
-    return caption.rstrip() + "\n\n" + tags + ("\n\n" + credits if credits else "")
+    return {"head": caption, "tags": tags, "credits": provider_credits(videos)}
 
 
 def footage_credits(videos) -> str:
     """All licence credits in one short line, separated by " · "."""
+    author = licences.author_credit([_source(v) for v in videos])
+    parts = provider_credits(videos) + ([author] if author else [])
+    return ("🎬 " + " · ".join(parts)) if parts else ""
+
+
+def provider_credits(videos) -> list[str]:
+    """What each provider asks for, in its own words."""
     def names(source):
         return list(dict.fromkeys(v.creator_name for v in videos
                                   if v.source == source and v.creator_name))
@@ -71,10 +100,14 @@ def footage_credits(videos) -> str:
         parts.append("DVIDS (dvidshub.net, public domain" + (": " + "; ".join(who) if who else "") + "). "
                      "The appearance of U.S. Department of War (DoW) visual information does not imply or "
                      "constitute DoW endorsement")
-    authors = licences.author_credit(videos)
-    if authors:
-        parts.append(authors)
-    return ("🎬 " + " · ".join(parts)) if parts else ""
+    return parts
+
+
+def write_captions(metadata: dict, archive: dict) -> None:
+    """Captions and the creator part of the private mail for the clips this version shows."""
+    metadata.update(compose(metadata["caption_parts"], metadata["footage_sources"]),
+                    creator_details=creators.details(metadata["footage_sources"], archive))
+    creators.check(metadata)
 
 
 def theme_gate_ids() -> set[str]:
@@ -357,6 +390,10 @@ def _write_metadata(run: "ReelRun") -> None:
     if performance.ask_question(perf_model, bool(caption_copy["question"])) != bool(caption_copy["question"]):
         caption_copy["question"] = (captions.QUESTIONS[0] if not caption_copy["question"] else "")
         performance.note_applied(v3_state.get("learning"), "question", False, True)
+    if (details.get("chapter") or {}).get("code"):      # the EP has its own text and no part in the caption tests
+        from . import blur_club
+        caption_copy = dict(caption_copy, **blur_club.caption(details["chapter"]["code"]))
+        print("Hashtags (BLUR CLUB):", " ".join(caption_copy["hashtags"]))
     reel_facts = {
         "style": style_name, "variant": style_variant, "style_basis": style_decision.get("basis"),
         "director": directors.current(), "hook_strategy": hook_strategy,
@@ -448,6 +485,8 @@ def _write_metadata(run: "ReelRun") -> None:
     for _i, _v in enumerate(selected):
         if _i in set(details.get("used_sources") or range(len(selected))):
             funnel.note(_v, "used")
+    shown = set(details.get("used_sources") or range(len(selected)))
+    archive = creators.entries(selected)        # private scenes only: creators and rights of their originals
     metadata = {
         "track_id": track.id, "title": track.title, "permalink": track.permalink_url,
         "song_label": song_label(track.title),
@@ -455,12 +494,12 @@ def _write_metadata(run: "ReelRun") -> None:
         # licence proof per clip (+ search motif, so decisions.py can learn per motif)
         "footage_sources": [dict(licences.proof(v), motif=v.query or "",
                                  signature=str(v.id) in theme_gate_ids(),
-                                 used=(i in set(details.get("used_sources") or range(len(selected)))),
+                                 used=(i in shown), creators=creators.public((archive.get(v.id) or {}).get("creators")),
                                  library=v.id in library_ids,
                                  shot_size=(shot_dna[i] or {}).get("shot_size") if i < len(shot_dna) else None,
                                  quality=(shot_dna[i] or {}).get("quality") if i < len(shot_dna) else None)
                             for i, v in enumerate(selected)],
-        "caption": caption_for(track, selected, caption_copy), "caption_variant": caption_copy,
+        "caption_parts": caption_parts(track, selected, caption_copy), "caption_variant": caption_copy,
         "reel_facts": dict(reel_facts, production_funnel=funnel.production_record()),
         "length_bucket": reel_facts["length_bucket"],
         "creative_plan": dict(creative_plan.as_dict(), storyboard=details.get("slot_functions") or [],
@@ -481,6 +520,7 @@ def _write_metadata(run: "ReelRun") -> None:
         "output": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), **details,
         "creative_brief": v3_state.get("creative_brief") or None,
     }
+    write_captions(metadata, archive)
     # Fail at render time, not at publication: a Reel whose sources or credits the
     # approval step would refuse must never reach the review mail (29 Nov, #129).
     from .approve import validate_footage_rights
@@ -520,6 +560,7 @@ def _write_metadata(run: "ReelRun") -> None:
             used = set(variant_details.get("used_sources") or range(len(selected)))
             for index, source in enumerate(variant["footage_sources"]):
                 source["used"] = index in used
+            write_captions(variant, archive)
             validate_footage_rights(variant)
             path = path.parent / "reel_metadata.json"
             path.write_text(json.dumps(variant, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -527,7 +568,7 @@ def _write_metadata(run: "ReelRun") -> None:
     if pair is not None:
         metadata["reel_facts"]["trend_variant"] = "A"
         metadata["reel_facts"]["trend_pair"] = pair["trend"]["id"]
-        write_trend_variant(metadata, pair, selected, library_ids,
+        write_trend_variant(metadata, pair, selected, library_ids, archive=archive,
                             sport_report=(lambda d: sport_edit.reference_report(d, sport_session))
                             if "sport_references" in metadata["reel_facts"] else None)
     (output_dir / "reel_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -639,7 +680,7 @@ def variant_funnel(base: dict | None, details: dict, selected: list) -> dict | N
 
 
 def write_trend_variant(metadata_a: dict, pair: dict, selected: list, library_ids=frozenset(),
-                        sport_report=None) -> Path:
+                        sport_report=None, archive: dict | None = None) -> Path:
     """reel_metadata.json of variant B next to its MP4 (review.py delivers it as its own
     review issue + mail)."""
     import copy
@@ -654,6 +695,8 @@ def write_trend_variant(metadata_a: dict, pair: dict, selected: list, library_id
     used = set(details.get("used_sources") or range(len(selected)))
     for i, src in enumerate(meta.get("footage_sources") or []):
         src["used"] = i in used
+    if meta.get("caption_parts"):
+        write_captions(meta, archive or {})
     facts = meta["reel_facts"]
     had_moment = "human_moment" in facts
     for key in ("sport_references", "human_moment", "kindness_payoff"):

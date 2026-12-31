@@ -1,0 +1,404 @@
+"""Screen recordings of Instagram, TikTok and YouTube Shorts: where the app's own surface lies, whose post it is, and the
+largest clean 9:16 picture beside it.
+
+The original stays as it is; this module only measures. The cut is made by scene_vision.portrait inside `area`.
+
+How the surface is found: text recognition reads the same frames as scene_vision; buttons and icons are edges that stay
+where they are while the film behind them changes. Both are only looked for where the apps put them (top bar, column on
+the right, name and caption at the bottom), so a sign or a lamp in the film is not taken for a button.
+
+Marks inside the film are something else: a creator's signature, a TikTok or CapCut mark. They are never cut away. Such a
+video needs a clean original file (owner, 31 Dec: "Urheberhinweise ... dürfen nicht unbefugt entfernt werden").
+Nothing is painted over or invented; what cannot be framed cleanly is left out.
+"""
+from __future__ import annotations
+
+import re
+from collections import Counter
+
+import cv2
+import numpy as np
+
+from . import scene_vision
+
+SAMPLES = 14            # frames looked at across the recording
+READ_WIDTH = 1080       # text recognition: the numbers under the icons are small
+EDGE_WIDTH = 270
+SEEN = 0.6              # read in at least this share of the frames
+MIN_SIDE = 480          # smaller cuts look soft in a Reel (1080 wide)
+MIN_MOTION = 0.5        # share of the film's movement a cut has to keep
+MIN_DANCE = 0.7         # dance is only shown whole: no scene without the legs
+WARN_MOTION = 0.8
+DANCE = {"ballet_dance", "hiphop_archive"}
+PAD = 0.012
+
+APP_WORDS = {
+    "instagram": {"reels", "freunde", "friends", "folgen", "follow", "gefolgt", "kommentar", "mehr"},
+    "tiktok": {"entdecken", "explore", "following", "you", "dich", "posteingang", "inbox", "profil", "profile", "shop", "live"},
+    "youtube": {"shorts", "abonnieren", "subscribe", "remix"},
+}
+FOLLOW = {"folgen", "follow", "gefolgt", "following", "abonnieren", "subscribe", "abonniert", "subscribed"}
+CLOCK = re.compile(r"\d{1,2}[:.]\d{2}")
+COUNT = re.compile(r"(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(tsd|mio|k|m|b)?\.?", re.I)
+MARK = re.compile(r"tiktok|capcut|kwai|snapchat|likee|©|\(c\)|copyright|www\.|\.com\b|^@[a-z0-9._]{3,}$|filmed|shot\s?by|edit(ed)?\s?by|"
+                  r"prod\.", re.I)
+NOT_A_NAME = FOLLOW | {"mehr", "more", "reels", "original", "audio", "originalton", "original-audio", "anzeige", "gesponsert", "sponsored"}
+LABELS = {("instagram", 5): ("likes", "comments", "reposts", "shares", "saves"), ("tiktok", 4): ("likes", "comments", "saves", "shares"),
+          ("instagram", 4): ("likes", "comments", "reposts", "shares")}
+
+
+# ---- looking ------------------------------------------------------------------------------------
+def pictures(src, n: int = SAMPLES) -> list[np.ndarray]:
+    cap = cv2.VideoCapture(str(src))
+    try:
+        total, out = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)), []
+        for k in range(n):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, int(total * (k + 0.5) / n))
+            ok, frame = cap.read()
+            if ok:
+                out.append(frame)
+        return out
+    finally:
+        cap.release()
+
+
+def still_edges(frames) -> np.ndarray:
+    """Edges that stay in place: buttons, icons, bars (and whatever stands still in the film)."""
+    maps = []
+    for f in frames:
+        g = cv2.cvtColor(cv2.resize(f, (EDGE_WIDTH, round(f.shape[0] * EDGE_WIDTH / f.shape[1])), interpolation=cv2.INTER_AREA),
+                         cv2.COLOR_BGR2GRAY).astype(np.float32)
+        maps.append(np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1)))
+    maps = np.array(maps)
+    return (np.percentile(maps, 20, axis=0) > 60).astype(np.uint8)
+
+
+def film_rows(frames) -> tuple[float, float]:
+    """Top and bottom of the moving picture; bars and the app's empty areas are flat in every frame."""
+    small = np.array([cv2.cvtColor(cv2.resize(f, (90, 200), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for f in frames],
+                     dtype=np.float32)
+    alive = (small.std(axis=0).mean(axis=1) > 1.5) | (small.mean(axis=0).std(axis=1) > 12)
+    best, start = (0, 0), None
+    for y, on in enumerate([*alive, False]):
+        if on and start is None:
+            start = y
+        elif not on and start is not None:
+            gap = next((k for k in range(y, min(y + 6, 200)) if alive[k]), None)      # a dark strip inside the film
+            if gap is not None:
+                continue
+            best, start = max(best, (start, y), key=lambda b: b[1] - b[0]), None
+    return best[0] / 200, best[1] / 200
+
+
+# ---- reading ------------------------------------------------------------------------------------
+def number(text: str) -> int | None:
+    """"636", "15,3 Tsd.", "1.204", "2,1 Mio.", "12.4K" as a number."""
+    m = COUNT.fullmatch(text.strip())
+    if not m:
+        return None
+    digits, unit = m[1], (m[2] or "").lower()
+    if unit:
+        return round(float(digits.replace(",", ".")) * {"tsd": 1e3, "k": 1e3, "mio": 1e6, "m": 1e6, "b": 1e9}[unit])
+    return int(re.sub(r"[.,]", "", digits)) if re.fullmatch(r"\d+|\d{1,3}([.,]\d{3})+", digits) else None
+
+
+def rows_of(words) -> list[tuple[str, tuple]]:
+    """Words on one line, close together, joined: (text, box)."""
+    out: list[list] = []
+    for text, box in sorted(words, key=lambda w: (round((w[1][1] + w[1][3]) / 2, 2), w[1][0])):
+        for row in out:
+            b = row[1]
+            if abs((b[1] + b[3]) / 2 - (box[1] + box[3]) / 2) < 0.008 and -0.01 <= box[0] - b[2] < 0.025:
+                row[0] += " " + text
+                row[1] = (min(b[0], box[0]), min(b[1], box[1]), max(b[2], box[2]), max(b[3], box[3]))
+                break
+        else:
+            out.append([text, box])
+    return [tuple(r) for r in out]
+
+
+def steady(per_frame, share: float = SEEN) -> str:
+    """The value read in most frames, or "" when the readings do not agree."""
+    values = Counter(v for v in per_frame if v)
+    if not values:
+        return ""
+    value, n = values.most_common(1)[0]
+    return value if n >= share * len(per_frame) else ""
+
+
+def counts(per_frame) -> list[int]:
+    """The numbers under the buttons on the right, from the top; [] when they are not read reliably."""
+    found = Counter()
+    for words in per_frame:
+        column = rows_of([w for w in words if w[1][0] > 0.8 and w[1][1] > 0.25])
+        read = sorted((box[1], number(text)) for text, box in column if number(text) is not None)
+        found[tuple(n for _, n in read)] += 1
+    value, n = found.most_common(1)[0] if found else ((), 0)
+    return list(value) if value and n >= SEEN * len(per_frame) else []
+
+
+def poster(per_frame, platform: str) -> dict:
+    """Who posted the video: the user name beside the follow button, or the line with "@"; only what most frames agree on."""
+    names = []
+    for words in per_frame:
+        low = [(t, b) for t, b in words if b[1] > 0.6 and b[0] < 0.7]
+        button = next((b for t, b in low if t.lower().strip("•· ") in FOLLOW), None)
+        at = next((t for t, b in low if re.fullmatch(r"@[\w.\-]{3,30}", t)), None)
+        beside = [(b[0], t) for t, b in low if button and b[2] <= button[0] + 0.01 and abs(b[1] + b[3] - button[1] - button[3]) < 0.045
+                  and t.lower() not in NOT_A_NAME] if button else []
+        # on Instagram the name is the upper of two lines beside the button
+        if button and beside:
+            top = min(b[1] for t, b in low if (b[0], t) in beside)
+            beside = [(x, t) for (x, t) in beside if any(t == t2 and b[0] == x and b[1] < top + 0.012 for t2, b in low)]
+        raw = at or (min(beside)[1] if beside else "")
+        text = raw.lstrip("@").lower().rstrip(".,•·")
+        names.append(text if re.fullmatch(r"[a-z0-9._-]{3,30}", text) and not text.isdigit() else "")
+    name = steady(names)
+    if not name:
+        return {}
+    return {"creator_handle": name, "creator_platform": platform, "creator_role": "uploader", "metadata_confidence": "read",
+            "read_share": round(names.count(name) / len(names), 2)}
+
+
+def app_of(per_frame) -> str:
+    """Which app this is, or "" when the recording shows none."""
+    seen = Counter()
+    for words in per_frame:
+        texts = {t.lower().strip(".,!•· ") for t, b in words if b[1] < 0.16 or b[1] > 0.7}
+        for app, own in APP_WORDS.items():
+            seen[app] += len(texts & own)
+    app, n = seen.most_common(1)[0] if seen else ("", 0)
+    return app if n >= len(per_frame) else ""       # one word per frame on average
+
+
+def marks(per_frame, inside) -> list[str]:
+    """Signs of authorship or of another app inside the clean picture, read in at least two frames."""
+    x0, y0, x1, y1 = inside
+    found = Counter()
+    for words in per_frame:
+        hits = {MARK.search(t)[0].lower() for t, b in rows_of([w for w in words if x0 <= (w[1][0] + w[1][2]) / 2 <= x1
+                                                               and y0 <= (w[1][1] + w[1][3]) / 2 <= y1]) if MARK.search(t)}
+        hits |= {MARK.search(t)[0].lower() for t, b in words if MARK.search(t) and x0 <= (b[0] + b[2]) / 2 <= x1
+                 and y0 <= (b[1] + b[3]) / 2 <= y1}
+        found.update(hits)
+    return sorted(m for m, n in found.items() if n >= 2)
+
+
+# ---- the surface --------------------------------------------------------------------------------
+def _boxes(mask, x0, y0, x1, y1) -> list[tuple]:
+    """Connected still shapes inside a region, as shares of the picture."""
+    h, w = mask.shape
+    part = mask[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
+    n, _, stats, _ = cv2.connectedComponentsWithStats(cv2.dilate(part, np.ones((3, 3), np.uint8)))
+    return [((x0 * w + a) / w, (y0 * h + b) / h, (x0 * w + a + c) / w, (y0 * h + b + d) / h)
+            for a, b, c, d, size in stats[1:n] if size >= 12]
+
+
+def zones(per_frame, mask, rows) -> list[tuple]:
+    """The areas of the app: top bar, column of buttons, name and caption with everything below."""
+    stay = scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame])
+    out = []
+    # top: clock and battery, then the app's own heading (back arrow, "Reels")
+    top = [b[3] for b in stay if b[3] < 0.16] + [b[3] + PAD for b in _boxes(mask, 0, 0, 0.16, 0.16) if b[3] < 0.13]
+    if top:
+        out.append((0.0, 0.0, 1.0, max(top)))
+    # column on the right: at least three numbers or icons above each other
+    column = [b for b in stay if b[0] >= 0.8 and b[1] >= 0.25 and b[3] - b[1] < 0.09]
+    icons = [b for b in _boxes(mask, 0.8, 0.25, 1, 0.97) if b[3] - b[1] < 0.06 and b[2] - b[0] < 0.12]
+    middle = float(np.median([(b[0] + b[2]) / 2 for b in column or icons])) if column or icons else 0.0
+    column += [b for b in icons if abs((b[0] + b[2]) / 2 - middle) < 0.03]      # what stands above or below the numbers
+    if len({round((b[1] + b[3]) / 2, 1) for b in column}) >= 3:
+        out.append((max(0.0, min(b[0] for b in column) - PAD), max(0.0, min(b[1] for b in column) - PAD), 1.0, 1.0))
+    # bottom: from the line with the follow button (or the first lasting text) down
+    low = [min(b[1] for t, b in words if b[1] > 0.6 and b[0] < 0.75 and (t.lower() in FOLLOW or t.startswith("@")))
+           for words in per_frame if any(b[1] > 0.6 and b[0] < 0.75 and (t.lower() in FOLLOW or t.startswith("@")) for t, b in words)]
+    first = [b[1] for b in stay if b[1] > 0.7 and b[0] < 0.6]
+    y = min(([float(np.median(low)) - 0.006] if len(low) >= 0.3 * len(per_frame) else []) + first, default=None)
+    if y is not None:
+        out.append((0.0, max(0.0, y - PAD), 1.0, 1.0))
+    # what is no film at all
+    if rows[0] > 0.02:
+        out.append((0.0, 0.0, 1.0, rows[0]))
+    if rows[1] < 0.98:
+        out.append((0.0, rows[1], 1.0, 1.0))
+    return [tuple(round(v, 4) for v in z) for z in out]
+
+
+def largest(w: int, h: int, avoid) -> tuple[int, int, int, int] | None:
+    """The largest 9:16 picture (px: x0, y0, x1, y1) that touches no zone, widened to the free width at its height, so
+    that the cut can follow the movement."""
+    full = min(h, w * 16 / 9)
+    for size in np.arange(1.0, 0.2, -0.01):
+        ch, best = full * size, None
+        cw = ch * 9 / 16
+        for y in np.arange(0, h - ch + 1, max(1.0, h * 0.005)):
+            edges = [(0.0, float(w))]
+            for x0, y0, x1, y1 in avoid:
+                if y1 * h <= y or y0 * h >= y + ch:
+                    continue
+                edges = [p for a, b in edges for p in ((a, min(b, x0 * w)), (max(a, x1 * w), b)) if p[1] - p[0] >= cw]
+            for a, b in edges:
+                rank = (b - a, -abs(y + ch / 2 - h / 2))
+                if b - a >= cw and (best is None or rank > best[0]):
+                    best = (rank, (int(np.ceil(a)), int(np.ceil(y)), int(b), int(y + ch)))
+        if best:
+            return best[1]
+    return None
+
+
+def moved(frames_pairs, area) -> float:
+    """Share of the film's movement that lies inside the area."""
+    x0, y0, x1, y1 = area
+    inside = total = 0.0
+    for a, b in frames_pairs:
+        d = np.maximum(cv2.absdiff(a, b).astype(np.float32) - 12, 0)
+        h, w = d.shape
+        total += float(d.sum())
+        inside += float(d[int(y0 * h):int(np.ceil(y1 * h)), int(x0 * w):int(np.ceil(x1 * w))].sum())
+    return round(inside / total, 3) if total else 1.0
+
+
+def pairs(src, rows, n: int = 24):
+    """Neighbouring small frames, only the film's own rows (the running song title below is no movement)."""
+    cap, out = cv2.VideoCapture(str(src)), []
+    try:
+        total, fps = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)), cap.get(cv2.CAP_PROP_FPS) or 30
+        for k in range(n):
+            two = []
+            for f in (int(total * (k + 0.5) / n), int(total * (k + 0.5) / n + fps / 10)):
+                cap.set(cv2.CAP_PROP_POS_FRAMES, min(f, total - 1))
+                ok, im = cap.read()
+                if ok:
+                    g = cv2.cvtColor(cv2.resize(im, (108, 234), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+                    g[:int(rows[0] * 234)] = 0
+                    g[int(rows[1] * 234):] = 0
+                    two.append(g)
+            if len(two) == 2:
+                out.append(two)
+    finally:
+        cap.release()
+    return out
+
+
+def heads(frames, area) -> tuple[int, int]:
+    """(faces found, faces the area cuts into)."""
+    finder = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    found = cut = 0
+    for f in frames:
+        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        scale = 540 / g.shape[1]
+        g = cv2.resize(g, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+        h, w = g.shape
+        for x, y, a, b in finder.detectMultiScale(g, 1.1, 8, minSize=(40, 40)):
+            x0, y0, x1, y1 = area[0] * w, area[1] * h, area[2] * w, area[3] * h
+            share = max(0, min(x + a, x1) - max(x, x0)) * max(0, min(y + b, y1) - max(y, y0)) / (a * b)
+            if share > 0.05:        # a face completely outside is another matter: moved() counts it
+                found += 1
+                cut += int(share < 0.9)
+    return found, cut
+
+
+def study(src, theme: str = "") -> dict:
+    """Everything the import needs to know about one recording. `refused` names why no clean scene can be cut from it."""
+    frames = pictures(src)
+    if len(frames) < 4:
+        raise ValueError("No frames")
+    h, w = frames[0].shape[:2]
+    per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
+    app = app_of(per_frame)
+    rows = film_rows(frames)
+    result = {"app": app, "size": [w, h], "creator": {}, "zones": [], "area": None, "warnings": [], "refused": ""}
+    if not app:
+        return result
+    result["creator"] = poster(per_frame, app)
+    seen = counts(per_frame)
+    if seen:
+        names = LABELS.get((app, len(seen)))
+        result["creator"]["seen_counts"] = dict(zip(names, seen)) if names else {"numbers": seen}
+    result["zones"] = zones(per_frame, still_edges(frames), rows)
+    area = largest(w, h, result["zones"])
+    if not area or (area[3] - area[1]) * 9 / 16 < MIN_SIDE:
+        return dict(result, refused="crop too small")
+    share = (area[0] / w, area[1] / h, area[2] / w, area[3] / h)
+    result.update(area=list(area), width=int((area[3] - area[1]) * 9 / 16), motion=moved(pairs(src, rows), share),
+                  marks=marks(per_frame, share))
+    result["faces"], result["faces_cut"] = heads(frames, share)
+    if result["marks"]:
+        return dict(result, refused="mark in the film")
+    if result["motion"] < (MIN_DANCE if theme in DANCE else MIN_MOTION):
+        return dict(result, refused="movement cut off")
+    if result["motion"] < WARN_MOTION:
+        result["warnings"].append(f"Bewegung angeschnitten ({round(100 * result['motion'])} % im Bild)")
+    if result["faces_cut"] > 0.3 * max(result["faces"], 3):
+        result["warnings"].append("Kopf teilweise angeschnitten")
+    if result["width"] < 720:
+        result["warnings"].append(f"geringe Auflösung nach dem Zuschnitt ({result['width']} px breit)")
+    return result
+
+
+def left_over(piece) -> str:
+    """The finished cut once more: "app" when something of the surface is still there, "text" for other lasting text."""
+    frames = pictures(piece, 6)
+    per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
+    known = set().union(*APP_WORDS.values()) - {"you", "live", "mehr", "shop", "friends", "freunde"}
+    app = sum(any(t.lower().strip(".,•· ") in known or CLOCK.fullmatch(t) for t, _ in words) for words in per_frame)
+    column = [sum(b[0] > 0.8 and number(t) is not None for t, b in words) for words in per_frame]
+    if app >= 2 or sum(n >= 2 for n in column) >= 3:
+        return "app"
+    return "text" if scene_vision.persistent_boxes([[b for _, b in words] for words in per_frame], share=0.6) else ""
+
+
+# ---- trial on originals of the archive ----------------------------------------------------------
+def sheet(src, found: dict) -> bytes:
+    """Five frames with the zones (red) and the clean picture (green), for the eye."""
+    out = []
+    for im in pictures(src, 5):
+        h, w = im.shape[:2]
+        for z in found["zones"]:
+            cv2.rectangle(im, (int(z[0] * w), int(z[1] * h)), (int(z[2] * w) - 1, int(z[3] * h) - 1), (0, 0, 255), 6)
+        if found["area"]:
+            a = found["area"]
+            cv2.rectangle(im, (a[0], a[1]), (a[2], a[3]), (0, 255, 0), 8)
+        out.append(cv2.resize(im, (360, round(360 * h / w)), interpolation=cv2.INTER_AREA))
+    return cv2.imencode(".jpg", np.hstack(out), [cv2.IMWRITE_JPEG_QUALITY, 80])[1].tobytes()
+
+
+def main(ids) -> int:
+    """Looks at originals that are already in the archive and changes nothing there. The public log only says what was
+    found; names, numbers and pictures go into the private repository (catalog/ui-check/)."""
+    import base64
+    import json
+    import tempfile
+    from pathlib import Path
+
+    from . import scene_store
+    client, bucket, clips = scene_store.runtime()
+    known = {str(e.get("camera_id")): (e["source_hash"], str(e.get("theme") or "")) for e in clips.values() if e.get("camera_id")}
+    for name in ids:
+        sha, theme = known[name]
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "original.mov"
+            client.download_file(bucket, scene_store.PREFIX + "inbox/" + sha + ".mov", str(path))
+            found = study(path, theme)
+            picture = sheet(path, found)
+        for suffix, body in (("json", json.dumps(found, ensure_ascii=False, indent=1).encode()), ("jpg", picture)):
+            url = f"/repos/{client.repo}/contents/catalog/ui-check/{name}.{suffix}"
+            try:
+                old = {"sha": client._json("GET", url)["sha"]}
+            except RuntimeError as exc:
+                if "HTTP 404" not in str(exc):
+                    raise
+                old = {}
+            client._json("PUT", url, {"message": "Trial of the app surface detection",
+                                      "content": base64.b64encode(body).decode(), **old})
+        who = found["creator"]
+        print(f"{name}: app {found['app'] or 'none'}; user name {'read' if who.get('creator_handle') else 'not read'}"
+              f" ({who.get('read_share', 0)}); numbers {'read' if who.get('seen_counts') else 'not read'}; clean picture "
+              f"{found.get('width', 0)} px wide; movement kept {found.get('motion', '-')}; {found['refused'] or 'usable'}"
+              + (f"; {len(found['warnings'])} remark(s)" if found["warnings"] else ""), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    raise SystemExit(main([x for a in sys.argv[1:] for x in re.split(r"[ ,]+", a) if re.fullmatch(r"[A-Z0-9-]{3,20}", x)]))

@@ -9,7 +9,7 @@ import tempfile
 from functools import lru_cache
 from pathlib import Path
 
-from . import licences
+from . import creators, licences
 
 PREFIX = "scene-import/v1/"
 ID = re.compile(r"scene-[0-9a-f]{32}")
@@ -97,7 +97,7 @@ def catalog(client, bucket):
 def runtime():
     client, bucket = store()
     warn_expiry(getattr(client, "expires", None))
-    return client, bucket, catalog(client, bucket)
+    return client, bucket, creators.attach(catalog(client, bucket), client)
 
 
 EXPIRY_DAYS = 14

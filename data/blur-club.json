@@ -2,6 +2,8 @@
  "version": 1,
  "note": "BLUR CLUB EP: the one place for songs, chapters, shares, colours and variants (carlecool/blur_club.py, docs/blur-club.md). Shares are guide values over many Reels, never a reason to stop one.",
  "label": "BLUR CLUB EP",
+ "claim": "Grace against chaos.",
+ "hashtags": ["#blurclub", "#undergroundballet", "#experimentaldance"],
  "playlist_url": "https://soundcloud.com/carlecool/sets/blur-club",
  "phase": "start",
  "shares": {
@@ -34,6 +36,7 @@
   "0x": {
    "track_id": "2461963977",
    "name": "SYSTEM OVERLOAD",
+   "hashtags": ["#jerseyclub"],
    "idea": "tension, explosion, ecstasy",
    "palette": {"name": "Acid Concrete", "lead": {"urban_raw": "#b7c4a2", "cover_pastel": "#c4dcae", "neon_pastel": "#c8f25c"}, "neon": ["#c8f25c", "#ff5fb0"]},
    "shares": {"ballet": 0.45, "dance": 0.35, "club": 0.20, "light": 0.0},

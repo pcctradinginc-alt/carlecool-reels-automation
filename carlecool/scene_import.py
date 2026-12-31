@@ -233,13 +233,15 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             stats["below_rank"] += 1
         del kept[limit:]
 
+    from . import social_ui
     from .camera_batch import CameraJob, montage_windows, overlay_zones
     zones = overlay_zones(job) if reviewed else []
+    area = tuple(job["area"]) if reviewed and job.get("area") else None      # clean picture of an app recording (social_ui)
     logos = [] if reviewed else scene_vision.watermarks(src, info["duration"])
     if logos:
         stats["logo_zones"] = len(logos)
-    windows = (montage_windows(info["duration"], job.get("windows")) if isinstance(job, CameraJob)
-               else scene_vision.windows(src, info["duration"]))
+    windows = (montage_windows(info["duration"], job.get("windows")) if isinstance(job, CameraJob) and (job.get("windows") or not area)
+               else scene_vision.windows(src, info["duration"], area))
     for window in windows:
         stats["windows"] += 1
         if not window:
@@ -254,6 +256,10 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
         if reviewed and job.get("active_rows"):
             scene_vision.fit_letterbox(src, start, length, piece, job["active_rows"], zones)
             reason = None
+        elif area:
+            reason = scene_vision.portrait(src, start, length, piece, allow_text=True, area=area)
+            left = "" if reason else social_ui.left_over(piece)       # the finished cut is read once more
+            reason = reason or ("app_left" if left == "app" else None)
         elif reviewed:
             reason = scene_vision.portrait(src, start, length, piece, avoid=zones, allow_text=True)
         else:
@@ -277,7 +283,7 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             piece.unlink(missing_ok=True)
             continue
         dna = shot_analysis.analyze(piece, clip=clip)
-        if not reviewed and (dna.get("quality") or 0) < library.MIN_QUALITY:
+        if (area or not reviewed) and (dna.get("quality") or 0) < library.MIN_QUALITY:
             stats["quality"] += 1
             piece.unlink(missing_ok=True)
             continue
@@ -354,6 +360,9 @@ def analyze(src, job, work, existing, clip, predict, publish, describe=None):
             "licence_url": job.get("licence_url"),
             "attribution": str(job.get("attribution") or "")[:200] or None,
         }
+        if area:
+            prep = dict(job.get("prep") or {})
+            entry["prep"] = dict(prep, warnings=[*prep.get("warnings", []), *(["Schrift im Bild"] if left == "text" else [])])
         # strongest first: relevance to the director's theme, then the "moment" (peak of
         # action / emotion inside the clip), then picture quality
         rank = score + 0.05 * (dna.get("moment") or 0) + 0.05 * (dna.get("quality") or 0)
