@@ -22320,21 +22320,337 @@
         "v3_verdict": "limited",
         "variant": null
       }
+    },
+    {
+      "track_id": "2461963971",
+      "at": "2027-01-01T13:14:58.001552+00:00",
+      "video_ids": [
+        "scene-ff251bfa4b486b80fa6cfa0a267bccd8",
+        "scene-5b04c284e708a4a23e3fe477a4b2d5ba",
+        "scene-034dd57f8253d65623e8bfd51eb293fb",
+        "scene-05a9febb0579c3b79397c3e9f1ad6635",
+        "scene-ba9960a2063900e097d2895251e141b9",
+        "scene-b79e3a9ecd3c0e6943df43616c14b9f7",
+        "scene-e190d91f00de2aed336b304e0afafa3d",
+        "scene-0a7da2381965939510b14a342e7b060d",
+        "scene-fd30e8d11ca0c7b0162b74423d9d9455",
+        "scene-d1f73503cbe148c70e748d98964fc052",
+        "scene-6cc0af3e02f1c6dbff62b2dadb859873",
+        "scene-8c4a72632463b0bdce8661611a3b9bb6",
+        "scene-3c5a7c1c066a633f2492ffe7b909423e",
+        "scene-4022ec19266db8c093443510bcad6716",
+        "scene-931a6d1f78b19d42c622f2dff50d8808",
+        "scene-296768c26e930c61b36efd24d03b18c3",
+        "scene-c806f0318978906c854240f7c36820b8"
+      ],
+      "sha256": "2e6710b160311bd7d09a1e58e5155d44a992bf58023e79d0eb8788655c3b45b8",
+      "approval_issue": 589,
+      "provider": "zernio",
+      "target": "both",
+      "provider_post_id": "6b37a6d407d89c1a7223f201",
+      "platform_status": {
+        "instagram": "published",
+        "tiktok": "published"
+      },
+      "reel_facts": {
+        "archival": 0,
+        "bpm": 140.0,
+        "branding": {
+          "reason": "owner decision 16 Dec (test off)",
+          "signature": true,
+          "variant": "early_signature"
+        },
+        "coherence": 0.4232,
+        "critic": {
+          "aesthetic": [
+            "material does not fit together (the edit is already the best order)"
+          ],
+          "re_edited": 0,
+          "score": 0.743,
+          "technical": []
+        },
+        "direction": {
+          "bildwelt": "neon_pastel",
+          "clip_score_mean": 0.6629,
+          "clip_scores_measured": 5,
+          "colour_hex": "#c7bcdb",
+          "compliance": {
+            "archive_ok": true,
+            "archive_share": 0.0,
+            "avg_ok": true,
+            "avg_shot_s": 2.285,
+            "bw_ok": true,
+            "bw_share": 0.0,
+            "bw_target": [
+              0,
+              0.2
+            ],
+            "emotion_coverage": 1.0,
+            "emotion_ok": null,
+            "emotion_share": 1.0,
+            "emotion_share_bounds": [
+              1.0,
+              1.0
+            ],
+            "identity_failed": [
+              "people in the picture (at least 80 %) (people)"
+            ],
+            "identity_unverified": [],
+            "max_ok": true,
+            "max_shot_s": 4.333,
+            "min_ok": true,
+            "min_shot_s": 0.833,
+            "motion_matches": 0,
+            "people_coverage": 1.0,
+            "people_ok": false,
+            "people_share": 0.322,
+            "people_share_bounds": [
+              0.322,
+              0.322
+            ],
+            "quota_deviations": [],
+            "rule_deviations": [
+              "director identity missed: people in the picture (at least 80 %) (people)"
+            ],
+            "shots": 6,
+            "slowmo_ok": true,
+            "slowmo_share": 0.17,
+            "special_count": 1,
+            "special_min_ok": true,
+            "special_ok": true,
+            "special_transitions": {
+              "light_leak": 1
+            }
+          },
+          "cut_rules": {
+            "archive": [
+              0,
+              0.3
+            ],
+            "avg": [
+              1.4,
+              2.4
+            ],
+            "bw": [
+              0,
+              0.2
+            ],
+            "emotion_min": null,
+            "max": 4.5,
+            "min": 0.7,
+            "people_min": 0.8,
+            "slowmo": [
+              0.1,
+              0.3
+            ],
+            "snap_s": 0.09,
+            "sync": "kick"
+          },
+          "director": "diamond_visuals",
+          "dominant_colour": "Dirty Lavender",
+          "dramaturgy": {
+            "ending": "loop_motion",
+            "opening": "motion",
+            "payoff": "energy"
+          },
+          "hashtags_removed": [
+            "#athlete"
+          ],
+          "identity": "Iconic Image × Collage Cut × Feverish Light",
+          "theme_rule": {
+            "exclusive": [
+              "sport",
+              "animal"
+            ],
+            "require": "title",
+            "topics": [
+              "ballet",
+              "dance",
+              "hiphop",
+              "nightlife",
+              "light_art"
+            ]
+          },
+          "version": "3.5.0"
+        },
+        "director": "diamond_visuals",
+        "director_version": "3.5.0",
+        "ep": {
+          "carry": "double_exposure",
+          "chapter": "00",
+          "colour_world": "neon_pastel",
+          "ending": "cover",
+          "variant": "B"
+        },
+        "excerpt": "chapter",
+        "excerpt_start": 48.21,
+        "experiment": "chapter",
+        "experiment_overrides": [
+          "excerpt"
+        ],
+        "first_shot_s": 3.88,
+        "format": "perfect_sync",
+        "format_applied": true,
+        "goodvibes_turn": false,
+        "hashtag_arm": null,
+        "hashtag_content": [],
+        "hashtags": [
+          "#carlecool",
+          "#blurclub",
+          "#undergroundballet",
+          "#experimentaldance"
+        ],
+        "hook_at": 0.0,
+        "hook_line": "",
+        "hook_strategy": "music",
+        "learning": {
+          "applied": [],
+          "mode": "report_only"
+        },
+        "length_achieved": "narrative",
+        "length_bucket": "narrative",
+        "length_requested": "narrative",
+        "length_s": 13.71,
+        "length_window": [
+          12.94,
+          14.49
+        ],
+        "library_clips": 5,
+        "library_clips_selected": 17,
+        "loop_sealed": true,
+        "music": {
+          "bpm": 140.0,
+          "drive": "groove",
+          "excerpt": "chapter",
+          "sound": "bright",
+          "space": "spacious",
+          "tempo": "fast"
+        },
+        "opening_clip": "scene-8c4a72632463b0bdce8661611a3b9bb6",
+        "opening_motif": "ballet dance",
+        "opening_source": "upload",
+        "opening_strategy": "musical_impact",
+        "payoff": {
+          "clip": 14,
+          "motion_accent_s": 9.212,
+          "score": 0.75,
+          "slot": 2
+        },
+        "pipeline": "cinematic",
+        "plan": {
+          "clip_fit": 0.8142,
+          "coherence": 0.3545,
+          "distinct": 0.8333,
+          "first_frame": 0.9091,
+          "fresh": 1.0,
+          "functions": 0.4479,
+          "moment": 0.7483,
+          "opening": 0.4474,
+          "picked": "owner: coherence, first_frame, fresh, moment, variety; director's minimum shares",
+          "quality": 0.4221,
+          "seconds": 13.71,
+          "steered": 0.4863,
+          "total": 0.437,
+          "variant": 2.0,
+          "variety": 0.0
+        },
+        "production": "regular",
+        "production_funnel": {
+          "accepted": 13,
+          "catalogued": 1708,
+          "downloaded": 17,
+          "library": {
+            "catalogued_director": 12,
+            "eligible": 0,
+            "reserve_locked": 0,
+            "selected": 17,
+            "with_file": 0
+          },
+          "library_rendered": 5,
+          "on_theme": 0,
+          "on_theme_left_out": {},
+          "reachable": 0,
+          "rendered": 5,
+          "screen_time": {
+            "scene-05a9febb0579c3b79397c3e9f1ad6635": 0.83,
+            "scene-4022ec19266db8c093443510bcad6716": 1.5,
+            "scene-5b04c284e708a4a23e3fe477a4b2d5ba": 4.33,
+            "scene-8c4a72632463b0bdce8661611a3b9bb6": 4.96,
+            "scene-931a6d1f78b19d42c622f2dff50d8808": 2.08
+          },
+          "stock": {
+            "candidates": 0,
+            "on_theme": 0
+          }
+        },
+        "project": "blur_club",
+        "question": false,
+        "reach_fx": false,
+        "roles": [],
+        "scenes": 6,
+        "slot": "2027-01-01-3",
+        "song_part": {
+          "first_second": 1.0,
+          "loop": 0.65,
+          "recognisable": 0.0,
+          "rhythm": 0.0,
+          "surprise": 0.298
+        },
+        "storyboard": 0,
+        "style": "diamond_visuals",
+        "style_basis": "rotation slot 2027-01-01-3",
+        "sync": {
+          "cut_coverage": 1.0,
+          "cut_median_ms": 3.5,
+          "cut_within_80ms": 1.0,
+          "engine": "v4",
+          "median_ms": 11.7,
+          "motion_coverage": 1.0,
+          "motion_dropped": {},
+          "motion_measured": 2,
+          "motion_median_ms": 13.9,
+          "motion_planned": 2,
+          "motion_within_80ms": 1.0,
+          "structure": {
+            "events": {
+              "break_end": 2,
+              "break_start": 2,
+              "build": 1,
+              "drop": 2,
+              "fill": 1
+            },
+            "measured": 2,
+            "protected_cuts": 2,
+            "within_one_frame": 2
+          },
+          "technical": "failed",
+          "unmeasured": [],
+          "violations": [
+            "musical loop: 120.7"
+          ]
+        },
+        "text_hook": false,
+        "theme": "blur_club",
+        "theme_group": null,
+        "theme_group_label": null,
+        "theme_roof": "blur_club",
+        "trend_bucket": "experiment",
+        "trend_id": null,
+        "trend_idea": null,
+        "trend_mode": "pair",
+        "twist": {
+          "active": false,
+          "reason": "chapter variant"
+        },
+        "v3_verdict": "limited",
+        "variant": null
+      },
+      "platform_post_urls": {
+        "instagram": "https://www.instagram.com/reel/Dhp4tnaBGFh/"
+      }
     }
   ],
-  "pending": {
-    "track_id": "2461963971",
-    "sha256": "2e6710b160311bd7d09a1e58e5155d44a992bf58023e79d0eb8788655c3b45b8",
-    "at": "2027-01-01T13:14:58.001552+00:00",
-    "issue_number": 589,
-    "target": "both",
-    "provider": "zernio",
-    "provider_post_id": "6b37a6d407d89c1a7223f201",
-    "platform_status": {
-      "instagram": "processing",
-      "tiktok": "uploading"
-    }
-  },
+  "pending": null,
   "reconciled": [
     {
       "track_id": "2373071753",
