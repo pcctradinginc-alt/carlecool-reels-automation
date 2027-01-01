@@ -10748,6 +10748,53 @@
         "bpm": 140.0
       },
       "project": "blur_club"
+    },
+    {
+      "at": "2027-01-01T20:41:00+00:00",
+      "kind": "daily",
+      "run_id": 53195538683,
+      "track_id": "2461963977",
+      "video_ids": [
+        "scene-7d17e55432e1dad0b2781e3880c27a7b",
+        "scene-08ce9a3b14b335d57741aec5cf484329",
+        "scene-1eea84ad0a2ed316319517c5118c9ff0",
+        "scene-5fb669414d5b9e4a6826940a79f9402c",
+        "scene-8d15b5f06f5bd27520979f2a3320b541",
+        "scene-d3dae1dd34545399a067d3f3c9e74048",
+        "scene-b6152203e5550b081800e0591fbf1b5b"
+      ],
+      "sha256": "15945682752a3c85209b079968f75cfa4f5e773b2be2a23fc456097ccf296636",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "urban_raw",
+      "dominant_colour": "Acid Concrete",
+      "director_version": "3.5.0",
+      "chapter": "0x",
+      "variant": "B",
+      "carry": "blur_to_sharp",
+      "colour_world": "urban_raw",
+      "ending": "cover",
+      "worlds": {
+        "ballet": 0.752,
+        "dance": 0.122,
+        "club": 0.125,
+        "light": 0.0
+      },
+      "slot": "2027-01-01-5",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "spacious",
+        "bpm": 141.0
+      },
+      "project": "blur_club"
     }
   ]
 }
