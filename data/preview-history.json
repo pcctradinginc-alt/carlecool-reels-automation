@@ -10703,6 +10703,51 @@
         "bpm": 141.0
       },
       "project": "blur_club"
+    },
+    {
+      "at": "2027-01-01T12:28:03+00:00",
+      "kind": "daily",
+      "run_id": 53137354343,
+      "track_id": "2461963971",
+      "video_ids": [
+        "scene-5b04c284e708a4a23e3fe477a4b2d5ba",
+        "scene-05a9febb0579c3b79397c3e9f1ad6635",
+        "scene-8c4a72632463b0bdce8661611a3b9bb6",
+        "scene-4022ec19266db8c093443510bcad6716",
+        "scene-931a6d1f78b19d42c622f2dff50d8808"
+      ],
+      "sha256": "2e6710b160311bd7d09a1e58e5155d44a992bf58023e79d0eb8788655c3b45b8",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "experiment",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "neon_pastel",
+      "dominant_colour": "Dirty Lavender",
+      "director_version": "3.5.0",
+      "chapter": "00",
+      "variant": "B",
+      "carry": "double_exposure",
+      "colour_world": "neon_pastel",
+      "ending": "cover",
+      "worlds": {
+        "ballet": 0.623,
+        "dance": 0.316,
+        "club": 0.0,
+        "light": 0.061
+      },
+      "slot": "2027-01-01-3",
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "spacious",
+        "bpm": 140.0
+      },
+      "project": "blur_club"
     }
   ]
 }
