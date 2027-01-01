@@ -130,19 +130,19 @@
    }
   },
   "diamond_visuals": {
-   "deliveries": 19,
-   "regular": 5,
+   "deliveries": 21,
+   "regular": 7,
    "manual_tests": 5,
    "revisions": 0,
    "one_off_tests": 9,
    "unclassified": 0,
-   "published": 2,
+   "published": 3,
    "published_by_class": {
-    "unknown": 2
+    "unknown": 3
    },
    "discarded": 6,
    "rejected": 6,
-   "approval_rate": 0.25,
+   "approval_rate": 0.333,
    "rejection_reasons": {
     "picture_and_sound": 4,
     "coherence": 1,
@@ -156,7 +156,7 @@
     "too_little_variety": 1
    },
    "themes": {
-    "blur_club": 12,
+    "blur_club": 14,
     "grace_grit": 4,
     "street_sports": 3
    },
@@ -165,7 +165,7 @@
     "3.2.0": 1,
     "3.3.0": 4,
     "3.4.0": 3,
-    "3.5.0": 11
+    "3.5.0": 13
    },
    "platforms": {
     "tiktok": {
@@ -574,8 +574,8 @@
   }
  },
  "production_success": {
-  "slots": 142,
-  "delivered": 139,
+  "slots": 144,
+  "delivered": 141,
   "success_rate": 0.979,
   "directors": {
    "unknown": {
@@ -621,8 +621,8 @@
     "success_rate": 1.0
    },
    "diamond_visuals": {
-    "slots": 5,
-    "delivered": 5,
+    "slots": 7,
+    "delivered": 7,
     "failed_or_open": 0,
     "success_rate": 1.0
    }
@@ -724,8 +724,8 @@
     "success_rate": 1.0
    },
    "diamond_visuals/blur_club": {
-    "attempts": 2,
-    "delivered": 2,
+    "attempts": 4,
+    "delivered": 4,
     "success_rate": 1.0
    },
    "diamond_visuals/grace_grit": {
