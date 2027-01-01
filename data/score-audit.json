@@ -1,8 +1,8 @@
 {
  "version": 1,
- "at": "2027-01-01T01:24:43+00:00",
- "decisions": 228,
- "labelled": 205,
+ "at": "2027-01-01T12:47:00+00:00",
+ "decisions": 229,
+ "labelled": 206,
  "reels": {
   "coherence": {
    "stock": {
@@ -22,12 +22,12 @@
     ]
    },
    "private": {
-    "n_good": 11,
+    "n_good": 12,
     "n_bad": 15,
-    "right": 0.812,
+    "right": 0.756,
     "ci90": [
-     0.636,
-     0.964
+     0.561,
+     0.917
     ],
     "status": "insufficient"
    }
@@ -50,12 +50,12 @@
     ]
    },
    "private": {
-    "n_good": 11,
+    "n_good": 12,
     "n_bad": 15,
-    "right": 0.521,
+    "right": 0.5,
     "ci90": [
-     0.327,
-     0.727
+     0.311,
+     0.694
     ],
     "status": "insufficient"
    }
@@ -78,12 +78,12 @@
     ]
    },
    "private": {
-    "n_good": 11,
+    "n_good": 12,
     "n_bad": 15,
-    "right": 0.579,
+    "right": 0.561,
     "ci90": [
-     0.421,
-     0.739
+     0.406,
+     0.711
     ],
     "status": "insufficient"
    }
@@ -106,12 +106,12 @@
     ]
    },
    "private": {
-    "n_good": 11,
+    "n_good": 12,
     "n_bad": 15,
-    "right": 0.779,
+    "right": 0.725,
     "ci90": [
-     0.612,
-     0.921
+     0.547,
+     0.881
     ],
     "status": "insufficient"
    }
@@ -134,12 +134,12 @@
     ]
    },
    "private": {
-    "n_good": 11,
+    "n_good": 12,
     "n_bad": 15,
-    "right": 0.324,
+    "right": 0.344,
     "ci90": [
-     0.179,
-     0.47
+     0.208,
+     0.483
     ],
     "status": "insufficient"
    }
@@ -162,12 +162,12 @@
     ]
    },
    "private": {
-    "n_good": 11,
+    "n_good": 12,
     "n_bad": 15,
-    "right": 0.691,
+    "right": 0.7,
     "ci90": [
-     0.497,
-     0.867
+     0.506,
+     0.861
     ],
     "status": "insufficient"
    }
@@ -184,9 +184,9 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 5,
+    "n_good": 6,
     "n_bad": 5,
-    "right": 0.24,
+    "right": 0.233,
     "ci90": [
      0.0,
      0.6
@@ -206,12 +206,12 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 11,
+    "n_good": 12,
     "n_bad": 15,
-    "right": 0.433,
+    "right": 0.442,
     "ci90": [
-     0.236,
-     0.627
+     0.244,
+     0.639
     ],
     "status": "insufficient"
    }
@@ -241,12 +241,12 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 3,
+    "n_good": 4,
     "n_bad": 5,
     "right": 0.4,
     "ci90": [
-     0.067,
-     0.8
+     0.1,
+     0.75
     ],
     "status": "insufficient"
    }
@@ -260,12 +260,12 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 3,
+    "n_good": 4,
     "n_bad": 4,
-    "right": 0.25,
+    "right": 0.375,
     "ci90": [
      0.0,
-     0.667
+     0.75
     ],
     "status": "insufficient"
    }
@@ -279,12 +279,12 @@
     "status": "insufficient"
    },
    "private": {
-    "n_good": 5,
+    "n_good": 6,
     "n_bad": 5,
-    "right": 0.72,
+    "right": 0.633,
     "ci90": [
-     0.4,
-     0.96
+     0.333,
+     0.9
     ],
     "status": "insufficient"
    }
@@ -307,12 +307,12 @@
     ]
    },
    "private": {
-    "n_good": 11,
+    "n_good": 12,
     "n_bad": 15,
-    "right": 0.827,
+    "right": 0.792,
     "ci90": [
-     0.673,
-     0.945
+     0.628,
+     0.917
     ],
     "status": "insufficient"
    }
