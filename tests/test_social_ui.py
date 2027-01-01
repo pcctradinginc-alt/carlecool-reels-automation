@@ -304,3 +304,42 @@ def test_an_older_clean_cut_makes_room_for_a_new_one():
     assert social_ui.clean({"prep": {"v": social_ui.CUT}})
     from carlecool import blur_club
     assert {"CEC-HIP-059", "CEC-HIP-067", "CEC-HIP-075"} <= blur_club.WITH_APP      # a rest of the app is in their first cuts
+
+
+def test_instagram_on_a_whole_phone_is_known_when_nothing_can_be_read(recording, monkeypatch):
+    """1 Jan: nine of 27 recordings were refused although the delivery list names the app: hardly a word was read."""
+    path = recording(IG)
+    monkeypatch.setattr(scene_vision, "words", lambda frame, width=540, block=False: iter([]))
+    monkeypatch.setattr(social_ui, "MIN_SIDE", 300)
+    monkeypatch.setattr(social_ui, "buttons", lambda frames: [])
+    assert social_ui.study(path)["refused"] == social_ui.study(path, "tiktok")["refused"] == "no app surface found"
+    found = social_ui.study(path, "instagram")
+    assert found["app"] == "instagram" and not found["refused"] and found["creator"] == {}         # a name is never guessed
+    assert found["areas"] and not any(overlaps(area, box) for _, box in IG for area in found["areas"])
+    seen = social_ui.study(path, "instagram", [(0.0, 0.0, 1.0, .05)])         # seen by eye: no heading below the clock
+    assert min(a[1] for a in seen["areas"]) < .125 * H <= min(a[1] for a in found["areas"])
+    monkeypatch.setattr(social_ui, "PHONE", 3.0)               # not the whole screen: nothing stands where it is expected
+    assert social_ui.study(path, "instagram")["refused"] == "no app surface found"
+
+
+def test_places_seen_by_eye_stay_outside(recording, monkeypatch):
+    """A friend's picture and bubble above the name (1 Jan, five cuts): no word, no button, and seen only by eye."""
+    monkeypatch.setattr(social_ui, "MIN_SIDE", 300)
+    bubble = (.03, .70, .28, .76)
+    path = recording(IG)
+    assert any(overlaps(area, bubble) for area in social_ui.study(path)["areas"])
+    found = social_ui.study(path, avoid=[(0.0, .69, 1.0, 1.0)])
+    assert not found["refused"] and not any(overlaps(area, bubble) for area in found["areas"])
+
+
+def test_white_icons_on_a_black_bar_are_no_film():
+    """1 Jan: the bar below a small film was kept in the cut, because the buttons beside it count as a picture."""
+    rng, frames = np.random.default_rng(2), []
+    for _ in range(8):
+        im = np.zeros((H, W, 3), np.uint8)
+        im[int(.24 * H):int(.64 * H)] = np.repeat(np.repeat(rng.integers(0, 255, (1, 18, 3), np.uint8), 30, axis=1), int(.64 * H) - int(.24 * H), axis=0)
+        for y in (.66, .70, .76):
+            cv2.circle(im, (int(.92 * W), int(y * H)), 16, (255, 255, 255), -1)
+        frames.append(im)
+    top, bottom = social_ui.film_rows(frames)
+    assert top == pytest.approx(.24, abs=.01) and bottom == pytest.approx(.64, abs=.01)

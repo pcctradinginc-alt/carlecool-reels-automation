@@ -55,7 +55,11 @@ ICON = 0.014            # taller than this is no letter of the surface
 COLUMN = (0.06, 0.38)   # the column of buttons: half its width with the widest number, and where it starts at the latest
 NAME_LINE = 0.782       # Instagram on the whole screen of a phone: picture, name and follow button stand from here on (six recordings)
 PHONE = 1.95            # as narrow as the whole screen of a phone
-CUT = 3                 # version of the clean cut; an older one of the same recording makes room for a new one
+# Instagram on the whole screen of a phone, for recordings nothing could be read from: clock, battery and heading, and one of
+# the buttons (24 recordings of 1 Jan: their middle always at 0.92 of the width, to a hundredth)
+STANDARD = {"top": (0.0, 0.0, 1.0, 0.125), "button": (0.887, 0.582, 0.957, 0.607)}
+FILM_WIDTH = 0.8        # right of this stands the column of buttons: white icons on a black bar are no film
+CUT = 4                 # version of the clean cut; an older one of the same recording makes room for a new one
 CLEAN = 2               # the oldest version whose cuts may be shown (four with a rest are in data/blocked-clips.json)
 STRIPS = ((0.0, 0.74, 0.86, 0.93), (0.8, 0.4, 1.0, 0.92))       # name and caption; the column of buttons
 
@@ -89,7 +93,7 @@ def still_edges(frames) -> np.ndarray:
 def film_rows(frames) -> tuple[float, float]:
     """Top and bottom of the moving picture; bars and the app's empty areas are flat in every frame."""
     small = np.array([cv2.cvtColor(cv2.resize(f, (90, 200), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for f in frames],
-                     dtype=np.float32)
+                     dtype=np.float32)[:, :, :round(90 * FILM_WIDTH)]
     alive = (small.std(axis=0).mean(axis=1) > 1.5) | (small.mean(axis=0).std(axis=1) > 12)
     best, start = (0, 0), None
     for y, on in enumerate([*alive, False]):
@@ -408,16 +412,28 @@ def phone_screen(src) -> bool:
     return w > 0 and h / w >= PHONE
 
 
-def study(src) -> dict:
+def known(told: str, whole: bool) -> bool:
+    """The app the delivery list names, for a recording whose words could not be read: small white letters in front of a
+    busy picture are missed (1 Jan: nine of 27 recordings). Only Instagram on the whole screen of a phone: there it is
+    known where everything stands (STANDARD, NAME_LINE)."""
+    return told == "instagram" and whole
+
+
+def study(src, told: str = "", avoid=()) -> dict:
     """What the import needs to know about one recording: app, creator, zones and the clean places. `refused` names why no
-    clean scene can be cut from it."""
+    clean scene can be cut from it. `told`: the app the delivery list names; `avoid`: places of the surface seen by eye."""
     frames = pictures(src)
     if len(frames) < 4:
         raise ValueError("No frames")
     h, w = frames[0].shape[:2]
     per_frame = [list(scene_vision.words(f, READ_WIDTH)) for f in frames]
     column, fields = buttons(frames), badges(frames)
+    whole = h / w >= PHONE
     app = app_of(per_frame, column)
+    if not app and known(told, whole):
+        app, column = told, column or [STANDARD["button"]]
+        if not any(z[1] == 0 for z in avoid):       # with or without a heading: who looked at it knows better
+            avoid = [*avoid, STANDARD["top"]]
     rows = film_rows(frames)
     result = {"app": app, "size": [w, h], "creator": {}, "zones": [], "rows": list(rows), "areas": [], "marks": [], "refused": ""}
     if not app:
@@ -429,7 +445,8 @@ def study(src) -> dict:
     if names:       # one number missed would shift all the others: then none is kept
         result["creator"]["seen_counts"] = dict(zip(names, seen))
     result["zones"] = zones(per_frame, still_edges(frames), rows, surface, column, fields,
-                            NAME_LINE if app == "instagram" and h / w >= PHONE else None)
+                            NAME_LINE if app == "instagram" and whole else None)
+    result["zones"] += [tuple(z) for z in avoid]
     areas = places(w, h, result["zones"])
     if not areas or (areas[0][3] - areas[0][1]) * 9 / 16 < MIN_SIDE:
         return dict(result, refused="crop too small")
