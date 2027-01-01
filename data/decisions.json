@@ -13430,6 +13430,168 @@
    "hook_strategy": "music",
    "scenes": 4,
    "length_s": 13.62
+  },
+  {
+   "issue": 589,
+   "decision": "published",
+   "video_ids": [
+    "scene-5b04c284e708a4a23e3fe477a4b2d5ba",
+    "scene-05a9febb0579c3b79397c3e9f1ad6635",
+    "scene-8c4a72632463b0bdce8661611a3b9bb6",
+    "scene-4022ec19266db8c093443510bcad6716",
+    "scene-931a6d1f78b19d42c622f2dff50d8808"
+   ],
+   "run_id": 53137354343,
+   "production": {
+    "accepted": 13,
+    "catalogued": 1708,
+    "downloaded": 17,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 17,
+     "with_file": 0
+    },
+    "library_rendered": 5,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 0,
+    "rendered": 5,
+    "screen_time": {
+     "scene-05a9febb0579c3b79397c3e9f1ad6635": 0.83,
+     "scene-4022ec19266db8c093443510bcad6716": 1.5,
+     "scene-5b04c284e708a4a23e3fe477a4b2d5ba": 4.33,
+     "scene-8c4a72632463b0bdce8661611a3b9bb6": 4.96,
+     "scene-931a6d1f78b19d42c622f2dff50d8808": 2.08
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "motifs": [
+    "ballet dance",
+    "hiphop archive",
+    "infinite motion"
+   ],
+   "style": "diamond_visuals",
+   "variant": null,
+   "theme": "blur_club",
+   "opening_clip": "scene-8c4a72632463b0bdce8661611a3b9bb6",
+   "pipeline": "cinematic",
+   "critic": 0.743,
+   "coherence": 0.4232,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "clip_fit": 0.8142,
+    "coherence": 0.3545,
+    "distinct": 0.8333,
+    "first_frame": 0.9091,
+    "fresh": 1.0,
+    "functions": 0.4479,
+    "moment": 0.7483,
+    "opening": 0.4474,
+    "picked": "owner: coherence, first_frame, fresh, moment, variety; director's minimum shares",
+    "quality": 0.4221,
+    "seconds": 13.71,
+    "steered": 0.4863,
+    "total": 0.437,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 6,
+   "length_s": 13.71
+  },
+  {
+   "issue": 591,
+   "decision": "revision",
+   "video_ids": [
+    "scene-7d17e55432e1dad0b2781e3880c27a7b",
+    "scene-08ce9a3b14b335d57741aec5cf484329",
+    "scene-1eea84ad0a2ed316319517c5118c9ff0",
+    "scene-5fb669414d5b9e4a6826940a79f9402c",
+    "scene-8d15b5f06f5bd27520979f2a3320b541",
+    "scene-d3dae1dd34545399a067d3f3c9e74048",
+    "scene-b6152203e5550b081800e0591fbf1b5b"
+   ],
+   "run_id": 53195538683,
+   "production": {
+    "accepted": 10,
+    "catalogued": 1708,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 0
+    },
+    "library_rendered": 7,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 0,
+    "rendered": 7,
+    "screen_time": {
+     "scene-08ce9a3b14b335d57741aec5cf484329": 1.71,
+     "scene-1eea84ad0a2ed316319517c5118c9ff0": 1.67,
+     "scene-5fb669414d5b9e4a6826940a79f9402c": 0.88,
+     "scene-7d17e55432e1dad0b2781e3880c27a7b": 1.71,
+     "scene-8d15b5f06f5bd27520979f2a3320b541": 4.25,
+     "scene-b6152203e5550b081800e0591fbf1b5b": 1.71,
+     "scene-d3dae1dd34545399a067d3f3c9e74048": 1.71
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "motifs": [
+    "ballet dance",
+    "hiphop archive",
+    "nightlife dj"
+   ],
+   "style": "diamond_visuals",
+   "variant": null,
+   "theme": "blur_club",
+   "opening_clip": "scene-8d15b5f06f5bd27520979f2a3320b541",
+   "pipeline": "cinematic",
+   "critic": 0.73,
+   "coherence": 0.3909,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "clip_fit": 0.9549,
+    "coherence": 0.4337,
+    "distinct": 0.8889,
+    "first_frame": 0.8872,
+    "fresh": 1.0,
+    "functions": 0.5471,
+    "moment": 0.6323,
+    "opening": 0.3146,
+    "picked": "owner: coherence, first_frame, fresh, moment, variety; director's minimum shares",
+    "quality": 0.383,
+    "seconds": 13.62,
+    "steered": 0.8746,
+    "total": 0.4525,
+    "variant": 1.0,
+    "variety": 0.15
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 9,
+   "length_s": 13.62
   }
  ]
 }
