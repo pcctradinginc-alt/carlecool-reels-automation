@@ -31,6 +31,7 @@ DENOISE = "hqdn3d=1.2:0.9:4:3"
 SOFTEN = "gblur=sigma=0.7"
 FILM_TEXTURE = os.getenv("CARLECOOL_FILM_TEXTURE", "on").strip().lower() not in ("off", "false", "0", "no")
 SHARPEN = "unsharp=5:5:0.45:5:5:0.0"
+CARD_SOLID = 200             # opacity (0–255) of the cover and its lines; the dark around them stays below (titlecard)
 CARD_OUT = 0.4               # cover card fades out before the end → last frame = clean footage
 QUIET = ("ffmpeg", "-hide_banner", "-loglevel", "error", "-y")
 # Lossless intermediate (unified bible, 27 Nov): the only lossy H.264 encode is the join, so grain and fine
@@ -108,7 +109,7 @@ def render_reel(audio: Path, videos: list[Path], features, output: Path, length:
         _mux(picture, brief.audio, start, brief.length, brief.output, trim)
         small[:] = [brief.fit_email and _fit_email(brief.output)]
     mux(features.excerpt_start)
-    checked = reel_check.check(brief, plan, retake, shots, brief.output, mux)
+    checked = reel_check.check(brief, plan, retake, shots, brief.output, mux, layers.card_start)
     return _report(brief, plan, retake, layers, shots, bool(small[0]), checked)
 
 
@@ -142,6 +143,7 @@ class Layers:
     halation: dict = field(default_factory=dict)         # of a theme with its own film (halation_filter)
     card: Path | None = None
     card_start: float | None = None
+    card_until: float = 0.0
     cover_frame_ms: int = 0
     hook_until: float = 0.0
     words: list = field(default_factory=list)            # (picture, from, to)
@@ -178,17 +180,20 @@ class Layers:
         return layers
 
     def own_text(self) -> list[tuple]:
-        """(box as shares of the picture, until second) of the lines this Reel carries itself; the check of the finished
-        picture (social_ui.finished) does not take them for text left in the film."""
+        """(box as shares of the picture, until second) of the lines this Reel carries itself, and (box, until, from) of the
+        cover at its end; the check of the finished picture (social_ui.finished) does not take them for text left in the
+        film. Of the card only the cover and its lines: what shines through the dark around them is checked like the rest."""
         from . import hooktext
         from PIL import Image
         out = []
-        for png, until in [(self.signature, hooktext.SIGNATURE_UNTIL), (self.hook, self.hook_until), *((p, off) for p, _, off in self.words)]:
+        for png, *when in [(self.signature, hooktext.SIGNATURE_UNTIL), (self.hook, self.hook_until), *((p, off) for p, _, off in self.words),
+                           (self.card, self.card_until, self.card_start)]:
             if png is not None:
                 with Image.open(png) as image:
-                    box, (w, h) = image.getchannel("A").getbbox(), image.size
+                    alpha, (w, h) = image.getchannel("A"), image.size
+                box = (alpha.point(lambda a: 255 * (a >= CARD_SOLID)) if len(when) > 1 else alpha).getbbox()
                 if box:
-                    out.append((tuple(round(v / s, 4) for v, s in zip(box, (w, h, w, h))), round(until, 3)))
+                    out.append((tuple(round(v / s, 4) for v, s in zip(box, (w, h, w, h))), *(round(t, 3) for t in when)))
         return out
 
     def _end_card(self, brief: Brief) -> None:
@@ -207,7 +212,7 @@ class Layers:
             self.card = make_title_card(title, artist, brief.width, brief.height, brief.work / "title_card.png")
             seconds = TITLE_SECONDS
         if self.card is not None:
-            self.card_start = max(0.0, brief.length - seconds)
+            self.card_start, self.card_until = max(0.0, brief.length - seconds), brief.length
             # Preview image on Instagram/TikTok. Owner feedback: with the cover frame as preview the
             # platforms showed the cover BEFORE the video started. Default: the first image.
             if os.getenv("CARLECOOL_THUMBNAIL", "start").strip().lower() == "cover":
@@ -260,7 +265,28 @@ def _shot(brief: Brief, plan: EditPlan, layers: Layers, facts: ShotFacts, i: int
     while True:
         part = _render_shot(brief, plan, layers, facts, i)
         if not retake(i, part):
-            return part
+            return _with_card(brief, plan, layers, i, part)
+
+
+def _with_card(brief: Brief, plan: EditPlan, layers: Layers, i: int, part: Path) -> Path:
+    """The cover (or title) over the end of the finished shot, still lossless. It comes last: the edit is checked on the
+    film alone, so a Reel is cut in the same way with and without it."""
+    start, length = plan.starts[i], plan.shots[i].duration + plan.tail(i)
+    if layers.card_start is None or start + length <= layers.card_start + 1e-3:
+        return part
+    on = max(0.0, layers.card_start - start)
+    fade = "" if layers.card_start < start - 1e-3 else f",fade=t=in:st={on:.3f}:d=0.35:alpha=1"
+    out_at = brief.length - CARD_OUT - start
+    if out_at < length and brief.length > 6:
+        # Cover only at the end, and gone again by the last frame: the final image is
+        # the footage that continues straight into 0:00.
+        fade += f",fade=t=out:st={max(0.0, out_at):.3f}:d={CARD_OUT - 0.05:.3f}:alpha=1"
+    bare = part.replace(part.with_name(f"bare_{i:03}.mp4"))
+    _run([*QUIET, "-i", str(bare), "-loop", "1", "-framerate", str(FPS), "-i", str(layers.card), "-filter_complex",
+          f"[1:v]format=rgba{fade}[c];[0:v][c]overlay=0:0:shortest=1:enable='gte(t,{on:.3f})',format=yuv420p[out]",
+          "-map", "[out]", *LOSSLESS, str(part)])
+    bare.unlink()
+    return part
 
 
 def _render_shot(brief: Brief, plan: EditPlan, layers: Layers, facts: ShotFacts, i: int) -> Path:
@@ -463,16 +489,6 @@ def _overlays(brief: Brief, plan: EditPlan, layers: Layers, i: int, got: dict) -
         fade = ",fade=t=in:st=0.08:d=0.3:alpha=1" if i == 0 else ""
         out.append((still(layers.hook), f"format=rgba{fade},fade=t=out:st={max(0.0, off - 0.4):.3f}:d=0.4:alpha=1",
                     f"overlay=0:0:enable='lt(t,{off:.3f})'"))
-    if layers.card_start is not None and end + tail > layers.card_start + 1e-3:
-        # Title card fades in over the last ~2 s, after grain so the text stays crisp.
-        on = max(0.0, layers.card_start - start)
-        fade = "" if layers.card_start < start - 1e-3 else f",fade=t=in:st={on:.3f}:d=0.35:alpha=1"
-        out_at = brief.length - CARD_OUT - start
-        if out_at < end + tail - start and brief.length > 6:
-            # Cover only at the end, and gone again by the last frame: the final image is
-            # the footage that continues straight into 0:00.
-            fade += f",fade=t=out:st={max(0.0, out_at):.3f}:d={CARD_OUT - 0.05:.3f}:alpha=1"
-        out.append((still(layers.card), f"format=rgba{fade}", f"overlay=0:0:enable='gte(t,{on:.3f})'"))
     return out
 
 

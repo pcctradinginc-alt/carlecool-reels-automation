@@ -12,6 +12,7 @@
   "goal": {"ballet": 0.45, "dance": 0.35, "club": 0.15, "light": 0.05}
  },
  "film_rest_days": 5,
+ "end_cover": "alternate",
  "look": {
   "name": "Signature Look B",
   "intensity": 0.45,

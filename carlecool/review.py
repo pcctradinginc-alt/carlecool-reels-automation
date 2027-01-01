@@ -388,6 +388,10 @@ CHAPTER_DE = {"00": "Unschärfe → Bewegung → Klarheit", "0x": "Spannung → 
               "neon_pastel": "Electronic Accents", "ballet": "Ballett", "dance": "Tanz", "club": "Club", "light": "Lichtkunst"}
 
 
+ENDING_DE = {"cover": "mit Cover (im Wechsel je Song)", "plain": "ohne Cover (im Wechsel je Song)",
+             "title": "nur Titel, das Cover war nicht ladbar"}
+
+
 def chapter_idea(metadata: dict) -> str:
     return CHAPTER_DE.get(str((metadata.get("chapter") or {}).get("code")), "")
 
@@ -416,6 +420,7 @@ def chapter_row(metadata: dict) -> list[tuple[str, str]]:
     mix = metadata.get("blur_club_mix") or {}
     parts = [f"{say(g)} {round(100 * mix[g + '_share'])} %" for g in GROUPS if mix.get(g + "_share")]
     return [("KAPITEL", f"[{c['code']}] {c.get('name')} · Variante {c.get('variant')}: {text} · {say(c.get('colour'))}")] \
+        + ([("ENDE", ENDING_DE[c["ending"]])] if c.get("ending") in ENDING_DE else []) \
         + ([("BILDANTEILE", " · ".join(parts)), ("RICHTWERT", "über alle Reels, nicht je Reel: " + " · ".join(
             f"{say(g)} {round(100 * share)} %" for g, share in settings()["shares"][settings()["phase"]].items()))] if parts else [])
 

@@ -208,6 +208,27 @@ Steht die Repository-Variable `CARLECOOL_ACTIVE_PROJECT` auf `blur_club`, gehör
 12:17 und 20:47 (`data/rotation.json` → `blur_club.slots`), eines je Kapitel; die Kapitel rücken jeden Tag eine Uhrzeit
 weiter. Alles andere ruht und geht mit `regular` unverändert weiter: [Projektmodus](project-mode.md).
 
+## Cover am Ende: im Wechsel (Test)
+
+Auftrag vom 1. Januar: Jeder Song endet abwechselnd einmal **mit Cover** und einmal **ohne**; ausgewertet wird, wenn die
+Promotion der EP vorbei ist (`carlecool/ending_test.py`).
+
+- **Mit Cover:** die letzten 2,6 s zeigen das Cover des Songs mit Künstler und Titel, wie in den Reels vor der EP. Auf dem
+  letzten Bild ist es wieder weg, der Loop bleibt also, wie er ist. **Ohne Cover** läuft der Film in seinen Anfang.
+- **Wechsel je Song:** dran ist die Fassung, die dieser Song seltener hatte, sonst die andere als beim letzten Mal. Die
+  Reels vor dem Test hatten kein Cover und zählen so. Ein verworfenes Reel verbraucht seinen Platz nicht, private Testläufe
+  zählen nicht, eine Überarbeitung behält ihr Ende.
+- **Sonst kein Unterschied:** Der Schnitt wird am Film allein geprüft, das Cover kommt erst danach darüber. Im Vergleich
+  derselben Reels (drei Kapitel, lokal) war der Schnitt mit und ohne Cover gleich. Bewegungen unter dem Cover sieht niemand,
+  sie werden nicht gemessen.
+- **Pflichtprüfung:** Schrift auf dem Cover und seine Titelzeilen gelten nicht als Text im Film, alles daneben schon.
+- **Auswertung** (`data/performance-model.json` → `ending_test`, täglich im Bericht): mittlere Sehdauer auf TikTok an Tag 2,
+  innerhalb jedes Songs verglichen und dann gemittelt; daneben Anteil bis zum Ende und Reaktionen je 100 Aufrufe. Posts unter
+  50 Aufrufen zählen nicht. Ein Ergebnis wird erst ab 12 gemessenen Posts je Fassung genannt.
+- **Grenze:** In den 124 TikTok-Posts bis zum 1. Januar lag die mittlere Sehdauer bei 1,9 s, nur rund 1 % sahen das Ende.
+  Ein Cover in den letzten Sekunden kann die Sehdauer deshalb kaum bewegen; „kein klarer Unterschied“ ist wahrscheinlich.
+- **Abschalten:** `end_cover` in `data/blur-club.json` auf `never` (immer ohne) oder `always` (immer mit) setzen.
+
 ## Schnitt und Bewegung getrennt messen
 
 `sync-v4-pairs.yml` mit `set: blur_club` erzeugt alle neun Reels zweimal, mit Sync V4 aus und an, aus denselben Clips,
