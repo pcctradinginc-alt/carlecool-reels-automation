@@ -10662,6 +10662,47 @@
         "bpm": 140.0
       },
       "project": "blur_club"
+    },
+    {
+      "at": "2027-01-01T09:32:22+00:00",
+      "kind": "daily",
+      "run_id": 53118521825,
+      "track_id": "2461963974",
+      "video_ids": [
+        "scene-e7ebbf81af0ee48fc84014bb5a65041d",
+        "scene-bf1a8905cac65a5b783b09b72062321a",
+        "scene-797f8abc76982a1a3cce348b877b6dba"
+      ],
+      "sha256": "bfda04a779e949b02874fa7865c8839323a168408dc93e8859ceb821d3d5b370",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "cover_pastel",
+      "dominant_colour": "Peach Afterglow",
+      "director_version": "3.5.0",
+      "chapter": "ff",
+      "variant": "C",
+      "colour_world": "cover_pastel",
+      "worlds": {
+        "ballet": 0.569,
+        "dance": 0.211,
+        "club": 0.22,
+        "light": 0.0
+      },
+      "slot": "2027-01-01",
+      "music": {
+        "tempo": "fast",
+        "sound": "dark",
+        "drive": "sparse",
+        "space": "spacious",
+        "bpm": 141.0
+      },
+      "project": "blur_club"
     }
   ]
 }
