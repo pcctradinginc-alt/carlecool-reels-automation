@@ -2,81 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-24T09:49:59+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 31,
-     "missing_cache": 43,
-     "raw_hits": 4,
-     "searches": 8
-    },
-    "europeana": {
-     "missing_cache": 1
-    },
-    "nara": {
-     "missing_cache": 1
-    },
-    "peertube": {
-     "missing_cache": 1
-    },
-    "pixabay": {
-     "content_excluded": 13,
-     "missing_cache": 67,
-     "raw_hits": 703,
-     "searches": 15,
-     "used": 1
-    },
-    "prelinger": {
-     "missing_cache": 27
-    },
-    "upload": {
-     "used": 3
-    },
-    "wikimedia": {
-     "missing_cache": 3,
-     "searches": 4
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 7,
-    "catalogued": 1584,
-    "downloaded": 10,
-    "library": {
-     "catalogued_director": 154,
-     "eligible": 16,
-     "reserve_locked": 0,
-     "selected": 8,
-     "with_file": 19
-    },
-    "library_rendered": 3,
-    "on_theme": 28,
-    "on_theme_left_out": {
-     "scene-688dc50943dca58cd76b5d2fb661b2de": "look-alike cut"
-    },
-    "reachable": 37,
-    "rendered": 4,
-    "screen_time": {
-     "pxb-350904": 3.17,
-     "scene-51efcb49dcd513fcd6638cbdf479c82c": 3.17,
-     "scene-552fbe2d51b1c97a66a6a15be564b879": 3.17,
-     "scene-74d4267d84db64c4b66f5464e0adfd51": 3.29
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 12
-    }
-   },
-   "run": "51550253907",
-   "theme": "ocean",
-   "used_ids": [
-    "pxb-350904",
-    "scene-552fbe2d51b1c97a66a6a15be564b879",
-    "scene-74d4267d84db64c4b66f5464e0adfd51",
-    "scene-51efcb49dcd513fcd6638cbdf479c82c"
-   ]
-  },
-  {
    "at": "2026-12-24T09:53:52+00:00",
    "counts": {
     "coverr": {
@@ -7227,6 +7152,39 @@
     "scene-4022ec19266db8c093443510bcad6716",
     "scene-931a6d1f78b19d42c622f2dff50d8808"
    ]
+  },
+  {
+   "at": "2027-01-01T15:20:10+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 3
+    },
+    "europeana": {
+     "raw_hits": 34,
+     "searches": 5
+    },
+    "peertube": {
+     "raw_hits": 93,
+     "searches": 9
+    },
+    "pixabay": {
+     "refetched": 9
+    },
+    "prelinger": {
+     "content_excluded": 82,
+     "raw_hits": 109,
+     "searches": 3
+    },
+    "wikimedia": {
+     "content_excluded": 8,
+     "raw_hits": 57,
+     "searches": 9
+    }
+   },
+   "kind": "library",
+   "run": "53154510885",
+   "theme": "archive",
+   "used_ids": []
   }
  ]
 }
