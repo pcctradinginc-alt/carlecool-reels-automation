@@ -13121,6 +13121,240 @@
    "hook_strategy": "music",
    "scenes": 6,
    "length_s": 13.61
+  },
+  {
+   "issue": 579,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-73de8b6576560e814c945193f8335ecd",
+    "scene-1d94ee654b7ac56bb1aae28a1b5871b6"
+   ],
+   "run_id": 52999022091,
+   "production": {
+    "accepted": 10,
+    "catalogued": 1701,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 0
+    },
+    "library_rendered": 2,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 0,
+    "rendered": 2,
+    "screen_time": {
+     "scene-1d94ee654b7ac56bb1aae28a1b5871b6": 5.79,
+     "scene-73de8b6576560e814c945193f8335ecd": 4.46
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "motifs": [
+    "ballet dance",
+    "hiphop archive"
+   ],
+   "style": "diamond_visuals",
+   "variant": null,
+   "theme": "blur_club",
+   "opening_clip": "scene-1d94ee654b7ac56bb1aae28a1b5871b6",
+   "pipeline": "cinematic",
+   "critic": 0.702,
+   "coherence": 0.3211,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "clip_fit": 0.8862,
+    "coherence": 0.3047,
+    "distinct": 0.6667,
+    "first_frame": 0.8618,
+    "fresh": 1.0,
+    "functions": null,
+    "moment": 0.6858,
+    "opening": 0.4613,
+    "picked": "owner: coherence, first_frame, moment; director's minimum shares",
+    "quality": 0.392,
+    "seconds": 10.25,
+    "steered": 1.0,
+    "total": 0.4066,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 3,
+   "length_s": 10.24
+  },
+  {
+   "issue": 580,
+   "decision": "published",
+   "video_ids": [
+    "scene-46529f4ca759225daa92c46a12ec5f36",
+    "scene-85245e6deee47a8b1ec51f3d464ba977",
+    "scene-8975550ce042e6bfa686aea492739078",
+    "scene-a363f385334fbaa5259ca161a2de968f",
+    "scene-cc5d52ad6cbc92184505bd9f3744bce2",
+    "scene-89629eae3c70e19ce5af8b04335c50d6",
+    "scene-aa60d9f13e64d2b1a193222688d8c5e3",
+    "scene-620f9be5242182dac445b891db3a1179"
+   ],
+   "run_id": 53001265932,
+   "production": {
+    "accepted": 10,
+    "catalogued": 1671,
+    "downloaded": 10,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 10,
+     "with_file": 0
+    },
+    "library_rendered": 8,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 0,
+    "rendered": 8,
+    "screen_time": {
+     "scene-46529f4ca759225daa92c46a12ec5f36": 1.92,
+     "scene-620f9be5242182dac445b891db3a1179": 0.83,
+     "scene-85245e6deee47a8b1ec51f3d464ba977": 2.54,
+     "scene-89629eae3c70e19ce5af8b04335c50d6": 0.88,
+     "scene-8975550ce042e6bfa686aea492739078": 1.5,
+     "scene-a363f385334fbaa5259ca161a2de968f": 1.71,
+     "scene-aa60d9f13e64d2b1a193222688d8c5e3": 1.67,
+     "scene-cc5d52ad6cbc92184505bd9f3744bce2": 2.58
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "motifs": [
+    "hiphop archive"
+   ],
+   "style": "diamond_visuals",
+   "variant": null,
+   "theme": "blur_club",
+   "opening_clip": "scene-85245e6deee47a8b1ec51f3d464ba977",
+   "pipeline": "cinematic",
+   "critic": 0.752,
+   "coherence": 0.444,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "clip_fit": 0.8793,
+    "coherence": 0.4542,
+    "distinct": 0.8889,
+    "first_frame": 0.7654,
+    "fresh": 1.0,
+    "functions": 0.3968,
+    "moment": 0.5834,
+    "opening": 0.4365,
+    "picked": "owner: coherence, first_frame, moment; director's minimum shares",
+    "quality": 0.4083,
+    "seconds": 13.62,
+    "steered": 0.8593,
+    "total": 0.457,
+    "variant": 0.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 9,
+   "length_s": 13.62
+  },
+  {
+   "issue": 585,
+   "decision": "discarded",
+   "video_ids": [
+    "scene-068fda82e6cf1c2e4e958121149e6df3",
+    "scene-75b719bc72776d31a6950f9ae5ea1edf",
+    "scene-1f0cc332a9b7e2367e86157c142cba12",
+    "scene-ca03ee71d2916c935365b6410fd6d66b",
+    "scene-bd75785ed4e750622f2c0438dfcb2d71"
+   ],
+   "run_id": 53029819283,
+   "production": {
+    "accepted": 12,
+    "catalogued": 1701,
+    "downloaded": 15,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 15,
+     "with_file": 0
+    },
+    "library_rendered": 5,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 0,
+    "rendered": 5,
+    "screen_time": {
+     "scene-068fda82e6cf1c2e4e958121149e6df3": 1.71,
+     "scene-1f0cc332a9b7e2367e86157c142cba12": 1.71,
+     "scene-75b719bc72776d31a6950f9ae5ea1edf": 1.71,
+     "scene-bd75785ed4e750622f2c0438dfcb2d71": 3.46,
+     "scene-ca03ee71d2916c935365b6410fd6d66b": 5.13
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "motifs": [
+    "ballet dance",
+    "hiphop archive",
+    "nightlife dj"
+   ],
+   "style": "diamond_visuals",
+   "variant": null,
+   "theme": "blur_club",
+   "opening_clip": "scene-ca03ee71d2916c935365b6410fd6d66b",
+   "pipeline": "cinematic",
+   "critic": 0.725,
+   "coherence": 0.3787,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "clip_fit": 0.9048,
+    "coherence": 0.3992,
+    "distinct": 0.8571,
+    "first_frame": 0.8309,
+    "fresh": 1.0,
+    "functions": 0.5025,
+    "moment": 0.6303,
+    "opening": 0.4735,
+    "picked": "owner: coherence, first_frame, fresh, moment, variety; director's minimum shares",
+    "quality": 0.4114,
+    "seconds": 13.71,
+    "steered": 0.8754,
+    "total": 0.4474,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 7,
+   "length_s": 13.71
   }
  ]
 }
