@@ -1146,7 +1146,7 @@
   },
   "observations_all": 98,
   "compare_at": "d2",
-  "built_at": "2027-01-01T01:23:42+00:00",
+  "built_at": "2027-01-01T12:46:12+00:00",
   "within_song": {
     "instagram": {
       "relative": {
@@ -3332,6 +3332,7 @@
     "target": 20,
     "result": "running"
   },
+  "ending_test": {},
   "song_hooks": {},
   "music_interest": {
     "status": "ok",
