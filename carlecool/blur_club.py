@@ -24,6 +24,8 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
+from . import ending_test
+
 THEME = "blur_club"
 LABEL = "BLUR CLUB"
 DIRECTORS = frozenset({"diamond_visuals"})
@@ -85,6 +87,8 @@ def check(doc: dict) -> dict:
             raise ValueError(f"blur-club.json, {where}: the shares of {', '.join(GROUPS)} must add up to 1")
     for phase, values in doc["shares"].items():
         shares(values, phase)
+    if doc["end_cover"] not in ending_test.MODES:
+        raise ValueError(f"blur-club.json, end_cover: one of {', '.join(ending_test.MODES)}")
     if doc["phase"] not in doc["shares"]:
         raise ValueError("blur-club.json: unknown phase")
     if set(doc["colours"]) != set(COLOURS) or abs(sum(c["share"] for c in doc["colours"].values()) - 1) > 1e-6:
@@ -240,13 +244,14 @@ def use(track_id, variant: str = "", previews=(), run_key: str = "") -> dict:
     REEL = {"colour": colour, "palette": chapter["palette"]["name"],
             "zones": zones(code, colour),
             "code": code, "variant": name, "name": chapter["name"], "form": chosen["form"], "effect": effect,
+            "ending": ending_test.assign(previews, code, doc["end_cover"]),
             "start_s": float(chosen["start_s"]), "bars": int(chosen["bars"]), "shares": made_up(shares_of(chapter), owed),
             "opens": _opens(owed),
             "scenes": chapter["scenes"], "movement": chapter["movement"], "payoff": tuple(chapter["payoff"]),
             "cut": dict(doc["long_cut"] if chosen["form"] == "long" else chapter["cut"])}
     print(f"BLUR CLUB [{code}] {chapter['name']}, variant {name}: {chosen['form']}"
           + (f" ({effect})" if effect else "") + f", {chapter['palette']['name']} / {colour}, {doc['look']['name']} at {doc['look']['intensity']:.0%}, "
-          f"from {chosen['start_s']:.2f} s, {chosen['bars']} bars")
+          f"from {chosen['start_s']:.2f} s, {chosen['bars']} bars, ends {'on its cover' if REEL['ending'] == 'cover' else 'without the cover'}")
     if any(owed.values()):
         print("BLUR CLUB shares: behind by " + ", ".join(f"{g} {v:+.2f}" for g, v in owed.items()) + " Reels, so this one aims at "
               + ", ".join(f"{g} {v:.0%}" for g, v in REEL["shares"].items()) + (f" and opens with {REEL['opens']}" if REEL["opens"] else ""))
@@ -601,9 +606,9 @@ def story() -> dict:
     if not REEL:
         return {}
     # One idea per Reel: the cut alone, one carrying effect, or long takes with the small zoom on the beat.
-    # No end card: the signature line at the start names artist and track code, the last frame meets the first.
+    # The cover at the end comes every other time (ending_test); the last frame meets the first either way.
     # The loop is planned first: one clip opens and closes the Reel in one movement (edit._cuts_for_loop).
-    out = {"carry": REEL["effect"], "beat_zoom": "on" if REEL["form"] == "long" else "off", "end_card": False, "loop": True, "must": True,
+    out = {"carry": REEL["effect"], "beat_zoom": "on" if REEL["form"] == "long" else "off", "end_card": REEL["ending"] == "cover", "loop": True, "must": True,
            "movement": REEL["movement"]}       # every visible movement belongs to the music (sync_plan, `care`)
     if REEL["form"] == "long":
         out.update(max_shots=LONG_SHOTS, max_shot_s=REEL["cut"]["max"])
@@ -699,7 +704,7 @@ def signature(details, groups, dna) -> dict:
     payoff = last if (REEL or {}).get("form") == "long" else (details.get("payoff") or {}).get("clip")
     return {**{k: (REEL or {}).get(k) for k in ("code", "variant", "name", "form", "effect", "colour")},
             "opening": groups.get(first), "payoff": groups.get(payoff),
-            "clips": len({s.get("source_index") for s in shots}),
+            "clips": len({s.get("source_index") for s in shots}), "ending": ending_test.realised(details),
             "effect_shown": [e.get("verified") for e in (((details.get("v3") or {}).get("sampling") or {}).get("effects") or ())]}
 
 

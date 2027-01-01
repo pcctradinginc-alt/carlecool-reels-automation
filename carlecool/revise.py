@@ -73,7 +73,7 @@ def prepare_replacement(old: dict, ids: list[str], issue_number: int) -> Path:
 
 def keep_to_project(old: dict, issue_number: int) -> None:
     """Refused before anything is changed when the Reel does not belong to the active project. A BLUR CLUB Reel stays
-    one in every mode: same director, theme and variant."""
+    one in every mode: same director, theme, variant and ending."""
     from . import project
     facts = old.get("reel_facts") or {}
     why = project.locked(old.get("track_id"), facts.get("theme"))
@@ -82,7 +82,8 @@ def keep_to_project(old: dict, issue_number: int) -> None:
         raise project.ProjectLocked(why)
     if facts.get("theme") == project.EP:
         os.environ.update(CARLECOOL_STYLE=project.DIRECTOR, CARLECOOL_THEME=project.EP,
-                          CARLECOOL_VARIANT=str((facts.get("ep") or {}).get("variant") or ""))
+                          CARLECOOL_VARIANT=str((facts.get("ep") or {}).get("variant") or ""),
+                          CARLECOOL_ENDING=str((facts.get("ep") or {}).get("ending") or "plain"))
 
 
 def require_owner():

@@ -487,7 +487,8 @@ def _write_metadata(run: "ReelRun") -> None:
         **_opening_facts(run.take("opening_arm"), details),
         # BLUR CLUB: chapter and variant, so the next Reel of the chapter is another one
         **({"ep": {"chapter": details["chapter"]["code"], "variant": details["chapter"]["variant"],
-                   "carry": details["chapter"]["effect"], "colour_world": details["chapter"]["colour"]}} if (details.get("chapter") or {}).get("code") else {}),
+                   "carry": details["chapter"]["effect"], "colour_world": details["chapter"]["colour"],
+                   "ending": details["chapter"]["ending"]}} if (details.get("chapter") or {}).get("code") else {}),
         "goodvibes_turn": goodvibes,  # owner, 11 Dec: warm turn on the climax
         "hook_at": round(float(getattr(features, "hook_at", 0.0) or 0.0), 2),
     }

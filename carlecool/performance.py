@@ -363,6 +363,8 @@ def build_model(data: dict) -> dict:
     model["edit_test"] = edit_test.report(data, PRIMARY_PLATFORM, COMPARE_AT)
     from . import opening_test  # owner, 23 Dec: strongest picture first against today's opening (report only)
     model["opening_test"] = opening_test.report(data, PRIMARY_PLATFORM, COMPARE_AT)
+    from . import ending_test  # owner, 1 Jan: the EP with and without its cover at the end (report only)
+    model["ending_test"] = ending_test.report(data, PRIMARY_PLATFORM, COMPARE_AT)
     return model
 
 
@@ -675,6 +677,9 @@ def summary(model: dict | None) -> str:
     if model.get("opening_test"):
         from .opening_test import summary as opening_summary
         parts.append(opening_summary(model["opening_test"]))
+    if model.get("ending_test"):
+        from .ending_test import summary as ending_summary
+        parts.append(ending_summary(model["ending_test"]))
     if model.get("within_song"):
         from .within_song import summary as within
         parts.append(within(model, platform or "tiktok"))

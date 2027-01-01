@@ -64,16 +64,20 @@ def measure_sync(path: Path, points: list[float], fps: float, cuts: list[float] 
             "within_one_frame": sum(1 for e in errors if abs(e) <= frame_ms + 1), "errors_ms": errors}
 
 
-def check(brief: Brief, plan: EditPlan, retakes, shots: "ShotFacts", output: Path, mux) -> dict:
-    """What the finished file really shows. `mux(start)` joins picture and sound again from another song second."""
+def check(brief: Brief, plan: EditPlan, retakes, shots: "ShotFacts", output: Path, mux,
+          covered_from: float | None = None) -> dict:
+    """What the finished file really shows. `mux(start)` joins picture and sound again from another song second. A movement
+    under the card at the end (`covered_from`) is not seen, and the card's own fade is none: neither is measured."""
+    points = [p for p in plan.points if covered_from is None or p < covered_from]
     # Sync V4: the finished file is measured with the detector the movements were planned with
     v4_plan = bool(retakes.sync.report)
-    sync = sync_plan.measure(output, plan.points, plan.cut_times) if v4_plan else \
-        measure_sync(output, plan.points, FPS, plan.cut_times)
+    sync = sync_plan.measure(output, points, plan.cut_times) if v4_plan else \
+        measure_sync(output, points, FPS, plan.cut_times)
     if sync:
         print(f"Motion sync measured in the Reel: {sync['within_one_frame']}/{sync['points']} "
               f"impulses within one frame of the beat (median {sync['median_abs_ms']} ms)"
-              + (f"; {len(plan.points)} planned, errors {sync['errors_ms']} ms" if v4_plan else ""))
+              + (f"; {len(points)} planned, errors {sync['errors_ms']} ms" if v4_plan else "")
+              + (f"; {len(plan.points) - len(points)} under the card at the end" if len(points) < len(plan.points) else ""))
     zooms = [dict(z, shot=i + 1) for i, found in sorted(plan.beat.items()) for z in found]
     seen = beat_zoom.measure(output, zooms)
     if seen:
@@ -81,7 +85,7 @@ def check(brief: Brief, plan: EditPlan, retakes, shots: "ShotFacts", output: Pat
               f"80 ms (median {seen['median_abs_ms']} ms), shots {sorted(i + 1 for i in plan.beat)}")
         seen["shots"] = [{k: z[k] for k in ("shot", "accent_s", "amount")} for z in zooms]
     seam = measure_loop_seam(output)
-    report = _director_check(brief, plan, retakes, shots, output, mux, sync, seam) if brief.v3 else None
+    report = _director_check(brief, plan, retakes, shots, output, mux, dict(sync or {}, planned=len(points)), seam) if brief.v3 else None
     if plan.format is not None:
         print(f"Story format: {plan.format['format']} ({'applied' if plan.format.get('applied') else 'fallback'})"
               + (f"; loop seam {seam}" if seam is not None else ""))
@@ -136,7 +140,7 @@ def _measured(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
 
     def look() -> dict:
         return validation.measure(
-            output, fps=FPS, planned_cuts=cuts, music_events=events, motion=dict(sync or {}, planned=len(plan.points)),
+            output, fps=FPS, planned_cuts=cuts, music_events=events, motion=sync,
             planned_holds=holds, planned_length=float(length),
             unmeasurable_cuts={k for k in range(len(cuts)) if plan.look[k + 1]["dissolve_in"] > 0},
             gate=brief.v3.get("quality_gate"), loop_seam=seam, offbeat_cuts=offbeat,

@@ -571,7 +571,7 @@ def badges(frames) -> list[tuple]:
 def finished(path, cuts=(), own=(), tell=False, reads=READS) -> dict:
     """The delivered Reel, every shot over its whole length: text that lies over the film and anything of an app.
 
-    `own`: (box, until_s) of the Reel's own lines. {"clean", "found": [{"shot", "what", "from_s", "to_s"}], "readings"};
+    `own`: (box, until_s) of the Reel's own lines, (box, until_s, from_s) of its cover at the end. {"clean", "found": [{"shot", "what", "from_s", "to_s"}], "readings"};
     clean is None when nothing could be read (no text recognition): that is never a pass. What was read is not kept,
     except with `tell`, for the private report of a trial."""
     cap = cv2.VideoCapture(str(path))
@@ -603,7 +603,7 @@ def finished(path, cuts=(), own=(), tell=False, reads=READS) -> dict:
         for shot, pictures_ in sorted(shots.items()):
             per_frame = []
             for (at, _), words in zip(pictures_, read_of[shot]):
-                mine = [box for box, until in own if at <= until + 0.1]
+                mine = [box for box, until, *since in own if (since[0] if since else 0.0) - 0.1 <= at <= until + 0.1]
                 per_frame.append([(t, b) for t, b in words if not any(
                     m[0] - OWN_PAD <= (b[0] + b[2]) / 2 <= m[2] + OWN_PAD and m[1] - OWN_PAD <= (b[1] + b[3]) / 2 <= m[3] + OWN_PAD
                     for m in mine)])

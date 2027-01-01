@@ -161,7 +161,7 @@ def test_a_chapter_sets_the_shot_lengths():
     told = blur_club.story()
     assert told["max_shots"] == blur_club.LONG_SHOTS and told["beat_zoom"] == "on" and told["carry"] is None
     blur_club.use(SONGS["ff"], "B")
-    assert blur_club.story() == {"carry": "double_exposure", "beat_zoom": "off", "end_card": False, "loop": True, "must": True,
+    assert blur_club.story() == {"carry": "double_exposure", "beat_zoom": "off", "end_card": True, "loop": True, "must": True,
                                  "movement": DOC["chapters"]["ff"]["movement"]}
 
 
@@ -379,7 +379,7 @@ def test_a_dancer_opens_and_a_sharp_dancing_scene_is_the_payoff():
     edit = {"edit_plan": [{"source_index": 2}, {"source_index": 0}, {"source_index": 5}], "payoff": {"clip": 5}}
     assert blur_club.signature(edit, groups, dna) == {
         "code": "0x", "variant": "A", "name": "SYSTEM OVERLOAD", "form": "cut", "effect": None, "colour": "urban_raw",
-        "opening": "ballet", "payoff": "dance", "clips": 3, "effect_shown": []}
+        "opening": "ballet", "payoff": "dance", "clips": 3, "ending": "plain", "effect_shown": []}
 
 
 def test_stage_sets_the_payoff_and_removes_a_doubled_clip():
