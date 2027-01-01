@@ -4300,6 +4300,29 @@
       }
      },
      "valid": true
+    },
+    "d28": {
+     "fetched": "2027-01-01T01:23:41+00:00",
+     "age_hours": 678.0,
+     "platforms": {
+      "tiktok": {
+       "views": 443.0,
+       "impressions": 0.0,
+       "reach": 436.0,
+       "likes": 3.0,
+       "comments": 0.0,
+       "shares": 0.0,
+       "saves": 0.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 1280.0,
+       "completionRate": 0.0,
+       "replays": 0.0,
+       "videoDurationSeconds": 23.375,
+       "engagementRate": 0.69,
+       "url": "https://www.tiktok.com/@carl_e_cool/video/7715160587470196001?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+      }
+     },
+     "valid": true
     }
    }
   },
@@ -4423,6 +4446,29 @@
        "saves": 0.0,
        "reposts": 0.0,
        "igReelsAvgWatchTime": 1190.0,
+       "completionRate": 0.0,
+       "replays": 0.0,
+       "videoDurationSeconds": 19.35,
+       "engagementRate": 0.26,
+       "url": "https://www.tiktok.com/@carl_e_cool/video/7715188226683686177?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+      }
+     },
+     "valid": true
+    },
+    "d28": {
+     "fetched": "2027-01-01T01:23:41+00:00",
+     "age_hours": 676.2,
+     "platforms": {
+      "tiktok": {
+       "views": 385.0,
+       "impressions": 0.0,
+       "reach": 380.0,
+       "likes": 1.0,
+       "comments": 0.0,
+       "shares": 0.0,
+       "saves": 0.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 1060.0,
        "completionRate": 0.0,
        "replays": 0.0,
        "videoDurationSeconds": 19.35,
@@ -29416,6 +29462,29 @@
       }
      },
      "valid": true
+    },
+    "d2": {
+     "fetched": "2027-01-01T01:23:42+00:00",
+     "age_hours": 55.5,
+     "platforms": {
+      "tiktok": {
+       "views": 236.0,
+       "impressions": 0.0,
+       "reach": 236.0,
+       "likes": 1.0,
+       "comments": 1.0,
+       "shares": 0.0,
+       "saves": 0.0,
+       "reposts": 0.0,
+       "igReelsAvgWatchTime": 1880.0,
+       "completionRate": 0.0078,
+       "replays": 0.0,
+       "videoDurationSeconds": 7.467,
+       "engagementRate": 0.85,
+       "url": "https://www.tiktok.com/@carl_e_cool/video/7724785773911739681?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+      }
+     },
+     "valid": true
     }
    }
   },
@@ -29848,9 +29917,305 @@
      "valid": true
     }
    }
+  },
+  "6b368a04ee8caea977c90cb3": {
+   "track_id": "2461963977",
+   "at": "2026-12-31T16:59:42.727709+00:00",
+   "target": "both",
+   "facts": {
+    "archival": 0,
+    "bpm": 141.0,
+    "branding": {
+     "reason": "owner decision 16 Dec (test off)",
+     "signature": true,
+     "variant": "early_signature"
+    },
+    "coherence": 0.444,
+    "critic": {
+     "aesthetic": [
+      "material does not fit together (the edit is already the best order)"
+     ],
+     "re_edited": 0,
+     "score": 0.752,
+     "technical": []
+    },
+    "direction": {
+     "bildwelt": "urban_raw",
+     "clip_score_mean": 0.7169,
+     "clip_scores_measured": 8,
+     "colour_hex": "#a6a4aa",
+     "compliance": {
+      "archive_ok": true,
+      "archive_share": 0.0,
+      "avg_ok": true,
+      "avg_shot_s": 1.514,
+      "bw_ok": true,
+      "bw_share": 0.0,
+      "bw_target": [
+       0,
+       0.2
+      ],
+      "emotion_coverage": 1.0,
+      "emotion_ok": null,
+      "emotion_share": 0.673,
+      "emotion_share_bounds": [
+       0.673,
+       0.673
+      ],
+      "identity_failed": [],
+      "identity_unverified": [],
+      "max_ok": true,
+      "max_shot_s": 2.583,
+      "min_ok": true,
+      "min_shot_s": 0.833,
+      "motion_matches": 3,
+      "people_coverage": 1.0,
+      "people_ok": true,
+      "people_share": 0.89,
+      "people_share_bounds": [
+       0.89,
+       0.89
+      ],
+      "quota_deviations": [
+       "slowmo target missed"
+      ],
+      "rule_deviations": [
+       "quota: slowmo target missed"
+      ],
+      "shots": 9,
+      "slowmo_ok": false,
+      "slowmo_share": 0.266,
+      "special_count": 2,
+      "special_min_ok": true,
+      "special_ok": true,
+      "special_transitions": {
+       "light_leak": 2
+      }
+     },
+     "cut_rules": {
+      "archive": [
+       0,
+       0.3
+      ],
+      "avg": [
+       0.8,
+       1.5
+      ],
+      "bw": [
+       0,
+       0.2
+      ],
+      "emotion_min": null,
+      "max": 3.0,
+      "min": 0.4,
+      "people_min": 0.8,
+      "slowmo": [
+       0.0,
+       0.1
+      ],
+      "snap_s": 0.09,
+      "sync": "kick"
+     },
+     "director": "diamond_visuals",
+     "dominant_colour": "Acid Concrete",
+     "dramaturgy": {
+      "ending": "loop_motion",
+      "opening": "motion",
+      "payoff": "energy"
+     },
+     "hashtags_removed": [],
+     "identity": "Iconic Image × Collage Cut × Feverish Light",
+     "theme_rule": {
+      "exclusive": [
+       "sport",
+       "animal"
+      ],
+      "require": "title",
+      "topics": [
+       "ballet",
+       "dance",
+       "hiphop",
+       "nightlife",
+       "light_art"
+      ]
+     },
+     "version": "3.5.0"
+    },
+    "director": "diamond_visuals",
+    "director_version": "3.5.0",
+    "ep": {
+     "carry": null,
+     "chapter": "0x",
+     "colour_world": "urban_raw",
+     "variant": "A"
+    },
+    "excerpt": "chapter",
+    "excerpt_start": 47.47,
+    "experiment": "chapter",
+    "experiment_overrides": [
+     "excerpt"
+    ],
+    "first_shot_s": 0.83,
+    "format": "perfect_sync",
+    "format_applied": true,
+    "goodvibes_turn": false,
+    "hashtag_arm": null,
+    "hashtag_content": [],
+    "hashtags": [
+     "#carlecool",
+     "#blurclub",
+     "#streetdance",
+     "#experimentaldance",
+     "#jerseyclub"
+    ],
+    "hook_at": 0.0,
+    "hook_line": "",
+    "hook_strategy": "music",
+    "learning": {
+     "applied": [],
+     "mode": "report_only"
+    },
+    "length_achieved": "narrative",
+    "length_bucket": "narrative",
+    "length_requested": "narrative",
+    "length_s": 13.62,
+    "length_window": [
+     12.85,
+     14.38
+    ],
+    "library_clips": 8,
+    "library_clips_selected": 10,
+    "loop_sealed": true,
+    "music": {
+     "bpm": 141.0,
+     "drive": "sparse",
+     "excerpt": "chapter",
+     "sound": "warm",
+     "space": "spacious",
+     "tempo": "fast"
+    },
+    "opening_clip": "scene-85245e6deee47a8b1ec51f3d464ba977",
+    "opening_motif": "hiphop archive",
+    "opening_source": "upload",
+    "opening_strategy": "musical_impact",
+    "payoff": {
+     "clip": 4,
+     "motion_accent_s": 11.064,
+     "score": 1.0,
+     "slot": 7
+    },
+    "pipeline": "cinematic",
+    "plan": {
+     "clip_fit": 0.8793,
+     "coherence": 0.4542,
+     "distinct": 0.8889,
+     "first_frame": 0.7654,
+     "fresh": 1.0,
+     "functions": 0.3968,
+     "moment": 0.5834,
+     "opening": 0.4365,
+     "picked": "owner: coherence, first_frame, moment; director's minimum shares",
+     "quality": 0.4083,
+     "seconds": 13.62,
+     "steered": 0.8593,
+     "total": 0.457,
+     "variant": 0.0,
+     "variety": 0.0
+    },
+    "production": "manual_test",
+    "production_funnel": {
+     "accepted": 10,
+     "catalogued": 1671,
+     "downloaded": 10,
+     "library": {
+      "catalogued_director": 12,
+      "eligible": 0,
+      "reserve_locked": 0,
+      "selected": 10,
+      "with_file": 0
+     },
+     "library_rendered": 8,
+     "on_theme": 0,
+     "on_theme_left_out": {},
+     "reachable": 0,
+     "rendered": 8,
+     "screen_time": {
+      "scene-46529f4ca759225daa92c46a12ec5f36": 1.92,
+      "scene-620f9be5242182dac445b891db3a1179": 0.83,
+      "scene-85245e6deee47a8b1ec51f3d464ba977": 2.54,
+      "scene-89629eae3c70e19ce5af8b04335c50d6": 0.88,
+      "scene-8975550ce042e6bfa686aea492739078": 1.5,
+      "scene-a363f385334fbaa5259ca161a2de968f": 1.71,
+      "scene-aa60d9f13e64d2b1a193222688d8c5e3": 1.67,
+      "scene-cc5d52ad6cbc92184505bd9f3744bce2": 2.58
+     },
+     "stock": {
+      "candidates": 0,
+      "on_theme": 0
+     }
+    },
+    "project": "blur_club",
+    "question": false,
+    "reach_fx": false,
+    "roles": [],
+    "scenes": 9,
+    "song_part": {
+     "first_second": 0.0,
+     "loop": 0.638,
+     "recognisable": 0.0,
+     "rhythm": 0.0,
+     "surprise": 0.866
+    },
+    "storyboard": 0,
+    "style": "diamond_visuals",
+    "style_basis": "manual test",
+    "sync": {
+     "cut_coverage": 1.0,
+     "cut_median_ms": 8.2,
+     "cut_within_80ms": 1.0,
+     "engine": "v4",
+     "median_ms": 13.2,
+     "motion_coverage": 0.8,
+     "motion_dropped": {},
+     "motion_measured": 4,
+     "motion_median_ms": 21.6,
+     "motion_planned": 5,
+     "motion_within_80ms": 1.0,
+     "structure": {
+      "events": {
+       "break_end": 1,
+       "drop": 1
+      },
+      "measured": 0,
+      "protected_cuts": 0,
+      "within_one_frame": 0
+     },
+     "technical": "failed",
+     "unmeasured": [],
+     "violations": [
+      "musical loop: 204.1"
+     ]
+    },
+    "text_hook": false,
+    "theme": "blur_club",
+    "theme_group": null,
+    "theme_group_label": null,
+    "theme_roof": "blur_club",
+    "trend_bucket": "signature",
+    "trend_id": null,
+    "trend_idea": null,
+    "trend_mode": "pair",
+    "twist": {
+     "active": false,
+     "reason": "chapter variant"
+    },
+    "v3_verdict": "limited",
+    "variant": null
+   },
+   "checkpoints": {}
   }
  },
- "updated": "2026-12-31T16:23:46+00:00",
+ "updated": "2027-01-01T01:23:42+00:00",
  "migrations": [
   {
    "at": "2026-11-27T23:04:28+00:00",
@@ -32819,6 +33184,50 @@
   },
   {
    "at": "2026-12-31T16:23:46+00:00",
+   "checkpoint_fix": [
+    "6aff5a099bf46160e3a48a54: d7 invalid (age 555.7 h)",
+    "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
+    "6b0183de64bcc19e79622762: d2 invalid (age 62.2 h)",
+    "6b0497b5fb25be015e55e8a3: d1 invalid (age 51.7 h)",
+    "6b05def5dc51748fc788e9d0: d7 invalid (age 213.9 h)",
+    "6b05e3e85ce5573158c81c34: d7 invalid (age 213.6 h)",
+    "6b070dbba050ad974cf36aba: d7 invalid (age 192.4 h)",
+    "6b0ab395c21cd7a8a4e1a28b: d2 invalid (age 66.4 h)",
+    "6b0ad24493f9d536ae63e81c: d2 invalid (age 64.2 h)",
+    "6b0afd403c0400ed206c18db: d2 invalid (age 61.1 h)",
+    "6b0afe80c4fad7ded057231a: d2 invalid (age 61.0 h)",
+    "6b0c3704e84b4bf12fc448de: d1 invalid (age 38.8 h)",
+    "6b0c3704e84b4bf12fc448de: d2 invalid (age 98.5 h)",
+    "6b0c45ef13f80100cf24049f: d1 invalid (age 37.8 h)",
+    "6b0c45ef13f80100cf24049f: d2 invalid (age 97.4 h)",
+    "6b0d676062998356538c73d1: d2 invalid (age 76.8 h)",
+    "6b0dcf05c56e6b17e57004be: d2 invalid (age 69.4 h)",
+    "6b0dd3fa5778d6aa0485fbdb: d2 invalid (age 69.1 h)",
+    "6b0de7caaa47cbe145359345: d2 invalid (age 67.7 h)",
+    "6b0e93c489fe5517d1c56ff0: d1 invalid (age 55.5 h)",
+    "6b152909b0d4551435f8a3ca: d1 invalid (age 36.5 h)",
+    "6b15298cb0d4551435f8a63a: d1 invalid (age 36.5 h)",
+    "6b16a6f5dd6ee2dbc7144a80: d2 invalid (age 62.5 h)",
+    "6b178c6291ef156bc3e14090: d2 invalid (age 62.8 h)",
+    "6b17a3dc60e42ca6529ef4e9: d2 invalid (age 61.2 h)",
+    "6b17a46518a7c7c95e14bc21: d2 invalid (age 61.1 h)",
+    "6b186dc7ef8e62ee300a0c10: d2 invalid (age 61.4 h)",
+    "6b186e38dac4c299e142431d: d2 invalid (age 61.3 h)",
+    "6b1874a3de2756f638cebead: d2 invalid (age 60.9 h)",
+    "6b18de730d1d1aade95dc882: d1 invalid (age 38.8 h)",
+    "6b18df2fdd933b10347d853b: d1 invalid (age 38.7 h)",
+    "6b18dfafe1843565e28ea4e5: d1 invalid (age 38.7 h)",
+    "6b1a4b0d198e4e959c4f161b: d2 invalid (age 65.3 h)",
+    "6b1a544b4d9d51b4d4c80b15: d2 invalid (age 64.6 h)",
+    "6b1abfe68d69df236a58876c: d1 invalid (age 38.8 h)",
+    "6b1d0fa414dabe6dbc130322: d2 invalid (age 67.9 h)",
+    "6b1d102239efd753bf6773c3: d2 invalid (age 67.8 h)",
+    "6b1fdd98935148228dc7a237: d1 invalid (age 39.5 h)",
+    "6b1fde399b8c7c9c109132b0: d1 invalid (age 39.4 h)"
+   ]
+  },
+  {
+   "at": "2027-01-01T01:23:42+00:00",
    "checkpoint_fix": [
     "6aff5a099bf46160e3a48a54: d7 invalid (age 555.7 h)",
     "6b00692cae2ed8a04f4fbe50: d2 invalid (age 82.3 h)",
