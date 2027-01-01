@@ -185,9 +185,15 @@ def test_uncertain_mail_is_reconciled_never_resent(store):
     assert journal.check(key) is True                     # found in Sent: delivered, no resend
 
 
+def workflow_times():
+    import yaml
+    on = yaml.safe_load(Path(".github/workflows/daily-reel.yml").read_text(encoding="utf-8"))[True]
+    return sorted((int(c["cron"].split()[1]), int(c["cron"].split()[0])) for c in on["schedule"])
+
+
 def test_28_day_simulation_with_late_failed_and_duplicate_runs(store):
     rng = random.Random(4)
-    crons = [(5, 17), (8, 47), (10, 17), (12, 17), (17, 17), (6, 47), (13, 47), (18, 47), (20, 47), (22, 17)]
+    crons = workflow_times()
     delivered_by_day = Counter()
     directors_made = Counter()
     run = 1000
@@ -227,11 +233,32 @@ def test_workflow_crons_are_the_rotation_slot_times():
     crons = {c["cron"] for c in on["schedule"]}
     for t in rotation.SLOT_TIMES:
         assert f"{t.minute} {t.hour} * * *" in crons
-    # every other schedule is a recovery run after the first slot of the day
-    first = rotation.SLOT_TIMES[0]
-    for c in crons:
-        minute, hour = (int(x) for x in c.split()[:2])
-        assert (hour, minute) >= (first.hour, first.minute), c
+    # every other schedule is a recovery run: before the first slot of the day it finds nothing to do
+    first, day = rotation.SLOT_TIMES[0], rotation.FIVE_FROM + timedelta(days=3)
+    early = [(h, m) for h, m in workflow_times() if (h, m) < (first.hour, first.minute)]
+    assert early and len(crons) == 10
+    for h, m in early:
+        now = datetime(day.year, day.month, day.day, h, m, tzinfo=BERLIN)
+        assert rotation.guard_output(now, lambda key: False)["skip"], (h, m)
+
+
+# How late GitHub starts a timed run, by the planned hour (median of 18-31 December 2026, all workflows)
+LATE = {0.6: 3.8, 5.2: 7.4, 6.8: 7.0, 8.8: 7.4, 10.5: 7.3, 12.3: 6.5, 13.8: 6.5, 15.2: 5.7, 17.3: 5.1, 18.8: 4.5, 20.8: 4.0, 23.2: 4.1}
+
+
+@pytest.mark.parametrize("shift", [-1.0, 0.0, 1.0])
+def test_every_slot_is_served_soon_although_github_is_hours_late(shift):
+    import numpy as np
+    planned = [h + m / 60 for h, m in workflow_times()]
+    hours = sorted(LATE)
+    late = np.interp(planned, hours, [LATE[h] for h in hours], period=24) + shift
+    starts = sorted(x - 24 * k for x in np.array(planned) + late for k in (0, 1))
+    for slot in rotation.SLOT_TIMES:
+        at = slot.hour + slot.minute / 60
+        after = [x for x in starts if at <= x < 24]
+        assert after and after[0] - at <= 3.5, (slot, after[:1])          # the first slot waited 7 hours before
+    morning = rotation.SLOT_TIMES[0].hour + rotation.SLOT_TIMES[0].minute / 60
+    assert min(x for x in starts if x >= morning) - morning <= 2.5
 
 
 def test_workflow_has_no_push_trigger_and_no_publication():

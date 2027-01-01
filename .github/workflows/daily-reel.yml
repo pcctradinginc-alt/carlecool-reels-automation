@@ -23,16 +23,18 @@ on:
       timezone: 'Europe/Berlin'
     - cron: '47 20 * * *'
       timezone: 'Europe/Berlin'
-    # recovery only (open due slots of the same Berlin day, never a sixth Reel)
+    # recovery only (open due slots of the same Berlin day, never a sixth Reel). GitHub starts these runs hours
+    # late: about 4 h at night, 7 h in the morning, 5 h in the afternoon (18-31 Dec 2026, all workflows). The
+    # times are set so that the late starts arrive soon after a slot; on time they find nothing due and stop.
+    - cron: '47 1 * * *'
+      timezone: 'Europe/Berlin'
+    - cron: '17 3 * * *'
+      timezone: 'Europe/Berlin'
     - cron: '47 6 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '17 10 * * *'
+    - cron: '17 15 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '47 13 * * *'
-      timezone: 'Europe/Berlin'
-    - cron: '47 18 * * *'
-      timezone: 'Europe/Berlin'
-    - cron: '17 22 * * *'
+    - cron: '47 16 * * *'
       timezone: 'Europe/Berlin'
   # One-off, opt-in test run: editing this workflow starts a REAL approval email,
   # never a social publication. The rendered video still needs owner approval.
