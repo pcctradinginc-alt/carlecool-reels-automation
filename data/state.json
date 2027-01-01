@@ -22328,7 +22328,12 @@
     "at": "2027-01-01T13:14:58.001552+00:00",
     "issue_number": 589,
     "target": "both",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b37a6d407d89c1a7223f201",
+    "platform_status": {
+      "instagram": "processing",
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
