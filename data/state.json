@@ -22008,7 +22008,11 @@
     "at": "2027-01-01T09:43:40.864277+00:00",
     "issue_number": 586,
     "target": "tiktok",
-    "provider": "zernio"
+    "provider": "zernio",
+    "provider_post_id": "6b377550fee1289312e01b68",
+    "platform_status": {
+      "tiktok": "uploading"
+    }
   },
   "reconciled": [
     {
