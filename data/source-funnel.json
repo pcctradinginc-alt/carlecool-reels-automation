@@ -2,84 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-24T08:43:28+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 35,
-     "missing_cache": 10,
-     "searches": 18
-    },
-    "europeana": {
-     "content_excluded": 2,
-     "raw_hits": 3,
-     "searches": 3
-    },
-    "peertube": {
-     "missing_cache": 3
-    },
-    "pixabay": {
-     "content_excluded": 41,
-     "missing_cache": 11,
-     "raw_hits": 803,
-     "searches": 24
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "raw_hits": 73,
-     "searches": 1
-    },
-    "upload": {
-     "used": 5
-    },
-    "wikimedia": {
-     "content_excluded": 4,
-     "missing_cache": 5,
-     "raw_hits": 38,
-     "searches": 11
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1578,
-    "downloaded": 11,
-    "library": {
-     "catalogued_director": 4,
-     "eligible": 12,
-     "reserve_locked": 0,
-     "selected": 8,
-     "with_file": 0
-    },
-    "library_rendered": 5,
-    "on_theme": 22,
-    "on_theme_left_out": {
-     "pxb-208442": "look-alike cut"
-    },
-    "reachable": 18,
-    "rendered": 5,
-    "screen_time": {
-     "scene-0f623ae4dc48db9ac6cc77006063695a": 1.83,
-     "scene-235052617682e2dd725ce49b045399c0": 1.88,
-     "scene-5d8a0b6b4714b39757cf1938345d57c8": 1.83,
-     "scene-5d99c92fdd9d4b3667e37240c4c0f610": 0.92,
-     "scene-91d5c8816cdb99c97981c491ff98a0b2": 2.54
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 10
-    }
-   },
-   "run": "51541044881",
-   "theme": "street_sports",
-   "used_ids": [
-    "scene-5d8a0b6b4714b39757cf1938345d57c8",
-    "scene-5d99c92fdd9d4b3667e37240c4c0f610",
-    "scene-235052617682e2dd725ce49b045399c0",
-    "scene-0f623ae4dc48db9ac6cc77006063695a",
-    "scene-91d5c8816cdb99c97981c491ff98a0b2"
-   ]
-  },
-  {
    "at": "2026-12-24T08:53:18+00:00",
    "counts": {
     "coverr": {
@@ -7293,6 +7215,48 @@
    "run": "53085365673",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2027-01-01T09:30:40+00:00",
+   "counts": {
+    "upload": {
+     "used": 3
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 12,
+    "catalogued": 1697,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 16,
+     "with_file": 0
+    },
+    "library_rendered": 3,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 0,
+    "rendered": 3,
+    "screen_time": {
+     "scene-797f8abc76982a1a3cce348b877b6dba": 7.75,
+     "scene-bf1a8905cac65a5b783b09b72062321a": 2.88,
+     "scene-e7ebbf81af0ee48fc84014bb5a65041d": 3.0
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "53118521825",
+   "theme": "blur_club",
+   "used_ids": [
+    "scene-e7ebbf81af0ee48fc84014bb5a65041d",
+    "scene-bf1a8905cac65a5b783b09b72062321a",
+    "scene-797f8abc76982a1a3cce348b877b6dba"
+   ]
   }
  ]
 }
