@@ -13355,6 +13355,81 @@
    "hook_strategy": "music",
    "scenes": 7,
    "length_s": 13.71
+  },
+  {
+   "issue": 586,
+   "decision": "published",
+   "video_ids": [
+    "scene-e7ebbf81af0ee48fc84014bb5a65041d",
+    "scene-bf1a8905cac65a5b783b09b72062321a",
+    "scene-797f8abc76982a1a3cce348b877b6dba"
+   ],
+   "run_id": 53118521825,
+   "production": {
+    "accepted": 12,
+    "catalogued": 1697,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 16,
+     "with_file": 0
+    },
+    "library_rendered": 3,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 0,
+    "rendered": 3,
+    "screen_time": {
+     "scene-797f8abc76982a1a3cce348b877b6dba": 7.75,
+     "scene-bf1a8905cac65a5b783b09b72062321a": 2.88,
+     "scene-e7ebbf81af0ee48fc84014bb5a65041d": 3.0
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "motifs": [
+    "ballet dance",
+    "hiphop archive",
+    "nightlife dj"
+   ],
+   "style": "diamond_visuals",
+   "variant": null,
+   "theme": "blur_club",
+   "opening_clip": "scene-797f8abc76982a1a3cce348b877b6dba",
+   "pipeline": "cinematic",
+   "critic": 0.724,
+   "coherence": 0.3744,
+   "critic_parts": {
+    "technical": [],
+    "aesthetic": [
+     "material does not fit together (the edit is already the best order)"
+    ]
+   },
+   "plan": {
+    "clip_fit": 0.8454,
+    "coherence": 0.3648,
+    "distinct": 0.75,
+    "first_frame": 0.8408,
+    "fresh": 1.0,
+    "functions": 0.5228,
+    "moment": 0.7007,
+    "opening": 0.4124,
+    "picked": "owner: coherence, first_frame, fresh, moment, variety; director's minimum shares",
+    "quality": 0.4179,
+    "seconds": 13.62,
+    "steered": 0.211,
+    "total": 0.4274,
+    "variant": 2.0,
+    "variety": 0.0
+   },
+   "archival": 0,
+   "hook_strategy": "music",
+   "scenes": 4,
+   "length_s": 13.62
   }
  ]
 }
