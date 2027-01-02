@@ -11018,6 +11018,55 @@
         "bpm": 141.0
       },
       "project": "blur_club"
+    },
+    {
+      "at": "2027-01-02T19:43:24+00:00",
+      "kind": "test",
+      "run_id": 53345693811,
+      "track_id": "2461963971",
+      "video_ids": [
+        "scene-6d85817ace42040b67eed0202ece821f",
+        "scene-b6d75bef29b476f3895f4165836af9e2",
+        "scene-600c35d80a191e5631099c15abc33896",
+        "scene-8427130bd5cadb677e925e672afc4bc5",
+        "scene-39caaea9dcde1ea4f1bb08a80bbe191a",
+        "scene-08ec0ba823f35df28537606e179b9397",
+        "scene-feed2920bbf54b52f1752d53e29c269f",
+        "scene-6b5143c7a865179dc162c63ac4bff92a",
+        "scene-ca9f35892664324c693c6fdcf15b4d57",
+        "scene-c683368d3038ef4629d090b2d7f2a12f"
+      ],
+      "sha256": "4698074cc80ff3870d77cfe6f6ba060d8b535d491d81bddd3f9d0686a8d65aad",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "long",
+      "director": "diamond_visuals",
+      "bildwelt": "urban_raw",
+      "dominant_colour": "Dirty Lavender",
+      "director_version": "3.5.0",
+      "chapter": "00",
+      "variant": "A",
+      "colour_world": "urban_raw",
+      "ending": "plain",
+      "art": "2",
+      "worlds": {
+        "ballet": 0.54,
+        "dance": 0.293,
+        "club": 0.083,
+        "light": 0.083
+      },
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "tight",
+        "bpm": 140.0
+      },
+      "project": "blur_club"
     }
   ]
 }
