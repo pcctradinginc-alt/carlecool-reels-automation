@@ -64732,6 +64732,319 @@
      "quality": 0.3777
     }
    ]
+  },
+  {
+   "at": "2027-01-02T13:09:23+00:00",
+   "run_id": 53300969060,
+   "song": "carl e cool - blur club [0x]",
+   "sha256": "17069eb813e21ea6ec2bff134000fc68cf2fb6d9c67ebafc6bb3bc587ec6bfb7",
+   "caption_credits": [
+    "🎬 Visual artists & dancers: @meliafaria @elenavichi_10_ @0622.coco @aashleysuarez"
+   ],
+   "clips": [
+    {
+     "id": "scene-48321aac24592c55a80990c8b17478eb",
+     "provider": "upload",
+     "title": "Pointe shoes stepping through their own shadows on a pale studio floor, ballet, slowed down",
+     "page": "urn:carlecool:private:scene-48321aac24592c55a80990c8b17478eb",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-48321aac24592c55a80990c8b17478eb",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "meliafaria"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4092
+    },
+    {
+     "id": "scene-771b191145a6529d1021c3560e9d13d5",
+     "provider": "upload",
+     "title": "Ballet dancer in a white top at the barre, slow leg lifts on pointe",
+     "page": "urn:carlecool:private:scene-771b191145a6529d1021c3560e9d13d5",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-771b191145a6529d1021c3560e9d13d5",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "elenavichi_10_"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4353
+    },
+    {
+     "id": "scene-925d90ea8d9d51a7f74c972e49f78746",
+     "provider": "upload",
+     "title": "Two dancers in bright colours in front of a pink wooden house, hip hop street dance through a wide lens",
+     "page": "urn:carlecool:private:scene-925d90ea8d9d51a7f74c972e49f78746",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-925d90ea8d9d51a7f74c972e49f78746",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4604
+    },
+    {
+     "id": "scene-614f04d5ce20d372a9506a4006b4a43f",
+     "provider": "upload",
+     "title": "Dancer in black with flying hair in a bare rehearsal room, hip hop dance",
+     "page": "urn:carlecool:private:scene-614f04d5ce20d372a9506a4006b4a43f",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-614f04d5ce20d372a9506a4006b4a43f",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "0622.coco"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4664
+    },
+    {
+     "id": "scene-d4feecb0f4058b265ff3b64a712fc07d",
+     "provider": "upload",
+     "title": "Ballet dance – Costume change at the window",
+     "page": "urn:carlecool:private:scene-d4feecb0f4058b265ff3b64a712fc07d",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-d4feecb0f4058b265ff3b64a712fc07d",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.431
+    },
+    {
+     "id": "scene-75a89732a118d635ef26d7f5b1a022c7",
+     "provider": "upload",
+     "title": "Dancer in a black sweater at a graffiti wall, hip hop street dance at night",
+     "page": "urn:carlecool:private:scene-75a89732a118d635ef26d7f5b1a022c7",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-75a89732a118d635ef26d7f5b1a022c7",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4364
+    },
+    {
+     "id": "scene-3c64e810c05617cbc2f56f60c3f3e43e",
+     "provider": "upload",
+     "title": "Dancer in wide jeans under red fire escapes, hip hop street dance in a night courtyard",
+     "page": "urn:carlecool:private:scene-3c64e810c05617cbc2f56f60c3f3e43e",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-3c64e810c05617cbc2f56f60c3f3e43e",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.3457
+    },
+    {
+     "id": "scene-5d4a7e9ac56bf97cd7feff9ebaa2e63d",
+     "provider": "upload",
+     "title": "Friends dancing on a street at night in front of green and red neon, party mood",
+     "page": "urn:carlecool:private:scene-5d4a7e9ac56bf97cd7feff9ebaa2e63d",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-5d4a7e9ac56bf97cd7feff9ebaa2e63d",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "aashleysuarez"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4646
+    },
+    {
+     "id": "scene-1ae34236f0f1cd396ac501f293bbd417",
+     "provider": "upload",
+     "title": "Crowd with raised hands at a party in flashing light, black and white",
+     "page": "urn:carlecool:private:scene-1ae34236f0f1cd396ac501f293bbd417",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-1ae34236f0f1cd396ac501f293bbd417",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "fotosgallegos"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.39
+    },
+    {
+     "id": "scene-5d733c127332d4555acb14b625112e21",
+     "provider": "upload",
+     "title": "Ballerina in a white tutu turning on a night street under glowing orange branches, ballet",
+     "page": "urn:carlecool:private:scene-5d733c127332d4555acb14b625112e21",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-5d733c127332d4555acb14b625112e21",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "painted_pointe"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4899
+    },
+    {
+     "id": "scene-5294bf76b6e2d937627cf85ad47d6047",
+     "provider": "upload",
+     "title": "Dark silhouette of pointe shoes in front of a bright window, ballet feet",
+     "page": "urn:carlecool:private:scene-5294bf76b6e2d937627cf85ad47d6047",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-5294bf76b6e2d937627cf85ad47d6047",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "elenavichi_10_"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4138
+    },
+    {
+     "id": "scene-437d1cdd0a57dd0017011a530f8f677d",
+     "provider": "upload",
+     "title": "Friends at a blurred night party in a narrow alley with phone lights, slowed down",
+     "page": "urn:carlecool:private:scene-437d1cdd0a57dd0017011a530f8f677d",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-437d1cdd0a57dd0017011a530f8f677d",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "goori.xx"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.3606
+    },
+    {
+     "id": "scene-4e50aa9dfef8790a791fea9a72667867",
+     "provider": "upload",
+     "title": "Hip-hop street culture – Night sidewalk dance in a hoodie",
+     "page": "urn:carlecool:private:scene-4e50aa9dfef8790a791fea9a72667867",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-4e50aa9dfef8790a791fea9a72667867",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.3217
+    },
+    {
+     "id": "scene-4be717e802a081466775a03e2dc24c07",
+     "provider": "upload",
+     "title": "Ballet dancers backstage in pink tutus, dressing room lights and blue stage light",
+     "page": "urn:carlecool:private:scene-4be717e802a081466775a03e2dc24c07",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-4be717e802a081466775a03e2dc24c07",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": null,
+     "quality": 0.4055
+    }
+   ]
   }
  ]
 }
