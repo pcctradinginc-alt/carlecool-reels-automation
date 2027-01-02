@@ -23290,7 +23290,14 @@
       }
     }
   ],
-  "pending": null,
+  "pending": {
+    "track_id": "2461963977",
+    "sha256": "b8bbc379049d0f0245413a23773346e773e36e5538eaa88aa0ad689c54fb513c",
+    "at": "2027-01-02T19:13:03.363402+00:00",
+    "issue_number": 599,
+    "target": "both",
+    "provider": "zernio"
+  },
   "reconciled": [
     {
       "track_id": "2373071753",
