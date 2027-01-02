@@ -64,6 +64,9 @@ Tests zählen nicht mit. Von Hand gewählte Varianten, Vergleiche und Tests mit 
 - **Ballett:** nur Szenen mit der Freigabe `shared_ballet`; keine Paraden.
 - **Tanz:** Hip-Hop, Straßentanz und dunkle Stepptanz-Szenen (mittlere Helligkeit ≤ 0,34). Aller Stepptanz zählt
   als ein Originalvideo, also höchstens eine Szene je Reel.
+- **Seilspringen** (Wunsch vom 2. Januar) zählt zum Tanz, auch wenn die Szene unter Leichtathletik oder Boxen im Archiv
+  liegt; anderer Sport bleibt draußen. Jedes Reel bekommt dafür eine Szene angeboten, an der Stelle einer anderen
+  Tanzszene, damit das Ballett seinen Platz behält. Ob sie im Schnitt landet, entscheidet wie immer der Schnittplan.
 - **Club:** keine DJ-Pulte, Festivals oder Konzertbühnen.
 - **Lichtkunst:** Reflexe, Neon, Projektionen.
 
@@ -124,6 +127,11 @@ nachgemessen. Steht im Songteil kein Drop, entfällt er, und der Bericht sagt wa
 | `blur_to_sharp` | Ab bis zu zwei Takten vor dem Drop wird das Bild scharf, genau auf dem Drop ist es klar | Schärfe am Anfang und am Ende gegen den Originalclip |
 | `motion_echo` | Nach einem klaren Akzent hängen die letzten Bewegungen im Bild wie ein Hall | Anteil der älteren Bilder |
 | `double_exposure` | Eine zweite Welt scheint durch eine ruhige Einstellung, blendet ein und wieder aus | Beide Bilder müssen zu finden sein |
+
+**Doppelbelichtung: zuerst Seilspringen.** Im Reel vom 1. Januar ([00], Variante B) schien eine Frau mit Springseil durch
+eine Tanzszene, das gefiel dem Owner. Deshalb ist ein Seil die erste Wahl für das zweite Bild, vor Licht und Club. Ein Reel
+mit diesem Effekt bekommt zwei dunkle Seil-Szenen angeboten: eine zum Zeigen, eine zum Durchscheinen. Gibt es keine, bleibt
+alles wie vorher.
 
 Blur-to-Sharp ist das Markenzeichen, aber nicht in jedem Reel: Es wechselt sich in allen Kapiteln mit einem zweiten
 Effekt ab, und nur Variante B trägt überhaupt einen.

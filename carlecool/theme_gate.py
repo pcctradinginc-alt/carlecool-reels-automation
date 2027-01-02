@@ -112,6 +112,7 @@ def topic_rule(director: str | None, theme: str | None) -> dict | None:
     terms = {t: list(vocab.get("topics", {}).get(t, ())) for t in mine + forbid}
     return {"director": director, "theme": theme, "topics": mine, "require": info.get("require", "title"),
             "exclusive": list(info.get("exclusive") or ()), "forbid": forbid, "terms": terms,
+            "welcome": [t for t in info.get("welcome") or () if t in mine],      # ... even where the title names a forbidden one
             "era": info.get("era"), "people_theme": any(t in ("hollywood", "photography") for t in mine)}
 
 
@@ -181,7 +182,7 @@ def topic_reason(title: str, query: str = "", rule: dict | None = None) -> str |
     if not rule:
         return None
     clash = _topic_hit(title or "", rule["forbid"], rule["terms"])
-    if clash:
+    if clash and not _topic_hit(title or "", rule.get("welcome", ()), rule["terms"]):
         return f"{clash} — not {rule['theme']}"
     t = _norm(title)
     if rule.get("era") == "vintage":

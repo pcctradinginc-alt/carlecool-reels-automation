@@ -927,7 +927,7 @@ def _carrying_effect(brief: Brief, clips: Clips, plan: EditPlan, sync: MusicSync
     plan.effects, why = sampling.carry(
         kind, plan.shots, fps=FPS, turn=drop, bar=(bars[-1] - bars[0]) / (len(bars) - 1) if len(bars) > 1 else 2.0,
         points=sync.points, locked=_reserved(brief, plan.shots), groups=brief.story.get("mix_groups"),
-        durations=clips.durations, spare=clips.base,
+        durations=clips.durations, spare=clips.base, ropes=brief.story.get("ropes", ()),
         luma={i: float(d["luma"]) for i, d in enumerate(brief.dna or []) if d and d.get("luma") is not None})
     for i, eff in sorted(plan.effects.items()):
         print(f"Carrying effect, shot {i + 1}: {eff['kind']} – {eff['reason']}")

@@ -178,7 +178,7 @@ def _render(run: "ReelRun") -> None:
         if emotion:  # a clip of neither world is out of this Reel, so it cannot become the payoff
             emotion = [None if i in left_out else v for i, v in enumerate(emotion)]
         if hasattr(mix, "openers"):  # BLUR CLUB: a dancing body opens, a sharp dancing scene is the payoff
-            story_cfg.update(mix.story())
+            story_cfg.update(mix.story(), ropes=[i for i, v in enumerate(selected) if mix.rope(entries.get(v.id, {}))])
             opening_pool = mix.openers(groups, shot_dna, left_out)
             sharp = mix.payoffs(groups, shot_dna, left_out)
             emotion = [sharp.get(i) for i in range(len(selected))]

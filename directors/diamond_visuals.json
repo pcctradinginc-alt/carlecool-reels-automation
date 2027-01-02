@@ -131,7 +131,11 @@
         "dance",
         "hiphop",
         "nightlife",
-        "light_art"
+        "light_art",
+        "rope_skipping"
+      ],
+      "welcome": [
+        "rope_skipping"
       ],
       "require": "title",
       "exclusive": [

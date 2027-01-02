@@ -248,13 +248,14 @@ def plan(storyboard, features, timelines: dict, source_durations, techniques, *,
 
 
 def carry(kind: str, board, *, fps: int, turn: float | None, bar: float, points=(), locked=frozenset(), groups=None,
-          luma=None, durations=(), spare=()) -> tuple[dict, str]:
-    """({slot: effect}, why not) for the one effect that carries a Reel. `turn`: the drop of this song part."""
+          luma=None, durations=(), spare=(), ropes=()) -> tuple[dict, str]:
+    """({slot: effect}, why not) for the one effect that carries a Reel. `turn`: the drop of this song part;
+    `ropes`: clips of somebody skipping rope, the first choice for the second picture of a double exposure."""
     from .formats import starts as _starts
     st, n = _starts(board), len(board)
     ends = [a + sh.duration for a, sh in zip(st, board)]
     if kind == "double_exposure":
-        return _double_exposure(board, st, points, locked, groups or {}, luma or {}, durations, spare)
+        return _double_exposure(board, st, points, locked, groups or {}, luma or {}, durations, spare, ropes)
     if turn is None:
         return {}, "no drop in this song part"
     if kind == "blur_to_sharp":
@@ -285,23 +286,27 @@ def carry(kind: str, board, *, fps: int, turn: float | None, bar: float, points=
     raise ValueError(f"unknown carrying effect {kind!r}")
 
 
-def _double_exposure(board, st, points, locked, groups, luma, durations, spare) -> tuple[dict, str]:
-    """A dancing shot with a second world in it, a calm one if there is one: a dark clip with lights shines through best."""
+def _double_exposure(board, st, points, locked, groups, luma, durations, spare, ropes=()) -> tuple[dict, str]:
+    """A dancing shot with a second world in it, a calm one if there is one: a dark clip with lights shines through best.
+    Owner, 2 Jan: rope skipping through a dance is what he wants to see again, so a rope comes before any light."""
     free = [i for i in range(1, len(board) - 1) if i not in locked and board[i].duration >= DOUBLE_MIN_S]
     strokes = {i: sum(st[i] - 1e-3 <= p < st[i] + board[i].duration for p in points) for i in free}
     order = ("light", "club", "ballet", "dance")
-    for i in sorted(free, key=lambda i: (groups.get(board[i].source_index) not in ("ballet", "dance"), strokes[i] > 0,
-                                         -board[i].duration, i)):
+    for i in sorted(free, key=lambda i: (groups.get(board[i].source_index) not in ("ballet", "dance"), board[i].source_index in ropes,
+                                         strokes[i] > 0, -board[i].duration, i)):
         own, length = board[i].source_index, board[i].duration
-        rest = [k for k in spare if k != own and groups.get(k) != groups.get(own) and durations[k] >= length + 0.1]
+        rest = [k for k in spare if k != own and durations[k] >= length + 0.1
+                and ((k in ropes) != (own in ropes) or groups.get(k) != groups.get(own))]
         if not rest:
             continue
         shown = {sh.source_index for sh in board}
-        other = min(rest, key=lambda k: (order.index(groups.get(k)) if groups.get(k) in order else 9, k in shown,
+        other = min(rest, key=lambda k: (k not in ropes, k in ropes and k in shown,
+                                         order.index(groups.get(k)) if groups.get(k) in order else 9, k in shown,
                                          luma.get(k, 0.5), k))
         return {i: {"kind": "double_exposure", "partner": other, "partner_offset": round((durations[other] - length) / 2, 3),
                     "opacity": DOUBLE_OPACITY, "length_s": round(length, 4),
-                    "reason": f"{groups.get(other)} shines through {groups.get(own)} from {st[i]:.2f} s on"}}, ""
+                    "reason": f"{'rope skipping' if other in ropes else groups.get(other)} shines through {groups.get(own)} "
+                              f"from {st[i]:.2f} s on"}}, ""
     return {}, "no second world with enough footage" if free else "no shot long enough between opening and ending"
 
 
