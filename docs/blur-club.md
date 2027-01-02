@@ -192,9 +192,9 @@ Workflow „make and review Reel“: `mode: dry-run`, `style: diamond_visuals`, 
 laufenden Tests. Aus einem anderen Branch als `main` ist nur dieser Weg erlaubt.
 
 **Test nur mit bestimmten Aufnahmen:** Feld `footage`, zum Beispiel `CEC-HIP-056:075`. Das Reel besteht dann ausschließlich aus
-Szenen dieser Aufnahmen; die Bildwelten richten sich nach dem, was sie zeigen. Ohne Ballett im Bild steht statt
-`#undergroundballet` der Hashtag `#streetdance` in der Caption (`hashtag_without_ballet`). Alle Rechte- und Pflichtprüfungen gelten
-weiter. Geplante Reels kennen das Feld nicht.
+Szenen dieser Aufnahmen; die Bildwelten richten sich nach dem, was sie zeigen. In der Caption stehen
+`#ballet` und `#streetdance` nur, wenn beides zu sehen ist (`hashtags_shown`). Alle Rechte- und Pflichtprüfungen gelten weiter.
+Geplante Reels kennen das Feld nicht.
 
 **Ein gelungenes Testvideo zur Freigabe schicken:** Feld `approve_run` mit der Run-ID des Tests. Es entsteht kein neues Reel,
 sondern genau diese Datei kommt mit Freigabeknopf. Sie wird dreifach erkannt: am Verlauf auf `main`, an der Test-Mail im

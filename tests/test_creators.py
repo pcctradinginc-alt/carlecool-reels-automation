@@ -117,7 +117,7 @@ def test_the_ep_caption_names_the_shown_creators_before_the_hashtags():
     text = reel(DANCER, film, dict(DANCER, creator_handle="not.shown"), used=(True, True, False))["caption"]
     assert text == ("BLUR CLUB [0x] — System Overload\nGrace against chaos.\n\n🎧 Music by @carl_e_cool\n"
                     "🟠 on SoundCloud: soundcloud.com/carlecool/do-ya\n🎬 Film: @kino_k · Dance: @ada.moves\n\n"
-                    "#carlecool #blurclub #undergroundballet #experimentaldance #jerseyclub")
+                    "#carlecool #blurclub #ballet #streetdance #jerseyclub")
 
 
 @pytest.mark.parametrize("record", [None, READ, dict(READ, creator_role="dancer"), dict(DANCER, creator_role="uploader"),

@@ -3,8 +3,8 @@
  "note": "BLUR CLUB EP: the one place for songs, chapters, shares, colours and variants (carlecool/blur_club.py, docs/blur-club.md). Shares are guide values over many Reels, never a reason to stop one.",
  "label": "BLUR CLUB EP",
  "claim": "Grace against chaos.",
- "hashtags": ["#blurclub", "#undergroundballet", "#experimentaldance"],
- "hashtag_without_ballet": "#streetdance",
+ "hashtags": ["#blurclub"],
+ "hashtags_shown": {"ballet": "#ballet", "dance": "#streetdance"},
  "playlist_url": "https://soundcloud.com/carlecool/sets/blur-club",
  "phase": "start",
  "shares": {

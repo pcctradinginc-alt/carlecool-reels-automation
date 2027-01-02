@@ -1,4 +1,6 @@
 """BLUR CLUB trial of chosen recordings (form of the daily Reel, field `footage`): these and nothing else."""
+import json
+
 import pytest
 
 from carlecool import blur_club, mixes
@@ -52,8 +54,17 @@ def test_the_field_reaches_manual_runs_only():
     assert yaml.safe_load(text)[True]["workflow_dispatch"]["inputs"]["footage"]["default"] == ""
 
 
-def test_no_hashtag_says_ballet_when_no_ballet_is_shown():
+def test_a_hashtag_only_names_what_is_shown():
     both = blur_club.caption("0x", {"ballet": 0.4, "dance": 0.6})["hashtags"]
-    assert both == blur_club.caption("0x")["hashtags"] == ["#carlecool", "#blurclub", "#undergroundballet", "#experimentaldance", "#jerseyclub"]
+    assert both == blur_club.caption("0x")["hashtags"] == ["#carlecool", "#blurclub", "#ballet", "#streetdance", "#jerseyclub"]
     assert blur_club.caption("0x", {"ballet": 0.0, "dance": 1.0})["hashtags"] == [
-        "#carlecool", "#blurclub", "#streetdance", "#experimentaldance", "#jerseyclub"]
+        "#carlecool", "#blurclub", "#streetdance", "#jerseyclub"]
+    assert blur_club.caption("ff", {"ballet": 1.0, "dance": 0.0})["hashtags"] == ["#carlecool", "#blurclub", "#ballet"]
+
+
+def test_no_more_hashtags_than_the_platforms_take():
+    doc = json.loads(blur_club.CONFIG.read_text(encoding="utf-8"))
+    assert all(len(blur_club.caption(code)["hashtags"]) <= 5 for code in doc["chapters"])
+    doc["hashtags"] = ["#blurclub", "#one"]         # [0x] has one of its own: six
+    with pytest.raises(ValueError, match="hashtags"):
+        blur_club.check(doc)
