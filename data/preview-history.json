@@ -11067,6 +11067,50 @@
         "bpm": 140.0
       },
       "project": "blur_club"
+    },
+    {
+      "at": "2027-01-02T19:57:32+00:00",
+      "kind": "daily",
+      "run_id": 53346725068,
+      "track_id": "2461963974",
+      "video_ids": [
+        "scene-3bf84ed9143495e0da47f891b92bc0f6",
+        "scene-308cd9e8ac8207155d97903f3052657e",
+        "scene-3c46d5a7530938ca80132c37a9eafd76",
+        "scene-f04d42f759da0b476a61a4aa8b46d585",
+        "scene-f82bc4677f096a460847810f8f52af46"
+      ],
+      "sha256": "b4d6ee70668beeb06fd6f2ed33ff6a4a4e946605094f81786eef24f1612e1e45",
+      "trigger": "schedule",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "cover_pastel",
+      "dominant_colour": "Peach Afterglow",
+      "director_version": "3.5.0",
+      "chapter": "ff",
+      "variant": "A",
+      "colour_world": "cover_pastel",
+      "ending": "cover",
+      "worlds": {
+        "ballet": 0.251,
+        "dance": 0.281,
+        "club": 0.125,
+        "light": 0.343
+      },
+      "slot": "2027-01-02-5",
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "spacious",
+        "bpm": 141.0
+      },
+      "project": "blur_club"
     }
   ]
 }
