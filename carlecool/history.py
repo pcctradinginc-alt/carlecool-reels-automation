@@ -204,7 +204,7 @@ def record_preview_delivery(metadata: dict, *, run_id: int, kind: str = "daily",
     for key in ("edit_arm", "edit_pair", "edit_take"):  # one-scene test (edit_test.py)
         if facts.get(key):
             new_entry[key] = str(facts[key])
-    for key in ("chapter", "variant", "carry", "colour_world", "ending", "art"):  # BLUR CLUB: the next Reel takes another variant
+    for key in ("chapter", "variant", "carry", "colour_world", "ending"):  # BLUR CLUB: the next Reel takes another variant
         if (facts.get("ep") or {}).get(key):
             new_entry[key] = str(facts["ep"][key])
     if new_entry.get("chapter") and metadata.get("blur_club_mix"):  # ... and makes up for a world that fell behind

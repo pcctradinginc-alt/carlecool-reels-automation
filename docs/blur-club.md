@@ -34,22 +34,8 @@ verschiedene Clips, als ein Reel heute bekommt, und würden die Schnitte langsam
 dafür umgezogen: [0x] C von 98,52 auf 88,32 s (sonst liefe es in das stille Ende des Songs) und [ff] B von 104,40 auf 86,91 s (sonst über
 das Songende hinaus).
 
-## Kunst-Schnitte
-
-Zwei bis vier Bilder aus einem Design-Video des Archivs liegen je etwa eine halbe Sekunde (0,28 bis 0,65 s, zusammen höchstens 2 s) über
-dem fertigen Film (`art_cuts.py`, Werte unter `art`). Sie sind Schmuck und keine Szene:
-
-- **Zuletzt, wie das Cover am Ende.** Schnitt, Bewegungen auf dem Takt und Loop werden ohne sie geplant, gerendert und geprüft und sind mit
-  und ohne sie gleich. In den Bildanteilen zählen sie nicht mit.
-- **Auf der Musik:** Anfang auf einem Schnitt mit hörbarem Akzent, Ende auf einem der nächsten oder, wo
-  länger keiner zu hören ist, auf dem nächsten Taktschlag; die stärksten Akzente zuerst, mindestens 3 s Abstand. Der Rückschnitt zählt in der Pflichtprüfung `cuts` als eigener Schnitt.
-- **Nie** in den ersten 2 s, auf der stärksten Szene, in einem Break, auf einem Effekt oder Lichtschein, über einer Bewegung auf dem Takt,
-  unter dem Cover oder an der Loop-Naht. Nie in Variante C. Ist für weniger als zwei Platz, kommt keiner; die Mail nennt es.
-- **Ein Stil je Reel:** alle aus einem Design-Video, jedes Mal das am längsten nicht gezeigte, in den Farben des Kapitels. Gewählt werden
-  klare, kontrastreiche Bilder ohne lesbare Schrift, möglichst kein Motiv doppelt.
-- **Rechte und Creator** wie bei jedem anderen Clip: Freigabe im Archiv, Nachweis im Reel, Nennung in der Caption.
-
-Aus: `"on": false`. Neue Design-Videos kommen dazu, indem ihre Aufnahme unter `recordings` steht (`CEC-ART-` gilt für alle dieser Reihe).
+Kurze Bilder aus Design-Videos über dem fertigen Film ("Kunst-Schnitte") gab es am 2. Januar in drei Testvideos. Der Eigentümer fand die
+Fassungen ohne sie besser, deshalb sind sie wieder ausgebaut (PR 600 zeigt den Code). Die Design-Videos bleiben im privaten Archiv.
 
 ## Bildwelten
 

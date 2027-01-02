@@ -89,6 +89,5 @@
    }
   }
  },
- "long_cut": {"avg": [3.2, 5.6], "min": 2.0, "max": 8.5, "slowmo": [0.0, 0.5]},
- "art": {"on": true, "recordings": ["CEC-ART-", "CEC-INF-018"], "count": [2, 4], "seconds": [0.28, 0.65], "total_s": 2.0, "apart_s": 3.0}
+ "long_cut": {"avg": [3.2, 5.6], "min": 2.0, "max": 8.5, "slowmo": [0.0, 0.5]}
 }

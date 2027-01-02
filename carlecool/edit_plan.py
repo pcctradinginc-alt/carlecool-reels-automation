@@ -184,7 +184,6 @@ class EditPlan:
     pans: dict = field(default_factory=dict)             # cut → direction of a matching pan
     effects: dict = field(default_factory=dict)          # shot → sampling effect
     beat: dict = field(default_factory=dict)             # shot → small zooms on the beat (beat_zoom.plan)
-    art: dict = field(default_factory=dict)              # shot → picture over its first frames (art_cuts.plan)
     specials: dict | None = None                         # the director's special transitions, counted
     durations: tuple = ()                                # of the clips
     # how it was decided (report only)
@@ -238,8 +237,6 @@ class EditPlan:
         for i, effect in self.effects.items():
             if not 0 <= i < n or effect.get("partner") in brief.exclude_sources:
                 raise PlanError("Edit plan: an effect points to footage that is not in this Reel")
-        if any(not 0 < i < n - 1 or not 0 < a["frames"] < round(self.shots[i].duration * FPS) for i, a in self.art.items()):
-            raise PlanError("Edit plan: an art cut lies on the loop or covers a whole shot")
         planned = round(sum(s.duration for s in self.shots) * FPS)
         if abs(planned - self.frames) > BRIDGED:
             raise PlanError(f"Edit plan: the shots fill {planned} of {self.frames} frames")
@@ -256,7 +253,6 @@ class EditPlan:
         self.look, self.moves = tuple(map(_fixed, self.look)), tuple(map(_fixed, self.moves))
         self.effects = _fixed({i: _fixed(effect) for i, effect in self.effects.items()})
         self.beat = _fixed({i: tuple(map(_fixed, zooms)) for i, zooms in self.beat.items()})
-        self.art = _fixed({i: _fixed(a) for i, a in self.art.items()})
         self.pans, self.payoff = _fixed(self.pans), _fixed(self.payoff)
         self.format = _fixed(self.format) if self.format else self.format
         self.__dict__["_locked"] = True
