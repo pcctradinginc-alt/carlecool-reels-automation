@@ -10879,6 +10879,53 @@
         "bpm": 141.0
       },
       "project": "blur_club"
+    },
+    {
+      "at": "2027-01-02T13:09:22+00:00",
+      "kind": "revision",
+      "run_id": 53300969060,
+      "track_id": "2461963977",
+      "video_ids": [
+        "scene-48321aac24592c55a80990c8b17478eb",
+        "scene-771b191145a6529d1021c3560e9d13d5",
+        "scene-614f04d5ce20d372a9506a4006b4a43f",
+        "scene-75a89732a118d635ef26d7f5b1a022c7",
+        "scene-3c64e810c05617cbc2f56f60c3f3e43e",
+        "scene-5d4a7e9ac56bf97cd7feff9ebaa2e63d",
+        "scene-5294bf76b6e2d937627cf85ad47d6047",
+        "scene-4be717e802a081466775a03e2dc24c07"
+      ],
+      "sha256": "17069eb813e21ea6ec2bff134000fc68cf2fb6d9c67ebafc6bb3bc587ec6bfb7",
+      "trigger": "issue_comment",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "narrative",
+      "director": "diamond_visuals",
+      "bildwelt": "neon_pastel",
+      "dominant_colour": "Acid Concrete",
+      "director_version": "3.5.0",
+      "chapter": "0x",
+      "variant": "B",
+      "carry": "motion_echo",
+      "colour_world": "neon_pastel",
+      "ending": "cover",
+      "worlds": {
+        "ballet": 0.563,
+        "dance": 0.373,
+        "club": 0.064,
+        "light": 0.0
+      },
+      "music": {
+        "tempo": "fast",
+        "sound": "bright",
+        "drive": "groove",
+        "space": "spacious",
+        "bpm": 141.0
+      },
+      "project": "blur_club"
     }
   ]
 }
