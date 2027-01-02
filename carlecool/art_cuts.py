@@ -25,16 +25,6 @@ CLEAR_S = 0.12               # a movement on the music keeps this distance from 
 ON_ACCENT_S = 0.08           # an art cut begins and ends at most this far from an accent (quality_gate: cuts)
 
 
-def check(rules: dict) -> dict:
-    """The settings, or ValueError."""
-    lo, hi = rules["count"]
-    short, long = rules["seconds"]
-    if not (isinstance(rules["on"], bool) and 1 <= lo <= hi <= 4 and 0.25 <= short < long <= 0.7
-            and 0 < rules["total_s"] <= 2.0 and rules["apart_s"] >= 1.0 and rules["recordings"]):
-        raise ValueError("blur-club.json, art: on, count, seconds, total_s, apart_s or recordings")
-    return rules
-
-
 def pictures(path, seconds: float) -> list[tuple[int, int]]:
     """(first frame, frames) at 24 fps of the stretches that show one picture without a change for `seconds` up to one second:
     the clearest first, and one that looks like another only after all that do not. A video that moves all the time has no
