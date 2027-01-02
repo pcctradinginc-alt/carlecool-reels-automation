@@ -29,6 +29,7 @@ READ_WIDTH = 1080       # text recognition: the numbers under the icons are smal
 EDGE_WIDTH = 270
 SEEN = 0.6              # read in at least this share of the frames
 MIN_SIDE = 480          # smaller cuts look soft in a Reel (1080 wide)
+MIN_SMALL = 360         # ... and this one for single recordings the owner wants all the same ("small_cut_ok" in the delivery list)
 MIN_MOTION = 0.5        # share of the film's movement a cut has to keep
 MIN_DANCE = 0.7         # dance is only shown whole: no scene without the legs
 WARN_MOTION = 0.8
@@ -419,9 +420,10 @@ def known(told: str, whole: bool) -> bool:
     return told == "instagram" and whole
 
 
-def study(src, told: str = "", avoid=()) -> dict:
+def study(src, told: str = "", avoid=(), small: bool = False) -> dict:
     """What the import needs to know about one recording: app, creator, zones and the clean places. `refused` names why no
-    clean scene can be cut from it. `told`: the app the delivery list names; `avoid`: places of the surface seen by eye."""
+    clean scene can be cut from it. `told`: the app the delivery list names; `avoid`: places of the surface seen by eye;
+    `small`: the owner wants this recording although its clean picture is smaller than MIN_SIDE."""
     frames = pictures(src)
     if len(frames) < 4:
         raise ValueError("No frames")
@@ -448,7 +450,7 @@ def study(src, told: str = "", avoid=()) -> dict:
                             NAME_LINE if app == "instagram" and whole else None)
     result["zones"] += [tuple(z) for z in avoid]
     areas = places(w, h, result["zones"])
-    if not areas or (areas[0][3] - areas[0][1]) * 9 / 16 < MIN_SIDE:
+    if not areas or (areas[0][3] - areas[0][1]) * 9 / 16 < (MIN_SMALL if small else MIN_SIDE):
         return dict(result, refused="crop too small")
     result["areas"] = [list(a) for a in areas]
     result["marks"] = sorted({m for a in areas for m in marks(per_frame, (a[0] / w, a[1] / h, a[2] / w, a[3] / h))})

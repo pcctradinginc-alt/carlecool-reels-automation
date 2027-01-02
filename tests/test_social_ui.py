@@ -1,6 +1,8 @@
 """Screen recordings of the apps: the surface is found, the cut stays clean, authorship marks are never cut away.
 
 The recordings are drawn here; the words are given instead of read, so the tests need no text recognition."""
+import hashlib
+import io
 import json
 import subprocess
 
@@ -91,6 +93,31 @@ def test_a_dance_is_not_cut_in_half(recording, monkeypatch):
 
 def test_a_picture_that_would_be_too_small_is_refused(recording):
     assert social_ui.study(recording(IG))["refused"] == "crop too small"
+
+
+def test_the_owner_can_let_in_one_small_recording(recording, monkeypatch, tmp_path):
+    """2 Jan: four wide club films, 375 to 474 pixels after the cut. Only a recording marked so in the delivery list."""
+    path = recording(IG)
+    monkeypatch.setattr(social_ui, "MIN_SMALL", 300)        # the drawn recording is small
+    found = social_ui.study(path, small=True)
+    assert not found["refused"] and not any(overlaps(area, box) for _, box in IG for area in found["areas"])
+    assert "geringe Auflösung" in " ".join(social_ui.framing(path, found["areas"], found["rows"])["warnings"])
+    monkeypatch.setattr(social_ui, "MIN_SMALL", 470)
+    assert social_ui.study(path, small=True)["refused"] == "crop too small"                 # not without any limit
+
+    asked = []
+    monkeypatch.setattr(camera_batch, "restore", lambda client, item, path: path.write_bytes(b"x"))
+    monkeypatch.setattr(scene_import, "validate_media", lambda path: None)
+    monkeypatch.setattr(creators, "remember", lambda *a: None)
+    monkeypatch.setattr(social_ui, "study", lambda src, told, avoid, small: asked.append(small) or
+                        {"app": "instagram", "creator": {}, "refused": "crop too small"})
+    client = type("Store", (), {"get_object": lambda self, **k: {"Body": io.BytesIO(b"x")}})()
+    item = {"id": "CEC-NGT-000", "theme": "nightlife_dj", "director": "dexter_navy", "rights": "licensed", "licence": "Permission",
+            "licence_url": "https://example.org/permission", "owner_reviewed": True, "download_authorized": True, "consent": True,
+            "sha256": hashlib.sha256(b"x").hexdigest(), "app_recording": True}
+    for more in ({}, {"small_cut_ok": True}, {"small_cut_ok": "yes"}):
+        assert camera_batch.import_camera(camera_batch.CameraJob(item, **more), client, "b")["accepted"] == 0
+    assert asked == [False, True, False]
 
 
 def test_readings_that_do_not_agree_are_no_reading():

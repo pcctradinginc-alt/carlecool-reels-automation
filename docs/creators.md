@@ -26,7 +26,7 @@ eigene Engine: `carlecool/creators.py` und `carlecool/social_ui.py` hängen an d
 | --- | --- |
 | Signatur, ©, @Name, TikTok- oder CapCut-Zeichen **im Film** | wird nie weggeschnitten; der Eintrag sperrt das Original, bis eine saubere Datei da ist |
 | zu wenig Bewegung im Ausschnitt | unter 50 %, bei Tanz und Ballett unter 70 % |
-| Ausschnitt zu klein | unter 480 Pixel Breite |
+| Ausschnitt zu klein | unter 480 Pixel Breite; unter 360, wenn der Owner genau diese Aufnahme trotzdem will (`"small_cut_ok": true` in der Lieferliste) |
 | Reste der App im fertigen Clip | immer |
 
 Hinweise statt Sperre (stehen in der Mail): Bewegung unter 80 %, Kopf angeschnitten, unter 720 Pixel Breite, Schrift im Bild.

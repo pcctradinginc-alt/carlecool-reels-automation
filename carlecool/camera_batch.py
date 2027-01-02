@@ -82,7 +82,8 @@ def import_camera(item, client, bucket):
         from . import social_ui
         told = item.get("app_recording") is True
         seen = social_ui.study(path, (item.get("creator") or {}).get("creator_platform") or "" if told else "",
-                               overlay_zones(item)) if told or social_ui.phone_screen(path) else None
+                               overlay_zones(item), item.get("small_cut_ok") is True
+                               ) if told or social_ui.phone_screen(path) else None
         if seen and not told and not seen["app"] and social_ui.finished(path)["clean"]:
             seen = None         # as narrow as a phone, but nothing of an app in it
         if seen:
