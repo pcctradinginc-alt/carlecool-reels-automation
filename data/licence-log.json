@@ -66927,6 +66927,353 @@
      "quality": 0.3961
     }
    ]
+  },
+  {
+   "at": "2027-01-02T20:40:23+00:00",
+   "run_id": 53353285635,
+   "song": "carl e cool - blur club [0x]",
+   "sha256": "79e91e82e1d1aa0c47293643602b8ffc31fb0f10cab9060cd8f3700a7794e6fb",
+   "caption_credits": [
+    "🎬 Visual artists & dancers: @gloriarabiee @strobfy @stefanschuster"
+   ],
+   "clips": [
+    {
+     "id": "scene-951b7ab389bc32a2f15b0ad257fb4c04",
+     "provider": "upload",
+     "title": "House party in red light, friends dancing in a packed room, nightlife phone camera look",
+     "page": "urn:carlecool:private:scene-951b7ab389bc32a2f15b0ad257fb4c04",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-951b7ab389bc32a2f15b0ad257fb4c04",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4493
+    },
+    {
+     "id": "scene-df9c6154b2406462245c93d61811fbba",
+     "provider": "upload",
+     "title": "Friends dancing in a dark club under red light and neon lines, blurred",
+     "page": "urn:carlecool:private:scene-df9c6154b2406462245c93d61811fbba",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-df9c6154b2406462245c93d61811fbba",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "gloriarabiee"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3305
+    },
+    {
+     "id": "scene-67b4031be182d18d32b25a678140d339",
+     "provider": "upload",
+     "title": "Ice dancer in a long arabesque on a night rink, blue and red light on the ice, ballet lines",
+     "page": "urn:carlecool:private:scene-67b4031be182d18d32b25a678140d339",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-67b4031be182d18d32b25a678140d339",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4329
+    },
+    {
+     "id": "scene-ce5881c240777d6d4e53fe62ff5b0299",
+     "provider": "upload",
+     "title": "Laughing woman in a trench coat twirling through a hotel corridor, nightlife camcorder look",
+     "page": "urn:carlecool:private:scene-ce5881c240777d6d4e53fe62ff5b0299",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-ce5881c240777d6d4e53fe62ff5b0299",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.386
+    },
+    {
+     "id": "scene-bfa0b3bc2fcda7887e207e4222f4083c",
+     "provider": "upload",
+     "title": "Dancer in black under a single lamp in a dark wooden tunnel at night, hip hop street dance",
+     "page": "urn:carlecool:private:scene-bfa0b3bc2fcda7887e207e4222f4083c",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-bfa0b3bc2fcda7887e207e4222f4083c",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "go._guma_____"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3755
+    },
+    {
+     "id": "scene-1d407e19533db52959ef24ef3453b96f",
+     "provider": "upload",
+     "title": "Ballet dance – Studio solo with traveling steps and turns",
+     "page": "urn:carlecool:private:scene-1d407e19533db52959ef24ef3453b96f",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-1d407e19533db52959ef24ef3453b96f",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4539
+    },
+    {
+     "id": "scene-a8ebed4618bcd76f429a052163a42ec4",
+     "provider": "upload",
+     "title": "Ballet – Corps in stage fog",
+     "page": "urn:carlecool:private:scene-a8ebed4618bcd76f429a052163a42ec4",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-a8ebed4618bcd76f429a052163a42ec4",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3248
+    },
+    {
+     "id": "scene-92bf683eee7eddf40488387846957964",
+     "provider": "upload",
+     "title": "Dancer in black on a night street, hip hop street dance with a long shadow on concrete",
+     "page": "urn:carlecool:private:scene-92bf683eee7eddf40488387846957964",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-92bf683eee7eddf40488387846957964",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4296
+    },
+    {
+     "id": "scene-5b49712383c41ce4acc2b376b736b7ee",
+     "provider": "upload",
+     "title": "Hip-hop street culture – Night sidewalk dance in a hoodie",
+     "page": "urn:carlecool:private:scene-5b49712383c41ce4acc2b376b736b7ee",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-5b49712383c41ce4acc2b376b736b7ee",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.287
+    },
+    {
+     "id": "scene-e1497c67d59c6f66f6d505c7ca186489",
+     "provider": "upload",
+     "title": "Two dancers in black hooded jackets in front of night towers, hip hop street dance",
+     "page": "urn:carlecool:private:scene-e1497c67d59c6f66f6d505c7ca186489",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-e1497c67d59c6f66f6d505c7ca186489",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4397
+    },
+    {
+     "id": "scene-7f145e56b5540d8a51f9ce46d9d1c28d",
+     "provider": "upload",
+     "title": "Ballerina in a white tutu turning on a night street under glowing orange branches, ballet",
+     "page": "urn:carlecool:private:scene-7f145e56b5540d8a51f9ce46d9d1c28d",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-7f145e56b5540d8a51f9ce46d9d1c28d",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "painted_pointe"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4212
+    },
+    {
+     "id": "scene-6da4830d99adf42d84c80305863cd916",
+     "provider": "upload",
+     "title": "Dancer with long red hair and a denim jacket in a city courtyard, hip hop dance with the arms",
+     "page": "urn:carlecool:private:scene-6da4830d99adf42d84c80305863cd916",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-6da4830d99adf42d84c80305863cd916",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "sogii_ri80"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4427
+    },
+    {
+     "id": "scene-075093e4f7ccb4ee4d30e51af99eb38f",
+     "provider": "upload",
+     "title": "Ballet dance – Pointe extensions in wood paneled studio",
+     "page": "urn:carlecool:private:scene-075093e4f7ccb4ee4d30e51af99eb38f",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-075093e4f7ccb4ee4d30e51af99eb38f",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4065
+    },
+    {
+     "id": "scene-f793478d3a6eb4f013215a0e8bc878f7",
+     "provider": "upload",
+     "title": "Ballet dance – Pink solo and pointe ribbons",
+     "page": "urn:carlecool:private:scene-f793478d3a6eb4f013215a0e8bc878f7",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-f793478d3a6eb4f013215a0e8bc878f7",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3999
+    },
+    {
+     "id": "scene-ae639298b41adacfd6521e7a815c145e",
+     "provider": "upload",
+     "title": "Ballet dance – Street dance in a crowd",
+     "page": "urn:carlecool:private:scene-ae639298b41adacfd6521e7a815c145e",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-ae639298b41adacfd6521e7a815c145e",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4352
+    },
+    {
+     "id": "scene-55cac90356924266e88de68a4990d15a",
+     "provider": "upload",
+     "title": "Ballet dance – Crosswalk ensemble",
+     "page": "urn:carlecool:private:scene-55cac90356924266e88de68a4990d15a",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-55cac90356924266e88de68a4990d15a",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4005
+    },
+    {
+     "id": "scene-a5a1da0f2c6cf3828380c35b13796596",
+     "provider": "upload",
+     "title": "Montage of raised hands, a drawn plant and a cactus as a black and white pattern",
+     "page": "urn:carlecool:private:scene-a5a1da0f2c6cf3828380c35b13796596",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-a5a1da0f2c6cf3828380c35b13796596",
+     "used_at": "2027-01-02",
+     "motif": "infinite motion",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "strobfy"
+       }
+      },
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "stefanschuster"
+       }
+      }
+     ],
+     "library": false,
+     "shot_size": null,
+     "quality": null
+    }
+   ]
   }
  ]
 }
