@@ -130,19 +130,19 @@
    }
   },
   "diamond_visuals": {
-   "deliveries": 22,
-   "regular": 8,
+   "deliveries": 24,
+   "regular": 10,
    "manual_tests": 5,
-   "revisions": 0,
+   "revisions": 1,
    "one_off_tests": 9,
    "unclassified": 0,
-   "published": 4,
+   "published": 5,
    "published_by_class": {
-    "unknown": 4
+    "unknown": 5
    },
-   "discarded": 6,
-   "rejected": 6,
-   "approval_rate": 0.4,
+   "discarded": 7,
+   "rejected": 7,
+   "approval_rate": 0.417,
    "rejection_reasons": {
     "picture_and_sound": 4,
     "coherence": 1,
@@ -153,10 +153,11 @@
     "weak_ending": 1,
     "missing_climax": 1,
     "footage_or_theme": 1,
-    "too_little_variety": 1
+    "too_little_variety": 1,
+    "repetition": 1
    },
    "themes": {
-    "blur_club": 15,
+    "blur_club": 17,
     "grace_grit": 4,
     "street_sports": 3
    },
@@ -165,7 +166,7 @@
     "3.2.0": 1,
     "3.3.0": 4,
     "3.4.0": 3,
-    "3.5.0": 14
+    "3.5.0": 16
    },
    "platforms": {
     "tiktok": {
@@ -574,9 +575,9 @@
   }
  },
  "production_success": {
-  "slots": 145,
-  "delivered": 142,
-  "success_rate": 0.979,
+  "slots": 147,
+  "delivered": 144,
+  "success_rate": 0.98,
   "directors": {
    "unknown": {
     "slots": 59,
@@ -621,8 +622,8 @@
     "success_rate": 1.0
    },
    "diamond_visuals": {
-    "slots": 8,
-    "delivered": 8,
+    "slots": 10,
+    "delivered": 10,
     "failed_or_open": 0,
     "success_rate": 1.0
    }
@@ -724,8 +725,8 @@
     "success_rate": 1.0
    },
    "diamond_visuals/blur_club": {
-    "attempts": 5,
-    "delivered": 5,
+    "attempts": 7,
+    "delivered": 7,
     "success_rate": 1.0
    },
    "diamond_visuals/grace_grit": {
