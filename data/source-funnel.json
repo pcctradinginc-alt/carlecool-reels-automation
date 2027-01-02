@@ -2,79 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-24T09:58:23+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 34,
-     "missing_cache": 10,
-     "searches": 18
-    },
-    "peertube": {
-     "missing_cache": 3
-    },
-    "pixabay": {
-     "content_excluded": 37,
-     "missing_cache": 11,
-     "raw_hits": 803,
-     "searches": 24
-    },
-    "prelinger": {
-     "content_excluded": 24,
-     "raw_hits": 73,
-     "searches": 1
-    },
-    "upload": {
-     "used": 5
-    },
-    "wikimedia": {
-     "content_excluded": 2,
-     "missing_cache": 5,
-     "raw_hits": 49,
-     "searches": 10
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1581,
-    "downloaded": 16,
-    "library": {
-     "catalogued_director": 5,
-     "eligible": 12,
-     "reserve_locked": 0,
-     "selected": 8,
-     "with_file": 0
-    },
-    "library_rendered": 5,
-    "on_theme": 22,
-    "on_theme_left_out": {
-     "geDDHDUlTL": "look-alike cut"
-    },
-    "reachable": 18,
-    "rendered": 5,
-    "screen_time": {
-     "scene-0f623ae4dc48db9ac6cc77006063695a": 0.54,
-     "scene-235052617682e2dd725ce49b045399c0": 3.25,
-     "scene-5d8a0b6b4714b39757cf1938345d57c8": 1.83,
-     "scene-5d99c92fdd9d4b3667e37240c4c0f610": 0.88,
-     "scene-91d5c8816cdb99c97981c491ff98a0b2": 2.5
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 10
-    }
-   },
-   "run": "51550262634",
-   "theme": "street_sports",
-   "used_ids": [
-    "scene-5d8a0b6b4714b39757cf1938345d57c8",
-    "scene-5d99c92fdd9d4b3667e37240c4c0f610",
-    "scene-235052617682e2dd725ce49b045399c0",
-    "scene-0f623ae4dc48db9ac6cc77006063695a",
-    "scene-91d5c8816cdb99c97981c491ff98a0b2"
-   ]
-  },
-  {
    "at": "2026-12-24T09:59:43+00:00",
    "counts": {
     "coverr": {
@@ -7103,6 +7030,34 @@
    },
    "kind": "library",
    "run": "53201139992",
+   "theme": "library",
+   "used_ids": []
+  },
+  {
+   "at": "2027-01-02T02:44:25+00:00",
+   "counts": {
+    "coverr": {
+     "refetched": 3,
+     "searches": 8
+    },
+    "peertube": {
+     "content_excluded": 1,
+     "raw_hits": 15,
+     "searches": 3
+    },
+    "pixabay": {
+     "content_excluded": 8,
+     "raw_hits": 300,
+     "refetched": 9,
+     "searches": 8
+    },
+    "wikimedia": {
+     "raw_hits": 3,
+     "searches": 4
+    }
+   },
+   "kind": "library",
+   "run": "53237111373",
    "theme": "library",
    "used_ids": []
   }
