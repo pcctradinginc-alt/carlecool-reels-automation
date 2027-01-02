@@ -250,7 +250,7 @@ def test_none_in_the_calm_variant_and_none_when_switched_off(archive, monkeypatc
 def test_the_settings_are_checked():
     for change in ({"count": [3, 2]}, {"count": [2, 6]}, {"seconds": [0.5, 1.2]}, {"total_s": 5}, {"apart_s": 0}, {"recordings": []}, {"on": "yes"}):
         with pytest.raises(ValueError, match="art"):
-            art_cuts.check(dict(RULES, **change))
+            blur_club.check(dict(blur_club.settings(), art=dict(RULES, **change)))
 
 
 def test_a_design_video_leaves_no_gap_when_a_scene_is_replaced(monkeypatch):

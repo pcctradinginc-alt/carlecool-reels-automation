@@ -26,7 +26,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
-from . import art_cuts, ending_test
+from . import ending_test       # nothing big up here: the daily plan reads this file with next to nothing installed
 
 THEME = "blur_club"
 LABEL = "BLUR CLUB"
@@ -126,7 +126,10 @@ def check(doc: dict) -> dict:
         for name, v in c["variants"].items():
             if v["form"] not in FORMS or v["colour"] not in COLOURS or v["start_s"] < 0 or v["bars"] not in BARS:
                 raise ValueError(f"blur-club.json, {code}/{name}: form, colour, start_s or bars")
-    art_cuts.check(doc["art"])
+    art, (lo, hi), (short, long) = doc["art"], doc["art"]["count"], doc["art"]["seconds"]
+    if not (isinstance(art["on"], bool) and 1 <= lo <= hi <= 4 and 0.25 <= short < long <= 0.7
+            and 0 < art["total_s"] <= 2.0 and art["apart_s"] >= 1.0 and art["recordings"]):
+        raise ValueError("blur-club.json, art: on, count, seconds, total_s, apart_s or recordings")
     general = [*doc["hashtags"], *doc["hashtags_shown"].values()]
     if (not set(doc["hashtags_shown"]) <= set(GROUPS) or any(not re.fullmatch(r"#[a-z0-9]+", t) for c in chapters.values() for t in general + c.get("hashtags", []))
             or any(1 + len(general) + len(c.get("hashtags", [])) > MAX_HASHTAGS for c in chapters.values())):
