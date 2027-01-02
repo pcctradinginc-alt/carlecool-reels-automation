@@ -1,4 +1,4 @@
-"""Art cuts: for about one beat a picture from the owner's design videos lies over the film (BLUR CLUB, owner, 2 Jan).
+"""Art cuts: for about half a second a picture from the owner's design videos lies over the film (BLUR CLUB, owner, 2 Jan).
 
 Two to four of them per Reel, each starting on a cut that is on the music anyway and ending on the next accent, all from
 ONE design video, so a Reel has one style. They come last, over the finished shots, like the cover at the end: the edit
@@ -34,10 +34,10 @@ def check(rules: dict) -> dict:
     return rules
 
 
-def pictures(path, seconds: float) -> list[int]:
-    """First frames (24 fps) of the stretches of `seconds` that show one picture without a change: the clearest first, and
-    one that looks like another only after all that do not. A video that moves all the time has no changes; there a new
-    stretch begins every second."""
+def pictures(path, seconds: float) -> list[tuple[int, int]]:
+    """(first frame, frames) at 24 fps of the stretches that show one picture without a change for `seconds` up to one second:
+    the clearest first, and one that looks like another only after all that do not. A video that moves all the time has no
+    changes; there a new stretch begins every second."""
     import numpy as np
     size, need = LOOK_W * LOOK_H, round(seconds * FPS)
     p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf",
@@ -49,12 +49,12 @@ def pictures(path, seconds: float) -> list[int]:
     frames = np.frombuffer(p.stdout[:n * size], dtype=np.uint8).reshape(n, size).astype(np.float32)
     changes = np.abs(np.diff(frames, axis=0)).mean(axis=1)
     edges = [0, *(int(k) + 1 for k in np.flatnonzero(changes > NEW_PICTURE)), n]
-    found = [(float(frames[a:a + need].std(axis=1).min()), a) for lo, hi in zip(edges, edges[1:])
-             for a in range(lo, hi - need + 1, FPS)]
+    found = [(a, min(FPS, hi - a)) for lo, hi in zip(edges, edges[1:]) for a in range(lo, hi - need + 1, FPS)]
+    clear = {a: float(frames[a:a + n].std(axis=1).min()) for a, n in found}
     new, again = [], []
-    for _, a in sorted((f for f in found if f[0] >= CONTRAST), key=lambda f: (-f[0], f[1])):
-        like = [float(np.corrcoef(frames[a], frames[b])[0, 1]) for b in new]
-        (again if like and max(like) >= ALIKE else new).append(a)
+    for a, n in sorted((f for f in found if clear[f[0]] >= CONTRAST), key=lambda f: (-clear[f[0]], f[0])):
+        like = [float(np.corrcoef(frames[a], frames[b])[0, 1]) for b, _ in new]
+        (again if like and max(like) >= ALIKE else new).append((a, n))
     return new + again
 
 
@@ -98,7 +98,7 @@ def heard(sync, strengths: dict) -> dict[float, float]:
 
 
 def plan(story: dict, edit, sync, strengths: dict, shortest: float) -> tuple[dict, dict]:
-    """({shot: {"from_frame", "frames"}}, report) for the finished edit. `story`: rules plus "path", "id", "title"."""
+    """({shot: {"from_frame", "frames", "held"}}, report) for the finished edit. `story`: rules plus "path", "id", "title"."""
     report = {"clip": story["id"], "title": story.get("title"), "shown": [], "why": ""}
     last = len(edit.shots) - 1
     barred = {0, last, edit.payoff.get("slot"), (edit.format or {}).get("resolution_slot"), *edit.effects}
@@ -112,12 +112,12 @@ def plan(story: dict, edit, sync, strengths: dict, shortest: float) -> tuple[dic
     if len(found) < least:
         report["why"] = f"only {len(found)} accents with room for one"
     else:
-        offers = pictures(story["path"], max(p["frames"] for p in found) / FPS)[:len(found)]
+        offers = pictures(story["path"], story["seconds"][0])[:len(found)]
         if len(offers) < least:
             report["why"] = f"only {len(offers)} clear pictures in this design video"
         else:       # every picture once, in its own order; the strongest accents keep theirs
-            shots = {p["shot"]: {"from_frame": a, "frames": p["frames"]}
-                     for p, a in zip(sorted(found[:len(offers)], key=lambda p: p["shot"]), sorted(offers))}
+            shots = {p["shot"]: {"from_frame": a, "frames": p["frames"], "held": min(n, p["frames"])}
+                     for p, (a, n) in zip(sorted(found[:len(offers)], key=lambda p: p["shot"]), sorted(offers))}
     print("Art cuts: " + (", ".join(f"shot {i + 1} at {edit.starts[i]:.2f} s for {a['frames'] / FPS:.2f} s" for i, a in shots.items())
                           if shots else f"none ({report['why']})"))
     return shots, report
@@ -129,9 +129,12 @@ def hides(art: dict, start: float, points) -> bool:
 
 
 def lay_over(part: Path, out: Path, source: Path, art: dict, width: int, height: int, finish, encode) -> list[str]:
-    """ffmpeg arguments: the picture over the first frames of a finished shot. `finish`: grade and grain of the Reel."""
-    a, b = art["from_frame"], art["from_frame"] + art["frames"]
+    """ffmpeg arguments: the picture over the first frames of a finished shot, its last frame longer where the design video
+    goes on to another picture before (`held`). `finish`: grade and grain of the Reel. (fps twice: tpad counts with the
+    frame rate, and setpts forgets it.)"""
+    a, b = art["from_frame"], art["from_frame"] + art["held"]
     chain = ",".join([f"fps={FPS}:start_time=0", f"trim=start_frame={a}:end_frame={b}", "setpts=PTS-STARTPTS",
+                      f"fps={FPS}", "tpad=stop_duration=1:stop_mode=clone", f"trim=end_frame={art['frames']}",
                       f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={width}:{height}",
                       "setsar=1", *finish])
     return ["-i", str(part), "-i", str(source), "-filter_complex",

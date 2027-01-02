@@ -36,13 +36,13 @@ das Songende hinaus).
 
 ## Kunst-Schnitte
 
-Zwei bis vier Bilder aus einem Design-Video des Archivs liegen je etwa einen Schlag lang (höchstens 0,5 s, zusammen höchstens 2 s) über
+Zwei bis vier Bilder aus einem Design-Video des Archivs liegen je etwa eine halbe Sekunde (0,28 bis 0,65 s, zusammen höchstens 2 s) über
 dem fertigen Film (`art_cuts.py`, Werte unter `art`). Sie sind Schmuck und keine Szene:
 
 - **Zuletzt, wie das Cover am Ende.** Schnitt, Bewegungen auf dem Takt und Loop werden ohne sie geplant, gerendert und geprüft und sind mit
   und ohne sie gleich. In den Bildanteilen zählen sie nicht mit.
-- **Auf der Musik:** Anfang auf einem Schnitt mit hörbarem Akzent, Ende auf dem nächsten; die stärksten Akzente zuerst, mindestens 3 s
-  Abstand. Der Rückschnitt zählt in der Pflichtprüfung `cuts` als eigener Schnitt.
+- **Auf der Musik:** Anfang auf einem Schnitt mit hörbarem Akzent, Ende auf einem der nächsten (der Rhythmus der EP ist
+  ungleichmäßig, darum die Spanne); die stärksten Akzente zuerst, mindestens 3 s Abstand. Der Rückschnitt zählt in der Pflichtprüfung `cuts` als eigener Schnitt.
 - **Nie** in den ersten 2 s, auf der stärksten Szene, in einem Break, auf einem Effekt oder Lichtschein, über einer Bewegung auf dem Takt,
   unter dem Cover oder an der Loop-Naht. Nie in Variante C. Ist für weniger als zwei Platz, kommt keiner; die Mail nennt es.
 - **Ein Stil je Reel:** alle aus einem Design-Video, jedes Mal das am längsten nicht gezeigte, in den Farben des Kapitels. Gewählt werden

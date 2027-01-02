@@ -91,7 +91,8 @@ def test_clear_pictures_without_a_change_inside_and_no_twins(tmp_path):
     path = film(tmp_path / "design.mp4", [(1, 14), ("#08", 14), (2, 14), (1, 14), (3, 5)])
     found = art_cuts.pictures(path, 0.45)
     held = [(0, 14), (14, 28), (28, 42), (42, 56)]
-    where = [next(k for k, (a, b) in enumerate(held) if a <= f and f + 11 <= b) for f in found]
+    where = [next(k for k, (a, b) in enumerate(held) if a <= f and f + n <= b) for f, n in found]
+    assert all(11 <= n <= 14 for _, n in found)
     assert sorted(where) == [0, 2, 3]                                           # not the black one, none across a change
     assert where[-1] in (0, 3) and 2 in where[:2]                               # the same picture again comes last
     assert art_cuts.pictures(path, 5.0) == []
@@ -139,12 +140,12 @@ def test_never_on_the_loop_or_over_a_whole_shot():
 def test_it_lies_over_exactly_those_frames(tmp_path, design):
     shot = film(tmp_path / "shot.mp4", [("#60", 36)])
     out = tmp_path / "out.mp4"
-    art = {"from_frame": 15, "frames": 10}
+    art = {"from_frame": 15, "frames": 10, "held": 8}                            # shown a little longer than the design video holds it
     subprocess.run(["ffmpeg", "-v", "error", "-y", *art_cuts.lay_over(shot, out, design["path"], art, 90, 160, [],
                                                                       ["-c:v", "libx264", "-qp", "0", "-r", str(FPS)])], check=True)
     before, after, picture = frames(shot), frames(out), frames(design["path"])
     assert len(after) == len(before) == 36
-    assert np.abs(after[:10] - picture[15:25]).mean() < 2
+    assert np.abs(after[:10] - picture[15]).mean() < 2
     assert (after[10:] == before[10:]).all()                                    # the scene below is untouched
 
 
