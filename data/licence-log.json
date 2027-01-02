@@ -67274,6 +67274,286 @@
      "quality": null
     }
    ]
+  },
+  {
+   "at": "2027-01-02T20:54:37+00:00",
+   "run_id": 53353297840,
+   "song": "carl e cool - blur club [ff]",
+   "sha256": "9b051f8379b9a0520513a6acb5b49ff3ef4d699ea291d8103920db995788d1a1",
+   "caption_credits": [
+    "🎬 Visual artists & dancers: @linavpopova @meliafaria @strobfy"
+   ],
+   "clips": [
+    {
+     "id": "scene-f209acfbba8efd1620e49fa1ad048c81",
+     "provider": "upload",
+     "title": "Open air club with red light, mirror ball and palm trees at night",
+     "page": "urn:carlecool:private:scene-f209acfbba8efd1620e49fa1ad048c81",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-f209acfbba8efd1620e49fa1ad048c81",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5032
+    },
+    {
+     "id": "scene-4f40d4a82228d06111fa8608b85a3dac",
+     "provider": "upload",
+     "title": "Party behind the windows of an old building and city night skyline",
+     "page": "urn:carlecool:private:scene-4f40d4a82228d06111fa8608b85a3dac",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-4f40d4a82228d06111fa8608b85a3dac",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4113
+    },
+    {
+     "id": "scene-9ce9da7029a3919d0c3a4ad7480e75b4",
+     "provider": "upload",
+     "title": "Dancer in a wide jacket and cargo trousers under a violet night sky, hip hop street dance",
+     "page": "urn:carlecool:private:scene-9ce9da7029a3919d0c3a4ad7480e75b4",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-9ce9da7029a3919d0c3a4ad7480e75b4",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "linavpopova"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4275
+    },
+    {
+     "id": "scene-c868af2670c3703cf48db108f17cfd8f",
+     "provider": "upload",
+     "title": "Ballet dancer in a long tulle skirt on pointe at the barre by a tall window, black and white, slowed down",
+     "page": "urn:carlecool:private:scene-c868af2670c3703cf48db108f17cfd8f",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-c868af2670c3703cf48db108f17cfd8f",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "danielagthorne"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4221
+    },
+    {
+     "id": "scene-4c66a4316212607fa9a94adc6fc923e2",
+     "provider": "upload",
+     "title": "Ballet dance – Company warming up at the barre on a dark stage",
+     "page": "urn:carlecool:private:scene-4c66a4316212607fa9a94adc6fc923e2",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-4c66a4316212607fa9a94adc6fc923e2",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4408
+    },
+    {
+     "id": "scene-1fae44b886fb5f23bd4dedb9d7e940a0",
+     "provider": "upload",
+     "title": "Ballet dance – Black and white expressive studio dance",
+     "page": "urn:carlecool:private:scene-1fae44b886fb5f23bd4dedb9d7e940a0",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-1fae44b886fb5f23bd4dedb9d7e940a0",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3909
+    },
+    {
+     "id": "scene-7f145e56b5540d8a51f9ce46d9d1c28d",
+     "provider": "upload",
+     "title": "Ballerina in a white tutu turning on a night street under glowing orange branches, ballet",
+     "page": "urn:carlecool:private:scene-7f145e56b5540d8a51f9ce46d9d1c28d",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-7f145e56b5540d8a51f9ce46d9d1c28d",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "painted_pointe"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4212
+    },
+    {
+     "id": "scene-ba65d0fae68d57b5fb7e1c627d36b832",
+     "provider": "upload",
+     "title": "Ballet dance – Mirror studio solo",
+     "page": "urn:carlecool:private:scene-ba65d0fae68d57b5fb7e1c627d36b832",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-ba65d0fae68d57b5fb7e1c627d36b832",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4564
+    },
+    {
+     "id": "scene-81231ad0dd7cf01b018547bd4e00cfb3",
+     "provider": "upload",
+     "title": "Ballet dance – Pink tutu at the colonnade alternate take",
+     "page": "urn:carlecool:private:scene-81231ad0dd7cf01b018547bd4e00cfb3",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-81231ad0dd7cf01b018547bd4e00cfb3",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4616
+    },
+    {
+     "id": "scene-5db4b57759bdbb96ff236ab85eb38326",
+     "provider": "upload",
+     "title": "Ballet dancer at the barre unfolding one leg into a lift in a bright studio",
+     "page": "urn:carlecool:private:scene-5db4b57759bdbb96ff236ab85eb38326",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-5db4b57759bdbb96ff236ab85eb38326",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "meliafaria"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4948
+    },
+    {
+     "id": "scene-2d91508771e8210d8c15cc7676c76cf4",
+     "provider": "upload",
+     "title": "Hooded dancer in wide trousers with neon stripes in a concrete hallway, hip hop street dance",
+     "page": "urn:carlecool:private:scene-2d91508771e8210d8c15cc7676c76cf4",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-2d91508771e8210d8c15cc7676c76cf4",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "christiankyzer"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4289
+    },
+    {
+     "id": "scene-38d98d0fe18018561b80c6a4abda2079",
+     "provider": "upload",
+     "title": "Ballet dance – Blue studio formation",
+     "page": "urn:carlecool:private:scene-38d98d0fe18018561b80c6a4abda2079",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-38d98d0fe18018561b80c6a4abda2079",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3599
+    },
+    {
+     "id": "scene-d3b733a51de95d991d1138a4b66969a8",
+     "provider": "upload",
+     "title": "Montage of a lily, a plant in a glass and the sea as a dotted black and white pattern",
+     "page": "urn:carlecool:private:scene-d3b733a51de95d991d1138a4b66969a8",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-d3b733a51de95d991d1138a4b66969a8",
+     "used_at": "2027-01-02",
+     "motif": "infinite motion",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "strobfy"
+       }
+      }
+     ],
+     "library": false,
+     "shot_size": null,
+     "quality": null
+    }
+   ]
   }
  ]
 }
