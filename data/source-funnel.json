@@ -2,65 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-24T11:19:27+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 2,
-     "searches": 8
-    },
-    "europeana": {
-     "content_excluded": 4,
-     "raw_hits": 4,
-     "searches": 2
-    },
-    "peertube": {
-     "missing_cache": 3
-    },
-    "pixabay": {
-     "cap_reached": 1,
-     "content_excluded": 149,
-     "missing_cache": 10,
-     "raw_hits": 1136,
-     "searches": 44
-    },
-    "prelinger": {
-     "content_excluded": 38,
-     "raw_hits": 66,
-     "searches": 2
-    },
-    "wikimedia": {
-     "content_excluded": 4,
-     "missing_cache": 16,
-     "raw_hits": 23,
-     "scene_failed": 1,
-     "searches": 22
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 5,
-    "catalogued": 1572,
-    "downloaded": 7,
-    "library": {
-     "catalogued_director": 83,
-     "eligible": 7,
-     "reserve_locked": 0,
-     "selected": 7,
-     "with_file": 15
-    },
-    "on_theme": 7,
-    "on_theme_left_out": {},
-    "reachable": 22,
-    "stock": {
-     "candidates": 7,
-     "on_theme": 0
-    }
-   },
-   "run": "51560601643",
-   "theme": "vintage_motorsport",
-   "used_ids": []
-  },
-  {
    "at": "2026-12-24T11:35:55+00:00",
    "counts": {
     "upload": {
@@ -6924,6 +6865,66 @@
    "run": "53345982016",
    "theme": "library",
    "used_ids": []
+  },
+  {
+   "at": "2027-01-02T19:31:18+00:00",
+   "counts": {
+    "upload": {
+     "used": 12
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 14,
+    "catalogued": 1720,
+    "downloaded": 16,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 16,
+     "with_file": 2
+    },
+    "library_rendered": 12,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 2,
+    "rendered": 12,
+    "screen_time": {
+     "scene-02e1e2a3bcab6716e3fead1258fc7f73": 0.83,
+     "scene-0c28093d5151022cc80ba1366dd0b45b": 1.71,
+     "scene-472968739e4fdd454664013755811733": 1.88,
+     "scene-57cfe8486ed444c80214e15521447f77": 1.92,
+     "scene-9fc0d6fcddd9a8b416582283803ea7eb": 1.71,
+     "scene-ab6eb340457568be73985b332bdaaccc": 0.83,
+     "scene-abba050755af298eaf4eb5b9c244f0d8": 1.5,
+     "scene-bb69572a3f75261e994179e30fe42bf3": 0.88,
+     "scene-bf95cc88e70b9618f114ecdc7d4b950f": 3.42,
+     "scene-c7d7cd935abd99e3396b571ab822c18f": 1.67,
+     "scene-cdae83fc9d0bc141aa6884fd320eda3f": 1.5,
+     "scene-f9ed0a4833c7b71c3db26acd835da762": 2.58
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "53345682735",
+   "theme": "blur_club",
+   "used_ids": [
+    "scene-472968739e4fdd454664013755811733",
+    "scene-02e1e2a3bcab6716e3fead1258fc7f73",
+    "scene-ab6eb340457568be73985b332bdaaccc",
+    "scene-bb69572a3f75261e994179e30fe42bf3",
+    "scene-c7d7cd935abd99e3396b571ab822c18f",
+    "scene-57cfe8486ed444c80214e15521447f77",
+    "scene-0c28093d5151022cc80ba1366dd0b45b",
+    "scene-abba050755af298eaf4eb5b9c244f0d8",
+    "scene-bf95cc88e70b9618f114ecdc7d4b950f",
+    "scene-f9ed0a4833c7b71c3db26acd835da762",
+    "scene-9fc0d6fcddd9a8b416582283803ea7eb",
+    "scene-cdae83fc9d0bc141aa6884fd320eda3f"
+   ]
   }
  ]
 }
