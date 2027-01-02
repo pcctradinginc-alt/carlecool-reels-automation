@@ -84,3 +84,12 @@ def test_every_workflow_that_makes_reels_reaches_the_private_archive():
         assert "FOOTAGE_TOKEN" not in job["env"]
         others = [s for s in job["steps"] if s is not step]
         assert "secrets.FOOTAGE_TOKEN" not in str(others)      # only the rendering step
+
+
+@pytest.mark.parametrize("name, makes", [("daily-reel.yml", "carlecool.main --mode"), ("revise-reel.yml", "carlecool.revise")])
+def test_the_text_recognition_is_there_before_a_reel_is_made(name, makes):
+    """1 Jan: the final check of an EP Reel reads the picture. A change of a Reel had nothing to read it with and always failed."""
+    jobs = yaml.safe_load(Path(".github/workflows", name).read_text(encoding="utf-8"))["jobs"].values()
+    runs = next(runs for job in jobs if makes in str(runs := [s.get("run") or "" for s in job.get("steps", [])]))
+    install, make = (next(i for i, run in enumerate(runs) if what in run) for what in ("tesseract-ocr tesseract-ocr-deu", makes))
+    assert install < make
