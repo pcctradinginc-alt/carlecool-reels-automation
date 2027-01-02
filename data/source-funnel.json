@@ -2,87 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-24T12:21:45+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 2,
-     "searches": 8
-    },
-    "europeana": {
-     "content_excluded": 2,
-     "raw_hits": 2,
-     "searches": 1
-    },
-    "openverse": {
-     "content_excluded": 1,
-     "raw_hits": 20,
-     "searches": 1
-    },
-    "peertube": {
-     "missing_cache": 1,
-     "used": 1
-    },
-    "pixabay": {
-     "content_excluded": 75,
-     "missing_cache": 3,
-     "raw_hits": 568,
-     "searches": 22,
-     "used": 1
-    },
-    "prelinger": {
-     "content_excluded": 17,
-     "raw_hits": 33,
-     "searches": 1
-    },
-    "wikimedia": {
-     "content_excluded": 3,
-     "missing_cache": 2,
-     "raw_hits": 11,
-     "scene_failed": 1,
-     "searches": 12,
-     "used": 2
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 5,
-    "catalogued": 1583,
-    "downloaded": 7,
-    "library": {
-     "catalogued_director": 83,
-     "eligible": 9,
-     "reserve_locked": 0,
-     "selected": 7,
-     "with_file": 12
-    },
-    "library_rendered": 4,
-    "on_theme": 9,
-    "on_theme_left_out": {
-     "wm-454e8d7701c3": "scene check"
-    },
-    "reachable": 20,
-    "rendered": 4,
-    "screen_time": {
-     "pt-170c18e8-7172-44ae-a259-5c7c89039ee1": 3.79,
-     "pxb-16937": 5.17,
-     "wm-3b9be999bd48": 1.92,
-     "wm-e813b06c9a2e": 2.12
-    },
-    "stock": {
-     "candidates": 8,
-     "on_theme": 0
-    }
-   },
-   "run": "51579242002",
-   "theme": "vintage_motorsport",
-   "used_ids": [
-    "wm-3b9be999bd48",
-    "wm-e813b06c9a2e",
-    "pt-170c18e8-7172-44ae-a259-5c7c89039ee1",
-    "pxb-16937"
-   ]
-  },
-  {
    "at": "2026-12-24T12:22:34+00:00",
    "counts": {
     "coverr": {
@@ -6896,6 +6815,57 @@
     "scene-f793478d3a6eb4f013215a0e8bc878f7",
     "scene-55cac90356924266e88de68a4990d15a",
     "scene-a5a1da0f2c6cf3828380c35b13796596"
+   ]
+  },
+  {
+   "at": "2027-01-02T20:53:03+00:00",
+   "counts": {
+    "upload": {
+     "used": 8
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 12,
+    "catalogued": 1699,
+    "downloaded": 12,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 12,
+     "with_file": 2
+    },
+    "library_rendered": 7,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 2,
+    "rendered": 8,
+    "screen_time": {
+     "scene-1fae44b886fb5f23bd4dedb9d7e940a0": 1.71,
+     "scene-38d98d0fe18018561b80c6a4abda2079": 3.38,
+     "scene-4c66a4316212607fa9a94adc6fc923e2": 5.12,
+     "scene-4f40d4a82228d06111fa8608b85a3dac": 4.67,
+     "scene-5db4b57759bdbb96ff236ab85eb38326": 1.71,
+     "scene-81231ad0dd7cf01b018547bd4e00cfb3": 2.12,
+     "scene-9ce9da7029a3919d0c3a4ad7480e75b4": 1.71
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "53353297840",
+   "theme": "blur_club",
+   "used_ids": [
+    "scene-4f40d4a82228d06111fa8608b85a3dac",
+    "scene-9ce9da7029a3919d0c3a4ad7480e75b4",
+    "scene-4c66a4316212607fa9a94adc6fc923e2",
+    "scene-1fae44b886fb5f23bd4dedb9d7e940a0",
+    "scene-81231ad0dd7cf01b018547bd4e00cfb3",
+    "scene-5db4b57759bdbb96ff236ab85eb38326",
+    "scene-38d98d0fe18018561b80c6a4abda2079",
+    "scene-d3b733a51de95d991d1138a4b66969a8"
    ]
   }
  ]
