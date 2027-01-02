@@ -11257,6 +11257,53 @@
         "bpm": 141.0
       },
       "project": "blur_club"
+    },
+    {
+      "at": "2027-01-02T20:54:35+00:00",
+      "kind": "test",
+      "run_id": 53353297840,
+      "track_id": "2461963974",
+      "video_ids": [
+        "scene-4f40d4a82228d06111fa8608b85a3dac",
+        "scene-9ce9da7029a3919d0c3a4ad7480e75b4",
+        "scene-4c66a4316212607fa9a94adc6fc923e2",
+        "scene-1fae44b886fb5f23bd4dedb9d7e940a0",
+        "scene-81231ad0dd7cf01b018547bd4e00cfb3",
+        "scene-5db4b57759bdbb96ff236ab85eb38326",
+        "scene-38d98d0fe18018561b80c6a4abda2079",
+        "scene-d3b733a51de95d991d1138a4b66969a8"
+      ],
+      "sha256": "9b051f8379b9a0520513a6acb5b49ff3ef4d699ea291d8103920db995788d1a1",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "signature",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "long",
+      "director": "diamond_visuals",
+      "bildwelt": "cover_pastel",
+      "dominant_colour": "Peach Afterglow",
+      "director_version": "3.5.0",
+      "chapter": "ff",
+      "variant": "A",
+      "colour_world": "cover_pastel",
+      "ending": "plain",
+      "art": "3",
+      "worlds": {
+        "ballet": 0.688,
+        "dance": 0.084,
+        "club": 0.229,
+        "light": 0.0
+      },
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "spacious",
+        "bpm": 141.0
+      },
+      "project": "blur_club"
     }
   ]
 }
