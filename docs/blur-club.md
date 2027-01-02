@@ -19,13 +19,37 @@ Der Song bestimmt das Kapitel. Je Kapitel gibt es drei Varianten mit einem feste
 
 - **A** nur der Schnitt, kein Effekt
 - **B** ein tragender Effekt
-- **C** zwei bis drei lange Einstellungen mit kleinem Zoom auf dem Schlag
+- **C** vier lange Einstellungen mit kleinem Zoom auf dem Schlag
 
 Ohne Vorgabe kommt die Variante, die am seltensten zu sehen war; Effekt und Farbwelt wechseln dann ebenfalls ab.
 Eine von Hand gewählte Variante kommt genau so, wie sie in der Datei steht.
 
 Die Songteile stammen aus der Analyse der freigegebenen Originale (Drops, Breaks). Sie sind gemessen und nicht
 nach Gehör gesetzt; das genaue Projekttempo hat der Eigentümer noch nicht bestätigt.
+
+**Länge (Vorgabe des Eigentümers, 2. Januar): 20 bis 30 Sekunden, sauber im Loop.** Ein Reel hat deshalb immer ganze
+Viertakt-Phrasen: 12 Takte (20,4 bis 20,6 s) oder 16 Takte (27,2 bis 27,4 s); andere Werte lehnt `blur_club.check` ab. Eingestellt
+sind überall 12 Takte. Davor waren es 8 (13,7 s), bei [ff] B 6. 16 Takte sind je Variante eine Zahl in der Datei, brauchen aber mehr
+verschiedene Clips, als ein Reel heute bekommt, und würden die Schnitte langsamer machen als im Kapitel vorgesehen. Zwei Songteile sind
+dafür umgezogen: [0x] C von 98,52 auf 88,32 s (sonst liefe es in das stille Ende des Songs) und [ff] B von 104,40 auf 86,91 s (sonst über
+das Songende hinaus).
+
+## Kunst-Schnitte
+
+Zwei bis vier Bilder aus einem Design-Video des Archivs liegen je etwa eine halbe Sekunde (0,28 bis 0,65 s, zusammen höchstens 2 s) über
+dem fertigen Film (`art_cuts.py`, Werte unter `art`). Sie sind Schmuck und keine Szene:
+
+- **Zuletzt, wie das Cover am Ende.** Schnitt, Bewegungen auf dem Takt und Loop werden ohne sie geplant, gerendert und geprüft und sind mit
+  und ohne sie gleich. In den Bildanteilen zählen sie nicht mit.
+- **Auf der Musik:** Anfang auf einem Schnitt mit hörbarem Akzent, Ende auf einem der nächsten oder, wo
+  länger keiner zu hören ist, auf dem nächsten Taktschlag; die stärksten Akzente zuerst, mindestens 3 s Abstand. Der Rückschnitt zählt in der Pflichtprüfung `cuts` als eigener Schnitt.
+- **Nie** in den ersten 2 s, auf der stärksten Szene, in einem Break, auf einem Effekt oder Lichtschein, über einer Bewegung auf dem Takt,
+  unter dem Cover oder an der Loop-Naht. Nie in Variante C. Ist für weniger als zwei Platz, kommt keiner; die Mail nennt es.
+- **Ein Stil je Reel:** alle aus einem Design-Video, jedes Mal das am längsten nicht gezeigte, in den Farben des Kapitels. Gewählt werden
+  klare, kontrastreiche Bilder ohne lesbare Schrift, möglichst kein Motiv doppelt.
+- **Rechte und Creator** wie bei jedem anderen Clip: Freigabe im Archiv, Nachweis im Reel, Nennung in der Caption.
+
+Aus: `"on": false`. Neue Design-Videos kommen dazu, indem ihre Aufnahme unter `recordings` steht (`CEC-ART-` gilt für alle dieser Reihe).
 
 ## Bildwelten
 

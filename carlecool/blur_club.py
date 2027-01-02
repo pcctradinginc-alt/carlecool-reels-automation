@@ -10,6 +10,8 @@ effect) stands in data/blur-club.json and nowhere else. Fixed rules and guide va
   only corrected where a world is far off (SOFT). No Reel stops because of them.
 Repetition is watched per ORIGINAL FILM: one scene of a film per Reel, and a film that was in any review mail rests
 for `film_rest_days` (when too few films are left, the one shown longest ago comes first).
+A Reel lasts 20 to 30 seconds in whole four-bar phrases (owner, 2 Jan), so that the song runs on at the repeat. Its art cuts
+(art_cuts.py) lie over the finished film and are no part of any share.
 """
 from __future__ import annotations
 
@@ -24,7 +26,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
-from . import ending_test
+from . import art_cuts, ending_test
 
 THEME = "blur_club"
 LABEL = "BLUR CLUB"
@@ -73,8 +75,9 @@ SMOOTH_S = (0.2, 0.4)  # length of the light trail that swallows a strobe
 BLACK = 18             # mean grey level (0–255) below which the graded picture is just black
 LIT_S = 2.5            # shortest usable stretch without black
 LEAK_EVERY = 5         # a light leak on every fifth shot, never on the seam of the loop
-LONG_SHOTS = 4         # a "long" Reel: three takes, the one around the loop is cut in two by the start of the video ...
-LONG_TAKE_S = 7.0      # ... each from a scene that could carry half of it
+BARS = (12, 16)        # a Reel: 20.5 or 27.3 seconds at the tempo of the EP; anything between is no whole phrase
+LONG_SHOTS = {12: 5, 16: 6}     # a "long" Reel of so many bars: the take around the loop is cut in two by the start of the video ...
+LONG_TAKE_S = 7.0      # ... and has to come from a scene this long
 
 REEL: dict | None = None   # chapter and variant of the Reel being made (use / reset)
 
@@ -121,8 +124,9 @@ def check(doc: dict) -> dict:
                 or not 0 < c["palette"]["accent_strength"] <= 1):
             raise ValueError(f"blur-club.json, {code}: palette")
         for name, v in c["variants"].items():
-            if v["form"] not in FORMS or v["colour"] not in COLOURS or v["start_s"] < 0 or not 4 <= v["bars"] <= 9:
+            if v["form"] not in FORMS or v["colour"] not in COLOURS or v["start_s"] < 0 or v["bars"] not in BARS:
                 raise ValueError(f"blur-club.json, {code}/{name}: form, colour, start_s or bars")
+    art_cuts.check(doc["art"])
     general = [*doc["hashtags"], *doc["hashtags_shown"].values()]
     if (not set(doc["hashtags_shown"]) <= set(GROUPS) or any(not re.fullmatch(r"#[a-z0-9]+", t) for c in chapters.values() for t in general + c.get("hashtags", []))
             or any(1 + len(general) + len(c.get("hashtags", [])) > MAX_HASHTAGS for c in chapters.values())):
@@ -516,7 +520,7 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
         if not count:
             continue
         members = {cid: e for cid, e in index.items() if group(e) == kind}
-        if reel.get("form") == "long":  # one take has to carry half of the Reel
+        if reel.get("form") == "long":  # one take has to carry both ends of the Reel
             takes = {cid: e for cid, e in members.items() if float(e.get("seconds") or 0) >= LONG_TAKE_S}
             members = takes if len({film(e) for e in takes.values()}) > need[kind] else members
         want = 2 * count  # reserve: the strobe and black checks and the film rule leave scenes out
@@ -557,6 +561,40 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
               "the chapter and are rested)")
         picked.extend(safe)
     return picked
+
+
+def design(entry: dict) -> bool:
+    """A design video: only for art cuts, never a scene of the film."""
+    return str(entry.get("camera_id") or "").startswith(tuple(settings()["art"]["recordings"]))
+
+
+def art(data: dict, used_at: dict, prefer=(), run_key: str = "") -> dict | None:
+    """The design video of this Reel's art cuts with their rules (art_cuts.plan), or None. Always one for the whole Reel: the one
+    kept in a revision, else the one shown longest ago. None of them is ever a scene of the film (`group`)."""
+    rules = settings()["art"]
+    if not rules["on"] or (REEL or {}).get("form") not in ("cut", "effect") or chosen():
+        return None
+    from . import library, quarantine, scene_store, social_ui
+    from .stylegate import blocked_clips, blocked_words
+    _, _, index = scene_store.runtime()
+    gone = {*blocked_clips(), *os.getenv("CARLECOOL_REPLACED_CLIPS", "").split(",")}
+    mine = [cid for cid, e in index.items() if design(e) and e.get("private_scene") is True and e.get("consent") is True
+            and group(e) is None and cid not in gone]
+    draw = lambda cid: hashlib.sha256(f"{run_key}|{cid}".encode()).hexdigest()  # noqa: E731
+    for cid in sorted(mine, key=lambda c: (c not in prefer, (used_at or {}).get(c, ""), draw(c))):
+        try:
+            scene_store.hydrate_ids(data, [cid])
+        except Exception as exc:        # an ornament: the Reel is made without it
+            print(f"Art cuts: {cid} not available ({type(exc).__name__})")
+            continue
+        video = library.to_video(dict(index[cid], id=cid))
+        if quarantine.rights_issue(video) or blocked_words(video) or social_ui.with_text({cid: video.path}):
+            print(f"Art cuts: {cid} left out (rights, words or text in the picture)")
+            continue
+        print(f"Art cuts: {index[cid].get('camera_id')}, {len(mine)} design clips in the archive")
+        return {**rules, "id": cid, "title": video.title, "path": video.path, "video": video}
+    print(f"Art cuts: none usable ({len(mine)} design clips in the archive)")
+    return None
 
 
 def _usable(video, kind: str):
@@ -612,7 +650,7 @@ def story() -> dict:
     out = {"carry": REEL["effect"], "beat_zoom": "on" if REEL["form"] == "long" else "off", "end_card": REEL["ending"] == "cover", "loop": True, "must": True,
            "movement": REEL["movement"]}       # every visible movement belongs to the music (sync_plan, `care`)
     if REEL["form"] == "long":
-        out.update(max_shots=LONG_SHOTS, max_shot_s=REEL["cut"]["max"])
+        out.update(max_shots=LONG_SHOTS[REEL["bars"]], max_shot_s=REEL["cut"]["max"])
     return out
 
 

@@ -8,6 +8,7 @@
     sync      movements on the accents (edit_sync.py, the only place that puts them there)
     story     format, ending, loop seam, mix of two worlds
     effects   sampling techniques, then look, transitions, slow motion and framing, last the zoom on the beat
+    art       short pictures laid over the finished edit (art_cuts.py); nothing below them changes
 
 Nothing is rendered here, and nothing after it decides about the edit again.
 """
@@ -18,7 +19,7 @@ import subprocess
 import zlib
 from dataclasses import dataclass, field
 
-from . import beat_zoom, look as look_mod, song_structure, sync_plan, sync_v4
+from . import art_cuts, beat_zoom, look as look_mod, song_structure, sync_plan, sync_v4
 from .analysis import AudioFeatures
 from .cinematic import FPS, Shot, build_storyboard, plan_cuts, plan_cuts_from_beats, snap_to_frames
 from .edit_plan import Brief, EditPlan, action_mode
@@ -217,6 +218,9 @@ def plan_edit(brief: Brief) -> tuple[EditPlan, "Retakes"]:
     framer.frame_all()
     plan.points = sync.points
     plan.beat = _beat_zooms(brief, plan, sync)
+    if brief.story.get("art"):
+        plan.art, plan.facts["art"] = art_cuts.plan(brief.story["art"], plan, sync, accent_strengths(brief.features),
+                                                    brief.features.beats, _limits(brief)[0])
     plan.facts.update(song_events=cuts.events, structure_notes=cuts.notes)
     return plan.hand_over(brief, clips.durations), Retakes(plan, sync, framer)
 

@@ -158,9 +158,9 @@ def test_a_movement_under_the_cover_is_not_measured(monkeypatch):
     monkeypatch.setattr(reel_check.sync_plan, "measure", lambda path, points, cuts: asked.append(points))
     monkeypatch.setattr(reel_check.beat_zoom, "measure", lambda *a: None)
     monkeypatch.setattr(reel_check, "measure_loop_seam", lambda path: None)
-    plan = SimpleNamespace(points=[7.6, 9.3, 12.7], cut_times=[], beat={}, format=None)
+    plan = SimpleNamespace(points=[7.6, 9.3, 12.7], starts=[0.0], cut_times=[], beat={}, format=None)
     for since in (None, 11.0):
-        reel_check.check(SimpleNamespace(v3=None), plan, SimpleNamespace(sync=SimpleNamespace(report={"x": 1})), None, "x.mp4", None, since)
+        reel_check.check(SimpleNamespace(v3=None), plan, SimpleNamespace(sync=SimpleNamespace(report={"x": 1})), SimpleNamespace(art={}), "x.mp4", None, since)
     assert asked == [[7.6, 9.3, 12.7], [7.6, 9.3]]
 
 

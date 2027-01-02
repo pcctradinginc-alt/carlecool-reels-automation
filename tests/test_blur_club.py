@@ -90,7 +90,9 @@ def test_the_settings_are_checked():
     broken(lambda d: d["chapters"]["00"].update(track_id=SONGS["ff"]))
     broken(lambda d: d["chapters"]["00"]["shares"].update(ballet=0.4, dance=0.4))    # no longer the agreed average
     broken(lambda d: d["chapters"]["0x"].update(effects=["glitter"]))
-    broken(lambda d: d["chapters"]["0x"]["variants"]["A"].update(bars=20))
+    for bars in (8, 14, 20):                                                         # 13.6, 23.8 and 34 s: too short, no whole phrase, too long
+        broken(lambda d: d["chapters"]["0x"]["variants"]["A"].update(bars=bars))    # noqa: B023
+    broken(lambda d: d["art"].update(total_s=6))
     broken(lambda d: d["chapters"]["0x"]["scenes"].update(movement="wild"))
 
 
@@ -136,11 +138,11 @@ def test_song_part_lands_on_the_bar_that_was_meant():
     bar = 240 / 141
     part = blur_club.song_part(reel, 141)
     assert part["fixed_start"] == pytest.approx(47.47 - bar / 2, abs=0.01)     # the first downbeat after it is the one
-    assert part["min"] < 8 * bar < part["max"] and part["max"] - part["min"] < bar
-    assert 13 < part["target"] < 14
+    assert part["min"] < 12 * bar < part["max"] and part["max"] - part["min"] < bar
     for code, song in SONGS.items():                                          # no excerpt runs over the end of its song
         for v, chosen in DOC["chapters"][code]["variants"].items():
             blur_club.use(song, v)
+            assert 20 <= blur_club.song_part(blur_club.REEL, 141)["target"] <= 30         # owner, 2 Jan: 20 to 30 seconds
             assert chosen["start_s"] + blur_club.song_part(blur_club.REEL, 140)["max"] < {"00": 124.0, "0x": 124.0, "ff": 118.0}[code]
 
 
@@ -159,7 +161,7 @@ def test_a_chapter_sets_the_shot_lengths():
     assert out["cut"] == dict(DOC["long_cut"], sync="kick") and out["bildwelt"] == "x"
     assert out["look"]["slowmo_share"] == DOC["long_cut"]["slowmo"] and plan["cut"]["max"] == 3.0
     told = blur_club.story()
-    assert told["max_shots"] == blur_club.LONG_SHOTS and told["beat_zoom"] == "on" and told["carry"] is None
+    assert told["max_shots"] == blur_club.LONG_SHOTS[12] and told["beat_zoom"] == "on" and told["carry"] is None
     blur_club.use(SONGS["ff"], "B")
     assert blur_club.story() == {"carry": "double_exposure", "beat_zoom": "off", "end_card": True, "loop": True, "must": True,
                                  "movement": DOC["chapters"]["ff"]["movement"]}

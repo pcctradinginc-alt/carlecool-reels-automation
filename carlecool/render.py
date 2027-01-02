@@ -19,7 +19,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import beat_zoom, look as look_mod, reach, reel_check, reframe, sampling, sync_v4
+from . import art_cuts, beat_zoom, look as look_mod, reach, reel_check, reframe, sampling, sync_v4
 from .cinematic import FPS
 from .edit import plan_edit
 from .edit_plan import Brief, EditPlan
@@ -151,6 +151,7 @@ class Layers:
     hook: Path | None = None
     leak: Path | None = None
     gate: Path | None = None
+    art_lut: Path | None = None                          # the colours of this Reel on its art cuts
 
     @classmethod
     def of(cls, brief: Brief, plan: EditPlan) -> "Layers":
@@ -170,6 +171,9 @@ class Layers:
             layers.saturation = layers.contrast = 1.0
             layers.grain = film["grain"]
             layers.halation = {"opacity": film["halation"], "start": film["halation_from"], "tint": film["halation_tint"]}
+        if plan.art and zones:
+            (own := brief.work / "art").mkdir(exist_ok=True)
+            layers.art_lut = zone_luts(zones, [Path(brief.story["art"]["path"])], own, {0})[0]
         layers._end_card(brief)
         layers._text(brief)
         if any(item["leak"] for item in plan.look):
@@ -250,6 +254,7 @@ class ShotFacts:
         self.applied: list[dict] = [{} for _ in range(count)]
         self.effects: list[dict] = []                    # sampling effects, checked on the rendered shot
         self.corrections: list[dict] = []                # of shots, the joined picture and the sound
+        self.art: dict[int, int] = {}                    # shot → frames of the art cut that really lies over it
 
     def start(self, i: int, **facts) -> dict:
         self.corrections = [c for c in self.corrections if c.get("shot") != i + 1]
@@ -265,7 +270,25 @@ def _shot(brief: Brief, plan: EditPlan, layers: Layers, facts: ShotFacts, i: int
     while True:
         part = _render_shot(brief, plan, layers, facts, i)
         if not retake(i, part):
-            return _with_card(brief, plan, layers, i, part)
+            return _with_card(brief, plan, layers, i, _with_art(brief, plan, layers, facts, i, part))
+
+
+def _with_art(brief: Brief, plan: EditPlan, layers: Layers, facts: ShotFacts, i: int, part: Path) -> Path:
+    """The art cut over the start of the finished shot, still lossless. Like the cover it comes after the check of the shot."""
+    art = plan.art.get(i)
+    if not art:
+        return part
+    if art_cuts.hides(art, plan.starts[i], plan.points_in(i)):
+        print(f"Art cuts: none over shot {i + 1}, its new moment has a movement on the music there")
+        return part
+    bare = part.replace(part.with_name(f"film_{i:03}.mp4"))
+    finish = [f"lut3d=file={filter_path(layers.art_lut)}:interp=tetrahedral"] if layers.art_lut else []
+    if layers.grain:
+        finish.append(grain_filter(layers.grain, len(plan.shots) + i))
+    _run([*QUIET, *art_cuts.lay_over(bare, part, Path(brief.story["art"]["path"]), art, brief.width, brief.height, finish, LOSSLESS)])
+    bare.unlink()
+    facts.art[i] = art["frames"]
+    return part
 
 
 def _with_card(brief: Brief, plan: EditPlan, layers: Layers, i: int, part: Path) -> Path:
@@ -558,6 +581,9 @@ def _report(brief: Brief, plan: EditPlan, retake, layers: Layers, facts: ShotFac
         "cut_times": [round(c, 4) for c in plan.cut_times], "own_text": layers.own_text(),
         # which downloaded clips really appear in the Reel (26 Nov: licence log, memory)
         "used_sources": sorted({shot.source_index for shot in shots}),
+        # pictures of a design video over the start of a shot (art_cuts.py); the scene below is in edit_plan as always
+        "art_cuts": dict(notes["art"], shown=[{"shot": i + 1, "from_s": round(plan.starts[i], 3), "seconds": round(n / FPS, 3)}
+                                              for i, n in sorted(facts.art.items())]) if notes.get("art") else None,
         "resolution": f"{brief.width}x{brief.height}", "fps": FPS, "pace": brief.pace, "analog": brief.analog,
         "cover_graded": sum(1 for lut in layers.luts if lut is not None),
         "title_card": layers.card is not None, "signature": layers.signature is not None,

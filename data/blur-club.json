@@ -47,9 +47,9 @@
    "cut": {"avg": [1.4, 2.4], "min": 0.7, "max": 4.5, "slowmo": [0.1, 0.3]},
    "effects": ["blur_to_sharp", "double_exposure"],
    "variants": {
-    "A": {"start_s": 73.92, "bars": 8, "form": "cut", "colour": "urban_raw"},
-    "B": {"start_s": 48.93, "bars": 8, "form": "effect", "colour": "cover_pastel"},
-    "C": {"start_s": 48.93, "bars": 8, "form": "long", "colour": "cover_pastel"}
+    "A": {"start_s": 73.92, "bars": 12, "form": "cut", "colour": "urban_raw"},
+    "B": {"start_s": 48.93, "bars": 12, "form": "effect", "colour": "cover_pastel"},
+    "C": {"start_s": 48.93, "bars": 12, "form": "long", "colour": "cover_pastel"}
    }
   },
   "0x": {
@@ -65,9 +65,9 @@
    "cut": {"avg": [0.8, 1.5], "min": 0.4, "max": 3.0, "slowmo": [0.0, 0.1]},
    "effects": ["motion_echo", "blur_to_sharp"],
    "variants": {
-    "A": {"start_s": 47.47, "bars": 8, "form": "cut", "colour": "urban_raw"},
-    "B": {"start_s": 27.03, "bars": 8, "form": "effect", "colour": "neon_pastel"},
-    "C": {"start_s": 98.52, "bars": 8, "form": "long", "colour": "urban_raw"}
+    "A": {"start_s": 47.47, "bars": 12, "form": "cut", "colour": "urban_raw"},
+    "B": {"start_s": 27.03, "bars": 12, "form": "effect", "colour": "neon_pastel"},
+    "C": {"start_s": 88.32, "bars": 12, "form": "long", "colour": "urban_raw"}
    }
   },
   "ff": {
@@ -83,11 +83,12 @@
    "cut": {"avg": [1.6, 2.8], "min": 0.8, "max": 5.0, "slowmo": [0.2, 0.5]},
    "effects": ["double_exposure", "blur_to_sharp"],
    "variants": {
-    "A": {"start_s": 52.87, "bars": 8, "form": "cut", "colour": "cover_pastel"},
-    "B": {"start_s": 104.40, "bars": 6, "form": "effect", "colour": "cover_pastel"},
-    "C": {"start_s": 85.13, "bars": 8, "form": "long", "colour": "neon_pastel"}
+    "A": {"start_s": 52.87, "bars": 12, "form": "cut", "colour": "cover_pastel"},
+    "B": {"start_s": 86.91, "bars": 12, "form": "effect", "colour": "cover_pastel"},
+    "C": {"start_s": 85.13, "bars": 12, "form": "long", "colour": "neon_pastel"}
    }
   }
  },
- "long_cut": {"avg": [3.2, 5.6], "min": 2.0, "max": 8.5, "slowmo": [0.0, 0.5]}
+ "long_cut": {"avg": [3.2, 5.6], "min": 2.0, "max": 8.5, "slowmo": [0.0, 0.5]},
+ "art": {"on": true, "recordings": ["CEC-ART-", "CEC-INF-018"], "count": [2, 4], "seconds": [0.28, 0.65], "total_s": 2.0, "apart_s": 3.0}
 }

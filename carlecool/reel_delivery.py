@@ -182,6 +182,7 @@ def _render(run: "ReelRun") -> None:
             opening_pool = mix.openers(groups, shot_dna, left_out)
             sharp = mix.payoffs(groups, shot_dna, left_out)
             emotion = [sharp.get(i) for i in range(len(selected))]
+            story_cfg["art"] = mix.art(run.take("footage_library"), run.take("used_at"), prefer_clips(), edition)
     direction_look = (dict(direction_plan.get("look") or {}, cut_rules=direction_plan.get("cut"))
                       if direction_plan else {})
     direction_grade = list(direction_plan.get("grade") or []) if direction_plan else []
@@ -351,6 +352,10 @@ def _render(run: "ReelRun") -> None:
     if off_theme_used:  # last line of defence: no off-theme clip ever reaches a review mail
         raise QualityTooLow("Theme gate: the edit used clips outside the theme: " + ", ".join(off_theme_used)
                             + ". No review mail sent.")
+    if (details.get("art_cuts") or {}).get("shown"):    # from here on a clip of this Reel like every other: licence, creators, memory
+        selected.append(story_cfg["art"]["video"])
+        details["used_sources"] = [*details["used_sources"], len(selected) - 1]
+        used_clips = [*used_clips, selected[-1]]
     funnel.production(rendered=len(used_clips), screen_time=screen_time(details, selected),
                       library_rendered=sum(1 for v in used_clips if v.id in library_ids))
     search_rotation.note_selected(used_clips)  # adaptive search: terms whose clips are in the Reel
@@ -377,7 +382,7 @@ def _only_the_gap(there: dict, leave_out) -> None:
         return
     before, index = prefer_clips() | gone, scene_store.runtime()[2]
     world = {cid: blur_club.group(index.get(cid, {})) for cid in before | set(there.values())}
-    missing = [world[cid] for cid in before - set(there.values())]
+    missing = [world[cid] for cid in before - set(there.values()) if not blur_club.design(index.get(cid, {}))]
     new, wanted = [i for i, cid in there.items() if cid not in before], Counter(missing)
     fits = [i for n, i in enumerate(new) if sum(world[there[j]] == world[there[i]] for j in new[:n]) < wanted[world[there[i]]]]
     stay = (fits + [i for i in new if i not in fits])[:len(missing)]
@@ -507,7 +512,8 @@ def _write_metadata(run: "ReelRun") -> None:
         # BLUR CLUB: chapter and variant, so the next Reel of the chapter is another one
         **({"ep": {"chapter": details["chapter"]["code"], "variant": details["chapter"]["variant"],
                    "carry": details["chapter"]["effect"], "colour_world": details["chapter"]["colour"],
-                   "ending": details["chapter"]["ending"]}} if (details.get("chapter") or {}).get("code") else {}),
+                   "ending": details["chapter"]["ending"],
+                   "art": len((details.get("art_cuts") or {}).get("shown") or ()) or "none"}} if (details.get("chapter") or {}).get("code") else {}),
         "goodvibes_turn": goodvibes,  # owner, 11 Dec: warm turn on the climax
         "hook_at": round(float(getattr(features, "hook_at", 0.0) or 0.0), 2),
     }
