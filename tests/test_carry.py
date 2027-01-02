@@ -81,6 +81,23 @@ def test_a_double_exposure_prefers_the_calm_shot_and_a_light():
     assert _carry("double_exposure", _board(2.0, 1.0, 2.0))[1].startswith("no shot long enough")
 
 
+def test_rope_skipping_is_the_first_choice_for_the_second_picture():
+    """Owner, 2 Jan: rope skipping through a dance. It counts as dance too, so the same world is no reason against it."""
+    board = _board(2.0, 3.0, 2.2, 2.5, 2.0)
+    groups = dict(GROUPS) | {5: "dance"}
+
+    def second(points=(), ropes=(5,), durations=(9.0,) * 6):
+        effects, why = sampling.carry("double_exposure", board, fps=FPS, turn=7.0, bar=BAR, points=points, groups=groups,
+                                      durations=durations, spare=range(6), ropes=ropes)
+        return {i: e["partner"] for i, e in effects.items()}, why or next(iter(effects.values()))["reason"]
+    assert second() == ({1: 5}, "rope skipping shines through ballet from 2.00 s on")
+    assert second(points=(3.0,))[0] == {3: 5}                                    # through a dance as well
+    assert second(ropes=())[0] == {1: 4}                                         # none there: a light as before
+    assert second(durations=(9.0,) * 5 + (2.0,))[0] == {1: 4}                    # too short for the shot
+    assert second(ropes=(1, 5))[0] == {3: 5}                                     # never a rope in a rope
+    assert second(ropes=(5, 4), durations=(9.0,) * 6)[0] == {1: 4}               # two of them: the one in the dark with lights
+
+
 def test_the_plan_uses_the_carrying_effect_alone(monkeypatch):
     from types import SimpleNamespace
 

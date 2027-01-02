@@ -57,6 +57,11 @@ DESK_WORDS = ("dj", "djs", "decks", "turntable", "turntables", "mixer", "mpc", "
               "festival", "concert", "stage")                 # no DJ desk, no festival aftermovie
 LIGHT_CLUB = ("light lines", "empty club")                    # club scenes without people: light, not crowd
 LIGHT_WORDS = ("light", "lights", "rope", "silhouette", "kaleidoscope", "pattern")
+# Owner, 2 Jan: rope skipping belongs here, he liked it shining through a dance. The night scenes with a spinning rope
+# stay light; every other rope scene is a dancing body.
+ROPE_WORDS = ("jump rope", "jumping rope", "skipping rope", "rope skipping")
+ROPE_THEMES = ("athletics", "boxing")
+ROPE_LUMA = (0.03, 0.2)                                       # a dark scene for the double exposure, whatever the chapter wants
 PARADE_WORDS = ("parade", "majorette", "majorettes", "procession")
 STREET_WORDS = ("street dance", "dance on the night street")  # imported with the ballet, but urban dance
 PLACES = ("street", "concrete", "bridge", "archway", "urban", "crossing", "crosswalk", "staircase", "stairs", "night",
@@ -351,7 +356,27 @@ def group(entry):
         return "dance" if "danc" in title and _luma(entry) <= DARK else None
     if theme == "infinite_motion":
         return "light" if names(LIGHT_WORDS) else None
+    if theme in ROPE_THEMES:
+        return "dance" if rope(entry) else None
     return None
+
+
+def rope(entry) -> bool:
+    """Somebody skips or spins a rope in this scene."""
+    from .theme_gate import _has, _norm
+    title = _norm(str(entry.get("title") or ""))
+    words = ("rope",) if entry.get("theme") == "infinite_motion" else ROPE_WORDS
+    return any(_has(title, w) for w in words) and "pull ups" not in title       # that film shows more than the rope
+
+
+def offers(limit: int, reel: dict) -> dict:
+    """`counts`, with rope skipping as a part of its own: every Reel is offered one such scene instead of a dance, a Reel
+    with a double exposure two, one to be seen and one to shine through."""
+    parts = counts(limit, reel.get("shares"))
+    if chosen():
+        return parts
+    ropes = 2 if reel.get("effect") == "double_exposure" else 1
+    return dict(parts, dance=max(min(parts["dance"], least({})["dance"] + RESERVE), parts["dance"] - ropes), rope=ropes)
 
 
 def film(entry) -> str:
@@ -514,15 +539,23 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
     need = least({})
     records = scene_store.motion() if reel and sync_v4.enabled() else {}
     picked, films = [], set()
-    for kind, count in counts(limit, reel.get("shares")).items():
+    parts = offers(limit, reel)
+    worlds = {cid: group(e) for cid, e in index.items()}
+    if "rope" in parts:
+        worlds.update({cid: "rope" for cid, g in worlds.items() if g and rope(index[cid])})
+    for kind, count in parts.items():
         if not count:
             continue
-        members = {cid: e for cid, e in index.items() if group(e) == kind}
+        least_here = need.get(kind, 0)
+        members = {cid: e for cid, e in index.items() if worlds[cid] == kind}
         if reel.get("form") == "long":  # one take has to carry both ends of the Reel
             takes = {cid: e for cid, e in members.items() if float(e.get("seconds") or 0) >= LONG_TAKE_S}
-            members = takes if len({film(e) for e in takes.values()}) > need[kind] else members
+            members = takes if len({film(e) for e in takes.values()}) > least_here else members
         want = 2 * count  # reserve: the strobe and black checks and the film rule leave scenes out
-        eligible = rested(suited(members, records, reel.get("scenes"), 3 * want), index, used_at, want)
+        scenes = reel.get("scenes")
+        if scenes and count == parts.get("rope") == 2:      # one of them shines through a brighter picture
+            scenes = dict(scenes, luma=ROPE_LUMA)
+        eligible = rested(suited(members, records, scenes, 3 * want), index, used_at, want)
         eligible |= set(prefer) & set(members)
         scene_store.hydrate(data, director, THEME, (set(index) - eligible) | set(exclude),
                             set(prefer) & eligible, locked, want, used_at=used_at, plan=plan)
@@ -547,14 +580,14 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
                 safe.append(video)
                 films.add(source)
         for video in again:  # a second scene of one film only where the Reel would fail without it
-            if len(safe) >= need[kind]:
+            if len(safe) >= least_here:
                 break
             video = _usable(video, kind)
             if video is not None:
                 print(f"BLUR CLUB: {video.id} is a second scene of its film (too few other {kind} films)")
                 safe.append(video)
-        if len(safe) < need[kind]:
-            raise ValueError(f"BLUR CLUB needs at least {need[kind]} usable {kind} clips")
+        if len(safe) < least_here:
+            raise ValueError(f"BLUR CLUB needs at least {least_here} usable {kind} clips")
         print(f"BLUR CLUB {kind}: {len(safe)} of {count} scenes ({len(members)} in the archive, {len(eligible)} fit "
               "the chapter and are rested)")
         picked.extend(safe)

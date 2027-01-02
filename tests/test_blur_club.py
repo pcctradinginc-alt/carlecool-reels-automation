@@ -18,7 +18,8 @@ KINDS = {"ballet": ("ballet_dance", "Ballet dance – Dark studio solo on pointe
          "dance": ("hiphop_archive", "Hip-hop street culture – Two dancers in dust and backlight"),
          "club": ("nightlife_dj", "packed nightclub crowd dancing in flashing light"),
          "light": ("infinite_motion", "repeating pattern of colourful light trails on a curved road"),
-         "step": ("step_knot", "step knot tap dance tap dancer")}
+         "step": ("step_knot", "step knot tap dance tap dancer"),
+         "rope": ("athletics", "Athlete with a red cap jumping rope between tower blocks at night")}
 
 
 @pytest.fixture(autouse=True)
@@ -70,6 +71,34 @@ def test_step_dance_only_where_it_fits_the_underground():
     assert blur_club.film(entry("step", 1)) == blur_club.film(entry("step", 2))
     assert blur_club.film(entry("dance", 1)) != blur_club.film(entry("dance", 2))
     assert blur_club.group(entry("ballet", title="ballet dance – street dance in a crowd")) == "dance"
+
+
+def test_rope_skipping_is_a_dancing_body_and_no_other_sport_comes_with_it():
+    rule = theme_gate.topic_rule(D, "blur_club")
+    for theme, title in (KINDS["rope"], ("boxing", "Boxer in a hoodie skipping rope in a dark gym"),
+                         ("hiphop_archive", "Woman dancing with a green jump rope at night, hip hop footwork")):
+        e = entry("dance", theme=theme, title=title)
+        assert blur_club.group(e) == "dance" and blur_club.rope(e), title
+        assert theme_gate.topic_reason(title, "", rule) is None, title
+    night = entry("light", title="Woman with a spinning red rope at night, repeating steps")
+    assert blur_club.group(night) == "light" and blur_club.rope(night)
+    for theme, title in (("athletics", "Athlete doing pull-ups at sunset and jumping rope under floodlights"),
+                         ("athletics", "Athlete on the last hurdle at night"), ("boxing", "Boxer leaning on the ring ropes"),
+                         ("boxing", "Boxer shadowboxing in a dark gym"), ("summer_holidays", "Summer jump on a rope swing into the sea")):
+        e = entry("rope", theme=theme, title=title)
+        assert blur_club.group(e) is None and not blur_club.rope(e), title
+    assert theme_gate.topic_reason("Athlete on the last hurdle at night", "", rule)
+    # the same words open no other theme
+    sport = theme_gate.topic_rule("woodkid", "ballet_dance")
+    assert theme_gate.topic_reason(KINDS["rope"][1], "", sport)
+
+
+@pytest.mark.parametrize("song, variant, ropes", [("00", "A", 1), ("0x", "B", 1), ("ff", "B", 2)])
+def test_every_reel_is_offered_rope_skipping_and_an_overlay_a_second_one(song, variant, ropes):
+    reel = blur_club.use(SONGS[song], variant)
+    before, after = blur_club.counts(16, reel["shares"]), blur_club.offers(16, reel)
+    assert after["rope"] == ropes and after["dance"] >= blur_club.least({})["dance"] + blur_club.RESERVE
+    assert {k: v for k, v in after.items() if k not in ("dance", "rope")} == {k: v for k, v in before.items() if k != "dance"}
 
 
 # ---------------------------------------------------------------- chapters
@@ -265,6 +294,19 @@ def test_one_scene_per_film_while_there_are_enough_films():
             e["source_hash"] = "one film"
     films = [index[v.id]["source_hash"] for v in _pool(index)]
     assert films.count("one film") == blur_club.MIN_CLIPS["ballet"]            # only as many as the Reel cannot do without
+
+
+def test_rope_skipping_is_in_every_choice_but_never_crowds_the_dancers_out():
+    ropes = {f"rope-{n}": entry("rope", 90 + n, dna={"quality": 0.4, "luma": luma, "sharpness": 500.0})
+             for n, luma in enumerate([0.6] * 4 + [0.1] * 12)}
+    index = _index(ballet=14, dance=9, club=6, light=3) | ropes
+    for song, variant, most in (("0x", "A", 1), ("ff", "B", 2)):
+        blur_club.use(SONGS[song], variant)
+        picked = [v.id for v in _pool(index, 14)]
+        assert len(set(picked) & set(ropes)) == most, song
+        assert sum(blur_club.group(index[c]) == "dance" and c not in ropes for c in picked) >= 2
+    assert not any(index[c]["dna"]["luma"] > 0.5 for c in set(picked) & set(ropes))   # the overlay needs the dark ones
+    assert not set(ropes) & {v.id for v in _pool({c: e for c, e in index.items() if c not in ropes}, 14)}
 
 
 def test_long_takes_come_from_long_scenes():
