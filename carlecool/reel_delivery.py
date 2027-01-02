@@ -12,7 +12,7 @@ from . import creators, funnel, licences, reel_run
 from .aesthetic import editorial_brief
 from .edit_plan import PlanError
 from .naming import song_label
-from .reel_run import classic_pipeline, journal_note, QualityTooLow, regular_slot
+from .reel_run import classic_pipeline, journal_note, prefer_clips, QualityTooLow, regular_slot
 from .render import render_reel
 
 
@@ -271,6 +271,7 @@ def _render(run: "ReelRun") -> None:
     try:
         if (story_cfg or {}).get("must"):
             _without_text({i: p for i, p in enumerate(paths) if i not in left_out}, leave_out)
+            _only_the_gap({i: v.id for i, v in enumerate(selected) if i not in left_out}, leave_out)
         details = _with_must_haves(render_variant, out, leave_out, other_opening) if (story_cfg or {}).get("must") \
             else render_variant(0)
         verdict = _theme_gate.judge(critic.review(out, details),
@@ -364,6 +365,24 @@ def _without_text(paths: dict, leave_out) -> None:
     kept = [i for i in sorted(found, key=lambda i: ("app", "mark", "text").index(found[i])) if leave_out({i})]
     print(f"Text in the clips: {len(found)} of {len(paths)} show some, {len(found) - len(kept)} left out"
           + (f", {len(kept)} stay (too few others)" if kept else ""))
+
+
+def _only_the_gap(there: dict, leave_out) -> None:
+    """The owner had scenes of a Reel replaced: the others stay, and only as many new ones come in as are missing now, of the
+    same worlds where there are some (2 Jan: one scene was to go, and all seven were new)."""
+    from collections import Counter
+    from . import blur_club, scene_store
+    gone = {c for c in os.getenv("CARLECOOL_REPLACED_CLIPS", "").split(",") if c}
+    if not gone:
+        return
+    before, index = prefer_clips() | gone, scene_store.runtime()[2]
+    world = {cid: blur_club.group(index.get(cid, {})) for cid in before | set(there.values())}
+    missing = [world[cid] for cid in before - set(there.values())]
+    new, wanted = [i for i, cid in there.items() if cid not in before], Counter(missing)
+    fits = [i for n, i in enumerate(new) if sum(world[there[j]] == world[there[i]] for j in new[:n]) < wanted[world[there[i]]]]
+    stay = (fits + [i for i in new if i not in fits])[:len(missing)]
+    kept = [i for i in new if i not in stay and leave_out({i})]
+    print(f"Replace revision: {len(there) - len(new)} scenes of the last version stay, {len(stay) + len(kept)} new")
 
 
 def _with_must_haves(render_variant, out: Path, leave_out, other_opening) -> dict:

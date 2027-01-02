@@ -210,11 +210,12 @@ def refused(entry: dict, director: str, theme: str | None, plan: dict | None) ->
 
 def candidates(data: dict, *, director: str | None, theme: str | None, exclude: set[str],
                limit: int, diagnostics: dict | None = None, plan: dict | None = None,
-               used_at: dict | None = None) -> list:
+               used_at: dict | None = None, prefer: set[str] = frozenset()) -> list:
     """Best library clips for this Reel (file present, not excluded, not blocked / discarded).
 
     V2 directors read the WHOLE library (old LANA / NIGHT shelves included): a clip qualifies
-    by the binding theme membership of its title / query, and is ranked by its director fit."""
+    by the binding theme membership of its title / query, and is ranked by its director fit.
+    `prefer` (with `used_at`): clips the owner kept in a "replace" revision come before the ones shown longest ago."""
     from collections import Counter
     counts = Counter(total=len(data.get("clips") or {}))
     def finish(result):
@@ -294,7 +295,7 @@ def candidates(data: dict, *, director: str | None, theme: str | None, exclude: 
     from .scene_store import rotate_sources, source_of
     if used_at and any(source_of(entries[v.id]) for _, v in pool):
         ranked = {v.id: (score, v) for score, v in pool}
-        ordered = rotate_sources([(v.id, entries[v.id]) for _, v in pool], used_at, (), ())
+        ordered = rotate_sources([(v.id, entries[v.id]) for _, v in pool], used_at, prefer, ())
         pool = [ranked[cid] for cid, _ in ordered]
     # one clip per search motif first (variety), then the rest by score
     counts["eligible"] = len(pool)

@@ -46,7 +46,7 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director=DIRECTOR)
                              if cid in eligible}}
         fresh = library.candidates(scoped, director=director, theme=THEME,
                                    exclude=set(exclude) | (set(locked) - set(prefer)),
-                                   limit=count, plan=plan, used_at=used_at)
+                                   limit=count, plan=plan, used_at=used_at, prefer=prefer)
         if len(fresh) < count:
             fresh += library.candidates(scoped, director=director, theme=THEME,
                                         exclude=set(exclude) | {v.id for v in fresh},
