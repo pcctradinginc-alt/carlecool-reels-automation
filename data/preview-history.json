@@ -10967,6 +10967,57 @@
         "bpm": 141.0
       },
       "project": "blur_club"
+    },
+    {
+      "at": "2027-01-02T19:32:51+00:00",
+      "kind": "test",
+      "run_id": 53345682735,
+      "track_id": "2461963977",
+      "video_ids": [
+        "scene-472968739e4fdd454664013755811733",
+        "scene-02e1e2a3bcab6716e3fead1258fc7f73",
+        "scene-ab6eb340457568be73985b332bdaaccc",
+        "scene-bb69572a3f75261e994179e30fe42bf3",
+        "scene-c7d7cd935abd99e3396b571ab822c18f",
+        "scene-57cfe8486ed444c80214e15521447f77",
+        "scene-0c28093d5151022cc80ba1366dd0b45b",
+        "scene-abba050755af298eaf4eb5b9c244f0d8",
+        "scene-bf95cc88e70b9618f114ecdc7d4b950f",
+        "scene-f9ed0a4833c7b71c3db26acd835da762",
+        "scene-9fc0d6fcddd9a8b416582283803ea7eb",
+        "scene-cdae83fc9d0bc141aa6884fd320eda3f"
+      ],
+      "sha256": "ac1332c216d53b8fc176b02240a34c9056801a5ed5b47d1bebde6b89c9b72e64",
+      "trigger": "workflow_dispatch",
+      "style": "diamond_visuals",
+      "theme": "blur_club",
+      "trend_bucket": "experiment",
+      "hook_strategy": "music",
+      "excerpt": "chapter",
+      "length_bucket": "long",
+      "director": "diamond_visuals",
+      "bildwelt": "urban_raw",
+      "dominant_colour": "Acid Concrete",
+      "director_version": "3.5.0",
+      "chapter": "0x",
+      "variant": "A",
+      "colour_world": "urban_raw",
+      "ending": "cover",
+      "art": "none",
+      "worlds": {
+        "ballet": 0.353,
+        "dance": 0.471,
+        "club": 0.175,
+        "light": 0.0
+      },
+      "music": {
+        "tempo": "fast",
+        "sound": "warm",
+        "drive": "sparse",
+        "space": "spacious",
+        "bpm": 141.0
+      },
+      "project": "blur_club"
     }
   ]
 }
