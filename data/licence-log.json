@@ -66315,6 +66315,287 @@
      "quality": 0.5138
     }
    ]
+  },
+  {
+   "at": "2027-01-02T20:11:49+00:00",
+   "run_id": 53348831584,
+   "song": "carl e cool - blur club [ff]",
+   "sha256": "052fc64de87aac7a3453800f04b8ba41612f6310a995a462905769c7ad94852c",
+   "caption_credits": [
+    "🎬 Visual artists & dancers: @geekderella @aashleysuarez"
+   ],
+   "clips": [
+    {
+     "id": "scene-c868af2670c3703cf48db108f17cfd8f",
+     "provider": "upload",
+     "title": "Ballet dancer in a long tulle skirt on pointe at the barre by a tall window, black and white, slowed down",
+     "page": "urn:carlecool:private:scene-c868af2670c3703cf48db108f17cfd8f",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-c868af2670c3703cf48db108f17cfd8f",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "danielagthorne"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4221
+    },
+    {
+     "id": "scene-66b1c6a271bd9caacb6a35fbad250b6e",
+     "provider": "upload",
+     "title": "Ballet dance – Blue costume traveling solo",
+     "page": "urn:carlecool:private:scene-66b1c6a271bd9caacb6a35fbad250b6e",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-66b1c6a271bd9caacb6a35fbad250b6e",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3704
+    },
+    {
+     "id": "scene-16562ba1ef88cb4ad5d411f9e5066786",
+     "provider": "upload",
+     "title": "Friends dancing at a party under a disco ball with a whirling camera, blurred",
+     "page": "urn:carlecool:private:scene-16562ba1ef88cb4ad5d411f9e5066786",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-16562ba1ef88cb4ad5d411f9e5066786",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "geekderella"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4029
+    },
+    {
+     "id": "scene-4c66a4316212607fa9a94adc6fc923e2",
+     "provider": "upload",
+     "title": "Ballet dance – Company warming up at the barre on a dark stage",
+     "page": "urn:carlecool:private:scene-4c66a4316212607fa9a94adc6fc923e2",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-4c66a4316212607fa9a94adc6fc923e2",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4408
+    },
+    {
+     "id": "scene-ae3116652823abcb2ede29b6fe57e072",
+     "provider": "upload",
+     "title": "Ballet dance – Dressing room pointe preparation",
+     "page": "urn:carlecool:private:scene-ae3116652823abcb2ede29b6fe57e072",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-ae3116652823abcb2ede29b6fe57e072",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4813
+    },
+    {
+     "id": "scene-98fcbd386ea6050e62b4a82083e8afeb",
+     "provider": "upload",
+     "title": "Ballet dance – Pas de deux and overhead lifts",
+     "page": "urn:carlecool:private:scene-98fcbd386ea6050e62b4a82083e8afeb",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-98fcbd386ea6050e62b4a82083e8afeb",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4423
+    },
+    {
+     "id": "scene-ba65d0fae68d57b5fb7e1c627d36b832",
+     "provider": "upload",
+     "title": "Ballet dance – Mirror studio solo",
+     "page": "urn:carlecool:private:scene-ba65d0fae68d57b5fb7e1c627d36b832",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-ba65d0fae68d57b5fb7e1c627d36b832",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4564
+    },
+    {
+     "id": "scene-d458eff4aa18726130cb072bdd55d3a9",
+     "provider": "upload",
+     "title": "Ballet dance – Jumps and turns in rehearsal studio",
+     "page": "urn:carlecool:private:scene-d458eff4aa18726130cb072bdd55d3a9",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-d458eff4aa18726130cb072bdd55d3a9",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.504
+    },
+    {
+     "id": "scene-d06fd9fd661d1ad7a97d58225123c35f",
+     "provider": "upload",
+     "title": "Group of friends laughing and dancing arm in arm on a street at night, party mood",
+     "page": "urn:carlecool:private:scene-d06fd9fd661d1ad7a97d58225123c35f",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-d06fd9fd661d1ad7a97d58225123c35f",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "aashleysuarez"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4192
+    },
+    {
+     "id": "scene-a7f711ef725b8edc5e234a4a78bfa311",
+     "provider": "upload",
+     "title": "Ballet dance – Classical tutu solo in bright studio",
+     "page": "urn:carlecool:private:scene-a7f711ef725b8edc5e234a4a78bfa311",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-a7f711ef725b8edc5e234a4a78bfa311",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.323
+    },
+    {
+     "id": "scene-5db4b57759bdbb96ff236ab85eb38326",
+     "provider": "upload",
+     "title": "Ballet dancer at the barre unfolding one leg into a lift in a bright studio",
+     "page": "urn:carlecool:private:scene-5db4b57759bdbb96ff236ab85eb38326",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-5db4b57759bdbb96ff236ab85eb38326",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "meliafaria"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4948
+    },
+    {
+     "id": "scene-0601121b6d3ad0fa3fbcac67bafb394d",
+     "provider": "upload",
+     "title": "Ballet dance – Blue studio formation",
+     "page": "urn:carlecool:private:scene-0601121b6d3ad0fa3fbcac67bafb394d",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-0601121b6d3ad0fa3fbcac67bafb394d",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4477
+    },
+    {
+     "id": "scene-f17d4ef478665661505f388800ca0660",
+     "provider": "upload",
+     "title": "Ballet dance – Group dance on the night street",
+     "page": "urn:carlecool:private:scene-f17d4ef478665661505f388800ca0660",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-f17d4ef478665661505f388800ca0660",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4646
+    },
+    {
+     "id": "scene-cfdaf4f6259263c7e97543f00b27029c",
+     "provider": "upload",
+     "title": "Night street crowd and dance",
+     "page": "urn:carlecool:private:scene-cfdaf4f6259263c7e97543f00b27029c",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-cfdaf4f6259263c7e97543f00b27029c",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4145
+    }
+   ]
   }
  ]
 }
