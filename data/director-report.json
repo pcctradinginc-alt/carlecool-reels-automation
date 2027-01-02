@@ -130,19 +130,19 @@
    }
   },
   "diamond_visuals": {
-   "deliveries": 24,
-   "regular": 10,
+   "deliveries": 30,
+   "regular": 11,
    "manual_tests": 5,
-   "revisions": 1,
-   "one_off_tests": 9,
+   "revisions": 2,
+   "one_off_tests": 14,
    "unclassified": 0,
-   "published": 5,
+   "published": 7,
    "published_by_class": {
-    "unknown": 5
+    "unknown": 7
    },
    "discarded": 7,
    "rejected": 7,
-   "approval_rate": 0.417,
+   "approval_rate": 0.5,
    "rejection_reasons": {
     "picture_and_sound": 4,
     "coherence": 1,
@@ -157,7 +157,7 @@
     "repetition": 1
    },
    "themes": {
-    "blur_club": 17,
+    "blur_club": 23,
     "grace_grit": 4,
     "street_sports": 3
    },
@@ -166,22 +166,22 @@
     "3.2.0": 1,
     "3.3.0": 4,
     "3.4.0": 3,
-    "3.5.0": 16
+    "3.5.0": 22
    },
    "platforms": {
     "tiktok": {
-     "posts": 1,
-     "median_views": 249.0,
-     "median_completion": 0.0342,
-     "median_avg_watch_ms": 2880.0,
-     "shares_per_1000_views": 4.0161,
+     "posts": 2,
+     "median_views": 246.0,
+     "median_completion": 0.0249,
+     "median_avg_watch_ms": 2750.0,
+     "shares_per_1000_views": 2.008,
      "saves_per_1000_views": 0.0
     },
     "instagram": {
-     "posts": 1,
-     "median_views": 91.0,
+     "posts": 2,
+     "median_views": 166.0,
      "median_completion": null,
-     "median_avg_watch_ms": 3880.0,
+     "median_avg_watch_ms": 6308.5,
      "shares_per_1000_views": 0.0,
      "saves_per_1000_views": 0.0
     }
@@ -575,8 +575,8 @@
   }
  },
  "production_success": {
-  "slots": 147,
-  "delivered": 144,
+  "slots": 148,
+  "delivered": 145,
   "success_rate": 0.98,
   "directors": {
    "unknown": {
@@ -622,8 +622,8 @@
     "success_rate": 1.0
    },
    "diamond_visuals": {
-    "slots": 10,
-    "delivered": 10,
+    "slots": 11,
+    "delivered": 11,
     "failed_or_open": 0,
     "success_rate": 1.0
    }
@@ -725,8 +725,8 @@
     "success_rate": 1.0
    },
    "diamond_visuals/blur_club": {
-    "attempts": 7,
-    "delivered": 7,
+    "attempts": 8,
+    "delivered": 8,
     "success_rate": 1.0
    },
    "diamond_visuals/grace_grit": {
