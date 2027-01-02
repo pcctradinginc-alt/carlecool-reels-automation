@@ -37,6 +37,7 @@
   "00": {
    "track_id": "2461963971",
    "name": "INITIALIZATION",
+   "hashtags": ["#drill"],
    "idea": "blur, movement, clarity",
    "palette": {"name": "Dirty Lavender", "lights": {"silver_grey": 0.5, "bubblegum_pink": 1.5, "soft_lilac": 2, "dream_lavender": 3, "cloud_blue": 2.5}, "accent": "signature_green", "accent_strength": 0.7},
    "shares": {"ballet": 0.70, "dance": 0.10, "club": 0.15, "light": 0.05},
@@ -54,7 +55,7 @@
   "0x": {
    "track_id": "2461963977",
    "name": "SYSTEM OVERLOAD",
-   "hashtags": ["#jerseyclub"],
+   "hashtags": ["#drill"],
    "idea": "tension, explosion, ecstasy",
    "palette": {"name": "Acid Concrete", "lights": {"silver_grey": 2.5, "dream_lavender": 2, "bubblegum_pink": 2.5}, "accent": "signature_green", "accent_strength": 1.0},
    "shares": {"ballet": 0.45, "dance": 0.35, "club": 0.20, "light": 0.0},
@@ -72,6 +73,7 @@
   "ff": {
    "track_id": "2461963974",
    "name": "AFTERGLOW",
+   "hashtags": ["#drill"],
    "idea": "echo, memory, dissolution",
    "palette": {"name": "Peach Afterglow", "lights": {"silver_grey": 0.3, "dream_lavender": 0.8, "bubblegum_pink": 3, "peach_pink": 4, "light_yellow": 1.5}, "accent": "pastel_lime", "accent_strength": 0.5},
    "shares": {"ballet": 0.65, "dance": 0.15, "club": 0.10, "light": 0.10},
