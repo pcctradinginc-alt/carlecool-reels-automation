@@ -527,7 +527,7 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
         scoped = {"clips": {cid: e for cid, e in data.get("clips", {}).items() if cid in eligible}}
         fresh = library.candidates(scoped, director=director, theme=THEME,
                                    exclude=set(exclude) | (set(locked) - set(prefer)),
-                                   limit=2 * want, plan=plan, used_at=used_at)
+                                   limit=2 * want, plan=plan, used_at=used_at, prefer=prefer)
         if len(fresh) < want:
             fresh += library.candidates(scoped, director=director, theme=THEME,
                                         exclude=set(exclude) | {v.id for v in fresh},

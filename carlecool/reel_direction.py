@@ -14,7 +14,7 @@ from .audio import locate_original
 from .config import Settings
 from .creative import choose_shots, load_profile, validate_profile
 from .history import last_used, load_preview_history, locked_video_ids, pick_preview_track, recent_video_ids
-from .reel_run import classic_pipeline, journal_note, needed_distinct, QualityTooLow, regular_slot
+from .reel_run import classic_pipeline, journal_note, needed_distinct, prefer_clips, QualityTooLow, regular_slot
 from .soundcloud import fetch_tracks
 from .state import load_state
 
@@ -640,12 +640,14 @@ def _direct(run: "ReelRun") -> None:
         entries = run.take("footage_library").get("clips", {})
         mix_groups = {i: mix.group(entries.get(v.id, {})) for i, v in enumerate(selected)}
 
+    wanted = prefer_clips()
+
     def drop(candidates, why, limit=None, floor=None):
         n = 0
         for i in candidates:
             if len(usable) - len(left) <= (quota_floor if floor is None else floor) or (limit is not None and n >= limit):
                 break
-            if i in left:
+            if i in left or (floor is None and selected[i].id in wanted):     # no quota takes what the owner kept
                 continue
             if mix_groups and floor is None and not mix.keeps_mix(
                     i, mix_groups, [j for j in usable if j not in left], max(planned_shots + 2, quota_floor)):
@@ -958,8 +960,3 @@ def _plan_story(run: "ReelRun") -> None:
             story_cfg.update(hold=1.15 if wild else 1.65)
             print("Sports edit: decisive action at the musical payoff")
     run.keep(locals(), "emotion", "kindness_candidates", "moment_kind", "story_cfg")
-
-
-def prefer_clips() -> set[str]:
-    """Clips the owner kept in a "replace" revision (CARLECOOL_PREFER_CLIPS, comma list)."""
-    return {c.strip() for c in os.getenv("CARLECOOL_PREFER_CLIPS", "").split(",") if c.strip()}

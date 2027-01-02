@@ -56,6 +56,7 @@ def prepare_replacement(old: dict, ids: list[str], issue_number: int) -> Path:
     kept = [str(s.get("id")) for s in old.get("footage_sources") or []
             if s.get("used", True) and s.get("id") and str(s.get("id")) not in ids]
     os.environ["CARLECOOL_PREFER_CLIPS"] = ",".join(kept)
+    os.environ["CARLECOOL_REPLACED_CLIPS"] = ",".join(ids)
     if facts.get("director"):
         os.environ["CARLECOOL_DIRECTORS"] = str(facts["director"])
     session = (facts.get("sport_references") or {}).get("session")

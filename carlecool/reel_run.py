@@ -68,6 +68,11 @@ def journal_note(**fields) -> None:
         print("Production journal note not stored:", type(exc).__name__, exc)
 
 
+def prefer_clips() -> set[str]:
+    """Clips the owner kept in a "replace" revision (CARLECOOL_PREFER_CLIPS, comma list)."""
+    return {c.strip() for c in os.getenv("CARLECOOL_PREFER_CLIPS", "").split(",") if c.strip()}
+
+
 def classic_pipeline() -> bool:
     return os.getenv("CARLECOOL_PIPELINE", "").strip().lower() == "classic"
 
