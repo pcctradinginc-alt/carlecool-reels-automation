@@ -2640,6 +2640,108 @@
      "blockiness": 1.23
     }
    }
+  },
+  {
+   "id": "scene-116f50c588d20b22396f50c625edf903",
+   "issue": 594,
+   "motif": "nightlife dj",
+   "title": "Party on the flat roof above an old house entrance at night",
+   "theme": "blur_club",
+   "director": "diamond_visuals",
+   "at": "2027-01-02T16:11:26+00:00",
+   "embedding": null,
+   "kept_ids": [
+    "scene-3bf84ed9143495e0da47f891b92bc0f6",
+    "scene-548bebea99b8f55532a16242a993953c",
+    "scene-b95917596fac605cd6209827791f77b5",
+    "scene-1ae34236f0f1cd396ac501f293bbd417",
+    "scene-e9230e93955eb56507bf7eb3e5212847",
+    "scene-29a0b991169f98f3c8e15de4845088e2",
+    "scene-7eceefc54fdc9238021c93b99f83a9a9",
+    "scene-0bc0884d0f8e2ff93a002e0962f869b0",
+    "scene-ab4dffb583f8bb5251036d7b441ab076",
+    "scene-4bd3ab325bc8987b7c9f756a5c1cd910"
+   ],
+   "diagnosis": [],
+   "values": {
+    "scene-3bf84ed9143495e0da47f891b92bc0f6": {
+     "moment": -0.005,
+     "quality": 0.4219,
+     "sharpness": 1630.0282,
+     "noise": 9.065,
+     "blockiness": 0.983
+    },
+    "scene-548bebea99b8f55532a16242a993953c": {
+     "moment": 0.0196,
+     "quality": 0.4464,
+     "sharpness": 214.9126,
+     "noise": 3.362,
+     "blockiness": 0.96
+    },
+    "scene-b95917596fac605cd6209827791f77b5": {
+     "moment": 0.0215,
+     "quality": 0.4146,
+     "sharpness": 1092.3551,
+     "noise": 7.505,
+     "blockiness": 1.163
+    },
+    "scene-1ae34236f0f1cd396ac501f293bbd417": {
+     "moment": 0.0252,
+     "quality": 0.4223,
+     "sharpness": 4160.8293,
+     "noise": 13.734,
+     "blockiness": 1.012
+    },
+    "scene-e9230e93955eb56507bf7eb3e5212847": {
+     "moment": -0.0178,
+     "quality": 0.5141,
+     "sharpness": 641.1937,
+     "noise": 5.652,
+     "blockiness": 0.774
+    },
+    "scene-29a0b991169f98f3c8e15de4845088e2": {
+     "moment": -0.0307,
+     "quality": 0.5604,
+     "sharpness": 1071.8081,
+     "noise": 7.391,
+     "blockiness": 1.05
+    },
+    "scene-7eceefc54fdc9238021c93b99f83a9a9": {
+     "moment": 0.0823,
+     "quality": 0.4454,
+     "sharpness": 1080.834,
+     "noise": 7.487,
+     "blockiness": 1.009
+    },
+    "scene-0bc0884d0f8e2ff93a002e0962f869b0": {
+     "moment": 0.0332,
+     "quality": 0.4547,
+     "sharpness": 1309.922,
+     "noise": 7.988,
+     "blockiness": 1.018
+    },
+    "scene-ab4dffb583f8bb5251036d7b441ab076": {
+     "moment": 0.0193,
+     "quality": 0.4282,
+     "sharpness": 1851.6784,
+     "noise": 9.173,
+     "blockiness": 1.005
+    },
+    "scene-116f50c588d20b22396f50c625edf903": {
+     "moment": 0.0152,
+     "quality": 0.4212,
+     "sharpness": 1308.8161,
+     "noise": 8.023,
+     "blockiness": 0.956
+    },
+    "scene-4bd3ab325bc8987b7c9f756a5c1cd910": {
+     "moment": 0.0374,
+     "quality": 0.4013,
+     "sharpness": 1179.6598,
+     "noise": 7.614,
+     "blockiness": 1.054
+    }
+   }
   }
  ],
  "kept": [
@@ -3366,6 +3468,16 @@
   {
    "id": "scene-b6152203e5550b081800e0591fbf1b5b",
    "issue": 591,
+   "motif": "ballet dance"
+  },
+  {
+   "id": "scene-7eceefc54fdc9238021c93b99f83a9a9",
+   "issue": 594,
+   "motif": "hiphop archive"
+  },
+  {
+   "id": "scene-4bd3ab325bc8987b7c9f756a5c1cd910",
+   "issue": 594,
    "motif": "ballet dance"
   }
  ]
