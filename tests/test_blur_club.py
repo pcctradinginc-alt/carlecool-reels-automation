@@ -92,7 +92,6 @@ def test_the_settings_are_checked():
     broken(lambda d: d["chapters"]["0x"].update(effects=["glitter"]))
     for bars in (8, 14, 20):                                                         # 13.6, 23.8 and 34 s: too short, no whole phrase, too long
         broken(lambda d: d["chapters"]["0x"]["variants"]["A"].update(bars=bars))    # noqa: B023
-    broken(lambda d: d["art"].update(total_s=6))
     broken(lambda d: d["chapters"]["0x"]["scenes"].update(movement="wild"))
 
 

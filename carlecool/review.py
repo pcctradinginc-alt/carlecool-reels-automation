@@ -406,16 +406,6 @@ def intro(metadata: dict) -> str:
     return f"Thema: {theme}." if theme else ""
 
 
-def art_line(metadata: dict) -> str:
-    """Where the pictures of the design video lie over the film (art_cuts.py)."""
-    shown = metadata["art_cuts"].get("shown") or []
-    if not shown:
-        return "keine, im Schnitt war kein Platz dafür"
-    de = lambda s, n: f"{s:.{n}f}".replace(".", ",")  # noqa: E731
-    return f"{len(shown)} kurze Einblendungen aus einem Design-Video: " + " · ".join(
-        f"bei {de(a['from_s'], 1)} s ({de(a['seconds'], 2)} s)" for a in shown)
-
-
 def chapter_row(metadata: dict) -> list[tuple[str, str]]:
     """BLUR CLUB: which Reel of the EP this is, and whether its effect was found in the finished picture."""
     from .blur_club import GROUPS, settings
@@ -431,7 +421,6 @@ def chapter_row(metadata: dict) -> list[tuple[str, str]]:
     parts = [f"{say(g)} {round(100 * mix[g + '_share'])} %" for g in GROUPS if mix.get(g + "_share")]
     return [("KAPITEL", f"[{c['code']}] {c.get('name')} · Variante {c.get('variant')}: {text} · {say(c.get('colour'))}")] \
         + ([("ENDE", ENDING_DE[c["ending"]])] if c.get("ending") in ENDING_DE else []) \
-        + ([("KUNST-SCHNITTE", art_line(metadata))] if metadata.get("art_cuts") else []) \
         + ([("BILDANTEILE", " · ".join(parts)), ("RICHTWERT", "über alle Reels, nicht je Reel: " + " · ".join(
             f"{say(g)} {round(100 * share)} %" for g, share in settings()["shares"][settings()["phase"]].items()))] if parts else [])
 

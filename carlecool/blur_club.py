@@ -10,8 +10,7 @@ effect) stands in data/blur-club.json and nowhere else. Fixed rules and guide va
   only corrected where a world is far off (SOFT). No Reel stops because of them.
 Repetition is watched per ORIGINAL FILM: one scene of a film per Reel, and a film that was in any review mail rests
 for `film_rest_days` (when too few films are left, the one shown longest ago comes first).
-A Reel lasts 20 to 30 seconds in whole four-bar phrases (owner, 2 Jan), so that the song runs on at the repeat. Its art cuts
-(art_cuts.py) lie over the finished film and are no part of any share.
+A Reel lasts 20 to 30 seconds in whole four-bar phrases (owner, 2 Jan), so that the song runs on at the repeat.
 """
 from __future__ import annotations
 
@@ -126,10 +125,6 @@ def check(doc: dict) -> dict:
         for name, v in c["variants"].items():
             if v["form"] not in FORMS or v["colour"] not in COLOURS or v["start_s"] < 0 or v["bars"] not in BARS:
                 raise ValueError(f"blur-club.json, {code}/{name}: form, colour, start_s or bars")
-    art, (lo, hi), (short, long) = doc["art"], doc["art"]["count"], doc["art"]["seconds"]
-    if not (isinstance(art["on"], bool) and 1 <= lo <= hi <= 4 and 0.25 <= short < long <= 0.7
-            and 0 < art["total_s"] <= 2.0 and art["apart_s"] >= 1.0 and art["recordings"]):
-        raise ValueError("blur-club.json, art: on, count, seconds, total_s, apart_s or recordings")
     general = [*doc["hashtags"], *doc["hashtags_shown"].values()]
     if (not set(doc["hashtags_shown"]) <= set(GROUPS) or any(not re.fullmatch(r"#[a-z0-9]+", t) for c in chapters.values() for t in general + c.get("hashtags", []))
             or any(1 + len(general) + len(c.get("hashtags", [])) > MAX_HASHTAGS for c in chapters.values())):
@@ -564,40 +559,6 @@ def pool(data, limit, exclude, prefer, locked, used_at, plan, director="diamond_
               "the chapter and are rested)")
         picked.extend(safe)
     return picked
-
-
-def design(entry: dict) -> bool:
-    """A design video: only for art cuts, never a scene of the film."""
-    return str(entry.get("camera_id") or "").startswith(tuple(settings()["art"]["recordings"]))
-
-
-def art(data: dict, used_at: dict, prefer=(), run_key: str = "") -> dict | None:
-    """The design video of this Reel's art cuts with their rules (art_cuts.plan), or None. Always one for the whole Reel: the one
-    kept in a revision, else the one shown longest ago. None of them is ever a scene of the film (`group`)."""
-    rules = settings()["art"]
-    if not rules["on"] or (REEL or {}).get("form") not in ("cut", "effect") or chosen():
-        return None
-    from . import library, quarantine, scene_store, social_ui
-    from .stylegate import blocked_clips, blocked_words
-    _, _, index = scene_store.runtime()
-    gone = {*blocked_clips(), *os.getenv("CARLECOOL_REPLACED_CLIPS", "").split(",")}
-    mine = [cid for cid, e in index.items() if design(e) and e.get("private_scene") is True and e.get("consent") is True
-            and group(e) is None and cid not in gone]
-    draw = lambda cid: hashlib.sha256(f"{run_key}|{cid}".encode()).hexdigest()  # noqa: E731
-    for cid in sorted(mine, key=lambda c: (c not in prefer, (used_at or {}).get(c, ""), draw(c))):
-        try:
-            scene_store.hydrate_ids(data, [cid])
-        except Exception as exc:        # an ornament: the Reel is made without it
-            print(f"Art cuts: {cid} not available ({type(exc).__name__})")
-            continue
-        video = library.to_video(dict(index[cid], id=cid))
-        if quarantine.rights_issue(video) or blocked_words(video) or social_ui.with_text({cid: video.path}):
-            print(f"Art cuts: {cid} left out (rights, words or text in the picture)")
-            continue
-        print(f"Art cuts: {index[cid].get('camera_id')}, {len(mine)} design clips in the archive")
-        return {**rules, "id": cid, "title": video.title, "path": video.path, "video": video}
-    print(f"Art cuts: none usable ({len(mine)} design clips in the archive)")
-    return None
 
 
 def _usable(video, kind: str):

@@ -69,10 +69,10 @@ def check(brief: Brief, plan: EditPlan, retakes, shots: "ShotFacts", output: Pat
     """What the finished file really shows. `mux(start)` joins picture and sound again from another song second. A movement
     under the card at the end (`covered_from`) is not seen, and the card's own fade is none: neither is measured."""
     points = [p for p in plan.points if covered_from is None or p < covered_from]
-    cuts = [t for t, _ in _visible(plan, shots)]
     # Sync V4: the finished file is measured with the detector the movements were planned with
     v4_plan = bool(retakes.sync.report)
-    sync = sync_plan.measure(output, points, cuts) if v4_plan else measure_sync(output, points, FPS, cuts)
+    sync = sync_plan.measure(output, points, plan.cut_times) if v4_plan else \
+        measure_sync(output, points, FPS, plan.cut_times)
     if sync:
         print(f"Motion sync measured in the Reel: {sync['within_one_frame']}/{sync['points']} "
               f"impulses within one frame of the beat (median {sync['median_abs_ms']} ms)"
@@ -90,13 +90,6 @@ def check(brief: Brief, plan: EditPlan, retakes, shots: "ShotFacts", output: Pat
         print(f"Story format: {plan.format['format']} ({'applied' if plan.format.get('applied') else 'fallback'})"
               + (f"; loop seam {seam}" if seam is not None else ""))
     return {"motion_sync": sync, "loop_seam": seam, "v3": report, "beat_zoom": seen}
-
-
-def _visible(plan, shots) -> list[tuple[float, int | None]]:
-    """(second, shot that begins there) of every cut people see: the cuts of the edit and the end of each art cut (None)."""
-    starts = plan.starts
-    return sorted([*((t, i + 1) for i, t in enumerate(plan.cut_times)), *((starts[i] + n / FPS, None) for i, n in shots.art.items())],
-                  key=lambda c: c[0])
 
 
 def _director_check(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
@@ -127,10 +120,8 @@ def _director_check(brief, plan, retakes, shots, output, mux, sync, seam) -> dic
 
 
 def _measured(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
-    features, starts, length = brief.features, plan.starts, brief.length
-    seen = _visible(plan, shots)
-    cuts = [t for t, _ in seen]
-    holds = [(starts[i], starts[i] + n / FPS) for i, n in shots.art.items()]     # a still picture on purpose
+    features, starts, cuts, length = brief.features, plan.starts, plan.cut_times, brief.length
+    holds = []
     for i, eff in plan.effects.items():
         if eff["kind"] == "freeze":
             holds.append((starts[i] + eff["hold_from_frame"] / FPS, starts[i] + plan.shots[i].duration))
@@ -151,7 +142,7 @@ def _measured(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
         return validation.measure(
             output, fps=FPS, planned_cuts=cuts, music_events=events, motion=sync,
             planned_holds=holds, planned_length=float(length),
-            unmeasurable_cuts={k for k, (_, i) in enumerate(seen) if i is not None and plan.look[i]["dissolve_in"] > 0},
+            unmeasurable_cuts={k for k in range(len(cuts)) if plan.look[k + 1]["dissolve_in"] > 0},
             gate=brief.v3.get("quality_gate"), loop_seam=seam, offbeat_cuts=offbeat,
             beat_period=(60.0 / float(features.bpm)) if getattr(features, "bpm", 0) else None,
             motion_required=bool((brief.v3.get("motion_sync") or {}).get("required")),
@@ -163,8 +154,7 @@ def _measured(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
         if brief.story.get("loop"):
             measured["twice"] = _twice(brief, output, features)
             parts = [brief.work / f"clip_{i:03}.mp4" for i in range(len(plan.shots))]
-            measured["cuts_on_music"] = cuts_on_music(output, plan.cut_times, events, measured.get("cuts_found_s") or [], parts,
-                                                      [(starts[i] + n / FPS, i, n) for i, n in shots.art.items()])
+            measured["cuts_on_music"] = cuts_on_music(output, cuts, events, measured.get("cuts_found_s") or [], parts)
         measured["render_attempts"] = 1 + sum(1 for c in shots.corrections if c.get("fix") == "audio re-muxed")
         return measured
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
@@ -172,9 +162,8 @@ def _measured(brief, plan, retakes, shots, output, mux, sync, seam) -> dict:
                 "verdict": {"status": "unmeasured", "violations": [], "unmeasured": ["all"]}}
 
 
-def cuts_on_music(output: Path, cuts, events, found, parts, art=()) -> dict:
+def cuts_on_music(output: Path, cuts, events, found, parts) -> dict:
     """Every visible cut of the finished file against the music there: the accent heard next to it, else the planned beat.
-    `art`: (second, shot, frame in it) where an art cut ends and the film below comes back; people see that as a cut too.
 
     `found`: cuts the detectors saw. A cut they miss (two dark pictures) is looked up in the file itself: its frame has to
     be the first one of the next shot and the one before the last one of the shot before. Two shots that look the same
@@ -182,25 +171,20 @@ def cuts_on_music(output: Path, cuts, events, found, parts, art=()) -> dict:
     import numpy as np
     whole = validation.decode_gray(output, FPS).astype(np.float32)
     heard = [t for t, _ in validation.band_accents(validation.decode_audio(output))]
-    sides = [(cut, (parts[k], -1), (parts[k + 1], 0)) for k, cut in enumerate(cuts)]
-    sides = sorted([*sides, *((t, (parts[i], n - 1), (parts[i], n)) for t, i, n in art)], key=lambda s: s[0])
-    out = {"planned": len(sides), "visible": 0, "measured": 0, "within_80ms": 0, "errors_ms": []}
-    for cut, *pair in sides:
+    out = {"planned": len(cuts), "visible": 0, "measured": 0, "within_80ms": 0, "errors_ms": []}
+    for k, cut in enumerate(cuts):
         seen = min((t for t in found if abs(t - cut) <= 0.12), key=lambda t: abs(t - cut), default=None)
         if seen is None:
+            before, after = (validation.decode_gray(p, FPS).astype(np.float32) for p in parts[k:k + 2])
             n = round(cut * FPS)
             unlike = lambda a, b: float(np.abs(a - b).mean())  # noqa: E731
-            try:
-                before, after = (validation.decode_gray(p, FPS)[frame].astype(np.float32) for p, frame in pair)
-            except IndexError:
-                before = None
-            if before is None or not 0 < n < len(whole):
+            if not len(before) or not len(after) or not 0 < n < len(whole):
                 out["visible"] += 1
                 continue
-            step = unlike(before, after)
+            step = unlike(before[-1], after[0])
             if step < 4.0:
                 continue
-            if unlike(whole[n], after) < 0.4 * step and unlike(whole[n - 1], before) < 0.4 * step:
+            if unlike(whole[n], after[0]) < 0.4 * step and unlike(whole[n - 1], before[-1]) < 0.4 * step:
                 seen = n / FPS
         out["visible"] += 1
         if seen is None:
