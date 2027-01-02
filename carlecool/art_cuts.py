@@ -103,8 +103,11 @@ def plan(story: dict, edit, sync, strengths: dict, shortest: float) -> tuple[dic
     last = len(edit.shots) - 1
     barred = {0, last, edit.payoff.get("slot"), (edit.format or {}).get("resolution_slot"), *edit.effects}
     barred |= {i for i, item in enumerate(edit.look) if item["leak"] or item["dissolve_in"]}    # its own way into the shot
-    found, least = places(edit.starts, [s.duration for s in edit.shots], heard(sync, strengths), sync.points, story, shortest,
-                          barred, calm_spans(sync.song_events, edit.frames / FPS)), story["count"][0]
+    ears, calm = heard(sync, strengths), calm_spans(sync.song_events, edit.frames / FPS)
+    found, least = places(edit.starts, [s.duration for s in edit.shots], ears, sync.points, story, shortest, barred, calm), story["count"][0]
+    near = lambda times, s: " ".join(f"{t - s:+.2f}" for t in times if -0.1 <= t - s <= 0.8)  # noqa: E731
+    print(f"Art cuts, accents after each cut (kept as they are: {sorted(i + 1 for i in barred if i is not None)}): " + "; ".join(
+        f"{i + 1} [{near(ears, s)}]" + (f" movement {m}" if (m := near(sync.points, s)) else "") for i, s in enumerate(edit.starts)))
     shots = {}
     if len(found) < least:
         report["why"] = f"only {len(found)} accents with room for one"
