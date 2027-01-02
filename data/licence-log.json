@@ -66596,6 +66596,337 @@
      "quality": 0.4145
     }
    ]
+  },
+  {
+   "at": "2027-01-02T20:23:42+00:00",
+   "run_id": 53350627108,
+   "song": "carl e cool - blur club [0x]",
+   "sha256": "a78c05e5a42be8592b321795b6345a4f1c7b66517dc87d951684bbc73aa88aa2",
+   "caption_credits": [
+    "🎬 Visual artists & dancers: @aureliallain_ @kazaneat @sadieemckennaa"
+   ],
+   "clips": [
+    {
+     "id": "scene-58b40b3756a01e87ac5573886fa4cf2f",
+     "provider": "upload",
+     "title": "Laughing woman in a black fur coat dancing at night, nightlife camcorder look",
+     "page": "urn:carlecool:private:scene-58b40b3756a01e87ac5573886fa4cf2f",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-58b40b3756a01e87ac5573886fa4cf2f",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.317
+    },
+    {
+     "id": "scene-03c8ca2dc766ecdde0108015174e3367",
+     "provider": "upload",
+     "title": "Friends clapping and dancing into the lens at a house party in coloured light, slowed down",
+     "page": "urn:carlecool:private:scene-03c8ca2dc766ecdde0108015174e3367",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-03c8ca2dc766ecdde0108015174e3367",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "aureliallain_"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4727
+    },
+    {
+     "id": "scene-f20457df4295e54e39928a25e34b1cdb",
+     "provider": "upload",
+     "title": "Silhouettes in colourful laser light at a party",
+     "page": "urn:carlecool:private:scene-f20457df4295e54e39928a25e34b1cdb",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-f20457df4295e54e39928a25e34b1cdb",
+     "used_at": "2027-01-02",
+     "motif": "nightlife dj",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4204
+    },
+    {
+     "id": "scene-58212f2bbe8b4513dfe583b12c2f5445",
+     "provider": "upload",
+     "title": "Ballet dance – Barre against vertical light",
+     "page": "urn:carlecool:private:scene-58212f2bbe8b4513dfe583b12c2f5445",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-58212f2bbe8b4513dfe583b12c2f5445",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.5291
+    },
+    {
+     "id": "scene-0cfcd545edeebe2e2b0a1714cb30513f",
+     "provider": "upload",
+     "title": "Ballet dance – Pink tutu extension against studio windows",
+     "page": "urn:carlecool:private:scene-0cfcd545edeebe2e2b0a1714cb30513f",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-0cfcd545edeebe2e2b0a1714cb30513f",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3931
+    },
+    {
+     "id": "scene-ee8962e5dfcd4f9e18bb76e3e5666e6b",
+     "provider": "upload",
+     "title": "Ballet dancer in a blue hooded sweater dancing on pointe across a rehearsal room",
+     "page": "urn:carlecool:private:scene-ee8962e5dfcd4f9e18bb76e3e5666e6b",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-ee8962e5dfcd4f9e18bb76e3e5666e6b",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3209
+    },
+    {
+     "id": "scene-e1497c67d59c6f66f6d505c7ca186489",
+     "provider": "upload",
+     "title": "Two dancers in black hooded jackets in front of night towers, hip hop street dance",
+     "page": "urn:carlecool:private:scene-e1497c67d59c6f66f6d505c7ca186489",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-e1497c67d59c6f66f6d505c7ca186489",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": false,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4397
+    },
+    {
+     "id": "scene-834c16c60c6f57c773489b27dcef5c79",
+     "provider": "upload",
+     "title": "Footwork with a glowing ball beside a passing pink train at night, hip hop street style",
+     "page": "urn:carlecool:private:scene-834c16c60c6f57c773489b27dcef5c79",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-834c16c60c6f57c773489b27dcef5c79",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "kazaneat"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4178
+    },
+    {
+     "id": "scene-7f145e56b5540d8a51f9ce46d9d1c28d",
+     "provider": "upload",
+     "title": "Ballerina in a white tutu turning on a night street under glowing orange branches, ballet",
+     "page": "urn:carlecool:private:scene-7f145e56b5540d8a51f9ce46d9d1c28d",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-7f145e56b5540d8a51f9ce46d9d1c28d",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "painted_pointe"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4212
+    },
+    {
+     "id": "scene-6da4830d99adf42d84c80305863cd916",
+     "provider": "upload",
+     "title": "Dancer with long red hair and a denim jacket in a city courtyard, hip hop dance with the arms",
+     "page": "urn:carlecool:private:scene-6da4830d99adf42d84c80305863cd916",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-6da4830d99adf42d84c80305863cd916",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "sogii_ri80"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4427
+    },
+    {
+     "id": "scene-4686f32bce367d17306b351b27762d0f",
+     "provider": "upload",
+     "title": "Ballet – Behind the scenes",
+     "page": "urn:carlecool:private:scene-4686f32bce367d17306b351b27762d0f",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-4686f32bce367d17306b351b27762d0f",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3727
+    },
+    {
+     "id": "scene-162314b9305196affad35ac0e23691dd",
+     "provider": "upload",
+     "title": "Ballet dance – Black tutu in a portrait gallery",
+     "page": "urn:carlecool:private:scene-162314b9305196affad35ac0e23691dd",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-162314b9305196affad35ac0e23691dd",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3727
+    },
+    {
+     "id": "scene-0a8c3637a55705c36e81eb2cad1eec5c",
+     "provider": "upload",
+     "title": "Two friends in caps and a hooded sweater dancing close to the lens at night, hip hop dance",
+     "page": "urn:carlecool:private:scene-0a8c3637a55705c36e81eb2cad1eec5c",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-0a8c3637a55705c36e81eb2cad1eec5c",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": true,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "sadieemckennaa"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4161
+    },
+    {
+     "id": "scene-2d91508771e8210d8c15cc7676c76cf4",
+     "provider": "upload",
+     "title": "Hooded dancer in wide trousers with neon stripes in a concrete hallway, hip hop street dance",
+     "page": "urn:carlecool:private:scene-2d91508771e8210d8c15cc7676c76cf4",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-2d91508771e8210d8c15cc7676c76cf4",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": false,
+     "creators": [
+      {
+       "name": "",
+       "role": "artist",
+       "handles": {
+        "instagram": "christiankyzer"
+       }
+      }
+     ],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4289
+    },
+    {
+     "id": "scene-674c6c0ce349ed88b11cf682f8651fef",
+     "provider": "upload",
+     "title": "Friends dancing in the snow between cars, hip hop street dance in headlights at night",
+     "page": "urn:carlecool:private:scene-674c6c0ce349ed88b11cf682f8651fef",
+     "creator": "",
+     "licence": "Licensed by the owner (CarleCool) – licence recorded per clip",
+     "licence_url": "urn:carlecool:private:scene-674c6c0ce349ed88b11cf682f8651fef",
+     "used_at": "2027-01-02",
+     "motif": "hiphop archive",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.4083
+    },
+    {
+     "id": "scene-00a599c5e9fcdd9d2f2cb0e0e8696b8d",
+     "provider": "upload",
+     "title": "Ballet dance – Night turns in a black tutu",
+     "page": "urn:carlecool:private:scene-00a599c5e9fcdd9d2f2cb0e0e8696b8d",
+     "creator": "",
+     "licence": "Own recording of the owner (CarleCool) – all rights with the owner",
+     "licence_url": "urn:carlecool:private:scene-00a599c5e9fcdd9d2f2cb0e0e8696b8d",
+     "used_at": "2027-01-02",
+     "motif": "ballet dance",
+     "signature": false,
+     "used": true,
+     "creators": [],
+     "library": true,
+     "shot_size": "medium",
+     "quality": 0.3961
+    }
+   ]
   }
  ]
 }
