@@ -66,6 +66,7 @@ PLACES = ("street", "concrete", "bridge", "archway", "urban", "crossing", "cross
 # (seen 31 Dec). A clean cut of the same recording by today's rules (social_ui.clean) is welcome.
 WITH_APP = frozenset([*(f"CEC-BAL-07{n}" for n in range(1, 9)), "CEC-HIP-059", "CEC-HIP-067", "CEC-HIP-075"])
 DARK = 0.34            # mean brightness (0–1) up to which step dance fits the underground
+MAX_HASHTAGS = 5       # Instagram and TikTok take no more per post
 MAX_FLASHES = 3        # per second in the finished Reel, WCAG 2.3.1
 SCENE_FLASHES = 2      # ... and in a scene: cuts and contrast of the edit come on top
 SMOOTH_S = (0.2, 0.4)  # length of the light trail that swallows a strobe
@@ -122,7 +123,9 @@ def check(doc: dict) -> dict:
         for name, v in c["variants"].items():
             if v["form"] not in FORMS or v["colour"] not in COLOURS or v["start_s"] < 0 or not 4 <= v["bars"] <= 9:
                 raise ValueError(f"blur-club.json, {code}/{name}: form, colour, start_s or bars")
-    if any(not re.fullmatch(r"#[a-z0-9]+", t) for t in [doc["hashtag_without_ballet"], *doc["hashtags"]] + sum((c.get("hashtags", []) for c in chapters.values()), [])):
+    general = [*doc["hashtags"], *doc["hashtags_shown"].values()]
+    if (not set(doc["hashtags_shown"]) <= set(GROUPS) or any(not re.fullmatch(r"#[a-z0-9]+", t) for c in chapters.values() for t in general + c.get("hashtags", []))
+            or any(1 + len(general) + len(c.get("hashtags", [])) > MAX_HASHTAGS for c in chapters.values())):
         raise ValueError("blur-club.json: hashtags")
     middle = {g: sum(c["shares"][g] for c in chapters.values()) / len(chapters) for g in GROUPS}
     if any(abs(middle[g] - doc["shares"]["start"][g]) > 0.011 for g in GROUPS):
@@ -151,11 +154,9 @@ def zones(code: str, colour: str) -> dict:
 
 def caption(code: str, shown: dict | None = None) -> dict:
     """Text and hashtags of a chapter for the caption (owner, 31 Dec). A genre is only tagged where the owner named it.
-    shown: the shares of the worlds in the finished Reel; without ballet in the picture no hashtag says ballet."""
+    shown: the shares of the worlds in the finished Reel; a hashtag only names a world that is in the picture."""
     doc = settings()
-    general = doc["hashtags"]
-    if shown is not None and not shown.get("ballet"):
-        general = [doc["hashtag_without_ballet"] if "ballet" in t else t for t in general]
+    general = doc["hashtags"] + [t for g, t in doc["hashtags_shown"].items() if shown is None or shown.get(g)]
     chapter = doc["chapters"][code]
     return {"chapter_title": f"BLUR CLUB [{code}] — {chapter['name'].title()}", "claim": doc["claim"], "question": "",
             "search_line": "", "hashtags": ["#carlecool", *general, *chapter.get("hashtags", [])], "content_tags": []}
