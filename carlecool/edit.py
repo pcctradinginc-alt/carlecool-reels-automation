@@ -219,7 +219,8 @@ def plan_edit(brief: Brief) -> tuple[EditPlan, "Retakes"]:
     plan.points = sync.points
     plan.beat = _beat_zooms(brief, plan, sync)
     if brief.story.get("art"):
-        plan.art, plan.facts["art"] = art_cuts.plan(brief.story["art"], plan, sync, accent_strengths(brief.features), _limits(brief)[0])
+        plan.art, plan.facts["art"] = art_cuts.plan(brief.story["art"], plan, sync, accent_strengths(brief.features),
+                                                    brief.features.beats, _limits(brief)[0])
     plan.facts.update(song_events=cuts.events, structure_notes=cuts.notes)
     return plan.hand_over(brief, clips.durations), Retakes(plan, sync, framer)
 

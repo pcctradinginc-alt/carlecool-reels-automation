@@ -86,6 +86,18 @@ def test_what_stays_as_it_is():
     assert spots(accents={}) == []
 
 
+def test_where_no_accent_is_heard_soon_it_ends_on_the_beat():
+    """[ff], 2 Jan: after most cuts nothing was heard for 0.8 s, and no art cut found room."""
+    bars = {t: 1.0 for t in STARTS}
+    assert spots(accents=bars) == []
+    found = spots(accents=bars, beats=tuple(HEARD))
+    assert len(found) >= 2 and {p["frames"] for p in found} == {round(BEAT * FPS)}
+    sooner = spots(accents=bars | {t + 0.3: 0.1 for t in STARTS}, beats=tuple(HEARD))
+    assert {p["frames"] for p in sooner} == {round(0.3 * FPS)}                  # a heard one is better than the beat
+    early = spots(accents=bars | {t + 0.2: 0.1 for t in STARTS}, beats=tuple(HEARD))
+    assert early == []                                                          # the beat would sit beside what is heard
+
+
 # ---------------------------------------------------------------- which pictures
 def test_clear_pictures_without_a_change_inside_and_no_twins(tmp_path):
     path = film(tmp_path / "design.mp4", [(1, 14), ("#08", 14), (2, 14), (1, 14), (3, 5)])
@@ -120,14 +132,14 @@ def sync():
 
 
 def test_the_plan_says_what_lies_where_and_why_not(tmp_path, design, sync):
-    shots, report = art_cuts.plan(design, finished_edit(), sync, HEARD, 0.4)
+    shots, report = art_cuts.plan(design, finished_edit(), sync, HEARD, (), 0.4)
     assert 2 <= len(shots) <= 4 and not {0, 9, 11} & set(shots) and report["clip"] == "scene-d" and not report["why"]
     assert len({a["from_frame"] for a in shots.values()}) == len(shots)         # every picture once
     busy = finished_edit(effects={i: {"kind": "motion_echo"} for i in range(11) if i != 5})
-    assert art_cuts.plan(design, busy, sync, HEARD, 0.4)[0] == {}
-    assert "1 accents" in art_cuts.plan(design, busy, sync, HEARD, 0.4)[1]["why"]
+    assert art_cuts.plan(design, busy, sync, HEARD, (), 0.4)[0] == {}
+    assert "1 accents" in art_cuts.plan(design, busy, sync, HEARD, (), 0.4)[1]["why"]
     flat = dict(design, path=str(film(tmp_path / "flat.mp4", [("#80", 48)])))
-    assert "0 clear pictures" in art_cuts.plan(flat, finished_edit(), sync, HEARD, 0.4)[1]["why"]
+    assert "0 clear pictures" in art_cuts.plan(flat, finished_edit(), sync, HEARD, (), 0.4)[1]["why"]
 
 
 def test_never_on_the_loop_or_over_a_whole_shot():

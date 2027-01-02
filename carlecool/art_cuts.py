@@ -1,7 +1,7 @@
 """Art cuts: for about half a second a picture from the owner's design videos lies over the film (BLUR CLUB, owner, 2 Jan).
 
-Two to four of them per Reel, each starting on a cut that is on the music anyway and ending on the next accent, all from
-ONE design video, so a Reel has one style. They come last, over the finished shots, like the cover at the end: the edit
+Two to four of them per Reel, each starting on a cut that is on the music anyway and ending on the next accent or, where
+none is heard soon, on the next beat, all from ONE design video, so a Reel has one style. They come last, over the finished shots, like the cover at the end: the edit
 below them (cuts, movements on the music, loop) is planned, rendered and checked without them and is the same with and
 without. Never in the opening, on the payoff, in a break, on an effect, over a movement that lands on the music, at the
 end or on the seam of the loop. How many, how long and from which recordings: data/blur-club.json, "art".
@@ -15,6 +15,7 @@ from .cinematic import FPS
 from .hooktext import SIGNATURE_UNTIL
 from .song_structure import calm_spans, sure
 from .titlecard import COVER_CARD_SECONDS
+from .validation import MATCH_WINDOW_S
 
 LOOK_W, LOOK_H = 27, 48      # size at which a design video is looked at
 NEW_PICTURE = 10.0           # mean change of grey (0–255) from one frame to the next: another picture begins
@@ -58,10 +59,11 @@ def pictures(path, seconds: float) -> list[tuple[int, int]]:
     return new + again
 
 
-def places(starts, lengths, accents: dict, points, rules: dict, shortest: float, barred=(), calm=()) -> list[dict]:
+def places(starts, lengths, accents: dict, points, rules: dict, shortest: float, barred=(), calm=(), beats=()) -> list[dict]:
     """[{"shot", "start_s", "frames"}]: where art may lie, on the strongest accents, `apart_s` between them.
 
-    `accents`: {second: strength} that people hear; `barred`: shots that stay as they are; `calm`: breaks of the song;
+    `accents`: {second: strength} that people hear; `beats`: of the song, heard or not (after many cuts of the EP nothing
+    is heard for most of a second); `barred`: shots that stay as they are; `calm`: breaks of the song;
     `shortest`: what has to be left of the shot below. The strongest accent comes first."""
     total = sum(lengths)
     short, long = rules["seconds"]
@@ -70,10 +72,12 @@ def places(starts, lengths, accents: dict, points, rules: dict, shortest: float,
         if i in barred or start < SIGNATURE_UNTIL or any(a - 0.02 <= start < b - 0.02 for a, b in calm):
             continue
         here = [s for t, s in accents.items() if abs(t - start) <= ON_ACCENT_S]
-        ends = [t for t in accents if short - 1e-6 <= t - start <= long + 1e-6]
+        fitting = lambda times: [t for t in times if short - 1e-6 <= t - start <= long + 1e-6]  # noqa: B023,E731
+        # a beat beside an accent that is heard would be a cut next to the music (reel_check.cuts_on_music)
+        ends = fitting(accents) or [b for b in fitting(beats) if all(abs(t - b) > MATCH_WINDOW_S for t in accents)]
         if not here or not ends:
             continue
-        frames = round((max(ends, key=lambda t: (accents[t], -t)) - start) * FPS)
+        frames = round((max(ends, key=lambda t: (accents.get(t, 0.0), -t)) - start) * FPS)
         over = frames / FPS
         if length - over < shortest - 1e-6 or start + over > total - COVER_CARD_SECONDS \
                 or any(start - CLEAR_S < p < start + over + CLEAR_S for p in points):
@@ -97,14 +101,15 @@ def heard(sync, strengths: dict) -> dict[float, float]:
     return out
 
 
-def plan(story: dict, edit, sync, strengths: dict, shortest: float) -> tuple[dict, dict]:
+def plan(story: dict, edit, sync, strengths: dict, beats, shortest: float) -> tuple[dict, dict]:
     """({shot: {"from_frame", "frames", "held"}}, report) for the finished edit. `story`: rules plus "path", "id", "title"."""
     report = {"clip": story["id"], "title": story.get("title"), "shown": [], "why": ""}
     last = len(edit.shots) - 1
     barred = {0, last, edit.payoff.get("slot"), (edit.format or {}).get("resolution_slot"), *edit.effects}
     barred |= {i for i, item in enumerate(edit.look) if item["leak"] or item["dissolve_in"]}    # its own way into the shot
     ears, calm = heard(sync, strengths), calm_spans(sync.song_events, edit.frames / FPS)
-    found, least = places(edit.starts, [s.duration for s in edit.shots], ears, sync.points, story, shortest, barred, calm), story["count"][0]
+    found, least = places(edit.starts, [s.duration for s in edit.shots], ears, sync.points, story, shortest, barred, calm,
+                          beats), story["count"][0]
     near = lambda times, s: " ".join(f"{t - s:+.2f}" for t in times if -0.1 <= t - s <= 0.8)  # noqa: E731
     print(f"Art cuts, accents after each cut (kept as they are: {sorted(i + 1 for i in barred if i is not None)}): " + "; ".join(
         f"{i + 1} [{near(ears, s)}]" + (f" movement {m}" if (m := near(sync.points, s)) else "") for i, s in enumerate(edit.starts)))
