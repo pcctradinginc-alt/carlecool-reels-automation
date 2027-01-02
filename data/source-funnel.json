@@ -2,72 +2,6 @@
  "version": 1,
  "runs": [
   {
-   "at": "2026-12-24T12:17:30+00:00",
-   "counts": {
-    "coverr": {
-     "content_excluded": 108,
-     "missing_cache": 14,
-     "raw_hits": 4,
-     "searches": 8
-    },
-    "europeana": {
-     "missing_cache": 4
-    },
-    "pixabay": {
-     "content_excluded": 62,
-     "missing_cache": 23,
-     "raw_hits": 287,
-     "searches": 8
-    },
-    "upload": {
-     "used": 5
-    },
-    "wikimedia": {
-     "content_excluded": 6,
-     "raw_hits": 39,
-     "searches": 11
-    }
-   },
-   "kind": "reel",
-   "production": {
-    "accepted": 6,
-    "catalogued": 1604,
-    "downloaded": 14,
-    "library": {
-     "catalogued_director": 73,
-     "eligible": 22,
-     "reserve_locked": 0,
-     "selected": 11,
-     "with_file": 23
-    },
-    "library_rendered": 5,
-    "on_theme": 39,
-    "on_theme_left_out": {},
-    "reachable": 41,
-    "rendered": 5,
-    "screen_time": {
-     "scene-09f75f6eca86df838334ce81cee56a61": 2.75,
-     "scene-31aaaecf2f2f348e887a5b86281c5238": 1.0,
-     "scene-74c8ade8e16f8afcbc0ae5e9f55d2709": 1.38,
-     "scene-a5149641c68574cf99acc817cf661a43": 0.58,
-     "scene-d1ff342c166042b4699fce23fc266290": 3.29
-    },
-    "stock": {
-     "candidates": 18,
-     "on_theme": 17
-    }
-   },
-   "run": "51579229008",
-   "theme": "running",
-   "used_ids": [
-    "scene-09f75f6eca86df838334ce81cee56a61",
-    "scene-a5149641c68574cf99acc817cf661a43",
-    "scene-74c8ade8e16f8afcbc0ae5e9f55d2709",
-    "scene-31aaaecf2f2f348e887a5b86281c5238",
-    "scene-d1ff342c166042b4699fce23fc266290"
-   ]
-  },
-  {
    "at": "2026-12-24T12:18:36+00:00",
    "counts": {
     "coverr": {
@@ -6933,6 +6867,58 @@
     "scene-3c46d5a7530938ca80132c37a9eafd76",
     "scene-f04d42f759da0b476a61a4aa8b46d585",
     "scene-f82bc4677f096a460847810f8f52af46"
+   ]
+  },
+  {
+   "at": "2027-01-02T20:10:21+00:00",
+   "counts": {
+    "upload": {
+     "used": 8
+    }
+   },
+   "kind": "reel",
+   "production": {
+    "accepted": 14,
+    "catalogued": 1705,
+    "downloaded": 14,
+    "library": {
+     "catalogued_director": 12,
+     "eligible": 0,
+     "reserve_locked": 0,
+     "selected": 14,
+     "with_file": 2
+    },
+    "library_rendered": 8,
+    "on_theme": 0,
+    "on_theme_left_out": {},
+    "reachable": 2,
+    "rendered": 8,
+    "screen_time": {
+     "scene-16562ba1ef88cb4ad5d411f9e5066786": 1.29,
+     "scene-66b1c6a271bd9caacb6a35fbad250b6e": 1.71,
+     "scene-98fcbd386ea6050e62b4a82083e8afeb": 1.67,
+     "scene-a7f711ef725b8edc5e234a4a78bfa311": 5.5,
+     "scene-ae3116652823abcb2ede29b6fe57e072": 1.75,
+     "scene-cfdaf4f6259263c7e97543f00b27029c": 1.71,
+     "scene-d06fd9fd661d1ad7a97d58225123c35f": 2.12,
+     "scene-d458eff4aa18726130cb072bdd55d3a9": 4.67
+    },
+    "stock": {
+     "candidates": 0,
+     "on_theme": 0
+    }
+   },
+   "run": "53348831584",
+   "theme": "blur_club",
+   "used_ids": [
+    "scene-66b1c6a271bd9caacb6a35fbad250b6e",
+    "scene-16562ba1ef88cb4ad5d411f9e5066786",
+    "scene-ae3116652823abcb2ede29b6fe57e072",
+    "scene-98fcbd386ea6050e62b4a82083e8afeb",
+    "scene-d458eff4aa18726130cb072bdd55d3a9",
+    "scene-d06fd9fd661d1ad7a97d58225123c35f",
+    "scene-a7f711ef725b8edc5e234a4a78bfa311",
+    "scene-cfdaf4f6259263c7e97543f00b27029c"
    ]
   }
  ]
