@@ -56,15 +56,15 @@ def test_the_field_reaches_manual_runs_only():
 
 def test_a_hashtag_only_names_what_is_shown():
     both = blur_club.caption("0x", {"ballet": 0.4, "dance": 0.6})["hashtags"]
-    assert both == blur_club.caption("0x")["hashtags"] == ["#carlecool", "#blurclub", "#ballet", "#streetdance", "#drill"]
+    assert both == blur_club.caption("0x")["hashtags"] == ["#carlecool", "#jerseyclub", "#ballet", "#streetdance", "#drill"]
     assert blur_club.caption("0x", {"ballet": 0.0, "dance": 1.0})["hashtags"] == [
-        "#carlecool", "#blurclub", "#streetdance", "#drill"]
-    assert blur_club.caption("ff", {"ballet": 1.0, "dance": 0.0})["hashtags"] == ["#carlecool", "#blurclub", "#ballet", "#drill"]
+        "#carlecool", "#jerseyclub", "#streetdance", "#drill"]
+    assert blur_club.caption("ff", {"ballet": 1.0, "dance": 0.0})["hashtags"] == ["#carlecool", "#jerseyclub", "#ballet", "#drill"]
 
 
 def test_no_more_hashtags_than_the_platforms_take():
     doc = json.loads(blur_club.CONFIG.read_text(encoding="utf-8"))
     assert all(len(blur_club.caption(code)["hashtags"]) <= 5 for code in doc["chapters"])
-    doc["hashtags"] = ["#blurclub", "#one"]         # every song has one of its own: six
+    doc["hashtags"] = ["#jerseyclub", "#one"]         # every song has one of its own: six
     with pytest.raises(ValueError, match="hashtags"):
         blur_club.check(doc)
